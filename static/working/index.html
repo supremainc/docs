@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>근무시간 플래너</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='9' y='1.8' width='2.8' height='5.2' rx='1.4' fill='%230C555E'/><rect x='20.2' y='1.8' width='2.8' height='5.2' rx='1.4' fill='%230C555E'/><rect x='2.5' y='4.3' width='27' height='25.2' rx='4.6' fill='%2312727E'/><rect x='2.5' y='4.3' width='27' height='6.2' rx='4.6' fill='%230C555E'/><rect x='2.5' y='8' width='27' height='2.5' fill='%230C555E'/><rect x='6.0' y='13.0' width='3.8' height='3.8' rx='0.8' fill='%23ffffff'/><rect x='11.4' y='13.0' width='3.8' height='3.8' rx='0.8' fill='%23ffffff'/><rect x='16.8' y='13.0' width='3.8' height='3.8' rx='0.8' fill='%23ffffff'/><rect x='22.2' y='13.0' width='3.8' height='3.8' rx='0.8' fill='%23ffffff'/><rect x='6.0' y='18.4' width='3.8' height='3.8' rx='0.8' fill='%23ffffff'/><rect x='11.4' y='18.4' width='3.8' height='3.8' rx='0.8' fill='%23ffffff'/><rect x='16.8' y='18.4' width='3.8' height='3.8' rx='0.8' fill='%23ffffff'/><rect x='22.2' y='18.4' width='3.8' height='3.8' rx='0.8' fill='%23ffffff'/><rect x='6.0' y='23.8' width='3.8' height='3.8' rx='0.8' fill='%23ffffff'/><rect x='11.4' y='23.8' width='3.8' height='3.8' rx='0.8' fill='%23ffffff'/><rect x='16.8' y='23.8' width='3.8' height='3.8' rx='0.8' fill='%23ffffff'/><rect x='22.2' y='23.8' width='3.8' height='3.8' rx='0.8' fill='%23ffffff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -618,7 +619,7 @@
   </main>
   </div>
 
-  <div class="footnote">V3.2 | Technical Writing</div>
+  <div class="footnote">V3.4 | Technical Writing</div>
 </div>
 
 <!-- 월별 기준근로시간 모달 -->
@@ -1713,12 +1714,17 @@ async function importAttendance(file){
       const mk = y + '-' + mo;
       if(!touched[mk]) touched[mk] = { y, mo, data: loadMonth(y, mo) };
       const dateKey = `${y}-${String(mo+1).padStart(2,'0')}-${String(da).padStart(2,'0')}`;
-      touched[mk].data[dateKey] = {
+      const prev = touched[mk].data[dateKey] || {};
+      // 근무시간은 파일로 갱신하되, 파일에 휴가가 없으면 기존에 입력해둔 휴가는 그대로 보존
+      const entry = {
         in:  hasOffice ? gin  : '',
         out: hasOffice ? gout : '',
-        vac: hasVac ? vac : '',
-        vin: '', vout: ''
+        vac:  hasVac ? vac : (prev.vac  || ''),
+        vin:  hasVac ? ''  : (prev.vin  || ''),
+        vout: hasVac ? ''  : (prev.vout || '')
       };
+      if(prev.exbrk) entry.exbrk = prev.exbrk;   // 자진 휴게시간도 보존
+      touched[mk].data[dateKey] = entry;
       count++;
       if(firstY === null){ firstY = y; firstMo = mo; }
     }
