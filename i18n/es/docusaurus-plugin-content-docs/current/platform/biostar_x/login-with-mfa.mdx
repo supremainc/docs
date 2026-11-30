@@ -1,21 +1,21 @@
 ---
 id: login-with-mfa
-title: Iniciar Sesión con Autenticación Multi-Factor
-description: Usar la autenticación multifactor al iniciar sesión en **BioStar X** puede mejorar la seguridad de su cuenta.
+title: Iniciar Sesión con Autenticación Multifactor
+description: Usar la función de autenticación multifactor al iniciar sesión en BioStar X mejora la seguridad de su cuenta.
 keywords:
   - Iniciar sesión
   - MFA
   - Autenticación de múltiples factores
-  - Autenticación multifactor
+  - Autenticación de múltiples factores
 ---
 
-Use la función **Autenticación multifactor** para mejorar la seguridad al iniciar sesión en **BioStar X**. Al habilitar <Cmd sid='team.user.permission.multiFactorAuth' /> se añade un paso de autenticación por huella digital mediante un lector de huellas a la combinación de ID de usuario y contraseña.
+Use la función de **autenticación multifactor** para mejorar la seguridad al iniciar sesión en **BioStar X**. Activar <Cmd sid='team.user.permission.multiFactorAuth' /> agrega un paso de autenticación por huella digital, mediante un lector de huellas, a la combinación de ID de usuario y contraseña.
 
 :::info
 
-* Los usuarios que deseen utilizar la función <Cmd sid='team.user.permission.multiFactorAuth' /> deben registrar su huella digital y configurar su nombre de usuario, contraseña y nivel de operador.
+* Para usar la función <Cmd sid='team.user.permission.multiFactorAuth' />, el usuario debe tener una huella digital registrada y debe tener configurados un ID, una contraseña y un nivel de operador.
 
-* Para usar la función <Cmd sid='team.user.permission.multiFactorAuth' />, debe conectarse al PC cliente de **BioStar X** un lector de huellas que admita inicio de sesión con autenticación multifactor. Consulte la siguiente lista para ver los dispositivos compatibles con el lector de huellas.
+* Para usar <Cmd sid='team.user.permission.multiFactorAuth' />, conecte un lector de huellas que admita el inicio de sesión con autenticación multifactor al PC cliente de **BioStar X**. Para ver los lectores de huellas compatibles, consulte la lista a continuación.
 
   * BioMini
 
@@ -23,37 +23,37 @@ Use la función **Autenticación multifactor** para mejorar la seguridad al inic
 
   * BioMini Slim 2
 
-* Si utiliza la cuenta <Cmd sid='settings.activeDirectory.title' product='2' className='normal' /> con la opción <Cmd sid='biostar.login' product='2' />, no podrá usar la función <Cmd sid='team.user.permission.multiFactorAuth' />.
+* Si utiliza la cuenta <Cmd sid='settings.activeDirectory.title' product='2' className='normal' /> con la opción <Cmd sid='biostar.login' product='2' />, no puede usar <Cmd sid='team.user.permission.multiFactorAuth' />.
 
-* Los administradores que configuren <Cmd sid='team.user.permission.multiFactorAuth' /> no podrán autenticarse en los servicios de **BioStar X** (gestión de asistencia y video) distintos al control de acceso. Para usar el servicio, inicie sesión después de desactivar el ajuste <Cmd sid='team.user.permission.multiFactorAuth' />. Luego puede volver a activar el ajuste <Cmd sid='team.user.permission.multiFactorAuth' />.
+* Los administradores que configuren <Cmd sid='team.user.permission.multiFactorAuth' /> no podrán iniciar sesión por primera vez en los servicios de **BioStar X** distintos al control de acceso (gestión de asistencia y video). Para usar esos servicios, inicie sesión después de desactivar el ajuste <Cmd sid='team.user.permission.multiFactorAuth' />. Luego puede volver a activar el ajuste <Cmd sid='team.user.permission.multiFactorAuth' />.
 
 :::
 
 :::caution
 
-* Después de configurar la función de autenticación multifactor para la cuenta de administrador principal (ID 1), tenga en cuenta que no podrá iniciar sesión con esa cuenta si la autenticación por huella digital deja de estar disponible.
+* Asegúrese de que la autenticación por huella digital esté disponible después de configurar la autenticación multifactor para la cuenta de administrador (ID 1); de lo contrario, no podrá iniciar sesión.
 
-* Si el inicio de sesión se vuelve imposible debido a problemas con la huella digital, comuníquese con <Support />.
+* Si no puede iniciar sesión usando la autenticación por huella digital, comuníquese con <Support />.
 
 :::
 
 ## Configuración de autenticación multifactor {/* #multifactorauthenticationsetting */}
 
-Siga los pasos a continuación para configurar <Cmd sid='team.user.permission.multiFactorAuth' />.
+Para configurar <Cmd sid='team.user.permission.multiFactorAuth' />, siga estos pasos.
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.user' />.
 
-2. Haga doble clic en el usuario al que desea configurar <Cmd sid='team.user.permission.multiFactorAuth' /> en la lista de usuarios.
+2. En la lista de usuarios, haga doble clic en el usuario para configurar <Cmd sid='team.user.permission.multiFactorAuth' />.
 
    Como alternativa, seleccione un usuario y haga clic en <Cmd sid='team.user.preview.button.seeMore' /> en el perfil que se muestra en la pantalla derecha.
 
-3. Cuando aparezca la pantalla de vista previa del usuario, establezca el elemento <Cmd sid='common.fingerprintLogin' product='2' /> en <Cmd sid='common.use' /> en la sección <Cmd sid='team.user.permission.title' />.
+3. Cuando aparezca la pantalla de vista previa del usuario, en la sección <Cmd sid='team.user.permission.title' />, configure <Cmd sid='common.fingerprintLogin' product='2' /> en <Cmd sid='common.use' />.
 
    <Image src='/img/biostarx-edit-user-mfa-use.png' />
 
 4. Haga clic en <Cmd sid='common.save' /> en la esquina superior derecha de la pantalla.
 
-Configuración de autenticación multifactor completada.
+La configuración de la autenticación multifactor se completó.
 
 ## Configuración masiva de autenticación multifactor {/* #multifactorauthenticationbatchset */}
 
@@ -61,9 +61,9 @@ Configuración de autenticación multifactor completada.
 
 **Antes de comenzar**
 
-Para usar la función de inicio de sesión con autenticación multifactor, debe cumplir las siguientes condiciones.
+Para usar la autenticación multifactor para iniciar sesión, debe cumplir las siguientes condiciones.
 
-* El usuario debe tener registrada la autenticación por huella digital.
+* El usuario debe tener registrada una credencial de huella digital.
 
 * Se deben configurar <Cmd sid='team.userTemplate.table.operator' />, <Cmd sid='user.loginId' product='2' /> y <Cmd sid='common.password' product='2' />. Para obtener más información, consulta <DocLink docId='platform/biostar_x/set-permission' />.
 
@@ -73,27 +73,27 @@ Puede usar la función de edición masiva para aplicar <Cmd sid='team.user.permi
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.user' />.
 
-2. En la lista de usuarios, marque la casilla a la izquierda del usuario al que desea configurar la autenticación multifactor.
+2. Para configurar la autenticación multifactor, seleccione la casilla a la izquierda del usuario en la lista de usuarios.
 
 3. Haga clic en <Cmd sid='common.batchEdit' /> en la esquina superior derecha de la pantalla.
 
-4. Cuando aparezca la ventana de edición masiva, marque la casilla de la opción <Cmd sid='common.fingerprintLogin' product='2' /> en la sección <Cmd sid='team.user.permission.title' /> y establézcala en <Cmd sid='common.use' />.
+4. Cuando aparezca la ventana de edición masiva, en la sección <Cmd sid='team.user.permission.title' />, seleccione la casilla de la opción <Cmd sid='common.fingerprintLogin' product='2' /> y configúrela en <Cmd sid='common.use' />.
 
    <Image src='/img/biostarx-batch-edit-user-mfa-use.png' />
 
 5. Haga clic en <Cmd sid='common.save' /> en la esquina superior derecha de la pantalla.
 
-Configuración de autenticación multifactor completada para varios usuarios seleccionados.
+La autenticación multifactor quedó configurada para los usuarios seleccionados.
 
 :::info
 
-Los usuarios seleccionados que no cumplan con las condiciones necesarias para activar la función <Cmd sid='common.fingerprintLogin' product='2' /> se pueden confirmar mediante el mensaje emergente de <Cmd sid='user.batchedit.popup.notavailableuser' product='2' />. Verifique las condiciones requeridas para la configuración e inténtelo de nuevo.
+Los usuarios seleccionados que no cumplan con las condiciones necesarias para activar la función <Cmd sid='common.fingerprintLogin' product='2' /> se pueden confirmar mediante el mensaje emergente de <Cmd sid='user.batchedit.popup.notavailableuser' product='2' />. Verifique los requisitos previos de la configuración e inténtelo de nuevo.
 
 :::
 
 ## Iniciar sesión con autenticación multifactor {/* #loginwithmultifactorauthentication */}
 
-1. Acceda a la pantalla de inicio de sesión de **BioStar X** mediante un navegador web.
+1. En un navegador web, vaya a la pantalla de inicio de sesión de **BioStar X**.
 
 2. Ingrese su ID de usuario y contraseña, y luego haga clic en <Cmd sid='auth.login' />.
 
@@ -101,14 +101,14 @@ Los usuarios seleccionados que no cumplan con las condiciones necesarias para ac
 
    <Image src='/img/biostarx-mfa-login-scan-fingerprint.png' />
 
-Inicio de sesión completado.
+Se completó el inicio de sesión.
 
 :::info
 
-* El tiempo límite de escaneo está fijado en 18 segundos y no se puede cambiar.
+* El límite de tiempo para el escaneo de la huella dactilar está fijado en 18 segundos y no se puede cambiar.
 
-* El escaneo de huella digital se puede intentar hasta tres veces consecutivas. Si la huella digital no se escanea correctamente dentro de estos tres intentos, la autenticación fallará.
+* Puede escanear su huella dactilar hasta tres veces seguidas, y la autenticación fallará si la huella no se escanea correctamente en tres intentos.
 
-* Si la autenticación falla, haga clic en <Cmd sid='button.retry' product='2' /> para volver a intentar la autenticación por huella digital. Se permiten hasta dos intentos de reintento. Si la autenticación falla después de los intentos de reintento, el proceso volverá al paso de inicio de sesión con ID y contraseña.
+* Si la autenticación falla, haga clic en <Cmd sid='button.retry' product='2' /> para volver a intentar la autenticación por huella digital. Puede reintentar hasta dos veces. Si la autenticación falla en cada reintento, aparece la pantalla inicial de inicio de sesión.
 
 :::

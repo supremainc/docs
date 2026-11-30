@@ -1,10 +1,10 @@
 ---
 id: settings-system-audit-trail-ac
 title: Ver Registros de Auditoría de Control de Acceso
-description: Esta sección explica cómo revisar y filtrar todas las actividades de control de acceso, como crear, actualizar, eliminar y ver registros.
+description: Aprenda a revisar y filtrar todas las actividades de control de acceso, como crear, actualizar, eliminar y ver registros, en los registros de auditoría.
 ---
 
-La característica <Cmd sid='setting.menu.auditTrail.acAuditLog' /> registra la actividad de control de acceso para usuarios, dispositivos y puertas: crear, actualizar, eliminar, ver, exportar, importar y operaciones. Cada registro muestra cuándo ocurrió, quién hizo el cambio, qué cambió y cómo, para respaldar auditorías y la resolución de problemas.
+La función <Cmd sid='setting.menu.auditTrail.acAuditLog' /> registra todas las actividades de creación, actualización, eliminación, visualización, exportación, importación y operativas relacionadas con el control de acceso, como usuarios, dispositivos y puertas. Cada registro muestra cuándo ocurrió el cambio, quién lo hizo, qué cambió y cómo, para respaldar auditorías de seguridad y la resolución de problemas.
 
 * **Auditoría de seguridad**: Detectar intentos de acceso no autorizado o abuso de privilegios.
 
@@ -26,15 +26,15 @@ La característica <Cmd sid='setting.menu.auditTrail.acAuditLog' /> registra la 
 
 * Para cambiar las políticas del registro de auditoría, como el período de retención, consulta <DocLink docId='platform/biostar_x/settings-system-audit-trail-settings' />.
 
-* Después de actualizar a la versión 1.0.3, el sistema cifra los nuevos registros de auditoría, independientemente de la opción <Cmd sid='setting.sever.secure.comm.encrypt.db' product='2' /> en <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.system.security' />.
+* Después de actualizar a la versión 1.0.3, los nuevos registros de auditoría se almacenan cifrados independientemente de la opción <Cmd sid='setting.sever.secure.comm.encrypt.db' product='2' /> en <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.system.security' />.
 
-* Si el sistema no registra ciertos registros de auditoría después de la actualización de BioStar 2 a **BioStar X**, consulte <DocLink docId='platform/biostar_x/migration-x#checkCert' />.
+* Si algunos registros de auditoría no se registran después de actualizar de BioStar 2 a **BioStar X**, consulte <DocLink docId='platform/biostar_x/migration-x#checkCert' />.
 
 :::
 
 ## Diseño de la tabla {/* #audit-trail-columns */}
 
-La tabla de la lista de registros de auditoría tiene 10 columnas y muestra los registros en orden descendente por <Cmd sid='audit.column.datetime' />.
+La tabla de la lista de registros de auditoría tiene 10 columnas y muestra los registros que coinciden con los criterios de búsqueda actuales, primero los más recientes según <Cmd sid='audit.column.datetime' />.
 
 | Columna | Descripción |
 | --- | --- |
@@ -42,20 +42,20 @@ La tabla de la lista de registros de auditoría tiene 10 columnas y muestra los 
 | <Cmd sid='audit.column.user' /> | Usuario que realizó el evento. Aparece en el formato **id(nombre)**. |
 | <Cmd sid='audit.column.accountLevel' /> | El nivel de administrador del usuario que realizó el evento. |
 | <Cmd sid='audit.column.action' /> | El tipo de acción ejecutada. Se clasifica como <Cmd sid='action.create' />, <Cmd sid='action.update' />, <Cmd sid='action.delete' />, <Cmd sid='action.read' />, <Cmd sid='action.export' />, <Cmd sid='action.import' /> o <Cmd sid='action.operation' />. |
-| <Cmd sid='audit.column.category' /> | La categoría de dominio del objetivo del evento (por ejemplo, usuarios, dispositivos y puertas). |
-| <Cmd sid='audit.column.target' /> | Destino al que se aplica la acción. Aparece en el formato **type: id(name)**. |
-| <Cmd sid='audit.column.subAction' /> | Aparece solo cuando hay un nombre de acción detallado, como el método de inicio de sesión o el desarmado de alarma. |
+| <Cmd sid='audit.column.category' /> | La categoría de dominio del objetivo del evento (por ejemplo, usuario, dispositivo o puerta). |
+| <Cmd sid='audit.column.target' /> | Destino al que se aplica la acción. Aparece en el formato **tipo: id(nombre)**. |
+| <Cmd sid='audit.column.subAction' /> | Aparece solo cuando existe un nombre de acción detallado, como un método de inicio de sesión o el borrado de alarmas. |
 | <Cmd sid='audit.column.modifiedFields' /> | Nombre del campo que cambió o se consultó. |
 | <Cmd sid='audit.column.details' /> | Información detallada de cada acción. (p. ej., valores cambiados, motivos y criterios de búsqueda) |
-| <Cmd sid='audit.column.ip' /> | Dirección IP desde la cual el usuario accedió. El sistema muestra los registros emitidos automáticamente como **127.0.0.1**. |
+| <Cmd sid='audit.column.ip' /> | La dirección IP desde la que se conectó el usuario. Los registros que el sistema genera automáticamente aparecen como **127.0.0.1**. |
 
 :::info
 
-* Si el valor de <Cmd sid='audit.column.target' /> o <Cmd sid='audit.column.modifiedFields' /> tiene 2 entradas o más, solo se muestra la primera y el resto se contrae en una insignia con el conteo restante a la derecha (p. ej., **+208**). Si el conteo restante es de 1,000 o más, la insignia muestra **+999**. Revise el recuento total exacto en el título de la ventana emergente de detalles. Haga clic en la insignia para abrir la ventana emergente de detalles de esa celda.
+* Si la columna <Cmd sid='audit.column.target' /> o <Cmd sid='audit.column.modifiedFields' /> tiene dos o más valores, solo aparece el primero y el resto se contrae en una insignia con el conteo a la derecha (por ejemplo, **+208**). Si el conteo restante es de 1,000 o más, la insignia muestra **+999**. Revise el recuento total exacto en el título de la ventana emergente de detalles. Haga clic en la insignia para abrir la ventana emergente de detalles de esa celda.
 
   <Image src='/img/biostarx-settings-system-audit-trail-list-badge.png' />
 
-* Los valores largos de las celdas se truncan a una línea con puntos suspensivos. Pase el cursor sobre el valor para ver el texto completo en la información sobre herramientas. La información sobre herramientas trunca el texto excedente como `...`.
+* Los valores largos de las celdas se truncan a una línea con puntos suspensivos. Cuando pasa el cursor sobre la celda, el valor completo aparece en un tooltip y el texto que sea más largo que el tooltip se acorta a `...`.
 
   <Image src='/img/biostarx-settings-system-audit-trail-list-tooltip.png' />
 
@@ -71,7 +71,7 @@ Escriba una palabra clave en el campo <Cmd sid='audit.detail.searchPlaceholder' 
 
 ## Buscar registros con filtros
 
-Combine los filtros en la sección <Cmd sid='audit.filter.title' /> para acotar y encontrar los registros que necesita. Seleccione varios valores en un filtro para combinarlos con `OR`. Aplique varios filtros a la vez para combinarlos con `AND`.
+Combine los filtros en la sección <Cmd sid='audit.filter.title' /> para acotar los registros. Seleccionar varios valores en un filtro los combina con `OR`, y aplicar varios filtros a la vez los combina con `AND`.
 
 <Image src='/img/biostarx-settings-system-audit-trail-set-filter.png' />
 
@@ -84,53 +84,53 @@ Combine los filtros en la sección <Cmd sid='audit.filter.title' /> para acotar 
 | <Cmd sid='audit.filter.target' /> | Escriba un término de búsqueda y presione <Kbd>Enter</Kbd> para encontrar objetivos coincidentes. |
 | <Cmd sid='audit.filter.action' /> | Seleccione una o más acciones de la lista de casillas de verificación. |
 | <Cmd sid='audit.filter.subAction' /> | Seleccione una acción detallada de la lista con búsqueda. |
-| <Cmd sid='audit.filter.ip' /> | Escriba un término de búsqueda y luego presione <Kbd>Enter</Kbd> para encontrar direcciones IP coincidentes. |
+| <Cmd sid='audit.filter.ip' /> | Ingrese un término de búsqueda y presione <Kbd>Enter</Kbd> para encontrar direcciones IP coincidentes. |
 
-* Si no aplica filtros, aparecen de forma predeterminada los registros de los últimos 30 días.
+* Si no se aplican filtros, de forma predeterminada aparecen los registros de los últimos 30 días.
 
 * Seleccione un valor en cada ventana emergente de filtro y luego haga clic en <Cmd sid='audit.filter.addCondition' /> para aplicarlo a la búsqueda de inmediato. Haga clic en <Cmd sid='audit.filter.cancel' /> para cancelar la selección y cerrar la ventana emergente.
 
   <Image src='/img/biostarx-settings-system-audit-trail-set-filter-popup.png' />
 
-* Los filtros aplicados aparecen como el primer filtro y la cantidad de filtros adicionales. Haga clic en <IcClose title='Disable' /> para desactivar solo ese filtro. Los filtros sin un valor seleccionado aparecen como <Cmd sid='audit.filter.none' />.
+* Los filtros aplicados aparecen resumidos como la primera entrada y el número de entradas adicionales. Haga clic en <IcClose title='Disable' /> para borrar solo ese filtro. Los filtros sin un valor seleccionado aparecen como <Cmd sid='audit.filter.none' />.
 
   <Image src='/img/biostarx-settings-system-audit-trail-seted-filters.png' />
 
 :::info
 
-Escriba un término de búsqueda para ver resultados de los filtros <Cmd sid='audit.filter.user' />, <Cmd sid='audit.filter.accountLevel' />, <Cmd sid='audit.filter.target' /> y <Cmd sid='audit.filter.ip' />. La búsqueda admite coincidencias parciales; escriba parte de un nombre o ID. La búsqueda incluye destinos eliminados y los marca como <Cmd sid='audit.detail.target.deleted' />.
+Escriba un término de búsqueda para ver resultados de los filtros <Cmd sid='audit.filter.user' />, <Cmd sid='audit.filter.accountLevel' />, <Cmd sid='audit.filter.target' /> y <Cmd sid='audit.filter.ip' />. La búsqueda admite coincidencias parciales, por lo que puede escribir parte de un nombre o ID. La búsqueda incluye los objetivos eliminados, marcados como <Cmd sid='audit.detail.target.deleted' />.
 
 :::
 
-### Configurar período de consulta
+### Establecer el rango de fechas
 
 Haga clic en <Cmd sid='audit.filter.datetime' /> para abrir la ventana emergente <Cmd sid='audit.filter.dateRangeTitle' />.
 
 <Image src='/img/biostarx-settings-system-audit-trail-set-period.png' />
 
-1. Configure la fecha y la hora de <Cmd sid='audit.filter.startDatetime' /> y <Cmd sid='audit.filter.endDatetime' />. Haga clic en <Cmd sid='audit.filter.today' /> para ir a hoy.
+1. Configure la fecha y la hora de <Cmd sid='audit.filter.startDatetime' /> y <Cmd sid='audit.filter.endDatetime' /> por separado. Haga clic en <Cmd sid='audit.filter.today' /> para ir a la fecha de hoy.
 
-2. Haga clic en <Cmd sid='audit.filter.ok' /> para aplicar el período de consulta.
+2. Para aplicar el rango de fechas, haga clic en <Cmd sid='audit.filter.ok' />.
 
-## Guardar filtro
+## Guardar un filtro
 
-Guarde las condiciones de búsqueda de uso frecuente en <Cmd sid='audit.filter.savedFilters' /> y cárguelas cuando sea necesario.
+Puede guardar condiciones de búsqueda de uso frecuente en <Cmd sid='audit.filter.savedFilters' /> y cargarlas nuevamente más tarde.
 
-1. Configure los filtros para que coincidan con las condiciones requeridas.
+1. Configurar las condiciones de filtro.
 
 2. Haga clic en <Cmd sid='audit.filter.save' /> en la sección <Cmd sid='audit.filter.title' />.
 
-3. El sistema agrega <Cmd sid='audit.filter.newFilterName' /> a la lista de filtros de la izquierda.
+3. El sistema agrega la entrada <Cmd sid='audit.filter.newFilterName' /> a la lista de filtros del panel izquierdo.
 
 <Image src='/img/biostarx-settings-system-audit-trail-add-filter.png' />
 
-* Haga clic en <IcAuditEdit title='Edit' />, escriba un nombre nuevo y presione <Kbd>Enter</Kbd> para cambiar el nombre del filtro.
+* Para cambiar el nombre del filtro, haga clic en <IcAuditEdit title='Edit' />, ingrese un nombre nuevo y luego presione <Kbd>Enter</Kbd>.
 
-* Haga clic en <IcAuditDelete title='Delete' /> para eliminar el filtro.
+* Para eliminar el filtro, haga clic en <IcAuditDelete title='Delete' />.
 
 :::info
 
-El sistema permite guardar hasta 20 filtros. El navegador almacena los filtros guardados, por lo que no aparecen en otras PC ni en otros navegadores.
+Se pueden guardar hasta 20 filtros. El navegador almacena los filtros guardados, por lo que no aparecen en otras PC ni en otros navegadores.
 
 :::
 
@@ -138,13 +138,13 @@ El sistema permite guardar hasta 20 filtros. El navegador almacena los filtros g
 
 Desplácese entre páginas o establezca la cantidad de elementos que aparecerán en cada página.
 
-* <IcFirst />: Ir a la primera página.
+* <IcFirst />: Va a la primera página.
 
-* <IcFw />: Ir a la página anterior.
+* <IcFw />: Va a la página anterior.
 
-* <IcBw />: Ir a la página siguiente.
+* <IcBw />: Va a la página siguiente.
 
-* <IcLast />: Ir a la última página.
+* <IcLast />: Va a la última página.
 
 * <Image src='/img/ico-audit-trail-rows-page.png' ico />: Seleccione la cantidad de filas por página.
 
@@ -162,9 +162,9 @@ Cambie la posición de las columnas u oculte columnas en la tabla del registro d
 
 * En <Cmd sid='audit.columnSettings.listHeading' />, desmarque la casilla de la columna para ocultarla.
 
-* Arrastre una columna para cambiar el orden de las columnas.
+* Para cambiar el orden de las columnas, arrastre la columna.
 
-* Haga clic en <Cmd sid='audit.columnSettings.defaultColumn' /> para inicializar la configuración de columnas.
+* Haz clic en <Cmd sid='audit.columnSettings.defaultColumn' /> para inicializar la configuración de columnas.
 
 Para guardar la configuración, haga clic en <Cmd sid='common.apply' />.
 
@@ -183,7 +183,7 @@ Exporte los registros de auditoría a un archivo CSV para utilizarlo con herrami
 
    <Image src='/img/biostarx-settings-system-audit-trail-export-csv.png' />
 
-El CSV exportado incluye 10 columnas, una fila por registro, y pone entre comillas todos los valores. Los valores con varios destinos usan una barra vertical (`|`) (p. ej., **User: 7(Kim)|User: 8(Lee)**). El valor <Cmd sid='audit.column.details' /> incluye todos los destinos y campos sin truncar.
+El CSV exportado incluye 10 columnas, una fila por registro, y pone entre comillas todos los valores. Los valores con varios objetivos se separan con una barra vertical (`|`) (por ejemplo, **User: 7(Kim)|User: 8(Lee)**), y el valor de <Cmd sid='audit.column.details' /> incluye todos los objetivos y campos sin truncar.
 
 :::caution
 
@@ -193,7 +193,7 @@ El archivo CSV incluye los valores tal cual, incluidos los que una hoja de cálc
 
 :::tip
 
-Si configura filtros, la exportación incluye solo los resultados filtrados en el archivo CSV.
+Si configura filtros, solo los resultados filtrados se exportan al archivo CSV.
 
 :::
 
@@ -205,10 +205,10 @@ La misma tabla también muestra registros de versiones anteriores (BioStar 2). L
 
 * <Cmd sid='audit.column.modifiedFields' /> siempre muestra un guion (`-`).
 
-* también puede buscar registros de BioStar 2 con los filtros proporcionados, y <Cmd sid='audit.filter.user' /> y <Cmd sid='audit.filter.target' /> coinciden con el nombre y el ID.
+* Los filtros proporcionados también buscan en registros de BioStar 2, y <Cmd sid='audit.filter.user' /> y <Cmd sid='audit.filter.target' /> coinciden por nombre y por ID.
 
 :::info
 
-Los registros heredados pueden incluir criterios de búsqueda no compatibles. Cuando cargas un filtro guardado, aparece un aviso si se excluyen ciertos criterios.
+Los registros heredados pueden incluir criterios de búsqueda no compatibles. Cuando carga un filtro guardado, aparece un aviso si se excluyen algunos criterios.
 
 :::

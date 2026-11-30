@@ -1,7 +1,7 @@
 ---
 id: settings-video-integration
 title: Integrar VMS
-description: Esta guía explica cómo integrar el Sistema de Gestión de Video (VMS) para el monitoreo en tiempo real y la reproducción de video en BioStar X.
+description: Aprenda a integrar el Sistema de Gestión de Video (VMS) para el monitoreo de video en vivo y la reproducción de video grabado en BioStar X.
 keywords:
   - Video
   - Integración
@@ -9,25 +9,25 @@ keywords:
   - Ajustes
 ---
 
-El **Sistema de Gestión de Video** (VMS) es un sistema de gestión de video que integra y administra video de múltiples cámaras, lo que permite la grabación y la reproducción. La integración de BioStar X con VMS permite gestionar el control de acceso y la seguridad de video en una sola plataforma.
+El **Sistema de Gestión de Video** (VMS) es un sistema de gestión de video que integra y administra video de múltiples cámaras, y admite la grabación y la reproducción. Integrar BioStar X con VMS permite gestionar el control de acceso y la seguridad de video en una sola plataforma.
 
-La integración con VMS ofrece las siguientes funciones.
+La integración con VMS admite las siguientes funciones.
 
-* **Monitoreo en tiempo real**: Visualiza video en tiempo real de las cámaras conectadas a las puertas.
+* **Monitoreo en tiempo real**: Permite ver video en vivo de las cámaras conectadas a las puertas.
 
-* **Gestión de eventos integrada**: Comprende las situaciones de seguridad enlazando los eventos de acceso con video.
+* **Gestión de eventos integrada**: Permite evaluar situaciones de seguridad al vincular los eventos de acceso con el video.
 
-* **Recopilación de evidencia eficiente**: Busca y reproduce rápidamente video grabado de momentos específicos.
+* **Recopilación de evidencia eficiente**: Permite buscar y reproducir rápidamente video grabado de un momento específico.
 
-* **Función de marcadores**: Agrega etiquetas de video a momentos de eventos importantes para facilitar su búsqueda y revisión.
+* **Función de marcadores**: Agrega etiquetas de video en momentos clave de los eventos para facilitar la búsqueda y la revisión.
 
 ## Antes de comenzar
 
-Antes de integrar el **Sistema de Gestión de Video** (VMS), verifica lo siguiente.
+Para integrar el **Sistema de Gestión de Video** (VMS), revise lo siguiente.
 
-* La característica de integración con VMS está disponible como complemento para licencias **Essential** o superiores. Para obtener más información sobre las políticas de licencias, consulte <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+* La función de integración con VMS está disponible como complemento con una licencia **Essential** o superior. Para obtener más información sobre las políticas de licencias, consulte <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
 
-* Asegúrate de que el servidor VMS esté instalado y configurado correctamente. El servidor VMS debe estar en un estado que permita la conexión en línea con **BioStar X**.
+* Asegúrese de que el servidor VMS esté instalado y configurado correctamente. El servidor VMS debe estar en línea y poder conectarse a **BioStar X**.
 
 <Include lang='ko'>
 
@@ -37,15 +37,15 @@ Antes de integrar el **Sistema de Gestión de Video** (VMS), verifica lo siguien
 
 <Xclude lang='ko'>
 
-* Utiliza un VMS compatible con **BioStar X**. Puede usar el VMS **Nx Witness v5.1.5** o **v6.x.x**.
+* Utiliza un VMS compatible con **BioStar X**. Puede usar **Nx Witness v5.1.5** o **Nx Witness v6.x.x**.
 
 </Xclude>
 
-* Prepara la dirección IP, el número de puerto y la información de la cuenta de administrador del servidor VMS. Esta información es necesaria para conectar el servidor VMS con **BioStar X**.
+* Prepare la dirección IP, el número de puerto y la información de la cuenta de administrador del servidor VMS. Esta información es necesaria para que **BioStar X** se conecte al servidor VMS.
 
-## Configuración de integración del servidor VMS
+## Configurar la integración del servidor VMS
 
-Sigue los pasos a continuación para integrar el servidor VMS con **BioStar X**.
+Siga estos pasos para integrar el servidor VMS con **BioStar X**.
 
 <Steps>
 <Step>
@@ -56,7 +56,7 @@ Sigue los pasos a continuación para integrar el servidor VMS con **BioStar X**.
 
 2. Haga clic en <Cmd sid='setting.menu.video.root' /> → <Cmd sid='setting.menu.video.vmsIntegration' /> en la barra lateral izquierda.
 
-3. Si es la primera vez que accedes, inicia sesión con la cuenta de administrador de **BioStar X**.
+3. Si es la primera vez que inicia sesión, inicie sesión con la cuenta de administrador de **BioStar X**.
 
    <Image src='/img/biostarx-settings-video-integration-login.png' />
 
@@ -72,15 +72,15 @@ Sigue los pasos a continuación para integrar el servidor VMS con **BioStar X**.
 
    * <Cmd sid='video.setting.integration.port' product='2' />: Ingresa el número de puerto del servidor VMS.
 
-   * <Cmd sid='video.setting.integration.loginId' product='2' />: Ingresa el ID de la cuenta de administrador del servidor VMS.
+   * <Cmd sid='video.setting.integration.loginId' product='2' />: Ingrese el ID de la cuenta de administrador del servidor VMS.
 
-   * <Cmd sid='video.setting.integration.password' product='2' />: Ingresa la contraseña de la cuenta de administrador del servidor VMS.
+   * <Cmd sid='video.setting.integration.password' product='2' />: Ingrese la contraseña de la cuenta de administrador del servidor VMS.
 
 6. Una vez que haya ingresado toda la información del servidor VMS, haga clic en <Cmd sid='button.apply' product='2' /> en la esquina inferior derecha de la pantalla.
 
 :::info
 
-* Si la integración con el servidor VMS falla y aparece un mensaje de error, verifica nuevamente la dirección del servidor y la información de la cuenta de administrador. También es necesario comprobar si el servidor VMS está en línea y si las conexiones de red están bloqueadas por la configuración del firewall.
+* Si la integración con el servidor VMS falla y aparece un mensaje de error, verifique nuevamente la dirección del servidor y la información de la cuenta de administrador. También verifique si el servidor VMS está en línea y si la configuración del firewall bloquea la conexión de red.
 
 * Para obtener más información sobre los ajustes en la sección <Cmd sid='video.setting.tag.title' product='2' />, consulte <DocLink inner='#vms-event-bookmark' />.
 
@@ -91,7 +91,7 @@ Sigue los pasos a continuación para integrar el servidor VMS con **BioStar X**.
 
 ### Instalar el certificado en el servidor VMS {/* #install-vms-certification */}
 
-Para reproducir video grabado desde el servidor VMS, se debe usar el protocolo HTTPS. Los certificados SSL estándar se emiten para nombres de dominio, por lo que no son válidos si se accede al servidor VMS mediante su dirección IP. Por lo tanto, debes crear un certificado aparte que incluya la dirección IP del servidor VMS.
+Para reproducir video grabado desde el servidor VMS, debe usar el protocolo HTTPS. Los certificados SSL estándar se emiten para nombres de dominio, por lo que no son válidos en entornos donde se accede al servidor VMS mediante su dirección IP. Por lo tanto, debes crear un certificado aparte que incluya la dirección IP del servidor VMS.
 
 :::info
 
@@ -99,11 +99,11 @@ Debes instalar un certificado tanto si el servidor VMS y **BioStar X** están in
 
 :::
 
-La sección <Cmd sid='video.setting.vmsCert.title' product='2' /> está disponible solo cuando la opción <Cmd sid='video.setting.integration.title' product='2' /> está configurada en <Cmd sid='common.use' product='2' />.
+Cuando la opción <Cmd sid='video.setting.integration.title' product='2' /> está configurada en <Cmd sid='common.use' product='2' />, la sección <Cmd sid='video.setting.vmsCert.title' product='2' /> queda disponible.
 
 <Image src='/img/biostarx-settings-video-set-cert.png' />
 
-1. En el servidor donde está instalado VMS, haga clic en <Cmd sid='video.setting.vmsCert.step1.downloadButton' product='2' /> para descargar el instalador del certificado.
+1. Para descargar el instalador del certificado, haga clic en <Cmd sid='video.setting.vmsCert.step1.downloadButton' product='2' /> en el servidor donde está instalado el VMS.
 
 2. Ejecute el archivo *vmsCertMaker.exe* descargado.
 
@@ -113,11 +113,11 @@ La sección <Cmd sid='video.setting.vmsCert.title' product='2' /> está disponib
 
    :::note
 
-   Use el formato de dirección IPv4. por ejemplo, 192.168.0.10
+   Ingrese la dirección IP en formato de dirección IPv4. Por ejemplo, 192.168.0.10
 
    :::
 
-4. Ingrese una dirección IP con el formato correcto para habilitar el botón **Siguiente**. Haga clic en **Next**.
+4. Si ingresa una dirección IP en el formato correcto, **Siguiente** se habilita. Haga clic en **Next**.
 
 5. Seleccione la ruta de instalación del certificado VMS.
 
@@ -131,7 +131,7 @@ La sección <Cmd sid='video.setting.vmsCert.title' product='2' /> está disponib
 
       :::note
 
-      La ruta de instalación del certificado puede variar según el sistema VMS. Consulte los ejemplos a continuación.
+      La ruta de instalación del certificado puede variar según el VMS. Consulte los ejemplos a continuación.
 
      * **BioStar 2 VMS**: *C:\Windows\System32\config\systemprofile\AppData\Local\Suprema Inc\Suprema Inc. Media Server\ssl*
 
@@ -143,7 +143,7 @@ La sección <Cmd sid='video.setting.vmsCert.title' product='2' /> está disponib
 
       :::
 
-   * Si existen varias rutas de certificados de VMS, aparecen todas. Haga clic en **Seleccionar otra carpeta** y seleccione la ruta deseada.
+   * Si existen varias rutas de certificados de VMS, aparecen todas. Haga clic en **Seleccionar otra carpeta** y luego seleccione una ruta.
 
      <Image src='/img/biostarx-vms-cert-installation-tool-02-list.png' alone />
 
@@ -153,7 +153,7 @@ La sección <Cmd sid='video.setting.vmsCert.title' product='2' /> está disponib
 
    <Image src='/img/biostarx-vms-cert-installation-tool-03.png' alone />
 
-8. La ruta de instalación del certificado aparece al hacer clic en **Aceptar**. Confirme que el archivo de certificado (*cert.pem*) existe.
+8. Después de hacer clic en **Aceptar**, aparece la ruta de instalación del certificado. Asegúrese de que se cree el archivo de certificado (*cert.pem*).
 
 9. Cuando finaliza la instalación del certificado, haga clic en **Cerrar**.
 
@@ -174,25 +174,25 @@ Si falla la instalación del certificado, el mensaje muestra el motivo. Revise e
 
 ### Instalar el certificado en la PC cliente {/* #install-client-certification */}
 
-Si se presentan las siguientes situaciones, instala el certificado desde el servidor VMS en el PC cliente para resolver el problema.
+Si ocurre alguna de las siguientes situaciones, resuelva el problema instalando el certificado del servidor VMS en la PC cliente.
 
-* Al acceder al **Sistema de Gestión de Video** (VMS) a través del navegador y aparece una advertencia "No es seguro"
+* Cuando accede a **Video Management System** (VMS) mediante un navegador y aparece una advertencia de 'No es seguro'
 
 * Cuando el video en tiempo real se reproduce en la página <Cmd sid='shell.header.arena' /> pero el video grabado no se reproduce
 
 :::caution
 
-Inscribir el certificado solo en la PC cliente, sin instalarlo en el servidor VMS, impide el funcionamiento normal.
+Registrar el certificado solo en la PC cliente, sin instalarlo en el servidor VMS, impide el funcionamiento normal.
 
 :::
 
 ---
 
-1. Acceda a **BioStar X** desde el navegador web.
+1. Acceda a **BioStar X** en un navegador web.
 
 2. Descargue el instalador del certificado HTTPS (*cert-register.zip*) desde la pantalla de inicio de sesión o desde <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid="setting.menu.server.https" />.
 
-3. Descomprima el archivo descargado y ejecute el archivo **cert-register.exe**. Aparece la ventana **Enroll Certificate**.
+3. Extraiga el archivo descargado y luego ejecute el archivo **cert-register.exe**. Aparece la ventana **Enroll Certificate**.
 
 4. Seleccione **VMS** en **Target System** e ingrese la siguiente información.
 
@@ -200,29 +200,29 @@ Inscribir el certificado solo en la PC cliente, sin instalarlo en el servidor VM
 
    * **Server Address**: dirección IP del servidor VMS
 
-   * **Puerto**: número de puerto del servidor VMS (predeterminado: 7001)
+   * **Puerto**: Ingrese el número de puerto del servidor VMS (predeterminado: 7001)
 
 5. Haga clic en **Inscripción**.
 
 6. Lea el mensaje de advertencia de seguridad y, luego, haga clic en **Yes**.
 
-Reinicie el navegador web y verifique que el video grabado del servidor VMS se reproduzca normalmente en la página <Cmd sid='shell.header.arena' />.
+Reinicie el navegador web y luego verifique si el video grabado del servidor VMS se reproduce normalmente en la página <Cmd sid='shell.header.arena' />.
 
 </Step>
 <Step>
 
-### Revise y ajuste la cámara {/* #check-camera-setting */}
+### Verifique y configure las cámaras {/* #check-camera-setting */}
 
-Si el servidor VMS se integra correctamente, verifica las cámaras conectadas en el menú <Cmd sid='setting.menu.video.root' /> → <Cmd sid='setting.menu.video.video' />. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-videos-camera' />.
+Si el servidor VMS se integra correctamente, puede comprobar las cámaras conectadas en <Cmd sid='setting.menu.video.root' /> → <Cmd sid='setting.menu.video.video' />. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-videos-camera' />.
 
 </Step>
 </Steps>
 
 ### Solución de problemas {/* #video-troubleshooting */}
 
-Si el servicio no funciona después de la primera integración con el servidor VMS, reinícielo manualmente de la siguiente manera.
+Si la integración no funciona correctamente después de integrarse por primera vez con el servidor VMS, reinicie los servicios manualmente de la siguiente manera.
 
-1. Haz clic en <Start /> → **BioStar X** → **BioStar X Service Manager** en Windows.
+1. En Windows, haga clic en <Start/> → **BioStar X** → **BioStar X Service Manager**.
 
 2. En la lista **Todos los servicios**, haga clic en **Detener** para los siguientes servicios.
 
@@ -232,21 +232,21 @@ Si el servicio no funciona después de la primera integración con el servidor V
 
    * **BioStar X Core Web Service**
 
-3. Cuando el estado del servicio solicitado cambie de **Pendiente** a **Detenido**, haga clic en **Iniciar** para reiniciar el servicio.
+3. Cuando el estado del servicio que detuvo cambie de **Pendiente** a **Detenido**, haga clic en **Iniciar** para reiniciar el servicio.
 
    <Image src='/img/common/biostarx-sm-restart-service-video-start.png' alone />
 
 ## Configuración de eventos y marcadores de VMS {/* #vms-event-bookmark */}
 
-Transmita etiquetas de marcador e información de etiquetas de eventos al servidor VMS integrado. En este punto, elija transmitir también los registros de eventos, nombres de puertas, nombres de dispositivos e ID de usuario. Seleccione las opciones deseadas y haga clic en <Cmd sid='button.apply' product='2' /> en la esquina inferior derecha de la pantalla.
+Puede enviar información de etiquetas de marcadores y etiquetas de eventos al servidor VMS integrado. También puede seleccionar opciones para enviar el registro de eventos, el nombre de la puerta, el nombre del dispositivo y el ID de usuario. Seleccione las opciones deseadas y haga clic en <Cmd sid='button.apply' product='2' /> en la esquina inferior derecha de la pantalla.
 
 <Image src='/img/biostarx-settings-video-event-bookmark.png' />
 
-* <Cmd sid='common.language' product='2' />: Elija el idioma de las etiquetas de eventos y marcadores que se enviarán al servidor VMS. Seleccione coreano o inglés.
+* <Cmd sid='common.language' product='2' />: Seleccione el idioma de las etiquetas de evento y marcadores que se envían al servidor VMS. Las opciones disponibles son coreano e inglés.
 
-* <Cmd sid='video.setting.tag.bookmark' product='2' />: Las etiquetas de marcador permiten ubicar y revisar fácilmente los videos almacenados en el servidor VMS mediante designaciones y nombres para una identificación rápida. Seleccione la información que se enviará con la etiqueta de marcador.
+* <Cmd sid='video.setting.tag.bookmark' product='2' />: Las etiquetas de marcadores son una función que asigna marcadores y nombres a los videos almacenados en el servidor VMS para que pueda encontrarlos y revisarlos fácilmente. Seleccione la información que se enviará con las etiquetas de marcadores.
 
-* <Cmd sid='video.setting.tag.event' product='2' />: Transmita los eventos ocurridos en momentos específicos al servidor VMS para su registro. Seleccione la información que se enviará con la etiqueta de evento.
+* <Cmd sid='video.setting.tag.event' product='2' />: Envía al servidor VMS los eventos que se producen en un momento específico para que puedan registrarse. Seleccione la información que se enviará con las etiquetas de evento.
 
 :::info
 
@@ -254,7 +254,7 @@ Transmita etiquetas de marcador e información de etiquetas de eventos al servid
 
 * Para obtener más información sobre la función de eventos en VMS, consulte [el siguiente enlace](https://resources.vmsproxy.com/nx_vms_help/configuring_events_and_actions.html).
 
-* Si las etiquetas de marcadores o eventos incluyen los siguientes caracteres, el sistema los elimina antes de enviarlas al servidor VMS.
+* Si las etiquetas de marcadores o de eventos incluyen los siguientes caracteres, el sistema los elimina automáticamente antes de enviarlas al servidor VMS.
 
   * Etiqueta de evento: `\` `'` `,` `#` `%` `=` `&` `<` `>`
 
@@ -264,7 +264,7 @@ Transmita etiquetas de marcador e información de etiquetas de eventos al servid
 
 ## Desconectar la integración del servidor VMS
 
-Siga los siguientes pasos para desconectar el servidor VMS integrado. Al desconectar la integración de VMS se eliminarán todos los ajustes de video, cámaras registradas y reglas.
+Para desconectar el servidor VMS integrado, siga estos pasos. Al desconectar la integración de VMS se eliminarán todos los ajustes de video, las cámaras registradas y las reglas.
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
@@ -274,4 +274,4 @@ Siga los siguientes pasos para desconectar el servidor VMS integrado. Al descone
 
 4. Haga clic en <Cmd sid='button.apply' product='2' /> en la esquina inferior derecha de la pantalla.
 
-5. Revise el contenido de la ventana de mensajes y haga clic en <Cmd sid='button.yes' product='2' />.
+5. Revise la ventana de mensajes y haga clic en <Cmd sid='button.yes' product='2' />.

@@ -1,7 +1,7 @@
 ---
 id: settings-map-manage-area
-title: Configurar Área
-description: Completa la configuración de pisos e instalaciones para definir el área. Verifica las áreas seguras en el mapa.
+title: Configurar Áreas
+description: Después de configurar los pisos y las instalaciones, puede configurar áreas. Puede administrar y verificar en el mapa las áreas que está protegiendo.
 keywords:
   - Mapa
   - Zona
@@ -9,13 +9,13 @@ keywords:
   - Instalación
 ---
 
-Completa la configuración de pisos e instalaciones para definir el área. Verifica las áreas seguras en el mapa. La configuración de zonas permite acceder y supervisar las instalaciones y los pisos de la zona correspondiente en la página <Cmd sid='shell.header.arena' />.
+Después de configurar los pisos y las instalaciones, puede configurar áreas. Puede administrar y verificar en el mapa las áreas que está protegiendo. Cuando configura un área, la página <Cmd sid='shell.header.arena' /> le permite introducir la instalación y el piso de esa área para monitorearla.
 
 <Image src='/img/monitoring-map-open-map.png' />
 
 :::info
 
-* Registra pisos e instalaciones antes de configurar las zonas. Para obtener más información sobre cómo registrar pisos e instalaciones, consulte lo siguiente:
+* Registre los pisos y las instalaciones antes de configurar las áreas. Para obtener más información sobre cómo registrar pisos e instalaciones, consulte lo siguiente:
 
   * <DocLink docId='platform/biostar_x/settings-map-manage-floor' />
 
@@ -23,49 +23,49 @@ Completa la configuración de pisos e instalaciones para definir el área. Verif
 
 * Para obtener más información sobre el monitoreo de mapas, consulte <DocLink docId='platform/biostar_x/monitoring-map' />.
 
-* La característica de añadir zonas y ajustes está disponible como opción adicional con una licencia **Esencial** o superior. Para obtener más información sobre las políticas de licencias, consulte <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+* Agregar y configurar áreas está disponible como una opción adicional con una licencia **Essential** o superior. Para obtener más información sobre las políticas de licencias, consulte <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
 
 :::
 
-## Añadir zona {/* #add-area */}
+## Agregar un área {/* #add-area */}
 
-Configura y administra las zonas de las áreas de seguridad que gestionas actualmente mediante el mapa.
+Puede configurar y administrar áreas para las áreas de seguridad que está administrando actualmente en el mapa.
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
 2. Haga clic en <Cmd sid='setting.menu.map.root' /> → <Cmd sid='setting.menu.map.area' /> en la barra lateral izquierda.
 
-3. Haz clic en <Cmd sid='setting.area.table.action.newArea' /> en la parte superior derecha de la pantalla de lista de áreas.
+3. Haga clic en <Cmd sid='setting.area.table.action.newArea' /> en la esquina superior derecha de la pantalla de lista de áreas.
 
    <Image src='/img/biostarx-settings-map-add-area.png' />
 
-4. Ingresa el nombre y la descripción del área que deseas añadir en la sección <Cmd sid='setting.area.information.section.title' /> de la pantalla <Cmd sid='setting.area.page.title' />.
+4. En la pantalla <Cmd sid='setting.area.page.title' />, ingrese el nombre y la descripción del área que va a agregar en la sección <Cmd sid='setting.area.information.section.title' />.
 
-5. Define la ubicación de la zona que vas a añadir en el mapa, en la sección <Cmd sid='setting.area.configuration.section.title' />.
+5. En el mapa, en la sección <Cmd sid='setting.area.configuration.section.title' />, establezca la ubicación del área que va a agregar.
 
-6. Haz clic derecho en el mapa y selecciona <Cmd sid='setting.area.label.setArea' />.
+6. Haga clic con el botón derecho en el mapa y seleccione <Cmd sid='setting.area.label.setArea' />.
 
    <Image src='/img/biostarx-settings-map-area-add-01.png' />
 
-7. Define la zona con la forma deseada. Haz clic para comenzar a dibujar y arrastra para definir la zona.
+7. Establezca el área con la forma que necesite. Haga clic para comenzar y arrastre para definir el área.
 
    <Image src='/img/biostarx-settings-map-area-drawing.gif' alone />
 
    :::note
 
-   Para restablecer el área, debes eliminar la zona configurada. Haz clic en <IcFremove /> para eliminar el área.
+   Para volver a definir el área, debe eliminar el área existente. Haz clic en <IcFremove /> para eliminar el área.
 
    :::
 
-8. Para añadir instalaciones al área configurada, haz clic derecho y selecciona <Cmd sid='map.menu.add.facility' />.
+8. Para agregar una instalación al área definida, haga clic con el botón derecho y seleccione <Cmd sid='map.menu.add.facility' />.
 
    <Image src='/img/biostarx-settings-map-area-add-02.png' />
 
    :::note
 
-   Al añadir una zona, debes configurar al menos una instalación, entrada o cámara.
+   Cuando agrega un área, debe establecer al menos una instalación, una puerta o una cámara.
 
-   * Para añadir una entrada, haz clic derecho y selecciona <Cmd sid='setting.area.label.addDoor' />.
+   * Para agregar una puerta, haga clic con el botón derecho y seleccione <Cmd sid='setting.area.label.addDoor' />.
 
    * Para añadir una cámara, haz clic derecho y selecciona <Cmd sid='setting.area.label.addCamera' />.
 
@@ -77,7 +77,7 @@ Configura y administra las zonas de las áreas de seguridad que gestionas actual
 
    :::note
 
-   Al añadir una entrada o una cámara, también aparecerá la ventana <Cmd sid='setting.area.label.addDoor' /> o <Cmd sid='setting.area.label.addCamera' />. Selecciona el elemento que quieres añadir y haz clic en <Cmd sid='common.apply' />.
+   Cuando agrega una puerta o una cámara, también aparece la ventana <Cmd sid='setting.area.label.addDoor' /> o <Cmd sid='setting.area.label.addCamera' />. Seleccione la entrada que va a agregar y haga clic en <Cmd sid='common.apply' />.
 
    :::
 
@@ -85,31 +85,31 @@ Configura y administra las zonas de las áreas de seguridad que gestionas actual
 
 :::info
 
-* Busca la ubicación deseada usando el campo de entrada en la parte superior izquierda del mapa. Haz clic en <IcCurP /> para volver a la ubicación actual.
+* El campo de entrada en la esquina superior izquierda del mapa le permite buscar una ubicación. Para volver a su ubicación actual, haga clic en <IcCurP />.
 
   <Image src='/img/biostarx-settings-map-area-find-point.png' />
 
-* Al añadir una zona en el mapa, solo puede establecerse como un único polígono. Al definir una zona, asegúrate de que los puntos de inicio y fin sean los mismos. Una vez configurada, la forma de la zona no se puede cambiar. Para modificar la zona, debes eliminarla y volver a añadirla.
+* Cuando agrega un área en el mapa, solo puede definirla como un único polígono. Cuando define un área, asegúrese de que los puntos de inicio y fin sean los mismos. Después de configurar un área, no puede cambiar su forma. Para editar un área, elimínela y vuelva a agregarla.
 
-* Las posiciones de las instalaciones, entradas y cámaras añadidas pueden cambiarse mediante arrastrar y soltar en el mapa.
+* Reubique las instalaciones, puertas y cámaras agregadas mediante arrastrar y soltar en el mapa.
 
 :::
 
-## Editar zona {/* #edit-area */}
+## Editar un área {/* #edit-area */}
 
-Elimina y reconfigura zonas existentes o añade o elimina instalaciones, entradas y cámaras.
+Puede eliminar un área existente y configurarla de nuevo, o agregar o quitar instalaciones, puertas o cámaras.
 
-### Restablecer zona
+### Restablecer un área
 
-Para restablecer una zona en el mapa, debes eliminar la zona existente y volver a añadirla. 
+Para restablecer un área en el mapa, elimine el área existente y vuelva a agregarla. 
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
 2. Haga clic en <Cmd sid='setting.menu.map.root' /> → <Cmd sid='setting.menu.map.area' /> en la barra lateral izquierda.
 
-3. Selecciona la zona que deseas restablecer de la lista de zonas. 
+3. Seleccione el área que desea restablecer de la lista de áreas. 
 
-4. En el mapa, en la sección <Cmd sid='setting.area.configuration.section.title' />, haz clic en <IcFremove /> en la esquina superior izquierda del área ya creada.
+4. En el mapa, en la sección <Cmd sid='setting.area.configuration.section.title' />, haga clic en <IcFremove /> en la esquina superior izquierda del área existente.
 
    <Image src='/img/biostarx-settings-map-area-reset.png' alone />
 
@@ -117,23 +117,23 @@ Para restablecer una zona en el mapa, debes eliminar la zona existente y volver 
 
 6. Para configurar el área como desee y guardar, haga clic en <Cmd sid='button.apply' product='2' /> en la esquina inferior derecha de la pantalla.
 
-### Eliminar instalación/entrada/cámara
+### Eliminar una instalación, una puerta o una cámara
 
-Haz clic en la instalación, entrada o cámara que quieras eliminar en el mapa. Aparecerá el ícono <IcFremove />. Haz clic en el ícono para eliminar la instalación seleccionada.
+Haga clic en la instalación, puerta o cámara que desea eliminar en el mapa. Aparece el icono <IcFremove />. Haz clic en el ícono para eliminar la instalación seleccionada.
 
 <Image src='/img/biostarx-settings-map-area-x-btn.png' alone />
 
 ### Configurar rango de captura de la cámara
 
-Define el área de cobertura de la cámara en el mapa. Haz clic derecho en el ícono donde está ubicada la cámara y selecciona <Cmd sid='setting.area.button.addCoverage' />.
+Configure el área de cobertura de la cámara en el mapa. Haga clic con el botón derecho en el icono donde está ubicada la cámara y seleccione <Cmd sid='setting.area.button.addCoverage' />.
 
 <Image src='/img/biostarx-settings-map-area-camera-setting.png' />
 
-* Para cambiar el rango de disparo, haz clic y arrastra el rango de la zona verde en la dirección deseada.
+* Para cambiar el área de cobertura, haga clic y arrastre el área de cobertura verde en la dirección que necesite.
 
   <Image src='/img/biostarx-settings-map-area-camera-rot.png' alone />
 
-* Para ajustar el área de cobertura, sujeta el borde del rango y arrastra para redimensionar.
+* Para ajustar la cobertura, haga clic y arrastre una esquina del extremo del rango para cambiar su tamaño.
 
   <Image src='/img/biostarx-settings-map-area-camera-adjust.png' alone />
 
@@ -141,20 +141,20 @@ Define el área de cobertura de la cámara en el mapa. Haz clic derecho en el í
 
 :::caution
 
-Los ajustes realizados por el usuario son solo funciones proporcionadas para la comodidad de la gestión de seguridad y no reflejan el rango de captura real de la cámara.
+La cobertura que configure es solo para facilitar la gestión de seguridad y no refleja la cobertura real de la cámara.
 
 :::
 
-## Eliminar zona
+## Eliminar un área
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
 2. Haga clic en <Cmd sid='setting.menu.map.root' /> → <Cmd sid='setting.menu.map.area' /> en la barra lateral izquierda.
 
-3. Marca la casilla de la zona que deseas eliminar en la lista de zonas.
+3. Seleccione la casilla del área que desea eliminar en la lista de áreas.
 
    <Image src='/img/biostarx-settings-map-area-remove-item.png' />
 
 4. Haga clic en <Cmd sid='common.delete' /> en la esquina superior derecha de la pantalla.
 
-5. Cuando aparezca la ventana de mensaje de confirmación, haz clic en <Cmd sid='common.dialog.yes' />.
+5. Cuando aparezca el mensaje de confirmación, haga clic en <Cmd sid='common.dialog.yes' />.

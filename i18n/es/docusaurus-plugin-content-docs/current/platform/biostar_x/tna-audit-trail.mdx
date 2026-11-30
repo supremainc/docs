@@ -1,18 +1,18 @@
 ---
 id: tna-audit-trail
 title: Ver Registros de Auditoría de Tiempo y Asistencia
-description: "Vea y filtre actividades de tiempo y asistencia en el registro de auditoría: crear, editar, eliminar y consultar."
+description: Aprenda a ver y filtrar todas las actividades relacionadas con Tiempo y Asistencia en el registro de auditoría, incluidas las acciones de crear, editar, eliminar y ver.
 ---
 
-La característica <Cmd sid='setting.menu.auditTrail.taAuditLog' /> registra todas las actividades relacionadas con la gestión de tiempo y asistencia, como trabajo, horarios e informes. Cada registro muestra cuándo ocurrió, quién hizo el cambio, qué cambió y cómo, para respaldar auditorías y la resolución de problemas.
+La función <Cmd sid='setting.menu.auditTrail.taAuditLog' /> registra todas las actividades relacionadas con Tiempo y Asistencia, como turnos, horarios e informes. Cada registro muestra cuándo ocurrió el cambio, quién lo hizo, qué cambió y cómo, para respaldar auditorías de seguridad y la resolución de problemas.
 
 :::info
 
-El menú <Cmd sid='setting.menu.auditTrail.taAuditLog' /> requiere una licencia activa de Tiempo y Asistencia (T&A) y permiso de administrador de operaciones. La cuenta <Cmd sid='setting.account.taOperator' product='2' /> creada de forma predeterminada durante la instalación del complemento de Tiempo y Asistencia no incluye este permiso. Agregue y asigne un permiso personalizado.
+Para usar el menú <Cmd sid='setting.menu.auditTrail.taAuditLog' />, la licencia de Tiempo y Asistencia (T&A) debe estar activa y el administrador de operaciones debe tener permiso para este menú. La cuenta <Cmd sid='setting.account.taOperator' product='2' /> creada de forma predeterminada durante la instalación del complemento de Tiempo y Asistencia no tiene este permiso, por lo que debe agregar y configurar un permiso personalizado.
 
 :::
 
-## Agregar permiso de auditoría de tiempo y asistencia {/* #addTnaAuditLevel */}
+## Agregar permiso de auditoría de Tiempo y Asistencia {/* #addTnaAuditLevel */}
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
@@ -22,7 +22,7 @@ El menú <Cmd sid='setting.menu.auditTrail.taAuditLog' /> requiere una licencia 
 
    <Image src='/img/biostarx-settings-account-add-custom-permission.png' />
 
-4. Ingrese un nombre y una descripción del permiso para ver los registros de auditoría de tiempo y asistencia.
+4. Ingrese un nombre y una descripción del permiso para ver los registros de auditoría de Tiempo y Asistencia.
 
    <Image src='/img/biostarx-settings-account-add-custom-permission-details.png' />
 
@@ -30,17 +30,17 @@ El menú <Cmd sid='setting.menu.auditTrail.taAuditLog' /> requiere una licencia 
 
    <Image src='/img/biostarx-settings-custom-account-level.png' />
 
-6. En <Cmd sid='settings.account.addUser' product='2' />, haga clic en <Cmd sid='button.plusAdd' product='2' /> y seleccione un grupo de usuarios o usuarios individuales.
+6. En <Cmd sid='settings.account.addUser' product='2' />, haga clic en <Cmd sid='button.plusAdd' product='2' /> y seleccione un grupo de usuarios o un usuario.
 
 7. Para guardar el permiso personalizado, haga clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla. 
 
-## Ver registros de auditoría de tiempo y asistencia
+## Ver registros de auditoría de Tiempo y Asistencia
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
 2. Haga clic en <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.taAuditLog' /> en la barra lateral izquierda.
 
-3. La lista de registros de auditoría de tiempo y asistencia aparece en la pantalla.
+3. La lista de registros de auditoría de Tiempo y Asistencia aparece en la pantalla.
 
 <Image src='/img/biostarx-settings-tna-audit-trail.png' />
 
@@ -48,40 +48,40 @@ El menú <Cmd sid='setting.menu.auditTrail.taAuditLog' /> requiere una licencia 
 
 * Para cambiar las políticas del registro de auditoría, como el período de retención, consulte <DocLink docId='platform/biostar_x/tna-audit-trail-settings' />.
 
-* Después de actualizar a la versión 1.0.3, el sistema cifra los nuevos registros de auditoría, independientemente de la opción <Cmd sid='setting.sever.secure.comm.encrypt.db' product='2' /> en <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.system.security' />.
+* Después de actualizar a la versión 1.0.3, los nuevos registros de auditoría se almacenan cifrados independientemente de la opción <Cmd sid='setting.sever.secure.comm.encrypt.db' product='2' /> en <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.system.security' />.
 
-* Si el sistema no registra ciertos registros de auditoría después de la actualización de BioStar 2 a **BioStar X**, consulte <DocLink docId='platform/biostar_x/migration-x#checkCert' />.
+* Si algunos registros de auditoría no se registran después de actualizar de BioStar 2 a **BioStar X**, consulte <DocLink docId='platform/biostar_x/migration-x#checkCert' />.
 
 :::
 
 ## Diseño de la tabla
 
-La tabla de la lista de registros de auditoría tiene 10 columnas y muestra los registros en orden descendente por <Cmd sid='audit.column.datetime' />.
+La tabla de la lista de registros de auditoría tiene 10 columnas y muestra los registros que coinciden con los criterios de búsqueda actuales, primero los más recientes según <Cmd sid='audit.column.datetime' />.
 
 | Columna | Descripción |
 | --- | --- |
 | <Cmd sid='audit.column.datetime' /> | Fecha y hora en que ocurrió el evento. |
 | <Cmd sid='audit.column.user' /> | Usuario que realizó el evento. Aparece en el formato **id(nombre)**. |
-| <Cmd sid='audit.column.accountLevel' /> | El nivel de administrador del usuario que realizó el evento. Deje este campo en blanco para las acciones que el sistema ejecuta automáticamente. |
-| <Cmd sid='audit.column.action' /> | El tipo de acción ejecutada. Este campo muestra <Cmd sid='action.create' />, <Cmd sid='action.update' />, <Cmd sid='action.delete' />, <Cmd sid='action.read' />, <Cmd sid='action.export' /> o <Cmd sid='action.operation' />. |
+| <Cmd sid='audit.column.accountLevel' /> | El nivel de administrador del usuario que realizó el evento. En blanco para las acciones que el sistema ejecuta automáticamente. |
+| <Cmd sid='audit.column.action' /> | El tipo de acción ejecutada. Se clasifica como <Cmd sid='action.create' />, <Cmd sid='action.update' />, <Cmd sid='action.delete' />, <Cmd sid='action.read' />, <Cmd sid='action.export' /> o <Cmd sid='action.operation' />. |
 | <Cmd sid='audit.column.category' /> | Categoría de dominio del destino del evento. (<Cmd sid='category.shift' />, <Cmd sid='category.schedule' />, <Cmd sid='category.report' />, <Cmd sid='category.ta_audit_log' />, <Cmd sid='category.setting' />, <Cmd sid='category.system' />) |
-| <Cmd sid='audit.column.target' /> | Destino al que se aplica la acción. Aparece en el formato **type: id(name)**. |
+| <Cmd sid='audit.column.target' /> | Destino al que se aplica la acción. Aparece en el formato **tipo: id(nombre)**. |
 | <Cmd sid='audit.column.subAction' /> | Nombre detallado de la acción que aparece solo para las acciones <Cmd sid='action.operation' />, <Cmd sid='action.read' /> y <Cmd sid='action.export' />. |
-| <Cmd sid='audit.column.modifiedFields' /> | Nombre del campo que cambió o se consultó. Deje siempre <Cmd sid='action.operation' /> en blanco. |
+| <Cmd sid='audit.column.modifiedFields' /> | Nombre del campo que cambió o se consultó. Siempre en blanco para las acciones <Cmd sid='action.operation' />. |
 | <Cmd sid='audit.column.details' /> | Información detallada de cada acción. (Valores cambiados, condiciones de consulta, instantáneas de campos y más) |
-| <Cmd sid='audit.column.ip' /> | Dirección IP desde la cual el usuario accedió. El sistema muestra los registros emitidos automáticamente como **127.0.0.1**. |
+| <Cmd sid='audit.column.ip' /> | La dirección IP desde la que se conectó el usuario. Los registros que el sistema genera automáticamente aparecen como **127.0.0.1**. |
 
 :::info
 
-* Los registros en los que <Cmd sid='audit.column.action' /> es <Cmd sid='action.update' /> siempre se refieren a 1 solo destino. Time and Attendance no incluye la edición masiva que cambia varios destinos a la vez. Por eso, los destinos nunca aparecen como grupo.
+* Los registros en los que <Cmd sid='audit.column.action' /> es <Cmd sid='action.update' /> siempre apuntan a un solo objetivo. Tiempo y Asistencia no admite la edición por lotes que cambia varios objetivos a la vez, por lo que los objetivos no aparecen agrupados.
 
 * Los nombres que aparecen en <Cmd sid='audit.column.user' />, <Cmd sid='audit.column.target' /> y <Cmd sid='audit.detail.changeDetails' /> conservan el valor del momento en que ocurrió el registro. Si el nombre cambia después o se elimina el destino, el nombre que aparece en los registros anteriores se mantiene.
 
-* Si el valor de <Cmd sid='audit.column.target' /> o <Cmd sid='audit.column.modifiedFields' /> tiene 2 entradas o más, solo se muestra la primera y el resto se contrae en una insignia con el conteo restante a la derecha (p. ej., **+208**). Si el conteo restante es de 1,000 o más, la insignia muestra **+999**. Revise el recuento total exacto en el título de la ventana emergente de detalles. Haga clic en la insignia para abrir la ventana emergente de detalles de esa celda.
+* Si la columna <Cmd sid='audit.column.target' /> o <Cmd sid='audit.column.modifiedFields' /> tiene dos o más valores, solo aparece el primero y el resto se contrae en una insignia con el conteo a la derecha (por ejemplo, **+208**). Si el conteo restante es de 1,000 o más, la insignia muestra **+999**. Revise el recuento total exacto en el título de la ventana emergente de detalles. Haga clic en la insignia para abrir la ventana emergente de detalles de esa celda.
 
   <Image src='/img/biostarx-settings-system-audit-trail-list-badge.png' />
 
-* Los valores largos de las celdas se truncan a una línea con puntos suspensivos. Pase el cursor sobre el valor para ver el texto completo en la información sobre herramientas. La información sobre herramientas trunca el texto excedente como `...`.
+* Los valores largos de las celdas se truncan a una línea con puntos suspensivos. Cuando pasa el cursor sobre la celda, el valor completo aparece en un tooltip y el texto que sea más largo que el tooltip se acorta a `...`.
 
   <Image src='/img/biostarx-settings-system-audit-trail-list-tooltip.png' />
 
@@ -89,7 +89,7 @@ La tabla de la lista de registros de auditoría tiene 10 columnas y muestra los 
 
 ## Ver detalles
 
-Las celdas con valores en <Cmd sid='audit.column.target' />, <Cmd sid='audit.column.modifiedFields' /> o <Cmd sid='audit.column.details' /> aparecen subrayadas y permiten hacer clic. Haga clic en una celda para abrir la ventana emergente de detalles de la acción de esa fila. Ciérrela con <Cmd sid='audit.filter.ok' /> o <IcClose />.
+Las celdas con valores en <Cmd sid='audit.column.target' />, <Cmd sid='audit.column.modifiedFields' /> o <Cmd sid='audit.column.details' /> aparecen subrayadas y permiten hacer clic. Haga clic en una celda para abrir una ventana emergente de detalles de la acción de la fila y ciérrela haciendo clic en <Cmd sid='audit.filter.ok' /> o en <IcClose />.
 
 <Image src='/img/biostarx-settings-tna-audit-trail-detail-popup.png' />
 
@@ -97,7 +97,7 @@ Escriba una palabra clave en el campo <Cmd sid='audit.detail.searchPlaceholder' 
 
 ## Buscar registros con filtros
 
-Combine los filtros en la sección <Cmd sid='audit.filter.title' /> para acotar y encontrar los registros que necesita. Seleccione varios valores en un filtro para combinarlos con `OR`. Aplique varios filtros a la vez para combinarlos con `AND`.
+Combine los filtros en la sección <Cmd sid='audit.filter.title' /> para acotar los registros. Seleccionar varios valores en un filtro los combina con `OR`, y aplicar varios filtros a la vez los combina con `AND`.
 
 <Image src='/img/biostarx-settings-tna-audit-trail-filtered.png' />
 
@@ -110,65 +110,65 @@ Combine los filtros en la sección <Cmd sid='audit.filter.title' /> para acotar 
 | <Cmd sid='audit.filter.target' /> | Escriba un término de búsqueda y presione <Kbd>Enter</Kbd> para encontrar objetivos coincidentes. |
 | <Cmd sid='audit.filter.action' /> | Seleccione una o más acciones de la lista de casillas de verificación. |
 | <Cmd sid='audit.filter.subAction' /> | Seleccione una acción detallada de la lista con búsqueda. |
-| <Cmd sid='audit.filter.ip' /> | Escriba un término de búsqueda y luego presione <Kbd>Enter</Kbd> para encontrar direcciones IP coincidentes. |
+| <Cmd sid='audit.filter.ip' /> | Ingrese un término de búsqueda y presione <Kbd>Enter</Kbd> para encontrar direcciones IP coincidentes. |
 
-* Si no aplica filtros, aparecen de forma predeterminada los registros de los últimos 30 días.
+* Si no se aplican filtros, de forma predeterminada aparecen los registros de los últimos 30 días.
 
 * Seleccione un valor en cada ventana emergente de filtro y luego haga clic en <Cmd sid='audit.filter.addCondition' /> para aplicarlo a la búsqueda de inmediato. Haga clic en <Cmd sid='audit.filter.cancel' /> para cancelar la selección y cerrar la ventana emergente.
 
   <Image src='/img/biostarx-settings-system-audit-trail-set-filter-popup.png' />
 
-* Los filtros aplicados aparecen como el primer filtro y la cantidad de filtros adicionales. Haga clic en <IcClose title='Disable' /> para borrar solo ese filtro. Los filtros sin un valor seleccionado aparecen como <Cmd sid='audit.filter.none' />.
+* Los filtros aplicados aparecen resumidos como la primera entrada y el número de entradas adicionales. Haga clic en <IcClose title='Disable' /> para borrar solo ese filtro. Los filtros sin un valor seleccionado aparecen como <Cmd sid='audit.filter.none' />.
 
   <Image src='/img/biostarx-settings-system-audit-trail-seted-filters.png' />
 
 :::info
 
-Escriba un término de búsqueda para ver resultados de los filtros <Cmd sid='audit.filter.user' />, <Cmd sid='audit.filter.accountLevel' />, <Cmd sid='audit.filter.target' /> y <Cmd sid='audit.filter.ip' />. La búsqueda admite coincidencias parciales; escriba parte de un nombre o ID. La búsqueda incluye destinos eliminados y los marca como <Cmd sid='audit.detail.target.deleted' />.
+Escriba un término de búsqueda para ver resultados de los filtros <Cmd sid='audit.filter.user' />, <Cmd sid='audit.filter.accountLevel' />, <Cmd sid='audit.filter.target' /> y <Cmd sid='audit.filter.ip' />. La búsqueda admite coincidencias parciales, por lo que puede escribir parte de un nombre o ID. La búsqueda incluye los objetivos eliminados, marcados como <Cmd sid='audit.detail.target.deleted' />.
 
 :::
 
-### Configurar período de consulta
+### Establecer el rango de fechas
 
 Haga clic en <Cmd sid='audit.filter.datetime' /> para abrir la ventana emergente <Cmd sid='audit.filter.dateRangeTitle' />.
 
 <Image src='/img/biostarx-settings-tna-audit-trail-set-period.png' />
 
-1. Configure la fecha y la hora de <Cmd sid='audit.filter.startDatetime' /> y <Cmd sid='audit.filter.endDatetime' />. Haga clic en <Cmd sid='audit.filter.today' /> para ir a hoy.
+1. Configure la fecha y la hora de <Cmd sid='audit.filter.startDatetime' /> y <Cmd sid='audit.filter.endDatetime' /> por separado. Haga clic en <Cmd sid='audit.filter.today' /> para ir a la fecha de hoy.
 
-2. Haga clic en <Cmd sid='audit.filter.ok' /> para aplicar el período de consulta.
+2. Para aplicar el rango de fechas, haga clic en <Cmd sid='audit.filter.ok' />.
 
-## Guardar filtro
+## Guardar un filtro
 
-Guarde las condiciones de búsqueda de uso frecuente en <Cmd sid='audit.filter.savedFilters' /> y cárguelas cuando sea necesario.
+Puede guardar condiciones de búsqueda de uso frecuente en <Cmd sid='audit.filter.savedFilters' /> y cargarlas nuevamente más tarde.
 
-1. Configure los filtros para que coincidan con las condiciones requeridas.
+1. Configurar las condiciones de filtro.
 
 2. Haga clic en <Cmd sid='audit.filter.save' /> en la sección <Cmd sid='audit.filter.title' />.
 
-3. El sistema agrega <Cmd sid='audit.filter.newFilterName' /> a la lista de filtros de la izquierda.
+3. El sistema agrega la entrada <Cmd sid='audit.filter.newFilterName' /> a la lista de filtros del panel izquierdo.
 
 <Image src='/img/biostarx-settings-tna-audit-trail-add-filter.png' />
 
-* Haga clic en <IcAuditEdit title='Edit' />, escriba un nombre nuevo y presione <Kbd>Enter</Kbd> para cambiar el nombre del filtro.
+* Para cambiar el nombre del filtro, haga clic en <IcAuditEdit title='Edit' />, ingrese un nombre nuevo y luego presione <Kbd>Enter</Kbd>.
 
-* Haga clic en <IcAuditDelete title='Delete' /> para eliminar el filtro.
+* Para eliminar el filtro, haga clic en <IcAuditDelete title='Delete' />.
 
 :::info
 
-El sistema permite guardar hasta 20 filtros. El navegador almacena los filtros guardados, por lo que no aparecen en otras PC ni en otros navegadores.
+Se pueden guardar hasta 20 filtros. El navegador almacena los filtros guardados, por lo que no aparecen en otras PC ni en otros navegadores.
 
 :::
 
 ## Registros adicionales por eliminación en cascada {/* #tna-audit-trail-cascade */}
 
-Editar o eliminar un horario de trabajo también puede eliminar horarios temporales y ausencias de usuarios que lo usan. El sistema registra cada horario temporal y ausencia eliminados por separado del cambio o la eliminación del horario de trabajo.
+Editar o eliminar un horario de trabajo también puede eliminar horarios temporales y ausencias de usuarios que lo usan. Luego, el sistema registra una entrada adicional por cada horario temporal y ausencia eliminados, por separado del registro de cambio o eliminación del horario de trabajo.
 
 * Si la eliminación en cascada no elimina nada, el sistema no crea registros adicionales.
 
-* <Cmd sid='audit.column.target' /> incluye 1 horario de trabajo que causó la eliminación y solo los usuarios cuyas entradas se eliminaron realmente. No incluye a todos los usuarios del horario.
+* <Cmd sid='audit.column.target' /> incluye el único horario de trabajo que causó la eliminación y solo los usuarios cuyas entradas se eliminaron realmente. No incluye a todos los usuarios del horario.
 
-* <Cmd sid='audit.column.details' /> muestra la cantidad de eliminaciones. Al eliminar un horario de trabajo, también muestra el período afectado.
+* <Cmd sid='audit.column.details' /> muestra la cantidad de eliminaciones y, cuando se elimina un horario de trabajo, también muestra el período afectado.
 
 ## Configurar columnas
 
@@ -184,9 +184,9 @@ Cambie la posición de las columnas u oculte columnas en la tabla del registro d
 
 * En <Cmd sid='audit.columnSettings.listHeading' />, desmarque la casilla de la columna para ocultarla.
 
-* Arrastre una columna para cambiar el orden de las columnas.
+* Para cambiar el orden de las columnas, arrastre la columna.
 
-* Haga clic en <Cmd sid='audit.columnSettings.defaultColumn' /> para inicializar la configuración de columnas.
+* Haz clic en <Cmd sid='audit.columnSettings.defaultColumn' /> para inicializar la configuración de columnas.
 
 Para guardar la configuración, haga clic en <Cmd sid='common.apply' />.
 
@@ -205,7 +205,7 @@ Exporte los registros de auditoría a un archivo CSV para utilizarlo con herrami
 
    <Image src='/img/biostarx-settings-system-audit-trail-export-csv.png' />
 
-El archivo CSV exportado incluye las 10 columnas, una línea por registro. Agrega comillas solo a las celdas que contienen comas. Use una barra vertical (`|`) para separar varios valores en celdas como <Cmd sid='audit.column.target' /> y <Cmd sid='audit.column.modifiedFields' /> (ejemplo: **Horario: 7(Horario del equipo)| Usuario: 12(Robert)**). En los registros donde <Cmd sid='audit.column.action' /> es <Cmd sid='action.update' />, <Cmd sid='audit.column.details' /> incluye todos los campos sin puntos suspensivos.
+El archivo CSV exportado incluye las 10 columnas, una línea por registro, y agrega comillas solo a las celdas que contienen comas. Las celdas con varios valores, como <Cmd sid='audit.column.target' /> y <Cmd sid='audit.column.modifiedFields' />, usan una barra vertical (`|`) como separador (por ejemplo, **Schedule: 7(Team Schedule)| User: 12(Robert)**). En los registros donde <Cmd sid='audit.column.action' /> es <Cmd sid='action.update' />, <Cmd sid='audit.column.details' /> incluye todos los campos sin puntos suspensivos.
 
 :::caution
 
@@ -215,6 +215,6 @@ El archivo CSV incluye los valores tal cual, incluidos los que una hoja de cálc
 
 :::tip
 
-Si configura filtros, la exportación incluye solo los resultados filtrados en el archivo CSV.
+Si configura filtros, solo los resultados filtrados se exportan al archivo CSV.
 
 :::

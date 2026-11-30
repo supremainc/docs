@@ -1,16 +1,16 @@
 ---
 id: settings-adding-custom-account
-title: Agregar Permisos Personalizados
-description: Esta guía describe cómo agregar el nivel de permiso deseado.
+title: Agregar un Permiso Personalizado
+description: Aprenda a agregar un nivel de permiso.
 keywords:
   - Cuentas
-  - Permiso de operación
+  - Permisos de operador
   - Permiso personalizado
 ---
 
-Esta guía describe cómo agregar el nivel de permiso deseado. Los permisos personalizados son funciones que el usuario puede personalizar y que permiten permisos adicionales más allá de los permisos operativos predeterminados.
+Aprenda a agregar un nivel de permiso. Los permisos personalizados son una función configurable por el usuario que le permite establecer permisos adicionales más allá de los permisos predeterminados del operador.
 
-## Agregar permisos personalizados
+## Agregar un permiso personalizado
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
@@ -20,17 +20,17 @@ Esta guía describe cómo agregar el nivel de permiso deseado. Los permisos pers
 
    <Image src='/img/biostarx-settings-account-add-custom-permission.png' />
 
-4. Ingrese un nombre y una descripción para el permiso recién creado.
+4. Ingresa un nombre y una descripción para el nuevo permiso.
 
    <Image src='/img/biostarx-settings-account-add-custom-permission-details.png' />
 
-5. Complete o seleccione cada uno de los elementos restantes.
+5. Ingrese o seleccione los campos restantes.
 
 6. Para guardar los cambios, haga clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla.
 
 :::info
 
-* Los tipos de ajustes de <Cmd sid='settings.account.menu.setting' product='2' /> que puede configurar pueden variar según el tipo de licencia activada.
+* Las opciones disponibles de <Cmd sid='settings.account.menu.setting' product='2' /> pueden variar según el tipo de licencia activa.
 
 * Para obtener más información sobre <Cmd sid='settings.account.menu.detailSetting' product='2' />, consulte <DocLink inner='#detailSetting' />.
 
@@ -42,13 +42,13 @@ Esta guía describe cómo agregar el nivel de permiso deseado. Los permisos pers
 
 ### <Cmd sid='settings.account.menu.detailSetting' product='2' className='normal' /> {/* #detailSetting */}
 
-Configure permisos detallados para los elementos. Seleccione grupos para otorgar permisos de edición y visualización para cada menú. Establezca permisos de elementos para <Cmd sid='common.permission.module.userGroup' product='2' />, <Cmd sid='common.permission.module.deviceGroup' product='2' />, <Cmd sid='common.permission.module.doorGroup' product='2' />, <Cmd sid='common.permission.module.accessGroup' product='2' /> basándose en la información de los grupos ya creados en cada menú.
+Configure permisos detallados para las entradas. Seleccione los grupos a los que desea otorgar permisos de edición y visualización para cada menú. Configure permisos detallados de entradas para <Cmd sid='common.permission.module.userGroup' product='2' />, <Cmd sid='common.permission.module.deviceGroup' product='2' />, <Cmd sid='common.permission.module.doorGroup' product='2' /> y <Cmd sid='common.permission.module.accessGroup' product='2' /> en función de los grupos ya creados en cada menú.
 
 <Image src='/img/biostarx-settings-account-add-custom-permission-details-item.png' />
 
 :::info
 
-* Si el grupo que desea no está disponible, diríjase al menú correspondiente para agregar un nuevo grupo. Para obtener más información sobre cómo agregar grupos, consulte lo siguiente:
+* Si el grupo no está disponible, vaya a ese menú y agregue un nuevo grupo. Para obtener más información sobre cómo agregar grupos, consulte lo siguiente:
 
   * <DocLink docId='platform/biostar_x/user-group-manage' />
 
@@ -68,21 +68,21 @@ Configure permisos detallados para los elementos. Seleccione grupos para otorgar
 
 ### <Cmd sid='settings.account.menu.setting' product='2' className='normal' /> {/* #menuSetting */}
 
-Seleccione <Cmd sid='settings.account.menu.readOnly' product='2' /> o <Cmd sid='settings.account.menu.fullAccess' product='2' /> para cada menú. Asigne permisos diferentes a cada menú. Haga clic en la casilla <Cmd sid='settings.account.menu.permission' product='2' /> y luego seleccione <Cmd sid='settings.account.menu.readOnly' product='2' /> o <Cmd sid='settings.account.menu.fullAccess' product='2' />.
+Seleccione <Cmd sid='settings.account.menu.readOnly' product='2' /> o <Cmd sid='settings.account.menu.fullAccess' product='2' /> para cada menú. Asigne permisos diferentes a cada menú. Seleccione la casilla <Cmd sid='settings.account.menu.permission' product='2' /> para el menú y, a continuación, seleccione <Cmd sid='settings.account.menu.readOnly' product='2' /> o <Cmd sid='settings.account.menu.fullAccess' product='2' />.
 
 <Image src='/img/biostarx-settings-account-add-custom-permission-details-menus.png' />
 
-* <Cmd sid='settings.account.menu.readOnly' product='2' />: Concede permiso para entrar al menú y solo ver los ajustes.
+* <Cmd sid='settings.account.menu.readOnly' product='2' />: Concede permiso para acceder al menú y solo ver la configuración.
 
-* <Cmd sid='settings.account.menu.fullAccess' product='2' />: Concede permiso para añadir, editar o eliminar entradas en el menú.
+* <Cmd sid='settings.account.menu.fullAccess' product='2' />: Concede permiso para agregar, editar y eliminar elementos en el menú.
 
 :::info
 
-* En el menú <Cmd sid='shell.header.arena' />, <Cmd sid='settings.account.menu.fullAccess' product='2' className='bold' /> permite agregar pestañas o controlar las entradas del árbol de estados.
+* En el menú <Cmd sid='shell.header.arena' />, <Cmd sid='settings.account.menu.fullAccess' product='2' className='bold' /> le permite agregar pestañas o controlar entradas del árbol de estados.
 
-* En el menú <Cmd sid='shell.header.data' />, <Cmd sid='settings.account.menu.fullAccess' product='2' className='bold' /> permite guardar informes, agregar programaciones automáticas de informes y acceder a los ajustes.
+* En el menú <Cmd sid='shell.header.data' />, <Cmd sid='settings.account.menu.fullAccess' product='2' className='bold' /> le permite guardar informes, agregar programaciones automáticas de informes y acceder a la configuración.
 
-* En el menú <Cmd sid='shell.header.dashboard' />, el permiso <Cmd sid='settings.account.menu.readOnly' product='2' className='bold' /> permite crear nuevos dashboards y widgets.
+* En el menú <Cmd sid='shell.header.dashboard' />, puede crear nuevos paneles y widgets solo con el permiso <Cmd sid='settings.account.menu.readOnly' product='2' className='bold' />.
 
 * Los menús que no aparecen en <Cmd sid='settings.account.menu.item' product='2' /> son accesibles independientemente de los permisos.
 
@@ -90,7 +90,7 @@ Seleccione <Cmd sid='settings.account.menu.readOnly' product='2' /> o <Cmd sid='
 
 :::tip
 
-Haga clic en un permiso del menú principal para habilitar los permisos en todos los submenús.
+Cuando selecciona el permiso de un menú principal, se habilitan los permisos de todos los submenús.
 
 <Image src='/img/biostarx-settings-account-add-custom-permission-example.png' />
 
@@ -98,7 +98,7 @@ Haga clic en un permiso del menú principal para habilitar los permisos en todos
 
 ### Conector
 
-Después de agregar un plugin, configure los permisos del plugin. Los usuarios sin permisos del plugin no pueden acceder al plugin, y el plugin no aparece en la pantalla de inicio ni en el lanzador.
+Si agrega un plugin, puede configurar los permisos del plugin. Los usuarios sin permisos del plugin no pueden acceder al plugin, y el plugin no aparece en la pantalla de inicio ni en el lanzador.
 
 <Image src='/img/biostarx-settings-account-add-custom-permission-plugin.png' />
 
@@ -106,18 +106,18 @@ Después de agregar un plugin, configure los permisos del plugin. Los usuarios s
 
 * Se requiere una licencia de conector para utilizar las funciones de conector. Para obtener más información sobre las políticas de licencias, consulte <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
 
-* Aplique <Cmd sid='settings.account.menu.readOnly' product='2' /> o <Cmd sid='settings.account.menu.fullAccess' product='2' /> solo al plugin <Cmd sid='common.permission.module.time_attendance' product='2' />.
+* Solo para el plugin <Cmd sid='common.permission.module.time_attendance' product='2' />, puede aplicar <Cmd sid='settings.account.menu.readOnly' product='2' /> o <Cmd sid='settings.account.menu.fullAccess' product='2' />.
 
 :::
 
 ### <Cmd sid='settings.account.addUser' product='2' className='normal' /> {/* #addUser */}
 
-Agregue o verifique la información del usuario para otorgar permisos. Haga clic en <Cmd sid='button.plusAdd' product='2' /> para agregar un usuario. Seleccione el usuario al que desea otorgar permisos de la lista de usuarios.
+Agregue o revise la información del usuario para otorgar permisos. Para agregar un usuario, haga clic en <Cmd sid='button.plusAdd' product='2' />. En la lista de usuarios, seleccione al usuario al que desea otorgar permisos.
 
 <Image src='/img/biostarx-settings-account-add-custom-permission-details-users.png' />
 
 :::info
 
-Al hacer clic en <IcTrash2 /> junto a un usuario en la lista de usuarios, se excluirá a ese usuario de los permisos.
+Cuando hace clic en <IcTrash2 /> para un usuario en la lista de usuarios, el usuario queda excluido del permiso.
 
 :::

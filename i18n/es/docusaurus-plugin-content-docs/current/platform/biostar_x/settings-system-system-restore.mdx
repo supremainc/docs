@@ -1,14 +1,14 @@
 ---
 id: settings-system-system-restore
-title: Restauración del Sistema
-description: Esta guía explica cómo restaurar la base de datos, la configuración, las licencias, etc. de BioStar X a un estado anterior mediante un archivo de copia de seguridad del sistema.
+title: Restaurar el Sistema
+description: Aprenda a restaurar la base de datos, la configuración, las licencias y más de BioStar X a un estado anterior mediante un archivo de copia de seguridad del sistema.
 keywords:
-  - Restauración del Sistema
+  - Restauración del sistema
   - Copia de seguridad
   - Restaurar
 ---
 
-Use un archivo de copia de seguridad del sistema para restaurar cuando haya un problema con **BioStar X** o necesite volver a un estado anterior. La función de restauración permite devolver la base de datos, la configuración y la información de licencias al estado que tenían en el momento de la copia de seguridad.
+Si se presenta un problema en **BioStar X** o necesita volver a un estado anterior, puede restaurarlo mediante un archivo de copia de seguridad del sistema. La función de restauración devuelve la base de datos, la configuración y la información de licencias al estado que tenían en el momento de la copia de seguridad.
 
 ## Antes de comenzar
 
@@ -28,9 +28,9 @@ Antes de comenzar la restauración del sistema, verifique lo siguiente.
 
   * **BioStar X v1.0.1 o anterior**: la restauración puede fallar. Verifique la dirección IP del servidor antes de continuar con la restauración.
 
-* Aunque la clave de cifrado o la ruta del registro de imágenes hayan cambiado, la restauración seguirá las rutas de configuración actuales del **BioStar X** de destino. Si no se especifica una ruta personalizada, la restauración utilizará la ruta predeterminada del **BioStar X** de destino.
+* Aunque la clave de cifrado y la ruta del registro de imágenes hayan cambiado, la restauración utiliza la configuración de rutas actual de **BioStar X** de destino. Si no se especifica una ruta personalizada, la restauración utilizará la ruta predeterminada de **BioStar X** de destino.
 
-* Al realizar una restauración, los datos actuales se respaldan automáticamente. Si la restauración falla, puede volver al estado anterior a la restauración.
+* Al ejecutar una restauración, se hace automáticamente una copia de seguridad de los datos actuales, por lo que, incluso si la restauración falla, el sistema puede volver al estado anterior a la restauración.
 
 :::info
 
@@ -38,33 +38,33 @@ Para obtener más información sobre cómo crear una copia de seguridad del sist
 
 :::
 
-## Restauración del Sistema
+## Restauración del sistema
 
 1. En Windows, ejecute <Start /> → **BioStar X** → **BioStar X Restore**.
 
    > Ruta del programa: *C:\Program Files\BioStar X\biostar-restore.exe*
 
-2. Haga clic en **Select File** y elija el archivo de copia de seguridad para restaurar.
+2. Haga clic en **Select File** y luego seleccione el archivo de copia de seguridad que desea restaurar.
 
    <Image src='/img/common/setting-system-restore.png' className='none' alone />
 
-3. Haga clic en **Restore** para iniciar la restauración.
+3. Para iniciar la restauración, haga clic en **Restore**.
 
-4. Valide el archivo de copia de seguridad.
+4. Se valida el archivo de copia de seguridad.
 
 5. Cuando aparezca el mensaje **Puede proceder con la restauración**, ingrese la contraseña de la base de datos y haga clic en **Restaurar**.
 
    <Image src='/img/common/setting-system-restore-validate.png' className='none' alone />
 
-6. Haga clic en **Restaurar** para confirmar y continuar con la restauración.
+6. Revise el mensaje de confirmación y luego haga clic en **Restore** para continuar con la restauración.
 
    <Image src='/img/common/setting-system-restore-confirm.png'  className='none' alone />
 
-7. Aparece un mensaje que muestra el progreso de la restauración. Espere a que se complete la restauración.
+7. Aparece un mensaje que muestra el progreso de la restauración. Espere hasta que se complete la restauración.
 
    <Image src='/img/common/setting-system-restore-continues.png' className='none' alone />
 
-Si aparece el mensaje **La restauración ya se ha completado**, la restauración ya ha finalizado. Acceda a **BioStar X** para verificar los datos restaurados.
+Si aparece el mensaje **La restauración ya se ha completado**, la restauración ya ha finalizado. Inicie sesión en **BioStar X** y verifique los datos restaurados.
 
 <Image src='/img/common/setting-system-restore-complete.png' className='none' alone />
 
@@ -72,6 +72,6 @@ Si aparece el mensaje **La restauración ya se ha completado**, la restauración
 
 * Si el PC se apaga inesperadamente durante la restauración, ejecute **BioStar X Restore** nuevamente para reintentar la restauración.
 
-* Si la IP del servidor de restauración difiere de la IP del servidor de respaldo al usar un servidor de comunicaciones múltiples, vuelva a emitir el certificado. Para obtener más información sobre cómo volver a emitir el certificado del Multi Communications Server, consulte <DocLink docId='platform/biostar_x/change-ip#communicationServer' />.
+* Si la dirección IP del servidor de restauración difiere de la dirección IP del servidor de copia de seguridad y hay un Multi Communications Server conectado, debe reemitir el certificado. Para obtener más información sobre cómo volver a emitir el certificado del Multi Communications Server, consulte <DocLink docId='platform/biostar_x/change-ip#communicationServer' />.
 
 :::

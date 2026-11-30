@@ -1,15 +1,15 @@
 ---
 id: settings-advanced-ac-fire-alarm
 title: Alarma de incendios
-description: Guía para configurar las alarmas contra incendios. La alarma contra incendios es una función que permite abrir o bloquear todas las puertas de acceso o los ascensores cuando se produce un incendio.
+description: Aprenda a configurar las alarmas contra incendios. Una alarma contra incendios es una función que desbloquea o bloquea todas las puertas o los ascensores cuando se produce un incendio.
 keywords:
   - Control de acceso avanzado
   - Alarma de incendios
 ---
 
-Guía para configurar las alarmas contra incendios. La alarma contra incendios es una función que permite abrir o bloquear todas las puertas de acceso o los ascensores cuando se produce un incendio.
+Aprenda a configurar las alarmas contra incendios. Una alarma contra incendios es una función que desbloquea o bloquea todas las puertas o los ascensores cuando se produce un incendio.
 
-## Registrar alarma contra incendios {/* #addFireAlarm */}
+## Registrar una alarma contra incendios {/* #addFireAlarm */}
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
@@ -19,45 +19,45 @@ Guía para configurar las alarmas contra incendios. La alarma contra incendios e
 
 4. Selecciona <Cmd sid='zone.fireAlarm' product='2' /> y haz clic en <Cmd sid='button.apply' product='2' />.
 
-5. Ingresa el nombre de la alarma contra incendios que deseas agregar en la sección <Cmd sid='common.information' product='2' />.
+5. En la sección <Cmd sid='common.information' product='2' />, introduzca el nombre de la alarma contra incendios que desea agregar.
 
    <Image src='/img/biostarx-settings-adv-ac-add-fire-alarm.png' />
 
-6. Configura los detalles de la alarma contra incendios en la sección <Cmd sid='common.setting' product='2' />. Para obtener más información, consulte <DocLink inner='#setting' />.
+6. En la sección <Cmd sid='common.setting' product='2' />, configure los detalles de la alarma contra incendios. Para obtener más información, consulte <DocLink inner='#setting' />.
 
-7. Configura las acciones que se ejecutarán cuando se active una alarma contra incendios en la sección <Cmd sid='common.alarm' product='2' />.
+7. En la sección <Cmd sid='common.alarm' product='2' />, configure las acciones que se ejecutarán cuando ocurra una alarma contra incendios.
 
 8. Después de completar todas las configuraciones, haga clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla.
 
 :::info
 
-La sección <Cmd sid='common.alarm' product='2' /> debe configurar <Cmd sid='zone.pause.doorselected' product='2' /> para que sea utilizable.
+La sección <Cmd sid='common.alarm' product='2' /> está disponible solo cuando se establece <Cmd sid='zone.pause.doorselected' product='2' />.
 
 :::
 
 ## Opciones de configuración {/* #setting */}
 
-Los detalles para configurar la alarma contra incendios son los siguientes.
+Los detalles para configurar una alarma contra incendios son los siguientes.
 
 * <Cmd sid='zone.globalZone' product='2' />: Configure el alcance.
 
-  * <Cmd sid='zone.globalZone.local' product='2' />: Solo se puede configurar en dispositivos conectados vía RS-485 con dispositivos de entrada.
+  * <Cmd sid='zone.globalZone.local' product='2' />: Se aplica solo a los dispositivos conectados al dispositivo de entrada mediante RS-485.
 
-  * <Cmd sid='zone.globalZone.global' product='2' />: Se puede configurar en todos los dispositivos registrados en **BioStar X**.
+  * <Cmd sid='zone.globalZone.global' product='2' />: Seleccione esta opción para usar todos los dispositivos registrados en **BioStar X**.
 
 * <Cmd sid='zone.pause.activatedAndDeactivated' product='2' />: Active la configuración o desactívela temporalmente.
 
-* <Cmd sid='zone.pause.doorselected' product='2' />: Selecciona las puertas que se designarán para la regla de alarma contra incendios.
+* <Cmd sid='zone.pause.doorselected' product='2' />: Seleccione las puertas a las que se les asignará una regla de alarma contra incendios.
 
-* <Cmd sid='zone.pause.liftselected' product='2' />: Selecciona el ascensor que se designará para las reglas de alarma contra incendios.
+* <Cmd sid='zone.pause.liftselected' product='2' />: Seleccione los ascensores a los que se les asignará una regla de alarma contra incendios.
 
-* Haz clic en <Cmd sid='button.addplus' product='2' /> y configura los dispositivos que activarán las señales de alarma contra incendios con <Cmd sid='zone.deviceInput' product='2' />.
+* <Cmd sid='zone.deviceInput' product='2' />: Haga clic en <Cmd sid='button.addplus' product='2' /> y configure los dispositivos que activarán las señales de alarma contra incendios.
 
 :::info
 
-* Configurar la opción <Cmd sid='zone.globalZone' product='2' /> en <Cmd sid='zone.globalZone.local' product='2' /> permite aplicar la función de alarma contra incendios solo a una puerta de acceso o a un ascensor.
+* Si configura <Cmd sid='zone.globalZone' product='2' /> a <Cmd sid='zone.globalZone.local' product='2' />, puede configurar la función de alarma contra incendios para puertas o ascensores, pero no para ambos.
 
-* Configurar la opción <Cmd sid='zone.globalZone' product='2' /> en <Cmd sid='zone.globalZone.global' product='2' /> permite aplicar la función de alarma contra incendios tanto a las puertas de acceso como a los ascensores de forma simultánea.
+* Si configura <Cmd sid='zone.globalZone' product='2' /> a <Cmd sid='zone.globalZone.global' product='2' />, puede configurar la función de alarma contra incendios para puertas y ascensores al mismo tiempo.
 
 * Para obtener más información sobre el registro de dispositivos, consulte los siguientes documentos.
 

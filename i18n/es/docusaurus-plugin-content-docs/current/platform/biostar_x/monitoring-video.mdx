@@ -1,31 +1,31 @@
 ---
 id: monitoring-video
 title: Supervisar Video
-description: Este documento proporciona instrucciones paso a paso para las operaciones principales de la función de monitoreo de video, incluidas agregar video, cambiar el tamaño, cambiar la posición y comprobar alarmas.
+description: Aprenda a realizar paso a paso las principales tareas de monitoreo de video (agregar video, cambiar el tamaño, reubicar y comprobar alarmas).
 keywords:
   - Monitorizar
   - Video
 ---
 
-Supervise y controle en tiempo real los videos de cámaras vinculadas a puertas, áreas y dispositivos mediante la función de monitoreo de video. Este documento ofrece orientación sobre cómo usar los mosaicos de video para agregar videos de cámaras, cambiar su tamaño, cambiar su posición, verlos en pantalla completa y realizar varias tareas. Además, admite una respuesta rápida a situaciones de seguridad mediante funciones de gestión como comprobar y borrar estados de alarma.
+La función de monitoreo de video le permite monitorear y controlar en tiempo real el video de las cámaras vinculadas a puertas, áreas y dispositivos. Aprenda a usar los mosaicos de video para agregar video de cámaras, cambiar el tamaño, reubicar, cambiar a pantalla completa y realizar otras tareas. También le ayuda a responder rápidamente a situaciones de seguridad mediante funciones de gestión, como comprobar y borrar el estado de alarma.
 
 :::info
 
-* **Video Tile** es el área en el centro de la pantalla donde aparece el video de la cámara. Es un componente de la interfaz que permite colocar y supervisar simultáneamente varios videos de cámaras. Los usuarios pueden cambiar el tamaño o la posición del video en el video tile y cerrarlo o pasarlo a pantalla completa según sea necesario.
+* El **mosaico de video** es el área en el centro de la pantalla donde aparece el video de la cámara. Es un componente de la interfaz que le permite colocar y monitorear varios videos de cámaras al mismo tiempo. En un mosaico de video, puede cambiar el tamaño o reubicar el video, cerrarlo o cambiar a pantalla completa según sea necesario.
 
   <Image src='/img/biostarx-monitoring-video-tiles.png' width='70%' />
 
-* El área <Cmd sid='arena.title' /> permanece deshabilitada si el sistema no tiene cámaras registradas o no tiene componentes del mapa registrados (áreas, instalaciones o pisos).
+* El área <Cmd sid='arena.title' /> se deshabilita si el sistema no tiene dispositivos de cámara registrados o no tiene componentes del mapa registrados (áreas, instalaciones, pisos).
 
 * Para obtener más información sobre la integración con VMS y cómo agregar y administrar cámaras, consulte <DocLink docId='platform/biostar_x/settings-videos' />.
 
-* Si se produce un error de carga al reproducir grabaciones desde el VMS, instale el certificado en el servidor VMS e instale el certificado del servidor VMS en la PC cliente. Para obtener más información, consulta los siguientes documentos.
+* Si se produce un error de carga cuando reproduce video grabado desde el VMS, instale un certificado en el servidor VMS e instale el certificado del servidor VMS en la PC cliente. Para obtener más información, consulta los siguientes documentos.
 
   * [Instalar el certificado en el servidor VMS](settings-video-integration#install-vms-certification)
 
   * [Instalar el certificado del servidor VMS en la PC cliente](settings-video-integration#video-troubleshooting)
 
-* Si las cámaras asociadas a esta área no son visibles, verifique los permisos del grupo de cámaras. Si un administrador con permisos personalizados no ha establecido los permisos del grupo de cámaras, es posible que las cámaras no aparezcan. Para obtener más información sobre cómo configurar los permisos del grupo de cámaras, consulte <DocLink docId='platform/biostar_x/settings-videos-camera#addCameraPermission' />.
+* Si las cámaras asociadas al área no están visibles, verifique los permisos del grupo de cámaras. Si un administrador con permisos personalizados no ha establecido los permisos del grupo de cámaras, es posible que las cámaras no aparezcan. Para obtener más información sobre cómo configurar los permisos del grupo de cámaras, consulte <DocLink docId='platform/biostar_x/settings-videos-camera#addCameraPermission' />.
 
 * El monitoreo de video está disponible como una opción adicional con la licencia **Essential** o superior. Para obtener más información sobre las políticas de licencias, consulte <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
 
@@ -33,7 +33,7 @@ Supervise y controle en tiempo real los videos de cámaras vinculadas a puertas,
 
 ## Reproducir video {/* #play-video */}
 
-Agregue videos de cámaras al video tile para su monitoreo. El video tile se encuentra en el centro de la pantalla y permite supervisar simultáneamente varios videos de cámaras.
+Agregue video de la cámara a un mosaico de video para monitorear. El mosaico de video se ubica en el centro de la pantalla y le permite monitorear varios videos de cámaras al mismo tiempo.
 
 1. Seleccione la cámara que desea ver desde las pestañas <Cmd sid='arena.tree.door.title' /> o <Cmd sid='arena.tree.map.title' />, <Cmd sid='arena.tree.device.title' /> en la barra lateral izquierda.
 
@@ -41,59 +41,59 @@ Agregue videos de cámaras al video tile para su monitoreo. El video tile se enc
 
 3. Haga clic en <Cmd sid='arena.tree.contextMenu.openVideo' /> en el menú emergente.
 
-El video de la cámara seleccionada se puede colocar en el video tile ubicado en el centro de la pantalla.
+Puede colocar el video de la cámara seleccionada en el mosaico de video en el centro de la pantalla.
 
 <Image src='/img/monitoring-door-control-open-video.png' />
 
 :::info
 
-* Seleccione cámaras de la lista en la barra lateral y arrástrelas al área del video tile.
+* Como alternativa, seleccione una cámara de la lista en la barra lateral y arrástrela y suéltela en el área del mosaico de video.
 
   <Image src='/img/monitoring-door-control-open-video-drag-drop.png' />
 
-* Los videos se añaden a los mosaicos de video en orden, comenzando por la esquina superior izquierda de la pantalla. Si no hay espacio en la pantalla actual, aparece un mensaje de error.
+* Los videos se agregan a los mosaicos de video en orden, comenzando en la esquina superior izquierda de la pantalla; si la pantalla actual no tiene espacio, aparece un mensaje de error.
 
 :::
 
 ## Controlar video {/* #control-video */}
 
-De forma predeterminada, los videos colocados en el video tile se reproducen en tiempo real. Utilice las herramientas de reproducción para ajustar la reproducción del video o ver grabaciones anteriores.
+De forma predeterminada, el video colocado en un mosaico de video se reproduce en vivo. Use las herramientas de reproducción para detener el video o ver video grabado de un momento anterior.
 
 <Image src='/img/monitoring-video-player.png' alone />
 
 <Calloutlists>
 
-1. Este es el nombre de la cámara.
+1. El nombre del dispositivo de cámara.
 
-2. Este botón permite reproducir el video en pantalla completa (<Image src='/img/menus/ico-fullscreen.svg' ico alone />) o excluirlo del video tile (<Image src='/img/menus/ico-close.svg' ico alone />).
+2. Estos botones reproducen el video en pantalla completa (<Image src='/img/menus/ico-fullscreen.svg' ico alone />) o lo quitan del mosaico de video (<Image src='/img/menus/ico-close.svg' ico alone />).
 
-3. Este control deslizante permite ajustar la posición de reproducción del video. Al arrastrar el control deslizante, se pueden ver videos anteriores.
+3. Este control deslizante permite ajustar la posición de reproducción del video. Arrastre el control deslizante para ver el video de un momento anterior.
 
-4. Para reproducir o pausar el video, haga clic en el botón <Image src='/img/menus/ico-play.svg' ico alone /> o <Image src='/img/menus/ico-pause.svg' ico alone />.
+4. Para reproducir o pausar el video, haga clic en <Image src='/img/menus/ico-play.svg' ico alone /> o <Image src='/img/menus/ico-pause.svg' ico alone />.
 
-5. Este icono indica que el video actual se reproduce en tiempo real. Para volver al video en vivo mientras reproduce video anterior, haga clic en este icono.
+5. Este icono indica que el video actual se reproduce en tiempo real. Para volver al video en vivo mientras reproduce video de un momento anterior, haga clic en este ícono.
 
 </Calloutlists>
 
-### Retención de la reproducción de video grabado y aviso de falla {/* #recording-playback-failure */}
+### Conservación del estado de reproducción de video grabado y aviso de falla de reproducción {/* #recording-playback-failure */}
 
-Salga de la pestaña <Cmd sid='arena.video.title' /> (por ejemplo, vaya a otra página, cambie a la pestaña <Cmd sid='arena.tree.map.title' /> o actualice). Cuando vuelva a la pestaña <Cmd sid='arena.video.title' />, mantiene el estado de reproducción del video grabado. Cada mosaico de video vuelve a cargar el video en el orden en que aparece.
+Si sale de la pestaña <Cmd sid='arena.video.title' /> (por ejemplo, al ir a otra página, cambiar a la pestaña <Cmd sid='arena.tree.map.title' /> o actualizar) y luego vuelve a la pestaña <Cmd sid='arena.video.title' />, el video grabado que estaba reproduciendo mantiene su estado de reproducción. Luego, cada mosaico de video vuelve a cargar su video en el orden en que se colocó.
 
 :::info
 
-La falla de reproducción puede aparecer en cada mosaico en momentos distintos porque los tiempos de respuesta varían. Sin embargo, los mosaicos que no se reproducen suelen aparecer al final del orden.
+Dado que los tiempos de respuesta varían según el video, el fallo de reproducción puede aparecer en momentos distintos en cada mosaico. Sin embargo, los fallos de reproducción tienden a aparecer primero en los mosaicos al final del orden de mosaicos.
 
 :::
 
 ## Herramienta de control de puerta {/* #door-control-tool */}
 
-Después de agregar un video, use la herramienta <Cmd sid='arena.map.doorControl' /> para realizar acciones adicionales. Al seleccionar la cámara vinculada a la puerta desde el video tile se activa la herramienta <Cmd sid='arena.map.doorControl' /> que permite controlar la puerta. Use funciones como abrir o bloquear la puerta, desbloquear y desactivar la alarma.
+Después de agregar un video, use la herramienta <Cmd sid='arena.map.doorControl' /> para realizar tareas adicionales. Cuando selecciona una cámara vinculada a una puerta en un mosaico de video, se activa la herramienta <Cmd sid='arena.map.doorControl' /> para controlar la puerta. Admite las funciones de desbloqueo, bloqueo, normalización y borrado de alarma.
 
 <Image src='/img/monitoring-door-control.png' alt='Control de puerta' />
 
 :::info
 
-* La herramienta <Cmd sid='arena.map.doorControl' /> se puede usar cuando no hay nada abierto en el panel derecho. Si la información detallada está abierta en el panel derecho, ciérrela para usar la herramienta.
+* La herramienta <Cmd sid='arena.map.doorControl' /> está disponible cuando no hay nada abierto en el panel derecho. Si la información detallada está abierta en el panel derecho, ciérrela antes de usar la herramienta.
 
 * Esta función requiere que una cámara esté vinculada a la puerta. Para obtener más información sobre cómo vincular cámaras con puertas, consulte <DocLink docId='platform/biostar_x/settings-videos-rule' />.
 
@@ -103,15 +103,15 @@ Después de agregar un video, use la herramienta <Cmd sid='arena.map.doorControl
 
 ## Comprobar alarma de video {/* #check-the-video-alarm */}
 
-Cuando se activa un estado de alarma para una de las puertas vinculadas a la cámara, aparece un icono de alarma sobre el video. Para que el icono de alarma desaparezca, deben borrarse todas las alarmas vinculadas a la puerta.
+Cuando una de las puertas vinculadas a la cámara entra en estado de alarma, aparece un icono de alarma en el video. El icono de alarma desaparece solo después de que se borren todas las alarmas de las puertas vinculadas.
 
-<Image src='/img/monitoring-video-alarm.png' alt='alarm' />
+<Image src='/img/monitoring-video-alarm.png' alt='Alarm' />
 
-Para borrar la alarma de la puerta, haga clic con el botón derecho en la puerta de la lista y haga clic en <Cmd sid='arena.tree.contextMenu.clearAlarm' /> en el menú emergente. Como alternativa, haga clic en la herramienta <Cmd sid='arena.map.doorControl' /> y luego en <Cmd sid='arena.tree.contextMenu.clearAlarm' />.
+Para borrar la alarma de la puerta, haga clic con el botón derecho en la puerta de la lista y haga clic en <Cmd sid='arena.tree.contextMenu.clearAlarm' /> en el menú emergente. Como alternativa, en la herramienta <Cmd sid='arena.map.doorControl' />, haga clic en <Cmd sid='arena.tree.contextMenu.clearAlarm' />.
 
 <Image src='/img/biostarx-monitoring-camera-clear-alarm.png' />
 
-Un mensaje de éxito o error aparecerá en la parte superior de la pantalla.
+Aparece un mensaje de éxito o error en la parte superior de la pantalla.
 
 <Image src='/img/biostarx-monitoring-camera-clear-alarm-success.png' />
 
@@ -123,7 +123,7 @@ Para obtener más información sobre la sección <Cmd sid='arena.eventTable.even
 
 ## Comprobar registro de video {/* #check-video-log */}
 
-Cuando se produce un evento específico en una puerta establecido por una regla, el elemento de evento correspondiente en la lista de la sección <Cmd sid='arena.eventTable.title' /> mostrará un icono de registro de video (<IcVidLog />). Al hacer clic en el elemento de evento con el icono de registro de video, se muestra información detallada en el lado derecho de la pantalla, lo que le permite ver el video del momento en que ocurrió el evento específico. Compruebe el video del momento en que ocurrió un evento específico.
+Cuando se produce un evento específico en una puerta, establecido por una regla, la entrada de evento correspondiente en la lista de la sección <Cmd sid='arena.eventTable.title' /> muestra el icono de registro de video (<IcVidLog />). Cuando hace clic en una entrada de evento con el icono de registro de video, aparece información detallada en el panel derecho. Esto le permite ver el video del momento en que ocurrió el evento.
 
 <Image src='/img/biostarx-monitoring-camera-event-video-log.png' />
 
@@ -131,9 +131,9 @@ Cuando se produce un evento específico en una puerta establecido por una regla,
 
 * El icono de registro de video se muestra solo cuando una cámara está vinculada a la puerta. Para obtener más información sobre cómo vincular cámaras con puertas, consulte <DocLink docId='platform/biostar_x/settings-videos-rule' />.
 
-* La primera cámara conectada tiene prioridad de reproducción según las reglas de configuración de eventos. Para ver el video en una pantalla más grande, haga doble clic en él.
+* Según la regla de configuración del evento, la reproducción prioriza la primera cámara vinculada. Para ver el video en una pantalla más grande, haga doble clic en él.
 
-* Vincule hasta 4 cámaras a una puerta y haga clic en el botón de cámara en la parte inferior del video para reproducir el video de la cámara deseada. Si solo hay una cámara vinculada, el botón de cámara no se mostrará.
+* Una puerta admite hasta cuatro cámaras vinculadas; haga clic en el botón de cámara debajo del video para reproducir el video de la cámara seleccionada. Si solo hay una cámara vinculada, el botón de cámara no aparece.
 
 * Para obtener más información sobre la sección <Cmd sid='arena.eventTable.event' /> en la parte inferior de la pantalla, consulte <DocLink docId='platform/biostar_x/monitoring-event' />.
 
@@ -141,39 +141,39 @@ Cuando se produce un evento específico en una puerta establecido por una regla,
 
 ## Configurar diseño de mosaicos de video {/* #video-tile-layout-setting */}
 
-Cambie el tamaño o la posición del video colocado en el video tile según sea necesario. Ajuste el tamaño y la posición del video según su importancia para el monitoreo.
+Cambie el tamaño del video colocado en un mosaico de video o muévalo a otra ubicación. Supervise ajustando el tamaño y la posición del video según su importancia.
 
 ### Cambiar tamaño del video {/* #change-video-size */}
 
-1. Haga clic en el video cuyo tamaño desea cambiar para activar el marco del video seleccionado.
+1. Cuando hace clic en el video para cambiar su tamaño, se activa el marco del video seleccionado.
 
    <Image src='/img/monitoring-video-adjust-size-01.png' alone />
 
-2. Mueva el cursor del mouse sobre los bordes del marco para que adopte la forma de redimensionamiento.
+2. Cuando coloca el cursor del mouse sobre el borde del marco, el cursor cambia a un cursor de cambio de tamaño.
 
-3. Haga clic en una esquina y arrastre hasta el tamaño deseado. 
+3. Haga clic en una esquina y arrástrela hasta el tamaño que necesite. 
 
    <Image src='/img/monitoring-video-adjust-size-02.png' alone />
 
-El tamaño del video puede ajustarse proporcionalmente al tamaño del mosaico colocado. De manera inversa, también es posible reducir el tamaño del video.
+Cambie el tamaño del video en proporción al tamaño del mosaico. También puede reducir el tamaño del video.
 
 <Image src='/img/monitoring-video-adjust-size-03.png' alone />
 
 ### Ampliar tamaño del video {/* #video-size-enlargement */}
 
-Para ampliar el video al tamaño completo del video tile, haga doble clic en el video. El video se ampliará hasta el tamaño del video tile.
+Para ampliar el video al tamaño completo del mosaico de video, haga doble clic en el video. El video se expande al tamaño del mosaico de video.
 
 <Image src='/img/common/monitoring-video-extend.gif' alone />
 
 ### Cambiar ubicación del video {/* #changing-the-video-location */}
 
-Haga clic en el video para moverlo y arrástrelo hasta la ubicación deseada. Es posible cambiar la posición del video seleccionado.
+Haga clic en el video para moverlo y arrástrelo a la nueva ubicación. El video seleccionado se puede mover.
 
 <Image src='/img/monitoring-video-move-position.png' alone />
 
 {/* 크기를 늘린 영상은 이동되지 않습니다. ??? */}
 
-## Vista de pantalla completa {/* #full-screen */}
+## Ver en modo de pantalla completa {/* #full-screen */}
 
 <Columns>
 <Column>
@@ -183,9 +183,9 @@ Haga clic en el video para moverlo y arrástrelo hasta la ubicación deseada. Es
 </Column>
 <Column className='padding--l10'>
 
-Haz clic en <IcFullscreen /> en la esquina superior derecha del video para verlo en pantalla completa.
+Para ver en pantalla completa el video ubicado en el mosaico de video, haga clic en <IcFullscreen /> en la esquina superior derecha del video.
 
-Para salir de pantalla completa, haga clic en <IcRestorscreen/> en la esquina superior derecha de la pantalla. O presiona la tecla <kbd>ESC</kbd> en el teclado.
+Para salir de pantalla completa, haga clic en <IcRestorscreen/> en la esquina superior derecha de la pantalla. Como alternativa, presione <kbd>ESC</kbd>.
 
 </Column>
 </Columns>
@@ -200,7 +200,7 @@ Para salir de pantalla completa, haga clic en <IcRestorscreen/> en la esquina su
 </Column>
 <Column className='padding--l10'>
 
-Haz clic en <IcClose /> en la esquina superior derecha del video para cerrarlo.
+Para cerrar el video ubicado en el mosaico de video, haga clic en <IcClose /> en la esquina superior derecha del video.
 
 </Column>
 </Columns>

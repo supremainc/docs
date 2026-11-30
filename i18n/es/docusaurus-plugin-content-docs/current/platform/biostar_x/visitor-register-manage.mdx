@@ -1,17 +1,17 @@
 ---
 id: visitor-register-manage
-title: Administrar Visitantes
-description: Apruebe, modifique, agregue o elimine solicitudes de visitantes.
+title: Administrar Solicitudes de Visita
+description: Apruebe, modifique, agregue o elimine solicitudes de visita.
 keywords:
   - Solicitud de visita
-  - Gestionar
+  - Gestión
 ---
 
-Apruebe o modifique solicitudes de visitantes. Los administradores también pueden agregar o eliminar visitantes directamente.
+Apruebe o modifique solicitudes de visita. Los administradores también pueden agregar o eliminar visitantes directamente.
 
-## Aprobación de visitantes
+## Aprobar una visita
 
-Esta guía muestra cómo revisar las solicitudes de visitantes y aprobar su acceso.
+Aprenda a revisar las solicitudes de visita y aprobar el acceso de un visitante.
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.visitor' />.
 
@@ -19,7 +19,7 @@ Esta guía muestra cómo revisar las solicitudes de visitantes y aprobar su acce
 
    <Image src='/img/biostarx-visitor-register-lists.png' />
 
-3. Después de revisar la información del visitante, corrija los elementos necesarios y haga clic en <Cmd sid='common.edit' product='2' />.
+3. Después de revisar la información de la visita del visitante, edite los campos que requieran cambios y luego haga clic en <Cmd sid='common.edit' product='2' />.
 
 4. Haga clic en <Cmd sid='visitor.status.checkIn' product='2' /> en la parte inferior derecha de la pantalla.
 
@@ -29,13 +29,13 @@ Esta guía muestra cómo revisar las solicitudes de visitantes y aprobar su acce
 
 :::info
 
-* Si el solicitante no ha aceptado los términos de acceso para visitantes, <Cmd sid='button.checkin' product='2' /> estará deshabilitado. Haga clic en <Cmd sid='visitor.term.watch' product='2' /> para mostrar los términos de acceso al visitante y obtener su consentimiento. Si el visitante no acepta los términos de acceso, la visita se restringirá.
+* Si un visitante no aceptó los términos de acceso de visitantes al solicitar la visita, el botón <Cmd sid='button.checkin' product='2' /> está deshabilitado. Haga clic en <Cmd sid='visitor.term.watch' product='2' /> para mostrar los términos de acceso al visitante y obtener su consentimiento. Si el visitante no acepta los términos de acceso de visitantes, la visita quedará restringida.
 
   <Image src='/img/visitor-register-manage-view-term.png' />
 
-* Si en la PC del visitante hay un dispositivo de registro de tarjetas configurado, <Cmd sid='visitor.button.approveAndRegisterCard' product='2' /> se activará. Haga clic en <Cmd sid='visitor.button.approveAndRegisterCard' product='2' /> para aprobar al visitante y emitir una tarjeta de acceso. Para obtener más información, consulte <DocLink inner='#approve-and-register-card' />.
+* Si hay configurado un dispositivo de enrolamiento de tarjetas en la PC del visitante, el botón <Cmd sid='visitor.button.approveAndRegisterCard' product='2' /> está habilitado. Haga clic en <Cmd sid='visitor.button.approveAndRegisterCard' product='2' /> para aprobar al visitante y emitir una tarjeta de acceso. Para obtener más información, consulte <DocLink inner='#approve-and-register-card' />.
 
-* Configure el uso de tarjetas en la PC del visitante desde <Cmd sid='shell.header.setting' /> → <Cmd sid='shell.header.visitor' /> y asegúrese de aplicar los siguientes ajustes mínimos. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-visitor#settings-visitor' />.
+* Para configurar el uso de tarjetas en la PC del visitante, haga clic en <Cmd sid='shell.header.setting' /> → <Cmd sid='shell.header.visitor' /> y configure al menos las siguientes opciones. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-visitor#settings-visitor' />.
 
   <Image src='/img/biostarx-visitor-settings-use-card.png' />
 
@@ -47,13 +47,13 @@ Esta guía muestra cómo revisar las solicitudes de visitantes y aprobar su acce
 
 ### Aprobar y enrolar tarjeta {/* #approve-and-register-card */}
 
-Esta guía muestra cómo aprobar solicitudes de visitantes y emitir tarjetas de acceso. 
+Aprenda a aprobar solicitudes de visita y emitir tarjetas de acceso. 
 
 1. En la pantalla <Cmd sid='visitor.visitRegisterInfo' product='2' />, haga clic en <Cmd sid='visitor.button.approveAndRegisterCard' product='2' /> en la parte inferior derecha de la pantalla.
 
    <Image src='/img/biostarx-visitor-register-item-approved-card.png' />
 
-2. Cuando aparezca la ventana de registro de tarjetas, seleccione el método de registro deseado.
+2. Cuando aparezca la ventana de enrolamiento de tarjetas, seleccione un método de enrolamiento.
 
    * <Cmd sid='common.registerByCardReader' product='2' />
 
@@ -61,7 +61,7 @@ Esta guía muestra cómo aprobar solicitudes de visitantes y emitir tarjetas de 
 
 #### <Cmd sid='common.registerByCardReader' product='2' className='normal' />
 
-Escanee la información de la tarjeta con un dispositivo conectado a la PC del visitante.
+Puede escanear la información de la tarjeta con un dispositivo conectado a la PC del visitante para enrolar la tarjeta.
 
 1. Seleccione <Cmd sid='common.registerByCardReader' product='2' /> en <Cmd sid='common.registrationOption' product='2' />.
 
@@ -73,45 +73,45 @@ Escanee la información de la tarjeta con un dispositivo conectado a la PC del v
 
 #### <Cmd sid='common.enterManually' product='2' className='normal' />
 
-Enrole ingresando directamente el número de tarjeta.
+Enrole una tarjeta ingresando manualmente el número de tarjeta.
 
 1. Seleccione <Cmd sid='common.enterManually' product='2' /> en <Cmd sid='common.registrationOption' product='2' />.
 
    <Image src='/img/biostarx-visitor-register-item-approved-card-manual.png' />
 
-2. Ingrese directamente <Cmd sid='user.cardId' product='2' />.
+2. Ingrese <Cmd sid='user.cardId' product='2' /> manualmente.
 
 3. Para inscribir la tarjeta, haga clic en <Cmd sid='button.enroll' product='2' />.
 
-## Búsqueda de huella digital para aprobación de visitantes
+## Aprobar visitantes con búsqueda por huella digital
 
-Busque visitantes con huellas digitales enroladas y procese su aprobación.
+Busque visitantes con huellas digitales enroladas y luego apruébelos.
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.visitor' />.
 
-2. Haga clic en <Cmd sid='visitor.button.searchVisitorByFingerprint' product='2' /> en la parte superior izquierda de la lista de solicitudes de visitantes.
+2. Haga clic en <Cmd sid='visitor.button.searchVisitorByFingerprint' product='2' /> en la parte superior izquierda de la lista de solicitudes de visita.
 
    <Image src='/img/biostarx-visitor-list-search-fingerprint.png' />
 
-3. Escanee la huella digital del visitante en el dispositivo de escaneo de huellas.
+3. Escanee la huella digital del visitante en el escáner de huellas digitales.
 
-4. Si se encuentra un visitante que coincida con la huella, aparecerá un mensaje de confirmación. Haga clic en <Cmd sid='visitor.button.registerInformation' product='2' />.
+4. Cuando el sistema encuentre un visitante que coincida con la huella digital, aparecerá un mensaje de confirmación. Haga clic en <Cmd sid='visitor.button.registerInformation' product='2' />.
 
    <Image src='/img/biostarx-visitor-list-search-fingerprint-confirm.png' />
 
-5. Después de revisar la información del visitante, corrija los elementos necesarios y haga clic en <Cmd sid='common.edit' product='2' />.
+5. Después de revisar la información de la visita del visitante, edite los campos que requieran cambios y luego haga clic en <Cmd sid='common.edit' product='2' />.
 
 6. Haga clic en <Cmd sid='visitor.status.checkIn' product='2' /> en la parte inferior derecha de la pantalla.
 
 7. Revise el contenido de <Cmd sid='visitor.visitRegisterInfo' product='2' /> y, para aprobar la visita, haga clic en <Cmd sid='button.checkin' product='2' /> en la parte inferior derecha de la pantalla.
 
-## Agregar visitante
+## Agregar un visitante
 
-Esta guía muestra cómo un administrador puede agregar visitantes directamente.
+Aprenda a agregar visitantes directamente como administrador.
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.visitor' />.
 
-2. Haga clic en <IcAdd /> <Cmd sid='button.func.addVisitor' product='2' /> en la parte superior izquierda de la lista de visitantes.
+2. Haga clic en <IcAdd /> <Cmd sid='button.func.addVisitor' product='2' /> en la esquina superior izquierda de la lista de visitantes.
 
    <Image src='/img/biostarx-visitor-register-lists-add.png' />
 
@@ -119,27 +119,27 @@ Esta guía muestra cómo un administrador puede agregar visitantes directamente.
 
    <Image src='/img/biostarx-visitor-register-lists-add-visitor-info.png' />
 
-4. Ingrese el nombre y número de teléfono de la persona responsable de la visita en la sección <Cmd sid='visitor.host' product='2' />.
+4. Ingrese el nombre y el número de teléfono del anfitrión en la sección <Cmd sid='visitor.host' product='2' />.
 
    <Image src='/img/biostarx-visitor-register-lists-add-admin-info.png' />
 
    :::note
 
-   Al ingresar un nombre o número de teléfono, se mostrará una lista de usuarios que coinciden con la información ingresada. Para seleccionar al usuario deseado, haga clic en <Cmd sid='button.choose' product='2' />.
+   Al ingresar un nombre o número de teléfono, aparece una lista de usuarios que coinciden con la información ingresada. Para seleccionar al usuario deseado, haga clic en <Cmd sid='button.choose' product='2' />.
 
    :::
 
-5. Configure el grupo de acceso y la duración de la visita en la sección <Cmd sid='visitor.accessInfo' product='2' />.
+5. Configure el grupo de acceso y el período de visita en la sección <Cmd sid='visitor.accessInfo' product='2' />.
 
    <Image src='/img/biostarx-visitor-register-lists-add-access-info.png' />
 
    :::note
 
-   Solo se pueden seleccionar los grupos de acceso asignados al departamento visitado para la PC de visitas. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-visitor#settings-visitor-site' />.
+   Solo puede seleccionar los grupos de acceso del sitio asignados a la PC de solicitud de visitas. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-visitor#settings-visitor-site' />.
 
    :::
 
-6. Configure el medio de acceso en la sección <Cmd sid='common.credential' product='2' />.
+6. Configure la credencial en la sección <Cmd sid='common.credential' product='2' />.
 
    <Image src='/img/biostarx-visitor-register-lists-add-credential.png' />
 
@@ -157,11 +157,11 @@ Esta guía muestra cómo un administrador puede agregar visitantes directamente.
 
 :::
 
-## Eliminar visitante
+## Eliminar un visitante
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.visitor' />.
 
-2. Marque la casilla del visitante que desea eliminar de la lista de solicitudes de visitantes.
+2. En la lista de solicitudes de visita, seleccione la casilla de verificación del visitante que desea eliminar.
 
    <Image src='/img/biostarx-visitor-register-lists-remove-visitor.png' />
 
@@ -171,8 +171,8 @@ Esta guía muestra cómo un administrador puede agregar visitantes directamente.
 
 :::info
 
-* <Cmd sid='button.func.deleteVisitor' product='2' /> se activará cuando se marque la casilla de un visitante.
+* El botón <Cmd sid='button.func.deleteVisitor' product='2' /> se habilita cuando selecciona la casilla de verificación de un visitante.
 
-* Los visitantes solo se pueden eliminar desde la lista de solicitudes de visitantes.
+* Los visitantes solo se pueden eliminar desde la lista de solicitudes de visita.
 
 :::

@@ -1,27 +1,27 @@
 ---
 id: set-permission
 title: Configurar Permisos de Usuario
-description: Esta guía explica cómo establecer los privilegios de administrador y los permisos de acceso para los usuarios de **BioStar X**.
+description: Aprenda a establecer los privilegios de administrador y los permisos de acceso para los usuarios de BioStar X.
 keywords:
   - Usuario
   - Permisos
 ---
 
-De acuerdo con la política de seguridad de la organización, puede diferenciar los privilegios operativos específicos del usuario y los permisos de acceso para **BioStar X**. Restrinja el acceso a los menús principales mediante niveles de administrador y controle el acceso a los espacios físicos mediante grupos de acceso. También puede mejorar la seguridad mediante restricciones de dirección IP y autenticación multifactor.
+Según la política de seguridad de su organización, puede establecer diferentes privilegios operativos y permisos de acceso en **BioStar X** para cada usuario. Puede restringir el acceso a menús clave mediante niveles de administrador y controlar el acceso a espacios físicos mediante grupos de acceso. También puede fortalecer la seguridad mediante restricciones de dirección IP y autenticación multifactor.
 
-Ve a la página <Cmd sid='shell.header.launcher' /> → <Cmd sid='shell.header.user' /> y establece permisos de acceso con los dos métodos siguientes.
+Vaya a la página <Cmd sid='shell.header.launcher' /> → <Cmd sid='shell.header.user' /> y establezca los permisos de acceso mediante los dos métodos que se indican a continuación.
 
 import EnterUserPage from '../../common/_enter-user-page.mdx';
 
 <EnterUserPage />
 
-En la sección <Cmd sid='team.user.permission.title' />, se pueden configurar los siguientes elementos. Consulte las descripciones de cada elemento para configurar los permisos de usuario adecuados.
+En la sección <Cmd sid='team.user.permission.title' />, configure las siguientes opciones. Consulte la descripción de cada opción y configure los permisos de usuario correspondientes.
 
 <Image src='/img/biostarx-new-user-permission.png' />
 
 ## Seleccione el nivel de administrador {/* #operatorLevel */}
 
-Los menús accesibles se limitarán según el nivel de administrador seleccionado. Seleccione el nivel de administrador del usuario en la sección <Cmd sid='team.user.permission.title' />, bajo el elemento <Cmd sid='user.bioStarOperator' product='2' />. Consulte la siguiente lista para conocer los niveles de administrador que se pueden asignar a los usuarios.
+Los menús a los que puede acceder se limitan según el nivel de administrador. En la sección <Cmd sid='team.user.permission.title' />, seleccione el nivel de administrador del usuario en <Cmd sid='user.bioStarOperator' product='2' />. Consulte la siguiente lista para ver los niveles de administrador que puede asignar a los usuarios.
 
 import AccountList from '../../common/_account-list.mdx';
 
@@ -29,29 +29,29 @@ import AccountList from '../../common/_account-list.mdx';
 
 ### Configurar ID de inicio de sesión y contraseña
 
-Si seleccionó un nivel de administrador, debe establecer el ID y la contraseña que se utilizarán cuando el usuario inicie sesión en **BioStar X**.
+Si seleccionó un nivel de administrador, debe establecer el ID y la contraseña que el usuario utiliza para iniciar sesión en **BioStar X**.
 
 <Image src='/img/biostarx-new-user-permission-set-login.png' />
 
 :::info
 
-**Precauciones al establecer ID y contraseña**
+**Notas para configurar un ID y una contraseña**
 
-* Establezca el ID como una combinación de letras, números y un punto (`.`) de entre 8\~32 caracteres. No utilice comillas simples (`'`).
+* Configure el ID como una combinación de letras, números y puntos (`.`), de 8 a 32 caracteres de longitud. No utilice comillas simples (`'`).
 
 * Para obtener más información sobre cómo configurar las políticas de contraseñas, consulte <DocLink docId='platform/biostar_x/settings-system-security#password-policy-configuration' />.
 
-* Evite usar contraseñas vulnerables en términos de seguridad.
+* Evite usar contraseñas débiles.
 
-  * Caracteres o números consecutivos (por ejemplo, abcd, 1234)
+  * Letras o números consecutivos (por ejemplo, abcd, 1234)
 
   * Palabras o patrones comunes (por ejemplo, qwerty, password)
 
 :::
 
-### Cambiar la contraseña del usuario de inicio de sesión {/* #changeLoginUserPassword */}
+### Cambiar la contraseña del usuario que inició sesión {/* #changeLoginUserPassword */}
 
-Cambia tu contraseña después de iniciar sesión en **BioStar X**.
+El usuario puede cambiar su contraseña después de iniciar sesión en **BioStar X**.
 
 1. Inicia sesión en **BioStar X**.
 
@@ -59,17 +59,17 @@ Cambia tu contraseña después de iniciar sesión en **BioStar X**.
 
    <Image src='/img/biostarx-user-account-popup.png' />
 
-3. Haz clic en <Cmd sid='auth.passwordChange.title' /> en el menú desplegable.
+3. Haga clic en <Cmd sid='auth.passwordChange.title' /> en el menú desplegable.
 
 4. Cuando aparezca la ventana <Cmd sid='auth.passwordChange.title' />, ingresa la contraseña actual y una nueva.
 
    <Image src='/img/biostarx-user-change-pw.png' />
 
-5. Después de ingresar todos los campos, haz clic en <Cmd sid='common.button.change' />.
+5. Después de ingresar todos los campos, haga clic en <Cmd sid='common.button.change' />.
 
-## Configuración de autenticación de múltiples factores {/* #multiFactorAuth */}
+## Configurar la autenticación multifactor {/* #multiFactorAuth */}
 
-Al habilitar <Cmd sid='common.fingerprintLogin' product='2' />, los usuarios podrán iniciar sesión en **BioStar X** con autenticación de huella digital adicional.
+Al activar <Cmd sid='common.fingerprintLogin' product='2' />, los usuarios pueden agregar autenticación por huella digital cuando inicien sesión en **BioStar X**.
 
 :::info
 
@@ -77,21 +77,21 @@ Para obtener más información sobre cómo configurar la **autenticación multif
 
 :::
 
-## Configuración de inicio de sesión con dirección IP del usuario {/* #userIp */}
+## Configurar el inicio de sesión con la dirección IP del usuario {/* #userIp */}
 
-Si registra una dirección IP de usuario, solo podrá iniciar sesión en el PC cuando la información de IP coincida con la registrada en su cuenta. Esto mejora la seguridad. Ingrese la dirección IP del usuario en el campo <Cmd sid='team.user.permission.userIp' /> de la sección <Cmd sid='team.user.permission.title' />.
+Si registra la dirección IP del usuario, el usuario solo podrá iniciar sesión en la PC cuando coincida con la dirección IP de la cuenta. Esto refuerza la seguridad. En la sección <Cmd sid='team.user.permission.title' />, ingrese la dirección IP del usuario en el campo <Cmd sid='team.user.permission.userIp' />.
 
 :::info
 
-* Las direcciones IP pueden introducirse en el formato xxx.xxx.xxx.xxx, y cada octeto debe contener un número en el rango de 0–255.
+* Las direcciones IP se pueden introducir en el formato xxx.xxx.xxx.xxx, y cada octeto debe ser un número de 0 a 255.
 
-* Si la dirección IP no está registrada, se permitirá el inicio de sesión en el PC independientemente de la información de IP.
+* Si no hay ninguna dirección IP registrada, se permite el inicio de sesión en el PC independientemente de la información de la dirección IP.
 
 :::
 
-## Seleccione el grupo de acceso {/* #accessGroup */}
+## Seleccione un grupo de acceso {/* #accessGroup */}
 
-Configure el grupo de acceso del usuario para restringir el acceso por organización o departamento. En la sección <Cmd sid='team.user.permission.title' />, seleccione el grupo de acceso desde <Cmd sid='team.user.permission.accessGroup' />.
+Configure el grupo de acceso del usuario para restringir el acceso por organización o departamento. En la sección <Cmd sid='team.user.permission.title' />, seleccione un grupo de acceso en el campo <Cmd sid='team.user.permission.accessGroup' />.
 
 :::info
 
@@ -102,7 +102,7 @@ Para obtener más información sobre cómo agregar y configurar grupos de acceso
 <NextStep>
 <NextItem to='set-user-advanced'>
 
-En la sección <Cmd sid='common.advanced' product='2' />, configure el mensaje que se mostrará en el dispositivo cuando el usuario acceda o excluya a ese usuario de la sincronización al vincular con <Cmd sid='settings.activeDirectory.title' product='2' className='normal' />.
+En la sección <Cmd sid='common.advanced' product='2' />, puede configurar el mensaje que se mostrará en el dispositivo cuando el usuario solicite acceso o excluir al usuario de la sincronización al vincular con <Cmd sid='settings.activeDirectory.title' product='2' className='normal' />.
 
 </NextItem>
 <NextItem to='edit-user'>

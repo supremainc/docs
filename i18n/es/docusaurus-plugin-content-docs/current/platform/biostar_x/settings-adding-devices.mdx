@@ -1,45 +1,45 @@
 ---
 id: settings-adding-devices
 title: Registrar dispositivo
-description: Esta guía describe cómo registrar un dispositivo en BioStar X.
+description: Aprenda a registrar un dispositivo en BioStar X.
 keywords:
   - Dispositivo
-  - Agregar dispositivo
+  - Agregar un dispositivo
 ---
 
-Esta guía explica cómo registrar un dispositivo en **BioStar X**. Registrar un dispositivo permite que **BioStar X** supervise y administre el estado de ese dispositivo. Asegúrese de que el dispositivo esté correctamente conectado antes de buscarlo. Es conveniente conocer de antemano la ubicación, el ID, la dirección IP y otros detalles al agregar varios dispositivos a la vez.
+Aprenda a registrar un dispositivo en **BioStar X**. Cuando registra un dispositivo, puede supervisar y administrar su estado en **BioStar X**. Asegúrese de que el dispositivo esté conectado correctamente antes de buscarlo. Cuando agrega varios dispositivos a la vez, es útil conocer de antemano la ubicación, el ID y la dirección IP de cada dispositivo.
 
 :::info
 
-* Al registrar un nuevo dispositivo, cambie el valor de la clave del dispositivo por el valor de la clave de cifrado de datos del servidor. Todos los datos de usuario del dispositivo se eliminarán durante la conversión de clave.
+* Cuando registra un nuevo dispositivo, BioStar X cambia la clave del dispositivo por la clave de cifrado de datos del servidor. Todos los datos de usuario del dispositivo se eliminan durante la conversión de la clave.
 
-* Haga clic en <Cmd sid='device.sync_all' product='2' /> para eliminar toda la información de configuración y los datos de usuario almacenados en el dispositivo y volver a enviarlos. Encuentre la opción <Cmd sid='device.sync_all' product='2' /> seleccionando el dispositivo en la lista y haciendo clic en el botón <IcMoreW />.
+* Para eliminar toda la configuración y la información de usuario almacenadas en el dispositivo y enviarlas de nuevo, haga clic en <Cmd sid='device.sync_all' product='2' />. Para encontrar la opción <Cmd sid='device.sync_all' product='2' />, seleccione un dispositivo en la lista de dispositivos y haga clic en <IcMoreW />.
 
-* Haga clic con el botón derecho en el nombre del grupo <Cmd sid='menu.device.waitingDevice' product='2' /> y luego haga clic en <Cmd sid='device.menu.addAllWaitingDevices' product='2' /> para registrar todos los dispositivos del grupo. Haga clic con el botón derecho en el nombre del dispositivo y luego haga clic en <Cmd sid='device.menu.addWaitingDevice' product='2' /> para registrarlo individualmente.
+* Haga clic con el botón derecho en el nombre del grupo <Cmd sid='menu.device.waitingDevice' product='2' /> y luego haga clic en <Cmd sid='device.menu.addAllWaitingDevices' product='2' /> para registrar todos los dispositivos del grupo. Para registrar dispositivos individualmente, haga clic con el botón derecho en el nombre del dispositivo y luego haga clic en <Cmd sid='device.menu.addWaitingDevice' product='2' />.
 
-* Si el tipo de ID de usuario en **BioStar X** difiere del del dispositivo, cambie la configuración del dispositivo según la configuración de ID de usuario de **BioStar X**.
+* Si el tipo de ID de usuario está configurado de forma diferente en **BioStar X** y en el dispositivo, cambie la configuración del dispositivo para que coincida con la configuración de ID de usuario en **BioStar X**.
 
-* Si el tipo de ID de usuario en **BioStar X** está configurado como alfanumérico, es posible que algunos dispositivos no se puedan usar o tengan restricciones. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-server-server#userid-type' />.
+* Si el tipo de ID de usuario en **BioStar X** está configurado como alfanumérico, es posible que algunos dispositivos no estén disponibles o tengan restricciones. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-server-server#userid-type' />.
 
 * Para registrar un dispositivo y configurar sus detalles, consulte <DocLink docId='platform/biostar_x/settings-device-details' />.
 
 * Hasta 1,000 dispositivos pueden conectarse a través de Ethernet (TCP/IP).
 
-* Obtenga una licencia **Device Manager** o superior para registrar dispositivos. Para obtener más información sobre la política de licencias, consulte <DocLink docId='platform/biostar_x/licensing' />.
+* Necesitas una licencia **Device Manager** o superior para registrar dispositivos. Para obtener más información sobre la política de licencias, consulte <DocLink docId='platform/biostar_x/licensing' />.
 
 :::
 
 ## Antes de comenzar {/* #before-start */}
 
-Revise lo siguiente antes de registrar el dispositivo.
+Compruebe lo siguiente antes de registrar un dispositivo.
 
 * Configure los niveles de acceso, grupos de acceso y niveles de piso para el control de acceso. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-access-control' />.
 
 * Cree un grupo para administrar los dispositivos de forma eficiente. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-manage-device-group' />.
 
-## Registro rápido {/* #quickadd-device */}
+## Registrar rápidamente un dispositivo {/* #quickadd-device */}
 
-Los dispositivos en la misma red que **BioStar X** se pueden buscar y registrar automáticamente.
+Puede buscar y registrar automáticamente dispositivos en la misma red que **BioStar X**.
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
@@ -49,67 +49,67 @@ Los dispositivos en la misma red que **BioStar X** se pueden buscar y registrar 
 
    <Image src='/img/biostarx-setting-device-search-device.png' />
 
-4. Cuando aparezca la ventana <Cmd sid='device.searchDevice' product='2' />, se mostrará una lista de todos los dispositivos que se pueden registrar. Si el dispositivo deseado no está en la lista, haga clic en <Cmd sid='button.search' product='2' /> en la esquina superior derecha.
+4. Cuando aparece la ventana <Cmd sid='device.searchDevice' product='2' />, muestra una lista de todos los dispositivos disponibles para el registro. Si el dispositivo no está en la lista, haga clic en <Cmd sid='button.search' product='2' /> en la esquina superior derecha.
 
    <Image src='/img/biostarx-setting-add-device.png' />
 
-5. Seleccione en la lista los dispositivos que desee registrar o desmarque los que no quiera registrar.
+5. Seleccione los dispositivos que desea registrar en la lista de dispositivos o desmarque los dispositivos que no desea registrar.
 
-6. Haga clic en <IcEdit /> en la columna <Cmd sid='device.info.name' product='2' /> para cambiar el nombre del dispositivo que se registrará y realice el cambio.
+6. Para cambiar el nombre del dispositivo que se va a registrar, en la columna <Cmd sid='device.info.name' product='2' />, haga clic en <IcEdit /> y luego realice el cambio.
 
    <Image src='/img/biostarx-setting-add-device-rename.png' />
 
-7. Seleccione el grupo del dispositivo que se registrará en la columna <Cmd sid='device.info.group' product='2' />.
+7. Para establecer el grupo del dispositivo que se va a registrar, seleccione el grupo en la columna <Cmd sid='device.info.group' product='2' />.
 
    <Image src='/img/biostarx-setting-add-device-group.png' />
 
-8. Cuando haya terminado de configurar todos los dispositivos seleccionados, haga clic en <Cmd sid='button.add' product='2' />.
+8. Después de terminar toda la configuración de los dispositivos seleccionados, haga clic en <Cmd sid='button.add' product='2' />.
 
-Los dispositivos añadidos aparecerán en la lista de dispositivos. Seleccione el dispositivo añadido y haga clic en <Cmd sid='button.syncDevice' product='2' />.
+Los dispositivos agregados aparecen en la lista de dispositivos. Seleccione el dispositivo agregado y haga clic en <Cmd sid='button.syncDevice' product='2' />.
 
 <Image src='/img/biostarx-setting-device-sync-device.png' />
 
 :::info
 
-Modifique los dispositivos cuya dirección IP no esté disponible o deba cambiarse haciendo clic en <Cmd sid='button.setIp' product='2' />. Para obtener más información, consulte <DocLink inner='#setipaddress' />.
+Si la dirección IP de un dispositivo no está disponible o debe cambiarse, haga clic en <Cmd sid='button.setIp' product='2' /> para cambiarla. Para obtener más información, consulte <DocLink inner='#setipaddress' />.
 
 :::
 
-### Configuración de dirección IP {/* #setipaddress */}
+### Configurar una dirección IP {/* #setipaddress */}
 
-Cambie la dirección IP del dispositivo que se registrará. Haga clic en <Cmd sid='button.setIp' product='2' /> en la parte inferior izquierda de la ventana <Cmd sid='device.searchDevice' product='2' />. Cuando aparezca la ventana <Cmd sid='button.setIp' product='2' />, seleccione el dispositivo al que desea cambiar la dirección IP.
+Puede cambiar la dirección IP del dispositivo que va a registrar. Haga clic en <Cmd sid='button.setIp' product='2' /> en la esquina inferior izquierda de la ventana <Cmd sid='device.searchDevice' product='2' />. Cuando aparezca la ventana <Cmd sid='button.setIp' product='2' />, seleccione, en la lista de dispositivos, el dispositivo cuya dirección IP desea cambiar.
 
 <Image src='/img/biostarx-setting-device-set-ip.png' />
 
-* <Cmd sid='device.info.useDhcp' product='2' />: Seleccione esta opción para que el dispositivo obtenga automáticamente una dirección IP mediante DHCP. Al seleccionar esta opción, es posible que la dirección IP cambie cada vez que el dispositivo se conecte a la red.
+* <Cmd sid='device.info.useDhcp' product='2' />: Active esta opción para que el dispositivo obtenga automáticamente una dirección IP mediante DHCP. Si activa esta opción, es posible que la dirección IP cambie cada vez que el dispositivo se conecte a la red.
 
   :::note
 
-  Para introducir manualmente la dirección IP, la máscara de subred, la puerta de enlace, etc., desmarque esta opción.
+  Para introducir manualmente la dirección IP, la máscara de subred y la puerta de enlace, desactive esta opción.
 
   :::
 
-* <Cmd sid='device.info.deviceToServerConnection' product='2' />: Seleccione esta opción para configurar el dispositivo para que se conecte al servidor de **BioStar X**. Deberá introducir la dirección IP y el número de puerto del servidor donde está instalado **BioStar X**.
+* <Cmd sid='device.info.deviceToServerConnection' product='2' />: Active esta opción para configurar el dispositivo para que se conecte al servidor de **BioStar X**. Introduzca la dirección IP y el número de puerto del servidor donde está instalado **BioStar X**.
 
 :::info
 
-Después de completar toda la configuración de IP y guardar los cambios, haga clic en <Cmd sid='button.apply' product='2' />. Para cancelar los cambios, haga clic en <Cmd sid='button.cancel' product='2' />.
+Para completar toda la configuración de IP y guardar los cambios, haga clic en <Cmd sid='button.apply' product='2' />. Para cancelar los cambios, haga clic en <Cmd sid='button.cancel' product='2' />.
 
 :::
 
 ### Opciones de búsqueda de dispositivos {/* #devicesearchoptions */}
 
-Configure las opciones de búsqueda de dispositivos haciendo clic en <IcSet /> en la esquina superior derecha de la ventana <Cmd sid='device.searchDevice' product='2' />.
+Para configurar las opciones de búsqueda de dispositivos, en la ventana <Cmd sid='device.searchDevice' product='2' />, haga clic en <IcSet /> en la esquina superior derecha.
 
 <Image src='/img/biostarx-setting-add-device-option.png' />
 
-* <Cmd sid='device.showNewDevicesOnly' product='2' />: Seleccione esta opción para mostrar solo los dispositivos recién detectados en la lista de búsqueda.
+* <Cmd sid='device.showNewDevicesOnly' product='2' />: Active esta opción para mostrar solo los dispositivos recién detectados en la lista de búsqueda.
 
-* <Cmd sid='device.timeout' product='2' />: Establezca el tiempo deseado para excluir de la lista de búsqueda los dispositivos que no respondan durante un periodo determinado. Este valor puede configurarse en segundos, con un valor predeterminado de 3 segundos.
+* <Cmd sid='device.timeout' product='2' />: Establezca el tiempo para excluir de la lista de búsqueda los dispositivos que no respondan durante un periodo de tiempo. Configúrelo en segundos; el valor predeterminado es 3 segundos.
 
 ## Búsqueda avanzada {/* #advancedsearch */}
 
-Puede especificar la dirección IP y el número de puerto de un dispositivo específico para registrarlo.
+Puede registrar un dispositivo introduciendo su dirección IP y el número de puerto.
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
@@ -123,17 +123,17 @@ Puede especificar la dirección IP y el número de puerto de un dispositivo espe
 
    <Image src='/img/biostarx-setting-device-advanced-search.png' />
 
-5. Haga clic en <Cmd sid='button.search' product='2' /> para mostrar los dispositivos que coincidan con los criterios introducidos.
+5. Haga clic en <Cmd sid='button.search' product='2' /> para mostrar en la lista los dispositivos que coincidan con los criterios introducidos.
 
    <Image src='/img/biostarx-setting-device-advanced-search-result.png' />
 
 6. Para registrar el dispositivo, haga clic en <Cmd sid='button.add' product='2' />.
 
-Los dispositivos añadidos aparecerán en la lista de dispositivos. Seleccione el dispositivo añadido y haga clic en <Cmd sid='button.syncDevice' product='2' />.
+Los dispositivos agregados aparecen en la lista de dispositivos. Seleccione el dispositivo agregado y haga clic en <Cmd sid='button.syncDevice' product='2' />.
 
 ## Registrar dispositivos en espera {/* #addingWaitingDevices */}
 
-Los dispositivos con la opción <Cmd sid='ui_283' product='dev' /> configurada tratan de conectarse al servidor **BioStar X** mediante la dirección IP y el puerto del servidor. **BioStar X** no registra automáticamente estos dispositivos en la lista de dispositivos activos. Estos dispositivos aparecen en el grupo <Cmd sid='menu.device.waitingDevice' product='2' />, y un administrador autorizado debe registrarlos manualmente.
+Los dispositivos configurados con la opción <Cmd sid='ui_283' product='dev' /> intentan conectarse al servidor de **BioStar X** mediante la dirección IP del servidor y el número de puerto. Los dispositivos conectados de esta manera no se agregan automáticamente a la lista de dispositivos activos. Estos dispositivos aparecen en el grupo <Cmd sid='menu.device.waitingDevice' product='2' />, y un administrador autorizado debe registrarlos manualmente.
 
 1. En la opción <Cmd sid='ui_283' product='dev' /> del dispositivo, establezca la dirección IP y el número de puerto de **BioStar X**.
 
@@ -153,14 +153,14 @@ Los dispositivos con la opción <Cmd sid='ui_283' product='dev' /> configurada t
 
 6. En el menú emergente, haga clic en <Cmd sid='device.menu.addWaitingDevice' product='2' />(dispositivo individual) o <Cmd sid='device.menu.addAllWaitingDevices' product='2' />(todos los dispositivos).
 
-Después de que un administrador registre un dispositivo en el grupo <Cmd sid='menu.device.waitingDevice' product='2' />, el dispositivo pasa a la lista <Cmd sid='menu.device.allDeviceGroups' product='2' />.
+Cuando se registra un dispositivo del grupo <Cmd sid='menu.device.waitingDevice' product='2' />, se mueve a la lista <Cmd sid='menu.device.allDeviceGroups' product='2' />.
 
 :::info
 
 * Configure la opción <Cmd sid='ui_283' product='dev' /> del dispositivo en <Cmd sid='ui_193' product='dev' /> → <Cmd sid='ui_344' product='dev' /> → <Cmd sid='ui_180' product='dev' />. Las rutas de menú pueden variar según el dispositivo.
 
-* Configure este ajuste también en **BioStar X** mediante <Cmd sid='button.setIp' product='2' /> → <Cmd sid='device.info.deviceToServerConnection' product='2' /> (<DocLink inner='#setipaddress' />).
+* Como alternativa, en **BioStar X**, configúrelo en <Cmd sid='button.setIp' product='2' /> → <Cmd sid='device.info.deviceToServerConnection' product='2' /> (<DocLink inner='#setipaddress' />).
 
-* **BioStar X** no sincroniza los dispositivos que permanecen en el grupo <Cmd sid='menu.device.waitingDevice' product='2' />. El sistema transfiere los datos de usuario, los niveles de acceso, los grupos de acceso y los ajustes del dispositivo solo después de registrar el dispositivo y sincronizarlo.
+* Los dispositivos del grupo <Cmd sid='menu.device.waitingDevice' product='2' /> no se sincronizan. Los datos de usuario, los niveles de acceso, los grupos de acceso y la configuración del dispositivo no se envían al dispositivo hasta que lo registre y se ejecute la sincronización del dispositivo.
 
 :::

@@ -1,15 +1,15 @@
 ---
 id: install-communication-server
 title: Instalar el Servidor de Comunicaciones Múltiples
-description: Este documento guía el proceso de instalación del servidor de comunicaciones múltiples.
+description: Aprenda a instalar el Servidor de Comunicaciones Múltiples.
 keywords:
   - Multi Communications Server
   - Instalación
 ---
 
-Este documento explica cómo instalar el **BioStar X** **Servidor de Comunicaciones Múltiples**. 
+Aprenda a instalar el **Servidor de Comunicaciones Múltiples** de **BioStar X**. 
 
-El servidor de comunicaciones múltiples gestiona la comunicación con dispositivos de control de acceso. Al instalarlo por separado del servidor principal, ayuda a gestionar muchos dispositivos de forma confiable. Un solo servidor de comunicaciones múltiples puede conectar hasta 1,000 dispositivos. Agregue varios servidores de comunicaciones múltiples según sea necesario.
+El servidor de comunicaciones múltiples gestiona la comunicación con dispositivos de control de acceso. Instalarlo por separado del servidor principal ayuda a gestionar grandes cantidades de dispositivos de forma confiable. Un solo servidor de comunicaciones múltiples puede conectar hasta 1,000 dispositivos. Agregue varios servidores de comunicaciones múltiples según sea necesario.
 
 :::info
 
@@ -25,25 +25,25 @@ Antes de instalar el servidor de comunicaciones múltiples, verifique lo siguien
 
 * El servidor de comunicaciones múltiples solo puede instalarse en un sistema operativo de 64 bits. Para obtener más información sobre los requisitos mínimos del sistema, consulte <DocLink docId='platform/biostar_x/system-requirements#communication-server' />.
 
-* Necesita una licencia del servidor de comunicaciones múltiples para instalarlo y conectarlo. Para obtener más información sobre las políticas de licencias, consulte <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+* Se requiere una licencia de Multi Communications Server para instalar y conectar el Multi Communications Server. Para obtener más información sobre las políticas de licencias, consulte <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
 
 ### Verificaciones previas a la instalación {/* #check-before-install */}
 
 Antes de instalar el servidor de comunicaciones múltiples, ejecute **BioStar X Service Manager** para comprobar la información necesaria durante la instalación.
 
-1. Haz clic en <Start /> → **BioStar X** → **BioStar X Service Manager** en Windows.
+1. En Windows, haga clic en <Start/> → **BioStar X** → **BioStar X Service Manager**.
 
-2. La ventana <Cmd>BioStar X Service Manager</Cmd> aparece.
+2. Se abre la ventana <Cmd>BioStar X Service Manager</Cmd>.
 
 3. Haga clic en <Cmd>SERVICE SETTINGS</Cmd>.
 
-A continuación se muestra la información necesaria para instalar el servidor de comunicaciones múltiples. Revise y prepare cada elemento.
+A continuación se muestra la información que debe ingresar al instalar el Servidor de Comunicaciones Múltiples. Revise y prepare cada requisito.
 
 <Image src='/img/biostarx-cumm-server-matching.png' />
 
 <div className='table-fixed'>
 
-| BioStar X Service Manager | Información requerida para la instalación del servidor de comunicaciones múltiples |
+| BioStar X Service Manager | Información que se debe ingresar al instalar el Servidor de Comunicaciones Múltiples |
 | --- | --- |
 | <Cmd>BioStar X Core Service</Cmd> → <Cmd>RPC Port</Cmd> | **Puerto gRPC del servidor BioStar X para comunicación** |
 | <Cmd>BioStar X Coordinator Service</Cmd> → <Cmd>Client Port</Cmd> | **Puerto del servicio BioStar X Coordinator para comunicación** |
@@ -59,9 +59,9 @@ Para obtener más información sobre <Cmd>SERVICE SETTINGS</Cmd>, consulte <DocL
 
 ## Guía de instalación {/* #install-guide */}
 
-Siga los pasos a continuación para instalar el servidor de comunicaciones múltiples.
+Para instalar el Servidor de Comunicaciones Múltiples, siga estos pasos.
 
-1. Acceda al [Suprema Download Center](https://download.supremainc.com/), inicie sesión y descargue el paquete de instalación (*BioStar X Communications Server.X.Y.X.BB.exe*).
+1. Vaya al [Suprema Download Center](https://download.supremainc.com/), inicie sesión y descargue el paquete de instalación (*BioStar X Communications Server.X.Y.Z.BB.exe*).
 
 2. Ejecute el archivo de instalación descargado.
 
@@ -73,19 +73,19 @@ Siga los pasos a continuación para instalar el servidor de comunicaciones múlt
 
    <Image src='/img/biostarx-install-comm-server-license-agree.png' />
 
-5. Defina la ruta de instalación del servidor de comunicaciones múltiples y haga clic en <Cmd code='biostar2.install.next' className='bold'/>.
+5. Defina la ruta de instalación del Servidor de Comunicaciones Múltiples y luego haga clic en <Cmd code='biostar2.install.next' className='bold'/>.
 
    <Image src='/img/biostarx-install-comm-server-set-path.png' />
 
-6. Revise los permisos y responsabilidades relacionados con la información personal y haga clic en <Cmd code='biostar2.install.next' className='bold' /> para continuar con la instalación.
+6. Para continuar con la instalación, revise los permisos y las responsabilidades relacionados con la información personal y haga clic en <Cmd code='biostar2.install.next' className='bold'/>.
 
    <Image src='/img/biostarx-install-comm-server-private-policy.png' />
 
-7. Seleccione los componentes del servidor de comunicaciones múltiples y haga clic en <Cmd code='biostar2.install.next' className='bold'/>.
+7. Seleccione los componentes del Servidor de Comunicaciones Múltiples y luego haga clic en <Cmd code='biostar2.install.next' className='bold'/>.
 
    <Image src='/img/biostarx-install-comm-server-select-component.png' />
 
-8. Ingrese la dirección IP y el número de puerto del servidor **BioStar X**, e introduzca los detalles para la conexión al servidor **BioStar X**. Complete su configuración y haga clic en <Cmd code='biostar2.install.next' className='bold' />.
+8. Ingrese la dirección IP y el número de puerto del servidor **BioStar X** y complete cada campo con los valores necesarios para conectarse al servidor **BioStar X**. Complete la configuración y haga clic en <Cmd code='biostar2.install.next' className='bold'/>.
 
    <Image src='/img/biostarx-install-comm-server-settings.png' />
 
@@ -103,7 +103,7 @@ Siga los pasos a continuación para instalar el servidor de comunicaciones múlt
 
     <Image src='/img/biostarx-install-comm-server-port-settings.png' />
 
-11. Cuando termine de preparar la instalación, haga clic en <Cmd code='biostar2.install.btnInstall' className='bold'/>. Proceda con la instalación.
+11. Cuando termine de preparar la instalación, haga clic en <Cmd code='biostar2.install.btnInstall' className='bold'/>. La instalación comienza.
 
     <Image src='/img/biostarx-install-comm-server-install-step.png' />
 
@@ -111,15 +111,15 @@ Siga los pasos a continuación para instalar el servidor de comunicaciones múlt
 
     <Image src='/img/biostarx-install-comm-server-complete.png' />
 
-Complete la instalación del servidor de comunicaciones múltiples. Una vez finalizada la instalación, verifique la conexión entre el servidor de comunicaciones múltiples y el servidor principal de **BioStar X**.
+La instalación del Servidor de Comunicaciones Múltiples está completa. Una vez finalizada la instalación, verifique que el Servidor de Comunicaciones Múltiples esté conectado al servidor principal de **BioStar X**.
 
 ## Verificaciones posteriores a la instalación {/* #check-after-install */}
 
 Después de instalar el servidor de comunicaciones múltiples, conéctelo al servidor principal en **BioStar X Service Manager**.
 
-1. Haz clic en <Start /> → **BioStar X** → **BioStar X Service Manager** en Windows. 
+1. En Windows, haga clic en <Start/> → **BioStar X** → **BioStar X Service Manager**. 
 
-2. La ventana <Cmd>BioStar X Service Manager</Cmd> aparece.
+2. Se abre la ventana <Cmd>BioStar X Service Manager</Cmd>.
 
 3. Haga clic en el menú <Cmd>COMMUNICATIONS</Cmd> en la barra lateral izquierda.
 
@@ -127,22 +127,22 @@ Después de instalar el servidor de comunicaciones múltiples, conéctelo al ser
 
 4. Haga clic en <Cmd>Add Communication Server</Cmd> en la esquina superior derecha de la pantalla.
 
-5. Cuando aparezca la ventana <Cmd>Add Communication Server</Cmd>, marque la casilla que coincida con la dirección IP del servidor de comunicaciones múltiples instalado. En la columna <Cmd>Database</Cmd>, seleccione la base de datos que se usará.
+5. Cuando aparezca la ventana <Cmd>Add Communication Server</Cmd>, seleccione la casilla de verificación de la entrada que coincida con la dirección IP del Servidor de Comunicaciones Múltiples instalado y seleccione una base de datos en la columna <Cmd>Database</Cmd>.
 
    <Image src='/img/common/biostarx-sm-cluster-main-03.png' alone />
 
 6. Haga clic en <Cmd>Add</Cmd>.
 
-En la lista del servidor de comunicaciones múltiples, compruebe que <Cmd>Server Status</Cmd> muestre <Cmd>Connected</Cmd>.
+En la lista del Servidor de Comunicaciones Múltiples, verifique que la columna <Cmd>Server Status</Cmd> del Servidor de Comunicaciones Múltiples agregado muestre <Cmd>Connected</Cmd>.
 
 <Image src='/img/common/biostarx-sm-cluster-main-04.png' alone />
 
 :::info
 
-* El menú <Cmd>COMMUNICATIONS</Cmd> puede usarse cuando la licencia de multi-servidor de comunicación está activada. Para obtener más información sobre las políticas de licencias, consulte <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+* El menú <Cmd>COMMUNICATIONS</Cmd> está disponible cuando se activa la licencia del Servidor de Comunicaciones Múltiples. Para obtener más información sobre las políticas de licencias, consulte <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
 
-* Para eliminar el Multi Communications Server, marque la casilla del servidor que desea eliminar en la lista y haga clic en <Cmd>Delete Communication Server</Cmd> en la esquina superior derecha de la pantalla.
+* Para eliminar un Servidor de Comunicaciones Múltiples, seleccione la casilla de verificación del servidor en la lista y luego haga clic en <Cmd>Delete Communication Server</Cmd> en la esquina superior derecha de la pantalla.
 
-* Al agregar un servidor de comunicaciones múltiples, agregue una base de datos secundaria para reducir la carga en el servidor principal. Para obtener más información sobre cómo agregar una base de datos secundaria, consulte <DocLink docId='platform/biostar_x/add-sub-db' />.
+* Cuando agregue un Servidor de Comunicaciones Múltiples, puede agregar una base de datos secundaria para reducir la carga del servidor principal. Para obtener más información sobre cómo agregar una base de datos secundaria, consulte <DocLink docId='platform/biostar_x/add-sub-db' />.
 
 :::

@@ -1,24 +1,24 @@
 ---
 id: initial-setup-guide
 title: Guía de Configuración Inicial
-description: Este documento ofrece instrucciones paso a paso para la configuración inicial y la operación del sistema de control de acceso **BioStar X**.
+description: Aprende a configurar y operar el sistema de control de acceso BioStar X paso a paso.
 keywords:
   - Configuración inicial
-  - Registrar dispositivo
-  - Configuración de control de acceso
-  - Registrar usuarios
+  - Registro de dispositivos
+  - Configuración de puertas
+  - Registro de usuarios
 ---
 
-Se proporcionan configuraciones paso a paso para garantizar el funcionamiento adecuado de **BioStar X** después de la instalación inicial. Sigue cada paso secuencialmente para crear un entorno de control de acceso eficiente.
+Aprende a configurar **BioStar X** para su operación normal después de la instalación inicial, paso a paso. Sigue cada paso en orden para crear un entorno de control de acceso eficiente.
 
 <Steps>
 <Step>
 
-## Registrar dispositivo
+## Registrar dispositivos
 
-Registra un dispositivo para conectarlo a **BioStar X**. Configura modos de autenticación independientes según los dispositivos u asigna administradores a cada dispositivo.
+Registra dispositivos para conectarlos a **BioStar X**. Configura modos de autenticación independientes por dispositivo o asigna un administrador a cada dispositivo.
 
-Además, establece acciones según diversos eventos generados por el dispositivo (como fallas de autenticación, autenticación de huella digital bajo coacción, infracciones de anti-passback, etc.).
+Puedes establecer acciones para diversos eventos que ocurren en el dispositivo (por ejemplo, fallas de autenticación, autenticación de huella digital bajo coacción e infracciones de anti-passback).
 
 * <DocLink docId='platform/biostar_x/settings-manage-device-group' />
 
@@ -32,16 +32,16 @@ Además, establece acciones según diversos eventos generados por el dispositivo
 
 :::info
 
-Obtenga una licencia **Device Manager** o superior para registrar dispositivos. Para obtener más información sobre la política de licencias, consulte <DocLink docId='platform/biostar_x/licensing' />.
+Necesitas una licencia **Device Manager** o superior para registrar dispositivos. Para obtener más información sobre la política de licencias, consulte <DocLink docId='platform/biostar_x/licensing' />.
 
 :::
 
 </Step>
 <Step>
 
-## Registro y configuración de puertas
+## Registrar y configurar puertas
 
-Registra la información de las puertas donde están instalados los dispositivos. Configura el relé, anti-passback, autenticación dual, alarmas y más.
+Registra la información de las puertas donde están instalados los dispositivos. Puedes configurar el relé, anti-passback, autenticación dual, alarmas y más.
 
 * <DocLink docId='platform/biostar_x/settings-manage-door-group' />
 
@@ -50,18 +50,18 @@ Registra la información de las puertas donde están instalados los dispositivos
 </Step>
 <Step>
 
-## Configuración de niveles de acceso
+## Configurar niveles de acceso
 
-Los niveles de acceso se crean combinando la información de puertas y horarios, lo que permite registrar varias puertas y horarios en un solo nivel de acceso.
+Crea niveles de acceso combinando la información de puertas y horarios, y registra varias puertas y horarios en un solo nivel de acceso.
 
 <DocLink docId='platform/biostar_x/settings-access-control-manage-access-level' />
 
 </Step>
 <Step>
 
-## Configuración de grupos de acceso
+## Configurar grupos de acceso
 
-Los grupos de acceso se crean combinando niveles de acceso (puertas, horarios) e información de usuarios, lo que permite registrar múltiples niveles de acceso y usuarios en un solo grupo de acceso.
+Crea grupos de acceso combinando niveles de acceso (puertas, horarios) e información de usuarios, y registra múltiples niveles de acceso y usuarios en un solo grupo de acceso.
 
 <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />
 
@@ -70,7 +70,7 @@ Los grupos de acceso se crean combinando niveles de acceso (puertas, horarios) e
 
 ## Registrar usuarios
 
-Registra información como datos de usuarios y credenciales para usar en el control de acceso. La información de usuarios puede registrarse directamente en el dispositivo o en **BioStar X**. Además, la información de usuarios registrada en el dispositivo puede importarse a **BioStar X**, o la información registrada en **BioStar X** puede enviarse al dispositivo.
+Registra la información de usuarios y enrola credenciales para el control de acceso. Registra la información de usuarios directamente en el dispositivo o en **BioStar X**. Además, puedes importar a **BioStar X** la información de usuarios registrada en el dispositivo o enviar al dispositivo la información de usuarios registrada en **BioStar X**.
 
 * <DocLink docId='platform/biostar_x/user-group-manage' />
 
@@ -83,9 +83,9 @@ Registra información como datos de usuarios y credenciales para usar en el cont
 </Step>
 <Step>
 
-## Configuración avanzada de control de acceso
+## Configurar control de acceso avanzado
 
-Configura anti-passback y alarma de incendio, con opciones para ajustes locales y globales.
+Se admiten anti-passback y alarmas de incendio, y puedes configurar las alarmas de incendio como locales o globales.
 
 * <DocLink docId='platform/biostar_x/settings-advanced-ac' />
 
@@ -93,16 +93,16 @@ Configura anti-passback y alarma de incendio, con opciones para ajustes locales 
 
 :::info
 
-Requiere una licencia **Esencial** o superior. Para obtener más información sobre la política de licencias, consulte <DocLink docId='platform/biostar_x/licensing' />.
+Disponible solo con una licencia **Essential** (o superior). Para obtener más información sobre la política de licencias, consulte <DocLink docId='platform/biostar_x/licensing' />.
 
 :::
 
 </Step>
 <Step>
 
-## Monitorizar
+## Monitorear el sistema
 
-Administra el sistema de control de acceso en tiempo real mediante diversas funciones de monitoreo como puertas, dispositivos y eventos.
+Use las funciones de monitoreo de puertas, dispositivos, eventos y más para gestionar el sistema de control de acceso en tiempo real.
 
 * <DocLink docId='platform/biostar_x/monitoring-door' />
 

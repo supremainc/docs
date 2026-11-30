@@ -1,18 +1,18 @@
 ---
 id: settings-manage-account
 title: Gestionar Permisos de Operación
-description: Esta guía describe cómo asignar permisos de operador y añadir y configurar permisos personalizados a los usuarios registrados.
+description: Aprenda a conceder permisos de operador a usuarios registrados y a agregar y configurar permisos personalizados.
 keywords:
   - Cuentas
-  - Permiso de operación
+  - Permisos de operador
   - Permiso personalizado
 ---
 
-Esta guía describe cómo asignar permisos de operador y añadir y configurar permisos personalizados a los usuarios registrados. Los permisos de operador controlan las tareas que un usuario puede realizar en **Biostar X**. **Los permisos personalizados** permiten establecer permisos adicionales más allá de los permisos de operador predeterminados.
+Aprenda a conceder permisos de operador a usuarios registrados y a agregar y configurar permisos personalizados. Los permisos de operador son una función que controla lo que un usuario puede hacer en **BioStar X**. Los **permisos personalizados** son una función que permite establecer permisos adicionales más allá de los permisos de operador predeterminados.
 
 ## Comprobar tipos de permisos
 
-En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />. Haga clic en <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.account' /> en la barra lateral izquierda. Consulta las cuentas proporcionadas según los niveles de permiso.
+En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />. Haga clic en <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.account' /> en la barra lateral izquierda. Consulta las cuentas predeterminadas proporcionadas para cada nivel de permisos.
 
 import AccountList from '../../common/_account-list.mdx';
 
@@ -20,67 +20,67 @@ import AccountList from '../../common/_account-list.mdx';
 
 ## Conceder permisos de operador a los usuarios {/* #addUserPermission */}
 
-Guía para conceder permisos de operador a usuarios generales.
+Aprenda a conceder permisos de operador a usuarios regulares.
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
 2. Haga clic en <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.account' /> en la barra lateral izquierda.
 
-3. Haz clic en el elemento deseado de la lista de cuentas.
+3. Haga clic en un tipo de cuenta en la lista de cuentas.
 
-4. Haz clic en <Cmd sid='button.plusAdd' product='2' /> en la opción <Cmd sid='settings.account.addUser' product='2' />.
+4. En la opción <Cmd sid='settings.account.addUser' product='2' />, haga clic en <Cmd sid='button.plusAdd' product='2' />.
 
    <Image src='/img/biostarx-settings-account-add-permission.png' caption />
 
-5. Selecciona en la lista de usuarios al usuario al que deseas conceder permisos de operador.
+5. En la lista de usuarios, seleccione el usuario al que desea conceder permisos de operador.
 
-6. Después de seleccionar todos los usuarios deseados, haz clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla.
+6. Después de seleccionar los usuarios, haga clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla.
 
 :::info
 
-* Si resulta difícil encontrar usuarios debido a su cantidad, haz clic en <IcSearch /> para buscarlos y seleccionar el usuario deseado.
+* Si es difícil encontrar un usuario porque hay muchos usuarios, haga clic en <IcSearch /> para buscarlo y seleccionarlo.
 
-* Los permisos de operador también se pueden conceder al añadir o modificar la información del usuario. Para obtener más información, consulta <DocLink docId='platform/biostar_x/set-permission' />.
+* También puede conceder permisos de operador al agregar o editar la información del usuario. Para obtener más información, consulta <DocLink docId='platform/biostar_x/set-permission' />.
 
-* Si los permisos ya se configuraron al añadir o modificar la información del usuario, se incluirán en la opción <Cmd sid='settings.account.addUser' product='2' />.
+* Si los permisos ya se configuraron al agregar o editar la información del usuario, aparecen en la opción <Cmd sid='settings.account.addUser' product='2' />.
 
 :::
 
-## Excluir permisos de operador
+## Quitar permisos de operador
 
-Guía para excluir los permisos de operador concedidos a los usuarios.
+Aprenda a quitar los permisos de operador concedidos a un usuario.
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
 2. Haga clic en <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.account' /> en la barra lateral izquierda.
 
-3. Haz clic en el tipo de cuenta deseado de la lista de cuentas.
+3. Haga clic en un tipo de cuenta en la lista de cuentas.
 
-4. Haz clic en <IcTrash2 /> para el usuario que se excluirá de la operación en la opción <Cmd sid='settings.account.addUser' product='2' />.
+4. En la opción <Cmd sid='settings.account.addUser' product='2' />, haga clic en <IcTrash2 /> junto al usuario al que desea quitarle los permisos de operador.
 
    <Image src='/img/biostarx-settings-account-exclude-permission.png' caption />
 
 5. Para guardar los cambios, haga clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla.
 
-## Comprobar detalles de permisos de operador
+## Ver detalles de permisos de operador
 
-Haz clic en una cuenta de la lista del menú <Cmd sid='setting.menu.account.account' /> para ver los detalles de permisos de operador.
+Para ver los detalles de los permisos de operador de una cuenta, haga clic en la cuenta en la lista de cuentas del menú <Cmd sid='setting.menu.account.account' />.
 
 <Image src='/img/biostarx-settings-account-detail.png' />
 
-* <Cmd sid='common.name' product='2' />: Nombre del permiso de operador seleccionado.
+* <Cmd sid='common.name' product='2' />: Muestra el nombre del permiso de operador seleccionado.
 
-* <Cmd sid='settings.accountList.columnDesc' product='2' />: Descripción breve del permiso.
+* <Cmd sid='settings.accountList.columnDesc' product='2' />: Muestra una breve descripción del permiso.
 
-* <Cmd sid='settings.account.menu.detailSetting' product='2' />: Permite ver los grupos con permisos concedidos, elemento por elemento.
+* <Cmd sid='settings.account.menu.detailSetting' product='2' />: Muestra los grupos a los que se les han concedido permisos para cada elemento.
 
-* <Cmd sid='settings.account.menu.setting' product='2' />: Permite ver los permisos concedidos para acceder al menú.
+* <Cmd sid='settings.account.menu.setting' product='2' />: Muestra los permisos para acceder a los menús.
 
-  * <Cmd sid='settings.account.menu.readOnly' product='2' />: Concede permiso para añadir, editar o eliminar opciones del menú.
+  * <Cmd sid='settings.account.menu.fullAccess' product='2' />: Concede permiso para agregar, editar y eliminar elementos en el menú.
 
-  * <Cmd sid='settings.account.menu.fullAccess' product='2' />: Concede permiso para entrar al menú y solo ver los ajustes.
+  * <Cmd sid='settings.account.menu.readOnly' product='2' />: Concede permiso para acceder al menú y solo ver la configuración.
 
-* <Cmd sid='settings.account.addUser' product='2' />: Permite ver los usuarios con permisos concedidos.
+* <Cmd sid='settings.account.addUser' product='2' />: Muestra a los usuarios a los que se les han concedido permisos.
 
 :::info
 

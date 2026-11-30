@@ -1,20 +1,20 @@
 ---
 id: settings-door-add
-title: Registrar Puerta
-description: Configure la puerta para el control de acceso. Seleccione el dispositivo de entrada/salida según la puerta o configure anti-passback para mejorar la seguridad y establezca alarmas.
+title: Registrar una Puerta
+description: Configure puertas para usarlas en el control de acceso. Mejore la seguridad seleccionando dispositivos de entrada/salida para la puerta o configurando anti-passback y configurando alarmas.
 keywords:
   - Puerta
   - Seguridad
   - Control de acceso
 ---
 
-Esta guía describe cómo registrar y configurar puertas. Conecte dispositivos de entrada y salida para cada puerta y configure funciones de seguridad como anti-passback y autenticación dual para establecer un entorno de gestión de acceso sistemático. Además, configure alarmas basadas en el estado de la puerta para prevenir incidentes de seguridad con anticipación.
+Aprenda a registrar y configurar una puerta. Cree un entorno estructurado de gestión de accesos conectando dispositivos de entrada/salida para cada puerta y configurando funciones de seguridad como anti-passback y autenticación dual. También puede configurar alarmas en función del estado de la puerta para ayudar a prevenir incidentes de seguridad.
 
 ## Antes de comenzar {/* #before-start */}
 
-* Configure los niveles de acceso, los grupos de acceso y los niveles de piso para el control de acceso antes de registrar puertas. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-access-control' />.
+* Antes de registrar una puerta, configure los niveles de acceso, los grupos de acceso y los niveles de piso para el control de acceso. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-access-control' />.
 
-* Registre los dispositivos antes de registrar puertas. Para obtener más información sobre el registro de dispositivos, consulte los siguientes documentos.
+* Antes de registrar una puerta, registre los dispositivos. Para obtener más información sobre el registro de dispositivos, consulte los siguientes documentos.
 
   * <DocLink docId='platform/biostar_x/settings-adding-devices' />
 
@@ -22,7 +22,7 @@ Esta guía describe cómo registrar y configurar puertas. Conecte dispositivos d
 
   * <DocLink docId='platform/biostar_x/settings-adding-slave-device' />
 
-## Registrar puerta {/* #adding-door */}
+## Registrar una puerta {/* #adding-door */}
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
@@ -32,7 +32,7 @@ Esta guía describe cómo registrar y configurar puertas. Conecte dispositivos d
 
    <Image src='/img/biostarx-setting-door-adding.png' />
 
-4. Cuando aparezca la pantalla <Cmd sid='door.addNewDoor' product='2' />, configure cada elemento de la sección en orden.
+4. Cuando aparezca la pantalla <Cmd sid='door.addNewDoor' product='2' />, configure cada opción de cada sección en orden.
 
    * <Cmd sid='common.information' product='2' />: Configure la información básica de la puerta. Para obtener más información, consulte <DocLink inner='#info' />.
 
@@ -40,11 +40,11 @@ Esta guía describe cómo registrar y configurar puertas. Conecte dispositivos d
 
    * <Cmd sid='common.option' product='2' />: Configure opciones adicionales. Para obtener más información, consulte <DocLink inner='#option' />.
 
-   * <Cmd sid='door.antiPassBack' product='2' />: Configure la función anti-passback para gestionar el historial de acceso y mejorar la seguridad. Para obtener más información, consulte <DocLink inner='#antipassback' />.
+   * <Cmd sid='door.antiPassBack' product='2' />: Configure anti-passback para gestionar el historial de acceso y mejorar la seguridad. Para obtener más información, consulte <DocLink inner='#antipassback' />.
 
-   * <Cmd sid='timedAPB.title' product='2' />: Configure el tiempo de inicialización para la función anti-passback. Para obtener más información, consulte <DocLink inner='#timed-apb' />.
+   * <Cmd sid='timedAPB.title' product='2' />: Configure el tiempo de inicialización para anti-passback. Para obtener más información, consulte <DocLink inner='#timed-apb' />.
 
-   * <Cmd sid='door.alarm' product='2' />: Configure la alarma para activar o bloquear el uso del dispositivo cuando ocurra una violación de anti-passback. Para obtener más información, consulte <DocLink inner='#alarm' />.
+   * <Cmd sid='door.alarm' product='2' />: Configure la alarma para que suene o para impedir el uso del dispositivo cuando ocurra una violación de anti-passback. Para obtener más información, consulte <DocLink inner='#alarm' />.
 
 5. Después de completar todas las configuraciones, haga clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla.
 
@@ -54,7 +54,7 @@ En la sección <Cmd sid='common.information' product='2' />, ingrese o cambie el
 
 <Image src='/img/biostarx-setting-door-adding-info.png' />
 
-* <Cmd sid='common.name' product='2' />: Ingrese el nombre de la puerta. Ingrese un nombre que permita una gestión conveniente.
+* <Cmd sid='common.name' product='2' />: Ingrese el nombre de la puerta. Ingrese un nombre que identifique la puerta para facilitar su administración.
 
 * <Cmd sid='common.group' product='2' />: Seleccione el grupo de la puerta.
 
@@ -70,23 +70,23 @@ En la sección <Cmd sid='common.information' product='2' />, ingrese o cambie el
 
 ### Configurar los ajustes de la puerta {/* #configdoor */}
 
-En la sección <Cmd sid='device.info.configuration' product='2' />, configure los dispositivos conectados a la puerta, los botones de salida y los sensores de puerta.
+La sección <Cmd sid='device.info.configuration' product='2' /> le permite configurar los dispositivos conectados a la puerta, los botones de salida y los sensores de puerta.
 
 <Image src='/img/biostarx-setting-door-adding-configuration.png' />
 
-* <Cmd sid='door.entryDevice' product='2' />: Seleccione el dispositivo que se utilizará para la entrada. Si el dispositivo no está en la lista, regístrelo primero.
+* <Cmd sid='door.entryDevice' product='2' />: Seleccione el dispositivo que se utilizará para la entrada. Si el dispositivo no aparece en la lista, regístrelo primero.
 
-* <Cmd sid='common.doorRelay' product='2' />: Elija el [relevador](../../reference/glossary#relay) que funcionará como mecanismo de cierre de la puerta.
+* <Cmd sid='common.doorRelay' product='2' />: Seleccione el [relevador](../../reference/glossary#relay) que controla la cerradura de la puerta.
 
 * <Cmd sid='door.exitButton' product='2' />: Seleccione el puerto que se utilizará como botón de salida.
 
-  * <Cmd sid='door.switchType' product='2' />: Se puede configurar en <Cmd>N/C</Cmd> ([Normalmente Cerrado](../../reference/glossary#nc)) o <Cmd>N/O</Cmd> ([Normalmente Abierto](../../reference/glossary#no)).
+  * <Cmd sid='door.switchType' product='2' />: Configúrelo como <Cmd>N/C</Cmd>([Normalmente cerrado](../../reference/glossary#nc)) o <Cmd>N/O</Cmd>([Normalmente abierto](../../reference/glossary#no)).
 
-  * <Cmd sid='door.simulateUnlockSupported' product='2' />: Configure para que una entrada del botón de salida genere un registro de solicitud de apertura de puerta sin activar el relevador.
+  * <Cmd sid='door.simulateUnlockSupported' product='2' />: Configure el botón de salida para generar un registro de solicitud de apertura de puerta sin accionar el relevador.
 
-* <Cmd sid='door.doorSensor' product='2' />: Elija el puerto para confirmar el estado de la puerta. Si se establece en <Cmd sid='common.none' product='2' />, se deshabilitará el uso de la sección <Cmd sid='door.alarm' product='2' />.
+* <Cmd sid='door.doorSensor' product='2' />: Seleccione el puerto que se usará para comprobar el estado de la puerta. Si se establece en <Cmd sid='common.none' product='2' />, la sección <Cmd sid='door.alarm' product='2' /> no está disponible.
 
-  * <Cmd sid='door.switchType' product='2' />: Se puede configurar en <Cmd>N/C</Cmd> ([Normalmente Cerrado](../../reference/glossary#nc)) o <Cmd>N/O</Cmd> ([Normalmente Abierto](../../reference/glossary#no)).
+  * <Cmd sid='door.switchType' product='2' />: Configúrelo como <Cmd>N/C</Cmd>([Normalmente cerrado](../../reference/glossary#nc)) o <Cmd>N/O</Cmd>([Normalmente abierto](../../reference/glossary#no)).
 
   * <Cmd sid='door.apbUseDoorSensor' product='2' />: Configure si se utilizará el sensor de puerta al usar la opción <Cmd sid='zone.apbUseDoorSensor' product='2' />.
 
@@ -96,11 +96,11 @@ En la sección <Cmd sid='device.info.configuration' product='2' />, configure lo
 
   :::
 
-* <Cmd sid='door.exitDevice' product='2' />: Seleccione el dispositivo que se utilizará para la salida.
+* <Cmd sid='door.exitDevice' product='2' />: Seleccione el dispositivo que se usará para la salida.
 
 :::info
 
-* Seleccione la cerradura de puerta inalámbrica conectada a CoreStation como <Cmd sid='door.entryDevice' product='2' /> o <Cmd sid='door.exitDevice' product='2' />. Para obtener más información sobre cómo conectar una cerradura inalámbrica de puerta, consulte <DocLink docId='platform/biostar_x/settings-device-using-wireless-door-lock' />.
+* Puede seleccionar una cerradura de puerta inalámbrica conectada a CoreStation como <Cmd sid='door.entryDevice' product='2' /> o <Cmd sid='door.exitDevice' product='2' />. Para obtener más información sobre cómo conectar una cerradura inalámbrica de puerta, consulte <DocLink docId='platform/biostar_x/settings-device-using-wireless-door-lock' />.
 
 * Si seleccionó una cerradura de puerta inalámbrica para <Cmd sid='door.entryDevice' product='2' />, no podrá usar la opción <Cmd sid='common.doorRelay' product='2' />.
 
@@ -114,13 +114,13 @@ En la sección <Cmd sid='common.option' product='2' />, configure opciones adici
 
 <Image src='/img/biostarx-setting-door-adding-aditional-option.png' />
 
-* <Cmd sid='common.open' product='2' />: Configure las opciones de apertura de la puerta.
+* <Cmd sid='common.open' product='2' />: Configure las opciones para el desbloqueo de la puerta.
 
-  * <Cmd sid='door.openTime' product='2' />: Configure la duración durante la cual la puerta permanece abierta después de completar la autenticación. La puerta se bloqueará automáticamente después de este tiempo.
+  * <Cmd sid='door.openTime' product='2' />: Configure cuánto tiempo la puerta permanece desbloqueada después de que se complete la autenticación. Después de este tiempo, la puerta se bloquea automáticamente.
 
-  * <Cmd sid='door.openOnce' product='2' />: La puerta se bloqueará cuando el sensor detecte que se ha cerrado. Si se establece en <Cmd sid='door.openOnceOn' product='2' />, no se podrá usar la opción <Cmd sid='door.option.openCondition.useAutoDoor' product='2' />.
+  * <Cmd sid='door.openOnce' product='2' />: La puerta se bloquea cuando el sensor de puerta detecta que se ha cerrado. Si <Cmd sid='door.option.openCondition.useAutoDoor' product='2' /> se establece en <Cmd sid='door.openOnceOn' product='2' />, esta opción no se puede usar.
 
-  * <Cmd sid='door.option.openCondition.useAutoDoor' product='2' />: Si se usa una puerta automática, el relevador puede operar independientemente del estado del sensor de puerta. Si se establece en <Cmd sid='door.openOnceOn' product='2' />, no se podrá usar la opción <Cmd sid='door.openOnce' product='2' />.
+  * <Cmd sid='door.option.openCondition.useAutoDoor' product='2' />: Si utiliza una puerta automática como puerta, el relevador puede operar independientemente del estado del sensor de puerta. Si <Cmd sid='door.openOnce' product='2' /> se establece en <Cmd sid='door.openOnceOn' product='2' />, esta opción no se puede usar.
 
   :::note
 
@@ -128,25 +128,25 @@ En la sección <Cmd sid='common.option' product='2' />, configure opciones adici
 
   :::
 
-* <Cmd sid='door.dualAuthentication' product='2' />: Configura para requerir que dos personas (un usuario regular y un administrador) autentiquen credenciales para abrir la puerta.
+* <Cmd sid='door.dualAuthentication' product='2' />: Configure para requerir que dos personas (un usuario regular y un administrador) se autentiquen con sus credenciales para desbloquear la puerta.
 
   * <Cmd sid='common.device' product='2' />: Selecciona el dispositivo que se usará para la autenticación dual. <Cmd sid='common.device' product='2' />: Selecciona el dispositivo que se usará para la autenticación dual.
 
-  * <Cmd sid='door.schedule' product='2' />: Selecciona el horario para usar la autenticación dual. Si el horario que necesita no está en la lista, haga clic en <Cmd sid='button.plusAddSchedule' product='2' /> para agregarlo.
+  * <Cmd sid='door.schedule' product='2' />: Seleccione el horario para la autenticación dual. Si el horario que necesita no está en la lista, haga clic en <Cmd sid='button.plusAddSchedule' product='2' /> para agregarlo.
 
   * <Cmd sid='door.dualAuthentication.approvalType' product='2' />: Define el orden de la autenticación del administrador.
 
     * <Cmd sid='door.dualAuthentication.approvalType.none' product='2' />: Se requieren dos autenticaciones sin importar el grupo de autenticación.
 
-    * <Cmd sid='door.dualAuthentication.approvalType.last' product='2' />: El usuario general debe autenticarse primero, seguido de un usuario autenticado incluido en el grupo de autenticación establecido.
+    * <Cmd sid='door.dualAuthentication.approvalType.last' product='2' />: Un usuario regular se autentica primero y luego se autentica un usuario del grupo de autenticación seleccionado.
 
-  * <Cmd sid='door.approvalGroup' product='2' />: Define el grupo al que pertenece el administrador. Esta opción está disponible cuando <Cmd sid='door.dualAuthentication.approvalType' product='2' /> se establece en <Cmd sid='door.dualAuthentication.approvalType.last' product='2' />.
+  * <Cmd sid='door.approvalGroup' product='2' />: Defina el grupo al que pertenece el administrador. Esta opción está disponible cuando <Cmd sid='door.dualAuthentication.approvalType' product='2' /> se establece en <Cmd sid='door.dualAuthentication.approvalType.last' product='2' />.
 
-  * <Cmd sid='door.authenticationTimeout' product='2' />: Define el tiempo de espera entre la primera y la segunda autenticación. Si la segunda autenticación no se completa dentro del tiempo establecido, la puerta no se abrirá.
+  * <Cmd sid='door.authenticationTimeout' product='2' />: Define el tiempo de espera entre la primera y la segunda autenticación. Si la segunda autenticación no se completa dentro del tiempo establecido, la puerta no se desbloquea.
 
   :::note
 
-  * Modifique los ajustes en el siguiente menú para cambiar la autenticación dual del dispositivo configurado para los ajustes de límite de ocupación. <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.advancedAc.root' /> → <Cmd sid='zone.occupancy.title' product='2' />
+  * Para cambiar la autenticación dual del dispositivo configurado en los ajustes del límite de ocupación, modifique la configuración en el siguiente menú. <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.advancedAc.root' /> → <Cmd sid='zone.occupancy.title' product='2' />
 
     Para obtener más información sobre la configuración de <Cmd sid='zone.occupancy.title' product='2' />, consulte <DocLink docId='platform/biostar_x/settings-advanced-ac' />.
 
@@ -154,11 +154,11 @@ En la sección <Cmd sid='common.option' product='2' />, configure opciones adici
 
   :::
 
-* <Cmd sid='door.antiTailSensor' product='2' />: Configura para detectar tailgating cuando una persona no autorizada sigue a una autorizada para entrar.
+* <Cmd sid='door.antiTailSensor' product='2' />: Configura para detectar tailgating, en el que una persona no autenticada sigue a una persona autenticada para ingresar.
 
   * <Cmd sid='common.sensor' product='2' />: Selecciona un sensor para detectar tailgating.
 
-* <Cmd sid='door.authDoorControl.title' product='2' />: Permite que la puerta permanezca desbloqueada cuando un usuario autorizado realiza un Double Badge (Double Badge). Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-door-auth-control' />.
+* <Cmd sid='door.authDoorControl.title' product='2' />: Configura la puerta para que permanezca desbloqueada cuando un usuario autorizado presenta la credencial dos veces. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-door-auth-control' />.
 
   :::note
 
@@ -168,25 +168,25 @@ En la sección <Cmd sid='common.option' product='2' />, configure opciones adici
 
 ### Configurar anti-passback {/* #antipassback */}
 
-[Anti-passback](../../reference/glossary#apb) se usa para gestionar el historial de acceso y mejorar la seguridad. Previene situaciones en las que un usuario entrega su tarjeta de entrada a otro después de ingresar y detiene a personas externas que siguen a usuarios con privilegios de acceso.
+[Anti-passback](../../reference/glossary#apb) se usa para gestionar el historial de acceso y mejorar la seguridad. Evita el uso indebido en el que un usuario entra y luego le pasa la tarjeta de acceso a otro usuario, y evita que un intruso que haya seguido a un usuario con privilegios de acceso hacia el interior pueda salir.
 
-Consulta a continuación para completar la configuración en la sección <Cmd sid='door.antiPassBack' product='2' />.
+Consulte a continuación cómo configurar las opciones en la sección <Cmd sid='door.antiPassBack' product='2' />.
 
-* <Cmd sid='common.type' product='2' />: Elige el tipo de anti-passback.
+* <Cmd sid='common.type' product='2' />: Seleccione el tipo de anti-passback.
 
   * <Cmd sid='door.dualAuthentication.approvalType.none' product='2' />: No utiliza la función de anti-passback.
 
-  * <Cmd sid='door.apbType.soft' product='2' />: Durante una violación de anti-passback, se permite la entrada pero se activa una alarma o se crea un registro en **BioStar X**.
+  * <Cmd sid='door.apbType.soft' product='2' />: Si se viola el anti-passback, se permite el acceso, pero se activa una alarma o se crea un registro en **BioStar X**.
 
-  * <Cmd sid='door.apbType.hard' product='2' />: Durante una violación de anti-passback, la entrada no está permitida y se activará una alarma o se creará un registro en **BioStar X**.
+  * <Cmd sid='door.apbType.hard' product='2' />: Si se infringe el anti-passback, no se permite el acceso y se activa una alarma o se crea un registro en **BioStar X**.
 
-* <Cmd sid='door.resetTime' product='2' />: Define el tiempo hasta que se reinicie la función de anti-passback. Admite hasta 7 días (10080 minutos); si se establece en 0, no se reinicia.
+* <Cmd sid='door.resetTime' product='2' />: Defina el tiempo hasta que se inicialice el anti-passback. Esto se puede configurar hasta por 7 días (10080 minutos) y, si se establece en 0, el anti-passback no se inicializa.
 
 :::info
 
-* Funciona únicamente cuando se instalan dispositivos de entrada y salida; si en la sección <Cmd sid='device.info.configuration' product='2' /> la opción <Cmd sid='door.exitDevice' product='2' /> se establece en <Cmd sid='common.none' product='2' />, quedará inutilizable. Para obtener más información sobre cómo configurar el dispositivo de salida, consulte <DocLink inner='#configdoor' />.
+* Esto está disponible solo cuando se instalan dispositivos de entrada y de salida; no está disponible si <Cmd sid='door.exitDevice' product='2' /> está configurado como <Cmd sid='common.none' product='2' /> en la sección <Cmd sid='device.info.configuration' product='2' />. Para obtener más información sobre cómo configurar el dispositivo de salida, consulte <DocLink inner='#configdoor' />.
 
-* La sección <Cmd sid='door.antiPassBack' product='2' /> requiere un dispositivo maestro configurado vía RS-485 y un dispositivo esclavo.
+* Para habilitar la sección <Cmd sid='door.antiPassBack' product='2' />, necesita un dispositivo maestro y un dispositivo esclavo configurados mediante RS-485.
 
 * Si se habilita la sección <Cmd sid='timedAPB.title' product='2' />, <Cmd sid='door.antiPassBack' product='2' /> no estará disponible.
 
@@ -194,32 +194,32 @@ Consulta a continuación para completar la configuración en la sección <Cmd si
 
 ### Configurar anti-passback temporizado {/* #timed-apb */}
 
-Cuando un usuario intenta volver a autenticarse en el mismo dispositivo después de la autenticación de ingreso, la función de anti-passback impide la reautenticación inmediata. La sección <Cmd sid='timedAPB.title' product='2' /> define el tiempo de inicialización de la función de anti-passback para limitar de forma efectiva las entradas frecuentes de los usuarios.
+Cuando un usuario intenta volver a autenticarse en el mismo dispositivo después de la autenticación de acceso, el anti-passback evita la reautenticación inmediata. En la sección <Cmd sid='timedAPB.title' product='2' />, defina el tiempo de inicialización del anti-passback para limitar de forma efectiva las entradas frecuentes de los usuarios.
 
 <Image src='/img/biostarx-setting-door-adding-time-litmit-apb.png' />
 
 * <Cmd sid='timedAPB.field' product='2' />: Selecciona el dispositivo que usará la función de anti-passback temporizado.
 
-* <Cmd sid='door.resetTime' product='2' />: Define el tiempo hasta que se reinicie la función de anti-passback. La unidad de entrada es minutos (min) y el valor predeterminado es 10 minutos. Admite un máximo de 60 minutos.
+* <Cmd sid='door.resetTime' product='2' />: Defina el tiempo hasta que se inicialice el anti-passback. La unidad de entrada es minutos (min) y el valor predeterminado es 10 minutos. El máximo es 60 minutos.
 
-* <Cmd sid='zone.apb.bypassGroup' product='2' />: Selecciona los grupos de acceso que siempre pueden pasar sin estar sujetos al anti-passback temporizado.
+* <Cmd sid='zone.apb.bypassGroup' product='2' />: Seleccione los grupos de acceso que omiten el anti-passback temporizado.
 
 ### Configurar alarmas {/* #alarm */}
 
-En la sección <Cmd sid='door.alarm' product='2' />, configura que se active una alarma o se bloquee el uso del dispositivo cuando la puerta se abra por la fuerza, quede abierta o ocurra una violación de anti-passback. Haz clic en <Cmd sid='button.addplus' product='2' /> en la opción para agregar una alarma.
+En la sección <Cmd sid='door.alarm' product='2' />, configure que se active una alarma o se bloquee el uso del dispositivo cuando la puerta se abra por la fuerza, quede abierta u ocurra una violación de anti-passback. Para agregar una alarma, haga clic en <Cmd sid='button.addplus' product='2' /> para el evento al que desea agregarla.
 
 <Image src='/img/biostarx-setting-door-adding-alarm.png' />
 
-* <Cmd sid='door.heldOpen' product='2' />: Configura las acciones de alarma cuando la puerta quede abierta.
+* <Cmd sid='door.heldOpen' product='2' />: Configure las acciones de alarma cuando la puerta quede abierta.
 
-* <Cmd sid='door.heldOpenTime' product='2' />: Define el tiempo para que suene la alarma cuando la puerta haya estado abierta durante un periodo prolongado. Determina el tiempo máximo que la puerta puede permanecer abierta.
+* <Cmd sid='door.heldOpenTime' product='2' />: Defina el tiempo para que suene la alarma cuando la puerta permanezca abierta durante un periodo prolongado. Determine el tiempo máximo que la puerta puede permanecer abierta.
 
-* <Cmd sid='door.forcedOpen' product='2' />: Configura las acciones de alarma cuando la puerta se abra por la fuerza.
+* <Cmd sid='door.forcedOpen' product='2' />: Configure las acciones de alarma cuando la puerta se abra por la fuerza.
 
-* <Cmd sid='door.antiPassBack' product='2' /> / <Cmd sid='timedAPB.title' product='2' />: Configura las acciones de alarma para violaciones de anti-passback o anti-passback temporizado.
+* <Cmd sid='door.antiPassBack' product='2' /> / <Cmd sid='timedAPB.title' product='2' />: Configure las acciones de alarma cuando ocurra una violación de anti-passback o de anti-passback temporizado.
 
 :::info
 
-La opción <Cmd sid='door.antiPassBack' product='2' /> está disponible únicamente si el dispositivo de salida está registrado.
+La opción <Cmd sid='door.antiPassBack' product='2' /> se puede configurar solo si el dispositivo de salida está registrado.
 
 :::

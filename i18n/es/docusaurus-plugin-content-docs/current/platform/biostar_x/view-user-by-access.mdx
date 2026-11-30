@@ -1,53 +1,53 @@
 ---
 id: view-user-by-access
 title: Administrar Grupos de Acceso
-description: Esta guía muestra cómo consultar usuarios por grupo de acceso y explorar la estructura de permisos de acceso.
+description: Aprenda a ver usuarios por grupo de acceso y a explorar la estructura de permisos de acceso.
 keywords:
   - Usuario
-  - Permiso de acceso
+  - Permisos de acceso
 ---
 
-Esta guía muestra cómo consultar y administrar usuarios basados en grupos de acceso. Usa <Cmd sid='team.tree.accessExplorer' /> para verificar los usuarios registrados por grupo de acceso y explorar la jerarquía de permisos de acceso mediante la estructura de árbol.
+Aprenda a ver y administrar usuarios por grupo de acceso. Use <Cmd sid='team.tree.accessExplorer' /> para ver los usuarios registrados por grupo de acceso y explorar la jerarquía de permisos de acceso en la estructura de árbol.
 
 :::info
 
-Configura la función de control de acceso para verificar las puertas o pisos que pertenecen a un grupo de acceso en <Cmd sid='team.tree.accessExplorer' />. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-access-control' />.
+Para comprobar las puertas o los pisos en un grupo de acceso en <Cmd sid='team.tree.accessExplorer' />, primero debe configurar la función de control de acceso. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-access-control' />.
 
 :::
 
-## Consulta a los usuarios por grupo de acceso {/* #view-user-by-access */}
+## Ver usuarios por grupo de acceso {/* #view-user-by-access */}
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.user' />.
 
-2. Haz clic en la pestaña <Cmd sid='team.tree.accessExplorer' /> en el menú de la estructura de árbol.
+2. En el menú de la estructura de árbol, haga clic en <Cmd sid='team.tree.accessExplorer' />.
 
    <Image src='/img/biostarx-user-access-explorer.png' />
 
-3. Haz clic en el grupo de permisos de acceso deseado en <Cmd sid='team.user.tree.accessExplorerRootName' />.
+3. En <Cmd sid='team.user.tree.accessExplorerRootName' />, haga clic en un grupo de acceso.
 
-Puedes ver los usuarios que pertenecen al grupo de permisos de acceso seleccionado en la lista de usuarios.
+Los usuarios del grupo de acceso seleccionado aparecen en la lista de usuarios.
 
 :::info
 
-Haz clic en <IcAdd /> o <IcMinus /> para expandir o contraer los niveles de acceso o de piso bajo el grupo de acceso.
+Para expandir o contraer los niveles de acceso o los niveles de piso bajo un grupo de acceso, haga clic en <IcAdd /> o <IcMinus />.
 
 :::
 
 ## Conoce la estructura en árbol {/* #learn-tree-view */}
 
-El menú de la estructura de árbol se compone de la siguiente jerarquía.
+El menú de la estructura de árbol tiene la siguiente estructura.
 
 <Treeview />
 
-* El **grupo de acceso** es la capa superior que incluye niveles de acceso, niveles de piso, grupos de usuarios y usuarios. Puedes administrar los permisos de acceso a través del **grupo de acceso**. Consulte <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' /> para obtener más información sobre la creación de grupos de acceso.
+* Un **grupo de acceso** es un grupo de nivel superior que incluye niveles de acceso, niveles de piso, grupos de usuarios y usuarios. Puede administrar los permisos de acceso a través de un **grupo de acceso**. Para obtener más información sobre cómo crear grupos de acceso, consulte <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />.
 
-* El **nivel de acceso** define los horarios en los que los usuarios pueden ingresar y concede permiso para acceder a las puertas durante ese periodo. Consulte <DocLink docId='platform/biostar_x/settings-access-control-manage-access-level' /> para obtener más información sobre la creación de niveles de acceso.
+* Un **nivel de acceso** define cuándo los usuarios pueden acceder y concede permiso para acceder a las puertas durante ese periodo. Para obtener más información sobre cómo crear niveles de acceso, consulte <DocLink docId='platform/biostar_x/settings-access-control-manage-access-level' />.
 
-* Puedes gestionar los pisos a los que los usuarios pueden acceder mediante ascensores a través del **nivel de piso**. Consulte <DocLink docId='platform/biostar_x/settings-access-control-manage-floor-level' /> para obtener más información sobre la creación de niveles de piso.
+* Use un **nivel de piso** para administrar los pisos a los que los usuarios pueden acceder mediante el elevador. Para obtener más información sobre cómo crear niveles de piso, consulte <DocLink docId='platform/biostar_x/settings-access-control-manage-floor-level' />.
 
-* El **horario** es una función que opera de forma eficaz el control de acceso y la gestión de asistencia mediante la configuración de horarios de acceso y festivos. Consulte <DocLink docId='platform/biostar_x/settings-schedule' /> para obtener más información sobre cómo registrar horarios.
+* Un **horario** es una función que establece horarios de acceso y de días festivos para ejecutar el control de acceso y Time & Attendance de forma eficiente. Para obtener más información sobre cómo registrar horarios, consulte <DocLink docId='platform/biostar_x/settings-schedule' />.
 
-* Puedes registrar ascensores y gestionar los pisos accesibles a través de ellos. Para obtener más información sobre cómo registrar un ascensor, consulte <DocLink docId='platform/biostar_x/settings-elevators-add' />.
+* Puede registrar **elevadores** y administrar los pisos a los que los usuarios pueden acceder mediante el elevador. Para obtener más información sobre cómo registrar un ascensor, consulte <DocLink docId='platform/biostar_x/settings-elevators-add' />.
 
 :::info
 

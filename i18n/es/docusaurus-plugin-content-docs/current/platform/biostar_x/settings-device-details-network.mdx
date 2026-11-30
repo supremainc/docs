@@ -1,7 +1,7 @@
 ---
 id: settings-device-details-network
-title: Configuración de Red
-description: Directrices para la configuración de red, como TCP/IP, RS-485 y la comunicación con el servidor para el dispositivo.
+title: Configurar la Red
+description: Aprenda a configurar los ajustes de red del dispositivo, como TCP/IP, RS-485 y la comunicación con el servidor.
 keywords:
   - Dispositivo
   - Red
@@ -12,7 +12,7 @@ keywords:
   - Esclavo inteligente
 ---
 
-A continuación se muestran los ajustes de red del dispositivo registrado. En la sección <Cmd sid='device.info.network' product='2' />, configure la red TCP/IP, RS-485 y la comunicación con el servidor del dispositivo.
+Aprenda a configurar los ajustes de red de un dispositivo registrado. La sección <Cmd sid='device.info.network' product='2' /> le permite configurar los ajustes de red del dispositivo, como TCP/IP, RS-485 y la comunicación con el servidor.
 
 <Image src='/img/biostarx-setting-device-edit-network.png' />
 
@@ -26,7 +26,7 @@ A continuación se muestran los ajustes de red del dispositivo registrado. En la
 
 ## Ajustes de TCP/IP
 
-En el grupo <Cmd sid='device.info.tcpIpSetting' product='2' />, configure la dirección IP del dispositivo.
+El grupo <Cmd sid='device.info.tcpIpSetting' product='2' /> le permite configurar la dirección IP del dispositivo.
 
 :::info
 
@@ -36,11 +36,11 @@ Para obtener más información sobre la configuración de la dirección IP al re
 
 ### Ajustes de IP dinámica
 
-Seleccione la casilla de la opción <Cmd sid='device.info.useDhcp' product='2' /> para configurar el dispositivo con IP dinámica. El dispositivo recibirá automáticamente una dirección IP del servidor DHCP, la cual puede cambiar. En ese caso, la dirección IP del dispositivo puede cambiar.
+Para configurar el dispositivo para que use IP dinámica, seleccione la casilla <Cmd sid='device.info.useDhcp' product='2' />. El dispositivo recibe automáticamente una dirección IP del servidor DHCP. En este caso, la dirección IP del dispositivo puede cambiar.
 
 ### Ajustes de IP estática
 
-Desactive la casilla de la opción <Cmd sid='device.info.useDhcp' product='2' /> para asignar una dirección IP estática al dispositivo. Ingrese la información de red del dispositivo en los campos siguientes. 
+Para configurar una dirección IP estática para el dispositivo, desmarque la casilla <Cmd sid='device.info.useDhcp' product='2' />. Ingrese la información de red del dispositivo en los campos siguientes. 
 
 * <Cmd sid='device.info.ipAddress' product='2' />: Ingrese la dirección IP del dispositivo. Ingrese la dirección IP en el formato `xxx.xxx.xxx.xxx`. Cada octeto debe ser un número de 0 a 255.
 
@@ -54,7 +54,7 @@ Desactive la casilla de la opción <Cmd sid='device.info.useDhcp' product='2' />
 
 <details>
 
-<summary>Ver dispositivos y versiones de firmware que pueden aceptar direcciones de servidor DNS</summary>
+<summary>Ver dispositivos y versiones de firmware que admiten ingresar una dirección de servidor DNS</summary>
 
 * Firmware BioStation 3 Max v1.0.0 o posterior
 
@@ -86,11 +86,11 @@ Desactive la casilla de la opción <Cmd sid='device.info.useDhcp' product='2' />
 
 ## Ajustes de LAN inalámbrica
 
-En el grupo <Cmd sid='device.info.wlan' product='2' />, active o desactive los ajustes de LAN inalámbrica del dispositivo. Los ajustes detallados están disponibles en la guía del usuario del dispositivo.
+En el grupo <Cmd sid='device.info.wlan' product='2' />, puede activar o desactivar la LAN inalámbrica del dispositivo. Puede configurar estos detalles en el dispositivo; para obtener más información, consulte la guía del usuario del dispositivo.
 
 :::info
 
-Consulte los siguientes dispositivos que admiten ajustes de LAN inalámbrica:
+Para los dispositivos que admiten ajustes de LAN inalámbrica, consulte a continuación.
 
 * BioStation 2
 
@@ -104,9 +104,9 @@ Consulte los siguientes dispositivos que admiten ajustes de LAN inalámbrica:
 
 ## Ajustes de comunicación con el servidor
 
-En el grupo <Cmd sid='device.info.server' product='2' />, configure cómo se comunica el dispositivo con el servidor **BioStar X**.
+En el grupo <Cmd sid='device.info.server' product='2' />, puede configurar cómo se comunica el dispositivo con el servidor **BioStar X**.
 
-* <Cmd sid='device.info.deviceToServerConnection' product='2' />: Al seleccionar esta opción, ingrese la dirección IP y el número de puerto del servidor **BioStar X** al que se conectará el dispositivo.
+* <Cmd sid='device.info.deviceToServerConnection' product='2' />: Seleccione esta opción para ingresar la dirección IP y el número de puerto del servidor **BioStar X** al que se conecta el dispositivo.
 
 * <Cmd sid='device.info.serverIP' product='2' />: Ingrese la dirección IP o el nombre de dominio del servidor **BioStar X**.
 
@@ -114,13 +114,13 @@ En el grupo <Cmd sid='device.info.server' product='2' />, configure cómo se com
 
 :::tip
 
-Esta función es útil cuando cambia la dirección IP del servidor **BioStar X**. Si configura previamente esta opción en varios dispositivos antes de cambiar la dirección IP del servidor, los dispositivos se conectarán automáticamente a la dirección IP actualizada.
+Esta función es útil cuando cambia la dirección IP del servidor **BioStar X**. Si configura esta opción en varios dispositivos antes de cambiar la dirección IP del servidor **BioStar X**, los dispositivos se conectarán automáticamente a la dirección IP actualizada.
 
 :::
 
 <details>
 
-<summary>Ver dispositivos y versiones de firmware que permiten ingresar nombres de dominio en <Cmd sid='device.info.serverIP' product='2' /></summary>
+<summary>Ver dispositivos y versiones de firmware que permiten ingresar un dominio en <Cmd sid='device.info.serverIP' product='2' /></summary>
 
 * Firmware BioStation 3 Max v1.0.0 o posterior
 
@@ -156,17 +156,17 @@ Esta función es útil cuando cambia la dirección IP del servidor **BioStar X**
 
 ## Configuración de comunicación serial
 
-En el grupo <Cmd sid='device.info.serialSetting' product='2' />, configure el modo, el rendimiento de transmisión y la visualización de resultados de autenticación para dispositivos conectados mediante RS-485.
+En el grupo <Cmd sid='device.info.serialSetting' product='2' />, puede configurar el modo, la velocidad de transmisión y los resultados de autenticación que se mostrarán para dispositivos conectados mediante RS-485.
 
 * <Cmd sid='device.info.rs485' product='2' />: Configure el modo RS-485.
 
-* <Cmd sid='device.info.baudRate' product='2' />: Configure el rendimiento de comunicación RS-485.
+* <Cmd sid='device.info.baudRate' product='2' />: Configure la velocidad de comunicación RS-485.
 
 * <Cmd sid='device.info.osdpAuthResult' product='2' />: Seleccione el resultado de autenticación que se mostrará en la pantalla del dispositivo cuando se utilice con un controlador de terceros.
 
-  * <Cmd sid='device.info.osdpControllerResult' product='2' />: Permite mostrar en el dispositivo el resultado de autenticación del controlador de terceros.
+  * <Cmd sid='device.info.osdpControllerResult' product='2' />: Muestra en el dispositivo el resultado de autenticación del controlador de terceros.
 
-  * <Cmd sid='device.info.osdpDeviceResult' product='2' />: Permite mostrar el resultado de autenticación del propio dispositivo.
+  * <Cmd sid='device.info.osdpDeviceResult' product='2' />: Muestra el resultado de autenticación del dispositivo.
 
 :::info
 
@@ -176,19 +176,19 @@ La opción <Cmd sid='device.info.osdpAuthResult' product='2' /> se habilita cuan
 
 ## Ajustes de esclavo inteligente
 
-En el grupo <Cmd sid='device.info.intelligentPD' product='2' />, cuando un usuario se autentica con huella digital en un entorno donde los dispositivos Suprema están conectados a controladores de terceros, el resultado de la autenticación se envía como datos de tarjeta OSDP (Open Supervised Device Protocol) para admitir numerosos emparejamientos 1:1 o 1:N.
+En el grupo <Cmd sid='device.info.intelligentPD' product='2' />, configure el dispositivo para enviar el resultado como datos de tarjeta de [Open Supervised Device Protocol (OSDP)](../../reference/glossary#osdp) cuando un usuario se autentique con una huella digital en un dispositivo Suprema conectado a un controlador de terceros. Esto admite múltiples coincidencias 1:1 o 1:N.
 
-* <Cmd sid='device.info.ipdUseFailCode' product='2' />: Cuando utilice el esclavo inteligente, si ocurre una excepción, como un fallo de autenticación, ingrese el código de excepción en formato decimal (0-18446744073709551615) o hexadecimal (0-FFFFFFFFFFFFFFFF) para registrar un log preciso. El valor hexadecimal puede introducirse con números o letras.
+* <Cmd sid='device.info.ipdUseFailCode' product='2' />: Para registrar registros precisos cuando se produzca una excepción, como un fallo de autenticación, al usar el esclavo inteligente, ingrese el código de excepción en formato decimal (0 a 18446744073709551615) o hexadecimal (0 a FFFFFFFFFFFFFFFF). Los valores hexadecimales pueden contener números y letras.
 
   <Image src='/img/biostarx-setting-device-edit-network-exception-code.png' />
 
-* <Cmd sid='device.info.ipdCardFormat' product='2' />: Permite enviar el ID de tarjeta o el ID de usuario tras una autenticación exitosa.
+* <Cmd sid='device.info.ipdCardFormat' product='2' />: Seleccione si desea emitir el ID de la tarjeta o el ID de usuario cuando la autenticación sea exitosa.
 
-* <Cmd sid='device.info.ipdOsdpID' product='2' />: Ingrese la dirección OSDP del dispositivo. Debe ser un número entre 0 y 126.
+* <Cmd sid='device.info.ipdOsdpID' product='2' />: Ingrese la dirección OSDP del dispositivo. Ingrese un número del 0 al 126.
 
 :::info
 
-* Puede introducir datos de hasta 8 bytes en <Cmd sid='device.info.ipdUseFailCode' product='2' />.
+* Ingrese hasta 8 bytes de datos para <Cmd sid='device.info.ipdUseFailCode' product='2' />.
 
 * La opción <Cmd sid='device.info.intelligentPD' product='2' /> se habilita cuando la opción <Cmd sid='device.info.rs485' product='2' /> está configurada en <Cmd sid='device.rs485.default' product='2' />.
 

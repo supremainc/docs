@@ -1,30 +1,30 @@
 ---
 id: migration-face
 title: Migracion Visual Face
-description: Actualice las caras registradas en la versión anterior de BioStar X para mejorar el rendimiento de autenticación mediante el algoritmo más reciente.
+description: Actualice los rostros registrados en una versión anterior de BioStar X al algoritmo más reciente para mejorar el rendimiento de reconocimiento.
 keywords:
   - Rostro
   - Migración
   - Autenticación facial
 ---
 
-Actualice las caras registradas en la versión anterior de **BioStar X** para mejorar el rendimiento de autenticación mediante el algoritmo más reciente. El protocolo de sincronización se ha mejorado para transmitir solo plantillas, excluyendo las imágenes reales durante la sincronización de usuarios. Además, esto ayuda a reducir significativamente el tiempo de sincronización y a prevenir problemas relacionados con la privacidad.
+Actualice los rostros registrados en una versión anterior de **BioStar X** al algoritmo más reciente para mejorar el rendimiento de reconocimiento. Se mejoró el protocolo para enviar solo plantillas, excluyendo las imágenes faciales, durante la sincronización de usuarios, lo que reduce en gran medida el tiempo de sincronización y evita problemas relacionados con la privacidad.
 
 ## Antes de comenzar
 
-Antes de ejecutar la función de migración de caras, revise los siguientes puntos.
+Antes de ejecutar la función de migración de rostros, revise lo siguiente.
 
 :::note
 
 **¿Qué es la migración de caras?**
 
-Es una función que genera dos tipos de plantillas faciales a partir de las imágenes de usuario ya almacenadas en el servidor de BioStar X. Ejecute <Cmd sid='team.menu.faceMigration' /> para sincronizar solo la plantilla de autenticación facial durante la sincronización de usuarios.
+Esta función genera dos tipos de plantillas faciales a partir de las imágenes de usuario ya almacenadas en el servidor de BioStar X. Para sincronizar rostros solo como plantillas durante la sincronización de usuarios, ejecute <Cmd sid='team.menu.faceMigration' />.
 
 :::
 
-### Dispositivos y versiones de firmware compatibles
+### Modelos de dispositivo y versiones de firmware compatibles
 
-Consulte la lista a continuación para conocer los dispositivos que pueden sincronizar la cara con la plantilla.
+Para consultar la lista de dispositivos que pueden sincronizar rostros como plantillas, vea la lista a continuación.
 
 * Firmware BioStation 3 Max v1.0.0 o posterior
 
@@ -36,39 +36,39 @@ Consulte la lista a continuación para conocer los dispositivos que pueden sincr
 
 <details>
 
-<summary>**Aviso sobre el fin de soporte del firmware FaceStation F2 v1.x.x**</summary>
+<summary>**Aviso: se descontinuó el soporte del firmware v1.x.x de FaceStation F2**</summary>
 
-**BioStar X** optimizó el rendimiento de la sincronización al cambiar para enviar solo plantillas al sincronizar la cara del usuario con el dispositivo. Por lo tanto, el soporte para el firmware FaceStation F2 v1.x.x, que solo puede extraer plantillas desde el dispositivo, se descontinuará. Si actualmente utiliza el firmware FaceStation F2 versión 1.x.x, actualice al firmware más reciente para usar **BioStar X** con FaceStation F2.
+**BioStar X** optimizó el rendimiento de la sincronización enviando solo plantillas al sincronizar el rostro de un usuario con un dispositivo. Por lo tanto, se descontinuó el soporte del firmware v1.x.x de FaceStation F2, que solo puede extraer plantillas en el dispositivo. Si actualmente utiliza el firmware FaceStation F2 v1.x.x, actualice al firmware más reciente para usar **BioStar X** con FaceStation F2.
 
-Puede descargar el firmware más reciente desde el [Centro de descargas de Suprema](https://download.supremainc.com/).
+Descargue el firmware más reciente desde el [Centro de descargas de Suprema](https://download.supremainc.com/).
 
 </details>
 
 ### Notas sobre los tipos de plantillas faciales
 
-Diferencias en los tipos de plantillas faciales para BioStation 3 Max, BioEntry W3, BioStation 3 y FaceStation F2.
+BioStation 3 Max, BioEntry W3 y BioStation 3 utilizan un tipo de plantilla facial diferente al de FaceStation F2.
 
-* **Tipo NPU**: BioStation 3 Max, BioEntry W3, BioStation 3
+* **Tipo de NPU**: BioStation 3 Max, BioEntry W3, BioStation 3
 
-* **Tipo GPU**: FaceStation F2
+* **Tipo de GPU**: FaceStation F2
 
 :::note
 
 * **Tiempo de sincronización entre dispositivos con diferentes tipos de plantillas faciales**
 
-  Antes de ejecutar <Cmd sid='team.menu.faceMigration' />, tenga en cuenta que si agrega BioStation 3 Max, BioEntry W3 o BioStation 3 a un entorno que anteriormente solo utilizaba FaceStation F2 y luego sincroniza, el tipo de plantilla cambiará y se extraerán plantillas de tipo NPU de las imágenes. Esto puede llevar bastante tiempo, dependiendo del número de rostros registrados en el servidor.
+  Antes de ejecutar <Cmd sid='team.menu.faceMigration' />, si agrega BioStation 3 Max, BioEntry W3 o BioStation 3 a un entorno solo de FaceStation F2 y sincroniza, cambia el tipo de plantilla. Las plantillas de tipo NPU se extraen a partir de imágenes, por lo que esto puede tardar bastante tiempo según la cantidad de rostros registrados en el servidor.
 
-* **Recomendaciones para registrar caras en BioStar X**
+* **Recomendado: registrar rostros en BioStar X**
 
-  Al registrar caras sin usar la opción **Store Face Image** en el dispositivo, solo se sincroniza la plantilla con **BioStar X**. Como resultado, no se puede sincronizar a dispositivos con tipos de plantillas faciales diferentes. Por lo tanto, se recomienda registrar las caras mediante **BioStar X**.
+  Si registra un rostro en un dispositivo con la opción **Store Face Image** desactivada, solo se sincroniza la plantilla con **BioStar X**, por lo que el rostro no se puede sincronizar con dispositivos con un tipo de plantilla facial diferente; por lo tanto, recomendamos registrar los rostros en **BioStar X**.
 
 :::
 
-### Avisos relacionados con dispositivos
+### Notas relacionadas con los dispositivos
 
-Al exportar archivos de datos desde FaceStation F2 y BioStation 3, los archivos solo se pueden exportar con versiones de firmware superiores a las siguientes:
+El archivo de datos de usuario exportado desde **BioStar X** contiene solo plantillas sin imágenes, por lo que no puede importar el archivo de datos de usuario a FaceStation F2 y BioStation 3 que ejecuten un firmware anterior.
 
-El archivo de datos de usuario exportado desde **BioStar X** contiene solo plantillas sin imágenes, por lo que no se puede importar en FaceStation F2 y BioStation 3 que utilizan firmware existente.
+Por lo tanto, FaceStation F2 y BioStation 3 solo pueden exportar archivos de datos con las siguientes versiones de firmware o posteriores.
 
 * Firmware FaceStation F2 v2.2.0 o posterior
 
@@ -76,11 +76,11 @@ El archivo de datos de usuario exportado desde **BioStar X** contiene solo plant
 
 :::caution
 
-Al utilizar FaceStation F2 o BioStation 3, se recomienda actualizar a la versión de firmware más reciente. Puede descargar el firmware más reciente desde el [Centro de descargas de Suprema](https://download.supremainc.com/).
+Si utiliza FaceStation F2 o BioStation 3, considere actualizar a la versión de firmware más reciente. Descargue el firmware más reciente desde el [Centro de descargas de Suprema](https://download.supremainc.com/).
 
 :::
 
-## Cómo realizar la migración de caras
+## Ejecutar la migración de rostros
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.user' />.
 
@@ -92,11 +92,11 @@ Al utilizar FaceStation F2 o BioStation 3, se recomienda actualizar a la versió
 
    <Image src='/img/biostarx-user-face-migration-warning.png' width='60%' />
 
-Migración de caras en curso. Cuando la migración de caras finalice, aparecerá una ventana emergente con los resultados. Mostrará el número total de caras registradas, así como la cantidad de caras migradas correctamente y las que fallaron.
+Ejecute la migración de caras. Cuando se complete la migración de caras, aparecerá una ventana emergente que muestra el número total de caras, así como los conteos de éxitos y fallas.
 
-* Después de una migración exitosa, sincronice la información del usuario con el dispositivo para aplicar los cambios. Para obtener más información sobre cómo transferir la información del usuario al dispositivo, consulte <DocLink docId='platform/biostar_x/transfer-user-info-to-device' />.
+* Después de que la migración se realice correctamente, sincronice la información de los usuarios con el dispositivo para aplicar los cambios. Para obtener más información sobre cómo transferir la información del usuario al dispositivo, consulte <DocLink docId='platform/biostar_x/transfer-user-info-to-device' />.
 
-* Si la migración de caras falla, descargue una lista de usuarios fallidos en un archivo CSV. Para eliminar todos los rostros cuya migración falló, haga clic en <Cmd sid='common.delete' />.
+* Si la migración de caras falla, puede descargar la lista de usuarios cuya migración falló como un archivo CSV. Para eliminar todos los rostros cuya migración falló, haga clic en <Cmd sid='common.delete' />.
 
 :::info
 
@@ -104,7 +104,7 @@ Migración de caras en curso. Cuando la migración de caras finalice, aparecerá
 
 * No salga de la página actual mientras la migración esté en curso.
 
-* Cuanto mayor sea el tamaño de las imágenes faciales registradas por usuario, más tiempo tomará generar las plantillas.
+* Según el usuario, las imágenes faciales registradas de mayor tamaño pueden tardar más en generar plantillas.
 
 * Para aproximadamente 1,000 caras, el proceso tarda alrededor de 18 minutos, aunque puede variar según el rendimiento del servidor.
 

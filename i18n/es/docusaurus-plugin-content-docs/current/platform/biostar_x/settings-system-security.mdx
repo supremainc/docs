@@ -1,17 +1,17 @@
 ---
 id: settings-system-security
 title: Mejorar la Seguridad del Sistema
-description: Mejore la seguridad del sistema configurando la política de contraseñas, el cifrado de datos personales y la seguridad de comunicación entre dispositivos en BioStar X.
+description: Mejore la seguridad del sistema configurando las políticas de contraseñas de BioStar X, el cifrado de datos personales y la comunicación segura entre dispositivos.
 keywords:
-  - Seguridad del sistema
+  - Seguridad del Sistema
   - Cifrado
 ---
 
-Configure los ajustes de seguridad de **BioStar X** según la política de seguridad de la organización. Configure de forma selectiva la política de contraseñas, el cifrado de datos personales, la seguridad de comunicación entre dispositivos y el control de accesos concurrentes.
+Configure los ajustes de seguridad en **BioStar X** para que coincidan con las políticas de seguridad de su organización. Opcionalmente, puede configurar las políticas de contraseñas, el cifrado de datos personales, la comunicación segura entre dispositivos y el control de inicio de sesión simultáneo.
 
 :::info
 
-Verifique la política y las regulaciones de seguridad de la organización antes de mejorar la seguridad del sistema.
+Revise las políticas y regulaciones de seguridad de su organización antes de reforzar la seguridad del sistema.
 
 :::
 
@@ -21,100 +21,100 @@ Verifique la política y las regulaciones de seguridad de la organización antes
 
 2. Haga clic en <Cmd sid='setting.menu.system.root' /> → <Cmd sid="setting.systemSecurity" product='2' /> en la barra lateral izquierda.
 
-3. Configure cada elemento relacionado con la seguridad.
+3. Configure cada opción relacionada con la seguridad.
 
-   * <Cmd sid='setting.systemSecurity.loginPassword' product='2' />: Configure el nivel de seguridad relacionado con la contraseña de inicio de sesión. Para obtener más información, consulte <DocLink inner='#password-policy-configuration' />.
+   * <Cmd sid='setting.systemSecurity.loginPassword' product='2' />: Establece el nivel de seguridad de las contraseñas de inicio de sesión. Para obtener más información, consulte <DocLink inner='#password-policy-configuration' />.
 
-   * <Cmd sid='setting.server.secure.comm.title' product='2' />: Mejore la seguridad de comunicación entre la información personal y los dispositivos. Para obtener más información, consulte <DocLink inner='#advanced-security-configuration' />.
+   * <Cmd sid='setting.server.secure.comm.title' product='2' />: Refuerza la protección de datos personales y la comunicación segura entre dispositivos. Para obtener más información, consulte <DocLink inner='#advanced-security-configuration' />.
 
-   * <Cmd sid='setting.systemSecurity.sessionSecurity' product='2' />: Mejore la seguridad de la sesión. Para obtener más información, consulte <DocLink inner='#session-security-configuration' />.
+   * <Cmd sid='setting.systemSecurity.sessionSecurity' product='2' />: Mejora la seguridad de la sesión. Para obtener más información, consulte <DocLink inner='#session-security-configuration' />.
 
 4. Para guardar la configuración, haga clic en <Cmd sid="button.apply" product='2' /> en la esquina inferior derecha de la pantalla.
 
 :::info
 
-Solo la primera cuenta de administrador con ID **1** puede usar el menú <Cmd sid='setting.server.secure.comm.title' product='2' />.
+Solo la cuenta de administrador inicial con ID **1** puede usar el menú <Cmd sid="setting.server.secure.comm.title" product='2' />.
 
 :::
 
 ## Configurar la política de contraseñas {/* #password-policy-configuration */}
 
-La sección <Cmd sid='setting.systemSecurity.loginPassword' product='2' /> establece el nivel de seguridad relacionado con la contraseña de inicio de sesión. Configure la política de contraseñas según los requisitos de seguridad de la organización.
+En la sección <Cmd sid='setting.systemSecurity.loginPassword' product='2' />, configure el nivel de seguridad de las contraseñas de inicio de sesión. Configure la política de contraseñas de acuerdo con los requisitos de seguridad de su organización.
 
 <Image src='/img/biostarx-settings-system-security-password.png' className='none' />
 
 ### Configurar la complejidad de la contraseña
 
-Configure la complejidad de las contraseñas de los usuarios. Ajuste el control deslizante de la opción <Cmd sid='setting.server.passwordLevel' product='2' /> para definir el nivel de seguridad.
+Configure la complejidad de las contraseñas de los usuarios. Para configurar el nivel de seguridad, ajuste el control deslizante de la opción <Cmd sid="setting.server.passwordLevel" product='2' />.
 
-* <Cmd sid='setting.server.passwordLevelDefault' product='2' />: Permite ingresar hasta 32 caracteres.
+* <Cmd sid="setting.server.passwordLevelDefault" product='2' />: La contraseña puede tener hasta 32 caracteres.
 
-* <Cmd sid='setting.server.passwordLevelMedium' product='2' />: Al establecer una contraseña, se requiere una combinación de 8 a 32 caracteres alfabéticos (mayúsculas o minúsculas) y números.
+* <Cmd sid="setting.server.passwordLevelMedium" product='2' />: La contraseña debe tener entre 8 y 32 caracteres y combinar letras (mayúsculas o minúsculas) y números.
 
-* <Cmd sid='setting.server.passwordLevelStrong' product='2' />: Al establecer una contraseña, se requiere una combinación de 10 a 32 caracteres alfabéticos (mayúsculas y minúsculas, con al menos una mayúscula), números y caracteres especiales.
+* <Cmd sid="setting.server.passwordLevelStrong" product='2' />: La contraseña debe tener entre 10 y 32 caracteres y combinar letras (mayúsculas y minúsculas, con al menos una letra mayúscula), números y caracteres especiales.
 
 ### Configurar el ciclo de cambio de contraseña
 
-Para limitar el período de uso de las contraseñas, cambie el botón de la opción <Cmd sid='setting.systemSecurity.passwordUpdateCycle' product='2' /> al estado <Cmd sid='common.active' product='2' />. Los usuarios deben cambiar su contraseña periódicamente según lo establecido. Si se supera el ciclo de cambio de contraseña, aparecerá un mensaje solicitando el cambio durante el inicio de sesión.
+Para limitar el período de validez de la contraseña, haga clic en el interruptor de la opción <Cmd sid="setting.systemSecurity.passwordUpdateCycle" product='2' /> y configúrelo en <Cmd sid="common.active" product='2' />. Los usuarios deben cambiar su contraseña según el intervalo que usted establezca. Si se excede el ciclo de cambio de contraseña, aparecerá un mensaje solicitando el cambio al iniciar sesión.
 
 :::info
 
-Puede configurarse de 1 a 180 días.
+El período puede ser de 1 a 180 días.
 
 :::
 
-### Configurar el límite de intentos fallidos de inicio de sesión
+### Configurar límites de intentos fallidos de inicio de sesión
 
-Configure la cantidad de intentos fallidos permitidos y el tiempo de restricción de inicio de sesión. Si se supera la cantidad de intentos definida en la opción <Cmd sid='setting.systemSecurity.allowLoginFailed' product='2' />, no podrá iniciar sesión durante un tiempo limitado después de ingresar una contraseña incorrecta.
+Puede configurar la cantidad permitida de intentos fallidos de contraseña y el tiempo de restricción de inicio de sesión. Si ingresa la contraseña incorrectamente más veces que el número establecido en la opción <Cmd sid="setting.systemSecurity.allowLoginFailed" product='2' />, no podrá iniciar sesión durante el tiempo de restricción.
 
 :::info
 
-Esta opción está activada de forma predeterminada y restringe el inicio de sesión durante 10 minutos después de 100 intentos fallidos. Ajuste los valores o desactívelos según sea necesario.
+Esta opción está activada de forma predeterminada y el inicio de sesión se restringe durante 10 minutos después de 100 fallos. Puede ajustar los valores o desactivarla según sea necesario.
 
 :::
 
-### Configurar el límite de cambio de contraseña
+### Establecer límites de cambio de contraseña
 
-Para limitar la cantidad de cambios de contraseña que un usuario puede realizar en un día, cambie el botón de la opción <Cmd sid='setting.systemSecurity.allowPasswordChange' product='2' /> al estado <Cmd sid='common.active' product='2' />. Los usuarios pueden cambiar la contraseña hasta el número especificado de veces.
+Para limitar los cambios diarios de contraseña, active el interruptor en la opción <Cmd sid="setting.systemSecurity.allowPasswordChange" product='2' /> para establecerla en <Cmd sid="common.active" product='2' />. Los usuarios pueden cambiar la contraseña hasta el número que establezca.
 
 :::info
 
-Puede configurarse hasta un máximo de 10 veces.
+El máximo es de 10 cambios por día.
 
 :::
 
-## Ajustes de seguridad avanzados {/* #advanced-security-configuration */}
+## Configurar seguridad avanzada {/* #advanced-security-configuration */}
 
-En la sección <Cmd sid='setting.server.secure.comm.title' product='2' />, puede mejorar la seguridad de la información personal y la comunicación entre dispositivos.
+En la sección <Cmd sid='setting.server.secure.comm.title' product='2' />, puede reforzar la protección de datos personales y la comunicación segura entre dispositivos.
 
 <Image src='/img/biostarx-settings-system-security-advanced.png' className='none' />
 
 :::info
 
-La sección <Cmd sid='setting.server.secure.comm.title' product='2' /> se activa solo cuando inicia sesión con la cuenta inicial de administrador.
+La sección <Cmd sid='setting.server.secure.comm.title' product='2' /> se habilita solo cuando inicia sesión con la cuenta inicial de administrador.
 
 :::
 
-### Mejorar la protección de datos personales
+### Reforzar la protección de datos personales
 
-Para minimizar el riesgo de filtraciones de datos, configure las siguientes opciones para cifrar la información personal sensible.
+Para minimizar el riesgo de vulneraciones de datos mediante el cifrado de datos personales confidenciales, configure las siguientes opciones.
 
 * <Cmd sid='setting.sever.secure.comm.encrypt.db' product='2' />
 
-  * <Cmd sid='common.use' product='2' />: Cifra y almacena los datos personales del usuario, incluidos los datos de credenciales.
+  * <Cmd sid="common.use" product='2' />: Almacena los datos personales del usuario, incluidos los datos de credenciales, en forma cifrada.
 
-  * <Cmd sid='common.notUse' product='2' />: Almacena la información personal del usuario sin cifrado. Los datos que ya están cifrados se almacenarán descifrados y los nuevos datos no se cifrarán.
+  * <Cmd sid="common.notUse" product='2' />: Almacena los datos personales del usuario sin cifrado. Los datos que ya están cifrados se almacenan descifrados y los nuevos datos no se cifran.
 
-* <Cmd sid='setting.server.secure.comm.encryption_key_db' product='2' />: Se utiliza para cifrar o descifrar la información almacenada en la base de datos y proteger de forma segura la información personal del usuario. Haga clic en <Cmd sid="setting.server.secure.comm.key_change" product='2' /> y establezca un nuevo valor de clave de cifrado. Cambiar la clave de cifrado vuelve a cifrar los datos que previamente estaban cifrados.
+* <Cmd sid="setting.server.secure.comm.encryption_key_db" product='2' />: Se utiliza al cifrar o descifrar la información almacenada en la base de datos para proteger los datos personales del usuario. Haga clic en <Cmd sid="setting.server.secure.comm.key_change" product='2' /> y establezca un nuevo valor de clave de cifrado. Cuando cambia la clave de cifrado, los datos previamente cifrados se vuelven a cifrar.
 
 :::info
 
-* No inicie el servidor de forma forzada durante el proceso de cifrado o descifrado de la base de datos de datos personales. Pueden producirse errores como fallos de inicio de sesión o corrupción de datos. Puede tardar cierto tiempo según el tamaño de la base de datos y el rendimiento del servidor.
+* No fuerce el reinicio del servidor mientras la función de cifrado o descifrado de la base de datos de datos personales está en ejecución. Pueden producirse errores como fallos de inicio de sesión o corrupción de datos. Esto puede tardar un tiempo según el tamaño de la base de datos y el rendimiento del servidor.
 
   <details>
-  <summary>Ver los elementos de cifrado de datos personales</summary>
+  <summary>Ver las entradas de cifrado de datos personales</summary>
 
-  * Imagen de perfil
+  * Imágenes de perfil
 
   * ID Usuario
 
@@ -124,7 +124,7 @@ Para minimizar el riesgo de filtraciones de datos, configure las siguientes opci
 
   * USER IP
 
-  * Información de correo electrónico del remitente y de los destinatarios
+  * Información de correo electrónico del remitente y del destinatario
 
   * ID Inicio Sesión
 
@@ -138,23 +138,23 @@ Para minimizar el riesgo de filtraciones de datos, configure las siguientes opci
 
   * Clave de layout de tarjeta inteligente
 
-  * Información personalizada para usuario y visitante
+  * Información personalizada para usuarios y visitantes
 
-  * Archivos de registros de imágenes
+  * Archivo de registro de imagen
 
   </details>
 
-* Puede introducir <Cmd sid='setting.server.secure.comm.encryption_key_db' product='2' /> utilizando caracteres alfanuméricos y símbolos, para un total de 32 caracteres.
+* <Cmd sid="setting.server.secure.comm.encryption_key_db" product='2' /> acepta 32 caracteres, usando letras, números y símbolos.
 
-* Después de actualizar a la versión 1.0.3, el sistema cifra los nuevos registros de auditoría sin importar la opción <Cmd sid="setting.sever.secure.comm.encrypt.db" product='2' />.
+* Después de actualizar a la versión 1.0.3, los registros de auditoría recién creados se almacenan cifrados independientemente de la configuración de la opción <Cmd sid="setting.sever.secure.comm.encrypt.db" product='2' />.
 
 :::
 
 ### Configurar la comunicación segura entre dispositivos {/* #communicationByDevice */}
 
-Proteja la comunicación entre el servidor **BioStar X** y los dispositivos de control de acceso con certificados para mejorar la seguridad. Un sistema **BioStar X** recién instalado establece la opción <Cmd sid="setting.sever.secure.comm.menu" product='2' /> en <Cmd sid="common.use" product='2' /> de forma predeterminada. No requiere pasos adicionales de activación. Al actualizar un sistema existente, mantiene los ajustes anteriores, reutiliza el certificado de seguridad y vuelve a conectar los dispositivos inscritos.
+Proteja la comunicación entre el servidor **BioStar X** y los dispositivos de control de acceso con certificados para mejorar la seguridad. En un sistema **BioStar X** recién instalado, la opción <Cmd sid="setting.sever.secure.comm.menu" product='2' /> está configurada en <Cmd sid="common.use" product='2' /> de forma predeterminada, por lo que no se requieren pasos adicionales de activación. Al actualizar un sistema existente, se conservan los ajustes anteriores, se reutiliza el certificado de seguridad existente y se vuelven a conectar los dispositivos registrados sin acciones adicionales.
 
-* <Cmd sid="setting.sever.secure.comm.menu" product='2' />: Proteja la comunicación entre el servidor **BioStar X** y los dispositivos de control de acceso con certificados. Si establece esta opción en <Cmd sid="common.use" product='2' />, el servidor genera automáticamente un certificado, lo envía a los dispositivos y cifra toda la comunicación a partir de entonces. Los dispositivos usan este certificado para establecer un canal seguro al intercambiar datos con el servidor **BioStar X**.
+* <Cmd sid="setting.sever.secure.comm.menu" product='2' />: Protege la comunicación entre el servidor **BioStar X** y los dispositivos de control de acceso con certificados. Si establece esta opción en <Cmd sid="common.use" product='2' />, el servidor genera automáticamente un certificado, lo envía a los dispositivos y cifra toda la comunicación a partir de entonces. Los dispositivos usan este certificado para establecer un canal seguro al intercambiar datos con el servidor **BioStar X**.
 
   Para usar un certificado externo, establezca la opción <Cmd sid='setting.sever.secure.comm.extcert.menu' product='2' /> en <Cmd sid="common.use" product='2' /> y registre lo siguiente.
 
@@ -164,40 +164,40 @@ Proteja la comunicación entre el servidor **BioStar X** y los dispositivos de c
 
   :::note
 
-  Para restaurar el certificado de seguridad respaldado durante la eliminación del servidor, cópielo directamente en la ruta de instalación de **BioStar X**. Para obtener instrucciones para respaldar y restaurar certificados de seguridad, consulte <DocLink docId='platform/biostar_x/remove-server#restoreCertificate' />.
+  Para restaurar el certificado de seguridad respaldado durante la eliminación del servidor en lugar de un certificado externo, cópielo directamente en la ruta de instalación de **BioStar X**. Para obtener más información sobre cómo respaldar y restaurar certificados de seguridad, consulte <DocLink docId='platform/biostar_x/remove-server#restoreCertificate' />.
 
   :::
 
   <Image src='/img/biostarx-settings-system-security-advanced-with-device.png' />
 
-* <Cmd sid="setting.server.secure.comm.data_encryption" product='2' />: Administre manualmente la clave hash aplicada a los dispositivos. Establezca esta opción en <Cmd sid="common.use" product='2' /> para verificar y cambiar el valor de <Cmd sid="setting.server.secure.comm.encryption_key_device" product='2' />. Haga clic en <Cmd sid="setting.server.secure.comm.key_change" product='2' /> y establezca un nuevo valor de clave hash.
+* <Cmd sid="setting.server.secure.comm.data_encryption" product='2' />: Le permite administrar usted mismo la clave hash aplicada a los dispositivos. Cuando configure esta opción en <Cmd sid="common.use" product='2' />, aparecerá el valor de <Cmd sid="setting.server.secure.comm.encryption_key_device" product='2' /> y se podrá editar. Haga clic en <Cmd sid="setting.server.secure.comm.key_change" product='2' /> y establezca un nuevo valor de clave hash.
 
 :::caution
 
-Antes de habilitar la opción <Cmd sid="setting.server.secure.comm.data_encryption" product='2' />, verifique lo siguiente.
+Antes de activar la opción <Cmd sid="setting.server.secure.comm.data_encryption" product='2' />, asegúrese de revisar lo siguiente.
 
 * Cuando se habilita, el dispositivo se configura para eliminar los datos del usuario, los registros y los valores de las claves de cifrado en conjunto cuando ocurre un evento de manipulación para mejorar la seguridad, así que úsela con precaución.
 
-* Si un usuario distinto de la cuenta <Cmd sid='ROLE_CODE_ADMIN' product='2' className='normal' /> tiene una contraseña o un PIN, el sistema no puede aplicar la clave hash. Elimine la contraseña o el PIN de inicio de sesión y vuelva a intentarlo. El sistema cifra las contraseñas y los PIN de forma irreversible para cumplir los requisitos de seguridad.
+* Si un usuario distinto de la cuenta <Cmd sid='ROLE_CODE_ADMIN' product='2' className='normal' /> tiene configurada una contraseña de inicio de sesión o un PIN, no se puede aplicar la clave hash. Elimine la contraseña o el PIN de inicio de sesión y vuelva a intentarlo. Esto se debe a que el sistema cifra las contraseñas y los PIN de forma irreversible para cumplir los requisitos de seguridad.
 
-* Cambiar la clave hash del dispositivo elimina la información del PIN del administrador principal almacenada en el dispositivo. Tenga especial cuidado, porque eliminar credenciales puede impedir el acceso al menú Administrador de dispositivos.
+* Cambiar la clave hash del dispositivo elimina la información del PIN del administrador principal almacenada en el dispositivo. Eliminar las credenciales puede bloquear el acceso al menú de administrador del dispositivo, por lo que debe proceder con precaución.
 
-* Los ajustes <Cmd sid="setting.sever.secure.comm.encrypt.db" product='2' /> y <Cmd sid="setting.server.secure.comm.data_encryption" product='2' /> no se pueden habilitar al mismo tiempo. Deshabilite una de las dos opciones y luego establezca la otra.
+* <Cmd sid="setting.sever.secure.comm.encrypt.db" product='2' /> y <Cmd sid="setting.server.secure.comm.data_encryption" product='2' /> no se pueden usar al mismo tiempo. Deshabilite una de las dos opciones y luego configure la otra.
 
 :::
 
 :::info
 
-* **BioStar X** conserva el certificado predeterminado generado por el servidor después de cambiar <Cmd sid="setting.sever.secure.comm.menu" product='2' /> a <Cmd sid="common.notUse" product='2' />. Al volver a cambiar la opción a <Cmd sid="common.use" product='2' />, el sistema reutiliza el certificado existente. Crea uno nuevo solo si no existe ninguno. Cambiar <Cmd sid="common.use" product='2' /> → <Cmd sid="common.notUse" product='2' /> → <Cmd sid="common.use" product='2' /> conserva el mismo certificado. Los dispositivos agregados previamente vuelven a conectarse sin pasos adicionales. Al cambiar a <Cmd sid="common.notUse" product='2' /> mientras se usa un certificado externo, el sistema elimina el certificado externo (certificado raíz, certificado de clave pública y clave privada) del servidor. También elimina la contraseña de la clave privada del servidor.
+* **BioStar X** no elimina el certificado predeterminado generado por el servidor aunque configure <Cmd sid="setting.sever.secure.comm.menu" product='2' /> en <Cmd sid="common.notUse" product='2' />. Si vuelve a cambiar la opción a <Cmd sid="common.use" product='2' />, el sistema reutiliza el certificado existente y crea uno nuevo solo si no existe ninguno. Por lo tanto, aunque cambie <Cmd sid="common.use" product='2' /> → <Cmd sid="common.notUse" product='2' /> → <Cmd sid="common.use" product='2' /> en ese orden, se conserva el mismo certificado, por lo que los dispositivos registrados anteriormente pueden volver a conectarse sin pasos adicionales. Al cambiar a <Cmd sid="common.notUse" product='2' /> mientras se usa un certificado externo, el sistema elimina el certificado externo registrado (certificado raíz, certificado de clave pública y clave privada) del servidor. También elimina la contraseña de la clave privada del servidor.
 
-* Cambie <Cmd sid="setting.sever.secure.comm.menu" product='2' /> y <Cmd sid='setting.sever.secure.comm.extcert.menu' product='2' /> solo cuando todos los dispositivos agregados y el servidor de multicomunicación estén conectados al servidor. Si un dispositivo se desconecta o el servidor de multicomunicación no está conectado, el sistema rechaza el cambio y muestra un mensaje de error. Vuelva a conectar el dispositivo o el servidor de multicomunicación, luego intente de nuevo. Si ya no usa el dispositivo, elimínelo de la lista de dispositivos y vuelva a intentarlo.
+* Puede cambiar la opción <Cmd sid="setting.sever.secure.comm.menu" product='2' /> y la opción <Cmd sid='setting.sever.secure.comm.extcert.menu' product='2' /> solo cuando todos los dispositivos registrados y el Multi Communications Server estén conectados al servidor. Si un dispositivo se desconecta o el Multi Communications Server no está conectado, el sistema rechaza el cambio y muestra un mensaje de error. Vuelva a conectar el dispositivo o el Multi Communications Server e inténtelo de nuevo, y si ya no utiliza el dispositivo, elimínelo de la lista de dispositivos e inténtelo de nuevo.
 
-* Si un dispositivo conectado anteriormente no se conecta por una discrepancia de certificado, **BioStar X** lo registra en el registro del sistema. Si el dispositivo deja de conectarse de repente, revise el registro del sistema. Luego, inicialice el dispositivo o vuelva a inscribir el conjunto de certificados exportado con <Cmd sid='setting.sever.secure.comm.extcert.menu' product='2' />. Si elimina y vuelve a instalar el servidor, consulte <DocLink docId='platform/biostar_x/remove-server#restoreCertificate' />.
+* Si un dispositivo conectado anteriormente no se conecta por una discrepancia de certificado, **BioStar X** lo registra en el registro del sistema. Si el dispositivo de repente no se conecta, revise el registro del sistema y luego restablezca el dispositivo a la configuración de fábrica o vuelva a registrar el conjunto de certificados exportado anteriormente en <Cmd sid='setting.sever.secure.comm.extcert.menu' product='2' /> para recuperarlo. Sin embargo, si eliminó y volvió a instalar el servidor, consulte <DocLink docId='platform/biostar_x/remove-server#restoreCertificate' />.
 
-* Para ver instrucciones para respaldar los certificados al eliminar un servidor, consulte <DocLink docId='platform/biostar_x/remove-server' />.
+* Para obtener más información sobre cómo respaldar certificados al eliminar el servidor, consulte <DocLink docId='platform/biostar_x/remove-server' />.
 
 <details>
-<summary>Ver los dispositivos y versiones de firmware compatibles con la función <Cmd sid='setting.sever.secure.comm.menu' product='2' /></summary>
+<summary>Ver los dispositivos y las versiones de firmware que admiten la función <Cmd sid="setting.sever.secure.comm.menu" product='2' /></summary>
 
 * Firmware BioStation 3 Max v1.0.0 o posterior
 
@@ -233,8 +233,8 @@ Antes de habilitar la opción <Cmd sid="setting.server.secure.comm.data_encrypti
 
 :::
 
-## Control de acceso concurrente {/* #session-security-configuration */}
+## Configurar el control de inicio de sesión concurrente {/* #session-security-configuration */}
 
-En la sección <Cmd sid='setting.systemSecurity.sessionSecurity' product='2' />, limite los inicios de sesión duplicados para la misma cuenta para mejorar la seguridad. Establezca la opción <Cmd sid='setting.systemSecurity.useSimultaneousConnection' product='2' /> en <Cmd sid='common.inactive' product='2' />. Cuando haya intentos de inicio de sesión concurrentes para la misma cuenta, se cerrará la sesión de los usuarios existentes.
+La sección <Cmd sid='setting.systemSecurity.sessionSecurity' product='2' /> le permite restringir los inicios de sesión simultáneos de una misma cuenta para mejorar la seguridad. Establezca la opción <Cmd sid='setting.systemSecurity.useSimultaneousConnection' product='2' /> en <Cmd sid='common.inactive' product='2' />. Cuando alguien intenta iniciar sesión simultáneamente con la misma cuenta, el sistema cierra la sesión del usuario que está conectado en ese momento.
 
 <Image src='/img/biostarx-settings-system-security-session.png' className='none' />

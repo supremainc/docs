@@ -1,13 +1,13 @@
 ---
 id: settings-advanced-ac-intrusion-alarm
 title: Alarma de intrusión
-description: Esta guía muestra cómo configurar la seguridad. La función de alarma de intrusión permite bloquear puertas o activar alarmas cuando se detecta una intrusión.
+description: Aprenda a configurar alarmas de intrusión. La función de alarma de intrusión bloquea puertas o activa una alarma cuando se detecta una intrusión.
 keywords:
   - Control de acceso avanzado
   - Alarma de intrusión
 ---
 
-Esta guía muestra cómo configurar la seguridad. Los ajustes de la alarma de intrusión permiten bloquear puertas o activar alarmas cuando se detecta una intrusión.
+Aprenda a configurar alarmas de intrusión. Los ajustes de la alarma de intrusión bloquean puertas o activan una alarma cuando se detecta una intrusión.
 
 :::info
 
@@ -15,7 +15,7 @@ Esta guía muestra cómo configurar la seguridad. Los ajustes de la alarma de in
 
 :::
 
-## Agregar alarma de intrusión {/* #addIntrusionAlarmZone */}
+## Registrar una alarma de intrusión {/* #addIntrusionAlarmZone */}
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
@@ -25,13 +25,13 @@ Esta guía muestra cómo configurar la seguridad. Los ajustes de la alarma de in
 
 4. Seleccione <Cmd sid='zone.intrusion' product='2' /> y haga clic en <Cmd sid='button.apply' product='2' />.
 
-5. Introduzca el nombre del ajuste de alarma de intrusión que desea agregar en la sección <Cmd sid='common.information' product='2' />.
+5. En la sección <Cmd sid='common.information' product='2' />, ingrese el nombre del ajuste de alarma de intrusión que desea agregar.
 
    <Image src='/img/biostarx-settings-adv-ac-add-intrusion.png' />
 
-6. Configure los detalles de los ajustes de alarma de intrusión en la sección <Cmd sid='common.setting' product='2' />. Para obtener más información, consulte <DocLink inner='#setting' />.
+6. En la sección <Cmd sid='common.setting' product='2' />, configure los detalles de los ajustes de la alarma de intrusión. Para obtener más información, consulte <DocLink inner='#setting' />.
 
-7. Agregue ajustes de autenticación para el armado y desarmado en la sección <Cmd sid='zone.intrusion.armConfiguration' product='2' />. Para obtener más información, consulte <DocLink inner='#armConfiguration' />.
+7. En la sección <Cmd sid='zone.intrusion.armConfiguration' product='2' />, agregue ajustes de autenticación para el armado y desarmado. Para obtener más información, consulte <DocLink inner='#armConfiguration' />.
 
    <Image src='/img/biostarx-settings-adv-ac-add-intrusion-set-arm.png' />
 
@@ -41,11 +41,11 @@ Esta guía muestra cómo configurar la seguridad. Los ajustes de la alarma de in
 
    :::
 
-8. Configure las señales de detección de intrusión en la sección <Cmd sid='zone.intrusion.intrusionSetting' product='2' />. Para obtener más información, consulte <DocLink inner='#intrusionSetting' />.
+8. En la sección <Cmd sid='zone.intrusion.intrusionSetting' product='2' />, configure las señales de detección de intrusión. Para obtener más información, consulte <DocLink inner='#intrusionSetting' />.
 
    <Image src='/img/biostarx-settings-adv-ac-add-intrusion-set-intrusion.png' />
 
-9. Configure las acciones que se realizarán cuando ocurran eventos específicos en la sección <Cmd sid='common.alarm' product='2' />.
+9. En la sección <Cmd sid='common.alarm' product='2' />, configure las acciones que se ejecutarán cuando ocurran eventos específicos.
 
 10. Después de completar todas las configuraciones, haga clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla.
 
@@ -57,46 +57,46 @@ Las secciones <Cmd sid='zone.intrusion.armConfiguration' product='2' />, <Cmd si
 
 ## Opciones de configuración {/* #setting */}
 
-Los detalles para los ajustes de alarma de intrusión son los siguientes.
+Los detalles de la configuración de la alarma de intrusión son los siguientes.
 
-* <Cmd sid='zone.globalZone' product='2' />: Configure el alcance. Los ajustes de alarma de intrusión solo admiten el modo <Cmd sid='zone.globalZone.local' product='2' /> y solo se pueden configurar con dispositivos conectados mediante RS-485 y dispositivos de entrada.
+* <Cmd sid='zone.globalZone' product='2' />: Configure el alcance. Los ajustes de la alarma de intrusión solo son compatibles con el modo <Cmd sid='zone.globalZone.local' product='2' /> y solo se pueden configurar con dispositivos de entrada y dispositivos conectados a través de RS-485.
 
 * <Cmd sid='zone.pause.activatedAndDeactivated' product='2' />: Active la configuración o desactívela temporalmente.
 
 * <Cmd sid='zone.pause.doorselected' product='2' />: Seleccione la puerta a la que se aplicará la función de alarma de intrusión.
 
-## Ajustes de armado o desarmado {/* #armConfiguration */}
+## Ajustes de armado y desarmado {/* #armConfiguration */}
 
 Agregue ajustes de autenticación para el armado y desarmado.
 
 <Image src='/img/biostarx-settings-adv-ac-add-intrusion-set-arm.png' />
 
-* Configure el tiempo de retraso para el armado o desarmado con <Cmd sid='zone.intrusion.delayTime' product='2' />. Esto significa que el armado es el tiempo de retraso después de la autenticación hasta que inicia la alarma, y el desarmado es el tiempo de retraso antes de que se active la alarma después de que se detecta una intrusión.
+* <Cmd sid='zone.intrusion.delayTime' product='2' />: Configure el tiempo de retardo para el armado o desarmado. En otras palabras, el retardo de armado es el tiempo desde la autenticación hasta que inicia el armado, y el retardo de desarmado es el tiempo desde la detección de intrusión hasta que se activa la alarma.
 
-* Agregue tarjetas autorizadas para el armado o desarmado con <Cmd sid='zone.intrusion.accessCard' product='2' />. Registre hasta 128 tarjetas de armado/desarmado.
+* <Cmd sid='zone.intrusion.accessCard' product='2' />: Agregue tarjetas autorizadas para el armado o desarmado. Puede agregar hasta 128 tarjetas de armado/desarmado.
 
-* Seleccione los grupos autorizados para el armado o desarmado con <Cmd sid='zone.intrusion.accessGroup' product='2' />. Registre hasta 128 grupos de armado/desarmado.
+* <Cmd sid='zone.intrusion.accessGroup' product='2' />: Seleccione los grupos autorizados para el armado o desarmado. Registre hasta 128 grupos de armado/desarmado.
 
-* Configure el armado/desarmado mediante el dispositivo o señal de entrada con <Cmd sid='zone.intrusion.armInput' product='2' />. Haga clic en <Cmd sid='button.plusAdd' product='2' /> y configure cada elemento.
+* <Cmd sid='zone.intrusion.armInput' product='2' />: Configure el armado/desarmado por dispositivo o por señal de entrada. Haga clic en el botón <Cmd sid='button.plusAdd' product='2' /> y configure cada elemento.
 
 ### Agregar armado/desarmado por dispositivo {/* #addArmInput */}
 
-Haga clic en <Cmd sid='button.plusAdd' product='2' /> en la opción <Cmd sid='zone.intrusion.armInput' product='2' /> (<Cmd sid='common.device' product='2' />). Seleccione el dispositivo para controlar la función de alarma de intrusión y elija <Cmd sid='zone.intrusion.armType' product='2' />.
+Haga clic en <Cmd sid='button.plusAdd' product='2' /> en la opción <Cmd sid='zone.intrusion.armInput' product='2' /> (<Cmd sid='common.device' product='2' />). Seleccione el dispositivo que controla la función de alarma de intrusión y seleccione <Cmd sid='zone.intrusion.armType' product='2' />.
 
-En <Cmd sid='zone.intrusion.inputType' product='2' /> puede seleccionar <Cmd sid='zone.intrusion.inputType.card' product='2' />, <Cmd sid='zone.intrusion.inputType.key' product='2' /> o <Cmd sid='zone.intrusion.inputType.cardOrKey' product='2' />. Los dispositivos sin pantalla LCD solo pueden usar <Cmd sid='zone.intrusion.inputType.card' product='2' /> como tipo de entrada.
+En <Cmd sid='zone.intrusion.inputType' product='2' />, seleccione <Cmd sid='zone.intrusion.inputType.card' product='2' />, <Cmd sid='zone.intrusion.inputType.key' product='2' /> o <Cmd sid='zone.intrusion.inputType.cardOrKey' product='2' />. Los dispositivos sin pantalla LCD solo pueden usar <Cmd sid='zone.intrusion.inputType.card' product='2' /> como tipo de entrada.
 
 <Image src='/img/biostarx-settings-advanced-ac-intusion-add-device.png' />
 
 ### Agregar armado/desarmado por señal de entrada {/* #addArmInputBySignal */}
 
-Haga clic en <Cmd sid='button.plusAdd' product='2' /> en la opción <Cmd sid='zone.intrusion.armInput' product='2' /> (<Cmd sid='zone.intrusion.inputType.input' product='2' />). Seleccione el dispositivo para controlar la función de alarma de intrusión. Haga clic en <Cmd sid='zone.intrusion.inputType.port' product='2' /> para elegir el puerto de entrada del dispositivo seleccionado.
+Haga clic en <Cmd sid='button.plusAdd' product='2' /> en la opción <Cmd sid='zone.intrusion.armInput' product='2' /> (<Cmd sid='zone.intrusion.inputType.input' product='2' />). Seleccione el dispositivo que controla la función de alarma de intrusión. Haga clic en <Cmd sid='zone.intrusion.inputType.port' product='2' /> para seleccionar el puerto de entrada del dispositivo seleccionado.
 
-Después de elegir <Cmd sid='zone.intrusion.armType' product='2' />, establezca el tipo de interruptor y la duración de la señal.
+Seleccione <Cmd sid='zone.intrusion.armType' product='2' /> y luego configure el tipo de interruptor y la duración de la señal.
 
 <Image src='/img/biostarx-settings-advanced-ac-intusion-add-signal.png' />
 
 ## Ajustes de detección de intrusión {/* #intrusionSetting */}
 
-Configure las señales de detección de intrusión. Haga clic en <Cmd sid='button.addplus' product='2' /> y configúrelo como se muestra a continuación para reconocer una intrusión cuando un sensor N/O conectado al puerto de entrada 0 del dispositivo BioStation 3 envíe una señal durante 100 (ms).
+Configure las señales de detección de intrusión. Haga clic en <Cmd sid='button.addplus' product='2' /> y configure las opciones como se muestra a continuación para detectar una intrusión si un sensor N/O en el puerto de entrada 0 de BioStation 3 envía una señal durante 100 ms.
 
 <Image src='/img/biostarx-settings-advanced-ac-intusion-detect-settings.png' />

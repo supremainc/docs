@@ -1,16 +1,16 @@
 ---
 id: monitoring-device
-title: Monitorear Dispositivo
-description: Supervisa en tiempo real los dispositivos y cámaras conectados a todas las áreas y puertas. La gestión eficiente es posible mediante varias funciones, incluidas la verificación del estado de dispositivos y cámaras, la visualización de información detallada y la reproducción de video de la cámara.
+title: Monitorear Dispositivos
+description: Supervisa en tiempo real los dispositivos y cámaras conectados a todas las áreas y puertas. Administre dispositivos y cámaras de manera eficiente al verificar su estado, ver detalles y reproducir el video de la cámara.
 ---
 
-Este documento proporciona orientación sobre cómo usar las funciones de supervisión de dispositivos y cámaras. Puedes verificar el estado de dispositivos y cámaras, ver información detallada y reproducir video de la cámara en tiempo real, entre otras funciones. Además, revisa los eventos recientes para gestionar de manera eficiente el estado de dispositivos y cámaras.
+Aprenda a usar las funciones de monitoreo de dispositivos y cámaras. Verifique el estado de dispositivos y cámaras, vea detalles y reproduzca el video de la cámara en tiempo real. Además, aprenda a consultar eventos recientes para administrar de manera eficiente el estado de los dispositivos y las cámaras.
 
 Para acceder a la página <Cmd sid='arena.title' />, haga clic en <Cmd sid='arena.title' /> en el <Cmd sid='shell.header.launcher' /> o seleccione <Cmd sid='arena.title' /> en el menú de la esquina superior izquierda de la pantalla.
 
-## Verificar estado de dispositivos y cámaras
+## Verificar el estado de dispositivos y cámaras
 
-Haga clic en la pestaña <Cmd sid='arena.tree.device.title' /> en la barra lateral izquierda. Puedes verificar el estado de todos los dispositivos y cámaras. Consulta lo siguiente para conocer el estado de los dispositivos y cámaras.
+Haga clic en la pestaña <Cmd sid='arena.tree.device.title' /> en la barra lateral izquierda. Puede verificar el estado de todos los dispositivos y cámaras. A continuación se muestra el estado de los dispositivos y las cámaras.
 
 <div className='col2--20-80 overflow-x'>
 
@@ -25,7 +25,7 @@ Haga clic en la pestaña <Cmd sid='arena.tree.device.title' /> en la barra later
 
 ### Ver dispositivos que requieren atención {/* #checkAttentionFilter */}
 
-Los administradores pueden ver solo los dispositivos que requieren acción en una lista. Haga clic en <Cmd sid='arena.tree.door.entitiesNeedAttention' /> en la barra lateral izquierda. Revise el estado del dispositivo y tome medidas en dispositivos con problemas.
+Los administradores pueden ver solo los dispositivos que requieren acción en una lista. Haga clic en <Cmd sid='arena.tree.door.entitiesNeedAttention' /> en la barra lateral izquierda. Puede verificar el estado de los dispositivos y tomar medidas en aquellos que presenten problemas.
 
 <Image src='/img/biostarx-monitoring-device-attention-filter.png' />
 
@@ -38,14 +38,14 @@ En el árbol de dispositivos, el sistema marca los dispositivos anómalos como d
 | Desconectado | <Cmd sid='arena.tree.disconnected' /> | El dispositivo está desconectado de la red |
 | Error de sincronización | <Cmd sid='arena.tree.syncError' /> | Conectado, pero los datos no están sincronizados |
 | Error de Multi Communications Server | <Cmd sid='arena.tree.communicationError' /> | El Multi Communications Server del dispositivo presenta un error |
-| Bloquear dispositivo | <Cmd sid='arena.tree.deviceLocked' /> | El dispositivo está bloqueado debido a las condiciones y acciones del trabajo |
-| Bloqueo por fallo de autenticación | <Cmd sid='arena.preview.device.authFailLockout.title' /> | El dispositivo se bloquea cuando la autenticación falla más del número especificado de veces |
+| Bloquear dispositivo | <Cmd sid='arena.tree.deviceLocked' /> | El dispositivo está bloqueado debido a las condiciones y acciones del disparador |
+| Bloqueo por fallo de autenticación | <Cmd sid='arena.preview.device.authFailLockout.title' /> | El dispositivo está bloqueado después de que la autenticación falle al menos la cantidad de veces especificada |
 
 :::info
 
-* La condición <Cmd sid='arena.tree.deviceLocked' /> depende de las condiciones y acciones del trabajo establecidas en <DocLink docId='platform/biostar_x/settings-triger-and-action' />. Para obtener información sobre cómo revisar y liberar este estado, consulte <DocLink inner='#deviceLockRelease' />.
+* La condición <Cmd sid='arena.tree.deviceLocked' /> se determina por las condiciones y acciones del disparador configuradas en <DocLink docId='platform/biostar_x/settings-triger-and-action' />. Para saber cómo verificar y eliminar este estado, consulte <DocLink inner='#deviceLockRelease' />.
 
-* Configure la condición <Cmd sid='arena.preview.device.authFailLockout.title' /> en los ajustes del dispositivo. Para más información, consulte <DocLink docId='platform/biostar_x/settings-device-details-auth#howToAuth' />. Para obtener información sobre cómo revisar y liberar este estado, consulte <DocLink inner='#authFailLockout' />.
+* Puede configurar la condición <Cmd sid='arena.preview.device.authFailLockout.title' /> en los ajustes del dispositivo. Para más información, consulte <DocLink docId='platform/biostar_x/settings-device-details-auth#howToAuth' />. Para saber cómo verificar y eliminar este estado, consulte <DocLink inner='#authFailLockout' />.
 
 :::
 
@@ -59,7 +59,7 @@ Las características de control que aparecen pueden variar según el tipo de dis
 
 | Tipo de dispositivo | Característica de control |
 | --- | --- |
-| [Dispositivo maestro](../../reference/glossary#master_device), un dispositivo principal que se conecta directamente al servidor sin esclavos | <Cmd sid='arena.tree.contextMenu.stopAction' />, <Cmd sid='arena.tree.contextMenu.reboot' />, <Cmd sid='arena.tree.contextMenu.deviceUnlock' />, <Cmd sid='arena.batchResult.action.clearLockout' />, <Cmd sid='arena.tree.contextMenu.reconnect' />(solo cuando el servidor se conecta al dispositivo) |
+| [Dispositivo maestro](../../reference/glossary#master_device), un dispositivo que se conecta directamente al servidor sin dispositivos esclavos | <Cmd sid='arena.tree.contextMenu.stopAction' />, <Cmd sid='arena.tree.contextMenu.reboot' />, <Cmd sid='arena.tree.contextMenu.deviceUnlock' />, <Cmd sid='arena.batchResult.action.clearLockout' />, <Cmd sid='arena.tree.contextMenu.reconnect' /> (solo cuando el servidor se conecta al dispositivo) |
 | [Dispositivo esclavo](../../reference/glossary#slave_device) | <Cmd sid='arena.tree.contextMenu.stopAction' />, <Cmd sid='arena.tree.contextMenu.reboot' />, <Cmd sid='arena.tree.contextMenu.deviceUnlock' />, <Cmd sid='arena.batchResult.action.clearLockout' /> |
 | Dispositivo de comunicación OSDP | <Cmd sid='arena.tree.contextMenu.deviceUnlock' />, <Cmd sid='arena.tree.contextMenu.reconnect' /> (depende del método de conexión) |
 | Dispositivo Wiegand | <Cmd sid='arena.tree.contextMenu.deviceUnlock' /> |
@@ -67,7 +67,7 @@ Las características de control que aparecen pueden variar según el tipo de dis
 | Dispositivos que usan conexiones de dispositivo a servidor | <Cmd sid='arena.tree.contextMenu.stopAction' />, <Cmd sid='arena.tree.contextMenu.reboot' />, <Cmd sid='arena.tree.contextMenu.deviceUnlock' />, <Cmd sid='arena.batchResult.action.clearLockout' /> |
 | Módulo de antena inalámbrica | Ninguno |
 
-### Reconectar dispositivo
+### Reconectar un dispositivo
 
 Independientemente del estado de conexión del dispositivo, haga clic en <Cmd sid='arena.tree.contextMenu.reconnect' /> en el menú emergente. Úselo para volver a conectar dispositivos desconectados o reenviar ajustes y borrar estados anómalos en dispositivos conectados. Cuando el dispositivo se reconecta, el ícono de estado cambia al estado normal (<IcDeviceOn />).
 
@@ -83,23 +83,23 @@ Para reiniciar el dispositivo, haga clic en <Cmd sid='arena.tree.contextMenu.reb
 
 ### Desbloquear el dispositivo {/* #deviceLockRelease */}
 
-Cuando el dispositivo se bloquea según condiciones definidas por el administrador, <Cmd sid='arena.tree.deviceLocked' /> aparece debajo del nombre del dispositivo en la barra lateral izquierda. Al seleccionar el dispositivo, el panel de vista previa derecho muestra el mismo banner en la parte superior.
+Cuando el dispositivo se bloquea debido a condiciones y acciones definidas por el administrador, <Cmd sid='arena.tree.deviceLocked' /> aparece debajo del nombre del dispositivo en la barra lateral izquierda. Cuando selecciona el dispositivo, el mismo banner aparece en la parte superior del panel de vista previa en el panel derecho.
 
 <Image src='/img/biostarx-monitoring-device-lock.png' />
 
 * El menú emergente muestra <Cmd sid='arena.tree.contextMenu.deviceUnlock' /> solo cuando el dispositivo está bloqueado. Seleccione el dispositivo bloqueado y luego haga clic en <Cmd sid='arena.tree.contextMenu.deviceUnlock' /> en el menú emergente.
 
-* Seleccione el dispositivo bloqueado. En el banner en la parte superior del panel de vista previa derecho, haga clic en <Cmd sid='arena.preview.banner.unlock' />.
+* Para desbloquear el dispositivo, seleccione el dispositivo bloqueado y haga clic en <Cmd sid='arena.preview.banner.unlock' /> en el banner de la parte superior del panel de vista previa en el panel derecho.
 
 :::info
 
-Solo los usuarios con privilegios de <Cmd sid='setting.account.administrator' /> o <Cmd sid='setting.account.monitoringOperator' /> ven <Cmd sid='arena.tree.contextMenu.deviceUnlock' />.
+La función <Cmd sid='arena.tree.contextMenu.deviceUnlock' /> aparece solo para los usuarios con los privilegios <Cmd sid='setting.account.administrator' /> o <Cmd sid='setting.account.monitoringOperator' />.
 
 :::
 
 ### Borrar el bloqueo por fallas de autenticación {/* #authFailLockout */}
 
-Si la autenticación falla la cantidad de veces establecida en <Cmd sid='device.info.authFailLockout.label' product='2' />, el dispositivo cambia al estado bloqueado. Cuando el dispositivo está en bloqueo por fallas de autenticación, <Cmd sid='arena.preview.device.authFailLockout.title' /> aparece debajo del nombre del dispositivo en la barra lateral izquierda. Al seleccionar el dispositivo, el panel de vista previa derecho muestra el mismo banner en la parte superior. El banner muestra la hora del evento y la información del dispositivo.
+Si la autenticación falla al menos la cantidad de veces establecida en <Cmd sid='device.info.authFailLockout.label' product='2' />, el dispositivo cambia al estado bloqueado. Cuando el dispositivo está bloqueado, <Cmd sid='arena.preview.device.authFailLockout.title' /> aparece debajo del nombre del dispositivo en la barra lateral izquierda y, al seleccionar el dispositivo, el mismo banner aparece en la parte superior del panel de vista previa en el lado derecho de la pantalla con la hora del evento y la información del dispositivo.
 
 El menú emergente muestra <Cmd sid='arena.batchResult.action.clearLockout' /> solo cuando el dispositivo está en bloqueo por fallas de autenticación. Seleccione el dispositivo en bloqueo y luego haga clic en <Cmd sid='arena.batchResult.action.clearLockout' /> en el menú emergente.
 
@@ -113,31 +113,31 @@ El menú emergente muestra <Cmd sid='arena.batchResult.action.clearLockout' /> s
 
 :::
 
-### Detener acción
+### Detener una acción
 
-Para detener todas las acciones basadas en alarmas y activadores del dispositivo, haga clic en <Cmd sid='arena.tree.contextMenu.stopAction' /> en el menú contextual. Aparecerá un mensaje de éxito en la parte superior de la pantalla indicando que la acción se detuvo.
+Para detener todas las acciones basadas en alarmas y disparadores que se están ejecutando en el dispositivo, haga clic en <Cmd sid='arena.tree.contextMenu.stopAction' /> en el menú emergente. En la parte superior de la pantalla aparece un mensaje de éxito que indica que la acción se detuvo.
 
-### Vista detallada del dispositivo
+### Ver detalles del dispositivo
 
-Para ver información detallada del dispositivo, haga clic en <Cmd sid='arena.tree.contextMenu.viewDetail' /> en el menú emergente. O haz doble clic en el dispositivo. La información detallada del dispositivo aparecerá en el lado derecho de la pantalla.
+Para ver información detallada del dispositivo, haga clic en <Cmd sid='arena.tree.contextMenu.viewDetail' /> en el menú emergente. Como alternativa, haga doble clic en el dispositivo. Los detalles del dispositivo aparecen en el panel derecho.
 
 <Image src='/img/biostarx-monitoring-device-details.png' />
 
-* **Control del dispositivo**: Use los controles para detener tareas, reiniciar o reconectar.
+* **Control del dispositivo**: Detiene las tareas del dispositivo, reinicia el dispositivo o lo reconecta.
 
-* **Detalles del dispositivo**: Verifique el ID del dispositivo, el grupo, el nombre del modelo, el tiempo de actividad y la dirección IP.
+* **Detalles del dispositivo**: Muestra el ID del dispositivo, el grupo, el nombre del modelo, el tiempo de actividad y la dirección IP.
 
-* <Cmd sid='arena.recentEvent' />: Vea la lista de eventos recientes en el dispositivo seleccionado.
+* <Cmd sid='arena.recentEvent' />: Muestra la lista de eventos recientes en el dispositivo seleccionado.
 
 ## Controle varios dispositivos a la vez {/* #batch-control */}
 
-Esta sección describe cómo seleccionar varios dispositivos y ejecutar comandos como reconectar, reiniciar o desbloquear. Seleccione dos o más dispositivos en la pestaña <Cmd sid='arena.tree.device.title' /> de la barra lateral izquierda. El panel de control por lotes aparece a la derecha.
+Aprenda a seleccionar varios dispositivos y ejecutar comandos como reconectar, reiniciar o desbloquear. Seleccione dos o más dispositivos en la pestaña <Cmd sid='arena.tree.device.title' /> de la barra lateral izquierda. El panel de control por lotes aparece a la derecha.
 
 <Image src='/img/biostarx-monitoring-device-multi-select.png' />
 
 :::info
 
-El control masivo no incluye cámaras. Para el control de la cámara, consulte <DocLink inner='#controlCamera' />.
+Las cámaras no se incluyen en el control masivo. Para obtener más información sobre el control de cámaras, consulte <DocLink inner='#controlCamera' />.
 
 :::
 
@@ -145,17 +145,17 @@ El control masivo no incluye cámaras. Para el control de la cámara, consulte <
 
 Use los siguientes métodos para seleccionar dispositivos en la pestaña <Cmd sid='arena.tree.device.title' /> de la barra lateral izquierda.
 
-* **<Kbd>Ctrl</Kbd> + clic**: Agregue o quite de la lista de selección el dispositivo en el que hizo clic. Esto mantiene el resto de la selección.
+* **<Kbd>Ctrl</Kbd> + clic**: Agrega el dispositivo en el que hizo clic a la lista de selección o lo quita de la lista. Esto mantiene el resto de la selección.
 
-* **<Kbd>Shift</Kbd> + clic**: Seleccione un rango desde el último dispositivo en el que hizo clic hasta el dispositivo en el que hizo clic. La selección de rango excluye los grupos de dispositivos.
+* **<Kbd>Shift</Kbd> + clic**: Selecciona un rango desde el último dispositivo en el que hizo clic hasta el dispositivo en el que hizo clic. La selección de rango excluye los grupos de dispositivos.
 
-* **Haga clic en un grupo (<IcGroup />)**: Haga clic en el nombre de un grupo para agregar a la lista de selección todos los dispositivos del grupo. Mantenga seleccionados los dispositivos ya seleccionados.
+* **Haga clic en un grupo (<IcGroup />)**: Haga clic en el nombre de un grupo para agregar a la lista de selección todos los dispositivos que están debajo de él. Los dispositivos seleccionados actualmente permanecen seleccionados.
 
 :::info
 
 * Si selecciona solo un grupo vacío sin dispositivos, el panel derecho se cierra.
 
-* La aplicación abre el panel de detalles del dispositivo al seleccionar un dispositivo. La aplicación cambia al panel de control por lotes al seleccionar dos o más dispositivos.
+* Si selecciona un dispositivo, aparece el panel de detalles del dispositivo; si selecciona dos o más, cambia al panel de control por lotes.
 
 :::
 
@@ -169,21 +169,21 @@ Use los siguientes métodos para seleccionar dispositivos en la pestaña <Cmd si
 
 ### Diseño del panel de control por lotes {/* #batch-panel-layout */}
 
-* <Cmd sid='monitoring.multiControl.unlockDevice' />, <Cmd sid='monitoring.multiControl.clearLockout' />: Estos botones se activan cuando los dispositivos seleccionados están bloqueados o en bloqueo por fallas de autenticación. La cantidad de dispositivos objetivo aparece junto a cada botón.
+* <Cmd sid='monitoring.multiControl.unlockDevice' />, <Cmd sid='monitoring.multiControl.clearLockout' />: Se activa cuando los dispositivos seleccionados incluyen dispositivos bloqueados o dispositivos en bloqueo debido a fallas de autenticación, y muestra la cantidad de dispositivos objetivo junto a cada botón.
 
-* <Cmd sid='monitoring.multiControl.stopAction' />, <Cmd sid='monitoring.multiControl.reconnect' />, <Cmd sid='monitoring.multiControl.reboot' />: Estos botones se activan si los dispositivos seleccionados admiten este control. No muestran la cantidad de dispositivos objetivo.
+* <Cmd sid='monitoring.multiControl.stopAction' />, <Cmd sid='monitoring.multiControl.reconnect' />, <Cmd sid='monitoring.multiControl.reboot' />: Se activa cuando los dispositivos seleccionados incluyen al menos un dispositivo que admite el control y no muestra la cantidad de dispositivos objetivo.
 
-* **Control del dispositivo**: Use estos botones: <Cmd sid='monitoring.multiControl.unlockDevice' />, <Cmd sid='monitoring.multiControl.clearLockout' />, <Cmd sid='monitoring.multiControl.stopAction' />, <Cmd sid='monitoring.multiControl.reconnect' /> y <Cmd sid='monitoring.multiControl.reboot' />.
+* **Control del dispositivo**: Incluye botones para ejecutar las funciones <Cmd sid='monitoring.multiControl.unlockDevice' />, <Cmd sid='monitoring.multiControl.clearLockout' />, <Cmd sid='monitoring.multiControl.stopAction' />, <Cmd sid='monitoring.multiControl.reconnect' /> y <Cmd sid='monitoring.multiControl.reboot' />.
 
-* **Divisor**: Arrastre el divisor entre el control del dispositivo y <Cmd sid='common.selectedItems' /> hacia arriba o abajo para ajustar la altura de cada área.
+* **Divisor**: Arrastre el divisor entre el área de control del dispositivo y <Cmd sid='common.selectedItems' /> hacia arriba o abajo para ajustar la altura de cada área.
 
-* <Cmd sid='common.selectedItems' />: Verifique el estado de conexión, el nombre y el estado anormal de los dispositivos seleccionados. Consulte <DocLink inner='#attention-criteria' /> para ver los tipos de estado anormal.
+* <Cmd sid='common.selectedItems' />: Muestra el estado de conexión, el nombre y el estado anormal de los dispositivos seleccionados. Para obtener más información sobre los tipos de estado anormal, consulte <DocLink inner='#attention-criteria' />.
 
-Haga clic en cada botón para abrir el cuadro de diálogo de confirmación. En el cuadro de diálogo de confirmación, haz clic en <Cmd sid='common.cancel' /> para cerrar sin ejecutar la característica seleccionada. Haz clic en el botón de la característica seleccionada para ejecutarla en todos los dispositivos seleccionados.
+Al hacer clic en cada botón, aparece el cuadro de diálogo de confirmación. En el cuadro de diálogo de confirmación, haga clic en <Cmd sid='common.cancel' /> para cancelar, o haga clic en el botón de la función para ejecutarla en todos los dispositivos seleccionados.
 
 :::info
 
-Si la selección incluye distintos tipos de dispositivos, el sistema muestra los controles compatibles combinados. El sistema no muestra botones para controles que ninguno de los dispositivos seleccionados admite. Si no hay controles compatibles, el sistema muestra solo el texto de orientación y la tabla de la lista de dispositivos seleccionados.
+Si los dispositivos seleccionados incluyen distintos tipos de dispositivos, el sistema muestra los controles compatibles combinados. Los botones aparecen solo para los controles que al menos un dispositivo seleccionado admite; si no se admite ninguno, solo aparecen el texto de guía y la tabla de la lista de dispositivos.
 
 :::
 
@@ -200,15 +200,15 @@ Si la selección incluye distintos tipos de dispositivos, el sistema muestra los
 
   <Image src='/img/biostarx-monitoring-device-batch-action-fail-toast.png' caption />
 
-  Haga clic en <Cmd sid='arena.batchResult.showDetails' /> para ver los resultados agrupados en <Cmd sid='arena.batchResult.successChip' />, <Cmd sid='arena.batchResult.failChip' /> y <Cmd sid='arena.batchResult.skippedChip' />. Haga clic en <Cmd sid='arena.batchResult.copyFailList' /> para copiar al portapapeles los nombres y los motivos de las entradas fallidas.
+  Haga clic en <Cmd sid='arena.batchResult.showDetails' /> para ver los resultados agrupados en <Cmd sid='arena.batchResult.successChip' />, <Cmd sid='arena.batchResult.failChip' /> y <Cmd sid='arena.batchResult.skippedChip' />. Para copiar al portapapeles los nombres y los motivos de las entradas fallidas, haga clic en <Cmd sid='arena.batchResult.copyFailList' />.
 
   <Image src='/img/biostarx-monitoring-device-batch-action-fail-detail.png' caption />
 
 :::info
 
-* El botón <Cmd sid='monitoring.multiControl.reconnect' /> es una excepción. Después de que el sistema acepte la solicitud, solo muestra un mensaje de éxito. No proporciona el estado de fallo ni una ventana de resultados detallados. Revisa el árbol de estado para confirmar si la conexión se completó correctamente.
+* El botón <Cmd sid='monitoring.multiControl.reconnect' /> es una excepción. Después de que el sistema acepta la solicitud, solo aparece un mensaje de éxito y no proporciona un estado de error ni una ventana de resultados detallada. Revisa el árbol de estado para confirmar si la conexión se completó correctamente.
 
-* El sistema ejecuta <Cmd sid='monitoring.multiControl.unlockDevice' /> y <Cmd sid='monitoring.multiControl.clearLockout' /> por separado y muestra ventanas de resultados independientes.
+* <Cmd sid='monitoring.multiControl.unlockDevice' /> y <Cmd sid='monitoring.multiControl.clearLockout' /> se procesan por separado y aparecen ventanas de resultados independientes.
 
 :::
 
@@ -224,26 +224,26 @@ Para colocar el video de la cámara en el mosaico de video y supervisarlo en tie
 
 :::note
 
-También puedes añadir video de la cámara a los mosaicos de video de las siguientes maneras:
+También puede agregar video de la cámara a los mosaicos de video de las siguientes maneras.
 
 * Haz doble clic en la cámara para reproducir su video desde la barra lateral izquierda. 
 
-* También puedes añadir video arrastrando y soltando la cámara en el área de mosaicos de video.
+* Como alternativa, arrastre y suelte la cámara en el área del mosaico de video para agregar el video.
 
 :::
 
 :::info
 
-* Los videos se añaden a los mosaicos de video en orden, comenzando por la esquina superior izquierda de la pantalla. Si no hay espacio en la pantalla actual, aparece un mensaje de error.
+* Los videos se agregan a los mosaicos de video en orden, comenzando en la esquina superior izquierda de la pantalla; si la pantalla actual no tiene espacio, aparece un mensaje de error.
 
 * Para obtener más información sobre los controles de video y las herramientas que se muestran en el video, consulte <DocLink docId='platform/biostar_x/monitoring-video' />.
 
-* Si una cámara no aparece en la lista <Cmd sid='arena.tree.device.allCameraGroups' />, revisa los permisos del grupo de cámaras. Si un administrador con permisos personalizados no ha establecido los permisos del grupo de cámaras, es posible que las cámaras no aparezcan. Para obtener más información sobre cómo configurar los permisos del grupo de cámaras, consulte <DocLink docId='platform/biostar_x/settings-videos-camera#addCameraPermission' />.
+* Si no ve una cámara en la lista <Cmd sid='arena.tree.device.allCameraGroups' />, revise los permisos del grupo de cámaras. Si un administrador con permisos personalizados no ha establecido los permisos del grupo de cámaras, es posible que las cámaras no aparezcan. Para obtener más información sobre cómo configurar los permisos del grupo de cámaras, consulte <DocLink docId='platform/biostar_x/settings-videos-camera#addCameraPermission' />.
 
 :::
 
-### Vista detallada de la cámara
+### Ver detalles de la cámara
 
-Para ver los detalles de la cámara, haga clic en <Cmd sid='arena.tree.contextMenu.viewDetail' /> en el menú emergente. Puedes verificar el grupo, la descripción, el ID y la dirección IP de la cámara.
+Para ver los detalles de la cámara, haga clic en <Cmd sid='arena.tree.contextMenu.viewDetail' /> en el menú emergente. Verifique el grupo, la descripción, el ID y la dirección IP de la cámara.
 
 <Image src='/img/biostarx-monitoring-camera-details.png' />

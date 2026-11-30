@@ -1,35 +1,35 @@
 ---
 id: settings-server-https
-title: Instalar Certificado HTTPS
-description: Para conectar BioStar X mediante HTTPS, debe registrar la dirección IP del servidor donde está instalado BioStar X para instalar el certificado.
+title: Instalar un Certificado HTTPS
+description: Para conectar BioStar X mediante HTTPS, debe registrar la dirección IP del servidor donde está instalado BioStar X para instalar un certificado.
 keywords:
   - HTTPS
   - Certificado
 ---
 
-Para conectar **BioStar X** mediante HTTPS, debe registrar la dirección IP del servidor donde está instalado **BioStar X** para instalar el certificado.
+Para conectar **BioStar X** mediante HTTPS, debe registrar la dirección IP del servidor donde está instalado **BioStar X** para instalar un certificado.
 
 ## Cuándo se requiere la instalación del certificado
 
-Si accede a **BioStar X** sin tener instalado el certificado HTTPS, aparecerá una advertencia de seguridad como la siguiente en su navegador web.
+Si accede a **BioStar X** sin tener instalado un certificado HTTPS, aparecerá una advertencia de seguridad como la siguiente en su navegador web.
 
 <Image src='/img/biostarx-settings-server-not-secure.png' />
 
-Estas advertencias aparecen porque el navegador no puede verificar la identidad del servidor. La instalación del certificado hará que el navegador confíe en el servidor **BioStar X**, lo que permitirá una conexión HTTPS segura sin advertencias de seguridad.
+Estas advertencias aparecen porque el navegador no puede verificar la identidad del servidor. Cuando instala el certificado, el navegador confía en el servidor **BioStar X**, por lo que puede usar una conexión HTTPS segura sin advertencias de seguridad.
 
-## Instalación del certificado
+## Instalar un certificado
 
-Instale el certificado antes de utilizar **BioStar X** para garantizar la conectividad de red correcta.
+Instale el certificado antes de usar **BioStar X** para garantizar una conectividad de red adecuada.
 
-1. Acceda a la página de inicio de sesión de **BioStar X**.
+1. Vaya a la página de inicio de sesión de **BioStar X**.
 
-2. Haga clic en el enlace <Cmd sid='auth.httpsDownload' /> en la parte inferior de la pantalla.
+2. Haga clic en <Cmd sid='auth.httpsDownload' /> en la parte inferior de la pantalla.
 
    <Image src='/img/biostarx-settings-server-login-down-https-cert.png' />
 
 3. Guarde el archivo *cert-register.zip* localmente.
 
-4. Extraiga el archivo descargado y ejecute el archivo *cert-register.exe*. Se ejecuta el programa **Enroll Certificate**.
+4. Extraiga el archivo descargado y luego ejecute el archivo *cert-register.exe*. Se abre el programa **Enroll Certificate**.
 
 5. Seleccione **BioStar X** en **Target System**, introduzca la dirección IP del PC donde está instalado **BioStar X** en **Server Address** y haga clic en **Enrollment**.
 
@@ -43,17 +43,17 @@ Instale el certificado antes de utilizar **BioStar X** para garantizar la conect
 
 6. Lea el mensaje de advertencia de seguridad y, luego, haga clic en **Yes**.
 
-Reinicie el navegador web e introduzca la dirección IP registrada para acceder a la página de **BioStar X**. Al hacer clic en el ícono a la izquierda de la barra de direcciones, aparecerá el mensaje **Esta conexión es segura**.
+Reinicie el navegador web, introduzca la dirección IP registrada y vaya a la página de **BioStar X**. Cuando hace clic en el ícono a la izquierda de la barra de direcciones, aparece el mensaje **Esta conexión es segura**.
 
 <Image src='/img/biostarx-settings-server-secure.png' />
 
 :::info
 
-La dirección IP introducida en **Enroll Certificate** debe ser la misma que la establecida en **BioStar X**. Compruébela en la ruta de menú <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.server.server' /> en <Cmd sid='setting.server.biostarIPAdress' product='2' />.
+La dirección IP que introduzca en **Enroll Certificate** debe coincidir con la dirección IP establecida en **BioStar X**. Compruébelo en <Cmd sid='setting.server.biostarIPAdress' product='2' /> en la ruta de menú <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.server.server' />.
 
 :::
 
-## Instalación del certificado en la configuración del servidor
+## Instalar un certificado en la configuración del servidor
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
@@ -65,7 +65,7 @@ La dirección IP introducida en **Enroll Certificate** debe ser la misma que la 
 
 4. Guarde el archivo *cert-register.zip* localmente.
 
-5. Descomprima el archivo descargado y ejecute el archivo **cert-register.exe**. Se ejecuta el programa **Enroll Certificate**.
+5. Extraiga el archivo descargado y luego ejecute el archivo **cert-register.exe**. Se abre el programa **Enroll Certificate**.
 
 6. Seleccione **BioStar X** en **Target System**, introduzca la dirección IP del PC donde está instalado **BioStar X** en **Server Address** y haga clic en **Enrollment**.
 
@@ -79,15 +79,15 @@ La dirección IP introducida en **Enroll Certificate** debe ser la misma que la 
 
 7. Lea el mensaje de advertencia de seguridad y, luego, haga clic en **Yes**.
 
-Reinicie el navegador web e introduzca la dirección IP registrada para acceder a la página de **BioStar X**. Al hacer clic en el ícono a la izquierda de la barra de direcciones, aparecerá el mensaje **Esta conexión es segura**.
+Reinicie el navegador web, introduzca la dirección IP registrada y vaya a la página de **BioStar X**. Cuando hace clic en el ícono a la izquierda de la barra de direcciones, aparece el mensaje **Esta conexión es segura**.
 
 <Image src='/img/biostarx-settings-server-secure.png' />
 
-## Instalación del certificado para el servidor VMS {/* #vms-certification */}
+## Instalar el certificado del servidor VMS {/* #vms-certification */}
 
-Si se presentan las siguientes situaciones, instala el certificado desde el servidor VMS en el PC cliente para resolver el problema.
+Si ocurre alguna de las siguientes situaciones, resuelva el problema instalando el certificado del servidor VMS en la PC cliente.
 
-* Al acceder al **Sistema de Gestión de Video** (VMS) a través del navegador y aparece una advertencia "No es seguro"
+* Cuando accede a **Video Management System** (VMS) mediante un navegador y aparece una advertencia de 'No es seguro'
 
 * Cuando el video en tiempo real se reproduce en la página <Cmd sid='shell.header.arena' /> pero el video grabado no se reproduce
 
@@ -97,15 +97,15 @@ Si se presentan las siguientes situaciones, instala el certificado desde el serv
 
 * Para obtener más información sobre cómo instalar el certificado en el servidor VMS, consulte <DocLink docId='platform/biostar_x/settings-video-integration#install-vms-certification' />.
 
-* La función para integrar con el servidor VMS debe comprarse por separado en un paquete de opciones adicional. Para obtener más información sobre la política de licencias, consulte <DocLink docId='platform/biostar_x/licensing' />.
+* La función que se integra con el servidor VMS requiere una opción complementaria adquirida por separado. Para obtener más información sobre la política de licencias, consulte <DocLink docId='platform/biostar_x/licensing' />.
 
 :::
 
 ### Instalar el certificado en la PC cliente {/* #install-client-certification */}
 
-1. En una PC cliente **BioStar X**, descarga el instalador del certificado HTTPS (*cert-register.zip*) en la pantalla de inicio de sesión o en <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid="setting.menu.server.https" />.
+1. En una PC cliente con **BioStar X** instalado, descargue el instalador del certificado HTTPS (*cert-register.zip*) desde la pantalla de inicio de sesión o desde <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid="setting.menu.server.https" />.
 
-2. Descomprima el archivo descargado y ejecute el archivo **cert-register.exe**. Se ejecuta el programa **Enroll Certificate**.
+2. Extraiga el archivo descargado y luego ejecute el archivo **cert-register.exe**. Se abre el programa **Enroll Certificate**.
 
 3. Seleccione **VMS** en **Target System** e ingrese la siguiente información.
 
@@ -119,4 +119,4 @@ Si se presentan las siguientes situaciones, instala el certificado desde el serv
 
 5. Lea el mensaje de advertencia de seguridad y, luego, haga clic en **Yes**.
 
-Reinicie el navegador web y verifique que el video grabado del servidor VMS se reproduzca normalmente en la página <Cmd sid='shell.header.arena' />.
+Reinicie el navegador web y luego verifique si el video grabado del servidor VMS se reproduce normalmente en la página <Cmd sid='shell.header.arena' />.

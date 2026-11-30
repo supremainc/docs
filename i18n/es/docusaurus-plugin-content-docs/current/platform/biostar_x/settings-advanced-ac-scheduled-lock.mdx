@@ -1,17 +1,14 @@
 ---
 id: settings-advanced-ac-scheduled-lock
 title: Cierre Programado
-description: Guía para configurar el bloqueo programado. El bloqueo programado permite bloquear puertas en horarios específicos.
-keywords:
-  - Control de acceso avanzado
-  - Cierre Programado
+description: Aprenda a configurar el bloqueo programado. El bloqueo programado bloquea las puertas en horarios específicos.
 ---
 
-Guía para configurar el bloqueo programado. El bloqueo programado permite bloquear puertas en horarios específicos. Esta función mejora el control de acceso y resulta útil para restringir el acceso durante ciertos períodos.
+Aprenda a configurar el bloqueo programado. El bloqueo programado bloquea las puertas en horarios específicos. Esta función fortalece el control de acceso y ayuda a restringir el acceso durante períodos de tiempo específicos.
 
 :::info
 
-La configuración de bloqueo programado solo admite el modo <Cmd sid='zone.globalZone.local' product='2' />.
+La configuración del bloqueo programado solo es compatible con el modo <Cmd sid='zone.globalZone.local' product='2' />.
 
 :::
 
@@ -25,39 +22,39 @@ La configuración de bloqueo programado solo admite el modo <Cmd sid='zone.globa
 
 4. Selecciona <Cmd sid='zone.scheduledLock' product='2' /> y haz clic en <Cmd sid='button.apply' product='2' />.
 
-5. Ingresa el nombre de la función de bloqueo programado que deseas agregar en la sección <Cmd sid='common.information' product='2' />.
+5. En la sección <Cmd sid='common.information' product='2' />, ingrese el nombre del bloqueo programado que desea agregar.
 
    <Image src='/img/biostarx-settings-adv-ac-add-schedule-lock.png' />
 
-6. Configura los detalles de la función de bloqueo programado en la sección <Cmd sid='common.setting' product='2' />. Para obtener más información, consulte <DocLink inner='#setting' />.
+6. En la sección <Cmd sid='common.setting' product='2' />, configure los detalles del bloqueo programado. Para obtener más información, consulte <DocLink inner='#setting' />.
 
-7. Configura la acción a realizar cuando se produzca una violación del bloqueo programado en la sección <Cmd sid='common.alarm' product='2' />.
+7. En la sección <Cmd sid='common.alarm' product='2' />, configure la acción que se ejecutará cuando ocurra una infracción del bloqueo programado.
 
-8. Selecciona el grupo de acceso que puede omitir el bloqueo programado en la sección <Cmd sid='zone.forcedLock.bypass' product='2' />. Los usuarios de este grupo pueden omitir el bloqueo programado.
+8. En la sección <Cmd sid='zone.forcedLock.bypass' product='2' />, seleccione el grupo de acceso que puede omitir el bloqueo programado. Los usuarios de este grupo pueden omitir el bloqueo programado.
 
 9. Después de completar todas las configuraciones, haga clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla.
 
 :::info
 
-La sección <Cmd sid='common.alarm' product='2' /> debe configurar <Cmd sid='zone.pause.doorselected' product='2' /> para que sea utilizable.
+La sección <Cmd sid='common.alarm' product='2' /> está disponible solo cuando se establece <Cmd sid='zone.pause.doorselected' product='2' />.
 
 :::
 
 ## Opciones de configuración {/* #setting */}
 
-Los detalles para configurar el bloqueo programado son los siguientes.
+Los ajustes detallados del bloqueo programado son los siguientes.
 
 * <Cmd sid='zone.pause.activatedAndDeactivated' product='2' />: Active la configuración o desactívela temporalmente.
 
-* <Cmd sid='zone.forcedLock.doorLockType' product='2' />: Puedes configurarlo para bloquear solo el dispositivo de entrada o ambos dispositivos de entrada y salida.
+* <Cmd sid='zone.forcedLock.doorLockType' product='2' />: Configure si desea bloquear solo los dispositivos de entrada o tanto los dispositivos de entrada como los de salida.
 
-* <Cmd sid='zone.pause.doorselected' product='2' />: Selecciona las puertas para especificar las reglas de bloqueo programado.
+* <Cmd sid='zone.pause.doorselected' product='2' />: Seleccione las puertas a las que se aplicarán las reglas de bloqueo programado.
 
 * <Cmd sid='common.schedule' product='2' />: Selecciona un horario. Si el horario que necesita no está en la lista, haga clic en <Cmd sid='button.plusAddSchedule' product='2' /> para agregarlo.
 
 :::info
 
-* Puedes seleccionar varias puertas para configurar la función de bloqueo programado en el modo <Cmd sid='zone.globalZone.local' product='2' />.
+* En el modo <Cmd sid='zone.globalZone.local' product='2' />, puede seleccionar varias puertas para configurar el bloqueo programado.
 
 * Para obtener más información sobre la configuración de horarios, consulte <DocLink docId='platform/biostar_x/settings-schedule' />.
 

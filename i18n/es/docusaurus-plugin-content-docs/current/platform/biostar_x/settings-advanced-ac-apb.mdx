@@ -1,13 +1,13 @@
 ---
 id: settings-advanced-ac-apb
 title: Anti-retorno
-description: Guía para configurar el anti-passback. El anti-passback ofrece funciones mejoradas en comparación con el anti-passback generado a partir de puertas o dispositivos.
+description: Aprenda a configurar el anti-passback. Anti-passback ofrece funciones más avanzadas que el anti-passback basado en puertas o dispositivos.
 keywords:
   - Control de acceso avanzado
   - Anti-retorno
 ---
 
-El anti-passback ofrece funciones mejoradas en comparación con el anti-passback generado a partir de puertas o dispositivos. Configure el anti-passback para obligar a los usuarios a utilizar las puertas y los dispositivos designados al ingresar y salir. Esto evita el reingreso no autorizado y mejora la seguridad.
+Anti-passback ofrece funciones más avanzadas que el anti-passback basado en puertas o dispositivos. Configure el anti-passback para exigir que los usuarios utilicen las puertas y los dispositivos designados al entrar y salir. Esto evita el reingreso no autorizado y mejora la seguridad.
 
 :::info
 
@@ -25,67 +25,67 @@ El anti-passback ofrece funciones mejoradas en comparación con el anti-passback
 
 4. Seleccione <Cmd sid='zone.antiPassback' product='2' /> y haga clic en <Cmd sid='button.apply' product='2' />.
 
-5. Ingrese el nombre de la función adicional de anti-passback en la sección <Cmd sid='common.information' product='2' />.
+5. En la sección <Cmd sid='common.information' product='2' />, ingrese el nombre de la función de anti-passback que desea agregar.
 
    <Image src='/img/biostarx-settings-adv-ac-add-apb.png' />
 
-6. Configure los detalles de la función de anti-passback en la sección <Cmd sid='common.setting' product='2' />. Para obtener más información, consulte <DocLink inner='#setting' />.
+6. En la sección <Cmd sid='common.setting' product='2' />, configure los detalles de la función de anti-passback. Para obtener más información, consulte <DocLink inner='#setting' />.
 
-7. Configure las acciones a realizar cuando se produzca una violación de anti-passback en la sección <Cmd sid='common.alarm' product='2' />.
+7. En la sección <Cmd sid='common.alarm' product='2' />, configure las acciones que se ejecutarán cuando se produzca una infracción de anti-passback.
 
-8. Seleccione los grupos de ingreso que pueden omitir el anti-passback en la sección <Cmd sid='zone.apb.bypass' product='2' />. Los usuarios que pertenezcan a este grupo pueden omitir el anti-passback.
+8. En la sección <Cmd sid='zone.apb.bypass' product='2' />, seleccione los grupos de acceso que pueden omitir el anti-passback. Los usuarios de este grupo pueden omitir el anti-passback.
 
 9. Después de completar todas las configuraciones, haga clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla.
 
 :::info
 
-La sección <Cmd sid='common.alarm' product='2' /> solo puede utilizarse después de configurar tanto <Cmd sid='zone.entryDevices' product='2' /> como <Cmd sid='zone.exitDevices' product='2' />.
+La sección <Cmd sid='common.alarm' product='2' /> está disponible solo después de configurar tanto <Cmd sid='zone.entryDevices' product='2' /> como <Cmd sid='zone.exitDevices' product='2' />.
 
 :::
 
 ## Opciones de configuración {/* #setting */}
 
-Los detalles de la configuración de anti-passback son los siguientes.
+Los ajustes de anti-passback son los siguientes.
 
 * <Cmd sid='zone.globalZone' product='2' />: Configure el alcance.
 
-  * <Cmd sid='zone.globalZone.local' product='2' />: Se puede configurar con dispositivos de entrada conectados mediante RS-485.
+  * <Cmd sid='zone.globalZone.local' product='2' />: Seleccione esta opción para usar los dispositivos conectados al dispositivo de entrada mediante RS-485.
 
-  * <Cmd sid='zone.globalZone.global' product='2' />: Se puede configurar en todos los dispositivos registrados en **BioStar X**.
+  * <Cmd sid='zone.globalZone.global' product='2' />: Seleccione esta opción para usar todos los dispositivos registrados en **BioStar X**.
 
 * <Cmd sid='zone.pause.activatedAndDeactivated' product='2' />: Active la configuración o desactívela temporalmente.
 
 * <Cmd sid='zone.apbType' product='2' />: Seleccione el tipo de anti-passback.
 
-  * <Cmd sid='door.apbType.hard' product='2' />: Crea eventos de anti-passback y no permite el ingreso.
+  * <Cmd sid='door.apbType.hard' product='2' />: Crea un evento de anti-passback y bloquea el acceso.
 
-  * <Cmd sid='door.apbType.soft' product='2' />: Crea eventos de anti-passback y permite el ingreso.
+  * <Cmd sid='door.apbType.soft' product='2' />: Crea un evento de anti-passback y permite el acceso.
 
-* <Cmd sid='door.resetTime' product='2' />: Establezca el tiempo de espera hasta que se permita el reingreso después de que un usuario viole las reglas de anti-passback. Después de que transcurra el tiempo especificado tras una alarma, se permitirá automáticamente el acceso del usuario.
+* <Cmd sid='door.resetTime' product='2' />: Establezca el tiempo de espera antes de que se permita nuevamente el acceso a un usuario que haya infringido la regla de anti-passback. Después de que se produce una alarma y transcurre el tiempo establecido, el sistema permite automáticamente el acceso a ese usuario.
 
-  * Se puede configurar en un rango de **1** minuto a **10080** minutos (7 días).
+  * Establezca un valor de **1** a **10080** minutos (7 días).
 
-  * Si se establece en **0** minutos, la alarma no se borrará automáticamente hasta que el administrador la borre manualmente.
+  * Si se establece en **0** minutos, la alarma no se restablece automáticamente y el acceso se bloquea hasta que el administrador la restablezca manualmente.
 
-* <Cmd sid='zone.apbUseDoorSensor' product='2' />: Configure el alcance en el que se aplican las reglas de anti-passback.
+* <Cmd sid='zone.apbUseDoorSensor' product='2' />: Establezca el alcance para aplicar las reglas de anti-passback.
 
-  * <Cmd sid='common.on' product='2' />: Las reglas de anti-passback se aplican según la operación real de los dispositivos de entrada y salida.
+  * <Cmd sid='common.on' product='2' />: Las reglas de anti-passback se aplican según la operación real de la puerta con los dispositivos de entrada y salida configurados.
 
   * <Cmd sid='common.off' product='2' />: Las reglas se aplican según la autenticación del usuario, independientemente del funcionamiento de la puerta.
 
-  * <Cmd sid='zone.apbUseEachDoorSensorSetting' product='2' />: Al usar APB basado en la entrada de la puerta correspondiente, las reglas de anti-passback se aplican según la opción de uso del sensor.
+  * <Cmd sid='zone.apbUseEachDoorSensorSetting' product='2' />: Cuando se usa APB basado en puertas para esta puerta, las reglas de anti-passback se aplican según la configuración de la opción de uso del sensor.
 
 * <Cmd sid='zone.entryDevices' product='2' />: Seleccione los dispositivos que se utilizarán para la entrada. Seleccione un dispositivo de la lista de dispositivos registrados.
 
 * <Cmd sid='zone.exitDevices' product='2' />: Seleccione los dispositivos que se utilizarán para la salida. Seleccione un dispositivo de la lista de dispositivos registrados.
 
-* <Cmd sid='zone.apbFailAction' product='2' />: Configure la acción de la puerta cuando se interrumpa la comunicación con dispositivos configurados con anti-passback en **BioStar X**. Esta función está disponible cuando la opción <Cmd sid='zone.globalZone' product='2' /> se establece en <Cmd sid='zone.globalZone.global' product='2' />.
+* <Cmd sid='zone.apbFailAction' product='2' />: Establezca la acción de la puerta cuando se interrumpa la comunicación entre **BioStar X** y un dispositivo configurado con anti-passback. Esta función está disponible cuando la opción <Cmd sid='zone.globalZone' product='2' /> se establece en <Cmd sid='zone.globalZone.global' product='2' />.
 
-  * <Cmd sid='zone.apbFailAction.noAction' product='2' />: La puerta se abre cuando el usuario se autentica normalmente.
+  * <Cmd sid='zone.apbFailAction.noAction' product='2' />: La puerta se desbloquea cuando el usuario se autentica normalmente.
 
-  * <Cmd sid='zone.apbFailAction.recordLog' product='2' />: Se genera una alarma de violación de anti-passback y la puerta se abre.
+  * <Cmd sid='zone.apbFailAction.recordLog' product='2' />: Se genera una alarma de violación de anti-passback y la puerta se desbloquea.
 
-  * <Cmd sid='zone.apbFailAction.doorLocked' product='2' />: Se genera una alarma de violación de anti-passback y la puerta no se abre.
+  * <Cmd sid='zone.apbFailAction.doorLocked' product='2' />: Se genera una alarma de violación de anti-passback y la puerta no se desbloquea.
 
 :::info
 

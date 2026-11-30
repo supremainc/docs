@@ -1,14 +1,14 @@
 ---
 id: settings-device-using-functions
-title: Usar la Función de Administración de Dispositivos
-description: Instrucciones para reconectar dispositivos, sincronizar, editar en lote, eliminar, y exportar o importar ajustes.
+title: Use las Funciones de Administración de Dispositivos
+description: Aprenda a reconectar o sincronizar dispositivos, editar en lote, eliminar y exportar o importar configuraciones.
 keywords:
   - Dispositivo
 ---
 
-Esta guía explica cómo usar funciones adicionales de **BioStar X**. Esta sección explica cómo reconectar dispositivos, sincronizar, editar en lote la información de los dispositivos, eliminar dispositivos, y exportar o importar ajustes. También explica cómo eliminar certificados de comunicación segura al eliminar dispositivos.
+Aprenda a usar otras funciones del dispositivo en **BioStar X**. Aprenda a reconectar o sincronizar dispositivos, editar información en lote, eliminar dispositivos y exportar o importar configuraciones, y a eliminar certificados de comunicación segura cuando elimine dispositivos.
 
-## Administrar un dispositivo
+## Administrar un solo dispositivo
 
 Siga los pasos a continuación para administrar un solo dispositivo.
 
@@ -16,15 +16,15 @@ Siga los pasos a continuación para administrar un solo dispositivo.
 
 2. Haga clic en <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' /> en la barra lateral izquierda.
 
-3. En la lista <Cmd sid='menu.device.allDeviceGroups' product='2' />, haz clic con el botón derecho en el dispositivo. O haga clic en la casilla de verificación junto al dispositivo que desea en la lista de dispositivos.
+3. En la lista <Cmd sid='menu.device.allDeviceGroups' product='2' />, haz clic con el botón derecho en el dispositivo. Como alternativa, haga clic en la casilla de verificación del dispositivo en la lista de dispositivos.
 
    <Image src='/img/biostarx-setting-device-functions.png' />
 
-4. Seleccione la acción deseada en el menú emergente o en la parte superior de la lista de dispositivos.
+4. Seleccione una función en el menú emergente o en la parte superior de la lista de dispositivos.
 
-Consulte las funciones que se indican a continuación. Las funciones disponibles pueden variar según el dispositivo.
+Para ver las funciones disponibles, consulte a continuación. Las funciones disponibles pueden variar según el dispositivo.
 
-* <Cmd sid='button.reconnect' product='2' />: Reconectar el dispositivo seleccionado. Esta opción está disponible cuando se selecciona un dispositivo. En general, el dispositivo vuelve automáticamente a estar en línea cuando se restablece la conexión de red, sin intervención del usuario. Use esta característica cuando el dispositivo no se reconecte automáticamente después de restablecer la conexión de red.
+* <Cmd sid='button.reconnect' product='2' />: Reconecta el dispositivo seleccionado. Esta función está disponible solo cuando se selecciona un dispositivo. En general, el dispositivo vuelve automáticamente a estar en línea cuando se restablece la conexión de red. Use esta característica cuando el dispositivo no se reconecte automáticamente después de restablecer la conexión de red.
 
    :::info
 
@@ -32,17 +32,17 @@ Consulte las funciones que se indican a continuación. Las funciones disponibles
 
    :::
 
-* <Cmd sid='button.syncDevice' product='2' />: Sincronizar toda la información de usuario registrada en el dispositivo con **BioStar X**. Esta sincronización se basa en la base de datos de **BioStar X** y eliminará la información de usuario registrada únicamente en el dispositivo. Utiliza la función <Cmd sid='button.manageUsersInDevice' product='2' /> para cargar la información de usuario en **BioStar X**.
+* <Cmd sid='button.syncDevice' product='2' />: Sincroniza toda la información de usuario del dispositivo registrado con **BioStar X**. La sincronización se basa en la base de datos de **BioStar X** y se elimina la información de usuario registrada solo en el dispositivo. Para cargar la información de usuario en **BioStar X**, use la función <Cmd sid='button.manageUsersInDevice' product='2' />.
 
-* <Cmd sid='device.sync_all' product='2' />: Eliminar toda la información de configuración y de usuario almacenada en el dispositivo y volver a enviarla. Esta función también está disponible al seleccionar el dispositivo en la lista y hacer clic en el botón <IcMoreW />.
+* <Cmd sid='device.sync_all' product='2' />: Elimina toda la configuración y la información de usuario almacenadas en el dispositivo y las vuelve a enviar. Esta función también está disponible cuando selecciona un dispositivo en la lista de dispositivos y hace clic en <IcMoreW />.
 
-* <Cmd sid='button.manageUsersInDevice' product='2' />: Cargar o eliminar la información de usuario registrada en el dispositivo en **BioStar X**. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-device-manage-device-users' />.
+* <Cmd sid='button.manageUsersInDevice' product='2' />: Carga en **BioStar X** la información de usuario registrada en el dispositivo o la elimina del dispositivo. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-device-manage-device-users' />.
 
-* <Cmd sid='button.firmwareUpgrade' product='2' />: Actualizar fácilmente el firmware del dispositivo. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-device-upgrade-firmware' />.
+* <Cmd sid='button.firmwareUpgrade' product='2' />: Actualiza fácilmente el firmware del dispositivo. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-device-upgrade-firmware' />.
 
-* <Cmd sid='device.menu.reboot' product='2' />: Reiniciar el dispositivo seleccionado. Utiliza esta función cuando el dispositivo no funcione con normalidad.
+* <Cmd sid='device.menu.reboot' product='2' />: Reinicia el dispositivo seleccionado. Use esta función cuando el dispositivo no funcione correctamente.
 
-* <Cmd sid='button.deleteDevice' product='2' />: Eliminar el dispositivo seleccionado de la lista. Los dispositivos configurados como puertas o zonas no se pueden eliminar. Para más información, consulte <DocLink inner='#deleteDevice' />.
+* <Cmd sid='button.deleteDevice' product='2' />: Elimina el dispositivo seleccionado de la lista. Los dispositivos configurados como puertas o zonas no se pueden eliminar. Para más información, consulte <DocLink inner='#deleteDevice' />.
 
 :::info
 
@@ -60,35 +60,35 @@ Siga los pasos a continuación para administrar uno o más dispositivos.
 
 2. Haga clic en <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' /> en la barra lateral izquierda.
 
-3. Haga clic en la casilla de verificación junto al dispositivo que desea en la lista de dispositivos. Puede seleccionar 1 o más dispositivos.
+3. Haga clic en las casillas de verificación de los dispositivos en la lista de dispositivos. Seleccione uno o más dispositivos.
 
    <Image src='/img/biostarx-setting-device-list-batch-edit.png' />
 
-4. Seleccione la función deseada en la parte superior de la lista de dispositivos.
+4. Seleccione una función en la parte superior de la lista de dispositivos.
 
-Consulte las funciones que se indican a continuación. Las funciones disponibles pueden variar según el dispositivo.
+Para ver las funciones disponibles, consulte a continuación. Las funciones disponibles pueden variar según el dispositivo.
 
-* <Cmd sid='button.syncDevice' product='2' />: Sincronizar toda la información de usuario registrada en el dispositivo con **BioStar X**. Esta sincronización se basa en la base de datos de **BioStar X** y eliminará la información de usuario registrada únicamente en el dispositivo.
+* <Cmd sid='button.syncDevice' product='2' />: Sincroniza toda la información de usuario del dispositivo registrado con **BioStar X**. La sincronización se basa en la base de datos de **BioStar X** y se elimina la información de usuario registrada solo en el dispositivo.
 
-* <Cmd sid='button.batchEdit' product='2' />: Editar por lotes la información de los dispositivos seleccionados. Haga clic en el botón para abrir la ventana <Cmd sid='device.batchEdit' product='2' />.
+* <Cmd sid='button.batchEdit' product='2' />: Edita por lotes la información de los dispositivos seleccionados. Cuando hace clic en el botón, aparece la ventana <Cmd sid='device.batchEdit' product='2' />.
 
   <Image src='/img/biostarx-setting-device-batch-edit.png' />
 
    :::info
 
-  * Los detalles que se muestran en la ventana <Cmd sid='device.batchEdit' product='2' /> pueden variar según los tipos de dispositivo seleccionados.
+  * Según el tipo de dispositivo seleccionado, los detalles que aparecen en la ventana <Cmd sid='device.batchEdit' product='2' /> pueden variar.
 
-  * Al seleccionar un dispositivo maestro y dispositivos esclavos simultáneamente para la edición por lotes, solo se pueden modificar ciertos elementos dentro de <Cmd sid='device.info.authentication' product='2' /> y <Cmd sid='device.info.displaySound' product='2' />.
+  * Si selecciona un dispositivo maestro y dispositivos secundarios al mismo tiempo y hace clic en Batch Edit, solo puede cambiar algunas opciones en <Cmd sid='device.info.authentication' product='2' /> y <Cmd sid='device.info.displaySound' product='2' />.
 
-  * <Cmd sid='device.info.authenticationMode' product='2' /> solo se puede editar por lotes cuando se seleccionan dispositivos con el mismo nombre de modelo.
+  * <Cmd sid='device.info.authenticationMode' product='2' /> solo se puede editar por lotes cuando selecciona dispositivos con el mismo nombre de modelo.
 
    :::
 
-* <Cmd sid='button.firmwareUpgrade' product='2' />: Actualizar fácilmente el firmware del dispositivo. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-device-upgrade-firmware' />.
+* <Cmd sid='button.firmwareUpgrade' product='2' />: Actualiza fácilmente el firmware del dispositivo. Para obtener más información, consulte <DocLink docId='platform/biostar_x/settings-device-upgrade-firmware' />.
 
-* <Cmd sid='button.deleteDevice' product='2' />: Eliminar el dispositivo seleccionado de la lista. Los dispositivos configurados como puertas o zonas no se pueden eliminar. Para más información, consulte <DocLink inner='#deleteDevice' />.
+* <Cmd sid='button.deleteDevice' product='2' />: Elimina el dispositivo seleccionado de la lista. Los dispositivos configurados como puertas o zonas no se pueden eliminar. Para más información, consulte <DocLink inner='#deleteDevice' />.
 
-## Eliminar dispositivos {/* #deleteDevice */}
+## Eliminar un dispositivo {/* #deleteDevice */}
 
 Use <Cmd sid='button.deleteDevice' product='2' /> para eliminar dispositivos de la lista. Las opciones que aparecen durante la eliminación dependen de si <Cmd sid='setting.sever.secure.comm.menu' product='2' /> está habilitado.
 
@@ -100,23 +100,23 @@ Cuando <Cmd sid='setting.sever.secure.comm.menu' product='2' /> está establecid
 
 ### Cuando la comunicación segura está habilitada
 
-Cuando <Cmd sid='setting.sever.secure.comm.menu' product='2' /> está establecido en <Cmd sid="common.use" product='2' />, el cuadro de diálogo <Cmd sid='device.deleteDeviceConfirmTitle' product='2' /> muestra la opción <Cmd sid='confirm.deleteDeviceCertOptionLabel' product='2' />.
+Si <Cmd sid='setting.sever.secure.comm.menu' product='2' /> está configurado en <Cmd sid="common.use" product='2' />, el cuadro de diálogo <Cmd sid='device.deleteDeviceConfirmTitle' product='2' /> muestra la opción <Cmd sid='confirm.deleteDeviceCertOptionLabel' product='2' />.
 
 <Image src='/img/biostarx-setting-device-delete-check.png' />
 
-* Si <Cmd sid='confirm.deleteDeviceCertOptionLabel' product='2' /> está desmarcada (predeterminado), elimine solo el dispositivo y conserve el certificado.
+* Si <Cmd sid='confirm.deleteDeviceCertOptionLabel' product='2' /> está desmarcada (valor predeterminado), solo se elimina el dispositivo y se conserva el certificado.
 
-* Si <Cmd sid='confirm.deleteDeviceCertOptionLabel' product='2' /> está seleccionada, elimine también el certificado de comunicación segura almacenado en el dispositivo. Use esta opción para conectar el dispositivo a otro servidor **BioStar X** después de eliminarlo.
+* Si <Cmd sid='confirm.deleteDeviceCertOptionLabel' product='2' /> está seleccionada, también se elimina el certificado de comunicación segura almacenado en el dispositivo. Use esta opción para conectar el dispositivo eliminado a otro servidor **BioStar X**.
 
 :::caution
 
-Si un dispositivo se desconecta de **BioStar X**, no puede eliminar su certificado. Si <Cmd sid='confirm.deleteDeviceCertOptionLabel' product='2' /> está seleccionada, falla la eliminación del dispositivo. Para eliminar el dispositivo, desmarque la opción o reconecte el dispositivo y vuelva a intentarlo.
+No se puede eliminar el certificado de un dispositivo desconectado de **BioStar X**; por lo tanto, no puede eliminar el dispositivo mientras <Cmd sid='confirm.deleteDeviceCertOptionLabel' product='2' /> esté seleccionada. Para eliminar el dispositivo, desmarque la opción o reconecte el dispositivo y vuelva a intentarlo.
 
 :::
 
 :::info
 
-* Si <Cmd sid='setting.sever.secure.comm.menu' product='2' /> está habilitado, al eliminar el dispositivo sin seleccionar <Cmd sid='confirm.deleteDeviceCertOptionLabel' product='2' />, el certificado permanece en el dispositivo. Luego, cambie la opción <Cmd sid='setting.sever.secure.comm.menu' product='2' /> a <Cmd sid="common.notUse" product='2' /> y vuelva a inscribir el dispositivo en **BioStar X**. El dispositivo no se conecta porque el certificado permanece en el dispositivo. Si usa el certificado predeterminado, cambie la opción <Cmd sid='setting.sever.secure.comm.menu' product='2' /> de nuevo a <Cmd sid='common.use' product='2' />.
+* Si <Cmd sid='setting.sever.secure.comm.menu' product='2' /> está habilitado, al eliminar el dispositivo sin seleccionar <Cmd sid='confirm.deleteDeviceCertOptionLabel' product='2' />, el certificado permanece en el dispositivo. Si luego configura <Cmd sid='setting.sever.secure.comm.menu' product='2' /> en <Cmd sid="common.notUse" product='2' /> y registra el dispositivo en **BioStar X** nuevamente, el dispositivo no se conecta porque el certificado permanece en él. Si usa el certificado predeterminado, cambie la opción <Cmd sid='setting.sever.secure.comm.menu' product='2' /> de nuevo a <Cmd sid='common.use' product='2' />.
 
 * Si todos los dispositivos seleccionados son dispositivos secundarios o no admiten comunicación segura, elimine los dispositivos sin la opción <Cmd sid='confirm.deleteDeviceCertOptionLabel' product='2' />.
 
@@ -126,25 +126,25 @@ Si un dispositivo se desconecta de **BioStar X**, no puede eliminar su certifica
 
 ## Exportar/importar la configuración del dispositivo {/* #exportImportDeviceConfig */}
 
-Exporte la configuración de un dispositivo a un archivo y luego impórtela y aplíquela a otro dispositivo del mismo modelo. En lugar de repetir la configuración en varios dispositivos, cree un archivo desde uno configurado y aplíquelo a los demás.
+Exporte la configuración de un dispositivo a un archivo y luego impórtela y aplíquela a otro dispositivo del mismo modelo. En lugar de ingresar la misma configuración en varios dispositivos, cree un archivo de configuración a partir de un dispositivo configurado y aplíquelo a los demás dispositivos.
 
 :::info
 
 * El mismo modelo significa que el nombre detallado del modelo y el número de parte coinciden (por ejemplo, XXX en XPD2-XXX).
 
-* La característica de exportar/importar la configuración está disponible para administradores con permisos completos para los ajustes del dispositivo. Para obtener más información sobre la configuración de permisos de administrador, consulte <DocLink docId='platform/biostar_x/settings-manage-account' />.
+* La función de exportar/importar la configuración del dispositivo está disponible para administradores con permisos completos para la configuración del dispositivo. Para obtener más información sobre la configuración de permisos de administrador, consulte <DocLink docId='platform/biostar_x/settings-manage-account' />.
 
 :::
 
 ### Exportar la configuración del dispositivo {/* #exportDeviceConfig */}
 
-Para descargar las configuraciones de un solo dispositivo como archivo, siga estos pasos.
+Para descargar la configuración de un solo dispositivo como archivo, siga estos pasos.
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
 2. Haga clic en <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' /> en la barra lateral izquierda.
 
-3. En la lista de dispositivos, seleccione la casilla del dispositivo cuya configuración se exportará. Seleccione solo un dispositivo.
+3. En la lista de dispositivos, seleccione la casilla del dispositivo del que desea exportar la configuración. Solo se puede seleccionar un dispositivo.
 
 4. Haga clic en <IcMoreW title='More' /> → <Cmd sid='device.templateExport.label' product='2' /> en la parte superior de la lista de dispositivos.
 
@@ -154,11 +154,11 @@ Para descargar las configuraciones de un solo dispositivo como archivo, siga est
 
 :::caution
 
-La exportación de configuraciones no está disponible para los siguientes dispositivos.
+No puede exportar la configuración de los siguientes dispositivos.
 
-* Dispositivos desconectados de **BioStar X** o con tiempo de espera de respuesta
+* Dispositivos que están desconectados de **BioStar X** o con tiempo de espera de respuesta
 
-* Dispositivo Virtual
+* Dispositivos virtuales
 
 * Dispositivos sin modo de comunicación RS-485 (por ejemplo, dispositivos Wiegand, módulos de E/S, interfaz de puerta, módulos de puerta, módulos Secure y antena/lector OSDP)
 
@@ -166,59 +166,59 @@ La exportación de configuraciones no está disponible para los siguientes dispo
 
 :::info
 
-* No puede ejecutar esta característica a menos que seleccione exactamente un dispositivo.
+* Esta función no está disponible a menos que seleccione exactamente un dispositivo.
 
 * El sistema establece el nombre del archivo automáticamente en este orden: nombre del modelo, ID del dispositivo, modo de comunicación RS-485 (Master/Default/Slave) y fecha de exportación. La fecha sigue el formato de fecha establecido en <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.preferences.root' />. 
 
-   Por ejemplo, si el nombre del modelo es BS3-DB, el ID del dispositivo es 538001234, el modo de comunicación serial es <Cmd sid='device.rs485.master' product='2' />, y la fecha de exportación es 6/23/2026, el archivo se guarda como `BS3-DB_538001234_Master_20260623.json`.
+   Por ejemplo, un dispositivo con el nombre de modelo BS3-DB, ID de dispositivo 538001234, modo de comunicación serial <Cmd sid='device.rs485.master' product='2' />, y fecha de exportación 23 de junio de 2026 se guarda como `BS3-DB_538001234_Master_20260623.json`.
 
 :::
 
 :::note
 
-**Configuraciones excluidas de la exportación** <Anchor id='exportExcludedsettings' />
+**Ajustes excluidos de la exportación** <Anchor id='exportExcludedsettings' />
 
-El archivo de exportación no incluye las siguientes configuraciones porque deben ser únicas por dispositivo, se guardan solo en el dispositivo o contienen información confidencial, como credenciales.
+Los siguientes ajustes no se incluyen en el archivo de exportación porque deben ser únicos por dispositivo, se almacenan solo en el dispositivo o contienen información confidencial, como información de autenticación.
 
-* Configuraciones específicas del dispositivo: <Cmd sid='device.info.name' product='2' className='normal' />, <Cmd sid='device.info.group' product='2' className='normal' />, red cableada e inalámbrica, conexión al servidor, identificador OSDP y <Cmd sid='device.info.triggerNAction' product='2' className='normal' />
+* Ajustes específicos del dispositivo: <Cmd sid='device.info.name' product='2' className='normal' />, <Cmd sid='device.info.group' product='2' className='normal' />, ajustes de red cableada e inalámbrica, ajustes de conexión al servidor, identificador OSDP, <Cmd sid='device.info.triggerNAction' product='2' className='normal' />
 
-* Estas configuraciones se guardan solo en el dispositivo. No es posible trasladarlas a otro dispositivo: recursos de idioma, pantalla de inicio y opciones de sonido en <Cmd sid='device.info.displaySound' product='2' className='normal' />, la clave SCB para comunicación serial y opciones de video agregadas a BioStation 3 Max
+* Ajustes almacenados solo en el dispositivo que no se pueden trasladar a otro dispositivo: recursos de idioma, pantalla de inicio y opciones de sonido en <Cmd sid='device.info.displaySound' product='2' className='normal' />, la clave SCB para comunicación serial y ajustes de video agregados a BioStation 3 Max
 
-* Credenciales e información confidencial: nombres de usuario y contraseñas para el intercomunicador IP y RTSP, <Cmd sid='device.masterAdmin.title' product='2' className='normal' /> y la opción <Cmd sid='device.masterAdmin.twoStepAuth.title' product='2' className='normal' />
+* Información de autenticación e información confidencial: nombres de usuario y contraseñas para Intercom y RTSP, ajustes de <Cmd sid='device.masterAdmin.title' product='2' className='normal' />, opciones de <Cmd sid='device.masterAdmin.twoStepAuth.title' product='2' className='normal' />
 
 :::
 
-### Importar la configuración del dispositivo {/* #importDeviceConfig */}
+### Importar ajustes del dispositivo {/* #importDeviceConfig */}
 
-Para aplicar el archivo de configuración exportado a uno o más dispositivos del mismo modelo, siga estos pasos.
+Para aplicar el archivo de ajustes exportado a uno o más dispositivos del mismo modelo, siga estos pasos.
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
 2. Haga clic en <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' /> en la barra lateral izquierda.
 
-3. En la lista de dispositivos, seleccione la casilla del dispositivo que recibirá las configuraciones. Seleccione uno o más dispositivos.
+3. En la lista de dispositivos, seleccione la casilla del dispositivo al que desea aplicar los ajustes. Seleccione uno o más dispositivos.
 
 4. Haga clic en <IcMoreW title='More' /> → <Cmd sid='device.templateImport.label' product='2' /> en la parte superior de la lista de dispositivos.
 
    <Image src='/img/biostarx-setting-device-import-settings.png' />
 
-5. Cuando aparezca la ventana Abrir en el navegador web, seleccione el archivo de configuración guardado localmente.
+5. Cuando aparezca la ventana Abrir en el navegador web, seleccione el archivo de ajustes guardado localmente.
 
-6. Cuando aparezca el mensaje de resultado de Importar configuraciones del dispositivo, revíselo y haga clic en <Cmd sid='button.ok' product='2' />.
+6. Cuando aparezca el mensaje de resultado de Importar ajustes del dispositivo, revise el mensaje y haga clic en <Cmd sid='button.ok' product='2' />.
 
 :::caution
 
-El sistema acepta como válidos los archivos de configuración creados en otros sitios o servidores, sin verificar el origen ni mostrar una advertencia. Verifique que una fuente confiable haya creado el archivo que importará.
+El sistema acepta archivos de ajustes creados en otros sitios o servidores como archivos válidos sin verificar el origen ni mostrar una advertencia. Asegúrese de que el archivo que va a importar provenga de una fuente confiable.
 
 :::
 
 :::info
 
-Seleccione al menos un dispositivo para ejecutar esta característica.
+Esta función no está disponible a menos que seleccione al menos un dispositivo.
 
 :::
 
-Al ejecutar Importar, el sistema verifica lo siguiente, en este orden, antes de aplicar la configuración. Si falla alguna verificación, el sistema no aplica las configuraciones y muestra el motivo.
+Cuando ejecuta la importación, el sistema comprueba lo siguiente en este orden antes de aplicar los ajustes. Si alguna comprobación no cumple las condiciones, el sistema no aplica los ajustes y muestra el motivo.
 
 * Si todos los dispositivos seleccionados tienen el mismo nombre de modelo (incluido el número de parte)
 
@@ -226,47 +226,47 @@ Al ejecutar Importar, el sistema verifica lo siguiente, en este orden, antes de 
 
 * Si el nombre de modelo guardado en el archivo (incluido el número de parte) coincide con los nombres de modelo de los dispositivos seleccionados (incluido el número de parte)
 
-* Si alguno de los dispositivos seleccionados es un dispositivo virtual (Virtual Device)
+* Si alguno de los dispositivos seleccionados es un dispositivo virtual
 
-Si las verificaciones se completan, el sistema aplica las configuraciones, excepto [Configuraciones excluidas de la exportación](#exportExcludedsettings), a dispositivos seleccionados.
+Si las comprobaciones se completan correctamente, el sistema aplica todos los ajustes, excepto [Ajustes excluidos de la exportación](#exportExcludedsettings), a todos los dispositivos seleccionados.
 
 :::info
 
-* Importar un archivo de un dispositivo no compatible pone la característica en Desactivado y desactiva las opciones habilitadas. Importar un archivo de un dispositivo compatible en uno no compatible omite la funcionalidad y aplica los ajustes restantes. En ambos casos, el sistema no marca la importación como fallida ni la agrega a la lista de fallas.
+* Si importa un archivo exportado desde un dispositivo que no admite una función en un dispositivo que sí la admite, la función se aplica como desactivada y cualquier opción ya activada en el dispositivo de destino se desactiva. Por el contrario, si importa un archivo exportado desde un dispositivo que admite una función en un dispositivo que no la admite, la función no se aplica y solo se aplican los ajustes restantes. En ambos casos, el sistema no marca la importación como fallida ni la incluye en la lista de fallas.
 
-* Los ajustes que requieren una licencia del dispositivo no se aplican a dispositivos sin esa licencia. Importar un archivo de un dispositivo sin licencia establece el ajuste en "Desactivado" y desactiva las opciones habilitadas. En ambos casos, el sistema no marca la importación como fallida ni la agrega a la lista de fallas.
+* Los ajustes que requieren una licencia de dispositivo no se aplican a los dispositivos que no tienen aplicada esa licencia. Por el contrario, si importa un archivo exportado desde un dispositivo sin licencia a un dispositivo con licencia, el ajuste se aplica como desactivado y cualquier opción que ya estuviera activada en el dispositivo de destino se desactiva. En ambos casos, el sistema no marca la importación como fallida ni la incluye en la lista de fallas.
 
-* El sistema muestra un mensaje de éxito después de que aplica los ajustes a todos los dispositivos. Si el sistema no aplica los ajustes, aparece un mensaje con el recuento de fallas y un enlace al CSV. El archivo enumera el ID, el nombre y el motivo de cada dispositivo con error (desconectado o porque los grupos de acceso bloquean los permisos de acceso completo).
+* Si el sistema aplica correctamente los ajustes a todos los dispositivos, aparece un mensaje de éxito. Si el sistema no logra aplicar los ajustes a algunos o a todos los dispositivos, aparece un mensaje con el número de dispositivos con error y le permite descargar la lista de errores como un archivo CSV. Este archivo contiene el ID, el nombre y el motivo del error de cada dispositivo (el dispositivo está desconectado o se configuró un grupo de acceso, por lo que no se puede activar el acceso total).
 
   > Por ejemplo, si ejecuta una importación a las 15:45:30 el 6/23/2026 y falla, el nombre del archivo es `Device_Template_Import_Error_20260623T154530.csv`.
 
 * También se incluyen los dispositivos CoreStation.
 
-* Vea el historial de exportación e importación de ajustes del dispositivo en <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.acAuditLog' />.
+* Para ver el historial de exportación e importación de ajustes del dispositivo, haga clic en <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.acAuditLog' />.
 
 :::
 
 ## Eliminar registros de eventos de un dispositivo {/* #deleteLogsFromDevice */}
 
-Puede eliminar los registros de eventos almacenados en el dispositivo.
+Esta función elimina los registros de eventos almacenados en el dispositivo.
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
 2. Haga clic en <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' /> en la barra lateral izquierda.
 
-3. Haga clic en la casilla de verificación junto al dispositivo que desea en la lista de dispositivos. Puede seleccionar 1 o más dispositivos.
+3. Haga clic en las casillas de verificación de los dispositivos en la lista de dispositivos. Seleccione uno o más dispositivos.
 
 4. Haga clic en <IcMoreW title='More' /> → <Cmd sid='button.clearLog' product='2' /> en la parte superior de la lista de dispositivos.
 
    <Image src='/img/biostarx-setting-device-list-delete-log.png' />
 
-5. Si aparece un cuadro de diálogo de advertencia, revise el mensaje y haga clic en el botón <Cmd sid='button.continue' product='2' />.
+5. Cuando aparezca un mensaje de advertencia, revíselo y haga clic en <Cmd sid='button.continue' product='2' />.
 
-Cuando se complete la eliminación de los registros de eventos del dispositivo, aparecerá un mensaje emergente. Vea la cantidad de dispositivos objetivo, los exitosos y los que fallaron.
+Cuando se complete la eliminación de los registros de eventos del dispositivo, aparecerá un mensaje emergente. Muestra el número de dispositivos de destino, de dispositivos procesados correctamente y de dispositivos con error.
 
 :::caution
 
-Los registros de eventos eliminados de un dispositivo no se pueden recuperar ni reenviar desde el servidor al dispositivo. Antes de proceder con la eliminación, confirme que los registros de eventos del dispositivo están almacenados en el servidor. Además, si entre los dispositivos seleccionados hay dispositivos esclavos, virtuales o Wiegand, estos no almacenan registros y se excluyen de la eliminación de registros.
+Los registros de eventos eliminados de un dispositivo no se pueden recuperar ni reenviar desde el servidor al dispositivo. Antes de continuar con la eliminación, asegúrese de que los registros de eventos del dispositivo estén almacenados en el servidor. Además, si los dispositivos seleccionados incluyen dispositivos esclavos, dispositivos virtuales o dispositivos Wiegand, esos dispositivos no almacenan registros y se excluyen de la eliminación de registros.
 
 :::
 
@@ -274,17 +274,17 @@ Los registros de eventos eliminados de un dispositivo no se pueden recuperar ni 
 
 * Solo los usuarios con el permiso <Cmd sid='ROLE_CODE_ADMIN' product='2' className='bold' /> pueden usar esta función.
 
-* Vea el historial de eliminación de registros de eventos del dispositivo en <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.acAuditLog' />.
+* Para ver el historial de eliminación de registros de eventos del dispositivo, haga clic en <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.acAuditLog' />.
 
 :::
 
 ## Funciones adicionales
 
-Utilice funciones adicionales, como imprimir la lista de dispositivos o cambiar la configuración de las columnas.
+Hay funciones adicionales disponibles, como imprimir la lista de dispositivos o cambiar la configuración de las columnas.
 
 ### Imprimir la lista de dispositivos
 
-Guarde la lista de dispositivos como un archivo PDF o SVG para imprimir.
+Guarde la lista de dispositivos como un archivo PDF o SVG y luego imprímala.
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
@@ -294,17 +294,17 @@ Guarde la lista de dispositivos como un archivo PDF o SVG para imprimir.
 
 4. Haga clic en <Cmd sid='button.print' product='2' /> en el menú emergente.
 
-5. Cuando aparezca la ventana <Cmd sid='printOption.dialog.header' product='2' />, seleccione el formato deseado en las opciones <Cmd sid='printOption.fileFormat' product='2' /> y configure las demás opciones.
+5. Cuando aparezca la ventana <Cmd sid='printOption.dialog.header' product='2' />, seleccione un formato en <Cmd sid='printOption.fileFormat' product='2' /> y configure las demás opciones.
 
    <Image src='/img/biostarx-setting-device-list-print.png' />
 
 6. Haga clic en <Cmd sid='team.menu.print' />.
 
-Imprima el archivo PDF o SVG que se abre en el navegador.
+Puede imprimir el archivo PDF o SVG que se abre en el navegador.
 
 ### Configuración de columnas de la lista de dispositivos
 
-Puede cambiar la configuración de las columnas que se muestran en la lista de dispositivos. Seleccione las columnas que desea mostrar o cambie su orden.
+Puede cambiar qué columnas aparecen en la lista de dispositivos. Seleccione las columnas que desea mostrar o cambie su orden.
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
@@ -314,7 +314,7 @@ Puede cambiar la configuración de las columnas que se muestran en la lista de d
 
 4. Haga clic en <Cmd sid='menu.columnSetting' product='2' /> en el menú emergente.
 
-5. Cuando aparezca la ventana <Cmd sid='columnSetting.dialog.header' product='2' />, seleccione o deseleccione las columnas deseadas.
+5. Cuando aparezca la ventana <Cmd sid='columnSetting.dialog.header' product='2' />, seleccione o desmarque las columnas que desea mostrar.
 
    <Image src='/img/biostarx-setting-device-list-column-setting.png' />
 

@@ -1,16 +1,16 @@
 ---
 id: settings-door-auth-control
-title: Configurar El Control De Puerta Mediante Autenticación
-description: En este tema se explica cómo configurar una característica de control de puerta mediante autenticación que cambia una puerta a Siempre abierta cuando un usuario autorizado pasa la misma tarjeta dos veces (Double Badge).
+title: Configurar el Control de Puerta Mediante Autenticación
+description: Aprenda a configurar el control de puerta mediante autenticación, que cambia una puerta a Always Unlock cuando un usuario autorizado pasa la tarjeta dos veces.
 ---
 
-El control de puerta mediante autenticación cambia una puerta a siempre abierta cuando un usuario designado se autentica dos veces seguidas (Double Badge) con la misma tarjeta en un dispositivo compatible. En el modo Siempre abierta, pase la tarjeta dos veces de nuevo. La puerta vuelve a su modo original cuando termina el horario permitido.
+El control de puerta mediante autenticación cambia una puerta a Always Unlock cuando un usuario designado se autentica dos veces seguidas con la misma tarjeta en un dispositivo compatible (Double Badge). En el modo Always Unlock, si el usuario vuelve a realizar un double badge o finaliza el horario permitido, la puerta regresa automáticamente a su modo original.
 
 ## Antes de comenzar {/* #before-start */}
 
-* La puerta debe pertenecer a un grupo de acceso. En la pantalla Agregar puerta, esta característica no está disponible porque la puerta todavía no está en un grupo de acceso. Guarde la puerta, agréguela a un grupo de acceso, y configure esta característica en la pantalla Editar información de puerta. Para obtener más información sobre la configuración de grupos de acceso, consulte <DocLink docId='platform/biostar_x/settings-access-control' />.
+* La puerta debe pertenecer a un grupo de acceso. En la pantalla Add Door, no puede usar esta función porque la puerta aún no está en un grupo de acceso. Después de guardar la puerta, agréguela a un grupo de acceso y configure esta función en la pantalla Edit Door Info. Para obtener más información sobre la configuración de grupos de acceso, consulte <DocLink docId='platform/biostar_x/settings-access-control' />.
 
-* Para obtener más información sobre agregar puertas y editar información de puerta, consulte los siguientes documentos.
+* Para obtener más información sobre el registro de puertas y la edición de la información de puertas, consulte los siguientes documentos.
 
   * <DocLink docId='platform/biostar_x/settings-door-add' />
 
@@ -18,17 +18,17 @@ El control de puerta mediante autenticación cambia una puerta a siempre abierta
 
 :::info
 
-* El soporte para el control de puerta mediante autenticación comienza con los siguientes dispositivos y versiones de firmware. Use esta característica solo en puertas que usen dispositivos compatibles.
+* El control de puerta mediante autenticación es compatible con los siguientes dispositivos con las versiones de firmware indicadas o posteriores. Esta función está disponible solo en puertas que usen dispositivos compatibles.
 
   * Firmware XPass 2 v1.5.3 o posterior
 
   * Firmware FaceStation F2 v2.3.0 o posterior
 
-* Esta característica funciona solo con credenciales de tipo tarjeta (CSN, Wiegand, tarjetas inteligentes, y CSN/ToM de tarjeta móvil). Esta característica no aplica a credenciales de plantilla ni a autenticación biométrica, como huella digital y autenticación facial. El sistema las procesa como autenticación de acceso estándar.
+* Esta característica funciona solo con credenciales de tipo tarjeta (CSN, Wiegand, tarjetas inteligentes, y CSN/ToM de tarjeta móvil). Esta función no se aplica a credenciales de plantilla ni a la autenticación biométrica, como la huella digital y la autenticación facial, y el sistema las procesa como autenticación de acceso estándar.
 
-* El control de puerta mediante autenticación funciona solo cuando el modo de autenticación del dispositivo se establece en Tarjeta. **BioStar X** no verifica el modo de autenticación del dispositivo. Verifique el modo de autenticación del dispositivo antes de usar esta característica.
+* El control de puerta mediante autenticación funciona solo cuando el modo de autenticación del dispositivo se establece en Tarjeta. **BioStar X** no verifica el modo de autenticación del dispositivo, así que asegúrese de verificar el modo de autenticación del dispositivo antes de usar esta función.
 
-* El dispositivo reconoce una doble credencial solo cuando ambas autenticaciones ocurren dentro de 3 segundos. Si el intervalo supera 3 segundos, el dispositivo trata cada autenticación como una autenticación de acceso independiente.
+* El dispositivo reconoce un double badge solo cuando el intervalo entre la primera y la segunda autenticación es de 3 segundos o menos. Si el intervalo supera los 3 segundos, el dispositivo trata ambas autenticaciones como autenticaciones de acceso independientes.
 
 :::
 
@@ -38,7 +38,7 @@ El control de puerta mediante autenticación cambia una puerta a siempre abierta
 
 2. Haga clic en <Cmd sid='setting.menu.accessPoint.root' /> → <Cmd sid='setting.menu.door.root' /> en la barra lateral izquierda.
 
-3. En la lista de puertas, haz clic en la puerta que vas a configurar.
+3. En la lista de puertas, haga clic en la puerta que va a configurar.
 
 4. En la sección <Cmd sid='common.option' product='2' />, ve a <Cmd sid='door.authDoorControl.title' product='2' />.
 
@@ -48,7 +48,7 @@ El control de puerta mediante autenticación cambia una puerta a siempre abierta
 
    <Image src='/img/biostarx-setting-door-auth-control-use.png' />
 
-6. En <Cmd sid='common.schedule' product='2' />, seleccione el horario para usar esta función. El valor predeterminado es <Cmd>Siempre</Cmd>. Si el horario no está disponible, agregue un horario primero.
+6. En <Cmd sid='common.schedule' product='2' />, seleccione el horario para usar esta función. El valor predeterminado es <Cmd>Siempre</Cmd>. Si no hay ningún horario que se ajuste a sus necesidades, primero agregue un horario.
 
 7. Para agregar usuarios que pueden controlar la puerta con Double Badge, haga clic en <Cmd sid='button.plusAdd' product='2' /> y seleccione usuarios en la lista de <Cmd sid='common.user' product='2' />.
 
@@ -56,13 +56,13 @@ El control de puerta mediante autenticación cambia una puerta a siempre abierta
 
    :::note
 
-   * La lista de <Cmd sid='common.user' product='2' /> muestra solo usuarios con acceso a la puerta. Verifique los grupos de acceso y los niveles de acceso en <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.accessControl.root' />.
+   * La lista <Cmd sid='common.user' product='2' /> muestra solo a los usuarios que tienen permisos de acceso para la puerta. Haga clic en <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.accessControl.root' /> para revisar los grupos de acceso y los niveles de acceso.
 
-   * Especifique hasta 12 usuarios.
+   * El máximo es de 12 usuarios.
 
-   * Haga clic en <IcSearch title='Search' /> para buscar un usuario específico.
+   * Para buscar un usuario específico, haga clic en <IcSearch title='Search' />.
 
-   * Seleccione solo usuarios individuales. La selección de grupos de usuarios no está disponible.
+   * Seleccione solo usuarios individuales, no grupos de usuarios.
 
    :::
 
@@ -78,23 +78,23 @@ El control de puerta mediante autenticación cambia una puerta a siempre abierta
 
 ## Notas {/* #note */}
 
-* Las puertas que usan control de puerta mediante autenticación no pueden cambiar el dispositivo de entrada o salida por un modelo no compatible. Antes de cambiar el dispositivo, establezca <Cmd sid='door.authDoorControl.title' product='2' /> en <Cmd sid='common.off' product='2' />.
+* En una puerta que usa control de puerta mediante autenticación, no puede cambiar el dispositivo de entrada o de salida por un modelo no compatible. Para cambiar el dispositivo, primero configure la opción <Cmd sid='door.authDoorControl.title' product='2' /> en <Cmd sid='common.off' product='2' />.
 
-* Si un usuario de control pierde el acceso a la puerta, la lista lo marca como <Cmd sid='door.authDoorControl.noAccessBadge' product='2' />. Este estado impide guardar. Otorgue el acceso de nuevo o elimine al usuario de la lista.
+* Si un usuario designado como usuario de control pierde el acceso a la puerta debido a un cambio en el grupo de acceso, la lista muestra al usuario con el estado <Cmd sid='door.authDoorControl.noAccessBadge' product='2' />. No puede guardar en este estado, así que vuelva a otorgar acceso a la puerta o elimine al usuario de la lista.
 
   <Image src='/img/biostarx-setting-door-auth-control-not-allow-users.png' />
 
-* Guardar requiere al menos un usuario de control.
+* No puede guardar a menos que especifique al menos un usuario de control.
 
-* Si se elimina el horario seleccionado, el campo <Cmd sid='common.schedule' product='2' /> muestra <Cmd sid='door.authDoorControl.deletedSchedule' product='2' />. Este estado impide guardar. Seleccione otro horario.
+* Si se elimina el horario seleccionado, el campo <Cmd sid='common.schedule' product='2' /> muestra <Cmd sid='door.authDoorControl.deletedSchedule' product='2' />. No puede guardar en este estado, así que seleccione otro horario.
 
-* En el modo estricto, el sistema niega el acceso cuando ocurre una infracción de [antirretorno](../../reference/glossary#apb), por lo que el control de puerta mediante autenticación no funciona. En el modo flexible, el sistema permite el acceso, por lo que sí funciona.
+* Si ocurre una infracción de [anti-passback](../../reference/glossary#apb), el control de puerta mediante autenticación no funciona en modo Hard (acceso denegado), pero sí funciona en modo Soft (acceso permitido).
 
-* Cuando se aplican otras funciones avanzadas de control de acceso, tienen prioridad.
+* Si también se aplican otras funciones avanzadas de control de acceso, como alarma de incendio, bloqueo programado o desbloqueo programado, esas funciones avanzadas de control de acceso tienen prioridad.
 
 ## Información relacionada {/* #related */}
 
-* Verifique el control de puerta mediante autenticación en el panel de vista previa de la puerta en <Cmd sid='shell.header.arena' />. Los eventos relacionados aparecen como <Cmd sid='eventType.23824' product='2' /> en <Cmd sid='arena.eventTable.title' />. Para obtener más información sobre el monitoreo de puertas, consulte <DocLink docId='platform/biostar_x/monitoring-door' />.
+* El estado del control de puerta mediante autenticación aparece en el panel de vista previa de la puerta en <Cmd sid='shell.header.arena' />, y los eventos relacionados aparecen en <Cmd sid='arena.eventTable.title' /> como <Cmd sid='eventType.23824' product='2' />. Para obtener más información sobre el monitoreo de puertas, consulte <DocLink docId='platform/biostar_x/monitoring-door' />.
 
   <Image src='/img/biostarx-setting-door-auth-control-monitoring.png' />
 
