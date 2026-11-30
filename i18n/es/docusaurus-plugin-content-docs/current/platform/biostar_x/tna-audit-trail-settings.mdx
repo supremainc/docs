@@ -1,7 +1,7 @@
 ---
 id: tna-audit-trail-settings
 title: Configurar Auditoría de Tiempo y Asistencia
-description: Esta sección describe cómo definir la retención de cambios y vistas en los registros de auditoría de Tiempo y Asistencia.
+description: Aprenda a establecer políticas de retención para el historial de cambios y el historial de visualización en los registros de auditoría de Tiempo y Asistencia.
 keywords:
   - ajustes de auditoría
   - Ajustes de auditoría de T&A
@@ -13,13 +13,13 @@ keywords:
 
 Los registros de auditoría aumentan con el tiempo. Gestiona el período de retención para ahorrar almacenamiento y proteger la privacidad. En <Cmd sid='setting.menu.system.auditTrailRetention' />, define el período de retención de <Cmd sid='setting.menu.auditTrail.taAuditLog' /> y si conserva el historial de vistas.
 
-## Información de privilegios
+## Permisos
 
-<Cmd sid='setting.account.administrator' className='normal' /> siempre puede ver y cambiar los ajustes en el menú <Cmd sid='setting.menu.system.auditTrailRetention' />. Para un administrador con privilegios personalizados, en <Cmd sid='settings.account.menu.setting' product='2' />, establezca <Cmd sid='setting.menu.system.auditTrailRetention' /> en <Cmd sid='settings.account.menu.readOnly' product='2' /> para solo lectura, o en <Cmd sid='settings.account.menu.fullAccess' product='2' /> para ver y cambiar.
+<Cmd sid='setting.account.administrator' className='normal' /> siempre puede ver y cambiar los ajustes en el menú <Cmd sid='setting.menu.system.auditTrailRetention' />. Para un administrador con privilegios personalizados, en <Cmd sid='settings.account.menu.setting' product='2' />, configure la entrada del menú <Cmd sid='setting.menu.system.auditTrailRetention' /> como <Cmd sid='settings.account.menu.readOnly' product='2' /> para solo ver, o como <Cmd sid='settings.account.menu.fullAccess' product='2' /> para ver y cambiar la configuración.
 
 :::info
 
-* La cuenta de administrador predeterminada de Tiempo y Asistencia no tiene este permiso. El sistema crea esta cuenta cuando instalas el complemento de Tiempo y Asistencia. Concede el permiso por separado si es necesario.
+* La cuenta de administrador predeterminada de Tiempo y Asistencia creada durante la instalación del complemento no tiene este permiso, así que concédaselo por separado si es necesario.
 
 * Para obtener más información sobre cómo agregar permisos de auditoría de Tiempo y asistencia, consulte <DocLink docId='platform/biostar_x/tna-audit-trail#addTnaAuditLevel' />.
 

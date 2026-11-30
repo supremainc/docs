@@ -1,56 +1,56 @@
 ---
 id: settings-remote-access
-title: Configuración de Acceso Remoto
-description: Aprende a configurar el acceso remoto con el servicio ngrok.
+title: Configurar el Acceso Remoto
+description: Aprenda a configurar el acceso remoto usando el servicio ngrok.
 keywords:
   - Acceso Remoto
   - ngrok
 ---
 
-El acceso remoto a través de ngrok permite acceder de forma segura a redes internas desde redes externas. Esta función permite acceder al servidor **BioStar X** de forma remota sin configuraciones de firewall ni reenvío de puertos.
+El acceso remoto es una función que le permite conectarse de forma segura a una red interna desde una red externa a través del servicio ngrok. Esta función le permite acceder de forma remota al servidor **BioStar X** sin necesidad de configurar el firewall ni de realizar reenvío de puertos.
 
 :::info
 
-* La función de acceso remoto está disponible como una opción adicional. Para obtener más información sobre las políticas de licencias, consulte <DocLink docId='platform/biostar_x/licensing#features-add-ons' />. La licencia de acceso remoto es una suscripción anual.
+* La función de acceso remoto está disponible como opción complementaria. Para obtener más información sobre las políticas de licencias, consulte <DocLink docId='platform/biostar_x/licensing#features-add-ons' />. La licencia de acceso remoto es una suscripción anual.
 
-* Al adquirir la licencia de acceso remoto, Suprema genera una cuenta de bot, un endpoint y un documento de licencia para el uso de acceso remoto en el sitio ngrok de Suprema.
+* Cuando compra una licencia de acceso remoto, Suprema emite la licencia, crea una cuenta de bot y un endpoint en el sitio de ngrok de Suprema y le proporciona el documento de licencia.
 
 :::
 
 :::caution
 
-* El acceso remoto se proporciona mediante el servicio de túnel de terceros de ngrok. Antes de usar esta función, revise [Remote Access Feature Agreement](../../legal/eula#remote-access-agreement).
+* La función de acceso remoto se proporciona a través del servicio de túneles de ngrok, un servicio de terceros. Antes de usar esta función, revise [Remote Access Feature Agreement](../../legal/eula#remote-access-agreement).
 
-* BioStar X solo admite la conexión llamando a la API de ngrok, pero la seguridad y continuidad de la conectividad a Internet dependen completamente del servicio ngrok. Por lo tanto, Suprema no asume ninguna responsabilidad por incidentes de seguridad, pérdida de datos o vulneraciones del sistema que puedan ocurrir durante el uso de esta función.
+* BioStar X solo admite la conexión mediante llamadas a la API de ngrok, y la seguridad, protección y continuidad de la conexión a Internet dependen completamente del servicio ngrok. Por lo tanto, Suprema no asume ninguna responsabilidad por incidentes de seguridad, pérdida de datos o vulneraciones del sistema que puedan ocurrir mientras se usa esta función.
 
 :::
 
-## ¿Cuándo usarlo?
+## ¿Cuándo debe usarlo?
 
 Use la función de acceso remoto en las siguientes situaciones.
 
-* Cuando necesite conectarse al servidor **BioStar X** desde una red externa
+* Cuando necesita acceder al servidor **BioStar X** de su red interna desde una red externa
 
-* Cuando sea difícil conectarse directamente debido a firewalls o entornos NAT
+* Cuando un entorno con firewall o NAT dificulta el acceso directo
 
-* Cuando desee configurar rápidamente el acceso remoto sin configuraciones de red complejas
+* Cuando necesita configurar el acceso remoto fácilmente sin configuraciones de red complejas
 
-* Cuando necesite proporcionar derechos de acceso externos de manera temporal
+* Cuando necesita otorgar acceso externo de forma temporal
 
-## Configuración del acceso remoto
+## Configurar el acceso remoto
 
 <Steps>
 <Step>
 
-### Activar licencia de acceso remoto
+### Activar la licencia de acceso remoto
 
-1. Inicie sesión con su ID de administrador de **BioStar X**.
+1. Inicie sesión con una cuenta de administrador de **BioStar X**.
 
 2. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
 3. Haga clic en <Cmd sid='setting.menu.license.root' /> → <Cmd sid='setting.menu.license.biostarXLicense' /> en la barra lateral izquierda.
 
-4. Introduzca la clave de licencia de acceso remoto y el nombre de administrador proporcionados por Suprema y, a continuación, haga clic en <Cmd sid='setting.server.license.button.activate' product='2' />.
+4. Ingrese la clave de licencia de acceso remoto y el nombre de administrador proporcionados por Suprema y, a continuación, haga clic en <Cmd sid='setting.server.license.button.activate' product='2' />.
 
 :::info
 
@@ -63,7 +63,7 @@ Para obtener más información sobre el registro de licencias, consulte <DocLink
 
 ### Activar acceso remoto
 
-1. Inicie sesión con su ID de administrador de **BioStar X**.
+1. Inicie sesión con una cuenta de administrador de **BioStar X**.
 
 2. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
@@ -78,9 +78,9 @@ Para obtener más información sobre el registro de licencias, consulte <DocLink
 
 ### Introducir la información de configuración de ngrok
 
-Introduzca la información de configuración de ngrok proporcionada por Suprema.
+Ingrese la información de configuración de ngrok proporcionada por Suprema.
 
-* <Cmd sid='setting.remoteAccess.field.tunnelToken' />: Ingrese su **token de autenticación**.
+* <Cmd sid='setting.remoteAccess.field.tunnelToken' />: Ingrese el **Authtoken**.
 
 * <Cmd sid='setting.remoteAccess.field.hostURL' />: Ingrese la URL del endpoint. La URL tiene el formato `https://subdomain.bsx.ngrok.app`.
 
@@ -108,14 +108,14 @@ El subdominio (`subdomain`) debe cumplir las reglas que se indican a continuaci�
 
 ## Acceder a la URL del endpoint
 
-Después de completar la configuración, verifique si puede acceder al servidor **BioStar X** desde una red externa usando la URL del endpoint que introdujo en <Cmd sid='setting.remoteAccess.field.hostURL' />.
+Después de completar la configuración, verifique que puede acceder al servidor **BioStar X** desde una red externa usando la URL del endpoint ingresada en <Cmd sid='setting.remoteAccess.field.hostURL' />.
 
 :::info
 
-* Conéctese a la URL del endpoint. Luego vaya a <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.acAuditLog' /> para consultar los registros de acceso.
+* Después de conectarse a la URL del endpoint, puede revisar los registros de acceso en <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.acAuditLog' />.
 
-  > Ejemplo: [Acceso remoto] 192.168.1.100
+  > Por ejemplo: [Acceso remoto] 192.168.1.100
 
-* Si no puede acceder mediante la URL del endpoint desde una red externa, póngase en contacto con el punto de venta o distribuidor que emitió su licencia.
+* Si no puede acceder a la URL del endpoint desde una red externa, comuníquese con la oficina de ventas o el distribuidor que emitió la licencia.
 
 :::

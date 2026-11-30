@@ -1,58 +1,58 @@
 ---
 id: service-settings
 title: Configuración del Servicio
-description: Configure y gestione los servicios centrales del sistema desde la Configuración del servicio de BioStar X Service Manager.
+description: En Service Settings de BioStar X Service Manager, puede configurar y administrar los servicios centrales del sistema.
 keywords:
   - Configuración del Servicio
   - Service Manager
   - BioStar X
 ---
 
-Configure y gestione los servicios centrales del sistema en el menú <Cmd>Service Settings</Cmd> de <Cmd>BioStar X Service Manager</Cmd>. Configure cada servicio de forma independiente y verifique los puertos de red y la información de versión.
+En el menú <Cmd>Service Settings</Cmd> de <Cmd>BioStar X Service Manager</Cmd>, puede configurar y administrar los servicios centrales del sistema. Cada servicio se configura de forma independiente, y puede verificar los puertos de red y la información de la versión.
 
 La <Cmd>Service Settings</Cmd> incluye los siguientes servicios principales.
 
 * <Cmd>BioStar X Core Web Service</Cmd>: Servicio de interfaz web
 
-* <Cmd>BioStar X Core Service</Cmd>: Funcionalidades centrales del sistema y servicio de comunicación API
+* <Cmd>BioStar X Core Service</Cmd>: Funcionalidades centrales del sistema y servicio de comunicación de API
 
-* <Cmd>Unified Gateway Service</Cmd>: Servicio de puerta de enlace integrada basado en proxy inverso
+* <Cmd>Unified Gateway Service</Cmd>: Servicio de puerta de enlace unificada basado en proxy inverso
 
-* <Cmd>BioStar X Coordinator Service</Cmd>: Administración de la información de configuración del sistema distribuido y sincronización de servicios
+* <Cmd>BioStar X Coordinator Service</Cmd>: Administra la configuración del sistema distribuido y sincroniza los servicios
 
 * <Cmd>BioStar X Server (Main)</Cmd>: Servicio de servidor principal
 
 * <Cmd>BioStar X Cache Service</Cmd>: Almacenamiento en caché de datos y mejora del rendimiento del sistema
 
-## Situaciones que requieren cambiar la configuración {/* #when-to-change */}
+## Cuándo cambiar la configuración {/* #when-to-change */}
 
-Cambie la configuración del servicio en las siguientes situaciones.
+Es posible que deba cambiar la configuración del servicio en las siguientes situaciones.
 
-* **Resolver conflictos de puertos**: cuando otra aplicación utiliza el mismo puerto y provoca conflictos
+* **Resolución de conflictos de puertos**: cuando otra aplicación utiliza el mismo puerto y se produce un conflicto
 
-* **Cumplimiento de políticas de seguridad**: cuando la política de seguridad de la red de la organización solo permite puertos específicos
+* **Cumplimiento de políticas de seguridad**: cuando, según la política de seguridad de red de su organización, solo se permiten rangos de puertos específicos
 
-* **Configuración del firewall**: cuando sea necesario cambiar a puertos permitidos por el firewall corporativo
+* **Configuración del firewall**: cuando necesita cambiar a puertos que su firewall corporativo permite
 
-* **Cambios en el entorno del servidor**: al cambiar la dirección IP del servidor o la configuración de red
+* **Cambios en el entorno del servidor**: cuando cambie la dirección IP del servidor o la configuración de red
 
-* **Optimización del rendimiento**: cuando se necesita separar puertos para distribuir el tráfico o equilibrar la carga
+* **Optimización del rendimiento**: cuando necesita separar puertos para distribuir el tráfico o equilibrar la carga
 
-## Cómo cambiar la configuración {/* #how-to-change */}
+## Cambiar la configuración {/* #how-to-change */}
 
-1. Haga clic en el menú <Cmd>SERVICE SETTINGS</Cmd> en <Cmd>BioStar X Service Manager</Cmd>.
+1. Haga clic en <Cmd>SERVICE SETTINGS</Cmd> en <Cmd>BioStar X Service Manager</Cmd>.
 
-2. Vaya a la sección del servicio que desea cambiar.
+2. Vaya a la sección del servicio que está cambiando.
 
-3. Modifique el número de puerto o la dirección necesarios.
+3. Edite el número de puerto o la dirección requeridos.
 
 4. Para aplicar los cambios, haga clic en <Cmd>Apply</Cmd> en la esquina superior derecha de la pantalla.
 
 :::note
 
-* Reinicie el servicio correspondiente para aplicar los cambios tras modificar la configuración.
+* Después de cambiar la configuración del servicio, reinicie el servicio correspondiente para aplicar los cambios.
 
-* La compatibilidad para cambiar el puerto varía según el servicio.
+* Es posible que algunos servicios no admitan el cambio de puerto.
 
 :::
 
@@ -62,21 +62,21 @@ Al cambiar los números de puerto, asegúrese de que no existan conflictos con o
 
 :::
 
-## Composición del servicio {/* #service-composition */}
+## Componentes del servicio {/* #service-composition */}
 
 ### BioStar X Core Web Service {/* #biostar-x-core-web-service */}
 
-Este servicio es responsable de la interfaz de usuario basada en web.
+Este servicio gestiona la interfaz de usuario basada en web.
 
 <Image src='/img/common/biostarx-sm-cws.png' alone />
 
 * <Cmd>HTTPS Port</Cmd>: puerto de acceso a la interfaz web (predeterminado: 5002)
 
-* <Cmd>WebServerThrift Port</Cmd>: puerto de comunicación del servidor web basado en el protocolo Thrift (predeterminado: 9310)
+* <Cmd>WebServerThrift Port</Cmd>: puerto de comunicación del servidor web para el protocolo Thrift (predeterminado: 9310)
 
 ### BioStar X Core Service {/* #biostar-x-core-service */}
 
-Este es el servicio principal que gestiona las funcionalidades centrales del sistema y las comunicaciones API externas.
+Este es el servicio principal que gestiona las funcionalidades centrales del sistema y la comunicación con API externas.
 
 <Image src='/img/common/biostarx-sm-core-s.png' alone />
 
@@ -84,21 +84,21 @@ Este es el servicio principal que gestiona las funcionalidades centrales del sis
 
 * <Cmd>API Port</Cmd>: puerto de comunicación de la API REST (predeterminado: 9010)
 
-* <Cmd>WebServerFastCgi Port</Cmd>: puerto de comunicación del servidor web basado en protocolo FastCGI (predeterminado: 9000)
+* <Cmd>WebServerFastCgi Port</Cmd>: puerto de comunicación del servidor web para el protocolo FastCGI (predeterminado: 9000)
 
 * <Cmd>Rpc Port</Cmd>: puerto de comunicación de llamada a procedimiento remoto (RPC) (predeterminado: 51218)
 
 ### Unified Gateway Service {/* #unified-gateway-service */}
 
-Procese eficientemente las solicitudes al servidor **BioStar X** mediante proxy inverso, mejore las vulnerabilidades de seguridad de los iframes y minimice los errores de certificado SSL.
+Procesa eficientemente las solicitudes al servidor **BioStar X** mediante un proxy inverso, mitiga las vulnerabilidades de seguridad en iframes y minimiza los errores de certificados SSL.
 
 <Image src='/img/common/biostarx-sm-ugs.png' alone />
 
-* <Cmd>HTTPS Port</Cmd>: puerto de comunicación HTTPS de la puerta de enlace integrada (predeterminado: 443)
+* <Cmd>HTTPS Port</Cmd>: puerto de comunicación HTTPS de Unified Gateway (predeterminado: 443)
 
 ### BioStar X Coordinator Service {/* #biostar-x-coordinator-service */}
 
-Este servicio se encarga de administrar la información de configuración del sistema distribuido, supervisar el estado del servicio y sincronizar los servicios.
+Este servicio administra la configuración del sistema distribuido, supervisa el estado del servicio y sincroniza los servicios.
 
 <Image src='/img/common/biostarx-sm-coordinator-s.png' alone />
 
@@ -106,27 +106,27 @@ Este servicio se encarga de administrar la información de configuración del si
 
 :::info
 
-* Cambie el valor del <Cmd>Client Port</Cmd> y, luego, reinicie manualmente el **BioStar X Coordinator Service** en **Windows Services** (*services.msc*).
+* Después de cambiar el valor de <Cmd>Client Port</Cmd>, busque **BioStar X Coordinator Service** en **Windows Services**(*services.msc*) y reinicie el servicio manualmente.
 
 * Después de reiniciar el **BioStar X Coordinator Service**, vaya a **BioStar X Service Manager** → **SERVICES** y reinicie todos los servicios. 
 
-  Haga clic en <Cmd>Stop All</Cmd> en la esquina superior derecha de la pantalla. Cuando todos los servicios estén detenidos y el botón <Cmd>Start All</Cmd> esté habilitado, haga clic en él.
+  Haga clic en <Cmd>Stop All</Cmd> en la esquina superior derecha de la pantalla. Cuando todos los servicios se detengan y el botón <Cmd>Start All</Cmd> esté habilitado, haga clic en el botón.
 
 :::
 
 ### BioStar X Server (Main) {/* #biostar-x-server-(main) */}
 
-Este es el servicio central que funciona como servidor principal del sistema.
+Este es el servicio principal que actúa como el servidor principal del sistema.
 
 <Image src='/img/common/biostarx-sm-server.png' alone />
 
-* <Cmd>Server Address</Cmd>: Dirección IP del servidor principal
+* <Cmd>Server Address</Cmd>: dirección IP del servidor principal
 
 * <Cmd>Server Port</Cmd>: puerto de comunicación general del servidor (predeterminado: 51212)
 
-* <Cmd>SSL Server Port</Cmd>: puerto de comunicación segura cifrada SSL (predeterminado: 51213)
+* <Cmd>SSL Server Port</Cmd>: puerto de comunicación cifrada con SSL (predeterminado: 51213)
 
-* <Cmd>gRPC Server Port</Cmd>: puerto de comunicación de alto rendimiento basado en el protocolo gRPC (predeterminado: 51219)
+* <Cmd>gRPC Server Port</Cmd>: puerto de comunicación de alto rendimiento para el protocolo gRPC (predeterminado: 51219)
 
 ### BioStar X Cache Service {/* #biostar-x-cache-service */}
 
@@ -143,7 +143,7 @@ Este servicio mejora la velocidad de procesamiento de datos y el rendimiento del
 <NextStep>
 <NextItem to='change-port'>
 
-Aprenda paso a paso a cambiar el puerto predeterminado (443) de **BioStar X**.
+Aprenda a cambiar paso a paso el puerto predeterminado (443) de **BioStar X**.
 
 </NextItem>
 </NextStep>

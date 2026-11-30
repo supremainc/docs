@@ -1,30 +1,30 @@
 ---
 id: settings-videos-rule
 title: Configurar Reglas de Video
-description: Esta guía muestra cómo configurar reglas de video usando VMS integrado con BioStar X.
+description: Aprenda a configurar reglas de video integrando un VMS con BioStar X.
 keywords:
   - Cámara
   - Reglas
   - Ajustes
 ---
 
-Las reglas son ajustes para enviar eventos y marcadores al servidor VMS combinando los eventos que ocurren en la cámara y la puerta. Una configuración adecuada de las reglas de video permite utilizar varias funciones de gestión de seguridad.
+Las reglas son configuraciones que combinan eventos de cámaras y puertas para enviar eventos y marcadores al servidor VMS. Una configuración adecuada de las reglas de video proporciona las siguientes funciones de gestión de seguridad.
 
-* **Creación automática de marcadores**: Crea marcadores automáticamente cuando ocurren eventos de acceso específicos para encontrar fácilmente videos importantes.
+* **Creación automática de marcadores**: Cuando ocurren eventos de acceso específicos, se crean marcadores automáticamente para que pueda encontrar fácilmente grabaciones importantes.
 
-* **Supervisión eficiente**: Supervisa las imágenes en vivo de las cámaras conectadas a las puertas y comprueba los eventos al instante cuando ocurren.
+* **Supervisión eficiente**: Supervise el video en vivo de las cámaras vinculadas a las puertas y revise los eventos de inmediato cuando ocurren.
 
-* **Gestión integrada de eventos**: Vincula eventos de acceso e imágenes para comprender de manera integral las situaciones de seguridad.
+* **Gestión integrada de eventos**: Vincule los eventos de acceso con las grabaciones para obtener una visión completa de la situación de seguridad.
 
 :::info
 
-* La característica de reglas de video está disponible con una licencia **Esencial** o superior mediante opciones adicionales. Para obtener más información sobre las políticas de licencias, consulte <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+* La función de reglas de video está disponible como complemento con una licencia **Essential** o superior. Para obtener más información sobre las políticas de licencias, consulte <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
 
 * Para vincular una puerta a una cámara, debes tener permiso del grupo al que pertenece la cámara. Para obtener más información sobre cómo configurar los permisos del grupo de cámaras, consulte <DocLink docId='platform/biostar_x/settings-videos-camera#addCameraPermission' />.
 
 :::
 
-## Agregar regla {/* #add-camera-rule */}
+## Agregar una regla {/* #add-camera-rule */}
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
@@ -32,7 +32,7 @@ Las reglas son ajustes para enviar eventos y marcadores al servidor VMS combinan
 
 3. Haga clic en <Cmd sid='video.addRule.button' product='2' /> en la esquina superior izquierda de la pantalla.
 
-Cuando aparezca la pantalla <Cmd sid='video.rule.addRule.title' product='2' />, configura las reglas según las siguientes instrucciones. Haz clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla para completar y guardar todos los ajustes.
+Cuando aparezca la pantalla <Cmd sid='video.rule.addRule.title' product='2' />, configure la regla siguiendo las instrucciones a continuación. Para guardar los cambios, haga clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla.
 
 ### Ingresar información de la regla
 
@@ -42,73 +42,73 @@ En la sección <Cmd sid='video.rule.detail.information.title' product='2' />, in
 
 :::info
 
-<Cmd sid='video.rule.detail.description' product='2' /> es opcional. Úsalo para ingresar una descripción sencilla y comprender fácilmente el propósito o las características de la regla.
+<Cmd sid='video.rule.detail.description' product='2' /> es opcional. Úselo para ingresar una descripción breve, de modo que pueda identificar fácilmente el propósito o las características de la regla.
 
 :::
 
 ### Ajustes de registro de video
 
-<Cmd sid='video.addRule.label.videoLog' product='2' /> es una función que graba automáticamente video antes y después de que ocurra un evento específico. Conserva las grabaciones durante un período determinado para comprender el contexto antes y después de los eventos.
+<Cmd sid='video.addRule.label.videoLog' product='2' /> es una función que graba automáticamente video antes y después de que ocurra un evento específico. Conserva las grabaciones durante el período especificado para que pueda comprender el contexto antes y después del evento.
 
 <Image src='/img/biostarx-settings-video-add-rule-video-log.png' />
 
-* <Cmd sid='video.addRule.label.videoLog' product='2' />: Define el uso de <Cmd sid='video.addRule.label.videoLog' product='2' className='normal' /> en la regla actual.
+* <Cmd sid='video.addRule.label.videoLog' product='2' />: Activa o desactiva la función <Cmd sid='video.addRule.label.videoLog' product='2' className='normal' /> para la regla actual.
 
-  * <Cmd sid='video.addRule.label.enabled' product='2' />: Graba automáticamente video desde antes y después de que ocurran los eventos.
+  * <Cmd sid='video.addRule.label.enabled' product='2' />: Graba automáticamente video durante el tiempo previo y posterior a cuando ocurre un evento.
 
   * <Cmd sid='video.addRule.label.disabled' product='2' />: Desactiva la función <Cmd sid='video.addRule.label.videoLog' product='2' className='normal' />.
 
-* <Cmd sid='video.addRule.label.videoLogLength' product='2' />: Define el rango de grabación alrededor de diez segundos antes y después del evento. Se puede configurar hasta un máximo de 60 segundos.
+* <Cmd sid='video.addRule.label.videoLogLength' product='2' />: Define el rango de grabación alrededor de 10 segundos antes y después del momento del evento. El máximo es de 60 segundos.
 
-Habilita la opción <Cmd sid='video.addRule.label.videoLog' product='2' />. El icono de registro de video (<IcVidLog />) aparece junto a los eventos en el panel de eventos de la pantalla de Supervisión. Al hacer clic en el elemento de evento con el icono de registro de video, se muestra información detallada en el lado derecho de la pantalla, lo que le permite ver el video del momento en que ocurrió el evento específico. Compruebe el video del momento en que ocurrió un evento específico.
+Cuando active la opción <Cmd sid='video.addRule.label.videoLog' product='2' />, el icono de registro de video (<IcVidLog />) aparece junto a las entradas de eventos en el panel de eventos de la pantalla de Supervisión. Cuando hace clic en una entrada de evento con el icono de registro de video, aparece información detallada en el panel derecho. Esto le permite ver el video del momento en que ocurrió el evento.
 
 <Image src='/img/biostarx-monitoring-camera-event-video-log.png' />
 
 :::info
 
-Cuanto mayor sea el rango establecido de <Cmd sid='video.addRule.label.videoLogLength' product='2' />, más espacio de almacenamiento puede requerir. Ten en cuenta el rendimiento del sistema y la capacidad de almacenamiento al definir una duración adecuada.
+Cuanto mayor sea el rango que establezca para <Cmd sid='video.addRule.label.videoLogLength' product='2' />, más espacio de almacenamiento puede requerir. Establezca una duración adecuada según el rendimiento del sistema y la capacidad de almacenamiento.
 
 :::
 
-### Ajustes de eventos que se registrarán en VMS
+### Configurar los eventos que se registrarán en el VMS
 
-En la sección <Cmd sid='video.rule.detail.event.title' product='2' />, puedes seleccionar los eventos que se registrarán en el servidor VMS y definir si se enviarán marcadores o eventos.
+En la sección <Cmd sid='video.rule.detail.event.title' product='2' />, seleccione los eventos que se registrarán en el servidor VMS y defina si se enviarán marcadores o eventos.
 
 <Image src='/img/biostarx-settings-video-add-rule-event.png' />
 
-* <Cmd sid='video.rule.detail.event.itemName' product='2' />: Selecciona el tipo de evento que se enviará al servidor VMS. Cuando selecciones el evento deseado de la lista de eventos de la izquierda, se añadirá a la lista de la derecha.
+* <Cmd sid='video.rule.detail.event.itemName' product='2' />: Seleccione el tipo de evento que se enviará al servidor VMS. Cuando seleccione un evento de la lista de eventos de la izquierda, se agrega a la lista de la derecha.
 
-* <Cmd sid='video.rule.detail.vmsBookmark.itemName' product='2' />: Puedes definir si se creará un marcador en el servidor VMS cuando ocurra el evento seleccionado en la lista.
+* <Cmd sid='video.rule.detail.vmsBookmark.itemName' product='2' />: Establezca si se creará un marcador en el servidor VMS cuando ocurra el evento seleccionado.
 
-* <Cmd sid='video.rule.detail.vmsEvent.itemName' product='2' />: Puedes definir si se crearán registros de eventos en el servidor VMS cuando ocurra el evento seleccionado en la lista.
+* <Cmd sid='video.rule.detail.vmsEvent.itemName' product='2' />: Establezca si se creará un registro de evento en el servidor VMS cuando ocurra el evento seleccionado.
 
 :::info
 
-* Seleccionar eventos no es obligatorio.
+* Seleccionar eventos es opcional.
 
-* Puedes encontrar rápidamente el evento deseado utilizando el campo de búsqueda en la parte superior de la lista de eventos de la izquierda.
+* Use el campo de búsqueda en la parte superior de la lista de eventos de la izquierda para encontrar rápidamente un evento.
 
-* Para eliminar un evento de la lista de la derecha, haz clic en <IcTrash2 />.
+* Para quitar un evento de la lista de la derecha, haga clic en <IcTrash2 />.
 
-* Puedes establecer el idioma del mensaje al enviar marcadores y eventos al servidor VMS. Para obtener más información, consulta <DocLink docId='platform/biostar_x/settings-video-integration#vms-event-bookmark' />.
+* Establezca el idioma del mensaje al enviar marcadores y eventos al servidor VMS. Para obtener más información, consulta <DocLink docId='platform/biostar_x/settings-video-integration#vms-event-bookmark' />.
 
 ::: 
 
-### Enlazar puerta y cámara {/* #link-door-camera */}
+### Vincular una puerta a una cámara {/* #link-door-camera */}
 
-En la sección <Cmd sid='video.rule.detail.doorCameraLinkage.title' product='2' />, enlaza puertas con cámaras para enviar grabaciones de las cámaras conectadas junto con los eventos que ocurren en las puertas al servidor VMS. Esto permite ver fácilmente las grabaciones relacionadas con eventos de acceso.
+En la sección <Cmd sid='video.rule.detail.doorCameraLinkage.title' product='2' />, vincule puertas y cámaras para enviar al servidor VMS los eventos que ocurran en las puertas junto con las grabaciones de las cámaras vinculadas. Esto facilita ver las grabaciones relacionadas con eventos de acceso.
 
 <Image src='/img/biostarx-settings-video-add-rule-connect-door.png' />
 
-1. Haz clic en <Cmd sid='button.addplus' product='2' /> en la parte superior derecha.
+1. Haga clic en <Cmd sid='button.addplus' product='2' /> en la esquina superior derecha de la pantalla.
 
-2. Cuando aparezca la ventana <Cmd sid='video.rule.detail.doorCameraLinkage.popup.title' product='2' />, selecciona la puerta y luego la cámara asociada.
+2. Cuando aparezca la ventana <Cmd sid='video.rule.detail.doorCameraLinkage.popup.title' product='2' />, seleccione una puerta y luego seleccione la cámara asociada con esa puerta.
 
    <Image src='/img/biostarx-settings-video-add-rule-connect-door-add.png' />
 
-3. Después de seleccionar la puerta y la cámara, haz clic en <Cmd sid='button.add' product='2' />.
+3. Después de seleccionar la puerta y la cámara, haga clic en <Cmd sid='button.add' product='2' />.
 
-Consulta en la lista las cámaras enlazadas a la puerta.
+La lista muestra las cámaras vinculadas a la puerta.
 
 <Image src='/img/biostarx-settings-video-add-rule-connect-door-complete.png' />
 
@@ -116,29 +116,29 @@ Consulta en la lista las cámaras enlazadas a la puerta.
 
 * Los administradores que no tienen permisos en un grupo de cámaras no pueden ver ni seleccionar las cámaras de dicho grupo. Para obtener más información sobre cómo configurar los permisos del grupo de cámaras, consulte <DocLink docId='platform/biostar_x/settings-videos-camera#addCameraPermission' />.
 
-* Una sola puerta puede tener hasta cuatro cámaras añadidas.
+* Puede agregar hasta cuatro cámaras a una sola puerta.
 
 * Las puertas incluidas en una regla no pueden usarse en otras reglas.
 
-* Puede vincular cámaras a varias puertas sin restricciones y también puede reutilizar cámaras ya vinculadas a otras puertas.
+* Puede vincular cámaras a varias puertas sin restricciones, y puede reutilizar cámaras ya vinculadas a otras puertas.
 
-* Para eliminar la regla de enlace de puertas y cámaras, marca la casilla de las reglas que vas a eliminar. Luego, haz clic en <IcTrash2 /> <Cmd sid='button.delete' product='2' /> en la parte superior derecha.
+* Para eliminar una regla de vinculación puerta-cámara, seleccione la casilla de verificación de la entrada que desea eliminar en la lista y haga clic en <IcTrash2 /> <Cmd sid='button.delete' product='2' /> en la esquina superior derecha de la pantalla.
 
-* Las cámaras enlazadas a las puertas pueden visualizarse como una subestructura de las puertas en la lista de puertas de la página <Cmd sid='shell.header.arena' />. Para obtener más información, consulta <DocLink docId='platform/biostar_x/check-door-status#door-tree-structure' />.
+* Las cámaras vinculadas a una puerta aparecen como entradas secundarias debajo de la puerta en la lista de puertas de la página <Cmd sid='shell.header.arena' />. Para obtener más información, consulta <DocLink docId='platform/biostar_x/check-door-status#door-tree-structure' />.
 
-* Haz clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla para completar y guardar todos los ajustes.
+* Para guardar los cambios, haga clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla.
 
 :::
 
-## Editar regla {/* #edit-rule */}
+## Editar una regla {/* #edit-rule */}
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
 2. Haz clic en <Cmd sid='setting.menu.video.root' /> → <Cmd sid='setting.menu.video.video' /> en la barra lateral izquierda.
 
-3. Haz clic en la regla que deseas editar en la lista <Cmd sid='video.header.all.rules' product='2' />.
+3. En la lista <Cmd sid='video.header.all.rules' product='2' />, haga clic en la regla que desea editar.
 
-4. Cuando aparezca la pantalla de edición de la regla, modifica los elementos deseados.
+4. Cuando aparezca la pantalla de edición de la regla, edite los campos según sea necesario.
 
 5. Para guardar la regla modificada, haga clic en <Cmd sid='button.apply' product='2' /> en la esquina inferior derecha de la pantalla.
 
@@ -148,29 +148,29 @@ Para obtener más información sobre cada sección de la pantalla de edición de
 
 :::
 
-## Borrar Regla
+## Eliminar una regla
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
 2. Haz clic en <Cmd sid='setting.menu.video.root' /> → <Cmd sid='setting.menu.video.video' /> en la barra lateral izquierda.
 
-3. Marca la casilla de la regla que deseas eliminar en la lista <Cmd sid='video.header.all.rules' product='2' />. Se puede seleccionar una o más reglas.
+3. En la lista <Cmd sid='video.header.all.rules' product='2' />, seleccione la casilla de verificación de la regla que desea eliminar. Se puede seleccionar una o más reglas.
 
 4. Haga clic en <IcTrash2 /> <Cmd sid='video.rule.delete' product='2' /> en la esquina superior derecha de la pantalla.
 
 5. Revisa el mensaje y haz clic en <Cmd sid='button.yes' product='2' />.
 
-## Configuración de columnas
+## Configuración de columnas de la lista
 
-Agrega columnas, cambia su orden en la lista o configúralas como ocultas.
+Puedes agregar, reordenar u ocultar las columnas que se muestran en la lista.
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
 2. Haz clic en <Cmd sid='setting.menu.video.root' /> → <Cmd sid='setting.menu.video.video' /> en la barra lateral izquierda.
 
-3. En la parte superior derecha de la lista <Cmd sid='video.header.all.rules' product='2' />, haz clic en <IcMoreW /> → <Cmd sid='columnSetting.dialog.header' product='2' />.
+3. En la esquina superior derecha de la lista <Cmd sid='video.header.all.rules' product='2' />, haga clic en <IcMoreW /> → <Cmd sid='columnSetting.dialog.header' product='2' />.
 
-4. Cuando aparezca la ventana <Cmd sid='columnSetting.dialog.header' product='2' />, selecciona las casillas de las columnas que quieras mostrar para agregarlas o configúralas como ocultas. Para cambiar el orden de las columnas, arrastre y suelte las columnas.
+4. Cuando aparezca la ventana <Cmd sid='columnSetting.dialog.header' product='2' />, marca o desmarca la casilla de verificación de cada columna para mostrarla u ocultarla. Para cambiar el orden de las columnas, arrastre y suelte las columnas.
 
    <Image src='/img/biostarx-settings-video-column-layout.png' />
 

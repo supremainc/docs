@@ -1,7 +1,7 @@
 ---
 id: settings-device-details-interphone
-title: Configuración del Intercomunicador
-description: Esto proporciona orientación sobre la configuración de elementos detallados para el uso del intercomunicador.
+title: Configurar Intercomunicador
+description: Aprenda a configurar opciones detalladas para usar el intercomunicador.
 keywords:
   - Dispositivo
   - Intercomunicador IP
@@ -19,15 +19,15 @@ En la sección <Cmd sid='device.info.interphone' product='2' />, configure opcio
 
 ## Configuración del intercomunicador {/* #ip-interphone-settings */}
 
-Configure cada opción para registrar el dispositivo en el servidor SIP (Session Initiation Protocol).
+Configure cada opción para registrar el dispositivo en el servidor de **Session Initiation Protocol** (SIP).
 
 <Image src='/img/biostarx-setting-device-edit-ipinterphone.png' />
 
 * <Cmd sid='device.info.interphone' product='2' />: Para usar el dispositivo como intercomunicador, configúrelo en <Cmd sid='device.info.enabled' product='2' />.
 
-* <Cmd sid='device.intercom.ipAddr' product='2' />: Ingrese la dirección del servidor SIP.
+* <Cmd sid='device.intercom.ipAddr' product='2' />: Introduce la dirección del servidor SIP.
 
-* <Cmd sid='device.intercom.port' product='2' />: Ingrese el puerto del servidor SIP. El valor predeterminado es 5060.
+* <Cmd sid='device.intercom.port' product='2' />: Introduce el puerto del servidor SIP. El valor predeterminado es 5060.
 
 * <Cmd sid='device.intercom.account.new' product='2' />: Ingrese el nombre de usuario de la cuenta SIP.
 
@@ -37,11 +37,11 @@ Configure cada opción para registrar el dispositivo en el servidor SIP (Session
 
 * <Cmd sid='device.intercom.registration.duration' product='2' />: Ingrese la duración del registro en segundos. El dispositivo intenta registrarse en el servidor SIP cada vez que vence la duración del registro.
 
-* <Cmd sid='device.intercom.doorOpenButton' product='2' />: Especifique un botón para abrir la puerta de entrada durante una llamada.
+* <Cmd sid='device.intercom.doorOpenButton' product='2' />: Especifique un botón que pueda desbloquear la puerta durante una llamada.
 
-* <Cmd sid='device.intercom.transport' product='2' />: Elija el método de transporte SIP al configurar los ajustes del servidor SIP del intercomunicador.
+* <Cmd sid='device.intercom.transport' product='2' />: Seleccione el método de transporte SIP al configurar los ajustes del servidor SIP para el intercomunicador.
 
-* <Cmd sid='device.intercom.outbound.proxy.server' product='2' />: Establézcalo en <Cmd sid='device.info.enabled' product='2' /> si utiliza servicios SIP a través de un servidor proxy de salida independiente.
+* <Cmd sid='device.intercom.outbound.proxy.server' product='2' />: Configúrelo en <Cmd sid='device.info.enabled' product='2' /> para usar servicios SIP a través de un servidor proxy (de salida) independiente.
 
   * <Cmd sid='device.intercom.outbound.proxy.server.ipAddress' product='2' />: Ingrese la dirección del servidor proxy de salida.
 
@@ -49,39 +49,39 @@ Configure cada opción para registrar el dispositivo en el servidor SIP (Session
 
 * <Cmd sid='device.intercom.resolution' product='2' />: Seleccione la resolución de la salida de video cuando use el intercomunicador. El valor predeterminado es <Cmd>360 x 640</Cmd>.
 
-* <Cmd sid='device.intercom.extension.display' product='2' />: Establézcalo en <Cmd sid='device.info.disable' product='2' /> para evitar que el dispositivo muestre el número de extensión. Si no se muestra el número de extensión, no podrá distinguir al destinatario en la pantalla de llamada.
+* <Cmd sid='device.intercom.extension.display' product='2' />: Para ocultar los números de extensión en el dispositivo, configúrelo en <Cmd sid='device.info.disable' product='2' />. Si los números de extensión están ocultos, no puede distinguir a los destinatarios en la pantalla de llamada.
 
-* <Cmd sid='device.intercom.extension' product='2' />: Puede registrar hasta 128 números de extensión. Para agregar o editar números de extensión, haga clic en <Cmd sid='device.intercom.extension.editBtn' product='2' />. Para obtener más información, consulte <DocLink inner='#edit-extension' />.
+* <Cmd sid='device.intercom.extension' product='2' />: Registre hasta 128 números de extensión. Para agregar o editar números de extensión, haga clic en <Cmd sid='device.intercom.extension.editBtn' product='2' />. Para obtener más información, consulte <DocLink inner='#edit-extension' />.
 
 :::info
 
-* Las opciones <Cmd sid='device.intercom.account.new' product='2' /> y <Cmd sid='device.intercom.authorization.id' product='2' /> solo pueden incluir números, letras inglesas (distingue mayúsculas y minúsculas) y caracteres especiales.
+* Las opciones <Cmd sid='device.intercom.account.new' product='2' /> y <Cmd sid='device.intercom.authorization.id' product='2' /> aceptan solo números, letras inglesas (distinguen entre mayúsculas y minúsculas) y caracteres especiales.
 
-* La opción <Cmd sid='device.intercom.registration.duration' product='2' /> se puede configurar entre 60 y 600 segundos.
+* La opción <Cmd sid='device.intercom.registration.duration' product='2' /> se puede configurar de 60 segundos a 600 segundos.
 
 * Las opciones <Cmd sid='device.intercom.transport' product='2' /> y <Cmd sid='device.intercom.resolution' product='2' /> son compatibles con el firmware v1.3.0 o posterior de BioStation 3.
 
-* **Session Initiation Protocol** (SIP) es un protocolo de comunicación basado en protocolos de Internet para diversas comunicaciones multimedia, como VoIP y videoconferencias. El servidor SIP gestiona dichas comunicaciones y establece conexiones.
+* **Session Initiation Protocol** (SIP) es un protocolo de comunicación basado en protocolos de Internet para comunicaciones multimedia, como VoIP y videoconferencias. Un servidor SIP gestiona estas comunicaciones y establece conexiones.
 
 :::
 
 ## Editar números de extensión {/* #edit-extension */}
 
-Orientación sobre las funciones proporcionadas en la ventana <Cmd sid='device.intercom.extension.popup.title' product='2' />.
+Conozca las funciones disponibles en la ventana <Cmd sid='device.intercom.extension.popup.title' product='2' />.
 
 <Image src='/img/biostarx-setting-device-edit-ipinterphone-extension.png' />
 
-* <Cmd sid='device.intercom.extension.popup.sendToTop' product='2' />: Mueva el número de extensión seleccionado al principio de la lista.
+* <Cmd sid='device.intercom.extension.popup.sendToTop' product='2' />: Mueve el número de extensión seleccionado al principio de la lista.
 
-* <Cmd sid='device.intercom.extension.popup.csvImport' product='2' />: Importe un archivo CSV que contenga los números de extensión.
+* <Cmd sid='device.intercom.extension.popup.csvImport' product='2' />: Importa un archivo CSV que contiene números de extensión.
 
-* <Cmd sid='device.intercom.extension.popup.csvExport' product='2' />: Exporte los números de extensión guardados a un archivo CSV.
+* <Cmd sid='device.intercom.extension.popup.csvExport' product='2' />: Exporta los números de extensión guardados a un archivo CSV.
 
-* <Cmd sid='device.intercom.extension.popup.add' product='2' />: Agregue un número de extensión.
+* <Cmd sid='device.intercom.extension.popup.add' product='2' />: Agrega un número de extensión.
 
-* <Cmd sid='device.intercom.extension.popup.delete' product='2' />: Elimine un número de extensión.
+* <Cmd sid='device.intercom.extension.popup.delete' product='2' />: Elimina un número de extensión.
 
-* <Cmd sid='device.intercom.list.reorder' product='2' />: Cambie el orden de los números de extensión arrastrándolos con el mouse.
+* <Cmd sid='device.intercom.list.reorder' product='2' />: Cambia el orden de los números de extensión arrastrándolos con el mouse.
 
 :::info
 
@@ -89,6 +89,6 @@ Orientación sobre las funciones proporcionadas en la ventana <Cmd sid='device.i
 
 * No puede importar un archivo CSV que contenga más números de extensión que el máximo permitido.
 
-* Los números de extensión solo pueden incluir números, letras inglesas (distingue mayúsculas y minúsculas) y caracteres especiales.
+* Los números de extensión solo pueden incluir números, letras inglesas (sensible a mayúsculas y minúsculas) y caracteres especiales.
 
 :::

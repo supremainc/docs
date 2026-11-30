@@ -1,13 +1,13 @@
 ---
 id: tna-rule-shift-paycode
-title: Establecer Código de Tiempo
-description: Esta guía describe la configuración de los códigos de tiempo utilizados para los cálculos de horas laboradas.
+title: Configurar Códigos de Tiempo
+description: Aprenda a configurar los códigos de tiempo utilizados para los cálculos del tiempo de trabajo.
 keywords:
   - Horas laborales
-  - Tipo Hora
+  - tipo Hora
 ---
 
-Esta guía describe la configuración de los ajustes de <Cmd sid='tab.payCode' product='2' className='normal' /> utilizados para el cálculo de horas laborales. Configura códigos de tiempo estándar, de horas extra y de ausencias. Cada <Cmd sid='tab.payCode' product='2' className='normal' /> se puede utilizar con diferentes ponderaciones horarias.
+Aprenda a configurar <Cmd sid='tab.payCode' product='2' className='normal' /> para los cálculos del tiempo de trabajo. Puede configurar códigos de tiempo para trabajo regular, horas extra y ausencias. Cada <Cmd sid='tab.payCode' product='2' className='normal' /> puede usar una ponderación por hora diferente.
 
 ## <Cmd sid='payCode.addPayCode' product='2' className='bold' />
 
@@ -19,15 +19,15 @@ Esta guía describe la configuración de los ajustes de <Cmd sid='tab.payCode' p
 
    <Image src='/img/biostarx-tna-shift-paycode.png' />
 
-4. Cuando aparezca la pantalla <Cmd sid='payCode.addPayCode' product='2' />, configura cada campo.
+4. Cuando aparezca la pantalla <Cmd sid='payCode.addPayCode' product='2' />, configure cada campo.
 
 :::info
 
 * Para guardar los cambios, haga clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla.
 
-* Para agregar <Cmd sid='tab.shift' product='2' className='normal' />, haz clic en <Cmd sid='payCode.applyAndAddShift' product='2' />.
+* Para agregar un <Cmd sid='tab.shift' product='2' className='normal' /> a continuación, haga clic en <Cmd sid='payCode.applyAndAddShift' product='2' />.
 
-* Después de guardar los ajustes, haz clic en <Cmd sid='ta.apply_add_another' product='2' /> para agregar otra <Cmd sid='tab.payCode' product='2' />.
+* Para agregar otro <Cmd sid='tab.payCode' product='2' /> después de guardar la configuración, haga clic en <Cmd sid='ta.apply_add_another' product='2' />.
 
 :::
 
@@ -41,20 +41,20 @@ Esta guía describe la configuración de los ajustes de <Cmd sid='tab.payCode' p
 
 * <Cmd sid='form.type' product='2' />: Selecciona el tipo de <Cmd sid='tab.payCode' product='2' className='normal' />.
 
-  * <Cmd sid='payCode.countAsAttendance' product='2' />: Configura como el <Cmd sid='tab.payCode' product='2' className='normal' /> que se utilizará para la asistencia normal.
+  * <Cmd sid='payCode.countAsAttendance' product='2' />: Establece el <Cmd sid='tab.payCode' product='2' className='normal' /> que se usa para el trabajo regular.
 
-  * <Cmd sid='payCode.accumulateTowardOvertime' product='2' />: Configura como el <Cmd sid='tab.payCode' product='2' className='normal' /> que se utilizará para horas extra.
+  * <Cmd sid='payCode.accumulateTowardOvertime' product='2' />: Establece el <Cmd sid='tab.payCode' product='2' className='normal' /> que se usa para horas extra.
 
-  * <Cmd sid='payCode.trackOnLeaveManagement' product='2' />: Configura como el <Cmd sid='tab.payCode' product='2' className='normal' /> que se utilizará para ausencias, viajes de negocios, etc.
+  * <Cmd sid='payCode.trackOnLeaveManagement' product='2' />: Establece el <Cmd sid='tab.payCode' product='2' className='normal' /> que se usa para salidas, trabajo fuera de la oficina, viajes de negocios y licencias.
 
-* <Cmd sid='payCode.timeRate' product='2' />: Establece la ponderación por hora según el <Cmd sid='tab.payCode' product='2' className='normal' />. **1** es la ponderación base y, si se establece en **2**, el <Cmd sid='tab.payCode' product='2' className='normal' /> configurado calculará las horas laborales al doble por hora.
+* <Cmd sid='payCode.timeRate' product='2' />: Establece la ponderación por hora para el <Cmd sid='tab.payCode' product='2' className='normal' />. **1** es la ponderación base y, si lo establece en **2**, el tiempo de trabajo se calcula a **2** veces la tarifa por hora cuando se aplica el <Cmd sid='tab.payCode' product='2' className='normal' /> configurado.
 
 * <Cmd sid='payCode.color' product='2' />: Establece el color para distinguir el <Cmd sid='tab.payCode' product='2' className='normal' />.
 
 <NextStep>
 <NextItem to='tna-rule-shift-day'>
 
-Configura reglas de trabajo diarias basadas en un periodo de 24 horas. Las reglas de trabajo incluyen ajustes de reglas por hora, ajustes de hora de inicio diaria y reglas de redondeo de tiempo.
+Puede configurar un turno por día (24 horas). Un turno incluye la configuración de códigos de tiempo por período, la configuración de la hora de inicio del día y las reglas de redondeo del tiempo.
 
 </NextItem>
 </NextStep>

@@ -1,15 +1,15 @@
 ---
 id: tna-settings
 title: Configurar Tiempo y Asistencia
-description: Puede registrar dispositivos para usarlos en la gestión de asistencia o establecer la información del remitente que se utilizará al enviar correos electrónicos de notificación.
+description: Puede registrar dispositivos para tiempo y asistencia o configurar la información del remitente para los correos electrónicos de notificación.
 keywords:
   - T&A (Tiempo y Asistencia)
   - Ajustes
 ---
 
-Puede registrar dispositivos para usarlos en la gestión de asistencia o establecer la información del remitente que se utilizará al enviar correos electrónicos de notificación. También puede establecer el delimitador de documentos para exportar informes de asistencia en formato CSV.
+Puede registrar dispositivos para tiempo y asistencia o configurar la información del remitente para los correos electrónicos de notificación. También puede configurar el delimitador que se usa para exportar informes de T&A como CSV.
 
-## Acceder a la configuración de gestión de asistencia
+## Acceder a la configuración de tiempo y asistencia
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.tna' />.
 
@@ -21,27 +21,27 @@ Puede registrar dispositivos para usarlos en la gestión de asistencia o estable
 
 <Image src='/img/biostarx-tna-settings.png' />
 
-## Configuración de gestión de asistencia
+## Configuración de tiempo y asistencia
 
 ### <Cmd sid='setting.devices' product='2' className='normal' />
 
-Lista de dispositivos que se pueden usar para la gestión de asistencia. Para registrarlo como dispositivo de gestión de asistencia, seleccione el dispositivo deseado y haga clic en <Cmd sid='setting.register' product='2' />.
+Esta es una lista de dispositivos que puede usar para tiempo y asistencia. Para registrar un dispositivo para tiempo y asistencia, seleccione el dispositivo y haga clic en <Cmd sid='setting.register' product='2' />.
 
 <Image src='/img/biostarx-tna-settings-unregister-list.png' />
 
 ### <Cmd sid='setting.registerDevices' product='2' className='normal' />
 
-Lista de dispositivos que se utilizan actualmente para la gestión de asistencia. 
+Esta es una lista de dispositivos que se usan actualmente para tiempo y asistencia. 
 
-* Para darlo de baja, seleccione el dispositivo deseado y haga clic en <Cmd sid='setting.unregister' product='2' />.
+* Para anular el registro de un dispositivo, seleccione el dispositivo y haga clic en <Cmd sid='setting.unregister' product='2' />.
 
   <Image src='/img/biostarx-tna-settings-register-list.png' />
 
-* Para editar la configuración de asistencia de un dispositivo registrado, haga clic en <Cmd sid='setting.setting' product='2' />. Para obtener más información sobre la configuración de asistencia, consulte <DocLink docId='platform/biostar_x/settings-device-details-advanced#attendance-management' />.
+* Para editar la configuración de tiempo y asistencia de un dispositivo registrado, haga clic en <Cmd sid='setting.setting' product='2' />. Para obtener más información sobre la configuración de asistencia, consulte <DocLink docId='platform/biostar_x/settings-device-details-advanced#attendance-management' />.
 
   <Image src='/img/biostarx-tna-initial-setting-device-setting.png' />
 
-  <Cmd sid='setting.typeCode' product='2' /> es una configuración para asignar <Cmd sid='device.tna.eventKey' product='2' /> con los tipos de eventos de asistencia. Los tipos de eventos de asistencia son los siguientes:
+  La configuración <Cmd sid='setting.typeCode' product='2' /> asocia <Cmd sid='device.tna.eventKey' product='2' /> con los tipos de eventos de asistencia. Los tipos de eventos de asistencia son los siguientes.
 
   * <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' />
 
@@ -57,17 +57,17 @@ Lista de dispositivos que se utilizan actualmente para la gestión de asistencia
 
 :::info
 
-* Solo puede editar la configuración de asistencia de un dispositivo cuando esté conectado a él.
+* Solo puede editar la configuración de tiempo y asistencia de un dispositivo cuando está conectado al dispositivo.
 
-* Si elimina un dispositivo registrado del menú <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />, el sistema también elimina automáticamente el dispositivo de gestión de asistencia registrado.
+* Si elimina un dispositivo registrado desde el menú <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />, el dispositivo de tiempo y asistencia registrado también se elimina automáticamente.
 
-* Si establece la opción <Cmd sid='device.info.multiFaceAuth.label' product='2' /> en <Cmd sid='common.use' product='2' />, el dispositivo no incluye soporte para la gestión de asistencia. Para obtener más información sobre <Cmd sid='device.info.multiFaceAuth.label' product='2' />, consulte <DocLink docId='platform/biostar_x/settings-device-details-auth#faceDetectionSettings' />.
+* Si configura la opción <Cmd sid='device.info.multiFaceAuth.label' product='2' /> en <Cmd sid='common.use' product='2' />, no podrá usar el dispositivo para tiempo y asistencia. Para obtener más información sobre <Cmd sid='device.info.multiFaceAuth.label' product='2' />, consulte <DocLink docId='platform/biostar_x/settings-device-details-auth#faceDetectionSettings' />.
 
 :::
 
 ### <Cmd sid='setting.triggerAction.senderInfor' product='2' className='normal' /> {/* #senderInfo */}
 
-Puede establecer la información del remitente que se utilizará al enviar correos electrónicos de notificación. Haga clic en <Cmd sid='button.edit' product='2' />.
+Puede configurar la información del remitente para los correos electrónicos de notificación. Haga clic en <Cmd sid='button.edit' product='2' />.
 
 <Image src='/img/biostarx-tna-settings-sender-info.png' />
 
@@ -77,12 +77,12 @@ import EmailSmtpOptions from '../../common/_settings-email-settings.mdx';
 
 ### <Cmd sid='setting.export' product='2' className='normal' />
 
-Con la función <Cmd sid='button.downloadToCsv' product='2' />, puede elegir el delimitador de documentos al exportar informes de asistencia.
+La función <Cmd sid='button.downloadToCsv' product='2' /> le permite elegir el delimitador al exportar informes de T&A.
 
 <Image src='/img/biostarx-tna-settings-export-csv.png' />
 
 ### <Cmd sid='tna.settings.punchlogs.optionTitle' product='2' className='normal' />
 
-Puede establecer el período de almacenamiento de los registros de asistencia. Establezca la opción <Cmd sid='tna.settings.punchlogs.storeDays' product='2' /> en <Cmd sid='common.active' product='2' /> e ingrese el período. Para guardar la configuración, haga clic en <Cmd sid='tna.settings.apply' product='2' />.
+Puede configurar durante cuánto tiempo se almacenan los registros de marcación. Establezca la opción <Cmd sid='tna.settings.punchlogs.storeDays' product='2' /> en <Cmd sid='common.active' product='2' /> e ingrese el período. Para guardar la configuración, haga clic en <Cmd sid='tna.settings.apply' product='2' />.
 
 <Image src='/img/biostarx-tna-settings-save-period.png' />

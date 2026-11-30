@@ -1,20 +1,20 @@
 ---
 id: settings-access-control-manage-access-level
 title: Administrar Niveles de Acceso
-description: Configure los periodos de tiempo durante los cuales un usuario puede acceder a una puerta y regístrelos como un nivel de acceso.
+description: Configure los horarios en los que los usuarios pueden acceder a las puertas y regístrelos como niveles de acceso.
 keywords:
   - Nivel de acceso
 ---
 
-Los niveles de acceso permiten a los usuarios establecer horarios de entrada y conceder permiso para acceder a las puertas durante esos horarios. Los niveles de acceso son un elemento clave para configurar grupos de acceso.
+Un nivel de acceso define los horarios en los que un usuario puede acceder a una puerta y concede permiso para acceder a la puerta durante esos horarios. Los niveles de acceso son un elemento clave para configurar los grupos de acceso.
 
 ## Antes de comenzar {/* #beforeStart */}
 
-* Inicializa las puertas antes de registrar niveles de acceso. Para obtener más información sobre el registro de puertas, consulte <DocLink docId='platform/biostar_x/settings-door-add' />.
+* Configure las puertas antes de registrar niveles de acceso. Para obtener más información sobre el registro de puertas, consulte <DocLink docId='platform/biostar_x/settings-door-add' />.
 
-* Predefine los horarios que se aplicarán a los niveles de acceso mediante los ajustes de programación. Para obtener más información sobre la configuración de horarios, consulte <DocLink docId='platform/biostar_x/settings-schedule' />.
+* La configuración de horarios le permite predefinir horarios para aplicarlos a los niveles de acceso. Para obtener más información sobre la configuración de horarios, consulte <DocLink docId='platform/biostar_x/settings-schedule' />.
 
-## Inscribir nivel de acceso {/* #addAccessLevel */}
+## Registrar un nivel de acceso {/* #addAccessLevel */}
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
@@ -24,55 +24,55 @@ Los niveles de acceso permiten a los usuarios establecer horarios de entrada y c
 
    <Image src='/img/biostarx-settings-access-level.png' />
 
-4. Ingresa <Cmd sid='common.name' product='2' /> y <Cmd sid='common.description' product='2' /> en la pantalla <Cmd sid='accessGroup.addNewAccessLevel' product='2' />.
+4. En la pantalla <Cmd sid='accessGroup.addNewAccessLevel' product='2' />, ingrese <Cmd sid='common.name' product='2' /> y <Cmd sid='common.description' product='2' />.
 
    <Image src='/img/biostarx-settings-add-access-level.png' />
 
-5. Selecciona la puerta a la que se aplicará el nivel de acceso en el campo <Cmd sid='common.door' product='2' />.
+5. En el campo <Cmd sid='common.door' product='2' />, seleccione la puerta que se aplicará al nivel de acceso.
 
-6. Selecciona el horario que se aplicará al nivel de acceso en el campo <Cmd sid='common.schedule' product='2' />.
+6. En el campo <Cmd sid='common.schedule' product='2' />, seleccione el horario que se aplicará al nivel de acceso.
 
-7. Haz clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla para registrar el nivel de acceso.
+7. Para registrar el nivel de acceso, haga clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla.
 
 :::info
 
-* Se pueden registrar hasta 128 niveles de acceso por grupo de acceso.
+* Un grupo de acceso puede tener hasta 128 niveles de acceso.
 
-* Haz clic en <IcSearch /> en los campos <Cmd sid='common.door' product='2' /> y <Cmd sid='common.schedule' product='2' /> para buscar las puertas y horarios deseados.
+* En los campos <Cmd sid='common.door' product='2' /> y <Cmd sid='common.schedule' product='2' />, haga clic en <IcSearch /> para buscar puertas y horarios.
 
-* Haz clic en <IcTrash2 /> para eliminar los elementos añadidos en los campos <Cmd sid='common.door' product='2' /> y <Cmd sid='common.schedule' product='2' />.
+* Para eliminar las entradas que agregó en los campos <Cmd sid='common.door' product='2' /> y <Cmd sid='common.schedule' product='2' />, haga clic en <IcTrash2 />.
 
-* Si la puerta deseada no está disponible, registra una nueva puerta. Para obtener más información sobre el registro de puertas, consulte <DocLink docId='platform/biostar_x/settings-door-add' />.
+* Si la puerta que necesita no está disponible, registre una puerta nueva. Para obtener más información sobre el registro de puertas, consulte <DocLink docId='platform/biostar_x/settings-door-add' />.
 
 * Si el horario que necesita no está en la lista, haga clic en <Cmd sid='button.plusAddSchedule' product='2' /> para agregarlo. Para obtener más información sobre la configuración de horarios, consulte <DocLink docId='platform/biostar_x/settings-schedule' />.
 
 :::
 
-## Modificar nivel de acceso {/* #editAccessLevel */}
+## Editar un nivel de acceso {/* #editAccessLevel */}
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
 2. Haga clic en <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.accessControl.root' /> en la barra lateral izquierda.
 
-3. Haz clic en la pestaña <Cmd sid='access_control.tab.access_level' product='2' />.
+3. Haga clic en <Cmd sid='access_control.tab.access_level' product='2' />.
 
    <Image src='/img/biostarx-settings-access-level-tab.png' />
 
-4. Haz clic en el nivel de acceso que desees modificar en la lista de niveles de acceso.
+4. En la lista de niveles de acceso, haga clic en el nivel de acceso que desea editar.
 
 5. Edite los campos según sea necesario.
 
 6. Después de terminar de editar, haga clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla.
 
-## Eliminar nivel de acceso {/* #deleteAccessLevel */}
+## Eliminar un nivel de acceso {/* #deleteAccessLevel */}
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
 2. Haga clic en <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.accessControl.root' /> en la barra lateral izquierda.
 
-3. Haz clic en la pestaña <Cmd sid='access_control.tab.access_level' product='2' />.
+3. Haga clic en <Cmd sid='access_control.tab.access_level' product='2' />.
 
-4. Marca la casilla del nivel de acceso que desees eliminar de la lista de niveles de acceso.
+4. En la lista de niveles de acceso, seleccione la casilla del nivel de acceso que desea eliminar.
 
 5. Haga clic en <Cmd sid='button.deleteAccessLevel' product='2' /> en la esquina superior derecha de la pantalla.
 

@@ -1,14 +1,14 @@
 ---
 id: settings-license-device-license
 title: Licencia de dispositivo
-description: Activar una licencia de dispositivo emitida por Suprema permite usar las características específicas asociadas a la licencia.
+description: Activar una licencia de dispositivo emitida por Suprema permite usar funciones específicas incluidas en la licencia.
 keywords:
   - Licencia
 ---
 
-Activa <Cmd sid='setting.server.license.device' product='2' /> emitida por Suprema para usar las características específicas asociadas a la licencia.
+Activa la <Cmd sid="setting.server.license.device" product='2' /> emitida por Suprema para usar las funciones específicas incluidas en la licencia.
 
-<Cmd sid='setting.server.license.device' product='2' /> permite activar la licencia de dispositivo mediante **BioStar X** y una memoria USB.
+<Cmd sid="setting.server.license.device" product='2' /> permite activar una licencia de dispositivo con **BioStar X** y una unidad USB.
 
 :::info
 
@@ -24,7 +24,7 @@ import DocumentA from '../../common/_device-license-info.mdx'
 
 Antes de activar la licencia de dispositivo, verifica lo siguiente.
 
-* Prepara un archivo de licencia de dispositivo válido. Solicita el archivo de licencia de dispositivo en el lugar de compra.
+* Prepara un archivo de licencia de dispositivo válido. Contacta al distribuidor para obtener el archivo de licencia de dispositivo.
 
 * Asegúrate de que el dispositivo de destino esté registrado en **BioStar X**. Para obtener más información sobre cómo agregar dispositivos, consulte <DocLink docId='platform/biostar_x/settings-adding-devices' />.
 
@@ -38,13 +38,13 @@ Antes de activar la licencia de dispositivo, verifica lo siguiente.
 
    <Image src='/img/biostarx-settings-license-device-license.png' className='none' />
 
-4. Carga el archivo de licencia de dispositivo desde la ruta donde está guardada la licencia.
+4. Obtén el archivo de licencia de dispositivo desde la ubicación donde está guardado.
 
-5. La información correspondiente a la licencia cargada aparece en <Cmd sid='setting.server.license.name' product='2' />, <Cmd sid='setting.server.license.device.count' product='2' />, <Cmd sid='setting.server.license.device.list' product='2' />.
+5. La información de la licencia cargada aparece en los campos <Cmd sid="setting.server.license.name" product='2' />, <Cmd sid="setting.server.license.device.count" product='2' /> y <Cmd sid="setting.server.license.device.list" product='2' />.
 
    <Image src='/img/biostarx-settings-license-device-license-loaded.png' />
 
-6. Marca <Cmd sid="setting.server.license.device.list" product='2' />, y para activar la licencia del dispositivo, haz clic en <Cmd sid="setting.server.license.button.activate" product='2' />.
+6. Selecciona <Cmd sid="setting.server.license.device.list" product='2' /> y haz clic en <Cmd sid="setting.server.license.button.activate" product='2' /> para activar la licencia de dispositivo.
 
 :::info
 
@@ -54,15 +54,15 @@ Si la activación de la licencia falla, aparece un mensaje de error. Intenta act
 
 ## Información de la licencia de dispositivo {/* #device-license-info */}
 
-Cuando cargas el archivo de licencia de dispositivo, aparece la siguiente información.
+Cuando cargas un archivo de licencia de dispositivo, aparece la siguiente información.
 
-* <Cmd sid='setting.server.license.name' product='2' />: Verifica el tipo de licencia incluido en el archivo de licencia de dispositivo.
+* <Cmd sid="setting.server.license.name" product='2' />: Muestra el tipo de licencia incluido en el archivo de licencia de dispositivo.
 
   * **Camera QR**
 
     :::note
 
-    Los dispositivos que pueden usar **Camera QR** son los siguientes.
+    Los dispositivos que admiten **Camera QR** son los siguientes.
 
     * Firmware BioStation 3 Max v1.0.0 o posterior
 
@@ -84,7 +84,7 @@ Cuando cargas el archivo de licencia de dispositivo, aparece la siguiente inform
 
     * Firmware BioStation 3 v1.5.0 o posterior
 
-    Establece la opción <Cmd sid='device.info.multiFaceAuth.label' product='2' /> en los dispositivos con esta licencia habilitada. Consulta <DocLink docId='platform/biostar_x/settings-device-details-auth#faceDetectionSettings' />.
+    Para configurar la opción <Cmd sid='device.info.multiFaceAuth.label' product='2' /> en dispositivos con esta licencia activada, consulta <DocLink docId='platform/biostar_x/settings-device-details-auth#faceDetectionSettings' />.
 
     :::
 
@@ -92,48 +92,48 @@ Cuando cargas el archivo de licencia de dispositivo, aparece la siguiente inform
 
     :::note
 
-    * La antena OSDP y la cerradura inalámbrica compatibles son las siguientes:
+    * Las antenas OSDP y las cerraduras inalámbricas compatibles son las siguientes.
 
       * Antena OSDP U&Z: CX8936
 
       * Cerradura inalámbrica U&Z: CX217x (Manija), CX212x (Perilla)
 
-    * Se puede emitir una licencia de dispositivo para hasta 12 dispositivos, equivalente al número de cerraduras inalámbricas que se deseen conectar.
+    * Puede obtener licencias de dispositivo para hasta 12 dispositivos, según la cantidad de cerraduras inalámbricas que conecte.
 
     * El número máximo de cerraduras inalámbricas que se puede conectar con una licencia de dispositivo es 12. Aunque se activen varias licencias de dispositivo, no es posible superar 12 dispositivos.
 
     :::
 
-* <Cmd sid='setting.server.license.device.count' product='2' />: Verifica la cantidad de dispositivos incluidos en el archivo de licencia de dispositivo.
+* <Cmd sid="setting.server.license.device.count" product='2' />: Muestra la cantidad de dispositivos incluidos en el archivo de licencia de dispositivo.
 
-* <Cmd sid='setting.server.license.device.licenseCount' product='2' />: Verifica la cantidad de cerraduras inalámbricas que se pueden activar con una licencia de dispositivo.
+* <Cmd sid="setting.server.license.device.licenseCount" product='2' />: Muestra la cantidad de cerraduras inalámbricas que una licencia de dispositivo puede activar.
 
-* <Cmd sid='setting.server.license.device.list' product='2' />: Permite consultar la información detallada de los dispositivos incluidos en el archivo de licencia de dispositivo.
+* <Cmd sid="setting.server.license.device.list" product='2' />: Muestra información detallada sobre los dispositivos incluidos en el archivo de licencia de dispositivo.
 
-  * <Cmd sid='setting.server.license.device.id' product='2' />: ID único que identifica el dispositivo.
+  * <Cmd sid="setting.server.license.device.id" product='2' />: Muestra el ID único del dispositivo.
 
-  * <Cmd sid="setting.server.license.device.name" product='2' />: Nombre del dispositivo.
+  * <Cmd sid="setting.server.license.device.name" product='2' />: Muestra el nombre del dispositivo.
 
-  * <Cmd sid="setting.server.license.device.product" product='2' />: Nombre del modelo del dispositivo.
+  * <Cmd sid="setting.server.license.device.product" product='2' />: Muestra el nombre del modelo del dispositivo.
 
-  * <Cmd sid='setting.server.license.device.status' product='2' />: Estado actual del dispositivo. Solo los dispositivos en estado <Cmd sid='setting.server.license.device.list.normal' product='2' /> pueden activar licencias.
+  * <Cmd sid="setting.server.license.device.status" product='2' />: Muestra el estado actual del dispositivo. Solo puedes activar una licencia en dispositivos con el estado <Cmd sid="setting.server.license.device.list.normal" product='2' />.
 
     * <Cmd sid='setting.server.license.device.list.normal' product='2' />, <Cmd sid='setting.server.license.device.list.disconnected' product='2' />, <Cmd sid='setting.server.license.device.list.notSupported' product='2' />, <Cmd sid='setting.server.license.device.list.unregistered' product='2' />
 
     :::note
 
-    Si el dispositivo es un modelo que no admite la función de licencia o si la versión de firmware es baja, <Cmd sid='setting.server.license.device.status' product='2' /> se mostrará como <Cmd sid='setting.server.license.device.list.notSupported' product='2' />. Verifica los modelos y las versiones de firmware compatibles con esa función.
+    <Cmd sid='setting.server.license.device.status' product='2' /> muestra <Cmd sid='setting.server.license.device.list.notSupported' product='2' /> si el modelo del dispositivo no admite la función de licencia o la versión de firmware es demasiado baja. Verifica los modelos y las versiones de firmware compatibles con la función.
 
     :::
 
-  * <Cmd sid="setting.server.license.status" product='2' />: Indica si la licencia está activada. Solo los dispositivos <Cmd sid='setting.server.license.device.list.notActivated' product='2' /> pueden activar licencias.
+  * <Cmd sid="setting.server.license.status" product='2' />: Muestra si la licencia está activada. Solo puedes activar una licencia en dispositivos en el estado <Cmd sid="setting.server.license.device.list.notActivated" product='2' />.
 
     * <Cmd sid='setting.server.license.device.list.notActivated' product='2' />, <Cmd sid='setting.server.license.device.list.activated' product='2' />, <Cmd sid='setting.server.license.device.list.na' product='2' />
 
-  * <Cmd sid="setting.server.license.device.activatedCount" product='2' />: Estado de conexión de las cerraduras inalámbricas.
+  * <Cmd sid="setting.server.license.device.activatedCount" product='2' />: Muestra el estado de conexión de las cerraduras inalámbricas de puerta.
 
 :::info
 
-* La información de <Cmd sid='setting.server.license.device.licenseCount' product='2' /> y <Cmd sid='setting.server.license.device.activatedCount' product='2' /> solo aparece cuando se carga la licencia de dispositivo de la cerradura inalámbrica.
+* Los valores de <Cmd sid="setting.server.license.device.licenseCount" product='2' /> y <Cmd sid="setting.server.license.device.activatedCount" product='2' /> aparecen solo cuando se carga la licencia del dispositivo de cerradura inalámbrica de puerta.
 
 :::

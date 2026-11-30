@@ -1,7 +1,7 @@
 ---
 id: settings-account-personal-data
 title: Administrar Usuarios Inactivos A Largo Plazo
-description: Esta guía explica cómo desactivar automáticamente a los usuarios que no han accedido al sistema durante un período establecido y cómo recibir un correo electrónico de aviso previo antes de la desactivación.
+description: Aprenda a desactivar automáticamente a los usuarios después de un período de inactividad y a configurar un correo electrónico de notificación previa antes de la desactivación.
 keywords:
   - Cuentas
   - Datos personales
@@ -9,7 +9,7 @@ keywords:
   - Inactividad a largo plazo
 ---
 
-Mantener activas las credenciales de usuarios que no han accedido durante mucho tiempo, como tras una renuncia o una licencia, puede generar riesgos de seguridad, como robo de credenciales y acceso no autorizado. La función de desactivación automática desactiva a los usuarios tras un período desde su último acceso. Los administradores gestionan las cuentas sin limpiar manualmente cada vez. Antes de la desactivación automática, el sistema envía un correo electrónico de aviso previo a los destinatarios especificados. Esto da tiempo para revisar o crear excepciones.
+Mantener activas las credenciales de usuarios que no han accedido a puertas durante mucho tiempo, debido a una renuncia o una licencia, puede generar amenazas de seguridad, como el uso indebido de credenciales o el acceso no autorizado. La función de desactivación automática desactiva a los usuarios tras un período establecido desde su último acceso, para que pueda administrar las cuentas de forma segura sin una depuración manual. Antes de que los usuarios se desactiven automáticamente, el sistema envía un correo electrónico de notificación previa a los destinatarios especificados, para que tenga tiempo de revisar o hacer excepciones.
 
 En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />. Haga clic en <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.privateData' /> en la barra lateral izquierda.
 
@@ -17,7 +17,7 @@ En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.h
 
 :::info
 
-Solo los administradores con permiso para este menú pueden acceder a <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.privateData' />. Para otorgar permiso a un administrador para un menú específico, consulte <DocLink docId='platform/biostar_x/settings-manage-account#addUserPermission' />.
+Solo los administradores con permiso para este menú pueden acceder al menú <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.privateData' />. Para otorgar permiso a un administrador para un menú específico, consulte <DocLink docId='platform/biostar_x/settings-manage-account#addUserPermission' />.
 
 :::
 
@@ -31,7 +31,7 @@ Solo los administradores con permiso para este menú pueden acceder a <Cmd sid='
 
    * Para aplicar los mismos criterios a todos los usuarios, active <Cmd sid='setting.personalData.basicSettings' /> e ingrese <Cmd sid='setting.personalData.inactivePeriod' />. Establezca un valor de 1 a 365 días.
 
-   * Para aplicar criterios diferentes a ciertos grupos de usuarios, agregue <Cmd sid='setting.personalData.exceptionGroup' />. Para obtener más información, consulte <DocLink inner='#exception-group' />.
+   * Para aplicar criterios diferentes a un grupo de usuarios específico, agregue <Cmd sid='setting.personalData.exceptionGroup' />. Para obtener información sobre cómo agregarlos, consulte <DocLink inner='#exception-group' />.
 
 3. Cuando complete los ajustes, haga clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla.
 
@@ -41,27 +41,27 @@ Solo los administradores con permiso para este menú pueden acceder a <Cmd sid='
 
 :::info
 
-* Para enviar un correo electrónico a los destinatarios especificados antes de que el sistema desactive automáticamente a un usuario, configure <Cmd sid='setting.personalData.preNotificationEmail' />. Consulte <DocLink inner='#pre-notification-email' /> para obtener más detalles.
+* En <Cmd sid='setting.personalData.preNotificationEmail' />, configure un correo electrónico de notificación previa para notificar a los destinatarios especificados antes de que un usuario se desactive automáticamente. Para obtener más información, consulte <DocLink inner='#pre-notification-email' />.
 
-* Activar la opción <Cmd sid='setting.personalData.autoDeactivation' /> no activa automáticamente <Cmd sid='setting.personalData.basicSettings' />. Para crear la política solo con <Cmd sid='setting.personalData.exceptionGroup' />, mantenga desactivada <Cmd sid='setting.personalData.basicSettings' />.
+* Activar la opción <Cmd sid='setting.personalData.autoDeactivation' /> no activa automáticamente <Cmd sid='setting.personalData.basicSettings' />. Para configurar la política usando solo <Cmd sid='setting.personalData.exceptionGroup' />, deje desactivada <Cmd sid='setting.personalData.basicSettings' />.
 
-* La desactivación automática usa la hora de autenticación del último acceso. El sistema excluye a los usuarios sin historial de acceso o con solo historial de acceso antes de la inscripción.
+* La desactivación automática se basa en la hora de autenticación del último acceso. El sistema excluye a los usuarios sin historial de acceso o con historial de acceso únicamente anterior al registro del usuario.
 
-* Si un usuario cumple con <Cmd sid='setting.personalData.basicSettings' /> y <Cmd sid='setting.personalData.exceptionGroup' />, <Cmd sid='setting.personalData.inactivePeriod' /> en <Cmd sid='setting.personalData.exceptionGroup' /> tiene prioridad. Si el usuario pertenece a 2 o más <Cmd sid='setting.personalData.exceptionGroup' />, el sistema aplica el <Cmd sid='setting.personalData.inactivePeriod' /> más corto.
+* Si un usuario cumple con <Cmd sid='setting.personalData.basicSettings' /> y <Cmd sid='setting.personalData.exceptionGroup' />, <Cmd sid='setting.personalData.inactivePeriod' /> en <Cmd sid='setting.personalData.exceptionGroup' /> tiene prioridad. Si el usuario pertenece a dos o más <Cmd sid='setting.personalData.exceptionGroup' />, se aplica el <Cmd sid='setting.personalData.inactivePeriod' /> más corto.
 
-* La desactivación automática se ejecuta 1 vez al día (medianoche). El sistema aplica los cambios de ajuste en el siguiente tiempo de procesamiento y no afecta las programaciones de avisos anticipados ya enviadas.
+* La desactivación automática se ejecuta una vez al día (a medianoche). Los cambios de configuración no se aplican de inmediato; se aplican a partir del siguiente tiempo de procesamiento y no afectan las programaciones de notificación previa ya enviadas.
 
-* Al establecer la opción <Cmd sid='setting.personalData.autoDeactivation' /> en inactivo, el sistema la guarda de inmediato sin un cuadro de diálogo de confirmación.
+* Cuando desactiva la opción <Cmd sid='setting.personalData.autoDeactivation' />, se guarda de inmediato sin una ventana de confirmación.
 
 :::
 
 ## Aplicar criterios diferentes por grupo {/* #exception-group */}
 
-Aplica a ciertos grupos de usuarios un <Cmd sid='setting.personalData.inactivePeriod' /> diferente al de <Cmd sid='setting.personalData.basicSettings' />.
+Para grupos de usuarios específicos, puede aplicar un valor diferente al de <Cmd sid='setting.personalData.basicSettings' /> para <Cmd sid='setting.personalData.inactivePeriod' />.
 
 ### Agregar ajustes de grupo
 
-1. Haz clic en <Cmd sid='button.plusAdd' product='2' /> a la derecha de la lista <Cmd sid='setting.personalData.exceptionGroup' />.
+1. En la lista de <Cmd sid='setting.personalData.exceptionGroup' />, haga clic en <Cmd sid='button.plusAdd' product='2' /> a la derecha.
 
    <Image src='/img/biostarx-settings-personal-data-add-btn.png' />
 
@@ -83,9 +83,9 @@ Aplica a ciertos grupos de usuarios un <Cmd sid='setting.personalData.inactivePe
 
 :::info
 
-* En <Cmd sid='setting.personalData.userGroup' />, los grupos de usuarios fuera del alcance de permisos del administrador aparecen deshabilitados, pero siguen visibles en la lista. Expande este grupo. Selecciona los subgrupos dentro del alcance de permisos.
+* En <Cmd sid='setting.personalData.userGroup' />, los grupos de usuarios fuera del alcance de permisos del administrador aparecen deshabilitados, por lo que no puede seleccionarlos, pero no se ocultan en la lista. Puede expandir este grupo y seleccionar subgrupos dentro del alcance de permisos.
 
-* Los administradores con privilegios configurados en **Todos los usuarios**, o los administradores completos, no tienen límites en la selección de grupos de usuarios. Para obtener más información sobre los roles de administrador, consulte <DocLink docId='platform/biostar_x/settings-manage-account' />.
+* Los administradores cuyos privilegios están configurados en **Todos los usuarios** y los usuarios con el permiso de administrador no tienen límites en la selección de grupos de usuarios. Para obtener más información sobre los roles de administrador, consulte <DocLink docId='platform/biostar_x/settings-manage-account' />.
 
 :::
 
@@ -93,33 +93,33 @@ Aplica a ciertos grupos de usuarios un <Cmd sid='setting.personalData.inactivePe
 
 <Image src='/img/biostarx-settings-personal-data-group-edit.png' />
 
-* Para editar, en la lista <Cmd sid='setting.personalData.exceptionGroup' />, haz clic en <IcRepoEdit title='Edit' /> en la fila deseada, cambia el valor y haz clic en <Cmd sid='common.button.confirm' />.
+* Para editar, en la lista <Cmd sid='setting.personalData.exceptionGroup' />, haga clic en <IcRepoEdit title='Edit' /> en la fila, cambie los valores y haga clic en <Cmd sid='common.button.confirm' />.
 
-* Haz clic en <IcTrash title='Delete' /> en la fila que deseas eliminar. Cuando aparezca el mensaje de confirmación, haga clic en <Cmd sid='common.button.delete' />.
+* Para eliminar, haga clic en <IcTrash title='Delete' /> en la fila que desea eliminar. Cuando aparezca el mensaje de confirmación, haga clic en <Cmd sid='common.button.delete' />.
 
 Para guardar sus ediciones o eliminaciones, haga clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla. Cuando aparezca la ventana de confirmación, revise la próxima fecha de procesamiento automático y los usuarios programados para desactivación. Luego haga clic en <Cmd sid='setting.personalData.saveChanges' />.
 
 :::info
 
-* Si <Cmd sid='setting.personalData.exceptionGroup' /> incluye grupos de usuarios fuera del alcance de permisos del administrador, la lista todavía los muestra. El sistema desactiva la edición y la eliminación.
+* Si <Cmd sid='setting.personalData.exceptionGroup' /> incluye grupos de usuarios fuera del alcance de permisos del administrador, permanecen en la lista, pero no puede editarlos ni eliminarlos.
 
 * <Cmd sid='setting.personalData.exceptionGroup' /> tiene prioridad sobre <Cmd sid='setting.personalData.basicSettings' />.
 
-* Eliminar <Cmd sid='setting.personalData.exceptionGroup' /> no reactiva a los usuarios ya desactivados. Después de la eliminación, el sistema cambia a otra configuración aplicable (como <Cmd sid='setting.personalData.basicSettings' />).
+* Eliminar <Cmd sid='setting.personalData.exceptionGroup' /> no reactiva a los usuarios ya desactivados. Después de la eliminación, el sistema cambia a otra configuración aplicable (como <Cmd sid='setting.personalData.basicSettings' />) si está disponible para ese usuario.
 
 :::
 
 ## Ajustes del correo electrónico de notificación previa {/* #pre-notification-email */}
 
-Esta característica envía un aviso por correo electrónico a destinatarios específicos antes de que el sistema desactive automáticamente a los usuarios.
+Puede notificar por correo electrónico a los destinatarios especificados antes de que un usuario sea desactivado automáticamente.
 
-1. Haga clic en el interruptor de la opción <Cmd sid='setting.personalData.preNotificationEmail' /> para activarla.
+1. En la opción <Cmd sid='setting.personalData.preNotificationEmail' />, active el interruptor.
 
    <Image src='/img/biostarx-settings-personal-pre-noti-email-settings.png' />
 
-2. Ingrese un valor para <Cmd sid='setting.personalData.preNotificationDeadline' />. El sistema envía correos electrónicos de aviso de desactivación automática durante el período ingresado. Establezca el período de 1 a 30 días.
+2. Ingrese un valor para <Cmd sid='setting.personalData.preNotificationDeadline' />. El sistema envía correos electrónicos de notificación de desactivación automática durante el período que ingrese. Establezca el período de 1 a 30 días.
 
-3. En el campo <Cmd sid='setting.personalData.preNotificationRecipients' />, busque y seleccione un usuario por nombre, ID o correo electrónico, o ingrese una dirección de correo electrónico y luego presione <Kbd>Enter</Kbd>.
+3. En el campo <Cmd sid='setting.personalData.preNotificationRecipients' />, busque y seleccione un usuario por nombre, ID o correo electrónico, o ingrese una dirección de correo electrónico; luego presione <Kbd>Enter</Kbd>.
 
    <Image src='/img/biostarx-settings-personal-pre-noti-email-auto-complete.png' />
 
@@ -129,22 +129,22 @@ Esta característica envía un aviso por correo electrónico a destinatarios esp
 
 :::info
 
-* Configure los ajustes de SMTP para usar correos electrónicos de notificación previa. Para obtener más información, consulta <DocLink docId='platform/biostar_x/settings-email-setting' />.
+* Para usar los correos electrónicos de prenotificación, configure los ajustes de SMTP. Para obtener más información, consulta <DocLink docId='platform/biostar_x/settings-email-setting' />.
 
 * Establezca <Cmd sid='setting.personalData.preNotificationDeadline' /> en un valor menor que el período de inactividad de <Cmd sid='setting.personalData.basicSettings' /> y de cada <Cmd sid='setting.personalData.exceptionGroup' />.
 
-* Agregue direcciones de correo electrónico que no estén en **BioStar X** como destinatarios.
+* Puede agregar direcciones de correo electrónico no registradas en **BioStar X** como destinatarios.
 
-* El sistema envía un correo electrónico consolidado 1 vez al día, no correos separados para cada usuario.
+* El sistema envía un solo correo electrónico consolidado una vez al día, no correos electrónicos separados para cada usuario programado para ser desactivado.
 
-* Si <Cmd sid='setting.personalData.basicSettings' /> está desactivado y no existe <Cmd sid='setting.personalData.exceptionGroup' />, el sistema no envía correos electrónicos porque no hay destinatarios al activar solo <Cmd sid='setting.personalData.preNotificationEmail' />.
+* Si <Cmd sid='setting.personalData.basicSettings' /> está desactivado y no existe <Cmd sid='setting.personalData.exceptionGroup' />, activar solo <Cmd sid='setting.personalData.preNotificationEmail' /> no deja usuarios objetivo, por lo que el sistema no envía correos electrónicos.
 
 :::
 
 ## Información relacionada
 
-* Vea los usuarios inactivos a largo plazo en la columna <Cmd sid='team.user.table.lastAccessed' /> de la lista de usuarios, o use Búsqueda avanzada. Para obtener más información sobre cómo seleccionar las opciones de visualización, consulte <DocLink docId='platform/biostar_x/view-users#advanced-search' />.
+* Vea los usuarios inactivos a largo plazo en la columna <Cmd sid='team.user.table.lastAccessed' /> de la lista de usuarios, o use Búsqueda avanzada. Para obtener más información, consulte <DocLink docId='platform/biostar_x/view-users#advanced-search' />.
 
   <Image src='/img/biostarx-settings-personal-user-list-search.png' className='none' />
 
-* Revise el historial de usuarios desactivados automática o manualmente en el informe <Cmd sid='data.sidebar.inactiveUsers' />. Para obtener más información sobre cómo seleccionar las opciones de visualización, consulte <DocLink docId='platform/biostar_x/data-generate-reports#viewUserReport' />.
+* Revise el historial de usuarios desactivados automática o manualmente en el informe <Cmd sid='data.sidebar.inactiveUsers' />. Para más información, consulte <DocLink docId='platform/biostar_x/data-generate-reports#viewUserReport' />.

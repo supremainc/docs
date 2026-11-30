@@ -1,35 +1,35 @@
 ---
 id: settings-advanced-ac-interlock
 title: Esclusa
-description: Guía sobre cómo configurar el esclusa. El esclusa es un método de control de acceso que mejora la seguridad al bloquear el acceso a las demás puertas cuando una puerta está abierta entre varias.
+description: Aprenda a configurar el interbloqueo. El interbloqueo es un método de control de acceso que mejora la seguridad al bloquear el acceso a través de otras puertas cuando una puerta está abierta.
 keywords:
   - Control de acceso avanzado
   - Esclusa
 ---
 
-El esclusa es un método de control de acceso utilizado en áreas donde la seguridad es importante. Cuando se configura el esclusa en un lugar con dos o más puertas, funciona de la siguiente manera.
+El interbloqueo es un método de control de acceso que se utiliza en áreas donde la seguridad es crítica. Cuando configura el interbloqueo en una ubicación con dos o más puertas, funciona de la siguiente manera.
 
-* Supervisa el estado de cada puerta en tiempo real mediante sensores y relés de puerta.
+* Monitorea el estado de cada puerta en tiempo real a través de sensores de puerta y relés.
 
-* Si una puerta está abierta o desbloqueada, todas las demás puertas pasan automáticamente a estado bloqueado.
+* Si una puerta está abierta o desbloqueada, todas las demás puertas se bloquean automáticamente.
 
-* Configura para bloquear el acceso adicional mientras haya un usuario presente en la ubicación.
+* Puede configurarlo para bloquear el acceso adicional mientras un usuario permanezca en el área.
 
-Este método mejora la seguridad al evitar que varias puertas se abran simultáneamente.
+Esto evita que varias puertas se abran al mismo tiempo y mejora la seguridad.
 
 :::info
 
-* Una sola configuración de esclusa puede incluir hasta 4 puertas.
+* Una sola zona de interbloqueo puede incluir hasta cuatro puertas.
 
-* Solo se puede configurar el esclusa en puertas compuestas por dispositivos conectados a CoreStation.
+* Solo puede configurar el interbloqueo para puertas compuestas por dispositivos conectados a CoreStation.
 
-* Los dispositivos asignados a un esclusa no pueden utilizarse en otras configuraciones de esclusa.
+* Los dispositivos utilizados en una zona de interbloqueo no pueden utilizarse en otra zona de interbloqueo.
 
-* Las puertas asignadas a un esclusa no pueden utilizarse en otras configuraciones, excepto en los ajustes de alarma contra incendios.
+* Las puertas utilizadas en una zona de interbloqueo no pueden utilizarse en otras configuraciones, excepto en la configuración de alarma contra incendios.
 
 :::
 
-## Registre el interbloqueo {/* #addInterlockZone */}
+## Registrar un interbloqueo {/* #addInterlockZone */}
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
@@ -37,30 +37,30 @@ Este método mejora la seguridad al evitar que varias puertas se abran simultán
 
 3. Haz clic en <Cmd sid='button.func.addZone' product='2' />.
 
-4. Selecciona <Cmd sid='zone.interLock' product='2' /> y haz clic en <Cmd sid='button.apply' product='2' />.
+4. Seleccione <Cmd sid='zone.interLock' product='2' /> y luego haga clic en <Cmd sid='button.apply' product='2' />.
 
-5. Ingresa el nombre de la configuración de esclusa que se añadirá en la sección <Cmd sid='common.information' product='2' />.
+5. En la sección <Cmd sid='common.information' product='2' />, ingrese el nombre de la zona de interbloqueo que desea agregar.
 
    <Image src='/img/biostarx-settings-adv-ac-add-interlock.png' />
 
-6. Configura los detalles de la configuración de esclusa en la sección <Cmd sid='common.setting' product='2' />. Para obtener más información, consulte <DocLink inner='#setting' />.
+6. En la sección <Cmd sid='common.setting' product='2' />, configure los detalles de la zona de interbloqueo. Para obtener más información, consulte <DocLink inner='#setting' />.
 
-7. Establece que no se permita el acceso cuando haya un usuario presente en la sección <Cmd sid='common.option' product='2' />.
+7. En la sección <Cmd sid='common.option' product='2' />, puede configurar el bloqueo del acceso mientras un usuario esté presente.
 
-8. En la sección <Cmd sid='common.alarm' product='2' />, define las acciones que se ejecutarán cuando ocurran eventos específicos en la configuración de esclusa.
+8. En la sección <Cmd sid='common.alarm' product='2' />, configure las acciones que se ejecutarán cuando ocurran eventos específicos en la zona de interbloqueo.
 
 :::info
 
-Las secciones <Cmd sid='common.option' product='2' /> y <Cmd sid='common.alarm' product='2' /> solo pueden utilizarse si la opción <Cmd sid='zone.pause.doorselected' product='2' /> está configurada en la sección <Cmd sid='common.setting' product='2' />.
+Las secciones <Cmd sid='common.option' product='2' /> y <Cmd sid='common.alarm' product='2' /> están disponibles solo cuando, en la sección <Cmd sid='common.setting' product='2' />, configura <Cmd sid='zone.pause.doorselected' product='2' />.
 
 :::
 
 ## Opciones de configuración {/* #setting */}
 
-Los detalles de las configuraciones de esclusa son los siguientes.
+La configuración detallada de las zonas de interbloqueo es la siguiente.
 
-* <Cmd sid='zone.globalZone' product='2' />: Configure el alcance. Las configuraciones de esclusa solo admiten el modo <Cmd sid='zone.globalZone.local' product='2' /> y solo pueden configurarse con dispositivos conectados a CoreStation mediante RS-485.
+* <Cmd sid='zone.globalZone' product='2' />: Configure el alcance. La configuración de zonas de interbloqueo solo admite el modo <Cmd sid='zone.globalZone.local' product='2' /> y requiere dispositivos conectados a CoreStation mediante RS-485.
 
 * <Cmd sid='zone.pause.activatedAndDeactivated' product='2' />: Active la configuración o desactívela temporalmente.
 
-* <Cmd sid='zone.pause.doorselected' product='2' />: Selecciona la puerta que se designará para esclusa. Debes seleccionar al menos 2 puertas, y solo se pueden añadir puertas con sensores de puerta conectados.
+* <Cmd sid='zone.pause.doorselected' product='2' />: Seleccione las puertas que se incluirán en la zona de interbloqueo. Debe seleccionar al menos dos puertas y solo puede agregar puertas con un sensor de puerta conectado.

@@ -1,27 +1,27 @@
 ---
 id: settings-advanced-ac-muster
 title: Reunión
-description: Esta guía describe cómo configurar los ajustes de reunión. Establece la ubicación en la que los usuarios se reunirán en caso de emergencia y supervisa la cantidad de personas en esa ubicación específica.
+description: Aprenda cómo configurar la configuración de Muster. Establezca la ubicación donde los usuarios se reúnen durante una emergencia y supervise la ocupación en esa ubicación.
 keywords:
   - Control de acceso avanzado
   - Reunión
 ---
 
-La reunión es un ajuste necesario para la gestión eficaz del personal y la garantía de seguridad durante emergencias. Esta función permite a los administradores designar una ubicación específica como punto de reunión para predefinir dónde se reunirán los usuarios durante emergencias.
+Muster es una configuración esencial para una gestión eficaz del personal y la seguridad durante emergencias. Con esta función, puede designar una ubicación como punto de reunión para definir con anticipación dónde se reúnen los usuarios durante emergencias.
 
-El ajuste de reunión cumple los siguientes propósitos:
+El ajuste de reunión cumple los siguientes propósitos.
 
-* **Respuesta ante emergencias**: Designa una ubicación donde los usuarios puedan reunirse de forma segura en caso de emergencias, como incendios o terremotos.
+* **Respuesta ante emergencias**: Designe una ubicación donde los usuarios puedan reunirse de forma segura durante emergencias, como incendios o terremotos
 
-* **Supervisión de personal**: Verifica en tiempo real el número actual de personas y la lista de ingresantes en una ubicación específica.
+* **Monitoreo de ocupación**: Verifique el recuento actual de personas y la lista de entradas de una ubicación en tiempo real
 
-* **Detección de estancia prolongada**: Detecta a los usuarios que permanecen en una ubicación específica más allá del tiempo establecido y envía notificaciones al administrador.
+* **Detección de estancia prolongada**: Detecte a los usuarios que permanecen en una ubicación más tiempo del establecido y envíe una notificación al administrador
 
-* **Seguridad mejorada**: Supervisa continuamente el acceso a ubicaciones sensibles para mejorar los niveles de seguridad.
+* **Seguridad mejorada**: Supervisa continuamente el acceso a ubicaciones sensibles para mejorar los niveles de seguridad
 
-A través de estas funciones, los administradores pueden establecer un marco de gestión de seguridad más sistemático y eficiente.
+Estas funciones le ayudan a crear un marco de gestión de seguridad más sistemático y eficiente.
 
-## Registrar punto de reunión {/* #addMusterZone */}
+## Registrar una zona de Muster {/* #addMusterZone */}
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
@@ -31,27 +31,27 @@ A través de estas funciones, los administradores pueden establecer un marco de 
 
 4. Selecciona <Cmd sid='zone.muster' product='2' /> y haz clic en <Cmd sid='button.apply' product='2' />.
 
-5. Ingresa el nombre del ajuste de reunión que se agregará en la sección <Cmd sid='common.information' product='2' />.
+5. En la sección <Cmd sid='common.information' product='2' />, ingrese el nombre de la configuración de Muster que desea agregar.
 
    <Image src='/img/biostarx-settings-adv-ac-add-muster.png' />
 
-6. Configura los detalles de los ajustes de reunión en la sección <Cmd sid='common.setting' product='2' />. Para obtener más información, consulte <DocLink inner='#setting' />.
+6. En la sección <Cmd sid='common.setting' product='2' />, establezca los detalles de la configuración de Muster. Para obtener más información, consulte <DocLink inner='#setting' />.
 
-7. Configura las acciones que se realizarán cuando ocurran eventos específicos en los ajustes de reunión en la sección <Cmd sid='common.alarm' product='2' />.
+7. En la sección <Cmd sid='common.alarm' product='2' />, establezca las acciones que se ejecutarán cuando ocurran eventos específicos en la configuración de Muster.
 
 8. Después de completar todas las configuraciones, haga clic en <Cmd sid='button.apply' product='2' /> en la parte inferior de la pantalla.
 
 :::info
 
-La sección <Cmd sid='common.alarm' product='2' /> solo puede utilizarse después de configurar tanto <Cmd sid='zone.entryDevices' product='2' /> como <Cmd sid='zone.exitDevices' product='2' />.
+La sección <Cmd sid='common.alarm' product='2' /> está disponible solo después de configurar tanto <Cmd sid='zone.entryDevices' product='2' /> como <Cmd sid='zone.exitDevices' product='2' />.
 
 :::
 
 ### Opciones de configuración {/* #setting */}
 
-Los detalles de los ajustes de reunión son los siguientes:
+Los detalles de los ajustes de reunión son los siguientes.
 
-* <Cmd sid='zone.globalZone' product='2' />: Muestra el alcance. El ajuste de reunión solo admite el modo <Cmd sid='zone.globalZone.global' product='2' /> y puede configurarse con todos los dispositivos registrados en **BioStar X**.
+* <Cmd sid='zone.globalZone' product='2' />: Muestra el alcance. La configuración de Muster solo admite el modo <Cmd sid='zone.globalZone.global' product='2' /> y puede configurarse en todos los dispositivos registrados en **BioStar X**.
 
 * <Cmd sid='zone.pause.activatedAndDeactivated' product='2' />: Active la configuración o desactívela temporalmente.
 
@@ -59,9 +59,9 @@ Los detalles de los ajustes de reunión son los siguientes:
 
 * <Cmd sid='zone.exitDevices' product='2' />: Seleccione los dispositivos que se utilizarán para la salida. Seleccione un dispositivo de la lista de dispositivos registrados.
 
-* <Cmd sid='zone.muster.accessGroup' product='2' />: Establece el grupo de acceso para los usuarios que se quedarán en la ubicación de reunión. Establece hasta 16 grupos de acceso.
+* <Cmd sid='zone.muster.accessGroup' product='2' />: Seleccione el grupo de acceso para los usuarios que permanecen en la ubicación de Muster. Establece hasta 16 grupos de acceso.
 
-* <Cmd sid='zone.muster.timeLimit' product='2' />: Establece el tiempo máximo permitido para permanecer en la ubicación de reunión. Se puede configurar hasta un máximo de 4320 minutos y se activará una alarma si un usuario permanece en la ubicación de reunión más allá del tiempo especificado.
+* <Cmd sid='zone.muster.timeLimit' product='2' />: Establezca el tiempo máximo que un usuario puede permanecer en la ubicación de Muster. El máximo es de 4320 minutos, y se activará una alarma si un usuario permanece en la ubicación de Muster más tiempo del especificado.
 
 :::info
 

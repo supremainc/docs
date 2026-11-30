@@ -1,9 +1,9 @@
 ---
 id: system-requirements
 title: Requisitos Mínimos del Sistema
-description: Verifica los requisitos del sistema para instalar BioStar X y configurar el entorno óptimo según el tamaño de tu organización.
+description: Revise los requisitos del sistema para instalar BioStar X y configure el entorno óptimo según el tamaño de su organización.
 keywords:
-  - Requisitos Mínimos del Sistema
+  - Requisitos mínimos del sistema
   - Sistema operativo
   - Base de datos
   - CPU
@@ -12,7 +12,7 @@ keywords:
 
 **BioStar X** ofrece una solución confiable y escalable de gestión de seguridad integrada para entornos empresariales grandes. El sistema puede gestionar eficientemente más de mil dispositivos mediante una arquitectura distribuida compuesta por un servidor principal y un Servidor de comunicaciones múltiples.
 
-El servidor principal gestiona las funciones principales de administración del sistema. El servidor de comunicaciones múltiples gestiona la comunicación con los dispositivos, distribuye la carga y optimiza el rendimiento. Además, los administradores pueden acceder al sistema a través de un navegador web en los equipos cliente y realizar todas las tareas de gestión. Consulta los siguientes requisitos del sistema para configurar el entorno óptimo según el tamaño de tu organización.
+El servidor principal se encarga de las funciones principales de gestión del sistema, y el Multi Communications Server se encarga de la comunicación con los dispositivos para distribuir la carga y optimizar el rendimiento. Además, puede acceder al sistema mediante un navegador web en un equipo cliente y ejecutar todas las tareas de gestión. Revise los requisitos del sistema a continuación y configure el entorno óptimo según el tamaño de su organización.
 
 :::info
 
@@ -22,15 +22,15 @@ Para obtener más información sobre la configuración y optimización de licenc
 
 ## Servidor principal {/* #main-server */}
 
-El servidor principal es el servidor donde se instala el sistema de gestión central de **BioStar X**. El usuario accede al sistema mediante un navegador web para gestionarlo y realizar todas las tareas, como configurar la información de usuarios o los permisos de acceso. También se encarga de supervisar el estado general del sistema y de gestionar los registros de eventos o las alarmas.
+El servidor principal es donde se instala el sistema de gestión central de **BioStar X**. Puede acceder al sistema mediante un navegador web para administrarlo y realizar todas las tareas, como configurar la información de usuarios o los permisos de acceso. También se encarga de supervisar el estado general del sistema y de gestionar los registros de eventos y las alarmas.
 
 <div className='overflow-x col5--15-10-25'>
 
 | > | Ítem | Pequeña | Medio | Corporativa |
 | --- | --- | --- | --- | --- |
-| Entorno de uso | Total Dispositivos | 1 a 50 | 51 a 100 | 101 a 1,000 |
-| Requisito del sistema | Sistema operativo | > | > | Windows 10, Windows 11, Windows Server 2016, Windows Server 2019, Windows Server 2022, Windows Server 2025 |
-| ^ | Base de datos | > | > | MariaDB 11.4.4, MS SQL Server 2012 SP3, MS SQL Server 2014 SP2, MS SQL Server 2016 SP1, MS SQL Server 2017, MS SQL Server 2019, MS SQL Server 2022 |
+| Entorno de uso | Número de dispositivos | 1 a 50 | 51 a 100 | 101 a 1,000 |
+| Entorno del sistema | Sistema operativo | > | > | Windows 10, Windows 11, Windows Server 2016, Windows Server 2019, Windows Server 2022, Windows Server 2025 |
+| ^ | Base de datos | > | > | MariaDB 11.4.4, MS SQL Server 2012 SP3/2014 SP2/2016 SP1/2017/2019/2022 |
 | ^ | CPU | 2.3 GHz de 6 núcleos | 2.3 GHz de 8 núcleos | Mínimo 2.3 GHz<br />Recomendado 4.0 GHz de 16 núcleos |
 | ^ | RAM | 16 GB | 32 GB | Mínimo 64 GB<br />Recomendado 128 GB |
 | ^ | SSD | 512 GB | 512 GB | 1 TB |
@@ -42,13 +42,13 @@ El servidor principal es el servidor donde se instala el sistema de gestión cen
 
 * **BioStar X** solo se puede instalar en sistemas operativos de 64 bits.
 
-* La seguridad de comunicación de MS SQL Server admite TLS 1.2.
+* La comunicación segura de MS SQL Server admite TLS 1.2.
 
-* Si MS SQL Server y **BioStar X** se instalan en diferentes equipos, instala el [Controlador Microsoft OLE DB para SQL Server](https://learn.microsoft.com/sql/connect/oledb/download-oledb-driver-for-sql-server) en el equipo donde esté instalado **BioStar X**.
+* Si MS SQL Server y **BioStar X** están instalados en equipos distintos, instale el [Controlador Microsoft OLE DB para SQL Server](https://learn.microsoft.com/sql/connect/oledb/download-oledb-driver-for-sql-server) en el equipo donde esté instalado **BioStar X**.
 
-* Para entornos empresariales, se recomienda instalar una base de datos MS SQL Server.
+* Para organizaciones grandes, recomendamos instalar una base de datos de MS SQL Server.
 
-* Si utilizas una base de datos MS SQL Server y **BioStar X T&A**, deberás instalar el [Controlador Microsoft ODBC 17 para SQL Server](https://learn.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server?view=sql-server-ver16#version-17) correspondiente a tu entorno.
+* Si utiliza una base de datos de MS SQL Server y **BioStar X T&A**, instale el [Controlador Microsoft ODBC 17 para SQL Server](https://learn.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server?view=sql-server-ver16#version-17) correspondiente a su entorno.
 
 * El entorno virtual de Windows proporcionado por Boot Camp en macOS no es compatible.
 
@@ -58,7 +58,7 @@ El servidor principal es el servidor donde se instala el sistema de gestión cen
 
 ### Requisitos de licencias de SQL Server {/* #sqlserver-requriements */}
 
-Si utilizas SQL Server como base de datos, se requiere una licencia adecuada de SQL Server según la cantidad de dispositivos conectados para el funcionamiento estable de **BioStar X**. Consulta las configuraciones de licencias recomendadas para cada entorno y selecciona la licencia adecuada al tamaño y las necesidades de tu organización.
+Si utiliza SQL Server como base de datos, necesita una licencia de SQL Server adecuada para la cantidad de dispositivos conectados para ejecutar **BioStar X** de forma confiable. Revise la configuración de licencias recomendada para cada entorno y seleccione una licencia que se ajuste al tamaño y las necesidades de su organización.
 
 :::info
 
@@ -68,7 +68,7 @@ Para obtener más información sobre las licencias de SQL Server, consulte [Micr
 
 #### Uso general {/* #general */}
 
-| Organización | Total Dispositivos | Cantidad de núcleos |
+| Organización | Número de dispositivos | Cantidad de núcleos |
 | --- | --- | --- |
 | Pequeña | 1 a 50 | 4 - 6 |
 | Medio | 50 - 300 dispositivos | 8 - 12 |
@@ -76,7 +76,7 @@ Para obtener más información sobre las licencias de SQL Server, consulte [Micr
 
 #### Uso de la API de BioStar X {/* #useapi */}
 
-| Organización | Total Dispositivos | Cantidad de núcleos |
+| Organización | Número de dispositivos | Cantidad de núcleos |
 | --- | --- | --- |
 | Pequeña | 1 a 50 | 4 - 6 |
 | Medio | 50 - 300 dispositivos | 8 - 12 |
@@ -84,13 +84,13 @@ Para obtener más información sobre las licencias de SQL Server, consulte [Micr
 
 ## Servidor de Multi Comunicaciones {/* #communication-server */}
 
-El servidor de comunicaciones múltiples gestiona la comunicación con dispositivos de control de acceso. Al instalarlo por separado del servidor principal, ayuda a gestionar muchos dispositivos de forma confiable. Un solo servidor de comunicaciones múltiples puede conectar hasta 1,000 dispositivos. Agregue varios servidores de comunicaciones múltiples según sea necesario.
+El servidor de comunicaciones múltiples gestiona la comunicación con dispositivos de control de acceso. Instalarlo por separado del servidor principal ayuda a gestionar grandes cantidades de dispositivos de forma confiable. Un solo servidor de comunicaciones múltiples puede conectar hasta 1,000 dispositivos. Agregue varios servidores de comunicaciones múltiples según sea necesario.
 
 <div className='overflow-x'>
 
-| > | Ítem | Especificación |
+| > | Ítem | Especificaciones |
 | --- | --- | --- |
-| Requisito del sistema | Sistema operativo | Windows 10, Windows 11, Windows Server 2016, Windows Server 2019, Windows Server 2022, Windows Server 2025 |
+| Entorno del sistema | Sistema operativo | Windows 10, Windows 11, Windows Server 2016, Windows Server 2019, Windows Server 2022, Windows Server 2025 |
 | ^ | CPU | Mínimo 2.3 GHz, recomendado 4.0 GHz de 16 núcleos |
 | ^ | RAM | Mínimo 64 GB, recomendado 128 GB |
 | ^ | SSD | 1 TB |
@@ -105,16 +105,16 @@ Hasta 1,000 dispositivos pueden conectarse a través de Ethernet (TCP/IP).
 
 ## Cliente {/* #client */}
 
-El cliente es el equipo desde el cual los administradores acceden a **BioStar X** a través de un navegador web para operar el sistema.
+Un cliente es un equipo desde el cual los administradores acceden a **BioStar X** mediante un navegador web para operar el sistema.
 
 <div className='overflow-x'>
 
 | > | Ítem | Pequeña | Medio | Corporativa |
 | --- | --- | --- | --- | --- |
-| Requisito del sistema | CPU | 2.5 GHz | 2.5 GHz | Mínimo 2.5 GHz |
+| Entorno del sistema | CPU | 2.5 GHz | 2.5 GHz | Mínimo 2.5 GHz |
 | ^ | RAM | 16 GB | 32 GB | Mínimo 32 GB |
 | ^ | GPU | > | > | Mínimo NVIDIA GeForce RTX 4060 al usar VMS |
-| ^ | navegador web | > | > | Google Chrome versión 100 o posterior |
+| ^ | Navegador web | > | > | Google Chrome versión 100 o posterior |
 
 </div>
 

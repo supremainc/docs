@@ -1,7 +1,7 @@
 ---
 id: settings-virtual-device-event-log
-title: Integrar el Registro de Eventos de Dispositivos Virtuales
-description: Esta guía explica cómo inscribir un dispositivo virtual y registrar en **BioStar X** los eventos que ocurren en sistemas externos.
+title: Integrar Registros de Eventos de Dispositivos Virtuales
+description: Aprenda a registrar un dispositivo virtual y a registrar eventos desde sistemas externos en BioStar X.
 keywords:
   - Dispositivo Virtual
   - Registros de eventos
@@ -9,17 +9,17 @@ keywords:
   - Integración
 ---
 
-Al usar la función de dispositivo virtual, es posible registrar eventos como entradas y salidas directamente en **BioStar X** desde aplicaciones móviles o servicios de terceros al integrar la función de gestión de asistencia. Es posible gestionar sistemáticamente los registros de eventos sin un dispositivo físico, lo cual resulta útil para la integración con sistemas externos.
+Con la función de dispositivo virtual, puede registrar eventos como marcación de entrada y salida desde aplicaciones móviles o servicios de terceros directamente en **BioStar X** cuando se integra con Time & Attendance. Es posible gestionar sistemáticamente los registros de eventos sin un dispositivo físico, lo cual resulta útil para la integración con sistemas externos.
 
-## ¿Cuándo usarlo?
+## ¿Cuándo debe usarlo?
 
 Utilice la función de integración de registro de eventos de dispositivos virtuales en las siguientes situaciones.
 
-* Al gestionar eventos del sistema externo de gestión de T&A en **BioStar X**
+* Cuando necesite gestionar de forma centralizada eventos de un sistema externo de gestión de asistencia en **BioStar X**
 
-* Cuando necesite guardar registros de acceso (Punch Log) desde la aplicación móvil o un sistema externo directamente en **BioStar X** (registrar eventos de entrada/salida sin vinculación de base de datos)
+* Cuando necesite guardar registros de marcación desde una aplicación móvil o un sistema externo directamente en **BioStar X** (registrar eventos de entrada/salida sin integración con la base de datos)
 
-* Cuando sea necesario enviar eventos directamente mediante la API de **BioStar X** desde aplicaciones o servicios de terceros
+* Cuando necesite enviar eventos directamente a través de la API de **BioStar X** desde una aplicación o servicio de terceros
 
 ## Antes de comenzar
 
@@ -31,35 +31,35 @@ Para obtener más información sobre cómo aplicar licencias, consulte <DocLink 
 
 :::
 
-## Registrar dispositivo virtual
+## Registrar un dispositivo virtual
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
 2. Haga clic en <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' /> en la barra lateral izquierda.
 
-3. Haga clic en <IcMoreW /> en la parte superior derecha de la lista de dispositivos y seleccione <Cmd sid='device.addVirtualDevice' product='2' />.
+3. En la lista de dispositivos, haga clic en <IcMoreW /> en la esquina superior derecha de la pantalla y luego seleccione <Cmd sid='device.addVirtualDevice' product='2' />.
 
    <Image src='/img/biostarx-settings-device-add-virtual-device.png' />
 
-4. Ingrese la información de configuración cuando aparezca la pantalla <Cmd sid='device.addVirtualDevice' product='2' />.
+4. Cuando aparezca la pantalla <Cmd sid='device.addVirtualDevice' product='2' />, ingrese la información de configuración.
 
    <Image src='/img/biostarx-settings-device-add-virtual-device-settings.png' />
 
    * <Cmd sid='device.info.name' product='2' />: Ingrese el nombre del dispositivo virtual.
 
-   * <Cmd sid='device.info.group' product='2' />: Seleccione el grupo para asignar el dispositivo virtual.
+   * <Cmd sid='device.info.group' product='2' />: Seleccione el grupo al que se asignará el dispositivo virtual.
 
-   * <Cmd sid='device.info.deviceId' product='2' />: Ingrese el ID único del dispositivo virtual. Debe especificarse dentro de un rango que no duplique un ID de dispositivo existente.
+   * <Cmd sid='device.info.deviceId' product='2' />: Ingrese el ID único del dispositivo virtual. Configúrelo con un valor que no duplique un ID de dispositivo existente.
 
-   * <Cmd sid='common.description' product='2' />: Ingrese la descripción del dispositivo virtual.
+   * <Cmd sid='common.description' product='2' />: Ingrese una descripción del dispositivo virtual.
 
 5. Haga clic en <Cmd sid='button.apply' product='2' /> en la esquina inferior derecha de la pantalla para registrar el dispositivo virtual.
 
 :::info
 
-* El <Cmd sid='device.info.deviceId' product='2' /> puede especificarse dentro del rango de 100000 - 999999. Debe especificarse dentro de un rango que no duplique un ID de dispositivo Suprema existente.
+* <Cmd sid='device.info.deviceId' product='2' /> se puede configurar con un valor de 100000 a 999999. Configúrelo con un valor que no duplique un ID de dispositivo Suprema existente.
 
-* El valor de <Cmd sid='device.info.deviceId' product='2' /> que ya se ha creado no puede modificarse.
+* No puede cambiar el valor de <Cmd sid='device.info.deviceId' product='2' /> después de crearlo.
 
 :::
 
@@ -67,9 +67,9 @@ Para obtener más información sobre cómo aplicar licencias, consulte <DocLink 
 
 Los dispositivos virtuales pueden usar la función de grupos de dispositivos igual que los dispositivos normales.
 
-* Ubique el dispositivo en el mismo grupo que los dispositivos existentes.
+* Puede ubicarlos en el mismo grupo que los dispositivos existentes.
 
-* Si el usuario tiene permisos de grupo, puede otorgar permisos a los dispositivos virtuales dentro de ese grupo.
+* Si tiene permisos de grupo, puede otorgar permisos a los dispositivos virtuales de ese grupo.
 
 :::info
 
@@ -79,29 +79,29 @@ Para obtener más información sobre los grupos de dispositivos, consulte <DocLi
 
 ### Limitaciones de dispositivos virtuales
 
-* Los dispositivos virtuales aparecen solo en el siguiente menú.
+* Los dispositivos virtuales aparecen solo en los siguientes menús.
 
   * <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />
 
-  * Vea todos los registros de eventos y la vista previa de eventos en <Cmd sid='shell.header.arena' />
+  * Vea todos los registros de eventos y previsualice los registros de eventos en el menú <Cmd sid='shell.header.arena' />
 
-  * Recupere registros de eventos desde <Cmd sid='shell.header.data' />
+  * Vea los registros de eventos en el menú <Cmd sid='shell.header.data' />
 
-* El dispositivo virtual no puede usar las funciones de control de acceso en la puerta ni en <Cmd sid='setting.menu.advancedAc.root' />.
+* Los dispositivos virtuales no pueden usar las funciones de control de acceso en puertas ni en <Cmd sid='setting.menu.advancedAc.root' />.
 
-* No puede especificarse como dispositivo para la configuración de <Cmd sid='shell.header.tna' />.
+* Los dispositivos virtuales no pueden especificarse como dispositivos para la configuración de <Cmd sid='shell.header.tna' />.
 
-* Los dispositivos virtuales no aparecen en la lista de dispositivos de la barra lateral del menú <Cmd sid='shell.header.arena' />.
+* Los dispositivos virtuales no aparecen en la lista de dispositivos de la barra lateral izquierda del menú <Cmd sid='shell.header.arena' />.
 
-* No es posible usar la función de control del dispositivo.
+* Las funciones de control del dispositivo no están disponibles.
 
-* No se incluyen en el número de dispositivos de la licencia **Multi Communication Server**.
+* No se incluyen en el conteo de dispositivos de la licencia **Multi Communications Server**.
 
 ## Registrar eventos mediante API
 
-### Tipo de evento admitido
+### Tipos de eventos admitidos
 
-Solo pueden registrarse los siguientes tipos de eventos.
+Solo se pueden registrar los siguientes tipos de eventos.
 
 * **Acceso concedido** (`4088`)
 
@@ -117,7 +117,7 @@ Debe proporcionar los siguientes parámetros al registrar eventos.
 | `evt` | Acceso concedido o acceso denegado | Si |
 | `fecha y hora` | Hora de ocurrencia del evento | Si |
 | `user_id` | ID Usuario | Si |
-| `tna_key` | Disponible únicamente para la entrada con el valor especificado | Opción |
+| `tna_key` | Solo se puede ingresar el valor especificado | No |
 
 ```json title='Request example'
 {
@@ -154,19 +154,19 @@ Debe proporcionar los siguientes parámetros al registrar eventos.
 
 :::info
 
-* Es posible registrar múltiples eventos para un solo dispositivo virtual a la vez con una sola llamada a la API.
+* Puede registrar múltiples eventos para un solo dispositivo virtual a la vez con una sola llamada a la API.
 
 * Para obtener más información sobre el uso de la API, consulte la [API de BioStar X](../../developer/bsxapi?api=virtual-device-event-import).
 
 :::
 
-## Recuperar registro de eventos
+## Ver registros de eventos
 
-Recupere los registros de eventos grabados mediante el dispositivo virtual en el menú.
+Los registros de eventos creados mediante el dispositivo virtual están disponibles en el menú.
 
-* <Cmd sid='shell.header.arena' />: Recupere y filtre todos los eventos, vista previa de eventos
+* <Cmd sid='shell.header.arena' />: Vea y filtre todos los eventos, y obtenga una vista previa de ellos
 
-* <Cmd sid='shell.header.data' />: Recupere y filtre todos los eventos
+* <Cmd sid='shell.header.data' />: Vea y filtre todos los eventos
 
 :::info
 
@@ -178,38 +178,38 @@ Recupere los registros de eventos grabados mediante el dispositivo virtual en el
 
 ## Registro auditoría
 
-El rastro de auditoría se registra como se muestra en el siguiente ejemplo cuando se registran eventos.
+Cuando se registran los eventos, se crea una entrada del registro de auditoría, como se muestra en el siguiente ejemplo.
 
 ```
-Access granted, 2025/08/05 03:37:49, outside access door on 12th floor, Administrator(1)
+Access Granted, 2025/08/05 03:37:49, outside the access door on Floor 12, Administrator(1)
 ```
 
 :::info
 
-* Incluso si los eventos se registran por lotes, se crea una entrada de auditoría individual para cada evento.
+* Incluso si registra eventos por lotes, se crea una entrada del registro de auditoría independiente para cada evento.
 
 * Para obtener más información sobre <Cmd sid='setting.menu.system.auditTrail' />, consulte <DocLink docId='platform/biostar_x/settings-system-audit-trail' />.
 
 :::
 
-## Solución de Problemas
+## Solución de problemas
 
 ### Si el botón <Cmd sid='device.addVirtualDevice' product='2' className='normal' /> no es visible
 
-Verifique si la licencia **Event Log API** está activada.
+Asegúrese de que la licencia **Event Log API** esté activada.
 
-### Cuando falla la llamada a la API
+### Si falla una llamada a la API
 
-* Verifique si la licencia **Event Log API** está activada.
+* Asegúrese de que la licencia **Event Log API** esté activada.
 
-* Verifique que el ID de dispositivo sea un dispositivo virtual registrado.
+* Asegúrese de que el ID del dispositivo sea el de un dispositivo virtual registrado.
 
-* Verifique que el formato de los parámetros de la API sea correcto.
+* Asegúrese de que el formato de los parámetros de la API sea correcto.
 
-### Cuando no se recuperan los eventos
+### Si los eventos no aparecen
 
-* Verifique que el dispositivo registrado sea el ID de dispositivo virtual correcto.
+* Asegúrese de que el dispositivo que usó para el registro tenga el ID de dispositivo virtual correcto.
 
-* Verifique que el dispositivo virtual esté seleccionado en el filtro de eventos.
+* Asegúrese de que el dispositivo virtual esté seleccionado en el filtro de eventos.
 
-* Compruebe los registros de auditoría para garantizar que no se produjeron errores al registrar eventos.
+* Revise el registro de auditoría para asegurarse de que no se haya producido ningún error al registrar eventos.

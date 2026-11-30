@@ -1,9 +1,9 @@
 ---
 id: settings-system-system-backup
-title: Respaldo de Sistema
-description: Realice copias de seguridad de información clave, como la base de datos de **BioStar X**, diversos ajustes y claves, mediante el menú de copia de seguridad del sistema.
+title: Hacer una Copia de Seguridad del Sistema
+description: Con el menú de copia de seguridad del sistema, puede hacer una copia de seguridad de información clave, como la base de datos de BioStar X, diversas configuraciones y claves.
 keywords:
-  - Respaldo de Sistema
+  - Copia de seguridad del sistema
   - copia de seguridad
   - Copia de seguridad automática
   - Copia de seguridad manual
@@ -11,17 +11,17 @@ keywords:
   - Restaurar
 ---
 
-Realice copias de seguridad de información clave, como la base de datos de **BioStar X**, diversos ajustes y claves. Los archivos de copia de seguridad también incluyen configuraciones definidas por el usuario, como la clave de cifrado (enc key) y la ruta del registro de imágenes. Utilice la función <Cmd sid='common.backup' product='2' /> para evitar la pérdida de datos en el servidor o al transferirlos a un nuevo equipo.
+Puede hacer una copia de seguridad de información clave, como la base de datos de **BioStar X**, diversas configuraciones y claves. Los archivos de copia de seguridad también incluyen valores definidos por el usuario, como la clave de cifrado (enc key) y la ruta del registro de imágenes. Utilice la función <Cmd sid="common.backup" product='2' /> para evitar la pérdida de datos en el servidor o cuando traslade el sistema a una nueva PC.
 
 Los métodos de copia de seguridad compatibles son los siguientes.
 
-* **Copia de seguridad manual**: El usuario crea el archivo de copia de seguridad manualmente.
+* **Copia de seguridad manual**: Usted crea un archivo de copia de seguridad de forma manual.
 
-* **Copia de seguridad automática**: El sistema crea archivos de copia de seguridad automáticamente en intervalos predefinidos.
+* **Copia de seguridad automática**: El sistema crea archivos de copia de seguridad automáticamente en intervalos establecidos.
 
 :::info
 
-* Al restaurar **BioStar X** desde un archivo de copia de seguridad creado en un equipo anterior a uno nuevo, vuelva a emitir la licencia.
+* Si restaura **BioStar X** en una nueva PC con un archivo de copia de seguridad de **BioStar X** creado en la PC anterior, debe solicitar la reemisión de la licencia.
 
 * Si la base de datos de SQL Server y **BioStar X** están instalados en servidores diferentes, no se puede usar la copia de seguridad y restauración del sistema de **BioStar X**.
 
@@ -31,37 +31,37 @@ Los métodos de copia de seguridad compatibles son los siguientes.
 
 ## Copia de seguridad manual
 
-Los usuarios pueden crear archivos de copia de seguridad de forma manual.
+Puede crear un archivo de copia de seguridad de forma manual.
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
 2. Haga clic en <Cmd sid='setting.menu.system.root' /> → <Cmd sid="common.backup" product='2' /> en la barra lateral izquierda.
 
-3. En la sección <Cmd sid='common.backup.general' product='2' />, configure la ruta para guardar el archivo de copia de seguridad y el número máximo de archivos de copia de seguridad.
+3. En la sección <Cmd sid='common.backup.general' product='2' />, configure la ruta para guardar los archivos de copia de seguridad y el número máximo de archivos de copia de seguridad.
 
    <Image src='/img/biostarx-settings-system-system-backup-general.png' className='none' />
 
-   * <Cmd sid='backup.filePath' product='2' />: Ingrese la ruta donde se guardará el archivo de copia de seguridad. Ingrese una ruta de directorio que ya exista para la ubicación de guardado.
+   * <Cmd sid='backup.filePath' product='2' />: Ingrese la ruta para guardar los archivos de copia de seguridad. Ingrese una ruta de directorio que ya exista.
 
    * <Cmd sid='backup.numberFileToKeep' product='2' />: Defina el número máximo de archivos de copia de seguridad.
 
 4. Para crear un archivo de copia de seguridad, haz clic en <Cmd sid="backup.backupNow" product='2' />.
 
-5. Si aparece un mensaje de advertencia, revíselo y haga clic en <Cmd sid='button.continue' product='2' />.
+5. Cuando aparezca un mensaje de advertencia, revíselo y haga clic en <Cmd sid='button.continue' product='2' />.
 
 Los archivos de copia de seguridad se guardan en formato *zip* en la ruta especificada en la opción <Cmd sid='backup.filePath' product='2' />. El nombre del archivo se genera con el formato `BioStar_X_Backup_YYYYMMDD_HHMMSS.zip`. Aquí, `YYYYMMDD` representa la fecha de la copia de seguridad y `HHMMSS` representa la hora.
 
 :::info
 
-* Si se supera el número máximo de copias de seguridad, los archivos de copia de seguridad más antiguos se eliminan automáticamente.
+* Si el número de copias de seguridad supera el máximo, el sistema elimina automáticamente primero los archivos de copia de seguridad más antiguos.
 
-* En <Cmd sid='backup.numberFileToKeep' product='2' />, solo se ingresan números entre 1 y 100.
+* Ingrese un número del 1 al 100 en <Cmd sid="backup.numberFileToKeep" product='2' />.
 
 :::
 
-## Configuración de copia de seguridad automática
+## Configurar copias de seguridad automáticas
 
-Cuando configure la copia de seguridad automática, el sistema creará archivos de copia de seguridad en intervalos predefinidos.
+Si configura copias de seguridad automáticas, el sistema crea archivos de copia de seguridad en intervalos definidos.
 
 1. En la página <Cmd sid='shell.header.launcher' />, haz clic en <Cmd sid='shell.header.setting' />.
 
@@ -71,22 +71,22 @@ Cuando configure la copia de seguridad automática, el sistema creará archivos 
 
    <Image src='/img/biostarx-settings-system-system-backup-automatic.png' className='none' />
 
-   * <Cmd sid='backup.daily' product='2' />: Realiza copias de seguridad diariamente de forma automática. Configure la hora de la copia de seguridad en la opción <Cmd sid='backup.time' product='2' />.
+   * <Cmd sid="backup.daily" product='2' />: Realiza una copia de seguridad automáticamente todos los días. En la opción <Cmd sid='backup.time' product='2' />, configure la hora de la copia de seguridad.
 
-   * <Cmd sid='backup.weekly' product='2' />: Realiza copias de seguridad semanalmente de forma automática. Configure el día para la copia de seguridad automática en la opción <Cmd sid='backup.day' product='2' /> y establezca la hora en la opción <Cmd sid='backup.time' product='2' />.
+   * <Cmd sid="backup.weekly" product='2' />: Realiza una copia de seguridad automáticamente todas las semanas. Configure el día para la copia de seguridad automática en la opción <Cmd sid='backup.day' product='2' /> y configure la hora de la copia de seguridad en la opción <Cmd sid='backup.time' product='2' />.
 
-   * <Cmd sid='backup.monthly' product='2' />: Realiza copias de seguridad mensualmente de forma automática. Configure la fecha para la copia de seguridad automática en la opción <Cmd sid='backup.date' product='2' /> y establezca la hora en la opción <Cmd sid='backup.time' product='2' />.
+   * <Cmd sid="backup.monthly" product='2' />: Realiza una copia de seguridad automáticamente todos los meses. En la opción <Cmd sid='backup.date' product='2' />, configure la fecha para la copia de seguridad automática y, en la opción <Cmd sid='backup.time' product='2' />, configure la hora de la copia de seguridad.
 
 4. Para guardar la configuración, haga clic en <Cmd sid="button.apply" product='2' />.
 
-Después de habilitar la copia de seguridad automática, las copias de seguridad se ejecutarán a intervalos regulares. Si falla una copia de seguridad automática, dicho fallo quedará registrado en el registro de eventos y en la pista de auditoría. La información detallada sobre la causa está disponible en los archivos de registro.
+Después de configurar las copias de seguridad automáticas, estas se ejecutan en intervalos definidos. Si falla una copia de seguridad automática, el fallo se registra en el registro de eventos y en el rastro de auditoría, y los archivos de registro muestran detalles sobre la causa.
 
-Los archivos de copia de seguridad se guardan en formato *zip* en la ruta especificada en la opción <Cmd sid='backup.filePath' product='2' /> de la sección <Cmd sid='common.backup.general' product='2' />. El nombre del archivo se genera con el formato `BioStar_X_Backup_YYYYMMDD_HHMMSS.zip`. Aquí, `YYYYMMDD` representa la fecha de la copia de seguridad y `HHMMSS` representa la hora.
+Los archivos de copia de seguridad se guardan como archivos *zip* en la ruta especificada por la opción <Cmd sid='backup.filePath' product='2' /> en la sección <Cmd sid='common.backup.general' product='2' />. El nombre del archivo se genera con el formato `BioStar_X_Backup_YYYYMMDD_HHMMSS.zip`. Aquí, `YYYYMMDD` representa la fecha de la copia de seguridad y `HHMMSS` representa la hora.
 
 :::info
 
-* Si selecciona la frecuencia de copia de seguridad automática como <Cmd sid='backup.monthly' product='2' /> y establece la fecha en 29, 30 o 31, no se realizarán copias de seguridad automáticas en los meses que no tengan ese día.
+* Si configura la frecuencia de copia de seguridad automática en <Cmd sid="backup.monthly" product='2' /> y establece la fecha en 29, 30 o 31, no se ejecutan copias de seguridad automáticas en los meses que no tengan esa fecha.
 
-* La hora se basa en la zona horaria estándar configurada en <Cmd sid='setting.menu.preferences.root' />. Para obtener más información sobre la configuración de la zona horaria, consulte <DocLink docId='platform/biostar_x/settings-preferences#language-timezone' />.
+* La hora se basa en la zona horaria estándar que configura en <Cmd sid='setting.menu.preferences.root' />. Para obtener más información sobre la configuración de la zona horaria, consulte <DocLink docId='platform/biostar_x/settings-preferences#language-timezone' />.
 
 :::

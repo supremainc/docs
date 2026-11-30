@@ -1,31 +1,31 @@
 ---
 id: set-user-advanced
-title: Configura los Ajustes Avanzados del Usuario
-description: Aprende a configurar mensajes que aparezcan en el dispositivo cuando el usuario ingrese y a excluir las funciones de integración de directorios.
+title: Configurar Ajustes Avanzados de Usuarios
+description: Aprenda a configurar un mensaje que aparece en el dispositivo cuando el usuario ingresa y a excluir al usuario de la sincronización del directorio.
 keywords:
   - Usuario
   - Configuración Avanzada
 ---
 
-Configura mensajes para que aparezcan en el dispositivo cuando el usuario ingrese o excluye al usuario de la sincronización durante <Cmd sid='settings.activeDirectory.title' product='2' className='normal' /> integration. Configura esta función al agregar o editar un usuario.
+Puede configurar un mensaje que aparezca en el dispositivo cuando el usuario ingrese o excluir al usuario de la sincronización al integrar <Cmd sid='settings.activeDirectory.title' product='2' className='normal' />. Configure esto al agregar o editar un usuario.
 
-Ve a la página <Cmd sid='shell.header.launcher' /> → <Cmd sid='shell.header.user' /> y establece permisos de acceso con los dos métodos siguientes.
+Vaya a la página <Cmd sid='shell.header.launcher' /> → <Cmd sid='shell.header.user' /> y configure estos ajustes con los dos métodos que se indican a continuación.
 
 import EnterUserPage from '../../common/_enter-user-page.mdx';
 
 <EnterUserPage />
 
-Configura los siguientes elementos en la sección <Cmd sid='common.advanced' product='2' />.
+Configure los siguientes campos en la sección <Cmd sid='common.advanced' product='2' />.
 
 <Image src='/img/biostarx-user-advanced.png' />
 
-* <Cmd sid='common.privateMessage' product='2' />: Ingresa un mensaje que aparezca en el dispositivo cuando el usuario ingrese. Ingresa hasta 128 caracteres para el mensaje.
+* <Cmd sid='common.privateMessage' product='2' />: Ingrese un mensaje que aparezca en el dispositivo cuando el usuario ingrese. El mensaje puede tener hasta 128 caracteres.
 
-* <Cmd sid='user.adsync.exclude' product='2' />: Excluye al usuario de la sincronización durante la integración de <Cmd sid='settings.activeDirectory.title' product='2' className='normal' />.
+* <Cmd sid='user.adsync.exclude' product='2' />: Seleccione esta opción para excluir al usuario de la sincronización al integrarse con <Cmd sid='settings.activeDirectory.title' product='2' className='normal' />.
 
 :::info
 
-* La opción <Cmd sid='user.adsync.exclude' product='2' /> está disponible como complemento para licencias **Essential** o superiores. Para obtener más información sobre las políticas de licencias, consulte <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+* La opción <Cmd sid='user.adsync.exclude' product='2' /> está disponible como complemento con una licencia **Essential** o superior. Para obtener más información sobre las políticas de licencias, consulte <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
 
 * Para obtener más información sobre la configuración de integración de directorios, consulte <DocLink docId='platform/biostar_x/settings-diretory-integration' />.
 
