@@ -5,7 +5,7 @@ slug: 2026-11-changelog
 date: 2026-12-02T09:00
 ---
 
-11월 **Suprema Docs**에서는 **BioStar X**에서 CoreStation에 무선 도어락을 등록하고 관리하는 방법을 안내하는 문서를 새로 공개했습니다. 또한 **CoreStation 20**, **CoreStation 40** 설치 가이드에 네트워크 설정 초기화 방법을 추가하고, 장치 공장 초기화 절차를 업데이트했습니다. 이 밖에 **BioEntry W2**, **BioEntry W3**, **BioStation 2a**, **CoreStation 20**, **X-Station 2**의 릴리스 노트를 공개했습니다.
+11월 **Suprema Docs**에서는 **BioStar X**에서 CoreStation에 무선 도어락 등록 및 관리 방법을 안내하는 문서를 새로 공개했습니다. 또한 여러 장치의 초기화 방법과 제품 사양을 업데이트하고, 5개 장치의 펌웨어 릴리스 노트를 공개했습니다.
 
 ![Suprema Docs 26.11 Changelogs](/img/changelogs/changelogs-202611.png)
 
