@@ -37,24 +37,6 @@ date: 2026-12-02T09:00
 
   * [공장 초기화](/device/corestation_40/installation#factory-default): 장치의 **INIT** 버튼으로 초기화 방법 추가 및 CoreStation Setup Manager 접속 절차 업데이트
 
-* 다음 장치들의 설치하기 챕터에 공장 초기화 및 네트워크 설정 초기화 절차 업데이트
-
-  * [BioEntry W3](/device/bioentry_w3/installation#reset-network-settings)
-
-  * [BioEntry W2](/device/bioentry_w2/installation#reset-network-settings)
-
-  * [BioEntry P2](/device/bioentry_p2/installation#reset-network-settings)
-
-  * [BioEntry R2](/device/bioentry_r2/installation#factory-default)
-
-  * [XPass Q2](/device/xpass_q2/installation#reset-network-settings)
-
-  * [XPass D2](/device/xpass_d2/installation#factory-default)
-
-  * [XPass 2](/device/xpass_2/installation#reset-network-settings)
-
-  * [XPass S2](/device/xpass_s2/installation#reset-network-settings)
-
 * 다음 장치의 제품 사양에 **최대 사용자 프로필 이미지 수** 항목 추가
 
   * [BioStation 2a](/device/biostation_2a/product-specifications#specs.storage)

@@ -37,24 +37,6 @@ November brings new updates to **Suprema Docs**. We've newly published a documen
 
   * [Factory Default](/device/corestation_40/installation#factory-default): Added how to reset the device using its **INIT** button and updated the procedure for accessing CoreStation Setup Manager
 
-* Updated the factory default and network settings reset procedures in the Installation chapter for the following devices
-
-  * [BioEntry W3](/device/bioentry_w3/installation#reset-network-settings)
-
-  * [BioEntry W2](/device/bioentry_w2/installation#reset-network-settings)
-
-  * [BioEntry P2](/device/bioentry_p2/installation#reset-network-settings)
-
-  * [BioEntry R2](/device/bioentry_r2/installation#factory-default)
-
-  * [XPass Q2](/device/xpass_q2/installation#reset-network-settings)
-
-  * [XPass D2](/device/xpass_d2/installation#factory-default)
-
-  * [XPass 2](/device/xpass_2/installation#reset-network-settings)
-
-  * [XPass S2](/device/xpass_s2/installation#reset-network-settings)
-
 * Added the **Max. User Profile Images** item to the product specifications for the following devices
 
   * [BioStation 2a](/device/biostation_2a/product-specifications#specs.storage)
