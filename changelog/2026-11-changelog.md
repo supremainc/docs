@@ -5,7 +5,7 @@ slug: 2026-11-changelog
 date: 2026-12-02T09:00
 ---
 
-11월 **Suprema Docs**에서는 **BioStar X**에서 CoreStation에 무선 도어락 등록 및 관리 방법을 안내하는 문서를 새로 공개했습니다. 또한 여러 장치의 초기화 방법과 제품 사양을 업데이트하고, 5개 장치의 펌웨어 릴리스 노트를 공개했습니다.
+11월 **Suprema Docs**에서는 **BioStar X**에서 CoreStation에 무선 도어락을 등록하고 관리하는 방법을 담은 문서를 새로 공개했습니다. 또한 여러 장치의 초기화 방법과 제품 사양을 업데이트하고, 5개 장치의 펌웨어 릴리스 노트를 공개했습니다.
 
 ![Suprema Docs 26.11 Changelogs](/img/changelogs/changelogs-202611.png)
 
@@ -23,7 +23,7 @@ date: 2026-12-02T09:00
 
 * **CoreStation 20**
 
-  * [시작하기](/device/corestation_20/getting-started): **INIT** 버튼 설명 업데이트
+  * [시작하기](/device/corestation_20/getting-started#각-부분의-명칭-및-기능): **INIT** 버튼에 대한 노트 업데이트
 
   * [네트워크 설정 초기화](/device/corestation_20/installation#reset-network-settings): **INIT** 버튼으로 네트워크 설정 초기화 방법 추가
 
@@ -31,37 +31,37 @@ date: 2026-12-02T09:00
 
 * **CoreStation 40**
 
-  * [시작하기](/device/corestation_40/getting-started): **INIT** 버튼 설명 업데이트
+  * [시작하기](/device/corestation_40/getting-started#각-부분의-명칭-및-기능): **INIT** 버튼에 대한 노트 업데이트
 
   * [네트워크 설정 초기화](/device/corestation_40/installation#reset-network-settings): **INIT** 버튼으로 네트워크 설정 초기화 방법 추가
 
   * [공장 초기화](/device/corestation_40/installation#factory-default): 장치의 **INIT** 버튼으로 초기화 방법 추가 및 CoreStation Setup Manager 접속 절차 업데이트
 
-* 다음 장치의 설치하기 문서에서 공장 초기화 및 네트워크 설정 초기화 절차 업데이트
+* 다음 장치들의 설치하기 챕터에 공장 초기화 및 네트워크 설정 초기화 절차 업데이트
 
-  * [BioEntry W3](/device/bioentry_w3/installation#factory-default)
+  * [BioEntry W3](/device/bioentry_w3/installation#reset-network-settings)
 
-  * [BioEntry W2](/device/bioentry_w2/installation#factory-default)
+  * [BioEntry W2](/device/bioentry_w2/installation#reset-network-settings)
 
-  * [BioEntry P2](/device/bioentry_p2/installation#factory-default)
+  * [BioEntry P2](/device/bioentry_p2/installation#reset-network-settings)
 
   * [BioEntry R2](/device/bioentry_r2/installation#factory-default)
 
-  * [XPass Q2](/device/xpass_q2/installation#factory-default)
+  * [XPass Q2](/device/xpass_q2/installation#reset-network-settings)
 
   * [XPass D2](/device/xpass_d2/installation#factory-default)
 
-  * [XPass 2](/device/xpass_2/installation#factory-default)
+  * [XPass 2](/device/xpass_2/installation#reset-network-settings)
 
-  * [XPass S2](/device/xpass_s2/installation#factory-default)
+  * [XPass S2](/device/xpass_s2/installation#reset-network-settings)
 
 * 다음 장치의 제품 사양에 **최대 사용자 프로필 이미지 수** 항목 추가
 
-  * [BioStation 2a](/device/biostation_2a/product-specifications)
+  * [BioStation 2a](/device/biostation_2a/product-specifications#specs.storage)
 
-  * [X-Station 2](/device/xstation_2/product-specifications)
+  * [X-Station 2](/device/xstation_2/product-specifications#specs.storage)
 
-  * [X-Station 2 CLUe](/device/xstation_2_clue/product-specifications)
+  * [X-Station 2 CLUe](/device/xstation_2_clue/product-specifications#specs.storage)
 
 ### 릴리스 노트
 
