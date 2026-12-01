@@ -60,6 +60,9 @@ function resolveText(data, sid, product, deviceName, replace) {
   } else if (product === 'air') {
     const raw = data.air[sid];
     if (raw) text = raw.replace('<br/>', '');
+    if (sid === 'link_ows_account_status_connected' || sid === 'link_ows_account_connected_account' || sid === 'link_ows_account_connection_status') {
+      text = raw.replace(':', '');
+    }
   } else if (product === 'pn') {
     const raw = data.partner[sid];
     if (raw) text = raw.replace('<br/>', '');
