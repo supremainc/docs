@@ -1501,6 +1501,21 @@ footer {
   .compatibility--table {
     table {
       table-layout: fixed;
+      th:first-of-type[rowspan='2'] {
+        background-image: linear-gradient(to left bottom, transparent calc(50% - 1px), var(--ifm-table-border-color), transparent calc(50% + 2px));
+        background-size: 120% 120%;
+        background-position: center;
+        p {
+          font-weight: normal !important;
+        }
+        p:first-of-type {
+          margin-bottom: 30px;
+          text-align: right;
+        }
+        p:last-of-type {
+          text-align: left;
+        }
+      }
       td {
         text-align: center;
       }

@@ -152,6 +152,8 @@ Wiegand 카드로 <Cmd sid='device_card_wiegand_card_iclass' product='air' /> �
 
 장치의 네트워크 설정을 수정할 수 있습니다.
 
+#### <Cmd sid='device_bs3_network_tcp_ip' product='air' className='normal' />
+
 * <Cmd sid='device_editable_fields_use_dhcp' product='air' />: 장치가 IP 주소를 자동으로 가져오도록 설정할 수 있습니다.
 
    네트워크 설정을 수동으로 구성하려면 <Cmd sid='device_editable_fields_use_dhcp' product='air' /> 옵션을 비활성화하고 다음 필드를 입력하세요.
@@ -164,7 +166,41 @@ Wiegand 카드로 <Cmd sid='device_card_wiegand_card_iclass' product='air' /> �
 
    * <Cmd sid='device_editable_fields_subnet_mask' product='air' />
 
+#### <Cmd sid='cameras_list_column_serial' product='air' className='normal' />
+
+RS-485 통신 방식으로 연결된 장치의 모드와 전송 속도를 설정할 수 있습니다.
+
+* <Cmd sid='device_xpass2_rs485' product='air' />: RS-485 모드를 설정하세요.
+
+* <Cmd sid='device_xpass2_rs485_baudrate' product='air' />: RS-485 전송 속도를 설정하세요. 마스터 장치와 슬레이브 장치의 전송 속도가 동일해야 합니다.
+
 </Xclude>
+
+<Include type={props.type} ref='bs3'>
+
+#### <Cmd sid='device_bs3_network_wlan' product='air' className='normal' />
+
+장치의 무선 LAN 설정을 구성할 수 있습니다.
+
+* <Cmd sid='device_bs3_network_use_wlan' product='air' />: 무선 LAN 기능을 켜거나 끄세요.
+
+* <Cmd sid='device_bs3_network_operation' product='air' />: 장치가 무선 네트워크에 연결되는 방식을 선택하세요.
+
+* <Cmd sid='device_bs3_network_authorization_type' product='air' />: 무선 네트워크에 접속할 때 사용할 인증 방식을 선택하세요.
+
+* <Cmd sid='device_bs3_network_authorization_key' product='air' />: 무선 네트워크 접속에 필요한 키(비밀번호)를 입력하세요.
+
+* <Cmd sid='device_bs3_network_ssid' product='air' />: 연결할 무선 네트워크의 이름(SSID)을 입력하세요. 영문, 숫자, 특수 기호를 조합하여 최대 32자까지 입력할 수 있으며, 영문은 대소문자를 구분합니다.
+
+* <Cmd sid='device_bs3_network_encryption_type' product='air' />: 무선 네트워크에서 주고받는 데이터를 암호화할 방식을 선택하세요. 선택한 <Cmd sid='device_bs3_network_authorization_type' product='air' />에 따라 사용할 수 있는 암호화 방식이 다릅니다.
+
+:::info
+
+무선 LAN은 BS3-APWB 모델만 사용할 수 있습니다.
+
+:::
+
+</Include>
 
 <Include type={props.type} ref='cs-20'>
 
@@ -348,10 +384,6 @@ Supervised Input 포트를 Input 포트로 사용하도록 설정할 수 있으�
    
    - <Cmd sid='new_layout_device_bew3_block_8_4_value3' product='air' />: 장치를 마스크 착용 여부를 확인하거나 온도를 측정하는 용도로만 사용할 수 있습니다. 이 경우 인증과 관계없이 마스크를 착용하거나 기준 온도 이하인 사용자는 모두 출입할 수 있습니다.
 
-* <Cmd sid='bs3_qr_barcode_toogle1' product='air' />: 장치의 카메라를 통한 QR/바코드 인증 사용 여부를 설정할 수 있습니다. 
-
-* <Cmd sid='bs3_qr_barcode_toogle2' product='air' />: 인증된 사용자에게 발급한 CSN 카드 또는 Wiegand 카드와 동일한 데이터의 QR코드로 인증할 수 있도록 설정할 수 있습니다. 이 기능은 <Cmd sid='bs3_qr_barcode_toogle1' product='air' /> 옵션을 활성화해야 사용할 수 있습니다.
-
 :::info
 
 얼굴이 아닌 크리덴셜을 사용할 때는 주로 '이전'과 '이후'가 중요합니다.
@@ -360,11 +392,31 @@ Supervised Input 포트를 Input 포트로 사용하도록 설정할 수 있으�
 
 </Include>
 
+<Include type={props.type} ref='bs3,xs2'>
+
+---
+
+### <Cmd sid='qr_barcode' product='air' className='normal' />
+
+장치의 QR/바코드 인증 관련 설정을 수정할 수 있습니다.
+
+* <Cmd sid='bs3_qr_barcode_toogle1' product='air' />: 장치의 카메라를 통한 QR/바코드 인증 사용 여부를 설정할 수 있습니다. 
+
+* <Cmd sid='bs3_qr_barcode_toogle2' product='air' />: 인증된 사용자에게 발급한 CSN 카드 또는 Wiegand 카드와 동일한 데이터의 QR코드로 인증할 수 있도록 설정할 수 있습니다. 이 기능은 <Cmd sid='bs3_qr_barcode_toogle1' product='air' /> 옵션을 활성화해야 사용할 수 있습니다.
+
+</Include>
+
+<Include type={props.type} ref='xs2'>
+
+* <Cmd sid='device_qr_barcode_label_scan_timeout' product='air' />: 장치가 QR/바코드 인증을 수행할 때, 설정한 시간 내에 인증하지 않으면 인증에 실패합니다.
+
+</Include>
+
 <Xclude type={props.type} ref='cs-20'>
 
 ---
 
-### <Cmd sid='new_layout_nav_title_tna' product='air' className='normal' />(Time & Attendance, T&A) {/* #tna */}
+### <Cmd sid='new_layout_nav_title_tna' product='air' className='normal' /> {/* #tna */}
 
 이 기능을 활성화하면 <Cmd sid='device_edit_tna_event_label' product='air' className='bold' />가 **이벤트 로그**에 기록되고 <Cmd sid='tna_report' product='air' className='bold' />에 사용됩니다.
 
