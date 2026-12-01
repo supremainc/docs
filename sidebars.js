@@ -462,6 +462,7 @@ function createSidebars(preview) {
                 id: 'platform/biostar_air/service-configuration',
               },
               items: [
+                'platform/biostar_air/openeye-vms-integration',
                 'platform/biostar_air/daylight-saving-time',
                 'platform/biostar_air/customizing-email-templates',
                 'platform/biostar_air/settings-alert-report',
