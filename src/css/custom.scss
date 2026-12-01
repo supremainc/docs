@@ -1498,6 +1498,14 @@ footer {
       line-height: 1;
     }
   }
+  .compatibility--table {
+    table {
+      table-layout: fixed;
+      td {
+        text-align: center;
+      }
+    }
+  }
   .component {
     table {
       table-layout: fixed;
