@@ -3369,10 +3369,37 @@ function createSidebars(preview) {
       ]
     }
   ],
+  software_house: [
+    {
+      type: 'category',
+      label: 'Software House',
+      collapsed: false,
+      collapsible: false,
+      className: 'p-title',
+      link: {
+        type: 'doc',
+        id: 'integration/ccure/software-house-index',
+      },
+      items: [
+        {
+          type: 'link',
+          label: 'C•CURE Middleware',
+          description: getLocalizedConfigValue('ccureMiddlewareDescription'),
+          href: '/integration/ccure/',
+        },
+        {
+          type: 'link',
+          label: 'Suprema Device Hub (C•CURE Connector)',
+          description: getLocalizedConfigValue('supremaDeviceHubDescription'),
+          href: '/integration/ccure/device_hub/',
+        }
+      ]
+    }
+  ],
   ccure: [
     {
       type: 'category',
-      label: 'C•CURE 9000',
+      label: 'C•CURE Middleware',
       collapsed: false,
       collapsible: false,
       className: 'p-title',
@@ -3386,6 +3413,69 @@ function createSidebars(preview) {
         'integration/ccure/enrolling-biometrics',
       //   'integration/ccure/troubleshooting',
         'integration/ccure/appendices'
+      ]
+    }
+  ],
+  device_hub: [
+    {
+      type: 'category',
+      label: 'Suprema Device Hub (C•CURE Connector)',
+      collapsed: false,
+      collapsible: false,
+      className: 'p-title',
+      link: {
+        type: 'doc',
+        id: 'integration/ccure/device_hub/index',
+      },
+      items: [
+        {
+          type: 'category',
+          label: 'Admin Guide (Desktop Client)',
+          link: {
+            type: 'doc',
+            id: 'integration/ccure/device_hub/admin_guide/introduction',
+          },
+          items: [
+            'integration/ccure/device_hub/admin_guide/getting-started',
+            'integration/ccure/device_hub/admin_guide/dashboard',
+            'integration/ccure/device_hub/admin_guide/devices',
+            'integration/ccure/device_hub/admin_guide/users',
+            'integration/ccure/device_hub/admin_guide/connectors-and-licensing',
+            'integration/ccure/device_hub/admin_guide/monitoring',
+            'integration/ccure/device_hub/admin_guide/settings',
+            'integration/ccure/device_hub/admin_guide/account',
+            'integration/ccure/device_hub/admin_guide/appendix',
+          ]
+        },
+        {
+          type: 'category',
+          label: 'Installation Guide',
+          link: {
+            type: 'doc',
+            id: 'integration/ccure/device_hub/connector/ig-introduction',
+          },
+          items: [
+            'integration/ccure/device_hub/connector/ig-installation',
+            'integration/ccure/device_hub/connector/ig-post-installation',
+            'integration/ccure/device_hub/connector/ig-appendix',
+          ]
+        },
+        {
+          type: 'category',
+          label: 'User Manual',
+          link: {
+            type: 'doc',
+            id: 'integration/ccure/device_hub/connector/ug-overview',
+          },
+          items: [
+            'integration/ccure/device_hub/connector/ug-sign-in',
+            'integration/ccure/device_hub/connector/ug-devices-and-settings',
+            'integration/ccure/device_hub/connector/ug-personnel-credentials',
+            'integration/ccure/device_hub/connector/ug-device-hub-ui-not-available',
+            'integration/ccure/device_hub/connector/ug-add-card-to-ccure',
+            'integration/ccure/device_hub/connector/ug-card-type-examples',
+          ]
+        }
       ]
     }
   ],
