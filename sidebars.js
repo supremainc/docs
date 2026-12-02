@@ -393,6 +393,7 @@ function createSidebars(preview) {
                   items: [
                     'platform/biostar_air/manage-zone',
                     'platform/biostar_air/manage-violation',
+                    'platform/biostar_air/manage-intrusion-zone',
                   ]
                 },
                 {
@@ -510,6 +511,7 @@ function createSidebars(preview) {
                 'platform/biostar_air/ip-camera-support-and-configuration',
                 'platform/biostar_air/install-airfob-patch',
                 'platform/biostar_air/configuring-the-sio2-secure-module',
+                'platform/biostar_air/wiring-alarm-panel-to-cs20',
                 'platform/biostar_air/e200-qr-scanner',
                 'platform/biostar_air/site-setup-networking',
               ]
@@ -527,6 +529,7 @@ function createSidebars(preview) {
             'platform/biostar_air/opening-doors-with-mobile-credentials',
             'platform/biostar_air/suprema-pass-app-advanced-features',
             'platform/biostar_air/suprema-pass-app-sensitivity-settings',
+            'platform/biostar_air/arm-disarm-alarm-with-reader',
           ]
         },
         {
