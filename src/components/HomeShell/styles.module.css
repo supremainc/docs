@@ -1,0 +1,237 @@
+/*
+ * 홈·제품 디렉터리 공통 색상 값 (Figma 'Theme' 변수와 같은 값)
+ * 라이트 모드 값은 .root, 다크 모드 값은 아래 [data-theme='dark'] 블록에 있습니다.
+ */
+.root {
+  --sd-bg: #ffffff;
+  --sd-bg-subtle: #f9fafb;
+  --sd-bg-muted: #f2f4f7;
+  --sd-media-bg: #eef1f6;
+  --sd-border: #e4e7ec;
+  --sd-border-strong: #d0d5dd;
+  --sd-text: #101828;
+  --sd-text-2: #344054;
+  --sd-text-3: #364152;
+  --sd-accent: #a32343;
+  --sd-accent-text: #a32343;
+  --sd-accent-soft: #fbeef1;
+  --sd-accent-badge: #fbeef1;
+  --sd-on-accent: #ffffff;
+  --sd-info: #2f6fde;
+  --sd-info-text: #1d4fb8;
+  --sd-info-soft: #eef4ff;
+  --sd-surface-raised: #ffffff;
+  --sd-inverse-bg: #101828;
+  --sd-inverse-surface: #1d2939;
+  --sd-inverse-border: #344054;
+  --sd-inverse-text: #f2f4f7;
+  --sd-inverse-text-2: #d0d5dd;
+  --sd-toggle-on-bg: #101828;
+  --sd-toggle-on-text: #ffffff;
+  --sd-shadow: 0 6px 16px rgba(16, 24, 40, 0.08);
+
+  background: var(--sd-bg);
+  color: var(--sd-text);
+}
+
+:global(html[data-theme='dark']) .root {
+  --sd-bg: #0c111d;
+  --sd-bg-subtle: #121926;
+  --sd-bg-muted: #1f2633;
+  --sd-media-bg: #1a2130;
+  --sd-border: #2f3a4d;
+  --sd-border-strong: #3a4557;
+  --sd-text: #f2f4f7;
+  --sd-text-2: #d0d5dd;
+  --sd-text-3: #b3bcc8;
+  --sd-accent: #a32343;
+  --sd-accent-text: #f4a3b5;
+  --sd-accent-soft: #3a1520;
+  --sd-accent-badge: #5a2233;
+  --sd-on-accent: #ffffff;
+  --sd-info: #3f78e6;
+  --sd-info-text: #9bbcff;
+  --sd-info-soft: #111d36;
+  --sd-surface-raised: #2a3548;
+  --sd-inverse-bg: #182133;
+  --sd-inverse-surface: #26324a;
+  --sd-inverse-border: #3a4660;
+  --sd-toggle-on-bg: #f2f4f7;
+  --sd-toggle-on-text: #0c111d;
+  --sd-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- 틀 ---------- */
+.shell {
+  display: flex;
+  align-items: stretch;
+  min-height: calc(100vh - var(--ifm-navbar-height));
+}
+
+.aside {
+  flex: 0 0 288px;
+  width: 288px;
+  background: var(--sd-bg-subtle);
+  border-right: 1px solid var(--sd-border);
+}
+
+.main {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 56px 64px 96px;
+}
+
+@media (max-width: 996px) {
+  .aside {
+    display: none;
+  }
+  .main {
+    padding: 32px 16px 64px;
+  }
+}
+
+/* ---------- 왼쪽 메뉴 ---------- */
+.sidebar {
+  position: sticky;
+  top: var(--ifm-navbar-height);
+  max-height: calc(100vh - var(--ifm-navbar-height));
+  overflow-y: auto;
+  padding: 24px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.homeGroup {
+  padding-bottom: 16px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--sd-border);
+}
+
+.groupTitle {
+  padding: 4px 10px 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sd-accent-text);
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--sd-text-2);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.navItem:hover {
+  background: var(--sd-bg-muted);
+  color: var(--sd-text);
+  text-decoration: none;
+}
+
+.navItemNested {
+  padding-left: 16px;
+  font-size: 13.5px;
+}
+
+.navItemActive,
+.navItemActive:hover {
+  background: var(--sd-accent-soft);
+  color: var(--sd-accent-text);
+  font-weight: 700;
+}
+
+.navIcon {
+  flex: none;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.groupBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 0 6px;
+}
+
+.sectionToggle,
+.subToggle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sectionToggle {
+  justify-content: space-between;
+  padding: 9px 10px 9px 12px;
+  border: 1px solid var(--sd-border-strong);
+  border-radius: 8px;
+  background: var(--sd-surface-raised);
+  color: var(--sd-accent-text);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.sectionToggle:hover {
+  border-color: var(--sd-accent);
+}
+
+.subToggle {
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--sd-text-2);
+}
+
+.subToggle:hover {
+  background: var(--sd-bg-muted);
+}
+
+.subChevron {
+  flex: none;
+  color: var(--sd-text-3);
+}
+
+.toggleLabel {
+  flex: 1 1 auto;
+}
+
+.toggleMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sd-text-3);
+}
+
+.count {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.subBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0 6px 17px;
+  border-left: 1px solid var(--sd-border);
+}
+
+.sectionToggle:focus-visible,
+.subToggle:focus-visible,
+.navItem:focus-visible {
+  outline: 2px solid var(--sd-info);
+  outline-offset: 2px;
+}

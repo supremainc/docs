@@ -1279,5 +1279,290 @@
   },
   "component.DocbreadcrumOption.download": {
     "message": "ダウンロード"
+  },
+  "home.hero.title": {
+    "message": "Suprema製品ドキュメント"
+  },
+  "home.hero.lead1": {
+    "message": "プラットフォーム、デバイス、インテグレーション、API・SDKのドキュメントを一か所で探せます。"
+  },
+  "home.hero.lead2": {
+    "message": "インストールから連携まで、目的の作業に合ったドキュメントにすぐアクセスできます。"
+  },
+  "home.hero.searchPlaceholder": {
+    "message": "製品名またはキーワードで検索"
+  },
+  "home.platform.tab.onprem": {
+    "message": "オンプレミス · BioStar X"
+  },
+  "home.platform.tab.cloud": {
+    "message": "クラウド · BioStar Air"
+  },
+  "home.platform.x.feature1": {
+    "message": "ひとつの画面で統合監視と対応"
+  },
+  "home.platform.x.feature2": {
+    "message": "拡張するほど強くなるインフラ"
+  },
+  "home.platform.x.feature3": {
+    "message": "制約のない統合と連携"
+  },
+  "home.platform.x.link.install": {
+    "message": "インストールガイド"
+  },
+  "home.platform.x.link.requirements": {
+    "message": "システム要件"
+  },
+  "home.platform.x.link.license": {
+    "message": "ライセンス計算ツール"
+  },
+  "home.platform.x.link.addDevice": {
+    "message": "デバイスの追加"
+  },
+  "home.platform.x.link.users": {
+    "message": "ユーザー管理"
+  },
+  "home.platform.x.primary": {
+    "message": "BioStar X ドキュメントを見る →"
+  },
+  "home.platform.air.eyebrow": {
+    "message": "オンプレミスなし。"
+  },
+  "home.platform.air.feature1": {
+    "message": "サーバー不要のクラウド運用"
+  },
+  "home.platform.air.feature2": {
+    "message": "どこからでもデバイスと権限をリモート管理"
+  },
+  "home.platform.air.feature3": {
+    "message": "モバイルアプリで管理と入退室"
+  },
+  "home.platform.air.link.start": {
+    "message": "はじめに"
+  },
+  "home.platform.air.link.hardware": {
+    "message": "ハードウェアの設置"
+  },
+  "home.platform.air.link.addDevice": {
+    "message": "デバイスの登録"
+  },
+  "home.platform.air.link.access": {
+    "message": "アクセス権限の設定"
+  },
+  "home.platform.air.primary": {
+    "message": "BioStar Air ドキュメントを見る →"
+  },
+  "home.platform.ariaLabel": {
+    "message": "プラットフォーム紹介"
+  },
+  "home.platform.quickLabel": {
+    "message": "ドキュメントへのショートカット"
+  },
+  "home.banner.directory.eyebrow": {
+    "message": "製品ディレクトリ"
+  },
+  "home.banner.directory.title": {
+    "message": "すべてのデバイスドキュメントを一か所に"
+  },
+  "home.banner.directory.desc": {
+    "message": "AIカメラからコントローラーまで、すべてのデバイスドキュメントを分類と認証方式で探せます。"
+  },
+  "home.banner.directory.button": {
+    "message": "製品ディレクトリを見る →"
+  },
+  "home.banner.hub.title": {
+    "message": "必要なドキュメントをすぐにダウンロード"
+  },
+  "home.banner.hub.desc": {
+    "message": "Suprema製品のドキュメントファイルを種類別に選んですぐにダウンロードできます。"
+  },
+  "home.banner.hub.type.manual": {
+    "message": "マニュアル"
+  },
+  "home.banner.hub.type.releaseNote": {
+    "message": "リリースノート"
+  },
+  "home.banner.hub.type.drilling": {
+    "message": "ドリルテンプレート"
+  },
+  "home.banner.hub.type.ae": {
+    "message": "A&E仕様書"
+  },
+  "home.banner.hub.button": {
+    "message": "Document Hub へ →"
+  },
+  "home.news.title": {
+    "message": "新着情報"
+  },
+  "home.news.desc": {
+    "message": "毎月の更新履歴から最新の項目を自動で表示します。"
+  },
+  "home.news.more": {
+    "message": "更新履歴をすべて見る →"
+  },
+  "home.popular.title": {
+    "message": "よく見られているドキュメント"
+  },
+  "home.popular.desc": {
+    "message": "直近3か月で最も閲覧されたドキュメントです。四半期ごとに更新します。"
+  },
+  "home.popular.link": {
+    "message": "ドキュメントを見る →"
+  },
+  "home.popular.type.install": {
+    "message": "インストールガイド"
+  },
+  "home.popular.type.guide": {
+    "message": "ユーザーガイド"
+  },
+  "home.popular.type.spec": {
+    "message": "製品仕様"
+  },
+  "home.popular.type.release": {
+    "message": "リリースノート"
+  },
+  "home.popular.type.api": {
+    "message": "APIドキュメント"
+  },
+  "home.popular.type.howto": {
+    "message": "活用ガイド"
+  },
+  "home.popular.type.reference": {
+    "message": "リファレンス"
+  },
+  "home.ai.title": {
+    "message": "AIアシスタントと一緒に使う"
+  },
+  "home.ai.desc": {
+    "message": "すべてのドキュメントをAIが読みやすい形式で提供しています。下のアドレスをAIアシスタントに貼り付けると、Supremaのドキュメントに基づいた回答を得られます。"
+  },
+  "home.ai.copy": {
+    "message": "コピー"
+  },
+  "home.ai.copied": {
+    "message": "コピーしました"
+  },
+  "homeNav.ariaLabel": {
+    "message": "ドキュメントメニュー"
+  },
+  "homeNav.group.home": {
+    "message": "ホーム"
+  },
+  "homeNav.directory": {
+    "message": "製品ディレクトリ"
+  },
+  "homeNav.compares": {
+    "message": "製品機能と仕様比較"
+  },
+  "homeNav.howto": {
+    "message": "活用ガイド"
+  },
+  "homeNav.changelog": {
+    "message": "更新履歴"
+  },
+  "homeNav.glossary": {
+    "message": "用語集"
+  },
+  "homeNav.group.platform": {
+    "message": "プラットフォーム"
+  },
+  "homeNav.group.device": {
+    "message": "デバイス"
+  },
+  "homeNav.group.integration": {
+    "message": "インテグレーション"
+  },
+  "homeNav.group.developer": {
+    "message": "開発者センター"
+  },
+  "homeNav.group.apps": {
+    "message": "アプリ・ツール"
+  },
+  "catalog.category.platform": {
+    "message": "プラットフォーム"
+  },
+  "catalog.category.aiCamera": {
+    "message": "AIカメラ"
+  },
+  "catalog.category.biometric": {
+    "message": "生体認証デバイス"
+  },
+  "catalog.category.rfMobile": {
+    "message": "RF/モバイルデバイス"
+  },
+  "catalog.category.controller": {
+    "message": "インテリジェントコントローラー"
+  },
+  "catalog.category.peripheral": {
+    "message": "周辺機器"
+  },
+  "catalog.platform.biostarx.desc": {
+    "message": "映像管理(VMS)と生体認証入退室管理を統合したセキュリティプラットフォーム"
+  },
+  "catalog.platform.biostarxmobile.desc": {
+    "message": "BioStar Xをモバイルで管理するアプリ"
+  },
+  "catalog.platform.biostarair.desc": {
+    "message": "生体認証デバイスをクラウドに接続する入退室管理ソリューション"
+  },
+  "catalog.platform.clue.desc": {
+    "message": "クラウド型のマネージド認証サービス"
+  },
+  "catalog.device.vionyxwebserver.desc": {
+    "message": "ViOnyxカメラに内蔵されたWebベースの管理サーバー"
+  },
+  "externalLinks.BioentryR2.desc": {
+    "message": "コンパクト指紋認証リーダー"
+  },
+  "externalLinks.XPassD2.desc": {
+    "message": "屋外対応コンパクト RFID リーダー"
+  },
+  "directory.breadcrumb.aria": {
+    "message": "現在の位置"
+  },
+  "directory.lead": {
+    "message": "Supremaのプラットフォームとデバイスのドキュメントを一か所で探せます。分類と認証方式で絞り込めます。"
+  },
+  "directory.search.placeholder": {
+    "message": "製品名で検索"
+  },
+  "directory.total": {
+    "message": "{count}件の製品"
+  },
+  "directory.sort.aria": {
+    "message": "並べ替え"
+  },
+  "directory.sort.default": {
+    "message": "標準順"
+  },
+  "directory.sort.name": {
+    "message": "名前順"
+  },
+  "directory.filters.aria": {
+    "message": "フィルター"
+  },
+  "directory.filters.category": {
+    "message": "分類"
+  },
+  "directory.filters.auth": {
+    "message": "認証方式"
+  },
+  "directory.filters.reset": {
+    "message": "フィルターをリセット"
+  },
+  "directory.auth.face": {
+    "message": "顔"
+  },
+  "directory.auth.fingerprint": {
+    "message": "指紋"
+  },
+  "directory.auth.qr": {
+    "message": "QR/バーコード"
+  },
+  "directory.card.link": {
+    "message": "ドキュメントを見る →"
+  },
+  "directory.empty": {
+    "message": "条件に合う製品がありません。フィルターを変更してください。"
   }
 }

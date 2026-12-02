@@ -1,19 +1,18 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import clsx from 'clsx';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {ExternalLinkCard, AiCamera, BiometricReader, RfMobileDevices, IntenlligentController, Peripheral, Apps} from '@site/src/components/ExternalLinkCard';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
-import styles from './index.module.css';
-import { liteClient as algoliasearch } from 'algoliasearch/lite';
 import Link from '@docusaurus/Link';
-import {translate} from '@docusaurus/Translate';
-import SupLogo from '@site/static/img/suprema-logo.svg';
-import Cloudicon from '@site/static/img/air-cloud.svg';
-import bsxBg from './biostarx_sec2_1.webp';
-import SearchBar from '@theme/SearchBar';
 import Head from '@docusaurus/Head';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import { usePluginData } from '@docusaurus/useGlobalData';
+import { translate } from '@docusaurus/Translate';
+import SearchBar from '@theme/SearchBar';
+import HomeShell from '@site/src/components/HomeShell';
+import bsxImage from './biostarx_sec2_1.webp';
+import airImage from '@site/static/img/air/air-main-cover-image.png';
+import styles from './index.module.css';
 import {
   buildWebsite,
   buildOrganization,
@@ -21,6 +20,8 @@ import {
   websiteId,
   organizationId,
 } from '@site/src/utils/structuredData';
+
+const t = (id, message) => translate({ id, message });
 
 function HomepageStructuredData() {
   const { siteConfig, i18n: { currentLocale } } = useDocusaurusContext();
@@ -49,182 +50,350 @@ function HomepageStructuredData() {
 
   return (
     <Head>
-      <script type="application/ld+json">{JSON.stringify(graph)}</script>
+      <script type='application/ld+json'>{JSON.stringify(graph)}</script>
     </Head>
   );
 }
 
-function HomepageHeader() {
-  const {siteConfig} = useDocusaurusContext();
-  const appId = siteConfig.themeConfig.algolia.appId;
-  const apiKey = siteConfig.themeConfig.algolia.apiKey;
-  const indexName = siteConfig.themeConfig.algolia.indexName;
-  const searchClient = algoliasearch(appId, apiKey);
-  const { i18n: {currentLocale} } = useDocusaurusContext();
-  const lang = currentLocale;
-  const bsxDesc = translate({
-    id: 'index.biostarx.description',
-  });
-  
+/* ---------- 작은 아이콘 ---------- */
+const FEATURE_ICONS = {
+  monitor: <><rect x='3' y='4' width='18' height='12' rx='2' /><path d='M8 20h8M12 16v4M7 12l3-3 2 2 4-4' /></>,
+  layers: <><path d='M12 3l9 5-9 5-9-5 9-5z' /><path d='M3 13l9 5 9-5' /></>,
+  link: <><path d='M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1' /><path d='M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1' /></>,
+  cloud: <path d='M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z' />,
+  globe: <><circle cx='12' cy='12' r='9' /><path d='M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18' /></>,
+  phone: <><rect x='7' y='2.5' width='10' height='19' rx='2' /><path d='M11 18h2' /></>,
+};
+
+function FeatureIcon({ name }) {
   return (
-    <header className={clsx(styles.heroBanner)}>
-      <div className={styles.hero__header}>
-        <Heading as='h1' className={styles.hero__title}>
-          <SupLogo width={331} height={49} /> <span className={styles.gray}>Docs</span>
-        </Heading>
-        <h3 className={styles.hero__subtitle}>{siteConfig.tagline}</h3>
-        <div className={styles.appcontainer}>
-          <SearchBar className={styles.searchTriger} />
-        </div>
+    <svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.9' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>
+      {FEATURE_ICONS[name]}
+    </svg>
+  );
+}
+
+/* ---------- 1. 제목 + 검색 ---------- */
+function Hero() {
+  return (
+    <section className={styles.hero}>
+      <Heading as='h1' className={styles.heroTitle}>
+        {t('home.hero.title', '슈프리마 제품 문서')}
+      </Heading>
+      <p className={styles.heroLead}>
+        {t('home.hero.lead1', '플랫폼, 장치, 인테그레이션, API·SDK 문서를 한곳에서 찾아보세요.')}
+        <br />
+        {t('home.hero.lead2', '설치부터 연동까지, 하려는 작업에 맞는 문서를 바로 찾을 수 있습니다.')}
+      </p>
+      <div className={styles.heroSearch}>
+        <SearchBar placeholder={t('home.hero.searchPlaceholder', '제품명이나 키워드로 문서 검색')} />
       </div>
-      <div className={clsx('container', styles.containerRef)}>
-        <div className={clsx(styles.section__banner, styles.bsx)}>
-            <img
-              src={bsxBg}
-              alt=''
-              className={styles.bsx__bg}
-              fetchPriority='high'
-              decoding='async'
-              width={1439}
-              height={1104}
-            />
-            <div className={styles.banner__biostar}>
-              <div>
-                <Heading as='h2' className={styles.banner__biostarh2}>
-                  {translate({ id: "index.biostarx.subtitle" })}
-                </Heading>
-                {/* <BioStarLogo width='189' height='52' /> */}
-                <p dangerouslySetInnerHTML={{__html: `${translate({ id: "index.biostarx.description" })}`}} />
-              </div>
-              <Link to='/platform/biostar_x' className={styles.banner}>
-                <div className={styles.banner__learnmore}>
-                  {translate({ id: "index.heroBanner.shortcut.biostarx" })}
-                </div>
-              </Link>
+    </section>
+  );
+}
+
+/* ---------- 2. 플랫폼 소개 (온프레미스/클라우드 전환) ---------- */
+function usePlatforms() {
+  return [
+    {
+      key: 'x',
+      tab: t('home.platform.tab.onprem', '온프레미스 · BioStar X'),
+      eyebrow: t('index.biostarx.subtitle', '통합된 보안, 신뢰의 완성'),
+      title: 'BioStar X',
+      desc: t('index.biostarx.description', ''),
+      image: bsxImage,
+      imagePosition: 'center',
+      features: [
+        { icon: 'monitor', label: t('home.platform.x.feature1', '하나의 화면에서 통합 관제 및 대응') },
+        { icon: 'layers', label: t('home.platform.x.feature2', '확장될수록, 더 강력해지는 인프라') },
+        { icon: 'link', label: t('home.platform.x.feature3', '제약 없는 통합과 연결') },
+      ],
+      quickLinks: [
+        { label: t('home.platform.x.link.install', '설치 가이드'), to: '/platform/biostar_x/express-install' },
+        { label: t('home.platform.x.link.requirements', '시스템 요구사항'), to: '/platform/biostar_x/system-requirements' },
+        { label: t('home.platform.x.link.license', '라이선스 계산기'), to: '/bsx-license-calculator' },
+        { label: t('home.platform.x.link.addDevice', '장치 추가하기'), to: '/platform/biostar_x/settings-adding-devices' },
+        { label: t('home.platform.x.link.users', '사용자 관리'), to: '/platform/biostar_x/how-to-guide-user' },
+        { label: 'BioStar X API', to: '/developer/bsxapi' },
+      ],
+      primary: { label: t('home.platform.x.primary', 'BioStar X 문서 보기 →'), to: '/platform/biostar_x' },
+      secondary: { label: 'BioStar X Mobile', to: '/platform/biostar_x_mobile' },
+    },
+    {
+      key: 'air',
+      tab: t('home.platform.tab.cloud', '클라우드 · BioStar Air'),
+      eyebrow: t('home.platform.air.eyebrow', 'Zero on-prem.'),
+      title: 'BioStar Air',
+      desc: t('index.biostarair.description', ''),
+      image: airImage,
+      imagePosition: 'right center',
+      features: [
+        { icon: 'cloud', label: t('home.platform.air.feature1', '서버 없이 클라우드로 운영') },
+        { icon: 'globe', label: t('home.platform.air.feature2', '어디서나 장치와 권한을 원격 관리') },
+        { icon: 'phone', label: t('home.platform.air.feature3', '모바일 앱으로 관리하고 출입하기') },
+      ],
+      quickLinks: [
+        { label: t('home.platform.air.link.start', '시작하기'), to: '/platform/biostar_air/getting-started' },
+        { label: t('home.platform.air.link.hardware', '하드웨어 설치하기'), to: '/platform/biostar_air/hardware-setup' },
+        { label: t('home.platform.air.link.addDevice', '장치 등록하기'), to: '/platform/biostar_air/manage-device-with-app' },
+        { label: t('home.platform.air.link.access', '출입 권한 설정'), to: '/platform/biostar_air/manage-access-authority' },
+        { label: 'BioStar Air Developer', href: 'https://developers.biostarair.com' },
+      ],
+      primary: { label: t('home.platform.air.primary', 'BioStar Air 문서 보기 →'), to: '/platform/biostar_air' },
+    },
+  ];
+}
+
+function PlatformSection() {
+  const platforms = usePlatforms();
+  const [active, setActive] = useState('x');
+  const p = platforms.find((x) => x.key === active);
+
+  return (
+    <section className={styles.platform} aria-label={t('home.platform.ariaLabel', '플랫폼 소개')}>
+      <div className={styles.segmented} role='tablist'>
+        {platforms.map((x) => (
+          <button
+            key={x.key}
+            type='button'
+            role='tab'
+            id={`platform-tab-${x.key}`}
+            aria-selected={x.key === active}
+            aria-controls='platform-panel'
+            className={clsx(styles.segment, x.key === active && styles.segmentActive)}
+            onClick={() => setActive(x.key)}
+          >
+            {x.tab}
+          </button>
+        ))}
+      </div>
+
+      <div className={styles.platformCard} role='tabpanel' id='platform-panel' aria-labelledby={`platform-tab-${p.key}`}>
+        <div className={styles.platformBody}>
+          <p className={styles.platformEyebrow}>{p.eyebrow}</p>
+          <Heading as='h2' className={styles.platformTitle}>{p.title}</Heading>
+          <p className={styles.platformDesc}>{p.desc}</p>
+          <ul className={styles.features}>
+            {p.features.map((f) => (
+              <li key={f.label}>
+                <span className={styles.featureIcon}><FeatureIcon name={f.icon} /></span>
+                {f.label}
+              </li>
+            ))}
+          </ul>
+          <div className={styles.quick}>
+            <p className={styles.quickLabel}>{t('home.platform.quickLabel', '문서 바로가기')}</p>
+            <div className={styles.chips}>
+              {p.quickLinks.map((l) => (
+                <Link
+                  key={l.label}
+                  className={styles.chip}
+                  {...(l.href ? { href: l.href, target: '_blank', rel: 'noopener noreferrer' } : { to: l.to })}
+                >
+                  {l.label}
+                </Link>
+              ))}
             </div>
-        </div>
-        <div className={clsx(styles.section__banner, styles.bsair)}>
-          <div className={styles.banner__biostar}>
-            <div>
-              <Cloudicon />
-              <Heading as='h2' className={styles.banner__biostarh2}>{translate({ id: "index.biostarair.subtitle" })}</Heading>
-              <p dangerouslySetInnerHTML={{__html: `${translate({ id: "index.biostarair.description" })}`}} />
-            </div>
-            <Link to='/platform/biostar_air' className={styles.banner}>
-              <div className={styles.banner__learnmore}>
-                {translate({ id: "index.heroBanner.shortcut.biostarair" })}
-              </div>
-            </Link>
+          </div>
+          <div className={styles.actions}>
+            <Link className={styles.btnPrimary} to={p.primary.to}>{p.primary.label}</Link>
+            {p.secondary && <Link className={styles.btnSecondary} to={p.secondary.to}>{p.secondary.label}</Link>}
           </div>
         </div>
-      </div>
-      <div className={clsx('container', styles.shortcutbanner)}>
-        <div className={styles.compareProduct}>
-          <h3>{translate({ id: "index.shortcut.compare.title" })} <Link to='reference/compares'><span>{translate({ id: "index.shortcut.linkText" })}</span></Link></h3>
-          <p>{translate({ id: "index.shortcut.compare.description" })}</p>
-        </div>
-        <div className={styles.howToArticles}>
-          <h3>{translate({ id: "index.shortcut.howto.title" })} <Link to='how-to'><span>{translate({ id: "index.shortcut.linkText" })}</span></Link></h3>
-          <p>{translate({ id: "index.shortcut.howto.description" })}</p>
-        </div>
-        <div className={styles.docHub}>
-          <h3>{translate({ id: "index.shortcut.docHub.title" })} <Link to='dochub'><span>{translate({ id: "index.shortcut.linkText" })}</span></Link></h3>
-          <p>{translate({ id: "index.shortcut.docHub.description" })}</p>
+        <div className={styles.platformMedia}>
+          <img src={p.image} alt='' loading='eager' decoding='async' style={{ objectPosition: p.imagePosition }} />
         </div>
       </div>
-    </header>
+    </section>
   );
 }
 
-function ScrollHint() {
-  const [hidden, setHidden] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 10) {
-        setHidden(true);
-      }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
+/* ---------- 3. 제품 디렉터리 · Document Hub 배너 ---------- */
+function DirectoryIllustration() {
   return (
-    <div className={clsx(styles.scrollHint, hidden && styles.scrollHintHidden)} aria-hidden='true'>
-      <svg width='60' height='30' viewBox='0 0 24 24' preserveAspectRatio='none' fill='none' xmlns='http://www.w3.org/2000/svg'>
-        <path d='M2 6l10 12 10-12' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' />
-      </svg>
+    <div className={clsx(styles.illus, styles.illusDirectory)} aria-hidden='true'>
+      {[false, true, false, false].map((active, i) => (
+        <span key={i} className={clsx(styles.tile, active && styles.tileActive)}>
+          <i className={styles.tileThumb} />
+          <i className={styles.tileLine} />
+          <i className={clsx(styles.tileLine, styles.tileLineShort)} />
+        </span>
+      ))}
     </div>
   );
 }
 
-function Integration() {
+function HubIllustration() {
   return (
-    <div className={clsx('container', styles.grid, styles.integration)}>
-      <div className={clsx(styles.paxton, styles.integration__item)}>
-        <Link to='integration/paxton_2.0/introduction'><Paxton /></Link>
-      </div>
-      <div className={styles.integration__item}>
-        <Link to='integration/dom/introduction'><Dom /></Link>
-      </div>
-      {/* <div>
-        <Link to='integration/paxton_2.0/introduction'><Paxton /></Link>
-      </div> */}
+    <div className={clsx(styles.illus, styles.illusHub)} aria-hidden='true'>
+      <span className={clsx(styles.sheet, styles.sheetBack)} />
+      <span className={clsx(styles.sheet, styles.sheetMiddle)} />
+      <span className={clsx(styles.sheet, styles.sheetFront)}>
+        <i className={styles.sheetHead} />
+        <i /><i /><i /><i />
+      </span>
+      <span className={styles.downloadBadge}>
+        <svg width='22' height='24' viewBox='0 0 22 24' fill='none' stroke='currentColor' strokeWidth='2.4' strokeLinecap='round' strokeLinejoin='round'>
+          <path d='M11 3v14M5 11l6 6 6-6M4 21h14' />
+        </svg>
+      </span>
     </div>
-  )
+  );
+}
+
+function EntryBanners() {
+  return (
+    <section className={styles.banners}>
+      <div className={clsx(styles.banner, styles.bannerDirectory)}>
+        <div className={styles.bannerText}>
+          <p className={styles.bannerEyebrow}>{t('home.banner.directory.eyebrow', '제품 디렉터리')}</p>
+          <Heading as='h2' className={styles.bannerTitle}>{t('home.banner.directory.title', '모든 장치 문서를 한곳에서')}</Heading>
+          <p className={styles.bannerDesc}>{t('home.banner.directory.desc', 'AI 카메라부터 컨트롤러까지, 모든 장치 문서를 분류와 인증 방식별로 찾아보세요.')}</p>
+          <Link className={styles.bannerBtn} to='/products'>{t('home.banner.directory.button', '제품 디렉터리 보기 →')}</Link>
+        </div>
+        <DirectoryIllustration />
+      </div>
+
+      <div className={clsx(styles.banner, styles.bannerHub)}>
+        <div className={styles.bannerText}>
+          <p className={styles.bannerEyebrow}>Document Hub</p>
+          <Heading as='h2' className={styles.bannerTitle}>{t('home.banner.hub.title', '필요한 문서를 바로 다운로드')}</Heading>
+          <p className={styles.bannerDesc}>{t('home.banner.hub.desc', '슈프리마 제품의 문서 파일을 종류별로 골라 바로 내려받으세요.')}</p>
+          <ul className={styles.docTypes}>
+            <li>{t('home.banner.hub.type.manual', '매뉴얼')}</li>
+            <li>{t('home.banner.hub.type.releaseNote', '릴리스 노트')}</li>
+            <li>{t('home.banner.hub.type.drilling', '드릴링 템플릿')}</li>
+            <li>{t('home.banner.hub.type.ae', 'A&E 사양서')}</li>
+          </ul>
+          <Link className={styles.bannerBtn} to='/dochub'>{t('home.banner.hub.button', 'Document Hub 바로 가기 →')}</Link>
+        </div>
+        <HubIllustration />
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 4. 새 소식 (업데이트 내역에서 자동) ---------- */
+function News({ items }) {
+  if (!items || items.length === 0) return null;
+  return (
+    <section className={styles.section}>
+      <div className={styles.sectionHead}>
+        <div>
+          <Heading as='h2' className={styles.sectionTitle}>{t('home.news.title', '새 소식')}</Heading>
+          <p className={styles.sectionDesc}>{t('home.news.desc', '매달 업데이트 내역에서 최신 항목을 자동으로 가져옵니다.')}</p>
+        </div>
+        <Link className={styles.sectionMore} to='/changelog'>{t('home.news.more', '업데이트 내역 전체 보기 →')}</Link>
+      </div>
+      <div className={styles.newsGrid}>
+        {items.map((n) => (
+          <Link key={`${n.product}-${n.href}`} className={styles.newsCard} to={n.href}>
+            <span className={styles.newsMeta}>
+              {n.date} · <span className={styles.newsProduct}>{n.product}</span>
+            </span>
+            <span className={styles.newsTitle}>{n.title}</span>
+            {n.summary && <span className={styles.newsSummary}>{n.summary}</span>}
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 5. 자주 찾는 문서 (src/data/popular-docs.json) ---------- */
+function useDocTypeLabels() {
+  return {
+    install: t('home.popular.type.install', '설치 가이드'),
+    guide: t('home.popular.type.guide', '사용자 가이드'),
+    spec: t('home.popular.type.spec', '제품 사양'),
+    release: t('home.popular.type.release', '릴리스 노트'),
+    api: t('home.popular.type.api', 'API 문서'),
+    howto: t('home.popular.type.howto', '활용 가이드'),
+    reference: t('home.popular.type.reference', '참고 문서'),
+  };
+}
+
+function PopularDocs({ items }) {
+  const typeLabels = useDocTypeLabels();
+  if (!items || items.length === 0) return null;
+  return (
+    <section className={styles.section}>
+      <div className={styles.sectionHead}>
+        <div>
+          <Heading as='h2' className={styles.sectionTitle}>{t('home.popular.title', '자주 찾는 문서')}</Heading>
+          <p className={styles.sectionDesc}>{t('home.popular.desc', '최근 3개월 동안 가장 많이 본 문서입니다. 분기마다 갱신합니다.')}</p>
+        </div>
+      </div>
+      <ol className={styles.popularGrid}>
+        {items.map((d, i) => (
+          <li key={d.path}>
+            <Link className={styles.popularCard} to={d.path}>
+              <span className={styles.popularHead}>
+                <span className={clsx(styles.rank, i < 3 && styles.rankTop)}>{String(i + 1).padStart(2, '0')}</span>
+                {typeLabels[d.type] && <span className={styles.docType}>{typeLabels[d.type]}</span>}
+              </span>
+              <span className={styles.popularTitle}>{d.title}</span>
+              <span className={styles.popularProduct}>{d.product}</span>
+              <span className={styles.popularLink}>{t('home.popular.link', '문서 보기 →')}</span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/* ---------- 6. AI 어시스턴트 안내 ---------- */
+function AiBand() {
+  const { siteConfig } = useDocusaurusContext();
+  const llmsUrl = `${siteConfig.url}${useBaseUrl('/llms.txt')}`;
+  const shown = llmsUrl.replace(/^https?:\/\//, '');
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(llmsUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <section className={styles.aiBand}>
+      <div className={styles.aiText}>
+        <Heading as='h2' className={styles.aiTitle}>{t('home.ai.title', 'AI 어시스턴트와 함께 보기')}</Heading>
+        <p className={styles.aiDesc}>
+          {t('home.ai.desc', '모든 문서를 AI가 읽기 쉬운 형태로 제공합니다. 아래 주소를 AI 어시스턴트에 붙여 넣으면 슈프리마 문서를 기준으로 답변을 받을 수 있습니다.')}
+        </p>
+      </div>
+      <div className={styles.aiCopy}>
+        <code>{shown}</code>
+        <button type='button' onClick={copy} className={styles.aiCopyBtn} aria-live='polite'>
+          {copied ? t('home.ai.copied', '복사됨') : t('home.ai.copy', '복사')}
+        </button>
+      </div>
+    </section>
+  );
 }
 
 export default function Home() {
-  const {siteConfig} = useDocusaurusContext();
+  const { siteConfig } = useDocusaurusContext();
+  const { news, popular } = usePluginData('home-data') || {};
 
   return (
-    <Layout
-      title={`${siteConfig.title}`}
-      description={`${siteConfig.tagline}`}>
+    <Layout title={siteConfig.title} description={siteConfig.tagline}>
       <HomepageStructuredData />
-      <main className={styles.heroLayout}>
-        <ScrollHint />
-        <HomepageHeader />
-
-        <div className={clsx('container', styles.headsec)}>
-          <Heading as='h2'>AI Camera</Heading>
+      <HomeShell>
+        <div className={styles.page}>
+          <Hero />
+          <PlatformSection />
+          <EntryBanners />
+          <News items={news} />
+          <PopularDocs items={popular} />
+          <AiBand />
         </div>
-        <AiCamera />
-
-        <div className={clsx('container', styles.headsec)}>
-          <Heading as='h2'>{translate({message: 'index.productTitle.biometricsDevice'})}</Heading>
-        </div>
-        <BiometricReader />
-
-        <div className={clsx('container', styles.headsec)}>
-          <Heading as='h2'>{translate({message: 'index.productTitle.rfMobileDevices'})}</Heading>
-        </div>
-        <RfMobileDevices />
-
-        <div className={clsx('container', styles.headsec)}>
-          <Heading as='h2'>{translate({message: 'index.productTitle.intelligentController'})}</Heading>
-        </div>
-        <IntenlligentController />
-
-        <div className={clsx('container', styles.headsec)}>
-          <Heading as='h2'>{translate({message: 'index.productTitle.peripheral'})}</Heading>
-        </div>
-        <Peripheral />
-        
-        <div className='container'>
-          <div className={clsx('container', styles.gridappdeveloper)}>
-            <div className={clsx(styles.headsec)}>
-              <Heading as='h2'>{translate({message: 'index.productTitle.developers'})}</Heading>
-              <ExternalLinkCard />
-            </div>
-            <div className={clsx(styles.headsec)}>
-              <Heading as='h2'>{translate({message: 'index.productTitle.apps'})}</Heading>
-              <Apps />
-            </div>
-          </div>
-        </div>
-        
-      </main>
+      </HomeShell>
     </Layout>
   );
 }

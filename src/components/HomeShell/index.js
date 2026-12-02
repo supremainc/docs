@@ -1,0 +1,246 @@
+import React, { useMemo, useState } from 'react';
+import clsx from 'clsx';
+import Link from '@docusaurus/Link';
+import { useLocation } from '@docusaurus/router';
+import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
+import { translate } from '@docusaurus/Translate';
+import { useProductCatalog, useDeviceCategories } from '@site/src/components/ProductCatalog';
+import styles from './styles.module.css';
+
+/* ---------- 아이콘 (24px, 선 아이콘) ---------- */
+const ICON_PATHS = {
+  grid: (
+    <>
+      <rect x='3' y='3' width='7' height='7' rx='1.5' />
+      <rect x='14' y='3' width='7' height='7' rx='1.5' />
+      <rect x='3' y='14' width='7' height='7' rx='1.5' />
+      <rect x='14' y='14' width='7' height='7' rx='1.5' />
+    </>
+  ),
+  compare: (
+    <>
+      <rect x='3' y='3' width='18' height='18' rx='2.5' />
+      <path d='M12 3v18M6.5 9H9M6.5 13H9M15 9h2.5M15 13h2.5' />
+    </>
+  ),
+  book: (
+    <>
+      <path d='M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z' />
+      <path d='M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z' />
+    </>
+  ),
+  download: (
+    <>
+      <path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4' />
+      <path d='M7 10l5 5 5-5M12 15V3' />
+    </>
+  ),
+  history: (
+    <>
+      <path d='M3.5 12A8.5 8.5 0 1 1 5.4 17.3' />
+      <path d='M3 8.5l.5 3.5L7 11M12 7.5V12l3 2' />
+    </>
+  ),
+  glossary: (
+    <>
+      <path d='M4 19.5V5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 1-2-1.5z' />
+      <path d='M4 19.5A2 2 0 0 1 6 17.5h14' />
+      <path d='M9.5 13.5l2.5-7 2.5 7M10.4 11h3.2' />
+    </>
+  ),
+  chevronRight: <path d='M9 6l6 6-6 6' />,
+  chevronDown: <path d='M6 9l6 6 6-6' />,
+};
+
+export function Icon({ name, size = 18, className }) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox='0 0 24 24'
+      fill='none'
+      stroke='currentColor'
+      strokeWidth='1.8'
+      strokeLinecap='round'
+      strokeLinejoin='round'
+      aria-hidden='true'
+    >
+      {ICON_PATHS[name]}
+    </svg>
+  );
+}
+
+/* ---------- 왼쪽 메뉴 데이터 ---------- */
+function useHomeNav() {
+  const catalog = useProductCatalog();
+  const deviceCategories = useDeviceCategories();
+
+  return useMemo(() => {
+    const t = (id, message) => translate({ id, message });
+    const toItem = (p) => ({ label: p.title, to: p.url });
+
+    return {
+      home: [
+        { label: t('homeNav.directory', '제품 디렉터리'), to: '/products', icon: 'grid' },
+        { label: t('homeNav.compares', '제품 기능 및 사양 비교'), to: '/reference/compares', icon: 'compare' },
+        { label: t('homeNav.howto', '제품 활용 가이드'), to: '/how-to', icon: 'book' },
+        { label: 'Document Hub', to: '/dochub', icon: 'download' },
+        { label: t('homeNav.changelog', '업데이트 내역'), to: '/changelog', icon: 'history' },
+        { label: t('homeNav.glossary', '용어집'), to: '/reference/glossary', icon: 'glossary' },
+      ],
+      groups: [
+        { key: 'platform', label: t('homeNav.group.platform', '플랫폼'), items: catalog.platform.map(toItem) },
+        {
+          key: 'device',
+          label: t('homeNav.group.device', '장치'),
+          categories: deviceCategories.map((c) => ({ key: c.key, label: c.label, items: c.items.map(toItem) })),
+        },
+        {
+          key: 'integration',
+          label: t('homeNav.group.integration', '인테그레이션'),
+          items: [
+            { label: 'Genetec', to: '/integration/genetec' },
+            { label: 'Gallagher', to: '/integration/gallagher' },
+            { label: 'Software House', to: '/integration/ccure' },
+            { label: 'Milestone', to: '/integration/milestone' },
+          ],
+        },
+        {
+          key: 'developer',
+          label: t('homeNav.group.developer', '개발자 센터'),
+          items: [
+            { label: 'BioStar X API', to: '/developer/bsxapi' },
+            { label: 'CLUe API', to: '/developer/clue' },
+            { label: 'ViOnyx AI Camera API', to: '/developer/vionyx' },
+            { label: 'BioStar Device SDK', to: '/developer/biostar_sdk/start' },
+            { label: 'Suprema G-SDK', href: 'https://supremainc.github.io/g-sdk' },
+            { label: 'BioStar 2 API', href: 'https://bs2api.biostar2.com' },
+            { label: 'BioStar Air Developer', href: 'https://developers.biostarair.com' },
+          ],
+        },
+        {
+          key: 'apps',
+          label: t('homeNav.group.apps', '앱·도구'),
+          items: [
+            { label: 'Device Manager', to: '/device/device_manager' },
+            { label: 'CoreStation Setup Manager', to: '/device/corestation_setup_manager' },
+          ],
+        },
+      ],
+    };
+  }, [catalog, deviceCategories]);
+}
+
+/* ---------- 왼쪽 메뉴 ---------- */
+function useIsActive() {
+  const { pathname } = useLocation();
+  const { withBaseUrl } = useBaseUrlUtils();
+  const norm = (p) => p.replace(/\/+$/, '');
+  return (to) => Boolean(to) && norm(pathname) === norm(withBaseUrl(to));
+}
+
+function NavLink({ item, isActive, depth = 0, showIcon = false }) {
+  const active = isActive(item.to);
+  const linkProps = item.href
+    ? { href: item.href, target: '_blank', rel: 'noopener noreferrer' }
+    : { to: item.to };
+  return (
+    <Link
+      {...linkProps}
+      className={clsx(styles.navItem, depth > 0 && styles.navItemNested, active && styles.navItemActive)}
+      aria-current={active ? 'page' : undefined}
+    >
+      {showIcon && item.icon && <Icon name={item.icon} className={styles.navIcon} />}
+      <span>{item.label}</span>
+    </Link>
+  );
+}
+
+function Toggle({ label, count, open, onClick, variant = 'section' }) {
+  return (
+    <button
+      type='button'
+      className={clsx(variant === 'section' ? styles.sectionToggle : styles.subToggle)}
+      aria-expanded={open}
+      onClick={onClick}
+    >
+      {variant === 'sub' && <Icon name={open ? 'chevronDown' : 'chevronRight'} size={14} className={styles.subChevron} />}
+      <span className={styles.toggleLabel}>{label}</span>
+      <span className={styles.toggleMeta}>
+        <span className={styles.count}>{count}</span>
+        {variant === 'section' && <Icon name={open ? 'chevronDown' : 'chevronRight'} size={16} />}
+      </span>
+    </button>
+  );
+}
+
+export function HomeSidebar() {
+  const nav = useHomeNav();
+  const isActive = useIsActive();
+  const [open, setOpen] = useState({});
+  const toggle = (key) => setOpen((s) => ({ ...s, [key]: !s[key] }));
+
+  return (
+    <nav className={styles.sidebar} aria-label={translate({ id: 'homeNav.ariaLabel', message: '문서 메뉴' })}>
+      <div className={styles.homeGroup}>
+        <div className={styles.groupTitle}>{translate({ id: 'homeNav.group.home', message: '홈' })}</div>
+        {nav.home.map((item) => (
+          <NavLink key={item.to} item={item} isActive={isActive} showIcon />
+        ))}
+      </div>
+
+      {nav.groups.map((group) => {
+        const count = group.categories
+          ? group.categories.reduce((n, c) => n + c.items.length, 0)
+          : group.items.length;
+        const isOpen = !!open[group.key];
+        return (
+          <div key={group.key} className={styles.group}>
+            <Toggle label={group.label} count={count} open={isOpen} onClick={() => toggle(group.key)} />
+            {isOpen && (
+              <div className={styles.groupBody}>
+                {group.items && group.items.map((item) => (
+                  <NavLink key={item.label} item={item} isActive={isActive} />
+                ))}
+                {group.categories && group.categories.map((cat) => {
+                  const subKey = `${group.key}.${cat.key}`;
+                  const subOpen = !!open[subKey];
+                  return (
+                    <div key={cat.key}>
+                      <Toggle variant='sub' label={cat.label} count={cat.items.length} open={subOpen} onClick={() => toggle(subKey)} />
+                      {subOpen && (
+                        <div className={styles.subBody}>
+                          {cat.items.map((item) => (
+                            <NavLink key={item.to} item={item} isActive={isActive} depth={1} />
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </nav>
+  );
+}
+
+/**
+ * 홈·제품 디렉터리 공통 틀: 왼쪽 메뉴 + 본문
+ * styles.root에 새 디자인의 색상 값(라이트/다크)이 정의되어 있습니다.
+ */
+export default function HomeShell({ children, className }) {
+  return (
+    <div className={clsx(styles.root, className)}>
+      <div className={styles.shell}>
+        <aside className={styles.aside}>
+          <HomeSidebar />
+        </aside>
+        <main className={styles.main}>{children}</main>
+      </div>
+    </div>
+  );
+}
