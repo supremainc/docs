@@ -1,0 +1,32 @@
+---
+id: introduction
+title: Introduction
+description: Provides an overview of Suprema Device Hub, including its main features, the relationship between the Desktop Client and Device Hub Biosync Service, and the intended audience of this guide.
+keywords: [ Introduction, Device Hub, Desktop Client, Biosync Service ]
+---
+
+**Suprema Device Hub** (shown in the app as **Device Hub**) is the operator console for Suprema devices, people, credentials, and day-to-day settings.
+
+With Device Hub you can:
+
+* Search the network for devices and bring them online
+
+* Reset or delete a device from its detail page when you need to take it out of service
+
+* Update people and enroll PIN, card, fingerprint, face, or QR credentials
+
+* Review access events and the result of actions you start in the app
+
+* Change authentication, biometrics, card, and Wiegand settings
+
+* Manage connector licenses for ACM systems such as CCure or Genetec
+
+Device Hub works with **Device Hub Biosync Service**. The service talks to devices and keeps data in sync. When you save a change or run a command such as reboot or activate a license, Device Hub sends that work to the service. Check **Monitoring** for the outcome.
+
+Use **Servers** in the header to see this instance's Desktop Client address and port, Device Gateway address and port (devices dial this for Device → Server), and the Biosync Service CouchDB HTTP/HTTPS ports.
+
+The **Desktop Client** is the operator app on this PC. It is not a Windows Service. After you sign in to Windows it starts by itself (tray icon, no window) so the local Device Hub page stays available for the app and for ACM plugins such as CCure (HTTPS on the Web port). **Device Hub Biosync Service** is the Windows Service on the Device Hub host.
+
+## Who this guide is for
+
+This guide is for administrators and operators who use Device Hub day to day. It covers the screens and common tasks, including signing in when a session expires, how the Desktop Client installs beside other suite products, first-launch TLS using the **service** root certificate, the one-time Windows prompt to trust the **Desktop Client** plugin CA, and where to get the **Desktop Client** `ui-certs\ca.crt` for C-CURE. It does not cover Device Hub Biosync Service server setup or developer APIs.
