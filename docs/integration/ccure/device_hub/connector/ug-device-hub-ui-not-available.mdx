@@ -1,0 +1,12 @@
+---
+id: ug-device-hub-ui-not-available
+title: Device Hub UI Not Available
+description: Describes what to check when the Device Hub UI cannot be opened in C-CURE.
+keywords: [ Troubleshooting, Device Hub UI ]
+---
+
+If the Device Hub Desktop Client is not running or Admin cannot reach the configured UI host/port, opening Devices, Settings, or the Personnel Device Hub tab shows a warning instead of the UI.
+
+<Image src='/img/integration/ccure/connector/device-hub-ui-unavailable.png' caption='Figure 16 - Failed to open Device Hub UI (unable to connect to the remote server)' width={800} alone />
+
+Confirm the Device Hub Desktop Client is running, then check the Desktop Client host/port (and TLS/certificate if used) from the connector installer or plugin config. After the UI is reachable again, use **Open Devices** / **Open Settings** or **Refresh** to reload the tab.

@@ -1,0 +1,145 @@
+---
+id: connectors-and-licensing
+title: Connectors and Licensing
+description: Describes ACM connectors, the connector detail page, and how administrators set, activate (online or offline), refresh, and deactivate connector licenses.
+keywords: [ Connectors, License, Activate Online, Activate Offline, Machine Token, C-CURE, Genetec ]
+---
+
+**Connectors** link Device Hub to ACM systems such as CCure or Genetec. Connector records appear when a connector service starts and registers with Device Hub Biosync Service. You do not create connectors by hand in Device Hub.
+
+When you install the **C-CURE Connector**, the Device Hub Desktop Client page needs the Desktop Client host, Web port (default `17653`), and `ui-certs\ca.crt` from the PC that runs Suprema Device Hub — not the Biosync Service certificate. See [Plugin / C-CURE HTTPS certificate](getting-started#plugin-ccure-https-certificate).
+
+The ACM personnel webview opens that person's **Credential** section. Operators can enroll PIN, fingerprint, face, and cards there, including **+ Card** and **Delete**. See [ACM plugin (personnel page)](users#acm-plugin).
+
+<Image src='/img/integration/ccure/admin-guide/connectors-list.png' caption='Figure 7 — Connectors list' className='none' width={800} alone />
+
+## Connectors list
+
+1. Open **Connectors**.
+
+2. Search by name, project, or customer if you need to.
+
+3. Check license status, project, and expiry.
+
+4. Click a row to open the connector detail page.
+
+## Connector detail
+
+On the connector detail page, use the **Overview** tab.
+
+### Overview — Information
+
+The **Information** section is written by the connector service when it starts. It is read-only in Device Hub and shows:
+
+<Table>
+<Thead>
+<Row>
+<Th>Field</Th>
+<Th>Description</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Document id**</Td>
+<Td>Connector document id (for example `conn_ccure`).</Td>
+</Row>
+<Row>
+<Td>**Version**</Td>
+<Td>Connector service version.</Td>
+</Row>
+<Row>
+<Td>**Machine id**</Td>
+<Td>Machine id used for licensing.</Td>
+</Row>
+<Row>
+<Td>**Last update**</Td>
+<Td>When the connector last updated this record.</Td>
+</Row>
+</Tbody>
+</Table>
+
+### Overview — License
+
+License actions are on **Overview** → **License** when you are signed in as an administrator.
+
+<Image src='/img/integration/ccure/admin-guide/connector-license.png' caption='Figure 8 — Connector license' className='none' width={800} alone />
+
+Set the license key, then activate online or offline. Refresh or deactivate an **active connector license** from this page (this is not the same as taking a device out of service). License ops are handled by the connector; Device Hub generates the offline machine token.
+
+## License management (administrators)
+
+### Set a license key
+
+1. Open the connector and stay on **Overview**.
+
+2. Edit **License key** and save. The key is saved immediately; activate separately after saving.
+
+3. Until you activate, the page shows that the license is not activated yet.
+
+### Activate online
+
+1. Make sure a license key is saved.
+
+2. Select **Online**.
+
+3. Click **Activate online**.
+
+4. Wait for success or failure. When it works, you will see project, customer, email, issued, expires, free devices, and other license details.
+
+<Image src='/img/integration/ccure/admin-guide/license-activated-online.png' caption='License activated (online)' className='none' width={800} alone />
+
+### Activate offline
+
+1. Make sure a license key is saved.
+
+2. Select **Offline**.
+
+3. Enter the **Project name (ACM)** from the license portal.
+
+4. Click **Generate & download machine token** and upload the `.lic` file to the Suprema license portal.
+
+5. Click **Upload activation file (.suprema)** and choose the returned `.suprema` file. Device Hub decrypts it and prepares the license details for the connector.
+
+6. Click **Activate offline**.
+
+<Image src='/img/integration/ccure/admin-guide/offline-license-activation.png' caption='Offline license activation' className='none' width={800} alone />
+
+:::info
+
+Generate the machine token in the same browser session before you upload the activation file. Use the token Device Hub just generated on the portal — not an older `.lic` file.
+
+:::
+
+### Licensed devices
+
+When a license is active, **Licensed devices** lists the device IDs included in the license, plus the free-device allowance.
+
+### Refresh a license
+
+When license details are already present:
+
+1. Click **Refresh**.
+
+2. Wait for the result. Details may update.
+
+### Deactivate a license
+
+:::caution
+
+After deactivation you must activate again to restore licensed features.
+
+:::
+
+1. Click **Deactivate**.
+
+2. Confirm in the dialog.
+
+3. Wait for the result. Status returns to inactive when deactivation succeeds.
+
+Operators without admin rights can view status and details, but they cannot edit the key or run Activate / Refresh / Deactivate.
+
+:::tip
+
+If an activation stays **Queued** for a long time, check that the connector service is running and connected. The connector handles license work.
+
+:::
