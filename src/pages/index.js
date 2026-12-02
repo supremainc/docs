@@ -11,7 +11,7 @@ import { translate } from '@docusaurus/Translate';
 import SearchBar from '@theme/SearchBar';
 import HomeShell from '@site/src/components/HomeShell';
 import bsxImage from './biostarx_sec2_1.webp';
-import airImage from '@site/static/img/air/air-main-cover-image.png';
+import airImage from './biostarair-home.webp';
 import styles from './index.module.css';
 import {
   buildWebsite,
@@ -126,7 +126,7 @@ function usePlatforms() {
       title: 'BioStar Air',
       desc: t('index.biostarair.description', ''),
       image: airImage,
-      imagePosition: 'right center',
+      imagePosition: 'center 30%',
       features: [
         { icon: 'cloud', label: t('home.platform.air.feature1', '서버 없이 클라우드로 운영') },
         { icon: 'globe', label: t('home.platform.air.feature2', '어디서나 장치와 권한을 원격 관리') },

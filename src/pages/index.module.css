@@ -37,9 +37,10 @@
 }
 
 /* 검색 버튼(src/theme/SearchBar)을 큰 검색창 모양으로 */
-.heroSearch :global(.search-pop-trigger) {
+.hero .heroSearch :global(.search-pop-trigger) {
   display: flex;
   align-items: center;
+  box-sizing: border-box;
   width: 100%;
   height: 54px;
   margin: 0 !important;
@@ -52,12 +53,12 @@
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-.heroSearch :global(.search-pop-trigger):hover {
+.hero .heroSearch :global(.search-pop-trigger):hover {
   border-color: var(--sd-accent);
   box-shadow: 0 0 0 3px var(--sd-accent-soft);
 }
 
-.heroSearch :global(.search-pop-trigger) svg {
+.hero .heroSearch :global(.search-pop-trigger) svg {
   position: absolute;
   left: 18px;
   opacity: 0.8;
@@ -115,7 +116,7 @@
 .platformCard {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-  height: 528px;
+  height: 560px;
   border: 1px solid var(--sd-border);
   border-radius: 16px;
   overflow: hidden;
@@ -127,6 +128,10 @@
   flex-direction: column;
   padding: 44px 48px;
   overflow: hidden;
+}
+
+.platformBody > * {
+  flex-shrink: 0;
 }
 
 .platformEyebrow {
