@@ -8,17 +8,17 @@ keywords:
   - Add users
 ---
 
-This document provides step-by-step instructions on adding and managing individual users in BioStar Air. It covers the entire process of selecting the user type (regular or temporary), issuing the appropriate credentials, and setting access levels and validity periods. It also includes how to edit or delete the added user’s information.
+This document provides step-by-step instructions on adding and managing individual users in BioStar Air. It covers the entire process of selecting the user type (regular or temporary), issuing the appropriate credentials, and setting access levels and validity periods. It also includes how to edit or delete the added user's information.
 
 :::tip
 
-Refer to the following video for step-by-step guidance on the entire process of adding a new user.
+See the following video for step-by-step guidance on the entire process of adding a new user.
 
 <YouTube className='fit--content' videoId="FTgpsYPlP8k" />
 
 :::
 
-## Add users {/* #addingUsers */}
+## Start adding a user {/* #addingUsers */}
 
 <Tabs groupId='platform'>
 <TabItem value='web' label='Web'>
@@ -54,7 +54,7 @@ When the <Cmd sid='add_a_user' product='air' /> window appears, enter and config
 
 4. Tap <IcAdd title='Add' /> at the top of the user list.
 
-When the <Cmd sid='add_a_user' product='air' /> screen appears, enter and configure the required information in each section. Set the required fields in all sections and click <Cmd sid="add_user_card_activate_btn" product="air" /> at the bottom right.
+When the <Cmd sid='add_a_user' product='air' /> screen appears, enter and configure the required information in each section. Set the required fields in all sections and tap <Cmd sid="add_user_card_activate_btn" product="air" /> at the bottom right.
 
 </Column>
 </Columns>
@@ -80,7 +80,7 @@ Enter the new user's basic information in the <Cmd sid="user_detail" product="ai
 </TabItem>
 </Tabs>
 
-* <Cmd sid="user_form_input1" product="air" />: Enter a specific ID manually or allow the system to generate it sequentially.
+* <Cmd sid="user_form_input1" product="air" />: Enter an ID manually or allow the system to generate it sequentially.
 
 * <Cmd sid="user_form_input3" product="air" />: Select the user's default language.
 
@@ -152,7 +152,7 @@ Enter the new user's basic information in the <Cmd sid="user_detail" product="ai
 <Tabs groupId='platform'>
 <TabItem value='web' label='Web'>
 
-Select whether the user you are adding in the <Cmd sid="credential_detail" product="air" /> section is a regular user or a visitor. The credential types that can be issued vary by user type.
+In the <Cmd sid="credential_detail" product="air" /> section, select whether the user you are adding is a regular user or a visitor. The credential types that can be issued vary by user type.
 
 * <Cmd sid="user_regular_card_type" product="air" />: A user who is a regular member of an organization or facility and requires long-term, ongoing access. All credential types can be issued.
 
@@ -165,7 +165,7 @@ Select whether the user you are adding in the <Cmd sid="credential_detail" produ
 </TabItem>
 <TabItem value='mobile' label='Mobile'>
 
-Select whether the user you are adding in <Cmd sid="credential_detail" product="air" /> is a regular user or a visitor. The credential types that can be issued vary by user type.
+In <Cmd sid='select_user_card_type_label' product='air' />, select whether the user you are adding is a regular user or a visitor. The credential types that can be issued vary by user type.
 
 <Image src='/img/air/bsair-app-mng-user-add-type.png' width='60%' className='none' />
 
@@ -178,9 +178,9 @@ Select whether the user you are adding in <Cmd sid="credential_detail" product="
 
 :::info
 
-* <Cmd sid="user_regular_card_type" product="air" /> users are automatically assigned the full access level, whereas <Cmd sid="user_temporary_card_type" product="air" /> users must manually select an access level.
+* <Cmd sid="user_regular_card_type" product="air" /> users can be automatically assigned all access levels, whereas you must manually select access levels for <Cmd sid="user_temporary_card_type" product="air" /> users.
 
-* <Cmd sid="user_table_column8" product="air" /> is supported in BioStar Air version 2.6 or higher.
+* <Cmd sid="user_table_column8" product="air" /> is supported in BioStar Air version 2.6 or later.
 
 :::
 
@@ -254,7 +254,7 @@ Enter user information, and then set the credentials to use for access authentic
 
   :::
 
-* <Cmd sid="card_type_option5" product="air" />: Add up to two face profile images for access authentication. You can upload an existing image or enroll it using a connected reader. Alternatively, send the user a link by email or SMS so they can enroll directly using their mobile device's camera.
+* <Cmd sid="card_type_option5" product="air" />: Add up to two face profile images for access authentication. You can upload an existing image or enroll it using a device. Alternatively, send the user a link by email or SMS so they can enroll directly using their mobile device's camera.
 
   <Tabs groupId='platform'>
   <TabItem value='web' label='Web'>
@@ -263,9 +263,9 @@ Enter user information, and then set the credentials to use for access authentic
 
   * <Cmd sid="select_file" product="air" />: Select an image file saved locally to upload.
 
-  * <Cmd sid='register_on_device' product='air' />: Use the connected reader to enroll a face image.
+  * <Cmd sid='register_on_device' product='air' />: Use a registered device to enroll a face image.
 
-  * <Cmd sid="register_on_mobile" product="air" />: Scan a QR code with a mobile device’s camera to open a link for face image enrollment.
+  * <Cmd sid="register_on_mobile" product="air" />: Scan a QR code with a mobile device's camera to open a link for face image enrollment.
 
     <Image src='/img/air/bsair-add-user-credential-credential-type-face-qr.png' width='50%' />
 
@@ -290,11 +290,11 @@ Enter user information, and then set the credentials to use for access authentic
 
   * <Cmd sid='user_list_send_face_registration_tooltip' product='air' />: Send the user a face enrollment link by email so they can enroll their face directly using their mobile device's camera.
 
-  * <Cmd sid='use_as_profile_image' product='air' />: You can use the image currently set as your profile picture as your face credential.
+  * <Cmd sid='use_as_profile_image' product='air' />: Use the user's current profile image as the face credential.
 
   :::note
 
-  For more information on enrolling a face photo, see <Cmd sid='view_photo_guide' product='air' />.
+  For more information on enrolling a face photo, tap <Cmd sid='view_photo_guide' product='air' />.
 
   :::
 
@@ -304,7 +304,7 @@ Enter user information, and then set the credentials to use for access authentic
   </TabItem>
   </Tabs>
 
-* <Cmd sid='device_authentication_2fa_pin' product='air' />: Set a 4–16-digit PIN to use as part of two-factor authentication (2FA).
+* <Cmd sid='device_authentication_2fa_pin' product='air' />: Set a 4–16-digit PIN to use for two-step authentication (2FA).
 
   <Tabs groupId='platform'>
   <TabItem value='web' label='Web'>
@@ -318,6 +318,12 @@ Enter user information, and then set the credentials to use for access authentic
 
   </TabItem>
   </Tabs>
+
+:::info
+
+Turn on <Cmd sid='site_setting_video_service_openeye' product='air' /> to register a user's vehicle license plate for gate access. For more information, see <DocLink docId='platform/biostar_air/openeye-vms-integration' />.
+
+:::
 
 ## Send invitation link {/* #sendingInvitationLink */}
 
@@ -365,15 +371,15 @@ After selecting credentials, configure the credential validity period, access le
 
 * <Cmd sid="user_form_input19" product="air" />: Select the floor levels the user can access.
 
-* <Cmd sid='user_device_manager' product='air' />: Allow a user to manage access permissions on a specific reader.
+* <Cmd sid='user_device_manager' product='air' />: Allow the user to manage access permissions on certain devices.
 
-* <Cmd sid="mobile_consecutive_tag" product="air" />: Allows consecutive mobile card tags without wait time. This feature is supported in Suprema Pass app version 2.9.0 or higher.
+* <Cmd sid="mobile_consecutive_tag" product="air" />: Allow the user to tag a mobile card consecutively without waiting. This feature is supported in Suprema Pass app version 2.9.0 or later.
 
 :::info
 
 * For more information on floor-level settings, see <DocLink docId='platform/biostar_air/manage-floor-level' />.
 
-* The <Cmd sid='user_device_manager' product='air' /> option is available only to BioStation 3 and X-Station 2 users. Users set as device managers can access the administrator menu on BioStation 3 and X-Station 2 devices.
+* The <Cmd sid='user_device_manager' product='air' /> option is available only to BioStation 3 and X-Station 2 users. Users set as device managers can access the administrator menu on BioStation 3 and X-Station 2.
 
 :::
 
@@ -389,7 +395,7 @@ Click <IcAirL /> or <IcAirR /> under Card Template in the right panel to change 
 </TabItem>
 <TabItem value='mobile' label='Mobile'>
 
-Tab <IcAirL /> or <IcAirR /> on <Cmd sid='card_template_preview_header' product='air' /> to change the card template design.
+Tap <IcAirL /> or <IcAirR /> in <Cmd sid='card_template_preview_header' product='air' /> to change the card template design.
 
 <Image src='/img/air/bsair-app-mng-user-add-card-template.png' width='30%' />
 

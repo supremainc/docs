@@ -2,15 +2,11 @@
 id: ip-camera-support-and-configuration
 title: IP Camera Support and Setup
 description: Set up ONVIF-compatible IP cameras in BioStar Air, configure live and recorded video streams, and integrate camera footage with access events.
-keywords:
-  - IP camera
-  - BioStar Air
-  - camera configuration
 ---
 
-BioStar Air automatically detects IP cameras connected to the same network as readers compatible with BioStar Air. Because the cameras use the device as a gateway, a network video recorder (NVR) is not required. Instead, the cameras use the built-in SD card storage.
+BioStar Air automatically detects IP cameras connected to the same network as devices compatible with BioStar Air. Because the cameras use the device as a gateway, a network video recorder (NVR) is not required. Instead, the cameras use the built-in SD card storage.
 
-With a reader compatible with BioStar Air installed, BioStar Air can display the following concurrent live view streams.
+With a device compatible with BioStar Air installed, BioStar Air can show the following live view streams at the same time.
 
 * Up to two cameras at Full HD resolution (1080p)
 
@@ -26,29 +22,29 @@ If a recorded video does not play after you register the camera in BioStar Air, 
 
 ## Compatibility {/* #compatibility */}
 
-* **Onvif profiles**: The IP camera must be compatible with Onvif profile S or G.
+* **ONVIF profiles**: The IP camera must be compatible with ONVIF profile S or G.
 
-  * **Onvif profile S**: Live video streaming
+  * **ONVIF profile S**: Live video streaming
 
-  * **Onvif profile G**: Recorded video stored on the SD card
+  * **ONVIF profile G**: Recorded video stored on the SD card
 
 * **SD card**: The IP camera must have a built-in SD card so that recorded footage can be played back later. 
 
    :::note
 
-   Use SanDisk microSDXC Class10 Max Endurance 256 GB or 512 GB.
+   We recommend SanDisk microSDXC Class10 Max Endurance 256 GB or 512 GB.
 
    :::
 
 * **Encoding**: The camera must support H.264 (AVC) and it must be set as the active codec. BioStar Air currently does not support H.265.
 
-* **Recommended brands**: HanwhaVision, Hikvision, and Dahua cameras are highly compatible. Compatibility with other brands may vary depending on Onvif profile compliance. For details on the list of tested and verified devices, see <DocLink inner='#tested-devices' />.
+* **Recommended brands**: HanwhaVision, Hikvision, and Dahua cameras are highly compatible. Compatibility with other brands may vary depending on ONVIF profile compliance. For details on the list of tested and verified devices, see <DocLink inner='#tested-devices' />.
 
 * Contact the service team to test other camera brands.
 
-## Functionality overview {/* #functionality */}
+## Feature overview {/* #functionality */}
 
-Perform the following actions in the BioStar Air portal or mobile app.
+You can do the following in the BioStar Air portal or mobile app.
 
 * View live camera feeds.
 
@@ -63,9 +59,9 @@ Perform the following actions in the BioStar Air portal or mobile app.
 
 ### Connect IP cameras
 
-* **Network connection**: Ensure that the IP camera is on the same network as the reader compatible with BioStar Air.
+* **Network connection**: Ensure that the IP camera is on the same network as the device compatible with BioStar Air.
 
-* **Enable Onvif**: Make sure Onvif is enabled on the camera.
+* **Enable ONVIF**: Make sure ONVIF is enabled on the camera.
 
 * **Device registration**: Make sure the device is registered in the BioStar Air portal.
 
@@ -74,7 +70,7 @@ Perform the following actions in the BioStar Air portal or mobile app.
 
 ### Log in to BioStar Air
 
-**Master** administrators can change site settings such as enabling Video Management. Log in to the [BioStar Air portal](https://admin.biostarair.com/) with **master** privileges.
+Only **master** administrators can change site settings, such as enabling video management. Log in to the [BioStar Air portal](https://admin.biostarair.com/) with **master** privileges.
 
 </Step>
 <Step>
@@ -88,6 +84,10 @@ Perform the following actions in the BioStar Air portal or mobile app.
 3. Enable <Cmd sid="site_setting_video_management" product="air" />.
 
 <Image src='/img/air/bsair-settings-site-addtional-feature-video-mangement.png' />
+
+To set the playback duration of event log videos, click <Cmd sid='setting_label' product='air' />.
+
+<Image src='/img/air/bsair-settings-site-addtional-video-log-play-time.png' />
 
 :::info
 
@@ -104,7 +104,7 @@ Only **master**-level administrators can enable this feature.
 
    <Image src='/img/air/bsair-device-mng-list.png' />
 
-2. Click the device(e.g. BioStation 3) compatible with BioStar Air in the list.
+2. In the list, click a device compatible with BioStar Air (for example, BioStation 3).
 
 3. The <Cmd sid="device_edit_title" product="air" /> window appears.
 
@@ -123,7 +123,7 @@ The device must run firmware version 2.5.1 or later and be on the same network a
 </Step>
 <Step>
 
-### Add camera
+### Add a camera
 
 1. Click <Cmd sid="device_menu" product="air" /> → <Cmd sid="cameras_groups_submenu" product="air" /> in the left sidebar.
 
@@ -164,7 +164,7 @@ Link the added camera to a door to associate video with access events.
 
 1. Click <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_submenu" product="air" /> in the left sidebar.
 
-2. Click the door in the list to assign a camera.
+2. In the list, click the door to assign the camera to.
 
 3. When the <Cmd sid='edit_door.title' product='air' /> panel appears, scroll to <Cmd sid='door_auxiliary_device' product='air' />.
 
@@ -183,11 +183,11 @@ View live video from the added cameras. Click <Cmd sid="monitoring_menu" product
 
 <Image src='/img/air/bsair-monitoring-realtime-camera.png' caption />
 
-* View up to two Full HD (1080p) live streams per installed reader compatible with BioStar Air.
+* You can view up to two Full HD (1080p) live streams per device compatible with BioStar Air.
 
 * Add more devices or reduce camera resolution to view more live streams. 
 
-  > <Cmd sid="device_menu" product="air" /> → <Cmd sid="cameras_groups_submenu" product="air" /> → Click camera in the list → <Cmd sid="cameras_edit_camera_name_profile" product="air" />
+  > <Cmd sid="device_menu" product="air" /> → <Cmd sid="cameras_groups_submenu" product="air" /> → Click a camera in the list → <Cmd sid="cameras_edit_camera_name_profile" product="air" />
 
 </Step>
 <Step>
@@ -203,16 +203,16 @@ View recorded video streams. Click <Cmd sid="monitoring_menu" product="air" /> �
 
 ### View event video
 
-Click <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='event_logs_submenu' product='air' /> in the left sidebar. Find an event log with an associated video clip and click play to watch it.
+Click <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='event_logs_submenu' product='air' /> in the left sidebar. Find an event log with an associated video clip and click the play button to watch the video.
 
 </Step>
 </Steps>
 
-## Tested and verified devices list {/* #tested-devices */}
+## List of tested and verified devices {/* #tested-devices */}
 
 <div className='overflow-x'>
 
-| No | Manufacturer | Model number | Device type | Onvif profile | Resolution |
+| No | Manufacturer | Model number | Device type | ONVIF profile | Resolution |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Hanwha Techwin | QNV-C8011R | Camera | S, G, T, M | 2592x1944 |
 | 2 | Hanwha Techwin | QND-6022R | Camera | S, G, T | 1920x1080 |
@@ -249,6 +249,6 @@ Click <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='event_logs_subme
 
 * **Port forwarding**: Configure port forwarding for ONVIF if required.
 
-* **Third-party tools**: Use ONVIF Device Manager to verify camera settings and functionality.
+* **Third-party tools**: Use ONVIF Device Manager to verify camera settings and features.
 
 :::
