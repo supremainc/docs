@@ -131,7 +131,15 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
 
   :::info
 
-  * デバイスが現在ロック状態の場合、<Cmd sid='device.info.authFailLockout.label' product='2' />を<Cmd sid='device.info.disable' product='2' />に変更して保存すると、デバイスは直ちにロックを解除します。ただし、<Cmd sid='device.info.authFailLockout.secondLockout' product='2' />を<Cmd sid='device.info.disable' product='2' />に変更して保存しても、デバイスはロックを解除しません。
+  * デバイスが現在ロック状態のときに設定を変更すると、次のように動作します。
+
+    * <Cmd sid='device.info.authFailLockout.label' product='2' />を<Cmd sid='device.info.disable' product='2' />に変更して保存すると、ロックが直ちに解除されます。
+
+    * <Cmd sid='device.info.authFailLockout.secondLockout' product='2' />を<Cmd sid='device.info.disable' product='2' />に変更して保存すると、現在のロック段階に応じて動作が異なります。
+
+      * 1次ロック中：1次ロックが維持されます。
+
+      * 2次ロック中：ロックが直ちに解除されます。 2次ロックは1次ロックが終了した後に適用されるため、2次ロックが解除されるとデバイスをすぐに使用できます。
 
   * <Cmd sid='device.info.authFailLockout.label' product='2' /> オプションは BioStation 3 のファームウェア 1.5.0 以降でサポートされています。
 

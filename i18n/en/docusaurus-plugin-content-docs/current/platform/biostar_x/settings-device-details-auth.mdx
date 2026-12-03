@@ -131,7 +131,15 @@ Set the device's authentication mode, permissions, server matching, and authenti
 
   :::info
 
-  * When the device is locked, change <Cmd sid='device.info.authFailLockout.label' product='2' /> to <Cmd sid='device.info.disable' product='2' /> and save. The device unlocks immediately. However, changing <Cmd sid='device.info.authFailLockout.secondLockout' product='2' /> to <Cmd sid='device.info.disable' product='2' /> and saving does not unlock the device.
+  * If you change the following settings while the device is locked, the device behaves as follows:
+
+    * If you set <Cmd sid='device.info.authFailLockout.label' product='2' /> to <Cmd sid='device.info.disable' product='2' /> and save, the lockout is released immediately.
+
+    * If you set <Cmd sid='device.info.authFailLockout.secondLockout' product='2' /> to <Cmd sid='device.info.disable' product='2' /> and save, the result depends on the current lockout stage.
+
+      * During the first lockout: The first lockout remains in effect.
+
+      * During the second lockout: The lockout is released immediately. Because the second lockout is applied only after the first lockout ends, you can use the device right away once the second lockout is released.
 
   * BioStation 3 firmware v1.5.0 or later supports the <Cmd sid='device.info.authFailLockout.label' product='2' /> option.
 
