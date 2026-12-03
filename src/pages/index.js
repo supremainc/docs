@@ -5,7 +5,8 @@ import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import Link from '@docusaurus/Link';
 import Head from '@docusaurus/Head';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+import useBaseUrl, { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
+import ThemedImage from '@theme/ThemedImage';
 import { usePluginData } from '@docusaurus/useGlobalData';
 import { translate } from '@docusaurus/Translate';
 import SearchBar from '@theme/SearchBar';
@@ -99,6 +100,8 @@ function usePlatforms() {
       tab: t('home.platform.tab.onprem', '온프레미스 · BioStar X'),
       eyebrow: t('index.biostarx.subtitle', '통합된 보안, 신뢰의 완성'),
       title: 'BioStar X',
+      // 로고 속 BioStar 글자 높이가 Air 로고와 같아지도록 높이를 정함 (X 마크 때문에 글자가 그림 높이의 약 60%)
+      logo: { light: '/img/logo/platform-biostar-x.svg', dark: '/img/logo/platform-biostar-x-dark.svg', height: 42 },
       desc: t('index.biostarx.description', ''),
       image: bsxImage,
       imagePosition: 'center',
@@ -123,6 +126,7 @@ function usePlatforms() {
       tab: t('home.platform.tab.cloud', '클라우드 · BioStar Air'),
       eyebrow: t('home.platform.air.eyebrow', 'Zero on-prem.'),
       title: 'BioStar Air',
+      logo: { light: '/img/logo/platform-biostar-air.svg', dark: '/img/logo/platform-biostar-air-dark.svg', height: 26 },
       desc: t('index.biostarair.description', ''),
       image: airImage,
       imagePosition: 'center 30%',
@@ -145,6 +149,7 @@ function usePlatforms() {
 
 function PlatformSection() {
   const platforms = usePlatforms();
+  const { withBaseUrl } = useBaseUrlUtils();
   const [active, setActive] = useState('x');
 
   return (
@@ -182,7 +187,13 @@ function PlatformSection() {
           >
             <div className={styles.platformBody}>
               <p className={styles.platformEyebrow}>{x.eyebrow}</p>
-              <Heading as='h2' className={styles.platformTitle}>{x.title}</Heading>
+              <Heading as='h2' className={styles.platformTitle}>
+                <ThemedImage
+                  alt={x.title}
+                  sources={{ light: withBaseUrl(x.logo.light), dark: withBaseUrl(x.logo.dark) }}
+                  style={{ height: x.logo.height }}
+                />
+              </Heading>
               <p className={styles.platformDesc}>{x.desc}</p>
               <ul className={styles.features}>
                 {x.features.map((f) => (

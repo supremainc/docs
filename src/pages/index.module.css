@@ -150,10 +150,16 @@
 }
 
 .platformTitle {
+  display: flex;
+  align-items: center;
+  height: 42px; /* 두 로고 중 높은 쪽(BioStar X)에 맞춤 */
   margin: 0 0 8px;
-  font-size: 26px;
-  font-weight: 800;
-  color: var(--sd-text);
+}
+
+.platformTitle img {
+  display: block;
+  width: auto;
+  max-width: 100%;
 }
 
 .platformDesc {
