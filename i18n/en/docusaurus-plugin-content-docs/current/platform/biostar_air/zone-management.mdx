@@ -1,20 +1,26 @@
 ---
 id: zone-management
 title: Zone Management
-description: This guide explains how to create zones in BioStar Air, control user access flow with Anti-Passback (APB) rules, review violations, and clear them.
+description: Learn how to create zones in BioStar Air, control user access flow with anti-passback (APB) rules, view and clear violations, and manage intrusion zones integrated with an alarm panel.
 ---
 
-Zones are logical groupings of doors and devices, which can be used for Anti-passback, on-site status, people counting, and other future applications.
+A zone is a logical grouping of doors and devices that supports anti-passback (APB), on-site presence status checks, headcount, alarm panel integration, and other features to be added in the future.
 
-## Understanding zones and Anti-Passback (APB)
+## Understanding zones and anti-passback (APB)
 
-When using Zones for Anti-Passback, the administrator should define entry points and exit points for the zone. These determine when a credential user is inside of the zone or outside of the zone. A credential user cannot reenter the zone – even using a different credential – without first exiting the zone. Anti-passback can also be used to define clear entry points and exit points, preventing users from doubling back and exiting through an entrance.
+To apply anti-passback to a zone, the administrator must first define the zone's entry and exit points. Based on these points, the system determines whether a user is inside or outside the zone. A user who has not exited the zone cannot reenter it with a different credential. Anti-passback also defines clear entry and exit points, preventing users from doubling back or exiting through the door they entered.
 
 ## Perimeter zone
 
-Similar to Anti-Passback, BioStar Air defines a **perimeter zone** that determines a credential user's on-site status. This is important for the **On-Site Now** and **Roll Call** features. The Perimeter Zone may optionally be configured for Anti-Passback.
+Like anti-passback, BioStar Air provides a **perimeter zone** that determines a user's on-site status. This is important for the **On-Site Now** and **Roll Call** features. You can also apply anti-passback to the perimeter zone if needed.
 
-Refer to the following documents to learn how to manage zones and APB violations in the BioStar Air portal.
+## Intrusion zone
+
+An **intrusion zone** is a zone in BioStar Air that controls an external alarm panel connected to CoreStation 20 (CS-20). Users can arm or disarm the zone with the device and RFID card they already use for access, so they do not need a separate alarm keypad at the door or need to learn how to use one.
+
+In an intrusion zone, specify the protected doors to block access while armed, the users (access levels) who can arm or disarm, and the devices used for arming and disarming. While armed, access is denied at protected doors, and BioStar Air checks the intrusion zone's actual status using status signals from the alarm panel.
+
+See the following documents to learn how to manage zones, APB violations, and intrusion zones in the BioStar Air portal.
 
 ---
 

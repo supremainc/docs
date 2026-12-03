@@ -1,41 +1,41 @@
 ---
 id: settings-device-details-info
-title: Configurar Información Básica
-description: Aprenda a ver y configurar el nombre y el grupo del dispositivo, la zona horaria y las versiones de hardware y firmware.
+title: Ajuste de Información Básica
+description: Proporciona orientación para verificar y ajustar el nombre del dispositivo, el grupo, la zona horaria, el hardware y la versión del firmware.
 keywords:
   - Dispositivo
   - Información
 ---
 
-En la sección <Cmd sid='device.info.information' product='2' />, puede configurar la información básica del dispositivo. Muestra el nombre y el grupo del dispositivo, la zona horaria y las versiones de hardware y firmware. Puede cambiar el nombre y el grupo del dispositivo o actualizar el firmware del dispositivo.
+La sección <Cmd sid='device.info.information' product='2' /> permite configurar la información básica del dispositivo. Permite comprobar el nombre y el grupo del dispositivo, la zona horaria y las versiones de hardware y firmware. Permite cambiar el nombre y el grupo del dispositivo o actualizar su firmware.
 
 <Image src='/img/biostarx-setting-device-edit-info.png' />
 
-La siguiente información básica se establece en el dispositivo y no puede cambiarla.
+Estos son los ajustes de información predeterminados del dispositivo que no se pueden modificar.
 
-* <Cmd sid='device.info.deviceId' product='2' />: Muestra el ID del dispositivo.
+* <Cmd sid='device.info.deviceId' product='2' />: Permite comprobar el ID del dispositivo.
 
-* <Cmd sid='device.info.deviceType' product='2' />: Muestra el tipo de dispositivo.
+* <Cmd sid='device.info.deviceType' product='2' />: Permite comprobar el tipo de dispositivo.
 
-* <Cmd sid='device.info.productName' product='2' />: Muestra el nombre del modelo del dispositivo.
+* <Cmd sid='device.info.productName' product='2' />: Permite comprobar el nombre del modelo del dispositivo.
 
-* <Cmd sid='device.info.kernelVersion' product='2' />: Muestra la versión del [kernel](../../reference/glossary#kernel) del dispositivo.
+* <Cmd sid='device.info.kernelVersion' product='2' />: Compruebe la versión del [kernel](../../reference/glossary#kernel) del dispositivo.
 
-* <Cmd sid='device.info.hwVersion' product='2' />: Muestra la versión de hardware del dispositivo.
+* <Cmd sid='device.info.hwVersion' product='2' />: Permite comprobar la versión de hardware del dispositivo.
 
 :::info
 
-Si realizó cambios, haga clic en <Cmd sid='button.apply' product='2' />. Los cambios no guardados no se aplican al dispositivo.
+Si el usuario ha realizado cambios, haga clic en <Cmd sid='button.apply' product='2' />. Los cambios no se aplicarán al dispositivo si no se guardan.
 
 :::
 
 ## Cambiar el nombre del dispositivo
 
-Permite cambiar el nombre predeterminado del dispositivo. Ingrese el nombre del dispositivo en el campo <Cmd sid='device.info.name' product='2' />. El nombre del dispositivo puede tener hasta 48 caracteres. El nombre del dispositivo se usa para identificarlo en la lista de dispositivos.
+Permite cambiar el nombre predeterminado del dispositivo. Introduzca el nombre deseado del dispositivo en el campo <Cmd sid='device.info.name' product='2' />. Puede introducir un nombre de dispositivo de hasta 48 caracteres. El nombre del dispositivo puede tener hasta 48 caracteres y se usa para identificar el dispositivo en la lista de dispositivos.
 
 ## Cambiar el grupo del dispositivo
 
-Puede cambiar el grupo al que pertenece el dispositivo. Seleccione el grupo del dispositivo en el campo <Cmd sid='device.info.group' product='2' />.
+Permite cambiar el grupo al que pertenece el dispositivo. Seleccione el grupo de dispositivos deseado en el campo <Cmd sid='device.info.group' product='2' />.
 
 :::info
 
@@ -45,7 +45,7 @@ Para obtener más información sobre cómo crear, renombrar o eliminar grupos de
 
 ## Actualización de firmware
 
-Para ver la versión de firmware del dispositivo, revise el campo <Cmd sid='device.info.firmwareVersion' product='2' />. Para actualizar el firmware, haga clic en <Cmd sid='button.firmwareUpgrade' product='2' />.
+Puede comprobar la versión de firmware del dispositivo en la sección <Cmd sid='device.info.firmwareVersion' product='2' />. Haga clic en <Cmd sid='button.firmwareUpgrade' product='2' /> para actualizar el firmware.
 
 :::info
 
@@ -55,35 +55,35 @@ Para obtener más información sobre cómo actualizar el firmware del dispositiv
 
 ## Configurar la fecha y la hora del dispositivo
 
-Puede configurar la fecha y la hora del dispositivo con las opciones siguientes. 
+Permite configurar la fecha y la hora del dispositivo mediante las opciones siguientes. 
 
-* <Cmd sid='device.info.timeZone' product='2' />: Seleccione la zona horaria donde se encuentra el dispositivo.
+* <Cmd sid='device.info.timeZone' product='2' />: Permite seleccionar la zona horaria estándar donde se encuentra el dispositivo.
 
-* <Cmd sid='device.info.timeSync' product='2' />: Sincronice la hora del dispositivo con la hora del servidor **BioStar X**.
+* <Cmd sid='device.info.timeSync' product='2' />: Permite sincronizar la hora del dispositivo con el servidor **BioStar X**.
 
-* <Cmd sid='common.dst' product='2' />: Seleccione el horario de verano que se aplicará al dispositivo. Para agregar un nuevo horario de verano, consulte <DocLink docId='platform/biostar_x/settings-system-daylight-saving-time' />.
+* <Cmd sid='common.dst' product='2' />: Permite aplicar al dispositivo el horario de verano configurado por el usuario. Para agregar un nuevo horario de verano, consulte <DocLink docId='platform/biostar_x/settings-system-daylight-saving-time' />.
 
-* <Cmd sid='device.info.date' product='2' />: Configure manualmente la fecha y la hora del dispositivo. Después de configurar la fecha y la hora, haga clic en <Cmd sid='device.info.setTime' product='2' />.
+* <Cmd sid='device.info.date' product='2' />: Permite configurar manualmente la fecha y la hora del dispositivo. Después de configurar fecha y hora, haga clic en <Cmd sid='device.info.setTime' product='2' />.
 
   :::note
 
-  Esta función está disponible cuando no se selecciona la opción <Cmd sid='device.info.timeSync' product='2' />.
+  Esta función se puede utilizar cuando la opción <Cmd sid='device.info.timeSync' product='2' /> no está seleccionada.
 
   :::
 
-* <Cmd sid='common.dateFormat' product='2' />: Seleccione el formato de fecha que se muestra en el dispositivo.
+* <Cmd sid='common.dateFormat' product='2' />: Permite seleccionar el formato de fecha que se muestra en el dispositivo.
 
-* <Cmd sid='device.info.getTime' product='2' />: Obtiene la hora configurada en el dispositivo.
+* <Cmd sid='device.info.getTime' product='2' />: Permite obtener la hora configurada en el dispositivo.
 
 :::caution
 
-La fecha y la hora que configure se registran en el registro de eventos y en el registro en tiempo real. Si la fecha y la hora del dispositivo son incorrectas, los registros pueden registrarse de forma incorrecta.
+La fecha y la hora configuradas se registrarán en el registro de eventos y en tiempo real. Si la fecha y la hora del dispositivo son incorrectas, los registros pueden ser inexactos.
 
 :::
 
 ## Desbloquear el dispositivo
 
-Cuando el dispositivo está bloqueado por disparadores y acciones, haga clic en <Cmd sid='device.info.unlock' product='2' /> en el campo <Cmd sid='device.info.locked' product='2' />. El dispositivo está desbloqueado.
+Cuando el dispositivo esté bloqueado debido a condiciones de funcionamiento y acciones, haga clic en <Cmd sid='device.info.locked' product='2' /> <Cmd sid='device.info.unlock' product='2' /> para desbloquearlo. Permite desbloquear el dispositivo.
 
 :::info
 

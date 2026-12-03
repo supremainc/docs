@@ -1,0 +1,429 @@
+---
+id: manage-intrusion-zone
+title: Manage Intrusion Zones
+description: Learn how to set up intrusion zones in BioStar Air using an alarm panel connected to the CS-20, and set arm/disarm permissions and methods.
+---
+
+With an **intrusion zone**, you can arm or disarm an external alarm panel in BioStar Air and check whether each request succeeded from the status signals the panel sends. Users can arm or disarm with the devices and RFID cards they already use for access, without learning to use a separate alarm keypad or installing a separate alarm device next to the access device.
+
+In an intrusion zone, you set the following in one place.
+
+* **Protected doors** to block access while the zone is armed
+
+* **Users** (access levels) who can arm or disarm
+
+* **Devices** and **input methods** to use for arming and disarming
+
+* **CS-20 relays and inputs** connected to the alarm panel
+
+## Before you start {/* #beforeStart */}
+
+Before adding an intrusion zone, check the following.
+
+* **Alarm panel**: The panel must have an input that can arm and disarm through a dry contact relay pulse. It must also have a relay output that indicates whether the zone is armed.
+
+* **CoreStation 20 (CS-20)**: Connect the alarm panel to the CS-20 alarm relay and **Supervised Input**. The CS-20 continues to work as a door controller while connected to the alarm panel.
+
+* **Wiring**: Complete wiring between the alarm panel and the CS-20 first. For the control mode and wiring that suit your alarm panel, see <DocLink docId='platform/biostar_air/wiring-alarm-panel-to-cs20' />.
+
+* **Protected doors**: Register the doors to assign to the intrusion zone first. The following doors do not appear in the Protected Doors list.
+
+  * Doors already assigned to another intrusion zone
+
+  * Doors with neither an entry device nor an exit device
+
+  * Doors with one or more devices offline
+
+  * Doors whose device model or firmware version is not supported
+
+* **Arm/disarm permissions**: Create access levels in advance for users who arm or disarm.
+
+:::info
+
+* For more information about registering CoreStation 20 in BioStar Air, see <DocLink docId='platform/biostar_air/register-panels' />.
+
+* For more information about connecting the CoreStation 20 alarm relay and **Supervised Input**, see the [CoreStation 20 Installation Guide](/device/corestation_20/installation).
+
+* For more information about managing access levels, see <DocLink docId='platform/biostar_air/manage-access-level' />.
+
+:::
+
+### Supported devices {/* #supportedReaders */}
+
+This feature is available on the following devices compatible with BioStar Air. However, available methods vary by device model.
+
+<div className='table-fixed'>
+
+| Device | Card | PIN | On-screen buttons |
+| --- | :-: | :-: | :-: |
+| XPass 2 | ✔️ | Supported only on the XP2-GKDPB model | ❌ |
+| XPass D2 | ✔️ | Supported only on the XPD2-GKDB model | ❌ |
+| X-Station 2 | ✔️ | ❌ | ✔️ |
+| BioEntry W3 | ✔️ | ❌ | ❌ |
+| BioStation 3 | ✔️ | ❌ | ✔️ |
+
+</div>
+
+## View the intrusion zone list {/* #intrusionZoneList */}
+
+Click <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_intrusion_alarm_menu' product='air' /> in the left sidebar.
+
+<Image src='/img/air/bsair-zone-intrusion-list.png' />
+
+The list shows the intrusion zones configured for the site and the current state of each zone.
+
+* <Cmd sid='zone_name' product='air' />: The name of the intrusion zone.
+
+* <Cmd sid='current_state' product='air' />: The current state of the intrusion zone reported by the alarm panel, and when that state started. For the meaning of each state, see <DocLink inner='#zoneStatus' />.
+
+* <Cmd sid='protected_doors' product='air' />: The doors where access is blocked while the intrusion zone is armed.
+
+* <Cmd sid='associated_cs20' product='air' />: The CS-20 connected to the alarm panel.
+
+* <Cmd sid='zone_status_event' product='air' />: The most recent event in the intrusion zone.
+
+The following features are available at the top of the list.
+
+* <IcAirArm width='24px' height='24px' /> <Cmd sid='arm' product='air' /> / <IcAirDis width='24px' height='24px' /> <Cmd sid='disarm' product='air' />: Arms or disarms the selected intrusion zone. For more information, see <DocLink inner='#armDisarmFromWeb' />.
+
+* <IcAirZClear width='24px' height='24px' /> <Cmd sid='zone_status_clear_alarm' product='air' />: Clears the alarm for an intrusion zone in the Alarm state.
+
+* <IcAirSwch width='24px' height='24px' /> <Cmd sid='zone_status_force_switch' product='air' />: Forcibly switches the state of an intrusion zone that failed to arm or disarm.
+
+* <IcAirRevB width='24px' height='24px' /> <Cmd sid='zone_delete_btn' product='air' />: Deletes the selected intrusion zone.
+
+* <IcAirRef width='24px' height='24px' /> <Cmd sid='presence_refresh' product='air' />: Refreshes the list.
+
+## Add an intrusion zone {/* #addingIntrusionZone */}
+
+1. Click <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_intrusion_alarm_menu' product='air' /> in the left sidebar.
+
+2. Click <Cmd sid='add_intrusion_zone' product='air' /> in the upper-right corner of the screen.
+
+3. When the <Cmd sid='add_intrusion_zone' product='air' /> window appears, set the fields in the following order.
+
+<Steps>
+<Step>
+
+### <Cmd sid='intrusion_zone_basic_setup' product='air' className='normal' /> {/* #basicSetup */}
+
+In the <Cmd sid='intrusion_zone_basic_setup' product='air' /> section, enter the basic information for the intrusion zone.
+
+<Image src='/img/air/bsair-zone-intrusion-basic.png' />
+
+* <Cmd sid='intrusion_zone_current_state' product='air' />: The current state received from the alarm panel. This field is read-only.
+
+* <Cmd sid='zone_name' product='air' />: Enter the intrusion zone name. Use a name that makes the location easy to identify. Enter up to 32 characters.
+
+* <Cmd sid='description_column' product='air' />: Enter a description of up to 255 characters for the intrusion zone. This field is optional.
+
+* <Cmd sid='protected_doors' product='air' />: Select the doors or door groups to block access while the zone is armed. Users cannot access the selected doors while the zone is armed.
+
+* <Cmd sid='user_group_with_arm_permission' product='air' />: Select the access level whose users can arm or disarm. Users in this access level can arm or disarm using their RFID cards.
+
+* <Cmd sid='intrusion_arm_delay_time' product='air' />: Enter the delay time (seconds) to wait after an arm request until arming takes effect.
+
+* <Cmd sid='intrusion_disarm_delay_time' product='air' />: Enter the delay time (seconds) to wait after a disarm request until disarming takes effect.
+
+:::info
+
+You can set <Cmd sid='intrusion_arm_delay_time' product='air' /> and <Cmd sid='intrusion_disarm_delay_time' product='air' /> to up to 60 seconds.
+
+:::
+
+</Step>
+<Step>
+
+### <Cmd sid='alarm_panel_control' product='air' className='normal' /> {/* #alarmPanelControl */}
+
+In the <Cmd sid='alarm_panel_control' product='air' /> section, specify the CoreStation 20 (CS-20), relays, and inputs connected to the alarm panel. These settings must match the actual wiring.
+
+<Image src='/img/air/bsair-zone-intrusion-config-alarm-panel.png' />
+
+* <Cmd sid='cs20_controller' product='air' />: Select the CS-20 connected to the alarm panel.
+
+* <Cmd sid='control_mode' product='air' />: Select the control mode that matches the alarm panel input method.
+
+  * <Cmd sid='keyswitch_toggle_relay' product='air' />: Select this option when the alarm panel has only one keyswitch input. Each time the relay sends a pulse, the state alternates between armed and disarmed.
+
+  * <Cmd sid='dual_relay_arm_disarm' product='air' />: Select this option when the alarm panel has separate inputs for arming and disarming. You can select this option only if the CS-20 has two unused alarm relays.
+
+* <Cmd sid='relay_configuration' product='air' />: Assign relays based on the selected control mode.
+
+  * <Cmd sid='toggle_relay' product='air' />: In <Cmd sid='keyswitch_toggle_relay' product='air' /> mode, select the relay to send a pulse to the alarm panel.
+
+    <Image src='/img/air/bsair-zone-intrusion-config-alarm-panel-key-switch.png' />
+
+  * <Cmd sid='arm_relay' product='air' /> / <Cmd sid='disarm_relay' product='air' />: In <Cmd sid='dual_relay_arm_disarm' product='air' /> mode, select the relays to send the arm and disarm signals, respectively.
+
+    <Image src='/img/air/bsair-zone-intrusion-config-alarm-panel-dual-relay.png' />
+
+  * <Cmd sid='pulse_duration' product='air' />: Enter the time the relay holds the pulse, from 0.1 to 10 seconds. See the alarm panel manual for the required value. In <Cmd sid='dual_relay_arm_disarm' product='air' /> mode, set each relay separately.
+
+  * <Cmd sid='confirmation_timeout' product='air' />: The maximum time (seconds) to wait for the alarm panel status signal after sending a command. If the status does not change within this time, BioStar Air treats the request as failed.
+
+* <Cmd sid='alarm_status_input' product='air' />: Select the CS-20 **Supervised Input** connected to the alarm panel status relay output.
+
+* <Cmd sid='input_state_mapping' product='air' />: Select whether the status relay closes or opens when the alarm panel is armed.
+
+  * <Cmd sid='closed_means_armed_no' product='air' />: If the status relay closes, BioStar Air considers the alarm panel armed.
+
+  * <Cmd sid='open_means_armed_nc' product='air' />: If the status relay opens, BioStar Air considers the alarm panel armed.
+
+:::info
+
+After sending a command through a relay, BioStar Air checks the actual status of the alarm panel through the **Supervised Input**. Because the relay pulse is only a command, the intrusion zone state changes only when the **Supervised Input** confirms the status change.
+
+:::
+
+</Step>
+<Step>
+
+### <Cmd sid='intrusion_zone_arm_method' product='air' className='normal' /> {/* #armDisarmMethod */}
+
+In the <Cmd sid='intrusion_zone_arm_method' product='air' /> section, specify the cards and devices to use for arming and disarming.
+
+<Image src='/img/air/bsair-zone-intrusion-alrm-disarm.png' />
+
+#### <Cmd sid='card' product='air' className='normal' />
+
+Enroll a dedicated card to use when you start arming and disarming. You must enroll this card unless you use only the on-screen buttons on BioStation 3 or X-Station 2.
+
+1. Click <Cmd sid='add_btn' product='air' /> to the right of <Cmd sid='card' product='air' />.
+
+2. Select the card type (<Cmd sid='rf_card_type_csn' product='air' /> or <Cmd sid='rf_card_type_wiegand' product='air' />), and enter the card information.
+
+   <Image src='/img/air/bsair-zone-intrusion-alrm-disarm-add-card.png' className='none' width='70%' />
+
+3. To save the card information you entered, click <Cmd sid='save_btn' product='air' />.
+
+:::note
+
+**To arm or disarm with a PIN**
+
+On XP2-GKDPB or XPD2-GKDB devices, you can use a PIN instead of a card.
+
+1. Enroll the PIN to use as the <Cmd sid='rf_card_type_csn' product='air' /> card number.
+
+2. In the device settings, enable the <Cmd sid='keypad_use_rf_card_number' product='air' /> option.
+
+The user enters the PIN on the device, presses the **#** key, and then authenticates with their RFID card.
+
+For more information about device settings, see <DocLink docId='platform/biostar_air/device-info-settings#xpass2' /> (XPass 2).
+
+:::
+
+#### <Cmd sid='arm_disarm_devices' product='air' className='normal' />
+
+Specify the devices to use for arming and disarming.
+
+1. Click <Cmd sid='add_btn' product='air' /> to the right of <Cmd sid='arm_disarm_devices' product='air' />.
+
+2. When the <Cmd sid='add_device' product='air' /> window appears, set the following fields.
+
+   <Image src='/img/air/bsair-zone-intrusion-alrm-disarm-add-device.png' width='50%' />
+
+   * <Cmd sid='device_column' product='air' />: Select the device to use for arming and disarming. Only devices installed on the protected doors are available.
+
+   * <Cmd sid='arm_type' product='air' />: Select the actions available on the selected device.
+
+   * <Cmd sid='input_type' product='air' />: Select the method to start arming and disarming.
+
+3. Click <Cmd sid='save_btn' product='air' />.
+
+:::info
+
+Use the <Cmd sid='key' product='air' /> option when you press the on-screen button (BioStation 3, X-Station 2) or enter a card number on a keypad (XP2-GKDPB, XPD2-GKDB).
+
+:::
+
+</Step>
+<Step>
+
+### Save an intrusion zone {/* #saveIntrusionZone */}
+
+After you complete all settings, click <Cmd sid='save_btn' product='air' />.
+
+:::caution
+
+* When you save the intrusion zone, BioStar Air sends the settings to the devices on the protected doors. You cannot edit the intrusion zone while the device is syncing.
+
+* You cannot save an intrusion zone with a duplicate name, or if the selected door is assigned to another intrusion zone.
+
+:::
+
+</Step>
+</Steps>
+
+## Arm and disarm {/* #armDisarm */}
+
+### Arm and disarm from a device {/* #armDisarmFromReader */}
+
+Users can arm or disarm using the following methods on devices specified in <Cmd sid='arm_disarm_devices' product='air' />. For all methods, users must authenticate with their RFID card at the end.
+
+| Method | How to use | Supported devices |
+| --- | --- | --- |
+| Card | Tap the arm/disarm card on the device, and then authenticate with your RFID card. | XPass 2, XPass D2, X-Station 2, BioEntry W3, BioStation 3 |
+| PIN | Enter the PIN, press the **#** key, and then authenticate with your RFID card. | XP2-GKDPB, XPD2-GKDB |
+| On-screen buttons | On the screen, tap **Arm** or **Disarm**, and then authenticate with your RFID card. | X-Station 2, BioStation 3 |
+
+:::info
+
+To learn how users arm or disarm from a device, see <DocLink docId='platform/biostar_air/arm-disarm-alarm-with-reader' />.
+
+:::
+
+### Arm and disarm in the Admin Portal {/* #armDisarmFromWeb */}
+
+In the [BioStar Air Admin Portal](https://admin.biostarair.com), administrators can directly arm or disarm an intrusion zone.
+
+1. Click <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_intrusion_alarm_menu' product='air' /> in the left sidebar.
+
+2. In the list, select the checkbox for the intrusion zone to arm or disarm. You can select one or more intrusion zones.
+
+3. Click <Cmd sid='arm' product='air' /> or <Cmd sid='disarm' product='air' /> at the top of the list.
+
+   <Image src='/img/air/bsair-zone-intrusion-list-alrm-disarm.png' />
+
+4. When the confirmation message appears, click <Cmd sid='btn_yes' product='air' />.
+
+5. In the list, make sure the state in the <Cmd sid='current_state' product='air' /> column changes to <Cmd sid='zone_status_armed' product='air' /> or <Cmd sid='zone_status_disarmed' product='air' />.
+
+### Arm and disarm from the app {/* #armDisarmFromApp */}
+
+An administrator can select an intrusion zone in the BioStar Air app to arm or disarm it. The app does not require RFID card authentication, and only master administrators and administrators can use it.
+
+<Columns>
+<Column className='width--40'>
+
+<Image src='/img/air/bsair-app-zone-intrusion-arm-disarm.png' className='none' />
+
+</Column>
+<Column className='padding--l40'>
+
+1. Log in to the BioStar Air app.
+
+2. Tap <Cmd sid='site_setting_tab_management' product='air' /> at the bottom of the screen.
+
+3. Tap the <Cmd sid='zone_intrusion_alarm_menu' product='air' /> card.
+
+4. In the intrusion zone list, tap and hold the zone to arm or disarm.
+
+5. Tap <Cmd sid='arm' product='air' /> or <Cmd sid='disarm' product='air' />.
+
+</Column>
+</Columns>
+
+## Intrusion zone states {/* #zoneStatus */}
+
+The intrusion zone state changes based on the status signal from the alarm panel and the device response.
+
+<Image src='/img/air/bsair-zone-intrusion-list-alarm-status.png' />
+
+| State | Meaning | Trigger condition | Next state |
+| --- | --- | --- | --- |
+| <Cmd sid='zone_status_disarmed' product='air' /> | Normal, disarmed state | Disarm succeeds / Intrusion zone is first created | Arm succeeds → <Cmd sid='zone_status_armed' product='air' /> |
+| <Cmd sid='zone_status_armed' product='air' /> | Normal, armed state | Arm succeeds | Alarm triggered → <Cmd sid='zone_status_alarm' product='air' /> |
+| <Cmd sid='zone_status_alarm' product='air' /> | Alarm triggered while armed | An alarm is triggered while armed (for example, a door opens) | Clear the alarm in the Admin Portal → <Cmd sid='zone_status_armed' product='air' /><br />Disarm succeeds → <Cmd sid='zone_status_disarmed' product='air' /> |
+| <Cmd sid='zone_status_arm_error' product='air' /> | Arm failed state | Alarm panel or device does not respond<br />Firmware or user synchronization is in progress | Recovery → <Cmd sid='zone_status_armed' product='air' /><br />Disarm succeeds → <Cmd sid='zone_status_disarmed' product='air' /> |
+| <Cmd sid='zone_status_disarm_error' product='air' /> | Disarm failed state | Alarm panel or device does not respond<br />Firmware or user synchronization is in progress | Recovery → <Cmd sid='zone_status_disarmed' product='air' /><br />Arm succeeds → <Cmd sid='zone_status_armed' product='air' /> |
+| <Cmd sid='zone_status_alarm_activating_error' product='air' /> | Alarm activation failed on some devices | Some devices are offline, so the alarm command cannot be delivered | Recovery → <Cmd sid='zone_status_alarm' product='air' /> |
+| <Cmd sid='zone_status_alarm_clearing_error' product='air' /> | Alarm clearing failed on some devices | Some devices are offline, so the clear alarm command cannot be delivered | Recovery → Previous target state (<Cmd sid='zone_status_armed' product='air' /> or <Cmd sid='zone_status_disarmed' product='air' />) |
+
+:::info
+
+In an error state, when a device comes back online or the task completes, the intrusion zone changes to the last requested target state (<Cmd sid='zone_status_armed' product='air' /> or <Cmd sid='zone_status_disarmed' product='air' />).
+
+:::
+
+### Device armed indicator {/* #deviceIndicator */}
+
+import CheckStatus from './_bsair-zone-intrusion-armed-status.mdx';
+
+<CheckStatus />
+
+## Clear alarm and force switch {/* #clearAlarmForceSwitch */}
+
+### Clear alarm {/* #clearAlarm */}
+
+To clear an alarm when the intrusion zone is in the <Cmd sid='zone_status_alarm' product='air' /> state, follow these steps. When you clear the alarm, the intrusion zone switches to the <Cmd sid='zone_status_armed' product='air' /> state.
+
+1. In the list, select the checkbox of the intrusion zone to clear.
+
+2. Click <IcAirZClear /> <Cmd sid='zone_status_clear_alarm' product='air' /> at the top of the list.
+
+### Force switch {/* #forceSwitch */}
+
+If arming or disarming fails, the intrusion zone remains in an error state. In an error state, you cannot send the next request or edit the intrusion zone, so try again or use <Cmd sid='zone_status_force_switch' product='air' /> to clear the state.
+
+1. In the list, select the checkbox of the intrusion zone to switch.
+
+2. Click <IcAirSwch /> <Cmd sid='zone_status_force_switch' product='air' /> at the top of the list.
+
+3. When the confirmation message appears, click <Cmd sid='btn_yes' product='air' />.
+
+:::caution
+
+A force switch can leave the intrusion zone, alarm panel, and protected door devices in different states. Before you force a switch, check the current state of the alarm panel and devices.
+
+:::
+
+## Edit an intrusion zone {/* #editIntrusionZone */}
+
+1. Click the intrusion zone to edit in the list.
+
+2. When the <Cmd sid='edit_intrusion_zone' product='air' /> window appears, edit the required fields. For descriptions of each field, see <DocLink inner='#addingIntrusionZone' />.
+
+   <Image src='/img/air/bsair-zone-intrusion-edit.png' />
+
+3. Click <Cmd sid='save_btn' product='air' />.
+
+:::info
+
+You cannot edit an intrusion zone in the following states.
+
+* <Cmd sid='zone_status_armed' product='air' />: Disarm the intrusion zone first.
+
+* Processing an arm or disarm request: Wait until the request completes.
+
+* Arm or disarm failed: Try again, or clear the state with <DocLink inner='#forceSwitch' />.
+
+* <Cmd sid='zone_status_alarm' product='air' /> or alarm activation or clearing failed: Clear the alarm first.
+
+:::
+
+## Delete an intrusion zone {/* #deleteIntrusionZone */}
+
+1. Select the checkbox for the intrusion zone to delete in the list. You can select one or more intrusion zones.
+
+2. Click <IcAirRevB /> <Cmd sid='zone_delete_btn' product='air' /> at the top of the list.
+
+3. When the confirmation message appears, click <Cmd sid='zone_delete_btn' product='air' />.
+
+:::info
+
+* Deletion is irreversible. Doors and devices assigned to an intrusion zone are not deleted from the site.
+
+* You cannot delete an intrusion zone in the <Cmd sid='zone_status_armed' product='air' /> or <Cmd sid='zone_status_alarm' product='air' /> state. Try again when the intrusion zone is in the <Cmd sid='zone_status_disarmed' product='air' /> state.
+
+* Intrusion zones that include an unreachable device are skipped and not deleted.
+
+:::
+
+## Limitations {/* #limitations */}
+
+* You can connect the alarm panel only through CoreStation 20 (CS-20). BioStar Air sends commands through the CS-20 alarm relay and reads the alarm panel status through **Supervised Input**.
+
+* The alarm panel must be able to arm and disarm through a dry contact relay pulse, and must have a relay output that reports its status.
+
+* To edit an armed intrusion zone, disarm it first.
+
+* If arm or disarm fails, try again or clear the state with <Cmd sid='zone_status_force_switch' product='air' /> before sending the next request.
+
+* You cannot arm if the alarm panel status is unknown or the device firmware is not supported.
+
+* When you arm, if some devices on the protected door are offline, those devices are not protected until they reconnect to the network. Online devices are protected immediately.
+
+* Entering the arm/disarm card number on a keypad is available only on the keypad models (XP2-GKDPB, XPD2-GKDB).
+
+* While armed, access is denied at protected doors and is recorded as <Cmd sid='event_alarm_option_access_denied' product='air' /> in the event log.

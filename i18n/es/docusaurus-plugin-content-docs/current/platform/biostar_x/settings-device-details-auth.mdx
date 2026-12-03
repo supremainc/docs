@@ -1,6 +1,6 @@
 ---
 id: settings-device-details-auth
-title: Configurar Autenticación
+title: Configuración de Autenticación
 description: Aprenda a configurar varias opciones relacionadas con la autenticación de usuarios en el dispositivo.
 keywords:
   - Dispositivo
@@ -9,7 +9,7 @@ keywords:
 
 import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-force.mdx';
 
-Aprenda a configurar varias opciones relacionadas con la autenticación de usuarios en el dispositivo. La sección <Cmd sid='device.info.authentication' product='2' /> le guía a través de los métodos de autenticación y las opciones clave de autenticación que el dispositivo admite. Tenga en cuenta que los cambios que realice se aplican al dispositivo real. Revise las funciones y precauciones de cada opción y, luego, configure una política de autenticación para su entorno.
+Aprenda a configurar varias opciones relacionadas con la autenticación de usuarios en el dispositivo. La sección <Cmd sid='device.info.authentication' product='2' /> ofrece información paso a paso sobre los métodos de autenticación y las principales opciones de autenticación compatibles con el dispositivo. Tenga en cuenta que los cambios que realice se aplican al dispositivo real. Revise las funciones y precauciones de cada opción y, luego, configure una política de autenticación para su entorno.
 
 :::info
 
@@ -19,7 +19,7 @@ Aprenda a configurar varias opciones relacionadas con la autenticación de usuar
 
 :::
 
-## Configurar métodos de autenticación {/* #howToAuth */}
+## Ajustes del método de autenticación {/* #howToAuth */}
 
 Configure el modo de autenticación del dispositivo, los permisos, la autenticación en servidor y el tiempo de espera de autenticación.
 
@@ -31,7 +31,7 @@ Configure el modo de autenticación del dispositivo, los permisos, la autenticac
 
   * Para eliminar un modo de autenticación agregado, haga clic en <IcTrash2 />.
 
-* <Cmd sid='device.info.usersHaveFullAccess' product='2' />: Otorgue todos los permisos de acceso a los usuarios registrados en el dispositivo sin configurar grupos de acceso.
+* <Cmd sid='device.info.usersHaveFullAccess' product='2' />: Otorga todos los permisos de acceso a los usuarios registrados en el dispositivo sin definir la configuración del grupo de acceso.
 
   :::info
 
@@ -39,13 +39,13 @@ Configure el modo de autenticación del dispositivo, los permisos, la autenticac
 
   :::
 
-* <Cmd sid='device.info.authTimeout' product='2' />: Establezca el tiempo de espera para autenticar la segunda credencial cuando use varias credenciales en la opción <Cmd sid='device.info.authenticationMode' product='2' />. Si la credencial no se autentica dentro del tiempo especificado, la autenticación fallará.
+* <Cmd sid='device.info.authTimeout' product='2' />: Configure el tiempo de espera para autenticar la segunda credencial cuando utiliza varias credenciales en <Cmd sid='device.info.authenticationMode' product='2' />. Si la credencial no se autentica dentro del tiempo especificado, la autenticación fallará.
 
 * <Cmd sid='common.serverMatching' product='2' />
 
-  * <Cmd sid='common.active' product='2' />: Activa la función de coincidencia en el servidor. Configure la función de coincidencia en el servidor para autenticar con la información de usuario almacenada en el servidor donde está instalado **BioStar X**.
+  * <Cmd sid='common.active' product='2' />: Activa la autenticación en servidor. Configure la función de autenticación en servidor para autenticar con la información de usuario almacenada en el servidor donde está instalado **BioStar X**.
 
-  * <Cmd sid='common.inactive' product='2' />: Desactiva la función de coincidencia en el servidor. En este caso, la autenticación se realiza utilizando la información de usuario registrada en el dispositivo.
+  * <Cmd sid='common.inactive' product='2' />: Desactiva la autenticación en servidor. En este caso, la autenticación se realiza utilizando la información de usuario registrada en el dispositivo.
 
   <details>
 
@@ -97,11 +97,11 @@ Configure el modo de autenticación del dispositivo, los permisos, la autenticac
 
   * <Cmd sid='device.faceDetectionLevel.none' product='2' />: No usa la detección facial.
 
-  :::info
+    :::info
 
-  BioStation A2 admite esta opción.
+    BioStation A2 admite esta opción.
 
-  :::
+    :::
 
 * <Cmd sid='device.info.userIdDisplay' product='2' />: Establezca si desea mostrar u ocultar el ID de usuario que aparece en el dispositivo después de una autenticación correcta.
 
@@ -113,7 +113,7 @@ Configure el modo de autenticación del dispositivo, los permisos, la autenticac
 
 * <Cmd sid='device.info.authFailLockout.label' product='2' />: Si la autenticación falla repetidamente en poco tiempo, el dispositivo se bloquea durante un período determinado. Esto bloquea ataques de fuerza bruta. Cuando esta opción se establece en <Cmd sid='device.info.enable' product='2' />, puede configurar las siguientes opciones. El valor predeterminado es <Cmd sid='device.info.disable' product='2' />.
 
-  * <Cmd sid='device.info.authFailLockout.maxAttempts' product='2' />: Establezca la cantidad de fallas de autenticación permitidas antes del bloqueo, de 3 a 15. El valor predeterminado es de cinco intentos.
+  * <Cmd sid='device.info.authFailLockout.maxAttempts' product='2' />: Establezca la cantidad de fallas de autenticación permitidas antes del bloqueo, de 3 a 15. El valor predeterminado es 5 intentos.
 
   * <Cmd sid='device.info.authFailLockout.monitoringWindow' product='2' />: Establezca la ventana de tiempo para contar fallas de autenticación, de 30 a 300 segundos. El valor predeterminado es 60 segundos.
 
@@ -127,11 +127,11 @@ Configure el modo de autenticación del dispositivo, los permisos, la autenticac
 
     :::
 
-  * <Cmd sid='device.info.authFailLockout.resetTime.label' product='2' />: Si no ocurren fallas adicionales dentro de este tiempo después de la última falla de autenticación, el dispositivo inicializa el conteo acumulado de fallas. Establezca un valor de 600 a 3,600 segundos. El valor predeterminado es 1,800 segundos.
+  * <Cmd sid='device.info.authFailLockout.resetTime.label' product='2' />: Si no ocurren fallas adicionales dentro de este tiempo después de la última falla, el dispositivo inicializa el conteo acumulado de fallas. Establezca un valor de 600 a 3,600 segundos. El valor predeterminado es 1,800 segundos.
 
   :::info
 
-  * Cuando el dispositivo está bloqueado, cambiar <Cmd sid='device.info.authFailLockout.label' product='2' /> a <Cmd sid='device.info.disable' product='2' /> y guardar lo desbloquea de inmediato. Sin embargo, cambiar <Cmd sid='device.info.authFailLockout.secondLockout' product='2' /> a <Cmd sid='device.info.disable' product='2' /> y guardar no desbloquea el dispositivo.
+  * Si el dispositivo está bloqueado, cambie <Cmd sid='device.info.authFailLockout.label' product='2' /> a <Cmd sid='device.info.disable' product='2' /> y guarde. El dispositivo se desbloquea de inmediato. Sin embargo, cambiar <Cmd sid='device.info.authFailLockout.secondLockout' product='2' /> a <Cmd sid='device.info.disable' product='2' /> y guardar no desbloquea el dispositivo.
 
   * La versión de firmware v1.5.0 o posterior de BioStation 3 admite la opción <Cmd sid='device.info.authFailLockout.label' product='2' />.
 
@@ -155,37 +155,37 @@ Configure el modo de autenticación del dispositivo en la opción <Cmd sid='devi
 
 :::info
 
-Si el horario que necesita no está en la opción <Cmd sid='schedule.schedule' product='2' />, haga clic en <IcAdd/> <Cmd sid='schedule.addNewSchedule' product='2' />. Agregue un nuevo horario. Para obtener más información sobre la configuración de horarios, consulte <DocLink docId='platform/biostar_x/settings-schedule' />.
+Si el horario no está disponible en la opción <Cmd sid='schedule.schedule' product='2' />, haga clic en <IcAdd/> <Cmd sid='schedule.addNewSchedule' product='2' />. Agregue un nuevo horario. Para obtener más información sobre la configuración de horarios, consulte <DocLink docId='platform/biostar_x/settings-schedule' />.
 
 :::
 
 ## Configuración de autenticación de huellas dactilares
 
-En el grupo <Cmd sid='device.info.fingerprint' product='2' />, configure los detalles para la autenticación de huella dactilar del dispositivo.
+En el grupo <Cmd sid='device.info.fingerprint' product='2' />, configure los detalles de la autenticación de huellas dactilares del dispositivo.
 
 <Image src='/img/biostarx-setting-device-detail-fingerprint.png' />
 
 * <Cmd sid='device.info.securityLevel' product='2' />: Establezca el nivel de seguridad utilizado para autenticar huellas dactilares. Los niveles de seguridad más altos incrementan la [tasa de rechazo falso (FRR)](../../reference/glossary#frr) pero disminuyen la [tasa de aceptación falsa (FAR)](../../reference/glossary#far).
 
-* <Cmd sid='device.info.scanTimeout' product='2' />: Establezca el tiempo de espera del escaneo de huella dactilar. Si el dispositivo no escanea una huella dactilar dentro del tiempo establecido, la autenticación falla.
+* <Cmd sid='device.info.scanTimeout' product='2' />: Establezca el tiempo de espera para el escaneo de huellas dactilares. Si el dispositivo no escanea una huella dactilar dentro del tiempo establecido, la autenticación falla.
 
 * <Cmd sid='device.info.sensorSensitivity' product='2' />: Establezca la sensibilidad del sensor de reconocimiento de huellas dactilares. Para obtener información de huellas dactilares más precisa, establezca una sensibilidad más alta.
 
-* <Cmd sid='device.info.1NFastMode' product='2' />: Configure el rendimiento de la autenticación por huella dactilar. Al seleccionar <Cmd sid='common.auto' product='2' /> se establece el rendimiento de autenticación según el número total de plantillas de huellas dactilares registradas en el dispositivo.
+* <Cmd sid='device.info.1NFastMode' product='2' />: Configure el rendimiento de la autenticación por huella dactilar. Cuando se selecciona <Cmd sid='common.auto' product='2' />, el dispositivo ajusta el rendimiento de la autenticación según el número total de plantillas de huellas dactilares enroladas en el dispositivo.
 
 * <Cmd sid='device.info.templateFormat' product='2' />: Muestra el formato de plantilla de huella dactilar configurado.
 
 * <Cmd sid='device.info.matchingTimeout' product='2' />: Establezca el tiempo de espera para la comparación de huellas dactilares. Si la autenticación no se completa dentro del tiempo establecido, la autenticación falla.
 
-* <Cmd sid='device.info.viewImage' product='2' />: Muestra la imagen de la huella dactilar en la pantalla durante la autenticación por huella dactilar.
+* <Cmd sid='device.info.viewImage' product='2' />: Muestra las imágenes de huellas dactilares en la pantalla durante la autenticación.
 
 * <Cmd sid='device.info.sensorMode' product='2' />: Establezca el modo de funcionamiento del sensor de huellas dactilares.
 
-  * <Cmd sid='device.sensorMode.autoOn' product='2' />: El sensor de huellas dactilares se enciende cuando detecta el dedo de un usuario.
+  * <Cmd sid='device.sensorMode.autoOn' product='2' />: El sensor de huellas dactilares se enciende cuando detecta un dedo.
 
   * <Cmd sid='device.sensorMode.alwaysOn' product='2' />: El sensor de huellas dactilares está siempre encendido.
 
-* <Cmd sid='device.info.advancedEnrollment' product='2' />: Verifica la calidad de las huellas dactilares escaneadas para almacenar información de huella dactilar de alta calidad. Cuando esta opción se establece en <Cmd sid='common.use' product='2' />, el dispositivo notifica al usuario cuando la calidad de la huella dactilar es baja y ayuda al usuario a escanear la huella correctamente.
+* <Cmd sid='device.info.advancedEnrollment' product='2' />: Comprueba la calidad de las huellas dactilares escaneadas para guardar información de huellas dactilares de alta calidad. Cuando esta opción se establece en <Cmd sid='common.use' product='2' />, el dispositivo notifica al usuario cuando la calidad de la huella dactilar es baja y ayuda al usuario a escanear la huella correctamente.
 
 * <Cmd sid='device.info.fingerprintLFD' product='2' />: Establezca el nivel para la detección de [huellas dactilares falsas](../../reference/glossary#fake_fp). Niveles más altos de detección de huellas falsas también pueden aumentar las tasas de rechazo de las huellas reales.
 
@@ -197,9 +197,9 @@ En el grupo <Cmd sid='device.info.fingerprint' product='2' />, configure los det
 
 * Cambiar la opción <Cmd sid='device.info.templateFormat' product='2' /> en los ajustes de autenticación por huella digital hará que todas las huellas almacenadas previamente queden inutilizables. Asegúrese de seleccionar una plantilla en la opción <Cmd sid='device.info.templateFormat' product='2' /> antes de enrolar las huellas del usuario.
 
-* La opción <Cmd sid='device.info.viewImage' product='2' /> es compatible con BioStation 3 Max (BS3M-ODB, BS3M-OAPB), X-Station 2 (XS2-ODPB, XS2-OAPB) y FaceStation F2 (FSF2-ODB). También es compatible con BioLite N2, BioStation L2, BioStation A2 y BioStation 2.
+* La opción <Cmd sid='device.info.viewImage' product='2' /> es compatible con BioStation 3 Max (BS3M-ODB, BS3M-OAPB), X-Station 2 (XS2-ODPB, XS2-OAPB), FaceStation F2 (FSF2-ODB), BioLite N2, BioStation L2, BioStation A2 y BioStation 2.
 
-* La opción <Cmd sid='device.info.fingerprintLFD' product='2' /> es compatible con BioStation 3 Max (BS3M-ODB, BS3M-OAPB), X-Station 2 (XS2-ODPB, XS2-OAPB) y FaceStation F2 (FSF2-ODB). También es compatible con BioLite N2, BioStation L2, BioStation A2 y BioEntry W2.
+* La opción <Cmd sid='device.info.fingerprintLFD' product='2' /> es compatible con BioStation 3 Max (BS3M-ODB, BS3M-OAPB), X-Station 2 (XS2-ODPB, XS2-OAPB), FaceStation F2 (FSF2-ODB), BioLite N2, BioStation L2, BioStation A2 y BioEntry W2.
 
 :::
 
@@ -215,7 +215,7 @@ En el grupo <Cmd sid='user.credential.face' product='2' /> o <Cmd sid='user.cred
 
 * <Cmd sid='device.info.motionSensor' product='2' />: Define la sensibilidad para detectar movimiento alrededor del dispositivo.
 
-* <Cmd sid='device.authmode.settings.ambientBrightness' product='2' />: Detecta el brillo alrededor del dispositivo y ajusta la intensidad del LED IR.
+* <Cmd sid='device.authmode.settings.ambientBrightness' product='2' />: Detecta el brillo ambiental alrededor del dispositivo y ajusta la intensidad del LED IR.
 
 * <Cmd sid='device.info.faceLFD' product='2' />: Ajusta el nivel de detección de rostros falsos. Incrementar el nivel de detección de registros faciales falsos puede aumentar la tasa de rechazo de rostros reales.
 
@@ -231,19 +231,19 @@ En el grupo <Cmd sid='user.credential.face' product='2' /> o <Cmd sid='user.cred
 
 * <Cmd sid='device.info.faceDetectSetting' product='2' />: Configura el entorno para detectar el rostro del usuario durante la autenticación facial.
 
-  * <Cmd sid='device.info.faceMaxRotation' product='2' />: Establece el ángulo máximo permitido de rotación del rostro.
+  * <Cmd sid='device.info.faceMaxRotation' product='2' />: Define el ángulo máximo de rotación permitido para el rostro.
 
   * <Cmd sid='device.info.faceDetectDist' product='2' />: Define las distancias mínima y máxima para detectar rostros.
 
   * <Cmd sid='device.info.faceWideSearch' product='2' />: Para detectar rostros en toda la vista de la cámara, configure esta opción en <Cmd sid='common.on' product='2' />.
 
-* <Cmd sid='device.info.faceOperationMode' product='2' />: Establece el modo de funcionamiento del dispositivo para la autenticación facial.
+* <Cmd sid='device.info.faceOperationMode' product='2' />: Define el modo de operación del dispositivo durante la autenticación facial.
 
   * <Cmd sid='device.info.face.operation_mode.enable' product='2' />: Realiza emparejamiento visual e infrarrojo para mejorar la precisión de la autenticación facial.
 
   * <Cmd sid='device.info.face.operation_mode.disable' product='2' />: Autentica a los usuarios rápidamente mientras caminan dentro del rango de autenticación del dispositivo.
 
-* <Cmd sid='device.info.faceFakeDetection' product='2' />: Actívala para evitar la autenticación del usuario con rostros falsos, como fotografías. Esta opción se habilita cuando la opción <Cmd sid='device.info.faceOperationMode' product='2' /> está configurada en <Cmd sid='device.info.face.operation_mode.enable' product='2' />.
+* <Cmd sid='device.info.faceFakeDetection' product='2' />: Evita la autenticación de usuarios mediante rostros falsos, como fotografías. Esta opción se habilita cuando la opción <Cmd sid='device.info.faceOperationMode' product='2' /> está configurada en <Cmd sid='device.info.face.operation_mode.enable' product='2' />.
 
 * <Cmd sid='device.info.storeVisualFaceImage' product='2' />: Almacena tanto la imagen facial real como una plantilla que contiene únicamente los datos de las características extraídas. Para evitar almacenar la imagen real, desactive esta configuración.
 
@@ -253,13 +253,13 @@ En el grupo <Cmd sid='user.credential.face' product='2' /> o <Cmd sid='user.cred
 
   :::note
 
-  Este ajuste se aplica a <Cmd sid='device.info.antiTailgating.label' product='2' /> y <Cmd sid='device.info.multiFaceAuth.label' product='2' />, independientemente de la opción que active.
+  Este ajuste se aplica a <Cmd sid='device.info.antiTailgating.label' product='2' /> y <Cmd sid='device.info.multiFaceAuth.label' product='2' />, independientemente de la opción que habilite.
 
   :::
 
 * <Cmd sid='device.info.antiTailgating.label' product='2' />: Si la cámara detecta dos o más rostros al mismo tiempo dentro del rango de captura de la cámara del dispositivo, lo considera tailgating y detiene la autenticación.
 
-* <Cmd sid='device.info.multiFaceAuth.label' product='2' />: Autentica los rostros de varios usuarios en secuencia dentro de la vista de la cámara.
+* <Cmd sid='device.info.multiFaceAuth.label' product='2' />: Autentica a varios usuarios en secuencia dentro de la vista de la cámara.
 
   :::note
 
@@ -267,7 +267,7 @@ En el grupo <Cmd sid='user.credential.face' product='2' /> o <Cmd sid='user.cred
 
   * Cuando esta opción está configurada en <Cmd sid='common.use' product='2' />, el dispositivo usa solo autenticación facial, independientemente de la configuración de <Cmd sid='device.info.authenticationMode' product='2' />.
 
-  * Los dispositivos que usan esta opción no pueden usar las funciones <Cmd sid='device.info.tna' product='2' /> ni <Cmd sid='device.info.serverPrivateMsg' product='2' />.
+  * Los dispositivos que usan esta opción no pueden usar <Cmd sid='device.info.tna' product='2' /> ni <Cmd sid='device.info.serverPrivateMsg' product='2' />.
 
   :::
 
@@ -285,7 +285,7 @@ En el grupo <Cmd sid='user.credential.face' product='2' /> o <Cmd sid='user.cred
 
 * Las opciones <Cmd sid='device.info.reauthPrevention' product='2' /> y <Cmd sid='device.info.multiFaceAuth.label' product='2' /> solo pueden configurarse en el dispositivo maestro. La opción <Cmd sid='device.info.antiTailgating.label' product='2' /> puede configurarse por separado en los dispositivos maestro y esclavo.
 
-* El soporte para las opciones <Cmd sid='device.info.reauthPrevention' product='2' />, <Cmd sid='device.info.antiTailgating.label' product='2' /> y <Cmd sid='device.info.multiFaceAuth.label' product='2' /> puede variar según el modelo del dispositivo y la versión de firmware.
+* El soporte para <Cmd sid='device.info.reauthPrevention' product='2' />, <Cmd sid='device.info.antiTailgating.label' product='2' /> y <Cmd sid='device.info.multiFaceAuth.label' product='2' /> puede variar según el modelo del dispositivo y la versión de firmware.
 
   * Firmware BioStation 3 v1.5.0 o posterior
 
@@ -299,15 +299,15 @@ En el grupo <Cmd sid='user.credential.barcode' product='2' />, configure los det
 
 * <Cmd sid='device.info.useVisualBarcode' product='2' /> / <Cmd sid='device.info.useBarcode' product='2' />: Establece si se usará la autenticación por código QR o código de barras mediante la cámara del dispositivo.
 
-* <Cmd sid='device.info.qrCameraTimeout' product='2' /> / <Cmd sid='device.info.scanTimeout' product='2' />: Establece el tiempo de espera del escaneo de la cámara. Si el código QR/código de barras no se escanea dentro del tiempo establecido, la autenticación falla.
+* <Cmd sid='device.info.qrCameraTimeout' product='2' /> / <Cmd sid='device.info.scanTimeout' product='2' />: Establece el tiempo de espera del escaneo de la cámara. Si un QR/código de barras no se escanea dentro del tiempo especificado, la autenticación fallará.
 
 * <Cmd sid='device.info.normalize' product='2' />: Configure si se permite la autenticación con códigos QR que contengan los mismos datos que las tarjetas CSN o Wiegand emitidas a los usuarios.
 
 * <Cmd sid='device.authmode.settings.motionSensor' product='2' />: Defina la sensibilidad para detectar movimiento e iniciar el escaneo de la cámara.
 
-* <Cmd sid='device.info.useBarcodeScanner' product='2' />: Define si se utiliza el escáner del dispositivo para la autenticación mediante código QR/código de barras.
+* <Cmd sid='device.info.useBarcodeScanner' product='2' />: Define si se utiliza el escáner del dispositivo para la autenticación QR/código de barras.
 
-* <Cmd sid='device.info.qrScanTimeout' product='2' />: Define el tiempo de espera de escaneo. Si el código QR/código de barras no se escanea dentro del tiempo establecido, la autenticación falla.
+* <Cmd sid='device.info.qrScanTimeout' product='2' />: Define el tiempo de espera de escaneo. Si un QR/código de barras no se escanea dentro del tiempo especificado, la autenticación fallará.
 
 * <Cmd sid='device.info.useQrLed' product='2' />: Establece si se utilizará la iluminación LED del dispositivo al autenticar códigos QR.
 
@@ -353,9 +353,9 @@ Seleccione los tipos de tarjeta CSN y de formato, y configure el orden de bytes.
 
 * <Cmd sid='device.info.byteOrder' product='2' />
 
-  * <Cmd>MSB</Cmd>: Procesa los datos de la tarjeta desde el byte más significativo hasta el byte menos significativo y almacena el número de serie de la tarjeta (CSN) secuencialmente de izquierda a derecha.
+  * <Cmd>MSB</Cmd>: Procesa los datos de la tarjeta en orden de unidades de byte grandes a pequeñas, almacenando secuencialmente el número de serie de la tarjeta (CSN) de izquierda a derecha.
 
-  * <Cmd>LSB</Cmd>: Procesa los datos de la tarjeta desde el byte menos significativo hasta el byte más significativo y almacena el número de serie de la tarjeta (CSN).
+  * <Cmd>LSB</Cmd>: Procesa los datos de la tarjeta en orden de unidades de byte pequeñas a grandes, almacenando el número de serie de la tarjeta (CSN).
 
 * <Cmd sid='device.info.formatType' product='2' />
 
@@ -365,7 +365,7 @@ Seleccione los tipos de tarjeta CSN y de formato, y configure el orden de bytes.
 
 ### <Cmd sid='device.card.Wiegand' product='2' className='normal' /> {/* #deviceCardwiegand */}
 
-Selecciona el tipo de tarjeta Wiegand y define el formato Wiegand. En la opción <Cmd sid='device.cardFormat.wiegand.format' product='2' />, seleccione el formato Wiegand que se utilizará.
+Selecciona los tipos de tarjetas Wiegand y define los formatos Wiegand. En la opción <Cmd sid='device.cardFormat.wiegand.format' product='2' />, seleccione el formato Wiegand que se utilizará.
 
 <Image src='/img/biostarx-setting-device-detail-card-wiegand.png' />
 
@@ -387,9 +387,9 @@ Seleccione los tipos de tarjetas inteligentes Suprema y configure la estructura 
 
 * <Cmd sid='device.info.supremaSmartCardByteOrder' product='2' />
 
-  * <Cmd>MSB</Cmd>: Procesa los datos de la tarjeta desde el byte más significativo hasta el byte menos significativo.
+  * <Cmd>MSB</Cmd>: Procesa los datos de la tarjeta en orden de unidades de bytes grandes a pequeñas.
 
-  * <Cmd>LSB</Cmd>: Procesa los datos de la tarjeta desde el byte menos significativo hasta el byte más significativo.
+  * <Cmd>LSB</Cmd>: Procesa los datos de la tarjeta en orden de unidades de bytes pequeñas a grandes.
 
 ### <Cmd sid='device.card.customSmartCard' product='2' className='normal' /> {/* #deviceCardcustomSmartCard */}
 
@@ -403,9 +403,9 @@ Seleccione el tipo de tarjeta inteligente personalizada emitida por un tercero y
 
 * <Cmd sid='device.info.customSmartCardByteOrder' product='2' />
 
-  * <Cmd>MSB</Cmd>: Procesa los datos de la tarjeta desde el byte más significativo hasta el byte menos significativo.
+  * <Cmd>MSB</Cmd>: Procesa los datos de la tarjeta en orden de unidades de bytes grandes a pequeñas.
 
-  * <Cmd>LSB</Cmd>: Procesa los datos de la tarjeta desde el byte menos significativo hasta el byte más significativo.
+  * <Cmd>LSB</Cmd>: Procesa los datos de la tarjeta en orden de unidades de bytes pequeñas a grandes.
 
 <details>
 
@@ -435,7 +435,7 @@ Seleccione el tipo de tarjeta inteligente personalizada emitida por un tercero y
 
 ### <Cmd sid='device.info.csnMobile' product='2' className='normal' /> {/* #deviceCsnMobile */}
 
-Establece cómo se reconocen las tarjetas móviles.
+Configure cómo el dispositivo reconoce las tarjetas móviles.
 
 <Image src='/img/biostarx-setting-device-detail-card-csn-mobile.png' />
 
@@ -445,15 +445,15 @@ Establece cómo se reconocen las tarjetas móviles.
 
 ### <Cmd sid='device.info.templateOnMobile' product='2' className='normal' /> {/* #deviceInfotemplateOnMobile */}
 
-Establece el método de reconocimiento de Template on Mobile, especifica los datos biométricos que el usuario registra directamente en el dispositivo y define el orden de bytes.
+Configure el método de reconocimiento para plantilla en el móvil, seleccione los datos biométricos que el usuario registra directamente en el dispositivo y configure el orden de bytes.
 
 <Image src='/img/biostarx-setting-device-detail-card-tom.png' />
 
 * <Cmd sid='device.info.TomOutputByteOrder' product='2' />
 
-  * <Cmd>MSB</Cmd>: Procesa los datos de la tarjeta desde el byte más significativo hasta el byte menos significativo.
+  * <Cmd>MSB</Cmd>: Procesa los datos de la tarjeta en orden de unidades de bytes grandes a pequeñas.
 
-  * <Cmd>LSB</Cmd>: Procesa los datos de la tarjeta desde el byte menos significativo hasta el byte más significativo.
+  * <Cmd>LSB</Cmd>: Procesa los datos de la tarjeta en orden de unidades de bytes pequeñas a grandes.
 
 <details>
 

@@ -1,18 +1,18 @@
 ---
 id: settings-device-details-network
-title: Set Up Network
-description: Learn how to set up the device network settings, such as TCP/IP, RS-485, and server communication.
+title: Network Settings
+description: Guidelines for network settings such as TCP/IP, RS-485, and server communication for the device.
 keywords:
   - Device
   - Network
   - TCP/IP
   - RS-485
   - Server Communication
-  - Serial Communication
+  - Serial communication
   - Intelligent Slave
 ---
 
-Learn how to set up network settings for a registered device. The <Cmd sid='device.info.network' product='2' /> section lets you configure network settings for the device, such as TCP/IP, RS-485, and server communication.
+Here are the network settings for the registered device. In the <Cmd sid='device.info.network' product='2' /> section, you can set the device's TCP/IP, RS-485, and server communication network.
 
 <Image src='/img/biostarx-setting-device-edit-network.png' />
 
@@ -20,77 +20,77 @@ Learn how to set up network settings for a registered device. The <Cmd sid='devi
 
 * The available network options may differ depending on the device type.
 
-* If you made changes, click <Cmd sid='button.apply' product='2' />. Unsaved changes are not applied to the device.
+* If the user has made any arbitrary changes, click <Cmd sid='button.apply' product='2' />. Changes will not be applied to the device if not saved.
 
 :::
 
 ## TCP/IP settings
 
-The <Cmd sid='device.info.tcpIpSetting' product='2' /> group lets you set the device IP address.
+In the <Cmd sid='device.info.tcpIpSetting' product='2' /> group, you can set the device's IP address.
 
 :::info
 
-For more information about IP address settings when registering a device, see <DocLink docId='platform/biostar_x/settings-adding-devices#setipaddress' />.
+For more information on IP address settings when registering a device, see <DocLink docId='platform/biostar_x/settings-adding-devices#setipaddress' />.
 
 :::
 
 ### Dynamic IP settings
 
-To set the device to use dynamic IP, select the <Cmd sid='device.info.useDhcp' product='2' /> checkbox. The device automatically receives an IP address from the DHCP server. In this case, the device IP address may change.
+To set the device to use dynamic IP, click the checkbox for the <Cmd sid='device.info.useDhcp' product='2' /> option. The device will automatically receive an IP address from the DHCP server, which may change. In this case, the IP address of the device may change.
 
 ### Static IP settings
 
-To set a static IP address for the device, clear the <Cmd sid='device.info.useDhcp' product='2' /> checkbox. Enter the device network information in the fields below. 
+To set the device's IP address statically, uncheck the checkbox for the <Cmd sid='device.info.useDhcp' product='2' /> option. You can enter the device's network information in the details below. 
 
 * <Cmd sid='device.info.ipAddress' product='2' />: Enter the device IP address. Enter the IP address in `xxx.xxx.xxx.xxx` format. Each octet must be a number from 0 to 255.
 
-* <Cmd sid='device.info.subnetMask' product='2' />: Enter the device subnet mask.
+* <Cmd sid='device.info.subnetMask' product='2' />: Enter the device's subnet mask.
 
-* <Cmd sid='device.info.gateway' product='2' />: Enter the device gateway address.
+* <Cmd sid='device.info.gateway' product='2' />: Enter the device's gateway address.
 
-* <Cmd sid='device.info.devicePort' product='2' />: Enter the device port number.
+* <Cmd sid='device.info.devicePort' product='2' />: Enter the device's port number.
 
-* <Cmd sid='device.info.dnsServerAddress' product='2' />: Enter the device DNS server address.
+* <Cmd sid='device.info.dnsServerAddress' product='2' />: Enter the device's DNS server address.
 
 <details>
 
-<summary>View devices and firmware versions that support entering a DNS server address</summary>
+<summary>View devices and firmware versions that can accept DNS server addresses</summary>
 
-* BioStation 3 Max firmware v1.0.0 or later
+* BioStation 3 Max firmware 1.0.0 or later
 
-* XPass Q2 firmware v1.0.0 or later
+* XPass Q2 firmware 1.0.0 or later
 
-* BioEntry W3 firmware v1.0.0 or later
+* BioEntry W3 firmware version 1.0.0 or higher
 
-* BioStation 3 firmware v1.0.0 or later
+* BioStation 3 firmware 1.0.0 or higher
 
-* X-Station 2 firmware v1.0.0 or later
+* X-Station 2 firmware 1.0.0 or higher
 
-* FaceStation F2 firmware v1.0.0 or later
+* FaceStation F2 firmware 1.0.0 or higher
 
-* XPass 2 firmware v1.0.0 or later
+* XPass 2 firmware 1.0.0 or higher
 
-* FaceLite firmware v1.0.0 or later
+* FaceLite firmware 1.0.0 or higher
 
-* BioLite N2 firmware v1.0.0 or later
+* BioLite N2 firmware 1.0.0 or higher
 
-* FaceStation 2 firmware v1.0.0 or later
+* FaceStation 2 firmware 1.0.0 or higher
 
-* BioStation L2 firmware v1.0.0 or later
+* BioStation L2 firmware 1.0.0 or higher
 
-* BioStation A2 firmware v1.0.0 or later
+* BioStation A2 firmware 1.0.0 or higher
 
-* BioStation 2 firmware v1.2.0 or later
+* BioStation 2 firmware 1.2.0 or higher
 
 </details>
 
 ## Wireless LAN settings
 
-In the <Cmd sid='device.info.wlan' product='2' /> group, you can turn the device's wireless LAN on or off. You can set the details on the device; for more information, see the device's user guide.
+In the <Cmd sid='device.info.wlan' product='2' /> group, you can enable or disable the device's wireless LAN settings. Detailed settings are available in the device's user guide.
 
 :::info
 
-For devices that support wireless LAN settings, see below.
+Refer to the following devices that support wireless LAN settings:
 
 * BioStation 2
 
@@ -104,9 +104,9 @@ For devices that support wireless LAN settings, see below.
 
 ## Server communication settings
 
-In the <Cmd sid='device.info.server' product='2' /> group, you can set how the device communicates with the **BioStar X** server.
+In the <Cmd sid='device.info.server' product='2' /> group, you can configure how the device communicates with the **BioStar X** server.
 
-* <Cmd sid='device.info.deviceToServerConnection' product='2' />: Select this option to enter the IP address and port number of the **BioStar X** server that the device connects to.
+* <Cmd sid='device.info.deviceToServerConnection' product='2' />: Selecting this option allows you to enter the IP address and port number of the **BioStar X** server the device will connect to.
 
 * <Cmd sid='device.info.serverIP' product='2' />: Enter the IP address or domain name of the **BioStar X** server.
 
@@ -114,59 +114,59 @@ In the <Cmd sid='device.info.server' product='2' /> group, you can set how the d
 
 :::tip
 
-This feature is useful when the IP address of the **BioStar X** server changes. If you set this option on multiple devices before changing the **BioStar X** server IP address, the devices automatically connect to the updated IP address.
+This feature is useful when the IP address of the **BioStar X** server changes. By pre-configuring this option on multiple devices before changing the server's IP address, the devices will automatically connect to the updated IP address.
 
 :::
 
 <details>
 
-<summary>View devices and firmware versions that allow entering a domain in <Cmd sid='device.info.serverIP' product='2' /></summary>
+<summary>View devices and firmware versions that allow entering domain names in <Cmd sid='device.info.serverIP' product='2' /></summary>
 
-* BioStation 3 Max firmware v1.0.0 or later
+* BioStation 3 Max firmware 1.0.0 or later
 
-* XPass Q2 firmware v1.0.0 or later
+* XPass Q2 firmware 1.0.0 or later
 
-* BioEntry W3 firmware v1.0.0 or later
+* BioEntry W3 firmware version 1.0.0 or higher
 
-* BioStation 3 firmware v1.0.0 or later
+* BioStation 3 firmware 1.0.0 or higher
 
-* X-Station 2 firmware v1.0.0 or later
+* X-Station 2 firmware 1.0.0 or higher
 
-* FaceStation F2 firmware v1.0.0 or later
+* FaceStation F2 firmware 1.0.0 or higher
 
-* XPass 2 firmware v1.0.0 or later
+* XPass 2 firmware 1.0.0 or higher
 
-* FaceLite firmware v1.0.0 or later
+* FaceLite firmware 1.0.0 or higher
 
-* BioLite N2 firmware v1.0.0 or later
+* BioLite N2 firmware 1.0.0 or higher
 
-* BioEntry P2 firmware v1.0.0 or later
+* BioEntry P2 firmware 1.0.0 or higher
 
-* FaceStation 2 firmware v1.0.0 or later
+* FaceStation 2 firmware 1.0.0 or higher
 
-* BioEntry W2 firmware v1.0.0 or later
+* BioEntry W2 firmware 1.0.0 or higher
 
-* BioStation L2 firmware v1.0.0 or later
+* BioStation L2 firmware 1.0.0 or higher
 
-* BioStation A2 firmware v1.0.0 or later
+* BioStation A2 firmware 1.0.0 or higher
 
-* BioStation 2 firmware v1.2.0 or later
+* BioStation 2 firmware 1.2.0 or higher
 
 </details>
 
 ## Serial communication settings
 
-In the <Cmd sid='device.info.serialSetting' product='2' /> group, you can set the mode, transmission speed, and authentication results to display for devices connected via RS-485.
+In the <Cmd sid='device.info.serialSetting' product='2' /> group, you can set the mode, transmission performance, and display authentication results for devices connected via RS-485.
 
 * <Cmd sid='device.info.rs485' product='2' />: Set the RS-485 mode.
 
-* <Cmd sid='device.info.baudRate' product='2' />: Set the RS-485 communication speed.
+* <Cmd sid='device.info.baudRate' product='2' />: Set the RS-485 communication performance.
 
-* <Cmd sid='device.info.osdpAuthResult' product='2' />: Select the authentication result to show on the device screen when you use the device with a third-party controller.
+* <Cmd sid='device.info.osdpAuthResult' product='2' />: Choose the authentication result to display on the device’s screen when using the device with a third-party controller.
 
-  * <Cmd sid='device.info.osdpControllerResult' product='2' />: Shows the authentication result from the third-party controller on the device.
+  * <Cmd sid='device.info.osdpControllerResult' product='2' />: You can display the authentication result from the third-party controller on the device.
 
-  * <Cmd sid='device.info.osdpDeviceResult' product='2' />: Shows the device's authentication result.
+  * <Cmd sid='device.info.osdpDeviceResult' product='2' />: You can display the device’s authentication result.
 
 :::info
 
@@ -176,19 +176,19 @@ The <Cmd sid='device.info.osdpAuthResult' product='2' /> option is enabled when 
 
 ## Intelligent slave settings
 
-In the <Cmd sid='device.info.intelligentPD' product='2' /> group, set the device to send the result as [Open Supervised Device Protocol (OSDP)](../../reference/glossary#osdp) card data when a user authenticates with a fingerprint on a Suprema device connected to a third-party controller. This supports multiple 1:1 or 1:N matching.
+In the <Cmd sid='device.info.intelligentPD' product='2' /> group, when a user authenticates using a fingerprint in an environment where Suprema devices are connected to third-party controllers, the authentication result is sent as Open Supervised Device Protocol (OSDP) card data to support numerous 1:1 or 1:N matching.
 
-* <Cmd sid='device.info.ipdUseFailCode' product='2' />: To record accurate logs when an exception such as an authentication failure occurs while you use intelligent slave, enter the exception code in decimal (0 to 18446744073709551615) or hexadecimal (0 to FFFFFFFFFFFFFFFF) format. Hexadecimal values can contain numbers and letters.
+* <Cmd sid='device.info.ipdUseFailCode' product='2' />: When using the intelligent slave, if an exception occurs such as authentication failure, enter the exception code in decimal (0-18446744073709551615) or hexadecimal (0-FFFFFFFFFFFFFFFF) format to record an accurate log. Hexadecimal can be input using numbers or letters.
 
   <Image src='/img/biostarx-setting-device-edit-network-exception-code.png' />
 
-* <Cmd sid='device.info.ipdCardFormat' product='2' />: Select whether to output the card ID or user ID when authentication succeeds.
+* <Cmd sid='device.info.ipdCardFormat' product='2' />: You can output the card ID or user ID upon successful authentication.
 
-* <Cmd sid='device.info.ipdOsdpID' product='2' />: Enter the device's OSDP address. Enter a number from 0 to 126.
+* <Cmd sid='device.info.ipdOsdpID' product='2' />: Enter the OSDP address of the device. This should be a number between 0 and 126.
 
 :::info
 
-* Enter up to 8 bytes of data for <Cmd sid='device.info.ipdUseFailCode' product='2' />.
+* You can input data of up to 8 bytes for <Cmd sid='device.info.ipdUseFailCode' product='2' />.
 
 * The <Cmd sid='device.info.intelligentPD' product='2' /> option is enabled when the <Cmd sid='device.info.rs485' product='2' /> option is set to <Cmd sid='device.rs485.default' product='2' />.
 
@@ -198,26 +198,26 @@ In the <Cmd sid='device.info.intelligentPD' product='2' /> group, set the device
 
 <summary>View devices and firmware versions that support the <Cmd sid='device.info.intelligentPD' product='2' /> option</summary>
 
-* BioStation 3 Max firmware v1.0.0 or later
+* BioStation 3 Max firmware 1.0.0 or later
 
-* XPass Q2 firmware v1.0.0 or later
+* XPass Q2 firmware 1.0.0 or later
 
-* BioEntry W3 firmware v1.0.0 or later
+* BioEntry W3 firmware version 1.0.0 or higher
 
-* BioStation 3 firmware v1.0.0 or later
+* BioStation 3 firmware 1.0.0 or higher
 
-* X-Station 2 firmware v1.1.0 or later
+* X-Station 2 firmware 1.1.0 or higher
 
-* FaceStation F2 firmware v1.1.2 or later
+* FaceStation F2 firmware 1.1.2 or higher
 
-* XPass 2 firmware v1.2.3 or later
+* XPass 2 firmware 1.2.3 or higher
 
-* BioLite N2 firmware v1.4.1 or later
+* BioLite N2 firmware 1.4.1 or higher
 
-* BioEntry P2 firmware v1.4.1 or later
+* BioEntry P2 firmware 1.4.1 or higher
 
-* BioEntry W2 firmware v1.6.3 or later
+* BioEntry W2 firmware 1.6.3 or higher
 
-* BioStation L2 firmware v1.6.1 or later
+* BioStation L2 firmware 1.6.1 or higher
 
 </details>

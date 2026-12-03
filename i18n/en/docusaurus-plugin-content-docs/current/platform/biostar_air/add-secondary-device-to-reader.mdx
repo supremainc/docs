@@ -1,0 +1,253 @@
+---
+id: add-secondary-device-to-reader
+title: Add Secondary Devices to an Intelligent Device
+description: Learn how to set an intelligent device as a primary device and connect secondary devices over RS-485.
+---
+
+When you set an intelligent device as a primary device, you can connect other devices over RS-485 and use them as secondary devices. Without a controller, one intelligent device controls the door, and network connectivity is required only for the primary device.
+
+Use this setup in the following situations.
+
+* When you install an entrance device and an exit device at the same door
+
+* When it is difficult to provide a separate network cable and port for each door
+
+* When you plan to set up a door using only devices without a controller
+
+:::info
+
+Starting with BioStar Air 2.14, you can use **BioStation 3**, **BioEntry W3**, **X-Station 2**, and **XPass 2** as primary devices. You can connect other intelligent devices, **XPass D2**, and I/O modules (**Secure I/O 2 (SIO2)**, **OM-120**) to the primary device as secondary devices.
+
+:::
+
+## Supported device combinations {/* #supported-combinations */}
+
+The secondary devices you can connect vary depending on the primary device. Before you install the devices, check that the table below supports the combination you plan to use.
+
+<Table className='compatibility--table'>
+<Thead>
+<Row>
+<Th rowspan='2'>
+
+<p>Secondary</p>
+<p>Primary</p>
+
+</Th>
+<Th>Dummy device</Th>
+<Th colspan='2'>I/O modules</Th>
+<Th colspan='4'>Intelligent devices</Th>
+</Row>
+
+<Row>
+<Th>XPass D2</Th>
+<Th>SIO2</Th>
+<Th>OM-120</Th>
+<Th>XPass 2</Th>
+<Th>BioStation 3</Th>
+<Th>BioEntry W3</Th>
+<Th>X-Station 2</Th>
+</Row>
+
+</Thead>
+<Tbody>
+
+<Row>
+<Td>**BioStation 3**</Td>
+<Td>v2.14</Td>
+<Td>Supported</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+</Row>
+
+<Row>
+<Td>**BioEntry W3**</Td>
+<Td>v2.14</Td>
+<Td>Supported</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+</Row>
+
+<Row>
+<Td>**XPass 2**</Td>
+<Td>Supported</Td>
+<Td>Supported</Td>
+<Td>Supported</Td>
+<Td>v2.14</Td>
+<Td>—</Td>
+<Td>—</Td>
+<Td>v2.14</Td>
+</Row>
+
+<Row>
+<Td>**X-Station 2**</Td>
+<Td>v2.14</Td>
+<Td>Supported</Td>
+<Td>Supported</Td>
+<Td>v2.14</Td>
+<Td>—</Td>
+<Td>—</Td>
+<Td>v2.14</Td>
+</Row>
+
+<Row>
+<Td>**CoreStation 20**</Td>
+<Td>Supported</Td>
+<Td>—</Td>
+<Td>Supported</Td>
+<Td>v2.14</Td>
+<Td>—</Td>
+<Td>—</Td>
+<Td>v2.14</Td>
+</Row>
+
+</Tbody>
+</Table>
+
+:::note
+
+* **Supported**: Supported in versions earlier than v2.14
+
+* **v2.14**: Supported starting in v2.14
+
+* **—**: Unsupported combination
+
+:::
+
+:::tip
+
+Set the higher-performance device as the primary device. For example, when you use a facial authentication device (BioStation 3, BioEntry W3) and XPass 2 together, set the facial authentication device as the primary device.
+
+:::
+
+:::info
+
+For more information about connecting secondary devices to CoreStation 20, see <DocLink docId='platform/biostar_air/add-manage-device-to-panel' />.
+
+:::
+
+## Before you start
+
+Check the following.
+
+* **Firmware version**: Upgrade the firmware on the intelligent devices you use as the primary and secondary devices to **v2.14** or later. For more information on firmware upgrades, see <DocLink docId='platform/biostar_air/how-to-upgrade-firmware' />.
+
+* **RS-485 wiring**: Make sure the primary and secondary devices are correctly connected over RS-485. For wiring instructions, see the installation guide for each device.
+
+* **Baud rate**: Set the baud rate to the same value on all devices connected over RS-485. If the baud rates differ, secondary devices do not appear in the device search results.
+
+* **Initialize XPass D2**: XPass D2 previously connected to another primary device keeps its existing security key (SCB key), so it does not appear in search results. Before you search for devices, press the **INIT** button to restore XPass D2 to factory defaults.
+
+## Configure primary and secondary devices
+
+<Steps>
+<Step>
+
+### Set up the primary device
+
+1. Click <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> in the left sidebar.
+
+2. Click the device to set as the primary device in the device list.
+
+3. When the <Cmd sid='device_edit_title' product='air' /> window appears, go to <Cmd sid='new_layout_nav_title_network' product='air' /> → <Cmd sid='cameras_list_column_serial' product='air' />.
+
+   <Image src='/img/air/bsair-device-edit-device-serial.png' />
+
+4. Set the <Cmd sid='device_xpass2_rs485' product='air' /> option to <Cmd sid='device_xpass2_rs485_master' product='air' />.
+
+5. From the <Cmd sid='device_xpass2_rs485_baudrate' product='air' /> option, select the same value as the secondary device.
+
+6. Click <Cmd sid="save_btn" product="air" /> at the bottom to save the changes.
+
+:::info
+
+For the recommended baud rate for each device, see the installation guide for that device.
+
+:::
+
+</Step>
+<Step>
+
+### Add secondary devices
+
+1. Click <IcAirMore title='More' /> at the far right of the device set as the primary device in the device list.
+
+   <Image src='/img/air/bsair-device-master-add-slave.png' />
+
+2. From the pop-up menu, click <Cmd sid='add_slave_devices' product='air' />. The <Cmd sid='add_slave_devices' product='air' /> window appears.
+
+   <Image src='/img/air/bsair-device-master-find-slave.png' />
+
+3. To search for devices connected to the primary device, click <Cmd sid='find_devices' product='air' />.
+
+4. When the devices appear in the search results, select the checkbox next to each device to add.
+
+5. Once your selections are complete, click <Cmd sid='add_btn' product='air' />.
+
+Added secondary devices appear nested under the primary device in the device list.
+
+<Image src='/img/air/bsair-device-list-master-with-slave.png' />
+
+:::info
+
+Search results show only devices that are correctly connected and set up over RS-485. If secondary devices do not appear, see <DocLink inner='#troubleshooting' />.
+
+:::
+
+</Step>
+<Step>
+
+### Configure secondary devices
+
+To use a secondary device, you must manually configure required settings, such as door assignment.
+
+* For more information about assigning a device to a door, see <DocLink docId='platform/biostar_air/manage-door' />.
+
+* For more information about device information and setting options, see <DocLink docId='platform/biostar_air/device-info-settings' />.
+
+* For more information about editing or deleting registered devices, see <DocLink docId='platform/biostar_air/managing-registered-devices' />.
+
+:::info
+
+Each primary device supports up to 31 secondary devices. For more information, see the installation guide for each device.
+
+:::
+
+</Step>
+</Steps>
+
+## Limitations
+
+* Facial authentication devices (**BioStation 3**, **BioEntry W3**) cannot be used as secondary devices for **XPass 2**, **X-Station 2**, or **CoreStation 20**. **SIO2** cannot be used as a secondary device for **CoreStation 20**. For more information, see <DocLink inner='#supported-combinations' />.
+
+* Combinations newly supported in firmware v2.14 are available only on firmware v2.14 or later.
+
+* Before you search for devices, all devices connected over RS-485 must use the same baud rate.
+
+* Adding a secondary device does not automatically apply settings such as door assignment.
+
+## If secondary devices do not appear {/* #troubleshooting */}
+
+If the secondary device does not appear after you click <Cmd sid='find_devices' product='air' />, check the following.
+
+| What to check | How to fix |
+| --- | --- |
+| RS-485 wiring | Make sure the wiring and connection ports are correct. |
+| Baud rate | Set the baud rate of the primary device and the secondary device to the same value. |
+| Primary device setting | Make sure the RS-485 setting on the primary device is <Cmd sid='device_xpass2_rs485_master' product='air' />. |
+| Firmware version | Make sure the firmware on the primary device and secondary device is v2.14 or later. |
+| Supported combinations | In <DocLink inner='#supported-combinations' />, make sure the combination you plan to use is supported. |
+| Previously connected XPass D2 | Press the **INIT** button to factory reset it, and then search again. |
+
+:::info
+
+* For more information about XPass D2, see the [XPass D2 installation guide](../../device/xpass_d2).
+
+* For more information about Secure I/O 2 (SIO2), see the [Secure I/O 2 installation guide](../../device/securemodule).
+
+:::
