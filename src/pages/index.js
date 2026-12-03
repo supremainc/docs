@@ -343,10 +343,15 @@ function PopularDocs({ items }) {
             <Link className={styles.popularCard} to={d.path}>
               <span className={styles.popularHead}>
                 <span className={clsx(styles.rank, i < 3 && styles.rankTop)}>{String(i + 1).padStart(2, '0')}</span>
-                {typeLabels[d.type] && <span className={styles.docType}>{typeLabels[d.type]}</span>}
+                {typeLabels[d.type] && (
+                  <span className={styles.docType}>
+                    {d.product
+                      ? translate({ id: 'home.popular.badge', message: '{product} {type}' }, { product: d.product, type: typeLabels[d.type] })
+                      : typeLabels[d.type]}
+                  </span>
+                )}
               </span>
               <span className={styles.popularTitle}>{d.title}</span>
-              <span className={styles.popularProduct}>{d.product}</span>
               <span className={styles.popularLink}>{t('home.popular.link', '문서 보기 →')}</span>
             </Link>
           </li>

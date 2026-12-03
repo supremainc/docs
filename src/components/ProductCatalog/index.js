@@ -11,7 +11,7 @@ import { translate } from '@docusaurus/Translate';
  * - key: 제품 고유 이름 (영문 소문자)
  * - title: 제품명
  * - url: 제품 문서 첫 페이지 경로
- * - logo: 제품 로고 (light: 밝은 화면용, dark: 어두운 화면용, height: 표시 높이 px). 있으면 제품 디렉터리 카드에서 제품명 대신 로고를 보여 줌
+ * - logo: 제품 로고 (light: 밝은 화면용, dark: 어두운 화면용, height: 표시 높이 px, suffix: 로고 뒤에 붙일 글자). 있으면 제품 디렉터리 카드에서 제품명 대신 로고를 보여 줌
  * - img: 제품 이미지 (없으면 생략 → 제품 디렉터리 카드에 이미지 칸이 나타나지 않음)
  * - desc: 한 줄 설명 (translate id로 번역됨)
  * - tags: 특징 태그. 제품 디렉터리의 '인증 방식' 필터는 Face, Fingerprint, QR/Barcode 태그를 사용합니다.
@@ -24,13 +24,14 @@ export function useProductCatalog() {
     const platform = [
       {
         key: 'biostar_x',
-        logo: { light: '/img/logo/platform-biostar-x.svg', dark: '/img/logo/platform-biostar-x-dark.svg', height: 30 },
+        logo: { light: '/img/logo/platform-biostar-x.svg', dark: '/img/logo/platform-biostar-x-dark.svg', height: 36 },
         title: 'BioStar X',
         url: '/platform/biostar_x/',
         desc: translate({ id: 'catalog.platform.biostarx.desc', message: '영상 관제(VMS)와 생체인식 출입통제를 통합한 보안 플랫폼' }),
       },
       {
         key: 'biostar_x_mobile',
+        logo: { light: '/img/logo/platform-biostar-x.svg', dark: '/img/logo/platform-biostar-x-dark.svg', height: 36, suffix: 'Mobile' },
         title: 'BioStar X Mobile',
         url: '/platform/biostar_x_mobile/',
         desc: translate({ id: 'catalog.platform.biostarxmobile.desc', message: 'BioStar X를 모바일에서 관리하는 앱' }),
@@ -157,11 +158,58 @@ export function useProductCatalog() {
         tags: ['Extension'] },
     ];
 
-    return { platform, aiCamera, biometric, rfMobile, controller, peripheral };
+    /* 인테그레이션·개발자 센터·앱·도구: 제품 디렉터리의 '인증 방식' 필터와 상관없이 항상 보입니다. */
+    const integration = [
+      { key: 'genetec', title: 'Genetec', url: '/integration/genetec/',
+        desc: translate({ id: 'catalog.integration.genetec.desc', message: 'Genetec Security Center와 슈프리마 장치를 연동하는 가이드' }) },
+      { key: 'gallagher', title: 'Gallagher', url: '/integration/gallagher/',
+        desc: translate({ id: 'catalog.integration.gallagher.desc', message: 'Gallagher Command Centre와 슈프리마 장치를 연동하는 가이드' }) },
+      { key: 'ccure', title: 'Software House', url: '/integration/ccure/',
+        desc: translate({ id: 'catalog.integration.ccure.desc', message: 'C•CURE 9000과 슈프리마 장치를 연동하는 가이드' }) },
+      { key: 'milestone', title: 'Milestone', url: '/integration/milestone/',
+        desc: translate({ id: 'catalog.integration.milestone.desc', message: 'Milestone XProtect와 BioStar X를 연동하는 가이드' }) },
+    ];
+
+    /* url이 https://로 시작하면 외부 사이트로, 새 탭에서 열립니다. */
+    const developer = [
+      { key: 'bsxapi', title: 'BioStar X API', url: '/developer/bsxapi',
+        desc: translate({ id: 'catalog.developer.bsxapi.desc', message: 'BioStar X를 외부 시스템과 연동하는 API' }) },
+      { key: 'clueapi', title: 'CLUe API', url: '/developer/clue',
+        desc: translate({ id: 'catalog.developer.clueapi.desc', message: 'CLUe를 외부 시스템과 연동하는 API' }) },
+      { key: 'vionyxapi', title: 'ViOnyx AI Camera API', url: '/developer/vionyx',
+        desc: translate({ id: 'catalog.developer.vionyxapi.desc', message: 'ViOnyx 카메라를 외부 시스템과 연동하는 API' }) },
+      { key: 'devicesdk', title: 'BioStar Device SDK', url: '/developer/biostar_sdk/start',
+        desc: translate({ id: 'catalog.developer.devicesdk.desc', message: '슈프리마 장치를 직접 제어하는 애플리케이션을 만드는 개발 키트' }) },
+      { key: 'gsdk', title: 'Suprema G-SDK', url: 'https://supremainc.github.io/g-sdk',
+        desc: translate({ id: 'catalog.developer.gsdk.desc', message: 'gRPC 기반으로 슈프리마 장치를 제어하는 게이트웨이 SDK' }) },
+      { key: 'bs2api', title: 'BioStar 2 API', url: 'https://bs2api.biostar2.com',
+        desc: translate({ id: 'catalog.developer.bs2api.desc', message: 'BioStar 2를 외부 시스템과 연동하는 API' }) },
+      { key: 'airdev', title: 'BioStar Air Developer', url: 'https://developers.biostarair.com',
+        desc: translate({ id: 'catalog.developer.airdev.desc', message: 'BioStar Air를 외부 시스템과 연동하는 API' }) },
+    ];
+
+    const apps = [
+      { key: 'device_manager', title: 'Device Manager', url: '/device/device_manager/',
+        desc: translate({ id: 'catalog.apps.devicemanager.desc', message: 'BLE로 XPass D2, XPass 2, BioEntry W3, XPass Q2를 설정하는 모바일 앱' }) },
+      { key: 'corestation_setup_manager', title: 'CoreStation Setup Manager', url: '/device/corestation_setup_manager/',
+        desc: translate({ id: 'catalog.apps.cssetupmanager.desc', message: '현장에서 CoreStation의 네트워크와 배선 상태를 확인하는 웹 서버' }) },
+    ];
+
+    return { platform, aiCamera, biometric, rfMobile, controller, peripheral, integration, developer, apps };
   }, [currentLocale]);
 }
 
 /** 장치 분류 순서와 이름. 왼쪽 메뉴와 제품 디렉터리가 같은 순서를 씁니다. */
+/* 장치 외 분류: 인테그레이션, 개발자 센터, 앱·도구 */
+export function useOtherCategories() {
+  const catalog = useProductCatalog();
+  return useMemo(() => [
+    { key: 'integration', label: translate({ id: 'homeNav.group.integration', message: '인테그레이션' }), items: catalog.integration },
+    { key: 'developer', label: translate({ id: 'homeNav.group.developer', message: '개발자 센터' }), items: catalog.developer },
+    { key: 'apps', label: translate({ id: 'homeNav.group.apps', message: '앱·도구' }), items: catalog.apps },
+  ], [catalog]);
+}
+
 export function useDeviceCategories() {
   const catalog = useProductCatalog();
   return useMemo(() => [

@@ -190,6 +190,12 @@
   transform: rotate(90deg);
 }
 
+/* 저장해 둔 펼침 상태를 복원할 때는 애니메이션 없이 */
+.noAnimate .collapse,
+.noAnimate .chevron {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .collapse,
   .collapseOpen,

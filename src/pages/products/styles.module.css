@@ -237,8 +237,22 @@
 .cardLogo {
   display: flex;
   align-items: center;
-  height: 30px;
+  height: 36px;
   margin-bottom: 2px;
+}
+
+/* 로고 + 글자(예: BioStar X 로고 + Mobile): 로고 속 BioStar 글자와 Mobile 글자의 밑선을 맞춤 */
+.cardLogo:has(.cardLogoSuffix) {
+  align-items: flex-end;
+}
+
+.cardLogoSuffix {
+  margin: 0 0 4.5px 6px;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sd-text);
+  white-space: nowrap;
 }
 
 .cardLogo img {

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import { useLocation } from '@docusaurus/router';
@@ -78,7 +78,7 @@ function useHomeNav() {
 
   return useMemo(() => {
     const t = (id, message) => translate({ id, message });
-    const toItem = (p) => ({ label: p.title, to: p.url });
+    const toItem = (p) => (/^https?:\/\//.test(p.url) ? { label: p.title, href: p.url } : { label: p.title, to: p.url });
 
     return {
       home: [
@@ -96,37 +96,9 @@ function useHomeNav() {
           label: t('homeNav.group.device', '장치'),
           categories: deviceCategories.map((c) => ({ key: c.key, label: c.label, items: c.items.map(toItem) })),
         },
-        {
-          key: 'integration',
-          label: t('homeNav.group.integration', '인테그레이션'),
-          items: [
-            { label: 'Genetec', to: '/integration/genetec/' },
-            { label: 'Gallagher', to: '/integration/gallagher/' },
-            { label: 'Software House', to: '/integration/ccure/' },
-            { label: 'Milestone', to: '/integration/milestone/' },
-          ],
-        },
-        {
-          key: 'developer',
-          label: t('homeNav.group.developer', '개발자 센터'),
-          items: [
-            { label: 'BioStar X API', to: '/developer/bsxapi' },
-            { label: 'CLUe API', to: '/developer/clue' },
-            { label: 'ViOnyx AI Camera API', to: '/developer/vionyx' },
-            { label: 'BioStar Device SDK', to: '/developer/biostar_sdk/start' },
-            { label: 'Suprema G-SDK', href: 'https://supremainc.github.io/g-sdk' },
-            { label: 'BioStar 2 API', href: 'https://bs2api.biostar2.com' },
-            { label: 'BioStar Air Developer', href: 'https://developers.biostarair.com' },
-          ],
-        },
-        {
-          key: 'apps',
-          label: t('homeNav.group.apps', '앱·도구'),
-          items: [
-            { label: 'Device Manager', to: '/device/device_manager/' },
-            { label: 'CoreStation Setup Manager', to: '/device/corestation_setup_manager/' },
-          ],
-        },
+        { key: 'integration', label: t('homeNav.group.integration', '인테그레이션'), items: catalog.integration.map(toItem) },
+        { key: 'developer', label: t('homeNav.group.developer', '개발자 센터'), items: catalog.developer.map(toItem) },
+        { key: 'apps', label: t('homeNav.group.apps', '앱·도구'), items: catalog.apps.map(toItem) },
       ],
     };
   }, [catalog, deviceCategories]);
@@ -184,14 +156,40 @@ function Collapse({ open, children }) {
   );
 }
 
+const OPEN_STATE_KEY = 'suprema-docs-home-nav-open';
+
 export function HomeSidebar() {
   const nav = useHomeNav();
   const isActive = useIsActive();
   const [open, setOpen] = useState({});
-  const toggle = (key) => setOpen((s) => ({ ...s, [key]: !s[key] }));
+  // 처음 화면을 그릴 때는 애니메이션 없이 이전 상태를 복원하고, 그 뒤부터 애니메이션을 켭니다.
+  const [animate, setAnimate] = useState(false);
+
+  // 문서로 이동했다가 돌아와도 펼쳐 둔 메뉴가 그대로 있도록, 브라우저 탭이 열려 있는 동안 상태를 기억합니다.
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(window.sessionStorage.getItem(OPEN_STATE_KEY) || '{}');
+      if (saved && typeof saved === 'object') setOpen(saved);
+    } catch {
+      // 저장소를 쓸 수 없는 환경에서는 모두 닫힌 상태로 시작
+    }
+    const id = window.requestAnimationFrame(() => window.requestAnimationFrame(() => setAnimate(true)));
+    return () => window.cancelAnimationFrame(id);
+  }, []);
+
+  const toggle = (key) =>
+    setOpen((s) => {
+      const next = { ...s, [key]: !s[key] };
+      try {
+        window.sessionStorage.setItem(OPEN_STATE_KEY, JSON.stringify(next));
+      } catch {
+        // 저장하지 못해도 메뉴 동작에는 영향 없음
+      }
+      return next;
+    });
 
   return (
-    <nav className={styles.sidebar} aria-label={translate({ id: 'homeNav.ariaLabel', message: '문서 메뉴' })}>
+    <nav className={clsx(styles.sidebar, !animate && styles.noAnimate)} aria-label={translate({ id: 'homeNav.ariaLabel', message: '문서 메뉴' })}>
       <div className={styles.homeGroup}>
         <div className={styles.groupTitle}>{translate({ id: 'homeNav.group.home', message: '홈' })}</div>
         {nav.home.map((item) => (

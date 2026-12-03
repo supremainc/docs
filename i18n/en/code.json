@@ -1564,5 +1564,50 @@
   },
   "directory.empty": {
     "message": "No products match your filters. Try changing them."
+  },
+  "catalog.integration.genetec.desc": {
+    "message": "Integrate Suprema devices with Genetec Security Center"
+  },
+  "catalog.integration.gallagher.desc": {
+    "message": "Integrate Suprema devices with Gallagher Command Centre"
+  },
+  "catalog.integration.ccure.desc": {
+    "message": "Integrate Suprema devices with C•CURE 9000"
+  },
+  "catalog.integration.milestone.desc": {
+    "message": "Integrate BioStar X with Milestone XProtect"
+  },
+  "catalog.developer.bsxapi.desc": {
+    "message": "API for integrating BioStar X with external systems"
+  },
+  "catalog.developer.clueapi.desc": {
+    "message": "API for integrating CLUe with external systems"
+  },
+  "catalog.developer.vionyxapi.desc": {
+    "message": "API for integrating ViOnyx cameras with external systems"
+  },
+  "catalog.developer.devicesdk.desc": {
+    "message": "Development kit for building applications that control Suprema devices directly"
+  },
+  "catalog.developer.gsdk.desc": {
+    "message": "gRPC-based gateway SDK for controlling Suprema devices"
+  },
+  "catalog.developer.bs2api.desc": {
+    "message": "API for integrating BioStar 2 with external systems"
+  },
+  "catalog.developer.airdev.desc": {
+    "message": "API for integrating BioStar Air with external systems"
+  },
+  "catalog.apps.devicemanager.desc": {
+    "message": "Mobile app for configuring XPass D2, XPass 2, BioEntry W3, and XPass Q2 via BLE"
+  },
+  "catalog.apps.cssetupmanager.desc": {
+    "message": "Web server for checking CoreStation network and wiring status on site"
+  },
+  "directory.card.linkExternal": {
+    "message": "Open site ↗"
+  },
+  "home.popular.badge": {
+    "message": "{product} {type}"
   }
 }

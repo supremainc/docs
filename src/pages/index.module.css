@@ -240,6 +240,7 @@
   display: inline-flex;
   align-items: center;
   padding: 7px 16px;
+  border: 1px solid transparent; /* 테두리가 있는 버튼과 높이를 맞춤 */
   border-radius: 999px;
   font-size: 13.5px;
   font-weight: 700;
@@ -636,6 +637,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   margin-bottom: 6px;
 }
 
@@ -658,6 +660,10 @@
 }
 
 .docType {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   padding: 3px 8px;
   border-radius: 999px;
   background: var(--sd-info-soft);
@@ -667,16 +673,10 @@
 }
 
 .popularTitle {
+  margin-bottom: 12px; /* 제목과 링크 사이 최소 간격 */
   font-size: 15px;
   font-weight: 700;
   color: var(--sd-text);
-}
-
-/* 제품명과 링크 사이 최소 간격 */
-.popularProduct {
-  margin-bottom: 10px;
-  font-size: 13px;
-  color: var(--sd-text-3);
 }
 
 .popularLink {

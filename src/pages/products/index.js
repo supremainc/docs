@@ -8,7 +8,7 @@ import { Redirect, useLocation } from '@docusaurus/router';
 import useBaseUrl, { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import { translate } from '@docusaurus/Translate';
 import HomeShell from '@site/src/components/HomeShell';
-import { useProductCatalog, useDeviceCategories } from '@site/src/components/ProductCatalog';
+import { useProductCatalog, useDeviceCategories, useOtherCategories } from '@site/src/components/ProductCatalog';
 import styles from './styles.module.css';
 
 const t = (id, message) => translate({ id, message });
@@ -50,16 +50,19 @@ const AUTH_FILTERS = [
 
 function ProductCard({ product }) {
   const { withBaseUrl } = useBaseUrlUtils();
+  const external = /^https?:\/\//.test(product.url);
+  const linkProps = external ? { href: product.url, target: '_blank', rel: 'noopener noreferrer' } : { to: product.url };
   return (
-    <Link to={product.url} className={styles.card}>
+    <Link {...linkProps} className={styles.card}>
       <span className={styles.cardContent}>
         {product.logo ? (
           <span className={styles.cardLogo}>
             <ThemedImage
-              alt={product.title}
+              alt={product.logo.suffix ? `${product.title.replace(` ${product.logo.suffix}`, '')}` : product.title}
               sources={{ light: withBaseUrl(product.logo.light), dark: withBaseUrl(product.logo.dark) }}
               style={{ height: product.logo.height }}
             />
+            {product.logo.suffix && <span className={styles.cardLogoSuffix}>{product.logo.suffix}</span>}
           </span>
         ) : (
           <span className={styles.cardName}>{product.title}</span>
@@ -67,7 +70,9 @@ function ProductCard({ product }) {
         {product.desc && (
           <span className={styles.cardDesc} dangerouslySetInnerHTML={{ __html: product.desc.replace(/<br\s*\/?>/gi, ' ') }} />
         )}
-        <span className={styles.cardLink}>{t('directory.card.link', '문서 보기 →')}</span>
+        <span className={styles.cardLink}>
+          {external ? t('directory.card.linkExternal', '사이트 열기 ↗') : t('directory.card.link', '문서 보기 →')}
+        </span>
       </span>
       {product.img && (
         <span className={styles.cardImage}>
@@ -91,9 +96,14 @@ function Checkbox({ checked, onChange, label, count }) {
 function ProductDirectory() {
   const catalog = useProductCatalog();
   const deviceCategories = useDeviceCategories();
+  const otherCategories = useOtherCategories();
   const categories = useMemo(
-    () => [{ key: 'platform', label: t('catalog.category.platform', '플랫폼'), items: catalog.platform }, ...deviceCategories],
-    [catalog, deviceCategories],
+    () => [
+      { key: 'platform', label: t('catalog.category.platform', '플랫폼'), items: catalog.platform },
+      ...deviceCategories,
+      ...otherCategories.map((c) => ({ ...c, ignoreAuth: true })),
+    ],
+    [catalog, deviceCategories, otherCategories],
   );
 
   const [query, setQuery] = useState('');
@@ -113,7 +123,7 @@ function ProductDirectory() {
         let items = c.items.filter(
           (p) =>
             (!q || p.title.toLowerCase().includes(q)) &&
-            authTags.every((tag) => (p.tags || []).includes(tag)),
+            (c.ignoreAuth || authTags.every((tag) => (p.tags || []).includes(tag))),
         );
         if (sort === 'name') items = [...items].sort((a, b) => a.title.localeCompare(b.title));
         return { ...c, items };
