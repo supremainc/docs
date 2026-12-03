@@ -242,7 +242,7 @@ _expires_at = 0
 
 
 def get_access_token():
-    """저장된 토큰을 반환하고, 만료 60초 전이면 새로 발급받습니다."""
+    """Returns the stored token, or fetches a new one if it is within 60 seconds of expiration."""
     global _token, _expires_at
     if _token and time.time() < _expires_at - 60:
         return _token
