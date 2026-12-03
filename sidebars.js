@@ -436,6 +436,7 @@ function createSidebars(preview) {
                 'platform/biostar_air/site-basic-settings',
                 'platform/biostar_air/site-advanced-settings',
                 'platform/biostar_air/site-security-settings',
+                'platform/biostar_air/site-api-credentials',
                 'platform/biostar_air/site-additional-settings',
                 'platform/biostar_air/managing-administrators',
                 'platform/biostar_air/managing-technician',
