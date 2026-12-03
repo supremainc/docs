@@ -131,7 +131,15 @@ Configure el modo de autenticación del dispositivo, los permisos, la autenticac
 
   :::info
 
-  * Cuando el dispositivo está bloqueado, cambiar <Cmd sid='device.info.authFailLockout.label' product='2' /> a <Cmd sid='device.info.disable' product='2' /> y guardar lo desbloquea de inmediato. Sin embargo, cambiar <Cmd sid='device.info.authFailLockout.secondLockout' product='2' /> a <Cmd sid='device.info.disable' product='2' /> y guardar no desbloquea el dispositivo.
+  * Si cambia las siguientes configuraciones mientras el dispositivo está bloqueado, el dispositivo se comporta de la siguiente manera:
+
+    * Si configura <Cmd sid='device.info.authFailLockout.label' product='2' /> en <Cmd sid='device.info.disable' product='2' /> y guarda los cambios, el bloqueo se libera de inmediato.
+
+    * Si configura <Cmd sid='device.info.authFailLockout.secondLockout' product='2' /> en <Cmd sid='device.info.disable' product='2' /> y guarda los cambios, el resultado depende de la etapa de bloqueo actual.
+
+      * Durante el primer bloqueo: el primer bloqueo sigue vigente.
+
+      * Durante el segundo bloqueo: el bloqueo se libera de inmediato. Como el segundo bloqueo se aplica solo después de que finaliza el primer bloqueo, puede usar el dispositivo de inmediato una vez que se libera el segundo bloqueo.
 
   * La versión de firmware v1.5.0 o posterior de BioStation 3 admite la opción <Cmd sid='device.info.authFailLockout.label' product='2' />.
 
