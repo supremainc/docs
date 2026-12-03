@@ -214,7 +214,7 @@
 }
 
 .card:hover {
-  border-color: var(--sd-border-strong);
+  border-color: var(--sd-border-hover);
   box-shadow: var(--sd-shadow);
   text-decoration: none;
 }
@@ -232,6 +232,19 @@
   font-size: 15.5px;
   font-weight: 700;
   color: var(--sd-text);
+}
+
+.cardLogo {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  margin-bottom: 2px;
+}
+
+.cardLogo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
 }
 
 .cardDesc {

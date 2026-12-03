@@ -9,6 +9,7 @@
   --sd-media-bg: #eef1f6;
   --sd-border: #e4e7ec;
   --sd-border-strong: #d0d5dd;
+  --sd-border-hover: #98a2b3; /* 카드에 마우스를 올렸을 때 테두리 */
   --sd-text: #101828;
   --sd-text-2: #344054;
   --sd-text-3: #364152;
@@ -41,6 +42,7 @@
   --sd-media-bg: #1a2130;
   --sd-border: #2f3a4d;
   --sd-border-strong: #3a4557;
+  --sd-border-hover: #7a8699;
   --sd-text: #f2f4f7;
   --sd-text-2: #d0d5dd;
   --sd-text-3: #b3bcc8;
@@ -152,14 +154,48 @@
 .group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
 }
 
 .groupBody {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 2px 0 6px;
+  padding: 8px 0 6px;
+}
+
+/* 펼치기/접기 애니메이션 */
+.collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.collapseOpen {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.25s ease, visibility 0s;
+}
+
+.collapseInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.chevron {
+  transition: transform 0.25s ease;
+}
+
+.chevronOpen {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collapse,
+  .collapseOpen,
+  .chevron {
+    transition: none;
+  }
 }
 
 .sectionToggle,

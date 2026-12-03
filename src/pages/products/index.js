@@ -2,9 +2,10 @@ import React, { useMemo, useState } from 'react';
 import clsx from 'clsx';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
+import ThemedImage from '@theme/ThemedImage';
 import Link from '@docusaurus/Link';
 import { Redirect, useLocation } from '@docusaurus/router';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+import useBaseUrl, { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import { translate } from '@docusaurus/Translate';
 import HomeShell from '@site/src/components/HomeShell';
 import { useProductCatalog, useDeviceCategories } from '@site/src/components/ProductCatalog';
@@ -17,27 +18,27 @@ const t = (id, message) => translate({ id, message });
  * (제품 포장재 QR 코드 등에서 사용)
  */
 const SHORT_NAMES = {
-  xpq2: '/device/xpass_q2',
-  bs3m: '/device/biostation_3_max',
-  vqf12r: '/device/vionyx',
-  bew3: '/device/bioentry_w3',
-  cs20: '/device/corestation_20',
-  di24: '/device/doorinterface',
-  xp2: '/device/xpass_2',
-  xpd2: '/device/xpass_d2',
-  bs2a: '/device/biostation_2a',
-  bs3: '/device/biostation_3',
-  xs2: '/device/xstation_2',
-  bep2: '/device/bioentry_p2',
-  ber2: '/device/bioentry_r2',
-  bew2: '/device/bioentry_w2',
-  cs40: '/device/corestation_40',
-  im120: '/device/inputmodule',
-  om120: '/device/outputmodule',
-  bln2: '/device/biolite_n2',
-  fs2: '/device/facestation_2',
-  fsf2: '/device/facestation_f2',
-  xps2: '/device/xpass_s2',
+  xpq2: '/device/xpass_q2/',
+  bs3m: '/device/biostation_3_max/',
+  vqf12r: '/device/vionyx/',
+  bew3: '/device/bioentry_w3/',
+  cs20: '/device/corestation_20/',
+  di24: '/device/doorinterface/',
+  xp2: '/device/xpass_2/',
+  xpd2: '/device/xpass_d2/',
+  bs2a: '/device/biostation_2a/',
+  bs3: '/device/biostation_3/',
+  xs2: '/device/xstation_2/',
+  bep2: '/device/bioentry_p2/',
+  ber2: '/device/bioentry_r2/',
+  bew2: '/device/bioentry_w2/',
+  cs40: '/device/corestation_40/',
+  im120: '/device/inputmodule/',
+  om120: '/device/outputmodule/',
+  bln2: '/device/biolite_n2/',
+  fs2: '/device/facestation_2/',
+  fsf2: '/device/facestation_f2/',
+  xps2: '/device/xpass_s2/',
 };
 
 /* 인증 방식 필터: 제품 태그 기준 */
@@ -48,10 +49,21 @@ const AUTH_FILTERS = [
 ];
 
 function ProductCard({ product }) {
+  const { withBaseUrl } = useBaseUrlUtils();
   return (
     <Link to={product.url} className={styles.card}>
       <span className={styles.cardContent}>
-        <span className={styles.cardName}>{product.title}</span>
+        {product.logo ? (
+          <span className={styles.cardLogo}>
+            <ThemedImage
+              alt={product.title}
+              sources={{ light: withBaseUrl(product.logo.light), dark: withBaseUrl(product.logo.dark) }}
+              style={{ height: product.logo.height }}
+            />
+          </span>
+        ) : (
+          <span className={styles.cardName}>{product.title}</span>
+        )}
         {product.desc && (
           <span className={styles.cardDesc} dangerouslySetInnerHTML={{ __html: product.desc.replace(/<br\s*\/?>/gi, ' ') }} />
         )}
@@ -126,7 +138,7 @@ function ProductDirectory() {
       </nav>
       <Heading as='h1' className={styles.title}>{t('homeNav.directory', '제품 디렉터리')}</Heading>
       <p className={styles.lead}>
-        {t('directory.lead', '슈프리마 플랫폼과 장치 문서를 한곳에서 찾아보세요. 분류와 인증 방식으로 걸러 볼 수 있습니다.')}
+        {t('directory.lead', '슈프리마 플랫폼과 장치 문서를 한곳에서 찾아보세요. 분류와 인증 방식으로 필터링하여 볼 수 있습니다.')}
       </p>
 
       <div className={styles.toolbar}>
@@ -222,7 +234,7 @@ export default function Products() {
   return (
     <Layout
       title={t('homeNav.directory', '제품 디렉터리')}
-      description={t('directory.lead', '슈프리마 플랫폼과 장치 문서를 한곳에서 찾아보세요. 분류와 인증 방식으로 걸러 볼 수 있습니다.')}
+      description={t('directory.lead', '슈프리마 플랫폼과 장치 문서를 한곳에서 찾아보세요. 분류와 인증 방식으로 필터링하여 볼 수 있습니다.')}
     >
       <HomeShell>
         <ProductDirectory />

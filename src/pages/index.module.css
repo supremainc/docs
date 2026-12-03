@@ -27,7 +27,7 @@
 
 .heroLead {
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--sd-text-3);
 }
@@ -143,7 +143,7 @@
 }
 
 .platformEyebrow {
-  margin: 0 0 2px;
+  margin: 0 0 4px;
   font-size: 13.5px;
   font-weight: 700;
   color: var(--sd-text-2);
@@ -157,9 +157,9 @@
 }
 
 .platformDesc {
-  margin: 0 0 12px;
+  margin: 0 0 16px;
   font-size: 13.5px;
-  line-height: 1.6;
+  line-height: 1.7;
   color: var(--sd-text-3);
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -169,12 +169,12 @@
 
 .features {
   list-style: none;
-  margin: 0 0 12px;
-  padding: 0 0 12px;
+  margin: 0 0 16px;
+  padding: 0 0 16px;
   border-bottom: 1px solid var(--sd-border);
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 10px;
 }
 
 .features li {
@@ -199,7 +199,7 @@
 }
 
 .quickLabel {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font-size: 12px;
   font-weight: 700;
   color: var(--sd-text-2);
@@ -231,7 +231,7 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-top: auto;
-  padding-top: 14px;
+  padding-top: 18px;
 }
 
 .btnPrimary,
@@ -287,7 +287,6 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  margin-top: -16px; /* 플랫폼 카드와 한 묶음으로 보이도록 간격을 좁힘 */
 }
 
 .banner {
@@ -295,7 +294,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 16px 24px;
+  padding: 22px 26px;
   border-radius: 12px;
   overflow: hidden;
 }
@@ -320,7 +319,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: 8px;
 }
 
 .bannerEyebrow {
@@ -340,7 +339,7 @@
 .bannerDesc {
   margin: 0;
   font-size: 13.5px;
-  line-height: 1.55;
+  line-height: 1.65;
   color: var(--sd-text-3);
 }
 
@@ -363,7 +362,7 @@
 }
 
 .bannerBtn {
-  margin-top: 4px;
+  margin-top: 6px;
   background: var(--banner-color);
   color: #ffffff;
 }
@@ -570,7 +569,7 @@
 }
 
 .newsCard:hover {
-  border-color: var(--sd-border-strong);
+  border-color: var(--sd-border-hover);
   box-shadow: var(--sd-shadow);
   text-decoration: none;
 }
@@ -628,7 +627,7 @@
 }
 
 .popularCard:hover {
-  border-color: var(--sd-border-strong);
+  border-color: var(--sd-border-hover);
   box-shadow: var(--sd-shadow);
   text-decoration: none;
 }
@@ -685,8 +684,11 @@
   padding-top: 10px;
   border-top: 1px solid var(--sd-border);
   font-size: 13px;
-  font-weight: 500;
-  color: var(--sd-info-text);
+  font-weight: 700;
+  color: var(--sd-accent-text);
+}
+
+.popularCard:hover .popularLink {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -788,9 +790,6 @@
 @media (max-width: 640px) {
   .page {
     gap: 40px;
-  }
-  .banners {
-    margin-top: -24px;
   }
   .heroTitle {
     font-size: 26px;

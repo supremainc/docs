@@ -2,7 +2,7 @@
   "_설명": [
     "홈 화면 '자주 찾는 문서'에 보이는 8개 문서 목록입니다. 위에서부터 1위~8위 순서입니다.",
     "분기마다 Google Analytics에서 직전 3개월의 페이지별 사용자 수를 기준으로 순위를 정해 items를 바꾸세요.",
-    "path: 문서 주소에서 언어 표시(/en 등)를 뺀 경로. 문서 제목은 각 언어 문서에서 자동으로 가져옵니다.",
+    "path: 문서 주소에서 언어 표시(/en 등)를 뺀 경로. 제품 첫 페이지처럼 폴더의 첫 문서는 끝에 /를 붙이세요(예: /device/xpass_q2/). 문서 제목은 각 언어 문서에서 자동으로 가져옵니다.",
     "product: 제품명. type: 문서 유형(install, guide, spec, release, api, howto, reference 중 하나).",
     "제목을 직접 정하려면 \"title\": {\"ko\": \"...\", \"en\": \"...\", \"es\": \"...\", \"ja\": \"...\"} 를 추가하세요."
   ],
@@ -14,7 +14,7 @@
     { "path": "/platform/biostar_air/getting-started", "product": "BioStar Air", "type": "guide" },
     { "path": "/platform/biostar_x/settings-adding-devices", "product": "BioStar X", "type": "guide" },
     { "path": "/device/corestation_20/installation", "product": "CoreStation 20", "type": "install" },
-    { "path": "/reference/compares", "product": "Suprema", "type": "reference" },
+    { "path": "/reference/compares/", "product": "Suprema", "type": "reference" },
     { "path": "/device/xpass_q2/product-specifications", "product": "XPass Q2", "type": "spec" }
   ]
 }

@@ -83,8 +83,8 @@ function useHomeNav() {
     return {
       home: [
         { label: t('homeNav.directory', '제품 디렉터리'), to: '/products', icon: 'grid' },
-        { label: t('homeNav.compares', '제품 기능 및 사양 비교'), to: '/reference/compares', icon: 'compare' },
-        { label: t('homeNav.howto', '제품 활용 가이드'), to: '/how-to', icon: 'book' },
+        { label: t('homeNav.compares', '제품 기능 및 사양 비교'), to: '/reference/compares/', icon: 'compare' },
+        { label: t('homeNav.howto', '제품 활용 가이드'), to: '/how-to/', icon: 'book' },
         { label: 'Document Hub', to: '/dochub', icon: 'download' },
         { label: t('homeNav.changelog', '업데이트 내역'), to: '/changelog', icon: 'history' },
         { label: t('homeNav.glossary', '용어집'), to: '/reference/glossary', icon: 'glossary' },
@@ -100,10 +100,10 @@ function useHomeNav() {
           key: 'integration',
           label: t('homeNav.group.integration', '인테그레이션'),
           items: [
-            { label: 'Genetec', to: '/integration/genetec' },
-            { label: 'Gallagher', to: '/integration/gallagher' },
-            { label: 'Software House', to: '/integration/ccure' },
-            { label: 'Milestone', to: '/integration/milestone' },
+            { label: 'Genetec', to: '/integration/genetec/' },
+            { label: 'Gallagher', to: '/integration/gallagher/' },
+            { label: 'Software House', to: '/integration/ccure/' },
+            { label: 'Milestone', to: '/integration/milestone/' },
           ],
         },
         {
@@ -123,8 +123,8 @@ function useHomeNav() {
           key: 'apps',
           label: t('homeNav.group.apps', '앱·도구'),
           items: [
-            { label: 'Device Manager', to: '/device/device_manager' },
-            { label: 'CoreStation Setup Manager', to: '/device/corestation_setup_manager' },
+            { label: 'Device Manager', to: '/device/device_manager/' },
+            { label: 'CoreStation Setup Manager', to: '/device/corestation_setup_manager/' },
           ],
         },
       ],
@@ -165,13 +165,22 @@ function Toggle({ label, count, open, onClick, variant = 'section' }) {
       aria-expanded={open}
       onClick={onClick}
     >
-      {variant === 'sub' && <Icon name={open ? 'chevronDown' : 'chevronRight'} size={14} className={styles.subChevron} />}
+      {variant === 'sub' && <Icon name='chevronRight' size={14} className={clsx(styles.subChevron, styles.chevron, open && styles.chevronOpen)} />}
       <span className={styles.toggleLabel}>{label}</span>
       <span className={styles.toggleMeta}>
         <span className={styles.count}>{count}</span>
-        {variant === 'section' && <Icon name={open ? 'chevronDown' : 'chevronRight'} size={16} />}
+        {variant === 'section' && <Icon name='chevronRight' size={16} className={clsx(styles.chevron, open && styles.chevronOpen)} />}
       </span>
     </button>
+  );
+}
+
+/* 펼치기/접기: 내용을 항상 그려 두고 높이를 부드럽게 바꿉니다. 접힌 내용은 화면 읽기 프로그램과 키보드 탐색에서 제외됩니다. */
+function Collapse({ open, children }) {
+  return (
+    <div className={clsx(styles.collapse, open && styles.collapseOpen)} inert={!open ? true : undefined}>
+      <div className={styles.collapseInner}>{children}</div>
+    </div>
   );
 }
 
@@ -198,7 +207,7 @@ export function HomeSidebar() {
         return (
           <div key={group.key} className={styles.group}>
             <Toggle label={group.label} count={count} open={isOpen} onClick={() => toggle(group.key)} />
-            {isOpen && (
+            <Collapse open={isOpen}>
               <div className={styles.groupBody}>
                 {group.items && group.items.map((item) => (
                   <NavLink key={item.label} item={item} isActive={isActive} />
@@ -209,18 +218,18 @@ export function HomeSidebar() {
                   return (
                     <div key={cat.key}>
                       <Toggle variant='sub' label={cat.label} count={cat.items.length} open={subOpen} onClick={() => toggle(subKey)} />
-                      {subOpen && (
+                      <Collapse open={subOpen}>
                         <div className={styles.subBody}>
                           {cat.items.map((item) => (
                             <NavLink key={item.to} item={item} isActive={isActive} depth={1} />
                           ))}
                         </div>
-                      )}
+                      </Collapse>
                     </div>
                   );
                 })}
               </div>
-            )}
+            </Collapse>
           </div>
         );
       })}

@@ -78,11 +78,10 @@ function Hero() {
   return (
     <section className={styles.hero}>
       <Heading as='h1' className={styles.heroTitle}>
-        {t('home.hero.title', '슈프리마 제품 문서')}
+        {t('home.hero.title', '어떤 문서를 찾고 계신가요?')}
       </Heading>
       <p className={styles.heroLead}>
-        {t('home.hero.lead1', '플랫폼, 장치, 인테그레이션, API·SDK 문서를 한곳에서 찾아보세요.')}
-        <br />
+        {t('home.hero.lead1', '플랫폼, 장치, 인테그레이션, API·SDK 문서를 한곳에서 찾아보세요.')}{' '}
         {t('home.hero.lead2', '설치부터 연동까지, 하려는 작업에 맞는 문서를 바로 찾을 수 있습니다.')}
       </p>
       <div className={styles.heroSearch}>
@@ -116,8 +115,8 @@ function usePlatforms() {
         { label: t('home.platform.x.link.users', '사용자 관리'), to: '/platform/biostar_x/how-to-guide-user' },
         { label: 'BioStar X API', to: '/developer/bsxapi' },
       ],
-      primary: { label: t('home.platform.x.primary', 'BioStar X 문서 보기 →'), to: '/platform/biostar_x' },
-      secondary: { label: 'BioStar X Mobile', to: '/platform/biostar_x_mobile' },
+      primary: { label: t('home.platform.x.primary', 'BioStar X 문서 보기 →'), to: '/platform/biostar_x/' },
+      secondary: { label: 'BioStar X Mobile', to: '/platform/biostar_x_mobile/' },
     },
     {
       key: 'air',
@@ -139,7 +138,7 @@ function usePlatforms() {
         { label: t('home.platform.air.link.access', '출입 권한 설정'), to: '/platform/biostar_air/manage-access-authority' },
         { label: 'BioStar Air Developer', href: 'https://developers.biostarair.com' },
       ],
-      primary: { label: t('home.platform.air.primary', 'BioStar Air 문서 보기 →'), to: '/platform/biostar_air' },
+      primary: { label: t('home.platform.air.primary', 'BioStar Air 문서 보기 →'), to: '/platform/biostar_air/' },
     },
   ];
 }
@@ -401,8 +400,8 @@ export default function Home() {
       <HomeShell>
         <div className={styles.page}>
           <Hero />
-          <PlatformSection />
           <EntryBanners />
+          <PlatformSection />
           <News items={news} />
           <PopularDocs items={popular} />
           <AiBand />
