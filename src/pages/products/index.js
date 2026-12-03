@@ -47,11 +47,10 @@ const AUTH_FILTERS = [
   { key: 'qr', tag: 'QR/Barcode', label: () => t('directory.auth.qr', 'QR/바코드') },
 ];
 
-function ProductCard({ product, categoryLabel }) {
+function ProductCard({ product }) {
   return (
     <Link to={product.url} className={styles.card}>
       <span className={styles.cardContent}>
-        <span className={styles.cardCategory}>{categoryLabel}</span>
         <span className={styles.cardName}>{product.title}</span>
         {product.desc && (
           <span className={styles.cardDesc} dangerouslySetInnerHTML={{ __html: product.desc.replace(/<br\s*\/?>/gi, ' ') }} />
@@ -201,7 +200,7 @@ function ProductDirectory() {
               </Heading>
               <div className={styles.grid}>
                 {c.items.map((p) => (
-                  <ProductCard key={p.key} product={p} categoryLabel={c.label} />
+                  <ProductCard key={p.key} product={p} />
                 ))}
               </div>
             </section>

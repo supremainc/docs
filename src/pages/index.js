@@ -67,7 +67,7 @@ const FEATURE_ICONS = {
 
 function FeatureIcon({ name }) {
   return (
-    <svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.9' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>
+    <svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>
       {FEATURE_ICONS[name]}
     </svg>
   );
@@ -147,7 +147,6 @@ function usePlatforms() {
 function PlatformSection() {
   const platforms = usePlatforms();
   const [active, setActive] = useState('x');
-  const p = platforms.find((x) => x.key === active);
 
   return (
     <section className={styles.platform} aria-label={t('home.platform.ariaLabel', '플랫폼 소개')}>
@@ -159,7 +158,7 @@ function PlatformSection() {
             role='tab'
             id={`platform-tab-${x.key}`}
             aria-selected={x.key === active}
-            aria-controls='platform-panel'
+            aria-controls={`platform-panel-${x.key}`}
             className={clsx(styles.segment, x.key === active && styles.segmentActive)}
             onClick={() => setActive(x.key)}
           >
@@ -168,41 +167,56 @@ function PlatformSection() {
         ))}
       </div>
 
-      <div className={styles.platformCard} role='tabpanel' id='platform-panel' aria-labelledby={`platform-tab-${p.key}`}>
-        <div className={styles.platformBody}>
-          <p className={styles.platformEyebrow}>{p.eyebrow}</p>
-          <Heading as='h2' className={styles.platformTitle}>{p.title}</Heading>
-          <p className={styles.platformDesc}>{p.desc}</p>
-          <ul className={styles.features}>
-            {p.features.map((f) => (
-              <li key={f.label}>
-                <span className={styles.featureIcon}><FeatureIcon name={f.icon} /></span>
-                {f.label}
-              </li>
-            ))}
-          </ul>
-          <div className={styles.quick}>
-            <p className={styles.quickLabel}>{t('home.platform.quickLabel', '문서 바로가기')}</p>
-            <div className={styles.chips}>
-              {p.quickLinks.map((l) => (
-                <Link
-                  key={l.label}
-                  className={styles.chip}
-                  {...(l.href ? { href: l.href, target: '_blank', rel: 'noopener noreferrer' } : { to: l.to })}
-                >
-                  {l.label}
-                </Link>
-              ))}
+      {/*
+        두 카드를 같은 자리에 겹쳐 두고 선택한 카드만 보여 줍니다.
+        카드 높이는 내용이 더 많은 쪽에 맞춰 늘어나므로, 버튼이 잘리지 않고 탭을 바꿔도 아래 내용이 움직이지 않습니다.
+      */}
+      <div className={styles.platformStack}>
+        {platforms.map((x) => (
+          <div
+            key={x.key}
+            className={clsx(styles.platformCard, x.key !== active && styles.platformHidden)}
+            role='tabpanel'
+            id={`platform-panel-${x.key}`}
+            aria-labelledby={`platform-tab-${x.key}`}
+            aria-hidden={x.key !== active}
+          >
+            <div className={styles.platformBody}>
+              <p className={styles.platformEyebrow}>{x.eyebrow}</p>
+              <Heading as='h2' className={styles.platformTitle}>{x.title}</Heading>
+              <p className={styles.platformDesc}>{x.desc}</p>
+              <ul className={styles.features}>
+                {x.features.map((f) => (
+                  <li key={f.label}>
+                    <span className={styles.featureIcon}><FeatureIcon name={f.icon} /></span>
+                    {f.label}
+                  </li>
+                ))}
+              </ul>
+              <div className={styles.quick}>
+                <p className={styles.quickLabel}>{t('home.platform.quickLabel', '문서 바로가기')}</p>
+                <div className={styles.chips}>
+                  {x.quickLinks.map((l) => (
+                    <Link
+                      key={l.label}
+                      className={styles.chip}
+                      {...(l.href ? { href: l.href, target: '_blank', rel: 'noopener noreferrer' } : { to: l.to })}
+                    >
+                      {l.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+              <div className={styles.actions}>
+                <Link className={styles.btnPrimary} to={x.primary.to}>{x.primary.label}</Link>
+                {x.secondary && <Link className={styles.btnSecondary} to={x.secondary.to}>{x.secondary.label}</Link>}
+              </div>
+            </div>
+            <div className={styles.platformMedia}>
+              <img src={x.image} alt='' loading='eager' decoding='async' style={{ objectPosition: x.imagePosition }} />
             </div>
           </div>
-          <div className={styles.actions}>
-            <Link className={styles.btnPrimary} to={p.primary.to}>{p.primary.label}</Link>
-            {p.secondary && <Link className={styles.btnSecondary} to={p.secondary.to}>{p.secondary.label}</Link>}
-          </div>
-        </div>
-        <div className={styles.platformMedia}>
-          <img src={p.image} alt='' loading='eager' decoding='async' style={{ objectPosition: p.imagePosition }} />
-        </div>
+        ))}
       </div>
     </section>
   );
