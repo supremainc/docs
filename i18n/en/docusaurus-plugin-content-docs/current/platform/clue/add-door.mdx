@@ -1,22 +1,22 @@
 ---
 id: add-door
 title: Add Doors
-description: This guide explains how to add doors to a CLUe place and configure the required settings, such as relays and exit buttons.
+description: Learn how to add doors to a CLUe Place and configure the required settings, such as relays and exit buttons.
 ---
 
-Door settings are required in CLUe. If you do not configure doors, communication with the server, including user synchronization, will not work properly. Complete this step before you start the service.
+Door settings are required in CLUe. If you do not configure doors, communication with the server, including user synchronization, does not work properly. Complete this step before you start the service.
 
-## Access control setting
+## Set up doors
 
 1. Log in to the [CLUe web portal](https://clue.moon.supremainc.com).
 
-2. Select the Place where you want to add a door.
+2. Select the Place to add a door to.
 
-3. On the left sidebar, click <Cmd sid='door' product='clue' /> → <Cmd sid='door' product='clue' />.
+3. Click <Cmd sid='door' product='clue' /> → <Cmd sid='door' product='clue' /> in the left sidebar.
 
    <ProdImg src='/img/clue/place-doors.png' />
 
-4. At the top right of the screen, click <IcCLEditR title='Edit' /> → <Cmd sid='add_5' product='clue' />.
+4. Click <IcCLEditR title='Edit' /> → <Cmd sid='add_5' product='clue' /> in the upper-right corner of the screen.
 
    <ProdImg src='/img/clue/place-doors-add.png' />
 
@@ -24,7 +24,7 @@ Door settings are required in CLUe. If you do not configure doors, communication
 
    <ProdImg src='/img/clue/place-doors-add-details.png' />
 
-6. After you complete the door settings, click the <Cmd sid='add_2' product='clue' /> button.
+6. After you complete the door settings, click <Cmd sid='add_2' product='clue' />.
 
 :::info
 
@@ -38,12 +38,12 @@ Door settings are required in CLUe. If you do not configure doors, communication
 
 ## Use slave device relays
 
-If you use an RS485 slave device, such as SIO2, DM-20, or DI-24, assign it to a separate Place, even if it connects to the master device. Assign it to a Place the same way you assign a standard device. For information on how to assign a device to a Place, see <DocLink docId='platform/clue/add-device' />.
+If you use an RS485 slave device, such as SIO2, DM-20, or DI-24, assign it to a separate Place, even if it connects to the master device. Assign it to a Place the same way you assign a standard device. For more information about assigning a device to a Place, see <DocLink docId='platform/clue/add-device' />.
 
 * Check the slave devices in the device list.
 
   <Image src='/img/clue/device-list-slave-device-02.png' alone />
 
-* Select the master device, and add the connected slave devices. Then, you can use the relay and input ports on the slave devices.
+* Select the master device, and add the connected slave devices. The relay and input ports of the slave devices then become available.
 
   <Image src='/img/clue/device-list-slave-device-03.png' alone />

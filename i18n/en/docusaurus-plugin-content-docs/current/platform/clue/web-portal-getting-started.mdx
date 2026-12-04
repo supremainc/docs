@@ -1,48 +1,48 @@
 ---
 id: web-portal-getting-started
 title: Getting Started with the CLUe Web Portal
-description: Learn about administrator levels in the CLUe web portal, and how to add subitems such as distributors, place groups, and places.
+description: Learn about administrator levels in the CLUe web portal, and how to add child levels such as Distributors, Place groups, and Places.
 ---
 
-If you are new to the CLUe web portal, start by understanding the administrator permission structure. This document explains how to add distributors, place groups, and places under a branch.
+If you are new to the CLUe web portal, start by understanding the administrator permission structure. Learn how to add Distributors, Place groups, and Places under a Branch.
 
 ## Understand administrator levels
 
-CLUe is a multi-tenant system with a three-level hierarchy designed for distribution channel environments that operate customer services across multiple branches.
+CLUe is a multi-tenant system with a three-level hierarchy designed for distribution channel environments that operate customer services across multiple locations.
 
 <ProdImg src='/img/clue/clue-admin-levels.png' alt='CLUe Admin Levels' />
 
-* **Branch Admin**: A Branch Admin can create **Distributor**/**Place group**/**Place** subitems.
+* **Branch Admin**: A Branch Admin can create **Distributor**/**Place group**/**Place** levels below it.
 
-* **Distributor Admin**: A Distributor Admin can create **Place group**/**Place** subitems.
+* **Distributor Admin**: A Distributor Admin can create **Place group**/**Place** levels below it.
 
-* **Place Group Admin**: A Place Group Admin can create **Place** subitems.
+* **Place Group Admin**: A Place Group Admin can create **Place** levels below it.
 
-Invite customers by email. Invited customers can sign up through the link in the email and access the invited place group.
+Invite customers by email. Invited customers can sign up through the link in the email, and then access the Place group they were invited to.
 
-One branch can have multiple distributors, and one distributor can also have multiple place groups. At the Distributor Admin level, you can view only your own distributor and its subitems.
+One Branch can have multiple Distributors, and one Distributor can also have multiple Place groups. At the Distributor Admin level, you can view only your own Distributor and the levels below it.
 
 :::note
 
-**Which item does the customer or end user belong to?**
+**Which level represents the customer or end user?**
 
-In the hierarchy above, the **Place group** is the item assigned to the customer or service provider. A place group represents a customer unit that operates multiple places, so enter that customer's admin email when creating a place.
+In the hierarchy above, the **Place group** is the level assigned to the customer or service provider. A Place group represents a customer unit that operates multiple Places, so enter that customer's administrator email when creating a Place group.
 
 :::
 
-## Add subitems
+## Add child levels
 
 1. Log in to the [CLUe web portal](https://clue.moon.supremainc.com).
 
-2. After logging in, you can view the list of invited branches. Select the branch you want.
+2. After you log in, the list of Branches you were invited to appears. Select a Branch.
 
-3. When the list of subitems under the selected branch, such as distributors, place groups, and places, appears, click the <IcAirMore title='more' /> button in the top-right corner of the screen.
+3. When the list of Distributors, Place groups, and Places under the selected Branch appears, click <IcAirMore title='more' /> in the upper-right corner of the screen.
 
-4. Click <Cmd sid='add_child' product='clue' /> from the popup menu.
+4. Click <Cmd sid='add_child' product='clue' /> from the pop-up menu.
 
    <ProdImg src='/img/clue/clue-basic-setup-add-child.png' alt='Add Child' />
 
-5. When the <Cmd sid='add' product='clue' /> <Cmd sid='distributor' product='clue' /> popup appears, enter each field.
+5. When the <Cmd sid='add' product='clue' /> <Cmd sid='distributor' product='clue' /> pop-up appears, complete each field.
 
    <ProdImg src='/img/clue/clue-basic-setup-add-distributor.png' alt='Add Distributor' />
 
@@ -52,25 +52,25 @@ In the hierarchy above, the **Place group** is the item assigned to the customer
 
    By default, the super admin can access only menus unrelated to the customer's personal data, such as device or door settings. Access to customer personal data requires the customer's consent, so invite the customer admin first.
 
-   If access to personal data is needed later, the customer can invite the super admin again. The invited super admin can access menus that include personal data, such as users, admins, and monitoring.
+   If access to personal data is needed later, the customer can also invite the super admin. The invited super admin can access menus that include personal data, such as users, admins, and monitoring.
 
    :::
 
-6. After you finish all entries, click the <Cmd sid='add' product='clue' /> button at the bottom.
+6. After you complete all fields, click <Cmd sid='add' product='clue' /> at the bottom.
 
-7. When the item is added, the system automatically moves to the <Cmd sid='basic' product='clue' /> page, where you can change the name or photo.
+7. After you add it, the <Cmd sid='basic' product='clue' /> page opens automatically, where you can change the name or photo.
 
    <ProdImg src='/img/clue/clue-basic-setup-add-distributor-profile.png' alt='Distributor Profile' />
 
 :::info
 
-Likewise, click <IcAirMore title='more' /> → <Cmd sid='add_child' product='clue' /> in the distributor, place group, or place list to add a subitem.
+Likewise, to add a child level from the Distributor, Place group, or Place list, click <IcAirMore title='more' /> → <Cmd sid='add_child' product='clue' />.
 
 :::
 
-## Invite Administrators
+## Invite administrators
 
-The <Cmd sid='admin' product='clue' /> menu appears, but you cannot view admin information without the customer's consent. View access is available only after the customer company, a distributor or place group admin, invites a higher-level admin.
+The <Cmd sid='admin' product='clue' /> menu appears, but you cannot view admin information without the customer's consent. You can view it only after the customer (a Distributor Admin or Place Group Admin) invites a higher-level administrator.
 
 <ProdImg src='/img/clue/clue-basic-setup-admin-information.png' alt='Admin information' />
 

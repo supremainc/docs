@@ -1,14 +1,14 @@
 ---
 id: add-device
 title: Agregar dispositivo
-description: Aprenda cómo un instalador autorregistra un dispositivo en un Place en el sitio y cómo asignar un dispositivo a un Place en el portal cuando el autorregistro no está disponible.
+description: Aprende cómo un instalador autorregistra un dispositivo en un Place en el sitio y cómo asignar un dispositivo a un Place en el portal cuando el autorregistro no está disponible.
 ---
 
-Para usar un dispositivo CLUe, debe registrar el dispositivo en un Place. Un instalador puede registrar un dispositivo en un Place usando solo la información que el administrador preparó con anticipación, sin iniciar sesión en el portal de CLUe. Esta feature se llama Autoasignación de dispositivo y consta de un paso de preparación del administrador, realizado con anticipación, y un paso de asignación en sitio, realizado por el instalador.
+Para usar un dispositivo CLUe, debes registrar el dispositivo en un Place. Un instalador puede registrar un dispositivo en un Place usando solo la información que el administrador preparó con anticipación, sin iniciar sesión en el portal de CLUe. Esta feature se llama Autoasignación de dispositivo y consta de un paso de preparación del administrador, realizado con anticipación, y un paso de asignación en sitio, realizado por el instalador.
 
 :::info
 
-Si el dispositivo no admite el autorregistro o el registro falla incluso después de seguir las instrucciones en pantalla, consulte <DocLink inner='#cannotSelfRegister' />.
+Si el dispositivo no admite el autorregistro o el registro falla incluso después de seguir las instrucciones en pantalla, consulta <DocLink inner='#cannotSelfRegister' />.
 
 :::
 
@@ -25,41 +25,41 @@ Si el dispositivo no admite el autorregistro o el registro falla incluso despué
 
 ## Paso de preparación del administrador
 
-Antes de iniciar la asignación en sitio, el administrador del Place debe revisar el Place ID en el portal CLUe y definir la dirección de correo electrónico de asignación del dispositivo. Si no la define, no puede recibir el código de asignación en sitio. Solo los administradores invitados con permisos de administrador de Place o superiores pueden acceder.
+Antes de iniciar el registro en sitio, el Place Admin debe verificar el Place ID en el portal CLUe y configurar la dirección de correo electrónico para la asignación del dispositivo. Si no la defines, no puedes recibir el código de asignación en sitio. Solo los administradores invitados con permisos de Place Admin o superiores pueden acceder a él.
 
-1. Inicie sesión en el [portal web de CLUe](https://clue.moon.supremainc.com).
+1. Inicia sesión en el [portal web de CLUe](https://clue.moon.supremainc.com).
 
-2. Vaya al Place donde asignará el dispositivo.
+2. Ve al Place donde asignarás el dispositivo.
 
-3. Haga clic en <Cmd sid='settings' product='clue' /> → <Cmd sid='basic' product='clue' /> en la barra lateral izquierda.
+3. Haz clic en <Cmd sid='settings' product='clue' /> → <Cmd sid='basic' product='clue' /> en la barra lateral izquierda.
 
-4. Haga clic en la sección <Cmd sid='device_self_allocation' product='clue' />.
+4. Haz clic en la sección <Cmd sid='device_self_allocation' product='clue' />.
 
    <ProdImg src='/img/clue/clue-place-setting-basic-self-registration.png' />
 
 El campo <Cmd sid='place' product='clue' /> <Cmd sid='id' product='clue' /> (solo lectura) y el campo de dirección de correo electrónico de <Cmd sid='device_self_allocation' product='clue' /> aparecen.
 
-### Verifique el Place ID
+### Verifica el Place ID
 
 <Cmd sid='place' product='clue' /> <Cmd sid='id' product='clue' /> es de solo lectura. Comparte este número con el instalador en sitio. El instalador puede ingresar el ID de Place en el dispositivo para completar el registro. Ingresar el ID de Place incorrecto es la causa más común de que falle el registro, así que compártelo con precisión.
 
 <ProdImg src='/img/clue/clue-place-self-registration-space-id.png' />
 
-### Defina la dirección de correo electrónico de asignación del dispositivo
+### Define la dirección de correo electrónico de asignación del dispositivo
 
-Defina la dirección de correo electrónico de asignación del dispositivo con uno de dos métodos.
+Define la dirección de correo electrónico de asignación del dispositivo con uno de dos métodos.
 
 <ProdImg src='/img/clue/clue-place-self-registration-email.png' />
 
 * <Cmd sid='use_admin_account_email' product='clue' />: Completa automáticamente la dirección de correo electrónico de la cuenta de administrador que tiene la sesión iniciada actualmente.
 
-* <Cmd sid='enter_manually' product='clue' />: Ingrese manualmente cualquier dirección de correo electrónico. Ingrésela con el formato habitual de dirección de correo electrónico, hasta 254 caracteres.
+* <Cmd sid='enter_manually' product='clue' />: Ingresa manualmente cualquier dirección de correo electrónico. Ingrésala con el formato habitual de dirección de correo electrónico, hasta 254 caracteres.
 
-En ambos métodos, la dirección de correo electrónico ingresada se almacena en el servidor tal como se ingresó. El sistema no distingue si el destinatario es un administrador, un instalador en sitio o un tercero. Solo puede definir un correo electrónico de asignación para cada Place. Cuando crea un nuevo Place, el correo electrónico de asignación comienza sin definir, así que primero defina el correo para usar la feature de autoasignación.
+En ambos métodos, la dirección de correo electrónico ingresada se almacena en el servidor tal como se ingresó. El sistema no distingue si el destinatario es un administrador, un instalador en sitio o un tercero. Solo puedes definir un correo electrónico de asignación para cada Place. Cuando creas un nuevo Place, el correo electrónico de asignación comienza sin definir, así que primero define el correo para usar la feature de autoasignación.
 
 :::note
 
-**¿Qué sucede si no define una dirección de correo electrónico?**
+**¿Qué sucede si no defines una dirección de correo electrónico?**
 
 Si un instalador ejecuta **Send Allocation Code** en un Place sin un correo electrónico de asignación definido, aparece el error "El administrador debe definir primero la dirección de correo electrónico de asignación."
 
@@ -71,12 +71,12 @@ El proceso de asignación para dispositivos con LCD (<DocLink inner='#lcdSelfReg
 
 | Paso | Acción | Resultado |
 | --- | --- | --- |
-| Enviar código de asignación | Ingrese el Place ID y luego ejecute **Send Allocation Code**. | El servidor genera un código de asignación de 6 dígitos y lo envía a la dirección de correo electrónico de asignación del Place. |
-| Ingresar código de asignación | Ingrese el código que recibió por correo electrónico dentro del tiempo especificado. | Si el código coincide, el dispositivo se asigna a ese Place. |
+| Enviar código de asignación | Ingresa el Place ID y luego ejecuta **Send Allocation Code**. | El servidor genera un código de asignación de 6 dígitos y lo envía a la dirección de correo electrónico de asignación del Place. |
+| Ingresar código de asignación | Ingresa el código que recibiste por correo electrónico dentro del tiempo especificado. | Si el código coincide, el dispositivo se asigna a ese Place. |
 
 ### Autoasignación de dispositivo LCD {/* #lcdSelfRegistration */}
 
-Las pantallas siguientes son ejemplos. Los diseños reales de pantalla y los nombres de los botones pueden variar según el modelo de dispositivo y la versión de firmware. Continúe según la guía que aparece en la pantalla.
+Las pantallas siguientes son ejemplos. Los diseños reales de pantalla y los nombres de los botones pueden variar según el modelo de dispositivo y la versión de firmware. Continúa según la guía que aparece en la pantalla.
 
 <Columns>
 <Column className='width--23'>
@@ -86,15 +86,15 @@ Las pantallas siguientes son ejemplos. Los diseños reales de pantalla y los nom
 </Column>
 <Column className='padding--l40'>
 
-#### <Num num='1' /> Vaya a la asignación de Place
+#### <Num num='1' /> Ve a la asignación de Place
 
-En el menú de configuración del dispositivo, seleccione **DEVICE** → **CLUe Place Allocation**. Aparece la pantalla de asignación de Place.
+En el menú de configuración del dispositivo, selecciona **DEVICE** → **CLUe Place Allocation**. Aparece la pantalla de asignación de Place.
 
 :::info
 
 * Los nombres y las ubicaciones de los menús pueden variar según el modelo de dispositivo y la versión de firmware.
 
-* Si el dispositivo ya pertenece a un Place, grupo de Place, Distributor o Branch específicos, no puede entrar en la pantalla de asignación y aparece un mensaje que indica que ya está asignado.
+* Si el dispositivo ya pertenece a un Place, Place group, Distributor o Branch específicos, no puedes entrar en la pantalla de asignación y aparece un mensaje que indica que ya está asignado.
 
 :::
 
@@ -109,9 +109,9 @@ En el menú de configuración del dispositivo, seleccione **DEVICE** → **CLUe 
 </Column>
 <Column className='padding--l40'>
 
-#### <Num num='2' /> Ingrese el Place ID
+#### <Num num='2' /> Ingresa el Place ID
 
-Ingrese el Place ID que recibió del administrador con el teclado numérico. Si ingresa un ID que no existe, o un ID de Branch, Distributor o grupo de Place en lugar de un Place ID, aparece un mensaje de error. Revise de nuevo el Place ID y luego ingréselo.
+Ingresa el Place ID que recibiste del administrador con el teclado numérico. Si ingresas un ID que no existe, o un ID de Branch, Distributor o Place group en lugar de un Place ID, aparece un mensaje de error. Revisa de nuevo el Place ID y luego ingrésalo.
 
 </Column>
 </Columns>
@@ -126,11 +126,11 @@ Ingrese el Place ID que recibió del administrador con el teclado numérico. Si 
 
 #### <Num num='3' /> Enviar código de asignación
 
-Ingrese el Place ID y luego ejecute **Issue Code**. El servidor genera un código de asignación de 6 dígitos y lo envía a la dirección de correo electrónico de asignación de ese Place. El dispositivo cambia a la pantalla de ingreso del código de asignación.
+Ingresa el Place ID y luego ejecuta **Issue Code**. El servidor genera un código de asignación de 6 dígitos y lo envía a la dirección de correo electrónico de asignación de ese Place. El dispositivo cambia a la pantalla de ingreso del código de asignación.
 
 :::info
 
-Si no hay un correo electrónico de asignación definido, aparece un mensaje de error. En este caso, pida al administrador que defina la dirección de correo electrónico de asignación.
+Si no hay un correo electrónico de asignación definido, aparece un mensaje de error. En este caso, pide al administrador que defina la dirección de correo electrónico de asignación.
 
 :::
 
@@ -145,110 +145,110 @@ Si no hay un correo electrónico de asignación definido, aparece un mensaje de 
 </Column>
 <Column className='padding--l40'>
 
-#### <Num num='4' /> Ingrese el código de asignación
+#### <Num num='4' /> Ingresa el código de asignación
 
-Ingrese el código de 6 dígitos que recibió por correo electrónico dentro de 30 minutos. Si el código vence o no coincide, aparece un mensaje de error.
+Ingresa el código de 6 dígitos que recibiste por correo electrónico dentro de 30 minutos. Si el código vence o no coincide, aparece un mensaje de error.
 
 :::info
 
-* Para ingresar el código nuevamente o solicitar uno nuevo, toque **Reissue Code**.
+* Para ingresar el código nuevamente o solicitar uno nuevo, toca **Reissue Code**.
 
-* Si ingresa el código incorrectamente cinco veces en total, el código emitido se descarta. Regrese al paso anterior y solicite un código nuevo.
+* Si ingresas el código incorrectamente cinco veces en total, el código emitido se descarta. Regresa al paso anterior y solicita un código nuevo.
 
 :::
 
 #### <Num num='5' /> Asignación completada
 
-Toque **Allocate Space**. Si el código coincide, el dispositivo se asigna a ese Place y aparece un mensaje de asignación completada. Después de eso, el dispositivo cambia a la pantalla normal de operación de acceso.
+Toca **Allocate Space**. Si el código coincide, el dispositivo se asigna a ese Place y aparece un mensaje de asignación completada. Después de eso, el dispositivo cambia a la pantalla normal de operación de acceso.
 
-Un dispositivo asignado no puede cambiar de Place en sitio. Si necesita cambiarlo, hágalo en el portal CLUe.
+Un dispositivo asignado no puede cambiar de Place en sitio. Si necesitas cambiarlo, hazlo en el portal CLUe.
 
 </Column>
 </Columns>
 
 ### Autoasignación de dispositivo sin LCD (servidor web) {/* #nonelcdSelfRegistration */}
 
-No puede registrar un dispositivo sin una pantalla LCD en un Place desde el propio dispositivo. Use un navegador web en una PC o dispositivo móvil conectado a la misma red que el dispositivo para acceder al servidor web del dispositivo y completar la asignación.
+No puedes registrar un dispositivo sin una pantalla LCD en un Place desde el propio dispositivo. Usa un navegador web en una PC o dispositivo móvil conectado a la misma red que el dispositivo para acceder al servidor web del dispositivo y completar la asignación.
 
-#### Acceda al servidor web del dispositivo
+#### Accede al servidor web del dispositivo
 
-Ingrese la siguiente dirección en la barra de direcciones del navegador web, en un dispositivo conectado a la misma red que el dispositivo de destino.
+Ingresa la siguiente dirección en la barra de direcciones del navegador web, en un dispositivo conectado a la misma red que el dispositivo de destino.
 
 > https://`{device_IP_address}`:`{port}` — por ejemplo, https://192.168.0.27:8443
 
-* Para verificar la dirección IP y el puerto del dispositivo, consulte la guía de instalación de cada dispositivo.
+* Para verificar la dirección IP y el puerto del dispositivo, consulta la guía de instalación de cada dispositivo.
 
-* Si usa un certificado autofirmado, el navegador puede mostrar una advertencia de seguridad: "No seguro." Continúe para abrir la pantalla de asignación.
+* Si usas un certificado autofirmado, el navegador puede mostrar una advertencia de seguridad: "No seguro." Continúa para abrir la pantalla de asignación.
 
-Si el dispositivo aún no está asignado a ningún Place, aparece la pantalla de asignación de Place (**CLUe Device Web Panel**). Si el dispositivo pertenece a un Place específico, aparece un mensaje que indica que ya está asignado y no puede acceder a la pantalla de asignación.
+Si el dispositivo aún no está asignado a ningún Place, aparece la pantalla de asignación de Place (**CLUe Device Web Panel**). Si el dispositivo pertenece a un Place específico, aparece un mensaje que indica que ya está asignado y no puedes acceder a la pantalla de asignación.
 
 #### Asignar en la web
 
-Siga las instrucciones a continuación para completar la Autoasignación de dispositivo.
+Sigue las instrucciones a continuación para completar la Autoasignación de dispositivo.
 
 <Image src='/img/clue/clue-place-self-reg-device-web-panel.png' alone />
 
-##### <Num num='1' /> Ingrese el Place ID
+##### <Num num='1' /> Ingresa el Place ID
 
-Ingrese el Place ID que recibió del administrador en el campo de entrada **Place ID**. Si ingresa un ID que no existe o que no es un Place hoja, aparece un mensaje de error. Revise de nuevo el Place ID y luego ingréselo.
+Ingresa el Place ID que recibiste del administrador en el campo de entrada **Place ID**. Si ingresas un ID que no existe o que no es un Place hoja, aparece un mensaje de error. Revisa de nuevo el Place ID y luego ingrésalo.
 
 ##### <Num num='2' /> Enviar código de asignación
 
-Ingrese el Place ID y luego haga clic en **Issue Code**. El servidor genera un código de asignación de 6 dígitos y lo envía a la dirección de correo electrónico de asignación de ese Place.
+Ingresa el Place ID y luego haz clic en **Issue Code**. El servidor genera un código de asignación de 6 dígitos y lo envía a la dirección de correo electrónico de asignación de ese Place.
 
 :::info
 
-Si no hay un correo electrónico de asignación definido, aparece un mensaje de error. En este caso, pida al administrador que defina la dirección de correo electrónico de asignación.
+Si no hay un correo electrónico de asignación definido, aparece un mensaje de error. En este caso, pide al administrador que defina la dirección de correo electrónico de asignación.
 
 :::
 
-##### <Num num='3' /> Ingrese el código de asignación
+##### <Num num='3' /> Ingresa el código de asignación
 
-Ingrese el código de 6 dígitos que recibió por correo electrónico dentro de 30 minutos. Si el código vence o no coincide, aparece un mensaje de error.
+Ingresa el código de 6 dígitos que recibiste por correo electrónico dentro de 30 minutos. Si el código vence o no coincide, aparece un mensaje de error.
 
 :::info
 
-* Para verificar el estado de registro actual, haga clic en **Check Status**.
+* Para verificar el estado de registro actual, haz clic en **Check Status**.
 
-* Para recibir el código nuevamente, haga clic en **Reissue Code**. Sin embargo, el mismo dispositivo debe esperar 60 segundos después del envío anterior del código antes de enviarlo de nuevo.
+* Para recibir el código nuevamente, haz clic en **Reissue Code**. Sin embargo, el mismo dispositivo debe esperar 60 segundos después del envío anterior del código antes de enviarlo de nuevo.
 
-* Si ingresa el código incorrectamente cinco veces en total, el código emitido se descarta. Regrese al paso anterior y solicite un código nuevo.
+* Si ingresas el código incorrectamente cinco veces en total, el código emitido se descarta. Regresa al paso anterior y solicita un código nuevo.
 
 :::
 
 ##### <Num num='4' /> Asignación completada
 
-Haga clic en **Allocate Space**. Si el código coincide, el dispositivo se asigna a ese Place y aparece un mensaje de completado. Después de completar la asignación, el servidor web sigue en ejecución durante unos 3 minutos más y luego se apaga automáticamente. Después de eso, los intentos de acceder a la misma dirección ya no conectan. Este comportamiento es normal para evitar el uso innecesario de recursos y mejorar la seguridad. Para cambiar el Place después de la asignación, hágalo en el portal CLUe.
+Haz clic en **Allocate Space**. Si el código coincide, el dispositivo se asigna a ese Place y aparece un mensaje de completado. Después de completar la asignación, el servidor web sigue en ejecución durante unos 3 minutos más y luego se apaga automáticamente. Después de eso, los intentos de acceder a la misma dirección ya no conectan. Este comportamiento es normal para evitar el uso innecesario de recursos y mejorar la seguridad. Para cambiar el Place después de la asignación, hazlo en el portal CLUe.
 
 ## Notas
 
 ### Revisar correo electrónico del código de asignación
 
-Cuando ejecuta **Send Allocation Code** (**Issue Code**), el sistema envía un correo electrónico con el código de asignación a la dirección de correo electrónico de asignación definida para el Place. Antes de ingresar el código de asignación, el destinatario debe revisar el cuerpo del correo para confirmar que el destino de la asignación es correcto.
+Cuando ejecutas **Send Allocation Code** (**Issue Code**), el sistema envía un correo electrónico con el código de asignación a la dirección de correo electrónico de asignación definida para el Place. Antes de ingresar el código de asignación, el destinatario debe revisar el cuerpo del correo para confirmar que el destino de la asignación es correcto.
 
 <Image src='/img/clue/clue-place-self-reg-device-email-code.png' alone />
 
-El asunto del correo incluye el número de serie del dispositivo (deviceSn). En la lista de la bandeja de entrada, solo el asunto identifica a qué dispositivo pertenece el código. Cuando instale varios dispositivos a la vez, use el número de serie del asunto para distinguir el correo de cada dispositivo.
+El asunto del correo incluye el número de serie del dispositivo (deviceSn). En la lista de la bandeja de entrada, solo el asunto identifica a qué dispositivo pertenece el código. Cuando instales varios dispositivos a la vez, usa el número de serie del asunto para distinguir el correo de cada dispositivo.
 
 ### Dispositivo ya asignado (no se permite reasignación)
 
-Un dispositivo que ya pertenece a un Place, grupo de Place, Distributor o Branch específicos no puede asignarse otra vez en sitio. Si ingresa al menú de asignación (**CLUe Place Allocation**) en un dispositivo LCD o accede al servidor web de un dispositivo sin LCD, aparece el siguiente mensaje y se bloquea el acceso a la pantalla de asignación.
+Un dispositivo que ya pertenece a un Place, Place group, Distributor o Branch específicos no puede asignarse otra vez en sitio. Si ingresas al menú de asignación (**CLUe Place Allocation**) en un dispositivo LCD o accedes al servidor web de un dispositivo sin LCD, aparece el siguiente mensaje y se bloquea el acceso a la pantalla de asignación.
 
 > Este dispositivo ya está asignado. Los cambios se pueden hacer desde el portal CLUe.
 
-Puede cambiar o desasignar un Place solo en el portal CLUe, no en sitio. En casos poco frecuentes, el dispositivo puede parecer que no pertenece a ningún Place específico, pero el servidor ya lo tiene asignado, por ejemplo, cuando se preasignó en el portal. En ese caso, ejecutar **Send Allocation Code** también muestra el mismo mensaje de error de ya asignado. En este caso también, cámbielo en el portal.
+Puedes cambiar o desasignar un Place solo en el portal CLUe, no en sitio. En casos poco frecuentes, el dispositivo puede parecer que no pertenece a ningún Place específico, pero el servidor ya lo tiene asignado, por ejemplo, cuando se preasignó en el portal. En ese caso, ejecutar **Send Allocation Code** también muestra el mismo mensaje de error de ya asignado. En este caso también, cámbialo en el portal.
 
-## Cuando no pueda autorregistrar el dispositivo {/* #cannotSelfRegister */}
+## Cuando no puedas autorregistrar el dispositivo {/* #cannotSelfRegister */}
 
-Si el dispositivo no admite el autorregistro o si el autorregistro falla, asegúrese de que el firmware y el certificado de CLUe se apliquen al dispositivo y, luego, solicite a una sucursal de Suprema (gerente de sucursal) que registre el dispositivo. Cuando realice la solicitud, proporcione también el número de serie del dispositivo y el Place al que desea asignar el dispositivo. Busca el número de serie en la etiqueta adherida a la parte trasera del dispositivo.
+Si el dispositivo no admite el autorregistro o el autorregistro falla, asegúrate de que el firmware y el certificado de CLUe estén aplicados al dispositivo y, luego, solicita a una sucursal de Suprema (Branch Admin) que registre el dispositivo. Cuando realices la solicitud, proporciona también el número de serie del dispositivo y el Place al que deseas asignar el dispositivo. Busca el número de serie en la etiqueta adherida a la parte trasera del dispositivo.
 
-Si el gerente de sucursal registra el dispositivo y lo asigna al Place de inmediato, el dispositivo queda listo para usarse sin pasos adicionales. Si el dispositivo se asigna a un distribuidor o a un grupo de Places, el gerente del distribuidor o el gerente del grupo de Places debe asignar el dispositivo a un Place de la siguiente manera.
+Si el Branch Admin registra el dispositivo y lo asigna al Place de inmediato, el dispositivo estará listo para usarse sin pasos adicionales. Si el dispositivo está asignado a un Distributor o a un Place group, el Distributor Admin o el Place Group Admin deben asignar el dispositivo a un Place de la siguiente manera.
 
-### Administrador de Distributor
+### Distributor Admin
 
-El administrador de Distributor puede asignar los dispositivos que tiene asignados a un Place group inferior o a un Place individual. Si el dispositivo que necesita registro no aparece en la lista, comuníquese con la sucursal u oficina central de Suprema correspondiente.
+El Distributor Admin puede asignar los dispositivos que tiene asignados a un Place group de nivel inferior o a un Place individual. Si el dispositivo que necesita registro no aparece en la lista, comunícate con la sucursal u oficina central de Suprema correspondiente.
 
-1. Inicie sesión en el [portal web de CLUe](https://clue.moon.supremainc.com).
+1. Inicia sesión en el [portal web de CLUe](https://clue.moon.supremainc.com).
 
 2. En la pantalla inicial, selecciona el Distributor para asignar el dispositivo.
 
@@ -256,7 +256,7 @@ El administrador de Distributor puede asignar los dispositivos que tiene asignad
 
    <ProdImg src='/img/clue/assign-device-settings.png' />
 
-4. Haga clic en <Cmd sid='device' product='clue' /> en la barra lateral izquierda.
+4. Haz clic en <Cmd sid='device' product='clue' /> en la barra lateral izquierda.
 
    <ProdImg src='/img/clue/assign-device-device-list.png' />
 
@@ -268,25 +268,25 @@ El administrador de Distributor puede asignar los dispositivos que tiene asignad
 
    <ProdImg src='/img/clue/assign-device-device-list-assign-place.png' />
 
-7. Para aplicar la opción seleccionada, haga clic en <IcCLCheck title='confirm' />.
+7. Para aplicar la opción seleccionada, haz clic en <IcCLCheck title='confirm' />.
 
-Aparece un mensaje de éxito para la asignación del dispositivo en la parte superior de la pantalla. Cuando hagas clic en cada campo, se activa el botón <IcCLMove title='move' />, y puedes moverlo al <Cmd sid='place_group' product='clue' className='normal' /> o <Cmd sid='place' product='clue' className='normal' /> correspondiente. Recomendamos que vaya al Place y agregue una puerta después de la asignación.
+Aparece un mensaje de éxito para la asignación del dispositivo en la parte superior de la pantalla. Cuando hagas clic en cada campo, se activa el botón <IcCLMove title='move' />, y puedes moverlo al <Cmd sid='place_group' product='clue' className='normal' /> o <Cmd sid='place' product='clue' className='normal' /> correspondiente. Recomendamos que vayas al Place y agregues una puerta después de la asignación.
 
 <ProdImg src='/img/clue/assign-device-device-list-move.png' />
 
 :::info
 
-* De forma predeterminada, el administrador de Distributor no puede ver las pestañas Users y Monitoring según la política de privacidad. Si necesitas acceso, solicita una invitación al administrador de <Cmd sid='place_group' product='clue' className='normal' /> o <Cmd sid='place' product='clue' className='normal' />.
+* De forma predeterminada, el Distributor Admin no puede ver las pestañas Users y Monitoring según la política de privacidad. Si se requiere acceso, solicita una invitación al administrador de <Cmd sid='place_group' product='clue' className='normal' /> o al administrador de <Cmd sid='place' product='clue' className='normal' />.
 
-* Cuando eliminas un dispositivo, este regresa automáticamente a la lista de dispositivos a nivel Branch y queda sin asignar. Si eliminaste un dispositivo por error, pide al administrador de Branch que lo reasigne.
+* Cuando eliminas un dispositivo, este regresa automáticamente a la lista de dispositivos a nivel Branch y queda sin asignar. Si eliminaste un dispositivo por error, solicita al Branch Admin que lo reasigne.
 
 :::
 
-### Administrador de place group
+### Place Group Admin
 
-El administrador de Place group puede asignar los dispositivos que tiene asignados a un Place inferior.
+El Place Group Admin puede asignar los dispositivos que tiene asignados a un Place de nivel inferior.
 
-1. Inicie sesión en el [portal web de CLUe](https://clue.moon.supremainc.com).
+1. Inicia sesión en el [portal web de CLUe](https://clue.moon.supremainc.com).
 
 2. En la pantalla inicial, selecciona el Place group para asignar el dispositivo.
 
@@ -294,7 +294,7 @@ El administrador de Place group puede asignar los dispositivos que tiene asignad
 
    <ProdImg src='/img/clue/place-group-settings.png' />
 
-4. Haga clic en <Cmd sid='device' product='clue' /> en la barra lateral izquierda.
+4. Haz clic en <Cmd sid='device' product='clue' /> en la barra lateral izquierda.
 
    <ProdImg src='/img/clue/place-group-settings-device.png' />
 
@@ -306,16 +306,16 @@ El administrador de Place group puede asignar los dispositivos que tiene asignad
 
    <ProdImg src='/img/clue/place-group-settings-device-list-select-place.png' />
 
-7. Para aplicar la opción seleccionada, haga clic en <IcCLCheck title='confirm' />.
+7. Para aplicar la opción seleccionada, haz clic en <IcCLCheck title='confirm' />.
 
-Aparece un mensaje de éxito para la asignación del dispositivo en la parte superior de la pantalla. Recomendamos que vaya al <Cmd sid='place' product='clue' className='normal' /> correspondiente y agregue una puerta después de la asignación del dispositivo.
+Aparece un mensaje de éxito para la asignación del dispositivo en la parte superior de la pantalla. Recomendamos que vayas al <Cmd sid='place' product='clue' className='normal' /> correspondiente y agregues una puerta después de la asignación del dispositivo.
 
 <ProdImg src='/img/clue/place-group-settings-device-list-move.png' />
 
 <NextStep>
 <NextItem to='add-door'>
 
-Agregue una puerta al Place.
+Agrega una puerta al Place.
 
 </NextItem>
 </NextStep>
