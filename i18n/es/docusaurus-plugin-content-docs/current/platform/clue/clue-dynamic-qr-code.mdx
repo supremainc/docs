@@ -1,10 +1,10 @@
 ---
 id: clue-dynamic-qr-code
 title: Integrar código QR dinámico
-description: Esta guía explica cómo funciona CLUe Dynamic QR Code y cómo integrarlo con sistemas de clientes.
+description: Aprende cómo funciona CLUe Dynamic QR Code y cómo integrarlo con sistemas de clientes.
 ---
 
-**CLUe Dynamic QR** es una solución QR integrada que admite todo el proceso, desde la generación hasta la verificación. Esta guía está dirigida a desarrolladores que desean integrar CLUe Dynamic QR Code con sus propios sistemas y explica los pasos desde la emisión de una clave API hasta la configuración del servicio.
+**CLUe Dynamic QR** es una solución QR integrada que admite todo el proceso, desde la generación hasta la verificación. Si eres un desarrollador que integra CLUe Dynamic QR Code con tu propio sistema, conoce los pasos desde la emisión de una clave de API hasta la configuración del servicio.
 
 ## Qué es CLUe Dynamic QR Code
 
@@ -14,13 +14,13 @@ CLUe Dynamic QR Code es una solución integrada que admite todo el proceso, desd
 
 :::info
 
-CLUe Dynamic QR Code se puede usar con el método de servicio de **verificación de clientes** (**Vendor**). Para obtener más información sobre la configuración de **verificación de clientes**, consulte <DocLink docId='platform/clue/service-settings' />.
+Puedes usar CLUe Dynamic QR Code con el método de servicio **Vendor**. Para obtener más información sobre la configuración **Vendor**, consulta <DocLink docId='platform/clue/service-settings' />.
 
 :::
 
 ## Antes de comenzar
 
-CLUe Dynamic QR Code está destinado a la integración, por lo que requiere una clave API del grupo Place y un código de proveedor para las pruebas.
+CLUe Dynamic QR Code está destinado a la integración, por lo que requiere una clave API del Place group y un código de proveedor para las pruebas.
 
 <Image src='/img/clue/clue-qr-code-workflow.png' alone />
 
@@ -28,26 +28,26 @@ import IssueAPI from './_clue-issue-api.mdx';
 
 <IssueAPI />
 
-## Configuración del Servicio
+## Configurar el servicio
 
-Configure <Cmd sid='access_type' product='clue' /> en <Cmd sid='vendor' product='clue' /> en el <Cmd sid='service' product='clue' /> del grupo Place, luego seleccione <Cmd sid='clue_qr' product='clue' />.
+En <Cmd sid='service' product='clue' /> del Place group, establece <Cmd sid='access_type' product='clue' /> en <Cmd sid='vendor' product='clue' /> y luego selecciona <Cmd sid='clue_qr' product='clue' />.
 
 <ProdImg src='/img/clue/clue-place-group-settings-service-setting.png' />
 
-El código de verificación de clientes debe ser emitido por el equipo de Suprema CLUe y configurado según el procedimiento de integración de QR.
+Obtén el código de verificación del cliente del equipo de Suprema CLUe mediante el procedimiento de integración de QR y, luego, configúralo.
 
 :::note
 
-¿Puedo probar sin un código de verificación de clientes?
+**¿Puedo probar sin un código de verificación del cliente?**
 
-Sí. Sin embargo, configure un **código de verificación de clientes de prueba** en el sistema. Contacte a su representante de Suprema y solicite soporte. El código de verificación de clientes de prueba permite el acceso sin verificar los derechos de acceso ni el período de validez.
+Sí. Sin embargo, debes configurar un **código de verificación de cliente de prueba** en el sistema. Contacta a tu representante de Suprema y solicita soporte. El código de verificación de clientes de prueba permite el acceso sin verificar los derechos de acceso ni el período de validez.
 
 :::
 
 <NextStep>
 <NextItem to='pathname:///developer/clue?api=dynamic-qr-code'>
 
-Consulte más detalles sobre el uso de la API Dynamic CLUe QR.
+Consulta más detalles sobre el uso de la API Dynamic CLUe QR.
 
 </NextItem>
 </NextStep>

@@ -1,10 +1,10 @@
 ---
 id: clue-api-guide
 title: CLUe API Guide
-description: This guide provides the basic information needed to use the CLUe API, including how to issue API keys, request and response formats, error codes, and rate limits.
+description: Learn the basics of using the CLUe API, including how to issue API keys, request and response formats, error codes, and rate limits.
 ---
 
-This document helps you integrate with Suprema CLUe API quickly and easily. This guide provides the basic information needed to use the CLUe API, from how to issue API keys to request and response formats, error codes, and rate limits. The CLUe API works with Suprema CLUe portal settings. If you do not have a CLUe portal account, request one first.
+Learn how to integrate with the Suprema CLUe API quickly and easily. Find the basic information you need to use the CLUe API, from issuing API keys to request and response formats, error codes, and rate limits. The CLUe API works with the Suprema CLUe web portal settings. If you do not have a CLUe web portal account, request one first.
 
 <NextStep notitle>
 <NextItem to='pathname:///developer/clue'>
@@ -16,15 +16,15 @@ Learn more about using the CLUe API.
 
 ## What is an API key
 
-An API key is required to call the CLUe API. You can issue one from the administrator menu for the place group. CLUe API requires an API key as a Bearer token in the request header. You can issue and manage API keys in the [CLUe portal](https://clue.moon.supremainc.com/login).
+An API key is required to call the CLUe API. You can issue one from the administrator menu of the Place group. The CLUe API requires an API key as a Bearer token in the request header. You can issue and manage API keys in the [CLUe web portal](https://clue.moon.supremainc.com/login).
 
-To sign up, get an invitation from a higher-level administrator or an administrator in the same place group.
+To sign up, get an invitation from a higher-level administrator or an administrator in the same Place group.
 
 :::note
 
-**What are Place and Place Group?**
+**What are a Place and a Place group?**
 
-Because CLUe supports a multi-tenant system, a **Place** refers to an independent unit such as a company or Branch, and a **Place group** is a higher-level concept that manages multiple Places together.
+Because CLUe supports a multi-tenant system, a **Place** refers to an independent unit such as a company or branch office, and a **Place group** is a higher-level unit that groups multiple Places.
 
 :::
 
@@ -38,11 +38,11 @@ import IssueAPI from './_clue-issue-api.mdx';
 
 The base URL for all API requests is `https://api.moon.supremainc.com/v1`. Send all API requests over HTTPS.
 
-CLUe API follows RESTful principles as much as possible and performs most operations on pages and database resources with `GET`, `POST`, `PATCH`, and `DELETE` requests. The request body and response body are both encoded in JSON.
+The CLUe API follows RESTful principles as much as possible and uses `GET`, `POST`, `PATCH`, and `DELETE` requests for most operations on pages and database resources. The request body and response body are both encoded in JSON.
 
 ### API success response
 
-When the response succeeds, the following status is returned.
+When a request succeeds, the API returns the following status.
 
 HTTP status code: `200`
 
@@ -55,7 +55,7 @@ HTTP status code: `200`
 
 ### API failure response
 
-When the response fails, one of the following statuses is returned.
+When a request fails, the API returns one of the following statuses.
 
 HTTP status code: `400` / `500`
 

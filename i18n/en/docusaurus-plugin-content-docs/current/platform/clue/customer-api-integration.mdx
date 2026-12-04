@@ -1,7 +1,7 @@
 ---
 id: customer-api-integration
 title: Integrate with a Customer API
-description: This guide explains how to register a Vendor API in a CLUe place group and connect it to a credential to integrate the customer’s access decision logic with CLUe access control.
+description: Learn how to register a customer API in a CLUe Place group and connect it to a credential to integrate the customer’s access decision rules with CLUe access control.
 ---
 
 Customer API integration is an access method where CLUe sends recognized credential data, such as a face, fingerprint, RF card, PIN, CLUe QR, or custom QR, to an external API operated by the customer. Access is then allowed or denied based on the response. This method lets you apply customer-specific policies, such as access permissions, attendance, and visitor management, directly to CLUe access control without extra development.
@@ -12,11 +12,11 @@ CLUe only identifies credentials and sends them to the customer API. The custome
 
 ### Audience
 
-This document is for **place group administrators** and **place administrators**.
+This document is for **Place Group Admins** and **Place Admins**.
 
-* **Place group administrator**: Register, edit, and delete customer APIs, map credential types to APIs, and apply settings to sub-places.
+* **Place Group Admin**: Registers, edits, and deletes customer APIs, maps credential types to APIs, and applies settings to sub-Places.
 
-* **Place administrator**: Review settings inherited from the place group and apply place-specific overrides when needed.
+* **Place Admin**: Reviews settings inherited from the Place group and applies Place-specific overrides when needed.
 
 :::info
 
@@ -26,9 +26,9 @@ This document is for IT administrators familiar with **HTTPS**, **HTTP status co
 
 ### Prerequisites
 
-* To access this menu, the target place group or place must invite you as an administrator.
+* To access this menu, you must be invited as an administrator to the target Place group or Place.
 
-* Prepare the customer’s authentication Webhook URL in advance (**HTTPS required**, **HTTP POST received**) and the required authentication header values.
+* Prepare the customer’s authentication Webhook URL (**HTTPS required**, **must accept HTTP POST**) and the required authentication header values in advance.
 
 ### Key terms
 
@@ -36,12 +36,12 @@ This document is for IT administrators familiar with **HTTPS**, **HTTP status co
 | --- | --- |
 | Customer API integration | An access method that sends credential data to an external API operated by the customer for validation when a user presents a credential to the device. |
 | Credential | Face / Fingerprint / RF card / User PIN / CLUe QR / Custom QR |
-| <Cmd sid='webhook_url' product='clue' className='normal' /> | An HTTPS endpoint that the customer server opens to receive authentication requests from CLUe via **HTTP POST** with `Content-Type: application/json`. |
-| Request Header | A Key/Value pair sent with the request for authentication and authorization. (Example: `Authorization` token) |
+| <Cmd sid='webhook_url' product='clue' className='normal' /> | An HTTPS endpoint that the customer server exposes to receive authentication requests from CLUe via **HTTP POST** with `Content-Type: application/json`. |
+| Request header | A Key/Value pair sent with the request for authentication and authorization. (For example, `Authorization` token) |
 | <Cmd sid='auto_fields' product='clue' className='normal' /> | A value the system fills into the request body automatically. Select only the required fields. |
-| <Cmd sid='manual_fields' product='clue' className='normal' /> | A fixed value that the administrator enters directly into the request body. |
-| Judgment Criteria | A set of rules that interprets the customer response as access allowed or denied, including statusCode, success result Key/Value, and success/failure message keys. The screen shows this as the <Cmd sid='response_parsing' product='clue' /> section. |
-| Judgment Mode | An element that configures the judgment criteria. Select one of these options: HTTP response code only, response body field only, or a combination of both. |
+| <Cmd sid='manual_fields' product='clue' className='normal' /> | A fixed value that you enter manually to include in the request body. |
+| Judgment criteria | A set of rules that interprets the customer response as access allowed or denied, including statusCode, success result Key/Value, and success/failure message keys. The screen shows this as the <Cmd sid='response_parsing' product='clue' /> section. |
+| Judgment mode | A component of the judgment criteria. Select one of these options: HTTP response code only, response body field only, or a combination of both. |
 
 ## Customer API integration
 
@@ -59,7 +59,7 @@ Customer API integration is an access method that sends credential data recogniz
 
 * Fingerprint
 
-* RF Card
+* RF card
 
 * User PIN
 
@@ -67,30 +67,30 @@ Customer API integration is an access method that sends credential data recogniz
 
 * Custom QR
 
-### Roles of place groups and places
+### Roles of Place groups and Places
 
-| Level | roles | Responsibilities |
+| Level | Role | Responsibilities |
 | --- | --- | --- |
-| Place group | Place group manager | Register, edit, and delete customer APIs, and connect APIs to credentials |
-| Place | Place administrator | Review inherited settings and apply place-specific overrides when needed |
+| Place group | Place Group Admin | Register, edit, and delete customer APIs, and connect APIs to credentials |
+| Place | Place Admin | Review inherited settings and apply Place-specific overrides when needed |
 
 :::note
 
 **Application rules**
 
-* **Saved at the place group level**: The same settings apply immediately to all sub-places in the place group. Existing place-specific overrides are overwritten by the place group values.
+* **Saved at the Place group level**: The same settings apply immediately to all sub-Places in the Place group. Existing Place-specific overrides are overwritten by the Place group values.
 
-* **Saved at the place level**: Applies only to that place. Does not affect other places or the parent place group.
+* **Saved at the Place level**: The settings apply only to that Place. They do not affect other Places or the parent Place group.
 
 :::
 
-## Main workflow
+## Main workflows
 
-Customer API integration has two main workflows. The **setting workflow** that administrators perform first, and the **access event workflow** that runs when a user actually tries to access.
+Customer API integration has two main workflows. These are the **setting workflow**, which administrators perform first, and the **access event workflow**, which runs when a user tries to gain access.
 
 ### Setting workflow overview {/* #settingWorkflow */}
 
-The steps that the administrator performs. Each step is described in detail starting in Chapter 4.
+These are the steps that you perform as an administrator. Each step is explained in detail in <DocLink inner='#settingWorkflowDetails' />.
 
 1. (Place group) Select the access method. 
 
@@ -104,15 +104,15 @@ The steps that the administrator performs. Each step is described in detail star
 
 3. (Place group) Connect the registered API to each credential.
 
-   When you save, the same settings apply automatically to all sub-places.
+   When you save, the same settings apply automatically to all sub-Places.
 
-4. (Optional) Set a place-specific override.
+4. (Optional) Set a Place-specific override.
 
-   Applies only to the selected place. By default, the place group settings remain in effect.
+   The override applies only to the selected Place. By default, the Place group settings remain in effect.
 
 ### Access event workflow overview
 
-This is the sequence that runs after setup when a user actually tries to access.
+This is the sequence that runs after setup when a user tries to gain access.
 
 1. The user presents a credential to the device. (Face / Fingerprint / RF card / PIN / CLUe QR / Custom QR)
 
@@ -130,19 +130,19 @@ This is the sequence that runs after setup when a user actually tries to access.
 
    If the response includes a message, it appears on the device screen.
 
-## Setting workflow
+## Setting workflow {/* #settingWorkflowDetails */}
 
 ### Step 1 — Enable customer API integration
 
 1. Log in to the [CLUe web portal](https://clue.moon.supremainc.com).
 
-2. Select the place group.
+2. Select the Place group.
 
-3. Click <IcAirMore title='more' /> → <Cmd sid='settings_2' product='clue' /> in the upper right of the screen.
+3. Click <IcAirMore title='more' /> → <Cmd sid='settings_2' product='clue' /> in the upper-right corner of the screen.
 
    <ProdImg src='/img/clue/clue-vendor-api-integ-place-group-settings.png' />
 
-4. Click <Cmd sid='service' product='clue' /> in the left sidebar of the screen.
+4. Click <Cmd sid='service' product='clue' /> in the left sidebar.
 
    :::note
 
@@ -158,7 +158,7 @@ This is the sequence that runs after setup when a user actually tries to access.
 
    <ProdImg src='/img/clue/clue-vendor-api-integ-place-group-service-select-vendor.png' />
 
-   The <Cmd sid='verify_vendor' product='clue' /> section shows all six supported credentials. Then connect the customer API registered for each credential.
+   The <Cmd sid='verify_vendor' product='clue' /> section shows all six supported credentials. Later, you can connect a registered customer API to each credential.
 
 7. When <Cmd sid='customer_api_integration' product='clue' /> becomes active in the left sidebar, click it.
 
@@ -166,18 +166,18 @@ This is the sequence that runs after setup when a user actually tries to access.
 
 * <Cmd sid='customer_api_integration' product='clue' /> becomes active when <Cmd sid='access_type' product='clue' /> is set to <Cmd sid='vendor' product='clue' /> or <Cmd sid='mixed_advanced_method' product='clue' />.
 
-* No save is required at this step. To register the API to connect, see <DocLink inner="#vendorApiregistration" />.
+* You don't need to save at this step. To register the API to connect, see <DocLink inner="#vendorApiregistration" />.
 
 :::
 
-### Step 2 — Register customer API {/* #vendorApiregistration */}
+### Step 2 — Register a customer API {/* #vendorApiregistration */}
 
 <Steps>
 <Step>
 
 #### Add API
 
-1. Click the <Cmd sid='add_api' product='clue' /> button at the top right of the screen.
+1. Click <Cmd sid='add_api' product='clue' /> in the upper-right corner of the screen.
 
    <ProdImg src='/img/clue/clue-vendor-api-integ-place-group-service-vendor-api.png' />
 
@@ -198,7 +198,7 @@ This is the sequence that runs after setup when a user actually tries to access.
 
 :::info
 
-<Cmd sid='auth_type' product='clue' /> cannot be changed after it is set once. To use it for a different credential type, register a new API.
+<Cmd sid='auth_type' product='clue' /> can't be changed after it is set. To use it for a different credential type, register a new API.
 
 :::
 
@@ -223,7 +223,7 @@ In the example above, set the judgment criteria `Key` to `$.valid` and `Value` t
 
 **Registration limit**
 
-You can register up to **3** APIs per credential type. In other words, you can register up to 18 APIs per place group across the six types: face, fingerprint, RF card, PIN, CLUe QR, and custom QR. You cannot register more for a credential type that already has 3 APIs. Select the API that each credential actually uses in <DocLink inner="#credentialApiAssignment" />.
+You can register up to **three** APIs per credential type. In other words, you can register up to 18 APIs per Place group across the six types: face, fingerprint, RF card, PIN, CLUe QR, and custom QR. You cannot register more for a credential type that already has three APIs. Select the API that each credential actually uses in <DocLink inner="#credentialApiAssignment" />.
 
 :::
 
@@ -247,13 +247,13 @@ Add custom headers if the customer API requires **Authentication** or **Authoriz
 
 * Leave this section blank if the customer API is a public endpoint or does not require separate headers.
 
-* To insert a row, click the <Cmd sid='add' product='clue' /> button. To delete one, click the <IcClose title='Delete' /> button.
+* To insert a row, click <Cmd sid='add' product='clue' />. To delete one, click <IcClose title='Delete' />.
 
 :::note
 
-**Fixed headers cannot be configured**
+**Fixed headers cannot be set**
 
-`Content-Type` and `Accept` cannot be added as custom headers. CLUe sends `Content-Type: application/json` and `Accept: application/json` as fixed values internally, so the administrator does not need to set them separately. If you try to add a header with this name, the system does not save it. The customer API should be designed with these two headers in mind.
+`Content-Type` and `Accept` cannot be added as custom headers. CLUe sends `Content-Type: application/json` and `Accept: application/json` as fixed values internally, so you don't need to set them separately. If you try to add a header with either of these names, the system does not save it. The customer API should be designed with these two headers in mind.
 
 :::
 
@@ -268,9 +268,9 @@ Add custom headers if the customer API requires **Authentication** or **Authoriz
 
 | Default key | Placeholder (value location) | Available for | Actual value |
 | --- | --- | --- | --- |
-| `deviceId` | `{{DEVICE_SERIAL}}` | All credential types | The serial number of the requested device |
+| `deviceId` | `{{DEVICE_SERIAL}}` | All credential types | The serial number of the device that sent the request |
 | `userKey` | `{{USER_KEY}}` | Face / Fingerprint / CLUe QR | The user identifier managed by CLUe |
-| `rfCard` | `{{CARD_NUMBER}}` | RF Card | Presented card number |
+| `rfCard` | `{{CARD_NUMBER}}` | RF card | Presented card number |
 | `uniquePin` | `{{UNIQUE_PIN}}` | User PIN | Entered PIN value |
 | `qrCode` | `{{QR_CODE}}` | Custom QR | QR payload |
 
@@ -282,7 +282,7 @@ Add custom headers if the customer API requires **Authentication** or **Authoriz
 
 * You do not need to select all of them. Select only the values the customer API actually needs for judgment. Reducing unnecessary data makes troubleshooting easier.
 
-* You can edit the key field name. Change it to match the name required by the customer API, such as `userKey → employeeId`. The system fixes the placeholder location value, so you cannot change it.
+* You can edit the key (field name). Change it to match the name required by the customer API, such as `userKey → employeeId`. The placeholder in the value location is fixed by the system and can't be changed.
 
 * The data type for each field, such as `STRING`, appears to the right of the field.
 
@@ -299,7 +299,7 @@ Add custom headers if the customer API requires **Authentication** or **Authoriz
 </Step>
 <Step>
 
-#### Add manual field {/* #manualField */}
+#### Add manual fields {/* #manualField */}
 
 Add manual fields when the customer API requires fixed values in the request.
 
@@ -315,7 +315,7 @@ Add manual fields when the customer API requires fixed values in the request.
 
 * If no manual fields are added, the <Cmd sid='no_manual_fields_defined' product='clue' /> message appears.
 
-* To insert a row, click the <Cmd sid='add' product='clue' /> button. To delete one, click the <IcCLDel title='Delete' width='20' height='20' /> button.
+* To insert a row, click <Cmd sid='add' product='clue' />. To delete one, click <IcCLDel title='Delete' width='20' height='20' />.
 
 </Step>
 <Step>
@@ -334,7 +334,7 @@ The input fields shown in the test console vary by credential type. <Cmd sid='de
 | --- | --- | --- |
 | All types | <Cmd sid='device_id' product='clue' /> — 9 to 12 digits, device serial number | `{{DEVICE_SERIAL}}` |
 | Face / Fingerprint / CLUe QR | <Cmd sid='user_key' product='clue' /> — 1 to 64 characters, the user identifier managed by CLUe | `{{USER_KEY}}` |
-| RF Card | The **card number** managed by the customer | `{{CARD_NUMBER}}` |
+| RF card | The **card number** managed by the customer | `{{CARD_NUMBER}}` |
 | User PIN | The **user PIN** managed by the customer | `{{UNIQUE_PIN}}` |
 | Custom QR | The **QR payload** managed by the customer | `{{QR_CODE}}` |
 
@@ -342,7 +342,7 @@ Values entered in the test console replace the auto-field placeholders and are s
 
 ##### Run test
 
-1. Click the <Cmd sid='execute_test' product='clue' /> button at the bottom of the console.
+1. Click <Cmd sid='execute_test' product='clue' /> at the bottom of the console.
 
 2. A progress indicator appears while the test runs. 
 
@@ -356,13 +356,13 @@ When the response arrives successfully, move to the next step and configure the 
 
 **Required before saving**
 
-The <Cmd sid='save_configuration' product='clue' /> button activates after at least one successful test. Here, success means receiving an HTTP response of any kind from the customer server, including 4xx and 5xx responses. If a network error prevents a response, you cannot save.
+The <Cmd sid='save_configuration' product='clue' /> button is enabled after at least one successful test. Here, success means receiving an HTTP response of any kind from the customer server, including 4xx and 5xx responses. If a network error prevents a response, you cannot save.
 
 :::
 
 ##### Test failure example — when the response body is not JSON
 
-Even if the customer server returns a response, the test console shows an error and failure log if the body is not JSON or if the response header `Content-Type` is not `application/json`. The <Cmd sid='save_configuration' product='clue' /> button does not activate. 
+Even if the customer server returns a response, the test console shows an error and failure log if the body is not JSON or if the response header `Content-Type` is not `application/json`. The <Cmd sid='save_configuration' product='clue' /> button is not enabled. 
 
 <ProdImg src='/img/clue/clue-vendor-api-integ-test-fail-sample.png' caption />
 
@@ -377,7 +377,7 @@ Using <DocLink inner="#responseSpec" />, check with the customer contact that th
 
 #### Configure response parsing {/* #responseParsing */}
 
-Based on the response you receive, define which response counts as access allowed at this step. Responses that match the configured criteria are allowed. All others are denied.
+In this step, based on the response you received, define which responses count as access allowed (success). Responses that match the configured criteria are allowed. All others are denied.
 
 The judgment mode is determined automatically based on the fields you enter. At least one of <Cmd sid='statuscode' product='clue' /> and <Cmd sid='success_result' product='clue' /> <Cmd>JSONPath</Cmd> is required. If you leave both blank, you cannot save.
 
@@ -391,9 +391,9 @@ The judgment mode is determined automatically based on the fields you enter. At 
 
 <Cmd sid='statuscode' product='clue' /> (used in modes 1 and 3)
 
-* You can specify only integers in the 100 to 399 range. You cannot set `4xx` or `5xx` codes as success.
+* Only integers from 100 to 399 are allowed. You cannot set `4xx` or `5xx` codes as success.
 
-* You can specify up to 3 values, and duplicate values are not allowed.
+* You can specify up to three values, and duplicate values are not allowed.
 
 * If you set multiple values, success applies when any one of them matches, such as `200` or `201`.
 
@@ -401,7 +401,7 @@ The judgment mode is determined automatically based on the fields you enter. At 
 
 * Enter the `Key`, `Value`, and data type (`BOOLEAN`, `STRING`, or `NUMBER`) that identify the success response.
 
-* You can set only one success key condition.
+* Only one success key condition is allowed.
 
 * Responses that do not match this condition are denied.
 
@@ -409,7 +409,7 @@ The judgment mode is determined automatically based on the fields you enter. At 
 
 * Specify the key to extract the string shown on the device for success and failure. `$.message` is commonly used.
 
-* You can save even if you do not specify it. If left blank, the system judges only allow or deny and does not show a message on the device.
+* You can save without specifying a key. If left blank, the system judges only allow or deny and does not show a message on the device.
 
 * You can set different keys for success and failure.
 
@@ -430,13 +430,13 @@ Drag and drop fields from the response area into the <Cmd sid='success_result' p
 
 #### Save {/* #save */}
 
-The <Cmd sid='save_configuration' product='clue' /> button at the bottom of the <Cmd sid='add_api' product='clue' /> panel activates when all required fields and judgment criteria are entered correctly, and the API test succeeds at least once.
+The <Cmd sid='save_configuration' product='clue' /> button at the bottom of the <Cmd sid='add_api' product='clue' /> panel is enabled when all required fields and judgment criteria are entered correctly, and the API test succeeds at least once.
 
 <ProdImg src='/img/clue/clue-vendor-api-integ-test-success-save.png' />
 
 * If any required field is missing, the URL format is invalid, a manual field value cannot convert to the specified type, judgment criteria are missing, or the test has not succeeded, including network errors, the <Cmd sid='save_configuration' product='clue' /> button remains disabled.
 
-* To complete the registration, click the <Cmd sid='save_configuration' product='clue' /> button.
+* To complete the registration, click <Cmd sid='save_configuration' product='clue' />.
 
 When you save the API, the panel closes and the newly registered API appears in the list as a card. The card shows information such as the name, credential type, and registered URL.
 
@@ -444,7 +444,7 @@ When you save the API, the panel closes and the newly registered API appears in 
 
 * To edit an API, click the card. The edit panel opens. You can edit <Cmd sid='connector_name' product='clue' />, <Cmd sid='webhook_url' product='clue' />, <Cmd sid='auto_fields' product='clue' />, <Cmd sid='manual_fields' product='clue' />, and <Cmd sid='response_parsing' product='clue' />. <Cmd sid='auth_type' product='clue' /> cannot be changed.
 
-* <Cmd sid='remove' product='clue' />: Delete the registered API. If this API was connected to a credential, that connection is removed automatically, and the change applies to the device immediately. A disconnected credential then works with device authentication only, without customer verification. If you worry about an operational gap, register and connect a replacement API before deletion.
+* <Cmd sid='remove' product='clue' />: Deletes the registered API. If this API was connected to a credential, that connection is removed automatically, and the change applies to the device immediately. A disconnected credential then works with device authentication only, without customer verification. To avoid a service gap, register and connect a replacement API before you delete this one.
 
   <ProdImg src='/img/clue/clue-vendor-api-integ-list-edit.png' />
 
@@ -453,11 +453,11 @@ When you save the API, the panel closes and the newly registered API appears in 
 
 ### Step 3 — Assign APIs to each credential {/* #credentialApiAssignment */}
 
-On the left sidebar, click <Cmd sid='service' product='clue' /> → <Cmd sid='service' product='clue' />. In the <Cmd sid='verify_vendor' product='clue' /> section, specify the API for each credential.
+Click <Cmd sid='service' product='clue' /> → <Cmd sid='service' product='clue' /> in the left sidebar. In the <Cmd sid='verify_vendor' product='clue' /> section, specify the API for each credential.
 
 <ProdImg src='/img/clue/clue-vendor-api-service-verify-vendor.png' />
 
-* Click the dropdown next to each credential to show the list of registered APIs. Only APIs that match the selected credential and <Cmd sid='auth_type' product='clue' /> appear.
+* Click the dropdown next to each credential to show the list of registered APIs. Only APIs whose <Cmd sid='auth_type' product='clue' /> matches the selected credential appear.
 
 * For each face, fingerprint, RF card, PIN, CLUe QR, and custom QR credential, select the API to use. You can assign a different API to each credential.
 
@@ -465,41 +465,41 @@ On the left sidebar, click <Cmd sid='service' product='clue' /> → <Cmd sid='se
 
 #### Save and apply rules
 
-After you assign the API registered to the credential and click the <Cmd sid='modify' product='clue' /> button, a confirmation dialog asks whether to apply the change to sub-places.
+After you assign registered APIs to credentials and click <Cmd sid='modify' product='clue' />, a confirmation dialog asks whether to apply the changes to sub-Places.
 
 <ProdImg src='/img/clue/clue-vendor-api-service-verify-vendor-edit-save.png' />
 
-* <Cmd sid='ok' product='clue' />: The same settings apply immediately to all sub-places in the current place group. Existing place-specific overrides are overwritten by the place group values.
+* <Cmd sid='ok' product='clue' />: The same settings apply immediately to all sub-Places in the current Place group. Existing Place-specific overrides are overwritten by the Place group values.
 
-* <Cmd sid='cancel' product='clue' />: Do not save the changes.
+* <Cmd sid='cancel' product='clue' />: Doesn't save the changes.
 
-In most cases, place group-level settings are enough to keep all sub-places consistent. If you need a different API for a specific place, see <DocLink inner="#spaceOverride" />.
+In most cases, Place group-level settings are enough to keep all sub-Places consistent. If you need a different API for a specific Place, see <DocLink inner="#spaceOverride" />.
 
-### Step 4 — Set a place-specific override (optional) {/* #spaceOverride */}
+### Step 4 — Set a Place-specific override (optional) {/* #spaceOverride */}
 
-This section explains how to assign a different API only to a specific place, instead of the settings inherited from the place group. Settings applied only to a specific place do not affect other places or the parent place group.
+Learn how to assign a different API to a specific Place instead of using the settings inherited from the Place group. Settings applied only to a specific Place do not affect other Places or the parent Place group.
 
-1. Move to a specific place under the place group.
+1. Move to a specific Place under the Place group.
 
-2. On the left sidebar, click <Cmd sid='settings' product='clue' /> → <Cmd sid='service' product='clue' />.
+2. Click <Cmd sid='settings' product='clue' /> → <Cmd sid='service' product='clue' /> in the left sidebar.
 
    <ProdImg src='/img/clue/clue-vendor-api-place-service-assign-api.png' />
 
-3. In each credential dropdown in the <Cmd sid='verify_vendor' product='clue' /> section, select the different API to use only for this place.
+3. In each credential dropdown in the <Cmd sid='verify_vendor' product='clue' /> section, select **a different API to use only for this Place**.
 
-4. Click the <Cmd sid='modify' product='clue' /> button to save the changes. 
+4. To save the changes, click <Cmd sid='modify' product='clue' />. 
 
-The changes save only to the current place. They do not apply to other places.
+The changes are saved only to the current Place. They do not apply to other Places.
 
 :::info
 
-Only place administrators invited as administrators for that place can access <Cmd sid='settings' product='clue' /> → <Cmd sid='service' product='clue' />.
+Only Place Admins invited to that Place can access <Cmd sid='settings' product='clue' /> → <Cmd sid='service' product='clue' />.
 
 :::
 
 :::caution
 
-If you change the credential-to-API assignment in the parent place group after assigning an API to a specific place and save, the place-specific override is overwritten by the place group values. If you need to keep place-specific settings after a place group change, assign them again in that place’s <Cmd sid='settings' product='clue' /> → <Cmd sid='service' product='clue' /> after updating the place group.
+If you assign an API to a specific Place and then change and save the credential-to-API assignment in the parent Place group, the Place group values overwrite the Place-specific override. If you need to keep Place-specific settings after a Place group change, assign them again in that Place’s <Cmd sid='settings' product='clue' /> → <Cmd sid='service' product='clue' /> after updating the Place group.
 
 :::
 
@@ -508,11 +508,11 @@ If you change the credential-to-API assignment in the parent place group after a
 | Field | Required | Rules |
 | --- | :-: | --- |
 | <Cmd sid='connector_name' product='clue' /> | Yes | Up to 64 characters |
-| <Cmd sid='auth_type' product='clue' /> | Yes | Cannot change after saving |
+| <Cmd sid='auth_type' product='clue' /> | Yes | Can't be changed after saving |
 | <Cmd sid='webhook_url' product='clue' /> | Yes | `https://` required / up to 512 characters / CLUe sends only **HTTP POST**/`application/json` requests to this URL |
 | Number of <Cmd sid='auth_type' product='clue' /> APIs | - | Up to **3** APIs per credential type can be registered |
 | <Cmd sid='custom_headers' product='clue' /> | Optional | Up to 10 Key/Value pairs / duplicate names not allowed (case-insensitive) |
-| <Cmd sid='auto_fields' product='clue' /> | Optional | Include only checked fields in the request / key names can be edited / the system fills in the values automatically |
+| <Cmd sid='auto_fields' product='clue' /> | Optional | Only selected fields are included in the request / key names can be edited / the system fills in the values automatically |
 | <Cmd sid='manual_fields' product='clue' /> | Optional | Up to **10** fields total with auto fields / duplicate names not allowed / values convert to JSON data based on the selected type (`STRING` / `NUMBER` / `BOOLEAN`) |
 | <Cmd sid='user_key' product='clue' /> (Test) | Depends on <Cmd sid='auth_type' product='clue' /> | 1 to 64 characters |
 | <Cmd sid='device_id' product='clue' /> (Test) | Yes | Only 9 to 12 digits |
@@ -528,17 +528,17 @@ If you change the credential-to-API assignment in the parent place group after a
 
 See <DocLink inner='#settingWorkflow' /> to narrow down the issue area.
 
-| Steps | Symptom | Check items |
+| Step | Symptom | What to check |
 | :-: | --- | --- |
 | 1 | A specific credential is not recognized | Make sure the credential is enrolled on the device and active. |
-| 2 | Device-server communication failed | Check the network connection and the device enrollment status. |
+| 2 | Device-server communication failed | Check the network connection and the device registration status. |
 | 3 | The request does not reach the customer server | Check the registered URL (HTTPS), custom headers, and firewall rules. |
 | 4 | The customer responds, but all attempts are denied | Check the judgment criteria, including the judgment mode, success key/value, and HTTP status code. |
 | 5 | Allow/deny works correctly, but no message appears | Check <Cmd sid='success_message_jsonpath' product='clue' />/<Cmd sid='failure_message_jsonpath' product='clue' /> and the message string in the response body. |
 
 ### <Cmd sid='save_configuration' product='clue' className='normal' /> button disabled
 
-If you cannot click the <Cmd sid='save_configuration' product='clue' /> button, check the following in order.
+If you cannot click <Cmd sid='save_configuration' product='clue' />, check the following in order.
 
 * **Required fields**: Make sure none of <Cmd sid='connector_name' product='clue' />, <Cmd sid='auth_type' product='clue' />, or <Cmd sid='webhook_url' product='clue' /> is blank.
 
@@ -568,19 +568,19 @@ Test failures fall into three types.
 
 #### (A) Blocked during input validation {/* #inputValidation */}
 
-The request itself does not send because the input does not meet the rules.
+The request itself is not sent because the input does not meet the rules.
 
-| Symptom | Check items |
+| Symptom | What to check |
 | --- | --- |
 | Webhook URL format error | Make sure <Cmd sid='webhook_url' product='clue' /> starts with `https://` and does not exceed 512 characters. |
 | Judgment criteria key format error | Make sure <Cmd sid='success_result' product='clue' /> <Cmd>JSONPath</Cmd>, <Cmd sid='success_message_jsonpath' product='clue' />, and <Cmd sid='failure_message_jsonpath' product='clue' /> use JSONPath format starting with `$.`, up to 128 characters. |
 | No judgment criteria specified | Make sure you entered at least one of <Cmd sid='statuscode' product='clue' /> or <Cmd sid='success_result' product='clue' /> <Cmd>JSONPath</Cmd>. |
 | Success status code range/count error | Make sure each value is in the 100 to 399 range, three or fewer values are set, and there are no duplicates. |
 | Duplicate field key | Make sure the keys in <Cmd sid='auto_fields' product='clue' /> and <Cmd sid='manual_fields' product='clue' /> are unique and do not overlap. |
-| Duplicate request header key | Make sure the request header keys are unique and do not overlap, case-insensitive. |
-| Restricted header name used | Make sure you did not add `Content-Type` or `Accept` as custom headers. The system uses them as fixed values, case-insensitive. |
+| Duplicate request header key | Make sure the request header keys are unique (case-insensitive). |
+| Restricted header name used | Make sure you did not add `Content-Type` or `Accept` as custom headers. These names are reserved for system fixed values, regardless of case. |
 | Too many fields or headers | Make sure you have no more than 10 <Cmd sid='auto_fields' product='clue' /> and <Cmd sid='manual_fields' product='clue' /> fields, and no more than 10 custom headers. |
-| Too many <Cmd sid='auth_type' product='clue' /> registrations | Make sure this credential type already has 3 registered APIs. |
+| Too many <Cmd sid='auth_type' product='clue' /> registrations | Check whether this credential type already has three registered APIs. |
 | <Cmd sid='user_key' product='clue' /> format error | Make sure the <Cmd sid='user_key' product='clue' /> in the test console meets the allowed character set (letters, numbers, `-`, `_`, `@`, `.`) and the 1 to 64 character length. |
 | <Cmd sid='device_id' product='clue' /> format error | Make sure the <Cmd sid='device_id' product='clue' /> in the test console is 9 to 12 digits. |
 
@@ -588,21 +588,21 @@ The request itself does not send because the input does not meet the rules.
 
 The test result shows `success = false`, and you cannot save in this state.
 
-| Symptom | Check items |
+| Symptom | What to check |
 | --- | --- |
 | Connection failure / network error (no response from the customer server) | Check external access to the customer server, HTTPS certificate validity, firewall and port settings, and custom headers, such as expired tokens or typos. |
-| Timeout (no response) | Customer server response delay, network status. The test fails if no response arrives within a few seconds. |
+| Timeout (no response) | Check the customer server response time and the network status. The test fails if no response arrives within a few seconds. |
 | Response received, but the body is not JSON | Check whether the customer returns a JSON response and whether the response `Content-Type` is set to `application/json`. This includes HTML error pages and blank text. |
 
 #### (C) Response received, but the result is not as expected {/* #responseMismatch */}
 
 With `success = true`, the actual HTTP status code appears in <Cmd sid='statuscode' product='clue' />, and the customer’s raw response appears in <Cmd sid='terminal_output' product='clue' />. You can save, and you must configure response parsing based on the response at this step.
 
-| Symptom | Check items |
+| Symptom | What to check |
 | --- | --- |
 | Status code received, but all access is denied | **Modes 1 and 3**: Check the list of status codes that count as success. **Mode 2**: Check the key/value condition in the body. The status code is ignored. |
 | Body field condition does not match | Check the `Key`, `Value`, and data type (`BOOLEAN` / `STRING` / `NUMBER`) entered in <Cmd sid='success_result' product='clue' /> <Cmd>JSONPath</Cmd>. Check whether the response is `"true"` (STRING) or `true` (BOOLEAN). The type must match. |
-| <Cmd sid='manual_fields' product='clue' /> shows in an invalid format in the request body | Check again whether the <Cmd sid='manual_fields' product='clue' /> type (`STRING` / `NUMBER` / `BOOLEAN`) matches the actual input value. |
+| <Cmd sid='manual_fields' product='clue' /> appears in an incorrect format in the request body | Check again whether the <Cmd sid='manual_fields' product='clue' /> type (`STRING` / `NUMBER` / `BOOLEAN`) matches the actual input value. |
 
 :::info
 
