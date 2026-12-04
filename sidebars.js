@@ -48,12 +48,18 @@ function createSidebars(preview) {
               'platform/clue/customer-api-integration',
               'platform/clue/fw-update',
               'platform/clue/add-device',
-              'platform/clue/allocate-device-to-place',
               'platform/clue/add-door',
               'platform/clue/fw-upgrade',
               'platform/clue/device-web-hook-settings',
               'platform/clue/view-audit-log',
               'platform/clue/mobile-app-start'
+            ]
+          },
+          {
+            type: 'category',
+            label: '브랜치 관리자 가이드',
+            items: [
+              'platform/clue/branch-device-registration'
             ]
           },
           {
