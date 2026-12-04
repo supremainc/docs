@@ -1,0 +1,79 @@
+---
+id: branch-device-registration
+title: Register Device
+description: Learn how Branch managers register devices in the CLUe portal, assign them to Places, and designate test places.
+---
+
+The tasks on this page are for Branch managers at Suprema branches. If a device does not support self-registration or a customer cannot self-register, Branch managers register it in the CLUe portal and assign it to a Place.
+
+:::info
+
+For more information about how customers register devices onsite, see <DocLink docId='platform/clue/add-device' />.
+
+:::
+
+## Register a device
+
+Only the Branch manager can register devices. Check the device serial number before registering the device. Find the serial number on the sticker attached to the back of the device.
+
+1. Log in to the [CLUe web portal](https://clue.moon.supremainc.com).
+
+2. On the initial screen, select the Branch to register the device in.
+
+3. In the upper-right corner of the screen, click <IcAirMore title='more' /> → <Cmd sid='settings_2' product='clue' />.
+
+   <ProdImg src='/img/clue/add-device-settings.png' />
+
+4. Click <Cmd sid='device' product='clue' /> in the left sidebar.
+
+   <ProdImg src='/img/clue/add-device-go-device-tap.png' />
+
+5. In the <Cmd sid='add_4' product='clue' /> section, enter the device serial number in the <Cmd sid='device_id_s_n' product='clue' /> input field, then click <Cmd sid='add' product='clue' />.
+
+   <ProdImg src='/img/clue/add-device-enter-id.png' />
+
+6. The added device appears in <Cmd sid='device_list' product='clue' />.
+
+   <ProdImg src='/img/clue/add-device-list.png' />
+
+7. To enable edit mode, click the <Cmd sid='none_2' product='clue' /> field and select <IcCLEdit title='edit' />.
+
+   <ProdImg src='/img/clue/add-device-list-enable-edit-mode.png' />
+
+8. Select the <Cmd sid='distributor' product='clue' className='normal' />, <Cmd sid='place_group' product='clue' className='normal' />, or <Cmd sid='place' product='clue' className='normal' /> to assign the device.
+
+   <ProdImg src='/img/clue/add-device-list-set-place.png' />
+
+9. To apply the selected option, click <IcCLCheck title='confirm' />.
+
+A success message for device assignment appears at the top of the screen. When you click each field, the <IcCLMove title='move' /> button activates, and you can move to the corresponding <Cmd sid='distributor' product='clue' className='normal' />, <Cmd sid='place_group' product='clue' className='normal' />, or <Cmd sid='place' product='clue' className='normal' />. Click the button to move to the location, then set the device and door.
+
+<ProdImg src='/img/clue/add-device-complete.png' />
+
+If you assign a device to a Distributor or Place group, that manager must assign the device to a Place. For more information about assigning devices, see <DocLink docId='platform/clue/add-device' />.
+
+## Set a test place
+
+Because subscriptions are based on the number of devices, separate test devices and exclude them from the total. To do this, users with the Branch manager role can designate specific Places as test places in Place settings.
+
+1. Log in to the [CLUe web portal](https://clue.moon.supremainc.com).
+
+2. Select the Place to designate as a test place.
+
+3. Click <Cmd sid='settings' product='clue' /> → <Cmd sid='basic' product='clue' /> in the left sidebar.
+
+   <ProdImg src='/img/clue/place-setting-basic-set-test-period.png' />
+
+4. Click <Cmd sid='setting_of_test_date' product='clue' /> in the upper-right corner of the screen.
+
+5. When the <Cmd sid='test_period' product='clue' /> pop-up appears, set the test period.
+
+   <ProdImg src='/img/clue/place-setting-set-test-period-pop.png' />
+
+   To use it without a time limit, set the end date to **9999.12.31 23:59**.
+
+6. To finish, click <Cmd sid='ok' product='clue' />.
+
+All devices in the Place appear in red in the device list, so they are identified as test devices. You can also check the total quantity information.
+
+<ProdImg src='/img/clue/test-period-set-device-list.png' />

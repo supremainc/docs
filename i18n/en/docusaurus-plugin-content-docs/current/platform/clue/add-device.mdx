@@ -1,56 +1,252 @@
 ---
 id: add-device
 title: Add Device
-description: This guide explains how to enroll devices in the CLUe portal and assign them to places by role.
+description: Learn how an installer self-registers a device to a Place onsite, and how to assign a device to a Place in the portal when self-registration is not available.
 ---
 
-To use a CLUe device, complete enrollment and assignment in the web portal. Only the Branch manager can enroll devices, and the Distributor manager or Place group manager assigns enrolled devices to their assigned place.
+To use a CLUe device, you must register the device to a Place. An installer can register a device to a Place using only the information the administrator prepared in advance, without logging in to the CLUe portal. This feature is called Device Self-Registration, and it consists of an admin preparation step performed in advance and an onsite registration step performed by the installer.
 
-Customers who purchased a new device should check that the CLUe firmware and certificate are applied, then request device enrollment from the Suprema branch.
+:::info
 
-## Device enrollment (Branch manager)
+If the device does not support self-registration, or registration fails even after you follow the on-screen instructions, see <DocLink inner='#cannotSelfRegister' />.
 
-Only the Branch manager can enroll devices. Check the device serial number before enrolling the device. Find the serial number on the sticker attached to the back of the device.
+:::
+
+## Supported devices and firmware versions
+
+| Device model | Supported firmware version |
+| --- | --- |
+| X-Station 2 | 2026.06.01 or later |
+| BioStation 3 | 2026.05.26 or later |
+| BioLite N2 | 2026.06.01 or later |
+| XPass 2 | 2026.06.01 or later |
+| BioEntry W3 | Not supported |
+| BioEntry W2 | Not supported |
+
+## Admin preparation step
+
+Before starting onsite registration, the Place admin must check the Place ID in the CLUe portal and set the device allocation email address. If you do not set it, you cannot receive the allocation code onsite. Only admins invited with Place admin or higher permissions can access it.
 
 1. Log in to the [CLUe web portal](https://clue.moon.supremainc.com).
 
-2. On the initial screen, select the Branch to enroll the device.
+2. Go to the Place where you will allocate the device.
 
-3. In the upper-right corner of the screen, click <IcAirMore title='more' /> → <Cmd sid='settings_2' product='clue' />.
+3. Click <Cmd sid='settings' product='clue' /> → <Cmd sid='basic' product='clue' /> in the left sidebar.
 
-   <ProdImg src='/img/clue/add-device-settings.png' />
+4. Click the <Cmd sid='device_self_allocation' product='clue' /> section.
 
-4. Click <Cmd sid='device' product='clue' /> in the left sidebar.
+   <ProdImg src='/img/clue/clue-place-setting-basic-self-registration.png' />
 
-   <ProdImg src='/img/clue/add-device-go-device-tap.png' />
+The <Cmd sid='place' product='clue' /> <Cmd sid='id' product='clue' /> (read-only) field and the <Cmd sid='device_self_allocation' product='clue' /> email address field appear.
 
-5. In the <Cmd sid='add_4' product='clue' /> section, enter the device serial number in the <Cmd sid='device_id_s_n' product='clue' /> input field, then click <Cmd sid='add' product='clue' />.
+### Check the Place ID
 
-   <ProdImg src='/img/clue/add-device-enter-id.png' />
+<Cmd sid='place' product='clue' /> <Cmd sid='id' product='clue' /> is read-only. Share this number with the onsite installer. The installer can enter the Place ID on the device to complete registration. Entering the wrong Place ID is the most common cause of registration failure, so share it accurately.
 
-6. The added device appears in <Cmd sid='device_list' product='clue' />.
+<ProdImg src='/img/clue/clue-place-self-registration-space-id.png' />
 
-   <ProdImg src='/img/clue/add-device-list.png' />
+### Set the device allocation email address
 
-7. To enable edit mode, click the <Cmd sid='none_2' product='clue' /> field and select <IcCLEdit title='edit' />.
+Set the device allocation email address using one of two methods.
 
-   <ProdImg src='/img/clue/add-device-list-enable-edit-mode.png' />
+<ProdImg src='/img/clue/clue-place-self-registration-email.png' />
 
-8. Select the <Cmd sid='distributor' product='clue' className='normal' />, <Cmd sid='place_group' product='clue' className='normal' />, or <Cmd sid='place' product='clue' className='normal' /> to assign the device.
+* <Cmd sid='use_admin_account_email' product='clue' />: Automatically fills in the email address of the admin account currently logged in.
 
-   <ProdImg src='/img/clue/add-device-list-set-place.png' />
+* <Cmd sid='enter_manually' product='clue' />: Enter any email address manually. Enter it in the usual email address format, up to 254 characters.
 
-9. Click <IcCLCheck title='confirm' /> to apply the selected option.
+In both methods, the entered email address is stored on the server as entered. The system does not distinguish whether the recipient is an admin, onsite installer, or third party. You can set only one allocation email for each Place. When you create a new Place, the allocation email starts unset, so set the email first to use the self-registration feature.
 
-A success message for device assignment appears at the top of the screen. When you click each field, the <IcCLMove title='move' /> button activates, and you can move to the corresponding <Cmd sid='distributor' product='clue' className='normal' />, <Cmd sid='place_group' product='clue' className='normal' />, or <Cmd sid='place' product='clue' className='normal' />. Click the button to move to the location, then set the device and door.
+:::note
 
-<ProdImg src='/img/clue/add-device-complete.png' />
+**What happens if you do not set an email address?**
 
-## Device assignment
+If an installer executes **Send Allocation Code** in a Place without a set allocation email, the error "The admin must set the allocation email address first." appears.
+
+:::
+
+## Onsite registration step
+
+The registration process for devices with LCDs (<DocLink inner='#lcdSelfRegistration' />) and devices without LCDs (<DocLink inner='#nonelcdSelfRegistration' />) follows the same principle, but the screens differ. The following table describes the concepts that apply to both.
+
+| Step | Action | Result |
+| --- | --- | --- |
+| Send allocation code | Enter the Place ID, then execute **Send Allocation Code**. | The server generates a 6-digit allocation code and sends it to the Place's allocation email address. |
+| Enter allocation code | Enter the code you received by email within the specified time. | If the code matches, the device registers to that Place. |
+
+### LCD device self-registration {/* #lcdSelfRegistration */}
+
+The screens below are examples. Actual screen layouts and button names may differ by device model and firmware version. Proceed based on the guidance shown on the screen.
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/clue/clue-place-self-reg-lcd-device.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+#### <Num num='1' /> Go to Place registration
+
+In the device settings menu, select **DEVICE** → **CLUe Place Allocation**. The Place registration screen appears.
+
+:::info
+
+* Menu names and locations may differ by device model and firmware version.
+
+* If the device already belongs to a specific Place, Place group, Distributor, or Branch, you cannot enter the registration screen, and a message appears stating that it is already registered.
+
+:::
+
+</Column>
+</Columns>
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/clue/clue-place-self-reg-lcd-device-place-allocation.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+#### <Num num='2' /> Enter the Place ID
+
+Enter the Place ID you received from the admin using the numeric keypad. If you enter an ID that does not exist, or a Branch, Distributor, or Place group ID instead of a Place ID, an error message appears. Check the Place ID again, then enter it.
+
+</Column>
+</Columns>
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/clue/clue-place-self-reg-lcd-device-issue-code.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+#### <Num num='3' /> Send allocation code
+
+Enter the Place ID, then execute **Issue Code**. The server generates a 6-digit allocation code and sends it to the allocation email address for that Place. The device switches to the allocation code entry screen.
+
+:::info
+
+If no allocation email is set, an error message appears. In this case, ask the admin to set the allocation email address.
+
+:::
+
+</Column>
+</Columns>
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/clue/clue-place-self-reg-lcd-device-enter-code.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+#### <Num num='4' /> Enter the allocation code
+
+Enter the 6-digit code you received by email within 30 minutes. If the code expires or does not match, an error message appears.
+
+:::info
+
+* To enter the code again or request a new one, tap **Reissue Code**.
+
+* If you enter the code incorrectly five times in total, the issued code is discarded. Return to the previous step and request a new code.
+
+:::
+
+#### <Num num='5' /> Registration complete
+
+Tap **Allocate Space**. If the code matches, the device registers to that Place, and a registration complete message appears. After that, the device switches to the normal access operation screen.
+
+A registered device cannot change Places onsite. If you need to change it, do it in the CLUe portal.
+
+</Column>
+</Columns>
+
+### Device self-registration without LCD (web server) {/* #nonelcdSelfRegistration */}
+
+You cannot register a device without an LCD to a Place from the device itself. Use a web browser on a PC or mobile device connected to the same network as the device to access the device's web server and complete registration.
+
+#### Access the device web server
+
+Enter the following address in the web browser address bar on a device connected to the same network as the target device.
+
+> https://`{device_IP_address}`:`{port}` — for example, https://192.168.0.27:8443
+
+* To check the device's IP address and port, see the installation guide for each device.
+
+* If you use a self-signed certificate, the browser may show a security warning: "Not Secure." Continue to open the registration screen.
+
+If the device is not yet registered to any Place, the Place registration screen (**CLUe Device Web Panel**) appears. If the device belongs to a specific Place, a message appears stating that it is already registered, and you cannot access the registration screen.
+
+#### Register on the web
+
+Follow the instructions below to complete Device Self-Registration.
+
+<Image src='/img/clue/clue-place-self-reg-device-web-panel.png' alone />
+
+##### <Num num='1' /> Enter the Place ID
+
+Enter the Place ID you received from the admin in the **Place ID** input field. If you enter an ID that does not exist or is not a leaf Place, an error message appears. Check the Place ID again, then enter it.
+
+##### <Num num='2' /> Send allocation code
+
+Enter the Place ID, then click **Issue Code**. The server generates a 6-digit allocation code and sends it to the allocation email address for that Place.
+
+:::info
+
+If no allocation email is set, an error message appears. In this case, ask the admin to set the allocation email address.
+
+:::
+
+##### <Num num='3' /> Enter allocation code
+
+Enter the 6-digit code you received by email within 30 minutes. If the code expires or does not match, an error message appears.
+
+:::info
+
+* To check the current registration status, click **Check Status**.
+
+* To receive the code again, click **Reissue Code**. However, the same device must wait 60 seconds after the previous code send before sending again.
+
+* If you enter the code incorrectly five times in total, the issued code is discarded. Return to the previous step and request a new code.
+
+:::
+
+##### <Num num='4' /> Registration complete
+
+Click **Allocate Space**. If the code matches, the device registers to that Place, and a completion message appears. After registration completes, the web server runs for about 3 more minutes, then shuts down automatically. After that, attempts to access the same address no longer connect. This is normal behavior to prevent unnecessary resource use and enhance security. To change the Place after registration, do it in the CLUe portal.
+
+## Notes
+
+### Check allocation code email
+
+When you execute **Send Allocation Code** (**Issue Code**), the system sends an allocation code email to the allocation email address set for the Place. Before entering the allocation code, the recipient must check the email body to confirm that the target for registration is correct.
+
+<Image src='/img/clue/clue-place-self-reg-device-email-code.png' alone />
+
+The email subject includes the device serial number (deviceSn). In the inbox list, the subject alone identifies which device the code belongs to. When installing several devices at once, use the serial number in the subject to distinguish each device's email.
+
+### Already registered device (re-registration not allowed)
+
+A device that already belongs to a specific Place, Place group, Distributor, or Branch cannot be registered again onsite. If you enter the registration menu (**CLUe Place Allocation**) on an LCD device or access the web server for a device without an LCD, the following message appears and access to the registration screen is blocked.
+
+> This device is already registered. Changes can be made from the CLUe portal.
+
+You can change or unassign a Place only in the CLUe portal, not onsite. In rare cases, the device itself may appear to belong to no specific Place, but the server already has it registered, such as when it was pre-registered in the portal. In that case, executing **Send Allocation Code** also shows the same already-registered error message. In this case too, change it in the portal.
+
+## When you cannot self-register {/* #cannotSelfRegister */}
+
+If the device does not support self-registration or self-registration fails, make sure the CLUe firmware and certificate are applied to the device, then ask a Suprema branch (Branch manager) to register the device. When you make the request, also provide the device serial number and the Place to assign the device to. Find the serial number on the sticker attached to the back of the device.
+
+If the Branch manager registers the device and assigns it to the Place right away, the device is ready to use without additional steps. If the device is assigned to a Distributor or a Place group, the Distributor manager or Place group manager must assign the device to a Place as follows.
 
 ### Distributor manager
 
-The Distributor manager can assign devices assigned to them to a lower Place group or an individual Place. If the device that needs enrollment does not appear in the list, contact the relevant Suprema branch or headquarters.
+The Distributor manager can assign devices assigned to them to a lower Place group or an individual Place. If the device that needs registration does not appear in the list, contact the relevant Suprema branch or headquarters.
 
 1. Log in to the [CLUe web portal](https://clue.moon.supremainc.com).
 
@@ -72,9 +268,9 @@ The Distributor manager can assign devices assigned to them to a lower Place gro
 
    <ProdImg src='/img/clue/assign-device-device-list-assign-place.png' />
 
-7. Click <IcCLCheck title='confirm' /> to apply the selected option.
+7. To apply the selected option, click <IcCLCheck title='confirm' />.
 
-A success message for device assignment appears at the top of the screen. When you click each field, the <IcCLMove title='move' /> button activates, and you can move to the corresponding <Cmd sid='place_group' product='clue' className='normal' /> or <Cmd sid='place' product='clue' className='normal' />. After assignment, move to the Place and add a door.
+A success message for device assignment appears at the top of the screen. When you click each field, the <IcCLMove title='move' /> button activates, and you can move to the corresponding <Cmd sid='place_group' product='clue' className='normal' /> or <Cmd sid='place' product='clue' className='normal' />. We recommend that you go to the Place and add a door after assignment.
 
 <ProdImg src='/img/clue/assign-device-device-list-move.png' />
 
@@ -110,42 +306,16 @@ The Place group manager can assign devices assigned to them to a lower Place.
 
    <ProdImg src='/img/clue/place-group-settings-device-list-select-place.png' />
 
-7. Click <IcCLCheck title='confirm' /> to apply the selected option.
+7. To apply the selected option, click <IcCLCheck title='confirm' />.
 
-A success message for device assignment appears at the top of the screen. After device assignment, move to the corresponding <Cmd sid='place' product='clue' className='normal' /> and add a door.
+A success message for device assignment appears at the top of the screen. We recommend that you go to the corresponding <Cmd sid='place' product='clue' className='normal' /> and add a door after device assignment.
 
 <ProdImg src='/img/clue/place-group-settings-device-list-move.png' />
 
-## Test place setting (Branch manager)
-
-Because subscriptions are based on the number of devices, separate test devices and exclude them from the total. To do this, users with the Branch manager role can designate certain places as "test places" in Place settings.
-
-1. Log in to the [CLUe web portal](https://clue.moon.supremainc.com).
-
-2. Select the Place to designate as a test place.
-
-3. On the left sidebar, click <Cmd sid='settings' product='clue' /> → <Cmd sid='basic' product='clue' />.
-
-   <ProdImg src='/img/clue/place-setting-basic-set-test-period.png' />
-
-4. Click <Cmd sid='setting_of_test_date' product='clue' /> in the upper-right corner of the screen.
-
-5. When the <Cmd sid='test_period' product='clue' /> popup appears, set the test period.
-
-   <ProdImg src='/img/clue/place-setting-set-test-period-pop.png' />
-
-   To use it without a time limit, set the end date to **9999.12.31 23:59**.
-
-6. To finish, click <Cmd sid='ok' product='clue' />.
-
-All devices in the Place appear in red in the device list, so they are identified as test devices. You can also check the total quantity information.
-
-<ProdImg src='/img/clue/test-period-set-device-list.png' />
-
 <NextStep>
-<NextItem to='fw-upgrade'>
+<NextItem to='add-door'>
 
-Learn how to upgrade the device firmware.
+Add a door to the Place.
 
 </NextItem>
 </NextStep>
