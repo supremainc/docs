@@ -1,0 +1,28 @@
+---
+id: ug-overview
+title: Overview and Key Differences
+description: Describes the Device Hub views embedded in C-CURE 9000 Admin Workstation and the key differences from the standalone Desktop Client.
+keywords: [ C-CURE Connector, Overview, Embedded Views ]
+---
+
+After the connector and Admin plugins are installed, Device Hub opens inside C-CURE 9000 Admin Workstation as embedded views:
+
+* **Suprema Device Hub (only devices)**: Device discovery and activation.
+
+* **Suprema Device Hub Settings**: Desktop client and authentication policy.
+
+* **Personnel / Suprema Device Hub**: Biometric credentials for a saved personnel record (Current View: Device Hub View).
+
+:::info
+
+**Cross-reference**: Screen layout and feature behavior match the standalone Desktop Client. For detailed procedures (device search, activation, auth modes, fingerprint/face enrollment, and related settings), use *Suprema Device Hub Desktop Client Admin Guide*. This section only covers C-CURE-specific differences and the login/session flow.
+
+:::
+
+## Key differences from the standalone Desktop Client
+
+* **New personnel**: A newly created personnel record cannot view the **Suprema Device Hub** tab until the personnel record is created/saved first.
+
+* **Cards**: Enroll and edit Device Hub cards in the Device Hub UI (not in C-CURE card fields). When Add Card to C-CURE is enabled, those cards are written back as C-CURE Credentials automatically (see [Add Card to C-CURE (New)](ug-add-card-to-ccure)).
+
+* **Login**: You must sign in to Device Hub the first time (and again after the session expires). The signed-in session is shared across the Devices, Settings, and Personnel Device Hub tabs.

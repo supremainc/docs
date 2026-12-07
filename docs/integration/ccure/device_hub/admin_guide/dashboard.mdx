@@ -1,0 +1,84 @@
+---
+id: dashboard
+title: Dashboard
+description: Describes the Dashboard, including the summary cards, the Connectors area, and quick links.
+keywords: [ Dashboard, Summary Cards, Connectors, Quick Links ]
+---
+
+The **Dashboard** is a snapshot of the system right now.
+
+<Image src='/img/integration/ccure/admin-guide/dashboard.png' className='none' width={800} alone />
+
+*Figure 2 — Dashboard*
+
+## Summary cards
+
+<Table>
+<Thead>
+<Row>
+<Th>Card</Th>
+<Th>Meaning</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Users**</Td>
+<Td>Total users, plus active / inactive.</Td>
+</Row>
+<Row>
+<Td>**Devices**</Td>
+<Td>Total devices, plus online / offline.</Td>
+</Row>
+<Row>
+<Td>**Cards**</Td>
+<Td>How many card credentials are enrolled.</Td>
+</Row>
+<Row>
+<Td>**Biometrics**</Td>
+<Td>Fingerprint and face credential counts.</Td>
+</Row>
+<Row>
+<Td>**Access granted**</Td>
+<Td>Access-granted events in the last 24 hours.</Td>
+</Row>
+<Row>
+<Td>**Access denied**</Td>
+<Td>Access-denied events in the last 24 hours.</Td>
+</Row>
+</Tbody>
+</Table>
+
+Each card is a link: Users, Cards, and Biometrics open **Users**; Devices opens **Devices**; Access granted and Access denied open **Monitoring**.
+
+## Connectors
+
+The **Connectors** area lists registered ACM connectors and last activity. Click a name to open that connector.
+
+If the list is empty, wait until a connector service starts and registers itself. The empty state reads **No connectors registered yet.**
+
+## Quick links
+
+<Table>
+<Thead>
+<Row>
+<Th>Link</Th>
+<Th>Goes to</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**View devices**</Td>
+<Td>Devices</Td>
+</Row>
+<Row>
+<Td>**Event logs**</Td>
+<Td>Monitoring</Td>
+</Row>
+<Row>
+<Td>**Global settings**</Td>
+<Td>Settings</Td>
+</Row>
+</Tbody>
+</Table>
+
+Some sites also show **Add user** when user create is enabled.

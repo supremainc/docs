@@ -1,0 +1,297 @@
+---
+id: ig-installation
+title: Installation
+description: Describes each page of the C•CURE Connector for Device Hub setup wizard, from the destination folder to Ready to Install.
+keywords: [ C-CURE Connector, Installation, Setup Wizard, Device Hub Connection, TLS, C-CURE Operator ]
+---
+
+## Select Destination Location
+
+Choose the folder where the C•CURE Connector for Device Hub will be installed.
+
+<Image src='/img/integration/ccure/connector/select-destination-location.png' width={800} alone />
+
+*Figure 1 - Select Destination Location*
+
+<Table>
+<Thead>
+<Row>
+<Th>Item</Th>
+<Th>Description</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Destination folder</Td>
+<Td>The screen shows `C:\Program Files\Suprema Device Hub\CcureSDKConnector`.</Td>
+</Row>
+<Row>
+<Td>Browse...</Td>
+<Td>Select a different installation folder.</Td>
+</Row>
+<Row>
+<Td>Disk space</Td>
+<Td>The screen states that at least 15.2 MB of free disk space is required.</Td>
+</Row>
+</Tbody>
+</Table>
+
+1. Confirm the destination folder.
+
+2. Click Browse... if you need to change the location.
+
+3. Click Next to continue.
+
+## Select Additional Tasks
+
+Choose the optional tasks that Setup should perform during installation.
+
+<Image src='/img/integration/ccure/connector/select-additional-tasks.png' width={800} alone />
+
+*Figure 2 - Select Additional Tasks*
+
+<Table>
+<Thead>
+<Row>
+<Th>Option</Th>
+<Th>What it does</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Create a desktop shortcut for Start/Stop helper</Td>
+<Td>Adds a desktop shortcut for the connector Start/Stop helper.</Td>
+</Row>
+<Row>
+<Td>Start the Windows service after installation</Td>
+<Td>Requests the installer to start the Windows service after installation.</Td>
+</Row>
+</Tbody>
+</Table>
+
+1. Select the tasks required for your installation.
+
+2. Click Next to continue.
+
+## Existing Configuration
+
+If Setup finds an existing connector configuration, it shows the Existing configuration page before asking for connection settings.
+
+<Image src='/img/integration/ccure/connector/existing-configuration.png' width={800} alone />
+
+*Figure 3 - Existing configuration detected*
+
+The screen reports that the destination folder already contains ccureSDKConnector.exe.config. The checkbox controls whether Setup keeps those Device Hub / C•CURE settings or lets you update them in the following pages.
+
+<Table>
+<Thead>
+<Row>
+<Th>Choice</Th>
+<Th>Result</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Checked</Td>
+<Td>Keep existing configuration. The installer labels this as recommended for upgrades.</Td>
+</Row>
+<Row>
+<Td>Unchecked</Td>
+<Td>Continue through the next steps and update the connection / operator settings.</Td>
+</Row>
+</Tbody>
+</Table>
+
+1. Select Keep existing configuration if you want to preserve the current settings.
+
+2. Leave it unchecked if you want to review or update the settings in the next steps.
+
+3. Click Next.
+
+## Device Hub Connection - HTTP
+
+Enter the Device Hub server address and the credentials used by the connector. The supplied non-TLS screen has Use TLS/SSL (HTTPS) cleared. Next stays unavailable until Test Connection succeeds with the correct Device Hub password.
+
+<Image src='/img/integration/ccure/connector/device-hub-connection-http.png' width={800} alone />
+
+*Figure 4 - Device Hub connection without TLS*
+
+<Table>
+<Thead>
+<Row>
+<Th>Field</Th>
+<Th>Value shown / purpose</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Device Hub host / IP</Td>
+<Td>127.0.0.1 is shown in the screenshot.</Td>
+</Row>
+<Row>
+<Td>Port</Td>
+<Td>5984 is shown in the screenshot.</Td>
+</Row>
+<Row>
+<Td>Use TLS/SSL (HTTPS)</Td>
+<Td>Cleared on this screen.</Td>
+</Row>
+<Row>
+<Td>Device Hub username</Td>
+<Td>connector is shown as a fixed username.</Td>
+</Row>
+<Row>
+<Td>Device Hub password</Td>
+<Td>Enter the correct password. Test Connection must succeed before Next is available.</Td>
+</Row>
+</Tbody>
+</Table>
+
+1. Enter the Device Hub host / IP and port.
+
+2. Leave Use TLS/SSL (HTTPS) cleared for the non-TLS configuration shown here.
+
+3. The Device Hub username is connector. Enter the correct Device Hub password.
+
+4. Click Test Connection. Next stays unavailable until Setup reports Connection successful.
+
+   <Image src='/img/integration/ccure/connector/connection-successful.png' width={800} alone />
+
+   *Figure 4b - Connection successful (required before Next)*
+
+5. Click OK on the success dialog, then click Next.
+
+## Device Hub Connection - HTTPS
+
+When Use TLS/SSL (HTTPS) is selected, the installer displays the Root CA certificate field and a Test Connection button. Next stays unavailable until Test Connection succeeds with the correct Device Hub password.
+
+<Image src='/img/integration/ccure/connector/device-hub-connection-https.png' width={800} alone />
+
+*Figure 5 - Device Hub connection with TLS/SSL (HTTPS)*
+
+<Table>
+<Thead>
+<Row>
+<Th>Field</Th>
+<Th>Value shown / purpose</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Device Hub host / IP</Td>
+<Td>127.0.0.1 is shown in the screenshot.</Td>
+</Row>
+<Row>
+<Td>Port</Td>
+<Td>6984 is shown in the screenshot.</Td>
+</Row>
+<Row>
+<Td>Use TLS/SSL (HTTPS)</Td>
+<Td>Selected on this screen.</Td>
+</Row>
+<Row>
+<Td>Root CA certificate</Td>
+<Td>Required for TLS. The screen states that the certificate is copied into &lt;install&gt;\certs\ for Device Hub HTTPS.</Td>
+</Row>
+<Row>
+<Td>Device Hub username</Td>
+<Td>connector is shown. On current builds this username is fixed.</Td>
+</Row>
+<Row>
+<Td>Device Hub password</Td>
+<Td>Enter the correct password. Test Connection must succeed before Next is available.</Td>
+</Row>
+</Tbody>
+</Table>
+
+1. Select Use TLS/SSL (HTTPS).
+
+2. Click Browse... and select the Root CA certificate.
+
+3. The Device Hub username is connector. Enter the correct Device Hub password.
+
+4. Click Test Connection. Next stays unavailable until the test succeeds with that password.
+
+5. When Setup reports Connection successful, click OK, then click Next.
+
+:::info
+
+Next is unavailable until Test Connection succeeds with the correct password. Changing the host, port, certificate, TLS setting, or password requires the test again. The success dialog is the same as the HTTP example: host/port reachable and login OK. An HTTPS test shows an https:// target.
+
+:::
+
+## C•CURE Operator
+
+Enter the C•CURE operator used for CrossFire ValidateCustomUser.
+
+<Image src='/img/integration/ccure/connector/ccure-operator.png' width={800} alone />
+
+*Figure 6 - C•CURE operator*
+
+<Table>
+<Thead>
+<Row>
+<Th>Field</Th>
+<Th>Description</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Operator name</Td>
+<Td>Administrator is shown in the screenshot.</Td>
+</Row>
+<Row>
+<Td>Operator password</Td>
+<Td>Enter the password for the configured C•CURE operator.</Td>
+</Row>
+</Tbody>
+</Table>
+
+The installer states that the credentials must match an Operator configured in C•CURE Administration (including the Basic password set under Configuration → Operator before installation). It also states that you can leave the fields blank to skip operator validation at startup.
+
+1. Enter the Operator name and Operator password when startup validation is required.
+
+2. Leave the operator information blank only when you intentionally want to skip operator validation at startup.
+
+3. Click Next to continue.
+
+## Ready to Install
+
+The Ready to Install page appears after the required setup pages are completed. Review the destination before starting installation.
+
+<Image src='/img/integration/ccure/connector/ready-to-install.png' width={800} alone />
+
+*Figure 7 - Ready to Install*
+
+<Table>
+<Thead>
+<Row>
+<Th>Item</Th>
+<Th>Value shown</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Destination location</Td>
+<Td>`C:\Program Files\Suprema Device Hub\CcureSDKConnector`</Td>
+</Row>
+<Row>
+<Td>Back</Td>
+<Td>Return to previous pages to review or change settings.</Td>
+</Row>
+<Row>
+<Td>Install</Td>
+<Td>Begin installing C•CURE Connector for Device Hub.</Td>
+</Row>
+<Row>
+<Td>Cancel</Td>
+<Td>Exit Setup without proceeding with the installation.</Td>
+</Row>
+</Tbody>
+</Table>
+
+1. Review the destination location.
+
+2. Click Back if you need to change any settings.
+
+3. Click Install to begin the installation.

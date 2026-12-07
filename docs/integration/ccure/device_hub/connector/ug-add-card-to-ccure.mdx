@@ -1,0 +1,88 @@
+---
+id: ug-add-card-to-ccure
+title: Add Card to C-CURE (New)
+description: Describes the Add Card to C-CURE feature, which syncs cards enrolled in Device Hub to C-CURE Credentials.
+keywords: [ Add Card to C-CURE, Credentials, Card Sync ]
+---
+
+Add Card to C-CURE is a connector feature that syncs cards enrolled in Device Hub back into C-CURE 9000 as Credentials on the same personnel record. It complements the existing one-way sync (C-CURE personnel/credentials to Device Hub).
+
+## What it does
+
+* **Create**: When an operator adds a card in Device Hub for a C-CURE personnel user, the connector creates a matching Credential in C-CURE.
+
+* **Update**: If the card number or facility code changes in Device Hub, the linked C-CURE Credential is updated.
+
+* **Delete**: If the Device Hub card is removed, the connector deletes the linked C-CURE Credential.
+
+* **No duplicate Device Hub cards**: Credentials created by this feature are not written back to Device Hub ingress (`acm_cards`), so the original Device Hub enrollment remains the source of truth for that card.
+
+## Operator flow
+
+1. Create and save the personnel record in C-CURE 9000 Admin Workstation (required before Device Hub credentials are available).
+
+2. Open the personnel record, set **Current View** to **Device Hub View**, then open the **Suprema Device Hub** tab.
+
+3. Sign in to Device Hub if prompted, then enroll the card in the Device Hub credentials UI.
+
+4. Wait for the connector poll interval (default **5 seconds**). The connector reads the Device Hub card change and creates or updates the C-CURE Credential.
+
+5. Refresh or reopen the personnel record in C-CURE to confirm the Credential appears under the personnel card/credential list.
+
+:::info
+
+**Prerequisite**: The personnel record must already exist in C-CURE and be linked to Device Hub (`usr_ccure{personnelId}`). Cards for users that do not exist in C-CURE are skipped.
+
+:::
+
+## When the feature is enabled
+
+Current installer builds enable Add Card to C-CURE automatically. Confirm these settings in `ccureSDKConnector.exe.config` (typically under `C:\Program Files\Suprema Device Hub\CcureSDKConnector\`):
+
+<Table>
+<Thead>
+<Row>
+<Th>Setting</Th>
+<Th>Typical value</Th>
+<Th>Purpose</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>`BiosyncCardsToCcureEnabled`</Td>
+<Td>`true`</Td>
+<Td>Turn on Device Hub cards to C-CURE Credential sync</Td>
+</Row>
+<Row>
+<Td>`BiosyncDbCanonicalCards`</Td>
+<Td>`cards`</Td>
+<Td>Canonical Device Hub cards database (read by the connector)</Td>
+</Row>
+<Row>
+<Td>`BiosyncCardsToCcurePollSeconds`</Td>
+<Td>`5`</Td>
+<Td>How often the connector checks for card changes</Td>
+</Row>
+<Row>
+<Td>`CcureOperatorName` / `CcureOperatorPassword`</Td>
+<Td>(set at install)</Td>
+<Td>Required C-CURE operator credentials for creating/updating Credentials</Td>
+</Row>
+</Tbody>
+</Table>
+
+After changing config, restart the **CcureSDKConnector** Windows service.
+
+## How to verify
+
+* On connector startup, the console or log should include lines such as `[config] Cards-to-C-CURE enabled` and `[cards-to-ccure] Poll timer armed.`
+
+* When a card is imported, look for `[cards-to-ccure] Created C-CURE credential ...` (or Updated / Deleted) in the connector log.
+
+* In C-CURE Admin, open the same personnel record and confirm the Credential card number matches the Device Hub enrollment.
+
+:::info
+
+C-CURE card fields in Admin are still not used to push cards into Device Hub. Always enroll or change Device Hub cards in the Device Hub UI; Add Card to C-CURE only writes Device Hub cards into C-CURE. Card type examples for this site are in [Card Type Examples](ug-card-type-examples).
+
+:::

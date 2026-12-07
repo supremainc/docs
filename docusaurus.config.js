@@ -610,7 +610,7 @@ const config = {
               {
                 type: 'doc',
                 label: 'Software House',
-                docId: 'integration/ccure/index'
+                docId: 'integration/ccure/software-house-index'
               },
               {
                 type: 'doc',

@@ -1,0 +1,335 @@
+---
+id: getting-started
+title: Primeros Pasos
+description: Describe los requisitos previos, la instalación y desinstalación del Desktop Client, la configuración de conexión y TLS en el primer inicio, el certificado HTTPS del plugin para C-CURE, el inicio de sesión, el diseño de la pantalla principal y los roles.
+keywords:
+  - Primeros Pasos
+  - Instalación
+  - TLS
+  - Certificado
+  - Iniciar sesión
+  - Servidores
+  - Roles
+---
+
+## Antes de comenzar
+
+1. El **Device Hub Biosync Service** (`biosync-services`) está instalado, en ejecución y es accesible desde esta computadora a través de la red (conectividad LAN/WAN normal; permita el acceso al host y al puerto del servicio de Device Hub entre la PC del Desktop Client y el servicio).
+
+2. Tiene un **nombre de usuario** y una **contraseña** de Device Hub.
+
+3. <Badge only>Opcional</Badge> Los dispositivos están encendidos y en la misma red si planea registrar credenciales o cambiar la configuración del dispositivo.
+
+4. <Badge only>Opcional</Badge> Los servicios del conector están en ejecución si necesita administrar conectores y licencias de ACM.
+
+5. <Badge only>Opcional, solo HTTPS</Badge> Puede copiar el certificado raíz de Device Hub (`ca.crt`) desde la PC del servicio. Consulte [Configurar conexión y TLS (primer inicio)](#configure-connection-tls).
+
+## Instalación y desinstalación (Desktop Client)
+
+El instalador de Windows pregunta si desea instalar para el usuario actual o para todos los usuarios. Instalar en Program Files / ProgramData requiere **privilegios de administrador**; elija **todos los usuarios** y acepte el UAC, o haga clic con el botón derecho en el archivo de instalación y seleccione **Ejecutar como administrador**. Sin permisos elevados, el instalador se detiene con un error en lugar de fallar a mitad del proceso.
+
+Instala **Suprema Device Hub Desktop Client** en su propia carpeta (valor predeterminado para todos los usuarios):
+
+`C:\Program Files\Suprema Device Hub\Desktop Client`
+
+Esto mantiene el Desktop Client separado de otros productos bajo **Suprema Device Hub** (por ejemplo, un conector de C-CURE).
+
+El instalador **no** solicita el host, el puerto, TLS ni el certificado raíz de Device Hub. Esa configuración se solicita en el **primer inicio** (consulte a continuación). Después del primer inicio, Windows inicia el Desktop Client al iniciar sesión para que no tenga que abrirlo nuevamente para que funcionen los plugins.
+
+Al desinstalar el Desktop Client:
+
+- Solo se elimina de Program Files la carpeta de instalación del Desktop Client.
+
+- Se eliminan los datos de la aplicación por usuario, incluido `%APPDATA%\Suprema Device Hub` (configuración de conexión del primer inicio, `certs\ca.crt` del servicio y `ui-certs` del plugin).
+
+- Los otros productos de la suite **Suprema Device Hub** se mantienen.
+
+- Se borran los ajustes de conexión compartidos en `%ProgramData%\BioSync` que pertenecen al Desktop Client para que una reinstalación pueda mostrar nuevamente la configuración.
+
+- El inicio al iniciar sesión en Windows se elimina para la cuenta que ejecuta el desinstalador.
+
+Para compilar o personalizar el instalador, consulta la documentación del instalador del proyecto.
+
+### Configurar la conexión y TLS (primer inicio) {/* #configure-connection-tls */}
+
+En el primer inicio, el Desktop Client muestra un cuadro de diálogo de configuración para Host / IP, Port, TLS opcional, el certificado raíz (`ca.crt`) y el puerto de la Web UI. **Continue** guarda esa conexión. Luego, la aplicación crea certificados HTTPS para la Web UI del plugin y escucha en el puerto web que seleccionaste.
+
+<Image src='/img/integration/ccure/admin-guide/first-launch-setup.png' className='none' width={800} alone />
+
+*Configuración de Desktop Client — host/IP, puerto y puerto de la IU web*
+
+#### Dónde obtener la CA raíz
+
+En el equipo que ejecuta **Device Hub Biosync Service**, abre:
+
+`C:\ProgramData\biosync-services\certs\ca.crt`
+
+`ProgramData` está oculto de forma predeterminada. En el Explorador de archivos, puedes pegar esa ruta en la barra de direcciones o mostrar elementos ocultos en **Vista**.
+
+<Image src='/img/integration/ccure/admin-guide/service-data-folder.png' className='none' width={800} alone />
+
+*Carpeta de datos del servicio Device Hub — abre la carpeta **certs***
+
+Selecciona solo **ca.crt**. No copies `ca.key`, `server.crt` ni `server.key` en las PC cliente.
+
+#### En el primer inicio
+
+1. Instala primero **Device Hub Biosync Service** (para que `ca.crt` ya exista si usas HTTPS).
+
+2. Instala **Suprema Device Hub Desktop Client** y luego inícialo.
+
+3. En el cuadro de diálogo de configuración, ingresa **Host / IP** y **Port**.
+
+4. Si el servicio usa HTTPS **en un host remoto**, selecciona **Use TLS / SSL (HTTPS)**. Para **localhost** o **127.0.0.1**, TLS se desactiva y el cliente usa HTTP sin un certificado.
+
+   <Image src='/img/integration/ccure/admin-guide/first-launch-setup-tls.png' className='none' width={800} alone />
+
+   *Habilita **Use TLS / SSL (HTTPS)** para elegir el certificado raíz*
+
+5. Haz clic en **Choose certificate…** y selecciona `C:\ProgramData\biosync-services\certs\ca.crt` (o una copia de ese archivo).
+
+   <Image src='/img/integration/ccure/admin-guide/first-launch-setup-certificate-selected.png' className='none' width={800} alone />
+
+   *Certificado raíz seleccionado — **Selected: ca.crt***
+
+6. Configura **Web port** si es necesario (valor predeterminado `17653`).
+
+7. Opcionalmente, haz clic en **Test connection** y luego en **Continue**.
+
+**Continue** guarda la conexión de Device Hub. Si habilitaste TLS hacia un Biosync Service remoto, el **ca.crt** del servicio se almacena en `%APPDATA%\Suprema Device Hub\certs\ca.crt` (usado por el Desktop Client para comunicarse con CouchDB; no se instala en Windows).
+
+Luego, Windows puede pedirte **una sola vez** (Control de cuentas de usuario) que instales la CA raíz del Desktop Client en Entidades de certificación raíz de confianza, para que un navegador o C-CURE en esta PC pueda confiar en `https://<this-PC>:<web-port>`. Elige **Sí**. Los inicios posteriores **no** vuelven a preguntar a menos que falte esa CA en Windows (por ejemplo, si se eliminó de Trusted Root). Este no es el `ca.crt` del Biosync Service de **Choose certificate…**.
+
+### Certificado HTTPS del plugin / C-CURE (Desktop Client) {/* #plugin-ccure-https-certificate */}
+
+Este es un certificado **distinto** del `ca.crt` del Biosync Service que seleccionó en el primer inicio.
+
+Después de **Continue**, el Desktop Client crea archivos HTTPS para la IU web local (webview de C-CURE y navegadores) y, si Windows aún no confía en ellos, puede pedirle una sola vez que instale la CA raíz. Se encuentran bajo el **usuario de Windows que ejecuta Device Hub** en la PC del Desktop Client:
+
+`%APPDATA%\Suprema Device Hub\ui-certs\`
+
+Ruta típica:
+
+`C:\Users\<sign-in name>\AppData\Roaming\Suprema Device Hub\ui-certs\`
+
+<Table>
+<Thead>
+<Row>
+<Th>Archivo</Th>
+<Th>¿Copiar al servidor de C-CURE?</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>`ca.crt`</Td>
+<Td>**Sí** — este es el archivo que solicita el instalador de C-CURE</Td>
+</Row>
+<Row>
+<Td>`ca.key`</Td>
+<Td>**No** — clave privada, manténgala en la PC del Desktop Client</Td>
+</Row>
+<Row>
+<Td>`server.crt`</Td>
+<Td>**No** — lo usa solo Device Hub en esta PC</Td>
+</Row>
+<Row>
+<Td>`server.key`</Td>
+<Td>**No** — clave privada, manténgala en esta PC</Td>
+</Row>
+</Tbody>
+</Table>
+
+`AppData` está oculto. En el Explorador de archivos, pega `%APPDATA%\Suprema Device Hub\ui-certs` en la barra de direcciones.
+
+Luego, la IU escucha en **HTTPS** en el puerto Web que eligió (valor predeterminado `17653`): `https://<Desktop-Client-LAN-IP>:17653` (por ejemplo, `https://192.168.1.35:17653/login`). Use **https**, no http. Ese puerto **no** es el HTTPS del Biosync Service (a menudo `8443` o `6984`).
+
+**En el instalador del conector de C-CURE** (página de Device Hub Desktop Client):
+
+1. Confirme que Suprema Device Hub se esté ejecutando en la PC del Desktop Client (icono en la bandeja).
+
+2. **Host / IP**: La dirección LAN de la PC del Desktop Client (no el servidor de C-CURE, a menos que sean la misma máquina).
+
+3. **Port**: El puerto Web de la configuración del primer inicio (valor predeterminado `17653`). No use el puerto HTTPS del Biosync Service.
+
+4. Habilite **Use TLS/SSL (HTTPS)**.
+
+5. **Root CA certificate**: Busque el `ui-certs\\ca.crt` que copió desde la PC del Desktop Client. El instalador lo importa para **Test Connection** y WebView2 (la misma idea que seleccionar el `ca.crt` del Biosync Service en la página del servicio). No tiene que ejecutar `certutil` usted mismo.
+
+6. Haga clic en **Test Connection** y luego continúe.
+
+No seleccione el `C:\\ProgramData\\biosync-services\\certs\\ca.crt` del Biosync Service para esta página. Esa CA firma CouchDB, no el certificado de escucha del Desktop Client.
+
+<Table>
+<Thead>
+<Row>
+<Th>Qué</Th>
+<Th>Dónde obtener `ca.crt`</Th>
+<Th>Se usa para</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>En el primer inicio: **Choose certificate…**</Td>
+<Td>`C:\ProgramData\biosync-services\certs\ca.crt` en la PC del **servicio**</Td>
+<Td>Desktop Client → Biosync Service (CouchDB)</Td>
+</Row>
+<Row>
+<Td>C-CURE **Device Hub Desktop Client**</Td>
+<Td>`%APPDATA%\Suprema Device Hub\ui-certs\ca.crt` en la PC del **Desktop Client**</Td>
+<Td>C-CURE / navegador → `https://<that-PC>:<web-port>`</Td>
+</Row>
+</Tbody>
+</Table>
+
+## Cerrar la ventana y la bandeja
+
+El Desktop Client debe seguir ejecutándose en esta PC para Device Hub y para los plugins de ACM (por ejemplo, el personal de CCure). Para evitar detenerlo por accidente:
+
+- Cerrar la ventana **oculta** Device Hub. Se mantiene en el área de notificación de Windows (bandeja).
+
+- El menú de la bandeja solo tiene **Open Device Hub**. No hay Quit ni Open in browser.
+
+- Haga clic o doble clic en el ícono de la bandeja para volver a mostrar la ventana.
+
+- Después de iniciar sesión en Windows, Device Hub se inicia por su cuenta en la bandeja (sin ventana). Complete la configuración del primer inicio la primera vez; en los inicios de sesión posteriores se mantiene en la bandeja.
+
+- Para detener Device Hub, use Task Manager → End task en **Suprema Device Hub**, o cierre sesión en Windows. La desinstalación también lo detiene y elimina la entrada de inicio al iniciar sesión para la cuenta que ejecuta el desinstalador.
+
+Si una página del plugin está en blanco, busque el ícono de Device Hub en la bandeja y ábralo. Si falta el ícono, inicie **Suprema Device Hub** desde el Start menu una vez (Windows lo iniciará en el próximo sign-in).
+
+## Inicio de sesión
+
+<Image src='/img/integration/ccure/admin-guide/login-page.png' className='none' width={800} alone />
+
+*Figura 1 — Página de inicio de sesión*
+
+1. Inicie **Suprema Device Hub**.
+
+2. Ingrese su **Username** y **Password**.
+
+3. Haga clic en **Sign In**.
+
+Si Device Hub Biosync Service no es accesible, la pantalla de inicio de sesión muestra **Service offline** con el mensaje de que no se puede acceder al servicio. Inicie el servicio o vuelva a conectarlo y, luego, inténtelo de nuevo.
+
+Después de iniciar sesión, llega al **Dashboard**.
+
+### Sesión expirada {/* #session-expired */}
+
+Si su sesión con Device Hub Biosync Service expira mientras está trabajando, Device Hub lo devuelve a la página de **Sign In** y muestra un mensaje de que la sesión ha expirado. Después de volver a iniciar sesión, vuelve a la página que estaba usando.
+
+No necesita cerrar la aplicación. Vuelva a iniciar sesión para continuar.
+
+El Desktop Client también puede cerrarle la sesión después de que la aplicación haya estado en segundo plano durante un tiempo. Ese tiempo de espera se configura en este equipo en **Settings** → **Desktop Client** (valor predeterminado: 10 minutos). No es una configuración de Device Hub Biosync Service.
+
+### Cerrar sesión
+
+1. Haga clic en **Logout** en la esquina superior derecha.
+
+2. Se muestra de nuevo la pantalla de inicio de sesión.
+
+## Diseño de la pantalla principal
+
+<Table>
+<Thead>
+<Row>
+<Th>Área</Th>
+<Th>Qué hace</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Encabezado**</Td>
+<Td>Nombre y versión del producto **Device Hub**, **Account** (solo administradores), **Servers**, **Help**, tema (**Light** / **Dark**), su nombre de usuario, **Logout**.</Td>
+</Row>
+<Row>
+<Td>**Barra lateral**</Td>
+<Td>Dashboard, Devices, Users, Connectors, Monitoring, Settings. Use la flecha en la parte superior de la barra lateral para contraerla o expandirla.</Td>
+</Row>
+<Row>
+<Td>**Contenido**</Td>
+<Td>La página que seleccionó.</Td>
+</Row>
+</Tbody>
+</Table>
+
+Los administradores ven un enlace de **Account** en el encabezado. Los operadores sin permisos de administrador no ven **Account**, y no pueden cambiar las licencias de los conectores.
+
+Algunos sitios también muestran **Doors** y **Access Groups** en la barra lateral. Si faltan esos elementos, están ocultos para esta implementación. El **Permission** del usuario, la configuración de **Default Access Group** en Settings y **Doors & Access Groups** del dispositivo están ocultos en la misma compilación predeterminada.
+
+### Servidores
+
+**Servers** (encabezado) muestra dónde deben conectarse los dispositivos y el Desktop Client para acceder a esta instancia de Device Hub. Los valores son solo de visualización — la conexión se configuró en el primer inicio.
+
+1. Haga clic en **Servers** en el encabezado.
+
+2. Revise **Desktop Client**, **Device Gateway** y **Biosync Service (CouchDB)**.
+
+3. Haga clic en **Close**.
+
+<Table>
+<Thead>
+<Row>
+<Th>Campo</Th>
+<Th>Qué es</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Desktop Client** → **Address**</Td>
+<Td>La IP de la LAN de este equipo. Haga que un navegador o el plugin de C-CURE apunte a esta dirección. No uses localhost desde otra máquina.</Td>
+</Row>
+<Row>
+<Td>**Desktop Client** → **Port**</Td>
+<Td>Puerto de escucha de la IU web (valor predeterminado incluido en el paquete `17653`; Vite dev usa `5173`).</Td>
+</Row>
+<Row>
+<Td>**Device Gateway** → **Address**</Td>
+<Td>La IP LAN de esta PC (o el host de Biosync Service si el servicio es remoto). Indica aquí los dispositivos en Point Device → Server. No uses localhost.</Td>
+</Row>
+<Row>
+<Td>**Device Gateway** → **Port**</Td>
+<Td>Puerto de escucha de G-SDK al que se conectan los dispositivos (predeterminado `51212`).</Td>
+</Row>
+<Row>
+<Td>**Device Gateway** → **SSL port**</Td>
+<Td>Puerto de escucha SSL de G-SDK (predeterminado `51213`). Usa esto cuando el dispositivo tenga SSL habilitado.</Td>
+</Row>
+<Row>
+<Td>**Biosync Service (CouchDB)** → **Host**</Td>
+<Td>Host que usa el Desktop Client para los datos de Device Hub.</Td>
+</Row>
+<Row>
+<Td>**HTTP port**</Td>
+<Td>Puerto de escucha HTTP de CouchDB (a menudo `5984`; algunas instalaciones usan otro puerto desde el `config.json` de Biosync Service).</Td>
+</Row>
+<Row>
+<Td>**HTTPS port**</Td>
+<Td>Puerto de escucha HTTPS de CouchDB, que se muestra solo cuando TLS está configurado.</Td>
+</Row>
+</Tbody>
+</Table>
+
+La misma dirección de Device Gateway aparece en **Devices** → **Device-to-Server**. Usa **Servers** cuando necesites juntos los puertos de Desktop Client, Device Gateway y CouchDB sin abrir **Devices**.
+
+El cuadro de diálogo también muestra la versión del producto Device Hub (el encabezado muestra una versión corta junto al nombre del producto).
+
+## Roles
+
+<Table>
+<Thead>
+<Row>
+<Th>Rol</Th>
+<Th>Lo que puedes hacer</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Administrador**</Td>
+<Td>Acceso completo, incluida la página Account y las acciones de licencia del conector.</Td>
+</Row>
+<Row>
+<Td>**Operador**</Td>
+<Td>Trabajo diario con dispositivos, usuarios, monitoreo y ajustes (sin la página Account y sin ediciones de claves de licencia).</Td>
+</Row>
+</Tbody>
+</Table>

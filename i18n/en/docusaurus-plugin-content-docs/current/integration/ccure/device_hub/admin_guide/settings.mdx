@@ -1,0 +1,227 @@
+---
+id: settings
+title: Settings
+description: Describes system-wide settings, including Desktop Client, Authentication, Fingerprint, Face, Card, Smart Card, Wiegand, Biosync Service, Agentic debugging, and Firmware, and how settings are applied to devices.
+keywords: [ Settings, Authentication, Fingerprint, Card, Smart Card, Wiegand, Biosync Service, Agentic Debugging, Firmware ]
+---
+
+**Settings** holds system-wide options. For device policies, edit the fields, then click **Apply to devices** and check **Monitoring** for the result.
+
+<Image src='/img/integration/ccure/admin-guide/settings.png' className='none' width={800} alone />
+
+*Figure 10 — Settings*
+
+Jump to a section with the page navigation: **Desktop Client**, **Authentication**, **Fingerprint**, **Face**, **Card**, **Smart Card**, **Wiegand**, **Biosync Service**, or **Firmware**.
+
+**Default Access Group** is hidden in the default build (same as Doors / Access Groups in the sidebar).
+
+## Desktop Client
+
+Options on this computer only. They are not sent to Device Hub Biosync Service or to devices.
+
+**Session timeout** signs you out after the app has been in the background for the selected time (default **10 minutes**). Choose **Never** to keep the session while the window is hidden. Change takes effect immediately on this PC.
+
+This is separate from a Device Hub Biosync Service session that expires while you are working — that still returns you to **Sign In**. See [Session expired](getting-started#session-expired).
+
+## Authentication
+
+Global policy applied to every Device Hub-managed device. Modes are applied on the Always schedule.
+
+1. Set **Server matching**, **Private auth mode**, **Full access**, **Match timeout**, and **Auth timeout** as needed.
+
+2. Under **Auth Mode**, add or remove authentication combinations. On Apply, a device keeps only the methods it supports.
+
+3. Click **Apply to devices** to push the configuration. Devices that already have a per-device Authentication configuration are skipped — on those devices, click **Use global configuration** first.
+
+## Fingerprint
+
+Set fingerprint matching options, then click **Apply to devices**.
+
+<Table>
+<Thead>
+<Row>
+<Th>Item</Th>
+<Th>Description</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Minimum quality**</Td>
+<Td>Score required to accept a fingerprint at enrollment. Allowed range is **20–90**. If the field is empty, Device Hub shows **60** (the default) until you save. Values outside 20–90 cannot be saved. An already-stored value outside that range stays visible until you edit it.</Td>
+</Row>
+<Row>
+<Td>**Security level**</Td>
+<Td>Matching tolerance on the device. Higher is stricter.</Td>
+</Row>
+<Row>
+<Td>**Scan timeout (s)**</Td>
+<Td>How long the device waits for a finger.</Td>
+</Row>
+</Tbody>
+</Table>
+
+The enroll dialog also has a **Quality** slider (**20–90**, default **60**) for that scan. Click **Apply to devices** to push these Settings to devices.
+
+## Face
+
+Set face options, then click **Apply to devices**.
+
+## Card
+
+Global card-read settings for every Device Hub-managed device (CSN included). These are not Smart Card keys, layout, smart card byte order, or the smart card format.
+
+1. Set **Byte order** and **Data type**. **Byte order** is the CSN byte order (**MSB (default)** or **LSB**). Smart card byte order is on **Smart Card**.
+
+2. On **Settings** → **Wiegand**, choose a **Wiegand out format** from the card format list (same ID is copied; 0 is not supported).
+
+3. Turn **Use Wiegand format** on. Device Hub uses that Wiegand out format. This toggle does not set **Format ID** on **Smart Card**. You cannot enable it until a Wiegand out format is selected. This page uses the global Wiegand settings, not a per-device Wiegand configuration.
+
+4. Click **Apply to devices** to push these settings to devices. Devices that already have a per-device card configuration are skipped — on those devices, click **Use global configuration** on **Devices** → **Card** or **Smart Card** first.
+
+After Apply, Biosync Service reads back `device.card_config`. **Users** → **Credential** → **+ Card** on that device uses the device copy of CSN byte order when it is present.
+
+## Smart Card
+
+Site-wide smart card byte order, format, read keys, and enrollment layout. The same byte order and format can be set per device on **Devices** → **Smart Card**. There is no BioStar 2 Card Type screen (CSN / EM4100 / NFC / BLE). Keys and smart card byte order apply to every Device Hub-managed device after **Apply to devices**, except devices with a per-device card override.
+
+1. Set **Smart card byte order** (**MSB (default)** or **LSB**). This is the byte order for smart card data on the reader. CSN byte order stays on **Card**. If the field has never been saved, **Apply to devices** stores **MSB (default)**.
+
+2. Set **Format ID** to **MIFARE**. The reader does not use this index. A Wiegand format number is not a choice here — those stay on **Wiegand**.
+
+3. Open the MIFARE tab.
+
+4. Set the **Primary Key** for that technology.
+
+5. Under the primary key, turn **Use Secondary Key** on if the device should try a secondary key when the primary fails, then enter the **Secondary Key**.
+
+6. Set the other fields on the tab (start block).
+
+7. Click **Apply to devices** when you want those keys and the smart card byte order pushed to devices.
+
+8. Set the **layout** used when writing Secure smart cards during user enrollment.
+
+:::info
+
+Layout is used when you enroll Secure cards on the Users page. Change the layout before you write new cards. Layout is not pushed by **Apply to devices**. **Format ID** is saved with the card configuration. The reader does not use that index.
+
+:::
+
+## Wiegand
+
+Site-wide Wiegand format library and default line options. Each device can override these on **Devices** → that device → **Wiegand**.
+
+The format list can hold several layouts. Incoming Wiegand uses that list. **Wiegand out format** is one layout from the list. BioStar 2 calls it **Single Format**. A reader set to Wiegand output uses it to build the pulse it sends to a controller. If it is not set, the controller does not receive the card event.
+
+1. Add or edit formats in the list. Custom formats (IDs 6–15) can be deleted.
+
+2. Choose **Wiegand out format** from that list (same ID is copied; 0 is not supported). Do not define a separate layout.
+
+3. Adjust the other global Wiegand settings. Out pulse width / interval show **40 µs** and **10 000 µs** when those fields are empty or still at the factory **100 / 1000** values. Saving a field or clicking **Apply to devices** stores the displayed defaults; opening the page does not rewrite them.
+
+4. Click **Apply to devices**. Devices that already have a per-device Wiegand configuration are skipped — on those devices, click **Use global configuration** first.
+
+Deleting a format may ask for confirmation in the browser.
+
+## Biosync Service
+
+Adjust service options such as sync timing, limits, **Auto extract face**, **Upload photos**, and **Agentic debugging**. Changes here save for Biosync Service and take effect after the service restarts; they are not pushed with **Apply to devices**.
+
+<Image src='/img/integration/ccure/admin-guide/settings-biosync-service.png' className='none' width={800} alone />
+
+*Figure 10b — Settings → Biosync Service*
+
+If **Auto extract face** or **Upload photos** is missing in the database, the toggle shows **On** (the service default) until you change it and save.
+
+After you save any field, Device Hub shows a yellow notice: **Changes saved**. **Restart Biosync Service for them to take effect**. You can dismiss the notice; it also clears when you close the browser tab.
+
+### Agentic debugging {/* #agentic-debugging */}
+
+Use this only when Suprema support asks for extra diagnostics. It does not change devices or user sync. If the field is missing, the toggle shows **Off** until you turn it on and save.
+
+<Table>
+<Thead>
+<Row>
+<Th>Item</Th>
+<Th>Description</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Agentic debugging**</Td>
+<Td>Off by default. When on, Biosync Service prepares a support folder on the **service PC** after the next service restart.</Td>
+</Row>
+<Row>
+<Td>Support folder (Windows)</Td>
+<Td>`C:\ProgramData\biosync-services\agentic_debugging`</Td>
+</Row>
+<Row>
+<Td>**HOW_TO_USE.md**</Td>
+<Td>`C:\ProgramData\biosync-services\agentic_debugging\HOW_TO_USE.md`. Paste this file into an AI assistant (for example Claude or ChatGPT) to help investigate the site.</Td>
+</Row>
+<Row>
+<Td>**credentials.txt**</Td>
+<Td>You must create this file. Put the Device Hub administrator password as a **single line** in `C:\ProgramData\biosync-services\agentic_debugging\credentials.txt`. Copy `credentials.example.txt` in that folder if it is present. Do not paste the password into chat.</Td>
+</Row>
+<Row>
+<Td>Support zip</Td>
+<Td>Follow the folder instructions to collect logs and export a reviewed zip to share with developers. Nothing is uploaded automatically.</Td>
+</Row>
+</Tbody>
+</Table>
+
+If the service data directory was changed from the Windows default, replace `C:\ProgramData\biosync-services` with that directory. The folder is on the **service PC**, not on the Desktop Client PC when those are different computers.
+
+#### Turn it on
+
+1. Open **Settings** → **Biosync Service**.
+
+2. Set **Agentic debugging** to **On**.
+
+3. Restart **Device Hub Biosync Service** on the service PC.
+
+4. On the service PC, open `C:\ProgramData\biosync-services\agentic_debugging\HOW_TO_USE.md`.
+
+5. Create `C:\ProgramData\biosync-services\agentic_debugging\credentials.txt` and put the Device Hub administrator password on one line.
+
+#### Turn it off
+
+1. Set **Agentic debugging** to **Off** and restart Biosync Service.
+
+2. The service stops updating the folder. Existing files stay until you delete them. Remove `credentials.txt`, session folders, and reports when the support work is finished.
+
+## Firmware
+
+1. Upload a firmware package for the target device model.
+
+2. Confirm it appears in the packages table.
+
+3. Open a matching device and use **Firmware Upgrade**, or upload a package from that dialog.
+
+## Applying settings
+
+<Table>
+<Thead>
+<Row>
+<Th>Step</Th>
+<Th>What happens</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Edit only (Authentication, Fingerprint, Face, Card, Smart Card, Wiegand)</Td>
+<Td>Values are stored; devices do not change until you click **Apply to devices**.</Td>
+</Row>
+<Row>
+<Td>Click **Apply to devices**</Td>
+<Td>Device Hub asks Device Hub Biosync Service to update devices; check Monitoring for Done or Failed.</Td>
+</Row>
+<Row>
+<Td>Partial failure</Td>
+<Td>Some devices update while others fail — fix those devices and Apply again.</Td>
+</Row>
+<Row>
+<Td>Biosync Service / Firmware / layout / Desktop Client</Td>
+<Td>Saved in Settings; not the same as **Apply to devices**. Desktop Client options apply to this computer only.</Td>
+</Row>
+</Tbody>
+</Table>

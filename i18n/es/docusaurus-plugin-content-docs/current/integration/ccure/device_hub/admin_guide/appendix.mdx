@@ -1,0 +1,310 @@
+---
+id: appendix
+title: Apéndice
+description: Proporciona flujos de trabajo recomendados, solución de problemas para incidencias comunes, el significado de los estados de dispositivos y licencias, y dónde obtener ayuda.
+keywords:
+  - Apéndice
+  - Flujos de trabajo
+  - Solución de Problemas
+  - Problemas comunes
+  - Estado
+  - Ayuda
+---
+
+## Flujos de trabajo recomendados
+
+### Primer dispositivo en línea
+
+1. Inicie sesión en Device Hub.
+
+2. Abra **Devices** → **Search devices** (o acepte los dispositivos pendientes en la pestaña **Device-to-Server**).
+
+3. Active o acepte el dispositivo.
+
+4. Abra el dispositivo y confirme que esté en línea.
+
+5. Ajuste **Network** si es necesario y luego haga clic en **Apply**.
+
+Para retirar un dispositivo del servicio más adelante, ábralo y use **Reset** o **Delete**. La lista **Devices** solo tiene **Activate selected**.
+
+### Inscribir a un usuario y probar el acceso
+
+1. Abra un usuario existente.
+
+2. Inscriba una credencial (tarjeta, huella digital o rostro) en **Credential**.
+
+3. Presente la credencial en el dispositivo.
+
+4. Revise el resultado en **Monitoring**.
+
+5. Si la persona no aparece en el dispositivo, abra el **Sync State** de ese dispositivo y revise **Monitoring** para ver si hay errores.
+
+### Aplicar una configuración del sistema
+
+1. Abra **Settings** y cambie lo que necesite.
+
+2. Haga clic en **Apply to devices**.
+
+3. Abra **Monitoring** y confirme que la operación esté **Done**.
+
+### Activar una licencia de conector
+
+1. Inicie sesión como administrador.
+
+2. Abra **Connectors** → seleccione el conector.
+
+3. Guarda la clave de licencia y luego actívala (**Activate online** o **Activate offline**).
+
+4. Usa **Refresh** más tarde para actualizar el estado de la licencia, o **Deactivate** cuando sea necesario liberar la licencia.
+
+## Problemas comunes
+
+<details className='faqs'>
+<summary>**No se puede iniciar sesión / "Service offline"**</summary>
+
+Confirma que Device Hub Biosync Service esté en ejecución y sea accesible en el host y el puerto que configuraste. Verifica el nombre de usuario y la contraseña. Para HTTPS, confirma que **Use TLS / SSL** y `ca.crt` se hayan configurado en la configuración del primer inicio (archivo de `C:\ProgramData\biosync-services\certs` en la PC del servicio).
+
+</details>
+
+<details className='faqs'>
+<summary>**Errores de TLS / certificados en el primer inicio**</summary>
+
+Selecciona solo `ca.crt` (PEM) desde la PC del servicio. El host / IP puede diferir del nombre del certificado. Confirma que el puerto sea HTTPS. Las conexiones HTTP no necesitan un certificado.
+
+</details>
+
+<details className='faqs'>
+<summary>**Windows solicita instalar un certificado cada vez que se abre Device Hub**</summary>
+
+Aprueba el aviso **una sola vez** después de **Continue** en el primer inicio. En inicios posteriores no debería pedirlo si **Device Hub Desktop Client Root CA** ya está en Windows Trusted Root (Current User o Local Machine). El aviso solo vuelve a aparecer si falta esa CA. Este no es el archivo **Choose certificate…** de Biosync Service.
+
+</details>
+
+<details className='faqs'>
+<summary>**Sesión expirada / vuelve a Sign In**</summary>
+
+Inicia sesión de nuevo. Device Hub restaura la página en la que estabas después de iniciar sesión correctamente. Si esto ocurre después de que la ventana estuvo en segundo plano, revisa **Settings** → **Desktop Client** → **Session timeout**.
+
+</details>
+
+<details className='faqs'>
+<summary>**Search devices no encuentra nada**</summary>
+
+Confirma que los dispositivos estén encendidos y en una red accesible. Vuelve a intentar **Search devices**.
+
+</details>
+
+<details className='faqs'>
+<summary>**Accept / Activate no hace nada**</summary>
+
+Asegúrate de que haya una fila seleccionada. Usa **Refresh pending** en Device-to-Server. Confirma que el dispositivo se conectó a la dirección de **Gateway** (consulta el encabezado **Servers** para ver la dirección y el puerto; puerto predeterminado `51212`). Revisa Monitoring para ver errores.
+
+</details>
+
+<details className='faqs'>
+<summary>**El dispositivo no puede conectarse (Device → Server)**</summary>
+
+Abre **Servers** en el encabezado. Configura el dispositivo para que apunte a la dirección y el puerto de Device Gateway — no a localhost. Esa misma dirección está en **Devices** → **Device-to-Server**.
+
+</details>
+
+<details className='faqs'>
+<summary>**El estado permanece en "Error" después de una actualización de firmware**</summary>
+
+El dispositivo tuvo un error de conexión durante la actualización, y desde entonces nada lo ha eliminado. Abre el dispositivo y haz clic en **Reboot**. Se desconecta brevemente y luego vuelve a estar **Online**.
+
+</details>
+
+<details className='faqs'>
+<summary>**Se cierra la sesión tras dejar la app en segundo plano**</summary>
+
+Es normal si está configurado **Settings** → **Desktop Client** → **Session timeout** (valor predeterminado: 10 minutos). Elige un tiempo mayor o **Never** en esta PC.
+
+</details>
+
+<details className='faqs'>
+<summary>**El usuario tiene credenciales, pero no puede acceder**</summary>
+
+Revisa **Sync State** → **Failed users** en el dispositivo y **Monitoring** para ver sincronizaciones fallidas. Confirma que el dispositivo esté **Online**.
+
+</details>
+
+<details className='faqs'>
+<summary>**Failed users indica que el dispositivo está lleno**</summary>
+
+El dispositivo alcanzó su capacidad máxima de usuarios. El push no falló porque el dispositivo estuviera sin conexión. Elimina usuarios no utilizados del dispositivo y luego vuelve a intentar el push (o **Resync Users** después de reducir la cantidad de personas que deben estar inscritas). Pasa el cursor sobre Reason para ver el error sin procesar.
+
+</details>
+
+<details className='faqs'>
+<summary>**Falla la inscripción de tarjeta / huella digital / rostro**</summary>
+
+Usa un dispositivo en línea que admita esa credencial. Vuelva a escanear. Para Wiegand **Register by Device**, no elija un formato de tarjeta: el dispositivo lo reporta. Para huellas digitales, **Quality** debe estar en **20–90** (valor predeterminado: **60**). Para tarjetas Secure, primero configure el diseño de la tarjeta inteligente en Settings.
+
+</details>
+
+<details className='faqs'>
+<summary>**La opción "Minimum quality" de huella digital no se guarda**</summary>
+
+Ingrese un número entero del **20** al **90**. El valor predeterminado es **60**.
+
+</details>
+
+<details className='faqs'>
+<summary>**Página de personal de CCure / Genetec: agregar o eliminar una tarjeta**</summary>
+
+La webview del complemento incluye **+ Card** y **Delete**, igual que **Users** → **Credential**.
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Dónde está "Card Type" en BioStar 2?**</summary>
+
+Device Hub no tiene un panel de "Card Type" al estilo de BioStar. Configure el orden de bytes del CSN y **Use Wiegand format** en **Settings** → **Card**. Configure el orden de bytes de la tarjeta inteligente, **Format ID**, las claves y el diseño en **Settings** → **Smart Card**. Configure la biblioteca de formatos y **Wiegand out format** en **Settings** → **Wiegand**, y luego **Apply to devices**. **Wiegand out format** es el **Single Format** de BioStar 2: el único diseño que un lector usa para la salida Wiegand. La lista de formatos puede contener varios diseños para Wiegand de entrada. Si no se configura Wiegand out format, el controlador no recibe el evento de la tarjeta. **Format ID** es **MIFARE**; no es un número de formato Wiegand. Después de GetConfig, el alta usa el `card_config` del dispositivo y los `formats[ ]` de Wiegand cuando el dispositivo tiene su propia configuración de tarjeta. El **Wiegand out format** por dispositivo (copia de un formato de tarjeta, mismo ID) y **Add Wiegand Device** están en **Devices** → ese dispositivo → **Wiegand**. Dé de alta una tarjeta a una persona en **Users** → **Credential** → **+ Card**.
+
+</details>
+
+<details className='faqs'>
+<summary>**El rostro de la foto no aparece**</summary>
+
+Espere un momento y luego use **Retry face extraction**. Confirme que un dispositivo con capacidad de reconocimiento facial esté en línea. La extracción desde foto no crea una plantilla de FaceStation F2.
+
+</details>
+
+<details className='faqs'>
+<summary>**El reconocimiento facial funciona en BioStation 3, pero no en FaceStation F2**</summary>
+
+FaceStation F2 usa plantillas faciales v2. Una plantilla facial de FSF2 funciona en BioStation 3, pero una de BioStation 3 no se autentica en el FSF2. Vuelve a registrar el rostro con el FSF2 seleccionado como escáner. El FSF2 puede mostrar "Success to identify/verify user, but not authenticated."
+
+</details>
+
+<details className='faqs'>
+<summary>**La licencia sigue en cola**</summary>
+
+Confirma que el servicio del conector esté en ejecución y conectado.
+
+</details>
+
+<details className='faqs'>
+<summary>**Settings Apply muestra dispositivos con error**</summary>
+
+Abre esos dispositivos, confirma que estén en línea y luego **Apply to devices** de nuevo.
+
+</details>
+
+<details className='faqs'>
+<summary>**Falta la página de cuenta**</summary>
+
+Inicia sesión con una cuenta que tenga permisos de administrador.
+
+</details>
+
+<details className='faqs'>
+<summary>**La desinstalación eliminó otro producto de la suite**</summary>
+
+Usa el instalador/desinstalador actual de Desktop Client. Desktop Client debe instalarse en `Suprema Device Hub\Desktop Client` y desinstalar solo esa carpeta, dejando los conectores (por ejemplo, CCure) intactos.
+
+</details>
+
+<details className='faqs'>
+<summary>**Quedan archivos después de desinstalar**</summary>
+
+Elimina `%APPDATA%\Suprema Device Hub` (y `%APPDATA%\biosync-ui` en compilaciones más antiguas). Esa carpeta contiene el `config.json` de la primera ejecución, el `certs\ca.crt` del servicio y el `ui-certs` del plugin.
+
+</details>
+
+<details className='faqs'>
+<summary>**La ventana se cerró, pero Device Hub sigue en ejecución**</summary>
+
+Es normal. Al cerrar, se oculta en el área de notificación para que los plugins sigan funcionando. Ábrelo desde el ícono del área de notificación. Para detenerlo, usa el Administrador de tareas → **Suprema Device Hub**, o cierra sesión.
+
+</details>
+
+<details className='faqs'>
+<summary>**CCure Test Connection TLS failed**</summary>
+
+En la **PC del Desktop Client**, copia solo `%APPDATA%\Suprema Device Hub\ui-certs\ca.crt`. En el asistente de C-CURE, usa la IP LAN de esa PC, el puerto web **17653** (no el de Biosync `8443`), TLS activado y haz clic en Browse para seleccionar ese `ca.crt`. No uses `ProgramData\biosync-services\certs\ca.crt` ni `ca.key` / `server.key`. Reinicia Device Hub en la PC del Desktop Client después de una actualización para que `ui-certs` esté actualizado y luego copia `ca.crt` nuevamente.
+
+</details>
+
+<details className='faqs'>
+<summary>**La página de CCure / plugin está en blanco**</summary>
+
+El plugin carga Device Hub a través de HTTPS (valor predeterminado `https://<Desktop-Client-IP>:17653`). Inicia **Suprema Device Hub** si falta el ícono en la bandeja del sistema. Confirma que Biosync Service sea accesible. Usa `ui-certs\ca.crt` como se indica arriba.
+
+</details>
+
+<details className='faqs'>
+<summary>**Device Hub se inicia cuando inicio sesión en Windows**</summary>
+
+Es normal. El Desktop Client se inicia en la bandeja del sistema después de iniciar sesión en Windows para que los plugins no dependan de que alguien abra la aplicación.
+
+</details>
+
+<details className='faqs'>
+<summary>**Falta la carpeta de depuración de Agentic**</summary>
+
+Confirma que **Settings** → **Biosync Service** → **Agentic debugging** esté **On** y luego reinicia Biosync Service. En una instalación predeterminada de Windows, la carpeta es `C:\ProgramData\biosync-services\agentic_debugging` en la **PC del servicio**, no en la PC del Desktop Client si esas son computadoras diferentes.
+
+</details>
+
+## Significado de los estados (dispositivos y licencias)
+
+<Table>
+<Thead>
+<Row>
+<Th>Estado</Th>
+<Th>Significado típico</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Online**</Td>
+<Td>El dispositivo está conectado.</Td>
+</Row>
+<Row>
+<Td>**Disconnected** / **Offline**</Td>
+<Td>El dispositivo no está conectado (la lista usa **Disconnected**; el detalle del dispositivo usa **Offline**).</Td>
+</Row>
+<Row>
+<Td>**Inactive**</Td>
+<Td>El dispositivo aún no está activado (la búsqueda lo encontró o se restableció para reinicializarlo).</Td>
+</Row>
+<Row>
+<Td>**Pending acceptance**</Td>
+<Td>Dispositivo Device-to-Server en espera en la pestaña Device-to-Server.</Td>
+</Row>
+<Row>
+<Td>**Syncing** / **Initializing** / **Upgrading** / **Deleting** / **Paused**</Td>
+<Td>Operación de Biosync en curso (Paused significa que se omite la sincronización hasta que hagas clic en **Sync**).</Td>
+</Row>
+<Row>
+<Td>**Error**</Td>
+<Td>Falló una operación del dispositivo (a menudo un error de conexión durante la actualización del firmware). Se mantiene hasta la siguiente actividad exitosa. Reinicia el dispositivo para que vuelva a **Online**.</Td>
+</Row>
+<Row>
+<Td>**Idle**</Td>
+<Td>No hay ninguna operación especial en ejecución.</Td>
+</Row>
+<Row>
+<Td>Active / Inactive (users)</Td>
+<Td>Indica si la persona está en servicio.</Td>
+</Row>
+<Row>
+<Td>License Active / Expired / Inactive</Td>
+<Td>Estado de la licencia del conector según los detalles de la licencia.</Td>
+</Row>
+</Tbody>
+</Table>
+
+## Obtener ayuda
+
+Usa **Servers** y **Help** en el encabezado.
+
+- **Servers**: Dirección y puerto del Desktop Client, dirección y puerto de Device Gateway (los dispositivos se conectan aquí para Device → Server) y puertos HTTP/HTTPS del Biosync Service (CouchDB). La configuración de conexión se estableció en el primer inicio; este cuadro de diálogo es solo de referencia. C-CURE carga el Desktop Client mediante HTTPS en el **Web port** usando `ui-certs\\ca.crt` (ver [Plugin / C-CURE HTTPS certificate](getting-started#plugin-ccure-https-certificate)).
+
+- **Help**: Recordatorios breves para tareas comunes del operador, además de **Open admin guide** (PDF) y (Desktop Client) **Open folder**. Cuando se registra un conector de C•CURE, Help también ofrece **Open connector manual**. El instalador incluye los PDF; las publicaciones de GitHub también adjuntan el PDF/Word del Desktop Client y el PDF del Connector Manual.
+
+- **Agentic debugging**: Actívalo en **Settings** → **Biosync Service** y luego reinicia Biosync Service. En la PC del servicio, abre `C:\\ProgramData\\biosync-services\\agentic_debugging\\HOW_TO_USE.md` y pégalo en un asistente de IA cuando el soporte de Suprema solicite diagnósticos adicionales. Coloca la contraseña de administrador de Device Hub en una sola línea en `C:\\ProgramData\\biosync-services\\agentic_debugging\\credentials.txt` (crea el archivo; el servicio no lo hace). Consulta [Settings — Agentic debugging](settings#agentic-debugging).
+
+Para la instalación y la configuración del servicio, comunícate con el administrador de tu sistema o con tu canal de soporte de Suprema.

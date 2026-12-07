@@ -1,0 +1,81 @@
+---
+id: ig-introduction
+title: Introducción
+description: Presenta el instalador de C•CURE Connector for Device Hub, incluidos los requisitos previos y el flujo de instalación.
+keywords:
+  - C-CURE Connector
+  - Introducción
+  - Antes de comenzar
+  - Flujo de instalación
+---
+
+Esta guía documenta el asistente de configuración de C•CURE Connector for Device Hub versión 0.0.3.38 y el control básico del servicio de Windows posterior a la instalación. Sigue las capturas de pantalla proporcionadas y usa el mismo estilo compacto de guía para administradores que la guía del administrador de Suprema Device Hub proporcionada.
+
+El instalador recopila la ruta de instalación, las tareas opcionales, la información de conexión de Device Hub y el operador de C•CURE que usa el conector. Antes del paso final de instalación, muestra la carpeta de destino para su revisión. Después de la instalación, el servicio del conector puede iniciarse o detenerse desde Servicios de Windows.
+
+## Antes de comenzar
+
+Antes de instalar el conector, establezca la contraseña de Basic para el operador Administrator en C•CURE Administration (Configuration → Operator). Tenga disponible para el instalador la dirección del servidor de Device Hub, las credenciales del conector y esa misma contraseña del operador de C•CURE. Si usa HTTPS, también tenga listo el certificado de CA raíz para seleccionarlo en el instalador.
+
+En C•CURE 9000 Admin Workstation, abra Configuration, seleccione Operator y edite Administrator. En la pestaña General, en Operator Authentication → Basic, ingrese la contraseña del servidor y confírmela; luego haga clic en Save and Close.
+
+<Image src='/img/integration/ccure/connector/ccure-administrator-basic-password.png' width={800} alone />
+
+*Figura - Establezca la contraseña de Administrator Basic en C•CURE (antes de la instalación)*
+
+1. En Admin Workstation, abra Configuration.
+
+2. Seleccione Operator y luego abra Administrator.
+
+3. En la pestaña General, en Operator Authentication → Basic, ingrese Password y Confirm Password.
+
+4. Haga clic en Save and Close.
+
+5. Use ese mismo nombre de operador y contraseña más adelante en la página C•CURE Operator del instalador.
+
+## Flujo de instalación
+
+<Table>
+<Thead>
+<Row>
+<Th>Paso</Th>
+<Th>Pantalla / propósito</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>1</Td>
+<Td>Seleccione la carpeta de destino.</Td>
+</Row>
+<Row>
+<Td>2</Td>
+<Td>Elija las tareas opcionales de acceso directo en el escritorio y de inicio del servicio.</Td>
+</Row>
+<Row>
+<Td>3</Td>
+<Td>Elija si desea conservar una configuración existente del conector.</Td>
+</Row>
+<Row>
+<Td>4</Td>
+<Td>Ingrese la configuración de conexión de Device Hub (HTTP o HTTPS) y pruebe con la contraseña correcta antes de Next.</Td>
+</Row>
+<Row>
+<Td>5</Td>
+<Td>Ingrese el operador de C•CURE que usa CrossFire ValidateCustomUser o déjelo en blanco para omitir la validación de inicio.</Td>
+</Row>
+<Row>
+<Td>6</Td>
+<Td>Revise la ubicación de destino y comience la instalación.</Td>
+</Row>
+<Row>
+<Td>7</Td>
+<Td>Después de la instalación, abra services.msc e inicie o detenga el servicio de C•CURE Connector for Device Hub según sea necesario.</Td>
+</Row>
+</Tbody>
+</Table>
+
+:::info
+
+Los nombres de host, puertos, nombres de usuario, rutas y otros valores que se muestran en las capturas de pantalla son los valores capturados en las pantallas del instalador proporcionado. Use los valores requeridos por su propio entorno.
+
+:::

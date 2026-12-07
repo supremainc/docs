@@ -1,0 +1,16 @@
+---
+id: ug-device-hub-ui-not-available
+title: IU de Device Hub no disponible
+description: Describe qué verificar cuando no se puede abrir la IU de Device Hub en C-CURE.
+keywords:
+  - Solución de Problemas
+  - IU de Device Hub
+---
+
+Si el Cliente de escritorio de Device Hub no está en ejecución o Admin no puede acceder al host/puerto de IU configurado, al abrir Devices, Settings o la pestaña Device Hub de Personnel se muestra una advertencia en lugar de la IU.
+
+<Image src='/img/integration/ccure/connector/device-hub-ui-unavailable.png' width={800} alone />
+
+*Figura 16 - No se pudo abrir la IU de Device Hub (no se puede conectar con el servidor remoto)*
+
+Confirma que el Cliente de escritorio de Device Hub esté en ejecución y luego verifica el host/puerto del Cliente de escritorio (y TLS/certificado si se usa) desde el instalador del conector o la configuración del complemento. Después de que la IU vuelva a ser accesible, usa **Open Devices** / **Open Settings** o **Refresh** para volver a cargar la pestaña.
