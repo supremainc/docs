@@ -47,7 +47,9 @@ For building or customizing the installer, see the project’s installer documen
 
 On first launch, the Desktop Client shows a setup dialog for Host / IP, Port, optional TLS, the root certificate (`ca.crt`), and Web UI port. **Continue** saves that connection. The app then creates HTTPS certificates for the plugin web UI and listens on the Web port you chose.
 
-<Image src='/img/integration/ccure/admin-guide/first-launch-setup.png' caption='Desktop Client setup — Host / IP, Port, and Web UI port' className='none' width={800} alone />
+<Image src='/img/integration/ccure/admin-guide/first-launch-setup.png' className='none' width={800} alone />
+
+*Desktop Client setup — Host / IP, Port, and Web UI port*
 
 #### Where to get the root CA
 
@@ -57,7 +59,9 @@ On the computer that runs **Device Hub Biosync Service**, open:
 
 `ProgramData` is hidden by default. In File Explorer you can paste that path into the address bar, or show hidden items under **View**.
 
-<Image src='/img/integration/ccure/admin-guide/service-data-folder.png' caption='Device Hub service data folder — open the "certs" folder' className='none' width={800} alone />
+<Image src='/img/integration/ccure/admin-guide/service-data-folder.png' className='none' width={800} alone />
+
+*Device Hub service data folder — open the **certs** folder*
 
 Select **ca.crt** only. Do not copy `ca.key`, `server.crt`, or `server.key` to client PCs.
 
@@ -71,11 +75,15 @@ Select **ca.crt** only. Do not copy `ca.key`, `server.crt`, or `server.key` to c
 
 4. If the service uses HTTPS **on a remote host**, select **Use TLS / SSL (HTTPS)**. For **localhost** or **127.0.0.1**, TLS is turned off and the client uses HTTP without a certificate.
 
-   <Image src='/img/integration/ccure/admin-guide/first-launch-setup-tls.png' caption='Enable "Use TLS / SSL (HTTPS)" to choose the root certificate' className='none' width={800} alone />
+   <Image src='/img/integration/ccure/admin-guide/first-launch-setup-tls.png' className='none' width={800} alone />
+
+   *Enable **Use TLS / SSL (HTTPS)** to choose the root certificate*
 
 5. Click **Choose certificate…** and select `C:\ProgramData\biosync-services\certs\ca.crt` (or a copy of that file).
 
-   <Image src='/img/integration/ccure/admin-guide/first-launch-setup-certificate-selected.png' caption='Root certificate selected — "Selected: ca.crt"' className='none' width={800} alone />
+   <Image src='/img/integration/ccure/admin-guide/first-launch-setup-certificate-selected.png' className='none' width={800} alone />
+
+   *Root certificate selected — **Selected: ca.crt***
 
 6. Set **Web port** if needed (default `17653`).
 
@@ -184,7 +192,9 @@ If a plugin page is blank, look for the Device Hub tray icon and open it. If the
 
 ## Signing in
 
-<Image src='/img/integration/ccure/admin-guide/login-page.png' caption='Figure 1 — Login page' className='none' width={800} alone />
+<Image src='/img/integration/ccure/admin-guide/login-page.png' className='none' width={800} alone />
+
+*Figure 1 — Login page*
 
 1. Start **Suprema Device Hub**.
 
