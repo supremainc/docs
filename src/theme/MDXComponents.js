@@ -19,7 +19,7 @@ import { Start } from '@site/src/components/Winkey';
 import { NextStep, NextItem } from '@site/src/components/NextStep';
 import { Glossary, GlossaryAll } from '@site/src/components/Glossary';
 import Num from '@site/src/components/Num';
-import { StatusOK, StatusFail, StatusUpdating, StatusNormal, Mastermark, Slavemark, Centerpoint, Bottompoint, Dep } from '@site/src/components/Status';
+import { StatusOK, StatusFail, StatusUpdating, StatusNormal, Mastermark, Slavemark, Centerpoint, Bottompoint, Dep, StatusNoOnline } from '@site/src/components/Status';
 import Overview from '@site/src/components/Overview';
 import Separator from '@site/src/components/Separator';
 import Badge from '@site/src/components/Badge';
@@ -227,6 +227,8 @@ import IcAppCheck from '@site/static/img/menus/ico-xapp-check.svg';
 import IcCamheadAi from '@site/static/img/menus/ico-header-ai.svg';
 import IcCamAcs from '@site/static/img/menus/ico-header-access.svg';
 import IcCamHelp from '@site/static/img/menus/ico-cam-help.svg';
+import IcAirResync from '@site/static/img/menus/ico-air-resync.svg';
+import IcAirFailed from '@site/static/img/menus/ico-air-failed.svg';
 export default {
     ...MDXComponents,
     Include,
@@ -258,7 +260,7 @@ export default {
     GlossaryAll,
     Num,
     StatusOK,
-    StatusFail, StatusUpdating, StatusNormal, Mastermark, Slavemark, Centerpoint, Bottompoint, Dep,
+    StatusFail, StatusUpdating, StatusNormal, Mastermark, Slavemark, Centerpoint, Bottompoint, Dep, StatusNoOnline,
     Overview,
     Separator,
     Badge,
@@ -298,5 +300,5 @@ export default {
     IcBack,
     IcAdvSearch, IcSearch,
     IcFw, IcBw, IcFirst, IcLast, IcAscend, IcDescend, IcSet, IcEdit, IcEdit2, IcEditUL,
-    IcFw2, IcBw2, IcFirst2, IcLast2, IcSet2, IcTslot, IcEraser, IcCalc, IcCopy2, IcRefresh, IcInfo, IcLogout, IcTips, IcLrot, IcRrot, IcCrop, IcFremove, IcCamrot, IcDorder, IcCurP, IcCamFail, IcCamOk, IcMapmore, IcAlert, IcVidLog, IcReportVid, IcViewAlert, IcRepTrash, IcRepoEdit, IcZoom, IcFLockDr, IcFUlockDr, IcRCplay, IcRCstop, IcRCdone, IcRCinfo, IcRCmemo, IcImgLog, IcList, IcTnaExpand, IcInfinity, IcAirEdit, IcAirRemove, IcAirMore, IcAirUpface, IcAirGroup, IcAirDef, IcAirL, IcAirR, IcAirLock, IcAirMtag, IcAirDown, IcAirFaceLink, IcAirFilterReset, IcAirUtemplate, IcAirReport, IcAirFilter, IcAirActive, IcAirReissue, IcAirSuspend, IcAirRef, IcAirFw, IcAirCloud, IcAirByte, IcAirDset, IcAirUpd, IcAirColumn, IcAirSchedule, IcAirLogfilter, IcAirMask, IcAirReportApp, IcHamberg, IcFunc, IcSpqr, IcAirWarn, IcQuestion, IcCamTrash, IcCamReset, IcCamLive, IcCamSet, IcCamPeople, IcCamSys, IcAirRevoke, IcAirResend, IcAirPlock, IcAirPunlock, IcPanelFace, IcKnob, IcCapture, IcFull, IcMin, IcCamAi, IcCamEdit, IcCamFace, IcCamFaceSearch, IcSave, IcAppDelete, IcAppEdit, IcAppLog, IcAppFilter, IcAppLogFiltered, IcAppReset, IcAppDoorLog, IcAppPause, IcAppPlay, IcAppClean, IcCheck, IcCLCheck, IcCLEdit, IcCLMove, IcCLEditR, IcCLDel, IcCLDetail, IcCLCal, IcAirOver, IcAirPause, IcAirResume, IcAirClear, IcAirOff, IcAirOn, IcPin, IcFixedLock, IcFixedUnlock, IcDoorAlarm, IcElevClose, IcElevOpen, IcArea, IcFacility, IcFloor, IcFloorCam, IcDeviceOn, IcDeviceOff, IcAuditEdit, IcAuditDelete, IcGroup, IcAppCheck, IcCamheadAi, IcCamAcs, IcCamHelp
+    IcFw2, IcBw2, IcFirst2, IcLast2, IcSet2, IcTslot, IcEraser, IcCalc, IcCopy2, IcRefresh, IcInfo, IcLogout, IcTips, IcLrot, IcRrot, IcCrop, IcFremove, IcCamrot, IcDorder, IcCurP, IcCamFail, IcCamOk, IcMapmore, IcAlert, IcVidLog, IcReportVid, IcViewAlert, IcRepTrash, IcRepoEdit, IcZoom, IcFLockDr, IcFUlockDr, IcRCplay, IcRCstop, IcRCdone, IcRCinfo, IcRCmemo, IcImgLog, IcList, IcTnaExpand, IcInfinity, IcAirEdit, IcAirRemove, IcAirMore, IcAirUpface, IcAirGroup, IcAirDef, IcAirL, IcAirR, IcAirLock, IcAirMtag, IcAirDown, IcAirFaceLink, IcAirFilterReset, IcAirUtemplate, IcAirReport, IcAirFilter, IcAirActive, IcAirReissue, IcAirSuspend, IcAirRef, IcAirFw, IcAirCloud, IcAirByte, IcAirDset, IcAirUpd, IcAirColumn, IcAirSchedule, IcAirLogfilter, IcAirMask, IcAirReportApp, IcHamberg, IcFunc, IcSpqr, IcAirWarn, IcQuestion, IcCamTrash, IcCamReset, IcCamLive, IcCamSet, IcCamPeople, IcCamSys, IcAirRevoke, IcAirResend, IcAirPlock, IcAirPunlock, IcPanelFace, IcKnob, IcCapture, IcFull, IcMin, IcCamAi, IcCamEdit, IcCamFace, IcCamFaceSearch, IcSave, IcAppDelete, IcAppEdit, IcAppLog, IcAppFilter, IcAppLogFiltered, IcAppReset, IcAppDoorLog, IcAppPause, IcAppPlay, IcAppClean, IcCheck, IcCLCheck, IcCLEdit, IcCLMove, IcCLEditR, IcCLDel, IcCLDetail, IcCLCal, IcAirOver, IcAirPause, IcAirResume, IcAirClear, IcAirOff, IcAirOn, IcPin, IcFixedLock, IcFixedUnlock, IcDoorAlarm, IcElevClose, IcElevOpen, IcArea, IcFacility, IcFloor, IcFloorCam, IcDeviceOn, IcDeviceOff, IcAuditEdit, IcAuditDelete, IcGroup, IcAppCheck, IcCamheadAi, IcCamAcs, IcCamHelp, IcAirResync, IcAirFailed
 }

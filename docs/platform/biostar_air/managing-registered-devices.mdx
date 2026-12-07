@@ -37,20 +37,15 @@ keywords: [장치 관리, 장치 설정, BioStar Air, 생체 인증, 카드 설�
 
 장치 목록에서 상태 아이콘을 통해 각 장치의 연결 상태를 확인할 수 있습니다.
 
-| 아이콘 | 툴팁 | 설명 |
-| -- | -- | -- |
-| <StatusOK/> | <Cmd sid='device_online_tooltip' product='air' /> | 온라인 상태로, 장치를 원격으로 제어할 수 있습니다. |
-| <StatusFail/> | <Cmd sid='device_offline_tooltip' product='air' /> | 오프라인 상태의 장치입니다. |
-| <StatusUpdating/> | <Cmd sid='device_fw_updating_tooltip' product='air' /> | 펌웨어 업데이트를 진행 중인 상태입니다. |
-| 
-
-
-
-* <StatusUpdating/> **주황색**: 펌웨어 업데이트 진행 중인 상태입니다.
-
-* ⚪ **연결 없음**: 네트워크 연결이 없는 장치입니다. (예, Airfob Patch)
-
-* <IcAirWarn /> **주의**: 서버와 장치 간의 동기화가 필요한 상태입니다. 재동기화 방법은 <DocLink inner='#resyncing-offline-devices' />를 참고하세요.
+| 아이콘 | 상태 | 설명 |
+| :--: | -- | -- |
+| <StatusOK /> | <Cmd sid='device_online_tooltip' product='air' className='bold' /> | 온라인 상태로, 장치를 원격으로 제어할 수 있습니다. |
+| <StatusFail /> | <Cmd sid='device_offline_tooltip' product='air' className='bold' /> | 오프라인 상태의 장치입니다. |
+| <StatusUpdating /> | <Cmd sid='device_fw_updating_tooltip' product='air' className='bold' /> | 펌웨어 업데이트를 진행 중인 상태입니다. |
+| <IcAirWarn /> | <Cmd sid='devices_status_not_synced' product='air' className='bold' /> | 장치와 서버 간에 자동 동기화를 실패한 상태입니다. 재동기화 방법은 <DocLink inner='#resyncing-offline-devices' />를 참고하세요. |
+| <IcAirResync /> | <Cmd sid='devices_status_syncing_with_server' product='air' className='bold' /> | 장치가 서버와 동기화 중인 상태입니다. |
+| <IcAirFailed /> | <Cmd sid='device_status_sync_failed' product='air' className='bold' /> | 서버와 동기화를 실패한 상태입니다. |
+| ⚪ | **연결 없음** | 네트워크 연결이 없는 장치입니다. (예, Airfob Patch) |
 
 
 ### 장치 정보 {/* #device-information */}
