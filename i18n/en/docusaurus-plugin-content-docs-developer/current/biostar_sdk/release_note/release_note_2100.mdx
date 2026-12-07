@@ -235,3 +235,11 @@ Release<Separator/>TBD
 1. Fixed the example certificate scripts failing with OpenSSL 3.
 
    The root certificate created by `generate_test_certificate.bat` / `.sh` now states that it is a CA, and the server private key is always written in PKCS#8 form.
+
+1. Fixed the C# wrapper declaration of the `OnSendRootCA` callback and added four missing function declarations.
+
+   The `OnSendRootCA` delegate declared only the `result` parameter, so the device identifier passed by the SDK arrived as the result. C# code that uses `API.OnSendRootCA` must add the `deviceId` parameter to its callback function.
+
+   - Refer to function [BS2_SetDeviceSSLEventListener](../bs2_setdevicessleventlistener)
+
+   - C# wrapper declarations added: [BS2_GetSSLHandshakeTimeout](../bs2_getsslhandshaketimeout), [BS2_SetSSLHandshakeTimeout](../bs2_setsslhandshaketimeout), [BS2_SetMaxConnectThreadCount](../bs2_setmaxconnectthreadcount), [BS2_RemoveSlaveDevice](../bs2_removeslavedevice)

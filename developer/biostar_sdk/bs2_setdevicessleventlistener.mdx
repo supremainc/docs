@@ -67,14 +67,7 @@ int setSSLHandler(void* context)
 ```
 
 ```csharp title='C#'
-// Declared here with both parameters of the native callback (deviceId, result).
-[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-delegate void OnSendRootCA(UInt32 deviceId, int result);
-
-[DllImport("BS_SDK_V2.dll", CallingConvention = CallingConvention.Cdecl)]
-extern static int BS2_SetDeviceSSLEventListener(IntPtr context, OnSendRootCA cbOnSendRootCA);
-
-private OnSendRootCA cbOnSendRootCA = null;         // To prevent garbage collection
+private API.OnSendRootCA cbOnSendRootCA = null;     // To prevent garbage collection
 
 void onSendRootCA(UInt32 deviceId, int result)
 {
@@ -84,8 +77,8 @@ void onSendRootCA(UInt32 deviceId, int result)
 void setDeviceSSLEventListener(IntPtr sdkContext)
 {
     // Call it after BS2_SetSSLHandler.
-    cbOnSendRootCA = new OnSendRootCA(onSendRootCA);
-    BS2ErrorCode result = (BS2ErrorCode)BS2_SetDeviceSSLEventListener(sdkContext, cbOnSendRootCA);
+    cbOnSendRootCA = new API.OnSendRootCA(onSendRootCA);
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_SetDeviceSSLEventListener(sdkContext, cbOnSendRootCA);
     if (result != BS2ErrorCode.BS_SDK_SUCCESS)
         Console.WriteLine("BS2_SetDeviceSSLEventListener failed with : {0}", result);
 }

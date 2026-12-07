@@ -55,17 +55,10 @@ int setSSLHandshakeTimeout(void* context)
 ```
 
 ```csharp title='C#'
-// The C# wrapper of the example (SFApi.cs) does not declare these functions: declare them in your application.
-[DllImport("BS_SDK_V2.dll", CallingConvention = CallingConvention.Cdecl)]
-extern static int BS2_GetSSLHandshakeTimeout(IntPtr context, out UInt32 second);
-
-[DllImport("BS_SDK_V2.dll", CallingConvention = CallingConvention.Cdecl)]
-extern static int BS2_SetSSLHandshakeTimeout(IntPtr context, UInt32 second);
-
 void setSSLHandshakeTimeout(IntPtr sdkContext)
 {
     // Milliseconds: wait up to 30 seconds for the SSL handshake.
-    BS2ErrorCode result = (BS2ErrorCode)BS2_SetSSLHandshakeTimeout(sdkContext, 30000);
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_SetSSLHandshakeTimeout(sdkContext, 30000);
     if (result != BS2ErrorCode.BS_SDK_SUCCESS)
     {
         Console.WriteLine("Got error({0}).", result);
@@ -73,7 +66,7 @@ void setSSLHandshakeTimeout(IntPtr sdkContext)
     }
 
     UInt32 timeout = 0;
-    result = (BS2ErrorCode)BS2_GetSSLHandshakeTimeout(sdkContext, out timeout);
+    result = (BS2ErrorCode)API.BS2_GetSSLHandshakeTimeout(sdkContext, out timeout);
     if (result == BS2ErrorCode.BS_SDK_SUCCESS)
         Console.WriteLine("SSL handshake timeout : {0} ms", timeout);
 }
