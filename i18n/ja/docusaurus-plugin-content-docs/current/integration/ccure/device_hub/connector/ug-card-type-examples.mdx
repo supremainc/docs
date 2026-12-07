@@ -1,0 +1,188 @@
+---
+id: ug-card-type-examples
+title: カードタイプの例
+description: Device Hub の Wiegand 形式と C-CURE のカード形式の組み合わせ例を示します。
+keywords:
+  - カード形式
+  - Wiegand
+  - C-CURE
+---
+
+これらは、このサイトで設定されているカード形式です。 Device Hub は、Wiegand 形式でカードを登録します。 C-CURE は、同じビット長のカード形式で一致するクレデンシャルを保存します。コネクタは、その長さに基づいて C-CURE 形式を選択します。
+
+## Device Hub の Wiegand 形式
+
+Device Hub で、**Settings** を開き、**Wiegand** / **Card formats** を確認します。
+
+<Image src='/img/integration/ccure/connector/device-hub-wiegand-formats.png' width={800} alone />
+
+*図 17 - Device Hub の Wiegand カード形式*
+
+| Wiegand ID | 名前                         | 総ビット数 | フィールド | 発行済みカード |
+| ---------- | -------------------------- | ----- | ----- | ------- |
+| 1          | 26-bit SIA Standard-H10301 | 26    | 2     | 0       |
+| 2          | HID 37 bit-H10302          | 37    | 1     | 0       |
+| 3          | HID 37 bit-H10304          | 37    | 2     | 9998    |
+| 4          | HID Corporate 1000         | 35    | 2     | 0       |
+| 5          | HID Corporate 1000 48bit   | 48    | 2     | 0       |
+| 6          | 40 bits                    | 40    | 1     | 0       |
+| 7          | mifare 35                  | 32    | 1     | 0       |
+| 8          | C 1k 48bit                 | 48    | 1     | 0       |
+| 9          | 32 bit                     | 32    | 1     | 0       |
+| 10         | 56 bit                     | 56    | 1     | 0       |
+| 11–13      | \>                         | \>    | \>    | 空きスロット  |
+
+## C-CURE のカード形式
+
+C-CURE Administration では、Credentials で使用できるカード形式は次のとおりです。
+
+<Image src='/img/integration/ccure/connector/ccure-card-formats.png' width={800} alone />
+
+*図 18 - C-CURE のカード形式*
+
+<Table>
+<Thead>
+<Row>
+<Th>名称</Th>
+<Th>説明</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>MIFARE Serial Number</Td>
+<Td>既定の 32 ビット MIFARE カード形式</Td>
+</Row>
+<Row>
+<Td>Smart Card Serial Number</Td>
+<Td>既定の 64 ビットのカード番号</Td>
+</Row>
+<Row>
+<Td>Simplex Wiegand 36</Td>
+<Td>Simplex の 36 ビット Wiegand 独自形式</Td>
+</Row>
+<Row>
+<Td>Simplex Wiegand 26</Td>
+<Td>26 ビット Wiegand（カード番号のみ）</Td>
+</Row>
+<Row>
+<Td>HID Keypad</Td>
+<Td>18 ビット Wiegand（カード番号のみ）</Td>
+</Row>
+<Row>
+<Td>HID Simplex Grinnell 36</Td>
+<Td>Simplex Grinnell の 36 ビット Wiegand 独自形式</Td>
+</Row>
+<Row>
+<Td>Standard Wiegand 26</Td>
+<Td>8 ビットの施設コードと 16 ビットのカード番号を含む 26 ビット形式</Td>
+</Row>
+<Row>
+<Td>Software House 37</Td>
+<Td>10 ビットの施設コード、6 ビットのサイトコード、およびカード番号を含む 37 ビット形式</Td>
+</Row>
+<Row>
+<Td>HID Corporate 1000</Td>
+<Td>12 ビットの施設コードを含む 35 ビット形式</Td>
+</Row>
+<Row>
+<Td>40bit</Td>
+<Td></Td>
+</Row>
+<Row>
+<Td>26 bits</Td>
+<Td></Td>
+</Row>
+<Row>
+<Td>HID 37-bit H10302</Td>
+<Td></Td>
+</Row>
+<Row>
+<Td>HID 37-bit H10304</Td>
+<Td></Td>
+</Row>
+<Row>
+<Td>Suprema HID Corporate 1000 35</Td>
+<Td></Td>
+</Row>
+<Row>
+<Td>Suprema Card Facility 48</Td>
+<Td></Td>
+</Row>
+<Row>
+<Td>Suprema CSN 56</Td>
+<Td></Td>
+</Row>
+</Tbody>
+</Table>
+
+## 組み合わせ例
+
+Device Hub の合計ビット長を基準に、C-CURE のカード形式を選択します。 **HID 37 bit-H10304** は、Device Hub の一覧（9998）で発行済みカードがある形式です。
+
+<Table>
+<Thead>
+<Row>
+<Th>Device Hub 形式</Th>
+<Th>ビット数</Th>
+<Th>C-CURE カード形式</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>26-bit SIA Standard-H10301</Td>
+<Td>26</Td>
+<Td>Standard Wiegand 26</Td>
+</Row>
+<Row>
+<Td>HID 37 bit-H10302</Td>
+<Td>37</Td>
+<Td>HID 37-bit H10302</Td>
+</Row>
+<Row>
+<Td>HID 37 bit-H10304</Td>
+<Td>37</Td>
+<Td>HID 37-bit H10304</Td>
+</Row>
+<Row>
+<Td>HID Corporate 1000</Td>
+<Td>35</Td>
+<Td>Suprema HID Corporate 1000 35、または HID Corporate 1000</Td>
+</Row>
+<Row>
+<Td>HID Corporate 1000 48bit</Td>
+<Td>48</Td>
+<Td>Suprema Card Facility 48</Td>
+</Row>
+<Row>
+<Td>40 bits</Td>
+<Td>40</Td>
+<Td>40bit</Td>
+</Row>
+<Row>
+<Td>mifare 35</Td>
+<Td>32</Td>
+<Td>MIFARE Serial Number</Td>
+</Row>
+<Row>
+<Td>C 1k 48bit</Td>
+<Td>48</Td>
+<Td>Suprema Card Facility 48</Td>
+</Row>
+<Row>
+<Td>32 bit</Td>
+<Td>32</Td>
+<Td>MIFARE Serial Number</Td>
+</Row>
+<Row>
+<Td>56 bit</Td>
+<Td>56</Td>
+<Td>Suprema CSN 56</Td>
+</Row>
+</Tbody>
+</Table>
+
+:::info
+
+Mifare 35 は Device Hub では 32 ビットとして保存されるため、32 ビットの MIFARE Serial Number 形式と組み合わせます。 HID 37-bit H10302、HID 37-bit H10304、および Software House 37 は、いずれも 37 ビットの名称です。 H10304 カードを HID 37-bit H10304 のままにするには、`ccureSDKConnector.exe.config` で `BiosyncChuidFormat` を `HID 37-bit H10304` に設定します。次の C-CURE 形式は、上記の一覧に Device Hub 側の対応項目がありません：Smart Card Serial Number（64 ビット）、Simplex Wiegand 36、HID Keypad、HID Simplex Grinnell 36、および Software House 37。
+
+:::

@@ -1,0 +1,16 @@
+---
+id: ug-device-hub-ui-not-available
+title: Device Hub UI を使用できません
+description: C-CURE で Device Hub UI を開けない場合に確認する項目について説明します。
+keywords:
+  - トラブルシューティング
+  - Device Hub UI
+---
+
+Device Hub Desktop Client が動作していない、または Admin が設定された UI ホスト/ポートに到達できない場合、Devices、Settings、または Personnel の Device Hub タブを開くと、UI の代わりに警告が表示されます。
+
+<Image src='/img/integration/ccure/connector/device-hub-ui-unavailable.png' width={800} alone />
+
+*図16 - Device Hub UI を開くことができませんでした（リモートサーバーに接続できません）*
+
+Device Hub Desktop Client が動作していることを確認したら、コネクタインストーラまたはプラグイン設定で、Device Hub Desktop Client のホスト/ポート（使用している場合は TLS/証明書も）を確認します。 UI に再びアクセスできるようになったら、**Open Devices** / **Open Settings** または **Refresh** を使用してタブを再読み込みします。

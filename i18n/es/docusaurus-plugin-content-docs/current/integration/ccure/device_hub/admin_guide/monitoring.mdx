@@ -1,0 +1,63 @@
+---
+id: monitoring
+title: Monitorizar
+description: Describe cómo revisar los eventos del dispositivo y las operaciones de Device Hub en Monitoring, y el significado de las etiquetas de estado de las operaciones.
+keywords:
+  - Monitorizar
+  - Eventos
+  - Operaciones
+  - Estado
+---
+
+**Monitoring** muestra los **eventos del dispositivo** recientes y la actividad de **Device Hub** en una sola lista. Úsalo para revisar la actividad de acceso y para confirmar el resultado de las acciones que iniciaste en Device Hub.
+
+<Image src='/img/integration/ccure/admin-guide/monitoring.png' className='none' width={800} alone />
+
+*Figura 9 — Monitoring*
+
+## Uso de Monitoring
+
+1. Abre **Monitoring**.
+
+2. Elige un filtro de origen:
+
+   - **All**: Eventos del dispositivo y operaciones de Device Hub.
+
+   - **Devices**: Eventos de acceso y del dispositivo.
+
+   - **Device Hub**: Operaciones que iniciaste desde Device Hub (search devices, accept, reboot, reset, firmware, enroll, apply settings, license y similares).
+
+3. Usa la búsqueda para acotar la lista. Cuando el origen sea **All** o **Devices**, también puedes usar los chips de categoría de eventos (incluido **All events**).
+
+4. Haz clic en **Refresh** para ver la información actualizada.
+
+## Etiquetas de estado para las operaciones de Device Hub
+
+<Table>
+<Thead>
+<Row>
+<Th>Estado</Th>
+<Th>Significado</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Queued**</Td>
+<Td>En espera para iniciar</Td>
+</Row>
+<Row>
+<Td>**In progress**</Td>
+<Td>En ejecución</Td>
+</Row>
+<Row>
+<Td>**Done**</Td>
+<Td>Finalizado correctamente</Td>
+</Row>
+<Row>
+<Td>**Failed**</Td>
+<Td>Finalizado con un error. El detalle es un motivo breve. Cuando el servicio devuelve un registro interno, Device Hub indica que la acción no se pudo completar y que lo intentes de nuevo.</Td>
+</Row>
+</Tbody>
+</Table>
+
+Después de las acciones Search devices, Accept, reboot, reset, firmware, Network Apply, enrollment, **Apply to devices** o license, abre Monitoring y confirma el resultado.

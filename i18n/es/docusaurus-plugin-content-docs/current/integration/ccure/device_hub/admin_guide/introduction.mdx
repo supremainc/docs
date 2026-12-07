@@ -1,0 +1,36 @@
+---
+id: introduction
+title: Introducción
+description: Ofrece una descripción general de Suprema Device Hub, incluidas sus principales funciones, la relación entre Desktop Client y Device Hub Biosync Service, y el público objetivo de esta guía.
+keywords:
+  - Introducción
+  - Device Hub
+  - Cliente de escritorio
+  - Biosync Service
+---
+
+**Suprema Device Hub** (mostrado en la app como **Device Hub**) es la consola del operador para dispositivos Suprema, personas, credenciales y la configuración diaria.
+
+Con Device Hub puedes:
+
+- Buscar dispositivos en la red y ponerlos en línea
+
+- Restablecer o eliminar un dispositivo desde su página de detalles cuando necesites sacarlo de servicio
+
+- Actualizar personas e inscribir credenciales de PIN, tarjeta, huella dactilar, rostro o QR
+
+- Revisar eventos de acceso y el resultado de las acciones que inicies en la app
+
+- Cambiar la configuración de autenticación, biometría, tarjetas y Wiegand
+
+- Administrar licencias de conectores para sistemas ACM como CCure o Genetec
+
+Device Hub funciona con **Device Hub Biosync Service**. El servicio se comunica con los dispositivos y mantiene los datos sincronizados. Cuando guardas un cambio o ejecutas un comando como reiniciar o activar una licencia, Device Hub envía esa tarea al servicio. Consulta **Monitoring** para ver el resultado.
+
+Usa **Servers** en el encabezado para ver la dirección y el puerto de Desktop Client de esta instancia, la dirección y el puerto de Device Gateway (los dispositivos se conectan a este para Device → Server) y los puertos HTTP/HTTPS de CouchDB de Biosync Service.
+
+**Desktop Client** es la app del operador en esta PC. No es un servicio de Windows. Después de que inicias sesión en Windows, se inicia automáticamente (ícono en la bandeja del sistema, sin ventana) para que la página local de Device Hub siga disponible para la app y para los complementos de ACM como CCure (HTTPS en el puerto web). **Device Hub Biosync Service** es el servicio de Windows en el host de Device Hub.
+
+## Para quién es esta guía
+
+Esta guía es para administradores y operadores que usan Device Hub día a día. Abarca las pantallas y las tareas comunes, incluido el inicio de sesión cuando una sesión caduca, cómo Desktop Client se instala junto a otros productos de la suite, TLS en el primer inicio mediante el certificado raíz del **servicio**, el aviso único de Windows para confiar en la CA del complemento de **Desktop Client**, y dónde obtener el `ui-certs\\ca.crt` de **Desktop Client** para C-CURE. No abarca la configuración del servidor de Device Hub Biosync Service ni las APIs para desarrolladores.

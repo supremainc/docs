@@ -1,0 +1,31 @@
+---
+id: ug-overview
+title: Descripción general y diferencias clave
+description: Describe las vistas de Device Hub incrustadas en C-CURE 9000 Admin Workstation y las diferencias clave con respecto al Desktop Client independiente.
+keywords:
+  - C-CURE Connector
+  - Resúmen
+  - Vistas incrustadas
+---
+
+Después de instalar el conector y los plugins de Admin, Device Hub se abre dentro de C-CURE 9000 Admin Workstation como vistas incrustadas:
+
+- **Suprema Device Hub (only devices)**: Detección y activación de dispositivos.
+
+- **Suprema Device Hub Settings**: Desktop Client y política de autenticación.
+
+- **Personnel / Suprema Device Hub**: Credenciales biométricas para un registro de personal guardado (Current View: Device Hub View).
+
+:::info
+
+**Referencia cruzada**: El diseño de pantalla y el comportamiento de las funciones coinciden con los del Desktop Client independiente. Para procedimientos detallados (búsqueda de dispositivos, activación, modos de autenticación, inscripción de huella/rostro y ajustes relacionados), use _Suprema Device Hub Desktop Client Admin Guide_. Esta sección solo cubre las diferencias específicas de C-CURE y el flujo de inicio de sesión/sesión.
+
+:::
+
+## Diferencias clave con respecto al Desktop Client independiente
+
+- **Personal nuevo**: Un registro de personal recién creado no puede ver la pestaña **Suprema Device Hub** hasta que primero se cree y se guarde el registro de personal.
+
+- **Tarjetas**: Inscriba y edite tarjetas de Device Hub en la interfaz de Device Hub (no en los campos de tarjetas de C-CURE). Cuando Add Card to C-CURE está habilitado, esas tarjetas se vuelcan automáticamente de vuelta como C-CURE Credentials (consulte [Add Card to C-CURE (New)](ug-add-card-to-ccure)).
+
+- **Inicio de sesión**: Debe iniciar sesión en Device Hub la primera vez (y nuevamente después de que la sesión caduque). La sesión iniciada se comparte entre las pestañas Devices, Settings y Personnel / Suprema Device Hub.

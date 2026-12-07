@@ -1,0 +1,56 @@
+---
+id: ig-post-installation
+title: Control del servicio posterior a la instalación
+description: Describe cómo iniciar o detener el servicio de Windows de C•CURE Connector for Device Hub después de la instalación.
+keywords:
+  - C-CURE Connector
+  - Servicio de Windows
+  - services.msc
+---
+
+Después de la instalación, C•CURE Connector for Device Hub está disponible como un servicio de Windows. Puede usar Servicios de Windows (services.msc) para iniciar o detener el conector cuando sea necesario.
+
+<Image src='/img/integration/ccure/connector/windows-services.png' width={800} alone />
+
+*Figura 8 - C•CURE Connector for Device Hub en Servicios de Windows*
+
+<Table>
+<Thead>
+<Row>
+<Th>Elemento</Th>
+<Th>Valor mostrado</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Servicio de Windows</Td>
+<Td>C•CURE Connector for Device Hub</Td>
+</Row>
+<Row>
+<Td>Tipo de inicio</Td>
+<Td>Automático</Td>
+</Row>
+<Row>
+<Td>Iniciar sesión como</Td>
+<Td>Sistema local</Td>
+</Row>
+</Tbody>
+</Table>
+
+## Iniciar o detener el servicio
+
+1. Presione <kbd>Windows + R</kbd>, escriba services.msc y presione Enter.
+
+2. En la lista de Servicios, localice C•CURE Connector for Device Hub.
+
+3. Para iniciar el conector, haga clic con el botón derecho en el servicio y seleccione Start.
+
+4. Para detener el conector, haga clic con el botón derecho en el servicio y seleccione Stop.
+
+5. Revise la columna Estado para confirmar si el servicio está en ejecución.
+
+:::info
+
+Si durante la instalación se seleccionó Start the Windows service after installation, es posible que el conector ya esté en ejecución cuando finalice la instalación.
+
+:::

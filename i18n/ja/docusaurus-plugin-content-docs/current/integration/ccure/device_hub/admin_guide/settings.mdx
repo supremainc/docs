@@ -1,0 +1,236 @@
+---
+id: settings
+title: 設定
+description: Desktop Client、Authentication、Fingerprint、Face、Card、Smart Card、Wiegand、Biosync Service、Agentic debugging、Firmware を含むシステム全体の設定と、設定がデバイスに適用される方法を説明します。
+keywords:
+  - 設定
+  - 認証
+  - 指紋
+  - カード
+  - ｽﾏｰﾄｶｰﾄﾞ
+  - Wiegand
+  - Biosync Service
+  - Agentic Debugging
+  - ファームウェア
+---
+
+**Settings** にはシステム全体のオプションが含まれます。デバイスポリシーについては、フィールドを編集してから **Apply to devices** をクリックし、結果を **Monitoring** で確認します。
+
+<Image src='/img/integration/ccure/admin-guide/settings.png' className='none' width={800} alone />
+
+*図 10 — Settings*
+
+ページナビゲーションを使用してセクションに移動できます：**Desktop Client**、**Authentication**、**Fingerprint**、**Face**、**Card**、**Smart Card**、**Wiegand**、**Biosync Service**、または **Firmware**。
+
+**Default Access Group** はデフォルトビルドでは非表示です（サイドバーの Doors / Access Groups と同じです）。
+
+## デスクトップクライアント
+
+このコンピューターのみのオプションです。これらは Device Hub Biosync Service やデバイスには送信されません。
+
+**Session timeout** は、アプリが選択した時間（デフォルトは **10 minutes**）バックグラウンドにあると、サインアウトされます。ウィンドウが非表示の間もセッションを維持するには **Never** を選択します。変更はこの PC にすぐに反映されます。
+
+これは、作業中に期限切れになる Device Hub Biosync Service のセッションとは別です — こちらは期限切れになると **Sign In** に戻ります。 [Session expired](getting-started#session-expired) を参照してください。
+
+## 認証
+
+すべての Device Hub 管理デバイスに適用されるグローバルポリシーです。モードは Always スケジュールで適用されます。
+
+1. 必要に応じて **Server matching**、**Private auth mode**、**Full access**、**Match timeout**、**Auth timeout** を設定します。
+
+2. **Auth Mode** の下で、認証の組み合わせを追加または削除します。適用時、デバイスはサポートしている方法のみを保持します。
+
+3. 構成をプッシュするには **Apply to devices** をクリックします。デバイスごとの Authentication 構成がすでにあるデバイスはスキップされます — それらのデバイスでは、まず **Use global configuration** をクリックしてください。
+
+## 指紋
+
+指紋照合のオプションを設定してから、**Apply to devices** をクリックします。
+
+<Table>
+<Thead>
+<Row>
+<Th>項目</Th>
+<Th>説明</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**最小品質**</Td>
+<Td>登録時に指紋を受け入れるために必要なスコア。許容範囲は **20–90** です。フィールドが空の場合、保存するまで Device Hub には **60**（既定値）が表示されます。 20–90 の範囲外の値は保存できません。その範囲外ですでに保存されている値は、編集するまで表示されたままになります。</Td>
+</Row>
+<Row>
+<Td>**Security level**</Td>
+<Td>デバイスの照合許容度。値が高いほど厳格になります。</Td>
+</Row>
+<Row>
+<Td>**Scan timeout (s)**</Td>
+<Td>デバイスが指の提示を待機する時間。</Td>
+</Row>
+</Tbody>
+</Table>
+
+登録ダイアログには、そのスキャン用の **Quality** スライダー（**20–90**、既定 **60**）もあります。これらの設定をデバイスに反映するには、**Apply to devices** をクリックします。
+
+## 顔
+
+顔認証のオプションを設定してから、**Apply to devices** をクリックします。
+
+## カード
+
+Device Hub が管理するすべてのデバイスに適用されるグローバルなカード読み取り設定（CSN を含む）。これらは Smart Card のキー、レイアウト、Smart Card のバイト順、または Smart Card の形式ではありません。
+
+1. **Byte order** と **Data type** を設定します。 **Byte order** は CSN のバイト順序（**MSB (default)** または **LSB**）です。スマートカードのバイト順は **Smart Card** で設定します。
+
+2. **Settings** → **Wiegand** で、カード形式リストから **Wiegand out format** を選択します（同じ ID がコピーされます。0 はサポートされません）。
+
+3. **Use Wiegand format** をオンにします。 Device Hub はその Wiegand out format を使用します。このトグルでは、**Smart Card** の **Format ID** は設定されません。 Wiegand out format を選択するまでは有効にできません。このページでは、デバイスごとの Wiegand 設定ではなく、グローバルな Wiegand 設定を使用します。
+
+4. これらの設定をデバイスに反映するには、**Apply to devices** をクリックします。すでにデバイスごとのカード構成が設定されているデバイスはスキップされます — その場合は、まず **Devices** → **Card** または **Smart Card** で **Use global configuration** をクリックしてください。
+
+適用後、Biosync Service は `device.card_config` を読み戻します。そのデバイスで **Users** → **Credential** → **+ Card** を使用すると、CSN のバイト順がデバイス側にコピーされている場合は、その値が使用されます。
+
+## ｽﾏｰﾄｶｰﾄﾞ
+
+サイト全体のスマートカードのバイトオーダー、フォーマット、読み取りキー、および登録レイアウト。同じバイトオーダーとフォーマットは、**Devices** → **Smart Card** でデバイスごとに設定できます。 BioStar 2 には Card Type 画面（CSN / EM4100 / NFC / BLE）がありません。キーとスマートカードのバイトオーダーは、デバイスごとのカード上書き設定があるデバイスを除き、**Apply to devices** の後に Device Hub 管理下のすべてのデバイスに適用されます。
+
+1. **Smart card byte order**（**MSB (default)** または **LSB**）を設定します。これは、リーダー上のスマートカードデータのバイトオーダーです。 CSN のバイトオーダーは **Card** 側で設定されます。このフィールドが一度も保存されたことがない場合、**Apply to devices** では **MSB (default)** が保存されます。
+
+2. **Format ID** を **MIFARE** に設定します。リーダーはこのインデックスを使用しません。ここで選択するのは Wiegand のフォーマット番号ではありません — それらは **Wiegand** 側で設定します。
+
+3. MIFARE タブを開きます。
+
+4. そのテクノロジーの **Primary Key** を設定します。
+
+5. **Primary Key** の下で、プライマリキーが失敗したときにデバイスがセカンダリキーを試す必要がある場合は **Use Secondary Key** をオンにし、**Secondary Key** を入力します。
+
+6. タブ内の他のフィールド（開始ブロック）を設定します。
+
+7. キーとスマートカードのバイトオーダーをデバイスに反映したい場合は、**Apply to devices** をクリックします。
+
+8. ユーザー登録時に Secure スマートカードへ書き込む際に使用する **layout** を設定します。
+
+:::info
+
+レイアウトは、Users ページで Secure カードを登録するときに使用されます。新しいカードを書き込む前にレイアウトを変更してください。レイアウトは **Apply to devices** ではデバイスに配信されません。 **Format ID** はカード設定とともに保存されます。リーダーはそのインデックスを使用しません。
+
+:::
+
+## Wiegand
+
+サイト全体の Wiegand フォーマットライブラリとデフォルトのラインオプション。各デバイスは、**Devices** → 該当デバイス → **Wiegand** でこれらを上書きできます。
+
+フォーマットリストには複数のレイアウトを保持できます。 Incoming Wiegand はそのリストを使用します。 **Wiegand out format** は、リスト内のレイアウトの一つです。 BioStar 2 ではこれを **Single Format** と呼びます。 Wiegand 出力に設定されたリーダーは、コントローラに送信するパルスを生成するためにこれを使用します。設定されていない場合、コントローラはカードイベントを受信しません。
+
+1. リスト内のフォーマットを追加または編集します。カスタムフォーマット（ID 6–15）は削除できます。
+
+2. そのリストから **Wiegand out format** を選択します（同じ ID がコピーされます。0 はサポートされません）。別個のレイアウトは定義しないでください。
+
+3. その他のグローバル Wiegand 設定を調整します。 Out pulse width / interval は、これらのフィールドが空欄、または工場出荷時の **100 / 1000** の値のままの場合に **40 µs** と **10 000 µs** を表示します。フィールドを保存するか **Apply to devices** をクリックすると、表示されているデフォルト値が保存されます。ページを開いただけでは、それらは書き換えられません。
+
+4. **Apply to devices** をクリックします。デバイスごとの Wiegand 設定がすでにあるデバイスはスキップされます。そのようなデバイスでは、先に **Use global configuration** をクリックしてください。
+
+フォーマットを削除すると、ブラウザで確認を求められる場合があります。
+
+## Biosync Service
+
+同期タイミング、制限、**Auto extract face**、**Upload photos**、**Agentic debugging** などのサービスオプションを調整します。ここでの変更は Biosync Service に保存され、サービスの再起動後に有効になります。**Apply to devices** ではプッシュされません。
+
+<Image src='/img/integration/ccure/admin-guide/settings-biosync-service.png' className='none' width={800} alone />
+
+*図 10b — Settings → Biosync Service*
+
+データベースに **Auto extract face** または **Upload photos** が存在しない場合、変更して保存するまで、トグルは **On**（サービスのデフォルト）を表示します。
+
+いずれかのフィールドを保存すると、Device Hub に黄色の通知が表示されます：**Changes saved**。 **Restart Biosync Service for them to take effect**。この通知は閉じることができます。また、ブラウザタブを閉じると消えます。
+
+### Agentic debugging {/* #agentic-debugging */}
+
+Suprema サポートから追加の診断を求められた場合にのみ使用してください。デバイスやユーザー同期は変更されません。フィールドが存在しない場合、オンにして保存するまで、トグルは **Off** を表示します。
+
+<Table>
+<Thead>
+<Row>
+<Th>項目</Th>
+<Th>説明</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Agentic debugging**</Td>
+<Td>既定ではオフです。オンの場合、次回のサービス再起動後に Biosync Service が **service PC** 上にサポートフォルダーを準備します。</Td>
+</Row>
+<Row>
+<Td>サポートフォルダー（Windows）</Td>
+<Td>`C:\ProgramData\biosync-services\agentic_debugging`</Td>
+</Row>
+<Row>
+<Td>**HOW_TO_USE.md**</Td>
+<Td>`C:\ProgramData\biosync-services\agentic_debugging\HOW_TO_USE.md`。このファイルを AI アシスタント（例：Claude や ChatGPT）に貼り付けて、現場の調査に役立ててください。</Td>
+</Row>
+<Row>
+<Td>**credentials.txt**</Td>
+<Td>このファイルを作成する必要があります。 `C:\ProgramData\biosync-services\agentic_debugging\credentials.txt` に、Device Hub の管理者パスワードを **一行** で記載します。存在する場合は、そのフォルダー内の `credentials.example.txt` をコピーしてください。パスワードはチャットに貼り付けないでください。</Td>
+</Row>
+<Row>
+<Td>サポート用 zip</Td>
+<Td>フォルダー内の手順に従ってログを収集し、内容を確認した zip をエクスポートして開発者と共有します。自動的にアップロードされることはありません。</Td>
+</Row>
+</Tbody>
+</Table>
+
+サービスのデータディレクトリを Windows の既定値から変更している場合は、`C:\ProgramData\biosync-services` をそのディレクトリに置き換えてください。別のコンピューターの場合、このフォルダーは Desktop Client PC ではなく **service PC** 上にあります。
+
+#### オンにする
+
+1. **Settings** → **Biosync Service** を開きます。
+
+2. **Agentic debugging** を **On** に設定します。
+
+3. Service PC で **Device Hub Biosync Service** を再起動します。
+
+4. Service PC で `C:\ProgramData\biosync-services\agentic_debugging\HOW_TO_USE.md` を開きます。
+
+5. `C:\ProgramData\biosync-services\agentic_debugging\credentials.txt` を作成し、Device Hub の管理者パスワードを一行で記載します。
+
+#### オフにする
+
+1. **Agentic debugging** を **Off** に設定し、Biosync Service を再起動します。
+
+2. サービスはこのフォルダーの更新を停止します。既存のファイルは、削除するまで残ります。サポート作業が完了したら、`credentials.txt`、セッションフォルダー、レポートを削除してください。
+
+## ファームウェア
+
+1. 対象のデバイスモデル向けのファームウェアパッケージをアップロードします。
+
+2. パッケージテーブルに表示されることを確認します。
+
+3. 該当するデバイスを開き、**Firmware Upgrade** を使用するか、そのダイアログからパッケージをアップロードしてください。
+
+## 設定の適用
+
+<Table>
+<Thead>
+<Row>
+<Th>手順</Th>
+<Th>動作</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>編集のみ（Authentication、Fingerprint、Face、Card、Smart Card、Wiegand）</Td>
+<Td>値は保存されます。**Apply to devices** をクリックするまで、デバイスは変更されません。</Td>
+</Row>
+<Row>
+<Td>**Apply to devices** をクリック</Td>
+<Td>Device Hub が Device Hub Biosync Service にデバイスの更新を要求します。Monitoring で Done または Failed を確認してください。</Td>
+</Row>
+<Row>
+<Td>部分的な失敗</Td>
+<Td>一部のデバイスは更新されますが、他のデバイスは失敗します — 該当するデバイスを修正し、もう一度 **Apply to devices** をクリックしてください。</Td>
+</Row>
+<Row>
+<Td>Biosync Service / Firmware / layout / Desktop Client</Td>
+<Td>Settings に保存されます。**Apply to devices** とは別です。 Desktop Client のオプションは、このコンピューターにのみ適用されます。</Td>
+</Row>
+</Tbody>
+</Table>

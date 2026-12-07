@@ -1,0 +1,160 @@
+---
+id: connectors-and-licensing
+title: コネクターとライセンス
+description: ACM コネクター、コネクター詳細ページ、および管理者がコネクターライセンスを設定し、（オンラインまたはオフラインで）有効化し、更新し、無効化する方法について説明します。
+keywords:
+  - Connectors
+  - ライセンス
+  - オンラインで有効化
+  - オフラインで有効化
+  - マシントークン
+  - C-CURE
+  - Genetec
+---
+
+**コネクター**は、Device Hub を CCure や Genetec などの ACM システムに接続します。コネクターサービスが起動して Device Hub Biosync Service に登録されると、コネクターのレコードが表示されます。 Device Hub でコネクターを手動で作成することはできません。
+
+**C-CURE コネクター**をインストールする場合、Device Hub Desktop Client ページには、Biosync Service の証明書ではなく、Suprema Device Hub を実行している PC から取得した Desktop Client ホスト、Web ポート（デフォルトは `17653`）、および `ui-certs\\ca.crt` が必要です。 [Plugin / C-CURE HTTPS certificate](getting-started#plugin-ccure-https-certificate) を参照してください。
+
+ACM の要員 Webview を開くと、その人物の **Credential** セクションが表示されます。オペレーターはそこで、**+ Card** や **Delete** を含め、PIN、指紋、顔、カードを登録できます。 [ACM plugin（要員ページ）](users#acm-plugin) を参照してください。
+
+<Image src='/img/integration/ccure/admin-guide/connectors-list.png' className='none' width={800} alone />
+
+*図 7 — コネクター一覧*
+
+## コネクター一覧
+
+1. **Connectors** を開きます。
+
+2. 必要に応じて、名前、プロジェクト、または顧客で検索します。
+
+3. ライセンスのステータス、プロジェクト、有効期限を確認します。
+
+4. 行をクリックして、コネクター詳細ページを開きます。
+
+## コネクター詳細
+
+コネクター詳細ページで、**Overview** タブを使用します。
+
+### Overview — 情報
+
+**Information** セクションは、コネクターサービスの起動時に書き込まれます。 Device Hub では読み取り専用で、次の内容が表示されます：
+
+<Table>
+<Thead>
+<Row>
+<Th>フィールド</Th>
+<Th>説明</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**ドキュメント id**</Td>
+<Td>コネクターのドキュメント id（例：`conn_ccure`）。</Td>
+</Row>
+<Row>
+<Td>**バージョン**</Td>
+<Td>コネクターサービスのバージョン。</Td>
+</Row>
+<Row>
+<Td>**マシンID**</Td>
+<Td>ライセンス認証に使用するマシンIDです。</Td>
+</Row>
+<Row>
+<Td>**最終更新**</Td>
+<Td>コネクターがこのレコードを最後に更新した日時です。</Td>
+</Row>
+</Tbody>
+</Table>
+
+### 概要 — ライセンス
+
+管理者としてサインインしている場合、ライセンス操作は **Overview** → **License** にあります。
+
+<Image src='/img/integration/ccure/admin-guide/connector-license.png' className='none' width={800} alone />
+
+*図 8 — コネクターライセンス*
+
+ライセンスキーを設定し、その後オンラインまたはオフラインで有効化します。このページで、**アクティブなコネクターライセンス**を更新または無効化できます（これはデバイスをサービス停止にすることとは異なります）。ライセンス操作はコネクターによって処理されます。Device Hub はオフライン用マシントークンを生成します。
+
+## ライセンス管理（管理者）
+
+### ライセンスキーを設定する
+
+1. コネクターを開き、**Overview**のままにします。
+
+2. **License key** を編集して保存します。キーはすぐに保存されます。保存後に、別途有効化してください。
+
+3. 有効化するまでは、このページにライセンスがまだ有効化されていないことが表示されます。
+
+### オンラインで有効化
+
+1. ライセンスキーが保存されていることを確認します。
+
+2. **Online** を選択します。
+
+3. **Activate online** をクリックします。
+
+4. 成功または失敗の結果が出るまで待ちます。成功すると、project、customer、email、issued、expires、free devices など、ライセンスの詳細が表示されます。
+
+<Image src='/img/integration/ccure/admin-guide/license-activated-online.png' className='none' width={800} alone />
+
+*ライセンス有効化済み（オンライン）*
+
+### オフラインで有効化
+
+1. ライセンスキーが保存されていることを確認します。
+
+2. **Offline** を選択します。
+
+3. ライセンスポータルの **Project name (ACM)** を入力します。
+
+4. **Generate & download machine token** をクリックし、`.lic` ファイルを Suprema license portal にアップロードします。
+
+5. **Upload activation file (.suprema)** をクリックし、返送された `.suprema` ファイルを選択します。 Device Hub がそれを復号し、コネクター向けにライセンスの詳細を準備します。
+
+6. **Activate offline** をクリックします。
+
+<Image src='/img/integration/ccure/admin-guide/offline-license-activation.png' className='none' width={800} alone />
+
+*オフラインライセンスの有効化*
+
+:::info
+
+有効化ファイルをアップロードする前に、同じブラウザーセッションでマシントークンを生成してください。ポータルでは、Device Hub が今生成したトークンを使用してください — 古い `.lic` ファイルは使用しないでください。
+
+:::
+
+### ライセンス済みデバイス
+
+ライセンスが有効な場合、**Licensed devices** にはライセンスに含まれるデバイス ID と、無償デバイス枠が一覧表示されます。
+
+### ライセンスを更新する
+
+ライセンスの詳細がすでに表示されている場合：
+
+1. **Refresh** をクリックします。
+
+2. 結果が表示されるまで待ちます。詳細が更新される場合があります。
+
+### ライセンスを無効化する
+
+:::caution
+
+無効化後、ライセンスされた機能を復元するには再度有効化する必要があります。
+
+:::
+
+1. **Deactivate** をクリックします。
+
+2. ダイアログで確認します。
+
+3. 結果が表示されるまで待ちます。無効化が成功すると、ステータスは inactive に戻ります。
+
+管理者権限のないオペレーターはステータスと詳細を閲覧できますが、キーの編集や Activate / Refresh / Deactivate の実行はできません。
+
+:::tip
+
+有効化が長時間 **Queued** のままの場合は、コネクターサービスが実行中で接続されていることを確認してください。ライセンス関連の処理はコネクターが行います。
+
+:::
