@@ -1,14 +1,14 @@
 ---
 id: ug-add-card-to-ccure
-title: Add Card to C-CURE（新規）
-description: Device Hub に登録されたカードを C-CURE の Credentials に同期する Add Card to C-CURE 機能について説明します。
+title: C-CUREへのカード追加（新規）
+description: Device Hub に登録されたカードを C-CURE の Credentials に同期する C-CUREへのカード追加機能について説明します。
 keywords:
-  - Add Card to C-CURE
+  - C-CUREへのカード追加
   - クレデンシャル
   - カード同期
 ---
 
-Add Card to C-CURE は、Device Hub に登録されたカードを、同一のパーソネルレコード上の Credentials として C-CURE 9000 に同期するコネクター機能です。既存の一方向同期（C-CURE の personnel/credentials → Device Hub）を補完します。
+C-CUREへのカード追加は、Device Hub に登録されたカードを、同一のパーソネルレコード上の Credentials として C-CURE 9000 に同期するコネクター機能です。既存の一方向同期（C-CURE の personnel/credentials → Device Hub）を補完します。
 
 ## 機能概要
 
@@ -40,7 +40,7 @@ Add Card to C-CURE は、Device Hub に登録されたカードを、同一の�
 
 ## 機能が有効になるタイミング
 
-現在のインストーラービルドでは、Add Card to C-CURE は自動的に有効になります。 `ccureSDKConnector.exe.config`（通常は `C:\Program Files\Suprema Device Hub\CcureSDKConnector\` 配下）で次の設定を確認します。
+現在のインストーラービルドでは、C-CUREへのカード追加機能は自動的に有効になります。 `ccureSDKConnector.exe.config`（通常は `C:\Program Files\Suprema Device Hub\CcureSDKConnector\` 配下）で次の設定を確認します。
 
 <Table>
 <Thead>
@@ -86,6 +86,6 @@ Add Card to C-CURE は、Device Hub に登録されたカードを、同一の�
 
 :::info
 
-AdminのC-CUREカードフィールドは、依然としてカードをDevice Hubにプッシュする用途には使用されません。 Device Hubカードの登録または変更は常にDevice Hub UIで行ってください。Add Card to C-CUREはDevice HubカードをC-CUREに書き込むだけです。このサイトのカードタイプの例は、[Card Type Examples](ug-card-type-examples)にあります。
+Admin の C-CURE カードフィールドは、依然としてカードを Device Hub にプッシュする用途には使用されません。Device Hub カードの登録または変更は常に Device Hub UI で行ってください。C-CURE へのカード追加機能は、Device Hub カードを C-CURE に書き込むだけです。このサイトのカードタイプの例は、[カードタイプの例](ug-card-type-examples)にあります。
 
 :::
