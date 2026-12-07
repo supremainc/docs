@@ -7,12 +7,6 @@ export function StatusOK() {
     )
 }
 
-export function StatusNoOnline() {
-    return (
-        <div className={clsx(styles.status, styles.not)}></div>
-    )
-}
-
 export function StatusFail() {
     return (
         <div className={clsx(styles.status, styles.fail)}></div>

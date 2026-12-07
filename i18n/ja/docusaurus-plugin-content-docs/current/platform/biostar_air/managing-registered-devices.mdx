@@ -1,7 +1,7 @@
 ---
 id: managing-registered-devices
 title: 登録済みエッジデバイスの管理
-description: BioStar Air ポータルでデバイスの接続状態を確認し、生体認証やカード設定を変更したり、ファームウェアを更新できます。 個別または一括でセキュリティシステムを効率的に管理できます。
+description: BioStar Air ポータルでデバイスの接続状態を確認し、生体認証やカード設定を変更したり、ファームウェアを更新できます。個別または一括でセキュリティシステムを効率的に管理できます。
 keywords:
   - デバイス管理
   - デバイス設定
@@ -12,11 +12,11 @@ keywords:
   - ネットワーク設定
 ---
 
-登録されたデバイスの接続状態を一目で確認し、生体認証やカード設定を変更したり、ファームウェアを更新できます。 少数のデバイスは個別に、多数のデバイスは一括で管理できるため、セキュリティシステムを効率的に運用できます。
+登録されたデバイスの接続状態を一目で確認し、生体認証やカード設定を変更したり、ファームウェアを更新できます。少数のデバイスは個別に、多数のデバイスは一括で管理できるため、セキュリティシステムを効率的に運用できます。
 
 :::info
 
-* デバイスは iOS または Android の **BioStar Air モバイルアプリ**でのみ登録できます。 ウェブポータルでは登録できない。 モバイルアプリでのデバイス登録方法の詳細は <DocLink docId='platform/biostar_air/manage-device-with-app' /> を参照してください。
+* デバイスは iOS または Android の **BioStar Air モバイルアプリ**でのみ登録できます。ウェブポータルでは登録できない。モバイルアプリでのデバイス登録方法の詳細は <DocLink docId='platform/biostar_air/manage-device-with-app' /> を参照してください。
 
 * **リモート接続**、**生体認証**、**QRコードによる入退室**、**ファームウェアの更新**など一部の機能を利用するには、デバイスがインターネットに接続されている必要があります。
 
@@ -32,7 +32,7 @@ keywords:
 
 ## デバイス一覧の表示 {/* #viewing-device-information */}
 
-デバイス一覧では、BioStar Air に登録されたすべてのデバイスを一目で確認できます。 各デバイスの接続状態、モデル名、ファームウェアバージョンなどの主要な情報を一目で確認できます。 また、各デバイスをクリックして詳細情報を確認し、設定を変更できます。
+デバイス一覧では、BioStar Air に登録されたすべてのデバイスを一目で確認できます。各デバイスの接続状態、モデル名、ファームウェアバージョンなどの主要な情報を一目で確認できます。また、各デバイスをクリックして詳細情報を確認し、設定を変更できます。
 
 <Image src='/img/air/bsair-device-mng-list.png' />
 
@@ -42,15 +42,14 @@ keywords:
 
 デバイス一覧のステータスアイコンで各デバイスの接続状態を確認できます。
 
-* <StatusOK /> **緑**: オンライン状態で、該当デバイスをリモートで制御でき、QR認証を受け入れ、アップデートできます。
-
-* <StatusFail /> **赤**: オフライン状態のデバイスです。
-
-* <StatusUpdating /> **オレンジ**: ファームウェアをアップデート中です。
-
-* ⚪ **接続なし**：ネットワークに接続されていないデバイスです。 (例：Airfob Patch)
-
-* <IcAirWarn /> **注意**：サーバーとデバイス間の同期が必要な状態です。 再同期方法については <DocLink inner='#resyncing-offline-devices' /> を参照してください。
+| アイコン | 状態 | 説明 |
+| :-: | --- | --- |
+| <StatusOK /> | <Cmd sid='device_online_tooltip' product='air' className='bold' /> | オンライン状態で、デバイスをリモートで制御できます。 |
+| <StatusFail /> | <Cmd sid='device_offline_tooltip' product='air' className='bold' /> | オフライン状態のデバイスです。 |
+| <StatusUpdating /> | <Cmd sid='device_fw_updating_tooltip' product='air' className='bold' /> | ファームウェアを更新中の状態です。 |
+| <IcAirWarn width='20px' height='20px' /> | <Cmd sid='devices_status_not_synced' product='air' className='bold' /> | デバイスとサーバー間の自動同期に失敗した状態です。再同期方法については <DocLink inner='#resyncing-offline-devices' /> を参照してください。 |
+| <IcAirResync width='20px' height='20px' /> | <Cmd sid='devices_status_syncing_with_server' product='air' className='bold' /> | デバイスがサーバーと同期中の状態です。 |
+| <IcAirFailed width='20px' height='20px' /> | <Cmd sid='device_status_sync_failed' product='air' className='bold' /> | サーバーとの同期に失敗した状態です。 |
 
 ### デバイス情報 {/* #device-information */}
 
@@ -58,17 +57,17 @@ keywords:
 
 <Image src='/img/air/bsair-device-mng-list-info.png' />
 
-* <Cmd sid='rs485_type' product='air' />：RS-485通信をサポートするデバイスで確認できます。  該当デバイスがマスターかスレーブかを確認できます。 マスターまたはスレーブに設定されていないデバイスは <Cmd sid='device_type_default' product='air' /> と表示されます。
+* <Cmd sid='rs485_type' product='air' />：RS-485通信をサポートするデバイスで確認できます。該当デバイスがマスターかスレーブかを確認できます。マスターまたはスレーブに設定されていないデバイスは <Cmd sid='device_type_default' product='air' /> と表示されます。
 
 * <Cmd sid='device_product_column' product='air' />：Supremaデータベースから取得したデバイス名とモデル名です。
 
-* <Cmd sid='device_nickname_column' product='air' />：識別しやすいようにユーザーが編集できる項目です。 デバイス一覧でデバイスをクリックすると表示される <Cmd sid='device_edit_title' product='air' /> ウィンドウで変更できます。
+* <Cmd sid='device_nickname_column' product='air' />：識別しやすいようにユーザーが編集できる項目です。デバイス一覧でデバイスをクリックすると表示される <Cmd sid='device_edit_title' product='air' /> ウィンドウで変更できます。
 
 * <Cmd sid='device_id_column' product='air' />：デバイスに割り当てられた固有識別子です。
 
 * <Cmd sid='device_group_column' product='air' />：デバイスが属するグループです。
 
-* <Cmd sid='device_battery_column' product='air' />：バッテリー駆動のデバイスで確認できます。 エアポップタグ(AirFob Tag) デバイスのみ対応しています。
+* <Cmd sid='device_battery_column' product='air' />：バッテリー駆動のデバイスで確認できます。エアポップタグ(AirFob Tag) デバイスのみ対応しています。
 
 * <Cmd sid='device_fw_column' product='air' />：現在インストールされているファームウェアのバージョンです。
 
@@ -76,7 +75,7 @@ keywords:
 
 ### フィルタリング {/* #deviceFiltering */}
 
-デバイス一覧の上部ヘッダー領域でフィルター機能を利用できます。 ヘッダー領域の <IcAirFilter title='Filter' /> ボタンをクリックすると、条件を設定できます。
+デバイス一覧の上部ヘッダー領域でフィルター機能を利用できます。ヘッダー領域の <IcAirFilter title='Filter' /> ボタンをクリックすると、条件を設定できます。
 
 <Image src='/img/air/bsair-device-mng-list-filter.png' />
 
@@ -114,15 +113,15 @@ keywords:
 
    :::warning
 
-   オンラインのデバイスのみ永続的に削除できます。 デバイスがオフラインの場合、別のサイトに追加する前に BioStar Air モバイルアプリで先に削除してください。 モバイルアプリでのデバイス削除方法の詳細は <DocLink docId='platform/biostar_air/manage-device-with-app#removingDevice' /> を参照してください。
+   オンラインのデバイスのみ永続的に削除できます。デバイスがオフラインの場合、別のサイトに追加する前に BioStar Air モバイルアプリで先に削除してください。モバイルアプリでのデバイス削除方法の詳細は <DocLink docId='platform/biostar_air/manage-device-with-app#removingDevice' /> を参照してください。
 
    :::
 
-* <IcAirFw width='24px' height='24px' title='Update Firmware' />：デバイス一覧で選択したデバイスのファームウェアを更新できます。 ファームウェアの更新に関する詳細は <DocLink docId='platform/biostar_air/how-to-upgrade-firmware' /> を参照してください。
+* <IcAirFw width='24px' height='24px' title='Update Firmware' />：デバイス一覧で選択したデバイスのファームウェアを更新できます。ファームウェアの更新に関する詳細は <DocLink docId='platform/biostar_air/how-to-upgrade-firmware' /> を参照してください。
 
 * <IcAirCloud width='24px' height='24px' title='Sync with Server' />：デバイス一覧で選択したデバイスからサーバーに生体認証テンプレートを同期できます。
 
-* <IcAirGroup width='24px' height='24px' title='Manage Groups' />：デバイス一覧で選択したデバイスをグループに割り当てることができます。 デバイスグループの管理の詳細については、<DocLink inner='#device_group_in_device_list' />を参照してください。
+* <IcAirGroup width='24px' height='24px' title='Manage Groups' />：デバイス一覧で選択したデバイスをグループに割り当てることができます。デバイスグループの管理の詳細については、<DocLink inner='#device_group_in_device_list' />を参照してください。
 
 * <IcAirByte width='24px' height='24px' title='RF Card Byte Order' />：デバイス一覧で選択したデバイスのRFカードのバイト順を<Cmd>MSB</Cmd>または<Cmd>LSB</Cmd>に切り替えられます。
 

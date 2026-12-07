@@ -42,15 +42,14 @@ Click <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" prod
 
 Check each device’s connection status from the status icons in the device list.
 
-* <StatusOK /> **Green**: The device is online, can be controlled remotely, and can accept and update QR authentication.
-
-* <StatusFail /> **Red**: The device is offline.
-
-* <StatusUpdating /> **Orange**: Firmware is updating.
-
-* ⚪ **Not connected**: The device has no network connection. (e.g., Airfob Patch)
-
-* <IcAirWarn /> **Warning**: Synchronization is required between the server and the device. See <DocLink inner='#resyncing-offline-devices' /> for resync instructions.
+| Icon | Status | Description |
+| :-: | --- | --- |
+| <StatusOK /> | <Cmd sid='device_online_tooltip' product='air' className='bold' /> | The device is online, so you can control it remotely. |
+| <StatusFail /> | <Cmd sid='device_offline_tooltip' product='air' className='bold' /> | The device is offline. |
+| <StatusUpdating /> | <Cmd sid='device_fw_updating_tooltip' product='air' className='bold' /> | A firmware update is in progress. |
+| <IcAirWarn width='20px' height='20px' /> | <Cmd sid='devices_status_not_synced' product='air' className='bold' /> | Automatic synchronization between the device and the server failed. For more information about re-syncing, see <DocLink inner='#resyncing-offline-devices' />. |
+| <IcAirResync width='20px' height='20px' /> | <Cmd sid='devices_status_syncing_with_server' product='air' className='bold' /> | The device is synchronizing with the server. |
+| <IcAirFailed width='20px' height='20px' /> | <Cmd sid='device_status_sync_failed' product='air' className='bold' /> | Synchronization with the server failed. |
 
 ### Device information {/* #device-information */}
 
@@ -126,9 +125,9 @@ Use the controls at the top of the device list to manage multiple devices at onc
 
 * <IcAirByte width='24px' height='24px' title='RF Card Byte Order' />: Switch the RF card byte order of the selected device in the list to <Cmd>MSB</Cmd> or <Cmd>LSB</Cmd>.
 
-  * <Cmd>MSB</Cmd>: Processes card data in order from large byte units to small byte units, sequentially storing the card serial number (CSN) from left to right.
+  * <Cmd>MSB</Cmd>: Processes card data from the most significant byte to the least significant byte and stores the card serial number (CSN) sequentially from left to right.
 
-  * <Cmd>LSB</Cmd>: Processes card data in order from small byte units to large byte units, storing the card serial number (CSN).
+  * <Cmd>LSB</Cmd>: Processes card data from the least significant byte to the most significant byte and stores the card serial number (CSN).
 
 * <IcAirDset width='24px' height='24px' title='Load Device Setting' />: Import the device settings originally configured in standalone mode.
 
