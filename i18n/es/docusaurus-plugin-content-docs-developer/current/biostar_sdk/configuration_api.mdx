@@ -101,7 +101,7 @@ typedef struct {
    uint8_t useJobCode;
    uint8_t useAlphanumericID; 
    uint32_t cameraFrequency; 
-   bool secureTamper;​ 
+   bool secureTamper; 
    bool reserved0;     // (write protected)
    uint8_t reserved[2];
    uint32_t useCardOperationMask;  ///< 4 bytes (bitmask , no use 0 position bit - 0~30 bit, valid data - 31 bit)
@@ -1875,7 +1875,7 @@ typedef struct {
 typedef struct {
    uint32_t deviceID;
    uint8_t type;
-   uint8_t ​stopFlag;
+   uint8_t stopFlag;
    uint16_t delay;
    union {
       BS2RelayAction relay;
@@ -3764,11 +3764,11 @@ typedef struct {
 } BS2InputConfigEx;
 ```
 
-1. `​numInputs`
+1. `numInputs`
 
    Number of Input port.
 
-1. `​numSupervised`
+1. `numSupervised`
 
    Number of supervised input port.
 
@@ -3791,11 +3791,11 @@ typedef struct {
    | 0 | Normally Open |
    | 1 | Normally Closed |
 
-1. `​reserved*`
+1. `reserved*`
 
    Reserved Space.
 
-1. `​portIndex*`
+1. `portIndex*`
 
    Input Port Number.
 
@@ -3803,36 +3803,36 @@ typedef struct {
 
    Input Signal Type.
 
-   | Value | Description ​ |
+   | Value | Description  |
    | :--: | --- |
    | 0 | Normally Open |
-   | 1 | Normally Closed ​ |
+   | 1 | Normally Closed  |
 
-1. `​duration`
+1. `duration`
 
    Input Signal Duration Time Measurement is milliseconds(ms).
 
-1. `​reserved​`
+1. `reserved`
 
    Reserved Space.
 
-1. `​supervisedResistor`
+1. `supervisedResistor`
 
    You can set Supervised input resistance value type or unsupervise it.
 
-   | Value | Description ​ |
+   | Value | Description  |
    | :--: | --- |
-   | 0 | 1K Resistance ​ |
-   | 1 | 2.2K Resistance ​ |
-   | 2 | 4.7K Resistance ​ |
-   | 3 | 10K Resistance ​ |
-   | 254 | Unsupervised(Default) ​ |
+   | 0 | 1K Resistance  |
+   | 1 | 2.2K Resistance  |
+   | 2 | 4.7K Resistance  |
+   | 3 | 10K Resistance  |
+   | 254 | Unsupervised(Default)  |
 
-1. `​reserved2`
+1. `reserved2`
 
    Reserved Space.
 
-1. `​reserved2`
+1. `reserved2`
 
    Reserved Space.
 
@@ -3861,11 +3861,11 @@ typedef struct {
 } BS2RelayActionConfig;
 ```
 
-1. `​deviceID*`
+1. `deviceID*`
 
    Device Identifier
 
-1. `​reserved`
+1. `reserved`
 
    Reserved Space.
 
@@ -3877,15 +3877,15 @@ typedef struct {
 
    Relay port Number.
 
-1. `​reserved0`
+1. `reserved0`
 
    Reserved Space.
 
-1. `​disconnEnabled*`
+1. `disconnEnabled*`
 
    If set to true, a signal is made when RS485 is disconnected.
 
-1. `​reserved`
+1. `reserved`
 
    Reserved Space.
 
@@ -3903,12 +3903,12 @@ typedef struct {
 
    If set to Linkage, signal can be made when alarm is set to mask.
 
-   | type | Value | Description ​ |
+   | type | Value | Description  |
    | --- | :--: | --- |
-   | NONE | 0 | OFF ​ |
-   | LINKAGE ​ | 1 | Connect to the relay of the input ​ |
-   | LATCHING ​ | 2 | `​Not Supported` ​ |
-   | RELEASE ​ | 3 | `​Not Supported` ​ |
+   | NONE | 0 | OFF  |
+   | LINKAGE  | 1 | Connect to the relay of the input  |
+   | LATCHING  | 2 | `Not Supported`  |
+   | RELEASE  | 3 | `Not Supported`  |
 
 1. `mask`
 
@@ -3916,15 +3916,15 @@ typedef struct {
 
    | type | Value | Description |
    | --- | :--: | --- |
-   | NONE | 0 | OFF ​ |
-   | ALARM ​ | 1 | Signal Made ​ |
-   | FAULT ​ | 2 | Signal Made when disconnected ​ |
+   | NONE | 0 | OFF  |
+   | ALARM  | 1 | Signal Made  |
+   | FAULT  | 2 | Signal Made when disconnected  |
 
-1. `​reserved`
+1. `reserved`
 
    Reserved Space.
 
-1. `​reserved2`
+1. `reserved2`
 
    Reserved Space.
 
@@ -5024,7 +5024,7 @@ typedef struct {
 
 :::info
 
-All values ​​except baudRate are read-only and cannot be changed.
+All values except baudRate are read-only and cannot be changed.
 
 **Supported devices**: CoreStation 20(CS-20, CS-20P), Door Interface(DI-24)  
 
