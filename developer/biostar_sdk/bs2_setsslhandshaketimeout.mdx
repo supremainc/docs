@@ -1,0 +1,88 @@
+# BS2_SetSSLHandshakeTimeout
+
+SSL 연결을 맺을 때 handshake가 끝나기를 기다리는 제한 시간을 설정합니다. 네트워크가 느리거나 장치의 응답이 늦어 SSL 연결이 실패하는 경우 값을 늘려 사용할 수 있습니다.
+
+설정한 값은 호출 이후에 시작되는 SSL 연결부터 적용됩니다.
+
+## 함수
+
+```cpp
+#include "BS_API.h"
+
+int BS2_SetSSLHandshakeTimeout(void* context, uint32_t second);
+```
+
+## 파라미터
+
+- [In] `context` : Context
+
+- [In] `second` : 제한 시간. 단위는 밀리초(ms)이며, 1 이상의 값을 지정해야 합니다.
+
+:::info
+
+기본 값은 20000(20초)입니다.
+
+:::
+
+## 반환 값
+
+성공적으로 수행될 경우 `BS_SDK_SUCCESS`를 반환하고, 에러가 발생할 경우 상응하는 에러 코드를 반환합니다.
+
+- `BS_SDK_ERROR_NULL_POINTER` : `context`가 `NULL`인 경우
+
+- `BS_SDK_ERROR_INVALID_PARAM` : `second`가 0인 경우
+
+## 샘플 코드
+
+```cpp title='C++'
+int setSSLHandshakeTimeout(void* context)
+{
+    // Milliseconds: wait up to 30 seconds for the SSL handshake.
+    int sdkResult = BS2_SetSSLHandshakeTimeout(context, 30000);
+    if (BS_SDK_SUCCESS != sdkResult)
+    {
+        printf("BS2_SetSSLHandshakeTimeout call failed: %d\n", sdkResult);
+        return sdkResult;
+    }
+
+    uint32_t timeout = 0;
+    sdkResult = BS2_GetSSLHandshakeTimeout(context, &timeout);
+    if (BS_SDK_SUCCESS == sdkResult)
+        printf("SSL handshake timeout : %u ms\n", timeout);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+// The C# wrapper of the example (SFApi.cs) does not declare these functions: declare them in your application.
+[DllImport("BS_SDK_V2.dll", CallingConvention = CallingConvention.Cdecl)]
+extern static int BS2_GetSSLHandshakeTimeout(IntPtr context, out UInt32 second);
+
+[DllImport("BS_SDK_V2.dll", CallingConvention = CallingConvention.Cdecl)]
+extern static int BS2_SetSSLHandshakeTimeout(IntPtr context, UInt32 second);
+
+void setSSLHandshakeTimeout(IntPtr sdkContext)
+{
+    // Milliseconds: wait up to 30 seconds for the SSL handshake.
+    BS2ErrorCode result = (BS2ErrorCode)BS2_SetSSLHandshakeTimeout(sdkContext, 30000);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    {
+        Console.WriteLine("Got error({0}).", result);
+        return;
+    }
+
+    UInt32 timeout = 0;
+    result = (BS2ErrorCode)BS2_GetSSLHandshakeTimeout(sdkContext, out timeout);
+    if (result == BS2ErrorCode.BS_SDK_SUCCESS)
+        Console.WriteLine("SSL handshake timeout : {0} ms", timeout);
+}
+```
+
+## 함께 보기
+
+[BS2_GetSSLHandshakeTimeout](bs2_getsslhandshaketimeout)
+
+[BS2_SetSSLHandler](bs2_setsslhandler)
+
+[BS2_SetDeviceSearchingTimeout](bs2_setdevicesearchingtimeout)

@@ -1,0 +1,65 @@
+# BS2_RemoveSlaveDevice
+
+SDK가 관리하는 장치 리스트에서 장치를 제거합니다. 더 이상 사용하지 않는 슬레이브 장치의 정보를 Context에서 정리할 때 사용합니다.
+
+:::info
+
+이 함수는 장치와 통신하지 않으며, 마스터 장치에 저장된 RS485 설정을 바꾸지 않습니다. 마스터 장치에서 슬레이브 장치의 연결을 해제하려면 [BS2_SetSlaveDevice](bs2_setslavedevice)를 사용하십시오.
+
+:::
+
+## 함수
+
+```cpp
+#include "BS_API.h"
+
+int BS2_RemoveSlaveDevice(void* context, BS2_DEVICE_ID deviceId);
+```
+
+## 파라미터
+
+- [In] `context` : Context
+
+- [In] `deviceId` : 제거할 장치의 식별자
+
+## 반환 값
+
+성공적으로 수행될 경우 `BS_SDK_SUCCESS`를 반환하고, 에러가 발생할 경우 상응하는 에러 코드를 반환합니다.
+
+`context`가 `NULL`이면 `BS_SDK_ERROR_NULL_POINTER`를 반환합니다.
+
+`deviceId`가 장치 리스트에 없는 경우에도 `BS_SDK_SUCCESS`를 반환합니다.
+
+## 샘플 코드
+
+```cpp title='C++'
+int removeSlaveDevice(void* context, BS2_DEVICE_ID slaveId)
+{
+    // Only the device list of the SDK changes. Nothing is sent to the master device.
+    int sdkResult = BS2_RemoveSlaveDevice(context, slaveId);
+    if (BS_SDK_SUCCESS != sdkResult)
+        printf("BS2_RemoveSlaveDevice call failed: %d\n", sdkResult);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+// The C# wrapper of the example (SFApi.cs) does not declare this function: declare it in your application.
+[DllImport("BS_SDK_V2.dll", CallingConvention = CallingConvention.Cdecl)]
+extern static int BS2_RemoveSlaveDevice(IntPtr context, UInt32 deviceId);
+
+void removeSlaveDevice(IntPtr sdkContext, UInt32 slaveID)
+{
+    // Only the device list of the SDK changes. Nothing is sent to the master device.
+    BS2ErrorCode result = (BS2ErrorCode)BS2_RemoveSlaveDevice(sdkContext, slaveID);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+        Console.WriteLine("Got error({0}).", result);
+}
+```
+
+## 함께 보기
+
+[BS2_GetSlaveDevice](bs2_getslavedevice)
+
+[BS2_SetSlaveDevice](bs2_setslavedevice)

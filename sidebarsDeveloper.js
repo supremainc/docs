@@ -58,6 +58,7 @@ export default {
                 'biostar_sdk/bs2_makepincode',
                 'biostar_sdk/bs2_makepincodewithkey',
                 'biostar_sdk/bs2_setmaxthreadcount',
+                'biostar_sdk/bs2_setmaxconnectthreadcount',
                 'biostar_sdk/bs2_computecrc16ccitt',
                 'biostar_sdk/bs2_getcardmodel',
                 'biostar_sdk/bs2_getdataencryptkey',
@@ -70,7 +71,8 @@ export default {
                 'biostar_sdk/bs2_disabledevicelicense',
                 'biostar_sdk/bs2_querydevicelicense',
                 'biostar_sdk/bs2_initializeex',
-                'biostar_sdk/bs2_setdebugexcallback'
+                'biostar_sdk/bs2_setdebugexcallback',
+                'biostar_sdk/bs2_setdebuglevel'
               ]
             },
             {
@@ -91,6 +93,8 @@ export default {
                 'biostar_sdk/bs2_connectdeviceipv6',
                 'biostar_sdk/bs2_connectdeviceviaip',
                 'biostar_sdk/bs2_disconnectdevice',
+                'biostar_sdk/bs2_getdevicetopology',
+                'biostar_sdk/bs2_setdevicetopology',
                 'biostar_sdk/bs2_setkeepalivetimeout',
                 'biostar_sdk/bs2_setnotificationlistener',
                 'biostar_sdk/bs2_setserverport',
@@ -290,6 +294,9 @@ export default {
               },
               items: [
                 'biostar_sdk/bs2_setsslhandler',
+                'biostar_sdk/bs2_setdevicessleventlistener',
+                'biostar_sdk/bs2_getsslhandshaketimeout',
+                'biostar_sdk/bs2_setsslhandshaketimeout',
                 'biostar_sdk/bs2_getsslprotocolversion',
                 'biostar_sdk/bs2_setsslprotocolversion',
                 'biostar_sdk/bs2_getsslfipsmode',
@@ -307,6 +314,7 @@ export default {
               },
               items: [
                 'biostar_sdk/bs2_getuserlist',
+                'biostar_sdk/bs2_getuserdatabaseinfo',
                 'biostar_sdk/bs2_removeuser',
                 'biostar_sdk/bs2_removealluser',
                 'biostar_sdk/bs2_getuserinfos',
@@ -549,6 +557,7 @@ export default {
               items: [
                 'biostar_sdk/bs2_getslavedevice',
                 'biostar_sdk/bs2_setslavedevice',
+                'biostar_sdk/bs2_removeslavedevice',
                 'biostar_sdk/bs2_getslaveexdevice',
                 'biostar_sdk/bs2_setslaveexdevice',
                 'biostar_sdk/bs2_searchdevicescorestation',
@@ -707,6 +716,8 @@ export default {
                     'biostar_sdk/bs2_setdevicezone',
                     'biostar_sdk/bs2_removedevicezone',
                     'biostar_sdk/bs2_removealldevicezone',
+                    'biostar_sdk/bs2_getdevicezoneconfig',
+                    'biostar_sdk/bs2_setdevicezoneconfig',
                     'biostar_sdk/bs2_setdevicezonealarm',
                     'biostar_sdk/bs2_cleardevicezoneaccessrecord',
                     'biostar_sdk/bs2_clearalldevicezoneaccessrecord',

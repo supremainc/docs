@@ -1,0 +1,106 @@
+# BS2_SetDeviceZoneConfig
+
+Sets the Ethernet zones of the device with one structure. All Ethernet zones configured on the device are removed, and then the zones in `config` are set.
+
+:::caution
+
+This function performs [BS2_RemoveAllDeviceZone](bs2_removealldevicezone) and [BS2_SetDeviceZone](bs2_setdevicezone) in turn. If setting fails after the removal succeeded, no Ethernet zone is left on the device, so be sure to check the return value.
+
+:::
+
+## Supported devices
+
+* BioStation 2 (1.5.0 only)
+
+* BioStation A2 (1.4.0 only)
+
+* BioEntry P2 (1.0.0 only)
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_SetDeviceZoneConfig(void* context, BS2_DEVICE_ID deviceId, const BS2DeviceZoneConfig* config);
+```
+
+:::info
+
+[See BS2DeviceZoneConfig Structure](bs2_getdevicezoneconfig#bs2devicezoneconfig)
+
+:::
+
+## Parameter
+
+- [In] `context` : Context
+
+- [In] `deviceId` : Device identifier
+
+- [In] `config` : Zones to set. The first `numOfZones` items of `zone` are set.
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned. If there is an error, the corresponding error code will be returned.
+
+`BS_SDK_ERROR_NULL_POINTER` is returned when `context` or `config` is `NULL`.
+
+The other error codes are the same as those of [BS2_RemoveAllDeviceZone](bs2_removealldevicezone) or [BS2_SetDeviceZone](bs2_setdevicezone).
+
+## Sample Code
+
+```cpp title='C++'
+int setDeviceZoneConfig(void* context, BS2_DEVICE_ID deviceId)
+{
+    // Start from the current zones.
+    BS2DeviceZoneConfig config;
+    memset(&config, 0x0, sizeof(config));
+
+    int sdkResult = BS2_GetDeviceZoneConfig(context, deviceId, &config);
+    if (BS_SDK_SUCCESS != sdkResult)
+        return sdkResult;
+
+    // Disable every zone, then write all zones back.
+    for (int idx = 0; idx < config.numOfZones && idx < BS2_MAX_DEVICE_ZONE; idx++)
+        config.zone[idx].enable = 0;
+
+    // The zones on the device are removed first: if this call fails, check which zones are left.
+    sdkResult = BS2_SetDeviceZoneConfig(context, deviceId, &config);
+    if (BS_SDK_SUCCESS != sdkResult)
+        printf("BS2_SetDeviceZoneConfig call failed: %d\n", sdkResult);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+void setDeviceZoneConfig(IntPtr sdkContext, UInt32 deviceID)
+{
+    // Start from the current zones.
+    BS2DeviceZoneConfig config;
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_GetDeviceZoneConfig(sdkContext, deviceID, out config);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    {
+        Console.WriteLine("Got error({0}).", result);
+        return;
+    }
+
+    // Disable every zone, then write all zones back.
+    for (int idx = 0; idx < config.numOfZones && idx < config.zone.Length; idx++)
+        config.zone[idx].enable = 0;
+
+    // The zones on the device are removed first: if this call fails, check which zones are left.
+    result = (BS2ErrorCode)API.BS2_SetDeviceZoneConfig(sdkContext, deviceID, ref config);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+        Console.WriteLine("Got error({0}).", result);
+}
+```
+
+## See Also
+
+[BS2_GetDeviceZoneConfig](bs2_getdevicezoneconfig)
+
+[BS2_GetAllDeviceZone](bs2_getalldevicezone)
+
+[BS2_SetDeviceZone](bs2_setdevicezone)
+
+[BS2_RemoveAllDeviceZone](bs2_removealldevicezone)

@@ -1,0 +1,74 @@
+# BS2_SetDebugLevel
+
+<Dep>[Deprecated]</Dep>
+
+Registers the callback function that is called when debug information occurs.
+
+* This function is <Dep>deprecated</Dep>. Use [BS2_SetDebugFileLogEx](bs2_setdebugfilelogex), which writes the debug information to a file.
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_SetDebugLevel(CBDebugPrint ptrCBDebugPrint, uint32_t debugLevel);
+```
+
+## Parameter
+
+- [In] `ptrCBDebugPrint` : Callback function that is called when debug information occurs
+
+- [In] `debugLevel` : Value that selects the debug information to output. The values are the same as `module` of [BS2_SetDebugFileLogEx](bs2_setdebugfilelogex); specify `DEBUG_MODULE_ALL` (0xFFFFFFFF) to output all information.
+
+## Callback Function
+
+```cpp
+typedef void (*CBDebugPrint)(char* msg);
+```
+
+- `msg` : Debug message. It is valid only while the callback function is being called.
+
+## Return Value
+
+`BS_SDK_SUCCESS` is always returned.
+
+## Sample Code
+
+```cpp title='C++'
+void onDebugMessage(char* msg)
+{
+    // msg is valid only during this callback.
+    printf("%s", msg);
+}
+
+int setDebugLevel()
+{
+    // Deprecated: new applications should use BS2_SetDebugFileLogEx.
+    return BS2_SetDebugLevel(onDebugMessage, DEBUG_MODULE_ALL);
+}
+```
+
+```csharp title='C#'
+private API.CBDebugPrint cbDebugPrint = null;       // To prevent garbage collection
+
+void onDebugMessage(string msg)
+{
+    Console.Write(msg);
+}
+
+void setDebugLevel()
+{
+    // Deprecated: new applications should use BS2_SetDebugFileLogEx.
+    // 0xFFFFFFFF : all information (DEBUG_MODULE_ALL)
+    cbDebugPrint = new API.CBDebugPrint(onDebugMessage);
+    API.BS2_SetDebugLevel(cbDebugPrint, 0xFFFFFFFF);
+}
+```
+
+## See Also
+
+[BS2_SetDebugFileLogEx](bs2_setdebugfilelogex)
+
+[BS2_SetDebugFileLog](bs2_setdebugfilelog)
+
+[BS2_SetDebugExCallback](bs2_setdebugexcallback)

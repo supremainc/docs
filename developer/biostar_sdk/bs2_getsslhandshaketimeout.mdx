@@ -1,0 +1,79 @@
+# BS2_GetSSLHandshakeTimeout
+
+SSL 연결을 맺을 때 handshake가 끝나기를 기다리는 제한 시간을 가져옵니다.
+
+## 함수
+
+```cpp
+#include "BS_API.h"
+
+int BS2_GetSSLHandshakeTimeout(void* context, uint32_t* second);
+```
+
+## 파라미터
+
+- [In] `context` : Context
+
+- [Out] `second` : 제한 시간을 저장할 포인터. 단위는 밀리초(ms)입니다.
+
+:::info
+
+기본 값은 20000(20초)입니다.
+
+:::
+
+## 반환 값
+
+성공적으로 수행될 경우 `BS_SDK_SUCCESS`를 반환하고, 에러가 발생할 경우 상응하는 에러 코드를 반환합니다.
+
+`context` 또는 `second`가 `NULL`이면 `BS_SDK_ERROR_NULL_POINTER`를 반환합니다.
+
+## 샘플 코드
+
+```cpp title='C++'
+int getSSLHandshakeTimeout(void* context)
+{
+    uint32_t timeout = 0;
+
+    int sdkResult = BS2_GetSSLHandshakeTimeout(context, &timeout);
+    if (BS_SDK_SUCCESS != sdkResult)
+    {
+        printf("BS2_GetSSLHandshakeTimeout call failed: %d\n", sdkResult);
+        return sdkResult;
+    }
+
+    // Milliseconds. 20000 unless it was changed with BS2_SetSSLHandshakeTimeout.
+    printf("SSL handshake timeout : %u ms\n", timeout);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+// The C# wrapper of the example (SFApi.cs) does not declare this function: declare it in your application.
+[DllImport("BS_SDK_V2.dll", CallingConvention = CallingConvention.Cdecl)]
+extern static int BS2_GetSSLHandshakeTimeout(IntPtr context, out UInt32 second);
+
+void getSSLHandshakeTimeout(IntPtr sdkContext)
+{
+    UInt32 timeout = 0;
+
+    BS2ErrorCode result = (BS2ErrorCode)BS2_GetSSLHandshakeTimeout(sdkContext, out timeout);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    {
+        Console.WriteLine("Got error({0}).", result);
+        return;
+    }
+
+    // Milliseconds. 20000 unless it was changed with BS2_SetSSLHandshakeTimeout.
+    Console.WriteLine("SSL handshake timeout : {0} ms", timeout);
+}
+```
+
+## 함께 보기
+
+[BS2_SetSSLHandshakeTimeout](bs2_setsslhandshaketimeout)
+
+[BS2_SetSSLHandler](bs2_setsslhandler)
+
+[BS2_SetDeviceSearchingTimeout](bs2_setdevicesearchingtimeout)

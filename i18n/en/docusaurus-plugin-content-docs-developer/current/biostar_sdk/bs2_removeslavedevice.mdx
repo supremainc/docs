@@ -1,0 +1,65 @@
+# BS2_RemoveSlaveDevice
+
+Removes a device from the device list that the SDK manages. Use it to clear the information of a slave device that is no longer used from the context.
+
+:::info
+
+This function does not communicate with the device and does not change the RS485 configuration stored on the master device. To disconnect a slave device from the master device, use [BS2_SetSlaveDevice](bs2_setslavedevice).
+
+:::
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_RemoveSlaveDevice(void* context, BS2_DEVICE_ID deviceId);
+```
+
+## Parameter
+
+- [In] `context` : Context
+
+- [In] `deviceId` : Identifier of the device to remove
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned. If there is an error, the corresponding error code will be returned.
+
+`BS_SDK_ERROR_NULL_POINTER` is returned when `context` is `NULL`.
+
+`BS_SDK_SUCCESS` is also returned when `deviceId` is not in the device list.
+
+## Sample Code
+
+```cpp title='C++'
+int removeSlaveDevice(void* context, BS2_DEVICE_ID slaveId)
+{
+    // Only the device list of the SDK changes. Nothing is sent to the master device.
+    int sdkResult = BS2_RemoveSlaveDevice(context, slaveId);
+    if (BS_SDK_SUCCESS != sdkResult)
+        printf("BS2_RemoveSlaveDevice call failed: %d\n", sdkResult);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+// The C# wrapper of the example (SFApi.cs) does not declare this function: declare it in your application.
+[DllImport("BS_SDK_V2.dll", CallingConvention = CallingConvention.Cdecl)]
+extern static int BS2_RemoveSlaveDevice(IntPtr context, UInt32 deviceId);
+
+void removeSlaveDevice(IntPtr sdkContext, UInt32 slaveID)
+{
+    // Only the device list of the SDK changes. Nothing is sent to the master device.
+    BS2ErrorCode result = (BS2ErrorCode)BS2_RemoveSlaveDevice(sdkContext, slaveID);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+        Console.WriteLine("Got error({0}).", result);
+}
+```
+
+## See Also
+
+[BS2_GetSlaveDevice](bs2_getslavedevice)
+
+[BS2_SetSlaveDevice](bs2_setslavedevice)

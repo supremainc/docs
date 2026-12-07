@@ -1,0 +1,74 @@
+# BS2_SetDebugLevel
+
+<Dep>[지원 중단]</Dep>
+
+디버그 정보가 발생했을 때 호출되는 콜백 함수를 등록합니다.
+
+* 이 함수는 <Dep>지원 중단</Dep>되었습니다. 디버그 정보를 파일로 기록하는 [BS2_SetDebugFileLogEx](bs2_setdebugfilelogex)를 사용하십시오.
+
+## 함수
+
+```cpp
+#include "BS_API.h"
+
+int BS2_SetDebugLevel(CBDebugPrint ptrCBDebugPrint, uint32_t debugLevel);
+```
+
+## 파라미터
+
+- [In] `ptrCBDebugPrint` : 디버그 정보가 발생했을 때 호출되는 콜백 함수
+
+- [In] `debugLevel` : 출력할 디버그 정보를 지정하는 값. 값은 [BS2_SetDebugFileLogEx](bs2_setdebugfilelogex)의 `module`과 같으며, 모든 정보를 출력하려면 `DEBUG_MODULE_ALL`(0xFFFFFFFF)을 지정합니다.
+
+## 콜백 함수
+
+```cpp
+typedef void (*CBDebugPrint)(char* msg);
+```
+
+- `msg` : 디버그 메시지. 콜백 함수가 호출되는 동안에만 유효합니다.
+
+## 반환 값
+
+항상 `BS_SDK_SUCCESS`를 반환합니다.
+
+## 샘플 코드
+
+```cpp title='C++'
+void onDebugMessage(char* msg)
+{
+    // msg is valid only during this callback.
+    printf("%s", msg);
+}
+
+int setDebugLevel()
+{
+    // Deprecated: new applications should use BS2_SetDebugFileLogEx.
+    return BS2_SetDebugLevel(onDebugMessage, DEBUG_MODULE_ALL);
+}
+```
+
+```csharp title='C#'
+private API.CBDebugPrint cbDebugPrint = null;       // To prevent garbage collection
+
+void onDebugMessage(string msg)
+{
+    Console.Write(msg);
+}
+
+void setDebugLevel()
+{
+    // Deprecated: new applications should use BS2_SetDebugFileLogEx.
+    // 0xFFFFFFFF : all information (DEBUG_MODULE_ALL)
+    cbDebugPrint = new API.CBDebugPrint(onDebugMessage);
+    API.BS2_SetDebugLevel(cbDebugPrint, 0xFFFFFFFF);
+}
+```
+
+## 함께 보기
+
+[BS2_SetDebugFileLogEx](bs2_setdebugfilelogex)
+
+[BS2_SetDebugFileLog](bs2_setdebugfilelog)
+
+[BS2_SetDebugExCallback](bs2_setdebugexcallback)

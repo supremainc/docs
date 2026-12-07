@@ -1,0 +1,72 @@
+# BS2_SetMaxConnectThreadCount
+
+Specifies the maximum number of threads that handle device connections. The value can be increased when connection handling is delayed because many devices connect at the same time.
+
+The number of threads that handle events is specified separately with [BS2_SetMaxThreadCount](bs2_setmaxthreadcount).
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_SetMaxConnectThreadCount(void* context, uint32_t maxThreadCount);
+```
+
+## Parameter
+
+- [In] `context` : Context
+
+- [In] `maxThreadCount` : Maximum number of connection threads. The value must be 1 or greater.
+
+:::info
+
+The default value is 8.
+
+When it is specified before [BS2_Initialize](bs2_initialize) is called, the threads are created with that number at initialization. When it is specified after initialization, the number of threads is adjusted immediately.
+
+:::
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned. If there is an error, the corresponding error code will be returned.
+
+- `BS_SDK_ERROR_NULL_POINTER` : `context` is `NULL`
+
+- `BS_SDK_ERROR_INVALID_PARAM` : `maxThreadCount` is 0
+
+## Sample Code
+
+```cpp title='C++'
+void* context = BS2_AllocateContext();
+
+// Before BS2_Initialize: the SDK starts with 16 connection threads.
+int sdkResult = BS2_SetMaxConnectThreadCount(context, 16);
+if (BS_SDK_SUCCESS != sdkResult)
+    printf("BS2_SetMaxConnectThreadCount call failed: %d\n", sdkResult);
+
+sdkResult = BS2_Initialize(context);
+```
+
+```csharp title='C#'
+// The C# wrapper of the example (SFApi.cs) does not declare this function: declare it in your application.
+[DllImport("BS_SDK_V2.dll", CallingConvention = CallingConvention.Cdecl)]
+extern static int BS2_SetMaxConnectThreadCount(IntPtr context, UInt32 maxThreadCount);
+
+void initializeSDK()
+{
+    IntPtr sdkContext = API.BS2_AllocateContext();
+
+    // Before BS2_Initialize: the SDK starts with 16 connection threads.
+    BS2ErrorCode result = (BS2ErrorCode)BS2_SetMaxConnectThreadCount(sdkContext, 16);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+        Console.WriteLine("Got error({0}).", result);
+
+    result = (BS2ErrorCode)API.BS2_Initialize(sdkContext);
+}
+```
+
+## See Also
+
+[BS2_SetMaxThreadCount](bs2_setmaxthreadcount)
+
+[BS2_Initialize](bs2_initialize)

@@ -1,0 +1,79 @@
+# BS2_GetSSLHandshakeTimeout
+
+Gets the time limit that the SDK waits for the handshake to finish when an SSL connection is made.
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_GetSSLHandshakeTimeout(void* context, uint32_t* second);
+```
+
+## Parameter
+
+- [In] `context` : Context
+
+- [Out] `second` : Pointer to store the time limit. The unit is milliseconds (ms).
+
+:::info
+
+The default value is 20000 (20 seconds).
+
+:::
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned. If there is an error, the corresponding error code will be returned.
+
+`BS_SDK_ERROR_NULL_POINTER` is returned when `context` or `second` is `NULL`.
+
+## Sample Code
+
+```cpp title='C++'
+int getSSLHandshakeTimeout(void* context)
+{
+    uint32_t timeout = 0;
+
+    int sdkResult = BS2_GetSSLHandshakeTimeout(context, &timeout);
+    if (BS_SDK_SUCCESS != sdkResult)
+    {
+        printf("BS2_GetSSLHandshakeTimeout call failed: %d\n", sdkResult);
+        return sdkResult;
+    }
+
+    // Milliseconds. 20000 unless it was changed with BS2_SetSSLHandshakeTimeout.
+    printf("SSL handshake timeout : %u ms\n", timeout);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+// The C# wrapper of the example (SFApi.cs) does not declare this function: declare it in your application.
+[DllImport("BS_SDK_V2.dll", CallingConvention = CallingConvention.Cdecl)]
+extern static int BS2_GetSSLHandshakeTimeout(IntPtr context, out UInt32 second);
+
+void getSSLHandshakeTimeout(IntPtr sdkContext)
+{
+    UInt32 timeout = 0;
+
+    BS2ErrorCode result = (BS2ErrorCode)BS2_GetSSLHandshakeTimeout(sdkContext, out timeout);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    {
+        Console.WriteLine("Got error({0}).", result);
+        return;
+    }
+
+    // Milliseconds. 20000 unless it was changed with BS2_SetSSLHandshakeTimeout.
+    Console.WriteLine("SSL handshake timeout : {0} ms", timeout);
+}
+```
+
+## See Also
+
+[BS2_SetSSLHandshakeTimeout](bs2_setsslhandshaketimeout)
+
+[BS2_SetSSLHandler](bs2_setsslhandler)
+
+[BS2_SetDeviceSearchingTimeout](bs2_setdevicesearchingtimeout)

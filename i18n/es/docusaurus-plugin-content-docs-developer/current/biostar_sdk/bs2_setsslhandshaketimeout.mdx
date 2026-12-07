@@ -1,0 +1,88 @@
+# BS2_SetSSLHandshakeTimeout
+
+Sets the time limit that the SDK waits for the handshake to finish when an SSL connection is made. The value can be increased when SSL connections fail because the network is slow or the device answers late.
+
+The value applies to the SSL connections started after the call.
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_SetSSLHandshakeTimeout(void* context, uint32_t second);
+```
+
+## Parameter
+
+- [In] `context` : Context
+
+- [In] `second` : Time limit. The unit is milliseconds (ms), and the value must be 1 or greater.
+
+:::info
+
+The default value is 20000 (20 seconds).
+
+:::
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned. If there is an error, the corresponding error code will be returned.
+
+- `BS_SDK_ERROR_NULL_POINTER` : `context` is `NULL`
+
+- `BS_SDK_ERROR_INVALID_PARAM` : `second` is 0
+
+## Sample Code
+
+```cpp title='C++'
+int setSSLHandshakeTimeout(void* context)
+{
+    // Milliseconds: wait up to 30 seconds for the SSL handshake.
+    int sdkResult = BS2_SetSSLHandshakeTimeout(context, 30000);
+    if (BS_SDK_SUCCESS != sdkResult)
+    {
+        printf("BS2_SetSSLHandshakeTimeout call failed: %d\n", sdkResult);
+        return sdkResult;
+    }
+
+    uint32_t timeout = 0;
+    sdkResult = BS2_GetSSLHandshakeTimeout(context, &timeout);
+    if (BS_SDK_SUCCESS == sdkResult)
+        printf("SSL handshake timeout : %u ms\n", timeout);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+// The C# wrapper of the example (SFApi.cs) does not declare these functions: declare them in your application.
+[DllImport("BS_SDK_V2.dll", CallingConvention = CallingConvention.Cdecl)]
+extern static int BS2_GetSSLHandshakeTimeout(IntPtr context, out UInt32 second);
+
+[DllImport("BS_SDK_V2.dll", CallingConvention = CallingConvention.Cdecl)]
+extern static int BS2_SetSSLHandshakeTimeout(IntPtr context, UInt32 second);
+
+void setSSLHandshakeTimeout(IntPtr sdkContext)
+{
+    // Milliseconds: wait up to 30 seconds for the SSL handshake.
+    BS2ErrorCode result = (BS2ErrorCode)BS2_SetSSLHandshakeTimeout(sdkContext, 30000);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    {
+        Console.WriteLine("Got error({0}).", result);
+        return;
+    }
+
+    UInt32 timeout = 0;
+    result = (BS2ErrorCode)BS2_GetSSLHandshakeTimeout(sdkContext, out timeout);
+    if (result == BS2ErrorCode.BS_SDK_SUCCESS)
+        Console.WriteLine("SSL handshake timeout : {0} ms", timeout);
+}
+```
+
+## See Also
+
+[BS2_GetSSLHandshakeTimeout](bs2_getsslhandshaketimeout)
+
+[BS2_SetSSLHandler](bs2_setsslhandler)
+
+[BS2_SetDeviceSearchingTimeout](bs2_setdevicesearchingtimeout)

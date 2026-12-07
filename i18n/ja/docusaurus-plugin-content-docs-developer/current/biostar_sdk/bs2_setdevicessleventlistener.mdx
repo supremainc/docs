@@ -1,0 +1,98 @@
+# BS2_SetDeviceSSLEventListener
+
+Registers the callback function that is notified of the result when the SDK has sent the root CA to a device.
+
+When a device that is not using SSL communication connects while SSL communication is set with [BS2_SetSSLHandler](bs2_setsslhandler), the SDK sends the root CA file obtained through the `GetRootCaFilePath` callback function to the device. The callback function registered with this function is called each time a transfer ends, so it shows which devices have been switched to SSL communication.
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_SetDeviceSSLEventListener(void* context, OnSendRootCA ptrSendRootCA);
+```
+
+## Parameter
+
+- [In] `context` : Context
+
+- [In] `ptrSendRootCA` : Callback function that is notified of the result of sending the root CA. `NULL` removes the registration.
+
+## Callback Function
+
+```cpp
+typedef void (*OnSendRootCA)(BS2_DEVICE_ID deviceId, int result);
+```
+
+- `deviceId` : Identifier of the device the root CA was sent to
+
+- `result` : Result of the transfer. `BS_SDK_SUCCESS` on success, the corresponding error code on failure.
+
+:::info
+
+If devices that are already connected and already have a root CA exist when the callback function is registered, a notification whose `result` is `BS_SDK_SUCCESS` is delivered for each of them immediately.
+
+:::
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned. If there is an error, the corresponding error code will be returned.
+
+`BS_SDK_ERROR_NULL_POINTER` is returned when `context` is `NULL`.
+
+## Sample Code
+
+```cpp title='C++'
+void onSendRootCA(BS2_DEVICE_ID deviceId, int result)
+{
+    printf("Root CA sent - device : %u, result : %d\n", deviceId, result);
+}
+
+int setSSLHandler(void* context)
+{
+    // Certificate callbacks as for any SSL connection.
+    int sdkResult = BS2_SetSSLHandler(context, preferMethod, getRootCaFilePath, getServerCaFilePath, getServerPrivateKeyFilePath, getPassword, onErrorOccured);
+    if (BS_SDK_SUCCESS != sdkResult)
+    {
+        printf("BS2_SetSSLHandler call failed: %d\n", sdkResult);
+        return sdkResult;
+    }
+
+    sdkResult = BS2_SetDeviceSSLEventListener(context, onSendRootCA);
+    if (BS_SDK_SUCCESS != sdkResult)
+        printf("BS2_SetDeviceSSLEventListener call failed: %d\n", sdkResult);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+// Declared here with both parameters of the native callback (deviceId, result).
+[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+delegate void OnSendRootCA(UInt32 deviceId, int result);
+
+[DllImport("BS_SDK_V2.dll", CallingConvention = CallingConvention.Cdecl)]
+extern static int BS2_SetDeviceSSLEventListener(IntPtr context, OnSendRootCA cbOnSendRootCA);
+
+private OnSendRootCA cbOnSendRootCA = null;         // To prevent garbage collection
+
+void onSendRootCA(UInt32 deviceId, int result)
+{
+    Console.WriteLine("Root CA sent - device : {0}, result : {1}", deviceId, (BS2ErrorCode)result);
+}
+
+void setDeviceSSLEventListener(IntPtr sdkContext)
+{
+    // Call it after BS2_SetSSLHandler.
+    cbOnSendRootCA = new OnSendRootCA(onSendRootCA);
+    BS2ErrorCode result = (BS2ErrorCode)BS2_SetDeviceSSLEventListener(sdkContext, cbOnSendRootCA);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+        Console.WriteLine("BS2_SetDeviceSSLEventListener failed with : {0}", result);
+}
+```
+
+## See Also
+
+[BS2_SetSSLHandler](bs2_setsslhandler)
+
+[BS2_DisableSSL](bs2_disablessl)
