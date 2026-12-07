@@ -1,0 +1,56 @@
+---
+id: ig-post-installation
+title: インストール後のサービス制御
+description: インストール後に C•CURE Connector for Device Hub Windows サービスを開始または停止する方法について説明します。
+keywords:
+  - C-CURE Connector
+  - Windows サービス
+  - services.msc
+---
+
+インストール後、C•CURE Connector for Device Hub は Windows サービスとして利用できます。必要に応じて、Windows サービス（services.msc）を使用してコネクタを開始または停止できます。
+
+<Image src='/img/integration/ccure/connector/windows-services.png' width={800} alone />
+
+*図 8 - Windows サービス内の C•CURE Connector for Device Hub*
+
+<Table>
+<Thead>
+<Row>
+<Th>項目</Th>
+<Th>表示値</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Windows サービス</Td>
+<Td>C•CURE Connector for Device Hub</Td>
+</Row>
+<Row>
+<Td>スタートアップの種類</Td>
+<Td>自動</Td>
+</Row>
+<Row>
+<Td>ログオン アカウント</Td>
+<Td>ローカル システム</Td>
+</Row>
+</Tbody>
+</Table>
+
+## サービスを開始または停止する
+
+1. <kbd>Windows + R</kbd> を押し、services.msc と入力して、Enter キーを押します。
+
+2. サービス一覧で、C•CURE Connector for Device Hub を探します。
+
+3. コネクタを開始するには、サービスを右クリックして［開始］を選択します。
+
+4. コネクタを停止するには、サービスを右クリックして［停止］を選択します。
+
+5. サービスが実行中かどうかを確認するには、［状態］列を確認します。
+
+:::info
+
+セットアップ中に「インストール後に Windows サービスを開始する」が選択されていた場合、インストール完了時点ですでにコネクタが実行されている可能性があります。
+
+:::

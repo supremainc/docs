@@ -1,0 +1,161 @@
+---
+id: users
+title: Usuarios
+description: Describe cómo buscar usuarios, editar la información del usuario e inscribir credenciales de PIN, huella digital, rostro, tarjeta y QR, incluida la inscripción desde las páginas de personal del plugin de ACM.
+keywords:
+  - Usuarios
+  - Credencial
+  - PIN
+  - Huella
+  - Rostro
+  - Tarjeta
+  - QR
+  - Plugin de ACM
+---
+
+Use **Users** para abrir personas que ya están en el sistema, actualizar sus datos e inscribir credenciales (PIN, tarjeta, huella digital, rostro, QR).
+
+En la mayoría de los sitios, el conector de ACM crea a las personas. Device Hub se usa para actualizarlas e inscribir credenciales.
+
+Algunas compilaciones también permiten crear y eliminar usuarios desde la app (**+ Add user** en la lista, **Delete selected** y **Delete user** en la página de la persona). Las compilaciones predeterminadas ocultan esas acciones porque el ACM crea a las personas.
+
+Actualmente, la página del usuario muestra las secciones **Information** y **Credential**. **Permission** (grupos de acceso) está oculta en la compilación predeterminada.
+
+La lista de Users tiene ID, nombre, vigencia y credenciales. No muestra una columna de Access Group.
+
+<Image src='/img/integration/ccure/admin-guide/users-list.png' className='none' width={800} alone />
+
+*Figura 5 — Lista de usuarios*
+
+## Lista de usuarios
+
+1. Abra **Users**.
+
+2. Busque por ID o nombre si necesita acotar la lista.
+
+3. Opcionalmente, active el filtro **Photo error** para mostrar solo a las personas cuya foto de perfil no pudo extraer la plantilla facial (con `photo_error` configurado).
+
+4. Haga clic en una fila para abrir a esa persona.
+
+## Detalle del usuario
+
+<Image src='/img/integration/ccure/admin-guide/user-detail.png' className='none' width={800} alone />
+
+*Figura 6 — Detalle del usuario*
+
+Abra una persona de la lista. Use **Jump to** para moverse entre **Information** y **Credential**.
+
+### Información
+
+<Table>
+<Thead>
+<Row>
+<Th>Elemento</Th>
+<Th>Descripción</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Photo**</Td>
+<Td>Cargue una foto de perfil (JPG / PNG / WEBP). Después de cargarla, el servicio puede generar una plantilla facial cuando haya un dispositivo con capacidad facial disponible. Si eso se queda atascado o falla, haga clic en **Retry face extraction**. También puede **Replace photo** o **Remove**.</Td>
+</Row>
+<Row>
+<Td>**User ID**</Td>
+<Td>Se establece cuando se creó la persona — no se puede cambiar después.</Td>
+</Row>
+<Row>
+<Td>**Name**</Td>
+<Td>Cuando se registra un conector, el nombre no se puede cambiar. Cuando no haya ningún conector registrado, edite el nombre y guarde.</Td>
+</Row>
+<Row>
+<Td>**Period start / end**</Td>
+<Td>Ventana de validez opcional. Deje un lado vacío para que no haya límite; el lector muestra ese lado vacío como 1970-01-01. Después de establecer una fecha, puede cambiarla por otro día, pero no puede borrarla. Fuera de esta ventana, la persona no puede autenticarse.</Td>
+</Row>
+</Tbody>
+</Table>
+
+### Credencial
+
+Inscriba los factores de autenticación en **Credential**.
+
+#### PIN
+
+1. Abra **Credential** → **PIN**.
+
+2. Ingrese un PIN (al menos cuatro dígitos) y confírmelo.
+
+3. Haga clic en **Save PIN**.
+
+#### Modo Aut
+
+Elija cómo se autentica esta persona (solo tarjeta, tarjeta + huella digital y otros modos que se muestran en pantalla).
+
+#### Huella
+
+1. Abra **Fingerprint** y haga clic en **+ Fingerprint** (o abra una ranura existente).
+
+2. Seleccione un dispositivo en línea compatible con huellas digitales.
+
+3. Configure **Quality** (rango **20–90**, valor predeterminado **60**). Las plantillas por debajo de este puntaje se rechazan durante la inscripción. La configuración predeterminada del sitio está en **Settings** → **Fingerprint** → **Minimum quality**.
+
+4. Elija una ranura de dedo. Haga clic en **Scan**, coloque el mismo dedo en el dispositivo dos veces y luego haga clic en **Enroll**.
+
+5. Si esta persona no tiene tarjeta, **Create a virtual card** está en la parte inferior derecha, antes de **Cancel** y **Enroll**, y está seleccionada. Déjela seleccionada para agregar un número de tarjeta junto con la huella digital. Desmárquela para inscribir solo la huella digital. La casilla se oculta cuando la persona ya tiene una tarjeta. Pase el cursor sobre el ícono **i** junto a ella: al autenticarse, es posible que el dispositivo deba enviar un número de tarjeta al controlador. También puede agregar una tarjeta a este usuario más adelante.
+
+6. Use **Delete** para borrar una ranura o **+ Add** para otro dedo (dentro de las ranuras permitidas).
+
+7. Haga clic en **Cancel** para cerrar sin guardar un escaneo que aún no se ha inscrito.
+
+#### Rostro
+
+1. Abre **Face**.
+
+2. Selecciona un dispositivo en línea compatible con reconocimiento facial.
+
+3. Inicia el escaneo y sigue las indicaciones en pantalla.
+
+4. Si esta persona no tiene tarjeta, **Create a virtual card** está en la parte inferior derecha, antes de **Cancel** y **Scan**, y está seleccionada. Déjala seleccionada para agregar un número de tarjeta junto con el rostro. Desmárcala para registrar solo el rostro. La casilla se oculta cuando la persona ya tiene una tarjeta. Pase el cursor sobre el ícono **i** junto a ella: al autenticarse, es posible que el dispositivo deba enviar un número de tarjeta al controlador. También puede agregar una tarjeta a este usuario más adelante.
+
+5. También puedes registrar el rostro desde una foto de perfil en **Information** de BioStation 3 y BioEntry W3. Ese flujo mediante foto no crea una plantilla de FaceStation F2.
+
+**FaceStation F2** usa plantillas faciales versión 2. Un rostro registrado en un FSF2 funciona en BioStation 3, pero un rostro registrado en BioStation 3 no se autentica en un FSF2. El FSF2 puede indicar que identificó al usuario correctamente, pero no que está autenticado. Selecciona el FaceStation F2 como escáner y vuelve a registrar el rostro en ese dispositivo. El cuadro de diálogo de registro muestra este recordatorio cuando se selecciona un FSF2.
+
+#### Tarjeta
+
+1. Abre **Card** y haz clic en **+ Card**.
+
+2. Elige **Card Type**: **CSN**, **Wiegand** o **Smart Card**. **Smart Card** registra una **Secure Credential Card**. Luego elige **Register by Device**, **Enter Manually** o **Assign Card**. Secure Credential solo usa **Register by Device**. Device Hub no ofrece una lectura separada de los datos que ya están codificados dentro del chip.
+
+3. Para **Register by Device**, selecciona un dispositivo en línea y escanea cuando se te indique. Para **Wiegand**, selecciona el dispositivo con puerto Wiegand (por ejemplo, un N2 en un BS3 **Wiegand In**), no el dispositivo principal. El escaneo usa ese ID de Wiegand; si seleccionas el dispositivo principal, se abre el panel de registro del dispositivo principal. No elijas un **Card Data Format**: el dispositivo informa el formato a partir de la pasada de la tarjeta.
+
+4. Para **Enter Manually** en una tarjeta Wiegand, elige **Card Data Format** y luego ingresa Facility Code y Card ID según lo requiera el formato.
+
+5. Para tarjetas inteligentes Secure, primero configura el diseño de la tarjeta inteligente en **Settings** → **Smart Card**; luego borra y escribe según indique la pantalla. Algunos diseños también requieren huellas dactilares. La tarjeta se guarda en el registro de la persona.
+
+6. Para eliminar una tarjeta de la persona, haz clic en **Delete** en la fila de esa tarjeta.
+
+El formato de tarjeta del dispositivo se configura en **Settings** → **Card** (CSN byte order, data type, Use Wiegand format), **Settings** → **Smart Card** (smart card byte order, Format ID, keys, and layout) y **Settings** → **Wiegand**, luego **Apply to devices**. Después de eso, Biosync Service almacena `device.card_config` y `device.wiegand_config`. **+ Card** usa los formatos Wiegand y el campo CSN byte order del dispositivo seleccionado cuando esos campos están presentes; de lo contrario, usa Settings. El formato de salida Wiegand por dispositivo está en **Devices** → ese dispositivo → **Wiegand**. Este flujo asigna una credencial a la persona.
+
+Si un escaneo no devuelve datos utilizables, vuelve a escanear. Elimina las entradas de tarjeta incompletas o erróneas antes de volver a intentar una ranura.
+
+#### QR / Código de barras
+
+1. Abre **QR / Código de barras**.
+
+2. Crea una credencial QR de estilo BioStar o genérica como se muestra en pantalla.
+
+3. Haz clic en **Issue QR**.
+
+#### Nivel Seguridad
+
+Cambia el nivel de seguridad de coincidencia 1:1 si tu sitio necesita algo más fuerte o más débil que el valor predeterminado del dispositivo.
+
+## Inscripción en una ventana independiente
+
+En el Desktop Client, la inscripción de huella dactilar, rostro, tarjeta o QR puede abrirse en su propia ventana. En un navegador, el mismo flujo suele abrirse como un cuadro de diálogo. Completa las indicaciones y luego cierra la ventana o el cuadro de diálogo. La página del usuario se actualiza cuando la inscripción se realiza correctamente.
+
+## Plugin de ACM (página de personal) {/* #acm-plugin */}
+
+C-CURE, Genetec y otros plugins de ACM pueden abrir Device Hub en una vista web de personal para una sola persona (sin encabezado de la aplicación ni barra lateral). Esa página es la misma sección **Credential** que en **Users**.
+
+Ahí puedes inscribir PIN, huella dactilar, rostro y tarjetas. Para tarjetas, usa **+ Card** para inscribir y **Delete** para eliminar una tarjeta de la persona — las mismas acciones que en la página de usuario del Desktop Client.

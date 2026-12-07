@@ -1,0 +1,335 @@
+---
+id: getting-started
+title: はじめに
+description: 前提条件、Desktop Client のインストールとアンインストール、初回起動時の接続および TLS 設定、C-CURE 用プラグインの HTTPS 証明書、サインイン、メイン画面レイアウト、役割について説明します。
+keywords:
+  - はじめに
+  - インストール
+  - TLS
+  - 証明書
+  - サインイン
+  - サーバー
+  - 役割
+---
+
+## 使用前に
+
+1. **Device Hub Biosync Service** (`biosync-services`) がインストールされ、稼働しており、このコンピューターからネットワーク経由で到達可能であること (通常の LAN/WAN 接続があること。Desktop Client PC とサービスの間で、Device Hub サービスのホスト/アドレスとポートを開放してください)。
+
+2. Device Hub の **ユーザー名** と **パスワード** をお持ちであること。
+
+3. <Badge only>Optional</Badge> 認証情報の登録やデバイス設定の変更を行う予定がある場合、デバイスの電源が入っており、同一ネットワーク上にあること。
+
+4. <Badge only>Optional</Badge> ACM コネクターとライセンスを管理する必要がある場合、コネクターサービスが稼働していること。
+
+5. <Badge only>Optional, HTTPS only</Badge> サービス PC から Device Hub のルート証明書（`ca.crt`）をコピーできます。[接続と TLS を設定する（初回起動時）](#configure-connection-tls) を参照してください。
+
+## インストールとアンインストール（Desktop Client）
+
+Windows インストーラーでは、現在のユーザーのみにインストールするか、すべてのユーザーにインストールするかを確認されます。 Program Files / ProgramData にインストールするには **管理者権限** が必要です。**すべてのユーザー** を選択して UAC を許可するか、セットアップファイルを右クリックして **管理者として実行** を選択してください。権限昇格を行わない場合、セットアップは途中で失敗するのではなく、エラーで停止します。
+
+**Suprema Device Hub Desktop Client** は専用フォルダー（すべてのユーザーの既定）に配置されます：
+
+`C:\Program Files\Suprema Device Hub\Desktop Client`
+
+これにより、Desktop Client は **Suprema Device Hub** 配下の他の製品（例：CCure コネクター）と分離されます。
+
+インストーラーでは、Device Hub のホスト、ポート、TLS、またはルート証明書の入力は求められません。これらの設定は **初回起動時** に入力します（以下参照）。初回起動後は、プラグインを動作させるために再度開く必要がないよう、Windows がサインイン時に Desktop Client を起動します。
+
+Desktop Client をアンインストールすると：
+
+- Program Files からは、Desktop Client のインストールフォルダーのみが削除されます。
+
+- ユーザーごとのアプリデータが削除されます。これには `%APPDATA%\Suprema Device Hub`（初回実行時の接続設定、サービスの `certs\ca.crt`、およびプラグインの `ui-certs`）が含まれます。
+
+- **Suprema Device Hub** スイート内の他の製品はそのまま残ります。
+
+- Desktop Client に属する `%ProgramData%\BioSync` 配下の共有接続設定は、再インストール時に再びセットアップを表示できるようクリアされます。
+
+- アンインストーラーを実行するアカウントの Windows サインイン時の自動起動設定は削除されます。
+
+インストーラーのビルドまたはカスタマイズについては、プロジェクトのインストーラードキュメントを参照してください。
+
+### 接続とTLSの設定（初回起動時） {/* #configure-connection-tls */}
+
+初回起動時、Desktop Client は Host / IP、Port、任意のTLS、ルート証明書（`ca.crt`）、およびWeb UIポートを設定するセットアップダイアログを表示します。 **Continue** をクリックすると、その接続が保存されます。その後、アプリはプラグインWeb UI用のHTTPS証明書を作成し、選択したWebポートで待ち受けます。
+
+<Image src='/img/integration/ccure/admin-guide/first-launch-setup.png' className='none' width={800} alone />
+
+*Desktop Client セットアップ — ホスト / IP、ポート、Web UI ポート*
+
+#### ルートCAの入手先
+
+**Device Hub Biosync Service** を実行しているコンピューターで、次を開きます：
+
+`C:\ProgramData\biosync-services\certs\ca.crt`
+
+`ProgramData` は既定で非表示です。ファイル エクスプローラーでは、そのパスをアドレス バーに貼り付けるか、**View** で非表示の項目を表示できます。
+
+<Image src='/img/integration/ccure/admin-guide/service-data-folder.png' className='none' width={800} alone />
+
+*Device Hub サービスのデータ フォルダー — **certs** フォルダーを開く*
+
+**ca.crt** のみを選択します。 `ca.key`、`server.crt`、`server.key` はクライアントPCにコピーしないでください。
+
+#### 初回起動時
+
+1. まず **Device Hub Biosync Service** をインストールします（HTTPS を使用する場合、`ca.crt` があらかじめ作成されます）。
+
+2. **Suprema Device Hub Desktop Client** をインストールし、その後起動します。
+
+3. セットアップダイアログで **Host / IP** と **Port** を入力します。
+
+4. サービスが **リモートホスト上** で HTTPS を使用している場合は、**Use TLS / SSL (HTTPS)** を選択します。 **localhost** または **127.0.0.1** の場合、TLS は無効になり、クライアントは証明書なしで HTTP を使用します。
+
+   <Image src='/img/integration/ccure/admin-guide/first-launch-setup-tls.png' className='none' width={800} alone />
+
+   *ルート証明書を選択するには **Use TLS / SSL (HTTPS)** を有効にします*
+
+5. **Choose certificate…** をクリックし、`C:\ProgramData\biosync-services\certs\ca.crt`（またはそのファイルのコピー）を選択します。
+
+   <Image src='/img/integration/ccure/admin-guide/first-launch-setup-certificate-selected.png' className='none' width={800} alone />
+
+   *ルート証明書を選択済み — **Selected： ca.crt***
+
+6. 必要に応じて **Web port** を設定します（既定は `17653`）。
+
+7. 必要に応じて **Test connection** をクリックし、続けて **Continue** をクリックします。
+
+**Continue** をクリックすると、Device Hub への接続が保存されます。リモートの Biosync Service への TLS を有効にした場合、サービスの **ca.crt** は `%APPDATA%\Suprema Device Hub\certs\ca.crt` に保存されます（Desktop Client が CouchDB と通信するために使用します。Windows にはインストールされません）。
+
+その後、Windows は **一度だけ**（ユーザー アカウント制御）Desktop Client のルート CA を信頼されたルートにインストールするよう求めることがあります。これにより、この PC 上のブラウザーや C-CURE が `https://<this-PC>:<web-port>` を信頼できるようになります。 **Yes** を選択してください。以降の起動では、Windows にその CA が存在しない場合（例：信頼されたルートから削除された場合）を除き、再度は確認されません。これは **Choose certificate…** の Biosync Service `ca.crt` ではありません。
+
+### プラグイン / C-CURE HTTPS 証明書（Desktop Client） {/* #plugin-ccure-https-certificate */}
+
+これは、初回起動時に選択した Biosync Service `ca.crt` とは**別の**証明書です。
+
+**Continue** の後、Desktop Client はローカル Web UI（C-CURE webview とブラウザー）用の HTTPS ファイルを作成し、Windows がそれらをまだ信頼していない場合は、ルート CA のインストールを一度だけ求められることがあります。これらは、Desktop Client PC で **Device Hub を実行している Windows ユーザー** の配下に保存されます：
+
+`%APPDATA%\Suprema Device Hub\ui-certs\`
+
+一般的なパス：
+
+`C:\Users\<sign-in name>\AppData\Roaming\Suprema Device Hub\ui-certs\`
+
+<Table>
+<Thead>
+<Row>
+<Th>ファイル</Th>
+<Th>C-CURE サーバーにコピーしますか？</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>`ca.crt`</Td>
+<Td>**Yes** — C-CURE インストーラーが要求するファイルです</Td>
+</Row>
+<Row>
+<Td>`ca.key`</Td>
+<Td>**No** — 秘密鍵のため、Desktop Client PC に保持します</Td>
+</Row>
+<Row>
+<Td>`server.crt`</Td>
+<Td>**No** — この PC 上の Device Hub のみで使用されます</Td>
+</Row>
+<Row>
+<Td>`server.key`</Td>
+<Td>**No** — 秘密鍵のため、この PC に保持します</Td>
+</Row>
+</Tbody>
+</Table>
+
+`AppData` は非表示です。ファイル エクスプローラーで、アドレス バーに `%APPDATA%\\Suprema Device Hub\\ui-certs` を貼り付けます。
+
+その後、UI は選択した Web ポート（既定は `17653`）で **HTTPS** を待ち受けます： `https://<Desktop-Client-LAN-IP>:17653`（例：`https://192.168.1.35:17653/login`）。必ず **https** を使用し、http は使用しないでください。そのポートは Biosync Service HTTPS（多くの場合 `8443` または `6984`）では**ありません**。
+
+**C-CURE コネクタ インストーラー**（Device Hub Desktop Client ページ）で：
+
+1. Suprema Device Hub が Desktop Client PC 上で実行中であること（トレイ アイコン）を確認します。
+
+2. **Host / IP**：Desktop Client PC の LAN アドレス（同一マシンでない限り、C-CURE サーバーではありません）。
+
+3. **Port**：初回起動時のセットアップで設定した Web ポート（既定は `17653`）。 Biosync Service の HTTPS ポートは使用しないでください。
+
+4. **Use TLS/SSL (HTTPS)** を有効にします。
+
+5. **Root CA certificate**：Desktop Client PC からコピーした `ui-certs\\ca.crt` を参照します。インストーラーは、**Test Connection** と WebView2 のためにこれをインポートします（サービス ページで Biosync Service `ca.crt` を選択するのと同様です）。 `certutil` を手動で実行する必要はありません。
+
+6. **Test Connection** をクリックし、そのまま続行します。
+
+このページでは Biosync Service の `C:\ProgramData\biosync-services\certs\ca.crt` を選択**しないで**ください。その CA は Desktop Client のリッスン証明書ではなく CouchDB に署名します。
+
+<Table>
+<Thead>
+<Row>
+<Th>項目</Th>
+<Th>`ca.crt` の入手先</Th>
+<Th>用途</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>初回起動時の **Choose certificate…**</Td>
+<Td>**サービス** PC の `C:\ProgramData\biosync-services\certs\ca.crt`</Td>
+<Td>Desktop Client → Biosync Service（CouchDB）</Td>
+</Row>
+<Row>
+<Td>C-CURE **Device Hub Desktop Client**</Td>
+<Td>**Desktop Client** PC の `%APPDATA%\Suprema Device Hub\ui-certs\ca.crt`</Td>
+<Td>C-CURE / ブラウザ → `https://<that-PC>:<web-port>`</Td>
+</Row>
+</Tbody>
+</Table>
+
+## ウィンドウを閉じる操作とトレイについて
+
+この PC では、Device Hub および ACM プラグイン（例：CCure personnel）のために Desktop Client を動作させ続ける必要があります。誤って停止してしまわないようにするには：
+
+- ウィンドウを閉じると Device Hub は**非表示**になります。 Windows の通知領域（トレイ）に残ります。
+
+- トレイメニューには **Open Device Hub** しかありません。 Quit も Open in browser もありません。
+
+- トレイアイコンをクリックまたはダブルクリックすると、ウィンドウが再表示されます。
+
+- Windows にサインインすると、Device Hub は自動的にトレイで起動します（ウィンドウは表示されません）。初回のみ初回起動セットアップを完了してください。以降のログオンではトレイに常駐します。
+
+- Device Hub を停止するには、タスク マネージャー → **Suprema Device Hub** で［タスクの終了］を実行するか、Windows からサインアウトします。アンインストールでも停止し、アンインストーラーを実行したアカウントに対してサインイン時の開始エントリを削除します。
+
+プラグインページが空白の場合は、Device Hub のトレイアイコンを探して開いてください。アイコンが見つからない場合は、スタートメニューから **Suprema Device Hub** を一度起動してください（次回のサインイン時から Windows が起動します）。
+
+## サインイン
+
+<Image src='/img/integration/ccure/admin-guide/login-page.png' className='none' width={800} alone />
+
+*図 1 — ログイン ページ*
+
+1. **Suprema Device Hub** を起動します。
+
+2. **Username** と **Password** を入力します。
+
+3. **Sign In** をクリックします。
+
+Device Hub Biosync Service に到達できない場合、ログイン画面に **Service offline** と表示され、サービスに接続できない旨のメッセージが表示されます。サービスを起動または再接続してから、再試行してください。
+
+サインイン後、**Dashboard** が表示されます。
+
+### セッションの有効期限が切れました {/* #session-expired */}
+
+作業中に Device Hub Biosync Service とのセッションが期限切れになると、Device Hub は **Sign In** ページに戻り、セッションの有効期限が切れたことを示すメッセージを表示します。再度サインインすると、使用していたページに戻ります。
+
+アプリを閉じる必要はありません。続行するには、もう一度サインインしてください。
+
+アプリがしばらくバックグラウンドで動作していると、Desktop Client が自動的にサインアウトする場合もあります。このタイムアウトは、このコンピューターの **Settings** → **Desktop Client** で設定されます（デフォルトは 10 分）。これは Device Hub Biosync Service の設定ではありません。
+
+### サインアウト
+
+1. 右上隅の **Logout** をクリックします。
+
+2. ログイン画面に戻ります。
+
+## メイン画面のレイアウト
+
+<Table>
+<Thead>
+<Row>
+<Th>領域</Th>
+<Th>内容</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**ヘッダー**</Td>
+<Td>**Device Hub** の製品名とバージョン、**Account**（管理者のみ）、**Servers**、**Help**、テーマ（**Light** / **Dark**）、ユーザー名、**Logout**。</Td>
+</Row>
+<Row>
+<Td>**サイドバー**</Td>
+<Td>Dashboard、Devices、Users、Connectors、Monitoring、Settings。サイドバー上部の矢印を使用して、折りたたみ／展開を切り替えます。</Td>
+</Row>
+<Row>
+<Td>**コンテンツ**</Td>
+<Td>選択したページ。</Td>
+</Row>
+</Tbody>
+</Table>
+
+管理者には、ヘッダーに **Account** リンクが表示されます。管理者権限のないオペレーターには **Account** は表示されず、コネクターライセンスを変更することもできません。
+
+サイトによっては、サイドバーに **Doors** と **Access Groups** も表示されます。これらの項目がない場合、このデプロイメントでは非表示になっています。ユーザーの **Permission**、Settings の **Default Access Group**、およびデバイスの **Doors & Access Groups** は、同じデフォルトビルドで非表示になっています。
+
+### サーバー
+
+**Servers**（ヘッダー）には、デバイスと Desktop Client がこの Device Hub インスタンスに到達するために使用すべき接続先が表示されます。これらの値は表示専用です — 接続は初回起動時に設定されています。
+
+1. ヘッダーの **Servers** をクリックします。
+
+2. **Desktop Client**、**Device Gateway**、および **Biosync Service (CouchDB)** を確認します。
+
+3. **Close** をクリックします。
+
+<Table>
+<Thead>
+<Row>
+<Th>フィールド</Th>
+<Th>内容</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Desktop Client** → **Address**</Td>
+<Td>この PC の LAN IP。ブラウザーまたは C-CURE プラグインはここを参照するように設定してください。別のマシンから localhost を使用しないでください。</Td>
+</Row>
+<Row>
+<Td>**Desktop Client** → **Port**</Td>
+<Td>Web UI の待ち受けポート（パッケージ版の既定は `17653`。Vite の開発環境では `5173` を使用）。</Td>
+</Row>
+<Row>
+<Td>**Device Gateway** → **Address**</Td>
+<Td>この PC の LAN IP（またはサービスがリモートの場合は Biosync Service のホスト）。 Device → Server のデバイスはここを参照するように設定してください。 Localhost を使用しないでください。</Td>
+</Row>
+<Row>
+<Td>**Device Gateway** → **Port**</Td>
+<Td>デバイスが接続する G-SDK の待ち受けポート（既定 `51212`）。</Td>
+</Row>
+<Row>
+<Td>**Device Gateway** → **SSL port**</Td>
+<Td>G-SDK の SSL 待ち受けポート（既定 `51213`）。デバイスで SSL が有効な場合に使用します。</Td>
+</Row>
+<Row>
+<Td>**Biosync Service (CouchDB)** → **Host**</Td>
+<Td>Desktop Client が Device Hub データに使用するホスト。</Td>
+</Row>
+<Row>
+<Td>**HTTP port**</Td>
+<Td>CouchDB の HTTP 待ち受けポート（多くは `5984`。一部のインストールでは、Biosync Service の `config.json` にある別ポートを使用）。</Td>
+</Row>
+<Row>
+<Td>**HTTPS port**</Td>
+<Td>TLS が構成されている場合にのみ表示される、CouchDB の HTTPS 待ち受けポート。</Td>
+</Row>
+</Tbody>
+</Table>
+
+同じ Device Gateway のアドレスは **Devices** → **Device-to-Server** にも表示されます。 **Servers** は、Devices を開かずに Desktop Client、ゲートウェイ、CouchDB の各ポートをまとめて確認したい場合に使用します。
+
+このダイアログには Device Hub の製品バージョンも表示されます（ヘッダーには製品名の横に短いバージョンが表示されます）。
+
+## 役割
+
+<Table>
+<Thead>
+<Row>
+<Th>役割</Th>
+<Th>できること</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Administrator**</Td>
+<Td>Account ページおよびコネクター ライセンス操作を含む、すべての機能にアクセスできます。</Td>
+</Row>
+<Row>
+<Td>**Operator**</Td>
+<Td>デバイス、ユーザー、監視、設定の通常運用（Account ページは不可、ライセンス キーの編集も不可）。</Td>
+</Row>
+</Tbody>
+</Table>

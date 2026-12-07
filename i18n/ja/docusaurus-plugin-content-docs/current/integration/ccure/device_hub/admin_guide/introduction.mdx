@@ -1,0 +1,36 @@
+---
+id: introduction
+title: 概要
+description: Suprema Device Hub の概要として、主な機能、Desktop Client と Device Hub Biosync Service の関係、本ガイドの想定読者について説明します。
+keywords:
+  - 概要
+  - Device Hub
+  - デスクトップクライアント
+  - Biosync Service
+---
+
+**Suprema Device Hub** (アプリでは **Device Hub** と表示されます) は、Suprema デバイス、ユーザー、クレデンシャル、日常的な設定のための運用コンソールです。
+
+Device Hub でできること：
+
+- ネットワーク上のデバイスを検索し、オンラインにします
+
+- 運用から外す必要がある場合に、デバイスの詳細ページからリセットまたは削除します
+
+- ユーザー情報を更新し、PIN、カード、指紋、顔、または QR のクレデンシャルを登録します
+
+- アクセスイベントと、アプリで開始した操作の結果を確認します
+
+- 認証、生体認証、カード、Wiegand の設定を変更します
+
+- CCure や Genetec などの ACM システム向けのコネクタライセンスを管理します
+
+Device Hub は **Device Hub Biosync Service** と連携します。このサービスがデバイスと通信し、データの同期を維持します。変更を保存したり、再起動やライセンスの有効化などのコマンドを実行したりすると、Device Hub はその処理をサービスに送信します。結果は **Monitoring** で確認してください。
+
+ヘッダーの **Servers** を使用して、このインスタンスの Desktop Client のアドレスとポート、Device Gateway のアドレスとポート（デバイスは Device → Server でここにダイヤルします）、および Biosync Service の CouchDB HTTP/HTTPS ポートを確認します。
+
+**Desktop Client** は、この PC 上で動作する運用アプリです。これは Windows サービスではありません。 Windows にサインインすると自動的に起動します（トレイアイコン、ウィンドウ表示なし）。これにより、アプリおよび CCure などの ACM プラグイン（Web ポートでの HTTPS）でローカルの Device Hub ページを利用できる状態が保たれます。 **Device Hub Biosync Service** は、Device Hub ホスト上で動作する Windows サービスです。
+
+## 本ガイドの対象読者
+
+本ガイドは、日常的に Device Hub を使用する管理者およびオペレーターを対象としています。セッションの有効期限が切れた際のサインイン、他のスイート製品と並んで Desktop Client をインストールする方法、**service** のルート証明書を使用した初回起動時の TLS、**Desktop Client** プラグイン CA を信頼するために Windows で一度だけ表示されるプロンプト、そして C-CURE 用の **Desktop Client** `ui-certs\\ca.crt` の入手先など、画面と一般的なタスクを扱います。 Device Hub Biosync Service のサーバーセットアップや開発者向け API は扱いません。

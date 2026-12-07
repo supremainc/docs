@@ -1,0 +1,160 @@
+---
+id: connectors-and-licensing
+title: Conectores y licencias
+description: Describe los conectores ACM, la página de detalles del conector y cómo los administradores establecen, activan (en línea o sin conexión), actualizan y desactivan las licencias de conectores.
+keywords:
+  - Conectores
+  - Licencia
+  - Activar en línea
+  - Activar sin conexión
+  - Token de máquina
+  - C-CURE
+  - Genetec
+---
+
+Los **conectores** vinculan Device Hub con sistemas ACM como CCure o Genetec. Los registros de conectores aparecen cuando se inicia un servicio de conector y se registra con Device Hub Biosync Service. No se crean conectores manualmente en Device Hub.
+
+Cuando instale el **C-CURE Connector**, la página de Device Hub Desktop Client necesita el host de Desktop Client, el puerto web (predeterminado `17653`) y `ui-certs\ca.crt` de la PC que ejecuta Suprema Device Hub — no el certificado de Biosync Service. Consulta [Plugin / certificado HTTPS de C-CURE](getting-started#plugin-ccure-https-certificate).
+
+La vista web del personal de ACM abre la sección **Credential** de esa persona. Los operadores pueden inscribir PIN, huella digital, rostro y tarjetas allí, incluidas **+ Card** y **Delete**. Consulta [Plugin de ACM (página de personal)](users#acm-plugin).
+
+<Image src='/img/integration/ccure/admin-guide/connectors-list.png' className='none' width={800} alone />
+
+*Figura 7 — Lista de conectores*
+
+## Lista de conectores
+
+1. Abre **Connectors**.
+
+2. Si lo necesitas, busca por nombre, proyecto o cliente.
+
+3. Verifica el estado de la licencia, el proyecto y el vencimiento.
+
+4. Haz clic en una fila para abrir la página de detalles del conector.
+
+## Detalles del conector
+
+En la página de detalles del conector, usa la pestaña **Overview**.
+
+### Overview — Information
+
+La sección **Information** la escribe el servicio del conector cuando se inicia. En Device Hub es de solo lectura y muestra lo siguiente:
+
+<Table>
+<Thead>
+<Row>
+<Th>Campo</Th>
+<Th>Descripción</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Id. del documento**</Td>
+<Td>Id. de documento del conector (por ejemplo, `conn_ccure`).</Td>
+</Row>
+<Row>
+<Td>**Version**</Td>
+<Td>Versión del servicio del conector.</Td>
+</Row>
+<Row>
+<Td>**Id de máquina**</Td>
+<Td>Id de máquina usado para el licenciamiento.</Td>
+</Row>
+<Row>
+<Td>**Última actualización**</Td>
+<Td>Cuándo el conector actualizó por última vez este registro.</Td>
+</Row>
+</Tbody>
+</Table>
+
+### Overview — License
+
+Las acciones de licencia están en **Overview** → **License** cuando inició sesión como administrador.
+
+<Image src='/img/integration/ccure/admin-guide/connector-license.png' className='none' width={800} alone />
+
+*Figura 8 — Licencia del conector*
+
+Configure la clave de licencia y luego active en línea o sin conexión. En esta página, actualice o desactive una **licencia de conector activa** (no es lo mismo que sacar un dispositivo de servicio). Las operaciones de licencia las gestiona el conector; Device Hub genera el token de máquina sin conexión.
+
+## Administración de licencias (administradores)
+
+### Configurar una clave de licencia
+
+1. Abra el conector y permanezca en **Overview**.
+
+2. Edite **License key** y guarde. La clave se guarda de inmediato; active por separado después de guardar.
+
+3. Hasta que active, la página muestra que la licencia aún no está activada.
+
+### Activar en línea
+
+1. Asegúrese de que haya una clave de licencia guardada.
+
+2. Seleccione **Online**.
+
+3. Haga clic en **Activate online**.
+
+4. Espere el éxito o el error. Si funciona, verá el proyecto, el cliente, el correo electrónico, la fecha de emisión, la fecha de vencimiento, los dispositivos disponibles y otros detalles de la licencia.
+
+<Image src='/img/integration/ccure/admin-guide/license-activated-online.png' className='none' width={800} alone />
+
+*Licencia activada (en línea)*
+
+### Activar sin conexión
+
+1. Asegúrese de que haya una clave de licencia guardada.
+
+2. Seleccione **Offline**.
+
+3. Ingrese el **Project name (ACM)** desde el portal de licencias.
+
+4. Haga clic en **Generate & download machine token** y cargue el archivo `.lic` al portal de licencias de Suprema.
+
+5. Haga clic en **Upload activation file (.suprema)** y elija el archivo `.suprema` devuelto. Device Hub lo descifra y prepara los detalles de la licencia para el conector.
+
+6. Haga clic en **Activate offline**.
+
+<Image src='/img/integration/ccure/admin-guide/offline-license-activation.png' className='none' width={800} alone />
+
+*Activación de licencia fuera de línea*
+
+:::info
+
+Genere el token de la máquina en la misma sesión del navegador antes de cargar el archivo de activación. Use el token que Device Hub acaba de generar en el portal — no un archivo `.lic` más antiguo.
+
+:::
+
+### Dispositivos con licencia
+
+Cuando una licencia está activa, **Licensed devices** enumera los ID de dispositivo incluidos en la licencia, además del cupo de dispositivos gratuitos.
+
+### Actualizar una licencia
+
+Cuando los detalles de la licencia ya estén presentes:
+
+1. Haga clic en **Refresh**.
+
+2. Espere el resultado. Los detalles pueden actualizarse.
+
+### Desactivar una licencia
+
+:::caution
+
+Después de la desactivación, debe activar de nuevo para restablecer las funciones con licencia.
+
+:::
+
+1. Haga clic en **Deactivate**.
+
+2. Confirme en el cuadro de diálogo.
+
+3. Espere el resultado. El estado vuelve a "inactive" cuando la desactivación se realiza correctamente.
+
+Los operadores sin derechos de administrador pueden ver el estado y los detalles, pero no pueden editar la clave ni ejecutar Activate / Refresh / Deactivate.
+
+:::tip
+
+Si una activación permanece en **Queued** durante mucho tiempo, verifique que el servicio del conector esté en ejecución y conectado. El conector se encarga de las tareas de licencia.
+
+:::
