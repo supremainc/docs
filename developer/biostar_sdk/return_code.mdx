@@ -10,6 +10,8 @@ API에서 반환되는 응답 코드입니다. 응답 코드의 의미는 아래
 | `BS_SDK_SECOND_AUTH_SUCCESS` | 두 번째 사용자가 인증되었습니다. |
 | `BS_SDK_DUAL_AUTH_SUCCESS` | 이중 인증(2인 인증)에 성공하였습니다. |
 | `BS_SDK_WIEGAND_BYPASS_SUCCESS` | Wiegand 바이패스에 성공하였습니다. (FaceStation 2만 해당) |
+| `BS_SDK_ANONYMOUS_SUCCESS` | 사용자를 식별하지 않고 출입이 승인되었습니다. |
+| `BS_SDK_LOCKOVERRIDE_SUCCESS` | Lock override로 인증되었습니다. |
 | `BS_SDK_ERROR_FROM_DEVICE_DRIVER` | 장치 드라이버에 오류가 발생하였습니다. |
 | `BS_SDK_ERROR_CANNOT_OPEN_SOCKET` | 소켓을 생성할 수 없습니다. |
 | `BS_SDK_ERROR_CANNOT_CONNECT_SOCKET` | 소켓 접속이 실패하였습니다. |
@@ -21,6 +23,12 @@ API에서 반환되는 응답 코드입니다. 응답 코드의 의미는 아래
 | `BS_SDK_ERROR_SOCKET_IS_NOT_OPEN` | 소켓을 사용할 수 없습니다. |
 | `BS_SDK_ERROR_SOCKET_IS_NOT_LISTENED` | 소켓이 연결 대기 상태가 아닙니다. |
 | `BS_SDK_ERROR_SOCKET_IN_PROGRESS` | 이미 처리 중입니다. |
+| `BS_SDK_ERROR_IPV4_IS_NOT_ENABLE` | IPv4를 사용하도록 설정되어 있지 않습니다. |
+| `BS_SDK_ERROR_IPV6_IS_NOT_ENABLE` | IPv6를 사용하도록 설정되어 있지 않습니다. |
+| `BS_SDK_ERROR_NOT_SUPPORTED_SPECIFIED_DEVICE_INFO` | 지원하지 않는 장치 정보 항목입니다. |
+| `BS_SDK_ERROR_NOT_ENOUGTH_BUFFER` | 버퍼의 크기가 부족합니다. |
+| `BS_SDK_ERROR_NOT_SUPPORTED_IPV6` | IPv6를 지원하지 않습니다. |
+| `BS_SDK_ERROR_INVALID_ADDRESS` | 유효하지 않은 주소입니다. |
 | `BS_SDK_ERROR_INVALID_PARAM` | 유효하지 않은 파라미터입니다. |
 | `BS_SDK_ERROR_INVALID_PACKET` | 유효하지 않은 패킷입니다. |
 | `BS_SDK_ERROR_INVALID_DEVICE_ID` | 유효하지 않은 장치 식별자입니다. |
@@ -30,6 +38,7 @@ API에서 반환되는 응답 코드입니다. 응답 코드의 의미는 아래
 | `BS_SDK_ERROR_PACKET_COMMAND` | 유효하지 않은 요청입니다. |
 | `BS_SDK_ERROR_PACKET_SEQUENCE` | 네트워크 상태가 좋지 않아 수신 패킷의 순서가 맞지 않습니다. |
 | `BS_SDK_ERROR_NO_PACKET` | 유효하지 않은 패킷입니다. |
+| `BS_SDK_ERROR_INVALID_CODE_SIGN` | 펌웨어의 코드 서명이 유효하지 않습니다. |
 | `BS_SDK_ERROR_EXTRACTION_FAIL` | 템플릿 데이터를 추출할 수 없습니다. |
 | `BS_SDK_ERROR_VERIFY_FAIL` | 1:1 인증에 실패하였습니다. |
 | `BS_SDK_ERROR_IDENTIFY_FAIL` | 1:N 인증에 실패하였습니다. |
@@ -41,6 +50,7 @@ API에서 반환되는 응답 코드입니다. 응답 코드의 의미는 아래
 | `BS_SDK_ERROR_EXTRACTION_LOW_QUALITY` | 지문 특징점 정보가 부족합니다. |
 | `BS_SDK_ERROR_CAPTURE_LOW_QUALITY` | 획득한 지문 이미지의 품질이 좋지 않습니다. |
 | `BS_SDK_ERROR_CANNOT_FIND_FINGERPRINT` | 지문이 등록되지 않았습니다. |
+| `BS_SDK_ERROR_NO_FINGER_DETECTED` | 지문이 감지되지 않았습니다. (`BS_SDK_ERROR_FINGERPRINT_CAPTURE_FAIL`과 같은 값) |
 | `BS_SDK_ERROR_FAKE_FINGER_DETECTED` | 위조 지문입니다. |
 | `BS_SDK_ERROR_FAKE_FINGER_TRY_AGAIN` | 위조 지문 재시도 오류입니다. |
 | `BS_SDK_ERROR_FAKE_FINGER_SENSOR_ERROR` | 위조 지문 센서 오류입니다. |
@@ -49,6 +59,21 @@ API에서 반환되는 응답 코드입니다. 응답 코드의 의미는 아래
 | `BS_SDK_ERROR_FACE_SCAN_TIMEOUT` | 얼굴 검출 대기 시간이 만료되었습니다. |
 | `BS_SDK_ERROR_FACE_SCAN_CANCELLED` | 얼굴 검출이 취소되었습니다. |
 | `BS_SDK_ERROR_FACE_SCAN_FAILED` | 얼굴 검출에 실패했습니다. (FaceStation 2, FaceLite만 해당) |
+| `BS_SDK_ERROR_NO_FACE_DETECTED` | 얼굴이 감지되지 않았습니다. (`BS_SDK_ERROR_FACE_CAPTURE_FAIL`과 같은 값) |
+| `BS_SDK_ERROR_UNMASKED_FACE_DETECTED` | 마스크를 착용하지 않은 얼굴이 감지되었습니다. |
+| `BS_SDK_ERROR_FAKE_FACE_DETECTED` | 위조 얼굴입니다. |
+| `BS_SDK_ERROR_CANNOT_ESTIMATE` | 얼굴의 상태를 판별할 수 없습니다. |
+| `BS_SDK_ERROR_NORMALIZE_FACE` | 얼굴 이미지를 정규화할 수 없습니다. |
+| `BS_SDK_ERROR_SMALL_DETECTION` | 검출된 얼굴이 너무 작습니다. |
+| `BS_SDK_ERROR_LARGE_DETECTION` | 검출된 얼굴이 너무 큽니다. |
+| `BS_SDK_ERROR_BIASED_DETECTION` | 검출된 얼굴이 한쪽으로 치우쳐 있습니다. |
+| `BS_SDK_ERROR_ROTATED_FACE` | 얼굴이 회전되어 있습니다. |
+| `BS_SDK_ERROR_OVERLAPPED_FACE` | 얼굴이 겹쳐 있습니다. |
+| `BS_SDK_ERROR_UNOPENED_EYES` | 눈을 뜨고 있지 않습니다. |
+| `BS_SDK_ERROR_NOT_LOOKING_FRONT` | 정면을 바라보고 있지 않습니다. |
+| `BS_SDK_ERROR_OCCLUDED_MOUTH` | 입이 가려져 있습니다. |
+| `BS_SDK_ERROR_MATCH_FAIL` | 얼굴 매칭에 실패하였습니다. |
+| `BS_SDK_ERROR_INCOMPATIBLE_FACE` | 호환되지 않는 얼굴 데이터입니다. |
 | `BS_SDK_ERROR_CANNOT_OPEN_DIR` | 폴더를 열 수 없습니다. |
 | `BS_SDK_ERROR_CANNOT_OPEN_FILE` | 파일을 열 수 없습니다. |
 | `BS_SDK_ERROR_CANNOT_WRITE_FILE` | 파일을 쓸 수 없습니다. |
@@ -57,6 +82,7 @@ API에서 반환되는 응답 코드입니다. 응답 코드의 의미는 아래
 | `BS_SDK_ERROR_CANNOT_GET_STAT` | 파일 정보를 가져올 수 없습니다. |
 | `BS_SDK_ERROR_CANNOT_GET_SYSINFO` | 시스템 정보를 가져올 수 없습니다. |
 | `BS_SDK_ERROR_DATA_MISMATCH` | 데이터 무결성 체크에 실패하였습니다. |
+| `BS_SDK_ERROR_ALREADY_OPEN_DIR` | 폴더가 이미 열려 있습니다. |
 | `BS_SDK_ERROR_INVALID_RELAY` | 유효하지 않는 릴레이 장치입니다. |
 | `BS_SDK_ERROR_CANNOT_WRITE_IO_PACKET` | I/O 장치의 데이터 출력에 실패하였습니다. |
 | `BS_SDK_ERROR_CANNOT_READ_IO_PACKET` | I/O 장치의 데이터 입력에 실패하였습니다. |
@@ -77,6 +103,7 @@ API에서 반환되는 응답 코드입니다. 응답 코드의 의미는 아래
 | `BS_SDK_ERROR_WIEGAND_DATA_QUEUE_EMPTY` | Wiegand 장치의 출력 데이터가 없습니다. |
 | `BS_SDK_ERROR_NOT_SUPPORTED` | 지원하지 않는 기능입니다. |
 | `BS_SDK_ERROR_TIMEOUT` | 대기 시간이 만료되었습니다. |
+| `BS_SDK_ERROR_CANNOT_SET_TIME` | 시간을 설정할 수 없습니다. |
 | `BS_SDK_ERROR_INVALID_DATA_FILE` | 파일 데이터가 유효하지 않습니다. |
 | `BS_SDK_ERROR_TOO_LARGE_DATA_FOR_SLOT` | Slot 공간보다 더 큰 데이터 크기입니다. |
 | `BS_SDK_ERROR_INVALID_SLOT_NO` | 유효하지 않는 slot 번호입니다. |
@@ -105,6 +132,7 @@ API에서 반환되는 응답 코드입니다. 응답 코드의 의미는 아래
 | `BS_SDK_ERROR_DOOR_SCHEDULE_FULL` | 출입문에 해당하는 일정을 더 이상 추가할 수 없습니다. |
 | `BS_SDK_ERROR_DB_SLOT_FULL` | 데이터베이스의 저장 공간이 부족합니다. |
 | `BS_SDK_ERROR_ACCESS_GROUP_FULL` | 출입 통제 그룹을 더 이상 추가할 수 없습니다. |
+| `BS_SDK_ERROR_FLOOR_LEVEL_FULL` | Floor 레벨을 더 이상 추가할 수 없습니다. |
 | `BS_SDK_ERROR_ACCESS_SCHEDULE_FULL` | 출입 통제 일정을 더 이상 추가할 수 없습니다. |
 | `BS_SDK_ERROR_HOLIDAY_GROUP_FULL` | 휴일 그룹을 더 이상 추가할 수 없습니다. |
 | `BS_SDK_ERROR_HOLIDAY_FULL` | 휴일 일정을 더 이상 추가할 수 없습니다. |
@@ -134,6 +162,20 @@ API에서 반환되는 응답 코드입니다. 응답 코드의 의미는 아래
 | `BS_SDK_ERROR_CANNOT_FIND_OPERATOR` | Operator를 찾을 수 없습니다. |
 | `BS_SDK_ERROR_DUPLICATE_FINGERPRINT` | 중복된 지문입니다. |
 | `BS_SDK_ERROR_DUPLICATE_FACE` | 중복된 얼굴입니다. |
+| `BS_SDK_ERROR_NO_FACE_CREDENTIAL` | 등록된 얼굴 인증 정보가 없습니다. |
+| `BS_SDK_ERROR_NO_FINGERPRINT_CREDENTIAL` | 등록된 지문 인증 정보가 없습니다. |
+| `BS_SDK_ERROR_NO_FACE_PIN_CREDENTIAL` | PIN이나 얼굴 인증 정보가 등록되지 않았습니다. |
+| `BS_SDK_ERROR_NO_FINGERPRINT_PIN_CREDENTIAL` | PIN이나 지문 인증 정보가 등록되지 않았습니다. |
+| `BS_SDK_ERROR_USER_IMAGE_EX_FULL` | 지원 중단된 이름입니다. 같은 값은 `BS_SDK_ERROR_SQL_ERROR`로 정의되어 있습니다. |
+| `BS_SDK_ERROR_SQL_ERROR` | 데이터베이스 처리 중 오류가 발생하였습니다. |
+| `BS_SDK_ERROR_LOCKOVERRIDE_LIST_FULL` | Lock override를 더 이상 추가할 수 없습니다. |
+| `BS_SDK_ERROR_CANNOT_FIND_LOCKOVERRIDE_LIST` | 존재하지 않는 Lock override입니다. |
+| `BS_SDK_ERROR_USER_OVERRIDE_FULL` | 사용자 override를 더 이상 추가할 수 없습니다. |
+| `BS_SDK_ERROR_ADMIN_INVALID_CREDENTIAL` | 관리자의 인증 정보가 유효하지 않습니다. |
+| `BS_SDK_ERROR_ADMIN_USER_NO_CREDENTIAL` | 관리자에게 등록된 인증 정보가 없습니다. |
+| `BS_SDK_ERROR_ADMIN_USER_NOT_ENOUGH_CREDENTIAL` | 관리자의 인증 정보가 충분하지 않습니다. |
+| `BS_SDK_ERROR_ADMIN_UNSUPPORTED_CREDENTIAL` | 관리자 인증에 사용할 수 없는 인증 정보입니다. |
+| `BS_SDK_ERROR_ADMIN_CANNOT_SCAN` | 관리자의 인증 정보를 스캔할 수 없습니다. |
 | `BS_SDK_ERROR_INVALID_CONFIG` | 유효하지 않은 시스템 구성입니다. |
 | `BS_SDK_ERROR_CANNOT_OPEN_CONFIG_FILE` | 시스템 구성 파일을 열 수 없습니다. |
 | `BS_SDK_ERROR_CANNOT_READ_CONFIG_FILE` | 시스템 구성 파일을 읽을 수 없습니다. |
@@ -152,6 +194,8 @@ API에서 반환되는 응답 코드입니다. 응답 코드의 의미는 아래
 | `BS_SDK_ERROR_CANNOT_SCAN_FACE` | 얼굴을 검출할 수 없습니다. |
 | `BS_SDK_ERROR_SLAVE_FULL` | 슬레이브 장치의 연결 개수가 초과되었습니다. |
 | `BS_SDK_ERROR_CANNOT_ADD_DEVICE` | 장치를 추가할 수 없습니다. |
+| `BS_SDK_ERROR_SLAVE_NOT_READY` | 슬레이브 장치가 준비되지 않았습니다. |
+| `BS_SDK_ERROR_CANNOT_DEL_DEVICE` | 장치를 삭제할 수 없습니다. |
 | `BS_SDK_ERROR_CANNOT_FIND_DOOR` | 출입문을 찾을 수 없습니다. |
 | `BS_SDK_ERROR_DOOR_FULL` | 더 이상 출입문 정보를 추가할 수 없습니다. |
 | `BS_SDK_ERROR_CANNOT_LOCK_DOOR` | 출입문을 잠글 수 없습니다. |
@@ -176,6 +220,7 @@ API에서 반환되는 응답 코드입니다. 응답 코드의 의미는 아래
 | `BS_SDK_ERROR_AUTH_UNEXPECTED_CREDENTIAL` | 현재 사용되고 있는 스케줄에 사용할 수 없는 인증 매체를 사용하였습니다. |
 | `BS_SDK_ERROR_DUAL_AUTH_FAIL` | 이중 인증(2인 인증)에 실패하였습니다. |
 | `BS_SDK_ERROR_BIOMETRIC_AUTH_REQUIRED` | 지문을 입력하세요. |
+| `BS_SDK_ERROR_CARD_AUTH_REQUIRED` | 카드를 입력하세요. |
 | `BS_SDK_ERROR_PIN_AUTH_REQUIRED` | PIN을 입력하세요. |
 | `BS_SDK_ERROR_BIOMETRIC_OR_PIN_AUTH_REQUIRED` | 지문이나 PIN을 입력하세요. |
 | `BS_SDK_ERROR_TNA_CODE_REQUIRED` | 근태 코드값이 필요합니다. |
@@ -185,7 +230,17 @@ API에서 반환되는 응답 코드입니다. 응답 코드의 의미는 아래
 | `BS_SDK_ERROR_AUTH_GROUP_REQUIRED` | 인증 그룹이 필요합니다. |
 | `BS_SDK_ERROR_IDENTIFICATION_REQUIRED` | 인증이 필요합니다. |
 | `BS_SDK_ERROR_ANTI_TAILGATE_VIOLATION` | 따라 들어가기(Anti tailgating) 차단 규칙을 위반하였습니다. |
+| `BS_SDK_ERROR_HIGH_TEMPERATURE_VIOLATION` | 측정된 체온이 기준보다 높습니다. |
+| `BS_SDK_ERROR_CANNOT_MEASURE_TEMPERATURE` | 체온을 측정할 수 없습니다. |
+| `BS_SDK_ERROR_UNMASKED_FACE_VIOLATION` | 마스크를 착용하지 않아 출입이 거부되었습니다. |
+| `BS_SDK_MASK_CHECK_REQUIRED` | 마스크 착용 확인이 필요합니다. |
+| `BS_SDK_THERMAL_CHECK_REQUIRED` | 체온 측정이 필요합니다. |
+| `BS_SDK_FACE_AUTH_REQUIRED` | 얼굴을 입력하세요. |
+| `BS_SDK_FINGERPRINT_AUTH_REQUIRED` | 지문을 입력하세요. |
+| `BS_SDK_FACE_OR_PIN_AUTH_REQUIRED` | 얼굴이나 PIN을 입력하세요. |
+| `BS_SDK_FINGERPRINT_OR_PIN_AUTH_REQUIRED` | 지문이나 PIN을 입력하세요. |
 | `BS_SDK_ERROR_CANNOT_FIND_ZONE` | 등록되지 않은 출입 통제 구역입니다. |
+| `BS_SDK_ERROR_ZONE_FULL` | 지원 중단된 이름입니다. 같은 값은 `BS_SDK_ERROR_SET_ZONE`으로 정의되어 있습니다. |
 | `BS_SDK_ERROR_SET_ZONE` | 더 이상 출입 통제 구역을 추가할 수 없습니다. |
 | `BS_SDK_ERROR_HARD_APB_VIOLATION` | Hard APB 규칙을 위반하였습니다. |
 | `BS_SDK_ERROR_SOFT_APB_VIOLATION` | Soft APB 규칙을 위반하였습니다. |
@@ -193,7 +248,9 @@ API에서 반환되는 응답 코드입니다. 응답 코드의 의미는 아래
 | `BS_SDK_ERROR_SOFT_TIMED_APB_VIOLATION` | Timed Soft APB 규칙을 위반했습니다. |
 | `BS_SDK_ERROR_SCHEDULED_LOCK_VIOLATION` | 스케줄 잠금 구역에 사용자가 출입을 시도하였습니다. |
 | `BS_SDK_ERROR_SCHEDULED_UNLOCK_VIOLATION` | 스케줄 개방 구역에 사용자가 출입을 시도하였습니다. |
+| `BS_SDK_ERROR_INTRUSION_ALARM_VIOLATION` | 경비 중인 침입탐지 경보 구역에 사용자가 출입을 시도하였습니다. |
 | `BS_SDK_ERROR_SET_FIRE_ALARM` | 화재경보를 설정할 수 없습니다. |
+| `BS_SDK_ERROR_APB_ZONE_FULL` | 더 이상 APB Zone을 추가할 수 없습니다. |
 | `BS_SDK_ERROR_TIMED_APB_ZONE_FULL` | 더 이상 Timed APB Zone을 추가할 수 없습니다. |
 | `BS_SDK_ERROR_FIRE_ALARM_ZONE_FULL` | 더 이상 Fire Alarm Zone을 추가할 수 없습니다. |
 | `BS_SDK_ERROR_SCHEDULED_LOCK_UNLOCK_ZONE_FULL` | 더 이상 스케줄 잠금/개방 구역을 추가할 수 없습니다. |
@@ -214,6 +271,8 @@ API에서 반환되는 응답 코드입니다. 응답 코드의 의미는 아래
 | `BS_SDK_ERROR_AUTH_LIMIT_USER_VIOLATION` | 인증제한 구역 규칙(사용자)을 위반했습니다. |
 | `BS_SDK_ERROR_SOFT_AUTH_LIMIT_VIOLATION` | 인증제한 구역 규칙(네트워크 단절 및 soft인증제한)을 위반했습니다. |
 | `BS_SDK_ERROR_HARD_AUTH_LIMIT_VIOLATION` | 인증제한 구역 규칙(네트워크 단절 및 hard인증제한)을 위반했습니다. |
+| `BS_SDK_ERROR_LIFT_LOCK_UNLOCK_ZONE_FULL` | 더 이상 Lift 잠금/개방 구역을 추가할 수 없습니다. |
+| `BS_SDK_ERROR_LIFT_LOCK_VIOLATION` | Lift 잠금 구역에 사용자가 출입을 시도하였습니다. |
 | `BS_SDK_ERROR_CARD_IO` | 지원하지 않는 카드 I/O입니다. |
 | `BS_SDK_ERROR_CARD_INIT_FAIL` | 카드 I/O를 초기화할 수 없습니다. |
 | `BS_SDK_ERROR_CARD_NOT_ACTIVATED` | 카드가 아직 활성화되지 않았습니다. |
@@ -232,12 +291,49 @@ API에서 반환되는 응답 코드입니다. 응답 코드의 의미는 아래
 | `BS_SDK_ERROR_JPEG_ENCODER_DEINIT_FAIL` | Jpeg encoder를 제거할 수 없습니다. |
 | `BS_SDK_ERROR_CAMERA_CAPTURE_FAIL` | 사진을 찍을 수 없습니다. |
 | `BS_SDK_ERROR_CANNOT_DETECT_FACE` | 얼굴 검출에 실패하였습니다. |
+| `BS_SDK_ERROR_CANNOT_EXECUTE_THREAD` | 스레드를 실행할 수 없습니다. |
 | `BS_SDK_ERROR_FILE_IO` | 파일 I/O 동작에 실패하였습니다. |
 | `BS_SDK_ERROR_ALLOC_MEM` | 메모리 할당에 실패하였습니다. |
 | `BS_SDK_ERROR_CANNOT_UPGRADE` | 업그레이드에 실패하였습니다. |
 | `BS_SDK_ERROR_DEVICE_LOCKED` | 장치가 잠겨져 있습니다. |
 | `BS_SDK_ERROR_CANNOT_SEND_TO_SERVER` | 서버로 데이터를 전송할 수 없습니다. |
 | `BS_SDK_ERROR_CANNOT_UPGRADE_MEMOEY` | 메모리 업그레이드할 수 없습니다. |
+| `BS_SDK_ERROR_UPGRADE_NOT_SUPPORTED` | 업그레이드를 지원하지 않습니다. |
+| `BS_SDK_ERROR_SSL_INIT` | SSL 초기화에 실패하였습니다. |
+| `BS_SDK_ERROR_SSL_EXIST` | 지원 중단된 이름입니다. 같은 값은 `BS_SDK_ERROR_SSL_NOT_SUPPORTED`로 정의되어 있습니다. |
+| `BS_SDK_ERROR_SSL_NOT_SUPPORTED` | SSL 통신을 지원하지 않습니다. |
+| `BS_SDK_ERROR_SSL_IS_NOT_CONNECTED` | 지원 중단된 이름입니다. 같은 값은 `BS_SDK_ERROR_SSL_CANNOT_CONNECT`로 정의되어 있습니다. |
+| `BS_SDK_ERROR_SSL_CANNOT_CONNECT` | SSL 연결에 실패하였습니다. |
+| `BS_SDK_ERROR_SSL_ALREADY_CONNECTED` | 이미 SSL로 연결되어 있습니다. |
+| `BS_SDK_ERROR_SSL_INVALID_CA` | 지원 중단된 이름입니다. 같은 값은 `BS_SDK_ERROR_SSL_INVALID_CERT`로 정의되어 있습니다. |
+| `BS_SDK_ERROR_SSL_INVALID_CERT` | 유효하지 않은 인증서입니다. |
+| `BS_SDK_ERROR_SSL_VERIFY_CA` | 지원 중단된 이름입니다. 같은 값은 `BS_SDK_ERROR_SSL_VERIFY_CERT`로 정의되어 있습니다. |
+| `BS_SDK_ERROR_SSL_VERIFY_CERT` | 인증서 검증에 실패하였습니다. |
+| `BS_SDK_ERROR_SSL_INVALID_KEY` | 서버 개인 키 파일을 불러올 수 없습니다. |
+| `BS_SDK_ERROR_SSL_VERIFY_KEY` | 서버 개인 키가 인증서와 일치하지 않습니다. |
+| `BS_SDK_ERROR_MOBILE_PORTAL` | 모바일 출입카드 서비스에서 오류가 발생하였습니다. |
+| `BS_SDK_ERROR_NOT_OSDP_STANDARD_CHANNEL` | OSDP 표준 장치를 연결할 수 있는 채널이 아닙니다. |
+| `BS_SDK_ERROR_ALREADY_FULL_SLAVES` | 슬레이브 장치를 더 이상 추가할 수 없습니다. |
+| `BS_SDK_ERROR_DUPLICATE_OSDP_ID` | 중복된 OSDP ID입니다. |
+| `BS_SDK_ERROR_FAIL_ADD_OSDP_DEVICE` | OSDP 장치를 추가할 수 없습니다. |
+| `BS_SDK_ERROR_FAIL_UPDATE_OSDP_DEVICE` | OSDP 장치의 정보를 변경할 수 없습니다. |
+| `BS_SDK_ERROR_INVALID_OSDP_DEVICE_ID` | 유효하지 않은 OSDP 장치 식별자입니다. |
+| `BS_SDK_ERROR_FAIL_MASTER_SET_KEY` | 마스터 장치에 보안 키를 설정할 수 없습니다. |
+| `BS_SDK_ERROR_FAIL_SLAVE_SET_KEY` | 슬레이브 장치에 보안 키를 설정할 수 없습니다. |
+| `BS_SDK_ERROR_DISCONNECT_SLAVE_DEVICE` | 슬레이브 장치가 연결되어 있지 않습니다. |
+| `BS_SDK_ERROR_NO_LICENSE` | 라이선스가 없습니다. |
+| `BS_SDK_ERROR_LICENSE_CRC` | 라이선스 파일의 체크섬이 맞지 않습니다. |
+| `BS_SDK_ERROR_LICENSE_FILE_NOT_VALID` | 유효하지 않은 라이선스 파일입니다. |
+| `BS_SDK_ERROR_LICENSE_PAYLOAD_LENGTH` | 라이선스 데이터의 길이가 맞지 않습니다. |
+| `BS_SDK_ERROR_LICENSE_PARRING_JSON` | 라이선스 데이터(JSON)를 해석할 수 없습니다. |
+| `BS_SDK_ERROR_LICENSE_JSON_FORMAT` | 라이선스 데이터(JSON)의 형식이 맞지 않습니다. |
+| `BS_SDK_ERROR_LICENSE_ENABLE_PARTIAL` | 일부 장치에만 라이선스가 활성화되었습니다. |
+| `BS_SDK_ERROR_LICENSE_NO_MATCH_DEVICE` | 라이선스와 일치하는 장치가 없습니다. |
+| `BS_SDK_ERROR_UZ_ENABLE_COUNT_ZERO` | 활성화할 U&Z wireless lock의 개수가 0입니다. |
+| `BS_SDK_ERROR_UZ_ENABLE_FULL` | U&Z wireless lock을 더 이상 활성화할 수 없습니다. |
+| `BS_SDK_ERROR_UZ_CHANNEL_FULL` | U&Z wireless lock의 채널을 더 이상 추가할 수 없습니다. |
+| `BS_SDK_ERROR_UZ_SPEC_FULL` | U&Z wireless lock의 지원 개수를 초과하였습니다. |
+| `BS_SDK_ERROR_UZ_ADD_FAIL` | U&Z wireless lock을 추가할 수 없습니다. |
 | `BS_SDK_ERROR_NULL_POINTER` | 잘못된 주소입니다. |
 | `BS_SDK_ERROR_UNINITIALIZED` | SDK가 초기화되지 않았습니다. |
 | `BS_SDK_ERROR_CANNOT_RUN_SERVICE` | SDK 서비스 실행에 실패하였습니다. |
@@ -250,4 +346,11 @@ API에서 반환되는 응답 코드입니다. 응답 코드의 의미는 아래
 | `BS_SDK_ERROR_INVALID_FILE_FORMAT` | 지원하지 않는 파일 형식입니다. |
 | `BS_SDK_ERROR_INVALID_SCHEDULE_ID` | 유효하지 않은 스케줄 식별자입니다. |
 | `BS_SDK_ERROR_UNKNOWN_FINGER_TEMPLATE` | 지원하지 않는 지문 타입입니다. (Suprema 또는 ANSI, ISO 타입이 아님) |
+| `BS_SDK_ERROR_MOBILE_STATUS_FAULT` | 모바일 출입카드 서비스가 오류 상태를 응답하였습니다. |
+| `BS_SDK_ERROR_MOBILE_NO_RESPONSE` | 모바일 출입카드 서비스의 응답이 없습니다. |
+| `BS_SDK_ERROR_MOBILE_NOT_LOGIN` | 모바일 출입카드 서비스에 로그인되어 있지 않습니다. |
+| `BS_SDK_ERROR_MOBILE_ADD_DEVICE_FAULT` | 모바일 출입카드 서비스에 장치를 등록할 수 없습니다. |
+| `BS_SDK_ERROR_MOBILE_DEVICE_NOT_FOUND` | 모바일 출입카드 서비스에 등록된 장치를 찾을 수 없습니다. |
+| `BS_SDK_ERROR_INITIALIZE_FILELOG` | 파일 로그를 초기화할 수 없습니다. |
+| `BS_SDK_ERROR_INITIALIZE_NOTIFYMGR` | 알림 처리 모듈을 초기화할 수 없습니다. |
 | `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` | FIPS 모드를 사용할 수 없습니다. (FIPS 모듈이 이 컴퓨터에 설치되어 있지 않거나 시작되지 않음) |

@@ -10,6 +10,8 @@ The meaning of the return codes is shown below. To search your return code, pres
 | `BS_SDK_SECOND_AUTH_SUCCESS` | Second user has been authenticated. |
 | `BS_SDK_DUAL_AUTH_SUCCESS` | Success on dual authentication. |
 | `BS_SDK_WIEGAND_BYPASS_SUCCESS` | Success on Wiegand bypass. (Only FaceStation 2) |
+| `BS_SDK_ANONYMOUS_SUCCESS` | Access granted without identifying the user. |
+| `BS_SDK_LOCKOVERRIDE_SUCCESS` | Authenticated by lock override. |
 | `BS_SDK_ERROR_FROM_DEVICE_DRIVER` | Device driver error. |
 | `BS_SDK_ERROR_CANNOT_OPEN_SOCKET` | Cannot create a socket. |
 | `BS_SDK_ERROR_CANNOT_CONNECT_SOCKET` | Cannot connect to socket. |
@@ -21,6 +23,12 @@ The meaning of the return codes is shown below. To search your return code, pres
 | `BS_SDK_ERROR_SOCKET_IS_NOT_OPEN` | Cannot use socket. |
 | `BS_SDK_ERROR_SOCKET_IS_NOT_LISTENED` | Socket not set to listen. |
 | `BS_SDK_ERROR_SOCKET_IN_PROGRESS` | Already in progress. |
+| `BS_SDK_ERROR_IPV4_IS_NOT_ENABLE` | IPv4 is not enabled. |
+| `BS_SDK_ERROR_IPV6_IS_NOT_ENABLE` | IPv6 is not enabled. |
+| `BS_SDK_ERROR_NOT_SUPPORTED_SPECIFIED_DEVICE_INFO` | The specified device information is not supported. |
+| `BS_SDK_ERROR_NOT_ENOUGTH_BUFFER` | The buffer is not large enough. |
+| `BS_SDK_ERROR_NOT_SUPPORTED_IPV6` | IPv6 is not supported. |
+| `BS_SDK_ERROR_INVALID_ADDRESS` | Invalid address. |
 | `BS_SDK_ERROR_INVALID_PARAM` | Invalid parameter. |
 | `BS_SDK_ERROR_INVALID_PACKET` | Invalid packet. |
 | `BS_SDK_ERROR_INVALID_DEVICE_ID` | Invalid device ID. |
@@ -30,6 +38,7 @@ The meaning of the return codes is shown below. To search your return code, pres
 | `BS_SDK_ERROR_PACKET_COMMAND` | Invalid command. |
 | `BS_SDK_ERROR_PACKET_SEQUENCE` | Packet sequence error due to unstable network connection. |
 | `BS_SDK_ERROR_NO_PACKET` | Invalid packet. |
+| `BS_SDK_ERROR_INVALID_CODE_SIGN` | The code signature of the firmware is invalid. |
 | `BS_SDK_ERROR_EXTRACTION_FAIL` | Cannot extract template data. |
 | `BS_SDK_ERROR_VERIFY_FAIL` | Failed on 1:1 verification. |
 | `BS_SDK_ERROR_IDENTIFY_FAIL` | Failed on 1:N identification. |
@@ -41,6 +50,7 @@ The meaning of the return codes is shown below. To search your return code, pres
 | `BS_SDK_ERROR_EXTRACTION_LOW_QUALITY` | Need more information of fingerprint minutiae. |
 | `BS_SDK_ERROR_CAPTURE_LOW_QUALITY` | Low quality of captured fingerprint image. |
 | `BS_SDK_ERROR_CANNOT_FIND_FINGERPRINT` | Fingerprint not registered. |
+| `BS_SDK_ERROR_NO_FINGER_DETECTED` | No finger detected. (Same value as `BS_SDK_ERROR_FINGERPRINT_CAPTURE_FAIL`) |
 | `​BS_SDK_ERROR_FAKE_FINGER_DETECTED`​ | Fake finger detected. |
 | `BS_SDK_ERROR_FAKE_FINGER_TRY_AGAIN` | Fake finger try again. |
 | `BS_SDK_ERROR_FAKE_FINGER_SENSOR_ERROR` | Fake finger sensor error. |
@@ -49,6 +59,21 @@ The meaning of the return codes is shown below. To search your return code, pres
 | `BS_SDK_ERROR_FACE_SCAN_TIMEOUT` | Face scan timeout error. |
 | `BS_SDK_ERROR_FACE_SCAN_CANCELLED` | Face scan cancelled. |
 | `BS_SDK_ERROR_FACE_SCAN_FAILED` | Failed to face scan. (FaceStation 2, FaceLite only) |
+| `BS_SDK_ERROR_NO_FACE_DETECTED` | No face detected. (Same value as `BS_SDK_ERROR_FACE_CAPTURE_FAIL`) |
+| `BS_SDK_ERROR_UNMASKED_FACE_DETECTED` | A face without a mask was detected. |
+| `BS_SDK_ERROR_FAKE_FACE_DETECTED` | Fake face detected. |
+| `BS_SDK_ERROR_CANNOT_ESTIMATE` | The face cannot be estimated. |
+| `BS_SDK_ERROR_NORMALIZE_FACE` | Failed to normalize the face image. |
+| `BS_SDK_ERROR_SMALL_DETECTION` | The detected face is too small. |
+| `BS_SDK_ERROR_LARGE_DETECTION` | The detected face is too large. |
+| `BS_SDK_ERROR_BIASED_DETECTION` | The detected face is off-center. |
+| `BS_SDK_ERROR_ROTATED_FACE` | The face is rotated. |
+| `BS_SDK_ERROR_OVERLAPPED_FACE` | Faces overlap. |
+| `BS_SDK_ERROR_UNOPENED_EYES` | The eyes are not open. |
+| `BS_SDK_ERROR_NOT_LOOKING_FRONT` | The face is not looking straight ahead. |
+| `BS_SDK_ERROR_OCCLUDED_MOUTH` | The mouth is covered. |
+| `BS_SDK_ERROR_MATCH_FAIL` | Face matching failed. |
+| `BS_SDK_ERROR_INCOMPATIBLE_FACE` | Incompatible face data. |
 | `BS_SDK_ERROR_CANNOT_OPEN_DIR` | Cannot open directory. |
 | `BS_SDK_ERROR_CANNOT_OPEN_FILE` | Cannot open file. |
 | `BS_SDK_ERROR_CANNOT_WRITE_FILE` | Cannot write on file. |
@@ -57,6 +82,7 @@ The meaning of the return codes is shown below. To search your return code, pres
 | `BS_SDK_ERROR_CANNOT_GET_STAT` | Cannot get file status. |
 | `BS_SDK_ERROR_CANNOT_GET_SYSINFO` | Cannot get system information. |
 | `BS_SDK_ERROR_DATA_MISMATCH` | Failed on data redundancy check. |
+| `BS_SDK_ERROR_ALREADY_OPEN_DIR` | The folder is already open. |
 | `​BS_SDK_ERROR_INVALID_RELAY`​ | Invalid Relay. |
 | `​BS_SDK_ERROR_CANNOT_WRITE_IO_PACKET`​ | Failed to write I/O packet. |
 | `​BS_SDK_ERROR_CANNOT_READ_IO_PACKET`​ | Failed to read I/O packet. |
@@ -77,6 +103,7 @@ The meaning of the return codes is shown below. To search your return code, pres
 | `​BS_SDK_ERROR_WIEGAND_DATA_QUEUE_EMPTY`​ | Empty output data of wiegand device. |
 | `BS_SDK_ERROR_NOT_SUPPORTED` | Not supported. |
 | `BS_SDK_ERROR_TIMEOUT` | Timeout. |
+| `BS_SDK_ERROR_CANNOT_SET_TIME` | Cannot set the time. |
 | `BS_SDK_ERROR_INVALID_DATA_FILE` | Invalid data file. |
 | `​BS_SDK_ERROR_TOO_LARGE_DATA_FOR_SLOT`​ | The data is larger than the slot. |
 | `BS_SDK_ERROR_INVALID_SLOT_NO` | Invalid slot number. |
@@ -105,6 +132,7 @@ The meaning of the return codes is shown below. To search your return code, pres
 | `BS_SDK_ERROR_DOOR_SCHEDULE_FULL` | No more door schedules can be added. |
 | `BS_SDK_ERROR_DB_SLOT_FULL` | Not enough space in database. |
 | `BS_SDK_ERROR_ACCESS_GROUP_FULL` | No more access groups can be added. |
+| `BS_SDK_ERROR_FLOOR_LEVEL_FULL` | No more floor levels can be added. |
 | `​BS_SDK_ERROR_ACCESS_SCHEDULE_FULL`​ | No more access schedule can be added. |
 | `BS_SDK_ERROR_HOLIDAY_GROUP_FULL` | No more holiday groups can be added. |
 | `BS_SDK_ERROR_HOLIDAY_FULL` | No more holidays can be added. |
@@ -134,6 +162,20 @@ The meaning of the return codes is shown below. To search your return code, pres
 | `BS_SDK_ERROR_CANNOT_FIND_OPERATOR` | Cannot find operator. |
 | `BS_SDK_ERROR_DUPLICATE_FINGERPRINT` | Duplicated fingerprint. |
 | `BS_SDK_ERROR_DUPLICATE_FACE` | Duplicated face. |
+| `BS_SDK_ERROR_NO_FACE_CREDENTIAL` | No registered face. |
+| `BS_SDK_ERROR_NO_FINGERPRINT_CREDENTIAL` | No registered fingerprint. |
+| `BS_SDK_ERROR_NO_FACE_PIN_CREDENTIAL` | No registered PIN or face. |
+| `BS_SDK_ERROR_NO_FINGERPRINT_PIN_CREDENTIAL` | No registered PIN or fingerprint. |
+| `BS_SDK_ERROR_USER_IMAGE_EX_FULL` | Deprecated name. The same value is defined as `BS_SDK_ERROR_SQL_ERROR`. |
+| `BS_SDK_ERROR_SQL_ERROR` | An error occurred while accessing the database. |
+| `BS_SDK_ERROR_LOCKOVERRIDE_LIST_FULL` | No more lock overrides can be added. |
+| `BS_SDK_ERROR_CANNOT_FIND_LOCKOVERRIDE_LIST` | Cannot find lock override. |
+| `BS_SDK_ERROR_USER_OVERRIDE_FULL` | No more user overrides can be added. |
+| `BS_SDK_ERROR_ADMIN_INVALID_CREDENTIAL` | The credential of the administrator is invalid. |
+| `BS_SDK_ERROR_ADMIN_USER_NO_CREDENTIAL` | The administrator has no credential. |
+| `BS_SDK_ERROR_ADMIN_USER_NOT_ENOUGH_CREDENTIAL` | The administrator does not have enough credentials. |
+| `BS_SDK_ERROR_ADMIN_UNSUPPORTED_CREDENTIAL` | The credential is not supported for administrator authentication. |
+| `BS_SDK_ERROR_ADMIN_CANNOT_SCAN` | Cannot scan the credential of the administrator. |
 | `​BS_SDK_ERROR_INVALID_CONFIG`​ | Invalid system configuration. |
 | `​BS_SDK_ERROR_CANNOT_OPEN_CONFIG_FILE`​ | Cannot open system configuration file. |
 | `​BS_SDK_ERROR_CANNOT_READ_CONFIG_FILE`​ | Cannot read system configuration file. |
@@ -152,6 +194,8 @@ The meaning of the return codes is shown below. To search your return code, pres
 | `BS_SDK_ERROR_CANNOT_SCAN_FACE` | Cannot scan face. |
 | `BS_SDK_ERROR_SLAVE_FULL` | No more Slave device can be added. |
 | `BS_SDK_ERROR_CANNOT_ADD_DEVICE` | Cannot add device. |
+| `BS_SDK_ERROR_SLAVE_NOT_READY` | The slave device is not ready. |
+| `BS_SDK_ERROR_CANNOT_DEL_DEVICE` | Cannot delete device. |
 | `BS_SDK_ERROR_CANNOT_FIND_DOOR` | Cannot find door. |
 | `BS_SDK_ERROR_DOOR_FULL` | No more doors can be added. |
 | `BS_SDK_ERROR_CANNOT_LOCK_DOOR` | Cannot lock door. |
@@ -176,6 +220,7 @@ The meaning of the return codes is shown below. To search your return code, pres
 | `BS_SDK_ERROR_AUTH_UNEXPECTED_CREDENTIAL` | Invalid credentials in current schedule. |
 | `BS_SDK_ERROR_DUAL_AUTH_FAIL` | Failed on dual authentication. |
 | `BS_SDK_ERROR_BIOMETRIC_AUTH_REQUIRED` | Fingerprint is required. |
+| `BS_SDK_ERROR_CARD_AUTH_REQUIRED` | Card is required. |
 | `BS_SDK_ERROR_PIN_AUTH_REQUIRED` | PIN is required. |
 | `BS_SDK_ERROR_BIOMETRIC_OR_PIN_AUTH_REQUIRED` | Fingerprint or PIN required. |
 | `BS_SDK_ERROR_TNA_CODE_REQUIRED` | T&A code required. |
@@ -185,7 +230,17 @@ The meaning of the return codes is shown below. To search your return code, pres
 | `BS_SDK_ERROR_AUTH_GROUP_REQUIRED` | Auth group is required. |
 | `BS_SDK_ERROR_IDENTIFICATION_REQUIRED` | Identification is required. |
 | `BS_SDK_ERROR_ANTI_TAILGATE_VIOLATION` | Anti tailgating rules violated. |
+| `BS_SDK_ERROR_HIGH_TEMPERATURE_VIOLATION` | The measured temperature is higher than the limit. |
+| `BS_SDK_ERROR_CANNOT_MEASURE_TEMPERATURE` | Cannot measure the temperature. |
+| `BS_SDK_ERROR_UNMASKED_FACE_VIOLATION` | Access denied because no mask is worn. |
+| `BS_SDK_MASK_CHECK_REQUIRED` | Mask check is required. |
+| `BS_SDK_THERMAL_CHECK_REQUIRED` | Temperature check is required. |
+| `BS_SDK_FACE_AUTH_REQUIRED` | Face is required. |
+| `BS_SDK_FINGERPRINT_AUTH_REQUIRED` | Fingerprint is required. |
+| `BS_SDK_FACE_OR_PIN_AUTH_REQUIRED` | Face or PIN required. |
+| `BS_SDK_FINGERPRINT_OR_PIN_AUTH_REQUIRED` | Fingerprint or PIN required. |
 | `BS_SDK_ERROR_CANNOT_FIND_ZONE` | Unregistered zone. |
+| `BS_SDK_ERROR_ZONE_FULL` | Deprecated name. The same value is defined as `BS_SDK_ERROR_SET_ZONE`. |
 | `BS_SDK_ERROR_SET_ZONE` | No more zone can be added. |
 | `BS_SDK_ERROR_HARD_APB_VIOLATION` | Hard APB rules violated. |
 | `BS_SDK_ERROR_SOFT_APB_VIOLATION` | Soft APB rules violated. |
@@ -193,7 +248,9 @@ The meaning of the return codes is shown below. To search your return code, pres
 | `BS_SDK_ERROR_SOFT_TIMED_APB_VIOLATION` | Timed Soft APB rules violated. |
 | `BS_SDK_ERROR_SCHEDULED_LOCK_VIOLATION` | Invalid user attempted access in the lock schedule. |
 | `​BS_SDK_ERROR_SCHEDULED_UNLOCK_VIOLATION`​ | Invalid user attempted access in the unlock schedule. |
+| `BS_SDK_ERROR_INTRUSION_ALARM_VIOLATION` | A user attempted access in an armed intrusion alarm zone. |
 | `BS_SDK_ERROR_SET_FIRE_ALARM` | Cannot set fire alarm. |
+| `BS_SDK_ERROR_APB_ZONE_FULL` | Cannot add more APB zone. |
 | `​BS_SDK_ERROR_TIMED_APB_ZONE_FULL`​ | Cannot add more Timed APB zone. |
 | `​BS_SDK_ERROR_FIRE_ALARM_ZONE_FULL`​ | Cannot add more fire alarm zone. |
 | `​BS_SDK_ERROR_SCHEDULED_LOCK_UNLOCK_ZONE_FULL`​ | Cannot add more scheduled lock/unlock zone. |
@@ -214,6 +271,8 @@ The meaning of the return codes is shown below. To search your return code, pres
 | `BS_SDK_ERROR_AUTH_LIMIT_USER_VIOLATION` | Auth limit rule(user) violation. |
 | `BS_SDK_ERROR_SOFT_AUTH_LIMIT_VIOLATION` | Auth limit rule(network disconnected or soft auth limit) violation. |
 | `BS_SDK_ERROR_HARD_AUTH_LIMIT_VIOLATION` | Auth limit rule(network disconnected or hard auth limit) violation. |
+| `BS_SDK_ERROR_LIFT_LOCK_UNLOCK_ZONE_FULL` | Cannot add more lift lock/unlock zone. |
+| `BS_SDK_ERROR_LIFT_LOCK_VIOLATION` | A user attempted access in the lift lock zone. |
 | `BS_SDK_ERROR_CARD_IO` | Unsupported Card I/O. |
 | `​BS_SDK_ERROR_CARD_INIT_FAIL`​ | Failed to initialize card. |
 | `​BS_SDK_ERROR_CARD_NOT_ACTIVATED`​ | Card has not been activated. |
@@ -232,12 +291,49 @@ The meaning of the return codes is shown below. To search your return code, pres
 | `​BS_SDK_ERROR_JPEG_ENCODER_DEINIT_FAIL`​ | Unable to remove the Jpeg encoder. |
 | `​BS_SDK_ERROR_CAMERA_CAPTURE_FAIL`​ | Failed to capture image with the camera. |
 | `​BS_SDK_ERROR_CANNOT_DETECT_FACE`​ | Cannot detect face. |
+| `BS_SDK_ERROR_CANNOT_EXECUTE_THREAD` | Cannot execute thread. |
 | `​BS_SDK_ERROR_FILE_IO`​ | Failed on file I/O operation. |
 | `​BS_SDK_ERROR_ALLOC_MEM`​ | Failed to allocate memory. |
 | `BS_SDK_ERROR_CANNOT_UPGRADE` | Failed on upgrade. |
 | `​BS_SDK_ERROR_DEVICE_LOCKED`​ | Device is locked. |
 | `​BS_SDK_ERROR_CANNOT_SEND_TO_SERVER`​ | Cannot send data to server. |
 | `BS_SDK_ERROR_CANNOT_UPGRADE_MEMOEY` | Cannot upgrade memory. |
+| `BS_SDK_ERROR_UPGRADE_NOT_SUPPORTED` | Upgrade is not supported. |
+| `BS_SDK_ERROR_SSL_INIT` | Failed to initialize SSL. |
+| `BS_SDK_ERROR_SSL_EXIST` | Deprecated name. The same value is defined as `BS_SDK_ERROR_SSL_NOT_SUPPORTED`. |
+| `BS_SDK_ERROR_SSL_NOT_SUPPORTED` | SSL communication is not supported. |
+| `BS_SDK_ERROR_SSL_IS_NOT_CONNECTED` | Deprecated name. The same value is defined as `BS_SDK_ERROR_SSL_CANNOT_CONNECT`. |
+| `BS_SDK_ERROR_SSL_CANNOT_CONNECT` | Failed to make the SSL connection. |
+| `BS_SDK_ERROR_SSL_ALREADY_CONNECTED` | Already connected with SSL. |
+| `BS_SDK_ERROR_SSL_INVALID_CA` | Deprecated name. The same value is defined as `BS_SDK_ERROR_SSL_INVALID_CERT`. |
+| `BS_SDK_ERROR_SSL_INVALID_CERT` | Invalid certificate. |
+| `BS_SDK_ERROR_SSL_VERIFY_CA` | Deprecated name. The same value is defined as `BS_SDK_ERROR_SSL_VERIFY_CERT`. |
+| `BS_SDK_ERROR_SSL_VERIFY_CERT` | Failed to verify the certificate. |
+| `BS_SDK_ERROR_SSL_INVALID_KEY` | Cannot load the server private key file. |
+| `BS_SDK_ERROR_SSL_VERIFY_KEY` | The server private key does not match the certificate. |
+| `BS_SDK_ERROR_MOBILE_PORTAL` | An error occurred in the mobile access service. |
+| `BS_SDK_ERROR_NOT_OSDP_STANDARD_CHANNEL` | Not a channel for OSDP standard devices. |
+| `BS_SDK_ERROR_ALREADY_FULL_SLAVES` | No more slave devices can be added. |
+| `BS_SDK_ERROR_DUPLICATE_OSDP_ID` | Duplicate OSDP ID. |
+| `BS_SDK_ERROR_FAIL_ADD_OSDP_DEVICE` | Failed to add the OSDP device. |
+| `BS_SDK_ERROR_FAIL_UPDATE_OSDP_DEVICE` | Failed to update the OSDP device. |
+| `BS_SDK_ERROR_INVALID_OSDP_DEVICE_ID` | Invalid OSDP device identifier. |
+| `BS_SDK_ERROR_FAIL_MASTER_SET_KEY` | Failed to set the security key on the master device. |
+| `BS_SDK_ERROR_FAIL_SLAVE_SET_KEY` | Failed to set the security key on the slave device. |
+| `BS_SDK_ERROR_DISCONNECT_SLAVE_DEVICE` | The slave device is disconnected. |
+| `BS_SDK_ERROR_NO_LICENSE` | No license. |
+| `BS_SDK_ERROR_LICENSE_CRC` | The checksum of the license file does not match. |
+| `BS_SDK_ERROR_LICENSE_FILE_NOT_VALID` | The license file is not valid. |
+| `BS_SDK_ERROR_LICENSE_PAYLOAD_LENGTH` | The length of the license data does not match. |
+| `BS_SDK_ERROR_LICENSE_PARRING_JSON` | Failed to parse the license data (JSON). |
+| `BS_SDK_ERROR_LICENSE_JSON_FORMAT` | The format of the license data (JSON) is not valid. |
+| `BS_SDK_ERROR_LICENSE_ENABLE_PARTIAL` | The license was enabled on some of the devices only. |
+| `BS_SDK_ERROR_LICENSE_NO_MATCH_DEVICE` | No device matches the license. |
+| `BS_SDK_ERROR_UZ_ENABLE_COUNT_ZERO` | The number of U&Z wireless locks to enable is 0. |
+| `BS_SDK_ERROR_UZ_ENABLE_FULL` | No more U&Z wireless locks can be enabled. |
+| `BS_SDK_ERROR_UZ_CHANNEL_FULL` | No more U&Z wireless lock channels can be added. |
+| `BS_SDK_ERROR_UZ_SPEC_FULL` | The supported number of U&Z wireless locks is exceeded. |
+| `BS_SDK_ERROR_UZ_ADD_FAIL` | Failed to add the U&Z wireless lock. |
 | `BS_SDK_ERROR_NULL_POINTER` | Wrong pointer. |
 | `BS_SDK_ERROR_UNINITIALIZED` | SDK not initialized. |
 | `BS_SDK_ERROR_CANNOT_RUN_SERVICE` | Cannot run SDK service. |
@@ -250,4 +346,11 @@ The meaning of the return codes is shown below. To search your return code, pres
 | `​BS_SDK_ERROR_INVALID_FILE_FORMAT`​ | Invalid file format. |
 | `BS_SDK_ERROR_INVALID_SCHEDULE_ID` | Invalid schedule ID. |
 | `BS_SDK_ERROR_UNKNOWN_FINGER_TEMPLATE` | Not supported fingerprint template. (Template type is not Suprema, ANSI or ISO) |
+| `BS_SDK_ERROR_MOBILE_STATUS_FAULT` | The mobile access service answered with an error status. |
+| `BS_SDK_ERROR_MOBILE_NO_RESPONSE` | No response from the mobile access service. |
+| `BS_SDK_ERROR_MOBILE_NOT_LOGIN` | Not logged in to the mobile access service. |
+| `BS_SDK_ERROR_MOBILE_ADD_DEVICE_FAULT` | Failed to register the device with the mobile access service. |
+| `BS_SDK_ERROR_MOBILE_DEVICE_NOT_FOUND` | Cannot find the device registered with the mobile access service. |
+| `BS_SDK_ERROR_INITIALIZE_FILELOG` | Cannot initialize the file log. |
+| `BS_SDK_ERROR_INITIALIZE_NOTIFYMGR` | Cannot initialize the notification manager. |
 | `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` | FIPS mode is not available. (The FIPS module is not installed on this computer, or it did not start) |
