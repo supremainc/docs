@@ -1,10 +1,10 @@
 ---
 id: clue-dynamic-qr-code
 title: Integrate Dynamic QR Code
-description: This guide explains how CLUe Dynamic QR Code works and how to integrate it with customer systems.
+description: Learn how CLUe Dynamic QR Code works and how to integrate it with customer systems.
 ---
 
-**CLUe Dynamic QR** is an integrated QR solution that supports the entire process from generation to verification. This guide targets developers who want to integrate CLUe Dynamic QR Code with their own systems and explains the steps from issuing an API key to setting up the service.
+**CLUe Dynamic QR** is an integrated QR solution that supports the entire process from generation to verification. If you are a developer integrating CLUe Dynamic QR Code with your own system, learn the steps from issuing an API key to setting up the service.
 
 ## What is CLUe Dynamic QR Code
 
@@ -14,7 +14,7 @@ CLUe Dynamic QR Code is an integrated solution that supports the entire process 
 
 :::info
 
-CLUe Dynamic QR Code can be used with the **customer verification** (**Vendor**) service method. For more information about the **customer verification** setting, see <DocLink docId='platform/clue/service-settings' />.
+You can use CLUe Dynamic QR Code with the **Vendor** service method. For more information about the **Vendor** setting, see <DocLink docId='platform/clue/service-settings' />.
 
 :::
 
@@ -28,19 +28,19 @@ import IssueAPI from './_clue-issue-api.mdx';
 
 <IssueAPI />
 
-## Service Settings
+## Set up the service
 
-Set <Cmd sid='access_type' product='clue' /> to <Cmd sid='vendor' product='clue' /> in the Place group <Cmd sid='service' product='clue' />, then select <Cmd sid='clue_qr' product='clue' />.
+In the Place group's <Cmd sid='service' product='clue' />, set <Cmd sid='access_type' product='clue' /> to <Cmd sid='vendor' product='clue' />, and then select <Cmd sid='clue_qr' product='clue' />.
 
 <ProdImg src='/img/clue/clue-place-group-settings-service-setting.png' />
 
-The customer verification code must be issued by the Suprema CLUe team and configured according to the QR integration procedure.
+Get the customer verification code from the Suprema CLUe team through the QR integration procedure, and then set it.
 
 :::note
 
-Can I test without a customer verification code?
+**Can I test without a customer verification code?**
 
-Yes. However, set a **test customer verification code** in the system. Contact your Suprema representative and request support. The test customer verification code allows access without verifying access rights or validity period.
+Yes. However, you must set a **test customer verification code** in the system. Contact your Suprema representative and request support. The test customer verification code allows access without verifying access rights or validity period.
 
 :::
 
