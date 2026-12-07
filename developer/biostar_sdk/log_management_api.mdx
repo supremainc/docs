@@ -384,6 +384,9 @@ typedef struct {
    | ^ | BS2_EVENT_DEVICE_FACTORY_RESET | 0x4502 | 공장 초기화됨 |
    | ^ | BS2_EVENT_DEVICE_CONFIG_RESET_EX | 0x4503 | 시스템 구성 정보가 초기화됨 (네트워크 정보 제외) |
    | ^ | BS2_EVENT_DEVICE_FACTORY_RESET_WITHOUT_ETHERNET | 0x4504 | 공장 초기화 (네트워크 정보 제외) |
+   | ^ | BS2_EVENT_DEVICE_AUTHFAIL_LOCKOUT | 0x4505 | 인증 반복 실패로 lockout 시작 (+2.10.0) |
+   | ^ | BS2_EVENT_DEVICE_AUTHFAIL_LOCKOUT_RESET | 0x4506 | lockout 종료 (시간 만료 또는 해제) (+2.10.0) |
+   | ^ | BS2_EVENT_DEVICE_LOCKOUT_REQUEST_BY_OPERATOR | 0x4507 | 운영자가 lockout 해제를 요청함 (+2.10.0) |
    | Supervised Input | BS2_EVENT_SUPERVISED_INPUT_SHORT | 0x4600 | Supervised Input (단락 감지) |
    | ^ | BS2_EVENT_SUPERVISED_INPUT_OPEN | 0x4700 | Supervised Input (단선 감지) |
    | Device-Ex | BS2_EVENT_DEVICE_AC_FAIL | 0x4800 | AC Power 실패 |
@@ -406,7 +409,9 @@ typedef struct {
    | ^ | BS2_EVENT_DOOR_APB_ALARM_CLEAR | 0x5B00 | APB 경보 해제 |
    | ^ | BS2_EVENT_DOOR_RELEASE | 0x5C00 | 출입문 해제 |
    | ^ | BS2_EVENT_DOOR_LOCK | 0x5D00 | 출입문 잠금 |
+   | ^ | BS2_EVENT_DOOR_OPERATOR_ID | 0x5D10 | 운영자 ID를 지정한 출입문 또는 층 제어 (+2.10.0) |
    | ^ | BS2_EVENT_DOOR_UNLOCK | 0x5E00 | 출입문 개방 |
+   | ^ | BS2_EVENT_DOOR_NORMALIZED_EXPIRED | 0x5F08 | 시간 지정 잠금 또는 개방이 만료되어 출입문이 정상 상태로 돌아감 (+2.10.0) |
    | Zone | BS2_EVENT_ZONE_APB_VIOLATION | 0x6000 | 구역 내 APB 규칙 위반 |
    | ^ | BS2_EVENT_ZONE_APB_ALARM | 0x6100 | BS2_EVENT_ZONE_APB_VIOLATION 이벤트 발생 경보 시작 |
    | ^ | BS2_EVENT_ZONE_APB_ALARM_CLEAR | 0x6200 | BS2_EVENT_ZONE_APB_VIOLATION 이벤트 발생 경보 해제 |
@@ -942,6 +947,146 @@ typedef struct{
    예약된 공간입니다.
 
 1. `reserved2`
+
+   예약된 공간입니다.
+
+### BS2AuthFailStatus
+
+<Badge only>+ v2.10.0</Badge> 장치 하나의 인증 실패 lockout 상태 정보입니다. [BS2_GetAuthFailStatus](bs2_getauthfailstatus), [BS2_GetAllAuthFailStatus](bs2_getallauthfailstatus) 함수가 장치별로 하나씩 반환합니다.
+
+```cpp
+typedef struct {
+   BS2_DEVICE_ID deviceID;
+
+   uint8_t reserved1[3];
+   uint8_t numOfDetails;
+
+   BS2AuthFailStatusDetail details[MAX_AUTH_FAIL_STATUS_DETAIL_COUNT];
+
+   uint8_t reserved[32];
+} BS2AuthFailStatus;
+```
+
+1. `deviceID`
+
+   상태 정보의 대상이 되는 마스터 장치 또는 슬레이브 장치의 식별자입니다.
+
+1. `reserved1`
+
+   예약된 공간입니다.
+
+1. `numOfDetails`
+
+   `details`에 담긴 유효한 항목의 개수입니다.
+
+   현재 장치는 `BS2_NUM_OF_LOCKOUT_TYPE`(2)개의 항목을 반환하며, 0번 항목은 `BS2_LOCKOUT_TYPE_AUTH`, 1번 항목은 `BS2_LOCKOUT_TYPE_OTHERS`입니다.
+
+   향후 펌웨어에서는 lockout 종류가 늘어날 수 있으므로, 항목의 위치를 가정하지 말고 `numOfDetails`만큼 반복하면서 각 항목의 `lockoutType`을 확인하십시오.
+
+1. `details`
+
+   lockout 종류별 상세 상태 정보이며, 최대 `MAX_AUTH_FAIL_STATUS_DETAIL_COUNT`(5)개까지 저장됩니다. ([BS2AuthFailStatusDetail](#bs2authfailstatusdetail) 구조체 참고)
+
+   `numOfDetails` 이후의 항목은 값이 정의되어 있지 않으므로 사용하지 마십시오.
+
+1. `reserved`
+
+   예약된 공간입니다.
+
+### BS2AuthFailStatusDetail
+
+<Badge only>+ v2.10.0</Badge> lockout 종류 하나에 대한 인증 실패 횟수와 lockout 상태 정보입니다.
+
+```cpp
+typedef struct {
+   BS2_LOCKOUT_TYPE lockoutType;
+   uint16_t remaining_count;
+
+   BS2_BOOL isLockouted;
+   BS2_LOCKOUT_LEVEL lockoutLevel;
+   BS2_LOCKOUT_TIME_TYPE lockoutTimeType;
+   uint8_t reserved1;
+
+   union {
+      BS2_TIMESTAMP lastLockoutedStartTime;
+      BS2_TICK lastLockoutedStartTick;
+   };
+
+   union {
+      BS2_TIMESTAMP lastLockoutedEndTime;
+      BS2_TICK lastLockoutedEndTick;
+   };
+
+   uint32_t numOfOccurred;
+
+   union {
+      BS2_TIMESTAMP whenAuthFailOccurred[BS2_AUTH_FAIL_COUNT_MAX + 1];
+      BS2_TICK whenAuthFailOccurredTick[BS2_AUTH_FAIL_COUNT_MAX + 1];
+   };
+
+   uint8_t reserved[32];
+} BS2AuthFailStatusDetail;
+```
+
+1. `lockoutType`
+
+   이 항목이 나타내는 lockout 종류입니다.
+
+   | 값 | 코드 | 설명 |
+   | :--: | --- | --- |
+   | 0x00 | BS2_LOCKOUT_TYPE_NONE | 없음 |
+   | 0x01 | BS2_LOCKOUT_TYPE_AUTH | 출입 인증 |
+   | 0x02 | BS2_LOCKOUT_TYPE_OTHERS | 관리자 및 경비 / 경비해제 인증 |
+
+   향후 펌웨어에서 새로운 종류가 추가될 수 있으므로, 알 수 없는 값을 가진 항목은 무시하십시오.
+
+1. `remaining_count`
+
+   lockout이 발생하기 전까지 남아 있는 인증 실패 허용 횟수입니다. lockout 상태에서는 0입니다.
+
+1. `isLockouted`
+
+   현재 lockout 상태인지 여부입니다. lockout 상태이면 1입니다.
+
+1. `lockoutLevel`
+
+   현재 또는 마지막 lockout의 level입니다. lockout이 한 번도 발생하지 않았다면 0입니다.
+
+   | 값 | 코드 | 설명 |
+   | :--: | --- | --- |
+   | 1 | BS2_LOCKOUT_LEVEL_1 | 첫 lockout. `accumulatedLockoutTimeLevel1`의 시간이 적용됩니다. |
+   | 2 | BS2_LOCKOUT_LEVEL_2 | `accumulatedLockoutTimeReset`의 시간이 지나기 전에 다시 발생한 lockout. `accumulatedLockoutTimeLevel2`의 시간이 적용됩니다. |
+
+1. `lockoutTimeType`
+
+   아래 시간 필드들의 표현 방식입니다. 항목마다 이 값을 확인한 뒤 해당하는 이름의 필드를 읽으십시오.
+
+   | 값 | 코드 | 설명 |
+   | :--: | --- | --- |
+   | 0 | BS2_LOCKOUT_TIME_TYPE_TICK | 시간 필드가 장치의 tick 값입니다. |
+   | 1 | BS2_LOCKOUT_TIME_TYPE_TIMESTAMP | 시간 필드가 UTC 기준의 Unix time(초)입니다. |
+
+1. `reserved1`
+
+   예약된 공간입니다.
+
+1. `lastLockoutedStartTime` / `lastLockoutedStartTick`
+
+   마지막 lockout이 시작된 시각입니다. 두 필드는 union으로 선언되어 있으며, `lockoutTimeType`에 따라 해당하는 필드를 참조합니다.
+
+1. `lastLockoutedEndTime` / `lastLockoutedEndTick`
+
+   현재 lockout이 끝나는 시각, 또는 마지막 lockout이 끝난 시각입니다. 두 필드는 union으로 선언되어 있으며, `lockoutTimeType`에 따라 해당하는 필드를 참조합니다.
+
+1. `numOfOccurred`
+
+   인증 실패 판단 시간(`timeWindowOfAuthFail`) 안에서 집계된 인증 실패 횟수입니다.
+
+1. `whenAuthFailOccurred` / `whenAuthFailOccurredTick`
+
+   집계된 각 인증 실패가 발생한 시각이며, 앞에서부터 `numOfOccurred`개의 항목이 유효합니다. 두 필드는 union으로 선언되어 있으며, `lockoutTimeType`에 따라 해당하는 필드를 참조합니다.
+
+1. `reserved`
 
    예약된 공간입니다.
 

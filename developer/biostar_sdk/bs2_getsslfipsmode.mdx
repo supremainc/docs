@@ -1,0 +1,85 @@
+# BS2_GetSSLFipsMode
+
+<Badge only>+ v2.10.0</Badge> Context의 TLS 세션에 설정된 FIPS 모드를 가져옵니다.
+
+FIPS 모드는 장치별 설정이 아니라 Context에 속하는 설정이며, 기본값은 `BS2_SSL_FIPS_MODE_DISABLED`입니다. [BS2_SetSSLFipsMode](bs2_setsslfipsmode)로 FIPS 모드를 설정하는 데 성공한 뒤에만 `BS2_SSL_FIPS_MODE_ENABLED`가 반환됩니다.
+
+:::info
+
+이 함수는 Context에 설정된 모드를 반환합니다. 이미 연결된 장치가 사용 중인 TLS 세션의 상태를 반환하는 것은 아닙니다.
+
+:::
+
+## 함수
+
+```cpp
+#include "BS_API.h"
+
+int BS2_GetSSLFipsMode(void* context, BS2_SSL_FIPS_MODE* mode);
+```
+
+:::info
+
+[BS2_SSL_FIPS_MODE 보기](ssl_api#bs2_ssl_fips_mode)
+
+:::
+
+## 파라미터
+
+- [In] `context` : Context
+
+- [Out] `mode` : 현재 설정된 모드. `BS2_SSL_FIPS_MODE_DISABLED` 또는 `BS2_SSL_FIPS_MODE_ENABLED`
+
+## 반환 값
+
+성공적으로 수행될 경우 `BS_SDK_SUCCESS`를 반환하고, 에러가 발생할 경우 상응하는 에러 코드를 반환합니다.
+
+`context` 또는 `mode`가 NULL이면 `BS_SDK_ERROR_NULL_POINTER`를 반환합니다.
+
+## 샘플 코드
+
+```cpp title='C++'
+int getSSLFipsMode(void* context)
+{
+    BS2_SSL_FIPS_MODE mode = BS2_SSL_FIPS_MODE_DISABLED;
+
+    int sdkResult = BS2_GetSSLFipsMode(context, &mode);
+    if (BS_SDK_SUCCESS != sdkResult)
+    {
+        printf("BS2_GetSSLFipsMode call failed: %d\n", sdkResult);
+        return sdkResult;
+    }
+
+    // BS2_SSL_FIPS_MODE_DISABLED unless the mode was enabled with BS2_SetSSLFipsMode.
+    printf("FIPS mode : %s\n", (BS2_SSL_FIPS_MODE_ENABLED == mode) ? "enabled" : "disabled");
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+void getSSLFipsMode(IntPtr sdkContext)
+{
+    UInt32 mode = 0;
+
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_GetSSLFipsMode(sdkContext, out mode);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    {
+        Console.WriteLine("Got error({0}).", result);
+        return;
+    }
+
+    // DISABLED unless the mode was enabled with BS2_SetSSLFipsMode.
+    Console.WriteLine("FIPS mode : {0}", (BS2SslFipsModeEnum)mode);
+}
+```
+
+## 함께 보기
+
+[BS2_SetSSLFipsMode](bs2_setsslfipsmode)
+
+[BS2_SetSSLHandler](bs2_setsslhandler)
+
+[BS2_GetSSLProtocolVersion](bs2_getsslprotocolversion)
+
+[BS2_SetSSLProtocolVersion](bs2_setsslprotocolversion)

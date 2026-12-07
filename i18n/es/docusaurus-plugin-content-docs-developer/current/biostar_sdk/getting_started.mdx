@@ -8,13 +8,49 @@ BioStar 2 Device SDK package is made of the following folders and files.
 | --- | --- | ---| --- | --- | --- |
 | &nbsp; | Include[^2] | | | | |
 | ^ | Lib | Linux | lib | x86 | BS_SDK_V2.so |
+| ^ | ^ | ^ | ^ | ^ | libssl-bssdk.so.3, libcrypto-bssdk.so.3[^6] |
 | ^ | ^ | ^ | ^ | x64 | BS_SDK_V2.so |
+| ^ | ^ | ^ | ^ | ^ | libssl-bssdk.so.3, libcrypto-bssdk.so.3[^6] |
 | ^ | ^ | Windows | lib | x86 | BS_SDK_V2.lib[^3] |
 | ^ | ^ | ^ | ^ | ^ | BS_SDK_V2.dll |
+| ^ | ^ | ^ | ^ | ^ | libssl-3.dll, libcrypto-3.dll[^6] |
 | ^ | ^ | ^ | lib | x64 | BS_SDK_V2.lib[^4] |
 | ^ | ^ | ^ | ^ | ^ | BS_SDK_V2.dll |
+| ^ | ^ | ^ | ^ | ^ | libssl-3-x64.dll, libcrypto-3-x64.dll[^6] |
 | ^ | Example[^5] | C# | | | |
 | ^ | ^ | C++ | | | |
+
+### OpenSSL Libraries {/* #openssl-libraries */}
+
+<Badge only>+ v2.10.0</Badge> The SDK uses OpenSSL 3.5 for the SSL communication with a device, and the Windows and Linux library folders of the SDK package contain the OpenSSL libraries the SDK uses. No SDK function changes because of this. What changes is which files you deploy with the SDK library.
+
+| Platform | V2.9.x package | V2.10.0 package |
+| --- | --- | --- |
+| Windows x64 | `libssl-1_1-x64.dll`, `libcrypto-1_1-x64.dll` | `libssl-3-x64.dll`, `libcrypto-3-x64.dll` |
+| Windows x86 | `libssl-1_1.dll`, `libcrypto-1_1.dll` | `libssl-3.dll`, `libcrypto-3.dll` |
+| Linux x64 / x86 | No OpenSSL file (the application linked the OpenSSL of the system) | `libssl-bssdk.so.3`, `libcrypto-bssdk.so.3` |
+
+**Windows**
+
+- Copy the two OpenSSL DLLs of the same architecture as `BS_SDK_V2.dll` into the folder of the executable of your application, together with `BS_SDK_V2.dll`. `BS_SDK_V2.dll` of V2.10.0 does not load the `libssl-1_1` and `libcrypto-1_1` DLLs any more.
+
+- The OpenSSL DLLs need the Microsoft Visual C++ runtime. Install the Visual C++ 2015-2019 Redistributable (14.27 or later) or a newer redistributable.
+
+**Linux**
+
+- Keep the three files of one architecture, `libBS_SDK_V2.so`, `libssl-bssdk.so.3` and `libcrypto-bssdk.so.3`, in the same directory. `libBS_SDK_V2.so` looks for the two OpenSSL libraries in its own directory first, so no OpenSSL has to be installed on the system for the SDK.
+
+- Link your application with `-lBS_SDK_V2` only. `-lssl -lcrypto` is no longer needed for the SDK. If your application calls OpenSSL by itself, keep linking the OpenSSL you use as before.
+
+- The OpenSSL libraries of the SDK carry their own file name and symbol versions, so they do not conflict with the OpenSSL installed by the Linux distribution, and both can be used in one process.
+
+- If only `libBS_SDK_V2.so` is linked into another directory with a symbolic link, the application fails to start with `libssl-bssdk.so.3: cannot open shared object file`. Link or copy all three files.
+
+- The three libraries need glibc 2.34 or later.
+
+**FIPS mode files**
+
+The same folder also contains the files used in FIPS mode (`fips.dll` / `fips.so`, `openssl.exe` / `openssl`, `fips_install.bat` / `fips_install.sh`). FIPS mode is off by default, and an application that does not use FIPS mode does not need to deploy these files. To use FIPS mode, the module has to be installed once on every computer that uses the mode. For details, refer to [SSL API](ssl_api#fips-mode).
 
 ## Framework 
 
@@ -241,8 +277,10 @@ Under construction
    | SDK Version | Platform | Input Information |
    | --- | --- | --- |
    | Before V2.8.2 | - | `copy "copy "$(ProjectDir)lib\$(PlatformTarget)\BS_SDK_V2.dll" "$(TargetDir)"`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libeay32.dll" "$(TargetDir)"        // OpenSSL 1.0.2n`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libssl32.dll" "$(TargetDir)"        // OpenSSL 1.0.2n`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\ssleay32.dll" "$(TargetDir)"        // OpenSSL 1.0.2n` |
-   | Later V2.8.2 | x86 | `copy "$(ProjectDir)lib\$(PlatformTarget)\BS_SDK_V2.dll" "$(TargetDir)"`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libssl-1_1.dll" "$(TargetDir)"        // OpenSSL 1.1.1i`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libcrypto-1_1.dll" "$(TargetDir)"     // OpenSSL 1.1.1i` |
-   | Later V2.8.2 | x64 | `copy "$(ProjectDir)lib\$(PlatformTarget)\BS_SDK_V2.dll" "$(TargetDir)"`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libssl-1_1-x64.dll" "$(TargetDir)"     // OpenSSL 1.1.1i`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libcrypto-1_1-x64.dll" "$(TargetDir)"  // OpenSSL 1.1.1i` |
+   | Later V2.8.2, before V2.10.0 | x86 | `copy "$(ProjectDir)lib\$(PlatformTarget)\BS_SDK_V2.dll" "$(TargetDir)"`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libssl-1_1.dll" "$(TargetDir)"        // OpenSSL 1.1.1i`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libcrypto-1_1.dll" "$(TargetDir)"     // OpenSSL 1.1.1i` |
+   | Later V2.8.2, before V2.10.0 | x64 | `copy "$(ProjectDir)lib\$(PlatformTarget)\BS_SDK_V2.dll" "$(TargetDir)"`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libssl-1_1-x64.dll" "$(TargetDir)"     // OpenSSL 1.1.1i`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libcrypto-1_1-x64.dll" "$(TargetDir)"  // OpenSSL 1.1.1i` |
+   | Later V2.10.0 | x86 | `copy "$(ProjectDir)lib\$(PlatformTarget)\BS_SDK_V2.dll" "$(TargetDir)"`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libssl-3.dll" "$(TargetDir)"          // OpenSSL 3.5`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libcrypto-3.dll" "$(TargetDir)"       // OpenSSL 3.5` |
+   | Later V2.10.0 | x64 | `copy "$(ProjectDir)lib\$(PlatformTarget)\BS_SDK_V2.dll" "$(TargetDir)"`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libssl-3-x64.dll" "$(TargetDir)"      // OpenSSL 3.5`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libcrypto-3-x64.dll" "$(TargetDir)"   // OpenSSL 3.5` |
 
 1. Copy *SFApi.cs*, *SFEnum.cs*, *SFStruct.cs* from the SDK package example codes.
 
@@ -257,3 +295,5 @@ Under construction
 [^4]: Static library being imported by C/C++ projects.
 
 [^5]: SDK Sample codes for different languages.
+
+[^6]: OpenSSL 3.5 libraries used by the SDK. They are part of the package from V2.10.0 and have to be deployed in the same folder as the SDK library. For details, refer to [OpenSSL Libraries](#openssl-libraries).

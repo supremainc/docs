@@ -1,0 +1,110 @@
+# BS2_ReleaseDoorByOperator
+
+<Badge only>+ v2.10.0</Badge> Releases the lock/unlock flag of the door status on behalf of an operator. It releases the priorities set to the door in the same way as [BS2_ReleaseDoor](bs2_releasedoor), and also sends the ID of the operator who issues the control to the device.
+
+When the operator ID is given, the device does the following.
+
+- Logs the `BS2_EVENT_DOOR_OPERATOR_ID` (0x5D10) event, which carries the operator ID.
+
+- Clears the door control status when the release returns the door to its normal state. `origin` becomes `BS2_DOOR_CONTROL_ORIGIN_NONE`, `operatorID` an empty string and `byServer` 0.
+
+- Notifies the changed control status to the listener registered with [BS2_SetDoorControlStatusListener](bs2_setdoorcontrolstatuslistener).
+
+:::info
+
+Recording and notification of the control information are supported by devices whose `doorUnlockLockImproveSupported` in [BS2DeviceCapabilities](device_api#bs2devicecapabilities) is 1. Check it with [BS2_GetDeviceCapabilities](bs2_getdevicecapabilities) before calling this function.
+
+:::
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_ReleaseDoorByOperator(void* context, BS2_DEVICE_ID deviceId, BS2_DOOR_FLAG flag, BS2_DOOR_ID* doorIds, uint32_t doorIdCount, const char* operatorID);
+```
+
+## Parameter
+
+- \[In\] `context` : Context
+
+- \[In\] `deviceId` : ID of the master device on which the doors are configured
+
+- \[In\] `flag` : Priority of the door to release. Same as `flag` of [BS2_ReleaseDoor](bs2_releasedoor). `BS2_DOOR_FLAG_OPERATOR` is normally used for a control issued by an administrator.
+
+- \[In\] `doorIds` : List of door IDs
+
+- \[In\] `doorIdCount` : Number of door IDs
+
+- \[In\] `operatorID` : User ID of the operator who issues the control. A null-terminated string of 1 to 32 (`BS2_USER_ID_SIZE`) characters.
+
+:::info
+
+The device stores `operatorID` as given, and it does not have to be a user enrolled on the device. Pass the operator ID of your application so that the event identifies the person who issued the control.
+
+:::
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned.
+
+If there is an error, the corresponding error code will be returned.
+
+- `BS_SDK_ERROR_NULL_POINTER` : `context`, `doorIds` or `operatorID` is NULL
+
+- `BS_SDK_ERROR_INVALID_PARAM` : `doorIdCount` is 0 or a door ID is 0, or `operatorID` is an empty string or longer than 32 characters
+
+- `BS_SDK_ERROR_CANNOT_FIND_DEVICE` : The device of `deviceId` is not connected
+
+## Sample Code
+
+```cpp title='C++'
+int releaseDoorByOperator(void* context, BS2_DEVICE_ID deviceId)
+{
+    std::vector<BS2_DOOR_ID> doorIDs;
+    doorIDs.push_back(1);
+
+    const char* operatorID = "admin01";     // user ID of the operator, 1 ~ 32 characters
+
+    // Clear the lock / unlock that was set with BS2_DOOR_FLAG_OPERATOR.
+    int sdkResult = BS2_ReleaseDoorByOperator(context, deviceId, BS2_DOOR_FLAG_OPERATOR, doorIDs.data(), (uint32_t)doorIDs.size(), operatorID);
+    if (BS_SDK_SUCCESS != sdkResult)
+        printf("BS2_ReleaseDoorByOperator call failed: %d\n", sdkResult);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+void releaseDoorByOperator(IntPtr sdkContext, UInt32 deviceID)
+{
+    UInt32[] doorIDs = { 1 };
+    IntPtr doorIDObj = Marshal.AllocHGlobal(sizeof(UInt32) * doorIDs.Length);
+    for (int idx = 0; idx < doorIDs.Length; idx++)
+        Marshal.WriteInt32(doorIDObj, idx * sizeof(UInt32), (Int32)doorIDs[idx]);
+
+    string operatorID = "admin01";      // user ID of the operator, 1 ~ 32 characters
+
+    // Clear the lock / unlock that was set with BS2DoorFlagEnum.OPERATOR.
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_ReleaseDoorByOperator(sdkContext, deviceID, (byte)BS2DoorFlagEnum.OPERATOR, doorIDObj, (UInt32)doorIDs.Length, operatorID);
+    Marshal.FreeHGlobal(doorIDObj);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+        Console.WriteLine("Got error({0}).", result);
+}
+```
+
+## See Also
+
+[BS2_LockDoorByOperator](bs2_lockdoorbyoperator)
+
+[BS2_UnlockDoorByOperator](bs2_unlockdoorbyoperator)
+
+[BS2_GetDoorControlStatus](bs2_getdoorcontrolstatus)
+
+[BS2_GetAllDoorControlStatus](bs2_getalldoorcontrolstatus)
+
+[BS2_SetDoorControlStatusListener](bs2_setdoorcontrolstatuslistener)
+
+[BS2_ReleaseDoor](bs2_releasedoor)
+
+[BS2_GetDeviceCapabilities](bs2_getdevicecapabilities)

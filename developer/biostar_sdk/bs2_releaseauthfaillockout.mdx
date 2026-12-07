@@ -1,0 +1,104 @@
+# BS2_ReleaseAuthFailLockout
+
+<Badge only>+ v2.10.0</Badge> 지정한 장치들의 인증 실패 lockout을 해제합니다. 마스터 장치와 그에 연결된 슬레이브 장치를 대상으로 지정할 수 있습니다.
+
+lockout을 해제하면 해당 lockout 종류의 인증 실패 횟수와 lockout level도 함께 초기화됩니다.
+
+:::info
+
+[BS2DeviceCapabilities](device_api#bs2devicecapabilities)의 `authFailLockoutSupported`가 설정된 장치만 이 기능을 지원합니다. 호출하기 전에 [BS2_GetDeviceCapabilities](bs2_getdevicecapabilities) 함수로 지원 여부를 확인하십시오.
+
+:::
+
+## 함수
+
+```cpp
+#include "BS_API.h"
+
+int BS2_ReleaseAuthFailLockout(void* context, BS2_DEVICE_ID deviceId, const BS2_DEVICE_ID* deviceIDs, uint32_t numOfDevice, BS2_LOCKOUT_MASK lockoutMask);
+```
+
+## 파라미터
+
+- [In] `context` : Context
+
+- [In] `deviceId` : 마스터 장치 식별자. 슬레이브 장치의 식별자는 사용할 수 없으며, 슬레이브 장치는 `deviceIDs`로 지정합니다.
+
+- [In] `deviceIDs` : 해제 대상의 장치 ID 배열 (마스터 장치 및 슬레이브 장치들의 ID). 마스터 장치 자신의 lockout을 해제하려면 마스터 장치의 ID를 포함해야 합니다.
+
+- [In] `numOfDevice` : 해제 대상으로 지정한 장치 ID의 개수. 0보다 커야 합니다.
+
+- [In] `lockoutMask` : 해제할 lockout 종류. 아래 값을 지정하며, 그 외의 값은 사용할 수 없습니다.
+
+   | 값 | 코드 | 설명 |
+   | :--: | --- | --- |
+   | 0x01 | BS2_LOCKOUT_MASK_AUTH | 출입 인증 lockout 해제 |
+   | 0x02 | BS2_LOCKOUT_MASK_OTHERS | 관리자 및 경비 / 경비해제 인증 lockout 해제 |
+   | 0x03 | BS2_LOCKOUT_MASK_ALL | 두 종류 모두 해제 |
+
+## 반환 값
+
+성공적으로 수행될 경우 `BS_SDK_SUCCESS`를 반환하고, 에러가 발생할 경우 상응하는 에러 코드를 반환합니다.
+
+- `BS_SDK_ERROR_NULL_POINTER` : `context` 또는 `deviceIDs`가 `NULL`인 경우
+
+- `BS_SDK_ERROR_INVALID_PARAM` : `numOfDevice`가 0인 경우, `lockoutMask`가 `BS2_LOCKOUT_MASK_NONE`(0)이거나 `BS2_LOCKOUT_MASK_ALL`에 포함되지 않는 비트를 가진 경우
+
+- `BS_SDK_ERROR_CANNOT_FIND_DEVICE` : `deviceId`가 알 수 없는 장치인 경우
+
+- `BS_SDK_ERROR_SOCKET_IS_NOT_CONNECTED` : `deviceId`의 장치가 연결되어 있지 않은 경우
+
+- `BS_SDK_ERROR_NOT_SUPPORTED` : `deviceId`에 슬레이브 장치를 지정한 경우
+
+- `BS_SDK_ERROR_TIMEOUT` : 장치가 제한 시간 안에 응답하지 않은 경우
+
+이 기능을 지원하지 않는 장치에 호출하면 요청은 장치로 그대로 전달되며, 장치가 반환한 에러 코드가 반환됩니다. 이때의 에러 코드는 장치 펌웨어에 따라 다를 수 있습니다.
+
+## 샘플 코드
+
+```cpp title='C++'
+int releaseAuthFailLockout(void* context, BS2_DEVICE_ID deviceId)
+{
+    // The devices to release. List the master device ID to release the master device itself.
+    std::vector<BS2_DEVICE_ID> deviceIDs;
+    deviceIDs.push_back(deviceId);
+
+    // BS2_LOCKOUT_MASK_AUTH, BS2_LOCKOUT_MASK_OTHERS or BS2_LOCKOUT_MASK_ALL
+    BS2_LOCKOUT_MASK lockoutMask = BS2_LOCKOUT_MASK_ALL;
+
+    int sdkResult = BS2_ReleaseAuthFailLockout(context, deviceId, deviceIDs.data(), (uint32_t)deviceIDs.size(), lockoutMask);
+    if (BS_SDK_SUCCESS != sdkResult)
+        printf("BS2_ReleaseAuthFailLockout call failed: %d\n", sdkResult);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+void releaseAuthFailLockout(IntPtr sdkContext, UInt32 deviceID)
+{
+    // The devices to release. List the master device ID to release the master device itself.
+    UInt32[] deviceIDs = { deviceID };
+    IntPtr deviceIDObj = Marshal.AllocHGlobal(sizeof(UInt32) * deviceIDs.Length);
+    for (int idx = 0; idx < deviceIDs.Length; idx++)
+        Marshal.WriteInt32(deviceIDObj, idx * sizeof(UInt32), (Int32)deviceIDs[idx]);
+
+    // BS2_LOCKOUT_MASK_AUTH, BS2_LOCKOUT_MASK_OTHERS or BS2_LOCKOUT_MASK_ALL
+    UInt16 lockoutMask = (UInt16)BS2LockoutMask.BS2_LOCKOUT_MASK_ALL;
+
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_ReleaseAuthFailLockout(sdkContext, deviceID, deviceIDObj, (UInt32)deviceIDs.Length, lockoutMask);
+    Marshal.FreeHGlobal(deviceIDObj);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+        Console.WriteLine("Got error({0}).", result);
+}
+```
+
+## 함께 보기
+
+[BS2_ReleaseAllAuthFailLockout](bs2_releaseallauthfaillockout)
+
+[BS2_GetAuthFailStatus](bs2_getauthfailstatus)
+
+[BS2_GetAllAuthFailStatus](bs2_getallauthfailstatus)
+
+[BS2_GetDeviceCapabilities](bs2_getdevicecapabilities)

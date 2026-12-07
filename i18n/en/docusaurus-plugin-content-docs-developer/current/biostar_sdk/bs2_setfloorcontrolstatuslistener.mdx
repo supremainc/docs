@@ -1,0 +1,174 @@
+# BS2_SetFloorControlStatusListener
+
+<Badge only>+ v2.10.0</Badge> Registers a listener function that receives changes of the control status of the floors of a lift.
+
+The SDK calls the registered callback function whenever the device reports a change of the floor control status. The same information that [BS2_GetFloorControlStatus](bs2_getfloorcontrolstatus) retrieves is delivered at the moment it changes. The device notifies the control status once per floor in the following cases.
+
+- An operator activates, deactivates or releases the floor ([BS2_ActivateFloorByOperator](bs2_activatefloorbyoperator), [BS2_DeActivateFloorByOperator](bs2_deactivatefloorbyoperator), [BS2_ReleaseFloorByOperator](bs2_releasefloorbyoperator))
+
+- A fire-related origin such as a fire alarm is added or removed
+
+- A timed control expires
+
+- A release returns the floor to its normal state
+
+:::info
+
+Supported by devices whose `doorUnlockLockImproveSupported` in [BS2DeviceCapabilities](device_api#bs2devicecapabilities) is 1. The listener can also be registered for a device that does not support it, but no notification is received.
+
+:::
+
+:::caution
+
+[BS2_ActivateFloor](bs2_activatefloor) and [BS2_DeActivateFloor](bs2_deactivatefloor) do not send an operator ID, so a floor controlled with them records no control information and causes no notification. To receive notifications, use [BS2_ActivateFloorByOperator](bs2_activatefloorbyoperator), [BS2_DeActivateFloorByOperator](bs2_deactivatefloorbyoperator) and [BS2_ReleaseFloorByOperator](bs2_releasefloorbyoperator), which take an operator ID.
+
+:::
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_SetFloorControlStatusListener(void* context, OnFloorControlStatusChanged ptrFloorControlStatus);
+```
+
+## Parameter
+
+- \[In\] `context` : Context
+
+- \[In\] `ptrFloorControlStatus` : Callback function that is called when the floor control status changes. Passing NULL removes the registered listener.
+
+:::info
+
+Only one listener is registered per context. The callback function registered last is the one in effect.
+
+:::
+
+## Callback Function
+
+### OnFloorControlStatusChanged
+
+Callback function that is called when the device reports a change of the floor control status.
+
+```cpp
+typedef void (*OnFloorControlStatusChanged)(BS2_DEVICE_ID deviceId, BS2_LIFT_CONTROL_STATUS_TYPE statusType, const void* statusData, uint32_t statusDataSize);
+```
+
+1. `deviceId`
+
+   ID of the device that reported the change of the control status.
+
+1. `statusType`
+
+   Format of the data that `statusData` points to. With `BS2_LIFT_CONTROL_STATUS_TYPE_OPERATOR`, `statusData` points to one [BS2FloorControlStatus](lift_control_api#bs2floorcontrolstatus). New formats can be added in later versions, so an unknown value must be ignored.
+
+1. `statusData`
+
+   Pointer to the control status data. The pointer is valid only while the callback function runs. To use the data afterwards, copy the structure inside the callback function. Do not pass the pointer to [BS2_ReleaseObject](bs2_releaseobject).
+
+1. `statusDataSize`
+
+   Size in bytes of the data that `statusData` points to. With `BS2_LIFT_CONTROL_STATUS_TYPE_OPERATOR` it is `sizeof(BS2FloorControlStatus)` (128). Before casting `statusData` to the structure, check `statusType` and that `statusDataSize >= sizeof(BS2FloorControlStatus)`.
+
+:::info
+
+`BS2_LIFT_CONTROL_STATUS_TYPE_OPERATOR` is the name of the data format, not of the actor. Read `origin` of `BS2FloorControlStatus` to learn what changed the floor state.
+
+:::
+
+:::caution
+
+The callback function is called from an internal thread of the SDK. Keep the callback function short and do not call SDK functions that wait for a response from inside it.
+
+:::
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned.
+
+If there is an error, the corresponding error code will be returned.
+
+If `context` is NULL, `BS_SDK_ERROR_NULL_POINTER` is returned.
+
+## Sample Code
+
+```cpp title='C++'
+void onFloorControlStatusChanged(BS2_DEVICE_ID deviceId, BS2_LIFT_CONTROL_STATUS_TYPE statusType, const void* statusData, uint32_t statusDataSize)
+{
+    // Ignore the types this application does not know.
+    if (statusType != BS2_LIFT_CONTROL_STATUS_TYPE_OPERATOR || statusData == NULL || statusDataSize < sizeof(BS2FloorControlStatus))
+        return;
+
+    // statusData is valid only during this callback: copy it to keep it. Do not call BS2_ReleaseObject on it.
+    BS2FloorControlStatus item;
+    memcpy(&item, statusData, sizeof(item));
+
+    printf("device : %u, lift : %u, floorIndex : %u, activated : %u, origin : 0x%02X, byServer : %u, operatorID : %.*s, timeLimitSS : %u\n",
+        deviceId, item.liftID, item.floorIndex, item.status.activated, item.origin, item.byServer, BS2_USER_ID_SIZE, item.operatorID, item.timeLimitSS);
+}
+
+int startMonitorFloorControlStatus(void* context)
+{
+    int sdkResult = BS2_SetFloorControlStatusListener(context, onFloorControlStatusChanged);
+    if (BS_SDK_SUCCESS != sdkResult)
+        printf("BS2_SetFloorControlStatusListener call failed: %d\n", sdkResult);
+
+    return sdkResult;
+}
+
+int stopMonitorFloorControlStatus(void* context)
+{
+    // NULL removes the listener.
+    return BS2_SetFloorControlStatusListener(context, NULL);
+}
+```
+
+```csharp title='C#'
+private API.OnFloorControlStatusChanged cbOnFloorControlStatusChanged = null;   // To prevent garbage collection
+
+void onFloorControlStatusChanged(UInt32 deviceId, byte statusType, IntPtr statusData, UInt32 statusDataSize)
+{
+    // Ignore the types this application does not know.
+    if (statusType != (byte)BS2LiftControlStatusType.OPERATOR || statusData == IntPtr.Zero
+        || statusDataSize < Marshal.SizeOf(typeof(BS2FloorControlStatus)))
+        return;
+
+    // statusData is valid only during this callback: marshal it now. Do not call BS2_ReleaseObject on it.
+    BS2FloorControlStatus item = (BS2FloorControlStatus)Marshal.PtrToStructure(statusData, typeof(BS2FloorControlStatus));
+
+    Console.WriteLine("device : {0}, lift : {1}, floorIndex : {2}, activated : {3}, origin : {4}, byServer : {5}, operatorID : {6}, timeLimitSS : {7}",
+        deviceId, item.liftID, item.floorIndex, item.status.activated, (BS2DoorControlOrigin)item.origin, item.byServer,
+        Encoding.UTF8.GetString(item.operatorID).TrimEnd('\0'), item.timeLimitSS);
+}
+
+void startMonitorFloorControlStatus(IntPtr sdkContext)
+{
+    cbOnFloorControlStatusChanged = new API.OnFloorControlStatusChanged(onFloorControlStatusChanged);
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_SetFloorControlStatusListener(sdkContext, cbOnFloorControlStatusChanged);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+        Console.WriteLine("Got error({0}).", result);
+}
+
+void stopMonitorFloorControlStatus(IntPtr sdkContext)
+{
+    // null removes the listener.
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_SetFloorControlStatusListener(sdkContext, null);
+    cbOnFloorControlStatusChanged = null;
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+        Console.WriteLine("Got error({0}).", result);
+}
+```
+
+## See Also
+
+[BS2_GetFloorControlStatus](bs2_getfloorcontrolstatus)
+
+[BS2_GetAllFloorControlStatus](bs2_getallfloorcontrolstatus)
+
+[BS2_ActivateFloorByOperator](bs2_activatefloorbyoperator)
+
+[BS2_DeActivateFloorByOperator](bs2_deactivatefloorbyoperator)
+
+[BS2_ReleaseFloorByOperator](bs2_releasefloorbyoperator)
+
+[BS2_GetDeviceCapabilities](bs2_getdevicecapabilities)

@@ -267,6 +267,108 @@ typedef struct {
 
    floor를 나열한 리스트로 최대 255까지 설정할 수 있습니다.
 
+### BS2FloorControlStatus
+
+<Badge only>+ v2.10.0</Badge> floor 하나의 상태와 마지막 activate/deactivate/release 제어의 정보를 함께 담는 구조체입니다. 크기는 128 byte입니다.
+
+[BS2_GetFloorControlStatus](bs2_getfloorcontrolstatus), [BS2_GetAllFloorControlStatus](bs2_getallfloorcontrolstatus)가 Lift의 floor 하나당 하나씩 반환하며, [BS2_SetFloorControlStatusListener](bs2_setfloorcontrolstatuslistener)로 등록한 콜백 함수의 `statusType`이 `BS2_LIFT_CONTROL_STATUS_TYPE_OPERATOR`일 때 `statusData`로 전달됩니다.
+
+```cpp
+typedef struct {
+   BS2_LIFT_ID liftID;
+   uint16_t floorIndex;
+   BS2FloorStatus status;
+   uint8_t padding0[3];
+   BS2_DOOR_CONTROL_ORIGIN origin;
+   BS2_BOOL byServer;
+   uint8_t padding1[2];
+   char operatorID[BS2_USER_ID_SIZE];
+   BS2_TIMESTAMP actionTime;
+   uint32_t timeLimitSS;
+   BS2_ZONE_ID fireAlarmZone;
+   uint8_t reserved[68];
+} BS2FloorControlStatus;
+```
+
+1. `liftID`
+
+   floor가 속한 lift 식별자입니다.
+
+1. `floorIndex`
+
+   [BS2Lift](#bs2lift)의 floor 리스트에서 이 floor의 index입니다. 0부터 시작합니다.
+
+1. `status`
+
+   floor 상태 정보입니다. [BS2FloorStatus](#bs2floorstatus)와 동일합니다.
+
+1. `padding0`
+
+   예약된 공간입니다. 항상 0입니다.
+
+1. `origin`
+
+   무엇이 floor 상태를 바꿨는지 나타내는 [BS2_DOOR_CONTROL_ORIGIN](door_control_api#bs2_door_control_origin) 값의 bitmask입니다. 출입문과 같은 값을 사용하며, 여러 값이 동시에 설정될 수 있습니다. floor가 정상 상태로 돌아가면 `BS2_DOOR_CONTROL_ORIGIN_NONE`이 됩니다.
+
+1. `byServer`
+
+   마지막 운영자 제어가 어디에서 수행되었는지 나타냅니다. `origin`에 `BS2_DOOR_CONTROL_ORIGIN_OPERATOR`가 있을 때 의미가 있습니다.
+
+   | 값 | 설명 |
+   | :--: | --- |
+   | 0 | 장치 자체에서 수행 |
+   | 1 | BioStar X 또는 SDK를 통해 수행 |
+
+1. `padding1`
+
+   예약된 공간입니다. 항상 0입니다.
+
+1. `operatorID`
+
+   마지막 운영자 제어를 수행한 운영자의 사용자 ID입니다. 운영자 제어가 없으면 빈 문자열입니다.
+
+1. `actionTime`
+
+   마지막 운영자 제어가 수행된 장치 시각입니다. UTC 기준의 초 단위 값이며, 운영자 제어가 없으면 0입니다.
+
+1. `timeLimitSS`
+
+   시간 제한이 있는 제어에 지정된 시간으로 초 단위입니다. 시간 제한이 없으면 0입니다. `origin`에 `BS2_DOOR_CONTROL_ORIGIN_OPERATOR`가 있을 때 유효합니다.
+
+1. `fireAlarmZone`
+
+   floor 상태를 바꾼 화재 경보 구역의 식별자입니다. `origin`에 `BS2_DOOR_CONTROL_ORIGIN_FIRE_ALARM`이 있을 때 유효하며, 그 외에는 0입니다.
+
+1. `reserved`
+
+   예약된 공간입니다.
+
+### BS2_LIFT_CONTROL_STATUS_TYPE
+
+<Badge only>+ v2.10.0</Badge> [BS2_SetFloorControlStatusListener](bs2_setfloorcontrolstatuslistener)로 등록한 콜백 함수의 `statusData`가 가리키는 데이터의 형식을 나타냅니다.
+
+```cpp
+enum {
+   BS2_LIFT_CONTROL_STATUS_TYPE_NONE = 0,
+   BS2_LIFT_CONTROL_STATUS_TYPE_OPERATOR = 1,
+};
+
+typedef uint8_t BS2_LIFT_CONTROL_STATUS_TYPE;
+```
+
+| 값 | 정의 | 설명 |
+| :--: | --- | --- |
+| 0 | BS2_LIFT_CONTROL_STATUS_TYPE_NONE | 데이터 없음. 현재 사용되지 않습니다. |
+| 1 | BS2_LIFT_CONTROL_STATUS_TYPE_OPERATOR | 데이터는 [BS2FloorControlStatus](#bs2floorcontrolstatus) 하나입니다. |
+
+:::info
+
+`BS2_LIFT_CONTROL_STATUS_TYPE_OPERATOR`는 데이터 형식의 이름이며, 제어의 주체를 뜻하지 않습니다. 무엇이 floor 상태를 바꿨는지는 `BS2FloorControlStatus`의 `origin`으로 확인하세요.
+
+이후 버전에서 새로운 형식이 추가될 수 있으므로, 알 수 없는 값은 무시해야 합니다.
+
+:::
+
 ### BS2FloorLevel
 
 ```cpp

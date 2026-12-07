@@ -37,3 +37,156 @@ typedef void (*OnErrorOccured)(BS2_DEVICE_ID deviceId, int errCode);
 1. `OnErrorOccured`
 
    Callback function that is called when an error has occurred.
+
+## Enumeration
+
+### BS2_SSL_PROTOCOL_VERSION
+
+```cpp
+enum
+{
+    BS2_SSL_PROTOCOL_VERSION_TLS1_2 = 0x0303,
+    BS2_SSL_PROTOCOL_VERSION_TLS1_3 = 0x0304,
+};
+typedef uint16_t BS2_SSL_PROTOCOL_VERSION;
+```
+
+<Badge only>+ v2.10.0</Badge> TLS protocol version of the TLS session between the SDK and a device. It is used by [BS2_GetSSLProtocolVersion](bs2_getsslprotocolversion) and [BS2_SetSSLProtocolVersion](bs2_setsslprotocolversion).
+
+| Definition | Value | Description |
+| --- | --- | --- |
+| BS2_SSL_PROTOCOL_VERSION_TLS1_2 | 0x0303 | TLS 1.2 |
+| BS2_SSL_PROTOCOL_VERSION_TLS1_3 | 0x0304 | TLS 1.3 |
+
+SSL 3.0, TLS 1.0 and TLS 1.1 have no value because the SDK does not accept them.
+
+### BS2_SSL_FIPS_MODE
+
+```cpp
+enum
+{
+    BS2_SSL_FIPS_MODE_DISABLED = 0,
+    BS2_SSL_FIPS_MODE_ENABLED = 1,
+};
+typedef uint32_t BS2_SSL_FIPS_MODE;
+```
+
+<Badge only>+ v2.10.0</Badge> FIPS mode of the TLS sessions of a context. It is used by [BS2_GetSSLFipsMode](bs2_getsslfipsmode) and [BS2_SetSSLFipsMode](bs2_setsslfipsmode).
+
+| Definition | Value | Description |
+| --- | --- | --- |
+| BS2_SSL_FIPS_MODE_DISABLED | 0 | Normal mode. The default of every new context. |
+| BS2_SSL_FIPS_MODE_ENABLED | 1 | FIPS mode. The TLS sessions of the context use the OpenSSL FIPS provider 3.5.9, the module of CMVP certificate #5586, for cryptographic operations. |
+
+## TLS Versions and Cipher Suites {/* #tls-policy */}
+
+<Badge only>+ v2.10.0</Badge> In the SSL communication the SDK is the TLS server and the device is the TLS client, whichever side opened the TCP connection. From v2.10.0 the SDK applies the policy below to every TLS session.
+
+| Item | Description |
+| --- | --- |
+| TLS version | TLS 1.2 \~ TLS 1.3. The highest version both the SDK and the device support is used. [BS2_SetSSLProtocolVersion](bs2_setsslprotocolversion) narrows the range. |
+| Cipher suite (TLS 1.2) | `ECDHE-ECDSA-AES128-GCM-SHA256`<br/>`ECDHE-ECDSA-AES256-GCM-SHA384`<br/>`ECDHE-RSA-AES128-GCM-SHA256`<br/>`ECDHE-RSA-AES256-GCM-SHA384` |
+| Cipher suite (TLS 1.3) | `TLS_AES_256_GCM_SHA384`<br/>`TLS_AES_128_GCM_SHA256` |
+
+The SDK accepts only cipher suites that use ECDHE key exchange with AES-GCM. Cipher suites with CBC, RSA key exchange, DHE, ChaCha20 or anonymous key exchange are not accepted.
+
+The policy is set by the SDK itself, so it does not depend on an OpenSSL configuration file on the host, and there is no API that widens it.
+
+A device connects as before when its firmware supports TLS 1.2 or later with one of the cipher suites above. Otherwise the device cannot connect, and [BS2_ConnectDevice](bs2_connectdevice) or [BS2_ConnectDeviceViaIP](bs2_connectdeviceviaip) returns `BS_SDK_ERROR_SSL_CANNOT_CONNECT`.
+
+:::info
+
+The `PreferMethod` callback function of [BS2_SetSSLHandler](bs2_setsslhandler) is unchanged. It keeps returning a value that includes `BS2_SSL_METHOD_MASK_TLS1_2` as before; the TLS version range decides between TLS 1.2 and TLS 1.3.
+
+:::
+
+## Certificate Requirements {/* #certificate-requirements */}
+
+<Badge only>+ v2.10.0</Badge> The server certificate returned by the `GetServerCaFilePath` callback function and the certificates of its chain must meet the following requirements.
+
+- An RSA key of 2048 bits or more, or an ECC key of 224 bits or more
+
+- A SHA-2 signature (a certificate signed with SHA-1 or MD5 cannot be used)
+
+A certificate that does not meet the requirements is refused when the SDK loads it, and the device connection fails with `BS_SDK_ERROR_SSL_INVALID_CERT`. If you use a certificate that was issued a long time ago, check it before upgrading the SDK. The certificates created by the example script of the SDK package (`generate_test_certificate`; RSA 4096, SHA-256) meet the requirements.
+
+## When to Set the TLS Version Range and the FIPS Mode {/* #when-to-set */}
+
+<Badge only>+ v2.10.0</Badge> The TLS version range and the FIPS mode belong to the context, not to one device, and the SDK reads them when a TLS session starts. Set them **before the first device is connected** so that every TLS session of the application uses them. The recommended order is as follows.
+
+1. [BS2_AllocateContext](bs2_allocatecontext)
+
+1. [BS2_SetSSLHandler](bs2_setsslhandler)
+
+1. [BS2_SetSSLProtocolVersion](bs2_setsslprotocolversion) (when the TLS version range is changed)
+
+1. [BS2_SetSSLFipsMode](bs2_setsslfipsmode) (when FIPS mode is used)
+
+1. [BS2_Initialize](bs2_initialize)
+
+1. Device connection ([BS2_ConnectDevice](bs2_connectdevice), [BS2_ConnectDeviceViaIP](bs2_connectdeviceviaip), etc.)
+
+:::caution
+
+A change made while devices are connected succeeds, but a device that is already connected keeps its TLS session until it connects again. The new setting is used from the next connection of the device.
+
+To apply the new setting to a connected device, disconnect it with [BS2_DisconnectDevice](bs2_disconnectdevice) and connect it again.
+
+:::
+
+## FIPS Mode {/* #fips-mode */}
+
+<Badge only>+ v2.10.0</Badge> When FIPS mode is set with [BS2_SetSSLFipsMode](bs2_setsslfipsmode), the TLS sessions of that context use the OpenSSL FIPS provider 3.5.9, the module of CMVP certificate #5586, for cryptographic operations. The mode is off by default and belongs to one context. An application that does not use FIPS mode needs none of the files and steps below.
+
+The TLS versions, the cipher suites and the certificate requirements are the same in the normal mode and in FIPS mode.
+
+### Files
+
+The files for FIPS mode are in the SDK package, in the same folder as the SDK library. Copy them into the folder of `BS_SDK_V2.dll` or `libBS_SDK_V2.so` together with the OpenSSL libraries.
+
+| File | Purpose |
+| --- | --- |
+| `fips.dll` / `fips.so` | The FIPS module. Deploy it exactly as it is in the package: do not sign, strip or pack the file. |
+| `openssl.exe` / `openssl` | The OpenSSL command line tool. It is used to install the module. |
+| `fips_install.bat` / `fips_install.sh` | The script that installs the module of its own folder. |
+
+### Installing the Module
+
+The module has to be installed **once on every computer** that uses FIPS mode. Run the script in the folder of the SDK library, with an account that can write to that folder.
+
+```text title='Windows'
+fips_install.bat
+```
+
+```bash title='Linux'
+sh fips_install.sh
+```
+
+The script runs the self tests of the module on that computer and writes `fipsmodule.cnf` into the same folder. Run it in the installer of your application, or make it an installation step of the administrator. Run the script again whenever the module file is replaced, for example by an SDK update.
+
+:::caution
+
+`fipsmodule.cnf` is not part of the SDK package and is not created by any SDK function. Do not copy it from another computer and do not put it into the package of your application. The module has to be installed on the computer where it is used.
+
+:::
+
+### Setting and Checking the Mode
+
+The return value of [BS2_SetSSLFipsMode](bs2_setsslfipsmode) tells whether FIPS mode is set.
+
+| Return value | Description |
+| --- | --- |
+| `BS_SDK_SUCCESS` | FIPS mode is set. [BS2_GetSSLFipsMode](bs2_getsslfipsmode) returns `BS2_SSL_FIPS_MODE_ENABLED`. |
+| `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` (-10300) | The module is not installed on this computer, or it did not start. The context stays in the normal mode. |
+
+The SDK never changes the mode by itself. When the module is not available, the call fails and the context stays in the normal mode, and while FIPS mode is set the SDK does not go back to the normal mode by itself. An application for which FIPS mode is mandatory has to decide whether to continue when `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` is returned.
+
+### Notes
+
+- A device whose firmware uses OpenSSL 1.0.2 or earlier cannot connect in FIPS mode. It connects in the normal mode as before.
+
+- The server private key file must be in PKCS#8 form. For details, refer to [BS2_SetSSLHandler](bs2_setsslhandler).
+
+- The certificate of the module (CMVP #5586) lists 64-bit environments only. The x86 libraries of the package provide the same function, but 32-bit use is outside the tested environments of the certificate.
+
+- FIPS mode applies only to the TLS sessions between the SDK and the devices. It does not apply to communication that does not use TLS.

@@ -1,0 +1,119 @@
+# BS2_ReleaseAllAuthFailLockout
+
+<Badge only>+ v2.10.0</Badge> Requests the release of the auth fail lockout for the master device and all slave devices connected to it, without specifying device IDs.
+
+Releasing a lockout also clears the failure counter and resets the lockout level of that lockout type.
+
+:::info
+
+Only devices that report `authFailLockoutSupported` in [BS2DeviceCapabilities](device_api#bs2devicecapabilities) support this feature. Check it with the [BS2_GetDeviceCapabilities](bs2_getdevicecapabilities) function before calling.
+
+:::
+
+:::caution
+
+The SDK forwards the release request for all devices to the master device as is, and whether the lockout of the master device itself is released together depends on the behavior of the device firmware.
+
+To release the lockout of the master device, call the [BS2_ReleaseAuthFailLockout](bs2_releaseauthfaillockout) function with the ID of the master device specified in `deviceIDs`.
+
+:::
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_ReleaseAllAuthFailLockout(void* context, BS2_DEVICE_ID deviceId, BS2_LOCKOUT_MASK lockoutMask);
+```
+
+## Parameter
+
+- \[In\] `context` : Context
+
+- \[In\] `deviceId` : Master device ID. A slave device ID is not accepted.
+
+- \[In\] `lockoutMask` : Lockout types to release. Specify one of the values below; other values are not accepted.
+
+   | Value | Code | Description |
+   | :--: | --- | --- |
+   | 0x01 | BS2_LOCKOUT_MASK_AUTH | Releases the lockout of access authentication |
+   | 0x02 | BS2_LOCKOUT_MASK_OTHERS | Releases the lockout of administrator and arm / disarm authentication |
+   | 0x03 | BS2_LOCKOUT_MASK_ALL | Releases both lockout types |
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned.
+
+If there is an error, the corresponding error code will be returned.
+
+- `BS_SDK_ERROR_NULL_POINTER` : `context` is `NULL`
+
+- `BS_SDK_ERROR_INVALID_PARAM` : `lockoutMask` is `BS2_LOCKOUT_MASK_NONE` (0) or has a bit outside `BS2_LOCKOUT_MASK_ALL`
+
+- `BS_SDK_ERROR_CANNOT_FIND_DEVICE` : `deviceId` is not a known device
+
+- `BS_SDK_ERROR_SOCKET_IS_NOT_CONNECTED` : The device of `deviceId` is not connected
+
+- `BS_SDK_ERROR_NOT_SUPPORTED` : `deviceId` is a slave device
+
+- `BS_SDK_ERROR_TIMEOUT` : The device did not respond in time
+
+When called for a device that does not support this feature, the request is forwarded to the device as is and the error code returned by the device is returned. This error code may differ depending on the device firmware.
+
+## Sample Code
+
+```cpp title='C++'
+int releaseAllAuthFailLockout(void* context, BS2_DEVICE_ID deviceId)
+{
+    // Release the lockout of access authentication only.
+    BS2_LOCKOUT_MASK lockoutMask = BS2_LOCKOUT_MASK_AUTH;
+
+    int sdkResult = BS2_ReleaseAllAuthFailLockout(context, deviceId, lockoutMask);
+    if (BS_SDK_SUCCESS != sdkResult)
+    {
+        printf("BS2_ReleaseAllAuthFailLockout call failed: %d\n", sdkResult);
+        return sdkResult;
+    }
+
+    // To release the master device itself, list its ID with BS2_ReleaseAuthFailLockout.
+    BS2_DEVICE_ID masterID = deviceId;
+    sdkResult = BS2_ReleaseAuthFailLockout(context, deviceId, &masterID, 1, lockoutMask);
+    if (BS_SDK_SUCCESS != sdkResult)
+        printf("BS2_ReleaseAuthFailLockout call failed: %d\n", sdkResult);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+void releaseAllAuthFailLockout(IntPtr sdkContext, UInt32 deviceID)
+{
+    // Release the lockout of access authentication only.
+    UInt16 lockoutMask = (UInt16)BS2LockoutMask.BS2_LOCKOUT_MASK_AUTH;
+
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_ReleaseAllAuthFailLockout(sdkContext, deviceID, lockoutMask);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    {
+        Console.WriteLine("Got error({0}).", result);
+        return;
+    }
+
+    // To release the master device itself, list its ID with BS2_ReleaseAuthFailLockout.
+    IntPtr masterIDObj = Marshal.AllocHGlobal(sizeof(UInt32));
+    Marshal.WriteInt32(masterIDObj, (Int32)deviceID);
+    result = (BS2ErrorCode)API.BS2_ReleaseAuthFailLockout(sdkContext, deviceID, masterIDObj, 1, lockoutMask);
+    Marshal.FreeHGlobal(masterIDObj);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+        Console.WriteLine("Got error({0}).", result);
+}
+```
+
+## See Also
+
+[BS2_ReleaseAuthFailLockout](bs2_releaseauthfaillockout)
+
+[BS2_GetAuthFailStatus](bs2_getauthfailstatus)
+
+[BS2_GetAllAuthFailStatus](bs2_getallauthfailstatus)
+
+[BS2_GetDeviceCapabilities](bs2_getdevicecapabilities)

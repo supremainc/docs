@@ -191,6 +191,7 @@ typedef struct {
    | 0xFFFFFFFF | CARD_OPERATION_MASK_DEFAULT |
    | 0x80000000 | CARD_OPERATION_USE |
    | 0x00000000 | CARD_OPERATION_MASK_NONE |
+   | 0x00004000 | <Badge only>+ v2.10.0</Badge> CARD_OPERATION_MASK_CUSTOM_FELICA |
    | 0x00000800 | CARD_OPERATION_MASK_CUSTOM_DESFIRE_EV1 |
    | 0x00000400 | CARD_OPERATION_MASK_CUSTOM_CLASSIC_PLUS |
    | 0x00000200 | CARD_OPERATION_MASK_BLE |
@@ -450,8 +451,6 @@ typedef struct {
    uint8_t shortcutHome[BS2_MAX_SHORTCUT_HOME];
    uint8_t tnaIcon[16];
    uint8_t useScreenSaver;
-   uint8_t showOsdpResult;
-   uint8_t reserved1[30];
    BS2_SHOW_OSDP_RESULT showOsdpResult;    ///< 1 byte
    
    BS2_AUTHMSG_USERINFO authMsgUserName;           ///< 1 byte
@@ -483,20 +482,48 @@ typedef struct {
    | 2 | SLIDE |
    | 3 | PDF |
 
+   The meaning of this field depends on the device family.
+
+   - **BioStation 2 family** (BioStation 2, FaceStation 2, FaceLite, X-Station 2, ...): Selects the content shown on the home screen. It is independent of `bgTheme`.
+
+   - **BioStation 3 family** (BioStation 3, BioStation 3 Max, BioStation 3 Max FP, FaceStation F2, FaceStation F2 FP, BioEntry W3): Used only when `bgTheme` is `BS2_BG_THEME_HOME_CUSTOM`, where 0 (LOGO) means the custom background image and 2 (SLIDE) the slide show. When `bgTheme` has another value the device leaves this field at its previous value, so a value read back may differ from the current home screen.
+
+   Every model with a display that is not in the BioStation 3 family follows the rule of the BioStation 2 family.
+
+   :::info
+
+   <Badge only>+ v2.10.0</Badge> With [BS2_GetDisplayConfigHomeScreen](bs2_getdisplayconfighomescreen) / [BS2_SetDisplayConfigHomeScreen](bs2_setdisplayconfighomescreen) the home screen is read and written as one `BS2_HOME_SCREEN_TYPE` value, without telling the device families apart.
+
+   Writing `background` / `bgTheme` values made for one family to a device of the other family shows a different home screen than intended.
+
+   :::
+
 1. `volume`
 
    The volume of sound. The volume can be set from 0 to 100. 0 means no sound.
 
 1. `bgTheme`
 
-   Theme type.
+   Theme type. The meaning depends on the device family.
 
-   | Value | Description |
-   | :--: | --- |
-   | 0 | Logo image |
-   | 1 | Notice |
-   | 2 | Slide show |
-   | 3 | PDF |
+   **BioStation 2 family**: Selects the color theme.
+
+   | Value | Definition |
+   | :--: | :--: |
+   | 0 | BS2_BG_THEME_01 |
+   | 1 | BS2_BG_THEME_02 |
+   | 2 | BS2_BG_THEME_03 |
+   | 3 | BS2_BG_THEME_04 |
+
+   **BioStation 3 family**: Selects the home screen. There is no color theme and no PDF, and a value that is not in the table below shows the normal home screen.
+
+   <Badge only>+ v2.10.0</Badge> The names `BS2_BG_THEME_HOME_NORMAL`, `BS2_BG_THEME_HOME_NOTICE` and `BS2_BG_THEME_HOME_CUSTOM` were added to express the meaning on the BioStation 3 family. Their values are the same as `BS2_BG_THEME_01` \~ `BS2_BG_THEME_03`.
+
+   | Value | Definition | Description |
+   | :--: | --- | --- |
+   | 0 | BS2_BG_THEME_HOME_NORMAL | Normal home screen |
+   | 1 | BS2_BG_THEME_HOME_NOTICE | Notice text |
+   | 2 | BS2_BG_THEME_HOME_CUSTOM | Custom screen. Shows the custom background image when `background` is 0 (LOGO) and the slide show when it is 2 (SLIDE). |
 
 1. `dateFormat`
 
@@ -609,10 +636,6 @@ typedef struct {
    | 0 | Display OSDP Authentication Result (Default) |
    | 1 | Do Not Display OSDP Authentication Result |
 
-1. `reserved1`
-
-   Reserved space.
-
 1. `authMsgUserName`
 
    <Badge only>+ v2.9.8</Badge> The display method of the user's name in the authentication result message shown on the device screen is set.
@@ -641,6 +664,10 @@ typedef struct {
    | :--: | --- |
    | 0 | Use |
    | 1 | Not use |
+
+1. `reserved3`
+
+   Reserved space.
 
 ### BS2IpConfig
 
@@ -2386,7 +2413,12 @@ typedef struct {
    uint8_t unused;
    
    uint8_t unableToSaveImageOfVisualFace;
-   uint8_t reserved[13];
+
+   BS2_MFD_OPERATION_MODE mfdOperationMode;
+   BS2_REAUTH_PREVENTION_TIME reAuthPreventionSec;
+   BS2_MFD_MAX_FACE_COUNT mfdMaxFaceCount;
+   BS2_MFD_SORT_TYPE mfdSortType;
+   uint8_t reserved[8];
 } BS2FaceConfig;
 ```
 
@@ -2615,6 +2647,73 @@ typedef struct {
    Additionally, even if face information containing user images is obtained through the [BS2_EnrollUserFaceEx](bs2_enrolluserfaceex) API, the device will ignore it.
 
    The default value is false, which means both facial data and images are stored.
+
+1. `mfdOperationMode`
+
+   <Badge only>+ v2.10.0</Badge> **BioStation 3**, **BioStation 3 Max** Sets the operation mode of face authentication when several faces are in view.
+
+   | Value | Definition | Description |
+   | :--: | --- | --- |
+   | 0 | BS2_MFD_OPERATION_MODE_RAPID_FACE_AUTH | Rapid Face Authentication. The faces in view are authenticated one by one, nearest first. (Default) |
+   | 1 | BS2_MFD_OPERATION_MODE_ANTI_TAILGATE | Anti-Tailgating. Face authentication stops while two or more faces are in view. Authentication with other credentials such as card or PIN is not affected. |
+   | 2 | BS2_MFD_OPERATION_MODE_ELEVATOR_CABIN_AUTH | Elevator Cabin Authentication. Every passenger in view is authenticated in turn. It requires the `BS2_LICENSE_TYPE_MULTI_AUTH` device license and a master device. |
+
+   Rapid Face Authentication is the baseline behavior of the device and is always on. A user who has just been authenticated is skipped for `reAuthPreventionSec`, so the next person is authenticated at once. Anti-Tailgating and Elevator Cabin Authentication are values of the same field and cannot be combined.
+
+   An authentication refused by Anti-Tailgating is handled as `BS_ERR_ANTI_TAILGATE_VIOLATION` and logged with the sub event `BS2_SUB_EVENT_ACCESS_DENIED_ANTI_TAILGATE`.
+
+   To use Elevator Cabin Authentication, enable the `BS2_LICENSE_TYPE_MULTI_AUTH` license on the master device with [BS2_EnableDeviceLicense](bs2_enabledevicelicense), then set this value to 2 on the master device. Server matching is suspended on that device while the mode is active; the value stored in `useServerMatching` of [BS2AuthConfig](#bs2authconfig) is not changed.
+
+   Support for each mode is reported by `antiTailgatingSupported` and `elevatorCabinAuthSupported` of [BS2DeviceCapabilities](device_api#bs2devicecapabilities).
+
+   :::caution
+
+   The device does not reject a value that is not allowed. It corrects the value and stores the result, and [BS2_SetFaceConfig](bs2_setfaceconfig) still returns `BS_SDK_SUCCESS`. An undefined value, 2 on a device without the license and 2 on a slave device are stored as 0.
+
+   After storing the settings, read them back with [BS2_GetFaceConfig](bs2_getfaceconfig) to see the values that were actually applied. The same applies to `reAuthPreventionSec` and `mfdMaxFaceCount`.
+
+   :::
+
+1. `reAuthPreventionSec`
+
+   <Badge only>+ v2.10.0</Badge> **BioStation 3**, **BioStation 3 Max** Re-authentication prevention time in seconds.
+
+   A user who has just been authenticated is skipped for this time even while still in view. It can be set from 3 to 60, and 2 means not used.
+
+   | Definition | Value | Description |
+   | --- | :--: | --- |
+   | BS2_REAUTH_PREVENTION_TIME_DISABLED | 2 | Not used. The device still skips a user who has just been authenticated for 2 seconds. |
+   | BS2_REAUTH_PREVENTION_TIME_MIN | 3 | Minimum value when used |
+   | BS2_REAUTH_PREVENTION_TIME_MAX | 60 | Maximum value |
+   | BS2_REAUTH_PREVENTION_TIME_DEFAULT | 2 | Default (BS2_REAUTH_PREVENTION_TIME_DISABLED) |
+
+   A value below 2 is stored as 2 and a value above 60 as 60.
+
+   The value of the master device is propagated to its slave devices, and a value set on a slave device is overwritten by the value of the master device.
+
+   Support is reported by `reAuthPreventionSupported` of [BS2DeviceCapabilities](device_api#bs2devicecapabilities). On a device that does not support it, `mfdOperationMode`, `reAuthPreventionSec`, `mfdMaxFaceCount` and `mfdSortType` are all read as 0.
+
+1. `mfdMaxFaceCount`
+
+   <Badge only>+ v2.10.0</Badge> **BioStation 3**, **BioStation 3 Max** The number of faces authenticated per pass.
+
+   Each device model has its own fixed default, and the device corrects a value outside 1 \~ 5. Leave the default of the device unless there is a special reason.
+
+   | Definition | Value | Description |
+   | --- | :--: | --- |
+   | BS2_MFD_MAX_FACE_COUNT_DEFAULT | 2 | Default of other models |
+   | BS2_MFD_MAX_FACE_COUNT_DEFAULT_BS3 | 3 | Default of BioStation 3 |
+   | BS2_MFD_MAX_FACE_COUNT_DEFAULT_BS3M | 5 | Default of BioStation 3 Max |
+
+1. `mfdSortType`
+
+   <Badge only>+ v2.10.0</Badge> **BioStation 3**, **BioStation 3 Max** Sets the order in which the detected faces are authenticated. The default value is 1.
+
+   | Value | Definition | Description |
+   | :--: | --- | --- |
+   | 0 | BS2_MFD_SORT_BY_SCORE | By detection score |
+   | 1 | BS2_MFD_SORT_BY_SIZE | By face size. The nearest face is authenticated first. (Default) |
+   | 2 | BS2_MFD_SORT_BY_CENTER | By distance from the center of the image |
 
 1. `reserved`
 
@@ -3058,6 +3157,20 @@ typedef struct {
 
 ```cpp
 typedef struct {
+   BS2_BOOL useAuthFailLockout;
+   BS2_COUNT_AUTH_FAIL countAuthFail;
+   uint8_t reserved[2];
+
+   BS2_TIME_WINDOW_OF_AUTH_FAIL timeWindowOfAuthFail;
+   BS2_ACCUMULATED_LOCKOUT_TIME_RESET accumulatedLockoutTimeReset;
+
+   BS2_ACCUMULATED_LOCKOUT_TIME accumulatedLockoutTimeLevel1;
+   BS2_ACCUMULATED_LOCKOUT_TIME accumulatedLockoutTimeLevel2;
+
+   uint8_t reserved2[4];
+} BS2AuthFailLockoutConfig;
+
+typedef struct {
    uint32_t extAuthSchedule[BS2_MAX_NUM_OF_EXT_AUTH_MODE];
    uint8_t useGlobalAPB;
    uint8_t globalAPBFailAction;
@@ -3082,7 +3195,9 @@ typedef struct {
       uint8_t reserved[3];
    } operators[BS2_MAX_OPERATORS];
 
-   uint8_t reserved4[256];
+   BS2AuthFailLockoutConfig authFailLockoutConfig;
+
+   uint8_t reserved4[240];
 } BS2AuthConfigExt;
 ```
 
@@ -3228,6 +3343,88 @@ typedef struct {
    :::
 
 1. `reserved`
+
+   Reserved
+
+1. `authFailLockoutConfig`
+
+   <Badge only>+ v2.10.0</Badge> Auth fail lockout settings. The fields from `useAuthFailLockout` to `reserved2` below belong to this structure (`BS2AuthFailLockoutConfig`).
+
+   After repeated PIN authentication failures within a time window, the device locks PIN input for a while. Access authentication and administrator / intrusion authentication are counted and locked independently, and a lockout of one kind does not lock the other. A Lock Override user can still authenticate while the device is locked.
+
+   When the failures of one kind within `timeWindowOfAuthFail` reach `countAuthFail`, the device locks that kind for `accumulatedLockoutTimeLevel1` seconds. If the same kind is locked again before `accumulatedLockoutTimeReset` seconds have passed since the previous lockout ended, that lockout and every further one lasts `accumulatedLockoutTimeLevel2` seconds.
+
+   A successful authentication clears the failure count but not the lockout level. Only `accumulatedLockoutTimeReset` seconds without a new lockout bring the next lockout back to level 1.
+
+   The settings are read and written with the existing functions [BS2_GetAuthConfigExt](bs2_getauthconfigext) / [BS2_SetAuthConfigExt](bs2_setauthconfigext), and the size of the structure is unchanged. The failure counts and the lockout state are read with [BS2_GetAuthFailStatus](bs2_getauthfailstatus), and a lockout can be ended early with [BS2_ReleaseAuthFailLockout](bs2_releaseauthfaillockout).
+
+   :::info
+
+   Available only on devices whose `authFailLockoutSupported` of [BS2DeviceCapabilities](device_api#bs2devicecapabilities) is 1. A device that does not support it ignores these settings, and a configuration read from firmware without this feature has 0 in this whole area.
+
+   :::
+
+1. `useAuthFailLockout`
+
+   <Badge only>+ v2.10.0</Badge> This flag determines whether to use the auth fail lockout.
+
+1. `countAuthFail`
+
+   <Badge only>+ v2.10.0</Badge> The number of authentication failures that locks the device. The device is locked when the failures within `timeWindowOfAuthFail` reach this number.
+
+   | Definition | Value |
+   | :--: | :--: |
+   | BS2_AUTH_FAIL_COUNT_MIN | 3 |
+   | BS2_AUTH_FAIL_COUNT_MAX | 15 |
+   | BS2_AUTH_FAIL_COUNT_DEFAULT | 5 |
+
+1. `reserved`
+
+   Reserved
+
+1. `timeWindowOfAuthFail`
+
+   <Badge only>+ v2.10.0</Badge> The time window in which authentication failures are counted and the unit is seconds(sec). Failures older than this are not counted.
+
+   | Definition | Value |
+   | :--: | :--: |
+   | BS2_AUTH_FAIL_TIME_WINDOW_MIN | 30 |
+   | BS2_AUTH_FAIL_TIME_WINDOW_MAX | 300 |
+   | BS2_AUTH_FAIL_TIME_WINDOW_DEFAULT | 60 |
+
+1. `accumulatedLockoutTimeReset`
+
+   <Badge only>+ v2.10.0</Badge> The time after which the lockout level is reset and the unit is seconds(sec). If no new lockout occurs for this long after a lockout ends, the next lockout starts at level 1 again. A successful authentication in between does not reset the lockout level.
+
+   | Definition | Value |
+   | :--: | :--: |
+   | BS2_LOCKOUT_TIME_RESET_MIN | 600 |
+   | BS2_LOCKOUT_TIME_RESET_MAX | 3600 |
+   | BS2_LOCKOUT_TIME_RESET_DEFAULT | 1800 |
+
+1. `accumulatedLockoutTimeLevel1`
+
+   <Badge only>+ v2.10.0</Badge> The lockout time of level 1 and the unit is seconds(sec). It applies to the first lockout.
+
+   | Definition | Value |
+   | :--: | :--: |
+   | BS2_LOCKOUT_TIME_LEVEL_1_MIN | 30 |
+   | BS2_LOCKOUT_TIME_LEVEL_1_MAX | 900 |
+   | BS2_LOCKOUT_TIME_LEVEL_1_DEFAULT | 60 |
+
+1. `accumulatedLockoutTimeLevel2`
+
+   <Badge only>+ v2.10.0</Badge> The lockout time of level 2 and the unit is seconds(sec). It applies to a lockout that occurs again before `accumulatedLockoutTimeReset` has passed.
+
+   If set to 0, level 2 is not used and `accumulatedLockoutTimeLevel1` applies to every lockout.
+
+   | Definition | Value |
+   | :--: | :--: |
+   | BS2_LOCKOUT_TIME_LEVEL_2_MIN | 900 |
+   | BS2_LOCKOUT_TIME_LEVEL_2_MAX | 3600 |
+   | BS2_LOCKOUT_TIME_LEVEL_2_DEFAULT | 900 |
+
+1. `reserved2`
 
    Reserved
 
@@ -4608,6 +4805,124 @@ typedef struct {
    This is an identifier that can be used when the BioStar 2 application needs to manage the card configuration as a database.
 
 1. `reserved5`
+
+   Reserved space.
+
+### BS2CustomFelicaCardConfig
+
+```cpp
+typedef struct {
+   uint16_t systemCode;
+   uint16_t reserved;
+   struct BlockList{
+      uint16_t serviceCode;
+      uint8_t  blockNum;
+      uint8_t  reserved;
+      struct Data{
+         uint8_t skipByte;
+         uint8_t dataSize;
+         uint8_t reserved[6];
+      } data;
+      uint8_t  reserved1[8];
+   } blockList[8];
+
+   uint8_t serviceKey[16];
+   uint8_t groupKey[16];
+   uint16_t areaCodeList[16];
+   uint8_t diversificationCode[16];
+   uint8_t liteMasterKey[24];
+   uint8_t reserved2;
+   uint8_t reserved1[91];
+} BS2CustomFelicaCardConfig;
+```
+
+<Badge only>+ v2.10.0</Badge> Custom FeliCa card settings. They are read and written with [BS2_GetCustomFelicaCardConfig](bs2_getcustomfelicacardconfig) / [BS2_SetCustomFelicaCardConfig](bs2_setcustomfelicacardconfig). This is a separate structure from [BS2CustomCardConfig](#bs2customcardconfig), the MIFARE / DESFire custom smart card settings.
+
+:::caution
+
+The device does not return the values of the key fields (`serviceKey`, `groupKey`, `diversificationCode`, `liteMasterKey`). The key fields of a structure read from the device are all 0, and writing it back as it is replaces the keys stored on the device with 0.
+
+Enter the key values to use in every key field again each time you store the settings.
+
+:::
+
+:::info
+
+To read custom FeliCa cards, `CARD_OPERATION_MASK_CUSTOM_FELICA` must be set together with `CARD_OPERATION_USE` in `useCardOperationMask` of [BS2SystemConfig](#bs2systemconfig).
+
+Support is reported by `customSmartCardFelicaSupported` of [BS2DeviceCapabilities](device_api#bs2devicecapabilities).
+
+:::
+
+1. `systemCode`
+
+   FeliCa system code of the cards to read. (e.g. `0x88B4`)
+
+1. `reserved`
+
+   Reserved space.
+
+1. `blockList`
+
+   List of the blocks to read from the card. Up to 8 blocks can be set.
+
+   Fill the entries from index 0 in order and leave the unused entries at 0. The device reads the list from the front and treats the first empty entry as the end of the list, so the entries after an empty entry in the middle are not used.
+
+1. `serviceCode`
+
+   FeliCa service code that the block belongs to.
+
+1. `blockNum`
+
+   Block number within the service. (0 \~ 255)
+
+1. `reserved`
+
+   Reserved space.
+
+1. `skipByte`
+
+   The number of bytes to skip from the beginning of the block.
+
+1. `dataSize`
+
+   The number of bytes, after `skipByte`, used as the card data.
+
+1. `reserved`
+
+   Reserved space.
+
+1. `reserved1`
+
+   Reserved space.
+
+1. `serviceKey`
+
+   Key used to access the services. The device does not return this value.
+
+1. `groupKey`
+
+   Group key. The device does not return this value.
+
+1. `areaCodeList`
+
+   List of FeliCa area codes. Up to 16 area codes can be set.
+
+   As with `blockList`, fill the entries from index 0 in order; 0 means an unused entry. Do not leave an empty entry in the middle.
+
+1. `diversificationCode`
+
+   Input value used for key diversification. The device does not return this value.
+
+1. `liteMasterKey`
+
+   FeliCa Lite master key. The device does not return this value.
+
+1. `reserved2`
+
+   Reserved space.
+
+1. `reserved1`
 
    Reserved space.
 

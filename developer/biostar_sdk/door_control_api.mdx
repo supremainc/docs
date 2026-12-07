@@ -178,6 +178,123 @@ typedef struct {
 
    출입문이 마지막으로 열렸던 시간입니다.
 
+### BS2DoorControlStatus
+
+<Badge only>+ v2.10.0</Badge> 출입문 상태와 마지막 잠금/개방/해제 제어의 정보를 함께 담는 구조체입니다. 크기는 128 byte입니다.
+
+[BS2_GetDoorControlStatus](bs2_getdoorcontrolstatus), [BS2_GetAllDoorControlStatus](bs2_getalldoorcontrolstatus)가 출입문 하나당 하나씩 반환하며, [BS2_SetDoorControlStatusListener](bs2_setdoorcontrolstatuslistener)로 등록한 콜백 함수의 `statusType`이 `BS2_DOOR_CONTROL_STATUS_TYPE_OPERATOR`일 때 `statusData`로 전달됩니다.
+
+```cpp
+typedef struct {
+   BS2DoorStatus status;
+   BS2_DOOR_CONTROL_ORIGIN origin;
+   BS2_BOOL byServer;
+   uint8_t padding[2];
+   char operatorID[BS2_USER_ID_SIZE];
+   BS2_TIMESTAMP actionTime;
+   uint32_t timeLimitSS;
+   BS2_ZONE_ID fireAlarmZone;
+   uint8_t reserved[64];
+} BS2DoorControlStatus;
+```
+
+1. `status`
+
+   출입문 상태 정보입니다. [BS2_GetDoorStatus](bs2_getdoorstatus)가 반환하는 [BS2DoorStatus](#bs2doorstatus)와 동일합니다.
+
+1. `origin`
+
+   무엇이 출입문 상태를 바꿨는지 나타내는 [BS2_DOOR_CONTROL_ORIGIN](#bs2_door_control_origin) 값의 bitmask입니다. 운영자의 시간 제한 개방과 화재 경보처럼 여러 값이 동시에 설정될 수 있으며, 화재 관련 값은 운영자 제어 정보를 지우지 않고 추가되거나 제거됩니다. 출입문이 정상 상태로 돌아가면 `BS2_DOOR_CONTROL_ORIGIN_NONE`이 됩니다.
+
+1. `byServer`
+
+   마지막 운영자 제어가 어디에서 수행되었는지 나타냅니다. `origin`에 `BS2_DOOR_CONTROL_ORIGIN_OPERATOR`가 있을 때 의미가 있습니다.
+
+   | 값 | 설명 |
+   | :--: | --- |
+   | 0 | 장치 자체에서 수행 (관리자 메뉴, 버튼) |
+   | 1 | BioStar X 또는 SDK를 통해 수행 |
+
+1. `padding`
+
+   예약된 공간입니다. 항상 0입니다.
+
+1. `operatorID`
+
+   마지막 운영자 제어를 수행한 관리자의 사용자 ID입니다. 운영자 제어가 없으면 빈 문자열입니다.
+
+1. `actionTime`
+
+   마지막 운영자 제어가 수행된 장치 시각입니다. UTC 기준의 초 단위 값이며, 운영자 제어가 없으면 0입니다.
+
+1. `timeLimitSS`
+
+   시간 제한이 있는 잠금/개방에 지정된 시간으로 초 단위입니다. 시간 제한이 없거나 제어가 끝난 뒤에는 0입니다. `origin`에 `BS2_DOOR_CONTROL_ORIGIN_OPERATOR`가 있을 때 유효합니다.
+
+1. `fireAlarmZone`
+
+   출입문 상태를 바꾼 화재 경보 구역의 식별자입니다. `origin`에 `BS2_DOOR_CONTROL_ORIGIN_FIRE_ALARM`이 있을 때 유효하며, 그 외에는 0입니다.
+
+1. `reserved`
+
+   예약된 공간입니다.
+
+### BS2_DOOR_CONTROL_ORIGIN
+
+<Badge only>+ v2.10.0</Badge> 무엇이 출입문 또는 floor의 상태를 바꿨는지 나타내는 값입니다. [BS2DoorControlStatus](#bs2doorcontrolstatus)와 [BS2FloorControlStatus](lift_control_api#bs2floorcontrolstatus)의 `origin`에 bitmask로 사용됩니다.
+
+```cpp
+enum {
+   BS2_DOOR_CONTROL_ORIGIN_NONE = 0x00,
+   BS2_DOOR_CONTROL_ORIGIN_OPERATOR = 0x01,
+   BS2_DOOR_CONTROL_ORIGIN_FIRE_ALARM = 0x02,
+   BS2_DOOR_CONTROL_ORIGIN_FIREMAN_CARD = 0x04,
+   BS2_DOOR_CONTROL_ORIGIN_FIRE_BUTTON = 0x10,
+};
+
+typedef uint8_t BS2_DOOR_CONTROL_ORIGIN;
+```
+
+| 값 | 정의 | 설명 | `operatorID` | `byServer` |
+| :--: | --- | --- | --- | --- |
+| 0x00 | BS2_DOOR_CONTROL_ORIGIN_NONE | 제어 정보가 없으며, 출입문 또는 floor가 일정에 따른 정상 상태입니다. 해제(release)되거나 시간 제한이 있는 제어가 만료되면 이 값이 됩니다. | 빈 문자열 | 0 |
+| 0x01 | BS2_DOOR_CONTROL_ORIGIN_OPERATOR | 운영자 제어입니다. 운영자 ID를 지정한 BioStar X 또는 SDK의 제어이거나, 장치의 관리자 메뉴에서 수행한 제어입니다. | 제어한 운영자 | BioStar X 또는 SDK이면 1, 장치이면 0 |
+| 0x02 | BS2_DOOR_CONTROL_ORIGIN_FIRE_ALARM | 화재 경보 구역의 화재 경보 입력입니다. 구역은 `fireAlarmZone`으로 확인합니다. | 기존 값 유지 | 0 (OPERATOR가 함께 설정되어 있으면 기존 값 유지) |
+| 0x04 | BS2_DOOR_CONTROL_ORIGIN_FIREMAN_CARD | fireman card 인증입니다. | 카드 사용자 | 0 |
+| 0x10 | BS2_DOOR_CONTROL_ORIGIN_FIRE_BUTTON | fire button 입력입니다. | 기존 값 유지 | 0 (OPERATOR가 함께 설정되어 있으면 기존 값 유지) |
+
+:::info
+
+여러 값이 동시에 설정될 수 있으므로 등호가 아닌 bit AND 연산으로 검사해야 합니다. 예: `if (status.origin & BS2_DOOR_CONTROL_ORIGIN_FIRE_ALARM)`
+
+:::
+
+### BS2_DOOR_CONTROL_STATUS_TYPE
+
+<Badge only>+ v2.10.0</Badge> [BS2_SetDoorControlStatusListener](bs2_setdoorcontrolstatuslistener)로 등록한 콜백 함수의 `statusData`가 가리키는 데이터의 형식을 나타냅니다.
+
+```cpp
+enum {
+   BS2_DOOR_CONTROL_STATUS_TYPE_NONE = 0,
+   BS2_DOOR_CONTROL_STATUS_TYPE_OPERATOR = 1,
+};
+
+typedef uint8_t BS2_DOOR_CONTROL_STATUS_TYPE;
+```
+
+| 값 | 정의 | 설명 |
+| :--: | --- | --- |
+| 0 | BS2_DOOR_CONTROL_STATUS_TYPE_NONE | 데이터 없음. 현재 사용되지 않습니다. |
+| 1 | BS2_DOOR_CONTROL_STATUS_TYPE_OPERATOR | 데이터는 [BS2DoorControlStatus](#bs2doorcontrolstatus) 하나입니다. |
+
+:::info
+
+`BS2_DOOR_CONTROL_STATUS_TYPE_OPERATOR`는 데이터 형식의 이름이며, 제어의 주체를 뜻하지 않습니다. 화재 경보, fireman card, fire button, 일정 전환, 시간 만료로 인한 제어 상태도 모두 이 형식으로 전달됩니다. 무엇이 출입문 상태를 바꿨는지는 `BS2DoorControlStatus`의 `origin`으로 확인하세요.
+
+이후 버전에서 새로운 형식이 추가될 수 있으므로, 알 수 없는 값은 무시해야 합니다.
+
+:::
+
 ### BS2Door
 
 ```cpp

@@ -379,6 +379,9 @@ typedef struct {
    | ^ | BS2_EVENT_DEVICE_FACTORY_RESET | 0x4502 | Factory default |
    | ^ | BS2_EVENT_DEVICE_CONFIG_RESET_EX | 0x4503 | System information was initialized(without network) |
    | ^ | BS2_EVENT_DEVICE_FACTORY_RESET_WITHOUT_ETHERNET | 0x4504 | Factory default (without network settings) |
+   | ^ | BS2_EVENT_DEVICE_AUTHFAIL_LOCKOUT | 0x4505 | Lockout started by repeated authentication failures (+V2.10.0) |
+   | ^ | BS2_EVENT_DEVICE_AUTHFAIL_LOCKOUT_RESET | 0x4506 | Lockout ended (time ran out or released) (+V2.10.0) |
+   | ^ | BS2_EVENT_DEVICE_LOCKOUT_REQUEST_BY_OPERATOR | 0x4507 | Lockout release requested by an operator (+V2.10.0) |
    | Supervised Input | BS2_EVENT_SUPERVISED_INPUT_SHORT | 0x4600 | Supervised Input (Short circuit detection) |
    | ^ | BS2_EVENT_SUPERVISED_INPUT_OPEN | 0x4700 | Supervised Input (Disconnection detection) |
    | Device-Ex | BS2_EVENT_DEVICE_AC_FAIL | 0x4800 | AC Power failed |
@@ -401,7 +404,9 @@ typedef struct {
    | ^ | BS2_EVENT_DOOR_APB_ALARM_CLEAR | 0x5B00 | Door-level anti-passback alarm was released |
    | ^ | BS2_EVENT_DOOR_RELEASE | 0x5C00 | Door release |
    | ^ | BS2_EVENT_DOOR_LOCK | 0x5D00 | Door lock |
+   | ^ | BS2_EVENT_DOOR_OPERATOR_ID | 0x5D10 | Door or floor control with an operator ID (+V2.10.0) |
    | ^ | BS2_EVENT_DOOR_UNLOCK | 0x5E00 | Door unlock |
+   | ^ | BS2_EVENT_DOOR_NORMALIZED_EXPIRED | 0x5F08 | A timed lock or unlock expired and the door returned to normal (+V2.10.0) |
    | Zone | BS2_EVENT_ZONE_APB_VIOLATION | 0x6000 | Zone-level anti-passback rule has been violated |
    | ^ | BS2_EVENT_ZONE_APB_ALARM | 0x6100 | Zone-level anti-passback alarm has started |
    | ^ | BS2_EVENT_ZONE_APB_ALARM_CLEAR | 0x6200 | Zone-level anti-passback alarm was released |
@@ -932,6 +937,146 @@ typedef struct{
    Reserved space.
 
 1. `reserved2`
+
+   Reserved space.
+
+### BS2AuthFailStatus
+
+<Badge only>+ v2.10.0</Badge> Auth fail lockout status information of one device. The [BS2_GetAuthFailStatus](bs2_getauthfailstatus) and [BS2_GetAllAuthFailStatus](bs2_getallauthfailstatus) functions return one per device.
+
+```cpp
+typedef struct {
+   BS2_DEVICE_ID deviceID;
+
+   uint8_t reserved1[3];
+   uint8_t numOfDetails;
+
+   BS2AuthFailStatusDetail details[MAX_AUTH_FAIL_STATUS_DETAIL_COUNT];
+
+   uint8_t reserved[32];
+} BS2AuthFailStatus;
+```
+
+1. `deviceID`
+
+   ID of the master or slave device that this status information describes.
+
+1. `reserved1`
+
+   Reserved space.
+
+1. `numOfDetails`
+
+   Number of valid entries in `details`.
+
+   Devices currently return `BS2_NUM_OF_LOCKOUT_TYPE` (2) entries: entry 0 is `BS2_LOCKOUT_TYPE_AUTH` and entry 1 is `BS2_LOCKOUT_TYPE_OTHERS`.
+
+   Future firmware may report more lockout types, so do not assume the position of an entry. Iterate `numOfDetails` times and check the `lockoutType` of each entry.
+
+1. `details`
+
+   Detailed status information for each lockout type. Up to `MAX_AUTH_FAIL_STATUS_DETAIL_COUNT` (5) entries are stored. Refer to the [BS2AuthFailStatusDetail](#bs2authfailstatusdetail) structure.
+
+   Entries beyond `numOfDetails` are undefined and must not be used.
+
+1. `reserved`
+
+   Reserved space.
+
+### BS2AuthFailStatusDetail
+
+<Badge only>+ v2.10.0</Badge> Authentication failure count and lockout status information of one lockout type.
+
+```cpp
+typedef struct {
+   BS2_LOCKOUT_TYPE lockoutType;
+   uint16_t remaining_count;
+
+   BS2_BOOL isLockouted;
+   BS2_LOCKOUT_LEVEL lockoutLevel;
+   BS2_LOCKOUT_TIME_TYPE lockoutTimeType;
+   uint8_t reserved1;
+
+   union {
+      BS2_TIMESTAMP lastLockoutedStartTime;
+      BS2_TICK lastLockoutedStartTick;
+   };
+
+   union {
+      BS2_TIMESTAMP lastLockoutedEndTime;
+      BS2_TICK lastLockoutedEndTick;
+   };
+
+   uint32_t numOfOccurred;
+
+   union {
+      BS2_TIMESTAMP whenAuthFailOccurred[BS2_AUTH_FAIL_COUNT_MAX + 1];
+      BS2_TICK whenAuthFailOccurredTick[BS2_AUTH_FAIL_COUNT_MAX + 1];
+   };
+
+   uint8_t reserved[32];
+} BS2AuthFailStatusDetail;
+```
+
+1. `lockoutType`
+
+   Lockout type that this entry describes.
+
+   | Value | Code | Description |
+   | :--: | --- | --- |
+   | 0x00 | BS2_LOCKOUT_TYPE_NONE | None |
+   | 0x01 | BS2_LOCKOUT_TYPE_AUTH | Access authentication |
+   | 0x02 | BS2_LOCKOUT_TYPE_OTHERS | Administrator and arm / disarm authentication |
+
+   Future firmware may add new types, so ignore entries with a value you do not know.
+
+1. `remaining_count`
+
+   Number of authentication failures still allowed before a lockout occurs. It is 0 while locked out.
+
+1. `isLockouted`
+
+   Whether this lockout type is currently locked out. It is 1 while locked out.
+
+1. `lockoutLevel`
+
+   Level of the current or last lockout. It is 0 if a lockout has never occurred.
+
+   | Value | Code | Description |
+   | :--: | --- | --- |
+   | 1 | BS2_LOCKOUT_LEVEL_1 | First lockout. The time of `accumulatedLockoutTimeLevel1` applies. |
+   | 2 | BS2_LOCKOUT_LEVEL_2 | A lockout that recurs before the time of `accumulatedLockoutTimeReset` has passed. The time of `accumulatedLockoutTimeLevel2` applies. |
+
+1. `lockoutTimeType`
+
+   How the time fields below are expressed. Check this value for each entry, then read the field with the corresponding name.
+
+   | Value | Code | Description |
+   | :--: | --- | --- |
+   | 0 | BS2_LOCKOUT_TIME_TYPE_TICK | The time fields are device tick values. |
+   | 1 | BS2_LOCKOUT_TIME_TYPE_TIMESTAMP | The time fields are Unix time in seconds (UTC). |
+
+1. `reserved1`
+
+   Reserved space.
+
+1. `lastLockoutedStartTime` / `lastLockoutedStartTick`
+
+   The time when the last lockout started. The two fields are declared as a union; refer to the one that corresponds to `lockoutTimeType`.
+
+1. `lastLockoutedEndTime` / `lastLockoutedEndTick`
+
+   The time when the current lockout ends, or when the last lockout ended. The two fields are declared as a union; refer to the one that corresponds to `lockoutTimeType`.
+
+1. `numOfOccurred`
+
+   Number of authentication failures counted within the time window (`timeWindowOfAuthFail`).
+
+1. `whenAuthFailOccurred` / `whenAuthFailOccurredTick`
+
+   The time when each counted authentication failure occurred. The first `numOfOccurred` entries are valid. The two fields are declared as a union; refer to the one that corresponds to `lockoutTimeType`.
+
+1. `reserved`
 
    Reserved space.
 

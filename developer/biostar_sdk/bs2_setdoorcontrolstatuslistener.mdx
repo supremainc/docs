@@ -1,0 +1,172 @@
+# BS2_SetDoorControlStatusListener
+
+<Badge only>+ v2.10.0</Badge> 출입문 제어 상태의 변경을 수신하는 listener 함수를 등록합니다.
+
+장치가 출입문 제어 상태의 변경을 보고할 때마다 SDK가 등록된 콜백 함수를 호출합니다. [BS2_GetDoorControlStatus](bs2_getdoorcontrolstatus)로 조회하는 것과 같은 정보를 변경 시점에 바로 받을 수 있습니다. 장치는 다음과 같은 경우에 출입문 하나당 한 번씩 제어 상태를 통지합니다.
+
+- 운영자가 출입문을 잠금/개방/해제한 경우 ([BS2_LockDoorByOperator](bs2_lockdoorbyoperator), [BS2_UnlockDoorByOperator](bs2_unlockdoorbyoperator), [BS2_ReleaseDoorByOperator](bs2_releasedoorbyoperator) 또는 장치의 관리자 메뉴)
+
+- 화재 경보 등 화재 관련 원인이 추가되거나 해제된 경우
+
+- 시간 제한이 있는 제어가 만료된 경우. 이때 장치는 `BS2_EVENT_DOOR_NORMALIZED_EXPIRED`(0x5F08) 이벤트를 기록하고, 비워진 제어 상태(`origin`이 `BS2_DOOR_CONTROL_ORIGIN_NONE`, `operatorID`가 빈 문자열, `timeLimitSS`가 0)를 통지합니다.
+
+- 해제(release)로 출입문이 정상 상태로 돌아간 경우
+
+:::info
+
+[BS2DeviceCapabilities](device_api#bs2devicecapabilities)의 `doorUnlockLockImproveSupported`가 1인 장치에서 지원됩니다. 지원하지 않는 장치에 대해서도 listener는 등록되지만 통지는 수신되지 않습니다.
+
+:::
+
+:::caution
+
+[BS2_LockDoor](bs2_lockdoor), [BS2_UnlockDoor](bs2_unlockdoor), [BS2_TimedUnlockDoor](bs2_timedunlockdoor)는 운영자 ID를 전달하지 않으므로, 이 함수들로 출입문을 제어하면 제어 정보가 기록되지 않고 통지도 발생하지 않습니다. 통지를 받으려면 운영자 ID를 지정하는 [BS2_LockDoorByOperator](bs2_lockdoorbyoperator), [BS2_UnlockDoorByOperator](bs2_unlockdoorbyoperator), [BS2_ReleaseDoorByOperator](bs2_releasedoorbyoperator)를 사용해야 합니다.
+
+:::
+
+## 함수
+
+```cpp
+#include "BS_API.h"
+
+int BS2_SetDoorControlStatusListener(void* context, OnDoorControlStatusChanged ptrDoorControlStatus);
+```
+
+## 파라미터
+
+- [In] `context` : Context
+
+- [In] `ptrDoorControlStatus` : 출입문 제어 상태가 변경되었을 때 호출되는 콜백 함수. NULL을 전달하면 등록된 listener를 해제합니다.
+
+:::info
+
+listener는 Context당 하나만 등록되며, 마지막으로 등록한 콜백 함수가 유효합니다.
+
+:::
+
+## 콜백 함수
+
+### OnDoorControlStatusChanged
+
+장치가 출입문 제어 상태의 변경을 보고했을 때 호출되는 콜백 함수입니다.
+
+```cpp
+typedef void (*OnDoorControlStatusChanged)(BS2_DEVICE_ID deviceId, BS2_DOOR_CONTROL_STATUS_TYPE statusType, const void* statusData, uint32_t statusDataSize);
+```
+
+1. `deviceId`
+
+   제어 상태의 변경을 보고한 장치의 식별자입니다.
+
+1. `statusType`
+
+   `statusData`가 가리키는 데이터의 형식입니다. `BS2_DOOR_CONTROL_STATUS_TYPE_OPERATOR`이면 `statusData`는 [BS2DoorControlStatus](door_control_api#bs2doorcontrolstatus) 하나를 가리킵니다. 이후 버전에서 새로운 형식이 추가될 수 있으므로, 알 수 없는 값은 무시해야 합니다.
+
+1. `statusData`
+
+   제어 상태 데이터의 포인터입니다. 이 포인터는 콜백 함수가 실행되는 동안에만 유효합니다. 이후에도 사용하려면 콜백 함수 안에서 구조체를 복사해야 하며, [BS2_ReleaseObject](bs2_releaseobject)에 전달하면 안 됩니다.
+
+1. `statusDataSize`
+
+   `statusData`가 가리키는 데이터의 크기(byte)입니다. `statusType`이 `BS2_DOOR_CONTROL_STATUS_TYPE_OPERATOR`이면 `sizeof(BS2DoorControlStatus)`(128)입니다. `statusData`를 구조체로 변환하기 전에 `statusType`과 함께 `statusDataSize >= sizeof(BS2DoorControlStatus)`인지 확인하세요.
+
+:::info
+
+`BS2_DOOR_CONTROL_STATUS_TYPE_OPERATOR`는 데이터 형식의 이름이며, 제어의 주체를 뜻하지 않습니다. 화재 경보, fireman card, fire button, 일정 전환, 시간 만료로 인한 통지도 모두 이 형식으로 전달됩니다. 무엇이 출입문 상태를 바꿨는지는 `BS2DoorControlStatus`의 `origin`으로 확인하세요.
+
+:::
+
+:::caution
+
+콜백 함수는 SDK 내부 thread에서 호출됩니다. 콜백 함수는 짧게 유지하고, 콜백 함수 안에서 응답을 기다리는 SDK 함수를 호출하지 마세요.
+
+:::
+
+## 반환 값
+
+성공적으로 수행될 경우 `BS_SDK_SUCCESS`를 반환하고, 에러가 발생할 경우 상응하는 에러 코드를 반환합니다.
+
+`context`가 NULL이면 `BS_SDK_ERROR_NULL_POINTER`를 반환합니다.
+
+## 샘플 코드
+
+```cpp title='C++'
+void onDoorControlStatusChanged(BS2_DEVICE_ID deviceId, BS2_DOOR_CONTROL_STATUS_TYPE statusType, const void* statusData, uint32_t statusDataSize)
+{
+    // Ignore the types this application does not know.
+    if (statusType != BS2_DOOR_CONTROL_STATUS_TYPE_OPERATOR || statusData == NULL || statusDataSize < sizeof(BS2DoorControlStatus))
+        return;
+
+    // statusData is valid only during this callback: copy it to keep it. Do not call BS2_ReleaseObject on it.
+    BS2DoorControlStatus item;
+    memcpy(&item, statusData, sizeof(item));
+
+    printf("device : %u, door : %u, unlocked : %u, origin : 0x%02X, byServer : %u, operatorID : %.*s, timeLimitSS : %u\n",
+        deviceId, item.status.id, item.status.unlocked, item.origin, item.byServer, BS2_USER_ID_SIZE, item.operatorID, item.timeLimitSS);
+}
+
+int startMonitorDoorControlStatus(void* context)
+{
+    int sdkResult = BS2_SetDoorControlStatusListener(context, onDoorControlStatusChanged);
+    if (BS_SDK_SUCCESS != sdkResult)
+        printf("BS2_SetDoorControlStatusListener call failed: %d\n", sdkResult);
+
+    return sdkResult;
+}
+
+int stopMonitorDoorControlStatus(void* context)
+{
+    // NULL removes the listener.
+    return BS2_SetDoorControlStatusListener(context, NULL);
+}
+```
+
+```csharp title='C#'
+private API.OnDoorControlStatusChanged cbOnDoorControlStatusChanged = null;     // To prevent garbage collection
+
+void onDoorControlStatusChanged(UInt32 deviceId, byte statusType, IntPtr statusData, UInt32 statusDataSize)
+{
+    // Ignore the types this application does not know.
+    if (statusType != (byte)BS2DoorControlStatusType.OPERATOR || statusData == IntPtr.Zero
+        || statusDataSize < Marshal.SizeOf(typeof(BS2DoorControlStatus)))
+        return;
+
+    // statusData is valid only during this callback: marshal it now. Do not call BS2_ReleaseObject on it.
+    BS2DoorControlStatus item = (BS2DoorControlStatus)Marshal.PtrToStructure(statusData, typeof(BS2DoorControlStatus));
+
+    Console.WriteLine("device : {0}, door : {1}, unlocked : {2}, origin : {3}, byServer : {4}, operatorID : {5}, timeLimitSS : {6}",
+        deviceId, item.status.id, item.status.unlocked, (BS2DoorControlOrigin)item.origin, item.byServer,
+        Encoding.UTF8.GetString(item.operatorID).TrimEnd('\0'), item.timeLimitSS);
+}
+
+void startMonitorDoorControlStatus(IntPtr sdkContext)
+{
+    cbOnDoorControlStatusChanged = new API.OnDoorControlStatusChanged(onDoorControlStatusChanged);
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_SetDoorControlStatusListener(sdkContext, cbOnDoorControlStatusChanged);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+        Console.WriteLine("Got error({0}).", result);
+}
+
+void stopMonitorDoorControlStatus(IntPtr sdkContext)
+{
+    // null removes the listener.
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_SetDoorControlStatusListener(sdkContext, null);
+    cbOnDoorControlStatusChanged = null;
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+        Console.WriteLine("Got error({0}).", result);
+}
+```
+
+## 함께 보기
+
+[BS2_GetDoorControlStatus](bs2_getdoorcontrolstatus)
+
+[BS2_GetAllDoorControlStatus](bs2_getalldoorcontrolstatus)
+
+[BS2_LockDoorByOperator](bs2_lockdoorbyoperator)
+
+[BS2_UnlockDoorByOperator](bs2_unlockdoorbyoperator)
+
+[BS2_ReleaseDoorByOperator](bs2_releasedoorbyoperator)
+
+[BS2_GetDeviceCapabilities](bs2_getdevicecapabilities)

@@ -1,0 +1,153 @@
+# BS2_GetAllAuthFailStatus
+
+<Badge only>+ v2.10.0</Badge> Gets the auth fail lockout status of the master device and all slave devices connected to it.
+
+When PIN authentication fails repeatedly within a time window, the device blocks further PIN input for a while (lockout). The device keeps independent failure counters and lockouts for access authentication and for administrator and arm / disarm authentication, and this function returns the current status of each lockout type.
+
+:::info
+
+Only devices that report `authFailLockoutSupported` in [BS2DeviceCapabilities](device_api#bs2devicecapabilities) support this feature. Check it with the [BS2_GetDeviceCapabilities](bs2_getdevicecapabilities) function before calling.
+
+:::
+
+:::caution
+
+Only the status information of devices with an authentication failure history is returned. If no authentication failure has occurred, `BS_SDK_SUCCESS` is returned with `numOfStatus` set to 0 and `statusObj` set to `NULL`.
+
+To get the status information of a specific device regardless of its failure history, call the [BS2_GetAuthFailStatus](bs2_getauthfailstatus) function with the ID of that device.
+
+:::
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_GetAllAuthFailStatus(void* context, BS2_DEVICE_ID deviceId, BS2AuthFailStatus** statusObj, uint32_t* numOfStatus);
+```
+
+:::info
+
+[View BS2AuthFailStatus structure](log_management_api#bs2authfailstatus) 
+
+:::
+
+## Parameter
+
+- \[In\] `context` : Context
+
+- \[In\] `deviceId` : Master device ID. A slave device ID is not accepted.
+
+- \[Out\] `statusObj` : Structure pointer to store auth fail lockout status information acquired from the device.
+
+- \[Out\] `numOfStatus` : Number of auth fail lockout status information acquired from the device
+
+:::info
+
+The `statusObj` variable must return memory to the system through the [BS2_ReleaseObject](bs2_releaseobject) function after use.
+
+When the function fails or the device returns no status information, `statusObj` is set to `NULL` and `numOfStatus` is set to 0.
+
+:::
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned. `BS_SDK_SUCCESS` is also returned when no status information is returned.
+
+If there is an error, the corresponding error code will be returned.
+
+- `BS_SDK_ERROR_NULL_POINTER` : `context`, `statusObj` or `numOfStatus` is `NULL`
+
+- `BS_SDK_ERROR_CANNOT_FIND_DEVICE` : `deviceId` is not a known device
+
+- `BS_SDK_ERROR_SOCKET_IS_NOT_CONNECTED` : The device of `deviceId` is not connected
+
+- `BS_SDK_ERROR_NOT_SUPPORTED` : `deviceId` is a slave device
+
+- `BS_SDK_ERROR_TIMEOUT` : The device did not respond in time
+
+When called for a device that does not support this feature, the request is forwarded to the device as is and the error code returned by the device is returned. This error code may differ depending on the device firmware.
+
+## Sample Code
+
+```cpp title='C++'
+int getAllAuthFailStatus(void* context, BS2_DEVICE_ID deviceId)
+{
+    BS2AuthFailStatus* statusObj = NULL;
+    uint32_t numOfStatus = 0;
+
+    // The master device and every slave device connected to it.
+    int sdkResult = BS2_GetAllAuthFailStatus(context, deviceId, &statusObj, &numOfStatus);
+    if (BS_SDK_SUCCESS != sdkResult)
+    {
+        printf("BS2_GetAllAuthFailStatus call failed: %d\n", sdkResult);
+        return sdkResult;
+    }
+
+    // List the devices that are locked out now.
+    for (uint32_t idx = 0; idx < numOfStatus; idx++)
+    {
+        const BS2AuthFailStatus& status = statusObj[idx];
+        for (uint32_t pos = 0; pos < status.numOfDetails && pos < MAX_AUTH_FAIL_STATUS_DETAIL_COUNT; pos++)
+        {
+            const BS2AuthFailStatusDetail& detail = status.details[pos];
+            if (detail.isLockouted)
+                printf("deviceID : %u is locked out (lockoutType : %u, lockoutLevel : %u)\n", status.deviceID, detail.lockoutType, detail.lockoutLevel);
+        }
+    }
+
+    // The SDK allocated statusObj: release it after use.
+    if (statusObj)
+        BS2_ReleaseObject(statusObj);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+void getAllAuthFailStatus(IntPtr sdkContext, UInt32 deviceID)
+{
+    IntPtr statusObj = IntPtr.Zero;
+    UInt32 numOfStatus = 0;
+
+    // The master device and every slave device connected to it.
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_GetAllAuthFailStatus(sdkContext, deviceID, out statusObj, out numOfStatus);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    {
+        Console.WriteLine("Got error({0}).", result);
+        return;
+    }
+
+    // List the devices that are locked out now.
+    int structSize = Marshal.SizeOf(typeof(BS2AuthFailStatus));
+    IntPtr curStatusObj = statusObj;
+    for (int idx = 0; idx < numOfStatus; idx++)
+    {
+        BS2AuthFailStatus status = (BS2AuthFailStatus)Marshal.PtrToStructure(curStatusObj, typeof(BS2AuthFailStatus));
+        for (int pos = 0; pos < status.numOfDetails && pos < status.details.Length; pos++)
+        {
+            BS2AuthFailStatusDetail detail = status.details[pos];
+            if (detail.isLockouted != 0)
+                Console.WriteLine("deviceID : {0} is locked out (lockoutType : {1}, lockoutLevel : {2})", status.deviceID, (BS2LockoutType)detail.lockoutType, detail.lockoutLevel);
+        }
+
+        curStatusObj = IntPtr.Add(curStatusObj, structSize);
+    }
+
+    // The SDK allocated statusObj: release it after use.
+    if (statusObj != IntPtr.Zero)
+        API.BS2_ReleaseObject(statusObj);
+}
+```
+
+## See Also
+
+[BS2_GetAuthFailStatus](bs2_getauthfailstatus)
+
+[BS2_ReleaseAuthFailLockout](bs2_releaseauthfaillockout)
+
+[BS2_ReleaseAllAuthFailLockout](bs2_releaseallauthfaillockout)
+
+[BS2_GetDeviceCapabilities](bs2_getdevicecapabilities)
+
+[BS2_ReleaseObject](bs2_releaseobject)

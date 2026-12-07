@@ -172,7 +172,11 @@ export default {
                 'biostar_sdk/bs2_getlogsmallblob',
                 'biostar_sdk/bs2_getlogsmallblobex',
                 'biostar_sdk/bs2_getdeviceiostatus',
-                'biostar_sdk/bs2_getalldeviceiostatus'
+                'biostar_sdk/bs2_getalldeviceiostatus',
+                'biostar_sdk/bs2_getauthfailstatus',
+                'biostar_sdk/bs2_getallauthfailstatus',
+                'biostar_sdk/bs2_releaseauthfaillockout',
+                'biostar_sdk/bs2_releaseallauthfaillockout'
               ]
             },
             {
@@ -227,7 +231,13 @@ export default {
                 'biostar_sdk/bs2_lockdoor',
                 'biostar_sdk/bs2_unlockdoor',
                 'biostar_sdk/bs2_timedlockdoor',
-                'biostar_sdk/bs2_timedunlockdoor'
+                'biostar_sdk/bs2_timedunlockdoor',
+                'biostar_sdk/bs2_lockdoorbyoperator',
+                'biostar_sdk/bs2_unlockdoorbyoperator',
+                'biostar_sdk/bs2_releasedoorbyoperator',
+                'biostar_sdk/bs2_getdoorcontrolstatus',
+                'biostar_sdk/bs2_getalldoorcontrolstatus',
+                'biostar_sdk/bs2_setdoorcontrolstatuslistener'
               ]
             },
             {
@@ -280,6 +290,10 @@ export default {
               },
               items: [
                 'biostar_sdk/bs2_setsslhandler',
+                'biostar_sdk/bs2_getsslprotocolversion',
+                'biostar_sdk/bs2_setsslprotocolversion',
+                'biostar_sdk/bs2_getsslfipsmode',
+                'biostar_sdk/bs2_setsslfipsmode',
                 'biostar_sdk/bs2_disablessl'
               ]
             },
@@ -348,6 +362,8 @@ export default {
                 'biostar_sdk/bs2_setstatusconfig',
                 'biostar_sdk/bs2_getdisplayconfig',
                 'biostar_sdk/bs2_setdisplayconfig',
+                'biostar_sdk/bs2_getdisplayconfighomescreen',
+                'biostar_sdk/bs2_setdisplayconfighomescreen',
                 'biostar_sdk/bs2_getipconfig',
                 'biostar_sdk/bs2_getipconfigviaudp',
                 'biostar_sdk/bs2_setipconfig',
@@ -423,6 +439,8 @@ export default {
                 'biostar_sdk/bs2_setosdpstandardactionconfig',
                 'biostar_sdk/bs2_getcustomcardconfig',
                 'biostar_sdk/bs2_setcustomcardconfig',
+                'biostar_sdk/bs2_getcustomfelicacardconfig',
+                'biostar_sdk/bs2_setcustomfelicacardconfig',
                 'biostar_sdk/bs2_getmifarecardconfigex',
                 'biostar_sdk/bs2_setmifarecardconfigex',
                 'biostar_sdk/bs2_getfacilitycodeconfig',
@@ -743,6 +761,12 @@ export default {
                 'biostar_sdk/bs2_releasefloor',
                 'biostar_sdk/bs2_activatefloor',
                 'biostar_sdk/bs2_deactivatefloor',
+                'biostar_sdk/bs2_activatefloorbyoperator',
+                'biostar_sdk/bs2_deactivatefloorbyoperator',
+                'biostar_sdk/bs2_releasefloorbyoperator',
+                'biostar_sdk/bs2_getfloorcontrolstatus',
+                'biostar_sdk/bs2_getallfloorcontrolstatus',
+                'biostar_sdk/bs2_setfloorcontrolstatuslistener',
                 'biostar_sdk/bs2_getfloorlevel',
                 'biostar_sdk/bs2_getallfloorlevel',
                 'biostar_sdk/bs2_setfloorlevel',
@@ -811,6 +835,7 @@ export default {
             id: 'biostar_sdk/release_note'
           },
           items: [
+            'biostar_sdk/release_note/release_note_2100',
             'biostar_sdk/release_note/release_note_2913',
             'biostar_sdk/release_note/release_note_2912',
             'biostar_sdk/release_note/release_note_299',

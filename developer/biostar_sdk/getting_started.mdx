@@ -8,13 +8,49 @@ BioStar 2 Device SDK 패키지는 다음과 같은 폴더와 파일로 구성되
 | --- | --- | ---| --- | --- | --- |
 | &nbsp; | Include[^2] | | | | |
 | ^ | Lib | Linux | lib | x86 | BS_SDK_V2.so |
+| ^ | ^ | ^ | ^ | ^ | libssl-bssdk.so.3, libcrypto-bssdk.so.3[^6] |
 | ^ | ^ | ^ | ^ | x64 | BS_SDK_V2.so |
+| ^ | ^ | ^ | ^ | ^ | libssl-bssdk.so.3, libcrypto-bssdk.so.3[^6] |
 | ^ | ^ | Windows | lib | x86 | BS_SDK_V2.lib[^3] |
 | ^ | ^ | ^ | ^ | ^ | BS_SDK_V2.dll |
+| ^ | ^ | ^ | ^ | ^ | libssl-3.dll, libcrypto-3.dll[^6] |
 | ^ | ^ | ^ | lib | x64 | BS_SDK_V2.lib[^4] |
 | ^ | ^ | ^ | ^ | ^ | BS_SDK_V2.dll |
+| ^ | ^ | ^ | ^ | ^ | libssl-3-x64.dll, libcrypto-3-x64.dll[^6] |
 | ^ | Example[^5] | C# | | | |
 | ^ | ^ | C++ | | | |
+
+### OpenSSL 라이브러리 {/* #openssl-libraries */}
+
+<Badge only>+ v2.10.0</Badge> SDK는 장치와의 SSL 통신에 OpenSSL 3.5를 사용하며, SDK 패키지의 Windows와 Linux 라이브러리 폴더에 SDK가 사용하는 OpenSSL 라이브러리가 함께 들어 있습니다. SDK 함수는 변경되지 않았으며, SDK 라이브러리와 함께 배포해야 하는 파일이 달라졌습니다.
+
+| 플랫폼 | V2.9.x 패키지 | V2.10.0 패키지 |
+| --- | --- | --- |
+| Windows x64 | `libssl-1_1-x64.dll`, `libcrypto-1_1-x64.dll` | `libssl-3-x64.dll`, `libcrypto-3-x64.dll` |
+| Windows x86 | `libssl-1_1.dll`, `libcrypto-1_1.dll` | `libssl-3.dll`, `libcrypto-3.dll` |
+| Linux x64 / x86 | OpenSSL 파일 없음 (애플리케이션이 시스템의 OpenSSL을 링크) | `libssl-bssdk.so.3`, `libcrypto-bssdk.so.3` |
+
+**Windows**
+
+- `BS_SDK_V2.dll`과 아키텍처가 같은 OpenSSL DLL 두 개를 애플리케이션의 실행 파일이 있는 폴더에 함께 복사하세요. V2.10.0의 `BS_SDK_V2.dll`은 `libssl-1_1`, `libcrypto-1_1` DLL을 더 이상 불러오지 않습니다.
+
+- OpenSSL DLL을 사용하려면 Microsoft Visual C++ 런타임이 필요합니다. Visual C++ 2015-2019 재배포 가능 패키지(14.27 이상) 또는 그 이후 버전의 재배포 가능 패키지를 설치하세요.
+
+**Linux**
+
+- 아키텍처가 같은 `libBS_SDK_V2.so`, `libssl-bssdk.so.3`, `libcrypto-bssdk.so.3` 세 파일을 같은 디렉터리에 두세요. `libBS_SDK_V2.so`는 자신이 있는 디렉터리에서 두 OpenSSL 라이브러리를 먼저 찾으므로, SDK를 위해 시스템에 OpenSSL을 설치할 필요가 없습니다.
+
+- 애플리케이션을 링크할 때 `-lBS_SDK_V2`만 지정하세요. SDK를 위해 `-lssl -lcrypto`를 지정할 필요가 없습니다. 애플리케이션이 OpenSSL을 직접 호출한다면 사용하던 OpenSSL을 이전과 같이 링크하세요.
+
+- SDK의 OpenSSL 라이브러리는 고유한 파일 이름과 심볼 버전을 사용하므로 Linux 배포판이 설치한 OpenSSL과 충돌하지 않으며, 하나의 프로세스에서 함께 사용할 수 있습니다.
+
+- 심볼릭 링크로 `libBS_SDK_V2.so`만 다른 디렉터리에 연결하면 애플리케이션이 `libssl-bssdk.so.3: cannot open shared object file` 에러와 함께 실행되지 않습니다. 세 파일을 모두 연결하거나 복사하세요.
+
+- 세 라이브러리를 사용하려면 glibc 2.34 이상이 필요합니다.
+
+**FIPS 모드 파일**
+
+같은 폴더에는 FIPS 모드에서 사용하는 파일(`fips.dll` / `fips.so`, `openssl.exe` / `openssl`, `fips_install.bat` / `fips_install.sh`)도 들어 있습니다. FIPS 모드는 기본적으로 꺼져 있으며, FIPS 모드를 사용하지 않는 애플리케이션은 이 파일들을 배포할 필요가 없습니다. FIPS 모드를 사용하려면 FIPS 모드를 사용하는 컴퓨터마다 모듈을 한 번씩 설치해야 합니다. 자세한 내용은 [SSL API](ssl_api#fips-mode)를 참고하세요.
 
 ## 프레임워크
 
@@ -241,8 +277,10 @@ Under construction
    | SDK 버전 | 플랫폼 | 입력 정보 |
    | --- | --- | --- |
    | V2.8.2 이전 | - | `copy "copy "$(ProjectDir)lib\$(PlatformTarget)\BS_SDK_V2.dll" "$(TargetDir)"`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libeay32.dll" "$(TargetDir)"        // OpenSSL 1.0.2n`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libssl32.dll" "$(TargetDir)"        // OpenSSL 1.0.2n`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\ssleay32.dll" "$(TargetDir)"        // OpenSSL 1.0.2n` |
-   | V2.8.2 이후 | x86 | `copy "$(ProjectDir)lib\$(PlatformTarget)\BS_SDK_V2.dll" "$(TargetDir)"`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libssl-1_1.dll" "$(TargetDir)"        // OpenSSL 1.1.1i`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libcrypto-1_1.dll" "$(TargetDir)"     // OpenSSL 1.1.1i` |
-   | V2.8.2 이후 | x64 | `copy "$(ProjectDir)lib\$(PlatformTarget)\BS_SDK_V2.dll" "$(TargetDir)"`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libssl-1_1-x64.dll" "$(TargetDir)"     // OpenSSL 1.1.1i`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libcrypto-1_1-x64.dll" "$(TargetDir)"  // OpenSSL 1.1.1i` |
+   | V2.8.2 이후, V2.10.0 이전 | x86 | `copy "$(ProjectDir)lib\$(PlatformTarget)\BS_SDK_V2.dll" "$(TargetDir)"`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libssl-1_1.dll" "$(TargetDir)"        // OpenSSL 1.1.1i`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libcrypto-1_1.dll" "$(TargetDir)"     // OpenSSL 1.1.1i` |
+   | V2.8.2 이후, V2.10.0 이전 | x64 | `copy "$(ProjectDir)lib\$(PlatformTarget)\BS_SDK_V2.dll" "$(TargetDir)"`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libssl-1_1-x64.dll" "$(TargetDir)"     // OpenSSL 1.1.1i`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libcrypto-1_1-x64.dll" "$(TargetDir)"  // OpenSSL 1.1.1i` |
+   | V2.10.0 이후 | x86 | `copy "$(ProjectDir)lib\$(PlatformTarget)\BS_SDK_V2.dll" "$(TargetDir)"`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libssl-3.dll" "$(TargetDir)"          // OpenSSL 3.5`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libcrypto-3.dll" "$(TargetDir)"       // OpenSSL 3.5` |
+   | V2.10.0 이후 | x64 | `copy "$(ProjectDir)lib\$(PlatformTarget)\BS_SDK_V2.dll" "$(TargetDir)"`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libssl-3-x64.dll" "$(TargetDir)"      // OpenSSL 3.5`<br/>`copy "$(ProjectDir)lib\$(PlatformTarget)\libcrypto-3-x64.dll" "$(TargetDir)"   // OpenSSL 3.5` |
 
 3. SDK 패키지의 예제 코드에서 *SFApi.cs*, *SFEnum.cs*, *SFStruct.cs*를 복사하세요.
 
@@ -257,3 +295,5 @@ Under construction
 [^4]:  C/C++ 프로젝트에서 import할 정적 라이브러리입니다.
 
 [^5]: 다양한 언어별로 SDK 샘플 코드가 존재합니다.
+
+[^6]: SDK가 사용하는 OpenSSL 3.5 라이브러리입니다. V2.10.0부터 패키지에 포함되며, SDK 라이브러리와 같은 폴더에 배포해야 합니다. 자세한 내용은 [OpenSSL 라이브러리](#openssl-libraries)를 참고하세요.

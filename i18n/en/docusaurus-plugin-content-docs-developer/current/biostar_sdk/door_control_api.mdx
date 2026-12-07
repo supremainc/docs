@@ -178,6 +178,123 @@ typedef struct {
 
    The last time of when the door was open.
 
+### BS2DoorControlStatus
+
+<Badge only>+ v2.10.0</Badge> Structure that holds the door status together with the information of the last lock/unlock/release control of the door. Its size is 128 bytes.
+
+[BS2_GetDoorControlStatus](bs2_getdoorcontrolstatus) and [BS2_GetAllDoorControlStatus](bs2_getalldoorcontrolstatus) return one per door, and the callback function registered with [BS2_SetDoorControlStatusListener](bs2_setdoorcontrolstatuslistener) receives it as `statusData` when `statusType` is `BS2_DOOR_CONTROL_STATUS_TYPE_OPERATOR`.
+
+```cpp
+typedef struct {
+   BS2DoorStatus status;
+   BS2_DOOR_CONTROL_ORIGIN origin;
+   BS2_BOOL byServer;
+   uint8_t padding[2];
+   char operatorID[BS2_USER_ID_SIZE];
+   BS2_TIMESTAMP actionTime;
+   uint32_t timeLimitSS;
+   BS2_ZONE_ID fireAlarmZone;
+   uint8_t reserved[64];
+} BS2DoorControlStatus;
+```
+
+1. `status`
+
+   Door status. Same as the [BS2DoorStatus](#bs2doorstatus) returned by [BS2_GetDoorStatus](bs2_getdoorstatus).
+
+1. `origin`
+
+   Bitmask of [BS2_DOOR_CONTROL_ORIGIN](#bs2_door_control_origin) values that tells what changed the door state. Several values can be set at the same time, for example a timed unlock by an operator and a fire alarm. The fire-related values are added and removed without discarding the operator control information. It becomes `BS2_DOOR_CONTROL_ORIGIN_NONE` when the door returns to its normal state.
+
+1. `byServer`
+
+   Tells where the last operator control was performed. Meaningful when `origin` has `BS2_DOOR_CONTROL_ORIGIN_OPERATOR`.
+
+   | Value | Description |
+   | :--: | --- |
+   | 0 | Performed on the device itself (admin menu, button) |
+   | 1 | Performed through BioStar X or the SDK |
+
+1. `padding`
+
+   Reserved space. Always 0.
+
+1. `operatorID`
+
+   User ID of the administrator who performed the last operator control. An empty string when there is no operator control.
+
+1. `actionTime`
+
+   Device time of the last operator control, in seconds (UTC). 0 when there is no operator control.
+
+1. `timeLimitSS`
+
+   Time given to a timed lock/unlock. The unit is seconds. 0 when the control is not timed or after the control has ended. Valid when `origin` has `BS2_DOOR_CONTROL_ORIGIN_OPERATOR`.
+
+1. `fireAlarmZone`
+
+   ID of the fire alarm zone that changed the door state. Valid when `origin` has `BS2_DOOR_CONTROL_ORIGIN_FIRE_ALARM`, 0 otherwise.
+
+1. `reserved`
+
+   Reserved space.
+
+### BS2_DOOR_CONTROL_ORIGIN
+
+<Badge only>+ v2.10.0</Badge> Value that tells what changed the state of a door or a floor. It is used as a bitmask in `origin` of [BS2DoorControlStatus](#bs2doorcontrolstatus) and [BS2FloorControlStatus](lift_control_api#bs2floorcontrolstatus).
+
+```cpp
+enum {
+   BS2_DOOR_CONTROL_ORIGIN_NONE = 0x00,
+   BS2_DOOR_CONTROL_ORIGIN_OPERATOR = 0x01,
+   BS2_DOOR_CONTROL_ORIGIN_FIRE_ALARM = 0x02,
+   BS2_DOOR_CONTROL_ORIGIN_FIREMAN_CARD = 0x04,
+   BS2_DOOR_CONTROL_ORIGIN_FIRE_BUTTON = 0x10,
+};
+
+typedef uint8_t BS2_DOOR_CONTROL_ORIGIN;
+```
+
+| Value | Definition | Description | `operatorID` | `byServer` |
+| :--: | --- | --- | --- | --- |
+| 0x00 | BS2_DOOR_CONTROL_ORIGIN_NONE | No control information. The door or floor is in its normal, schedule-driven state. This is the value after a release or after a timed control has expired. | Empty string | 0 |
+| 0x01 | BS2_DOOR_CONTROL_ORIGIN_OPERATOR | Operator control. A control with an operator ID from BioStar X or the SDK, or a control performed in the admin menu of the device. | The operator | 1 for BioStar X or the SDK, 0 for the device |
+| 0x02 | BS2_DOOR_CONTROL_ORIGIN_FIRE_ALARM | Fire alarm input of a fire alarm zone. `fireAlarmZone` tells which zone. | Kept as it was | 0 (kept as it was when OPERATOR is also set) |
+| 0x04 | BS2_DOOR_CONTROL_ORIGIN_FIREMAN_CARD | Authentication of a fireman card. | The card holder | 0 |
+| 0x10 | BS2_DOOR_CONTROL_ORIGIN_FIRE_BUTTON | Fire button input. | Kept as it was | 0 (kept as it was when OPERATOR is also set) |
+
+:::info
+
+Several values can be set at the same time, so test with a bitwise AND, not with equality. Example: `if (status.origin & BS2_DOOR_CONTROL_ORIGIN_FIRE_ALARM)`
+
+:::
+
+### BS2_DOOR_CONTROL_STATUS_TYPE
+
+<Badge only>+ v2.10.0</Badge> Format of the data that `statusData` points to in the callback function registered with [BS2_SetDoorControlStatusListener](bs2_setdoorcontrolstatuslistener).
+
+```cpp
+enum {
+   BS2_DOOR_CONTROL_STATUS_TYPE_NONE = 0,
+   BS2_DOOR_CONTROL_STATUS_TYPE_OPERATOR = 1,
+};
+
+typedef uint8_t BS2_DOOR_CONTROL_STATUS_TYPE;
+```
+
+| Value | Definition | Description |
+| :--: | --- | --- |
+| 0 | BS2_DOOR_CONTROL_STATUS_TYPE_NONE | No data. Not used at present. |
+| 1 | BS2_DOOR_CONTROL_STATUS_TYPE_OPERATOR | The data is one [BS2DoorControlStatus](#bs2doorcontrolstatus). |
+
+:::info
+
+`BS2_DOOR_CONTROL_STATUS_TYPE_OPERATOR` is the name of the data format, not of the actor. A control status caused by a fire alarm, a fireman card, a fire button, a schedule transition or an expiry is also delivered in this format. Read `origin` of `BS2DoorControlStatus` to learn what changed the door state.
+
+New formats can be added in later versions, so an unknown value must be ignored.
+
+:::
+
 ### BS2Door
 
 ```cpp

@@ -1,0 +1,237 @@
+# 2.10.0 버전 (v2.10.0.0)
+
+릴리즈<Separator/>미정
+
+## 새로운 기능
+
+- XPass 2 V2, XPass 2 Keypad V2 연결 지원
+
+- 사용자 정의 FeliCa 카드 설정 추가
+
+- 인증 실패 잠금(Auth Fail Lockout) 기능 추가
+
+- 연속 얼굴 인증(Rapid Face Authentication) 설정 추가
+
+- 출입문 및 층 제어 상태 조회 기능 추가
+
+- 홈 화면을 하나의 값으로 설정하는 기능 추가
+
+- TLS 1.3 지원 및 TLS 버전 범위 설정 추가
+
+- SSL 연결의 FIPS 모드 추가
+
+1. 신규 장치의 연결을 지원합니다.
+
+   * XPass 2 V2 (XP2-MDPB-V2, XP2-GDPB-V2, XP2-MAPB-V2)
+
+   * XPass 2 Keypad V2 (XP2-GKDPB-V2)
+
+   - 장치 타입 `BS2_DEVICE_TYPE_XPASS2_REV` (0x30), `BS2_DEVICE_TYPE_XPASS2_KEYPAD_REV` (0x31) 추가
+
+1. 사용자 정의 FeliCa 카드 설정이 추가되었습니다.
+
+   시스템 코드, 읽을 블록(최대 8개), 영역 코드(최대 16개), FeliCa 키를 설정할 수 있습니다.
+
+   장치는 키를 반환하지 않습니다. 설정을 변경할 때마다 모든 키를 다시 입력하세요. 읽어 온 설정을 그대로 다시 쓰면 장치에 저장된 키가 지워집니다.
+
+   지원 장치 및 펌웨어 버전 정보는 아래 링크된 함수 설명을 참조하세요.
+
+   - 함수 [BS2_GetCustomFelicaCardConfig](../bs2_getcustomfelicacardconfig) 추가
+
+   - 함수 [BS2_SetCustomFelicaCardConfig](../bs2_setcustomfelicacardconfig) 추가
+
+   - 구조체 [BS2CustomFelicaCardConfig](../configuration_api#bs2customfelicacardconfig) 추가
+
+   - 구조체 [BS2DeviceCapabilities](../device_api#bs2devicecapabilities) 참조 (`customSmartCardFelicaSupported`)
+
+1. 인증 실패 잠금 기능이 추가되었습니다.
+
+   정해진 시간 안에 PIN 인증이 반복해서 실패하면 장치가 일정 시간 동안 PIN 입력을 잠급니다. 출입 인증과 관리자 인증 및 경비 인증은 서로 독립적으로 집계하고 잠급니다.
+
+   잠금 조건은 구조체 `BS2AuthConfigExt`에 추가된 `authFailLockoutConfig` 필드로 설정하며, 기존 함수 [BS2_GetAuthConfigExt](../bs2_getauthconfigext) / [BS2_SetAuthConfigExt](../bs2_setauthconfigext)를 그대로 사용합니다. 구조체의 크기는 변하지 않습니다.
+
+   새 함수로 장치와 슬레이브 장치의 실패 횟수와 잠금 상태를 조회하고, 잠금을 미리 해제할 수 있습니다. 조회 함수가 반환한 상태 객체는 [BS2_ReleaseObject](../bs2_releaseobject)로 해제해야 합니다.
+
+   지원 장치 및 펌웨어 버전 정보는 아래 링크된 함수 설명을 참조하세요.
+
+   - 함수 [BS2_GetAuthFailStatus](../bs2_getauthfailstatus) 추가
+
+   - 함수 [BS2_GetAllAuthFailStatus](../bs2_getallauthfailstatus) 추가
+
+   - 함수 [BS2_ReleaseAuthFailLockout](../bs2_releaseauthfaillockout) 추가
+
+   - 함수 [BS2_ReleaseAllAuthFailLockout](../bs2_releaseallauthfaillockout) 추가
+
+   - 구조체 [BS2AuthConfigExt](../configuration_api#bs2authconfigext) 참조 (`authFailLockoutConfig`)
+
+   - 구조체 [BS2DeviceCapabilities](../device_api#bs2devicecapabilities) 참조 (`authFailLockoutSupported`)
+
+   - 이벤트 `BS2_EVENT_DEVICE_AUTHFAIL_LOCKOUT` (0x4505), `BS2_EVENT_DEVICE_AUTHFAIL_LOCKOUT_RESET` (0x4506), `BS2_EVENT_DEVICE_LOCKOUT_REQUEST_BY_OPERATOR` (0x4507) 추가
+
+1. 연속 얼굴 인증 설정이 추가되었습니다. (BioStation 3, BioStation 3 Max)
+
+   장치가 화면에 보이는 얼굴을 가까운 순서대로 하나씩 인증하고, 방금 인증한 사용자는 재인증 방지 시간 동안 건너뜁니다. 여러 사람이 줄지어 지나가도 기다리지 않고 인증할 수 있습니다.
+
+   선택 모드가 두 가지 있습니다. 안티 테일게이팅(Anti-Tailgating)은 두 명 이상의 얼굴이 보이는 동안 얼굴 인증을 멈춥니다. 엘리베이터 탑승 인증(Elevator Cabin Authentication)은 보이는 탑승자를 차례로 모두 인증하며, `MULTI_AUTH` 장치 라이선스와 마스터 장치가 필요합니다. 두 모드는 같은 필드의 값이므로 함께 사용할 수 없습니다.
+
+   구조체 `BS2FaceConfig`에 추가된 필드로 설정하며, 기존 함수 [BS2_GetFaceConfig](../bs2_getfaceconfig) / [BS2_SetFaceConfig](../bs2_setfaceconfig)를 그대로 사용합니다. 구조체의 크기는 변하지 않습니다.
+
+   장치는 범위를 벗어난 값이나 라이선스가 없는 값을 거절하지 않고 보정합니다. 이때도 [BS2_SetFaceConfig](../bs2_setfaceconfig)는 성공을 반환하므로, 설정을 다시 읽어 실제로 적용된 값을 확인하세요.
+
+   - 구조체 [BS2FaceConfig](../configuration_api#bs2faceconfig) 참조 (`mfdOperationMode`, `reAuthPreventionSec`, `mfdMaxFaceCount`, `mfdSortType`)
+
+   - 구조체 [BS2DeviceCapabilities](../device_api#bs2devicecapabilities) 참조 (`reAuthPreventionSupported`, `antiTailgatingSupported`, `elevatorCabinAuthSupported`)
+
+1. 출입문 및 층 제어 상태 조회 기능이 추가되었습니다.
+
+   출입문의 현재 상태에 더해, 마지막으로 누가(운영자 ID), 언제, 어떤 이유로(운영자, 화재 경보 등), 어디에서(서버 또는 장치), 얼마 동안 제어했는지를 알 수 있습니다. 리프트의 각 층에 대해서도 같은 정보를 제공합니다.
+
+   출입문 또는 리프트 단위로 조회하거나 전체를 한 번에 조회할 수 있습니다. 리스너를 등록하면 제어 상태가 바뀔 때마다 알림을 받으며, 시간 지정 잠금 및 해제가 만료될 때도 알림을 받습니다.
+
+   장치는 운영자를 지정한 제어만 제어 상태로 기록합니다. 기존 함수 [BS2_LockDoor](../bs2_lockdoor), [BS2_UnlockDoor](../bs2_unlockdoor), [BS2_ReleaseDoor](../bs2_releasedoor)와 층 제어 함수는 운영자를 지정하지 않으므로 제어 상태를 남기지 않습니다. 제어 상태가 필요하면 운영자 ID와 제한 시간을 함께 보내는 새 함수를 사용하세요.
+
+   조회 함수가 반환한 상태 객체는 [BS2_ReleaseObject](../bs2_releaseobject)로 해제해야 합니다.
+
+   지원 장치 및 펌웨어 버전 정보는 아래 링크된 함수 설명을 참조하세요.
+
+   - 함수 [BS2_GetDoorControlStatus](../bs2_getdoorcontrolstatus), [BS2_GetAllDoorControlStatus](../bs2_getalldoorcontrolstatus) 추가
+
+   - 함수 [BS2_SetDoorControlStatusListener](../bs2_setdoorcontrolstatuslistener) 추가
+
+   - 함수 [BS2_LockDoorByOperator](../bs2_lockdoorbyoperator), [BS2_UnlockDoorByOperator](../bs2_unlockdoorbyoperator), [BS2_ReleaseDoorByOperator](../bs2_releasedoorbyoperator) 추가
+
+   - 함수 [BS2_GetFloorControlStatus](../bs2_getfloorcontrolstatus), [BS2_GetAllFloorControlStatus](../bs2_getallfloorcontrolstatus) 추가
+
+   - 함수 [BS2_SetFloorControlStatusListener](../bs2_setfloorcontrolstatuslistener) 추가
+
+   - 함수 [BS2_ActivateFloorByOperator](../bs2_activatefloorbyoperator), [BS2_DeActivateFloorByOperator](../bs2_deactivatefloorbyoperator), [BS2_ReleaseFloorByOperator](../bs2_releasefloorbyoperator) 추가
+
+   - 구조체 [BS2DoorControlStatus](../door_control_api#bs2doorcontrolstatus), [BS2FloorControlStatus](../lift_control_api#bs2floorcontrolstatus) 추가
+
+   - 구조체 [BS2DeviceCapabilities](../device_api#bs2devicecapabilities) 참조 (`doorUnlockLockImproveSupported`)
+
+   - 이벤트 `BS2_EVENT_DOOR_NORMALIZED_EXPIRED` (0x5F08), `BS2_EVENT_DOOR_OPERATOR_ID` (0x5D10) 추가
+
+1. 홈 화면을 하나의 값으로 설정하는 기능이 추가되었습니다.
+
+   구조체 `BS2DisplayConfig`의 `background`와 `bgTheme` 필드는 장치 계열에 따라 뜻이 다릅니다. BioStation 2 계열은 `background`가 홈 화면의 내용(로고, 공지, 슬라이드 쇼, PDF)을 정하고 `bgTheme`이 색상 테마를 정합니다. BioStation 3 계열(BioStation 3, BioStation 3 Max, FaceStation F2, BioEntry W3)은 `bgTheme`이 홈 화면을 정하고 `background`는 사용자 정의 화면에서 로고와 슬라이드 쇼 중 하나를 고릅니다.
+
+   새 함수는 `BS2_HOME_SCREEN_TYPE` 값 하나를 받아, 연결된 모델에 맞는 필드 조합으로 읽고 씁니다. `BS2DisplayConfig`의 나머지 필드는 유지됩니다. 해당 모델에 없는 화면을 지정하면 `BS_SDK_ERROR_NOT_SUPPORTED`를 반환합니다.
+
+   기존 함수 [BS2_GetDisplayConfig](../bs2_getdisplayconfig) / [BS2_SetDisplayConfig](../bs2_setdisplayconfig)의 동작은 변하지 않습니다.
+
+   - 함수 [BS2_GetDisplayConfigHomeScreen](../bs2_getdisplayconfighomescreen) 추가
+
+   - 함수 [BS2_SetDisplayConfigHomeScreen](../bs2_setdisplayconfighomescreen) 추가
+
+   - 구조체 [BS2DisplayConfig](../configuration_api#bs2displayconfig) 참조 (`background`, `bgTheme`)
+
+1. TLS 1.3을 지원하고, TLS 버전 범위를 설정할 수 있습니다.
+
+   SSL 모드에서 SDK는 장치와 TLS 1.2 또는 TLS 1.3 중 양쪽이 모두 지원하는 가장 높은 버전으로 연결합니다. 새 함수로 SDK Context의 버전 범위를 조회하거나 좁힐 수 있습니다. 예를 들어 TLS 1.3만 허용할 수 있습니다.
+
+   기본값은 TLS 1.2 ~ TLS 1.3이므로, TLS 1.2만 지원하는 펌웨어의 장치는 이전처럼 TLS 1.2로 연결됩니다.
+
+   버전 범위는 첫 장치를 연결하기 전에 설정하세요. 변경한 값은 그 뒤에 시작하는 TLS 세션부터 적용되며, 이미 연결된 장치는 다시 연결할 때까지 기존 세션을 유지합니다.
+
+   - 함수 [BS2_GetSSLProtocolVersion](../bs2_getsslprotocolversion) 추가
+
+   - 함수 [BS2_SetSSLProtocolVersion](../bs2_setsslprotocolversion) 추가
+
+1. SSL 연결의 FIPS 모드가 추가되었습니다.
+
+   [BS2_SetSSLFipsMode](../bs2_setsslfipsmode)로 FIPS 모드를 켜면, 해당 SDK Context의 TLS 세션은 패키지에 포함된 OpenSSL FIPS provider 3.5.9(CMVP 인증서 #5586의 모듈)만으로 암호 연산을 합니다. 기본값은 꺼짐이며, SDK Context마다 따로 설정합니다.
+
+   FIPS 모드를 사용하는 컴퓨터마다 모듈을 한 번 설치해야 합니다. SDK 라이브러리가 있는 폴더에서 `fips_install.bat`(Windows) 또는 `fips_install.sh`(Linux)를 실행하세요. 설치하지 않은 컴퓨터에서는 [BS2_SetSSLFipsMode](../bs2_setsslfipsmode)가 `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` (-10300)을 반환하고 일반 모드로 남습니다.
+
+   FIPS 모드는 첫 장치를 연결하기 전에 켜세요. 이미 연결된 장치는 다시 연결할 때까지 기존 세션을 유지합니다.
+
+   FIPS 모드에서는 펌웨어가 OpenSSL 1.0.2 이하를 사용하는 장치를 연결할 수 없습니다. 이런 장치는 일반 모드에서는 이전처럼 연결됩니다. 또한 서버 개인 키는 PKCS#8 형식이어야 합니다.
+
+   모듈의 인증서는 64비트 환경만 시험 환경으로 명시합니다. 32비트 파일도 같은 기능을 제공하지만, 32비트 사용은 인증서의 시험 환경 밖입니다.
+
+   - 함수 [BS2_GetSSLFipsMode](../bs2_getsslfipsmode) 추가
+
+   - 함수 [BS2_SetSSLFipsMode](../bs2_setsslfipsmode) 추가
+
+   - 에러 코드 `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` (-10300) 추가
+
+   - [SSL API](../ssl_api), [시작하기](../getting_started) 참조
+
+## 수정 기능
+
+1. SDK가 OpenSSL 3.5를 사용하며, 패키지에 Linux용 OpenSSL 라이브러리가 포함됩니다.
+
+   패키지의 OpenSSL 라이브러리가 OpenSSL 1.1.1에서 OpenSSL 3.5.10(Apache License 2.0)으로 바뀌었습니다. SDK 함수는 변하지 않지만, 함께 배포해야 하는 파일이 달라집니다.
+
+   - Windows: `libssl-1_1`, `libcrypto-1_1` DLL 대신 `libssl-3-x64.dll`, `libcrypto-3-x64.dll`(x64) 또는 `libssl-3.dll`, `libcrypto-3.dll`(x86)을 `BS_SDK_V2.dll`과 같은 폴더에 배포하세요. 이 DLL은 Visual C++ 2015-2019 재배포 패키지(14.27 이상)가 필요합니다.
+
+   - Linux: 패키지에 `libssl-bssdk.so.3`, `libcrypto-bssdk.so.3`이 포함됩니다. `libBS_SDK_V2.so`와 같은 디렉터리에 두세요. 애플리케이션은 `-lBS_SDK_V2`만 링크하면 되며, SDK를 위해 `-lssl -lcrypto`를 링크할 필요가 없습니다. 이 라이브러리는 배포판의 OpenSSL과 충돌하지 않습니다.
+
+   - [시작하기](../getting_started) 참조
+
+1. SSL 모드에서 허용하는 암호 스위트와 인증서 조건이 제한됩니다.
+
+   SDK는 ECDHE 키 교환과 AES-GCM 조합만 허용합니다. TLS 1.2에서는 ECDHE-RSA / ECDHE-ECDSA와 AES128-GCM-SHA256 또는 AES256-GCM-SHA384, TLS 1.3에서는 TLS_AES_256_GCM_SHA384와 TLS_AES_128_GCM_SHA256입니다. 이 조합을 지원하지 않는 장치는 `BS_SDK_ERROR_SSL_CANNOT_CONNECT` (-3002)로 연결에 실패합니다.
+
+   서버 인증서와 체인의 인증서는 2048비트 이상의 RSA 키(또는 224비트 이상의 ECC 키)와 SHA-2 서명을 사용해야 합니다. 조건에 맞지 않는 인증서는 `BS_SDK_ERROR_SSL_INVALID_CERT` (-3004)로 거절됩니다. 업그레이드 전에 서버 인증서를 확인하세요.
+
+   - 함수 [BS2_SetSSLHandler](../bs2_setsslhandler) 참조
+
+1. 장치로 보내는 Root CA에는 인증서만 포함됩니다.
+
+   [BS2_SetSSLHandler](../bs2_setsslhandler)의 `GetRootCaFilePath` 콜백이 알려 주는 파일은 장치의 Root CA로 전송됩니다. 이 파일에는 CA 인증서만 있으면 됩니다. SDK는 파일의 인증서 블록만 전송하며, 인증서 블록이 하나도 없는 파일은 `BS_SDK_ERROR_SSL_INVALID_CERT` (-3004)로 거절합니다.
+
+   인증서만 들어 있는 파일은 이전과 똑같이 전송되므로 기존에 연결한 장치에는 영향이 없습니다.
+
+1. 구조체 `BS2User`의 `faceChecksum` 필드가 `지원 중단`되었습니다.
+
+   장치는 이 값을 사용하지 않습니다. C 헤더에서는 이 필드가 `reserved[4]`와 같은 4바이트를 공유하므로 기존 C/C++ 코드는 그대로 컴파일되며, 구조체의 크기와 다른 필드의 위치는 변하지 않습니다. 이 4바이트는 예약 영역으로 취급하고 0으로 두세요.
+
+   C# 래퍼는 `reserved`만 제공합니다. `BS2User.faceChecksum`을 참조하던 C# 코드는 해당 참조를 제거해야 합니다.
+
+1. C# 및 C++ 예제의 메뉴가 그룹으로 묶였습니다.
+
+   항목이 많은 메뉴는 그룹 목록을 먼저 보여 주고, 선택한 그룹의 항목을 이어서 보여 줍니다. 각 항목과 호출하는 함수는 변하지 않습니다.
+
+1. 예제에서 TLS 버전 범위와 FIPS 모드를 장치 연결 전에 묻도록 변경되었습니다.
+
+   두 설정은 TLS 세션을 시작할 때 적용되므로, SSL 연결을 선택하면 장치를 검색하거나 연결하기 전에 설정합니다.
+
+1. 로그 개수 계산에서 범위를 벗어나 읽던 문제를 수정했습니다.
+
+   로그 저장소가 가득 찬 장치에서 로그 개수가 실제보다 많게 계산될 수 있었습니다.
+
+   - 함수 [BS2_GetLogBlob](../bs2_getlogblob), [BS2_GetLogSmallBlob](../bs2_getlogsmallblob), [BS2_GetLogSmallBlobEx](../bs2_getlogsmallblobex) 참조
+
+1. C# 래퍼의 `BS2CustomCardConfig` 정의가 네이티브 구조체보다 53바이트 크던 문제를 수정했습니다.
+
+1. SSL 연결에 실패한 뒤 [BS2_ReleaseContext](../bs2_releasecontext)를 호출하면 비정상 종료하던 문제와, 그 연결의 에러 코드가 잘못 반환되던 문제를 수정했습니다.
+
+   장치가 TLS 핸드셰이크를 거절하면 [BS2_ConnectDevice](../bs2_connectdevice)는 SSL 핸드셰이크 제한 시간 내내 재시도한 뒤 `BS_SDK_ERROR_EXIST` (-10004)를 반환했습니다. 이제 첫 거절에서 멈추고 `BS_SDK_ERROR_SSL_CANNOT_CONNECT` (-3002)를 반환합니다.
+
+   장치는 처음 받은 Root CA를 유지합니다. 장치를 새 인증서로 옮기려면 장치가 현재 신뢰하는 인증서로 연결한 뒤 [BS2_DisableSSL](../bs2_disablessl)로 저장된 Root CA를 지우고, 새 인증서로 다시 연결하세요.
+
+1. (Linux) SDK가 데이터를 쓰는 중에 장치가 연결을 끊으면 SIGPIPE로 프로세스가 종료되던 문제를 수정했습니다.
+
+   이제 에러 코드로 보고됩니다. Windows는 해당하지 않습니다.
+
+1. (Windows) 많은 장치 객체를 해제할 때 [BS2_ReleaseContext](../bs2_releasecontext)에 걸리는 시간을 줄였습니다.
+
+1. SSL 핸드셰이크 제한 시간이 TLS 핸드셰이크 자체에도 적용됩니다.
+
+   TCP 연결은 받아들였지만 TLS 과정에서 응답하지 않는 장치가 설정한 제한 시간보다 오래 연결 함수를 붙잡을 수 있었습니다.
+
+1. 장치를 처음 페어링할 때 SSL 핸드셰이크 제한 시간이 Root CA 전송 뒤부터 시작됩니다.
+
+   Root CA 전송까지 같은 제한 시간에 포함되어, TLS 모드로 전환하는 데 시간이 걸리는 장치는 첫 연결이 `BS_SDK_ERROR_CANNOT_CONNECT_SOCKET` (-102)로 실패할 수 있었습니다.
+
+1. [BS2_ReleaseContext](../bs2_releasecontext) 직후 [BS2_Initialize](../bs2_initialize)가 `BS_SDK_ERROR_CANNOT_LISTEN_SOCKET` (-103)으로 실패하던 문제를 수정했습니다.
+
+1. SSL 서버 포트로 들어온 연결이 TLS 세션을 맺기 전에 실패하면 소켓이 열린 채 남던 문제를 수정했습니다.
+
+1. 객체 해제에 남아 있던 고정 지연을 제거하고, 해제 중인 객체에 이벤트가 전달될 수 있던 문제를 수정했습니다.
+
+1. 예제의 인증서 생성 스크립트가 OpenSSL 3에서 실패하던 문제를 수정했습니다.
+
+   `generate_test_certificate.bat` / `.sh`가 만드는 Root 인증서에 CA 표시가 추가되었고, 서버 개인 키는 항상 PKCS#8 형식으로 저장됩니다.

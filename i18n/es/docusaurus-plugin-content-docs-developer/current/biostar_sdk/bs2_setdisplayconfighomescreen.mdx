@@ -1,0 +1,123 @@
+# BS2_SetDisplayConfigHomeScreen
+
+<Badge only>+ v2.10.0</Badge> Sets the home screen of the device with one `BS2_HOME_SCREEN_TYPE` value.
+
+[BS2DisplayConfig](configuration_api#bs2displayconfig) holds the home screen in two fields, `background` and `bgTheme`, and the two fields are read differently by two device families. This function writes the pair of fields that fits the connected device model, so the application does not have to tell the families apart.
+
+| `homeScreen` | BioStation 2 family | BioStation 3 family |
+| --- | --- | --- |
+| BS2_HOME_SCREEN_NORMAL | Not supported | `bgTheme` = BS2_BG_THEME_HOME_NORMAL |
+| BS2_HOME_SCREEN_NOTICE | `background` = BS2_BG_NOTICE | `bgTheme` = BS2_BG_THEME_HOME_NOTICE |
+| BS2_HOME_SCREEN_LOGO | `background` = BS2_BG_LOGO | `bgTheme` = BS2_BG_THEME_HOME_CUSTOM, `background` = BS2_BG_LOGO |
+| BS2_HOME_SCREEN_SLIDE | `background` = BS2_BG_SLIDE | `bgTheme` = BS2_BG_THEME_HOME_CUSTOM, `background` = BS2_BG_SLIDE |
+| BS2_HOME_SCREEN_PDF | `background` = BS2_BG_PDF | Not supported |
+
+The BioStation 3 family is BioStation 3, BioStation 3 Max, BioStation 3 Max FP, FaceStation F2, FaceStation F2 FP and BioEntry W3. Every other model with a display (BioStation 2, FaceStation 2, FaceLite, X-Station 2, ...) follows the rule of the BioStation 2 family.
+
+:::info
+
+Inside the SDK this function reads `BS2DisplayConfig` from the device, changes only `background` and `bgTheme`, and writes it back. The other fields keep the values stored on the device. On the BioStation 2 family only `background` is changed; `bgTheme`, the color theme, is left as it is.
+
+If another client changes the display configuration between the read and the write, that change is overwritten, as it is when [BS2_SetDisplayConfig](bs2_setdisplayconfig) is used directly.
+
+:::
+
+:::info
+
+The notice text, the background image and the slide show images shown on the home screen are sent to the device with [BS2_UpdateResource](bs2_updateresource).
+
+The color theme of the BioStation 2 family and the other fields of `BS2DisplayConfig` are still set with [BS2_GetDisplayConfig](bs2_getdisplayconfig) / [BS2_SetDisplayConfig](bs2_setdisplayconfig).
+
+:::
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_SetDisplayConfigHomeScreen(void* context, BS2_DEVICE_ID deviceId, BS2_HOME_SCREEN_TYPE homeScreen);
+```
+
+:::info
+
+[See BS2DisplayConfig Structure](configuration_api#bs2displayconfig) 
+
+:::
+
+## Parameter
+
+- \[In\] `context` : Context
+
+- \[In\] `deviceId` : Device Identifier
+
+- \[In\] `homeScreen` : Home screen type to set
+
+   | Value | Definition | Description |
+   | :--: | --- | --- |
+   | 0 | BS2_HOME_SCREEN_NORMAL | Default home screen. Supported by the BioStation 3 family only. |
+   | 1 | BS2_HOME_SCREEN_NOTICE | Notice text (`BS2_RESOURCE_TYPE_NOTICE` resource) |
+   | 2 | BS2_HOME_SCREEN_LOGO | Custom background image (`BS2_RESOURCE_TYPE_IMAGE` resource) |
+   | 3 | BS2_HOME_SCREEN_SLIDE | Slide show (`BS2_RESOURCE_TYPE_SLIDE` resource) |
+   | 4 | BS2_HOME_SCREEN_PDF | PDF. Supported by the BioStation 2 family only. |
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned. If there is an error, the corresponding error code will be returned.
+
+If `context` is `NULL`, `BS_SDK_ERROR_NULL_POINTER` will be returned.
+
+If `homeScreen` is larger than `BS2_HOME_SCREEN_PDF`, `BS_SDK_ERROR_INVALID_PARAM` will be returned without sending a request to the device.
+
+If the device family does not have the given screen, `BS_SDK_ERROR_NOT_SUPPORTED` will be returned. (`BS2_HOME_SCREEN_NORMAL` on the BioStation 2 family, `BS2_HOME_SCREEN_PDF` on the BioStation 3 family)
+
+A device that has no display and does not support the display configuration also returns `BS_SDK_ERROR_NOT_SUPPORTED`.
+
+Otherwise the error codes are those of [BS2_GetDisplayConfig](bs2_getdisplayconfig) / [BS2_SetDisplayConfig](bs2_setdisplayconfig).
+
+## Sample Code
+
+```cpp title='C++'
+// Show the notice on the home screen, whatever the device family.
+int sdkResult = BS2_SetDisplayConfigHomeScreen(context, id, BS2_HOME_SCREEN_NOTICE);
+if (sdkResult == BS_SDK_ERROR_NOT_SUPPORTED)
+    TRACE("This model has no such home screen.");    // e.g. NORMAL on BioStation 2, PDF on BioStation 3
+else if (sdkResult != BS_SDK_SUCCESS)
+    return sdkResult;
+
+// Read it back as one value.
+BS2_HOME_SCREEN_TYPE homeScreen = BS2_HOME_SCREEN_NORMAL;
+sdkResult = BS2_GetDisplayConfigHomeScreen(context, id, &homeScreen);
+if (sdkResult == BS_SDK_SUCCESS)
+    TRACE("homeScreen:%u (0 normal, 1 notice, 2 logo, 3 slide show, 4 pdf)", homeScreen);
+
+return sdkResult;
+```
+
+```csharp title='C#'
+BS2ErrorCode result = (BS2ErrorCode)API.BS2_SetDisplayConfigHomeScreen(sdkContext, deviceID, (byte)BS2HomeScreenType.SLIDE);
+if (result == BS2ErrorCode.BS_SDK_ERROR_NOT_SUPPORTED)
+{
+    Console.WriteLine("This model has no such home screen.");
+    return;
+}
+else if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+{
+    Console.WriteLine("Got error({0}).", result);
+    return;
+}
+
+byte value;
+result = (BS2ErrorCode)API.BS2_GetDisplayConfigHomeScreen(sdkContext, deviceID, out value);
+if (result == BS2ErrorCode.BS_SDK_SUCCESS)
+    Console.WriteLine("Home screen : {0}", (BS2HomeScreenType)value);
+```
+
+## See Also
+
+[BS2_GetDisplayConfigHomeScreen](bs2_getdisplayconfighomescreen)
+
+[BS2_GetDisplayConfig](bs2_getdisplayconfig)
+
+[BS2_SetDisplayConfig](bs2_setdisplayconfig)
+
+[BS2_UpdateResource](bs2_updateresource)

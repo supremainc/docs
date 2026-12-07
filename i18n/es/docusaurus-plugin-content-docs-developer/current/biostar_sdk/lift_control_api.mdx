@@ -267,6 +267,108 @@ typedef struct {
 
    Floor information of the lift, which can be configured up to 255 floors.
 
+### BS2FloorControlStatus
+
+<Badge only>+ v2.10.0</Badge> Structure that holds the status of one floor together with the information of the last activate/deactivate/release control of the floor. Its size is 128 bytes.
+
+[BS2_GetFloorControlStatus](bs2_getfloorcontrolstatus) and [BS2_GetAllFloorControlStatus](bs2_getallfloorcontrolstatus) return one per floor of a lift, and the callback function registered with [BS2_SetFloorControlStatusListener](bs2_setfloorcontrolstatuslistener) receives it as `statusData` when `statusType` is `BS2_LIFT_CONTROL_STATUS_TYPE_OPERATOR`.
+
+```cpp
+typedef struct {
+   BS2_LIFT_ID liftID;
+   uint16_t floorIndex;
+   BS2FloorStatus status;
+   uint8_t padding0[3];
+   BS2_DOOR_CONTROL_ORIGIN origin;
+   BS2_BOOL byServer;
+   uint8_t padding1[2];
+   char operatorID[BS2_USER_ID_SIZE];
+   BS2_TIMESTAMP actionTime;
+   uint32_t timeLimitSS;
+   BS2_ZONE_ID fireAlarmZone;
+   uint8_t reserved[68];
+} BS2FloorControlStatus;
+```
+
+1. `liftID`
+
+   ID of the lift that the floor belongs to.
+
+1. `floorIndex`
+
+   Index of the floor in the floor list of [BS2Lift](#bs2lift). It starts from 0.
+
+1. `status`
+
+   Status of the floor. Same as [BS2FloorStatus](#bs2floorstatus).
+
+1. `padding0`
+
+   Reserved space. Always 0.
+
+1. `origin`
+
+   Bitmask of [BS2_DOOR_CONTROL_ORIGIN](door_control_api#bs2_door_control_origin) values that tells what changed the floor state. The same values as for doors are used, and several values can be set at the same time. It becomes `BS2_DOOR_CONTROL_ORIGIN_NONE` when the floor returns to its normal state.
+
+1. `byServer`
+
+   Tells where the last operator control was performed. Meaningful when `origin` has `BS2_DOOR_CONTROL_ORIGIN_OPERATOR`.
+
+   | Value | Description |
+   | :--: | --- |
+   | 0 | Performed on the device itself |
+   | 1 | Performed through BioStar X or the SDK |
+
+1. `padding1`
+
+   Reserved space. Always 0.
+
+1. `operatorID`
+
+   User ID of the operator who performed the last operator control. An empty string when there is no operator control.
+
+1. `actionTime`
+
+   Device time of the last operator control, in seconds (UTC). 0 when there is no operator control.
+
+1. `timeLimitSS`
+
+   Time given to a timed control. The unit is seconds. 0 when the control is not timed. Valid when `origin` has `BS2_DOOR_CONTROL_ORIGIN_OPERATOR`.
+
+1. `fireAlarmZone`
+
+   ID of the fire alarm zone that changed the floor state. Valid when `origin` has `BS2_DOOR_CONTROL_ORIGIN_FIRE_ALARM`, 0 otherwise.
+
+1. `reserved`
+
+   Reserved space.
+
+### BS2_LIFT_CONTROL_STATUS_TYPE
+
+<Badge only>+ v2.10.0</Badge> Format of the data that `statusData` points to in the callback function registered with [BS2_SetFloorControlStatusListener](bs2_setfloorcontrolstatuslistener).
+
+```cpp
+enum {
+   BS2_LIFT_CONTROL_STATUS_TYPE_NONE = 0,
+   BS2_LIFT_CONTROL_STATUS_TYPE_OPERATOR = 1,
+};
+
+typedef uint8_t BS2_LIFT_CONTROL_STATUS_TYPE;
+```
+
+| Value | Definition | Description |
+| :--: | --- | --- |
+| 0 | BS2_LIFT_CONTROL_STATUS_TYPE_NONE | No data. Not used at present. |
+| 1 | BS2_LIFT_CONTROL_STATUS_TYPE_OPERATOR | The data is one [BS2FloorControlStatus](#bs2floorcontrolstatus). |
+
+:::info
+
+`BS2_LIFT_CONTROL_STATUS_TYPE_OPERATOR` is the name of the data format, not of the actor. Read `origin` of `BS2FloorControlStatus` to learn what changed the floor state.
+
+New formats can be added in later versions, so an unknown value must be ignored.
+
+:::
+
 ### BS2FloorLevel
 
 ```cpp

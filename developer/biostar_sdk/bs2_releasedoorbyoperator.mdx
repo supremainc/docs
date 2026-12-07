@@ -1,0 +1,108 @@
+# BS2_ReleaseDoorByOperator
+
+<Badge only>+ v2.10.0</Badge> 운영자 ID를 지정하여 출입문의 우선 순위를 제거합니다. 우선 순위를 제거하는 동작은 [BS2_ReleaseDoor](bs2_releasedoor)와 동일하며, 제어를 수행한 운영자 ID를 장치에 함께 전달합니다.
+
+운영자 ID가 전달되면 장치는 다음과 같이 동작합니다.
+
+- 운영자 ID가 담긴 `BS2_EVENT_DOOR_OPERATOR_ID`(0x5D10) 이벤트를 기록합니다.
+
+- 해제로 출입문이 정상 상태로 돌아가면 출입문 제어 상태 정보를 비웁니다. 이때 `origin`은 `BS2_DOOR_CONTROL_ORIGIN_NONE`, `operatorID`는 빈 문자열, `byServer`는 0이 됩니다.
+
+- [BS2_SetDoorControlStatusListener](bs2_setdoorcontrolstatuslistener)로 등록한 listener에 변경된 제어 상태를 통지합니다.
+
+:::info
+
+제어 정보의 기록과 통지는 [BS2DeviceCapabilities](device_api#bs2devicecapabilities)의 `doorUnlockLockImproveSupported`가 1인 장치에서 지원됩니다. 호출하기 전에 [BS2_GetDeviceCapabilities](bs2_getdevicecapabilities)로 지원 여부를 확인하세요.
+
+:::
+
+## 함수
+
+```cpp
+#include "BS_API.h"
+
+int BS2_ReleaseDoorByOperator(void* context, BS2_DEVICE_ID deviceId, BS2_DOOR_FLAG flag, BS2_DOOR_ID* doorIds, uint32_t doorIdCount, const char* operatorID);
+```
+
+## 파라미터
+
+- [In] `context` : Context
+
+- [In] `deviceId` : 출입문이 설정된 마스터 장치의 식별자
+
+- [In] `flag` : 제거하고자 하는 출입문 우선 순위. [BS2_ReleaseDoor](bs2_releasedoor)의 `flag`와 동일하며, 관리자가 내리는 제어에는 일반적으로 `BS2_DOOR_FLAG_OPERATOR`를 사용합니다.
+
+- [In] `doorIds` : door id 리스트
+
+- [In] `doorIdCount` : door id의 개수
+
+- [In] `operatorID` : 제어를 수행하는 운영자의 사용자 ID. null로 끝나는 1 ~ 32자(`BS2_USER_ID_SIZE`)의 문자열입니다.
+
+:::info
+
+장치는 `operatorID`를 전달받은 그대로 저장하며, 장치에 등록된 사용자가 아니어도 됩니다. 이벤트로 제어한 사람을 식별할 수 있도록 애플리케이션의 운영자 ID를 지정하세요.
+
+:::
+
+## 반환 값
+
+성공적으로 수행될 경우 `BS_SDK_SUCCESS`를 반환하고, 에러가 발생할 경우 상응하는 에러 코드를 반환합니다.
+
+- `BS_SDK_ERROR_NULL_POINTER` : `context`, `doorIds`, `operatorID` 중 하나가 NULL인 경우
+
+- `BS_SDK_ERROR_INVALID_PARAM` : `doorIdCount`가 0이거나 door id가 0인 경우, `operatorID`가 빈 문자열이거나 32자보다 긴 경우
+
+- `BS_SDK_ERROR_CANNOT_FIND_DEVICE` : `deviceId`의 장치가 연결되어 있지 않은 경우
+
+## 샘플 코드
+
+```cpp title='C++'
+int releaseDoorByOperator(void* context, BS2_DEVICE_ID deviceId)
+{
+    std::vector<BS2_DOOR_ID> doorIDs;
+    doorIDs.push_back(1);
+
+    const char* operatorID = "admin01";     // user ID of the operator, 1 ~ 32 characters
+
+    // Clear the lock / unlock that was set with BS2_DOOR_FLAG_OPERATOR.
+    int sdkResult = BS2_ReleaseDoorByOperator(context, deviceId, BS2_DOOR_FLAG_OPERATOR, doorIDs.data(), (uint32_t)doorIDs.size(), operatorID);
+    if (BS_SDK_SUCCESS != sdkResult)
+        printf("BS2_ReleaseDoorByOperator call failed: %d\n", sdkResult);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+void releaseDoorByOperator(IntPtr sdkContext, UInt32 deviceID)
+{
+    UInt32[] doorIDs = { 1 };
+    IntPtr doorIDObj = Marshal.AllocHGlobal(sizeof(UInt32) * doorIDs.Length);
+    for (int idx = 0; idx < doorIDs.Length; idx++)
+        Marshal.WriteInt32(doorIDObj, idx * sizeof(UInt32), (Int32)doorIDs[idx]);
+
+    string operatorID = "admin01";      // user ID of the operator, 1 ~ 32 characters
+
+    // Clear the lock / unlock that was set with BS2DoorFlagEnum.OPERATOR.
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_ReleaseDoorByOperator(sdkContext, deviceID, (byte)BS2DoorFlagEnum.OPERATOR, doorIDObj, (UInt32)doorIDs.Length, operatorID);
+    Marshal.FreeHGlobal(doorIDObj);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+        Console.WriteLine("Got error({0}).", result);
+}
+```
+
+## 함께 보기
+
+[BS2_LockDoorByOperator](bs2_lockdoorbyoperator)
+
+[BS2_UnlockDoorByOperator](bs2_unlockdoorbyoperator)
+
+[BS2_GetDoorControlStatus](bs2_getdoorcontrolstatus)
+
+[BS2_GetAllDoorControlStatus](bs2_getalldoorcontrolstatus)
+
+[BS2_SetDoorControlStatusListener](bs2_setdoorcontrolstatuslistener)
+
+[BS2_ReleaseDoor](bs2_releasedoor)
+
+[BS2_GetDeviceCapabilities](bs2_getdevicecapabilities)

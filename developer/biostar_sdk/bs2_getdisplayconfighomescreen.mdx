@@ -1,0 +1,83 @@
+# BS2_GetDisplayConfigHomeScreen
+
+<Badge only>+ v2.10.0</Badge> 장치의 홈 화면 종류를 `BS2_HOME_SCREEN_TYPE` 값 하나로 가져옵니다.
+
+[BS2DisplayConfig](configuration_api#bs2displayconfig)는 홈 화면을 `background`와 `bgTheme` 두 필드로 나타내며, 장치 계열에 따라 두 필드의 뜻이 다릅니다. 이 함수는 연결된 장치의 모델에 맞는 규칙으로 두 필드를 해석해 반환하므로, 애플리케이션에서 장치 계열을 구분할 필요가 없습니다.
+
+| 장치 계열 | `background` | `bgTheme` |
+| :--: | -- | -- |
+| BioStation 2 계열 (BioStation 2, FaceStation 2, FaceLite, X-Station 2 등) | 홈 화면의 내용 (로고, 공지, 슬라이드 쇼, PDF) | 색상 테마 |
+| BioStation 3 계열 (BioStation 3, BioStation 3 Max, BioStation 3 Max FP, FaceStation F2, FaceStation F2 FP, BioEntry W3) | `bgTheme`이 `BS2_BG_THEME_HOME_CUSTOM`일 때 로고와 슬라이드 쇼 중 하나를 선택 | 홈 화면 선택 (기본, 공지, 사용자 정의) |
+
+화면이 있는 장치 중 BioStation 3 계열에 속하지 않는 모델은 모두 BioStation 2 계열의 규칙을 따릅니다.
+
+## 함수
+
+```cpp
+#include "BS_API.h"
+
+int BS2_GetDisplayConfigHomeScreen(void* context, BS2_DEVICE_ID deviceId, BS2_HOME_SCREEN_TYPE* homeScreen);
+```
+
+:::info
+
+[BS2DisplayConfig 구조체 보기](configuration_api#bs2displayconfig) 
+
+:::
+
+## 파라미터
+
+- [In] `context` : Context
+
+- [In] `deviceId` : 장치 식별자
+
+- [Out] `homeScreen` : 홈 화면 종류를 저장할 포인터
+
+   | 값 | 정의 | 설명 |
+   | :--: | -- | -- |
+   | 0 | BS2_HOME_SCREEN_NORMAL | 기본 홈 화면. BioStation 3 계열만 해당합니다. |
+   | 1 | BS2_HOME_SCREEN_NOTICE | 공지 문구 |
+   | 2 | BS2_HOME_SCREEN_LOGO | 사용자 배경 이미지 |
+   | 3 | BS2_HOME_SCREEN_SLIDE | 슬라이드 쇼 |
+   | 4 | BS2_HOME_SCREEN_PDF | PDF. BioStation 2 계열만 해당합니다. |
+
+## 반환 값
+
+성공적으로 수행될 경우 `BS_SDK_SUCCESS`를 반환하고, 에러가 발생할 경우 상응하는 에러 코드를 반환합니다.
+
+`context` 또는 `homeScreen`이 `NULL`이면 `BS_SDK_ERROR_NULL_POINTER`를 반환합니다.
+
+화면이 없어 display 설정을 지원하지 않는 장치는 `BS_SDK_ERROR_NOT_SUPPORTED`를 반환합니다.
+
+그 밖에는 [BS2_GetDisplayConfig](bs2_getdisplayconfig)가 반환하는 에러 코드와 같습니다.
+
+## 샘플 코드
+
+```cpp title='C++'
+BS2_HOME_SCREEN_TYPE homeScreen = BS2_HOME_SCREEN_NORMAL;
+int sdkResult = BS2_GetDisplayConfigHomeScreen(context, id, &homeScreen);
+if (sdkResult == BS_SDK_SUCCESS)
+    TRACE("homeScreen:%u (0 normal, 1 notice, 2 logo, 3 slide show, 4 pdf)", homeScreen);
+
+return sdkResult;
+```
+
+```csharp title='C#'
+byte value;
+BS2ErrorCode result = (BS2ErrorCode)API.BS2_GetDisplayConfigHomeScreen(sdkContext, deviceID, out value);
+if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+{
+    Console.WriteLine("Got error({0}).", result);
+    return;
+}
+
+Console.WriteLine("Home screen : {0}", (BS2HomeScreenType)value);
+```
+
+## 함께 보기
+
+[BS2_SetDisplayConfigHomeScreen](bs2_setdisplayconfighomescreen)
+
+[BS2_GetDisplayConfig](bs2_getdisplayconfig)
+
+[BS2_SetDisplayConfig](bs2_setdisplayconfig)

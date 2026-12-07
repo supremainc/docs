@@ -1,0 +1,87 @@
+# BS2_GetSSLFipsMode
+
+<Badge only>+ v2.10.0</Badge> Retrieves the FIPS mode set for the TLS sessions of a context.
+
+The FIPS mode belongs to the context, not to one device, and its default is `BS2_SSL_FIPS_MODE_DISABLED`. `BS2_SSL_FIPS_MODE_ENABLED` is returned only after [BS2_SetSSLFipsMode](bs2_setsslfipsmode) has enabled the mode successfully.
+
+:::info
+
+This function returns the mode set on the context. It does not return the state of the TLS session a connected device is using.
+
+:::
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_GetSSLFipsMode(void* context, BS2_SSL_FIPS_MODE* mode);
+```
+
+:::info
+
+[See BS2_SSL_FIPS_MODE](ssl_api#bs2_ssl_fips_mode)
+
+:::
+
+## Parameter
+
+- \[In\] `context` : Context
+
+- \[Out\] `mode` : Mode that is currently set. `BS2_SSL_FIPS_MODE_DISABLED` or `BS2_SSL_FIPS_MODE_ENABLED`
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned.
+
+If there is an error, the corresponding error code will be returned.
+
+If `context` or `mode` is NULL, `BS_SDK_ERROR_NULL_POINTER` will be returned.
+
+## Sample Code
+
+```cpp title='C++'
+int getSSLFipsMode(void* context)
+{
+    BS2_SSL_FIPS_MODE mode = BS2_SSL_FIPS_MODE_DISABLED;
+
+    int sdkResult = BS2_GetSSLFipsMode(context, &mode);
+    if (BS_SDK_SUCCESS != sdkResult)
+    {
+        printf("BS2_GetSSLFipsMode call failed: %d\n", sdkResult);
+        return sdkResult;
+    }
+
+    // BS2_SSL_FIPS_MODE_DISABLED unless the mode was enabled with BS2_SetSSLFipsMode.
+    printf("FIPS mode : %s\n", (BS2_SSL_FIPS_MODE_ENABLED == mode) ? "enabled" : "disabled");
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+void getSSLFipsMode(IntPtr sdkContext)
+{
+    UInt32 mode = 0;
+
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_GetSSLFipsMode(sdkContext, out mode);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    {
+        Console.WriteLine("Got error({0}).", result);
+        return;
+    }
+
+    // DISABLED unless the mode was enabled with BS2_SetSSLFipsMode.
+    Console.WriteLine("FIPS mode : {0}", (BS2SslFipsModeEnum)mode);
+}
+```
+
+## See Also
+
+[BS2_SetSSLFipsMode](bs2_setsslfipsmode)
+
+[BS2_SetSSLHandler](bs2_setsslhandler)
+
+[BS2_GetSSLProtocolVersion](bs2_getsslprotocolversion)
+
+[BS2_SetSSLProtocolVersion](bs2_setsslprotocolversion)

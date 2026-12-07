@@ -1,0 +1,83 @@
+# BS2_GetDisplayConfigHomeScreen
+
+<Badge only>+ v2.10.0</Badge> Retrieves the home screen of the device as one `BS2_HOME_SCREEN_TYPE` value.
+
+[BS2DisplayConfig](configuration_api#bs2displayconfig) holds the home screen in two fields, `background` and `bgTheme`, and the two fields are read differently by two device families. This function reads the two fields by the rule of the connected device model, so the application does not have to tell the families apart.
+
+| Device family | `background` | `bgTheme` |
+| :--: | --- | --- |
+| BioStation 2 family (BioStation 2, FaceStation 2, FaceLite, X-Station 2, ...) | Home content (logo, notice, slide show, PDF) | Color theme |
+| BioStation 3 family (BioStation 3, BioStation 3 Max, BioStation 3 Max FP, FaceStation F2, FaceStation F2 FP, BioEntry W3) | Chooses logo or slide show when `bgTheme` is `BS2_BG_THEME_HOME_CUSTOM` | Selects the home screen (normal, notice, custom) |
+
+Every model with a display that is not in the BioStation 3 family follows the rule of the BioStation 2 family.
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_GetDisplayConfigHomeScreen(void* context, BS2_DEVICE_ID deviceId, BS2_HOME_SCREEN_TYPE* homeScreen);
+```
+
+:::info
+
+[See BS2DisplayConfig Structure](configuration_api#bs2displayconfig) 
+
+:::
+
+## Parameter
+
+- \[In\] `context` : Context
+
+- \[In\] `deviceId` : Device Identifier
+
+- \[Out\] `homeScreen` : Pointer to store the home screen type
+
+   | Value | Definition | Description |
+   | :--: | --- | --- |
+   | 0 | BS2_HOME_SCREEN_NORMAL | Default home screen. BioStation 3 family only. |
+   | 1 | BS2_HOME_SCREEN_NOTICE | Notice text |
+   | 2 | BS2_HOME_SCREEN_LOGO | Custom background image |
+   | 3 | BS2_HOME_SCREEN_SLIDE | Slide show |
+   | 4 | BS2_HOME_SCREEN_PDF | PDF. BioStation 2 family only. |
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned. If there is an error, the corresponding error code will be returned.
+
+If `context` or `homeScreen` is `NULL`, `BS_SDK_ERROR_NULL_POINTER` will be returned.
+
+A device that has no display and does not support the display configuration returns `BS_SDK_ERROR_NOT_SUPPORTED`.
+
+Otherwise the error codes are those of [BS2_GetDisplayConfig](bs2_getdisplayconfig).
+
+## Sample Code
+
+```cpp title='C++'
+BS2_HOME_SCREEN_TYPE homeScreen = BS2_HOME_SCREEN_NORMAL;
+int sdkResult = BS2_GetDisplayConfigHomeScreen(context, id, &homeScreen);
+if (sdkResult == BS_SDK_SUCCESS)
+    TRACE("homeScreen:%u (0 normal, 1 notice, 2 logo, 3 slide show, 4 pdf)", homeScreen);
+
+return sdkResult;
+```
+
+```csharp title='C#'
+byte value;
+BS2ErrorCode result = (BS2ErrorCode)API.BS2_GetDisplayConfigHomeScreen(sdkContext, deviceID, out value);
+if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+{
+    Console.WriteLine("Got error({0}).", result);
+    return;
+}
+
+Console.WriteLine("Home screen : {0}", (BS2HomeScreenType)value);
+```
+
+## See Also
+
+[BS2_SetDisplayConfigHomeScreen](bs2_setdisplayconfighomescreen)
+
+[BS2_GetDisplayConfig](bs2_getdisplayconfig)
+
+[BS2_SetDisplayConfig](bs2_setdisplayconfig)

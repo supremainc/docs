@@ -1,0 +1,237 @@
+# Version 2.10.0 (v2.10.0.0)
+
+Release<Separator/>TBD
+
+## New Features
+
+- Supported XPass 2 V2 and XPass 2 Keypad V2
+
+- Added custom FeliCa card configuration
+
+- Added the auth fail lockout
+
+- Added the rapid face authentication settings
+
+- Added the door and floor control status
+
+- Added the display home screen as one value
+
+- Added TLS 1.3 and the TLS protocol version setting
+
+- Added the FIPS mode of the SSL connection
+
+1. Supports new devices.
+
+   * XPass 2 V2 (XP2-MDPB-V2, XP2-GDPB-V2, XP2-MAPB-V2)
+
+   * XPass 2 Keypad V2 (XP2-GKDPB-V2)
+
+   - Added device types `BS2_DEVICE_TYPE_XPASS2_REV` (0x30), `BS2_DEVICE_TYPE_XPASS2_KEYPAD_REV` (0x31)
+
+1. Added custom FeliCa card configuration.
+
+   The configuration holds the system code, up to 8 blocks to read, up to 16 area codes, and the FeliCa keys.
+
+   The device does not return keys. Enter every key again on each Set. Writing back a configuration unchanged after reading it clears the keys stored on the device.
+
+   Please refer to the linked function descriptions below for supported devices and firmware versions.
+
+   - Added function [BS2_GetCustomFelicaCardConfig](../bs2_getcustomfelicacardconfig)
+
+   - Added function [BS2_SetCustomFelicaCardConfig](../bs2_setcustomfelicacardconfig)
+
+   - Added structure [BS2CustomFelicaCardConfig](../configuration_api#bs2customfelicacardconfig)
+
+   - Refer to structure [BS2DeviceCapabilities](../device_api#bs2devicecapabilities) (`customSmartCardFelicaSupported`)
+
+1. Added the auth fail lockout.
+
+   After repeated PIN authentication failures within a time window, the device locks PIN input for a while. Access authentication and administrator / intrusion authentication are counted and locked independently.
+
+   The lockout is configured through the new `authFailLockoutConfig` field of `BS2AuthConfigExt` with the existing functions [BS2_GetAuthConfigExt](../bs2_getauthconfigext) / [BS2_SetAuthConfigExt](../bs2_setauthconfigext). The size of the structure is unchanged.
+
+   The new functions read the failure counters and the lockout state of the device and its slave devices, and end a lockout early. The status object returned by the Get functions must be released with [BS2_ReleaseObject](../bs2_releaseobject).
+
+   Please refer to the linked function descriptions below for supported devices and firmware versions.
+
+   - Added function [BS2_GetAuthFailStatus](../bs2_getauthfailstatus)
+
+   - Added function [BS2_GetAllAuthFailStatus](../bs2_getallauthfailstatus)
+
+   - Added function [BS2_ReleaseAuthFailLockout](../bs2_releaseauthfaillockout)
+
+   - Added function [BS2_ReleaseAllAuthFailLockout](../bs2_releaseallauthfaillockout)
+
+   - Refer to structure [BS2AuthConfigExt](../configuration_api#bs2authconfigext) (`authFailLockoutConfig`)
+
+   - Refer to structure [BS2DeviceCapabilities](../device_api#bs2devicecapabilities) (`authFailLockoutSupported`)
+
+   - Added events `BS2_EVENT_DEVICE_AUTHFAIL_LOCKOUT` (0x4505), `BS2_EVENT_DEVICE_AUTHFAIL_LOCKOUT_RESET` (0x4506), `BS2_EVENT_DEVICE_LOCKOUT_REQUEST_BY_OPERATOR` (0x4507)
+
+1. Added the rapid face authentication settings. (BioStation 3, BioStation 3 Max)
+
+   The device authenticates the faces in view one by one, nearest first, and skips a user who has just been authenticated for the re-authentication prevention time. People walking past the device in a row are authenticated without waiting.
+
+   Two optional modes are available. Anti-Tailgating stops face authentication while two or more faces are in view. Elevator Cabin Authentication authenticates every passenger in view in turn; it requires the `MULTI_AUTH` device license and a master device. The two modes are values of the same field and cannot be combined.
+
+   The settings are new fields of `BS2FaceConfig`, carried by the existing functions [BS2_GetFaceConfig](../bs2_getfaceconfig) / [BS2_SetFaceConfig](../bs2_setfaceconfig). The size of the structure is unchanged.
+
+   The device corrects out-of-range or unlicensed values instead of rejecting them, and [BS2_SetFaceConfig](../bs2_setfaceconfig) still succeeds. Read the configuration back to confirm what was applied.
+
+   - Refer to structure [BS2FaceConfig](../configuration_api#bs2faceconfig) (`mfdOperationMode`, `reAuthPreventionSec`, `mfdMaxFaceCount`, `mfdSortType`)
+
+   - Refer to structure [BS2DeviceCapabilities](../device_api#bs2devicecapabilities) (`reAuthPreventionSupported`, `antiTailgatingSupported`, `elevatorCabinAuthSupported`)
+
+1. Added the door and floor control status.
+
+   Besides what a door is doing, the device now reports who controlled it last (operator ID), when, why (operator, fire alarm and so on), from where (server or the device itself) and for how long. The same information is available for every floor of a lift.
+
+   The status can be queried per door / lift or for all of them. A listener receives a notification whenever the control status changes, including when a timed lock / unlock expires.
+
+   The device records the control status only when the control names an operator. The existing functions [BS2_LockDoor](../bs2_lockdoor), [BS2_UnlockDoor](../bs2_unlockdoor), [BS2_ReleaseDoor](../bs2_releasedoor) and the floor functions do not name one, so they leave no control status. Use the new functions, which send an operator ID and a time limit with the command.
+
+   The status object returned by the Get functions must be released with [BS2_ReleaseObject](../bs2_releaseobject).
+
+   Please refer to the linked function descriptions below for supported devices and firmware versions.
+
+   - Added functions [BS2_GetDoorControlStatus](../bs2_getdoorcontrolstatus), [BS2_GetAllDoorControlStatus](../bs2_getalldoorcontrolstatus)
+
+   - Added function [BS2_SetDoorControlStatusListener](../bs2_setdoorcontrolstatuslistener)
+
+   - Added functions [BS2_LockDoorByOperator](../bs2_lockdoorbyoperator), [BS2_UnlockDoorByOperator](../bs2_unlockdoorbyoperator), [BS2_ReleaseDoorByOperator](../bs2_releasedoorbyoperator)
+
+   - Added functions [BS2_GetFloorControlStatus](../bs2_getfloorcontrolstatus), [BS2_GetAllFloorControlStatus](../bs2_getallfloorcontrolstatus)
+
+   - Added function [BS2_SetFloorControlStatusListener](../bs2_setfloorcontrolstatuslistener)
+
+   - Added functions [BS2_ActivateFloorByOperator](../bs2_activatefloorbyoperator), [BS2_DeActivateFloorByOperator](../bs2_deactivatefloorbyoperator), [BS2_ReleaseFloorByOperator](../bs2_releasefloorbyoperator)
+
+   - Added structures [BS2DoorControlStatus](../door_control_api#bs2doorcontrolstatus), [BS2FloorControlStatus](../lift_control_api#bs2floorcontrolstatus)
+
+   - Refer to structure [BS2DeviceCapabilities](../device_api#bs2devicecapabilities) (`doorUnlockLockImproveSupported`)
+
+   - Added events `BS2_EVENT_DOOR_NORMALIZED_EXPIRED` (0x5F08), `BS2_EVENT_DOOR_OPERATOR_ID` (0x5D10)
+
+1. Added the display home screen as one value.
+
+   The `background` and `bgTheme` fields of `BS2DisplayConfig` are read differently by two device families. On the BioStation 2 family, `background` selects the home content (logo, notice, slide show, PDF) and `bgTheme` the color theme. On the BioStation 3 family (BioStation 3, BioStation 3 Max, FaceStation F2, BioEntry W3), `bgTheme` selects the home screen and `background` only chooses logo or slide show on the custom screen.
+
+   The new functions take one `BS2_HOME_SCREEN_TYPE` value and read or write the right pair of fields for the connected model. The other fields of `BS2DisplayConfig` are kept. A screen the model does not have returns `BS_SDK_ERROR_NOT_SUPPORTED`.
+
+   The existing functions [BS2_GetDisplayConfig](../bs2_getdisplayconfig) / [BS2_SetDisplayConfig](../bs2_setdisplayconfig) are unchanged.
+
+   - Added function [BS2_GetDisplayConfigHomeScreen](../bs2_getdisplayconfighomescreen)
+
+   - Added function [BS2_SetDisplayConfigHomeScreen](../bs2_setdisplayconfighomescreen)
+
+   - Refer to structure [BS2DisplayConfig](../configuration_api#bs2displayconfig) (`background`, `bgTheme`)
+
+1. Added TLS 1.3 and the TLS protocol version setting.
+
+   In SSL mode the SDK connects to a device with TLS 1.2 or TLS 1.3, the highest version both sides support. The new functions read and narrow the range of an SDK context, for example to TLS 1.3 only.
+
+   The default is TLS 1.2 ~ TLS 1.3, so a device whose firmware supports TLS 1.2 only keeps connecting with TLS 1.2.
+
+   Set the range before the first device is connected. A change applies to the TLS sessions started after the call, and a device that is already connected keeps its session until it connects again.
+
+   - Added function [BS2_GetSSLProtocolVersion](../bs2_getsslprotocolversion)
+
+   - Added function [BS2_SetSSLProtocolVersion](../bs2_setsslprotocolversion)
+
+1. Added the FIPS mode of the SSL connection.
+
+   With [BS2_SetSSLFipsMode](../bs2_setsslfipsmode), the TLS sessions of an SDK context use only the OpenSSL FIPS provider 3.5.9 in the package (the module of CMVP certificate #5586) for cryptographic operations. The mode is off by default and belongs to one SDK context.
+
+   The module has to be installed once on every computer that uses the mode. Run `fips_install.bat` (Windows) or `fips_install.sh` (Linux) in the folder of the SDK library. On a computer where it was not installed, [BS2_SetSSLFipsMode](../bs2_setsslfipsmode) returns `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` (-10300) and the context stays in the normal mode.
+
+   Enable the mode before the first device is connected. A device that is already connected keeps its session until it connects again.
+
+   In FIPS mode a device whose firmware uses OpenSSL 1.0.2 or earlier cannot connect; it connects in the normal mode as before. The server private key must be in PKCS#8 form.
+
+   The certificate of the module lists 64-bit environments only. The 32-bit files provide the same function, but 32-bit use is outside the tested environments of the certificate.
+
+   - Added function [BS2_GetSSLFipsMode](../bs2_getsslfipsmode)
+
+   - Added function [BS2_SetSSLFipsMode](../bs2_setsslfipsmode)
+
+   - Added error code `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` (-10300)
+
+   - Refer to [SSL API](../ssl_api) and [Getting Started](../getting_started)
+
+## Modified Features
+
+1. The SDK uses OpenSSL 3.5, and the package contains its OpenSSL libraries for Linux as well.
+
+   The OpenSSL libraries in the package are OpenSSL 3.5.10 (Apache License 2.0), replacing OpenSSL 1.1.1. No SDK function changes, but the files to deploy do.
+
+   - Windows: deploy `libssl-3-x64.dll` and `libcrypto-3-x64.dll` (x64), or `libssl-3.dll` and `libcrypto-3.dll` (x86), next to `BS_SDK_V2.dll` in place of the `libssl-1_1` / `libcrypto-1_1` DLLs. The DLLs need the Visual C++ 2015-2019 Redistributable (14.27 or later).
+
+   - Linux: the package contains `libssl-bssdk.so.3` and `libcrypto-bssdk.so.3`. Keep them in the same directory as `libBS_SDK_V2.so`. Link your application with `-lBS_SDK_V2` only; `-lssl -lcrypto` is no longer needed for the SDK. The libraries do not conflict with the OpenSSL of the Linux distribution.
+
+   - Refer to [Getting Started](../getting_started)
+
+1. The cipher suites and certificates accepted in SSL mode are restricted.
+
+   The SDK accepts only ECDHE key exchange with AES-GCM: ECDHE-RSA / ECDHE-ECDSA with AES128-GCM-SHA256 or AES256-GCM-SHA384 in TLS 1.2, and TLS_AES_256_GCM_SHA384 / TLS_AES_128_GCM_SHA256 in TLS 1.3. A device that supports none of them fails to connect with `BS_SDK_ERROR_SSL_CANNOT_CONNECT` (-3002).
+
+   The server certificate and the certificates of its chain must use an RSA key of 2048 bits or more (or an ECC key of 224 bits or more) and a SHA-2 signature. Other certificates are refused with `BS_SDK_ERROR_SSL_INVALID_CERT` (-3004). Check the server certificate before upgrading.
+
+   - Refer to function [BS2_SetSSLHandler](../bs2_setsslhandler)
+
+1. The root CA sent to a device holds certificates only.
+
+   The file named by the `GetRootCaFilePath` callback of [BS2_SetSSLHandler](../bs2_setsslhandler) is sent to a device as its root CA. Only the CA certificate belongs in that file. The SDK sends only the certificate blocks of the file, and a file without any certificate block is refused with `BS_SDK_ERROR_SSL_INVALID_CERT` (-3004).
+
+   A certificate-only file is sent exactly as before, so devices that are already paired are not affected.
+
+1. The `faceChecksum` field of `BS2User` is `Deprecated`.
+
+   The device does not use the value. In the C header the field shares its 4 bytes with `reserved[4]`, so existing C/C++ code still compiles, and the size of the structure and the position of the other fields are unchanged. Treat the 4 bytes as reserved and leave them 0.
+
+   The C# wrapper exposes only `reserved`. C# code that referenced `BS2User.faceChecksum` must drop the reference.
+
+1. The menus of the C# and C++ examples are grouped.
+
+   Long menus show a list of groups first and the entries of the chosen group next. Every entry and the function it calls are unchanged.
+
+1. The examples ask for the TLS version range and the FIPS mode before a device is connected.
+
+   Both settings apply when a TLS session starts, so they are set before a device is searched or connected when the SSL connection is chosen.
+
+1. Fixed an out-of-range read in the log count calculation.
+
+   On a device whose log storage is full, the number of logs could be counted higher than it is.
+
+   - Refer to functions [BS2_GetLogBlob](../bs2_getlogblob), [BS2_GetLogSmallBlob](../bs2_getlogsmallblob), [BS2_GetLogSmallBlobEx](../bs2_getlogsmallblobex)
+
+1. Fixed the C# wrapper definition of `BS2CustomCardConfig`, which was 53 bytes larger than the native structure.
+
+1. Fixed a crash in [BS2_ReleaseContext](../bs2_releasecontext) after a failed SSL connection, and the misleading error code of that connection.
+
+   When the device rejected the TLS handshake, [BS2_ConnectDevice](../bs2_connectdevice) kept retrying for the whole SSL handshake timeout and then returned `BS_SDK_ERROR_EXIST` (-10004). It now stops at the first rejected handshake and returns `BS_SDK_ERROR_SSL_CANNOT_CONNECT` (-3002).
+
+   A device keeps the first root CA it received. To move a device to a new certificate, connect it with the certificate it currently trusts, call [BS2_DisableSSL](../bs2_disablessl) to remove the stored root CA, and then connect with the new certificate.
+
+1. (Linux) Fixed the process being terminated by SIGPIPE when a device closed the connection while the SDK was still writing to it.
+
+   The failure is now reported as an error code. Windows is not affected.
+
+1. (Windows) Reduced the time [BS2_ReleaseContext](../bs2_releasecontext) takes when many device objects are released.
+
+1. The SSL handshake timeout also covers the TLS handshake itself.
+
+   A device that accepted the TCP connection but stalled during TLS could hold the connect function longer than the configured timeout.
+
+1. The SSL handshake timeout starts after the root CA has been sent when a device is paired for the first time.
+
+   The transfer of the root CA was charged to the same timeout, so the first connection of a device that needs time to switch to TLS could fail with `BS_SDK_ERROR_CANNOT_CONNECT_SOCKET` (-102).
+
+1. Fixed [BS2_Initialize](../bs2_initialize) failing with `BS_SDK_ERROR_CANNOT_LISTEN_SOCKET` (-103) right after [BS2_ReleaseContext](../bs2_releasecontext).
+
+1. Fixed a socket left open when a connection to the SSL server port failed before the TLS session was established.
+
+1. Removed the remaining fixed delay from object release, and fixed an event being delivered to an object that was being released.
+
+1. Fixed the example certificate scripts failing with OpenSSL 3.
+
+   The root certificate created by `generate_test_certificate.bat` / `.sh` now states that it is a CA, and the server private key is always written in PKCS#8 form.

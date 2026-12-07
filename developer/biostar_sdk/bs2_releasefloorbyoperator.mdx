@@ -1,0 +1,113 @@
+# BS2_ReleaseFloorByOperator
+
+<Badge only>+ v2.10.0</Badge> 운영자 ID를 지정하여 Floor의 우선 순위를 제거합니다. 우선 순위를 제거하는 동작은 [BS2_ReleaseFloor](bs2_releasefloor)와 동일하며, 제어를 수행한 운영자 ID를 장치에 함께 전달합니다.
+
+운영자 ID가 전달되면 장치는 다음과 같이 동작합니다.
+
+- 운영자 ID가 담긴 `BS2_EVENT_DOOR_OPERATOR_ID`(0x5D10) 이벤트를 기록합니다.
+
+- 해제로 floor가 정상 상태로 돌아가면 floor 제어 상태 정보를 비웁니다. 이때 `origin`은 `BS2_DOOR_CONTROL_ORIGIN_NONE`, `operatorID`는 빈 문자열, `byServer`는 0이 됩니다.
+
+- [BS2_SetFloorControlStatusListener](bs2_setfloorcontrolstatuslistener)로 등록한 listener에 변경된 제어 상태를 통지합니다.
+
+:::info
+
+제어 정보의 기록과 통지는 [BS2DeviceCapabilities](device_api#bs2devicecapabilities)의 `doorUnlockLockImproveSupported`가 1인 장치에서 지원됩니다. 호출하기 전에 [BS2_GetDeviceCapabilities](bs2_getdevicecapabilities)로 지원 여부를 확인하세요.
+
+:::
+
+## 함수
+
+```cpp
+#include "BS_API.h"
+
+int BS2_ReleaseFloorByOperator(void* context, BS2_DEVICE_ID deviceId, BS2_FLOOR_FLAG flag, BS2_LIFT_ID liftID, uint16_t* floorIndexs, uint8_t floorIndexCount, const char* operatorID);
+```
+
+## 파라미터
+
+- [In] `context` : Context
+
+- [In] `deviceId` : Lift가 설정된 마스터 장치의 식별자
+
+- [In] `flag` : 제거하고자 하는 Floor 우선 순위. [BS2_ReleaseFloor](bs2_releasefloor)의 `flag`와 동일하며, 관리자가 내리는 제어에는 일반적으로 `BS2_FLOOR_FLAG_OPERATOR`를 사용합니다.
+
+- [In] `liftID` : lift ID
+
+- [In] `floorIndexs` : floor Index 리스트
+
+- [In] `floorIndexCount` : floor Index의 개수
+
+- [In] `operatorID` : 제어를 수행하는 운영자의 사용자 ID. null로 끝나는 1 ~ 32자(`BS2_USER_ID_SIZE`)의 문자열입니다.
+
+:::info
+
+장치는 `operatorID`를 전달받은 그대로 저장하며, 장치에 등록된 사용자가 아니어도 됩니다. 이벤트로 제어한 사람을 식별할 수 있도록 애플리케이션의 운영자 ID를 지정하세요.
+
+:::
+
+## 반환 값
+
+성공적으로 수행될 경우 `BS_SDK_SUCCESS`를 반환하고, 에러가 발생할 경우 상응하는 에러 코드를 반환합니다.
+
+- `BS_SDK_ERROR_NULL_POINTER` : `context`, `floorIndexs`, `operatorID` 중 하나가 NULL인 경우
+
+- `BS_SDK_ERROR_INVALID_PARAM` : `liftID`가 0이거나 `floorIndexCount`가 0인 경우, `operatorID`가 빈 문자열이거나 32자보다 긴 경우
+
+- `BS_SDK_ERROR_CANNOT_FIND_DEVICE` : `deviceId`의 장치가 연결되어 있지 않은 경우
+
+## 샘플 코드
+
+```cpp title='C++'
+int releaseFloorByOperator(void* context, BS2_DEVICE_ID deviceId)
+{
+    BS2_LIFT_ID liftID = 1;
+    std::vector<uint16_t> floorIndexs;
+    floorIndexs.push_back(0);
+    floorIndexs.push_back(1);
+
+    const char* operatorID = "admin01";     // user ID of the operator, 1 ~ 32 characters
+
+    // Clear the activation / deactivation that was set with BS2_FLOOR_FLAG_OPERATOR.
+    int sdkResult = BS2_ReleaseFloorByOperator(context, deviceId, BS2_FLOOR_FLAG_OPERATOR, liftID, floorIndexs.data(), (uint8_t)floorIndexs.size(), operatorID);
+    if (BS_SDK_SUCCESS != sdkResult)
+        printf("BS2_ReleaseFloorByOperator call failed: %d\n", sdkResult);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+void releaseFloorByOperator(IntPtr sdkContext, UInt32 deviceID)
+{
+    UInt32 liftID = 1;
+    UInt16[] floorIndexs = { 0, 1 };
+    IntPtr floorIndexObj = Marshal.AllocHGlobal(sizeof(UInt16) * floorIndexs.Length);
+    for (int idx = 0; idx < floorIndexs.Length; idx++)
+        Marshal.WriteInt16(floorIndexObj, idx * sizeof(UInt16), (Int16)floorIndexs[idx]);
+
+    string operatorID = "admin01";      // user ID of the operator, 1 ~ 32 characters
+
+    // Clear the activation / deactivation that was set with BS2FloorFlagEnum.OPERATOR.
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_ReleaseFloorByOperator(sdkContext, deviceID, (byte)BS2FloorFlagEnum.OPERATOR, liftID, floorIndexObj, (byte)floorIndexs.Length, operatorID);
+    Marshal.FreeHGlobal(floorIndexObj);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+        Console.WriteLine("Got error({0}).", result);
+}
+```
+
+## 함께 보기
+
+[BS2_ActivateFloorByOperator](bs2_activatefloorbyoperator)
+
+[BS2_DeActivateFloorByOperator](bs2_deactivatefloorbyoperator)
+
+[BS2_GetFloorControlStatus](bs2_getfloorcontrolstatus)
+
+[BS2_GetAllFloorControlStatus](bs2_getallfloorcontrolstatus)
+
+[BS2_SetFloorControlStatusListener](bs2_setfloorcontrolstatuslistener)
+
+[BS2_ReleaseFloor](bs2_releasefloor)
+
+[BS2_GetDeviceCapabilities](bs2_getdevicecapabilities)
