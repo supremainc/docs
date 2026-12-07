@@ -1,0 +1,73 @@
+---
+id: 161
+title: Firmware Version 1.6.1
+---
+
+# Firmware Version 1.6.1 (Build No. 1.6.1_261201)
+
+Release<Separator/>2026-12-07
+
+:::caution
+
+- Devices with firmware v1.5.1 or later cannot be downgraded to versions earlier than v1.5.1.
+
+- The XP2-MAPB-H model cannot be downgraded to versions earlier than v1.4.3.
+
+- XP2-GKDPB models with hardware v1.2.0 or later cannot be downgraded to versions earlier than v1.4.3. You can check the hardware version in the **Device** menu in BioStar 2.
+
+- Devices with the new BLE chip cannot be downgraded to versions earlier than v1.3.1. This restriction does not apply to devices with the existing BLE chip.
+
+To check whether your device can be downgraded and whether the new BLE chip is installed, verify the serial number and contact [Suprema](https://supremainc.com).
+
+:::
+
+## New Features and Improvements
+
+---
+
+{/* (XPASSII-771) [BSX-370] Removal of Per-User Access Group Limit */}
+1. Expanded the maximum number of **Access Groups** that can be assigned per user from 16 to 2048
+    - Because the total number of Access Group assignments on a device is limited, not all users can be assigned 2048 Access Groups.
+
+{/* (XPASSII-773) [BSX-267] Duress PIN */}
+1. Added support for the **Duress PIN** feature
+    - In a threatening situation, entering the PIN with 1 added to the last digit unlocks the door as usual and sends a duress event to BioStar X.
+
+{/* (XPASSII-772) [BSX-273] Pre-Alarm */}
+1. Added support for the **Pre-Alarm** feature, which notifies users on the device before a Door Held Open alarm occurs
+
+{/* (XPASSII-774) [BSX-288] Max Schedule (128->expand) */}
+1. Expanded the maximum number of **Schedules** that can be stored on a device from 128 to 2048
+    :::caution
+    - Earlier versions support up to 128 schedules, so all schedules stored on the device are deleted when you downgrade the firmware to an earlier version. After downgrading, synchronize the schedules again from BioStar X to restore them.
+    :::
+
+{/* (XPASSII-775) [BSX-233] AC/TA Authentication Action */}
+1. Added support for opening the door or recording T&A only, depending on the **Access Group** type (Default/T&A)
+    :::caution
+    - Earlier versions do not support Access Group types, so when you downgrade the firmware to an earlier version, T&A-type Access Groups also operate as the Default type and open the door.
+    :::
+
+{/* (XPASSII-776) [BSX-205] Key Diversification for DESFire EV3 */}
+1. Added support for the **Key Diversification** feature, which issues and authenticates DESFire cards with a unique key for each card
+
+{/* (XPASSII-777) [BSX-205] Proximity Check */}
+1. Added support for the **Proximity Check** feature, which blocks relay attacks by checking whether the card is physically close to the device
+    - On a device with Proximity Check enabled, DESFire EV1 cards and cards using DES/3DES cannot be used for authentication.
+
+{/* (XPASSII-767) [BSX-767] DUOX 카드 지원 */}
+1. Added support for **Suprema Card** based on the MIFARE DUOX® chip
+    - For devices already installed, upgrade the firmware and then apply the device certificate in BioStar X v1.0.4 or later to use Suprema Card.
+
+{/* (XPASSII-654) [BDP-1480] Auth Fail Lockout (EN-60839) */}
+1. Added **Auth Fail Lockout** feature, which locks the device after repeated PIN authentication failures.
+
+{/* (XPASSII-778) FIPS140-3 OpenSSL 적용 */}
+1. Applied OpenSSL 3.5.7
+
+{/* (XPASSII-765) CRA 취약점 개선 */}
+1. Improved security vulnerabilities
+
+---
+
+MIFARE and MIFARE DUOX are trademarks owned by NXP B.V.
