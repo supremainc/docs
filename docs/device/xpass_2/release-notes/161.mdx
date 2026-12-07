@@ -25,47 +25,47 @@ title: 펌웨어 버전 1.6.1
 
 ---
 
-{/* (XPASSII-771) [BSX-370] Removal of Per-User Access Group Limit */}
+    {/* (XPASSII-771) [BSX-370] Removal of Per-User Access Group Limit */}
 1. 사용자당 할당할 수 있는 **출입 그룹** 수를 최대 16개에서 2048개로 확장
     - 장치 전체에서 할당할 수 있는 출입 그룹 수에 한도가 있어 모든 사용자에게 2048개를 할당할 수는 없습니다.
 
-{/* (XPASSII-773) [BSX-267] Duress PIN */}
+    {/* (XPASSII-773) [BSX-267] Duress PIN */}
 1. **협박 PIN** 기능 지원
     - 위협 상황에서 PIN의 마지막 자리에 1을 더해 입력하면 출입문은 평소와 같이 열리고, BioStar X에 협박 이벤트가 전달됩니다.
 
-{/* (XPASSII-772) [BSX-273] Pre-Alarm */}
+    {/* (XPASSII-772) [BSX-273] Pre-Alarm */}
 1. 출입문 장시간 열림 알람이 발생하기 전에 장치에서 미리 알리는 **사전 경고** 기능 지원
 
-{/* (XPASSII-774) [BSX-288] Max Schedule (128->expand) */}
+    {/* (XPASSII-774) [BSX-288] Max Schedule (128->expand) */}
 1. 장치에 저장할 수 있는 **스케줄** 수를 최대 128개에서 2048개로 확장
     :::caution
     - 하위 버전에서는 스케줄을 최대 128개까지만 지원하므로, 펌웨어를 하위 버전으로 다운그레이드하면 장치에 저장된 스케줄이 모두 삭제됩니다. 다운그레이드한 뒤에는 BioStar X에서 스케줄을 다시 동기화해야 복구됩니다.
     :::
 
-{/* (XPASSII-775) [BSX-233] AC/TA Authentication Action */}
+    {/* (XPASSII-775) [BSX-233] AC/TA Authentication Action */}
 1. **출입 그룹** 유형(기본/근태)에 따라 출입문을 개방하거나 근태만 기록하는 기능 지원
     :::caution
     - 하위 버전은 출입 그룹 유형을 지원하지 않으므로, 펌웨어를 하위 버전으로 다운그레이드하면 근태 유형 출입 그룹도 출입문을 개방하는 기본 유형으로 동작합니다.
     :::
 
-{/* (XPASSII-776) [BSX-205] Key Diversification for DESFire EV3 */}
+    {/* (XPASSII-776) [BSX-205] Key Diversification for DESFire EV3 */}
 1. 카드마다 고유한 키를 적용해 DESFire 카드를 발급하고 인증하는 **키 다변화** 기능 지원
 
-{/* (XPASSII-777) [BSX-205] Proximity Check */}
+    {/* (XPASSII-777) [BSX-205] Proximity Check */}
 1. 카드가 장치에 실제로 가까이 있는지 확인해 릴레이 공격을 차단하는 **근접 검사** 기능 지원
     - 근접 검사를 사용하는 장치에서는 DESFire EV1 카드와 DES/3DES 방식 카드로 인증할 수 없습니다.
 
-{/* (XPASSII-767) [BSX-767] DUOX 카드 지원 */}
+    {/* (XPASSII-767) [BSX-767] DUOX 카드 지원 */}
 1. MIFARE DUOX® 칩 기반의 **슈프리마 카드** 지원
     - 이미 설치된 장치는 펌웨어를 업그레이드한 뒤 BioStar X v1.0.4 이상에서 장치 인증서를 적용해야 슈프리마 카드를 사용할 수 있습니다.
 
-{/* (XPASSII-654) [BDP-1480] Auth Fail Lockout (EN-60839) */}
+    {/* (XPASSII-654) [BDP-1480] Auth Fail Lockout (EN-60839) */}
 1. PIN 인증 반복 실패 시 장치를 잠그는 **인증 실패 잠금** 기능 추가
 
-{/* (XPASSII-778) FIPS140-3 OpenSSL 적용 */}
+    {/* (XPASSII-778) FIPS140-3 OpenSSL 적용 */}
 1. OpenSSL 3.5.7 적용
 
-{/* (XPASSII-765) CRA 취약점 개선 */}
+    {/* (XPASSII-765) CRA 취약점 개선 */}
 1. 보안 취약점 개선
 
 ---
