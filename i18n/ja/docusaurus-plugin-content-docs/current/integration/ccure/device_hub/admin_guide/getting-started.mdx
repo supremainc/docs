@@ -22,7 +22,7 @@ keywords:
 
 4. <Badge only>Optional</Badge> ACM コネクターとライセンスを管理する必要がある場合、コネクターサービスが稼働していること。
 
-5. <Badge only>Optional, HTTPS only</Badge> サービス PC から Device Hub のルート証明書（`ca.crt`）をコピーできます。[接続と TLS を設定する（初回起動時）](#configure-connection-tls) を参照してください。
+5. <Badge only>Optional, HTTPS only</Badge> サービス PC から Device Hub のルート証明書（`ca.crt`）をコピーできます。[接続と TLS の設定（初回起動時）](#configure-connection-tls) を参照してください。
 
 ## インストールとアンインストール（Desktop Client）
 
@@ -50,7 +50,7 @@ Desktop Client をアンインストールすると：
 
 インストーラーのビルドまたはカスタマイズについては、プロジェクトのインストーラードキュメントを参照してください。
 
-### 接続とTLSの設定（初回起動時） {/* #configure-connection-tls */}
+### 接続と TLS の設定（初回起動時） {/* #configure-connection-tls */}
 
 初回起動時、Desktop Client は Host / IP、Port、任意のTLS、ルート証明書（`ca.crt`）、およびWeb UIポートを設定するセットアップダイアログを表示します。 **Continue** をクリックすると、その接続が保存されます。その後、アプリはプラグインWeb UI用のHTTPS証明書を作成し、選択したWebポートで待ち受けます。
 
