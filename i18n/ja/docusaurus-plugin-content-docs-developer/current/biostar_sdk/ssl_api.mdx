@@ -197,6 +197,8 @@ The script runs the self tests of the module on that computer and writes `fipsmo
 
 A context starts in FIPS mode, so no call is needed to use FIPS mode. Whether FIPS mode can be used on this computer can be checked before a device is connected, with the return value of `BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_ENABLED)`.
 
+[BS2_GetSSLFipsMode](bs2_getsslfipsmode) returns the mode that is set on the context, not whether FIPS mode is in use: `BS2_SSL_FIPS_MODE_ENABLED` is returned also for a context on a computer without the module, or without the SSL handler.
+
 | Return value | Description |
 | --- | --- |
 | `BS_SDK_SUCCESS` | The module can be used and the context is in FIPS mode. [BS2_GetSSLFipsMode](bs2_getsslfipsmode) returns `BS2_SSL_FIPS_MODE_ENABLED`. |
