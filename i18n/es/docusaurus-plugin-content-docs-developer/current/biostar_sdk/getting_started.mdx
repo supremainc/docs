@@ -50,7 +50,7 @@ BioStar 2 Device SDK package is made of the following folders and files.
 
 **FIPS mode files**
 
-The same folder also contains the files used in FIPS mode (`fips.dll` / `fips.so`, `openssl.exe` / `openssl`, `fips_install.bat` / `fips_install.sh`). From v2.10.0 a context starts in FIPS mode, and to use the SSL communication in FIPS mode the module has to be installed once on every computer. If the module is not installed, every SSL connection fails. An application that calls `BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_DISABLED)` to use the normal mode, and an application that does not use the SSL communication, do not need to deploy these files. For details, refer to [SSL API](ssl_api#fips-mode).
+The same folder also contains the files used in FIPS mode (`fips.dll` / `fips.so`, `openssl.exe` / `openssl`, `fips_install.bat` / `fips_install.sh`). From v2.10.0 a context starts in FIPS mode, and to use the SSL communication in FIPS mode the module has to be installed once on every computer. If the module is not installed, every SSL connection fails. FIPS mode applies only when the SSL handler has been set with `BS2_SetSSLHandler`. An application that calls `BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_DISABLED)` to use the normal mode, and an application that does not set the SSL handler, do not need to deploy these files. For details, refer to [SSL API](ssl_api#fips-mode).
 
 ## Framework 
 

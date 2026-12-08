@@ -155,7 +155,7 @@ To apply the new setting to a connected device, disconnect it with [BS2_Disconne
 
 - To use the normal mode, call `BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_DISABLED)` before the first device is connected. It succeeds whether or not the module is installed.
 
-An application that does not use the SSL communication is not affected.
+**FIPS mode applies only when the SSL handler has been set with [BS2_SetSSLHandler](bs2_setsslhandler).** An application that does not set the SSL handler does not use the SSL communication: it works as in v2.9.x and needs neither to install the module nor to call `BS2_SetSSLFipsMode`.
 
 :::
 

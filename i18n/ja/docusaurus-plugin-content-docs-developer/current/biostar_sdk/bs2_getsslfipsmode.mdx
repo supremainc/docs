@@ -4,7 +4,7 @@
 
 The FIPS mode belongs to the context, not to one device, and its default is `BS2_SSL_FIPS_MODE_ENABLED`. `BS2_SSL_FIPS_MODE_ENABLED` is returned until [BS2_SetSSLFipsMode](bs2_setsslfipsmode) sets `BS2_SSL_FIPS_MODE_DISABLED`.
 
-This function returns the mode of the context. It does not tell whether the FIPS module is installed on the computer; for how to check that, refer to [BS2_SetSSLFipsMode](bs2_setsslfipsmode).
+This function returns the mode of the context. `BS2_SSL_FIPS_MODE_ENABLED` is returned for a context without the SSL handler as well, but FIPS mode applies only when the SSL handler has been set with [BS2_SetSSLHandler](bs2_setsslhandler). The function does not tell whether the FIPS module is installed on the computer; for how to check that, refer to [BS2_SetSSLFipsMode](bs2_setsslfipsmode).
 
 :::info
 

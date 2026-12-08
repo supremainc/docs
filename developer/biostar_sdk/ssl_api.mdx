@@ -155,7 +155,7 @@ ML-KEM을 포함한 그룹은 TLS 1.3의 양자내성 키 교환(ML-KEM, FIPS 20
 
 - 일반 모드를 사용하려면 첫 번째 장치를 연결하기 전에 `BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_DISABLED)`를 호출하세요. 모듈의 설치 여부와 관계없이 성공합니다.
 
-SSL 통신을 사용하지 않는 애플리케이션은 영향을 받지 않습니다.
+**FIPS 모드는 [BS2_SetSSLHandler](bs2_setsslhandler)로 SSL handler를 설정한 경우에만 적용됩니다.** SSL handler를 설정하지 않는 애플리케이션은 SSL 통신을 사용하지 않으므로 v2.9.x와 같이 동작하며, 모듈을 설치하거나 `BS2_SetSSLFipsMode`를 호출할 필요가 없습니다.
 
 :::
 

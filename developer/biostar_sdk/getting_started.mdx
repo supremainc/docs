@@ -50,7 +50,7 @@ BioStar 2 Device SDK 패키지는 다음과 같은 폴더와 파일로 구성되
 
 **FIPS 모드 파일**
 
-같은 폴더에는 FIPS 모드에서 사용하는 파일(`fips.dll` / `fips.so`, `openssl.exe` / `openssl`, `fips_install.bat` / `fips_install.sh`)도 들어 있습니다. v2.10.0부터 Context는 FIPS 모드로 시작하며, FIPS 모드로 SSL 통신을 사용하려면 컴퓨터마다 모듈을 한 번씩 설치해야 합니다. 모듈이 설치되어 있지 않으면 SSL 연결이 모두 실패합니다. `BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_DISABLED)`를 호출하여 일반 모드를 사용하는 애플리케이션과 SSL 통신을 사용하지 않는 애플리케이션은 이 파일들을 배포할 필요가 없습니다. 자세한 내용은 [SSL API](ssl_api#fips-mode)를 참고하세요.
+같은 폴더에는 FIPS 모드에서 사용하는 파일(`fips.dll` / `fips.so`, `openssl.exe` / `openssl`, `fips_install.bat` / `fips_install.sh`)도 들어 있습니다. v2.10.0부터 Context는 FIPS 모드로 시작하며, FIPS 모드로 SSL 통신을 사용하려면 컴퓨터마다 모듈을 한 번씩 설치해야 합니다. 모듈이 설치되어 있지 않으면 SSL 연결이 모두 실패합니다. FIPS 모드는 `BS2_SetSSLHandler`로 SSL handler를 설정한 경우에만 적용됩니다. `BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_DISABLED)`를 호출하여 일반 모드를 사용하는 애플리케이션과 SSL handler를 설정하지 않는 애플리케이션은 이 파일들을 배포할 필요가 없습니다. 자세한 내용은 [SSL API](ssl_api#fips-mode)를 참고하세요.
 
 ## 프레임워크
 
