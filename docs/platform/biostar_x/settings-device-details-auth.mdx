@@ -130,7 +130,15 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
 
   :::info
 
-  * 장치가 현재 잠금 상태일 때 <Cmd sid='device.info.authFailLockout.label' product='2' />을 <Cmd sid='device.info.disable' product='2' />으로 변경하고 저장하면 잠금이 즉시 해제됩니다. 단, <Cmd sid='device.info.authFailLockout.secondLockout' product='2' />을 <Cmd sid='device.info.disable' product='2' />로 변경하고 저장하면 잠금이 해제되지 않습니다.
+  * 장치가 현재 잠금 상태일 때 설정을 변경하면 다음과 같이 동작합니다.
+
+    * <Cmd sid='device.info.authFailLockout.label' product='2' />을 <Cmd sid='device.info.disable' product='2' />으로 변경하고 저장하면 잠금이 즉시 해제됩니다.
+
+    * <Cmd sid='device.info.authFailLockout.secondLockout' product='2' />을 <Cmd sid='device.info.disable' product='2' />으로 변경하고 저장하면 현재 잠금 단계에 따라 다르게 동작합니다.
+
+      * 1차 잠금 중: 1차 잠금이 유지됩니다.
+
+      * 2차 잠금 중: 잠금이 즉시 해제됩니다. 2차 잠금은 1차 잠금이 끝난 뒤에 적용되므로, 2차 잠금이 해제되면 장치를 바로 사용할 수 있습니다.
 
   * <Cmd sid='device.info.authFailLockout.label' product='2' /> 옵션은 BioStation 3 펌웨어 1.5.0 이상에서 지원합니다.
 

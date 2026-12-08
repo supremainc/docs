@@ -1,0 +1,129 @@
+---
+id: ig-appendix
+title: 付録
+description: インストーラー設定のチェックリストと、C•CURE Connector インストールガイドに表示される画面の一覧を提供します。
+keywords:
+  - C-CURE Connector
+  - 付録
+  - チェックリスト
+---
+
+## インストーラー設定チェックリスト
+
+<Table>
+<Thead>
+<Row>
+<Th>設定</Th>
+<Th>インストール前に記録</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Destination folder</Td>
+<Td>コネクタのインストール パス。</Td>
+</Row>
+<Row>
+<Td>Desktop shortcut</Td>
+<Td>Start/Stop helper ショートカットが必要かどうか。</Td>
+</Row>
+<Row>
+<Td>Start service after install</Td>
+<Td>インストール後に Windows サービスを起動するかどうか。</Td>
+</Row>
+<Row>
+<Td>Existing configuration</Td>
+<Td>現在の構成を保持するか、更新するか。</Td>
+</Row>
+<Row>
+<Td>Device Hub host / IP</Td>
+<Td>Device Hub サーバーのアドレス。</Td>
+</Row>
+<Row>
+<Td>Device Hub port</Td>
+<Td>選択した HTTP / HTTPS 構成で使用されるポート。</Td>
+</Row>
+<Row>
+<Td>TLS/SSL</Td>
+<Td>有効または無効。</Td>
+</Row>
+<Row>
+<Td>Root CA certificate</Td>
+<Td>提供される TLS セットアップ画面で必要。</Td>
+</Row>
+<Row>
+<Td>Device Hub username</Td>
+<Td>コネクタ アカウント名。</Td>
+</Row>
+<Row>
+<Td>Device Hub password</Td>
+<Td>コネクタ アカウントのパスワード。 Next の前に Test Connection が成功している必要があります。</Td>
+</Row>
+<Row>
+<Td>C•CURE Administrator Basic password</Td>
+<Td>Setup を実行する前に Configuration → Operator → Administrator で設定します。インストーラーのオペレーター ページで使用されます。</Td>
+</Row>
+<Row>
+<Td>C•CURE operator</Td>
+<Td>起動時検証を使用する場合に、CrossFire ValidateCustomUser 用として使用されるオペレーター。</Td>
+</Row>
+</Tbody>
+</Table>
+
+## 本ガイドに掲載されている画面
+
+<Table>
+<Thead>
+<Row>
+<Th>図</Th>
+<Th>画面／ページ</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Figure (prereq)</Td>
+<Td>Set Administrator Basic password in C•CURE (before installation)</Td>
+</Row>
+<Row>
+<Td>Figure 1</Td>
+<Td>Select Destination Location</Td>
+</Row>
+<Row>
+<Td>Figure 2</Td>
+<Td>Select Additional Tasks</Td>
+</Row>
+<Row>
+<Td>Figure 3</Td>
+<Td>Existing configuration</Td>
+</Row>
+<Row>
+<Td>Figure 4</Td>
+<Td>Device Hub connection without TLS</Td>
+</Row>
+<Row>
+<Td>Figure 4b</Td>
+<Td>Connection successful (required before Next)</Td>
+</Row>
+<Row>
+<Td>Figure 5</Td>
+<Td>Device Hub connection with TLS/SSL (HTTPS)</Td>
+</Row>
+<Row>
+<Td>Figure 6</Td>
+<Td>C•CURE operator</Td>
+</Row>
+<Row>
+<Td>Figure 7</Td>
+<Td>Ready to Install</Td>
+</Row>
+<Row>
+<Td>Figure 8</Td>
+<Td>Windows Services - C•CURE Connector for Device Hub</Td>
+</Row>
+</Tbody>
+</Table>
+
+:::info
+
+スコープ注記：このガイドでは、提供されるインストーラー画面と、インストール後に表示される Windows Services 画面について説明します。コネクタ サービスの基本的な開始／停止制御を対象とします。その他の実行時診断はこのガイドのスコープ外です。
+
+:::

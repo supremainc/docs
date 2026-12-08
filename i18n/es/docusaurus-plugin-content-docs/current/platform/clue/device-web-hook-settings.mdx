@@ -1,14 +1,14 @@
 ---
 id: device-web-hook-settings
-title: Configurar webhook del dispositivo Web
-description: Esta guía explica cómo configurar un webhook en el portal de CLUe para que el dispositivo envíe notificaciones en tiempo real a un endpoint externo cuando ocurre un evento especificado.
+title: Configurar webhooks del dispositivo
+description: Aprende a configurar un webhook en el portal de CLUe para que el dispositivo envíe notificaciones en tiempo real a un endpoint externo cuando ocurra un evento especificado.
 ---
 
 Cuando configuras un webhook en el portal de CLUe, el dispositivo envía eventos en tiempo real al endpoint que especificas (un servidor externo) cuando ocurre un evento especificado. Usa esta feature para los siguientes casos de uso.
 
-* Integración con un sistema de tiempo y asistencia
+* Integración con un **sistema de tiempo y asistencia**
 
-* Recibir eventos duplicados de detección facial
+* Recepción de eventos **duplicados de detección facial**
 
 También puedes usarlo para varias integraciones en tiempo real basadas en eventos con sistemas.
 
@@ -28,21 +28,21 @@ Los siguientes dispositivos compatibles con CLUe también admitirán webhooks.
 
 ## Ventajas clave
 
-* Envía las notificaciones de eventos en tiempo real del dispositivo a un sistema externo.
+* Envía las notificaciones de eventos en tiempo real del dispositivo a sistemas externos.
 
-* Integra sistemas externos fácilmente mediante webhooks.
+* Se integra fácilmente con sistemas externos mediante webhooks.
 
 * Admite casos de uso como la integración de tiempo y asistencia y la supervisión de eventos de seguridad.
 
-## Configuración de webhooks
+## Configurar un webhook
 
-1. Inicie sesión en el [portal web de CLUe](https://clue.moon.supremainc.com).
+1. Inicia sesión en el [portal web de CLUe](https://clue.moon.supremainc.com).
 
-2. Ve al Place asignado al dispositivo donde quieres configurar el webhook.
+2. Ve al lugar al que está asignado el dispositivo para el webhook.
 
 3. Haz clic en <Cmd sid='device_2' product='clue' /> en la barra lateral izquierda.
 
-4. Selecciona el dispositivo de la lista de dispositivos donde quieres configurar el webhook.
+4. En la lista de dispositivos, selecciona el dispositivo para el que deseas configurar el webhook.
 
    <ProdImg src='/img/clue/clue-fw-device-list.png' />
 
@@ -66,18 +66,18 @@ Los webhooks usan el método **POST** de forma predeterminada.
 </Step>
 <Step>
 
-### Configuración de URL del endpoint
+### Establecer la URL del endpoint
 
-* <Cmd>Evento en línea</Cmd>: Un punto de conexión que envía llamadas webhook en tiempo real cuando ocurre un evento especificado mientras el dispositivo está en línea.
+* <Cmd>Online Event</Cmd>: Ingresa el endpoint que recibe llamadas de webhook en tiempo real cuando ocurre un evento especificado mientras el dispositivo está en línea.
 
-* <Cmd>Evento sin conexión</Cmd>: Un punto de conexión que envía una lista de eventos ocurridos mientras el dispositivo estaba sin conexión, después de que vuelve a estar en línea.
+* <Cmd>Offline Event</Cmd>: Ingresa el endpoint que recibe una lista de los eventos que ocurrieron mientras el dispositivo estaba sin conexión, después de que el dispositivo vuelva a estar en línea.
 
 </Step>
 <Step>
 
-### Configuración de encabezados
+### Configurar encabezados
 
-Define las claves requeridas o los valores de autenticación para el servidor del webhook en los encabezados de la solicitud. Para agregar un encabezado, haz clic en el botón <IcAdd />.
+Define las claves requeridas o los valores de autenticación para el servidor del webhook en los encabezados de la solicitud. Para agregar un encabezado, haz clic en <IcAdd />.
 
 <ProdImg src='/img/clue/clue-place-device-webhook-header.png' />
 
@@ -93,7 +93,7 @@ Selecciona los eventos que desencadenan llamadas de webhook. Además de los even
 </Step>
 <Step>
 
-### Configuración de campos del webhook
+### Configurar campos del webhook
 
 Para definir los datos que envía el dispositivo, configura los **campos del webhook**.
 
@@ -101,7 +101,7 @@ Para definir los datos que envía el dispositivo, configura los **campos del web
 
 * <Cmd sid='auto_fields' product='clue' />: Indica el tipo de conjunto de datos que el dispositivo puede enviar.
 
-* <Cmd>nonString</Cmd>: Se refiere a tipos de datos que no usan comillas (`""`), como Boolean e int.
+* <Cmd>nonString</Cmd>: Se refiere a tipos de datos que no están entre comillas (`""`), como Boolean e int.
 
 Después de seleccionar los campos de datos necesarios, puedes obtener una vista previa del payload del webhook en el panel <Cmd sid='preview' product='clue' />.
 
@@ -118,7 +118,7 @@ Después de completar la configuración, puedes ejecutar <Cmd sid='test_call' pr
 
 :::info
 
-Una llamada de prueba te permite comprobar la estructura y el formato de los datos enviados directamente desde el navegador al endpoint configurado, no al dispositivo real.
+Una llamada de prueba te permite comprobar la estructura y el formato de los datos que el endpoint configurado recibe directamente desde el navegador, no desde el dispositivo real.
 
 :::
 

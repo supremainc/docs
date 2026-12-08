@@ -1,0 +1,63 @@
+---
+id: monitoring
+title: 監視
+description: Monitoring でデバイスイベントと Device Hub の操作を確認する方法、および操作ステータスラベルの意味について説明します。
+keywords:
+  - 監視
+  - イベント
+  - 操作
+  - 状況
+---
+
+**Monitoring** では、最近の**デバイスイベント**と**Device Hub**のアクティビティをひとつの一覧で確認できます。これを使用してアクセスのアクティビティを確認し、Device Hubで開始したアクションの結果を確認します。
+
+<Image src='/img/integration/ccure/admin-guide/monitoring.png' className='none' width={800} alone />
+
+*図 9 — Monitoring*
+
+## Monitoringの使用
+
+1. **Monitoring**を開きます。
+
+2. ソースフィルターを選択します：
+
+   - **All**：デバイスイベントとDevice Hubの操作。
+
+   - **Devices**：アクセスとデバイスイベント。
+
+   - **Device Hub**：Device Hubから開始した操作（search devices、accept、reboot、reset、firmware、enroll、apply settings、licenseなど）。
+
+3. 検索を使用して一覧を絞り込みます。ソースが**All**または**Devices**の場合は、（**All events**を含む）イベントカテゴリのチップも使用できます。
+
+4. **Refresh**をクリックして最新の表示に更新します。
+
+## Device Hub操作のステータスラベル
+
+<Table>
+<Thead>
+<Row>
+<Th>ステータス</Th>
+<Th>意味</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Queued**</Td>
+<Td>開始待ち</Td>
+</Row>
+<Row>
+<Td>**In progress**</Td>
+<Td>実行中</Td>
+</Row>
+<Row>
+<Td>**Done**</Td>
+<Td>正常に完了</Td>
+</Row>
+<Row>
+<Td>**Failed**</Td>
+<Td>エラーで終了。詳細には短い理由が表示されます。サービスが内部ログを返す場合、Device Hubにはアクションを完了できなかったことと、再試行するよう表示されます。</Td>
+</Row>
+</Tbody>
+</Table>
+
+Search devices、Accept、reboot、reset、firmware、Network Apply、enrollment、**Apply to devices**、またはlicenseの各アクションの後は、Monitoringを開いて結果を確認します。

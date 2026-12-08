@@ -1,0 +1,304 @@
+---
+id: devices
+title: Dispositivos
+description: Describe cómo buscar y aceptar dispositivos, abrir la página de detalles del dispositivo, cambiar la configuración de red, SSL y Wiegand, y ejecutar comandos del dispositivo como reiniciar, resincronizar, actualizar el firmware, restablecer y eliminar.
+keywords:
+  - Dispositivos
+  - Buscar dispositivos
+  - Dispositivo a servidor
+  - Detalle del dispositivo
+  - Wiegand
+  - Actualización de firmware
+  - Restablecimiento
+  - Borrar
+---
+
+Usa **Devices** para buscar en la red, aceptar dispositivos que se conectan por su cuenta, activarlos y abrir cada dispositivo para su configuración y mantenimiento.
+
+<Image src='/img/integration/ccure/admin-guide/devices-list.png' className='none' width={800} alone />
+
+*Figura 3 — Lista de dispositivos*
+
+## Cómo se incorporan los dispositivos
+
+<Table>
+<Thead>
+<Row>
+<Th>Modo</Th>
+<Th>Qué ocurre</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Servidor a dispositivo**</Td>
+<Td>Device Hub busca en la LAN. Seleccionas los dispositivos inactivos y los activas.</Td>
+</Row>
+<Row>
+<Td>**Dispositivo a servidor**</Td>
+<Td>El dispositivo se conecta por su cuenta. Los dispositivos pendientes aparecen en **Device-to-Server** hasta que los aceptes.</Td>
+</Row>
+</Tbody>
+</Table>
+
+Usa las pestañas **All Devices** y **Device-to-Server** para cambiar de vista. La pestaña **Device-to-Server** muestra una insignia con el recuento cuando hay dispositivos esperando a ser aceptados.
+
+## Buscar dispositivos (servidor a dispositivo)
+
+La vista **All Devices** enumera todos los dispositivos activos (descubiertos en la LAN y los de dispositivo a servidor ya aceptados). Usa la búsqueda en la LAN para descubrir dispositivos en la subred y luego activa los dispositivos seleccionados.
+
+1. Abre **Devices**.
+
+2. Haz clic en **Search devices** (el botón muestra **Scanning…** mientras se realiza la detección).
+
+3. Cuando finaliza el escaneo, los dispositivos nuevos o actualizados aparecen en la lista. Los dispositivos recién encontrados permanecen inactivos hasta que los actives.
+
+4. Selecciona uno o más dispositivos inactivos y luego haz clic en **Activate selected**. El botón puede incluir un recuento cuando hay filas seleccionadas.
+
+La lista de **Devices** no tiene una acción **Deactivate**. Para sacar un dispositivo de servicio, ábrelo y usa **Reset** o **Delete**.
+
+:::tip
+
+Mientras permaneces en la página de **Devices**, Device Hub vuelve a buscar periódicamente dispositivos sin conexión que se activaron anteriormente.
+
+:::
+
+### Columnas de la lista
+
+La tabla incluye Device ID, Model, Address, Status, Capabilities, Firmware y **Sync**. La columna Sync resume usuarios, tarjetas, biometría, usuarios restantes por sincronizar y usuarios con errores.
+
+Si dos dispositivos **Server to device** comparten la misma dirección IP, aparece la insignia de **IP conflict** en esas filas. Abra un dispositivo y cambie **Network** para que cada dispositivo tenga una dirección única. Los dispositivos **Device to server** no se marcan: se conectan a Device Hub, por lo que es normal que reporten una IP compartida.
+
+## Aceptar dispositivos pendientes (Device to server)
+
+1. Abra **Devices** y abra la pestaña **Device-to-Server**.
+
+2. Fíjese en el banner de la dirección **Gateway**. Ahí es donde los dispositivos deben conectarse (puerto no SSL y puerto SSL). La misma dirección y los mismos puertos aparecen bajo el encabezado **Servers**.
+
+3. Haga clic en **Refresh pending** para actualizar la lista.
+
+4. En **Pending acceptance**, seleccione uno o más dispositivos pendientes y luego haga clic en **Accept selected**, o haga clic en **Accept all**.
+
+5. Los dispositivos aceptados salen de la lista de pendientes, aparecen en **Accepted** y se activan.
+
+La lista de pendientes muestra si cada dispositivo está **On gateway** o **Not on gateway**. Un dispositivo debe haberse conectado al gateway recientemente antes de poder aceptarlo.
+
+## Abrir un dispositivo
+
+1. En la lista, haga clic en el ID o el nombre del dispositivo.
+
+2. Se abre la página de detalles del dispositivo.
+
+<Image src='/img/integration/ccure/admin-guide/device-detail.png' className='none' width={800} alone />
+
+*Figura 4 — Detalle del dispositivo. Jump to incluye Authentication, Card, Smart Card y Wiegand. BioStar Card Type (CSN / EM4100 / NFC / BLE) no es una pantalla de Device Hub.*
+
+## Detalles del dispositivo
+
+Use **Jump to** (o desplácese) para moverse entre secciones:
+
+<Table>
+<Thead>
+<Row>
+<Th>Etiqueta de Jump to</Th>
+<Th>Lo que puede hacer</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Information**</Td>
+<Td>Ver campos de identidad. Edite **Name** y guarde. En dispositivos RGB (Face + Extended Auth), active o desactive **Face extractor** para permitir la extracción de foto → plantilla facial. Si ese campo falta en la base de datos, se muestra como **On** hasta que guarde. **Auth / Card / Wiegand configured** muestran **Per-device** cuando este dispositivo tiene su propia anulación; de lo contrario, corresponden al último Settings Apply global.</Td>
+</Row>
+<Row>
+<Td>**Network**</Td>
+<Td>IP, subnet mask, gateway, port, DHCP, Use DNS, DNS server. Cambia los valores y luego **Apply**.</Td>
+</Row>
+<Row>
+<Td>**Connection Mode**</Td>
+<Td>Device → Server vs Server → Device. Ingresa la dirección del hub y luego **Apply**. Habilita o deshabilita TLS en el dispositivo con **Enable SSL** / **Disable SSL**.</Td>
+</Row>
+<Row>
+<Td>**RS-485**</Td>
+<Td>Modo y baudios. Cambia los valores y luego **Apply**.</Td>
+</Row>
+<Row>
+<Td>**Time**</Td>
+<Td>Time zone (por defecto, la zona horaria del servidor de Device Hub) y sync-with-server. **Apply** para guardar o **Cancel** para descartar.</Td>
+</Row>
+<Row>
+<Td>**Authentication**</Td>
+<Td>Server matching, private auth, full access, timeouts, y Auth Mode. **Apply** guarda una configuración por dispositivo (Settings → Authentication → Apply to devices omitirá este dispositivo). **Use global configuration** reanuda el uso de Settings. El dispositivo debe estar en línea para Apply.</Td>
+</Row>
+<Row>
+<Td>**Card**</Td>
+<Td>CSN byte order, data type, y Use Wiegand format for this device (los mismos campos que en Settings → Card). **Apply** guarda una configuración de tarjeta por dispositivo (Settings → Card / Smart Card → Apply to devices omitirá este dispositivo). **Use global configuration** reanuda el uso de Settings. El formato de salida Wiegand se mantiene en la sección Wiegand. El orden de bytes y el formato de la tarjeta inteligente se mantienen en **Smart Card**. El dispositivo debe estar en línea para Apply.</Td>
+</Row>
+<Row>
+<Td>**Smart Card**</Td>
+<Td>**Smart card byte order**, **Format ID** y llaves MIFARE para este dispositivo (los mismos campos que en Settings → Smart Card). **Format ID** es **MIFARE**. Layout se mantiene en Settings. **Apply** usa el mismo bloqueo de tarjeta por dispositivo que Card y envía este formulario, incluido el orden de bytes. Las llaves son de solo escritura. El dispositivo debe estar en línea para Apply.</Td>
+</Row>
+<Row>
+<Td>**Wiegand**</Td>
+<Td>Opciones de línea (mode, bypass, fail code, pulse, output source), el **Wiegand out format** de este dispositivo (copiado de sus formatos de tarjeta) y dispositivos de puerto Wiegand. **Apply** guarda una configuración por dispositivo (Settings → Wiegand → Apply to devices omitirá este dispositivo). **Use global configuration** vuelve a la biblioteca de Settings. **Search Wiegand devices** encuentra dispositivos de terceros en este puerto; con **Add** / **Remove** puede registrarlos o quitarlos. La opción **Enroll Card** del usuario escanea el ID del dispositivo Wiegand, no el del dispositivo principal. El cuadro de diálogo de inscripción no solicita **Card Data Format** — el dispositivo informa el formato a partir de la pasada de la tarjeta. Los formatos y `card_config` en este dispositivo se usan para la decodificación cuando están presentes.</Td>
+</Row>
+<Row>
+<Td>**Status**</Td>
+<Td>Título de la sección **Status & Sync**: conexión (Online/Offline), estado de operación de Biosync (Idle, Syncing, Paused y otros), si el dispositivo está activado y sus capacidades.</Td>
+</Row>
+<Row>
+<Td>**Sync State**</Td>
+<Td>Estadísticas de sincronización (usuarios/tarjetas/biometría en el dispositivo) y **Failed users**. La columna Reason es un mensaje breve para el operador (pase el cursor sobre la fila para ver el error del servicio sin procesar). Si el dispositivo no puede almacenar a más personas, el motivo es que el dispositivo está lleno — no una falla de comunicación.</Td>
+</Row>
+<Row>
+<Td>**Recent Events**</Td>
+<Td>Eventos recientes de este dispositivo. Filtre o busque en la lista.</Td>
+</Row>
+</Tbody>
+</Table>
+
+Algunas versiones también muestran **Display & Sound**. Si falta esa sección, está deshabilitada para este sitio.
+
+**Doors & Access Groups** en la página del dispositivo está oculto en la versión predeterminada (igual que la barra lateral Doors / Access Groups). Sync State no muestra las filas de envío push de puertas ni de grupos de acceso en esa compilación.
+
+### Consejos de red
+
+- Para configurar una IP estática, primero desactive **DHCP**.
+
+- La máscara de subred y la puerta de enlace son opcionales. Déjelas en blanco para conservar los valores que ya están en el dispositivo.
+
+- **Use DNS** y **DNS server** son independientes de la IP. Configurar la dirección DNS no activa el DNS. Use **Use DNS** y luego **Apply**.
+
+- Puede cambiar el DNS mientras DHCP está activado.
+
+- El modo de conexión y la dirección del servidor son importantes para las configuraciones de dispositivo a servidor.
+
+- Active o acepte el dispositivo desde la lista Devices — no desde la sección Network.
+
+- Haga clic en **Apply** para enviar los cambios de red. El dispositivo debe estar en línea.
+
+### Probar DNS
+
+1. Confirme que Configuración → Biosync Service muestre una versión del servicio que incluya DNS del dispositivo. Las versiones anteriores no permiten **Aplicar** y muestran un mensaje para instalar la versión más reciente de Biosync Service.
+
+2. Abra un dispositivo **en línea** → **Red**.
+
+3. Ingrese una dirección IPv4 de DNS (por ejemplo, **8.8.8.8**). Active **Usar DNS**. Haga clic en **Apply**.
+
+4. Abre **Monitoring**. **Configurar servidor DNS del dispositivo** y **Habilitar DNS del dispositivo** deberían mostrar **Listo**.
+
+5. Si **Aplicar** falla porque el servicio no admite DNS, instale esa compilación de Biosync Service en la PC de Device Hub y reinicie el servicio; luego vuelva a intentarlo. No use `set_values` de CouchDB para estos campos.
+
+### Probar conexión SSL
+
+1. Abra **Dispositivos** → **Dispositivo a servidor** y anote **Puerto** y **Puerto SSL** (mismo estilo; los valores provienen de Biosync Service `system.get_ports`).
+
+2. Abra un dispositivo en línea → **Modo de conexión**. **Usar SSL** muestra el estado actual del dispositivo.
+
+3. Haga clic en **Habilitar SSL**. El dispositivo debe estar en línea. Espere hasta que el botón muestre Aplicado (o un error si falla el handshake de G-SDK).
+
+4. En el dispositivo, configure Dispositivo → Servidor con la dirección del hub y el **Puerto SSL**. El dispositivo debería quedar **en línea**.
+
+5. Haga clic en **Deshabilitar SSL** para revertir y luego vuelva a usar el **Puerto** sin SSL.
+
+La IU no escribe `use_ssl` en CouchDB por sí sola. Biosync Service lo actualiza solo después de que `device.enable_ssl` / `device.disable_ssl` tenga éxito.
+
+### Wiegand (esta página)
+
+1. Abra el dispositivo → **Wiegand**. La insignia muestra **Global** o **Por dispositivo**.
+
+2. Cambie las opciones de línea y luego haga clic en **Aplicar**. Los campos Ancho de pulso de salida/intervalo muestran **40 µs** y **10 000 µs** cuando el dispositivo aún tiene los valores de fábrica **100 / 1000**. Al hacer clic en Aplicar, esos valores se escriben en el dispositivo; al abrir la página, no. El dispositivo debe estar en línea. Después de hacer clic en Aplicar, Configuración → Wiegand → Aplicar a dispositivos omite este dispositivo.
+
+3. Elige **Formato de salida Wiegand** entre los formatos de tarjeta de este dispositivo (se copia el mismo ID) y luego **Aplicar**. Este es el único diseño que la salida Wiegand envía a un controlador. BioStar 2 lo llama **Single Format**. Si no está configurado, el controlador no recibe el evento de tarjeta. Cancelar descarta la selección. Esa escritura usa `wiegand.set_config` y es independiente de Configuración → Tarjeta.
+
+4. Haz clic en **Usar configuración global** para volver a usar la biblioteca de Configuración. Esa solicitud funciona aunque el dispositivo esté sin conexión; la configuración global se envía en el siguiente ciclo de configuración.
+
+5. Haz clic en **Buscar dispositivos Wiegand** para encontrar dispositivos de terceros en el puerto Wiegand de este dispositivo y luego **Agregar**. **Eliminar** anula el registro de un esclavo.
+
+Las claves de tarjeta de todo el sitio y la biblioteca de formatos predeterminada permanecen en Configuración. Después de hacer clic en Aplicar, el servicio Biosync vuelve a leer `device.card_config` y `device.wiegand_config`. Inscribir tarjeta en un dispositivo usa la copia de ese dispositivo cuando está presente:
+
+- **Configuración** → **Tarjeta**: orden de bytes de CSN, tipo de datos y **Usar formato Wiegand** (usa el formato de salida Wiegand copiado desde **Configuración** → **Wiegand**). No puedes activar Usar formato Wiegand hasta que se seleccione un formato de tarjeta como formato de salida Wiegand. Esto no configura el **Format ID** de la tarjeta inteligente. Haga clic en **Apply to devices**.
+
+- **Configuración** → **Tarjeta inteligente**: orden de bytes de la tarjeta inteligente, **Format ID** (**MIFARE**), claves MIFARE (primaria y secundaria bajo la clave primaria) y el diseño de inscripción. Haz clic en **Aplicar a dispositivos** para enviar las claves y el orden de bytes de la tarjeta inteligente. El diseño se usa solo al escribir tarjetas Secure en **Usuarios**; no se envía mediante Aplicar. El lector no usa el índice de **Format ID**.
+
+- **Configuración** → **Wiegand**: biblioteca de formatos, formato de salida Wiegand y opciones globales de línea Wiegand. Haga clic en **Apply to devices**. Se omiten los dispositivos con una sobrescritura de Wiegand por dispositivo.
+
+Device Hub no tiene un panel de **Card Type** por dispositivo al estilo de BioStar 2 (interruptores CSN / EM4100 / NFC / BLE). La configuración de lectura de CSN por dispositivo está en **Tarjeta**. El orden de bytes, el formato y las claves de la tarjeta inteligente están en **Smart Card**. El **Wiegand out format** por dispositivo está en esta sección de Wiegand. El orden de bytes del CSN en el dispositivo se muestra en `device.card_config` cuando Service lo vuelve a leer.
+
+Para inscribir una tarjeta para una persona, use **Users** → ese usuario → **Credential** → **+ Card**. Register by Device no solicita **Card Data Format**; el dispositivo reporta el formato al pasar la tarjeta. Eso establece la credencial en el usuario, no la política del dispositivo.
+
+## Comandos del dispositivo
+
+Los comandos de uso diario se mantienen en el encabezado de detalles del dispositivo: **Reboot** y **Pause** / **Sync**. **Resync Users** está en **Sync State**. **Firmware Upgrade**, **Reset** y **Delete** están en **Caution Zone**, al final de la página. Desplácese hasta allí a propósito. Use **Reset** o **Delete** desde esta página para sacar un dispositivo de servicio. La lista de Devices solo activa dispositivos.
+
+### Reiniciar
+
+1. Abra el dispositivo.
+
+2. Asegúrese de que esté **online**.
+
+3. Haga clic en **Reboot** y luego confirme.
+
+4. Espere a que finalice la operación. El dispositivo se desconecta brevemente y luego vuelve.
+
+### Pause / Sync
+
+Use **Pause** para omitir el siguiente ciclo de sincronización para depurar. El dispositivo permanece conectado y el estado muestra **Paused**. Luego, el botón cambia a **Sync**; haga clic para reanudar la sincronización automática.
+
+Pause se bloquea mientras el dispositivo se está inicializando, actualizando o se está eliminando.
+
+### Resync Users
+
+**Failed users** enumera a las personas cuyo último envío a este dispositivo falló. Usa **Refresh** para volver a cargar la lista.
+
+Si Reason indica que el dispositivo está lleno y no puede almacenar más usuarios, el dispositivo alcanzó su capacidad de usuarios. La comunicación con el dispositivo se realizó correctamente. Elimina del dispositivo los usuarios que no se usan (o ejecuta **Resync Users** después de haber reducido quiénes deben estar en él); luego espera a que se sincronice o vuelve a intentar el envío. Pasa el cursor sobre la celda Reason si necesitas el error original del servicio.
+
+Usa **Resync Users** en **Sync State** cuando la lista de usuarios del dispositivo sea incorrecta y una sincronización normal no sea suficiente. Device Hub pausa el dispositivo, elimina a todos los usuarios del dispositivo y luego vuelve a inscribir a los usuarios elegibles. Los registros de usuarios en Device Hub no se eliminan.
+
+1. Abre el dispositivo y ve a **Sync State**.
+
+2. Asegúrate de que esté activo y en línea (y que no esté inicializando, actualizándose o siendo eliminado). Los dispositivos que están sincronizando igual pueden volver a sincronizarse.
+
+3. Haz clic en **Resync Users** y luego confirma.
+
+4. Espera hasta que la sincronización termine de reinscribir a los usuarios. Si falla el borrado del dispositivo, el estado permanece en **Paused**; vuelve a intentar **Resync Users**.
+
+### Actualizar firmware
+
+1. Abre el dispositivo, desplázate hasta **Caution Zone** y haz clic en **Firmware Upgrade**.
+
+2. Carga o confirma un paquete de firmware para este modelo de dispositivo (también puedes cargar paquetes en **Settings** → **Firmware**).
+
+3. Confirma la actualización y espera a que termine.
+
+Si el encabezado muestra que el dispositivo necesita una actualización de firmware, completa este paso antes de usar funciones más recientes.
+
+Si el estado permanece en **Error** después de la actualización, el dispositivo tuvo un error de conexión y nada lo ha borrado desde entonces. Abre el dispositivo y haz clic en **Reboot**. Se desconecta brevemente y luego vuelve a estar **Online**.
+
+### Restablecimiento
+
+:::caution
+
+Reset borra los usuarios y la configuración del dispositivo y lo prepara para reinicializarse. Se conservan los ajustes de red y los registros del dispositivo.
+
+:::
+
+1. Abre el dispositivo y desplázate hasta **Caution Zone**.
+
+2. Asegúrate de que esté activo y en línea (y que no esté a mitad de una actualización, a mitad de una sincronización o siendo eliminado).
+
+3. Haz clic en **Reset** y luego confirma.
+
+4. Espera hasta que el dispositivo termine de reinicializarse.
+
+### Borrar
+
+:::caution
+
+Eliminar desconecta el dispositivo, elimina sus usuarios y registros sincronizados y luego borra el registro del dispositivo de Device Hub. Es posible que debas buscarlo o aceptarlo de nuevo más tarde. No puedes deshacer esto desde la aplicación.
+
+:::
+
+1. Abre el dispositivo y desplázate hasta **Caution Zone**.
+
+2. Haz clic en **Eliminar** y luego confirma.
+
+3. El estado cambia a **Eliminando** mientras se ejecuta la limpieza. Vuelves a la lista de dispositivos.

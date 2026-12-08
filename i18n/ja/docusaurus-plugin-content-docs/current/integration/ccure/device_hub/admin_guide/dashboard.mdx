@@ -1,0 +1,88 @@
+---
+id: dashboard
+title: ダッシュボード
+description: サマリーカード、Connectors エリア、クイックリンクを含め、Dashboard について説明します。
+keywords:
+  - ダッシュボード
+  - サマリーカード
+  - Connectors
+  - クイックリンク
+---
+
+**Dashboard** は、現在のシステム状況をひと目で把握できるスナップショットです。
+
+<Image src='/img/integration/ccure/admin-guide/dashboard.png' className='none' width={800} alone />
+
+*図 2 — Dashboard*
+
+## サマリーカード
+
+<Table>
+<Thead>
+<Row>
+<Th>カード</Th>
+<Th>意味</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Users**</Td>
+<Td>ユーザー総数と、アクティブ／非アクティブの内訳。</Td>
+</Row>
+<Row>
+<Td>**Devices**</Td>
+<Td>デバイス総数と、オンライン／オフラインの内訳。</Td>
+</Row>
+<Row>
+<Td>**Cards**</Td>
+<Td>登録されているカード資格情報の数。</Td>
+</Row>
+<Row>
+<Td>**Biometrics**</Td>
+<Td>指紋と顔の資格情報数。</Td>
+</Row>
+<Row>
+<Td>**Access granted**</Td>
+<Td>過去 24 時間の Access granted イベント数。</Td>
+</Row>
+<Row>
+<Td>**Access denied**</Td>
+<Td>過去 24 時間の Access denied イベント数。</Td>
+</Row>
+</Tbody>
+</Table>
+
+各カードはリンクです：Users、Cards、Biometrics は **Users** を開きます。Devices は **Devices** を開きます。Access granted と Access denied は **Monitoring** を開きます。
+
+## Connectors
+
+**Connectors** エリアには、登録済みの ACM コネクターと最終アクティビティが一覧表示されます。名前をクリックすると、そのコネクターが開きます。
+
+一覧が空の場合は、コネクターサービスが起動して自身を登録するまで待ってください。空の状態では **No connectors registered yet.** と表示されます
+
+## クイックリンク
+
+<Table>
+<Thead>
+<Row>
+<Th>リンク</Th>
+<Th>移動先</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**View devices**</Td>
+<Td>Devices</Td>
+</Row>
+<Row>
+<Td>**Event logs**</Td>
+<Td>Monitoring</Td>
+</Row>
+<Row>
+<Td>**Global settings**</Td>
+<Td>Settings</Td>
+</Row>
+</Tbody>
+</Table>
+
+ユーザー作成が有効になっている場合、一部のサイトでは **Add user** も表示されます。

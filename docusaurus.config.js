@@ -245,6 +245,10 @@ const config = {
         {
           to: '/device/vionyx_webserver',
           from: '/docs/device/vionyx_webserver',
+        },
+        {
+          to: '/platform/clue/add-device',
+          from: '/platform/clue/allocate-device-to-place',
         }
       ]
     } ],

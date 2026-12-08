@@ -1,0 +1,91 @@
+---
+id: ug-add-card-to-ccure
+title: C-CUREへのカード追加（新規）
+description: Device Hub に登録されたカードを C-CURE の Credentials に同期する C-CUREへのカード追加機能について説明します。
+keywords:
+  - C-CUREへのカード追加
+  - クレデンシャル
+  - カード同期
+---
+
+C-CUREへのカード追加は、Device Hub に登録されたカードを、同一のパーソネルレコード上の Credentials として C-CURE 9000 に同期するコネクター機能です。既存の一方向同期（C-CURE の personnel/credentials → Device Hub）を補完します。
+
+## 機能概要
+
+- **作成**：オペレーターが C-CURE のパーソネルユーザー向けに Device Hub でカードを追加すると、コネクターは C-CURE に対応する Credential を作成します。
+
+- **更新**：Device Hub でカード番号または施設コードが変更された場合、リンクされた C-CURE Credential が更新されます。
+
+- **削除**：Device Hub のカードが削除されると、コネクターはリンクされた C-CURE Credential を削除します。
+
+- **Device Hub カードの重複なし**: この機能で作成された資格情報は Device Hub ingress (`acm_cards`) に書き戻されないため、元の Device Hub 登録がそのカードの正とする唯一の情報源のまま維持されます。
+
+## オペレーターの手順
+
+1. C-CURE 9000 Admin Workstation でパーソネルレコードを作成して保存します（Device Hub の credentials が利用可能になる前に必要です）。
+
+2. パーソネルレコードを開き、**Current View** を **Device Hub View** に設定してから、**Suprema Device Hub** タブを開きます。
+
+3. 求められた場合は Device Hub にサインインし、その後 Device Hub の credentials UI でカードを登録します。
+
+4. コネクターのポーリング間隔（既定は **5 秒**）を待ちます。コネクターが Device Hub のカード変更を読み取り、C-CURE Credential を作成または更新します。
+
+5. C-CURE のパーソネルレコードを更新または再度開き、パーソネルのカード／Credential リストに Credential が表示されることを確認します。
+
+:::info
+
+**前提条件**：パーソネルレコードが C-CURE に既に存在し、Device Hub（`usr_ccure{personnelId}`）にリンクされている必要があります。 C-CURE に存在しないユーザーのカードはスキップされます。
+
+:::
+
+## 機能が有効になるタイミング
+
+現在のインストーラービルドでは、C-CUREへのカード追加機能は自動的に有効になります。 `ccureSDKConnector.exe.config`（通常は `C:\Program Files\Suprema Device Hub\CcureSDKConnector\` 配下）で次の設定を確認します。
+
+<Table>
+<Thead>
+<Row>
+<Th>設定</Th>
+<Th>一般的な値</Th>
+<Th>目的</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>`BiosyncCardsToCcureEnabled`</Td>
+<Td>`true`</Td>
+<Td>Device Hub のカード → C-CURE Credential の同期を有効化</Td>
+</Row>
+<Row>
+<Td>`BiosyncDbCanonicalCards`</Td>
+<Td>`cards`</Td>
+<Td>正とする Device Hub のカードデータベース（コネクターが読み取り）</Td>
+</Row>
+<Row>
+<Td>`BiosyncCardsToCcurePollSeconds`</Td>
+<Td>`5`</Td>
+<Td>コネクターがカード変更を確認する頻度</Td>
+</Row>
+<Row>
+<Td>`CcureOperatorName` / `CcureOperatorPassword`</Td>
+<Td>(インストール時に設定)</Td>
+<Td>Credentials の作成／更新に必要な C-CURE オペレーター資格情報</Td>
+</Row>
+</Tbody>
+</Table>
+
+設定を変更した後、**CcureSDKConnector** Windows サービスを再起動します。
+
+## 確認方法
+
+- コネクタの起動時に、コンソールまたはログに`[config] Cards-to-C-CURE enabled`や`[cards-to-ccure] Poll timer armed.`などの行が含まれているはずです
+
+- カードがインポートされたら、コネクタログで`[cards-to-ccure] Created C-CURE credential ...`（または Updated / Deleted）を探してください。
+
+- C-CURE Adminで同じPersonnelレコードを開き、Credential card numberがDevice Hubの登録内容と一致していることを確認してください。
+
+:::info
+
+Admin の C-CURE カードフィールドは、依然としてカードを Device Hub にプッシュする用途には使用されません。Device Hub カードの登録または変更は常に Device Hub UI で行ってください。C-CURE へのカード追加機能は、Device Hub カードを C-CURE に書き込むだけです。このサイトのカードタイプの例は、[カードタイプの例](ug-card-type-examples)にあります。
+
+:::

@@ -1,0 +1,310 @@
+---
+id: appendix
+title: 付録
+description: 推奨ワークフロー、よくある問題のトラブルシューティング、デバイスとライセンスのステータスの意味、およびサポート窓口を紹介します。
+keywords:
+  - 付録
+  - ワークフロー
+  - トラブルシューティング
+  - よくある問題
+  - 状況
+  - ﾍﾙﾌﾟ
+---
+
+## 推奨ワークフロー
+
+### 最初のデバイスをオンラインにする
+
+1. Device Hub にサインインします。
+
+2. **Devices** → **Search devices** を開きます（または **Device-to-Server** タブで保留中のデバイスを承認します）。
+
+3. デバイスを有効化するか、承認します。
+
+4. デバイスを開き、オンラインであることを確認します。
+
+5. 必要に応じて **Network** を調整し、**Apply** をクリックします。
+
+後でデバイスを運用停止にするには、デバイスを開いて **Reset** または **Delete** を使用します。 Devices リストには **Activate selected** しかありません。
+
+### ユーザーを登録してアクセスをテストする
+
+1. 既存のユーザーを開きます。
+
+2. **Credential** の下でクレデンシャル（カード、指紋、または顔）を登録します。
+
+3. デバイスにクレデンシャルを提示します。
+
+4. **Monitoring** で結果を確認します。
+
+5. デバイスにその人物が表示されない場合は、そのデバイスの **Sync State** を開き、**Monitoring** でエラーを確認します。
+
+### システム設定を適用する
+
+1. **Settings** を開き、必要な項目を変更します。
+
+2. **Apply to devices** をクリックします。
+
+3. **Monitoring** を開き、操作が **Done** になっていることを確認します。
+
+### コネクターライセンスを有効化する
+
+1. 管理者としてサインインします。
+
+2. **Connectors** → コネクターを選択します。
+
+3. ライセンスキーを保存してから、(**Activate online** または **Activate offline**) でアクティベートします。
+
+4. 後でライセンス状態を更新するには **Refresh** を使用し、ライセンスを解放する必要がある場合は **Deactivate** を使用します。
+
+## よくある問題
+
+<details className='faqs'>
+<summary>**サインインできない / "Service offline"**</summary>
+
+設定したホストとポートで Device Hub Biosync Service が実行中で、到達可能であることを確認します。ユーザー名とパスワードを確認します。 HTTPS の場合、初回起動時のセットアップで **Use TLS / SSL** と `ca.crt` が設定されていることを確認します（サービス PC 上の `C:\ProgramData\biosync-services\certs` にあるファイル）。
+
+</details>
+
+<details className='faqs'>
+<summary>**初回起動時の TLS / 証明書エラー**</summary>
+
+サービス PC から `ca.crt`（PEM）のみを選択します。ホスト / IP が証明書上の名前と一致しない場合があります。ポートが HTTPS であることを確認します。 HTTP 接続では証明書は不要です。
+
+</details>
+
+<details className='faqs'>
+<summary>**Device Hub を開くたびに Windows が証明書のインストールを求める**</summary>
+
+初回起動後の **Continue** の後、このプロンプトを **一度だけ** 承認してください。 Windows の Trusted Root（Current User または Local Machine）に **Device Hub Desktop Client Root CA** が既に存在する場合、以降の起動では表示されないはずです。このプロンプトが再表示されるのは、その CA が見つからない場合のみです。これは Biosync Service の **Choose certificate…** ファイルではありません。
+
+</details>
+
+<details className='faqs'>
+<summary>**セッションの有効期限切れ / Sign In に戻る**</summary>
+
+もう一度サインインします。サインインに成功すると、Device Hub は直前に開いていたページを復元します。ウィンドウをバックグラウンドにしていた後に発生する場合は、**Settings** → **Desktop Client** → **Session timeout** を確認します。
+
+</details>
+
+<details className='faqs'>
+<summary>**Search devices で何も見つからない**</summary>
+
+デバイスの電源が入っており、到達可能なネットワーク上にあることを確認します。もう一度 **Search devices** を試します。
+
+</details>
+
+<details className='faqs'>
+<summary>**Accept / Activate をクリックしても何も起きない**</summary>
+
+行が選択されていることを確認してください。 Device-to-Server で **Refresh pending** を使用してください。デバイスが **Gateway** アドレスにダイヤルしたことを確認してください（アドレスとポートはヘッダーの **Servers** を参照。デフォルトは `51212`）。 Monitoring でエラーを確認してください。
+
+</details>
+
+<details className='faqs'>
+<summary>**デバイスが接続できない（Device → Server）**</summary>
+
+ヘッダーで **Servers** を開いてください。デバイスの接続先を、localhost ではなく Device Gateway のアドレスとポートに設定してください。同じアドレスは **Devices** → **Device-to-Server** にも表示されます。
+
+</details>
+
+<details className='faqs'>
+<summary>**ファームウェアのアップグレード後もステータスが「Error」のまま**</summary>
+
+アップグレード中にデバイスで接続エラーが発生し、それ以降、解除されないままになっています。デバイスを開き、**Reboot** をクリックしてください。一時的にオフラインになりますが、その後 **Online** に戻ります。
+
+</details>
+
+<details className='faqs'>
+<summary>**アプリをバックグラウンドにしたままにするとサインアウトされる**</summary>
+
+**Settings** → **Desktop Client** → **Session timeout** が設定されている場合は想定どおりです（デフォルトは 10 分）。この PC では、より長い時間を選択するか **Never** を選択してください。
+
+</details>
+
+<details className='faqs'>
+<summary>**ユーザーに認証情報はあるがアクセスできない**</summary>
+
+デバイスの **Sync State** → **Failed users** と、同期失敗の有無を **Monitoring** で確認してください。デバイスがオンラインであることを確認してください。
+
+</details>
+
+<details className='faqs'>
+<summary>**Failed users にデバイスが満杯と表示される**</summary>
+
+デバイスがユーザー上限に達しました。デバイスがオフラインであることが原因でプッシュが失敗したわけではありません。デバイスから未使用のユーザーを削除してから、プッシュを再試行してください（または、登録対象を減らした後に **Resync Users** を実行してください）。生のエラーを確認するには、Reason にカーソルを合わせてください。
+
+</details>
+
+<details className='faqs'>
+<summary>**カード／指紋／顔の登録が失敗する**</summary>
+
+その認証情報に対応しているオンラインのデバイスを使用してください。再度スキャンしてください。 Wiegand の **Register by Device** ではカードフォーマットを選択しないでください。デバイスが報告します。指紋の場合、**Quality** は **20–90**（既定値 **60**）である必要があります。 Secure カードの場合は、先に Settings でスマートカードのレイアウトを設定してください。
+
+</details>
+
+<details className='faqs'>
+<summary>**指紋の「Minimum quality」が保存されません**</summary>
+
+**20**～**90** の整数を入力してください。既定値は **60** です。
+
+</details>
+
+<details className='faqs'>
+<summary>**CCure / Genetec の Personnel ページ：カードを追加または削除する**</summary>
+
+プラグインの webview には **+ Card** と **Delete** があり、**Users** → **Credential** と同じです。
+
+</details>
+
+<details className='faqs'>
+<summary>**BioStar 2 の「Card Type」はどこにありますか？**</summary>
+
+Device Hub には BioStar 形式の Card Type パネルはありません。 CSN のバイト順序と **Use Wiegand format** を **Settings** → **Card** で設定してください。スマートカードのバイト順序、**Format ID**、キー、レイアウトを **Settings** → **Smart Card** で設定してください。フォーマットライブラリと **Wiegand out format** を **Settings** → **Wiegand** で設定し、その後 **Apply to devices** を実行してください。 **Wiegand out format** は BioStar 2 の **Single Format** です：リーダーが Wiegand 出力に使用する単一のレイアウトです。フォーマットリストには、入力される Wiegand 用のレイアウトを複数保持できます。 Wiegand out format が設定されていない場合、コントローラーはカードイベントを受信しません。 **Format ID** は **MIFARE** です。Wiegand のフォーマット番号ではありません。 GetConfig の後、デバイスに独自のカード設定がある場合、登録処理ではそのデバイスの `card_config` と Wiegand の `formats[ ]` を使用します。デバイスごとの Wiegand out format（カードフォーマットのコピーで、ID は同じ）と Add Wiegand Device は、**Devices** → 対象デバイス → **Wiegand** にあります。人物にカードを登録するには、**Users** → **Credential** → **+ Card** を使用します。
+
+</details>
+
+<details className='faqs'>
+<summary>**写真から抽出した顔が表示されません**</summary>
+
+少し待ってから、**Retry face extraction** を使用してください。顔認証対応デバイスがオンラインであることを確認してください。写真からの抽出では FaceStation F2 のテンプレートは作成されません。
+
+</details>
+
+<details className='faqs'>
+<summary>**BioStation 3 では顔認証できるが、FaceStation F2 ではできない**</summary>
+
+FaceStation F2 は顔テンプレート v2 を使用します。 FSF2 で登録した顔は BioStation 3 で認証できますが、BioStation 3 で登録した顔は FSF2 では認証されません。 FSF2 をスキャナーとして選択して、顔を再登録してください。 FSF2 では "Success to identify/verify user, but not authenticated." と表示される場合があります。
+
+</details>
+
+<details className='faqs'>
+<summary>**ライセンスがキューのままになる**</summary>
+
+コネクタサービスが起動しており、接続されていることを確認してください。
+
+</details>
+
+<details className='faqs'>
+<summary>**Settings Apply に失敗したデバイスが表示される**</summary>
+
+該当するデバイスを開き、オンラインであることを確認してから、**Apply to devices** をもう一度実行してください。
+
+</details>
+
+<details className='faqs'>
+<summary>**アカウントページが表示されない**</summary>
+
+管理者権限を持つアカウントでサインインしてください。
+
+</details>
+
+<details className='faqs'>
+<summary>**アンインストールで別のスイート製品が削除された**</summary>
+
+最新の Desktop Client インストーラー/アンインストーラーを使用してください。 Desktop Client は `Suprema Device Hub\Desktop Client` 配下にインストールされ、アンインストール時はそのフォルダーのみを削除し、コネクタ（例: CCure）はそのまま残る必要があります。
+
+</details>
+
+<details className='faqs'>
+<summary>**アンインストール後もファイルが残る**</summary>
+
+`%APPDATA%\Suprema Device Hub`（古いビルドでは `%APPDATA%\biosync-ui` も）を削除してください。このフォルダーには、初回起動時の `config.json`、サービスの `certs\ca.crt`、プラグインの `ui-certs` が格納されています。
+
+</details>
+
+<details className='faqs'>
+<summary>**ウィンドウを閉じても Device Hub が動作している**</summary>
+
+仕様です。閉じる操作ではトレイに格納され、プラグインは動作し続けます。トレイアイコンから開いてください。停止するには、タスク マネージャー → **Suprema Device Hub** を使用するか、サインアウトしてください。
+
+</details>
+
+<details className='faqs'>
+<summary>**CCure Test Connection で TLS が失敗する**</summary>
+
+**Desktop Client PC** 上で、`%APPDATA%\Suprema Device Hub\ui-certs\ca.crt` のみをコピーしてください。 C-CURE ウィザードでは、その PC の LAN IP、Web ポート **17653**（Biosync の `8443` ではありません）、TLS を有効にし、Browse でその `ca.crt` を指定してください。 `ProgramData\biosync-services\certs\ca.crt` や `ca.key` / `server.key` は使用しないでください。アップデート後に Desktop Client PC で Device Hub を再起動して `ui-certs` を最新の状態にしてから、`ca.crt` を再度コピーしてください。
+
+</details>
+
+<details className='faqs'>
+<summary>**CCure / プラグインページが空白になる**</summary>
+
+プラグインは HTTPS 経由で Device Hub を読み込みます（既定は `https://<Desktop-Client-IP>:17653`）。トレイアイコンが表示されない場合は、**Suprema Device Hub** を起動してください。 Biosync Service に到達できることを確認してください。上記と同様に `ui-certs\ca.crt` を使用してください。
+
+</details>
+
+<details className='faqs'>
+<summary>**Windows にサインインすると Device Hub が起動する**</summary>
+
+仕様です。プラグインが誰かがアプリを開くことに依存しないよう、Desktop Client は Windows へのサインイン後にトレイで起動します。
+
+</details>
+
+<details className='faqs'>
+<summary>**Agentic debugging フォルダーが見つからない**</summary>
+
+**Settings** → **Biosync Service** → **Agentic debugging** が **On** になっていることを確認し、その後 Biosync Service を再起動してください。 Windows の既定インストールでは、両者が別のコンピューターの場合、フォルダーは Desktop Client PC ではなく **service PC** 上の `C:\ProgramData\biosync-services\agentic_debugging` にあります。
+
+</details>
+
+## ステータスの意味（デバイスとライセンス）
+
+<Table>
+<Thead>
+<Row>
+<Th>ステータス</Th>
+<Th>一般的な意味</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Online**</Td>
+<Td>デバイスが接続されています。</Td>
+</Row>
+<Row>
+<Td>**Disconnected** / **Offline**</Td>
+<Td>デバイスは接続されていません（一覧では **Disconnected** を使用し、デバイス詳細では **Offline** を使用します）。</Td>
+</Row>
+<Row>
+<Td>**Inactive**</Td>
+<Td>デバイスはまだ有効化されていません（検索で見つかった、または再初期化のためにリセットされた）。</Td>
+</Row>
+<Row>
+<Td>**Pending acceptance**</Td>
+<Td>Device-to-Server タブで待機している Device-to-server デバイスです。</Td>
+</Row>
+<Row>
+<Td>**Syncing** / **Initializing** / **Upgrading** / **Deleting** / **Paused**</Td>
+<Td>Biosync の処理が進行中です（Paused は、**Sync** をクリックするまで同期がスキップされることを意味します）。</Td>
+</Row>
+<Row>
+<Td>**Error**</Td>
+<Td>デバイスの操作に失敗しました（多くの場合、ファームウェアアップグレード中の接続エラー）。次に成功した処理が行われるまで、この状態が続きます。 **Online** に戻すにはデバイスを再起動してください。</Td>
+</Row>
+<Row>
+<Td>**Idle**</Td>
+<Td>特別な処理は実行されていません。</Td>
+</Row>
+<Row>
+<Td>Active / Inactive (users)</Td>
+<Td>その人物が稼働中かどうか。</Td>
+</Row>
+<Row>
+<Td>License Active / Expired / Inactive</Td>
+<Td>ライセンスの詳細に基づくコネクターライセンスの状態。</Td>
+</Row>
+</Tbody>
+</Table>
+
+## ヘルプを入手する
+
+ヘッダーの **Servers** と **Help** を使用します。
+
+- **Servers**：Desktop Client のアドレスとポート、Device Gateway のアドレスとポート（デバイスは Device → Server の接続先としてここにダイヤルします）、および Biosync Service（CouchDB）の HTTP/HTTPS ポート。接続設定は初回起動時に設定済みであり、このダイアログは参照用です。 C-CURE は `ui-certs\ca.crt` を使用し、**Web port** 上で HTTPS 経由で Desktop Client を読み込みます（[プラグイン / C-CURE HTTPS 証明書](getting-started#plugin-ccure-https-certificate)を参照）。
+
+- **Help**：一般的なオペレーター作業向けの短いリマインダーに加えて、**Open admin guide**（PDF）と（Desktop Client）**Open folder**。 C•CURE connector が登録されている場合、Help には **Open connector manual** も表示されます。インストーラーには PDF が含まれています。GitHub のリリースにも Desktop Client の PDF/Word と Connector Manual の PDF が添付されています。
+
+- **Agentic debugging**：**Settings** → **Biosync Service** でこれをオンにし、その後 Biosync Service を再起動します。サービス PC で `C:\ProgramData\biosync-services\agentic_debugging\HOW_TO_USE.md` を開き、Suprema サポートから追加診断を求められたら、その内容を AI アシスタントに貼り付けてください。 Device Hub の管理者パスワードを一行として `C:\ProgramData\biosync-services\agentic_debugging\credentials.txt` に記入します（ファイルは作成してください。サービス側では作成しません）。 [Agentic debugging](settings#agentic-debugging) を参照してください。
+
+インストールとサービス設定については、システム管理者または Suprema のサポート窓口にお問い合わせください。

@@ -1,0 +1,79 @@
+---
+id: branch-device-registration
+title: デバイスを登録する
+description: ブランチ管理者がCLUeポータルでデバイスを登録してスペースに割り当て、テストスペースを指定する方法を説明します。
+---
+
+本書は、Suprema支店のブランチ管理者向けのガイドです。デバイスのセルフ登録に対応していないデバイスである場合、またはお客様がセルフ登録できない場合、ブランチ管理者がCLUeポータルでデバイスを登録し、スペースに割り当てます。
+
+:::info
+
+お客様が現場でデバイスを直接登録する方法については、<DocLink docId='platform/clue/add-device' />を参照してください。
+
+:::
+
+## デバイス登録
+
+ブランチ管理者のみがデバイスを登録できます。デバイスを登録する前に、デバイスのシリアル番号を確認してください。シリアル番号は、デバイス背面に貼付されたステッカーで確認できます。
+
+1. [CLUe Webポータル](https://clue.moon.supremainc.com)にログインしてください。
+
+2. 初期画面で、デバイスを登録するブランチを選択してください。
+
+3. 画面右上の <IcAirMore title='more' /> → <Cmd sid='settings_2' product='clue' />をクリックしてください。
+
+   <ProdImg src='/img/clue/add-device-settings.png' />
+
+4. 画面左側のサイドバーで <Cmd sid='device' product='clue' />をクリックしてください。
+
+   <ProdImg src='/img/clue/add-device-go-device-tap.png' />
+
+5. <Cmd sid='add_4' product='clue' /> セクションの <Cmd sid='device_id_s_n' product='clue' /> 入力フィールドにデバイスのシリアル番号を入力し、<Cmd sid='add' product='clue' /> ボタンをクリックしてください。
+
+   <ProdImg src='/img/clue/add-device-enter-id.png' />
+
+6. <Cmd sid='device_list' product='clue' />に追加したデバイスが表示されます。
+
+   <ProdImg src='/img/clue/add-device-list.png' />
+
+7. 編集モードを有効にするには、<Cmd sid='none_2' product='clue' /> フィールドをクリックし、<IcCLEdit title='edit' /> ボタンを選択してください。
+
+   <ProdImg src='/img/clue/add-device-list-enable-edit-mode.png' />
+
+8. デバイスを割り当てる <Cmd sid='distributor' product='clue' className='normal' />、<Cmd sid='place_group' product='clue' className='normal' />、<Cmd sid='place' product='clue' className='normal' />を選択してください。
+
+   <ProdImg src='/img/clue/add-device-list-set-place.png' />
+
+9. 選択した項目を適用するには、<IcCLCheck title='confirm' /> ボタンをクリックしてください。
+
+デバイス割り当ての成功メッセージが画面上部に表示されます。各フィールドをクリックすると、該当する <Cmd sid='distributor' product='clue' className='normal' />、<Cmd sid='place_group' product='clue' className='normal' />、<Cmd sid='place' product='clue' className='normal' />へ移動できる <IcCLMove title='move' /> ボタンが有効になります。ボタンをクリックすると、該当の場所へ移動した後、デバイスとドアを設定できます。
+
+<ProdImg src='/img/clue/add-device-complete.png' />
+
+デバイスを代理店またはスペースグループに割り当てた場合、その管理者がデバイスをスペースに割り当てる必要があります。割り当て方法については、<DocLink docId='platform/clue/add-device' />を参照してください。
+
+## テストスペースの設定
+
+サブスクリプションはデバイス数を基準にするため、テストデバイスを区別して合計から除外する必要があります。そのため、ブランチ管理者権限のユーザーは、プレース設定で特定のプレースを「テストプレース」に指定できます。
+
+1. [CLUe Webポータル](https://clue.moon.supremainc.com)にログインしてください。
+
+2. テストプレースとして指定するプレースを選択してください。
+
+3. 画面左側のサイドバーで <Cmd sid='settings' product='clue' /> → <Cmd sid='basic' product='clue' />をクリックしてください。
+
+   <ProdImg src='/img/clue/place-setting-basic-set-test-period.png' />
+
+4. 画面右上の <Cmd sid='setting_of_test_date' product='clue' />をクリックしてください。
+
+5. <Cmd sid='test_period' product='clue' /> ポップアップが表示されたら、テスト期間を設定してください。
+
+   <ProdImg src='/img/clue/place-setting-set-test-period-pop.png' />
+
+   期間制限なく使用するには、終了日を**9999.12.31 23:59**に設定してください。
+
+6. 設定を完了するには、<Cmd sid='ok' product='clue' /> ボタンをクリックしてください。
+
+プレースに属するすべてのデバイスが、デバイス一覧で赤色で表示され、テストデバイスとして区別されます。合計数量情報もあわせて確認できます。
+
+<ProdImg src='/img/clue/test-period-set-device-list.png' />

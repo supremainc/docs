@@ -22,10 +22,14 @@
     "escape_special_characters": 0,
     "ignore": [
       # "/docs/integration/**/*.mdx",
+      "/docs/integration/ccure/*.mdx",
       "/docs/integration/ccure/appendices.mdx",
-      "/docs/integration/genetec/appendices.mdx",
-      "/docs/integration/milestone/appendices.mdx",
       "/docs/integration/ccure/troubleshooting.mdx",
+      "/docs/integration/gallagher/*.mdx",
+      "/docs/integration/genetec/*.mdx",
+      "/docs/integration/genetec/appendices.mdx",
+      "/docs/integration/milestone/*.mdx",
+      "/docs/integration/milestone/appendices.mdx",
     ],
     "type": "mdx_v1"
   }

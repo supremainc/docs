@@ -1,0 +1,296 @@
+---
+id: devices
+title: Devices
+description: Describes how to search for and accept devices, open the device detail page, change network, SSL, and Wiegand settings, and run device commands such as reboot, resync, firmware upgrade, reset, and delete.
+keywords: [ Devices, Search Devices, Device-to-Server, Device Detail, Wiegand, Firmware Upgrade, Reset, Delete ]
+---
+
+Use **Devices** to search the network, accept devices that connect on their own, activate them, and open each device for setup and maintenance.
+
+<Image src='/img/integration/ccure/admin-guide/devices-list.png' className='none' width={800} alone />
+
+*Figure 3 — Devices list*
+
+## How devices join
+
+<Table>
+<Thead>
+<Row>
+<Th>Mode</Th>
+<Th>What happens</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Server to device**</Td>
+<Td>Device Hub searches the LAN. You select inactive devices and activate them.</Td>
+</Row>
+<Row>
+<Td>**Device to server**</Td>
+<Td>The device connects on its own. Pending devices appear under **Device-to-Server** until you accept them.</Td>
+</Row>
+</Tbody>
+</Table>
+
+Use the **All Devices** and **Device-to-Server** tabs to switch views. The Device-to-Server tab shows a count badge when devices are waiting for acceptance.
+
+## Search devices (server to device)
+
+The All Devices view lists every live device (LAN-discovered and already-accepted device-to-server). Use LAN search to discover devices on the subnet, then activate selected devices.
+
+1. Open **Devices**.
+
+2. Click **Search devices** (the button shows **Scanning…** while discovery runs).
+
+3. When scanning finishes, new or updated devices appear in the list. Newly found devices are inactive until you activate them.
+
+4. Select one or more inactive devices, then click **Activate selected**. The button can include a count when rows are selected.
+
+The Devices list does not have a **Deactivate** action. To take a device out of service, open it and use **Reset** or **Delete**.
+
+:::tip
+
+While you stay on the Devices page, Device Hub periodically searches again for offline devices that were activated earlier.
+
+:::
+
+### List columns
+
+The table includes Device ID, Model, Address, Status, Capabilities, Firmware, and **Sync**. The Sync column summarizes users, cards, biometrics, remaining users to sync, and failed users.
+
+If two **Server to device** devices share the same IP address, an **IP conflict** badge appears on those rows. Open a device and change **Network** so each device has a unique address. **Device to server** devices are not flagged: they dial Device Hub, so a shared reported IP is normal.
+
+## Accept pending devices (device to server)
+
+1. Open **Devices** and open the **Device-to-Server** tab.
+
+2. Note the **Gateway** address banner. That is where devices should dial (non-SSL port and SSL port). The same address and ports are listed under header **Servers**.
+
+3. Click **Refresh pending** to refresh the list.
+
+4. Under **Pending acceptance**, select one or more pending devices, then click **Accept selected**, or click **Accept all**.
+
+5. Accepted devices leave the pending list, appear under **Accepted**, and become active.
+
+The pending list shows whether each device is **On gateway** or **Not on gateway**. A device must have dialed the gateway recently before you can accept it.
+
+## Open a device
+
+1. In the list, click the device ID or name.
+
+2. The device detail page opens.
+
+<Image src='/img/integration/ccure/admin-guide/device-detail.png' className='none' width={800} alone />
+
+*Figure 4 — Device detail. Jump to includes Authentication, Card, Smart Card, and Wiegand. BioStar Card Type (CSN / EM4100 / NFC / BLE) is not a Device Hub screen.*
+
+## Device detail
+
+Use **Jump to** (or scroll) to move between sections:
+
+<Table>
+<Thead>
+<Row>
+<Th>Jump label</Th>
+<Th>What you can do</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Information**</Td>
+<Td>View identity fields. Edit **Name** and save. On RGB devices (Face + Extended Auth), toggle **Face extractor** to allow photo → face template extraction. If that field is missing in the database, it shows **On** until you save. **Auth / Card / Wiegand configured** show **Per-device** when this device has its own override; otherwise they are the last global Settings Apply.</Td>
+</Row>
+<Row>
+<Td>**Network**</Td>
+<Td>IP, subnet mask, gateway, port, DHCP, Use DNS, DNS server. Change values, then **Apply**.</Td>
+</Row>
+<Row>
+<Td>**Connection Mode**</Td>
+<Td>Device → Server vs Server → Device. Enter the hub address, then **Apply**. Enable or disable TLS on the device with **Enable SSL** / **Disable SSL**.</Td>
+</Row>
+<Row>
+<Td>**RS-485**</Td>
+<Td>Mode and baud. Change values, then **Apply**.</Td>
+</Row>
+<Row>
+<Td>**Time**</Td>
+<Td>Time zone (defaults to Device Hub server timezone) and sync-with-server. **Apply** to save, or **Cancel** to discard.</Td>
+</Row>
+<Row>
+<Td>**Authentication**</Td>
+<Td>Server matching, private auth, full access, timeouts, and Auth Mode. **Apply** stores a per-device configuration (Settings → Authentication → Apply to devices will skip this device). **Use global configuration** resumes Settings. The device must be online for Apply.</Td>
+</Row>
+<Row>
+<Td>**Card**</Td>
+<Td>CSN byte order, data type, and Use Wiegand format for this device (same fields as Settings → Card). **Apply** stores a per-device card configuration (Settings → Card / Smart Card → Apply to devices will skip this device). **Use global configuration** resumes Settings. Wiegand out format stays on the Wiegand section. Smart card byte order and format stay on **Smart Card**. The device must be online for Apply.</Td>
+</Row>
+<Row>
+<Td>**Smart Card**</Td>
+<Td>**Smart card byte order**, **Format ID**, and MIFARE keys for this device (same fields as Settings → Smart Card). **Format ID** is **MIFARE**. Layout stays on Settings. **Apply** uses the same per-device card lock as Card and pushes this form, including byte order. Keys are write-only. The device must be online for Apply.</Td>
+</Row>
+<Row>
+<Td>**Wiegand**</Td>
+<Td>Line options (mode, bypass, fail code, pulse, output source), this device's **Wiegand out format** (copied from its card formats), and Wiegand-port devices. **Apply** stores a per-device configuration (Settings → Wiegand → Apply to devices will skip this device). **Use global configuration** resumes the Settings library. **Search Wiegand devices** finds third-party devices on this port; **Add** / **Remove** registers them. User **Enroll Card** scans the Wiegand device ID, not the parent. The enroll dialog does not ask for **Card Data Format** — the device reports the format from the swipe. Formats and `card_config` on this device are used for decode when they are present.</Td>
+</Row>
+<Row>
+<Td>**Status**</Td>
+<Td>Section title **Status & Sync**: connection (Online/Offline), Biosync operation status (Idle, Syncing, Paused, and others), whether the device is activated, and capabilities.</Td>
+</Row>
+<Row>
+<Td>**Sync State**</Td>
+<Td>Sync stats (users/cards/biometrics on device) and **Failed users**. The Reason column is a short operator message (hover the row for the raw service error). If the device cannot store more people, the reason is that the device is full — not a communication failure.</Td>
+</Row>
+<Row>
+<Td>**Recent Events**</Td>
+<Td>Recent events from this device. Filter or search the list.</Td>
+</Row>
+</Tbody>
+</Table>
+
+Some builds also show **Display & Sound**. If that section is missing, it is disabled for this site.
+
+**Doors & Access Groups** on the device page is hidden in the default build (same as the Doors / Access Groups sidebar). Sync State does not show door or access-group push rows in that build.
+
+### Network tips
+
+* To set a static IP, turn **DHCP** off first.
+
+* Subnet mask and gateway are optional. Leave them blank to keep the values already on the device.
+
+* **Use DNS** and **DNS server** are separate from IP. Setting the DNS address does not turn DNS on. Use **Use DNS**, then **Apply**.
+
+* DNS can be changed while DHCP is on.
+
+* Connection mode and server address matter for device-to-server setups.
+
+* Activate or accept from the Devices list — not from the Network section.
+
+* Click **Apply** to send network changes. The device must be online.
+
+### Test DNS
+
+1. Confirm Settings → Biosync Service shows a service version that includes device DNS. Older builds reject Apply with a message to install the latest Biosync Service.
+
+2. Open an **online** device → **Network**.
+
+3. Enter a DNS IPv4 (for example **8.8.8.8**). Turn **Use DNS** on. Click **Apply**.
+
+4. Open **Monitoring**. **Set device DNS server** and **Enable device DNS** should show **Done**.
+
+5. If Apply fails because the service does not support DNS, install that Biosync Service build on the Device Hub PC and restart the service, then retry. Do not use CouchDB `set_values` for these fields.
+
+### Test SSL connection
+
+1. Open **Devices** → **Device-to-Server** and note **Port** and **SSL port** (same style; values come from Biosync Service `system.get_ports`).
+
+2. Open a live device → **Connection Mode**. **Use SSL** shows the current device state.
+
+3. Click **Enable SSL**. The device must be online. Wait until the button shows Applied (or an error if the G-SDK handshake fails).
+
+4. On the device, point Device → Server at the hub address and the **SSL port**. The device should come **online**.
+
+5. Click **Disable SSL** to revert, then use the non-SSL **Port** again.
+
+The UI does not write `use_ssl` to CouchDB itself. Biosync Service updates it only after `device.enable_ssl` / `device.disable_ssl` succeeds.
+
+### Wiegand (this page)
+
+1. Open the device → **Wiegand**. The badge shows **Global** or **Per-device**.
+
+2. Change line options, then **Apply**. Out pulse width / interval show **40 µs** and **10 000 µs** when the device still has factory **100 / 1000**. Apply writes those values to the device; opening the page does not. The device must be online. After Apply, Settings → Wiegand → Apply to devices skips this device.
+
+3. Choose **Wiegand out format** from this device's card formats (same ID is copied), then **Apply**. This is the one layout Wiegand output sends to a controller. BioStar 2 calls it **Single Format**. If it is not set, the controller does not receive the card event. Cancel discards the selection. That write uses `wiegand.set_config` and is independent of Settings → Card.
+
+4. Click **Use global configuration** to resume the Settings library. That request works while the device is offline; the global config is pushed on the next configuration cycle.
+
+5. Click **Search Wiegand devices** to find third-party devices on this device's Wiegand port, then **Add**. **Remove** unregisters a slave.
+
+Site-wide card keys and the default format library remain under Settings. After Apply, Biosync Service reads back `device.card_config` and `device.wiegand_config`. Enroll Card on a device uses that device copy when it is present:
+
+* **Settings** → **Card**: CSN byte order, data type, and **Use Wiegand format** (uses the Wiegand out format copied from **Settings** → **Wiegand**). You cannot turn Use Wiegand format on until a card format is selected as the Wiegand out format. This does not set the smart card **Format ID**. Click **Apply to devices**.
+
+* **Settings** → **Smart Card**: Smart card byte order, **Format ID** (**MIFARE**), MIFARE keys (primary, and secondary under the primary key), and enrollment layout. Click **Apply to devices** to push keys and smart card byte order. Layout is used only when writing Secure cards on **Users**; it is not pushed by Apply. The reader does not use the **Format ID** index.
+
+* **Settings** → **Wiegand**: Format library, Wiegand out format, and global Wiegand line options. Click **Apply to devices**. Devices with a per-device Wiegand override are skipped.
+
+Device Hub does not have a BioStar 2-style per-device **Card Type** panel (CSN / EM4100 / NFC / BLE toggles). Per-device CSN read settings are on **Card**. Smart card byte order, format, and keys are on **Smart Card**. Per-device **Wiegand out format** is on this Wiegand section. CSN byte order on the device is shown from `device.card_config` when Service has read it back.
+
+To enroll a card for a person, use **Users** → that user → **Credential** → **+ Card**. Register by Device does not ask for **Card Data Format** — the device reports the format from the swipe. That sets the credential on the user, not device policy.
+
+## Device commands
+
+Everyday commands stay in the device detail header: **Reboot** and **Pause** / **Sync**. **Resync Users** is on **Sync State**. **Firmware Upgrade**, **Reset**, and **Delete** are in **Caution Zone** at the bottom of the page. Scroll there on purpose. Use **Reset** or **Delete** from this page to take a device out of service. The Devices list only activates devices.
+
+### Reboot
+
+1. Open the device.
+
+2. Make sure it is **online**.
+
+3. Click **Reboot**, then confirm.
+
+4. Wait for the operation to finish. The device goes offline briefly, then comes back.
+
+### Pause / Sync
+
+Use **Pause** to skip the next sync cycle for debugging. The device stays connected and the status shows **Paused**. The button then becomes **Sync**; click it to resume automatic sync.
+
+Pause is blocked while the device is initializing, upgrading, or being deleted.
+
+### Resync Users
+
+**Failed users** lists people whose last push to this device failed. Use **Refresh** to reload the list.
+
+If Reason says the device is full and cannot store more users, the device reached its user capacity. Communication with the device succeeded. Remove unused users from the device (or **Resync Users** after you have reduced who should be on it), then wait for sync or retry the push. Hover the Reason cell if you need the original service error.
+
+Use **Resync Users** on **Sync State** when the device’s user list is wrong and a normal sync is not enough. Device Hub pauses the device, deletes every user on the device, then enrolls eligible users again. User records in Device Hub are not deleted.
+
+1. Open the device and go to **Sync State**.
+
+2. Make sure it is active and online (and not initializing, upgrading, or being deleted). Syncing devices can still resync.
+
+3. Click **Resync Users**, then confirm.
+
+4. Wait until sync finishes re-enrolling users. If clearing the device fails, status stays **Paused** — retry **Resync Users**.
+
+### Upgrade firmware
+
+1. Open the device, scroll to **Caution Zone**, and click **Firmware Upgrade**.
+
+2. Upload or confirm a firmware package for this device model (you can also upload packages under **Settings** → **Firmware**).
+
+3. Confirm the upgrade and wait until it finishes.
+
+If the header shows that the device needs a firmware upgrade, complete this step before relying on newer features.
+
+If status stays **Error** after the upgrade, the device had a connection error and nothing since then has cleared it. Open the device and click **Reboot**. It goes offline briefly, then comes back **Online**.
+
+### Reset
+
+:::caution
+
+Reset clears users and configuration on the device and prepares it for re-initialization. Network settings and device logs are kept.
+
+:::
+
+1. Open the device and scroll to **Caution Zone**.
+
+2. Make sure it is active and online (and not mid-upgrade, mid-sync, or being deleted).
+
+3. Click **Reset**, then confirm.
+
+4. Wait until the device finishes re-initializing.
+
+### Delete
+
+:::caution
+
+Delete disconnects the device, removes its synced users and logs, then deletes the device record from Device Hub. You may need to search or accept it again later. You cannot undo this from the app.
+
+:::
+
+1. Open the device and scroll to **Caution Zone**.
+
+2. Click **Delete**, then confirm.
+
+3. Status becomes **Deleting** while cleanup runs. You return to the device list.

@@ -1,14 +1,14 @@
 ---
 id: device-web-hook-settings
-title: Set Up Device Webhook
-description: This guide explains how to set up a webhook in the CLUe portal so the device sends real-time notifications to an external endpoint when a specified event occurs.
+title: Set Up Device Webhooks
+description: Learn how to set up a webhook in the CLUe portal so the device sends real-time notifications to an external endpoint when a specified event occurs.
 ---
 
 When you set up a webhook in the CLUe portal, the device sends real-time events to the endpoint you specify (an external server) when a specified event occurs. Use this feature for the following use cases.
 
-* Integration with a time and attendance system
+* Integration with a **time and attendance system**
 
-* Receive duplicated face detection events
+* Receiving **duplicated face detection** events
 
 You can also use it for various real-time, event-based integrations with systems.
 
@@ -20,7 +20,7 @@ You can also use it for various real-time, event-based integrations with systems
 
 :::info
 
-The following CLUe supported devices will also support webhooks.
+The following CLUe-supported devices will also support webhooks.
 
 * BioEntry W3, BioLite N2, X-Station 2, XPass 2
 
@@ -28,21 +28,21 @@ The following CLUe supported devices will also support webhooks.
 
 ## Key advantages
 
-* Send the device's real-time event notifications to an external system.
+* Sends the device's real-time event notifications to external systems.
 
-* Integrate with external systems easily through webhooks.
+* Integrates easily with external systems through webhooks.
 
 * Supports use cases such as time and attendance integration and security event monitoring.
 
-## Webhook settings
+## Set up a webhook
 
 1. Log in to the [CLUe web portal](https://clue.moon.supremainc.com).
 
-2. Go to the Place assigned to the device where you want to set up the webhook.
+2. Go to the Place that the device for the webhook is assigned to.
 
 3. Click <Cmd sid='device_2' product='clue' /> in the left sidebar.
 
-4. Select the device from the device list where you want to set up the webhook.
+4. In the device list, select the device to set up the webhook for.
 
    <ProdImg src='/img/clue/clue-fw-device-list.png' />
 
@@ -66,18 +66,18 @@ Webhooks use the **POST** method by default.
 </Step>
 <Step>
 
-### Endpoint URL settings
+### Set the endpoint URL
 
-* <Cmd>Online Event</Cmd>: An endpoint that sends real-time webhook calls when a specified event occurs while the device is online.
+* <Cmd>Online Event</Cmd>: Enter the endpoint that receives real-time webhook calls when a specified event occurs while the device is online.
 
-* <Cmd>Offline Event</Cmd>: An endpoint that sends a list of events that occurred while the device was offline, after it comes back online.
+* <Cmd>Offline Event</Cmd>: Enter the endpoint that receives a list of the events that occurred while the device was offline, after the device comes back online.
 
 </Step>
 <Step>
 
-### Header settings
+### Set headers
 
-Set the required keys or authentication values for the webhook server in the request headers. To add a header, click the <IcAdd /> button.
+Set the required keys or authentication values for the webhook server in the request headers. To add a header, click <IcAdd />.
 
 <ProdImg src='/img/clue/clue-place-device-webhook-header.png' />
 
@@ -86,14 +86,14 @@ Set the required keys or authentication values for the webhook server in the req
 
 ### Select trigger events
 
-Select the events that trigger webhook calls. In addition to the default selected events, you can also select events such as <Cmd sid='duplicated_face_fail_from_the_device' product='clue' />.
+Select the events that trigger webhook calls. In addition to the events selected by default, you can also select events such as <Cmd sid='duplicated_face_fail_from_the_device' product='clue' />.
 
 <ProdImg src='/img/clue/clue-place-device-webhook-event-type.png' />
 
 </Step>
 <Step>
 
-### Webhook field settings
+### Configure webhook fields
 
 To define the data the device sends, configure the **webhook fields**.
 
@@ -101,7 +101,7 @@ To define the data the device sends, configure the **webhook fields**.
 
 * <Cmd sid='auto_fields' product='clue' />: Indicates the type of data set the device can send.
 
-* <Cmd>nonString</Cmd>: Refers to data types that do not use quotation marks (`""`), such as Boolean and int.
+* <Cmd>nonString</Cmd>: Refers to data types that are not enclosed in quotation marks (`""`), such as Boolean and int.
 
 After selecting the required data fields, you can preview the webhook payload in the <Cmd sid='preview' product='clue' /> panel.
 
@@ -118,7 +118,7 @@ After completing the settings, you can run <Cmd sid='test_call' product='clue' /
 
 :::info
 
-A test call lets you check the structure and format of data sent directly from the browser to the configured endpoint, not the actual device.
+A test call lets you check the structure and format of the data that the configured endpoint receives directly from the browser, not from the actual device.
 
 :::
 

@@ -1,30 +1,30 @@
 ---
 id: clue-api-guide
 title: Guía de la API CLUe
-description: Esta guía proporciona la información básica necesaria para usar la API CLUe, incluida la forma de emitir claves de API, los formatos de solicitud y respuesta, los códigos de error y los límites de velocidad.
+description: Aprende los conceptos básicos para usar la API de CLUe, incluido cómo emitir claves de API, los formatos de solicitud y respuesta, los códigos de error y los límites de velocidad.
 ---
 
-Este documento ayuda a integrar rápidamente y con facilidad la API CLUe de Suprema. Esta guía proporciona la información básica necesaria para usar la API CLUe, desde la forma de emitir claves de API hasta los formatos de solicitud y respuesta, los códigos de error y los límites de velocidad. La API CLUe funciona con las setting del portal CLUe de Suprema. Si no tiene una cuenta del portal CLUe, solicite una primero.
+Aprende a integrar con la API de Suprema CLUe de forma rápida y sencilla. Encuentra la información básica que necesitas para usar la API de CLUe, desde la emisión de claves de API hasta los formatos de solicitud y respuesta, los códigos de error y los límites de velocidad. La API de CLUe funciona con la configuración del portal web de Suprema CLUe. Si no tienes una cuenta del portal web de CLUe, solicita una primero.
 
 <NextStep notitle>
 <NextItem to='pathname:///developer/clue'>
 
-Obtenga más información sobre el uso de la API CLUe.
+Obtén más información sobre el uso de la API CLUe.
 
 </NextItem>
 </NextStep>
 
 ## Qué es una clave de API
 
-Se requiere una clave de API para llamar a la API CLUe. Puede emitir una desde el menú de administrador para el grupo de lugares. La API CLUe requiere una clave de API como token Bearer en el encabezado de la solicitud. Puede emitir y administrar claves de API en el [portal CLUe](https://clue.moon.supremainc.com/login).
+Se requiere una clave de API para llamar a la API CLUe. Puedes emitir una desde el menú de administrador del Place group. La API de CLUe requiere una clave de API como token Bearer en el encabezado de la solicitud. Puedes emitir y administrar claves de API en el [portal web de CLUe](https://clue.moon.supremainc.com/login).
 
-Para registrarse, obtenga una invitación de un administrador de nivel superior o de un administrador en el mismo grupo de lugares.
+Para registrarte, obtén una invitación de un administrador de nivel superior o de un administrador del mismo Place group.
 
 :::note
 
-**Qué son Place y Place group?**
+**¿Qué son un Place y un Place group?**
 
-Como CLUe admite un sistema multicliente, un **Place** se refiere a una unidad independiente, como una empresa o Branch, y un **Place group** es un concepto de nivel superior que administra varios Places en conjunto.
+Como CLUe admite un sistema multicliente, un **Place** se refiere a una unidad independiente, como una empresa o una sucursal, y un **Place group** es una unidad de nivel superior que agrupa varios Places.
 
 :::
 
@@ -36,13 +36,13 @@ import IssueAPI from './_clue-issue-api.mdx';
 
 ### URL base
 
-La URL base para todas las solicitudes de API es `https://api.moon.supremainc.com/v1`. Envíe todas las solicitudes de API por HTTPS.
+La URL base para todas las solicitudes de API es `https://api.moon.supremainc.com/v1`. Envía todas las solicitudes de API por HTTPS.
 
-La API CLUe sigue los principios RESTful tanto como es posible y ejecuta la mayoría de las operaciones en páginas y recursos de base de datos con solicitudes `GET`, `POST`, `PATCH` y `DELETE`. Tanto el cuerpo de la solicitud como el de la respuesta están codificados en JSON.
+La API de CLUe sigue los principios RESTful en la medida de lo posible y utiliza solicitudes `GET`, `POST`, `PATCH` y `DELETE` para la mayoría de las operaciones en páginas y recursos de base de datos. Tanto el cuerpo de la solicitud como el de la respuesta están codificados en JSON.
 
 ### Respuesta correcta de la API
 
-Cuando la respuesta se completa con éxito, se devuelve el siguiente estado.
+Cuando una solicitud se realiza correctamente, la API devuelve el siguiente código de estado.
 
 Código de estado HTTP: `200`
 
@@ -55,7 +55,7 @@ Código de estado HTTP: `200`
 
 ### Respuesta fallida de la API
 
-Cuando la respuesta falla, se devuelve uno de los siguientes estados.
+Cuando una solicitud falla, la API devuelve uno de los siguientes códigos de estado.
 
 Código de estado HTTP: `400` / `500`
 

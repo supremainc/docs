@@ -1,0 +1,81 @@
+---
+id: ig-introduction
+title: 概要
+description: 前提条件とインストール手順を含め、C•CURE Connector for Device Hub のインストーラを紹介します。
+keywords:
+  - C-CURE Connector
+  - 概要
+  - 使用前に
+  - インストール手順
+---
+
+本ガイドでは、C•CURE Connector for Device Hub バージョン 0.0.3.38 のセットアップウィザードと、インストール後の基本的な Windows サービス制御について説明します。付属のスクリーンショットに沿って、付属の Suprema Device Hub Administrator Guide と同じ簡潔な管理者向けガイドのスタイルで説明します。
+
+インストーラでは、インストールパス、オプションのタスク、Device Hub の接続情報、およびコネクタで使用する C•CURE オペレータを収集します。最終インストール手順の前に、宛先フォルダを表示して確認できるようにします。インストール後、コネクタサービスは Windows サービスから開始または停止できます。
+
+## 使用前に
+
+コネクタをインストールする前に、C•CURE Administration（Configuration → Operator）で Administrator オペレータの Basic パスワードを設定してください。インストーラに入力できるよう、Device Hub サーバーアドレス、コネクタの資格情報、および同じ C•CURE オペレータのパスワードを用意してください。 HTTPS を使用する場合は、インストーラで選択できるよう、ルート CA 証明書も用意してください。
+
+C•CURE 9000 Admin Workstation で Configuration を開き、Operator を選択して Administrator を編集します。 General タブの Operator Authentication → Basic でサーバーパスワードを入力して確認し、Save and Close をクリックします。
+
+<Image src='/img/integration/ccure/connector/ccure-administrator-basic-password.png' width={800} alone />
+
+*図 - C•CURE で Administrator Basic のパスワードを設定（インストール前）*
+
+1. Admin Workstation で Configuration を開きます。
+
+2. Operator を選択し、Administrator を開きます。
+
+3. General タブの Operator Authentication → Basic で Password と Confirm Password を入力します。
+
+4. Save and Close をクリックします。
+
+5. 後ほどインストーラの C•CURE Operator ページで、同じオペレータ名とパスワードを使用します。
+
+## インストール手順
+
+<Table>
+<Thead>
+<Row>
+<Th>手順</Th>
+<Th>画面 / 目的</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>1</Td>
+<Td>宛先フォルダを選択します。</Td>
+</Row>
+<Row>
+<Td>2</Td>
+<Td>任意のデスクトップショートカットの作成とサービス起動タスクを選択します。</Td>
+</Row>
+<Row>
+<Td>3</Td>
+<Td>既存のコネクタ設定を保持するかどうかを選択します。</Td>
+</Row>
+<Row>
+<Td>4</Td>
+<Td>Device Hub の接続設定（HTTP または HTTPS）を入力し、Next をクリックする前に正しいパスワードでテストします。</Td>
+</Row>
+<Row>
+<Td>5</Td>
+<Td>CrossFire ValidateCustomUser に使用する C•CURE オペレータを入力します。起動時の検証をスキップする場合は空欄のままにします。</Td>
+</Row>
+<Row>
+<Td>6</Td>
+<Td>インストール先を確認し、インストールを開始します。</Td>
+</Row>
+<Row>
+<Td>7</Td>
+<Td>インストール後、services.msc を開き、必要に応じて C•CURE Connector for Device Hub サービスを開始または停止します。</Td>
+</Row>
+</Tbody>
+</Table>
+
+:::info
+
+スクリーンショットに表示されているホスト名、ポート、ユーザー名、パス、その他の値は、提供されているインストーラー画面で取得した値です。ご使用の環境に必要な値を使用してください。
+
+:::

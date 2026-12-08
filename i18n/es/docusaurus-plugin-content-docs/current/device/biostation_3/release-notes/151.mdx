@@ -49,7 +49,7 @@ Release<Separator/>2026-09-22
 1. Administrator authentication failed event occurring when controlling a door while in **Auth Fail Lockout**. <Badge>1.5.0</Badge>
 
     {/* <Jira num='BS3FW-2476' /> [Auth Fail Lockout-2차 잠금 Off] 2차 Admin AuthFailLockOut 잠금 상태에서  2차 잠금을 Off 시 1차 잠금으로 동작이 안되고, 2차 잠금 상태를 유지 하는 현상 - 발생버전 : V1.5.0 */}
-1. Second-stage lock remaining instead of switching to the first stage when **2nd Lockout Duration** is turned off during a second-stage **Auth Fail Lockout**. <Badge>1.5.0</Badge>
+1. Second-stage lock not being released when **2nd Lockout Duration** is disabled during a second-stage **Auth Fail Lockout**. <Badge>1.5.0</Badge>
 
     {/* <Jira num='BS3FW-2472' /> AuthFailLock 상태에서 Unlock 시 ID+PIN으로 인증 성공이 되면서 AuthFailLock이 해제되는 현상 - 발생버전 : V1.5.0 */}
 1. Authentication being processed as successful and releasing the lock when unlocking **Auth Fail Lockout**. <Badge>1.5.0</Badge>

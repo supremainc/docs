@@ -1,0 +1,153 @@
+---
+id: users
+title: Users
+description: Describes how to find users, edit user information, and enroll PIN, fingerprint, face, card, and QR credentials, including enrollment from ACM plugin personnel pages.
+keywords: [ Users, Credential, PIN, Fingerprint, Face, Card, QR, ACM Plugin ]
+---
+
+Use **Users** to open people already in the system, update their details, and enroll credentials (PIN, card, fingerprint, face, QR).
+
+On most sites, people are created by the ACM connector. Device Hub is used to update them and enroll credentials.
+
+Some builds also allow creating and deleting users from the app (**+ Add user** on the list, **Delete selected**, and **Delete user** on the person page). Default builds hide those actions because the ACM creates people.
+
+The user page currently shows **Information** and **Credential** sections. **Permission** (access groups) is hidden in the default build.
+
+The Users list has ID, name, validity, and credentials. It does not show an Access Group column.
+
+<Image src='/img/integration/ccure/admin-guide/users-list.png' className='none' width={800} alone />
+
+*Figure 5 — Users list*
+
+## User list
+
+1. Open **Users**.
+
+2. Search by ID or name if you need to narrow the list.
+
+3. Optionally turn on the **Photo error** filter to show only people whose profile photo failed face template extraction (`photo_error` set).
+
+4. Click a row to open that person.
+
+## User detail
+
+<Image src='/img/integration/ccure/admin-guide/user-detail.png' className='none' width={800} alone />
+
+*Figure 6 — User detail*
+
+Open someone from the list. Use **Jump to** to move between **Information** and **Credential**.
+
+### Information
+
+<Table>
+<Thead>
+<Row>
+<Th>Item</Th>
+<Th>Description</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Photo**</Td>
+<Td>Upload a profile photo (JPG / PNG / WEBP). After upload, the service may build a face template when a face-capable device is available. If that stalls or fails, click **Retry face extraction**. You can also **Replace photo** or **Remove**.</Td>
+</Row>
+<Row>
+<Td>**User ID**</Td>
+<Td>Set when the person was created — cannot be changed later.</Td>
+</Row>
+<Row>
+<Td>**Name**</Td>
+<Td>When a connector is registered, the name cannot be changed. When no connector is registered, edit the name and save.</Td>
+</Row>
+<Row>
+<Td>**Period start / end**</Td>
+<Td>Optional validity window. Leave a side empty for no limit; the reader shows that empty side as 1970-01-01. After a date is set, you can change it to another day, but you cannot clear it. Outside this window, the person cannot authenticate.</Td>
+</Row>
+</Tbody>
+</Table>
+
+### Credential
+
+Enroll authentication factors under **Credential**.
+
+#### PIN
+
+1. Open **Credential** → **PIN**.
+
+2. Enter a PIN (at least four digits) and confirm it.
+
+3. Click **Save PIN**.
+
+#### Auth Mode
+
+Choose how this person authenticates (card only, card + fingerprint, and other modes listed on screen).
+
+#### Fingerprint
+
+1. Open **Fingerprint** and click **+ Fingerprint** (or open an existing slot).
+
+2. Pick an online fingerprint-capable device.
+
+3. Set **Quality** (range **20–90**, default **60**). Templates below this score are rejected at enrollment. The site default is **Settings** → **Fingerprint** → **Minimum quality**.
+
+4. Choose a finger slot. Click **Scan**, place the same finger on the device twice, then click **Enroll**.
+
+5. If this person has no card, **Create a virtual card** is at the bottom right, before **Cancel** and **Enroll**, and it is checked. Leave it checked to add a card number with the fingerprint. Clear it to enroll the fingerprint only. The checkbox is hidden when the person already has a card. Hover the **i** icon beside it: when authenticated, the device may need to send a card number to the controller. You can also add a card to this user later.
+
+6. Use **Delete** to clear a slot, or **+ Add** for another finger (within the allowed slots).
+
+7. Click **Cancel** to close without saving a scan that is not enrolled yet.
+
+#### Face
+
+1. Open **Face**.
+
+2. Pick an online face-capable device.
+
+3. Start the scan and follow the on-screen guidance.
+
+4. If this person has no card, **Create a virtual card** is at the bottom right, before **Cancel** and **Scan**, and it is checked. Leave it checked to add a card number with the face. Clear it to enroll the face only. The checkbox is hidden when the person already has a card. Hover the **i** icon beside it: when authenticated, the device may need to send a card number to the controller. You can also add a card to this user later.
+
+5. You can also enroll face from a profile photo under **Information** on BioStation 3 and BioEntry W3. That photo path does not create a FaceStation F2 template.
+
+**FaceStation F2** uses face templates version 2. A face enrolled on an FSF2 works on BioStation 3, but a face enrolled on BioStation 3 is not authenticated on an FSF2. The FSF2 can show success to identify the user, but not authenticated. Select the FaceStation F2 as the scanner and enroll the face again on that device. The enroll dialog shows this reminder when an FSF2 is selected.
+
+#### Card
+
+1. Open **Card** and click **+ Card**.
+
+2. Choose **Card Type**: **CSN**, **Wiegand**, or **Smart Card**. **Smart Card** enrolls a **Secure Credential Card**. Then choose **Register by Device**, **Enter Manually**, or **Assign Card**. Secure Credential uses **Register by Device** only. Device Hub does not offer a separate read of data already encoded inside the chip.
+
+3. For **Register by Device**, pick an online device and scan when prompted. For **Wiegand**, pick the Wiegand-port device (for example an N2 on a BS3 **Wiegand In**), not the parent. Scan uses that Wiegand ID; choosing the parent opens the parent's enroll panel. Do not choose a **Card Data Format** — the device reports the format from the swipe.
+
+4. For **Enter Manually** on a Wiegand card, choose **Card Data Format**, then enter Facility Code and Card ID as the format requires.
+
+5. For Secure smart cards, set the smart card layout under **Settings** → **Smart Card** first, then erase and write as the screen directs. Some layouts also need fingerprints. The card is saved on the person.
+
+6. To remove a card from the person, click **Delete** on that card row.
+
+Device card format is configured under **Settings** → **Card** (CSN byte order, data type, Use Wiegand format), **Settings** → **Smart Card** (smart card byte order, Format ID, keys, and layout), and **Settings** → **Wiegand**, then **Apply to devices**. After that, Biosync Service stores `device.card_config` and `device.wiegand_config`. **+ Card** uses the selected device's Wiegand formats and CSN byte order when those fields are present; otherwise it uses Settings. Per-device Wiegand out format is on **Devices** → that device → **Wiegand**. This flow assigns a credential to the person.
+
+If a scan does not return usable data, scan again. Clear incomplete or bad card entries before retrying a slot.
+
+#### QR / Barcode
+
+1. Open **QR / Barcode**.
+
+2. Create a BioStar-style or generic QR credential as shown on screen.
+
+3. Click **Issue QR**.
+
+#### Security Level
+
+Change the 1:1 matching security level if your site needs something stronger or weaker than the device default.
+
+## Enrolling in a separate window
+
+On the Desktop Client, fingerprint, face, card, or QR enrollment may open in its own window. In a browser, the same flow usually opens as a dialog. Finish the prompts, then close the window or dialog. The user page updates when enrollment succeeds.
+
+## ACM plugin (personnel page) {/* #acm-plugin */}
+
+C-CURE, Genetec, and other ACM plugins can open Device Hub in a personnel webview for one person (no app header or sidebar). That page is the same **Credential** section as **Users**.
+
+You can enroll PIN, fingerprint, face, and cards there. For cards, use **+ Card** to enroll and **Delete** to remove a card from the person — the same actions as on the Desktop Client user page.

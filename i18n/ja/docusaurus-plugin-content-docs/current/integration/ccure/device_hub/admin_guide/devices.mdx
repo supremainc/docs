@@ -1,0 +1,304 @@
+---
+id: devices
+title: デバイス
+description: デバイスの検索と受け入れ、デバイス詳細ページの表示、ネットワーク、SSL、Wiegand 設定の変更、ならびに再起動、再同期、ファームウェアアップグレード、リセット、削除などのデバイスコマンドの実行方法を説明します。
+keywords:
+  - デバイス
+  - デバイス検索
+  - Device-to-Server
+  - デバイス詳細
+  - Wiegand
+  - ﾌｧｰﾑｳｪｱ ｱｯﾌﾟｸﾞﾚｰﾄﾞ
+  - リセット
+  - 削除
+---
+
+**Devices** を使用してネットワークを検索し、自動的に接続してきたデバイスを受け入れ、アクティブ化し、各デバイスを開いてセットアップとメンテナンスを行います。
+
+<Image src='/img/integration/ccure/admin-guide/devices-list.png' className='none' width={800} alone />
+
+*図3 — デバイス一覧*
+
+## デバイスの参加方法
+
+<Table>
+<Thead>
+<Row>
+<Th>モード</Th>
+<Th>内容</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**サーバーからデバイスへ**</Td>
+<Td>Device Hub が LAN を検索します。非アクティブなデバイスを選択してアクティブ化します。</Td>
+</Row>
+<Row>
+<Td>**デバイスからサーバーへ**</Td>
+<Td>デバイスが自動的に接続します。受け入れるまで、保留中のデバイスは **Device-to-Server** の下に表示されます。</Td>
+</Row>
+</Tbody>
+</Table>
+
+**All Devices** と **Device-to-Server** タブを使用して表示を切り替えます。デバイスが受け入れ待ちのとき、Device-to-Server タブにはカウントバッジが表示されます。
+
+## デバイスを検索（サーバーからデバイスへ）
+
+All Devices ビューには、稼働中のすべてのデバイス（LAN で検出されたデバイスと、すでに受け入れ済みの Device-to-Server のデバイス）が一覧表示されます。 LAN 検索を使用してサブネット上のデバイスを検出し、選択したデバイスをアクティブ化します。
+
+1. **Devices** を開きます。
+
+2. **Search devices** をクリックします（検出の実行中は、ボタンに **Scanning…** と表示されます）。
+
+3. スキャンが完了すると、新規または更新されたデバイスが一覧に表示されます。新しく検出されたデバイスは、アクティブ化するまで非アクティブのままです。
+
+4. 一つ以上の非アクティブなデバイスを選択し、**Activate selected** をクリックします。行が選択されている場合、ボタンに件数が含まれることがあります。
+
+Devices 一覧には **Deactivate** アクションがありません。デバイスを運用から外すには、デバイスを開き、**Reset** または **Delete** を使用します。
+
+:::tip
+
+Devices ページにいる間、Device Hub は以前にアクティブ化したオフラインのデバイスを定期的に再検索します。
+
+:::
+
+### 一覧の列
+
+この表には、Device ID、Model、Address、Status、Capabilities、Firmware、**Sync** が含まれます。 Sync 列には、ユーザー、カード、バイオメトリクス、同期待ちのユーザー、失敗したユーザーが要約表示されます。
+
+二台の **Server to device** デバイスが同じ IP アドレスを共有している場合、それらの行に **IP conflict** バッジが表示されます。デバイスを開いて **Network** を変更し、各デバイスが一意のアドレスを持つようにします。 **Device to server** デバイスにはフラグは表示されません：デバイスは Device Hub に接続するため、報告される IP が共有されていても正常です。
+
+## 保留中のデバイス（device to server）を承認する
+
+1. **Devices** を開き、**Device-to-Server** タブを開きます。
+
+2. **Gateway** アドレスのバナーを確認します。そこがデバイスが接続すべき先です（非 SSL ポートと SSL ポート）。同じアドレスとポートは、ヘッダー **Servers** の下にも一覧表示されます。
+
+3. **Refresh pending** をクリックして、一覧を更新します。
+
+4. **Pending acceptance** の下で、保留中のデバイスを一台以上選択してから **Accept selected** をクリックするか、**Accept all** をクリックします。
+
+5. 承認されたデバイスは保留一覧から消え、**Accepted** の下に表示され、アクティブになります。
+
+保留一覧には、各デバイスが **On gateway** か **Not on gateway** かが表示されます。デバイスを承認するには、事前にデバイスが最近ゲートウェイへ接続している必要があります。
+
+## デバイスを開く
+
+1. 一覧で、デバイス ID または名前をクリックします。
+
+2. デバイスの詳細ページが開きます。
+
+<Image src='/img/integration/ccure/admin-guide/device-detail.png' className='none' width={800} alone />
+
+*図4 — デバイスの詳細。 Jump to には Authentication、Card、Smart Card、Wiegand が含まれます。 BioStar Card Type (CSN / EM4100 / NFC / BLE) は Device Hub の画面ではありません。*
+
+## デバイス詳細
+
+**Jump to**（またはスクロール）を使用して、セクション間を移動します：
+
+<Table>
+<Thead>
+<Row>
+<Th>ジャンプラベル</Th>
+<Th>できること</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Information**</Td>
+<Td>識別情報フィールドを表示します。 **Name** を編集して保存します。 RGB デバイス（Face + Extended Auth）では、**Face extractor** を切り替えて、写真 → 顔テンプレートの抽出を許可します。そのフィールドがデータベースに存在しない場合、保存するまで **On** と表示されます。このデバイスに独自の上書き設定がある場合、**Auth / Card / Wiegand configured** は **Per-device** を表示します。そうでない場合は、最後にグローバル設定の Settings で Apply した内容が表示されます。</Td>
+</Row>
+<Row>
+<Td>**Network**</Td>
+<Td>IP、サブネットマスク、ゲートウェイ、ポート、DHCP、Use DNS、DNS server。値を変更してから、**Apply** をクリックします。</Td>
+</Row>
+<Row>
+<Td>**Connection Mode**</Td>
+<Td>Device → Server と Server → Device のどちらかです。ハブのアドレスを入力してから、**Apply** をクリックします。 **Enable SSL** / **Disable SSL** で、デバイス上の TLS を有効化または無効化します。</Td>
+</Row>
+<Row>
+<Td>**RS-485**</Td>
+<Td>モードとボーレート。値を変更してから、**Apply** をクリックします。</Td>
+</Row>
+<Row>
+<Td>**Time**</Td>
+<Td>タイムゾーン（既定では Device Hub サーバーのタイムゾーン）および sync-with-server。保存するには **Apply**、破棄するには **Cancel** をクリックします。</Td>
+</Row>
+<Row>
+<Td>**Authentication**</Td>
+<Td>サーバーマッチング、private auth、full access、タイムアウト、Auth Mode。 **Apply** はデバイスごとの設定を保存します（Settings → Authentication → Apply to devices ではこのデバイスはスキップされます）。 **Use global configuration** を選択すると、Settings に戻ります。 Apply を実行するには、デバイスがオンラインである必要があります。</Td>
+</Row>
+<Row>
+<Td>**Card**</Td>
+<Td>CSN のバイトオーダー、データタイプ、およびこのデバイスで Use Wiegand format を使用する設定（Settings → Card と同じフィールド）。 **Apply** はデバイスごとのカード設定を保存します（Settings → Card / Smart Card → Apply to devices ではこのデバイスはスキップされます）。 **Use global configuration** を選択すると、Settings に戻ります。 Wiegand out format は Wiegand セクションに残ります。スマートカードのバイトオーダーとフォーマットは **Smart Card** に残ります。 Apply を実行するには、デバイスがオンラインである必要があります。</Td>
+</Row>
+<Row>
+<Td>**Smart Card**</Td>
+<Td>このデバイスの **Smart card byte order**、**Format ID**、および MIFARE キー（Settings → Smart Card と同じフィールド）。 **Format ID** は **MIFARE** です。 Layout は Settings に残ります。 **Apply** は Card と同じデバイスごとのカードロックを使用し、バイトオーダーを含めてこのフォームの内容を反映します。キーは書き込み専用です。 Apply を実行するには、デバイスがオンラインである必要があります。</Td>
+</Row>
+<Row>
+<Td>**Wiegand**</Td>
+<Td>ラインオプション（mode、bypass、fail code、pulse、output source）、このデバイスの **Wiegand out format**（カードフォーマットからコピー）、および Wiegand ポートのデバイス。 **Apply** はデバイスごとの設定を保存します（Settings → Wiegand → Apply to devices ではこのデバイスはスキップされます）。 **Use global configuration** を使用すると、Settings ライブラリを再開します。 **Search Wiegand devices** はこのポート上のサードパーティ製デバイスを検出します。**Add** / **Remove** でそれらを登録します。ユーザーの **Enroll Card** では、親デバイスではなく Wiegand デバイス ID をスキャンします。登録ダイアログでは **Card Data Format** は要求されません。デバイスがスワイプからフォーマットを報告します。このデバイスに存在する場合、フォーマットと `card_config` はデコードに使用されます。</Td>
+</Row>
+<Row>
+<Td>**Status**</Td>
+<Td>セクションタイトル **Status & Sync**：接続（Online/Offline）、Biosync の動作ステータス（Idle、Syncing、Paused など）、デバイスが有効化されているかどうか、および対応機能。</Td>
+</Row>
+<Row>
+<Td>**Sync State**</Td>
+<Td>同期統計（デバイス上のユーザー/カード/生体認証）および **Failed users**。 Reason 列は、短いオペレーター向けメッセージです（生のサービスエラーは行にカーソルを合わせると表示されます）。デバイスがこれ以上人数を保存できない場合、理由は通信障害ではなくデバイスが満杯であるためです。</Td>
+</Row>
+<Row>
+<Td>**Recent Events**</Td>
+<Td>このデバイスの最近のイベント。一覧をフィルタリングまたは検索します。</Td>
+</Row>
+</Tbody>
+</Table>
+
+ビルドによっては **Display & Sound** も表示されます。そのセクションがない場合、このサイトでは無効になっています。
+
+デバイスページの **Doors & Access Groups** はデフォルトのビルドでは非表示です（Doors / Access Groups サイドバーと同じです）。そのビルドでは、Sync State にドアまたはアクセスグループのプッシュ行は表示されません。
+
+### ネットワークのヒント
+
+- 固定 IP を設定するには、最初に **DHCP** をオフにします。
+
+- サブネットマスクとゲートウェイは任意です。空欄のままにすると、デバイスにすでに設定されている値が維持されます。
+
+- **Use DNS** と **DNS server** は IP とは別です。 DNS アドレスを設定しても DNS はオンになりません。まず **Use DNS** を選択し、次に **Apply** をクリックします。
+
+- DHCP がオンのままでも DNS は変更できます。
+
+- デバイスからサーバーへの構成では、接続モードとサーバーアドレスが重要です。
+
+- 有効化または受け入れは Devices リストから行い、Network セクションからは行わないでください。
+
+- ネットワークの変更を送信するには **Apply** をクリックします。デバイスはオンラインである必要があります。
+
+### DNSのテスト
+
+1. Confirm Settings → Biosync Service で、デバイス DNS を含むサービスバージョンが表示されることを確認します。古いビルドでは Apply が拒否され、最新の Biosync Service をインストールするよう求めるメッセージが表示されます。
+
+2. **オンライン**のデバイスを開き、**Network** を選択します。
+
+3. DNS IPv4（例：**8.8.8.8**）を入力します。 **Use DNS** をオンにします。 **Apply** をクリックします。
+
+4. **Monitoring**を開きます。 **Set device DNS server** と **Enable device DNS** が **Done** と表示されるはずです。
+
+5. サービスが DNS をサポートしていないために Apply が失敗する場合は、該当する Biosync Service ビルドを Device Hub PC にインストールしてサービスを再起動し、その後再試行してください。これらのフィールドに CouchDB `set_values` を使用しないでください。
+
+### SSL接続のテスト
+
+1. **Devices** → **Device-to-Server** を開き、**Port** と **SSL port** をメモします（形式は同じで、値は Biosync Service の `system.get_ports` から取得されます）。
+
+2. 稼働中のデバイスを開き、**Connection Mode** を選択します。 **Use SSL** に現在のデバイス状態が表示されます。
+
+3. **Enable SSL** をクリックします。デバイスはオンラインである必要があります。ボタンが Applied と表示されるまで待ちます（G-SDK のハンドシェイクに失敗した場合はエラーが表示されます）。
+
+4. デバイス側で、Device → Server をハブのアドレスと **SSL port** に設定します。デバイスが **オンライン** になるはずです。
+
+5. 元に戻すには **Disable SSL** をクリックし、その後は非 SSL の **Port** を再度使用します。
+
+UI 自体は `use_ssl` を CouchDB に書き込みません。 Biosync Service は、`device.enable_ssl` / `device.disable_ssl` が成功した後にのみ更新します。
+
+### Wiegand（このページ）
+
+1. デバイスを開き、**Wiegand** を選択します。バッジには **Global** または **Per-device** と表示されます。
+
+2. ラインオプションを変更し、その後 **Apply** をクリックします。デバイスが工場出荷時の **100 / 1000** のままの場合、Out pulse width / interval には **40 µs** と **10 000 µs** が表示されます。 **Apply** はそれらの値をデバイスに書き込みますが、ページを開くだけでは書き込まれません。デバイスはオンラインである必要があります。 **Apply** の後、Settings → Wiegand → Apply to devices はこのデバイスをスキップします。
+
+3. このデバイスのカード形式から **Wiegand out format** を選択し（同じ ID がコピーされます）、次に **Apply** をクリックします。これは、Wiegand 出力がコントローラーに送信する唯一のレイアウトです。 BioStar 2 ではこれを **Single Format** と呼びます。設定されていない場合、コントローラはカードイベントを受信しません。 **Cancel** は選択内容を破棄します。この書き込みは `wiegand.set_config` を使用し、Settings → Card とは独立しています。
+
+4. **Use global configuration** をクリックして、Settings ライブラリの使用に戻します。そのリクエストはデバイスがオフラインでも機能します。グローバル設定は次回の構成サイクルでプッシュされます。
+
+5. **Search Wiegand devices** をクリックして、このデバイスの Wiegand ポート上のサードパーティ製デバイスを検出し、次に **Add** をクリックします。 **Remove** はスレーブの登録を解除します。
+
+サイト全体のカードキーと既定のフォーマットライブラリは Settings に残ります。 **Apply** の後、Biosync Service は `device.card_config` と `device.wiegand_config` を読み戻します。デバイスで Enroll Card を実行すると、そのデバイスのコピーが存在する場合はそれが使用されます：
+
+- **Settings** → **Card**：CSN のバイト順、データ型、そして **Use Wiegand format**（**Settings** → **Wiegand** からコピーした Wiegand out format を使用）。 Wiegand out format としてカード形式を選択するまでは、Use Wiegand format をオンにできません。これではスマートカードの **Format ID** は設定されません。 **Apply to devices** をクリックします。
+
+- **Settings** → **Smart Card**：スマートカードのバイト順、**Format ID**（**MIFARE**）、MIFARE キー（プライマリ、およびプライマリキー配下のセカンダリ）、およびエンロール用レイアウト。 **Apply to devices** をクリックして、キーとスマートカードのバイト順をプッシュします。レイアウトは **Users** で Secure カードを書き込む場合にのみ使用され、Apply によってプッシュされません。リーダーは **Format ID** のインデックスを使用しません。
+
+- **Settings** → **Wiegand**：フォーマットライブラリ、Wiegand out format、およびグローバルな Wiegand ラインオプション。 **Apply to devices** をクリックします。デバイスごとの Wiegand 上書き設定があるデバイスはスキップされます。
+
+Device Hub には、BioStar 2 のようなデバイスごとの **Card Type** パネル（CSN / EM4100 / NFC / BLE のトグル）はありません。デバイスごとのCSN読み取り設定は **Card** にあります。スマートカードのバイト順、フォーマット、キーは **Smart Card** にあります。デバイスごとの **Wiegand out format** は、このWiegandセクションにあります。 Service が読み戻した後、デバイス上の CSN バイト順は `device.card_config` に表示されます。
+
+ユーザーにカードを登録するには、**Users** → 対象ユーザー → **Credential** → **+ Card** を使用します。 Register by Device では **Card Data Format** を求められません。デバイスがスワイプからフォーマットを報告するためです。これはデバイスポリシーではなく、ユーザーの認証情報を設定します。
+
+## デバイスコマンド
+
+日常的に使うコマンドはデバイス詳細のヘッダーにあります：**Reboot** と **Pause** / **Sync**。 **Resync Users** は **Sync State** にあります。 **Firmware Upgrade**、**Reset**、**Delete** はページ下部の **Caution Zone** にあります。意図的にそこまでスクロールしてください。デバイスを運用から外すには、このページの **Reset** または **Delete** を使用します。 Devices リストはデバイスの有効化のみを行います。
+
+### 再起動
+
+1. デバイスを開きます。
+
+2. **online** になっていることを確認します。
+
+3. **Reboot** をクリックし、確認します。
+
+4. 処理が完了するまで待ちます。デバイスはいったん短時間オフラインになり、その後復帰します。
+
+### Pause / Sync
+
+デバッグのため、次回の同期サイクルをスキップするには **Pause** を使用します。デバイスは接続されたままで、ステータスに **Paused** と表示されます。その後ボタンが **Sync** に変わります。クリックして自動同期を再開します。
+
+デバイスの初期化中、アップグレード中、または削除中は Pause を実行できません。
+
+### Resync Users
+
+**Failed users** には、このデバイスへの直近のプッシュに失敗したユーザーが一覧表示されます。一覧を再読み込みするには **Refresh** を使用します。
+
+Reason に、デバイスが満杯でこれ以上ユーザーを保存できないと表示されている場合、デバイスがユーザー容量の上限に達しています。デバイスとの通信は成功しました。デバイスから未使用のユーザーを削除し（または、デバイスに登録すべきユーザーを減らした後に **Resync Users** を実行し）、その後は同期の完了を待つか、プッシュを再試行してください。元のサービスエラーが必要な場合は、Reason セルにカーソルを合わせてください。
+
+デバイスのユーザー一覧が誤っており、通常の同期では不十分な場合は、**Sync State** の **Resync Users** を使用します。 Device Hub はデバイスを一時停止し、デバイス上のすべてのユーザーを削除してから、対象となるユーザーを再度登録します。 Device Hub 内のユーザーレコードは削除されません。
+
+1. デバイスを開き、**Sync State** に移動します。
+
+2. アクティブかつオンラインであること（初期化中、アップグレード中、削除中ではないこと）を確認します。同期中のデバイスでも再同期できます。
+
+3. **Resync Users** をクリックし、確認します。
+
+4. 同期がユーザーの再登録を完了するまで待ちます。デバイスのクリアに失敗すると、ステータスは **Paused** のままです — **Resync Users** を再試行してください。
+
+### ファームウェアの更新
+
+1. デバイスを開き、**Caution Zone** までスクロールして **Firmware Upgrade** をクリックします。
+
+2. このデバイスモデル用のファームウェアパッケージをアップロードするか、選択して確認します（**Settings** → **Firmware** からもパッケージをアップロードできます）。
+
+3. アップグレードを確認し、完了するまで待ちます。
+
+ヘッダーにデバイスのファームウェア更新が必要と表示されている場合は、新しい機能に依存する前にこの手順を完了してください。
+
+アップグレード後もステータスが **Error** のままの場合、デバイスで接続エラーが発生し、その後も何もそれを解消していないことを意味します。デバイスを開き、**Reboot** をクリックしてください。一時的にオフラインになりますが、その後 **Online** に戻ります。
+
+### リセット
+
+:::caution
+
+Reset は、デバイス上のユーザーと設定を消去し、再初期化に備えます。ネットワーク設定とデバイスログは保持されます。
+
+:::
+
+1. デバイスを開き、**Caution Zone** までスクロールします。
+
+2. アクティブかつオンラインであること（アップグレード中、同期中、削除中ではないこと）を確認します。
+
+3. **Reset** をクリックし、確認します。
+
+4. デバイスの再初期化が完了するまで待ちます。
+
+### 削除
+
+:::caution
+
+Delete を実行するとデバイスの接続が解除され、同期済みのユーザーとログが削除されてから、Device Hub からデバイスレコードが削除されます。後で再度検索または承認する必要がある場合があります。この操作はアプリから元に戻せません。
+
+:::
+
+1. デバイスを開き、**Caution Zone** までスクロールします。
+
+2. **Delete** をクリックし、確認します。
+
+3. クリーンアップの実行中はステータスが **Deleting** になります。デバイス一覧に戻ります。

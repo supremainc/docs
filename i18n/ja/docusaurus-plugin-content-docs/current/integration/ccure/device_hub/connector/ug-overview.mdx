@@ -1,0 +1,31 @@
+---
+id: ug-overview
+title: 概要と主な違い
+description: C-CURE 9000 Admin Workstationに埋め込まれたDevice Hubビューと、スタンドアロンのDesktop Clientとの主な違いについて説明します。
+keywords:
+  - C-CURE Connector
+  - 概要
+  - 埋め込みビュー
+---
+
+コネクタとAdminプラグインをインストールすると、Device HubはC-CURE 9000 Admin Workstation内で埋め込みビューとして開きます：
+
+- **Suprema Device Hub (only devices)**：デバイスの検出と有効化。
+
+- **Suprema Device Hub Settings**：デスクトップクライアントと認証ポリシー。
+
+- **Personnel / Suprema Device Hub**：保存済みの要員レコードの生体認証資格情報（Current View：Device Hub View）。
+
+:::info
+
+**参照**：画面レイアウトと機能の動作は、スタンドアロンのDesktop Clientと一致します。詳細な手順（デバイス検索、有効化、認証モード、指紋／顔の登録、および関連設定）については、_Suprema Device Hub Desktop Client Admin Guide_ を参照してください。このセクションでは、C-CURE固有の違いとログイン／セッションのフローのみを扱います。
+
+:::
+
+## スタンドアロンのDesktop Clientとの主な違い
+
+- **新規要員**：新しく作成した要員レコードは、要員レコードを先に作成／保存するまで **Suprema Device Hub** タブを表示できません。
+
+- **カード**：Device Hub カードの登録と編集は Device Hub UI で行ってください（C-CURE のカードフィールドではありません）。C-CURE へのカード追加機能が有効な場合、これらのカードは C-CURE Credentials として自動的に書き戻されます（[C-CUREへのカード追加（新規）](ug-add-card-to-ccure) を参照）。
+
+- **ログイン**：初回はDevice Hubにサインインする必要があります（また、セッションの有効期限が切れた後も再度サインインが必要です）。サインインしたセッションは、Devicesタブ、Settingsタブ、およびPersonnelのDevice Hubタブ間で共有されます。

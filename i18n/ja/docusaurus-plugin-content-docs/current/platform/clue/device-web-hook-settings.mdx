@@ -4,7 +4,7 @@ title: デバイス Webhook 設定
 description: 指定したイベントが発生すると、デバイスが外部エンドポイントにリアルタイム通知を送信する Webhook を CLUe ポータルで設定する方法を案内します。
 ---
 
-CLUe ポータルで Webhook を設定すると、指定したイベントが発生したときに、デバイスが指定したエンドポイント（外部サーバー）へリアルタイムイベントを送信します。 この機能で、次のユースケースを実現できます。
+CLUe ポータルで Webhook を設定すると、指定したイベントが発生したときに、デバイスが指定したエンドポイント（外部サーバー）へリアルタイムイベントを送信します。この機能で、次のユースケースを実現できます。
 
 * **勤怠管理システム**との連携
 
@@ -77,7 +77,7 @@ Webhook は既定で **POST** メソッドを使用します。
 
 ### ヘッダー設定
 
-Webhook サーバーに必要なキーまたは認証値をリクエストヘッダーに設定してください。 ヘッダーを追加するには <IcAdd /> ボタンをクリックしてください。
+Webhook サーバーに必要なキーまたは認証値をリクエストヘッダーに設定してください。ヘッダーを追加するには <IcAdd /> ボタンをクリックしてください。
 
 <ProdImg src='/img/clue/clue-place-device-webhook-header.png' />
 
@@ -86,7 +86,7 @@ Webhook サーバーに必要なキーまたは認証値をリクエストヘッ
 
 ### トリガーイベントの指定
 
-Webhook 呼び出しをトリガーするイベントを選択してください。 既定で選択されたイベント以外にも、<Cmd sid='duplicated_face_fail_from_the_device' product='clue' /> のようなイベントを追加で選択できます。
+Webhook 呼び出しをトリガーするイベントを選択してください。既定で選択されたイベント以外にも、<Cmd sid='duplicated_face_fail_from_the_device' product='clue' /> のようなイベントを追加で選択できます。
 
 <ProdImg src='/img/clue/clue-place-device-webhook-event-type.png' />
 
@@ -105,7 +105,7 @@ Webhook 呼び出しをトリガーするイベントを選択してください
 
 必要なデータフィールドを選択した後、<Cmd sid='preview' product='clue' /> パネルで Webhook ペイロードを事前確認できます。
 
-追加で固定値を含める必要がある場合は、<Cmd sid='manual_fields' product='clue' /> で追加できます。 この値は Webhook ペイロードと一緒に固定値として送信されます。
+追加で固定値を含める必要がある場合は、<Cmd sid='manual_fields' product='clue' /> で追加できます。この値は Webhook ペイロードと一緒に固定値として送信されます。
 
 </Step>
 <Step>
@@ -118,7 +118,7 @@ Webhook 呼び出しをトリガーするイベントを選択してください
 
 :::info
 
-テスト呼び出しでは、実際のデバイスではなく、ブラウザーから直接設定したエンドポイントに送信されるデータの構造と形式を確認できます。
+テスト呼び出しでは、実際のデバイスではなく、ブラウザーから直接設定したエンドポイントで受信されるデータの構造と形式を確認できます。
 
 :::
 
@@ -127,6 +127,6 @@ Webhook 呼び出しをトリガーするイベントを選択してください
 
 ## 参考
 
-サーバーがまだ準備されていなくても、インターネット上で公開されている Webhook テストサービスを使って Webhook テストを実行できます。 たとえば、[Webhook.site](https://webhook.site) を使って Webhook 呼び出しを簡単に確認できます。
+サーバーがまだ準備されていなくても、インターネット上で公開されている Webhook テストサービスを使って Webhook テストを実行できます。たとえば、[Webhook.site](https://webhook.site) を使って Webhook 呼び出しを簡単に確認できます。
 
 <Image src='/img/clue/webhook-tester.png' alone />

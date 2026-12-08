@@ -1,0 +1,53 @@
+---
+id: ig-post-installation
+title: Post-Installation Service Control
+description: Describes how to start or stop the C•CURE Connector for Device Hub Windows service after installation.
+keywords: [ C-CURE Connector, Windows Service, services.msc ]
+---
+
+After installation, C•CURE Connector for Device Hub is available as a Windows service. You can use Windows Services (services.msc) to start or stop the connector when required.
+
+<Image src='/img/integration/ccure/connector/windows-services.png' width={800} alone />
+
+*Figure 8 - C•CURE Connector for Device Hub in Windows Services*
+
+<Table>
+<Thead>
+<Row>
+<Th>Item</Th>
+<Th>Value shown</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Windows service</Td>
+<Td>C•CURE Connector for Device Hub</Td>
+</Row>
+<Row>
+<Td>Startup type</Td>
+<Td>Automatic</Td>
+</Row>
+<Row>
+<Td>Log On As</Td>
+<Td>Local System</Td>
+</Row>
+</Tbody>
+</Table>
+
+## Start or stop the service
+
+1. Press <kbd>Windows + R</kbd>, type services.msc, and press Enter.
+
+2. In the Services list, locate C•CURE Connector for Device Hub.
+
+3. To start the connector, right-click the service and select Start.
+
+4. To stop the connector, right-click the service and select Stop.
+
+5. Check the Status column to confirm whether the service is running.
+
+:::info
+
+If Start the Windows service after installation was selected during setup, the connector may already be running when installation completes.
+
+:::
