@@ -1,95 +1,95 @@
-# How to Configure DM-20
+# DM-20 설정하기
 
-1. Go to the **DEVICE** menu and click on the device that will be the master device.
+1. **장치** 메뉴로 이동하여 마스터 장치로 사용할 장치를 클릭하세요.
 
-1. Set **RS485** to **Master**.
+1. **RS485**를 **마스터**로 설정하세요.
 
    <Image src='/img/how-to/2x_sc_dm_20_configuration_001.png' width='600' alone />
 
-1. Click **Apply**.
+1. **적용**을 클릭하세요.
 
-1. Right-click on your device and select **Search Slave Device**.
+1. 장치를 마우스 오른쪽 버튼으로 클릭한 후 **슬레이브 장치 검색**을 선택하세요.
 
    <Image src='/img/how-to/2x_sc_dm_20_configuration_002.png' width='400' alone />
 
-1. If it is wired correctly via RS-485 the DM-20 should appear on the device list.
+1. RS-485로 올바르게 배선되었다면 장치 목록에 DM-20이 표시됩니다.
 
    <Image src='/img/how-to/2x_sc_dm_20_configuration_003.png' width='500' alone />
 
-1. Click **Add**.
+1. **추가**를 클릭하세요.
 
 :::info
 
-* If you click on the DM-20 on the device menu, you can upgrade the firmware and also change the supervised input resistor values.
+* 장치 메뉴에서 DM-20을 클릭하면 펌웨어를 업그레이드하고 감시 입력 저항값을 변경할 수 있습니다.
 
-* You can learn more about supervised input in the following link: [DM-20 Wiring Examples](../../technical_information/application_note/dm-20-wiring-examples)
+* 감시 입력에 관한 자세한 내용은 다음 링크를 참고하세요: [DM-20 배선 예시](../../technical_information/application_note/dm-20-wiring-examples)
 
 :::
 
-**DM-20 device menu**
+**DM-20 장치 메뉴**
 
 <Image src='/img/how-to/2x_sc_dm_20_configuration_004.png' width='1000' alone />
 
-## Configuring DM-20 for Device Trigger and Action
+## 장치 트리거 & 액션용 DM-20 설정하기
 
-1. Click on the master device in the **DEVICE** menu.
+1. **장치** 메뉴에서 마스터 장치를 클릭하세요.
 
-1. Go to **Advanced** → **Trigger & Action**.
+1. **고급** → **트리거 & 액션**으로 이동하세요.
 
-1. Click **+ Add**.
+1. **+ 추가**를 클릭하세요.
 
-1. On the **Device** dropdown list select DM-20.
+1. **장치** 드롭다운 목록에서 DM-20을 선택하세요.
 
-1. Configure other items as required.
+1. 필요에 따라 다른 항목을 설정하세요.
 
    <Image src='/img/how-to/2x_sc_dm_20_configuration_005.png' width='1000' alone />
 
-## Configuring DM-20 for Door Relay
+## 출입문 릴레이용 DM-20 설정하기
 
-In this example, we will use a Wiegand reader for the exit device.
+이 예시에서는 퇴실 장치로 Wiegand 리더를 사용합니다.
 
-For other door configuration possibilities, refer to the following article: [DM-20 Wiring Examples](../../technical_information/application_note/dm-20-wiring-examples)
+다른 출입문 구성 방법은 다음 문서를 참고하세요: [DM-20 배선 예시](../../technical_information/application_note/dm-20-wiring-examples)
 
-1. On the **DEVICE** menu, right-click on the master device and click **Add Wiegand Device**.
+1. **장치** 메뉴에서 마스터 장치를 마우스 오른쪽 버튼으로 클릭한 후 **Wiegand 장치 추가**를 클릭하세요.
 
    <Image src='/img/how-to/2x_sc_dm_20_configuration_006.png' width='300' alone />
 
-1. Click **Add**.
+1. **추가**를 클릭하세요.
 
-1. Click on the **DOOR** menu.
+1. **출입문** 메뉴를 클릭하세요.
 
-1. Click **ADD DOOR**.
+1. **출입문 추가**를 클릭하세요.
 
-1. Set the **Entry Device** as the master device.
+1. **입실 장치**를 마스터 장치로 설정하세요.
 
-1. Set the **Exit Device** as the **Wiegand Reader**.
+1. **퇴실 장치**를 **Wiegand 리더**로 설정하세요.
 
-1. Configure the **Door Relay**, **Exit Button**, and **Door Sensor** with DM-20's input and relay as required.
+1. 필요에 따라 DM-20의 입력과 릴레이로 **출입문 릴레이**, **퇴실 버튼**, **출입문 센서**를 설정하세요.
 
    <Image src='/img/how-to/2x_sc_dm_20_configuration_007.png' width='1000' alone />
 
-1. Click **Apply**.
+1. **적용**을 클릭하세요.
 
-## Configuring DM-20 to Trigger Relay Based on Event
+## 이벤트에 따라 릴레이가 동작하도록 DM-20 설정하기
 
-1. Click on the **Setting** menu on the top bar of the web client.
+1. 웹 클라이언트 상단 바에서 **설정** 메뉴를 클릭하세요.
 
-1. Select **TRIGGER & ACTION**.
+1. **트리거 & 액션**을 선택하세요.
 
    <Image src='/img/how-to/2x_sc_dm_20_configuration_008.png' width='400' alone />
 
-1. Click ADD **TRIGGER & ACTION**.
+1. **트리거 & 액션 추가**를 클릭하세요.
 
-1. Select a **Schedule** when this trigger will be active.
+1. 이 트리거가 활성화될 **일정**을 선택하세요.
 
-1. Choose which type of event will trigger the output (**Device** / **Door** / **Zone**).
+1. 출력을 트리거할 이벤트 유형(**장치** / **출입문** / **구역**)을 선택하세요.
 
-1. Select your **Device** / **Door** / **Zone** that will be the basis of this event.
+1. 이 이벤트의 기준이 될 **장치** / **출입문** / **구역**을 선택하세요.
 
-1. Select your DM-20 on the **Device** tab.
+1. **장치** 탭에서 DM-20을 선택하세요.
 
-1. Configure your **Output** relay and **Signal** interval.
+1. **출력** 릴레이와 **신호** 간격을 설정하세요.
 
    <Image src='/img/how-to/2x_sc_dm_20_configuration_009.png' width='1000' alone />
 
-1. Click **Apply**.
+1. **적용**을 클릭하세요.

@@ -1,49 +1,49 @@
-# Supports Setting the Byte Order for Smart Cards
+# 스마트 카드 바이트 순서 설정하기
 
-**Affect Products & Versions**
+**적용 제품 및 버전**
 
-* **BioStar 2**: BioStar v2.8.16 or above
+* **BioStar 2**: BioStar v2.8.16 이상
 
-* **Device Models & Firmware**: TBA (Suprema will update when the firmware is released.)
+* **장치 모델 및 펌웨어**: 미정(펌웨어가 출시되면 슈프리마에서 업데이트할 예정입니다.)
 
-In the existing BioStar 2, even if the 3rd party controller used the Smart Card in LSB format, the Suprema device could only transmit data in MSB format. From BioStar 2.8.16, Suprema supports the option to send the Smart Card in the LSB format from the Suprema device for the convenience of customers.
+기존 BioStar 2에서는 타사 컨트롤러가 LSB 형식의 스마트 카드를 사용하더라도 슈프리마 장치는 MSB 형식으로만 데이터를 전송할 수 있었습니다. BioStar 2.8.16부터 슈프리마는 고객 편의를 위해 슈프리마 장치에서 스마트 카드를 LSB 형식으로 전송하는 옵션을 지원합니다.
 
 :::caution
 
-This function is available only when you match the version of BioStar 2 and the firmware version of each device.
+이 기능은 BioStar 2 버전과 각 장치의 펌웨어 버전을 맞춰야 사용할 수 있습니다.
 
 :::
 
-**Device** → Device's detail page → **Authentication** → **Card Type** → **Smart Card** → **Smart Card Output Byte Order**
+**장치** → 장치 상세 페이지 → **인증** → **카드 유형** → **스마트 카드** → **스마트 카드 출력 바이트 순서**
 
 <Image src='/img/how-to/2.8.16-3-1.png' width='800' alone />
 
-1. This function is supported only when the Suprema device is directly connected to BioStar 2 via Ethernet.
+1. 이 기능은 슈프리마 장치가 이더넷으로 BioStar 2에 직접 연결되어 있을 때만 지원합니다.
 
-   * RS-485 Mode: Default, Master, Slave (but connected via Ethernet)
+   * RS-485 모드: 기본, 마스터, 슬레이브(단, 이더넷으로 연결된 경우)
 
-   * You CANNOT set when the Suprema device is connected as a slave device of the Suprema device.
+   * 슈프리마 장치가 다른 슈프리마 장치의 슬레이브 장치로 연결되어 있으면 설정할 수 없습니다.
 
-1. Options are only applicable for Wiegand output and OSDP output.
+1. 옵션은 Wiegand 출력과 OSDP 출력에만 적용됩니다.
 
-   * Write Smart Card and Read Card are not affected.
+   * 스마트 카드 쓰기와 카드 읽기에는 영향을 주지 않습니다.
 
-1. Operation according to RS-485 Mode.
+1. RS-485 모드에 따른 동작
 
-   * Default, Master, Slave (but connected via Ethernet): Operates according to the device's **Smart Card Output Byte Order** setting.
+   * 기본, 마스터, 슬레이브(단, 이더넷으로 연결된 경우): 장치의 **스마트 카드 출력 바이트 순서** 설정에 따라 동작합니다.
 
-   * When connected to the Slave device of the Suprema device: The Slave transmits the Card ID to the Master device and operates according to the **Smart Card Output Byte Order** setting in the Master device.
+   * 슈프리마 장치의 슬레이브 장치로 연결된 경우: 슬레이브는 카드 ID를 마스터 장치로 전송하고, 마스터 장치의 **스마트 카드 출력 바이트 순서** 설정에 따라 동작합니다.
 
-1. Operation according to Wiegand Output.
+1. Wiegand 출력에 따른 동작
 
-   * When Output info is Card ID: Operates according to the setting.
+   * 출력 정보가 카드 ID일 때: 설정에 따라 동작합니다.
 
-   * When Output info is User ID: Not influenced.
+   * 출력 정보가 사용자 ID일 때: 영향을 받지 않습니다.
 
-1. Actions according to the card type.
+1. 카드 유형에 따른 동작
 
-   * MIFARE, DESFire: Operates according to the **Smart Card Output Byte Order** setting.
+   * MIFARE, DESFire: **스마트 카드 출력 바이트 순서** 설정에 따라 동작합니다.
 
-   * iClass: Not influenced. Output PAC data as it is.
+   * iClass: 영향을 받지 않습니다. PAC 데이터를 그대로 출력합니다.
 
-   * BioStar 2 QR: Not influenced.
+   * BioStar 2 QR: 영향을 받지 않습니다.

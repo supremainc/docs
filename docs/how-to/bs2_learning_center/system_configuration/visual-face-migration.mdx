@@ -1,41 +1,41 @@
-# Supports Visual Face Migration
+# 비주얼 페이스 마이그레이션 사용하기
 
-* **Affected Version**: BioStar 2.9.0 or above
+* **적용 버전**: BioStar 2.9.0 이상
 
-In order to improve the usability of customers, the criteria of the algorithm for extracting Visual Face templates from photos have been updated while improving the Visual Face performance. Accordingly, even with Visual Face credentials that had no problems with registration and used in BioStar 2 v2.8.6 - v2.8.17 and FaceStation F2 v1.x.x, the latest BioStar 2, v2.9.0 and above, and FaceStation F2 v2.x.x, BioStation 3 may not be available.
+사용 편의성을 높이기 위해 비주얼 페이스 성능을 개선하면서 사진에서 비주얼 페이스 템플릿을 추출하는 알고리즘의 기준이 변경되었습니다. 이에 따라 BioStar 2 v2.8.6 - v2.8.17 및 FaceStation F2 v1.x.x에서 문제없이 등록해 사용하던 비주얼 페이스 크리덴셜이라도 최신 BioStar 2(v2.9.0 이상), FaceStation F2 v2.x.x, BioStation 3에서는 사용하지 못할 수 있습니다.
 
-In Suprema, Visual Face Migration in BioStar 2.9.0 notifies which user's photo needs to be replaced so that customers who have been using Visual Face since FaceStation F2 v1.x.x do not experience inconvenience even after upgrading or adding new devices.
+슈프리마는 FaceStation F2 v1.x.x부터 비주얼 페이스를 사용해 온 고객이 업그레이드하거나 새 장치를 추가한 후에도 불편을 겪지 않도록 BioStar 2.9.0에 비주얼 페이스 마이그레이션 기능을 제공합니다. 이 기능은 사진을 교체해야 하는 사용자를 알려 줍니다.
 
-To understand Visual Face extraction improvements, please refer to the article below: [Improved Image Extraction for Visual Face Credentials](visual-face-image-extraction)
+비주얼 페이스 추출 개선 사항은 다음 문서를 참고하세요: [비주얼 페이스 크리덴셜의 이미지 추출 개선](visual-face-image-extraction)
 
 :::info
 
-* The user must manually run this function.
+* 사용자가 이 기능을 직접 실행해야 합니다.
 
-* Upgrading BioStar 2 to v2.9.0 or higher version does NOT automatically check the compatibility of Visual Face.
+* BioStar 2를 v2.9.0 이상으로 업그레이드해도 비주얼 페이스 호환성을 자동으로 확인하지 않습니다.
 
 :::
 
-## How to Use Visual Face Migration
+## 비주얼 페이스 마이그레이션 사용 방법
 
-1. Go to **BioStar 2** → **User**.
+1. **BioStar 2** → **사용자**로 이동하세요.
 
-1. Click a on the right top and then select the **Visual Face Migration**.
+1. 오른쪽 위의 <IcMoreW />를 클릭한 후 **비주얼 페이스 마이그레이션**을 선택하세요.
 
    <Image src='/img/how-to/2.9.0_l2-1.png' width='1000' alone />
 
-1. Click **Continue** after reading the warning pop-up message, Visual Face Migration process goes on.
+1. 경고 팝업 메시지를 확인한 후 **계속**을 클릭하면 비주얼 페이스 마이그레이션이 진행됩니다.
 
    :::info
 
-   Please notice that the migration process will take some time, and depending on the number of your Visual Face credentials, the consumed time will vary.
+   마이그레이션에는 시간이 걸리며, 비주얼 페이스 크리덴셜 수에 따라 소요 시간이 달라집니다.
 
    :::
 
    <Image src='/img/how-to/2.9.0_l2-2.png' width='400' alone />
 
-1. When the Visual Face Migration is complete, a result pop-up appears. You can check the total number of Visual Faces enrolled in BioStar 2, the number of migration succeeded visual faces, and the migration failed visual faces.
+1. 비주얼 페이스 마이그레이션이 완료되면 결과 팝업이 나타납니다. BioStar 2에 등록된 전체 비주얼 페이스 수와 마이그레이션에 성공한 비주얼 페이스 수, 실패한 비주얼 페이스 수를 확인할 수 있습니다.
 
    <Image src='/img/how-to/2.9.0_l2-3.png' width='500' alone />
 
-1. If a migration error case occurs, the list of users who have failed migration will be provided as a CSV file. You can delete the Visual Faces that have failed migration at once by clicking **Delete**.
+1. 마이그레이션 오류가 발생하면 마이그레이션에 실패한 사용자 목록을 CSV 파일로 제공합니다. **삭제**를 클릭하면 마이그레이션에 실패한 비주얼 페이스를 한 번에 삭제할 수 있습니다.

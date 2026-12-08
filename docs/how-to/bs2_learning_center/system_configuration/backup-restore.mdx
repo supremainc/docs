@@ -1,42 +1,42 @@
-# How to Use the 'Backup & Restore' Feature with BioStar 2
+# BioStar 2의 '백업 및 복원' 기능 사용하기
 
-From v.2.9.3 of BioStar 2, the function **Backup & Restore** has been introduced newly. Thanks to this new function, users can back up the necessary data on BioStar 2 more easily and conveniently.
+BioStar 2 v.2.9.3부터 **백업 및 복원** 기능이 새로 도입되었습니다. 이 기능으로 BioStar 2에 필요한 데이터를 더 쉽고 편리하게 백업할 수 있습니다.
 
 :::info
 
-If you have an issue with this feature in BioStar 2 v2.9.4 or v2.9.5, please refer to the linked article below.
+BioStar 2 v2.9.4 또는 v2.9.5에서 이 기능에 문제가 있으면 아래 링크의 문서를 참고하세요.
 
 * [How can we help you today?](https://support.supremainc.com/en/support/solutions/articles/24000088219)
 
 :::
 
-## Background
+## 배경
 
-Until v.2.9.2, or lower versions, users needed to manually backup the necessary files, such as a database or enckey file, to prepare for any unexpected problems. However, this must be done manually, which may be cumbersome, and there is potential for issues during the backup, such as missing some mandatory files.
+v.2.9.2 이하 버전에서는 예기치 않은 문제에 대비하여 데이터베이스나 enckey 파일 같은 필요한 파일을 직접 백업해야 했습니다. 그러나 수동 작업은 번거로울 뿐 아니라, 필수 파일을 빠뜨리는 등 백업 과정에서 문제가 생길 수 있습니다.
 
 :::info
 
-* If the MSSQL database and BioStar 2 are installed on different PCs, BioStar 2 System Backup and Restore CANNOT be used.
+* MSSQL 데이터베이스와 BioStar 2가 서로 다른 PC에 설치되어 있으면 BioStar 2 시스템 백업 및 복원을 사용할 수 **없습니다**.
 
-* If BioStar 2 version at the time of the backup is different from the current version, the restoration will not proceed.
+* 백업 당시의 BioStar 2 버전이 현재 버전과 다르면 복원이 진행되지 않습니다.
 
 :::
 
-## Summary
+## 요약
 
-### Backup
+### 백업
 
-Users can back up the necessary data automatically and regularly by using the new function SYSTEM BACKUP in the Settings of BioStar 2.
+BioStar 2 설정의 새로운 기능인 시스템 백업을 사용하면 필요한 데이터를 자동으로 정기 백업할 수 있습니다.
 
 <Image src='/img/how-to/backup_icon.png' width='100' alone />
 
 :::info
 
-The below data is backed up in your current BioStar 2 when using this function.
+이 기능을 사용하면 현재 BioStar 2의 다음 데이터가 백업됩니다.
 
 :::
 
-1. Database
+1. 데이터베이스
 
    * AC
 
@@ -44,7 +44,7 @@ The below data is backed up in your current BioStar 2 when using this function.
 
    * VIDEO
 
-1. Folders
+1. 폴더
 
    * cert
 
@@ -54,21 +54,21 @@ The below data is backed up in your current BioStar 2 when using this function.
 
       :::info
 
-      The path in reference to `system.conf`.
+      경로는 `system.conf`를 기준으로 합니다.
 
       :::
 
    * imagelog
 
-   * upload (located in `C:\Program Files\BioStar 2(x64)\nginx\html`) → **This folder will be only included in backup data if there is any file**. **The file is generated only if you set the Graphic Map View in MONITORING of BioStar 2**.
+   * upload(`C:\Program Files\BioStar 2(x64)\nginx\html`에 위치) → **이 폴더는 파일이 있을 때만 백업 데이터에 포함됩니다**. **이 파일은 BioStar 2의 모니터링에서 그래픽 맵 보기를 설정했을 때만 생성됩니다**.
 
-   * conf (located in `C:\Program Files\BioStar 2(x64)\nginx`)
+   * conf(`C:\Program Files\BioStar 2(x64)\nginx`에 위치)
 
-   * records (located in `C:\Program Files\BioStar 2(x64)\ve`)
+   * records(`C:\Program Files\BioStar 2(x64)\ve`에 위치)
 
-   * db (`C:\Program Files\BioStar 2(x64)\ve`)
+   * db(`C:\Program Files\BioStar 2(x64)\ve`)
 
-1. CONF files
+1. CONF 파일
 
    * setting.conf
 
@@ -80,152 +80,152 @@ The below data is backed up in your current BioStar 2 when using this function.
 
    * sysbackup.conf
 
-### Restore
+### 복원
 
-Users can restore the backup data by using an extra application named **biostar-restore** located at `C:\Program Files\BioStar 2(x64)`.
+`C:\Program Files\BioStar 2(x64)`에 있는 **biostar-restore**라는 별도 애플리케이션을 사용하여 백업 데이터를 복원할 수 있습니다.
 
 <Image src='/img/how-to/restore_icon.png' width='100' alone />
 
-## Major Features
+## 주요 기능
 
-### Set the cycle for backup of the data
+### 데이터 백업 주기 설정하기
 
-Users can back up the files in BioStar 2 automatically and periodically according to the selected option in **Frequency** of **Automatic System Backup**.
+**자동 시스템 백업**의 **빈도**에서 선택한 옵션에 따라 BioStar 2의 파일을 자동으로 주기적으로 백업할 수 있습니다.
 
 <Image src='/img/how-to/pic1.png' width='1000' alone />
 
 :::info
 
-There are a total of four options (**Not Use** / **Daily** / **Weekly** / **Monthly**) on **Frequency**.
+**빈도**에는 **사용 안 함** / **매일** / **매주** / **매월**의 네 가지 옵션이 있습니다.
 
 :::
 
-* **Not Use**: If selecting this option, the data will not be backed up regularly and automatically. Instead, you can back up the data by clicking the **Backup Now** in **General**.
+* **사용 안 함**: 이 옵션을 선택하면 데이터가 자동으로 정기 백업되지 않습니다. 대신 **일반**에서 **지금 백업**을 클릭하여 데이터를 백업할 수 있습니다.
 
    <Image src='/img/how-to/pic2.png' width='1000' alone />
 
-* **Daily**: If selecting it, the data will be backed up at the set time daily.
+* **매일**: 이 옵션을 선택하면 매일 설정한 시간에 데이터가 백업됩니다.
 
    <Image src='/img/how-to/pic3.png' width='1000' alone />
 
-* **Weekly**: If selecting it, the data will be backed up at the set time and day weekly.
+* **매주**: 이 옵션을 선택하면 매주 설정한 요일과 시간에 데이터가 백업됩니다.
 
    <Image src='/img/how-to/pic4.png' width='1000' alone />
 
-* **Monthly**: If selecting it, the data will be backed up at the set time and date monthly.
+* **매월**: 이 옵션을 선택하면 매월 설정한 날짜와 시간에 데이터가 백업됩니다.
 
    <Image src='/img/how-to/pic5.png' width='1000' alone />
 
    :::info
 
-   Users can see the last time the data was backed up, indicated by the red line below in the General.
+   일반에서 아래 빨간색 선으로 표시된 부분에서 마지막으로 데이터를 백업한 시간을 확인할 수 있습니다.
 
    :::
 
-* Example
+* 예시
 
    <Image src='/img/how-to/pic6.png' width='900' alone />
 
-### Set the number of files to keep
+### 보관할 파일 수 설정하기
 
-Users can define the maximum number of backup files to keep by setting **Number of Backup Files to Keep** in the General section of BioStar 2. Once a specific number is set, the oldest backup data will be deleted when the number of backup files exceeds this limit.
+BioStar 2의 일반 항목에서 **보관할 백업 파일 수**를 설정하여 보관할 백업 파일의 최대 개수를 지정할 수 있습니다. 개수를 설정하면, 백업 파일 수가 이 한도를 초과할 때 가장 오래된 백업 데이터가 삭제됩니다.
 
 :::info
 
-The allowable number range is **from 1 to 100**.
+설정할 수 있는 범위는 **1~100**입니다.
 
 :::
 
-* Example
+* 예시
 
    <Image src='/img/how-to/pic7.png' width='1000' alone />
 
-### Use the extra application to restore
+### 별도 애플리케이션으로 복원하기
 
-Restoring the data is processed through the extra tool named **biostar-restore**. The tool will be automatically installed when installing BioStar 2 v.2.9.3 and located in `C:\Program Files\BioStar 2(x64)`. Since the specific tool for data restoration is separate from BioStar 2, users can attempt to restore data when BioStar 2 isn't running normally due to configuration problems or database issues.
+데이터 복원은 **biostar-restore**라는 별도 도구로 진행합니다. 이 도구는 BioStar 2 v.2.9.3을 설치할 때 자동으로 설치되며 `C:\Program Files\BioStar 2(x64)`에 있습니다. 데이터 복원 도구가 BioStar 2와 분리되어 있으므로, 설정 문제나 데이터베이스 문제로 BioStar 2가 정상적으로 실행되지 않을 때도 데이터 복원을 시도할 수 있습니다.
 
-### Restorable depending on the backup data version
+### 백업 데이터 버전에 따른 복원 가능 여부
 
-If the backup data was generated using a version lower than the current one, it cannot be restored through this new function.
+백업 데이터를 현재보다 낮은 버전에서 생성했다면 이 기능으로 복원할 수 없습니다.
 
-* Example,
+* 예시
 
-   If the backup data is generated in v.2.9.3, it CANNOT be restored in v.2.9.4 or a higher version of BioStar 2.
+   v.2.9.3에서 생성한 백업 데이터는 BioStar 2 v.2.9.4 이상 버전에서 복원할 수 **없습니다**.
 
    :::info
 
-   Suprema plans to improve the above restriction, but the specific plan is not fixed.
+   슈프리마는 위의 제한 사항을 개선할 계획이지만, 구체적인 일정은 정해지지 않았습니다.
 
    :::
 
-## Precautions
+## 주의 사항
 
-In the case of using **MSSQL**, you will meet the two types of warning popups below and CANNOT each function normally if you don't assign the **sysadmin** of the **Server Role** to the database user.
+**MSSQL**을 사용할 때 데이터베이스 사용자에게 **Server Role**의 **sysadmin**을 할당하지 않으면 아래 두 가지 경고 팝업이 나타나고 각 기능이 정상적으로 동작하지 **않습니다**.
 
-If you are in the above case, please check first if the sysadmin has already been assigned to the user.
+이에 해당하면 먼저 사용자에게 sysadmin이 할당되어 있는지 확인하세요.
 
 <Image src='/img/how-to/pic8.png' width='900' alone />
 
-* Error Case 1
+* 오류 사례 1
 
    <Image src='/img/how-to/pic9.png' width='300' alone />
 
-* Error Case 2
+* 오류 사례 2
 
    <Image src='/img/how-to/pic10.png' width='500' alone />
 
-## Execution Procedure
+## 실행 절차
 
-### Backup (based on the case of using the function manually)
+### 백업(수동으로 기능을 사용하는 사례 기준)
 
-1. Go to **SYSTEM BACKUP** in **Settings** after logging into BioStar 2.
+1. BioStar 2에 로그인한 후 **설정**의 **시스템 백업**으로 이동하세요.
 
    <Image src='/img/how-to/pic11.png' width='700' alone />
 
-1. Click **Backup Now**.
+1. **지금 백업**을 클릭하세요.
 
    <Image src='/img/how-to/pic12.png' width='1000' alone />
 
    :::info
 
-   Backup File Path: Set the path to save the backup file. The save path must be set to a directory that has already been created.
+   백업 파일 경로: 백업 파일을 저장할 경로를 설정합니다. 저장 경로는 이미 생성된 디렉터리로 설정해야 합니다.
 
    :::
 
-1. Go to `C:\Program Files\BioStar 2(x64)\Backupgenerated correctly` and check if the file is the correct one generated when you tried to make it.
+1. `C:\Program Files\BioStar 2(x64)\Backup` 경로로 이동하여 백업을 시도한 시점에 올바르게 생성된 파일인지 확인하세요.
 
    <Image src='/img/how-to/pic13.png' width='500' alone />
 
-### Restore
+### 복원
 
-1. Run the application named **biostar-restore** located at `C:\Program Files\BioStar 2(x64)`.
+1. `C:\Program Files\BioStar 2(x64)`에 있는 **biostar-restore** 애플리케이션을 실행하세요.
 
    <Image src='/img/how-to/pic14.png' width='400' alone />
 
-1. Restore the backup file according to the database you use.
+1. 사용하는 데이터베이스에 따라 백업 파일을 복원하세요.
 
-   1. If using Maria DB,
+   1. MariaDB를 사용할 때
 
-      Select the file and apply it after clicking the **Select File** button. Then, put the **root password** on your **Maria DB** and click the **Restore** button.
+      **파일 선택** 버튼을 클릭하고 파일을 선택하여 적용하세요. 그런 다음 **MariaDB**의 **root 비밀번호**를 입력하고 **복원** 버튼을 클릭하세요.
 
       <Image src='/img/how-to/pic15.png' width='500' alone />
 
-   1. If using MSSQL,
+   1. MSSQL을 사용할 때
 
-      Select the file and apply it after clicking the **Select File** button. Then, click the **Restore** button.
+      **파일 선택** 버튼을 클릭하고 파일을 선택하여 적용하세요. 그런 다음 **복원** 버튼을 클릭하세요.
 
       <Image src='/img/how-to/pic16.png' width='500' alone />
 
-1. Then, you will see an additional popup appear below. Then, click **Yes**.
+1. 아래와 같은 팝업이 추가로 나타나면 **예**를 클릭하세요.
 
    <Image src='/img/how-to/pic17.png' width='350' alone />
 
-1. Finally, the restoration is completed normally if you see the popup below.
+1. 아래 팝업이 나타나면 복원이 정상적으로 완료된 것입니다.
 
-   However, please note that the popup does not disappear even when the restoration is completed normally.
+   단, 복원이 정상적으로 완료되어도 팝업은 사라지지 않습니다.
 
    <Image src='/img/how-to/pic18.png' width='500' alone />
 
-1. You must log into BioStar 2 again once the restoration has been completed.
+1. 복원이 완료되면 BioStar 2에 다시 로그인해야 합니다.
 
-   After logging into BioStar 2, please check whether the restoration has been completed normally.
+   BioStar 2에 로그인한 후 복원이 정상적으로 완료되었는지 확인하세요.

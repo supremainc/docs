@@ -1,66 +1,66 @@
-# How to configure CoreStation
+# CoreStation 설정하기
 
-Three new devices have been introduced with the release of BioStar 2.5:
+BioStar 2.5 출시와 함께 세 가지 신규 장치가 출시되었습니다.
 
-CoreStation, Suprema's first controller for a centralized access system; P2, the next-generation model of BioEntry Plus; R2, the dummy reader designed to be used with CoreStation.
+슈프리마 최초의 중앙 집중형 출입 통제 컨트롤러인 CoreStation, BioEntry Plus의 차세대 모델인 P2, CoreStation과 함께 사용하도록 설계된 더미 리더인 R2입니다.
 
 <Image src='/img/how-to/2x_sysconfig_corestation_001.png' className='none' width='800' alone />
 
-Since it is a centralized controller, CoreStation does not have a reading capability unlike other edge devices and its role is to control the slave and Wiegand devices that are connected to the device.
+CoreStation은 중앙 집중형 컨트롤러이므로 다른 엣지 장치와 달리 읽기 기능이 없으며, 장치에 연결된 슬레이브 장치와 Wiegand 장치를 제어하는 역할을 합니다.
 
-It has 4 relays, 4 Wiegand inputs, and 5 RS485 channels where you can connect slave devices.
+CoreStation에는 릴레이 4개, Wiegand 입력 4개, 슬레이브 장치를 연결할 수 있는 RS-485 채널 5개가 있습니다.
 
 <Image src='/img/how-to/2x_sysconfig_corestation_002.png' className='none' width='800' alone />
 
-The device's input is a supervised input. This means that the device can sense if the input has tampered just like the DM-20.
+장치의 입력은 감시 입력(Supervised Input)입니다. 즉, DM-20과 마찬가지로 입력이 변조되었는지 감지할 수 있습니다.
 
-A log distinguishing a normal input or shorted input will be recorded in the event log and a device action can be configured accordingly as well.
+정상 입력과 단락 입력을 구분하는 로그가 이벤트 로그에 기록되며, 이에 따라 장치 동작을 설정할 수도 있습니다.
 
-The device has a staggering matching performance, 400,000 matches per second.
+장치는 초당 400,000회의 매칭이라는 뛰어난 매칭 성능을 갖추고 있습니다.
 
-This means you can have 8 devices sending biometric information at the same time and still have a match result in a second.
+즉, 장치 8대가 동시에 생체 정보를 전송하더라도 1초 안에 매칭 결과를 얻을 수 있습니다.
 
-The device can store up to 500,000 users and 1 million fingerprints for 1:1 matching.
+장치에는 최대 500,000명의 사용자와 1:1 매칭용 지문 100만 개를 저장할 수 있습니다.
 
-The benefit of having a centralized controller is that your dummy readers, which are on the door, do not store any user information.
+중앙 집중형 컨트롤러를 사용하면 출입문에 설치된 더미 리더에 사용자 정보가 전혀 저장되지 않는다는 장점이 있습니다.
 
-Additionally, if your site had RS485 wiring with no ethernet you can reuse the wiring as is.
+또한 현장에 이더넷 없이 RS-485 배선만 되어 있다면 기존 배선을 그대로 재사용할 수 있습니다.
 
-By creating a daisy chain of 64 DM-20 with 2 Wiegand readers per device and 4 Wiegand readers on CoreStation's interface, you can control up to 132 doors with a single CoreStation.
+장치당 Wiegand 리더 2대를 연결한 DM-20 64대를 데이지 체인으로 구성하고 CoreStation의 인터페이스에 Wiegand 리더 4대를 연결하면, CoreStation 1대로 최대 132개의 출입문을 제어할 수 있습니다.
 
 :::info
 
-FaceStation 2 and FaceLite are also Slave devices that can be used like CoreStation. However, for face registration, FaceStation 2 or FaceLite must be configured separately for registration purposes.
+FaceStation 2와 FaceLite도 CoreStation의 슬레이브 장치로 사용할 수 있습니다. 단, 얼굴을 등록하려면 등록용 FaceStation 2 또는 FaceLite를 별도로 설정해야 합니다.
 
-* Details: [\[CoreStation\] How to use Face Authentication Terminal (FaceStation 2, FaceLite) with CoreStation](https://support.supremainc.com/en/support/solutions/articles/24000056987--corestation-how-to-use-face-recognition-terminal-facestation-2-facelite-with-corestation)
+* 자세한 내용: [\[CoreStation\] How to use Face Authentication Terminal (FaceStation 2, FaceLite) with CoreStation](https://support.supremainc.com/en/support/solutions/articles/24000056987--corestation-how-to-use-face-recognition-terminal-facestation-2-facelite-with-corestation)
 
-FaceStation F2 cannot be used as a Slave device for CoreStation. 
+FaceStation F2는 CoreStation의 슬레이브 장치로 사용할 수 없습니다. 
 
 :::
 
-**System diagram**
+**시스템 구성도**
 
 <Image src='/img/device/system-configuration-cs40.png' />
 
-It can control multiple DM-20s with a daisy chain and also control multiple biometric device and card readers at once. The slave devices will be connected by a RS-485 connection and the 3rd party RF readers will be connected via Wiegand wiring.
+CoreStation은 데이지 체인으로 여러 대의 DM-20을 제어할 수 있으며, 여러 대의 생체 인식 장치와 카드 리더를 동시에 제어할 수 있습니다. 슬레이브 장치는 RS-485로 연결하고, 타사 RF 리더는 Wiegand 배선으로 연결합니다.
 
-The CoreStation itself will have to be wired with an ethernet to be connected to the BioStar 2 server.
+CoreStation은 이더넷으로 배선하여 BioStar 2 서버에 연결해야 합니다.
 
 <Image src='/img/how-to/2x_sysconfig_corestation_004.png' className='none' width='900' alone />
 
-CoreStation also comes with an optional enclosure which includes power supply unit and the power distribution board.
+CoreStation에는 전원 공급 장치와 전원 분배 보드가 포함된 인클로저를 옵션으로 제공합니다.
 
-You will have to purchase the battery locally at your country according to the specification guideline.
+배터리는 사양 가이드라인에 따라 해당 국가에서 별도로 구매해야 합니다.
 
-The battery will keep the CoreStation operational for around 30 minutes in idle status if the power goes out.
+정전 시 배터리로 CoreStation을 대기 상태에서 약 30분 동안 작동할 수 있습니다.
 
-This time will differ based on the number of devices that are connected and how much the slave devices are used during this time.
+이 시간은 연결된 장치 수와 해당 시간 동안 슬레이브 장치를 사용하는 정도에 따라 달라집니다.
 
-The enclosure has a tamper switch that sends a tamper event every time the enclosure is opened. An event log will be created when the CoreStation loses power as well.
+인클로저에는 탬퍼 스위치가 있어 인클로저를 열 때마다 탬퍼 이벤트를 전송합니다. CoreStation의 전원이 끊길 때도 이벤트 로그가 생성됩니다.
 
 :::info
 
-If you are curious about what combinations you could use to install an access control system with CoreStation, refer to the following PDF file: [CoreStation Configuration Options](https://supremadocs.blob.core.windows.net/img/how-to/corestation_configuration_options.pdf).
+CoreStation으로 출입 통제 시스템을 구성할 수 있는 조합이 궁금하다면 다음 PDF 파일을 참고하세요: [CoreStation Configuration Options](https://supremadocs.blob.core.windows.net/img/how-to/corestation_configuration_options.pdf)
 
 :::
 
@@ -68,11 +68,11 @@ If you are curious about what combinations you could use to install an access co
 
 **BioEntry R2 / BioEntry P2**
 
-The BioEntry R2 and BioEntry P2 devices are 2 additional devices that are introduced with BioStar 2.5. Both have the same exterior look. However, the BioEntry R2 devices only have a power and RS-485 connection because their purpose is to scan the card/fingerprint and send it to the master device.
+BioEntry R2와 BioEntry P2는 BioStar 2.5와 함께 추가로 출시된 장치입니다. 두 장치의 외관은 같습니다. 단, BioEntry R2는 카드나 지문을 스캔하여 마스터 장치로 전송하는 용도이므로 전원과 RS-485 연결만 있습니다.
 
 :::info
 
-For more details on how to connect and install each device, refer to the guide for the respective product.
+각 장치의 연결 및 설치 방법에 관한 자세한 내용은 해당 제품의 가이드를 참고하세요.
 
 * [BioEntry R2](/device/bioentry_r2/)
 
@@ -80,31 +80,31 @@ For more details on how to connect and install each device, refer to the guide f
 
 :::
 
-## Configuring CoreStation
+## CoreStation 설정하기
 
-CoreStation should be wired with Ethernet to connect to the server and the slave devices should be wired with RS485.
+CoreStation은 이더넷으로 배선하여 서버에 연결하고, 슬레이브 장치는 RS-485로 배선해야 합니다.
 
-1. Log in to BioStar 2.
+1. BioStar 2에 로그인하세요.
 
-1. Click **Device**.
+1. **장치**를 클릭하세요.
 
-1. Click **Search Device**.
+1. **장치 검색**을 클릭하세요.
 
-1. Select CoreStation and click **Add**.
+1. CoreStation을 선택한 후 **추가**를 클릭하세요.
 
    <Image src='/img/how-to/2x_sysconfig_corestation_006.png' width='1000' alone />
 
-1. Right click on CoreStation and click **Search Slave Device**.
+1. CoreStation을 마우스 오른쪽 버튼으로 클릭한 후 **슬레이브 장치 검색**을 클릭하세요.
 
-1. Click **Search** and then Add your slave devices.
+1. **검색**을 클릭한 후 슬레이브 장치를 추가하세요.
 
    <Image src='/img/how-to/2x_sysconfig_corestation_007.png' width='800' alone />
 
-1. Click on CoreStation.
+1. CoreStation을 클릭하세요.
 
    <Image src='/img/how-to/2x_sysconfig_corestation_008.png' width='300' alone />
 
-1. On **Advanced** configure your **Tamper** and **AC Fail** based on your wiring on the Aux Input to receive tamper and power failure logs.
+1. 탬퍼 및 전원 이상 로그를 받으려면 **고급**에서 보조 입력(Aux Input) 배선에 맞게 **탬퍼**와 **AC 전원 이상**(AC Fail)을 설정하세요.
 
    <Image src='/img/how-to/2x_sysconfig_corestation_009.png' width='1000' alone />
 
@@ -112,19 +112,19 @@ CoreStation should be wired with Ethernet to connect to the server and the slave
 
    <Image src='/img/how-to/2x_sysconfig_corestation_011.png' className='none' width='600' alone />
 
-1. If you're using a supervised input, configure the resistor value as necessary on **Supervised Input**.
+1. 감시 입력을 사용한다면 **감시 입력**(Supervised Input)에서 필요에 따라 저항값을 설정하세요.
 
    <Image src='/img/how-to/2x_sysconfig_corestation_013.png' width='900' alone />
 
    :::info
 
-   * For a detailed wiring guideline, refer to the device manual and the guide on the enclosure.
+   * 자세한 배선 가이드라인은 장치 매뉴얼과 인클로저 가이드를 참고하세요.
 
-   * Refer to the link below to understand the concept of Supervised Input: [DM-20 Wiring Examples](../../technical_information/application_note/dm-20-wiring-examples)
+   * 감시 입력의 개념은 다음 링크를 참고하세요: [DM-20 배선 예시](../../technical_information/application_note/dm-20-wiring-examples)
 
    :::
 
-## Sample Wiring Video
+## 배선 예시 동영상
 
 <video controls width="100%">
    <source src="https://supremadocs.blob.core.windows.net/mov/2x_sysconfig_corestation_video.mp4" type="video/mp4" />

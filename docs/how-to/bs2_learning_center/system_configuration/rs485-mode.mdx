@@ -1,53 +1,53 @@
-# RS485 Mode (Master, Default, Slave)
+# RS485 모드(마스터, 기본, 슬레이브)
 
-This document will guide you to understand the concept of the changed RS485 mode with BioStar 2.
+이 문서에서는 BioStar 2에서 변경된 RS485 모드의 개념을 설명합니다.
 
-## RS-485 Mode
+## RS-485 모드
 
-Three different RS485 modes are supported as below.
+다음과 같이 세 가지 RS485 모드를 지원합니다.
 
-* **Default**: Factory default status for a device configuration.
+* **기본**: 장치 구성의 공장 초기화 상태입니다.
 
-* **Master**: Devices can search and add slave devices through RS485.
+* **마스터**: RS485로 슬레이브 장치를 검색하고 추가할 수 있습니다.
 
-* **Slave**: Devices can be searched and added to a **Master** device through RS485.
+* **슬레이브**: RS485로 **마스터** 장치에서 검색되고 추가될 수 있습니다.
 
 <div className='overflow-x'>
 
-| Mode | TCP/IP Connection | RS485 Slave Device Search | Device Matching |
+| 모드 | TCP/IP 연결 | RS485 슬레이브 장치 검색 | 장치 매칭 |
 | :---: | :---: | :---: | :---: |
-| **Default** | O | X | O |
-| **Master** | O | O | O |
-| **Slave** | O | X | X |
+| **기본** | O | X | O |
+| **마스터** | O | O | O |
+| **슬레이브** | O | X | X |
 
 </div>
 
 :::info
 
-Slave device is not making a device matching, and is just sending the credential input to a master device, and receiving the result and showing it from the indicator or LCD display.
+슬레이브 장치는 장치 매칭을 하지 않고, 입력된 크리덴셜을 마스터 장치로 전송한 뒤 결과를 받아 표시등이나 LCD 화면에 표시하기만 합니다.
 
 :::
 
-## Add a slave device
+## 슬레이브 장치 추가하기
 
-1. Change the RS485 mode to **Master**.
+1. RS485 모드를 **마스터**로 변경하세요.
 
    <Image src='/img/how-to/102_01.png' width='800' alone />
 
-1. Check the device mode. The **M** mark is shown before device IP address.
+1. 장치 모드를 확인하세요. 장치 IP 주소 앞에 **M** 표시가 나타납니다.
 
    <Image src='/img/how-to/102_02.png' width='200' alone />
 
-1. Move a mouse cursor to the master device, and do a right click.
+1. 마스터 장치에 마우스 커서를 올리고 마우스 오른쪽 버튼을 클릭하세요.
 
    <Image src='/img/how-to/102_04.png' width='300' alone />
 
-1. Slave devices are searched and shown on the list, and mark a check-box and click **Add** button.
+1. 슬레이브 장치가 검색되어 목록에 표시되면 확인란을 선택하고 **추가** 버튼을 클릭하세요.
 
    <Image src='/img/how-to/102_05.png' width='500' alone />
 
 :::info
 
-One master device can connect up to 31 devices, but up to 8 fingerprint devices are able to be connectable through RS485. We recommend minimum number of RS485 connected fingerprint devices considering the number of users and connected devices. This is because it can lead to slow matching speed depending on the device which is used for **Master** device.
+마스터 장치 1대에는 장치를 최대 31대까지 연결할 수 있지만, RS485로 연결할 수 있는 지문 장치는 최대 8대입니다. **마스터** 장치로 사용하는 장치에 따라 매칭 속도가 느려질 수 있으므로, 사용자 수와 연결된 장치 수를 고려하여 RS485로 연결하는 지문 장치 수를 최소화하는 것이 좋습니다.
 
 :::

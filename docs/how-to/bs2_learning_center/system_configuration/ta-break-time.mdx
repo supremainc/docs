@@ -1,81 +1,81 @@
-# How to Configure a T&A Schedule to Calculate or Ignore Break Time
+# 휴식 시간을 계산하거나 무시하도록 근태 관리 일정 설정하기
 
-If you would like to keep track or ignore the break time of users during the day, refer to the configuration below.
+하루 동안 사용자의 휴식 시간을 기록하거나 무시하려면 다음 설정을 참고하세요.
 
-For a basic step by step guide on fixed and flexible shift configuration, refer to the fixed and flexible shift articles:
+고정 근무와 유연 근무 설정의 기본 단계별 안내는 다음 문서를 참고하세요.
 
-* [How to create T&A settings for organizations with fixed shift](ta-fixed-shift)
+* [고정 근무 조직의 근태 관리 설정 만들기](ta-fixed-shift)
 
-* [How to create T&A settings for organizations with flexible shift](ta-flexible-shift)
+* [유연 근무 조직의 근태 관리 설정 만들기](ta-flexible-shift)
 
-## Configuring Break Time
+## 휴식 시간 설정하기
 
-1. On your **Shift** page turn off **First check-in & Last check-out**.
+1. **근무 일정** 페이지에서 **최초 출근 & 최종 퇴근**을 끄세요.
 
    <Image src='/img/how-to/2x_sc_ta_break_time_configuration_01.png' width='600' alone />
 
-1. Turn on **Break by Punch**.
+1. **기록 기반 휴식**을 켜세요.
 
-1. Configure **Max. allowed break time** as required.
+1. 필요에 따라 **최대 허용 휴식 시간**을 설정하세요.
 
    :::info
 
-   If the user exceeds the max allowed break time, it will appear in the report as **Over Break Time**.
+   사용자가 최대 허용 휴식 시간을 초과하면 보고서에 **휴식 시간 초과**로 표시됩니다.
 
    <Image src='/img/how-to/2x_sc_ta_break_time_configuration_02.png' width='900' alone />
 
    :::
 
-1. Proceed with **add schedule template**, **add schedule** as required.
+1. 필요에 따라 **일정 템플릿 추가**, **일정 추가**를 진행하세요.
 
-1. Go to the device setting menu by pressing the <IcSet2/> icon.
+1. <IcSet2/> 아이콘을 눌러 장치 설정 메뉴로 이동하세요.
 
-1. Select your registered device and click **Setting**.
+1. 등록된 장치를 선택하고 **설정**을 클릭하세요.
 
    <Image src='/img/how-to/2x_sc_ta_break_time_configuration_04.png' width='800' alone />
 
-1. Select your **T&A mode** as desired.
+1. 원하는 **근태 관리 모드**를 선택하세요.
 
    :::info
 
-   Refer to [How to Configure a T&A Device](ta-device-settings) for T&A modes. 
+   근태 관리 모드는 [근태 관리 장치 설정하기](ta-device-settings)를 참고하세요. 
 
    :::
 
-1. Configure T&A types of **Check In**, **Check Out**, **Break Start**, **Break End**, **Meal Time Start**, **Meal Time End**.
+1. **출근**, **퇴근**, **휴식 시작**, **휴식 종료**, **식사 시작**, **식사 종료** 근태 유형을 설정하세요.
 
    <Image src='/img/how-to/2x_sc_ta_break_time_configuration_05.png' width='1000' alone />
 
-   The user should enter the T&A key in following procedure during the day **Check In** → **Break Start** → **Break End** → **Break Start** → **Break End** → **Check out**.
+   사용자는 하루 동안 **출근** → **휴식 시작** → **휴식 종료** → **휴식 시작** → **휴식 종료** → **퇴근** 순서로 근태 키를 입력해야 합니다.
 
-1. Click **Apply**.
+1. **적용**을 클릭하세요.
 
    :::info
 
-   For devices without T&A keys, refer to [How to calculate exact worktime/breaktime for devices without T&A key?](ta-worktime-without-ta-key)
+   근태 키가 없는 장치는 [근태 키가 없는 장치에서 정확한 근무 시간/휴식 시간 계산하기](ta-worktime-without-ta-key)를 참고하세요.
 
    :::
 
-## Configuring to Ignore Break Time
+## 휴식 시간을 무시하도록 설정하기
 
-This configuration will calculate the work time based on the first and last punch of the day.
+이 설정은 하루의 첫 번째 기록과 마지막 기록을 기준으로 근무 시간을 계산합니다.
 
-1. On your **Shift** page, turn on **First check-in & Last check-out**.
+1. **근무 일정** 페이지에서 **최초 출근 & 최종 퇴근**을 켜세요.
 
    <Image src='/img/how-to/2x_sc_ta_break_time_configuration_06.png' width='600' alone />
 
-1. Turn off **Break by Punch**.
+1. **기록 기반 휴식**을 끄세요.
 
-1. Proceed with **add schedule template**, **add schedule** as required.
+1. 필요에 따라 **일정 템플릿 추가**, **일정 추가**를 진행하세요.
 
-1. Go to the device setting menu by pressing the <IcSet2/> icon.
+1. <IcSet2/> 아이콘을 눌러 장치 설정 메뉴로 이동하세요.
 
-1. Select your registered device and click **Setting**.
+1. 등록된 장치를 선택하고 **설정**을 클릭하세요.
 
    <Image src='/img/how-to/2x_sc_ta_break_time_configuration_04.png' width='800' alone />
 
-1. On T&A Mode select **Not Use** and click **Apply**.
+1. 근태 관리 모드에서 **사용 안 함**을 선택하고 **적용**을 클릭하세요.
 
    <Image src='/img/how-to/2x_sc_ta_break_time_configuration_07.png' width='300' alone />
 
-   Users will not have to press a T&A button on authentication because the work time is calculated based on the first and last punch of the configured work day.
+   설정된 근무일의 첫 번째 기록과 마지막 기록을 기준으로 근무 시간을 계산하므로 사용자는 인증 시 근태 버튼을 누를 필요가 없습니다.

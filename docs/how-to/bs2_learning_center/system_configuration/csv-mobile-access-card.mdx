@@ -1,49 +1,49 @@
-# Issuing Suprema Mobile Access Cards via BioStar 2 User CSV Import
+# BioStar 2 사용자 CSV 가져오기로 Suprema Mobile Access 카드 발급하기
 
-Sometimes, you may face situations in which you must register multiple cards to a user at once. For such cases, you can investigate with CSV Import feature in **BioStar 2** → **User** menu. In the same way you register normal RF cards, you can register Mobile Access cards via BioStar 2 CSV Import feature.
+한 사용자에게 여러 장의 카드를 한 번에 등록해야 할 때가 있습니다. 이때 **BioStar 2** → **사용자** 메뉴의 CSV 가져오기 기능을 사용할 수 있습니다. 일반 RF 카드를 등록하는 것과 같은 방법으로 BioStar 2의 CSV 가져오기 기능을 사용하여 모바일 출입 카드를 등록할 수 있습니다.
 
-The following steps are examples of how to issue multiple Suprema Mobile Access cards at once via CSV Import.
+다음은 CSV 가져오기로 여러 장의 Suprema Mobile Access 카드를 한 번에 발급하는 예시입니다.
 
-1. Go to **BioStar 2** → **Settings** → Mobile Access and connect with your Site which you created in Airfob Portal.
+1. **BioStar 2** → **설정** → 모바일 출입으로 이동하여 Airfob Portal에서 생성한 사이트와 연결하세요.
 
-   * Detailed steps are described in the linked article.
+   * 자세한 절차는 다음 문서를 참고하세요.
 
-   * [How to Use Suprema Mobile Access](suprema-mobile-access)
+   * [Suprema Mobile Access 사용하기](suprema-mobile-access)
 
    <Image src='/img/how-to/2.8.4_1_1_.png' width='1000' alone />
 
-1. Create a CSV file which has user information.
+1. 사용자 정보가 포함된 CSV 파일을 만드세요.
 
-   * If you are using normal CSN card (RF card) and Mobile Access card at once, please make sure to separate two card types in two columns.
+   * 일반 CSN 카드(RF 카드)와 모바일 출입 카드를 함께 사용한다면 두 카드 유형을 반드시 서로 다른 열로 구분하세요.
 
-   * We will add 'Test User 6' with Mobile Access cards as the image below.
+   * 아래 이미지와 같이 'Test User 6'에 모바일 출입 카드를 추가합니다.
 
    <Image src='/img/how-to/2.8.4_1_2_.png' width='800' alone />
 
-1. Import User CSV file in BioStar 2 → Users according to the following steps.
+1. 다음 절차에 따라 BioStar 2 → 사용자에서 사용자 CSV 파일을 가져오세요.
 
-   * You should map Mobile Access card column with **csn_mobile** column.
+   * 모바일 출입 카드 열은 **csn_mobile** 열과 매핑해야 합니다.
 
-   * Although you import a CSV file containing user information that already exists, the previously issued Mobile Access cards will not be reissued.
+   * 이미 존재하는 사용자 정보가 포함된 CSV 파일을 가져오더라도 이전에 발급된 모바일 출입 카드는 다시 발급되지 않습니다.
 
    <Image src='/img/how-to/2.8.4_1_3_.png' width='1000' alone />
 
    :::caution
 
-   * Please be aware of mapping columns in **BioStar 2** → **User** → **CSV Import**.
+   * **BioStar 2** → **사용자** → **CSV 가져오기**에서 열을 매핑할 때 주의하세요.
 
-   * If you map **csn_mobile** column with wrong RF card column, then total number of credit will be automatically decreased and you CANNOT revert wrongly issued mobile access cards.
+   * **csn_mobile** 열을 잘못된 RF 카드 열과 매핑하면 전체 크레딧이 자동으로 차감되며, 잘못 발급된 모바일 출입 카드는 되돌릴 수 **없습니다**.
 
    :::
 
-1. Check your Airfob Portal, then you can find the total number of credit has been decreased.
+1. Airfob Portal을 확인하면 전체 크레딧이 차감된 것을 확인할 수 있습니다.
 
-   Credit in Airfob Portal is deducted as much as the number of newly issued Mobile Access cards.
+   Airfob Portal의 크레딧은 새로 발급된 모바일 출입 카드 수만큼 차감됩니다.
 
-   * Before import CSV file
+   * CSV 파일 가져오기 전
 
       <Image src='/img/how-to/2.8.4_1_4_.png' width='1000' alone />
 
-   * After import CSV file
+   * CSV 파일 가져오기 후
 
       <Image src='/img/how-to/pmqpoq2cevw-rrxclb-w_aafxu--j15jwa.png' width='1000' alone />

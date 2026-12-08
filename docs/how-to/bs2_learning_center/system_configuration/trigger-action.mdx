@@ -1,289 +1,289 @@
-# How to configure Trigger and Action on Setting
+# 설정에서 트리거 & 액션 설정하기
 
-The trigger & action feature is used when you would like to send a custom output signal from a device or send an email to the administrator based on the occurrence of an alarm event.
+트리거 & 액션 기능은 알람 이벤트가 발생했을 때 장치에서 사용자 정의 출력 신호를 보내거나 관리자에게 이메일을 보내려는 때 사용합니다.
 
-For instance, you can use this feature to trigger your alarm lamp to go on simultaneously when a forced door open alarm goes on. The system can also simultaneously send an email to the administrator as well.
+예를 들어 강제 열림 알람이 발생할 때 알람 램프가 동시에 켜지도록 이 기능을 사용할 수 있습니다. 시스템이 관리자에게 이메일을 동시에 보낼 수도 있습니다.
 
 <Image src='/img/how-to/2xtraining_trigger_action001.png' className='none' width='600' alone />
 
-## Available Triggers
+## 사용 가능한 트리거
 
-Below is the full list of events that are available for triggers on the setting menu. **Available on BioStar 2 Version 2.9.0**
+다음은 설정 메뉴에서 트리거로 사용할 수 있는 전체 이벤트 목록입니다. **BioStar 2 버전 2.9.0 기준**
 
-Available events for Device:
+장치에서 사용할 수 있는 이벤트:
 
-* AC Power Failure
+* AC 전원 장애
 
-* Supervised Input (Open)
+* 감시 입력(단선)
 
-* Supervised Input (Short)
+* 감시 입력(단락)
 
-* Tamper on
+* 탬퍼 켜짐
 
-* RS-485 disconnected
+* RS-485 연결 끊김
 
-* RTSP disconnected
+* RTSP 연결 끊김
 
-* RTSP connected
+* RTSP 연결됨
 
-* Device restarted
+* 장치 재시작
 
-* Device Disconnection Detected
+* 장치 연결 끊김 감지
 
-* 1:1 authentication succeeded (ID + PIN)
+* 1:1 인증 성공(ID + PIN)
 
-* 1:1 authentication succeeded (ID + Fingerprint)
+* 1:1 인증 성공(ID + 지문)
 
-* 1:1 authentication succeeded (ID + Fingerprint + PIN)
+* 1:1 인증 성공(ID + 지문 + PIN)
 
-* 1:1 authentication succeeded (ID + Face)
+* 1:1 인증 성공(ID + 얼굴)
 
-* 1:1 authentication succeeded (ID + Face + PIN)
+* 1:1 인증 성공(ID + 얼굴 + PIN)
 
-* 1:1 authentication succeeded (Card)
+* 1:1 인증 성공(카드)
 
-* 1:1 authentication succeeded (Card + PIN)
+* 1:1 인증 성공(카드 + PIN)
 
-* 1:1 authentication succeeded (Card + Fingerprint)
+* 1:1 인증 성공(카드 + 지문)
 
-* 1:1 authentication succeeded (Card + Fingerprint + PIN)
+* 1:1 인증 성공(카드 + 지문 + PIN)
 
-* 1:1 authentication succeeded (Card + Face)
+* 1:1 인증 성공(카드 + 얼굴)
 
-* 1:1 authentication succeeded (Card + Face + PIN)
+* 1:1 인증 성공(카드 + 얼굴 + PIN)
 
-* 1:1 authentication succeeded (Card + Face + Fingerprint)
+* 1:1 인증 성공(카드 + 얼굴 + 지문)
 
-* 1:1 authentication succeeded (Card + Fingerprint + Face)
+* 1:1 인증 성공(카드 + 지문 + 얼굴)
 
-* 1:1 authentication succeeded (ID + Face + Fingerprint)
+* 1:1 인증 성공(ID + 얼굴 + 지문)
 
-* 1:1 authentication succeeded (ID + Fingerprint + Face)
+* 1:1 인증 성공(ID + 지문 + 얼굴)
 
-* 1:1 authentication succeeded (Mobile Card)
+* 1:1 인증 성공(모바일 카드)
 
-* 1:1 authentication succeeded (Mobile Card + PIN)
+* 1:1 인증 성공(모바일 카드 + PIN)
 
-* 1:1 authentication succeeded (Mobile Card + Fingerprint)
+* 1:1 인증 성공(모바일 카드 + 지문)
 
-* 1:1 authentication succeeded (Mobile Card + Fingerprint + PIN)
+* 1:1 인증 성공(모바일 카드 + 지문 + PIN)
 
-* 1:1 authentication succeeded (Mobile Card + Face)
+* 1:1 인증 성공(모바일 카드 + 얼굴)
 
-* 1:1 authentication succeeded (Mobile Card + Face + PIN)
+* 1:1 인증 성공(모바일 카드 + 얼굴 + PIN)
 
-* 1:1 authentication succeeded (Mobile Card + Face + Fingerprint)
+* 1:1 인증 성공(모바일 카드 + 얼굴 + 지문)
 
-* 1:1 authentication succeeded (Mobile Card + Fingerprint + Face)
+* 1:1 인증 성공(모바일 카드 + 지문 + 얼굴)
 
-* 1:1 authentication failed (Mobile Card)
+* 1:1 인증 실패(모바일 카드)
 
-* 1:1 duress authentication succeeded (Card + Fingerprint)
+* 1:1 협박 인증 성공(카드 + 지문)
 
-* 1:1 duress authentication succeeded (Card + Fingerprint + PIN)
+* 1:1 협박 인증 성공(카드 + 지문 + PIN)
 
-* 1:1 duress authentication succeeded (Card + Face + Fingerprint)
+* 1:1 협박 인증 성공(카드 + 얼굴 + 지문)
 
-* 1:1 duress authentication succeeded (Card +Fingerprint + Face)
+* 1:1 협박 인증 성공(카드 + 지문 + 얼굴)
 
-* 1:1 duress authentication succeeded (ID + Face + Fingerprint)
+* 1:1 협박 인증 성공(ID + 얼굴 + 지문)
 
-* 1:1 duress authentication succeeded (ID + Fingerprint + Face)
+* 1:1 협박 인증 성공(ID + 지문 + 얼굴)
 
-* 1:1 duress authentication succeeded (Mobile Card + Fingerprint)
+* 1:1 협박 인증 성공(모바일 카드 + 지문)
 
-* 1:1 duress authentication succeeded (Mobile Card + Fingerprint + PIN)
+* 1:1 협박 인증 성공(모바일 카드 + 지문 + PIN)
 
-* 1:1 duress authentication succeeded (Mobile Card + Face + Fingerprint)
+* 1:1 협박 인증 성공(모바일 카드 + 얼굴 + 지문)
 
-* 1:1 authentication succeeded (Mobile Card + Fingerprint + Face)
+* 1:1 인증 성공(모바일 카드 + 지문 + 얼굴)
 
-* 1: N authentication succeeded (Fingerprint)
+* 1:N 인증 성공(지문)
 
-* 1: N authentication succeeded (Fingerprint + PIN)
+* 1:N 인증 성공(지문 + PIN)
 
-* 1: N authentication succeeded (Face)
+* 1:N 인증 성공(얼굴)
 
-* 1: N authentication succeeded (Face + PIN)
+* 1:N 인증 성공(얼굴 + PIN)
 
-* 1: N authentication succeeded (Face + Fingerprint)
+* 1:N 인증 성공(얼굴 + 지문)
 
-* 1: N authentication succeeded (Face + Fingerprint + PIN)
+* 1:N 인증 성공(얼굴 + 지문 + PIN)
 
-* 1: N authentication succeeded (Fingerprint + Face)
+* 1:N 인증 성공(지문 + 얼굴)
 
-* 1: N authentication succeeded (Fingerprint + Face +PIN)
+* 1:N 인증 성공(지문 + 얼굴 + PIN)
 
-* 1: N duress authentication succeeded (Fingerprint)
+* 1:N 협박 인증 성공(지문)
 
-* 1: N duress authentication succeeded (Fingerprint + PIN)
+* 1:N 협박 인증 성공(지문 + PIN)
 
-* 1: N duress authentication succeeded (Face + Fingerprint)
+* 1:N 협박 인증 성공(얼굴 + 지문)
 
-* 1: N duress authentication succeeded (Face + Fingerprint + PIN)
+* 1:N 협박 인증 성공(얼굴 + 지문 + PIN)
 
-* 1: N duress authentication succeeded (Fingerprint + Face)
+* 1:N 협박 인증 성공(지문 + 얼굴)
 
-* 1: N duress authentication succeeded (Fingerprint + Face + PIN)
+* 1:N 협박 인증 성공(지문 + 얼굴 + PIN)
 
-* Dual authentication succeeded
+* 이중 인증 성공
 
-* Access denied (Invalid access group)
+* 출입 거부(유효하지 않은 출입 그룹)
 
-* Access denied (Disabled user)
+* 출입 거부(비활성화된 사용자)
 
-* Access denied (Invalid period)
+* 출입 거부(유효하지 않은 기간)
 
-* Access denied (Blacklist)
+* 출입 거부(블랙리스트)
 
-* Fake Fingerprint Detected
+* 위조 지문 감지
 
-* Access denied (Anti-tailgating)
+* 출입 거부(테일게이팅 방지)
 
-* Access denied (Exceeded threshold temp.)
+* 출입 거부(기준 온도 초과)
 
-* Access denied (Temp. Not measured correctly)
+* 출입 거부(온도가 올바르게 측정되지 않음)
 
-* Access denied (Mask not detected)
+* 출입 거부(마스크 미감지)
 
-* Access granted (Check only)
+* 출입 허용(확인만)
 
-* Access granted (Soft temp violation on check only)
+* 출입 허용(확인만 모드에서 소프트 온도 위반)
 
-* Access granted (Soft mask violation on check only)
+* 출입 허용(확인만 모드에서 소프트 마스크 위반)
 
-* Access granted (Soft temp and mask violation on check only)
+* 출입 허용(확인만 모드에서 소프트 온도 및 마스크 위반)
 
-* Access denied (Exceeded threshold temp. On check only)
+* 출입 거부(확인만 모드에서 기준 온도 초과)
 
-* Access denied (Temp. Not measured correctly)
+* 출입 거부(온도가 올바르게 측정되지 않음)
 
-* Access denied (Mask not detected on check only)
+* 출입 거부(확인만 모드에서 마스크 미감지)
 
-* Abnormal temp. detected (Exceeded threshold temp.)
+* 비정상 온도 감지(기준 온도 초과)
 
-* Mask not detected
+* 마스크 미감지
 
 :::info
 
-Supervised Input is used with a DM20. Please refer to [DM-20 Wiring Examples](../../technical_information/application_note/dm-20-wiring-examples) for more information.
+감시 입력은 DM-20과 함께 사용합니다. 자세한 내용은 [DM-20 배선 예시](../../technical_information/application_note/dm-20-wiring-examples)를 참고하세요.
 
 :::
 
-Available events for Door:
+출입문에서 사용할 수 있는 이벤트:
 
-* Held door open alarmed: can be used after setting **Door** → **Alarm** → **Held Open**.
+* 장시간 열림 알람: **출입문** → **알람** → **장시간 열림**을 설정한 후 사용할 수 있습니다.
 
-* Forced door open alarmed: can be used after setting **Door** → **Alarm** → **Forced Open**.
+* 강제 열림 알람: **출입문** → **알람** → **강제 열림**을 설정한 후 사용할 수 있습니다.
 
-* Held door opened: can be used after setting **Door** → **Door Sensor**.
+* 장시간 열림: **출입문** → **출입문 센서**를 설정한 후 사용할 수 있습니다.
 
-* Forced door opened: can be used after setting **Door** → **Door Sensor**.
+* 강제 열림: **출입문** → **출입문 센서**를 설정한 후 사용할 수 있습니다.
 
-Available events for Zone:
+구역에서 사용할 수 있는 이벤트:
 
-* Muster zone alarm detected
+* 소집 구역 알람 감지
 
-* Occupancy Limit Violation (Count Full)
+* 인원 제한 위반(인원 초과)
 
-* Interlock door open denied alarm (Occupied)
+* 인터락 출입문 열림 거부 알람(재실 중)
 
-* Interlock door open denied alarm
+* 인터락 출입문 열림 거부 알람
 
-* Intrusion alarm detected
+* 침입 알람 감지
 
-* Occupancy Count Alert 2 Detected
+* 인원 경고 2 감지
 
-* Occupancy Count Alert 1 Detected
+* 인원 경고 1 감지
 
-Exit Occurred While Occupancy Count Zero:
+재실 인원이 0일 때 퇴실 발생:
 
-* Occupancy Availability Recovered
+* 인원 여유 회복
 
-* Occupancy Full Detected
+* 인원 초과 감지
 
-Scheduled lock zone alarm detected:
+예약 잠금 구역 알람 감지:
 
-* Fire alarm zone alarm detected
+* 화재 경보 구역 알람 감지
 
-* Anti-passback zone alarm detected
+* 안티패스백 구역 알람 감지
 
-## Setting Up a Custom Signal Output
+## 사용자 정의 신호 출력 설정하기
 
-In the scenario below, we will send a custom signal from BioStation A2 Device when there is a forced opened trigger event.
+아래 시나리오에서는 강제 열림 트리거 이벤트가 발생하면 BioStation A2 장치에서 사용자 정의 신호를 보냅니다.
 
-1. Click **Setting** → **TRIGGER & ACTION**.
+1. **설정** → **트리거 & 액션**을 클릭하세요.
 
    <Image src='/img/how-to/2xtraining_trigger_action003.png' width='400' alone />
 
-1. Click **ADD TRIGGER & ACTION**.
+1. **트리거 & 액션 추가**를 클릭하세요.
 
    <Image src='/img/how-to/2xtraining_trigger_action005.png' width='200' alone />
 
-1. Enter a name for this trigger on the **Name** textbox.
+1. **이름** 입력란에 이 트리거의 이름을 입력하세요.
 
-1. Click on the schedule drop box. Click **+ Add Schedule**. If you have a pre-configured schedule, you can use that one by selecting it.
+1. 일정 드롭다운 목록을 클릭하세요. **+ 일정 추가**를 클릭하세요. 미리 설정한 일정이 있다면 해당 일정을 선택해 사용할 수 있습니다.
 
    <Image src='/img/how-to/2xtraining_trigger_action006.png' width='1000' alone />
 
-1. Configure the schedule as necessary and click **Ok**. In this case, I would like the trigger to be on all day except for Sunday.
+1. 필요에 따라 일정을 설정하고 **확인**을 클릭하세요. 이 예시에서는 일요일을 제외한 모든 요일에 트리거가 동작하도록 설정합니다.
 
    <Image src='/img/how-to/2xtraining_trigger_action008.png' width='1000' alone />
 
-1. Now select the newly created schedule on the **Schedule** drop box.
+1. **일정** 드롭다운 목록에서 새로 만든 일정을 선택하세요.
 
-1. Select the **Door** radio button.
+1. **출입문** 라디오 버튼을 선택하세요.
 
-1. Select the door this will affect. The BioStation A2 Device is installed on Door 3 in this example.
+1. 적용할 출입문을 선택하세요. 이 예시에서는 BioStation A2 장치가 출입문 3에 설치되어 있습니다.
 
-1. Check **Forced door opened**.
+1. **강제 열림**을 선택하세요.
 
-1. Select your device (BioStation A2).
+1. 장치(BioStation A2)를 선택하세요.
 
-1. Relay 0 is already used for the door lock so relay 1 will be used for the output.
+1. 릴레이 0은 이미 출입문 잠금에 사용 중이므로 출력에는 릴레이 1을 사용합니다.
 
    <Image src='/img/how-to/2xtraining_trigger_action010.png' width='1000' alone />
 
-1. Click on the **Signal** drop down box.
+1. **신호** 드롭다운 목록을 클릭하세요.
 
-1. Click **Add Signal**.
+1. **신호 추가**를 클릭하세요.
 
-1. Fill in the details as desired and click **Apply**.
+1. 원하는 대로 세부 정보를 입력하고 **적용**을 클릭하세요.
 
    <Image src='/img/how-to/2xtraining_trigger_action012.png' width='600' alone />
 
-1. Click on the **Signal** drop box and select the signal you just created and click **Apply**.
+1. **신호** 드롭다운 목록을 클릭해 방금 만든 신호를 선택하고 **적용**을 클릭하세요.
 
-1. Now when there is a forced door open event, the custom signal is sent to relay 1.
+1. 이제 강제 열림 이벤트가 발생하면 사용자 정의 신호가 릴레이 1로 전송됩니다.
 
    <Image src='/img/how-to/2xtraining_trigger_action014.png' width='1000' alone />
 
-## Setting Up an Email Alert on BioStar
+## BioStar에서 이메일 경고 설정하기
 
-1. Click **Setting** → **TRIGGER & ACTION**.
+1. **설정** → **트리거 & 액션**을 클릭하세요.
 
-1. Click on your desired trigger.
+1. 원하는 트리거를 클릭하세요.
 
-1. On Device / BioStar tab, click **BioStar** and check **BioStar**.
+1. 장치/BioStar 탭에서 **BioStar**를 클릭하고 **BioStar**를 선택하세요.
 
    <Image src='/img/how-to/2xtraining_trigger_action016.png' width='1000' alone />
 
-1. Click on the <IcSet2/> icon on the action tab to setup your email.
+1. 액션 탭에서 <IcSet2/> 아이콘을 클릭해 이메일을 설정하세요.
 
-1. Set up your SMTP. If you are unsure what the settings are, please follow this article.
+1. SMTP를 설정하세요. 설정 방법을 잘 모르겠다면 다음 문서를 참고하세요.
 
-   [How to configure SMTP and Test the recipient address](https://support.supremainc.com/en/support/solutions/articles/24000081661--biostar-2-how-to-configure-smtp-and-test-the-recipient-address)
+   [SMTP 설정 및 수신자 주소 테스트하기](https://support.supremainc.com/en/support/solutions/articles/24000081661--biostar-2-how-to-configure-smtp-and-test-the-recipient-address)
 
    <Image src='/img/how-to/how_to_configure_trigger_action_smtp_section.jpg' width='400' alone />
 
-1. Add a **Recipient** and click **Apply**.
+1. **수신자**를 추가하고 **적용**을 클릭하세요.
 
    <Image src='/img/how-to/how_to_configure_trigger_action_received_email_section.jpg' width='400' alone />
 
-1. Now create a forced door open event.
+1. 강제 열림 이벤트를 발생시키세요.
 
    <Image src='/img/how-to/2xtraining_trigger_action024.png' width='1000' alone />
 
-1. The administrator will receive an alert email.
+1. 관리자가 경고 이메일을 받습니다.
 
    <Image src='/img/how-to/how_to_configure_trigger_action_image.jpg' width='400' alone />

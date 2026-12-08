@@ -1,327 +1,327 @@
-# Support Wireless Door Lock via OSDP Integration
+# OSDP 연동으로 무선 도어락 사용하기
 
-* **Affected Version**: BioStar v2.9.4 or above
+* **적용 버전**: BioStar v2.9.4 이상
 
-* **Affected Products & Versions**: CoreStation v1.7.1 or above
+* **적용 제품 및 버전**: CoreStation v1.7.1 이상
 
-Suprema integrated a **Wireless Door Lock** from a manufacturing company called Uhlmann & Zacher (U&Z) into CoreStation. With CoreStation v1.7.1 and BioStar 2 v2.9.4, you can use the wireless door lock feature.
+슈프리마는 Uhlmann & Zacher(U&Z)사의 **무선 도어락**을 CoreStation에 연동했습니다. CoreStation v1.7.1과 BioStar 2 v2.9.4에서 무선 도어락 기능을 사용할 수 있습니다.
 
-With this new feature, users can use wireless communication to authenticate even at a Wireless Door Lock located at a remote location from the CoreStation.
+이 기능을 사용하면 CoreStation과 멀리 떨어진 곳에 설치된 무선 도어락에서도 무선 통신으로 인증할 수 있습니다.
 
 <Image src='/img/how-to/p1.jpg' width='1000' alone />
 
 :::info
 
-What you need to know before starting **Wireless Door Lock Integration** of CoreStation:
+CoreStation의 **무선 도어락 연동**을 시작하기 전에 알아야 할 사항:
 
-1. Only **CSN Cards** that types of **MIFARE** or **DESFire** can be supported for this function.
+1. 이 기능은 **MIFARE** 또는 **DESFire** 유형의 **CSN 카드**만 지원합니다.
 
-1. This feature operates on the basis of related **license activation**.
+1. 이 기능은 관련 **라이선스를 활성화**해야 작동합니다.
 
-1. The supported OSDP version is **v2.2** for now.
+1. 현재 지원하는 OSDP 버전은 **v2.2**입니다.
 
 :::
 
-## Background
+## 배경
 
-Below the v.2.9.3 or lower version of BioStar 2, the configuration of the door lock was possible only through **physical wiring**. Accordingly, for aesthetic reasons or security reasons, the need to introduce a door lock capable of wireless connection has been raised. To satisfy this market need, Suprema has launched the **Wireless Door Lock** integrated with **U&Z**.
+BioStar 2 v2.9.3 이하 버전에서는 **물리적 배선**으로만 도어락을 구성할 수 있었습니다. 이에 따라 미관이나 보안상의 이유로 무선 연결이 가능한 도어락 도입에 대한 요구가 제기되었습니다. 슈프리마는 이러한 시장 요구를 충족하기 위해 **U&Z**와 연동한 **무선 도어락**을 출시했습니다.
 
-## Basic Concepts
+## 기본 개념
 
-* Configuration
+* 구성
 
    <Image src='/img/how-to/p2.jpg' width='1000' alone />
 
-* Data Processing Order
+* 데이터 처리 순서
 
-   1. Scan the enrolled card on the Wireless Door Lock.
+   1. 등록된 카드를 무선 도어락에 스캔합니다.
 
-   1. Send the card data to the OSDP antenna via **wireless communication (BLE)**.
+   1. 카드 데이터를 **무선 통신(BLE)**으로 OSDP 안테나에 전송합니다.
 
-   1. Send the card data to the CoreStation via **OSDP**.
+   1. 카드 데이터를 **OSDP**로 CoreStation에 전송합니다.
 
-   1. CoreStation compares the received card data and stored card data in it and sends the results to the OSDP antenna via OSDP.
+   1. CoreStation은 수신한 카드 데이터와 저장된 카드 데이터를 비교하고 결과를 OSDP로 OSDP 안테나에 전송합니다.
 
-   1. OSDP antenna sends the result to the Wireless Door Lock via **wireless communication (BLE)**.
+   1. OSDP 안테나는 결과를 **무선 통신(BLE)**으로 무선 도어락에 전송합니다.
 
-   1. Wireless door lock displays the results of either **Green LED** or **Red LED** depending on the results from CoreStation.
+   1. 무선 도어락은 CoreStation의 결과에 따라 **녹색 LED** 또는 **빨간색 LED**로 결과를 표시합니다.
 
    :::info
 
-   When adding the **OSDP antenna** and **Wireless Door Lock** in BioStar 2, you can see the icon on each product as below. 
+   BioStar 2에 **OSDP 안테나**와 **무선 도어락**을 추가하면 각 제품에 다음과 같은 아이콘이 표시됩니다. 
 
    :::
 
-* OSDP Antenna
+* OSDP 안테나
 
    <Image src='/img/how-to/p3.png' className='none' width='98' alone />
 
-* Wireless Door Lock
+* 무선 도어락
 
-   1. Knob type
+   1. 노브 타입
 
       <Image src='/img/how-to/p4.png' className='none' width='100' alone />
 
-   1. Handle type
+   1. 핸들 타입
 
       <Image src='/img/how-to/p5.png' className='none' width='100' alone />
 
-## Basic Concepts
+## 기본 개념
 
-Please find the below major features on **Wireless Door Lock**.
+**무선 도어락**의 주요 기능은 다음과 같습니다.
 
-1. You can add up to **TWO OSDP antennas** and **TWELVE Wireless Door Locks** per ONE CoreStation.
-
-   :::info
-
-   * **ONLY ONE** OSDP antenna module can be connected per **ONE** RS-485 port of CoreStation via OSDP.
-
-   * Up to **SIX** Wireless Door Locks can be added per **ONE** OSDP antenna module.
-
-   :::
-
-1. It needs to have a **specific license** to use this new function **Wireless Door Lock**. **So you SHOULD purchase the specific license for this function FIRST** and activate the license file you receive after purchase in BioStar 2. Only after that, you can add the OSDP antenna on CoreStation in BioStar 2.
+1. CoreStation 1대당 **OSDP 안테나 2개**와 **무선 도어락 12개**까지 추가할 수 있습니다.
 
    :::info
 
-   For more details about how to activate the license file in BioStar 2, please refer to the begging part of Execution Procedure in this article. 
+   * CoreStation의 RS-485 포트 **1개**당 OSDP 안테나 모듈은 OSDP로 **1개만** 연결할 수 있습니다.
+
+   * OSDP 안테나 모듈 **1개**당 무선 도어락을 **6개**까지 추가할 수 있습니다.
 
    :::
 
-1. You should purchase and use separately the **TWO types of products** (**OSDP Antenna and Wireless Door Lock**) manufactured by U&Z to use this new feature. To check which models are available in each product, please refer to the below.
+1. 새로운 기능인 **무선 도어락**을 사용하려면 **전용 라이선스**가 필요합니다. **따라서 반드시 이 기능의 전용 라이선스를 먼저 구매**하고, 구매 후 받은 라이선스 파일을 BioStar 2에서 활성화해야 합니다. 그 후에야 BioStar 2에서 CoreStation에 OSDP 안테나를 추가할 수 있습니다.
 
-   * **OSDP Antenna**: **Only one** model can be supported.
+   :::info
+
+   BioStar 2에서 라이선스 파일을 활성화하는 방법은 이 문서의 실행 절차 앞부분을 참고하세요. 
+
+   :::
+
+1. 이 기능을 사용하려면 U&Z에서 제조한 **두 종류의 제품**(**OSDP 안테나와 무선 도어락**)을 별도로 구매해야 합니다. 각 제품에서 사용할 수 있는 모델은 다음과 같습니다.
+
+   * **OSDP 안테나**: **1개** 모델만 지원합니다.
 
       * CX8936 BLE
 
-   * **Wireless Door Lock**: **Two types** of model can be supported (**Knob type or Handle type**).
+   * **무선 도어락**: **2가지** 모델(**노브 타입 또는 핸들 타입**)을 지원합니다.
 
-      * **Knob type**: CX212x
+      * **노브 타입**: CX212x
 
          <Image src='/img/how-to/p6.jpg' width='500' alone />
 
-      * **Handle type**: CX217x
+      * **핸들 타입**: CX217x
 
          <Image src='/img/how-to/p7.jpg' width='500' alone />
 
-1. When using this new feature, you can use the below functions by setting in BioStar 2.
+1. 이 기능을 사용할 때 BioStar 2에서 설정하면 다음 기능을 사용할 수 있습니다.
 
-   1. Use the Wireless Door Lock as Entry device or Exit device when configuring the door.
+   1. 출입문을 설정할 때 무선 도어락을 입실 장치 또는 퇴실 장치로 사용합니다.
 
       :::info
 
-      * If you select the Wireless Door Lock as Entry device, you SHOULD select the Wireless Door Lock as Exit device.
+      * 무선 도어락을 입실 장치로 선택하면 퇴실 장치도 반드시 무선 도어락으로 선택해야 합니다.
 
-      * If you select the Wireless Door Lock as Entry device or Exit device, there is NO POPUP for relay settings.
+      * 무선 도어락을 입실 장치 또는 퇴실 장치로 선택하면 릴레이 설정 팝업이 나타나지 않습니다.
 
       <Image src='/img/how-to/p7.jpg' width='500' alone />
 
       :::
 
-   1. Set and use Trigger & Action (How to configure Trigger and Action on Setting).
+   1. 트리거 & 액션을 설정하여 사용합니다(설정에서 트리거 및 액션을 구성하는 방법).
 
-   1. Set and use APB function in Zone (How to configure an Anti-Passback).
+   1. 구역에서 APB 기능을 설정하여 사용합니다(안티패스백 설정 방법).
 
-   1. Can be used for Access Control.
+   1. 출입 통제에 사용할 수 있습니다.
 
       :::info
 
-      * Only CSN Cards that types of MIFARE or DESFire can be supported for this function.
+      * 이 기능은 MIFARE 또는 DESFire 유형의 CSN 카드만 지원합니다.
 
-      * You CAN set the schedule about the set Access Group.
+      * 설정한 출입 그룹에 일정을 설정할 수 있습니다.
 
       :::
 
-1. When using the Wireless Door Lock, the user's card data is encrypted by **SCB key** and then, the encrypted data is sent to the OSDP antenna. The key is generated automatically when adding the CoreStation in BioStar 2.
+1. 무선 도어락을 사용하면 사용자의 카드 데이터가 **SCB 키**로 암호화된 후 OSDP 안테나로 전송됩니다. 이 키는 BioStar 2에 CoreStation을 추가할 때 자동으로 생성됩니다.
 
    :::info
 
-   If adding the OSDP antenna on CoreStation normally, the popup for setting SCB KEY in CoreStation is inactivated. 
+   CoreStation에 OSDP 안테나를 정상적으로 추가하면 CoreStation의 SCB 키 설정 팝업이 비활성화됩니다. 
 
    :::
 
    <Image src='/img/how-to/p8.jpg' width='700' alone />
 
-1. When trying to authenticate at the Wireless Door Lock using the **CSN card**, you can get the below results.
+1. 무선 도어락에서 **CSN 카드**로 인증하면 다음과 같은 결과를 확인할 수 있습니다.
 
-   * If the authentication **SUCCEEDS**, the **Green LED** is turned on the Wireless Door Lock.
+   * 인증에 **성공**하면 무선 도어락에 **녹색 LED**가 켜집니다.
 
-   * If the authentication **FAILS**, the **Red LED** is turned on the Wireless Door Lock.
+   * 인증에 **실패**하면 무선 도어락에 **빨간색 LED**가 켜집니다.
 
-## Precautions
+## 주의 사항
 
-1. You should select the Baud Rate of CoreStation as **115200** about the connected port with the OSDP antenna, if the product set including OSDP antenna and wireless door lock is **purchased through Suprema**.
-
-   :::info
-
-   However, if the above product set has been purchased through other roots but not Suprema, you should set the Baud Rate of CoreStation as 9600 about the connected port with the OSDP antenna. 
-
-   :::
-
-1. You can set the OSDP ID **from 0 to 119** per ONE OSDP antenna module.
+1. OSDP 안테나와 무선 도어락을 포함한 제품 세트를 **슈프리마를 통해 구매**했다면 OSDP 안테나가 연결된 CoreStation 포트의 전송 속도(Baud Rate)를 **115200**으로 선택해야 합니다.
 
    :::info
 
-   You CAN NOT change the OSDP ID on the OSDP antenna after you add the OSDP antenna to the CoreStation normally. 
+   단, 위 제품 세트를 슈프리마가 아닌 다른 경로로 구매했다면 OSDP 안테나가 연결된 CoreStation 포트의 전송 속도를 9600으로 설정해야 합니다. 
 
    :::
 
-1. You **CAN NOT directly enroll** the card to be used by reading the card on the Wireless Door Lock. So you need to enroll the card to be used on the other added device in BioStar 2 in advance and then, synchronize the enrolled card to the CoreStation.
+1. OSDP 안테나 모듈 1개당 OSDP ID를 **0부터 119까지** 설정할 수 있습니다.
 
-1. You can check the **BATTERY Status** of the Wireless Door Lock in the **Wireless Door Lock Status** of **MONITORING** in BioStar 2.
+   :::info
+
+   CoreStation에 OSDP 안테나를 정상적으로 추가한 후에는 OSDP 안테나의 OSDP ID를 변경할 수 없습니다. 
+
+   :::
+
+1. 무선 도어락에서 카드를 읽어 사용할 카드를 **직접 등록할 수 없습니다**. 따라서 BioStar 2에 추가된 다른 장치에서 사용할 카드를 미리 등록한 다음, 등록된 카드를 CoreStation에 동기화해야 합니다.
+
+1. BioStar 2의 **모니터링** > **무선 도어락 상태**에서 무선 도어락의 **배터리 상태**를 확인할 수 있습니다.
 
    <Image src='/img/how-to/p9.jpg' width='1000' alone />
 
    :::info
 
-   You can get the changed battery status of Wireless Door Lock whenever the battery status has been changed by selecting options among the 3 types of battery status (**Low battery level**, **Critical battery level** and **Empty battery**) and setting the alert with it at **Alert** in **Settings** of BioStar 2.
+   BioStar 2의 **설정** > **경고**에서 3가지 배터리 상태(**배터리 부족**, **배터리 매우 부족**, **배터리 없음**) 중 옵션을 선택하고 경고를 설정하면 무선 도어락의 배터리 상태가 바뀔 때마다 변경된 상태를 확인할 수 있습니다.
 
    <Image src='/img/how-to/p10.jpg' width='500' alone /> 
 
    :::
 
-1. The license purchase unit is based on ONE Wireless Door Lock.
+1. 라이선스는 무선 도어락 1개 단위로 구매합니다.
 
-## Execution Procedures
+## 실행 절차
 
 :::info
 
-You **SHOULD** purchase the **license** first before following these procedures. So please contact our sales representative in your region first and then, purchase the license file depending on the NUMBER of Wireless Door Lock you want to use. 
+이 절차를 진행하기 전에 **라이선스**를 **반드시** 먼저 구매해야 합니다. 해당 지역의 영업 담당자에게 먼저 문의한 후, 사용할 무선 도어락 수에 맞게 라이선스 파일을 구매하세요. 
 
 :::
 
-### Set the CoreStation and enroll the card
+### CoreStation 설정 및 카드 등록하기
 
-1. Once you have purchased the license, log in to BioStar 2 and go to **LICENSE** in **Settings**.
+1. 라이선스를 구매한 후 BioStar 2에 로그인하고 **설정** > **라이선스**로 이동하세요.
 
    <Image src='/img/how-to/p11.png' width='100' alone />
 
-   Then, go to **Deivce License** and click **Browse**.
+   그런 다음 **장치 라이선스**로 이동하여 **찾아보기**를 클릭하세요.
 
    <Image src='/img/how-to/p12.png' width='700' alone />
 
-   After that, select and open your license file. Then, you can find the information on the license. At this time, click **Activate** if there is no problem.
+   라이선스 파일을 선택하여 여세요. 라이선스 정보가 표시됩니다. 문제가 없으면 **활성화**를 클릭하세요.
 
    <Image src='/img/how-to/p13.png' width='1000' alone />
 
-1. Add your **CoreStation** in **DEVICE**.
+1. **장치**에서 **CoreStation**을 추가하세요.
 
    <Image src='/img/how-to/p14.png' width='700' alone />
 
-   And update the FW to **v.1.7.1 or above**.
+   그리고 펌웨어를 **v1.7.1 이상**으로 업데이트하세요.
 
    <Image src='/img/how-to/p15.png' width='900' alone />
 
-1. Enroll the card to be used via other Suprema devices first and then, synchronize the user's data to the CoreStation. For the synchronization, there are automatic method and manual methods as the below. 
+1. 먼저 다른 슈프리마 장치에서 사용할 카드를 등록한 다음, 사용자 데이터를 CoreStation에 동기화하세요. 동기화 방법에는 다음과 같이 자동 방법과 수동 방법이 있습니다. 
 
    :::info
 
-   Only CSN Cards that types of **MIFARE** or **DESFire** can be supported for this function. 
+   이 기능은 **MIFARE** 또는 **DESFire** 유형의 CSN 카드만 지원합니다. 
 
    :::
 
-   * **Automatic method**: Go to Server in Settings in BioStar 2 and go to User/Device Management. And then, select the proper option in Automatic User Synchronization. For more details, please refer to the following article. How to synchronize devices with the server.
+   * **자동 방법**: BioStar 2의 설정 > 서버로 이동하여 사용자/장치 관리로 이동하세요. 그런 다음 사용자 자동 동기화에서 알맞은 옵션을 선택하세요. 자세한 내용은 '장치를 서버와 동기화하는 방법' 문서를 참고하세요.
 
       <Image src='/img/how-to/p16.png' width='600' alone />
 
-   * **Manual method**:
+   * **수동 방법**:
 
-      **Option 1.**
+      **옵션 1.**
 
-      Go to **USERS** and select the user in which the card has been enrolled. Then, click **Transfer to Device** and select your **CoreStation**. And then, click **Transfer**.
+      **사용자**로 이동하여 카드가 등록된 사용자를 선택하세요. 그런 다음 **장치로 전송**을 클릭하고 **CoreStation**을 선택한 후 **전송**을 클릭하세요.
 
       <Image src='/img/how-to/p17.png' width='1000' alone />
 
-      **Option 2.**
+      **옵션 2.**
 
-      **Right-Click** on the added CoreStation in BioStar 2. And them, click **Sync Device** or **Delete data & Sync Device**.
+      BioStar 2에 추가된 CoreStation을 **마우스 오른쪽 버튼으로 클릭**하세요. 그런 다음 **장치 동기화** 또는 **데이터 삭제 및 장치 동기화**를 클릭하세요.
 
       <Image src='/img/how-to/p18.png' width='400' alone />
 
-### Connect the OSDP antenna and CoreStation via RS-485
+### RS-485로 OSDP 안테나와 CoreStation 연결하기
 
-1. Connect each RS-485 port of both the OSDP antenna and CoreStation using a cable.
+1. 케이블로 OSDP 안테나와 CoreStation의 RS-485 포트를 서로 연결하세요.
 
    <Image src='/img/how-to/p19.png' className='none' width='500' alone />
 
    :::info
 
-   Please refer to the cabling for the OSDP antenna.
+   OSDP 안테나의 배선은 다음을 참고하세요.
 
-   * **RS485A1 and RS485B1**: For RS485 communication.
+   * **RS485A1 및 RS485B1**: RS485 통신용
 
-   * **Vin and GND**: For supplying the power.
+   * **Vin 및 GND**: 전원 공급용
 
    <Image src='/img/how-to/p20.png' width='1000' alone />
 
    :::
 
-1. After that, go to DEVICE in BioStar 2 and then, **right-click** on the added CoreStation 40. Then, selelct **Add OSDP Device** and click **OK**.
+1. BioStar 2에서 장치로 이동한 다음, 추가된 CoreStation 40을 **마우스 오른쪽 버튼으로 클릭**하세요. 그런 다음 **OSDP 장치 추가**를 선택하고 **확인**을 클릭하세요.
 
    <Image src='/img/how-to/p21.png' width='1000' alone />
 
-1. Then, you can find the RS485 port available now. At this time, select the **Port** of CoreStation which is **connected to the OSDP antenna**.
+1. 사용 가능한 RS485 포트가 표시됩니다. **OSDP 안테나가 연결된** CoreStation의 **포트**를 선택하세요.
 
    <Image src='/img/how-to/p22.png' width='600' alone />
 
-1. Then, you can find the information for the **connected OSDP antenna** into the selected port. If the information is correct, then click **Apply**.
+1. 선택한 포트에 **연결된 OSDP 안테나**의 정보가 표시됩니다. 정보가 올바르면 **적용**을 클릭하세요.
 
    <Image src='/img/how-to/p23.png' width='1000' alone />
 
-   After that, you can find the added **OSDP Antenna** on your CoreStation.
+   CoreStation에 추가된 **OSDP 안테나**를 확인할 수 있습니다.
 
    <Image src='/img/how-to/p24.png' width='300' alone />
 
-### Add the Wireless Door Lock on added OSDP Antenna
+### 추가한 OSDP 안테나에 무선 도어락 추가하기
 
 :::info
 
-It is possible to automatically add a Wireless Door Lock to the OSDP antenna only when the Wireless Door Lock is in the state of **service mode** first. To make the Wireless Door Lock the service mode, the **'SERVICEKEY' card** is scanned on the Wireless Door Lock.
+무선 도어락이 **서비스 모드** 상태일 때만 OSDP 안테나에 무선 도어락을 자동으로 추가할 수 있습니다. 무선 도어락을 서비스 모드로 전환하려면 무선 도어락에 **'SERVICEKEY' 카드**를 스캔하세요.
 
 <Image src='/img/how-to/p25.png' width='300' alone /> 
 
 :::
 
-1. Scan the **SERVICEKEY card** on the Wireless Door Lock to be used. Then, If the **SERVICEKEY card** is recognized normally, the LED of the Wireless Door Lock will turn **BLUE**.
+1. 사용할 무선 도어락에 **SERVICEKEY 카드**를 스캔하세요. **SERVICEKEY 카드**가 정상적으로 인식되면 무선 도어락의 LED가 **파란색**으로 바뀝니다.
 
    :::info
 
-   Since LED automatically turns off after a few seconds, you should proceed with the next step before that.
+   LED는 몇 초 후 자동으로 꺼지므로 그 전에 다음 단계를 진행해야 합니다.
 
    <Image src='/img/how-to/p26.png' width='300' alone /> 
 
    :::
 
-1. Before the **BLUE LED** on the Wireless Door Lock goes off, Right-click the added OSDP Antenna and select **Auto Add Wireless Door Lock**.
+1. 무선 도어락의 **파란색 LED**가 꺼지기 전에 추가된 OSDP 안테나를 마우스 오른쪽 버튼으로 클릭하고 **무선 도어락 자동 추가**를 선택하세요.
 
    <Image src='/img/how-to/p27.png' width='500' alone />
 
-1. Then, the OSDP antenna will search for the **Wireless Door Lock in the service mode** and then, add the Wireless Door Lock automatically if there exists the **Wireless Door Lock in the service mode** within the Bluetooth communication radius. If added automatically, you can find the below pop-up in BioStar 2.
+1. OSDP 안테나가 **서비스 모드 상태의 무선 도어락**을 검색하고, 블루투스 통신 범위 안에 **서비스 모드 상태의 무선 도어락**이 있으면 자동으로 추가합니다. 자동으로 추가되면 BioStar 2에 다음과 같은 팝업이 나타납니다.
 
    <Image src='/img/how-to/p28.png' width='700' alone />
 
-1. Then, to complete the adding the Wireless Door Lock, you need to right-click on the added Wireless Door Lock and select **Activate Wireless Door Lock**.
+1. 무선 도어락 추가를 완료하려면 추가된 무선 도어락을 마우스 오른쪽 버튼으로 클릭하고 **무선 도어락 활성화**를 선택하세요.
 
    <Image src='/img/how-to/p29.png' width='500' alone />
 
-1. Then, finally, you can find that the Wireless Door Lock is added normally as the below.
+1. 다음과 같이 무선 도어락이 정상적으로 추가된 것을 확인할 수 있습니다.
 
    <Image src='/img/how-to/p30.png' width='900' alone />
 
-1. To verify this function, scan the enrolled card on the Wireless Door Lock.
+1. 기능을 확인하려면 무선 도어락에 등록된 카드를 스캔하세요.
 
-   * If the authentication **SUCCEEDS**, the **Green LED** is turned on the Wireless Door Lock.
+   * 인증에 **성공**하면 무선 도어락에 **녹색 LED**가 켜집니다.
 
-   * If the authentication **FAILS**, the **Red LED** is turned on the Wireless Door Lock.
+   * 인증에 **실패**하면 무선 도어락에 **빨간색 LED**가 켜집니다.
 
-   Example, Authentication success
+   예시: 인증 성공
 
    <Image src='/img/how-to/p31.png' width='500' alone />
 
-   You can find the authentication results as well in the **Event Log** of **MONITORING** in BioStar 2.
+   BioStar 2의 **모니터링** > **이벤트 로그**에서도 인증 결과를 확인할 수 있습니다.
 
    <Image src='/img/how-to/p32.png' width='1000' alone />
 
-## Demo
+## 데모
 
 <YouTube className='fit--content' videoId="47xiEgLcg_Q" />

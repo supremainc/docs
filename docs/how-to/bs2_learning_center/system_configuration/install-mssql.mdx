@@ -1,136 +1,136 @@
-# How to Install BioStar 2 with MSSQL
+# MSSQL로 BioStar 2 설치하기
 
-BioStar 2 is a web-based, open, and integrated security platform that provides comprehensive functionality for access control and time & attendance. There are two types of databases to use in BioStar 2 (Maria DB and MSSQL). The databases each have different methods for installing BioStar 2. Here, we will cover how to install BioStar 2 with MSSQL step-by-step.
+BioStar 2는 출입 통제와 근태 관리 기능을 종합적으로 제공하는 웹 기반의 개방형 통합 보안 플랫폼입니다. BioStar 2에서는 두 가지 데이터베이스(MariaDB, MSSQL)를 사용할 수 있으며, 데이터베이스마다 BioStar 2 설치 방법이 다릅니다. 이 문서에서는 MSSQL로 BioStar 2를 설치하는 방법을 단계별로 설명합니다.
 
 :::info
 
-Direct installation of BioStar 2 with the MS-SQL database currently is not supported. Therefore, users who want to use BioStar 2 through the MS-SQL database need to configure the MS-SQL settings to set up the environment for BioStar 2 prior to the BioStar 2 installation process.
+현재 MS-SQL 데이터베이스와 함께 BioStar 2를 바로 설치하는 기능은 지원하지 않습니다. 따라서 MS-SQL 데이터베이스로 BioStar 2를 사용하려면 BioStar 2를 설치하기 전에 MS-SQL을 설정하여 BioStar 2용 환경을 준비해야 합니다.
 
 :::
 
-## MS-SQL Installation
+## MS-SQL 설치
 
-1. Download Microsoft SQL Server Express or Install Microsoft SQL Server Standard Edition.
+1. Microsoft SQL Server Express를 내려받거나 Microsoft SQL Server Standard Edition을 설치하세요.
 
-1. Right-click the Setup file and run as administrator.
+1. 설치 파일을 마우스 오른쪽 버튼으로 클릭하여 관리자 권한으로 실행하세요.
 
-1. Choose the installation type as **Custom**.
+1. 설치 유형으로 **Custom**을 선택하세요.
 
    <Image src='/img/how-to/mssql_install_1.png' width='1000' alone />
 
-1. Click the first item on the list.
+1. 목록의 첫 번째 항목을 클릭하세요.
 
-1. At Feature Selection, you can select the Instance Features on the MS-SQL to your preference.
+1. Feature Selection에서 원하는 MS-SQL 인스턴스 기능(Instance Features)을 선택하세요.
 
-1. At Instance Configuration, specify the name of ID for the SQL Server. It is highly recommended to name it **SUPREMA**.
+1. Instance Configuration에서 SQL Server의 인스턴스 이름(ID)을 지정하세요. 이름은 **SUPREMA**로 지정하는 것을 적극 권장합니다.
 
-1. At Database Engine Configuration, select **Mixed Mode**, and the set the password for the sa account.
+1. Database Engine Configuration에서 **Mixed Mode**를 선택한 후 sa 계정의 비밀번호를 설정하세요.
 
-1. After completing the installation, open SQL Server Configuration Manager.
+1. 설치가 완료되면 SQL Server Configuration Manager를 여세요.
 
    <Image src='/img/how-to/mssql_install_2.png' width='1000' alone />
 
-1. Right-click **Protocols for SUPREMA** and click **TCP/IP Properties**.
+1. **Protocols for SUPREMA**를 마우스 오른쪽 버튼으로 클릭하고 **TCP/IP Properties**를 클릭하세요.
 
-1. Choose **Yes** for Enabled, and set up the TCP Port (ex. Here, it is set to 1433). Press **Apply**.
+1. Enabled를 **Yes**로 선택하고 TCP 포트를 설정하세요(이 예시에서는 1433). **Apply**를 누르세요.
 
-1. You must restart the service to apply changes. Go to SQL Server Services, and right-click the second item from the list. Click **Restart**.
+1. 변경 사항을 적용하려면 서비스를 다시 시작해야 합니다. SQL Server Services로 이동하여 목록의 두 번째 항목을 마우스 오른쪽 버튼으로 클릭한 후 **Restart**를 클릭하세요.
 
-1. Go back to SQL Server Installation Center. Click the third item on the list. This will redirect you to the link to download the SQL. Server Management Studio.
+1. SQL Server Installation Center로 돌아가 목록의 세 번째 항목을 클릭하세요. SQL Server Management Studio 다운로드 링크로 이동합니다.
 
-1. Download the SQL Server Management Studio. Run as administrator. You will need to restart to complete the installation.
+1. SQL Server Management Studio를 내려받아 관리자 권한으로 실행하세요. 설치를 완료하려면 컴퓨터를 다시 시작해야 합니다.
 
-1. After restart, open Microsoft SQL Server Management Studio.
+1. 다시 시작한 후 Microsoft SQL Server Management Studio를 여세요.
 
-1. Create 3 New databases. Right-click Databases and select New Database. Name the Databases **BioStar2_AC**, **BioStar2_TA**, and **BioStar2_VE**.
+1. 새 데이터베이스 3개를 만드세요. Databases를 마우스 오른쪽 버튼으로 클릭하고 New Database를 선택하세요. 데이터베이스 이름은 **BioStar2_AC**, **BioStar2_TA**, **BioStar2_VE**로 지정하세요.
 
    <Image src='/img/how-to/mssql_install_3.png' width='1000' alone />
 
-1. In the Database Files section, we recommend setting the Initial Size (MB) to 3000 and setting the Autogrowth/Maxsize to (By 10 MB, Unlimited).
+1. Database Files 섹션에서 Initial Size (MB)는 3000으로, Autogrowth/Maxsize는 (By 10 MB, Unlimited)로 설정하는 것을 권장합니다.
 
    <Image src='/img/how-to/mssql_install_4.png' width='1000' alone />
 
    <Image src='/img/how-to/mssql_install_5.png' width='1000' alone />
 
-1. Expand Security and right-click Logins. Select New Login.
+1. Security를 펼치고 Logins를 마우스 오른쪽 버튼으로 클릭한 후 New Login을 선택하세요.
 
-1. Choose Login name. It is recommended to choose biostar2. Then select **SQL Server authentication** and set the password.
+1. Login name을 지정하세요. biostar2로 지정하는 것을 권장합니다. 그다음 **SQL Server authentication**을 선택하고 비밀번호를 설정하세요.
 
    <Image src='/img/how-to/mssql_install_6.png' width='900' alone />
 
-1. At **Server Roles**, select **sysadmin** to give privileges to the new user (biostar2). At User Mapping, select the newly created databases to assign to biostar2. Also assign biostar2 as the db_owner for each database. This account will be used to log into the three MS-SQL databases.
+1. **Server Roles**에서 **sysadmin**을 선택하여 새 사용자(biostar2)에게 권한을 부여하세요. User Mapping에서 새로 만든 데이터베이스를 선택하여 biostar2에 할당하고, 각 데이터베이스의 db_owner로 biostar2를 지정하세요. 이 계정은 세 MS-SQL 데이터베이스에 로그인할 때 사용합니다.
 
    <Image src='/img/how-to/mssql_install_7.png' width='1000' alone />
 
-## BioStar 2 Installation
+## BioStar 2 설치
 
-Before installing BioStar 2, please refer to the BioStar 2 Installation Guide at [BioStar 2 Package](https://www.supremainc.com/en/support/biostar-2-package.asp) to check the system requirements for your computer.
+BioStar 2를 설치하기 전에 [BioStar 2 Package](https://www.supremainc.com/en/support/biostar-2-package.asp)에서 BioStar 2 설치 가이드를 참고하여 컴퓨터의 시스템 요구 사항을 확인하세요.
 
-**Minimum System Requirements**
+**최소 시스템 요구 사항**
 
-| \> | Item | Small | Medium | Enterprise |
+| \> | 항목 | Small | Medium | Enterprise |
 |---|---|---|---|---|
-| Environment | Total Devices | 1 to 50 | 51 to 100 | 101 to 1,000 |
-| System requirement (Server) | OS | \> | \> | Windows 10, Windows 11, Windows Server 2016, Windows Server 2019, Windows Server 2022<br/>- Windows virtual environments on Mac Boot Camp are not supported. |
-| ^ | Database | \> | \> | MariaDB 11.4.4, MS SQL Server 2012 SP3, MS SQL Server 2014 SP2, MS SQL Server 2016 SP1, MS SQL Server 2017, MS SQL Server 2019, MS SQL Server 2022<br/>- TLS 1.2 is supported for MS SQL secure communication.<br/>- For enterprise environment, it is recommended to install an MS SQL database.<br/>- MariaDB 11.4.4 is not supported on Windows Server 2012 operating system, so BioStar 2 cannot be upgraded to version 2.9.10 or later. |
+| 환경 | 전체 장치 수 | 1 ~ 50 | 51 ~ 100 | 101 ~ 1,000 |
+| 시스템 요구 사항(서버) | OS | \> | \> | Windows 10, Windows 11, Windows Server 2016, Windows Server 2019, Windows Server 2022<br/>- Mac Boot Camp의 Windows 가상 환경은 지원하지 않습니다. |
+| ^ | 데이터베이스 | \> | \> | MariaDB 11.4.4, MS SQL Server 2012 SP3, MS SQL Server 2014 SP2, MS SQL Server 2016 SP1, MS SQL Server 2017, MS SQL Server 2019, MS SQL Server 2022<br/>- MS SQL 보안 통신에 TLS 1.2를 지원합니다.<br/>- Enterprise 환경에서는 MS SQL 데이터베이스 설치를 권장합니다.<br/>- MariaDB 11.4.4는 Windows Server 2012 운영체제를 지원하지 않으므로 BioStar 2를 2.9.10 이상 버전으로 업그레이드할 수 없습니다. |
 | ^ | CPU | 2 GHz Dual Core | 4 GHz Quad Core | 4 GHz 16 Core |
 | ^ | RAM | 8 GB | 16 GB | 32 GB |
 | ^ | SSD | 512 GB | 1 TB | 1 TB |
-| System requirement (Client) | CPU | 1 GHz | 1 GHz | 1 GHz |
+| 시스템 요구 사항(클라이언트) | CPU | 1 GHz | 1 GHz | 1 GHz |
 | ^ | RAM | 4 GB | 4 GB | 4 GB |
-| ^ | Web Browser | \> | \> | Google Chrome version 100 or later |
+| ^ | 웹 브라우저 | \> | \> | Google Chrome 버전 100 이상 |
 
-1. Download the latest BioStar 2 Setup file at BioStar 2 Package. You can choose the (x64) or (x86) setup based on your computer's system requirements.
+1. BioStar 2 Package에서 최신 BioStar 2 설치 파일을 내려받으세요. 컴퓨터 시스템 사양에 따라 (x64) 또는 (x86) 설치 파일을 선택할 수 있습니다.
 
-1. After downloading the BioStar 2 setup file, right-click and click **Extract All...**.
+1. BioStar 2 설치 파일을 내려받은 후 마우스 오른쪽 버튼을 클릭하고 **압축 풀기...** 메뉴를 클릭하세요.
 
-1. Right-click the BioStar 2 Setup and run as administrator.
+1. BioStar 2 설치 파일을 마우스 오른쪽 버튼으로 클릭하여 관리자 권한으로 실행하세요.
 
-1. Select Setup Language.
+1. 설치 언어를 선택하세요.
 
-1. After carefully reading the license agreement, select **I accept the agreement** and click **Next** to proceed.
+1. 라이선스 계약을 주의 깊게 읽은 후 **동의합니다**를 선택하고 **다음**을 클릭하세요.
 
    <Image src='/img/how-to/mssql_install_9.png' width='500' alone />
 
-1. The first account that will be used to login to BioStar 2 will be the admin. Customize the admin password based on the password requirements displayed at the Setup. Please note that it is difficult to recover the admin password, so make sure to not forget the admin password once you have set it. Click **Next** to proceed.
+1. BioStar 2에 처음 로그인할 계정은 admin입니다. 설치 화면에 표시된 비밀번호 요구 사항에 따라 admin 비밀번호를 설정하세요. admin 비밀번호는 복구하기 어려우므로 설정한 후에는 잊지 않도록 주의하세요. **다음**을 클릭하세요.
 
    <Image src='/img/how-to/mssql_install_10.png' width='500' alone />
 
-1. Choose **Custom installation** as the Database installation type.
+1. 데이터베이스 설치 유형으로 **사용자 정의 설치**를 선택하세요.
 
    <Image src='/img/how-to/mssql_install_11.png' width='500' alone />
 
-1. Choose DB Type as MS-SQL. Input the Server IP (you can see the Server IP by typing **ipconfig** on the Command Prompt). Input the Server port (Here, it is 1433 configured previously at MS-SQL).
+1. DB 유형으로 MS-SQL을 선택하세요. 서버 IP를 입력하고(명령 프롬프트에서 **ipconfig**를 입력하면 서버 IP를 확인할 수 있습니다), 서버 포트를 입력하세요(이 예시에서는 앞서 MS-SQL에서 설정한 1433).
 
-1. Input the DB name based on the database created at the Server Management Studio.
+1. Server Management Studio에서 만든 데이터베이스에 맞춰 DB 이름을 입력하세요.
 
    <Image src='/img/how-to/mssql_install_12.png' width='500' alone />
 
-1. Select destination location for the installation.
+1. 설치 위치를 선택하세요.
 
-1. Select the folder for the Encrypt Key Storage Directory. The encrypt key is critical for operating BioStar 2, and please do not alter the location of the file or the file once you have set the location. Click **Next** to proceed.
+1. 암호화 키 저장 디렉터리로 사용할 폴더를 선택하세요. 암호화 키는 BioStar 2 운영에 매우 중요하므로, 위치를 지정한 후에는 파일이나 파일 위치를 변경하지 마세요. **다음**을 클릭하세요.
 
    <Image src='/img/how-to/mssql_install_13.png' width='500' alone />
 
-1. Read the Responsibility for protecting personal information.
+1. 개인정보 보호 책임에 관한 내용을 읽으세요.
 
    <Image src='/img/how-to/mssql_install_14.png' width='500' alone />
 
-1. Here, you can customize the port setting. Change the default port setting if that port is being used.
+1. 포트 설정을 변경할 수 있습니다. 기본 포트가 이미 사용 중이면 다른 포트로 변경하세요.
 
    <Image src='/img/how-to/mssql_install_15.png' width='500' alone />
 
-1. Select the components to be installed at BioStar 2. Choose the USB Device Agent if the installation of the USB Fingerprint Reader (BioMini Plus 2) or the USB Card Reader (DE620) is required. If you install the USB Device Agent, you will need to restart your computer to complete the installation process.
+1. BioStar 2에 설치할 구성 요소를 선택하세요. USB 지문 리더(BioMini Plus 2)나 USB 카드 리더(DE620)를 설치해야 하면 USB Device Agent를 선택하세요. USB Device Agent를 설치하면 설치를 완료하기 위해 컴퓨터를 다시 시작해야 합니다.
 
    <Image src='/img/how-to/mssql_install_16.png' width='500' alone />
 
-1. After the installation process has been completed, open BioStar 2 Settings to confirm the system status. Check the Service Status and the HTTPS Port.
+1. 설치가 완료되면 BioStar 2 Settings를 열어 시스템 상태를 확인하세요. 서비스 상태와 HTTPS 포트를 확인하세요.
 
    <Image src='/img/how-to/mssql_install_17.png' width='500' alone />
 
-## How to Install Certificate for BioStar 2
+## BioStar 2 인증서 설치하기
 
-If you try to open BioStar 2 right after installation, you will get the following privacy error message. Currently, there is no certificate installed at BioStar 2. So, the web protocol is displaying **Not secure**. Please refer to [How to configure HTTP or HTTPS protocol](http-https-protocol) for steps to install the certificate for BioStar 2. Then, it will be displayed as **Connection is secure**.
+설치 직후 BioStar 2를 열면 다음과 같은 개인정보 보호 오류 메시지가 나타납니다. 아직 BioStar 2에 인증서가 설치되지 않았기 때문에 웹 프로토콜이 **주의 요함**으로 표시됩니다. [HTTP 또는 HTTPS 프로토콜 설정하기](http-https-protocol)를 참고하여 BioStar 2 인증서를 설치하세요. 설치하면 **연결이 안전함**으로 표시됩니다.
 
 <Image src='/img/how-to/mariadb_installation_10.png' width='300' alone />
 
@@ -138,11 +138,11 @@ If you try to open BioStar 2 right after installation, you will get the followin
 
 :::info
 
-For the best experience at BioStar 2, use Google Chrome as the browser to access BioStar 2.
+BioStar 2를 원활하게 사용하려면 Google Chrome 브라우저로 BioStar 2에 접속하세요.
 
 :::
 
-## Video Demo
+## 동영상 데모
 
 <video controls width="100%">
    <source src="https://supremadocs.blob.core.windows.net/mov/how_to_install_biostar_2_with_mssql.mp4" type="video/mp4" />

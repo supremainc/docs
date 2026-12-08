@@ -1,19 +1,19 @@
-# What is "Day Start Time" and how does it work?
+# "하루 시작 시간"의 개념과 작동 방식
 
-BioStar allow administrators to change **Day Start Time** as you desire when creating shifts. But what is Day Start Time exactly?
+BioStar에서 관리자는 근무 일정을 만들 때 **하루 시작 시간**을 원하는 대로 변경할 수 있습니다. 그렇다면 하루 시작 시간이란 정확히 무엇일까요?
 
-Day Start Time is the dividing point between one day and another. Normally, midnight (00:00) is the time period from one day to the next day. If you set **Day Start Time** as midnight (00:00), all worktime between 00:00:00 to 23:59:59 will be counted as 1 day. In other words, the 24 hour shift cycles every 24 hours starting from the **Day Start Time** you set up.
+하루 시작 시간은 하루와 다음 날을 나누는 기준점입니다. 일반적으로 자정(00:00)이 하루에서 다음 날로 넘어가는 시점입니다. **하루 시작 시간**을 자정(00:00)으로 설정하면 00:00:00부터 23:59:59 사이의 모든 근무 시간이 하루로 계산됩니다. 즉, 설정한 **하루 시작 시간**부터 24시간 단위로 근무 일정이 반복됩니다.
 
-For example, the day start time is set to midnight (00:00).
+예를 들어, 하루 시작 시간을 자정(00:00)으로 설정했다고 가정합니다.
 
-If an employee starts work from 8am and finish at 5pm, Biostar will calculate worktime accordingly and gives total worktime of 9 hours.
+직원이 오전 8시에 근무를 시작해 오후 5시에 마치면 BioStar는 그에 맞게 근무 시간을 계산하여 총 9시간으로 산정합니다.
 
 <Image src='/img/how-to/day_start_1.png' className='none' width='500' alone />
 
-However, if an employee starts work from 8pm and finish at 5am, BioStar will not calculate worktime correctly. This is because of the day start time.
+하지만 직원이 오후 8시에 근무를 시작해 오전 5시에 마치면 BioStar는 근무 시간을 올바르게 계산하지 못합니다. 하루 시작 시간 때문입니다.
 
 <Image src='/img/how-to/day_start_2.png' className='none' width='500' alone />
 
-Since the shift cycles every 24 hours based on the day start time, the first four hours from 8pm to midnight will be calculated as day 1, and the last five hours from midnight to 5am will be calculated as day 2.
+근무 일정은 하루 시작 시간을 기준으로 24시간마다 반복되므로, 오후 8시부터 자정까지의 처음 4시간은 1일 차로, 자정부터 오전 5시까지의 마지막 5시간은 2일 차로 계산됩니다.
 
 <Image src='/img/how-to/day_start_3.png' className='none' width='750' alone />

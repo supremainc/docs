@@ -1,57 +1,57 @@
-# How to Configure D2 Keypad
+# D2 Keypad 설정하기
 
-XPass D2 Keypad is a new device introduced with BioStar 2.6.2.
+XPass D2 Keypad는 BioStar 2.6.2와 함께 출시된 신규 장치입니다.
 
-It is a dummy reader for reading cards or PIN, which means it doesn't perform data matching on itself.
+카드나 PIN을 읽는 더미 리더로, 장치 자체에서 데이터 매칭을 수행하지 않습니다.
 
-The device can be used as a slave device, or a Wiegand reader to send Wiegand output.
+이 장치는 슬레이브 장치로 사용하거나 Wiegand 출력을 보내는 Wiegand 리더로 사용할 수 있습니다.
 
-The device sends out Wiegand signals with the default 26bit format and the Wiegand configuration will be done with a separate tool.
+장치는 기본 26비트 포맷으로 Wiegand 신호를 출력하며, Wiegand 설정은 별도의 도구로 합니다.
 
-* Link to the information about the tool: [How to use Suprema Device Manager App](device-manager-app)
+* 도구 관련 정보: [Suprema Device Manager App 사용하기](device-manager-app)
 
-## Adding as a Slave Device
+## 슬레이브 장치로 추가하기
 
-You will need a master device to add the slave D2 Keypad device.
+D2 Keypad를 슬레이브 장치로 추가하려면 마스터 장치가 필요합니다.
 
-Refer to the article below to learn how to search for slave devices.
+슬레이브 장치를 검색하는 방법은 다음 문서를 참고하세요.
 
 [RS485 Mode (Master, Default, Slave)](rs485-mode)
 
 <Image src='/img/how-to/d2keypad_slave.jpg' width='200' alone />
 
-If you enable the option **Input card ID from keypad**, user can authenticate by entering the card number on the D2 Keypad.
+**키패드로 카드 ID 입력** 옵션을 활성화하면 사용자가 D2 Keypad에서 카드 번호를 입력하여 인증할 수 있습니다.
 
 <Image src='/img/how-to/d2keypad_option1.jpg' width='900' alone />
 
 :::note
 
-**Possible key input ranges**
+**입력 가능한 키 범위**
 
-The range of numbers that can be received by the keypad is 8 bytes (0 to 18,446,744,073,709,551,615).
+키패드로 입력할 수 있는 숫자 범위는 8바이트(0~18,446,744,073,709,551,615)입니다.
 
 :::
 
-## Using the device as a Wiegand Reader
+## Wiegand 리더로 사용하기
 
-If you have already used the device as a slave device before, you must reset the device to use it as a Wiegand reader (sending Wiegand output).
+이전에 슬레이브 장치로 사용한 적이 있다면 Wiegand 리더(Wiegand 출력 전송)로 사용하려면 장치를 초기화해야 합니다.
 
-1. Delete the device from BioStar 2 client as a slave device.
+1. BioStar 2 클라이언트에서 슬레이브 장치로 등록된 장치를 삭제하세요.
 
    <Image src='/img/how-to/d2keypad_delete.png' width='300' alone />
 
-1. Detach the metal bracket from the device.
+1. 장치에서 금속 브래킷을 분리하세요.
 
-1. Press the reset button.
+1. 리셋 버튼을 누르세요.
 
    <Image src='/img/how-to/d2keypad_reset.jpg' className='none' width='450' alone />
 
-1. Use the device as a Wiegand reader by adding it as a **Wiegand Device** on a master device.
+1. 마스터 장치에 **Wiegand 장치**로 추가하여 Wiegand 리더로 사용하세요.
 
    <Image src='/img/how-to/2x_sc_xpass_d2_04.png' width='300' alone />
 
 :::info
 
-You cannot use the device as a slave device and use Wiegand output at the same time.
+장치를 슬레이브 장치로 사용하면서 동시에 Wiegand 출력을 사용할 수는 없습니다.
 
 :::

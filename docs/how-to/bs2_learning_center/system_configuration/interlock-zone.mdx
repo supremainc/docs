@@ -1,24 +1,24 @@
-# How to Configure an Interlock Zone
+# 인터락 구역 설정하기
 
-To provide a secure interlock area, one of the doors must be locked when the external input, such as door status sensor, indicates that the other door is opened. This feature is usually considered important in laboratories or operation rooms where security of dust is of high concern.
+안전한 인터락 구역을 구성하려면 출입문 센서 같은 외부 입력이 한쪽 출입문이 열려 있음을 알릴 때 다른 출입문은 잠겨 있어야 합니다. 이 기능은 주로 먼지 차단 등 보안이 중요한 실험실이나 수술실에서 중요하게 여겨집니다.
 
 <Image src='/img/how-to/interlock.png' className='none' width='400' alone />
 
-* **Applied version**: BioStar 2 v2.6
+* **적용 버전**: BioStar 2 v2.6
 
 :::note
 
-**Compatible case:**
+**지원 조건:**
 
-Only Local zone is supported for interlock zone.
+인터락 구역은 로컬 구역만 지원합니다.
 
-CoreStation should be a RS485 Master of the local zone.
+CoreStation이 로컬 구역의 RS485 마스터여야 합니다.
 
-* FW: v1.1.0 or higher version
+* 펌웨어: v1.1.0 이상
 
-The interlock zone will be supported by CoreStation firmware. It means that you can use any devices for Interlock Zone Configuration as slave devices of CoreStation.
+인터락 구역은 CoreStation 펌웨어에서 지원합니다. 즉, CoreStation의 슬레이브 장치라면 어떤 장치든 인터락 구역 구성에 사용할 수 있습니다.
 
-Please note that Corestation does not support FaceStation F2 and BioStation 3 as Slave devices.
+단, CoreStation은 FaceStation F2와 BioStation 3를 슬레이브 장치로 지원하지 않습니다.
 
 :::
 
@@ -26,46 +26,46 @@ Please note that Corestation does not support FaceStation F2 and BioStation 3 as
    <source src="https://supremadocs.blob.core.windows.net/mov/interlock_zone.mp4" type="video/mp4" />
 </video>
 
-1. Activate BioStar 2 AC license as standard or higher level For license inquiries, please contact to our sales representative.
+1. BioStar 2 AC 라이선스를 Standard 이상으로 활성화하세요. 라이선스 관련 문의는 영업 담당자에게 연락하세요.
 
-1. Confirm the **Zone** menu.
+1. **구역** 메뉴를 확인하세요.
 
-1. Go to **Device** menu.
+1. **장치** 메뉴로 이동하세요.
 
-1. Add CoreStation and its slave devices.
+1. CoreStation과 슬레이브 장치를 추가하세요.
 
    <Image src='/img/how-to/interlock_device.png' width='500' alone />
 
-1. Confirm the firmware version of the CoreStation is 1.1.0 or higher version.
+1. CoreStation의 펌웨어 버전이 1.1.0 이상인지 확인하세요.
 
-1. Go to **Door** menu and make two doors.
+1. **출입문** 메뉴로 이동하여 출입문 2개를 만드세요.
 
-1. Confirm if each door is configured for **Door Sensor**.
+1. 각 출입문에 **출입문 센서**가 설정되어 있는지 확인하세요.
 
    <Image src='/img/how-to/interlock_door.png' width='1000' alone />
 
-1. Click **Zone**.
+1. **구역**을 클릭하세요.
 
-1. Add Interlock Zone.
+1. 인터락 구역을 추가하세요.
 
-1. Configure the door of the Interlock Zone.
+1. 인터락 구역의 출입문을 설정하세요.
 
    :::info
 
-   You can select up to 4 doors. 
+   출입문은 최대 4개까지 선택할 수 있습니다. 
 
    :::
 
    <Image src='/img/how-to/interlock_door2.png' width='1000' alone />
 
-1. If you would like to make an alert sound or output signal, set an alarm of the Interlock zone.
+1. 경고음이나 출력 신호를 내보내려면 인터락 구역의 알람을 설정하세요.
 
    <Image src='/img/how-to/interlock_alert.png' width='900' alone />
 
-1. To confirm the configuration of the Interlock setting, go to **Monitoring**.
+1. 인터락 설정을 확인하려면 **모니터링**으로 이동하세요.
 
-1. Open one of the doors and keep the opened status, then try to authentication to same door.
+1. 출입문 중 하나를 열어 둔 상태에서 같은 출입문에 인증을 시도하세요.
 
-1. Confirm the **Interlock door open denied alarm** as follows.
+1. 다음과 같이 **Interlock door open denied alarm**이 발생하는지 확인하세요.
 
    <Image src='/img/how-to/interlock_log.png' width='1000' alone />

@@ -1,92 +1,92 @@
-# How to use Swagger UI and Postman for BioStar 2 New Local API
+# BioStar 2 New Local API에서 Swagger UI와 Postman 사용하기
 
 ## Swagger UI
 
-It is a tool which helps test and document **REST API** easily.
+**REST API**를 쉽게 테스트하고 문서화할 수 있도록 도와주는 도구입니다.
 
-**Request methods for REST API**
+**REST API 요청 메서드**
 
-| Type | Explanation |
+| 유형 | 설명 |
 |:---:|---|
-| **GET** | The GET method requests a representation of the specified resource. Requests using GET should only retrieve data. |
-| **POST** | The POST method is used to submit an entity to the specified resource. |
-| **PUT** | The PUT method replaces all current representations of the target resource with the request payload. |
-| **DELETE** | The DELETE method deletes the specified resource. |
+| **GET** | 지정한 리소스의 표현을 요청합니다. GET 요청은 데이터를 조회하는 데만 사용해야 합니다. |
+| **POST** | 지정한 리소스에 엔터티를 제출할 때 사용합니다. |
+| **PUT** | 대상 리소스의 현재 표현을 모두 요청 페이로드로 대체합니다. |
+| **DELETE** | 지정한 리소스를 삭제합니다. |
 
-We recommend that you should use the New Local API. When you send the message to BioStar 2 via API, you have to use the URL format below:
+New Local API를 사용하는 것을 권장합니다. API를 통해 BioStar 2에 메시지를 보낼 때는 다음 URL 형식을 사용해야 합니다.
 
 > `https://[Your BioStar 2 Server IP]:[BioStar 2 port]/swagger/index.html`
 
 <Image src='/img/how-to/newapi_1.png' width='1000' alone />
 
-We provide the information on BioStar 2 API through the Swagger UI so that you can check kinds of APIs and those model schemas before calling API. Below is an example for the way to utilize this tool by using login API.
+슈프리마는 Swagger UI를 통해 BioStar 2 API 정보를 제공하므로 API를 호출하기 전에 API 종류와 모델 스키마를 확인할 수 있습니다. 다음은 로그인 API를 예로 들어 이 도구를 활용하는 방법입니다.
 
-## How to utilize Swagger UI
+## Swagger UI 활용하기
 
 ### POST /api/login API
 
-1. Click **Try it out** button which located in the right upper corner to edit the request body.
+1. 오른쪽 위에 있는 **Try it out** 버튼을 클릭해 요청 본문을 편집하세요.
 
-1. Enter the values to login BioStar 2.
+1. BioStar 2에 로그인할 값을 입력하세요.
 
-1. After enter the values, click **Execute** button in below the screen to check the result about response message.
+1. 값을 입력한 후 화면 아래의 **Execute** 버튼을 클릭해 응답 메시지 결과를 확인하세요.
 
    <Image src='/img/how-to/newapi_2.png' width='1000' alone />
 
-## How to utilize Postman with Swagger UI
+## Swagger UI와 함께 Postman 활용하기
 
-Postman is a utilize App which helps you confirm the result of calling API easily. We recommend you to use it. By using the postman, you can construct complex HTTP quickly, organize them in collections, and share them with your co-workers. The biggest advantage is that the history you call API is remained.
+Postman은 API 호출 결과를 쉽게 확인할 수 있도록 도와주는 유틸리티 앱으로, 사용을 권장합니다. Postman을 사용하면 복잡한 HTTP 요청을 빠르게 구성하고, 컬렉션으로 정리해 동료와 공유할 수 있습니다. 가장 큰 장점은 API 호출 기록이 남는다는 점입니다.
 
-You can download the Postman through searching Google.
+Google에서 검색하여 Postman을 다운로드할 수 있습니다.
 
-* [Download Postman](https://www.postman.com/downloads/)
+* [Postman 다운로드](https://www.postman.com/downloads/)
 
 ### POST /api/login API
 
-**In the Swagger UI ..**
+**Swagger UI에서**
 
-1. Copy all data shown in the body.
+1. 본문에 표시된 데이터를 모두 복사하세요.
 
-**In the Postman ..**
+**Postman에서**
 
-2. Select POST in the dropbox and then enter the URL to call login API.
+2. 드롭다운 목록에서 POST를 선택한 후 로그인 API를 호출할 URL을 입력하세요.
 
    > `https://192.128.16.35:456/api/login`
 
-3. Select Body - raw - JSON (application/json).
+3. Body - raw - JSON (application/json)을 선택하세요.
 
-4. Paste the data copied from Swagger UI into the Postman.
+4. Swagger UI에서 복사한 데이터를 Postman에 붙여 넣으세요.
 
-5. Enter the values to login.
+5. 로그인할 값을 입력하세요.
 
-6. Click the Send button.
+6. Send 버튼을 클릭하세요.
 
-7. The response result will be displayed at the bottom of the section.
+7. 섹션 아래쪽에 응답 결과가 표시됩니다.
 
 <YouTube className='fit--content' videoId="1YoSg4qHjTA" />
 
 ### GET /api/users API
 
-**In the Postman ..**
+**Postman에서**
 
-1. Execute login API in Postman.
+1. Postman에서 로그인 API를 실행하세요.
 
-1. If you succeed to login, copy the value of **bs-session-id** in the response's headers.
+1. 로그인에 성공하면 응답 헤더에서 **bs-session-id** 값을 복사하세요.
 
-1. Select GET in the dropbox and then enter URL to call retrieving user API.
+1. 드롭다운 목록에서 GET을 선택한 후 사용자 조회 API를 호출할 URL을 입력하세요.
 
    > `https://192.168.16.35:456/api/users`
 
-1. Select Headers and click **Bulk Edit**.
+1. Headers를 선택하고 **Bulk Edit**을 클릭하세요.
 
-1. Enter the values such as below:
+1. 다음과 같이 값을 입력하세요.
 
-   * bs-session-id:[You copied value]
+   * bs-session-id:[복사한 값]
 
    * content-type:application/json
 
-1. Click the Send button.
+1. Send 버튼을 클릭하세요.
 
-1. The response result will be displayed at the bottom of the section.
+1. 섹션 아래쪽에 응답 결과가 표시됩니다.
 
 <YouTube className='fit--content' videoId="QiMGhmbZwug" />

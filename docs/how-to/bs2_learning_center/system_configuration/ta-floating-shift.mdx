@@ -1,73 +1,73 @@
-# How to create T&A settings for organizations with floating shift
+# 순환 근무 조직의 근태 관리 설정하기
 
 :::info
 
-* Floating shift is supported on BioStar 2.7.0 and higher.
+* 순환 근무는 BioStar 2.7.0 이상에서 지원합니다.
 
-* TA License is required.
+* 근태 관리 라이선스가 필요합니다.
 
 :::
 
-A floating shift is a shift in which the employee has irregular shift changing everyday. BioStar automatically assigns each shift and calculates working time with floating shift.
+순환 근무는 직원의 근무 일정이 매일 불규칙하게 바뀌는 근무 형태입니다. BioStar는 순환 근무에서 각 근무 일정을 자동으로 할당하고 근무 시간을 계산합니다.
 
 <Image src='/img/how-to/floatingshift_01.png' width='600' alone />
 
-In this example on the screen, you can see Kate and YJ's irregular shifts changing everyday. Let's see how these irregular shifts can be applied to in BioStar Time Attendance.
+화면의 예시에서 Kate와 YJ의 근무 일정이 매일 불규칙하게 바뀌는 것을 볼 수 있습니다. 이러한 불규칙한 근무 일정을 BioStar 근태 관리에 적용하는 방법을 알아보겠습니다.
 
-1. Please create time code. For 3 different shifts, you can use a single time code if time rate is all the same for all shifts. However, in this example, we used different time code to distinguish visually.
+1. 근태 코드를 만드세요. 세 가지 근무 일정의 시간 비율이 모두 같다면 근태 코드 하나를 사용해도 됩니다. 이 예시에서는 시각적으로 구분하기 위해 서로 다른 근태 코드를 사용했습니다.
 
    <Image src='/img/how-to/floatingshift_07.png' width='1000' alone />
 
-1. In Time Attendance-Shift, click shift. If you click floating type, time segment can be added up to 5.
+1. 근태 관리 - 근무 일정에서 근무 일정을 클릭하세요. 순환 유형을 클릭하면 시간 구간을 최대 5개까지 추가할 수 있습니다.
 
    :::info
 
-   For detailed options like Rounding, Meal deduction etc., please refer to the fixed shift article. [How to create T&A settings for organizations with fixed shift](ta-fixed-shift) 
+   반올림, 식사 시간 공제 등 세부 옵션은 고정 근무 문서를 참고하세요. [고정 근무 조직의 근태 관리 설정하기](ta-fixed-shift) 
 
    :::
 
    <Image src='/img/how-to/floatingshift_02.png' width='1000' alone />
 
-   In this example, we will add 3 different time segment in this shift.
+   이 예시에서는 이 근무 일정에 서로 다른 시간 구간 3개를 추가합니다.
 
-   1. 00:00-08:00 (Punch in granted time range 00:00-00:30)
+   1. 00:00-08:00(출근 인정 시간 범위 00:00-00:30)
 
       <Image src='/img/how-to/floatingshift_03.png' width='1000' alone />
 
-   1. 08:00-17:00 (Punch in granted time range 07:00-08:30)
+   1. 08:00-17:00(출근 인정 시간 범위 07:00-08:30)
 
       <Image src='/img/how-to/floatingshift_04.png' width='1000' alone />
 
-   1. 17:00-23:59 (Punch in granted time range 15:00-17:30)
+   1. 17:00-23:59(출근 인정 시간 범위 15:00-17:30)
 
       <Image src='/img/how-to/floatingshift_05.png' width='1000' alone />
 
    :::info
 
-   Time can be overlapped between time segment as long as punch in granted time range is not.
+   출근 인정 시간 범위가 겹치지 않는다면 시간 구간끼리는 시간이 겹쳐도 됩니다.
 
    :::
 
    :::caution
 
-   * Punch in granted time range must not be overlapped.
+   * 출근 인정 시간 범위는 서로 겹치면 안 됩니다.
 
-   * For the time segment includes day start time, punch in granted time range can not be earlier than it.
+   * 하루 시작 시간이 포함된 시간 구간에서는 출근 인정 시간 범위가 하루 시작 시간보다 빠를 수 없습니다.
 
    :::
 
-1. If you finished setting Shift, please go back to the main Time Attendance menu and click Schedule Template. Apply the floating shift you created to all days.
+1. 근무 일정 설정을 마쳤으면 근태 관리 메인 메뉴로 돌아가 일정 템플릿을 클릭하세요. 만든 순환 근무 일정을 모든 요일에 적용하세요.
 
    <Image src='/img/how-to/floatingshift_06.png' width='1000' alone />
 
-1. Go back to the main Time Attendance menu, and go to the Schedules tap then click **Add Schedule**. Select schedule template, period and corresponding user.
+1. 근태 관리 메인 메뉴로 돌아가 일정 탭으로 이동한 다음 **일정 추가**를 클릭하세요. 일정 템플릿, 기간, 해당 사용자를 선택하세요.
 
    <Image src='/img/how-to/floatingshift_08.png' width='1000' alone />
 
-1. Go to **Time Attendance setting** and configure T&A devices.
+1. **근태 관리 설정**으로 이동하여 근태 관리 장치를 설정하세요.
 
-   * BioStar 2 will sync events logs of selected devices only.
+   * BioStar 2는 선택한 장치의 이벤트 로그만 동기화합니다.
 
-   * Refer to [How to Configure a T&A Device](ta-device-settings) to configure T&A keys for the device.
+   * 장치의 근태 키를 설정하려면 [근태 관리 장치 설정하기](ta-device-settings)를 참고하세요.
 
    <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_7.png' width='1000' alone />

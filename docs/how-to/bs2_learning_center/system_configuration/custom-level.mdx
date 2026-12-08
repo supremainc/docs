@@ -1,46 +1,46 @@
-# How to Configure a Custom Level
+# 사용자 정의 등급 설정하기
 
-The custom level feature allows you to give specified privileges to administrators in specific menus.
+사용자 정의 등급 기능을 사용하면 관리자에게 특정 메뉴에 대한 지정된 권한을 부여할 수 있습니다.
 
-## BioStar version 2.6 and above
+## BioStar 2.6 이상
 
-From BioStar 2.6.3, the Admin Item Setting is changed so that a custom level can be assigned for a specific User Group, Device Group, Door Group, and Access Group. Also Monitoring menu is now allowing the administrator to assign **Read** rights.
+BioStar 2.6.3부터는 관리 항목 설정이 변경되어 특정 사용자 그룹, 장치 그룹, 출입문 그룹, 출입 그룹별로 사용자 정의 등급을 할당할 수 있습니다. 또한 모니터링 메뉴에서도 관리자에게 **읽기** 권한을 할당할 수 있습니다.
 
-1. Go to the **Settings** → **ACCOUNT**.
+1. **설정** → **계정**으로 이동하세요.
 
    <Image src='/img/how-to/biostar2_custom_level_1.png' width='900' alone />
 
-1. Create new Custom Level. At this point, you can configure the item settings and menu settings.
+1. 새 사용자 정의 등급을 만드세요. 이때 항목 설정과 메뉴 설정을 구성할 수 있습니다.
 
    <Image src='/img/how-to/custom_level_-_2.6.3.png' width='1000' alone />
 
-   You can also see now that the Monitoring Admin Menu Setting allows **Read** assignment.
+   이제 모니터링 관리 메뉴 설정에서도 **읽기** 권한을 할당할 수 있습니다.
 
-   **Admin Item Settings** includes User Group, Device Group, Door Group, and Access Group (including Elevator Group).
+   **관리 항목 설정**에는 사용자 그룹, 장치 그룹, 출입문 그룹, 출입 그룹(엘리베이터 그룹 포함)이 있습니다.
 
-   Each item can be configured for each group or for all groups.
+   각 항목은 그룹별로 또는 모든 그룹에 대해 설정할 수 있습니다.
 
-   **Admin Menu Settings** consists of Dashboard, User, Device, Door, Elevator, Zone, Access Control, Monitoring, Time and Attendance, Setting, and Video categories.
+   **관리 메뉴 설정**은 대시보드, 사용자, 장치, 출입문, 엘리베이터, 구역, 출입 통제, 모니터링, 근태 관리, 설정, 비디오 메뉴로 구성됩니다.
 
-   For each menu you can set **Edit** and **Read** privileges.
+   각 메뉴에 **편집** 및 **읽기** 권한을 설정할 수 있습니다.
 
-   When checking **Edit** it will automatically check **Read**.
+   **편집**을 선택하면 **읽기**도 자동으로 선택됩니다.
 
-   Depending on such privilege settings, **Add Button** column value will be changed (N/A, Disabled, or Enabled).
+   이러한 권한 설정에 따라 **추가 버튼** 열의 값이 바뀝니다(N/A, 비활성화, 활성화).
 
 :::info
 
-* The expansion of Admin Item Settings to universal setting of the Custom Level will influence the Admin Menu Settings.
+* 관리 항목 설정이 사용자 정의 등급 전반에 적용되도록 확장되어 관리 메뉴 설정에도 영향을 줍니다.
 
-* The Account button can now be visible to all users that have administrator privilege as opposed to the previous versions in which only the default administrator (with User ID: 1) had privilege to access this feature.
+* 이전 버전에서는 기본 관리자(사용자 ID: 1)만 계정 버튼에 접근할 수 있었지만, 이제는 관리자 권한이 있는 모든 사용자에게 계정 버튼이 표시됩니다.
 
-* Up to BioStar 2.6.2, custom level administrators could not receive alerts but they can now receive alerts in BioStar 2.6.3 and above.
+* BioStar 2.6.2까지는 사용자 정의 등급 관리자가 경고를 받을 수 없었지만, BioStar 2.6.3 이상에서는 경고를 받을 수 있습니다.
 
 :::
 
-To see an example of this change please refer to [How to Configure a Custom Level (Example for 2.6.3)](custom-level-example-v263).
+이 변경 사항의 예시는 [사용자 정의 등급 설정하기 (2.6.3 예시)](custom-level-example-v263)를 참고하세요.
 
-Up to BioStar 2.6.2, Admin Item Settings were only limited to Monitoring section as in the screenshot below.
+BioStar 2.6.2까지는 아래 화면과 같이 관리 항목 설정이 모니터링 항목으로만 제한되었습니다.
 
 <Image src='/img/how-to/biostar2_custom_level_2.png' width='1000' alone />
 
@@ -48,68 +48,68 @@ Up to BioStar 2.6.2, Admin Item Settings were only limited to Monitoring section
    <source src="https://supremadocs.blob.core.windows.net/mov/how_to_configure_a_custom_level.mp4" type="video/mp4" />
 </video>
 
-## BioStar version 2.4 and above
+## BioStar 2.4 이상
 
-In BioStar version 2.4, the custom level was further expanded to allow custom levels that controls specific users, devices, doors, and access groups.
+BioStar 2.4에서는 사용자 정의 등급이 더 확장되어 특정 사용자, 장치, 출입문, 출입 그룹을 제어하는 사용자 정의 등급을 만들 수 있습니다.
 
 <Image src='/img/how-to/2xtraining_custom_admin_007_.png' width='900' alone />
 
-However, be aware that the custom items only apply to its specific menu.
+단, 사용자 정의 항목은 해당 메뉴에만 적용된다는 점에 유의하세요.
 
-This means that even if you apply a specific user in the **User** menu item and specific devices in the **Device** menu item, the custom operator will see *all* logs of devices and users in the **Monitoring** menu because the settings do not apply other menus.
+즉, **사용자** 메뉴 항목에 특정 사용자를, **장치** 메뉴 항목에 특정 장치를 적용하더라도 이 설정은 다른 메뉴에 적용되지 않으므로 사용자 정의 운영자는 **모니터링** 메뉴에서 장치와 사용자의 *모든* 로그를 볼 수 있습니다.
 
 :::caution
 
-**Known Issue**
+**알려진 문제**
 
-You can only add new custom levels with the default administrator (ID 1) account in BioStar 2.4.
+BioStar 2.4에서는 기본 관리자(ID 1) 계정으로만 새 사용자 정의 등급을 추가할 수 있습니다.
 
-Refer to the following link: [Freshdesk Known Issue Forum](http://support.supremainc.com/support/discussions/topics/24000001177)
+다음 링크를 참고하세요: [Freshdesk Known Issue Forum](http://support.supremainc.com/support/discussions/topics/24000001177)
 
 :::
 
-## BioStar version 2.3
+## BioStar 2.3
 
-In BioStar 2.3, the feature to create custom administrators was introduced. You can add a custom administrator at **Settings** → **ACCOUNT**.
+BioStar 2.3에서 사용자 정의 관리자를 만드는 기능이 도입되었습니다. **설정** → **계정**에서 사용자 정의 관리자를 추가할 수 있습니다.
 
-Below is a sample scenario where we will create a custom administrator that can only edit users and the T&A menu.
+다음은 사용자와 근태 관리 메뉴만 편집할 수 있는 사용자 정의 관리자를 만드는 예시 시나리오입니다.
 
-1. Click on **Setting** → **ACCOUNT**.
+1. **설정** → **계정**을 클릭하세요.
 
    <Image src='/img/how-to/2xtraining_custom_admin_002.png' width='500' alone />
 
-1. Click **ADD CUSTOM LEVEL**.
+1. **사용자 정의 등급 추가**를 클릭하세요.
 
    <Image src='/img/how-to/2xtraining_custom_admin_003.png' width='600' alone />
 
-1. Type in a name for the custom level.
+1. 사용자 정의 등급의 이름을 입력하세요.
 
-1. Click on **Edit** for **User** and **Time & Attendance** for the operating level.
+1. 운영 등급에서 **사용자**와 **근태 관리**의 **편집**을 클릭하세요.
 
-1. Select a user to use this custom level by clicking on **+ Add**.
+1. **+ 추가**를 클릭하여 이 사용자 정의 등급을 사용할 사용자를 선택하세요.
 
    <Image src='/img/how-to/2xtraining_custom_admin_004.png' width='1000' alone />
 
-1. Now if you check the user in the **USER** tab, you will see that this user has the custom **Operator Level**. Create a **Login ID** and **Password** for the user. Click **Apply**.
+1. 이제 **사용자** 탭에서 해당 사용자를 확인하면 사용자 정의 **운영자 등급**이 지정된 것을 볼 수 있습니다. 사용자의 **로그인 ID**와 **비밀번호**를 만든 후 **적용**을 클릭하세요.
 
    <Image src='/img/how-to/2xtraining_custom_admin_005.png' width='1000' alone />
 
-1. Log out and log in as your new custom admin user.
+1. 로그아웃한 후 새로 만든 사용자 정의 관리자로 로그인하세요.
 
-1. You will see that this user only has full access and privilege for the **USER** and **TIME & ATTENDANCE** menu.
+1. 이 사용자는 **사용자** 및 **근태 관리** 메뉴에 대해서만 전체 접근 권한이 있는 것을 확인할 수 있습니다.
 
    <Image src='/img/how-to/2xtraining_custom_admin_006.png' width='500' alone />
 
-## Before versions before 2.3
+## BioStar 2.3 이전 버전
 
-Before the release of BioStar 2.3, there were only 4 operator levels for users. There functions were limited to their roles as shown below:
+BioStar 2.3 출시 이전에는 사용자의 운영자 등급이 4가지뿐이었습니다. 각 등급의 기능은 아래와 같이 역할에 따라 제한되었습니다.
 
-* **Administrator**: Full privileges over all operations.
+* **관리자**: 모든 작업에 대한 전체 권한
 
-* **User Operator**: Only full privileges to edit users.
+* **사용자 운영자**: 사용자 편집에 대한 전체 권한만 보유
 
-* **Monitoring Operator**: Only full privileges over the monitoring page.
+* **모니터링 운영자**: 모니터링 페이지에 대한 전체 권한만 보유
 
-* **Mobile User**: Only privilege to read all menus.
+* **모바일 사용자**: 모든 메뉴에 대한 읽기 권한만 보유
 
 <Image src='/img/how-to/2xtraining_custom_admin_001.png' width='700' alone />

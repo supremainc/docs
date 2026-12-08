@@ -1,16 +1,16 @@
-# Improved the Scheduled Unlock Zone Function to Support Elevator
+# 엘리베이터에서 예약 열림 구역 사용하기
 
-I'd like to introduce a feature which can manage Elevator control, not only Floor Level and Access Group but also allowing user to access a specific floor by confirmed schedule. With this function, you can manage a Scheduled Unlock Zone of Elevator just like a Scheduled Unlock Zone of Door.
+층 등급과 출입 그룹뿐만 아니라 확정된 일정에 따라 사용자가 특정 층에 출입할 수 있도록 엘리베이터를 제어하는 기능을 소개합니다. 이 기능을 사용하면 출입문의 예약 열림 구역처럼 엘리베이터의 예약 열림 구역을 관리할 수 있습니다.
 
-The existing Scheduled Unlock Zone operates based on the Door, but we improved the feature to working on the Elevator. However, it does not work on the entire elevator, it operates on specific Floors.
+기존 예약 열림 구역은 출입문을 기반으로 작동했지만, 이제 엘리베이터에서도 작동하도록 기능을 개선했습니다. 단, 엘리베이터 전체가 아니라 특정 층 단위로 작동합니다.
 
 :::info
 
-* To use this feature, you need to match both BioStar 2 server version and device firmware version.
+* 이 기능을 사용하려면 BioStar 2 서버 버전과 장치 펌웨어 버전을 모두 맞춰야 합니다.
 
-* BioStar 2 Version: V2.8.3 or later
+* BioStar 2 버전: V2.8.3 이상
 
-* Some firmware versions are not released yet. **Star mark versions(\*)** will be released in 2020 3Q. (*July 29, 2020*)
+* 일부 펌웨어 버전은 아직 출시되지 않았습니다. **별표(\*) 버전**은 2020년 3분기에 출시될 예정입니다. (*2020년 7월 29일 기준*)
 
 :::
 
@@ -18,50 +18,50 @@ The existing Scheduled Unlock Zone operates based on the Door, but we improved t
 
 :::note
 
-**New devices support this feature:**
+**이 기능을 지원하는 신규 장치:**
 
-* FaceStation F2 FW 1.0.0 or above with BioStar V2.8.6 or above.
+* FaceStation F2 FW 1.0.0 이상(BioStar V2.8.6 이상)
 
-* X-Station 2 FW 1.0.0 or above with BioStar V2.8.11 or above.
+* X-Station 2 FW 1.0.0 이상(BioStar V2.8.11 이상)
 
 :::
 
-## To Configure Scheduled Unlock Zone of Elevator
+## 엘리베이터 예약 열림 구역 설정하기
 
-* The default configuration of Scheduled Unlock Zone is **Door**. If you want to configure Elevator Scheduled Unlock Zone, you need to toggle **Door/Elevator** button.
+* 예약 열림 구역의 기본 설정은 **출입문**입니다. 엘리베이터 예약 열림 구역을 설정하려면 **출입문/엘리베이터** 버튼을 전환하세요.
 
-* After changing the button to **Elevator**, Elevator and Floor menu will come up.
+* 버튼을 **엘리베이터**로 바꾸면 엘리베이터와 층 메뉴가 나타납니다.
 
 <Image src='/img/how-to/2.8.3_2_.png' width='700' alone />
 
-## Choose Elevator and Floor
+## 엘리베이터와 층 선택하기
 
-* Floor combo box will come up when you choose an Elevator.
+* 엘리베이터를 선택하면 층 콤보 상자가 나타납니다.
 
-* You can choose **one Elevator and multiple Floors**.
+* **엘리베이터 1개와 여러 층**을 선택할 수 있습니다.
 
-* You can choose the Elevator which already configured in another Scheduled Unlock Zone.
+* 다른 예약 열림 구역에 이미 설정된 엘리베이터도 선택할 수 있습니다.
 
    <Image src='/img/how-to/2.8.3_3_.png' width='1000' alone />
 
-* You can configure **Started by User Authentication** feature as well.
+* **사용자 인증으로 시작(Started by User Authentication)** 기능도 설정할 수 있습니다.
 
    <Image src='/img/how-to/2.8.3_4_.png' width='1000' alone />
 
-## Checking Elevator's Scheduled Unlock Zone Status
+## 엘리베이터 예약 열림 구역 상태 확인하기
 
-* When the schedule is started, then the Scheduled Unlock Zone of Elevator will be changed to **Scheduled Unlock** in **Status** column.
+* 일정이 시작되면 엘리베이터 예약 열림 구역의 **상태** 열이 **예약 열림**으로 바뀝니다.
 
    <Image src='/img/how-to/2.8.3_5_.png' width='1000' alone />
 
-* You can check each Floor status at **BioStar 2** → **Monitoring** → **Floor Status** menu.
+* **BioStar 2** → **모니터링** → **층 상태** 메뉴에서 각 층의 상태를 확인할 수 있습니다.
 
    <Image src='/img/how-to/2.8.3_6_.png' width='1000' alone />
 
-* You can check the Elevator Scheduled Unlock Zone at **BioStar 2** → **Monitoring** → **Zone Status** menu.
+* **BioStar 2** → **모니터링** → **구역 상태** 메뉴에서 엘리베이터 예약 열림 구역을 확인할 수 있습니다.
 
    <Image src='/img/how-to/2.8.3_7_.png' width='1000' alone />
 
-* You can find Scheduled Unlock Zone history in **BioStar 2** → **Monitoring** → **Event Log** as follows.
+* **BioStar 2** → **모니터링** → **이벤트 로그**에서 다음과 같이 예약 열림 구역 기록을 확인할 수 있습니다.
 
    <Image src='/img/how-to/2.8.3_8_.png' width='1000' alone />

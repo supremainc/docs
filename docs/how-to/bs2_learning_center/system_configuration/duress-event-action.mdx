@@ -1,14 +1,14 @@
-# How to configure an action for duress authentication event
+# 협박 인증 이벤트에 대한 액션 설정하기
 
-* **Applied version**: BioStar 2 v2.6 or higher version
+* **적용 버전**: BioStar 2 v2.6 이상
 
-In BioStar 2 v2.6, you can make a trigger and an action for user authentication event.
+BioStar 2 v2.6에서는 사용자 인증 이벤트에 대한 트리거와 액션을 만들 수 있습니다.
 
-For duress authentication success, you can configure the trigger and action as below.
+협박 인증 성공에 대해 다음과 같이 트리거와 액션을 설정할 수 있습니다.
 
 :::info
 
-Duress Finger is a special fingerprint chosen to trigger certain event upon the authentication by it. If a user authenticates himself/herself with a duress fingerprint, the authentication gets recorded in a log as duress fingerprint authentication. The system administrator can set a separate alarm using the log.
+협박 지문은 해당 지문으로 인증할 때 특정 이벤트를 발생시키도록 지정한 특별한 지문입니다. 사용자가 협박 지문으로 인증하면 해당 인증은 협박 지문 인증으로 로그에 기록됩니다. 시스템 관리자는 이 로그를 사용하여 별도의 알람을 설정할 수 있습니다.
 
 :::
 
@@ -16,40 +16,40 @@ Duress Finger is a special fingerprint chosen to trigger certain event upon the 
    <source src="https://supremadocs.blob.core.windows.net/mov/duressinput_2_.mp4" type="video/mp4" />
 </video>
 
-1. Go to User Menu and enroll two fingerprint templates.
+1. 사용자 메뉴로 이동하여 지문 템플릿 2개를 등록하세요.
 
-1. Choose **Duress** option for one of the fingers and then, click **Enroll** button.
+1. 손가락 하나에 **협박** 옵션을 선택한 후 **등록** 버튼을 클릭하세요.
 
    <Image src='/img/how-to/duress_01.png' width='500' alone />
 
-1. Click **Apply** of user information.
+1. 사용자 정보의 **적용**을 클릭하세요.
 
-1. Go to **Device** menu and click one of the connected devices.
+1. **장치** 메뉴로 이동하여 연결된 장치 중 하나를 클릭하세요.
 
-1. Click **Advance**.
+1. **고급**을 클릭하세요.
 
    <Image src='/img/how-to/duress_02.png' width='700' alone />
 
-1. Go to **Trigger&Action** of the device configuration and click **+ Add**.
+1. 장치 설정의 **트리거 & 액션**으로 이동하여 **+ 추가**를 클릭하세요.
 
    <Image src='/img/how-to/duress_03.png' width='1000' alone />
 
-1. Search the event type like **1:N duress** or **1:1 duress** from the event list of Trigger and select it.
+1. 트리거의 이벤트 목록에서 **1:N duress**나 **1:1 duress** 같은 이벤트 유형을 찾아 선택하세요.
 
    <Image src='/img/how-to/duress_04.png' width='700' alone />
 
-1. Choose output of Action to make output signal from selected port.
+1. 선택한 포트에서 출력 신호를 내보내도록 액션의 출력을 선택하세요.
 
-   You can't select used relay port such as a door and another action item.
+   출입문이나 다른 액션 항목에 이미 사용 중인 릴레이 포트는 선택할 수 없습니다.
 
-   For signal setting, click **Add signal** and make the configuration.
+   신호를 설정하려면 **신호 추가**를 클릭하여 설정하세요.
 
    <Image src='/img/how-to/duress_05.png' width='400' alone />
 
-1. Select the predefined signal setting and click **Apply**.
+1. 미리 정의한 신호 설정을 선택한 후 **적용**을 클릭하세요.
 
    <Image src='/img/how-to/duress_06.png' width='700' alone />
 
-1. Go to monitoring menu and confirm the log event and action.
+1. 모니터링 메뉴로 이동하여 로그 이벤트와 액션을 확인하세요.
 
    <Image src='/img/how-to/duress_07.png' width='1000' alone />

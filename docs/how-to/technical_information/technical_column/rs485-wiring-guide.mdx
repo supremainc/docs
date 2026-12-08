@@ -1,33 +1,33 @@
-# RS-485 Wiring Guide
+# RS-485 배선 가이드
 
-RS-485 signaling relies upon balanced and differential signaling scheme, and has many advantages over unbalanced signaling such as RS-232, such as strong noise immunity and multi drop configuration capability. These are the most frequently-asked questions on using RS-485 signaling systems, which are worth reading before designing a RS-485 BioStar network system.
+RS-485 신호 방식은 평형 차동 신호 방식을 사용하며, RS-232 같은 불평형 신호 방식에 비해 노이즈 내성이 강하고 멀티 드롭 구성이 가능하다는 등 많은 장점이 있습니다. 다음은 RS-485 신호 시스템 사용과 관련해 가장 자주 묻는 질문으로, RS-485 BioStar 네트워크 시스템을 설계하기 전에 읽어 볼 만한 내용입니다.
 
-## Cable
+## 케이블
 
-The RS-485 transmission system requires twisted-pair cables for best results, to maximize its noise rejection characteristics. The characteristic impedance of the cable is recommended to be 120 ohms.
+RS-485 전송 시스템에서 최상의 결과를 얻고 노이즈 제거 특성을 극대화하려면 트위스트 페어 케이블을 사용해야 합니다. 케이블의 특성 임피던스는 120옴을 권장합니다.
 
-## Termination
+## 종단
 
-As the cable gets longer, it acts as a transmission line, and the signals tend to reflect at the end of the line. To suppress this reflection, it is recommended to add termination resistors between signal pairs at both ends of the cable. The BioStar devices have on board termination resistors that can be enabled through slide switches or software configuration, so you may enable it if a device is placed at one of the ends of the cable.
+케이블이 길어지면 케이블이 전송 선로처럼 동작하여 선로 끝에서 신호가 반사되는 경향이 있습니다. 이러한 반사를 억제하려면 케이블 양 끝의 신호 쌍 사이에 종단 저항을 추가하는 것이 좋습니다. BioStar 장치에는 슬라이드 스위치나 소프트웨어 설정으로 활성화할 수 있는 종단 저항이 내장되어 있으므로, 장치가 케이블의 한쪽 끝에 있으면 종단 저항을 활성화하세요.
 
-* Use proper resistor for termination. The resistance should match the characteristic impedance of the cable. As the RS-485 system recommends 120 ohm cables, the BioStar devices have 120 ohm resistors on board. The BioStar devices are designed for use with RS-485 cables that have a characteristic impedance of 120 ohms.
+* 적절한 종단 저항을 사용하세요. 저항값은 케이블의 특성 임피던스와 일치해야 합니다. RS-485 시스템은 120옴 케이블을 권장하므로 BioStar 장치에는 120옴 저항이 내장되어 있습니다. BioStar 장치는 특성 임피던스가 120옴인 RS-485 케이블과 함께 사용하도록 설계되었습니다.
 
-* Place at the right place. The resistors should be placed at both ends of the cable to suppress line reflection. DO NOT PLACE more than two termination resistors within a cable.
+* 올바른 위치에 배치하세요. 선로 반사를 억제하려면 케이블의 양 끝에 저항을 배치해야 합니다. 케이블 하나에 종단 저항을 3개 이상 배치하지 마세요.
 
-## Topology
+## 토폴로지
 
-Use [Daisy Chain](daisy-chain).
+[데이지 체인](daisy-chain)을 사용하세요.
 
 <Image src='/img/how-to/ns29_img02.png' width='500' alone />
 
-Avoid using long stubs for each node. Long stubs act as transmission lines and should be kept as short as possible if unavoidable.
+각 노드에 긴 스터브를 사용하지 마세요. 긴 스터브는 전송 선로처럼 동작하므로 불가피하게 사용하더라도 최대한 짧게 유지해야 합니다.
 
 <Image src='/img/how-to/ns29_img03.png' width='500' alone />
 
-Do not use star-shaped wiring. This makes transmission line system complicated and hard to suppress line reflections if not impossible.
+스타형 배선을 사용하지 마세요. 스타형 배선은 전송 선로 시스템을 복잡하게 만들고, 선로 반사를 억제하기가 불가능하지는 않더라도 매우 어렵습니다.
 
 <Image src='/img/how-to/ns29_img04.png' width='500' alone />
 
-Ground. A common misunderstanding in an RS-485 network is that it only requires two-wire cables. This is wrong, and it requires a ground wire to equalize node voltage differences. Ground potential differences are harmful to signal quality and signal transceiver reliability, so they should be kept as low as possible within a network. A simple approach is to use ground wire at the cost of ground loop current.
+접지. RS-485 네트워크에 2선 케이블만 있으면 된다고 오해하는 경우가 많습니다. 이는 잘못된 생각으로, 노드 간 전압 차이를 같게 하려면 접지선이 필요합니다. 접지 전위차는 신호 품질과 신호 송수신기의 신뢰성에 해로우므로 네트워크 내에서 최대한 낮게 유지해야 합니다. 간단한 방법은 접지 루프 전류를 감수하고 접지선을 사용하는 것입니다.
 
 <Image src='/img/how-to/ns29_img05.gif' width='500' alone />

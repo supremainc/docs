@@ -1,77 +1,77 @@
-# Possible integration options
+# 가능한 연동 방법
 
-There are three possible integration approaches in integrating Suprema readers to a 3rd party system: using Protocol, BioStar Device SDK and BioStar API.
+슈프리마 리더를 타사 시스템과 연동하는 방법은 프로토콜, BioStar Device SDK, BioStar API를 사용하는 세 가지가 있습니다.
 
-* **BioStar Device SDK**: Developing own application using the APIs provided by Suprema. It's not possible to communicate with a server (e.g. BioStar Server). Developers need to implement the functionality to manage and control devices. BioStar Device SDK is in the form of Windows DLL, so the application you're developing should be a Windows based application.
+* **BioStar Device SDK**: 슈프리마가 제공하는 API를 사용해 자체 애플리케이션을 개발합니다. 서버(예: BioStar Server)와는 통신할 수 없습니다. 개발자가 장치를 관리하고 제어하는 기능을 직접 구현해야 합니다. BioStar Device SDK는 Windows DLL 형태로 제공되므로 개발하는 애플리케이션은 Windows 기반 애플리케이션이어야 합니다.
 
-* **BioStar Local API**: Developing own application using the RESTful APIs that the BioStar 2 provides. If you use BioStar Local API, you're communicating with your local BioStar 2 server.
+* **BioStar Local API**: BioStar 2가 제공하는 RESTful API를 사용해 자체 애플리케이션을 개발합니다. BioStar Local API를 사용하면 로컬 BioStar 2 서버와 통신합니다.
 
-* **Database Linking**: Developing own application that directly accesses databases of the two systems that you want to integrate. In this approach, you don't have to use BioStar-specific APIs or libraries. Instead, the application synchronizes the two systems at the database level.
+* **데이터베이스 연결**: 연동하려는 두 시스템의 데이터베이스에 직접 접근하는 자체 애플리케이션을 개발합니다. 이 방법에서는 BioStar 전용 API나 라이브러리를 사용할 필요가 없습니다. 대신 애플리케이션이 데이터베이스 수준에서 두 시스템을 동기화합니다.
 
 ## BioStar Device SDK
 
-The following system diagram is basic usage of BioStar Device SDK.
+다음 시스템 구성도는 BioStar Device SDK의 기본 사용 방식입니다.
 
-Let's say you have your own T&A application. You want to automatically transfer users that are created on the T&A application to Suprema readers in real-time while transferring event data from the readers to your T&A application.
+자체 근태 관리 애플리케이션이 있다고 가정해 보겠습니다. 근태 관리 애플리케이션에서 생성한 사용자를 실시간으로 슈프리마 리더에 자동 전송하고, 리더의 이벤트 데이터를 근태 관리 애플리케이션으로 전송하려고 합니다.
 
 <Image src='/img/how-to/001.png' width='800' className='none' alone />
 
-*Figure 1. Automatic User Transfer*
+*그림 1. 사용자 자동 전송*
 
 <Image src='/img/how-to/002.png' width='800' className='none' alone />
 
-*Figure 2. Automatic Event Transfer*
+*그림 2. 이벤트 자동 전송*
 
-As you can see from the figure 1, the SDK-based application gets the list of newly created users periodically and if there are newly created users, it inserts those users into its own database. Then, we need to receive fingerprint templates from the users, because we get user information only from the T&A software. Then, we can transfer the users to the devices.
+그림 1에서 볼 수 있듯이 SDK 기반 애플리케이션은 새로 생성된 사용자 목록을 주기적으로 가져오고, 새 사용자가 있으면 자체 데이터베이스에 추가합니다. 근태 관리 소프트웨어에서는 사용자 정보만 가져오므로 사용자의 지문 템플릿을 별도로 받아야 합니다. 그런 다음 사용자를 장치로 전송할 수 있습니다.
 
-Figure 2 explains how events are transferred from the readers to the T&A software. When the users identify themselves on the readers, the authentication events are stored on the devices. The BioStar SDK-based application retrieves the events from the devices at a certain interval. When there are newly stored authentication events, the application inserts the events into the database of the T&A software. If your T&A software offers server-level API, the SDK-based application will call the APIs instead of accessing the database directly.
+그림 2는 리더에서 근태 관리 소프트웨어로 이벤트가 전송되는 과정을 설명합니다. 사용자가 리더에서 인증하면 인증 이벤트가 장치에 저장됩니다. BioStar SDK 기반 애플리케이션은 일정한 간격으로 장치에서 이벤트를 가져옵니다. 새로 저장된 인증 이벤트가 있으면 애플리케이션이 이벤트를 근태 관리 소프트웨어의 데이터베이스에 추가합니다. 근태 관리 소프트웨어가 서버 수준의 API를 제공하면 SDK 기반 애플리케이션은 데이터베이스에 직접 접근하는 대신 해당 API를 호출합니다.
 
 ## BioStar2 Local API
 
-So far we have looked at BioStar Device SDK. With the BioStar 1 system, we only had BioStar Device SDK, which means that it was not possible to either request data from a BioStar 1 server or control devices connected to the server by sending commands to the server. You always had to deal with the devices directly. Dealing with the devices directly is not an easy task because you have to implement user and device management on your own. If you need to use advanced access control rules like access groups, things get more complicated.
+지금까지 BioStar Device SDK를 살펴보았습니다. BioStar 1 시스템에는 BioStar Device SDK만 있었기 때문에 BioStar 1 서버에 데이터를 요청하거나 서버에 명령을 보내 서버에 연결된 장치를 제어할 수 없었습니다. 항상 장치를 직접 다뤄야 했습니다. 장치를 직접 다루려면 사용자 관리와 장치 관리를 직접 구현해야 하므로 쉽지 않습니다. 출입 그룹 같은 고급 출입 통제 규칙을 사용해야 하면 더욱 복잡해집니다.
 
-To ease these difficulties, we are now offering BioStar2 Local API, server-level RESTful API, with which you can communicate with BioStar 2 server. Therefore, you can get data from the server, create users and access control properties like access groups and time schedules. You can also control devices through BioStar2 Local API. We are not going to take a look at what RESTful API is about, because it's out of scope of this article. You can find detailed information on RESTful API from [Wikipedia](https://en.wikipedia.org/wiki/Representational_state_transfer).
+이러한 어려움을 줄이기 위해 슈프리마는 BioStar 2 서버와 통신할 수 있는 서버 수준의 RESTful API인 BioStar2 Local API를 제공합니다. 이를 통해 서버에서 데이터를 가져오고, 사용자와 출입 그룹, 일정 같은 출입 통제 속성을 생성할 수 있습니다. BioStar2 Local API로 장치를 제어할 수도 있습니다. RESTful API 자체에 대한 설명은 이 문서의 범위를 벗어나므로 다루지 않습니다. RESTful API에 대한 자세한 정보는 [Wikipedia](https://en.wikipedia.org/wiki/Representational_state_transfer)를 참고하세요.
 
-With the server-level API, you can focus your own logic leaving all the complicated tasks like user/device/access control management to BioStar 2 server. This will greatly shorten the development time.
+서버 수준의 API를 사용하면 사용자/장치/출입 통제 관리 같은 복잡한 작업은 모두 BioStar 2 서버에 맡기고 자체 로직에 집중할 수 있습니다. 따라서 개발 시간을 크게 단축할 수 있습니다.
 
-There's no need for any additional installation for BioStar 2 Local API. Once BioStar 2 Server is installed, it is ready to be used by the user without any additional installations for Local API Server. Moreover, it doesn't require any other additional license activation and it is free of charge to all users.
+BioStar 2 Local API는 추가로 설치할 필요가 없습니다. BioStar 2 Server를 설치하면 Local API Server를 별도로 설치하지 않아도 바로 사용할 수 있습니다. 또한 추가 라이선스 활성화가 필요 없으며 모든 사용자에게 무료로 제공됩니다.
 
 <Image src='/img/how-to/003.png' width='800' className='none' alone />
 
-*Figure 3. Automatic User Transfer*
+*그림 3. 사용자 자동 전송*
 
 <Image src='/img/how-to/004.png' width='800' className='none' alone />
 
-*Figure 4. Automatic Event Transfer*
+*그림 4. 이벤트 자동 전송*
 
-If you look at Figure 3, you will notice that the middleware is communicating with BioStar 2 Server instead of dealing with the devices. This means that you don't have to implement user and device management functionality, which is quite a daunting job. Therefore, all the functions you need to implement is getting newly created users from the T&A software and insert them into BioStar 2 by calling BioStar user registration API.
+그림 3을 보면 미들웨어가 장치를 직접 다루지 않고 BioStar 2 Server와 통신하는 것을 알 수 있습니다. 즉, 구현하기 까다로운 사용자 관리와 장치 관리 기능을 직접 구현할 필요가 없습니다. 따라서 근태 관리 소프트웨어에서 새로 생성된 사용자를 가져와 BioStar 사용자 등록 API를 호출해 BioStar 2에 추가하는 기능만 구현하면 됩니다.
 
-Figure 4 explains how authentication events can be transferred from BioStar 2 to the T&A software. When users authenticate themselves, the authentication events are automatically transferred to BioStar 2 by default. The middleware can request BioStar 2 Server to send the events after a certain time. Then, the middleware inserts the events into the database of the T&A software.
+그림 4는 BioStar 2에서 근태 관리 소프트웨어로 인증 이벤트를 전송하는 방법을 설명합니다. 사용자가 인증하면 인증 이벤트는 기본적으로 BioStar 2로 자동 전송됩니다. 미들웨어는 일정 시간이 지난 후 BioStar 2 Server에 이벤트 전송을 요청할 수 있습니다. 그런 다음 미들웨어가 이벤트를 근태 관리 소프트웨어의 데이터베이스에 추가합니다.
 
-## BioStar Device SDK vs BioStar2 Local API
+## BioStar Device SDK와 BioStar2 Local API 비교
 
-Now that we have taken a closer look at what BioStar Device SDK and BioStar2 Local API are about, it's time to discuss advantages and disadvantages of each option.
+지금까지 BioStar Device SDK와 BioStar2 Local API를 자세히 살펴보았습니다. 이제 각 방법의 장단점을 알아보겠습니다.
 
 | | BioStar Device SDK | BioStar API |
 |---|:---:|:---:|
-| Simple Installation | 3 | 1 |
-| Ease of Development | 1 | 5 |
-| Multi Operating System Support | 3 | 5 |
-| Multi Programming Language Support | 3 | 5 |
-| Seamless User Interface | 5 | 2 |
+| 간편한 설치 | 3 | 1 |
+| 개발 용이성 | 1 | 5 |
+| 다중 운영 체제 지원 | 3 | 5 |
+| 다중 프로그래밍 언어 지원 | 3 | 5 |
+| 일관된 사용자 인터페이스 | 5 | 2 |
 
-* **Simple Installation**: With BioStar Device SDK, you can implement the features that you need for your project, so you can create a simple and lightweight Suprema reader and user management tool. <a href='/img/how-to/biostar_2_api_server_2.5.0_ig_en_v1.0.pdf' target='_blank'>BioStar 2 API Server Installation Guide</a>
+* **간편한 설치**: BioStar Device SDK를 사용하면 프로젝트에 필요한 기능만 구현할 수 있으므로 간단하고 가벼운 슈프리마 리더 및 사용자 관리 도구를 만들 수 있습니다. <a href='/img/how-to/biostar_2_api_server_2.5.0_ig_en_v1.0.pdf' target='_blank'>BioStar 2 API Server 설치 가이드</a>
 
-* **Ease of Development**: As I mentioned above, developing applications with BioStar API is a lot easier because you can use BioStar 2 as an access control system and all you need to do is developing a bridge between BioStar 2 and a 3rd party system.
+* **개발 용이성**: 앞서 설명한 것처럼 BioStar 2를 출입 통제 시스템으로 사용하고 BioStar 2와 타사 시스템을 잇는 브리지만 개발하면 되므로 BioStar API로 애플리케이션을 개발하는 것이 훨씬 쉽습니다.
 
-* **Multi Operating System Support**: Although BioStar 2 Server supports Windows only, you can create applications on any operating system as long as the operating system supports HTTP communications. For example, you can create an Android mobile application that communicates with BioStar server installed on a Windows PC. On the other hand, BioStar Device SDK is provided in the form of Windows DLL and Linux library, which means that you cannot create a mobile application with BioStar Device SDK.
+* **다중 운영 체제 지원**: BioStar 2 Server는 Windows만 지원하지만, HTTP 통신을 지원하는 운영 체제라면 어떤 운영 체제에서든 애플리케이션을 만들 수 있습니다. 예를 들어 Windows PC에 설치된 BioStar 서버와 통신하는 Android 모바일 애플리케이션을 만들 수 있습니다. 반면 BioStar Device SDK는 Windows DLL과 Linux 라이브러리 형태로 제공되므로 BioStar Device SDK로는 모바일 애플리케이션을 만들 수 없습니다.
 
-* **Multi Programming Language Support**: Since BioStar Device SDK is provided in the form of Windows DLL and Linux library, you can implement your own application in C, C++, C#, Visual Basic and so on. BioStar API is a web-service API and you get what you want by using HTTP methods with an URL. This means that you can develop your own application in any language that supports HTTP methods.
+* **다중 프로그래밍 언어 지원**: BioStar Device SDK는 Windows DLL과 Linux 라이브러리 형태로 제공되므로 C, C++, C#, Visual Basic 등으로 자체 애플리케이션을 구현할 수 있습니다. BioStar API는 웹 서비스 API로, URL과 HTTP 메서드를 사용해 원하는 결과를 얻습니다. 즉, HTTP 메서드를 지원하는 언어라면 어떤 언어로든 자체 애플리케이션을 개발할 수 있습니다.
 
-* **Seamless User Interface**: If you develop your own application using BioStar Device SDK, you can provide seamless user interface to users. In particular, when you are able to modify a 3rd party application like T&A application, you can directly embed functionality to communicate with Suprema devices into the 3rd party application. This will give users more seamless and consistent user experience than having to manage two different systems.
+* **일관된 사용자 인터페이스**: BioStar Device SDK로 자체 애플리케이션을 개발하면 사용자에게 일관된 사용자 인터페이스를 제공할 수 있습니다. 특히 근태 관리 애플리케이션 같은 타사 애플리케이션을 수정할 수 있다면 슈프리마 장치와 통신하는 기능을 타사 애플리케이션에 직접 포함할 수 있습니다. 이렇게 하면 서로 다른 두 시스템을 관리할 때보다 더 매끄럽고 일관된 사용자 경험을 제공할 수 있습니다.
 
-## New Possible Integration Options
+## 새로운 연동 방법
 
-Currently, we have another integration option for your system via SVP Android SDK. Please check our new integration option from the link below.
+현재 SVP Android SDK를 통한 또 다른 연동 방법도 제공합니다. 다음 링크에서 새로운 연동 방법을 확인하세요.
 
-* [Possible integration options 2](integration-options-2)
+* [가능한 연동 방법 2](integration-options-2)

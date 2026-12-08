@@ -1,85 +1,85 @@
-# Elevator Configuration
+# 엘리베이터 설정하기
 
-BioStar 2.4.0 has an added feature to authorize and control an integrated elevator to stop at different floors. This document will explain the physical integration method and components required for elevator configuration.
+BioStar 2.4.0부터 연동된 엘리베이터가 층별로 정지하도록 권한을 부여하고 제어하는 기능이 추가되었습니다. 이 문서에서는 엘리베이터 설정에 필요한 물리적 연동 방법과 구성 요소를 설명합니다.
 
-## Multi-output module, OM-120
+## 멀티 출력 모듈 OM-120
 
 <Image src='/img/how-to/om-120_no_back.png' className='none' width='200' alone />
 
-The OM-120 is a 12-relay output control module. When used together with BioStar 2, it is able to control the access to select floors from the elevator.
+OM-120은 12개의 릴레이 출력을 갖춘 제어 모듈입니다. BioStar 2와 함께 사용하면 엘리베이터에서 선택한 층으로의 출입을 제어할 수 있습니다.
 
-For one controller maximum of 16 OM-120 devices can be connected using a RS-485 daisy chain model, and it also supports AUX input. Furthermore, it can be used together with other features such as Anti-Passback zones, and Fire Zones.
+컨트롤러 1대에 RS-485 데이지 체인 방식으로 OM-120을 최대 16대까지 연결할 수 있으며, AUX 입력도 지원합니다. 또한 안티패스백 구역, 화재 경보 구역 같은 다른 기능과 함께 사용할 수 있습니다.
 
-### Features
+### 기능
 
-* Each module supports 12 relays.
+* 모듈마다 12개의 릴레이를 지원합니다.
 
-* Each elevator configuration in BioStar 2 can control up to 192 floors (12 relay x 16 OM-120).
+* BioStar 2에서 엘리베이터 설정 하나로 최대 192개 층(릴레이 12개 x OM-120 16대)을 제어할 수 있습니다.
 
-* When an anti-passback alarm is triggered, it can be configured to send out a particular signal.
+* 안티패스백 알람이 발생하면 특정 신호를 보내도록 설정할 수 있습니다.
 
-* Selected elevator groups can be added and managed in Fire Alarm zones.
+* 선택한 엘리베이터 그룹을 화재 경보 구역에 추가하여 관리할 수 있습니다.
 
-* It is internally equipped with terminating resisters to allow for RS-485 connections.
+* RS-485 연결을 위한 종단 저항이 내장되어 있습니다.
 
-### Elevator connection configuration
+### 엘리베이터 연결 구성
 
 <Image src='/img/how-to/om120_topology_en.png' className='none' width='1000' alone /> 
 
-## Physical Configuration and Settings
+## 물리적 구성 및 설정
 
-When configuring an elevator with BioStar 2, the three mandatory elements are **controller**, **reader**, **module**.
+BioStar 2로 엘리베이터를 구성할 때 필수 요소는 **컨트롤러**, **리더**, **모듈**의 세 가지입니다.
 
-* **Controller** is used to check and match the credentials what are scanned on the reader with the access groups, and also to control the relay of the slave device. It can only select one master device.
+* **컨트롤러**는 리더에서 스캔한 크리덴셜을 출입 그룹과 대조해 확인하고, 슬레이브 장치의 릴레이를 제어합니다. 마스터 장치 하나만 선택할 수 있습니다.
 
-* **Reader** is installed inside the elevator and is used to scan the credentials. It can select multiple devices amongst Master device, slave device and/or Wiegand device.
+* **리더**는 엘리베이터 내부에 설치되어 크리덴셜을 스캔하는 데 사용합니다. 마스터 장치, 슬레이브 장치, Wiegand 장치 중에서 여러 장치를 선택할 수 있습니다.
 
-* **Module** is used to send a control signal to the buttons on the elevator as a result of the authentication result on the controller. It can only be set with the OM-120, and multiple modules can be selected.
+* **모듈**은 컨트롤러의 인증 결과에 따라 엘리베이터 버튼에 제어 신호를 보냅니다. OM-120만 설정할 수 있으며, 여러 모듈을 선택할 수 있습니다.
 
 <Image src='/img/how-to/om120_option_en_01.png' width='1000' alone />
 
-*BioStar 2 Elevator setting screen*
+*BioStar 2 엘리베이터 설정 화면*
 
-The physical connections and the features of each device in the elevator control configuration is as below.
+엘리베이터 제어 구성에서 각 장치의 물리적 연결과 기능은 다음과 같습니다.
 
 <Image src='/img/how-to/om120_physical_diagram_en.png' className='none' width='800' alone />
 
 :::info
 
-* To configure the elevator control, the **AC Advanced** License must be activated.
+* 엘리베이터 제어를 설정하려면 **AC Advanced** 라이선스를 활성화해야 합니다.
 
-* Up to 4 readers can be selected under **Reader** of per floor configuration.
+* 층별 설정의 **리더**에서 최대 4대의 리더를 선택할 수 있습니다.
 
-* BioEntry Plus, BioLiteNet, and BioEntry W does not support OM-120.
+* BioEntry Plus, BioLiteNet, BioEntry W는 OM-120을 지원하지 않습니다.
 
 :::
 
-### Controlling 4 elevators in a 36 floor building
+### 36층 건물에서 엘리베이터 4대 제어하기
 
-With BioStar 2.4.0 one controller is needed per elevator, therefore for four elevators, 4 controllers are required. The physical configuration can be connected as per the image below.
+BioStar 2.4.0에서는 엘리베이터마다 컨트롤러가 하나씩 필요하므로 엘리베이터 4대에는 컨트롤러 4대가 필요합니다. 물리적 구성은 다음 그림과 같이 연결할 수 있습니다.
 
 <Image src='/img/how-to/case_36f_4elevators_en.png' className='none' width='1000' alone />
 
-## Floor Privilege Setting
+## 층 권한 설정
 
-After the physical connection is completed, from BioStar 2 the privilages to each floor and the setting of access groups must be completed for the elevator buttons to be correctly activated.
+물리적 연결을 완료한 후 엘리베이터 버튼이 올바르게 활성화되도록 BioStar 2에서 층별 권한과 출입 그룹을 설정해야 합니다.
 
-Click **ADD FLOOR LEVEL** on the **Access Control** menu. Select the registered elevator and then select the name of each floor that you wish to configure access privileges. This action is to configure the floor levels that each elevator will be operating.
+**출입 통제** 메뉴에서 **층 등급 추가**를 클릭하세요. 등록한 엘리베이터를 선택한 후 출입 권한을 설정할 층의 이름을 선택하세요. 이 작업으로 각 엘리베이터가 운행할 층 등급을 설정합니다.
 
 :::info
 
-Maximum of 128 Floor Levels can be created in BioStar 2. 
+BioStar 2에서는 층 등급을 최대 128개까지 만들 수 있습니다. 
 
 :::
 
-The elevator setting below is an example of Elevator 1 which operates up to the 6th floor.
+다음은 6층까지 운행하는 엘리베이터 1의 설정 예시입니다.
 
 <Image src='/img/how-to/om120_fl_setting_en.png' width='1000' alone />
 
-*Floor level setting screen*
+*층 등급 설정 화면*
 
-After the Floor Level is correctly configured, click **ADD ACCESS GROUP** on the **ACCESS CONTROL** menu and select the users that are to be given floor levels.
+층 등급을 올바르게 설정한 후 **출입 통제** 메뉴에서 **출입 그룹 추가**를 클릭하고 층 등급을 부여할 사용자를 선택하세요.
 
 <Image src='/img/how-to/om120_agforfl_en.png' width='700' alone />
 
-If configured like the image above, the buttons to access the 1st to 6th floor will be initiated for *User 000*, *User 001* and *User 002* when using *Elevator 1*.
+위 그림과 같이 설정하면 *User 000*, *User 001*, *User 002*가 *Elevator 1*을 사용할 때 1층부터 6층까지의 버튼이 활성화됩니다.

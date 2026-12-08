@@ -1,153 +1,153 @@
-# How to Manually Manage Server & Device HashKey
+# 서버 및 장치 해시 키 직접 관리하기
 
-## Concept
+## 개념
 
-This is a new security feature that is introduced with BioStar 2.6. which allows you to choose your own HashKey to encrypt your database and devices.
+BioStar 2.6에서 도입된 새로운 보안 기능으로, 데이터베이스와 장치를 암호화할 해시 키를 직접 지정할 수 있습니다.
 
 :::warning
 
-Do not proceed with using this feature before fully understanding the effect of the encryption feature.
+암호화 기능이 미치는 영향을 충분히 이해하기 전에는 이 기능을 사용하지 마세요.
 
-If you are going to apply this feature to an existing site, it will lead to data loss and require you to reconfigure all the PIN and password.
+운영 중인 현장에 이 기능을 적용하면 데이터가 손실되며, 모든 PIN과 비밀번호를 다시 설정해야 합니다.
 
-The server and devices are unusable during the migration process and Secure Tamper is always on when you use this feature.
+마이그레이션 중에는 서버와 장치를 사용할 수 없으며, 이 기능을 사용하는 동안에는 보안 탬퍼가 항상 켜져 있습니다.
 
 :::
 
-You must turn on the **Secure communication with device** feature to use this feature.
+이 기능을 사용하려면 **장치와 보안 통신** 기능을 켜야 합니다.
 
-Please take note of the cautions before using this feature:
+이 기능을 사용하기 전에 다음 주의 사항을 확인하세요.
 
-**Device**
+**장치**
 
-* ALL the users on the device are deleted and transferred to the device again when this feature is turned on.
+* 이 기능을 켜면 장치의 사용자가 **모두** 삭제된 후 장치로 다시 전송됩니다.
 
-* When a new device is added to the server that has been encrypted, ALL data will be deleted and synced again with the server.
+* 암호화된 서버에 새 장치를 추가하면 장치의 데이터가 **모두** 삭제된 후 서버와 다시 동기화됩니다.
 
-* Secure Tamper will be on by default when you use this feature. You cannot turn the feature off. This means that when the device is removed from the bracket, ALL data in the device will be deleted.
+* 이 기능을 사용하면 보안 탬퍼가 기본으로 켜지며 끌 수 없습니다. 즉, 장치를 브래킷에서 분리하면 장치의 데이터가 **모두** 삭제됩니다.
 
-**User**
+**사용자**
 
-* Any users with PIN or password have to reconfigure the password because it is not usable after the encryption.
+* 암호화 후에는 기존 PIN이나 비밀번호를 사용할 수 없으므로 PIN 또는 비밀번호가 있는 사용자는 비밀번호를 다시 설정해야 합니다.
 
-* You cannot apply this feature if any user has a PIN or password. You have to delete all of them before proceeding.
+* PIN 또는 비밀번호가 있는 사용자가 한 명이라도 있으면 이 기능을 적용할 수 없습니다. 진행하기 전에 모두 삭제해야 합니다.
 
-* If smart cards were issued before the encryption, card + fingerprint authentication will work but card + PIN will not work. The smart card will have to be issued again with a new PIN.
+* 암호화 전에 발급한 스마트 카드는 카드 + 지문 인증은 동작하지만 카드 + PIN 인증은 동작하지 않습니다. 새 PIN으로 스마트 카드를 다시 발급해야 합니다.
 
 :::info
 
-The reason why PIN and ID passwords cannot be used after the encryption is because those items have irreversible encryption.
+PIN과 ID 비밀번호는 복호화할 수 없는 방식으로 암호화되므로 암호화 후에는 사용할 수 없습니다.
 
 :::
 
-**Database**
+**데이터베이스**
 
-* The database goes through a migration phase to encrypt the database once you apply the feature. BioStar client is not usable at this state.
+* 기능을 적용하면 데이터베이스를 암호화하는 마이그레이션 단계를 거칩니다. 이 단계에서는 BioStar 클라이언트를 사용할 수 없습니다.
 
-* The migration encrypts personal data (password, PIN, face, and finger template) in the database.
+* 마이그레이션은 데이터베이스의 개인 정보(비밀번호, PIN, 얼굴 및 지문 템플릿)를 암호화합니다.
 
-**HashKey**
+**해시 키**
 
-* The manually configured security key is stored in a secret location and not the database.
+* 직접 설정한 보안 키는 데이터베이스가 아닌 별도의 비밀 위치에 저장됩니다.
 
-* In P2 and N2 devices, the security key is stored in the secure element which is separate hardware from the flash memory.
+* P2 및 N2 장치에서는 보안 키가 플래시 메모리와 분리된 별도 하드웨어인 보안 요소(Secure Element)에 저장됩니다.
 
-* You must keep a record of your manual security key that you configured.
+* 직접 설정한 보안 키는 반드시 따로 기록해 두어야 합니다.
 
-## Configuration
+## 설정
 
-1. Log in to Biostar 2 with the admin account for **user ID 1**. Other administrator users can't access **Advanced Security Settings**.
+1. **사용자 ID 1**의 관리자 계정으로 BioStar 2에 로그인하세요. 다른 관리자 사용자는 **고급 보안 설정**에 접근할 수 없습니다.
 
-1. Go to **Setting** → **SECURITY** → **Advanced Security Settings**.
+1. **설정** → **보안** → **고급 보안 설정**으로 이동하세요.
 
-1. Turn on **Secure communication with device**.
+1. **장치와 보안 통신**을 켜세요.
 
    <Image src='/img/how-to/2x_sc_encryption_key_management_001.png' width='1000' alone />
 
-1. Click **Continue** when a warning popup appears.
+1. 경고 팝업이 나타나면 **계속**을 클릭하세요.
 
-1. Turn on **Server & device Hashkey management**.
+1. **서버 & 장치 해시 키 관리**를 켜세요.
 
    :::warning
 
-   Do not proceed with using this feature before fully understanding the effect of the cautions mentioned above.
+   위의 주의 사항이 미치는 영향을 충분히 이해하기 전에는 이 기능을 사용하지 마세요.
 
    :::
 
-1. Click **Continue** when a warning popup appears.
+1. 경고 팝업이 나타나면 **계속**을 클릭하세요.
 
    :::info
 
-   If you still have any users with PW or PIN other than the default admin (ID 1) user you have to delete all of the password and PIN before proceeding.
+   기본 관리자(ID 1) 외에 비밀번호나 PIN이 있는 사용자가 남아 있다면, 진행하기 전에 비밀번호와 PIN을 모두 삭제해야 합니다.
 
-   If not, you cannot turn on the feature.
+   그렇지 않으면 이 기능을 켤 수 없습니다.
 
    :::
 
-1. Click **Change** on the **HashKey** item.
+1. **해시 키** 항목에서 **변경**을 클릭하세요.
 
    <Image src='/img/how-to/2x_sc_encryption_key_management_002.png' width='1000' alone />
 
-1. Enter your new encryption value.
+1. 새 암호화 값을 입력하세요.
 
    :::info
 
-   Your Hashkey must be 32 letters in length.
+   해시 키는 32자여야 합니다.
 
    :::
 
-1. Enter your default administrator password. This will be the password for the default ID 1 admin.
+1. 기본 관리자 비밀번호를 입력하세요. 이 비밀번호는 기본 관리자(ID 1)의 비밀번호가 됩니다.
 
-1. Click **OK**.
+1. **확인**을 클릭하세요.
 
    <Image src='/img/how-to/2x_sc_encryption_key_management_003.png' width='500' alone />
 
-1. Click **Apply**.
+1. **적용**을 클릭하세요.
 
-1. When the migration page appears, click **Start**.
+1. 마이그레이션 페이지가 나타나면 **시작**을 클릭하세요.
 
-1. Wait for the data migration to complete.
+1. 데이터 마이그레이션이 완료될 때까지 기다리세요.
 
    <Image src='/img/how-to/2x_sc_encryption_key_management_004.png' width='400' alone />
 
-1. Login to BioStar 2 with your new admin password. The ID is **admin**.
+1. 새 관리자 비밀번호로 BioStar 2에 로그인하세요. ID는 **admin**입니다.
 
    <Image src='/img/how-to/2x_sc_encryption_key_management_005.png' width='400' alone />
 
-## Turning the Feature Off
+## 기능 끄기
 
-When turning the feature off again, the same PIN and PW restrictions must be applied.
+기능을 다시 끌 때도 PIN과 비밀번호에 같은 제한이 적용됩니다.
 
-You will have to delete all user's PINs and passwords to proceed.
+진행하려면 모든 사용자의 PIN과 비밀번호를 삭제해야 합니다.
 
-1. Log in to Biostar 2 with the admin account.
+1. 관리자 계정으로 BioStar 2에 로그인하세요.
 
-1. Go to **Setting** → **SECURITY** → **Advanced Security Settings**.
+1. **설정** → **보안** → **고급 보안 설정**으로 이동하세요.
 
-1. Turn off **Server & device Hashkey management**.
+1. **서버 & 장치 해시 키 관리**를 끄세요.
 
    :::info
 
-   If you still have any users with PW or PIN other than the default admin (ID 1) user you have to delete all of the password and PIN before proceeding.
+   기본 관리자(ID 1) 외에 비밀번호나 PIN이 있는 사용자가 남아 있다면, 진행하기 전에 비밀번호와 PIN을 모두 삭제해야 합니다.
 
-   Else you cannot turn off the feature.
+   그렇지 않으면 이 기능을 끌 수 없습니다.
 
    :::
 
-1. A popup will appear to ask you to change the default admin password.
+1. 기본 관리자 비밀번호를 변경하라는 팝업이 나타납니다.
 
    <Image src='/img/how-to/2x_sc_encryption_key_management_006.png' width='500' alone />
 
-1. enter your password and click **OK**.
+1. 비밀번호를 입력하고 **확인**을 클릭하세요.
 
-1. Click **Apply**.
+1. **적용**을 클릭하세요.
 
-1. When the migration page appears, click **Start**.
+1. 마이그레이션 페이지가 나타나면 **시작**을 클릭하세요.
 
-1. Wait for the data migration to complete.
+1. 데이터 마이그레이션이 완료될 때까지 기다리세요.
 
    <Image src='/img/how-to/2x_sc_encryption_key_management_004.png' width='400' alone />
 
-1. Login to BioStar 2 with your new admin password. The ID is **admin**.
+1. 새 관리자 비밀번호로 BioStar 2에 로그인하세요. ID는 **admin**입니다.
 
    <Image src='/img/how-to/2x_sc_encryption_key_management_005.png' width='400' alone />

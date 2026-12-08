@@ -1,125 +1,125 @@
-# How to use monitoring
+# 모니터링 사용하기
 
-In the monitoring, six different sub monitoring types are supported to support each category of events more easily detected and noticed.
+모니터링에서는 이벤트를 종류별로 더 쉽게 감지하고 확인할 수 있도록 6가지 하위 모니터링 유형을 제공합니다.
 
-## Event Log
+## 이벤트 로그
 
-All the events are listed, but it's not updated automatically and needs to be refreshed to display new events.
+모든 이벤트가 표시되지만 자동으로 업데이트되지 않으므로 새 이벤트를 보려면 새로 고쳐야 합니다.
 
 :::info
 
-**When to use**: Event Log is designed for fast and easy specific past event search. Set the filter and save it for easy search and selected event display 
+**사용 시점**: 이벤트 로그는 지난 특정 이벤트를 빠르고 쉽게 검색하도록 설계되었습니다. 필터를 설정하고 저장해 두면 쉽게 검색하고 원하는 이벤트만 표시할 수 있습니다. 
 
 :::
 
-1. Click funnel shaped icon on the each column and check event types to be filtered and searched.
+1. 각 열의 깔때기 모양 아이콘을 클릭하고 필터링하여 검색할 이벤트 유형을 선택하세요.
 
    <Image src='/img/how-to/44.png' width='1000' alone />
 
-1. The filtered combination can be saved and referred as a fixed search option.
+1. 필터 조합을 저장하여 고정 검색 옵션으로 사용할 수 있습니다.
 
    <Image src='/img/how-to/45.png' width='1000' alone />
 
-## Real-Time Log
+## 실시간 로그
 
-Update and display events in real-time. But, as it has a page limit for event display, only the latest events are remained to be displayed.
+이벤트를 실시간으로 업데이트하여 표시합니다. 단, 표시할 수 있는 이벤트 수에 페이지 제한이 있으므로 최신 이벤트만 남아 표시됩니다.
 
 :::info
 
-**When to use**: To check the system events in real time for current event monitoring purpose.
+**사용 시점**: 현재 발생하는 시스템 이벤트를 실시간으로 모니터링할 때 사용합니다.
 
-Note that refreshing browser clears event data on the display. 
+브라우저를 새로 고치면 화면의 이벤트 데이터가 지워집니다. 
 
 :::
 
 <Image src='/img/how-to/46.png' width='900' alone />
 
-## Device Status
+## 장치 상태
 
-Display the device status with device related alarm events and clear option.
+장치 관련 알람 이벤트 및 해제 옵션과 함께 장치 상태를 표시합니다.
 
 :::info
 
-**When to use**: Verify the device status, such as device connection and device level alarm events.
+**사용 시점**: 장치 연결 상태, 장치 수준 알람 이벤트 등 장치 상태를 확인할 때 사용합니다.
 
-**Device Alarm**: Supervised Input, Tamper, RS485_Disconnected, System Reset 
+**장치 알람**: Supervised Input, Tamper, RS485_Disconnected, System Reset 
 
 :::
 
 <Image src='/img/how-to/48.png' width='1000' alone />
 
-## Door Status
+## 출입문 상태
 
-Display the door status with relay status and door control options.
+릴레이 상태 및 출입문 제어 옵션과 함께 출입문 상태를 표시합니다.
 
 :::info
 
-**When to use**: Check the relay status and manage doors manually from the client browser to open or lock the doors.
+**사용 시점**: 릴레이 상태를 확인하고, 클라이언트 브라우저에서 출입문을 직접 열거나 잠글 때 사용합니다.
 
-**Door Control Buttons**
+**출입문 제어 버튼**
 
-* **Lock**: Lock the door relay and not allow to open it until **Unlock** or **Open** button from BioStar 2 client is pressed.
+* **잠금**: 출입문 릴레이를 잠그며, BioStar 2 클라이언트에서 **잠금 해제** 또는 **열림** 버튼을 누르기 전까지 열리지 않습니다.
 
-* **Unlock**: Unlock the door relay and not allow to be locked or normal until **Lock** or **Open** button from BioStar 2 client is pressed.
+* **잠금 해제**: 출입문 릴레이의 잠금을 해제하며, BioStar 2 클라이언트에서 **잠금** 또는 **열림** 버튼을 누르기 전까지 잠기거나 일반 상태로 돌아가지 않습니다.
 
-* **Open**: Open the door relay during the predefined time period.
+* **열림**: 미리 설정한 시간 동안 출입문 릴레이를 엽니다.
 
-* **Clear Alarm**: Acknowledging and clear door related alarm events, such as forced/held open alarm and one door APB.
+* **알람 해제**: 강제 열림/장시간 열림 알람, 단일 출입문 APB 등 출입문 관련 알람 이벤트를 확인하고 해제합니다.
 
-* **Clear APB**: Clear one door APB violation and users' In/Out status and make it to be the default status, which means users can enter the door regardless of their previous In/Out event.
+* **APB 해제**: 단일 출입문 APB 위반과 사용자의 입실/퇴실 상태를 해제하여 기본 상태로 되돌립니다. 즉, 사용자는 이전 입실/퇴실 이벤트와 관계없이 출입문에 들어갈 수 있습니다.
 
 :::
 
 <Image src='/img/how-to/49.png' width='1000' alone />
 
-## Zone Status
+## 구역 상태
 
-Display the zone status and its alarm on/off options.
+구역 상태와 구역 알람 켜기/끄기 옵션을 표시합니다.
 
 :::info
 
-* **When to use**: Check the zone status and release zone related alarms.
+* **사용 시점**: 구역 상태를 확인하고 구역 관련 알람을 해제할 때 사용합니다.
 
-* **Zone Alarms**: Local APB, FireAlarm
+* **구역 알람**: Local APB, FireAlarm
 
-* In order to use **Zone**, the standard edition license needs to be activated. And if you refresh and move to another tap, the last event is cleared from the browser.
+* **구역**을 사용하려면 Standard 에디션 라이선스를 활성화해야 합니다. 또한 새로 고치거나 다른 탭으로 이동하면 마지막 이벤트가 브라우저에서 지워집니다.
 
 :::
 
-1. When APB violation event occurs, the zone shows the last event with the user name who violates a APB rule.
+1. APB 위반 이벤트가 발생하면 구역에 APB 규칙을 위반한 사용자 이름과 함께 마지막 이벤트가 표시됩니다.
 
    <Image src='/img/how-to/52.png' width='1000' alone />
 
-1. Click the APB zone and click **Clear APB** if it's necessary to reset the APB status.
+1. APB 상태를 초기화해야 하면 APB 구역을 클릭하고 **APB 해제**를 클릭하세요.
 
-   Note that the clear APB sets the zone to be the default status of allowing all the users entering the door regardless of their previous status. And the individual APB reset will be supported from the future updated version.
+   APB 해제를 실행하면 구역이 기본 상태로 설정되어, 이전 상태와 관계없이 모든 사용자가 출입문에 들어갈 수 있습니다. 개별 APB 초기화는 향후 업데이트 버전에서 지원할 예정입니다.
 
    <Image src='/img/how-to/51.png' width='1000' alone />
 
-## Alert History
+## 경고 기록
 
-BioStar 2 supports acknowledge memo options to receive the selected alert events and take a memo for future reference.
+BioStar 2는 선택한 경고 이벤트를 받고, 나중에 참고할 수 있도록 메모를 남기는 확인 메모 옵션을 지원합니다.
 
 :::info
 
-**When to use**: Check the past alert history and actions taken to handle the alarm events.
+**사용 시점**: 지난 경고 기록과 알람 이벤트를 처리하기 위해 취한 조치를 확인할 때 사용합니다.
 
-In order to receive alerts, the events should be set to make an alert from the global setting. 
+경고를 받으려면 전역 설정에서 해당 이벤트가 경고를 발생시키도록 설정해야 합니다. 
 
 :::
 
-1. Go to the global setting and click **Alert**.
+1. 전역 설정으로 이동하여 **경고**를 클릭하세요.
 
    <Image src='/img/how-to/53.png' width='900' alone />
 
-1. Mark the events to be alerted and click **Apply**.
+1. 경고를 받을 이벤트를 선택하고 **적용**을 클릭하세요.
 
    <Image src='/img/how-to/54.png' width='1000' alone />
 
-1. Check the alert message box and type the actions taken in the memo section.
+1. 경고 메시지 상자를 확인하고 메모 영역에 취한 조치를 입력하세요.
 
    <Image src='/img/how-to/55.png' width='400' alone />
 
-1. Go to **MONITORING**, and go to **Alert History** and click the memo icon in the status section. You can see the note taken to handle this event.
+1. **모니터링** → **경고 기록**으로 이동하여 상태 영역의 메모 아이콘을 클릭하세요. 이 이벤트를 처리하면서 남긴 메모를 확인할 수 있습니다.
 
    <Image src='/img/how-to/56.png' width='1000' alone />

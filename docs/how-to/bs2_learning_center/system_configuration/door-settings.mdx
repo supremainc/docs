@@ -1,68 +1,68 @@
-# How to add and configure doors
+# 출입문 추가 및 설정하기
 
 :::info
 
-With the door setting, you can set basic relay and door level alarm configurations. 'Relay' is the minimum door element. If you set a relay, you can configure it as a door. This is very useful for the users who want to open/close doors at a designated event, such as a fire alarm or emergency lockdown. 
+출입문 설정에서는 기본 릴레이와 출입문 단위의 알람을 설정할 수 있습니다. '릴레이'는 출입문을 구성하는 최소 요소로, 릴레이를 설정하면 이를 출입문으로 구성할 수 있습니다. 화재 경보나 비상 봉쇄처럼 지정된 이벤트가 발생할 때 출입문을 열거나 닫으려는 사용자에게 매우 유용합니다. 
 
 :::
 
-1. Go to the **DOOR** tap and click **ADD Door** button. If you have more than several doors and different floors, we recommend you to create a door group first by right-clicking on **All Doors**.
+1. **출입문** 탭으로 이동하여 **출입문 추가** 버튼을 클릭하세요. 출입문이 여러 개이고 층이 다르다면 먼저 **모든 출입문**을 마우스 오른쪽 버튼으로 클릭하여 출입문 그룹을 만드는 것을 권장합니다.
 
    <Image src='/img/how-to/26.png' width='1000' alone />
 
-   Then, click one of the created door groups, and click **ADD DOOR** button. The door group is already assigned, and the group name will be shown on the information section. Then, enter the name of the door and its description (if necessary).
+   그런 다음 생성한 출입문 그룹 중 하나를 클릭하고 **출입문 추가** 버튼을 클릭하세요. 출입문 그룹이 이미 할당되어 정보 영역에 그룹 이름이 표시됩니다. 그런 다음 출입문 이름과 설명(필요한 경우)을 입력하세요.
 
    <Image src='/img/how-to/27.png' width='1000' alone />
 
-1. Set **Entry Device** and select **Exit Device** if the door uses two different devices for entry and exit. And set **Door Relay**, **Exit Button**, and **Door Sensor** as you want for the door. 
+1. **입실 장치**를 설정하고, 출입문에서 입실과 퇴실에 서로 다른 장치를 사용한다면 **퇴실 장치**를 선택하세요. 그리고 출입문에 맞게 **출입문 릴레이**, **퇴실 버튼**, **출입문 센서**를 설정하세요. 
 
    :::info
 
-   * Entry device refers to the device located outside for entry input.
+   * 입실 장치는 입실 입력을 위해 외부에 설치된 장치를 말합니다.
 
-   * Exit device refers to the device located inside for exit input.
+   * 퇴실 장치는 퇴실 입력을 위해 내부에 설치된 장치를 말합니다.
 
-   * Therefore, it's necessary to set to use a door relay from an exit device or a door IO device, such as Secure IO 2 and DM-20, to avoid the security risk of exposing a relay wiring to the outside.
+   * 따라서 릴레이 배선이 외부에 노출되는 보안 위험을 피하려면 퇴실 장치나 Secure I/O 2, DM-20 같은 출입문 I/O 장치의 출입문 릴레이를 사용하도록 설정해야 합니다.
 
-   * **Door Sensor** can be used to monitor the door status. BioStar 2 System Administrator or users can know the physical door status via the sensor detection whether the door is opened or closed. Moreover, it can be used to generate an alarm for any unexpected door statuses.
+   * **출입문 센서**를 사용하여 출입문 상태를 모니터링할 수 있습니다. BioStar 2 시스템 관리자나 사용자는 센서 감지를 통해 출입문이 열려 있는지 닫혀 있는지 실제 상태를 알 수 있습니다. 또한 예상치 못한 출입문 상태에 대해 알람을 발생시킬 수도 있습니다.
 
-   * It is highly recommended to set the door sensor in BioStar 2 Door Configuration and wire the door status sensor to the door. If the **Door opened** log is detected without the occurrence of the **Door unlocked** log, BioStar 2 software or BioStar 2 Products will generate a **Forced door opened** log and can generate an additional **Forced door open alarmed** to notify the user.
+   * BioStar 2 출입문 설정에서 출입문 센서를 설정하고 출입문에 출입문 상태 센서를 배선할 것을 적극 권장합니다. **Door unlocked** 로그 없이 **Door opened** 로그가 감지되면 BioStar 2 소프트웨어나 BioStar 2 제품에서 **Forced door opened** 로그를 생성하며, 추가로 **Forced door open alarmed**를 생성하여 사용자에게 알릴 수 있습니다.
 
-   * Once a device is added to the door, the device authentication mode changes to **No Access**.
+   * 출입문에 장치를 추가하면 장치의 인증 모드가 **출입 불가**로 바뀝니다.
 
-   * In order to allow user access, configure [How to make access groups](access-group-creation). 
+   * 사용자의 출입을 허용하려면 [출입 그룹 만들기](access-group-creation)를 참고하여 설정하세요. 
 
    :::
 
    <Image src='/img/how-to/28.png' width='1000' alone />
 
-1. If the door sensor is applied, Held Open and Forced Open alarm can be set to use. Click the **+ Add** button on the left and set to use 'Output' and select the device to make an 'Output' and the relay to send out an output signal. But if you want to make an alert only, you need to set the device which is not used for the door relay or other important output to the 'Device' and its relay to 'Output'. This is because it can be mixed and create an unplanned relay output.
+1. 출입문 센서를 적용하면 장시간 열림 알람과 강제 열림 알람을 사용하도록 설정할 수 있습니다. 왼쪽의 **+ 추가** 버튼을 클릭하고 '출력'을 사용하도록 설정한 후, '출력'을 낼 장치와 출력 신호를 보낼 릴레이를 선택하세요. 단, 경고만 발생시키려면 출입문 릴레이나 다른 중요한 출력에 사용하지 않는 장치를 '장치'로, 해당 장치의 릴레이를 '출력'으로 설정해야 합니다. 그렇지 않으면 출력이 섞여 의도하지 않은 릴레이 출력이 발생할 수 있습니다.
 
    <Image src='/img/how-to/29.png' width='1000' alone />
 
    <Image src='/img/how-to/35.png' width='900' alone />
 
-   i.e. Held Open Alarm Configuration for the door This configuration will help generate the Held door open alarmed log once the door opened log is kept longer than the Held Open Time.
+   예: 출입문의 장시간 열림 알람 설정. 이 설정을 사용하면 출입문 열림 상태가 장시간 열림 시간보다 오래 지속될 때 Held door open alarmed 로그가 생성됩니다.
 
    <Image src='/img/how-to/heldopen_alarm_01.png' width='1000' alone />
 
-   i.e. Forced Open Alarm Configuration for the door This configuration will help generate the Forced door open alarmed log once the door opened log is detected without door unlocked log which is normally generated by user authentication, pressing a configured exit button, or clicking the Open button on BioStar 2.
+   예: 출입문의 강제 열림 알람 설정. 이 설정을 사용하면 사용자 인증, 설정된 퇴실 버튼 누름, BioStar 2의 열림 버튼 클릭 등으로 일반적으로 생성되는 Door unlocked 로그 없이 Door opened 로그가 감지될 때 Forced door open alarmed 로그가 생성됩니다.
 
    <Image src='/img/how-to/forcedopen_alarm_02.png' width='1000' alone />
 
-1. Set the hold open time from 1 sec to 15 min range. If the door is opened longer than this held open time setting, the alert event occurs to call attention to the situation.
+1. 장시간 열림 시간을 1초에서 15분 범위로 설정하세요. 출입문이 설정한 장시간 열림 시간보다 오래 열려 있으면 경고 이벤트가 발생하여 상황을 알립니다.
 
-1. In the same way, the **Forced Open** alarm can be set to make an alert.
+1. 같은 방법으로 **강제 열림** 알람도 경고를 발생시키도록 설정할 수 있습니다.
 
-1. When you are done with the setting, make sure to click **Apply**, and check the setting result from the door list.
+1. 설정을 마쳤으면 반드시 **적용**을 클릭하고 출입문 목록에서 설정 결과를 확인하세요.
 
    <Image src='/img/how-to/34.png' width='1000' alone />
 
-1. Then, test the door to make an alert event alarm.
+1. 그런 다음 출입문을 테스트하여 경고 이벤트 알람이 발생하는지 확인하세요.
 
    <Image src='/img/how-to/36.png' width='400' alone />
 
-## Video Demo
+## 데모 동영상
 
 <video controls width="100%">
    <source src="https://supremadocs.blob.core.windows.net/mov/add_devices2.mp4" type="video/mp4" />

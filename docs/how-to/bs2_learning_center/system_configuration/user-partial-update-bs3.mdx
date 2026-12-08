@@ -1,66 +1,66 @@
-# Supports user information partial update: BioStation 3 v1.0.0
+# 사용자 정보 부분 업데이트 알아보기(BioStation 3 v1.0.0)
 
-* **Affected Version**: BioStar 2.9.0 or above
+* **적용 버전**: BioStar 2.9.0 이상
 
-* **Affected Products & Versions**: BioStaion 3 version1.0.0 or above
+* **적용 제품 및 버전**: BioStation 3 버전 1.0.0 이상
 
-This new feature allows the user configuration process to be divided into parts. When user information gets changed, only the modified details will be sent to the device instead of updating all the user's information.
+이 새 기능을 사용하면 사용자 설정 과정을 여러 부분으로 나눌 수 있습니다. 사용자 정보가 변경되면 사용자의 전체 정보를 업데이트하는 대신 수정된 내용만 장치로 전송합니다.
 
-## Previous Versions of BioStar 2 User information Update process
+## 이전 버전 BioStar 2의 사용자 정보 업데이트 과정
 
 <Image src='/img/how-to/supports_user_information_1.png' className='none'  width='1000' alone />
 
-When only one factor of user information got updated or edited, even the not changed (initially saved) elements had to go through synchronization, causing unnecessary network traffic.
+사용자 정보 중 한 가지 요소만 업데이트하거나 편집해도 변경되지 않은(처음 저장된) 요소까지 모두 동기화해야 했기 때문에 불필요한 네트워크 트래픽이 발생했습니다.
 
-## BioStar 2 version 2.9.0 user information partial update process
+## BioStar 2 버전 2.9.0의 사용자 정보 부분 업데이트 과정
 
 :::info
 
-ONLY below user information is effective.
+아래 사용자 정보에만 적용됩니다.
 
 :::
 
-Exception: **Batch Edit** all synchronized even for non-edited factors.
+예외: **일괄 편집**은 편집하지 않은 요소까지 모두 동기화합니다.
 
-* Name
+* 이름
 
-* Photo
+* 사진
 
-* Status
+* 상태
 
-* Period
+* 기간
 
-* Credential
+* 크리덴셜
 
-* Authentication Mode
+* 인증 모드
 
-* Status
+* 상태
 
-* Access Group
+* 출입 그룹
 
 <Image src='/img/how-to/supports_user_information_2.png' className='none' width='1000' alone />
 
 <br/>
 
-1. **BioStar 2** Version 2.9.0 → **User**.
+1. **BioStar 2** 버전 2.9.0 → **사용자**
 
-   User's information include: User Name, User Profile Picture, Visual Face, and Card for credential
+   사용자 정보에는 사용자 이름, 사용자 프로필 사진, 크리덴셜용 비주얼 페이스와 카드가 포함되어 있습니다.
 
    <Image src='/img/how-to/supports_user_information_3.png' width='500' alone />
 
-1. Add new user information, in this case, fingerprint will be added as a new credential.
+1. 새 사용자 정보를 추가하세요. 이 예시에서는 지문을 새 크리덴셜로 추가합니다.
 
    <Image src='/img/how-to/supports_user_information_4.jpg' width='500' alone />
 
-1. BioStar 2 Version 2.9.0 will now ONLY be synchronized by the newly added fingerprint credential.
+1. BioStar 2 버전 2.9.0에서는 새로 추가한 지문 크리덴셜만 동기화됩니다.
 
    <Image src='/img/how-to/supports_user_information_5.png' width='400' alone />
 
-   This new feature can reduce unnecessary network traffic, since BioStar 2 will now only synchronize the modified user information.
+   BioStar 2가 수정된 사용자 정보만 동기화하므로 불필요한 네트워크 트래픽을 줄일 수 있습니다.
 
-   Furthermore, the biometric template will no longer be overwritten unless the user intends to sync with the device, increasing the user experience for biometric authentication.
+   또한 사용자가 장치와 동기화하려는 때가 아니면 생체 정보 템플릿을 덮어쓰지 않으므로 생체 인증 사용 경험이 향상됩니다.
 
-## Newly added logs for user information partial update
+## 사용자 정보 부분 업데이트를 위해 새로 추가된 로그
 
 * User partial update failed
 
@@ -72,4 +72,4 @@ Exception: **Batch Edit** all synchronized even for non-edited factors.
 
 * User partial update failed (Visual face extraction failed)
 
-The above logs could be found & Searched in **BioStar 2** → **Monitoring** on both Event log and Real-time log.
+위 로그는 **BioStar 2** → **모니터링**의 이벤트 로그와 실시간 로그에서 모두 확인하고 검색할 수 있습니다.

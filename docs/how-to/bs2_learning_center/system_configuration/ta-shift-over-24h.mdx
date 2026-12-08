@@ -1,36 +1,36 @@
-# Sample T&A shift setting for working more than 24 hours
+# 24시간 이상 근무하는 근무 일정 설정하기(예시)
 
-Before BioStar 2.7.2, you can't calculate T&A for shift working 24 hours or more. This is because BioStar 2 is processed on the basis of 'Day start time' so before the 'Day start time' it is the previous day, after the 'Day start time' it is the next day.
+BioStar 2.7.2 이전 버전에서는 24시간 이상 근무하는 근무 일정의 근태를 계산할 수 없습니다. BioStar 2는 '하루 시작 시간'을 기준으로 처리하므로 '하루 시작 시간' 이전은 전날, '하루 시작 시간' 이후는 다음 날로 간주하기 때문입니다.
 
-From BioStar 2.7.2, the option 'Allowed a day before/after time' is added so that you can calculate T&A for working 24 hours or more by allowing a day before/after time. It is likely to expand the day from 24 hours up to 36 hours for a shift.
+BioStar 2.7.2부터는 '전날/다음 날 허용 시간' 옵션이 추가되어, 전날 또는 다음 날의 시간을 허용하는 방식으로 24시간 이상 근무의 근태를 계산할 수 있습니다. 이 옵션을 사용하면 근무 일정의 하루를 24시간에서 최대 36시간까지 확장할 수 있습니다.
 
 :::info
 
-You can set up to 6 hours for each 'A day before' & 'A day after' - in total 12 hours. 
+'전날'과 '다음 날'을 각각 최대 6시간, 합계 12시간까지 설정할 수 있습니다. 
 
 :::
 
-In this example, we will use the 'Allowed a day before / after time' option to explain how we can apply over 24 hours working shift.
+이 예시에서는 '전날/다음 날 허용 시간' 옵션을 사용하여 24시간 이상 근무하는 근무 일정을 적용하는 방법을 설명합니다.
 
-Here are three different shift.
+다음과 같이 세 가지 근무 일정이 있습니다.
 
 :::note
 
-**Employee Scheduling Example: Company D**
+**직원 근무 일정 예시: D사**
 
-* An employee is required to work overnight once in 4 days.
+* 직원은 4일에 한 번 야간 근무를 해야 합니다.
 
-* Day 1: 09:00 - 18:00
+* 1일 차: 09:00 - 18:00
 
-* Day 2: 09:00 - 09:00 (00:00-09:00 overtime)
+* 2일 차: 09:00 - 09:00(00:00-09:00 초과 근무)
 
-* Day 3: 13:00 - 22:00
+* 3일 차: 13:00 - 22:00
 
-* Day 4: Day off
+* 4일 차: 휴무
 
-* Day 5: 09:00 - 18:00
+* 5일 차: 09:00 - 18:00
 
-* Day 6: 09:00 - 09:00
+* 6일 차: 09:00 - 09:00
 
 * ...
 
@@ -38,28 +38,28 @@ Here are three different shift.
 
 :::
 
-## Shift 1 - For day 1, day 5, day 9 ...
+## 근무 일정 1 - 1일 차, 5일 차, 9일 차...
 
 <Image src='/img/how-to/24ta_02.png' width='1000' alone />
 
-## Shift 2 - For day 2, day 6, day 10...
+## 근무 일정 2 - 2일 차, 6일 차, 10일 차...
 
 <Image src='/img/how-to/24ta_03.png' width='1000' alone />
 
-## Shift 3 - For day 3, day 7, day 11...
+## 근무 일정 3 - 3일 차, 7일 차, 11일 차...
 
 <Image src='/img/how-to/24ta_04.png' width='1000' alone />
 
-## Day 4, day 8, day 12... are off
+## 4일 차, 8일 차, 12일 차... 휴무
 
-You must configure 'Day start time' after the previous day's 'Day start time' otherwise the shift overlaps. 
+근무 일정이 겹치지 않도록 '하루 시작 시간'은 전날의 '하루 시작 시간' 이후로 설정해야 합니다. 
 
-## Schedule Template
+## 일정 템플릿
 
 <Image src='/img/how-to/24ta_05.png' width='1000' alone />
 
-## Daily Report
+## 일별 보고서
 
 <Image src='/img/how-to/24ta_06.png' width='1000' alone />
 
-On the 2 April, you can see the total working hours is 26.
+4월 2일의 총 근무 시간이 26시간인 것을 확인할 수 있습니다.

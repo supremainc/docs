@@ -1,97 +1,97 @@
-# How to Enable and Use Multi-Factor Authentication for Login
+# 로그인 다중 인증 활성화 및 사용하기
 
-* **Affected Version**: BioStar 2 v2.9.7 or above
+* **적용 버전**: BioStar 2 v2.9.7 이상
 
-* **Supported Products**: BioMini, BioMini Plus 2
+* **지원 제품**: BioMini, BioMini Plus 2
 
-In version 2.9.7, Suprema introduced a new feature called **Multi-Factor Authentication for Login**. This allows users to enhance the security of their accounts by adding a fingerprint authentication step, using a fingerprint scanner, to the existing ID and password login method in BioStar 2.
+버전 2.9.7에서 슈프리마는 **로그인 다중 인증**(Multi-Factor Authentication for Login)이라는 새 기능을 도입했습니다. 이 기능을 사용하면 BioStar 2의 기존 ID 및 비밀번호 로그인 방식에 지문 스캐너를 이용한 지문 인증 단계를 추가하여 계정 보안을 강화할 수 있습니다.
 
-## Basic Concepts
+## 기본 개념
 
-The basic concept for this new feature is as the following.
+이 신규 기능의 기본 개념은 다음과 같습니다.
 
 <Image src='/img/how-to/1m.png' className='none' width='1000' alone />
 
-## Cautions
+## 주의 사항
 
-1. To use this new feature, the following Suprema's fingerprint scanners must already be connected to the BioStar 2 server or client.
+1. 이 신규 기능을 사용하려면 다음 슈프리마 지문 스캐너가 BioStar 2 서버나 클라이언트에 미리 연결되어 있어야 합니다.
 
    * BioMini
 
    * BioMini Plus 2
 
-1. When a user with Multi-Factor Auth for Login enabled accesses BioStar 2 through the BioStar 2 Cloud, fingerprint authentication for login is NOT supported, so Multi-Factor Auth for Login CAN'T be used.
+1. 로그인 다중 인증이 활성화된 사용자가 BioStar 2 Cloud를 통해 BioStar 2에 접속하면 로그인용 지문 인증을 지원하지 **않으므로** 로그인 다중 인증을 사용할 수 **없습니다**.
 
-1. Multi-Factor Auth for Login CAN'T be used if the Use for BioStar 2 Login option is enabled for an Active Directory server account.
+1. Active Directory 서버 계정에 BioStar 2 로그인에 사용 옵션이 활성화되어 있으면 로그인 다중 인증을 사용할 수 **없습니다**.
 
-1. Users with Multi-Factor Auth for Login enabled CAN'T be registered for BioStar 2 services other than BioStar 2 AC.
+1. 로그인 다중 인증이 활성화된 사용자는 BioStar 2 AC 이외의 BioStar 2 서비스에 등록할 수 **없습니다**.
 
-## Execution Procedures
+## 실행 절차
 
 :::info
 
-Before adding the fingerprint scanner, it needs to install a USB agent in the BioStar 2 server in advance. To install a USB agent, plesae follow the below steps.
+지문 스캐너를 추가하기 전에 BioStar 2 서버에 USB Agent를 미리 설치해야 합니다. 아래 절차에 따라 USB Agent를 설치하세요.
 
 <Image src='/img/how-to/2m.png' className='none' width='1000' alone /> 
 
 :::
 
-1. Add a Suprema fingerprint scanner in BioStar 2 (BioMini or BioMini Plus 2).
+1. BioStar 2에 슈프리마 지문 스캐너(BioMini 또는 BioMini Plus 2)를 추가하세요.
 
-   Connect your Suprema fingerprint scanner to BioStar 2 and check if the icon of the USB scanner appears correctly.
+   슈프리마 지문 스캐너를 BioStar 2에 연결하고 USB 스캐너 아이콘이 제대로 나타나는지 확인하세요.
 
    <Image src='/img/how-to/3m.png' width='500' alone />
 
-1. Apply the feature **Multi-Factor Auth for Login** to a user.
+1. 사용자에게 **로그인 다중 인증** 기능을 적용하세요.
 
-   1. Go to the **USER** section and select the user to whom you will apply the new feature. First, enroll the user's fingerprint using the connected Suprema fingerprint scanner.
+   1. **사용자** 메뉴로 이동하여 신규 기능을 적용할 사용자를 선택하세요. 먼저 연결된 슈프리마 지문 스캐너로 사용자의 지문을 등록하세요.
 
       <Image src='/img/how-to/4m.png' width='1000' alone />
 
-   1. Select an option other than None in Operator Level filed and set the Multi-Factor Auth for Login option to Use. Next, enter the Login ID and Password.
+   1. 운영자 등급 필드에서 없음 이외의 옵션을 선택하고 로그인 다중 인증 옵션을 사용으로 설정하세요. 그다음 로그인 ID와 비밀번호를 입력하세요.
 
       <Image src='/img/how-to/5m.png' width='1000' alone /> 
 
       :::info
 
-      If you select None as the option in Operator Level, the Multi-Factor Authentication for Login feature will NOT be visible, as shown in the picture below.
+      운영자 등급에서 없음을 선택하면 아래 그림과 같이 로그인 다중 인증 기능이 표시되지 **않습니다**.
 
       <Image src='/img/how-to/6m.png' width='900' alone /> 
 
       :::
 
-1. Log in to BioStar 2 Using **Multi-Factor Auth for Login** Feature.
+1. **로그인 다중 인증** 기능으로 BioStar 2에 로그인하세요.
 
-   1. Go to the BioStar 2 login page. Enter the ID and Password set in Step 2-2, then click **Login**.
+   1. BioStar 2 로그인 페이지로 이동하세요. 2-2단계에서 설정한 ID와 비밀번호를 입력한 후 **로그인**을 클릭하세요.
 
       <Image src='/img/how-to/7m.png' width='300' alone />
 
-   1. You will then see a screen prompting you to authenticate using your fingerprint. At this point, scan your fingerprint using the connected Suprema fingerprint scanner.
+   1. 지문 인증을 요청하는 화면이 나타납니다. 연결된 슈프리마 지문 스캐너로 지문을 스캔하세요.
 
       <Image src='/img/how-to/8m.png' width='300' alone />
 
       :::note
 
-      **Please consider the following cautions when authenticating using your fingerprint:**
+      **지문으로 인증할 때 다음 사항에 유의하세요.**
 
-      1. The scan time limit is fixed at 18 seconds and cannot be changed.
+      1. 스캔 제한 시간은 18초로 고정되어 있으며 변경할 수 없습니다.
 
-      1. You can attempt to scan your fingerprint up to three consecutive times. If the fingerprint is not accurately scanned within these three attempts, authentication will fail.
+      1. 지문 스캔은 연속 최대 3회까지 시도할 수 있습니다. 3회 안에 지문이 정확히 스캔되지 않으면 인증에 실패합니다.
 
-      1. In case of authentication failure, click the Retry button to attempt fingerprint authentication again. However, please note that only two retry attempts are allowed.
+      1. 인증에 실패하면 재시도 버튼을 클릭하여 지문 인증을 다시 시도하세요. 단, 재시도는 2회까지만 할 수 있습니다.
 
          <Image src='/img/how-to/9m.png' width='300' alone />
 
-      1. If fingerprint authentication fails after a total of 3 attempts, including 2 retry attempts, the login process will revert to the ID and password entry step.
+      1. 재시도 2회를 포함하여 총 3회 지문 인증에 실패하면 ID와 비밀번호 입력 단계로 돌아갑니다.
 
          <Image src='/img/how-to/10m.png' width='300' alone />
 
       :::
 
-   1. If authentication is successful, you will be logged in to BioStar 2 as normal.
+   1. 인증에 성공하면 평소와 같이 BioStar 2에 로그인됩니다.
 
       <Image src='/img/how-to/11m.png' width='1000' alone />
 
-## Video Demo
+## 동영상 데모
 
 <YouTube className='fit--content' videoId="YpuhBSbxMNI" />

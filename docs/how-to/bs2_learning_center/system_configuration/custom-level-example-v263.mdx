@@ -1,127 +1,127 @@
-# How to Configure a Custom Level (Example for 2.6.3)
+# 사용자 정의 등급 설정하기 (2.6.3 예시)
 
-Below can be an example of how you can realize features that are changed in 2.4.0.
+다음은 2.4.0에서 변경된 기능을 구현하는 방법을 보여 주는 예시입니다.
 
 :::info
 
-* Employee name: Max
+* 직원 이름: Max
 
-* Employee title: IT Assistant Manager
+* 직원 직책: IT 대리
 
-* Employee group(User Group): IT
+* 직원 그룹(사용자 그룹): IT
 
-* Device used when entering from the main entrance(Device Group): BioStation L2
+* 정문으로 출입할 때 사용하는 장치(장치 그룹): BioStation L2
 
-* Working Space(Door Group): IT Main Office A1
+* 근무 공간(출입문 그룹): IT Main Office A1
 
-* Department(Access Group): IT Department
+* 부서(출입 그룹): IT Department
 
-* Junior Employee:
+* 하급 직원:
 
-   * Name: Kantakana
+   * 이름: Kantakana
 
-   * Title: IT Specialist
+   * 직책: IT 전문가
 
 :::
 
-Admin Item Settings and Admin Menu Settings can be properly configured to reflect the example above.
+위 예시를 반영하도록 관리 항목 설정과 관리 메뉴 설정을 적절히 구성할 수 있습니다.
 
-This user is an Assistant Manager, he can **Edit** or **Read** records for **Device**, **Door**, and **Time and Attendance** in order to manage his subordinate workers.
+이 사용자는 대리이므로 부하 직원을 관리하기 위해 **장치**, **출입문**, **근태 관리** 기록을 **편집**하거나 **읽기**할 수 있습니다.
 
-But he can only **Read** information of **User**, and cannot edit general **Account Settings** of the system as well as who has access to certain areas (**Access Group**).
+그러나 **사용자** 정보는 **읽기**만 할 수 있으며, 시스템의 일반 **계정 설정**이나 특정 구역에 출입할 수 있는 사람(**출입 그룹**)은 편집할 수 없습니다.
 
-You will be able to see in Step 7 when you set **Custom Level**, you can see how this can be implemented.
+7단계에서 **사용자 정의 등급**을 설정할 때 이를 구현하는 방법을 확인할 수 있습니다.
 
-1. Because Max belong to IT Department, we can setup Access Group and Access Level via the Access Control menu.
+1. Max는 IT 부서에 속하므로 출입 통제 메뉴에서 출입 그룹과 출입 등급을 설정합니다.
 
    <Image src='/img/how-to/custom_level_-_1.png' width='600' alone />
 
-1. When Creating Access Group, you will be prompted to create Access Level.
+1. 출입 그룹을 만들 때 출입 등급을 만들라는 메시지가 나타납니다.
 
-   * Assigning a user will not be necessary as we will assign a user to a specific user group, which will do it later on in this material.
+   * 사용자는 이 문서의 뒷부분에서 특정 사용자 그룹에 할당할 것이므로 여기서는 사용자를 할당할 필요가 없습니다.
 
-   * We will also create a Door Group in the next step, you can come back to this step later to assign a proper User Group for Access Group, and Door Group for Access Level.
+   * 다음 단계에서 출입문 그룹도 만들 예정이므로, 나중에 이 단계로 돌아와 출입 그룹에 알맞은 사용자 그룹을, 출입 등급에 알맞은 출입문 그룹을 할당하세요.
 
    <Image src='/img/how-to/custome_level_-_2.png' width='1000' alone />
 
-1. Let's go to the Door menu to setup Door Group, right-click on All Doors and click **Add Group** to add Door Group.
+1. 출입문 메뉴로 이동하여 출입문 그룹을 설정합니다. 모든 출입문을 마우스 오른쪽 버튼으로 클릭한 후 **그룹 추가**를 클릭하여 출입문 그룹을 추가하세요.
 
-   * You can see the Door Group created below it, here it is named to IT Main Office A1.
+   * 생성된 출입문 그룹이 그 아래에 표시됩니다. 여기서는 이름을 IT Main Office A1로 지정했습니다.
 
-   * You can assign this door to the Access Group **IT Main Office A1** that we created previously.
+   * 이 출입문을 앞에서 만든 출입 그룹 **IT Main Office A1**에 할당할 수 있습니다.
 
    <Image src='/img/how-to/custom_level_-_3.png' width='700' alone />
 
    <Image src='/img/how-to/custom_level_-_4.png' width='1000' alone />
 
-1. Now move on to Device Tab and just as we've done it, right-click on All Devices to click **Add Device Group**.
+1. 이제 장치 탭으로 이동하여 앞에서와 같은 방법으로 모든 장치를 마우스 오른쪽 버튼으로 클릭한 후 **장치 그룹 추가**를 클릭하세요.
 
-   * You can see the Device Group created below it, here it is named to BioStation L2 (IT).
+   * 생성된 장치 그룹이 그 아래에 표시됩니다. 여기서는 이름을 BioStation L2 (IT)로 지정했습니다.
 
    <Image src='/img/how-to/custome_level_-_5.png' width='500' alone />
 
-1. Click the device, and then assign its group to Device Group **BioStation L2 (IT)** that we just created.
+1. 장치를 클릭한 후 방금 만든 **BioStation L2 (IT)** 장치 그룹에 할당하세요.
 
    <Image src='/img/how-to/custome_level_-_6.png' width='1000' alone />
 
-1. Let's go to **Settings** → **Account** → **Add Custom Level**.
+1. **설정** → **계정** → **사용자 정의 등급 추가**로 이동하세요.
 
    <Image src='/img/how-to/custom_level_-_it_assist.png' width='600' alone />
 
-1. Here it will be named **IT Assistant Manager**, and we will set all of the Admin Item Settings that we created previously.
+1. 여기서는 이름을 **IT Assistant Manager**로 지정하고, 앞에서 만든 항목을 모두 관리 항목 설정에 지정합니다.
 
-   * We will create a User Group in the next step, and then you can come back to this menu to assign the created User Group.
+   * 다음 단계에서 사용자 그룹을 만든 후, 이 메뉴로 돌아와 생성한 사용자 그룹을 할당할 수 있습니다.
 
-   * This user will only have **Read** rights for all of the **Admin Menu Settings**.
+   * 이 사용자는 모든 **관리 메뉴 설정**에 대해 **읽기** 권한만 갖습니다.
 
    <Image src='/img/how-to/it_assit.png' width='1000' alone />
 
-1. Finally, let's create a user by going to User menu.
+1. 마지막으로 사용자 메뉴로 이동하여 사용자를 만듭니다.
 
-   * Likewise, right-click on All Users and click **Add User Group**, here it is named **IT**.
+   * 마찬가지로 모든 사용자를 마우스 오른쪽 버튼으로 클릭한 후 **사용자 그룹 추가**를 클릭하세요. 여기서는 이름을 **IT**로 지정했습니다.
 
    <Image src='/img/how-to/user_group_it.png' width='300' alone />
 
-1. Add a new user and set the appropriate Group(User Group), Operator Level, and Access Group that we just created.
+1. 새 사용자를 추가하고 방금 만든 그룹(사용자 그룹), 운영자 등급, 출입 그룹을 알맞게 설정하세요.
 
-   * Set the Login ID and Password that you can remember well.
+   * 기억하기 쉬운 로그인 ID와 비밀번호를 설정하세요.
 
-      * At this point, you can go back to step 7 and assign the created custom level to the user group that this user has set → this will automatically set the user Max to be accounted for the custom level.
+      * 이때 7단계로 돌아가 이 사용자가 속한 사용자 그룹에 생성한 사용자 정의 등급을 할당할 수 있습니다. 그러면 사용자 Max에게 사용자 정의 등급이 자동으로 적용됩니다.
 
-   * Also try to enroll a fingerprint with one of your fingers for this user.
+   * 이 사용자에게 자신의 손가락 하나로 지문도 등록해 보세요.
 
       <Image src='/img/how-to/max_-_it_assist.png' width='1000' alone />
 
-      * At this point please go back to step 2, to assign property User Group and Door Group that we created for the Access Group and the Access Level.
+      * 이때 2단계로 돌아가 출입 그룹과 출입 등급에 앞에서 만든 사용자 그룹과 출입문 그룹을 알맞게 할당하세요.
 
-1. Now when you log out and log in as Max, you can see that privilege of this user is limited.
+1. 이제 로그아웃한 후 Max로 로그인하면 이 사용자의 권한이 제한된 것을 확인할 수 있습니다.
 
-   * Below is the example of this user not being able to add any user on the User menu or edit Access Group, Monitoring, and Time Attendance menus.
+   * 다음은 이 사용자가 사용자 메뉴에서 사용자를 추가하거나 출입 그룹, 모니터링, 근태 관리 메뉴를 편집할 수 없는 예시입니다.
 
-   * But as it was mentioned earlier this user has rights to edit/read Device and Door.
+   * 하지만 앞서 설명한 것처럼 이 사용자는 장치와 출입문을 편집하거나 읽을 수 있는 권한이 있습니다.
 
    <Image src='/img/how-to/custom_level_-_11.png' width='1000' alone />
 
    <Image src='/img/how-to/device.png' width='1000' alone />
 
-1. Now to test this, I will create a user named Kantakana, who is an IT Specialist working under Max in the IT Department that also belongs to the User Group of **IT**.
+1. 이를 테스트하기 위해 IT 부서에서 Max의 부하 직원으로 일하는 IT 전문가 Kantakana라는 사용자를 만듭니다. 이 사용자도 사용자 그룹 **IT**에 속합니다.
 
-   This user will have an operator level of just **User** which is set by default that is only able to read his own information as well as his own Time Attendance records.
+   이 사용자의 운영자 등급은 기본값인 **사용자**이므로 자신의 정보와 근태 기록만 읽을 수 있습니다.
 
-   * To do this please log out of Max's account, and then log back in as the default administrator (User ID = 1).
+   * Max 계정에서 로그아웃한 후 기본 관리자(사용자 ID = 1)로 다시 로그인하세요.
 
-   * Go to the User menu and click **Add User** and then create a user as below.
+   * 사용자 메뉴로 이동하여 **사용자 추가**를 클릭한 후 아래와 같이 사용자를 만드세요.
 
-   * Try enrolling the fingerprint of this user with your device using one of your fingers.
+   * 자신의 손가락 하나로 장치에서 이 사용자의 지문을 등록해 보세요.
 
    <Image src='/img/how-to/kantakana.png' width='1000' alone />
 
-1. Now log out and log back in as Max, then go to Monitoring menu → Real-time log. Put the finger that you enrolled for Kantakana on the device. You will be able to see that Max can monitor when his associate employee Kantakana showed up to work by looking at when he authenticated. When you authenticate the fingerprint enrolled for Max on the device, you can also see that Max has the privilege to monitor his own logs.
+1. 이제 로그아웃한 후 Max로 다시 로그인하고 모니터링 메뉴 → 실시간 로그로 이동하세요. Kantakana용으로 등록한 손가락을 장치에 올려놓으세요. Max가 인증 시각을 통해 부하 직원 Kantakana의 출근 시각을 모니터링할 수 있는 것을 확인할 수 있습니다. 장치에서 Max용으로 등록한 지문으로 인증하면 Max가 자신의 로그도 모니터링할 수 있는 권한이 있는 것을 확인할 수 있습니다.
 
    <Image src='/img/how-to/max_kantakana_monitoring.png' width='1000' alone />
 
-1. In contrast, when you log in as Kantakana. You can see that he can only Read his own User information as well as his Time Attendance records, but he cannot edit anything on it as his privilege is limited.
+1. 반면 Kantakana로 로그인하면 자신의 사용자 정보와 근태 기록을 읽기만 할 수 있으며, 권한이 제한되어 있어 아무것도 편집할 수 없습니다.
 
-   * Thus if he wants to view his own monitoring records as well as to fix them in case if he comes to work late or goes for a leave, or the system is down so that it failed to record his attendance properly, he has to contact his manager Max to edit this information.
+   * 따라서 자신의 모니터링 기록을 확인하거나, 지각이나 휴가, 시스템 장애로 출근 기록이 제대로 남지 않아 기록을 수정해야 한다면 관리자인 Max에게 수정을 요청해야 합니다.
 
    <Image src='/img/how-to/kantakana_login.png' width='1000' alone />

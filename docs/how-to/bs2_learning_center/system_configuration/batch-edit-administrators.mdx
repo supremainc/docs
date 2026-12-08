@@ -1,19 +1,19 @@
-# Adding Administrators Using Batch Edit of Devices
+# 장치 일괄 편집으로 관리자 추가하기
 
-From BioStar 2 v2.7.3, the way new settings are applied is changed when adding administrators using batch edit of devices.
+BioStar 2 v2.7.3부터 장치 일괄 편집으로 관리자를 추가할 때 새 설정이 적용되는 방식이 변경되었습니다.
 
-To find more information about the batch edit from BioStar 2, please refer to the following article. [\[BioStar 2\] User Batch Edit](https://support.supremainc.com/en/support/solutions/articles/24000029847--biostar-2-user-batch-edit-)
+BioStar 2의 일괄 편집에 대한 자세한 내용은 다음 문서를 참고하세요. [\[BioStar 2\] User Batch Edit](https://support.supremainc.com/en/support/solutions/articles/24000029847--biostar-2-user-batch-edit-)
 
-1. Regardless of the version of device firmware, it will be stored in append mode.
+1. 장치 펌웨어 버전과 관계없이 추가 모드로 저장됩니다.
 
-   * Before BioStar 2 v2.7.3, it was an overwritten mode when you use batch edit.
+   * BioStar 2 v2.7.3 이전에는 일괄 편집을 사용하면 덮어쓰기 모드로 저장되었습니다.
 
-1. If there is an administrator in a new device and you add a new administrator by batch edit from device tab, it will be stored 'original administrator + new administrator added by batch'.
+1. 새 장치에 관리자가 있는 상태에서 장치 탭의 일괄 편집으로 새 관리자를 추가하면 '기존 관리자 + 일괄 편집으로 추가한 새 관리자'로 저장됩니다.
 
-1. If there is an administrator in a new device and you edit an administrator who is already saved by batch edit to another operator level, the administrator will be stored with a changed operator level.
+1. 새 장치에 관리자가 있는 상태에서 이미 저장된 관리자를 일괄 편집으로 다른 운영자 등급으로 변경하면, 해당 관리자는 변경된 운영자 등급으로 저장됩니다.
 
-1. If the maximum administrator went over after you add new administrators by batch edit, there will be no error message and exceeded administrators will not be stored.
+1. 일괄 편집으로 새 관리자를 추가한 후 최대 관리자 수를 초과하면, 오류 메시지 없이 초과한 관리자는 저장되지 않습니다.
 
-   * You cannot select and manage administrators as you prefer.
+   * 원하는 관리자를 선택하여 관리할 수 없습니다.
 
-1. After the batch edit was operated in append mode, you will no longer be able to delete administrators by batch edit.
+1. 일괄 편집이 추가 모드로 동작한 후에는 더 이상 일괄 편집으로 관리자를 삭제할 수 없습니다.

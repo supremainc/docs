@@ -1,39 +1,39 @@
-# Understanding Wiegand output per authentication mode
+# 인증 모드별 Wiegand 출력 이해하기
 
-The Suprema devices can be used as an access control unit itself, but there may be a situation where the units need to be connected to 3rd party access controllers via Wiegand as an intelligent reader providing fingerprint or face authentication. In this case, there will be a need to send out a Wiegand signal after successful authentication. In BioStar 2, the concept has been set to send out a specific Wiegand value based on the credentials user has and which are used.
+슈프리마 장치는 그 자체로 출입 통제 장치로 사용할 수 있지만, 지문이나 얼굴 인증을 제공하는 인텔리전트 리더로서 Wiegand를 통해 타사 출입 통제 컨트롤러에 연결해야 할 때도 있습니다. 이때는 인증에 성공한 후 Wiegand 신호를 전송해야 합니다. BioStar 2는 사용자가 보유한 크리덴셜과 인증에 사용한 크리덴셜에 따라 특정 Wiegand 값을 전송하도록 설계되어 있습니다.
 
-## How it works
+## 동작 방식
 
-When the device is set to send out a Wiegand signal on successful authentication, the way it operates will be different based on the credentials that were used for the authentication.
+인증에 성공했을 때 Wiegand 신호를 전송하도록 장치를 설정하면 인증에 사용한 크리덴셜에 따라 동작 방식이 달라집니다.
 
-### Card Authentication
+### 카드 인증
 
-In BioStar 2, up to 8 cards can be allocated to a single user.
+BioStar 2에서는 사용자 한 명에게 최대 8장의 카드를 할당할 수 있습니다.
 
 <Image src='/img/how-to/wieg1.png' width='600' alone />
 
-When the device is set to send out Wiegand signals, using a card will be straightforward. It will send out the card data that was interpreted by the device. For example, if the HID Corporate 1000 card having ID '1512-368214' was used for the authentication, the card data will be sent via Wiegand in an HID Corporate 1000 format.
+장치가 Wiegand 신호를 전송하도록 설정되어 있을 때 카드를 사용하면 동작은 간단합니다. 장치가 읽은 카드 데이터를 그대로 전송합니다. 예를 들어 ID가 '1512-368214'인 HID Corporate 1000 카드로 인증하면 카드 데이터가 HID Corporate 1000 포맷으로 Wiegand를 통해 전송됩니다.
 
 <Image src='/img/how-to/wieg2.png' width='600' alone />
 
-### Fingerprint/Face Authentication
+### 지문/얼굴 인증
 
-As mentioned before, the card authentication will send the card data based on which card was used.
+앞서 설명한 것처럼 카드 인증은 사용한 카드에 따라 해당 카드 데이터를 전송합니다.
 
-What will happen when using a fingerprint or face for the authentication? The answer is that it still will send out the card ID. However, in this case, it will send the first card ID that is registered for the user.
+그렇다면 지문이나 얼굴로 인증하면 어떻게 될까요? 이때도 카드 ID를 전송합니다. 단, 사용자에게 등록된 첫 번째 카드 ID를 전송합니다.
 
-If the user with 8 cards, authenticates with a fingerprint/face, the card ID that was registered first will be sent out via Wiegand. For example, if the user authenticates with a fingerprint/face, the card data 56-41252 will be sent out via Wiegand in a 26-bit SIA Standard format.
+카드가 8장인 사용자가 지문/얼굴로 인증하면 가장 먼저 등록된 카드 ID가 Wiegand를 통해 전송됩니다. 예를 들어 사용자가 지문/얼굴로 인증하면 카드 데이터 56-41252가 26-bit SIA Standard 포맷으로 Wiegand를 통해 전송됩니다.
 
 <Image src='/img/how-to/wieg3.png' width='600' alone />
 
-### How to send a Wiegand signal using fingerprint/face without using a card
+### 카드 없이 지문/얼굴로 Wiegand 신호 전송하기
 
-There will be situations, where the user doesn't use a card but needs to send out a certain value via Wiegand. In this case, it will be essential to manually register a card ID to the user.
+사용자가 카드를 사용하지 않지만 Wiegand를 통해 특정 값을 전송해야 할 때가 있습니다. 이때는 사용자에게 카드 ID를 직접 등록해야 합니다.
 
-1. Enroll a card by setting the **Registration Option** as **Enter Manually**.
+1. **등록 옵션**을 **직접 입력(Enter Manually)**으로 설정하여 카드를 등록하세요.
 
    <Image src='/img/how-to/wieg4.png' width='600' alone />
 
-1. It is also possible to easily use the user ID as the card ID by clicking the **Use User ID** button.
+1. **사용자 ID 사용(Use User ID)** 버튼을 클릭하면 사용자 ID를 카드 ID로 간편하게 사용할 수도 있습니다.
 
    <Image src='/img/how-to/wieg5.png' width='600' alone />

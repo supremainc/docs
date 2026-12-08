@@ -1,102 +1,102 @@
-# How to Setup Custom Smart Card Layout
+# 사용자 정의 스마트 카드 레이아웃 설정하기
 
-* **Affected Version**: BioStar 2.9.4 or above
+* **적용 버전**: BioStar 2.9.4 이상
 
-* **Affected Products & Versions**:
+* **적용 제품 및 버전**:
 
-   * XPass D2 Firmware Version v1.7.1 (Released in April 2023) and above
+   * XPass D2 펌웨어 v1.7.1(2023년 4월 출시) 이상
 
-   * Device Manager App v1.1.8 (Android, Released in January 2023) and above
+   * Device Manager App v1.1.8(Android, 2023년 1월 출시) 이상
 
-Are you using BioStar 2 software and Suprema devices through integration with 3rd party and needed ways to read smart cards issued by the 3rd party? BioStar 2 version 2.9.4 now supports a Custom Smart Card Layout feature, allowing 3rd party issued smart card to be read.
+BioStar 2 소프트웨어와 슈프리마 장치를 타사 시스템과 연동하여 사용하면서 타사에서 발급한 스마트 카드를 읽을 방법이 필요했나요? BioStar 2 버전 2.9.4부터 사용자 정의 스마트 카드 레이아웃 기능을 지원하여 타사에서 발급한 스마트 카드를 읽을 수 있습니다.
 
 :::caution
 
-Please be aware that the **Custom Smart Card Layout** feature only supports reading custom smart cards; issuing (printing) custom smart cards is currently not one of its features. Furthermore, for RS-485 master device without a custom smart card layout feature, the custom smart card reading feature will also not work on the connected slave device. 
+**사용자 정의 스마트 카드 레이아웃** 기능은 사용자 정의 스마트 카드 읽기만 지원하며, 현재 사용자 정의 스마트 카드 발급(인쇄)은 지원하지 않습니다. 또한 사용자 정의 스마트 카드 레이아웃 기능이 없는 RS-485 마스터 장치에서는 연결된 슬레이브 장치에서도 사용자 정의 스마트 카드 읽기 기능이 동작하지 않습니다. 
 
 :::
 
-In BioStar 2 Version 2.9.4, Smart Cards are categorized into two main types. **Suprema Smart Cards** and **Custom Smart Cards**.
+BioStar 2 버전 2.9.4에서 스마트 카드는 크게 **슈프리마 스마트 카드**와 **사용자 정의 스마트 카드** 두 가지로 구분합니다.
 
-1. **Suprema Smart Cards**
+1. **슈프리마 스마트 카드**
 
-   Suprema Smart Cards are specifically issued using Suprema Device or through BioStar 2 software containing each user's biometric information.
+   슈프리마 스마트 카드는 슈프리마 장치나 BioStar 2 소프트웨어를 통해 발급하며, 각 사용자의 생체 정보를 담고 있습니다.
 
-1. **Custom Smart Cards**
+1. **사용자 정의 스마트 카드**
 
-   Custom Smart Cards, on the other hand, are cards issued by third-party products or systems without biometric data.
+   반면 사용자 정의 스마트 카드는 타사 제품이나 시스템에서 발급한 카드로, 생체 정보가 없습니다.
 
-   It's important to note that while BioStar 2 supports custom smart card reading, it does not support the issuance of custom smart cards, as stated above in the pre-text. 
+   앞서 설명한 것처럼 BioStar 2는 사용자 정의 스마트 카드 읽기를 지원하지만 발급은 지원하지 않는다는 점에 유의하세요. 
 
    :::info
 
-   The Custom Smart Card Layout feature supports two card formats: MIFARE and DESFire.
+   사용자 정의 스마트 카드 레이아웃 기능은 MIFARE와 DESFire 두 가지 카드 포맷을 지원합니다.
 
    :::
 
-Notable feature of Custom Smart Card Layout.
+사용자 정의 스마트 카드 레이아웃의 주요 기능은 다음과 같습니다.
 
-* Supports RAW type of card data.
+* RAW 유형의 카드 데이터 지원
 
-* Supports smart card byte order.
+* 스마트 카드 바이트 순서 지원
 
-* Capability to skip bytes during data reading through byte-skipping settings.
+* 바이트 건너뛰기 설정을 통해 데이터를 읽을 때 일부 바이트를 건너뛰는 기능
 
-The smart card byte order has been supported since BioStar 2 version 2.8.16; this feature ensures smart card data is read and processed correctly, regardless of the byte order used in the card's data structure. This compatibility feature eliminates potential issues related to byte order mismatches, making it easier to work correctly.
+스마트 카드 바이트 순서는 BioStar 2 버전 2.8.16부터 지원합니다. 이 기능을 사용하면 카드 데이터 구조에 사용된 바이트 순서와 관계없이 스마트 카드 데이터를 올바르게 읽고 처리할 수 있습니다. 바이트 순서 불일치로 생길 수 있는 문제를 없애 더 쉽게 올바르게 동작하도록 할 수 있습니다.
 
-The capability to skip bytes during data reading through byte-skipping settings. This feature is especially useful when specific card data is stored within a larger data block. By defining the number of bytes to skip, retrieving the necessary information from the card, enhances data retrieval efficiency.
+바이트 건너뛰기 설정을 사용하면 데이터를 읽을 때 일부 바이트를 건너뛸 수 있습니다. 이 기능은 특정 카드 데이터가 더 큰 데이터 블록 안에 저장되어 있을 때 특히 유용합니다. 건너뛸 바이트 수를 지정하면 카드에서 필요한 정보만 가져올 수 있어 데이터를 더 효율적으로 읽을 수 있습니다.
 
 <Image src='/img/how-to/how_to_setup_custom_smart_card_layout_1.png' width='700' alone />
 
-[\[Tutorial Video\] How to Configure Custom Smart Card Layout](https://suprema5-my.sharepoint.com/personal/phit_ahn_suprema_co_kr/_layouts/15/stream.aspx?id=%2Fpersonal%2Fphit%5Fahn%5Fsuprema%5Fco%5Fkr%2FDocuments%2FArticles%2F%5BTutorial%20Video%5D%20How%20to%20Configure%20Custom%20Smart%20Card%20Layout%2Emp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0RpcmVjdCJ9fQ&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview)
+[\[튜토리얼 동영상\] 사용자 정의 스마트 카드 레이아웃 설정하기](https://suprema5-my.sharepoint.com/personal/phit_ahn_suprema_co_kr/_layouts/15/stream.aspx?id=%2Fpersonal%2Fphit%5Fahn%5Fsuprema%5Fco%5Fkr%2FDocuments%2FArticles%2F%5BTutorial%20Video%5D%20How%20to%20Configure%20Custom%20Smart%20Card%20Layout%2Emp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0RpcmVjdCJ9fQ&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview)
 
-The custom smart card layout set in the video can be applied to numerous devices connected to BioStar 2 version 2.9.4 with the **Device Batch Edit** feature.
+동영상에서 설정한 사용자 정의 스마트 카드 레이아웃은 **장치 일괄 편집** 기능을 사용하여 BioStar 2 버전 2.9.4에 연결된 여러 장치에 적용할 수 있습니다.
 
-Log in to BioStar 2 version 2.9.4 and higher → Devices → Select multiple devices with the **Custom Smart Card** layout feature, enable **Custom Smart Card**, and select the particular layout you have previously created.
+BioStar 2 버전 2.9.4 이상에 로그인 → 장치 → **사용자 정의 스마트 카드** 레이아웃 기능을 지원하는 장치를 여러 개 선택하고 **사용자 정의 스마트 카드**를 활성화한 후 앞서 만든 레이아웃을 선택하세요.
 
 <Image src='/img/how-to/how_to_setup_custom_smart_card_layout_2.png' className='none' width='1000' alone />
 
-## \[Custom Smart Card\] features setup in "BioStar 2 Software → Devices"
+## 'BioStar 2 소프트웨어 → 장치'에서 \[사용자 정의 스마트 카드\] 기능 설정하기
 
-1. Login to BioStar 2.
+1. BioStar 2에 로그인하세요.
 
-1. Go to Devices.
+1. 장치로 이동하세요.
 
-1. Select the device supporting the **Custom Smart Card** feature.
+1. **사용자 정의 스마트 카드** 기능을 지원하는 장치를 선택하세요.
 
-1. **Authentication** → **Card Type**
+1. **인증** → **카드 유형**
 
-1. Enable Custom Smart Card.
+1. 사용자 정의 스마트 카드를 활성화하세요.
 
 :::info
 
-The custom smart card feature is set as 'disabled' by default.
+사용자 정의 스마트 카드 기능은 기본적으로 '비활성화'로 설정되어 있습니다.
 
 :::
 
 <Image src='/img/how-to/how_to_setup_custom_smart_card_layout_3.png' width='1000' alone />
 
-## How to enroll custom smart cards to users in BioStar 2 Version 2.9.4 and above
+## BioStar 2 버전 2.9.4 이상에서 사용자에게 사용자 정의 스마트 카드 등록하기
 
-1. Login to BioStar 2.
+1. BioStar 2에 로그인하세요.
 
-1. Go to User.
+1. 사용자로 이동하세요.
 
-1. Click on one of the users to add a custom card credential or clock on **ADD USER** to create a new user with a custom card credential.
+1. 사용자 정의 카드 크리덴셜을 추가할 사용자를 클릭하거나, **사용자 추가**를 클릭하여 사용자 정의 카드 크리덴셜이 있는 새 사용자를 만드세요.
 
-1. **Credential** → **Card** → **Card Type** → **Smart Card**
+1. **크리덴셜** → **카드** → **카드 유형** → **스마트 카드**
 
-1. Select the device support Custom Smart Card feature.
+1. 사용자 정의 스마트 카드 기능을 지원하는 장치를 선택하세요.
 
    <Image src='/img/how-to/how_to_setup_custom_smart_card_layout_4.png' className='none' width='1000' alone />
 
-1. Registration Option for the custom smart card works the same as enrolling CSN card in BioStar 2 software.
+1. 사용자 정의 스마트 카드의 등록 옵션은 BioStar 2 소프트웨어에서 CSN 카드를 등록하는 방법과 같습니다.
 
    :::info
 
-   **Credential** → **Card** → **Card Type** → **Read Card**
+   **크리덴셜** → **카드** → **카드 유형** → **카드 읽기**
    
-   The read card feature in BioStar 2 can be applied to custom smart cards as well.
+   BioStar 2의 카드 읽기 기능은 사용자 정의 스마트 카드에도 적용할 수 있습니다.
 
    * [How to Use Custom Smart Card Layout](https://support.supremainc.com/en/support/solutions/articles/24000087590)
 

@@ -1,78 +1,78 @@
-# Intelligent Slave Support
+# 인텔리전트 슬레이브 사용하기
 
-Previously, Suprema BioStar 2 FW supported the below OSDP slave usage.
+기존 슈프리마 BioStar 2 펌웨어는 아래와 같은 OSDP 슬레이브 사용 방식을 지원했습니다.
 
-1. 3rd party ACU holds the card with the biometric information and the Suprema reader is an OSDP slave reader.
+1. 타사 ACU가 생체 정보가 담긴 카드를 관리하고, 슈프리마 리더는 OSDP 슬레이브 리더로 동작합니다.
 
-1. Suprema device handles the Access On Card (Template On Card) and sends the result to the 3rd party ACU.
+1. 슈프리마 장치가 AoC(Access On Card, Template On Card)를 처리하고 결과를 타사 ACU로 전송합니다.
 
-The customers who want to manage their user information on Suprema device and send out the card data of the verified users from Suprema device can not to use Suprema device without FW change.
+사용자 정보를 슈프리마 장치에서 관리하고 인증된 사용자의 카드 데이터를 슈프리마 장치에서 내보내려는 고객은 펌웨어를 변경하지 않고는 슈프리마 장치를 사용할 수 없었습니다.
 
-From v2.8.10 with upcoming FW, Suprema supports Intelligent Slave Feature.
+v2.8.10과 이후 출시되는 펌웨어부터 슈프리마는 인텔리전트 슬레이브 기능을 지원합니다.
 
-## Intelligent Slave
+## 인텔리전트 슬레이브
 
-Intelligent Slave is a function that enables many users' 1:1 or 1:N matching by transmitting the authentication result to OSDP card data when authentication using biometrics is performed in an environment in which the Suprema biometric device and a third-party controller are connected.
+인텔리전트 슬레이브는 슈프리마 생체 인식 장치와 타사 컨트롤러가 연결된 환경에서 생체 인증을 수행하면 인증 결과를 OSDP 카드 데이터로 전송하여, 많은 사용자의 1:1 또는 1:N 매칭을 가능하게 하는 기능입니다.
 
 <Image src='/img/how-to/2.8.10-1-1.png' className='none' width='600' alone />
 
-**System configuration for Intelligent Slave**
+**인텔리전트 슬레이브 시스템 구성**
 
-Previously, customization was required to connect the Suprema device to a third-party ACU as an OSDP Slave device. However, from BioStar 2.8.10, if the firmware version is appropriate for some devices, you can use the Intelligent Slave function without customization.
+기존에는 슈프리마 장치를 OSDP 슬레이브 장치로 타사 ACU에 연결하려면 커스터마이징이 필요했습니다. 그러나 BioStar 2.8.10부터는 일부 장치의 펌웨어 버전이 맞으면 커스터마이징 없이 인텔리전트 슬레이브 기능을 사용할 수 있습니다.
 
-## Supported device and firmware information
+## 지원 장치 및 펌웨어 정보
 
-BioStar 2.8.10 or above are needed.
+BioStar 2.8.10 이상이 필요합니다.
 
-* Reference the article below: [\[BioStar 2\] Firmware List of Supporting Intelligent Slave](https://support.supremainc.com/en/support/solutions/articles/24000068102--biostar-2-firmware-list-of-supporting-intelligent-slave)
+* 다음 문서를 참고하세요: [\[BioStar 2\] Firmware List of Supporting Intelligent Slave](https://support.supremainc.com/en/support/solutions/articles/24000068102--biostar-2-firmware-list-of-supporting-intelligent-slave)
 
-| Device         | Firmware        |
+| 장치           | 펌웨어          |
 | -------------- | --------------- |
-| BioEntry W2    | v1.6.3 or later |
-| BioStation L2  | v1.6.1 or later |
-| BioEntry P2    | v1.4.1 or later |
-| XPass 2        | v1.2.3 or later |
-| FaceStation F2 | v1.1.2 or later |
-| BioLite N2     | v1.4.1 or later |
-| X-Station 2    | v1.1.0 or later |
-| BioStation 3   | v1.0.0 or later |
-| BioEntry W3    | v1.0.0 or later |
-| BioStation 2a  | v1.0.0 or later |
+| BioEntry W2    | v1.6.3 이상 |
+| BioStation L2  | v1.6.1 이상 |
+| BioEntry P2    | v1.4.1 이상 |
+| XPass 2        | v1.2.3 이상 |
+| FaceStation F2 | v1.1.2 이상 |
+| BioLite N2     | v1.4.1 이상 |
+| X-Station 2    | v1.1.0 이상 |
+| BioStation 3   | v1.0.0 이상 |
+| BioEntry W3    | v1.0.0 이상 |
+| BioStation 2a  | v1.0.0 이상 |
 
-## How to configure Intelligent Slave
+## 인텔리전트 슬레이브 설정하기
 
 <Image src='/img/how-to/2.8.10-1-3.png' width='800' alone />
 
-1. Confirm if BioStar 2 and device firmware are versions that support **Intelligent Slave**.
+1. BioStar 2와 장치 펌웨어가 **인텔리전트 슬레이브**를 지원하는 버전인지 확인하세요.
 
-1. Confirm your device is in RS-485 Default mode.
+1. 장치가 RS-485 Default 모드인지 확인하세요.
 
    <Image src='/img/how-to/2.8.10-1-4.png' width='300' alone />
 
-   Confirm if the baud rate of RS485 is the same as the baud rate of the 3rd party ACU. Usually, the default of the 3rd party ACU is 9600. Please set the same parameter of the Suprema device from the baud rate of 3rd party ACU.
+   RS485의 통신 속도(baud rate)가 타사 ACU의 통신 속도와 같은지 확인하세요. 일반적으로 타사 ACU의 기본값은 9600입니다. 슈프리마 장치의 통신 속도를 타사 ACU와 같은 값으로 설정하세요.
 
    <Image src='/img/how-to/2.8.10-1-5.png' width='700' alone /> 
 
    :::info
 
-   Once the Suprema device is connected to a slave device to the 3rd party ACU through RS485 (OSDP), the Suprema device becomes a Peripheral Device of the OSDP automatically.
+   슈프리마 장치를 RS485(OSDP)를 통해 타사 ACU의 슬레이브 장치로 연결하면 슈프리마 장치는 자동으로 OSDP 주변 장치(Peripheral Device)가 됩니다.
 
    :::
 
-1. Check the Intelligent Slave at the end of the network on the device detail page.
+1. 장치 상세 페이지의 네트워크 항목 하단에서 인텔리전트 슬레이브를 확인하세요.
 
-   * **Exception Code**: The default is **Disabled**. Suprema device can send to aggregate accurate logs in exceptional situations such as authentication failures or the no card of the verified user information. Depending on the system requirement of the 3rd party ACU, you can enable this option and set it in decimal or hexadecimal. You can enter decimal numbers from 0 to 18446744073709551615, and you can enter hexadecimal numbers from 0 to FFFFFFFFFFFFFFFF or hexadecimal characters. (Up to 8 bytes)
+   * **예외 코드**: 기본값은 **사용 안 함**입니다. 인증 실패나 인증된 사용자 정보에 카드가 없는 경우처럼 예외 상황에서도 정확한 로그를 집계할 수 있도록 슈프리마 장치가 예외 코드를 전송할 수 있습니다. 타사 ACU의 시스템 요구 사항에 따라 이 옵션을 활성화하고 10진수 또는 16진수로 설정할 수 있습니다. 10진수는 0부터 18446744073709551615까지, 16진수는 0부터 FFFFFFFFFFFFFFFF까지 또는 16진수 문자로 입력할 수 있습니다. (최대 8바이트)
 
       <Image src='/img/how-to/2.8.10-1-6.png' width='1000' alone />
 
-   * **Output Info**: You can output either your Card ID or User ID when authentication is successfully done.
+   * **출력 정보**: 인증에 성공하면 카드 ID 또는 사용자 ID 중 하나를 출력할 수 있습니다.
 
       <Image src='/img/how-to/2.8.10-1-7.png' width='300' alone />
 
-   * **OSDP ID**: You can enter the OSDP address of the device. You MUST enter the value between 0 and 126.
+   * **OSDP ID**: 장치의 OSDP 주소를 입력할 수 있습니다. 반드시 0에서 126 사이의 값을 입력해야 합니다.
 
       <Image src='/img/how-to/2.8.10-1-8.png' width='300' alone />
 
-1. Create a new user in BioStar 2 to synchronize the user data to the connected Suprema device. In addition, check if there is a user verification success log.
+1. BioStar 2에서 새 사용자를 생성하여 연결된 슈프리마 장치에 사용자 데이터를 동기화하세요. 또한 사용자 인증 성공 로그가 있는지 확인하세요.
 
-1. Connect your device to the 3rd party ACU through RS485 (OSDP) and check the operation.
+1. RS485(OSDP)를 통해 장치를 타사 ACU에 연결하고 동작을 확인하세요.

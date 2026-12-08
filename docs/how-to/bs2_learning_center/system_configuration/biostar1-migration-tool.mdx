@@ -1,41 +1,41 @@
-# BioStar 1.x to BioStar 2.x Migration Tool
+# BioStar 1.x to BioStar 2.x Migration Tool 사용하기
 
-BioStar 2 provides the BioStar 1.x to BioStar 2.x Migration Tool from version 2.7.6.
+BioStar 2는 2.7.6 버전부터 BioStar 1.x to BioStar 2.x Migration Tool을 제공합니다.
 
 <Image src='/img/how-to/migrationtool_top_01.png' className='none' width='1000' alone />
 
-User information and logs stored in the BioStar 1 database can be easily transferred to BioStar 2 and used as-is. If you previously used the BioStar 1 system, but have chosen BioStar 2 to more effectively control internal and external access and manage employee attendance, use the BioStar 1.x to BioStar 2.x Migration Tool to transfer user data.
+BioStar 1 데이터베이스에 저장된 사용자 정보와 로그를 BioStar 2로 쉽게 옮겨 그대로 사용할 수 있습니다. 기존에 BioStar 1 시스템을 사용하다가 내외부 출입을 더 효과적으로 통제하고 직원 근태를 관리하기 위해 BioStar 2를 선택했다면, BioStar 1.x to BioStar 2.x Migration Tool로 사용자 데이터를 옮기세요.
 
 :::info
 
-1. Use the BioStar 1.x to BioStar 2.x Migration Tool only once during the initial installation of BioStar 2. The BioStar 1.x to BioStar 2.x Migration Tool is not intended for the free compatibility of data between BioStar 1 and BioStar 2; instead, it is a helpful tool which allows organizations that previously used BioStar 1 to conveniently transfer existing user data when planning to use BioStar 2. If the user data has already been created in BioStar 2 and migration is performed using this tool, all existing users stored in BioStar 2 will be deleted except User 1.
+1. BioStar 1.x to BioStar 2.x Migration Tool은 BioStar 2를 처음 설치할 때 한 번만 사용하세요. 이 도구는 BioStar 1과 BioStar 2 간에 데이터를 자유롭게 호환하기 위한 것이 아니라, BioStar 1을 사용하던 조직이 BioStar 2를 도입할 때 기존 사용자 데이터를 편리하게 옮길 수 있도록 돕는 도구입니다. BioStar 2에 이미 사용자 데이터가 생성된 상태에서 이 도구로 마이그레이션을 수행하면, 사용자 1을 제외하고 BioStar 2에 저장된 기존 사용자가 모두 삭제됩니다.
 
-1. Check the operating environment before running the BioStar 1.x to BioStar 2.x Migration Tool.
+1. BioStar 1.x to BioStar 2.x Migration Tool을 실행하기 전에 운영 환경을 확인하세요.
 
-   * Proceed with the migration directly from the administrator PC where both BioStar 1 and BioStar 2 are installed.
+   * BioStar 1과 BioStar 2가 모두 설치된 관리자 PC에서 직접 마이그레이션을 진행하세요.
 
-   * Proceed with the migration with the BioStar 2 server running.
+   * BioStar 2 서버가 실행 중인 상태에서 마이그레이션을 진행하세요.
 
-   * Proceed with the migration in an environment where the BioStar 1 database can be accessed.
+   * BioStar 1 데이터베이스에 접근할 수 있는 환경에서 마이그레이션을 진행하세요.
 
 :::
 
-The BioStar 1.x to BioStar 2.x Migration Tool is provided through the BioStar 2 installation package for version 2.7.6 or later.
+BioStar 1.x to BioStar 2.x Migration Tool은 BioStar 2 2.7.6 이상 버전의 설치 패키지에 포함되어 있습니다.
 
 :::info
 
-Korean and English versions of the BioStar 1.x to BioStar 2.x Migration Tool Quick Guide are included in the installation package. For more information about using the BioStar 1.x to BioStar 2.x Migration Tool, refer to the Quick Guide.
+설치 패키지에는 한국어와 영어로 된 BioStar 1.x to BioStar 2.x Migration Tool 빠른 가이드가 포함되어 있습니다. BioStar 1.x to BioStar 2.x Migration Tool 사용 방법에 대한 자세한 내용은 빠른 가이드를 참고하세요.
 
 :::
 
-User and log data can be migrate using the BioStar 1.x to BioStar 2.x Migration Tool. When migrating users, user groups, user profiles, and card (CSN only) data can be moved. When migrating logs, user logs can be moved either by setting the full or duration.
+BioStar 1.x to BioStar 2.x Migration Tool로 사용자와 로그 데이터를 마이그레이션할 수 있습니다. 사용자를 마이그레이션할 때는 사용자 그룹, 사용자 프로필, 카드(CSN만 해당) 데이터를 옮길 수 있습니다. 로그를 마이그레이션할 때는 전체 또는 기간을 설정하여 사용자 로그를 옮길 수 있습니다.
 
-When the data transfer is complete, a pop-up will appear with the migration result values.
+데이터 전송이 완료되면 마이그레이션 결과 값이 담긴 팝업이 나타납니다.
 
 :::info
 
-* If the migration is interrupted during the data transfer, the data will only be saved up to the point where the transfer was made. If you retry the migration, the migration of the entire data from the beginning will resume for Users, and it will continue from the interrupted part for Log.
+* 데이터 전송 중에 마이그레이션이 중단되면 전송된 지점까지의 데이터만 저장됩니다. 마이그레이션을 다시 시도하면 사용자는 처음부터 전체 데이터를 다시 마이그레이션하고, 로그는 중단된 부분부터 이어서 마이그레이션합니다.
 
-* If user duplication or transfer failure occurs during user migration, you can view the list of user IDs in the error report. Click the error report in the report pop-up to create the migrationResult.txt file. The migrationResult.txt file can be found in `C:\Program Files\BioStar 2(x64)\biostar-migration`.
+* 사용자 마이그레이션 중에 사용자 중복이나 전송 실패가 발생하면 오류 보고서에서 사용자 ID 목록을 확인할 수 있습니다. 보고서 팝업에서 오류 보고서를 클릭하면 migrationResult.txt 파일이 생성됩니다. migrationResult.txt 파일은 `C:\Program Files\BioStar 2(x64)\biostar-migration`에 있습니다.
 
 :::

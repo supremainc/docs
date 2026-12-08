@@ -1,54 +1,54 @@
-# How to make access groups
+# 출입 그룹 만들기
 
-Before creating access groups, please make sure to set the devices to have **Full Access** as disabled.
+출입 그룹을 만들기 전에 장치의 **전체 출입**을 비활성화하세요.
 
-**Full Access** indicates that the device ignores access group configuration and makes an auth decision solely dependent on the user data and auth mode it has.
+**전체 출입**은 장치가 출입 그룹 설정을 무시하고, 장치에 저장된 사용자 데이터와 인증 모드만으로 인증 여부를 판단하는 것을 말합니다.
 
-For the case of simple and limited access control use, **Full Access** mode is not a problem. However, it's recommended to use Access Group to control the access of the users while using automatic user synchronization function, because it sends all the user data to the connected devices.
+단순하고 제한적인 출입 통제 용도라면 **전체 출입** 모드를 사용해도 문제가 없습니다. 그러나 사용자 자동 동기화 기능은 연결된 장치에 모든 사용자 데이터를 전송하므로, 이 기능을 사용할 때는 출입 그룹으로 사용자의 출입을 통제하는 것을 권장합니다.
 
-Check the fundamental course contents for more information about the detailed concept of Access Group.
+출입 그룹의 자세한 개념은 기초 과정의 내용을 참고하세요.
 
 :::note
 
-**Additional advantage of Access Group**
+**출입 그룹의 추가 장점**
 
-* By setting a user group to an access group, you can automatically assign the same access group to new users in the user group.
+* 출입 그룹에 사용자 그룹을 설정하면, 해당 사용자 그룹에 새로 추가된 사용자에게도 같은 출입 그룹이 자동으로 할당됩니다.
 
-* By creating a certain access group with VIP or management members, it can be easy to set the access group to be 'Bypass Group' for zones, such as APB and Scheduled Lock. So, the access group members can enter and exit through doors without limitation.
+* VIP나 관리자 구성원으로 출입 그룹을 만들어 두면, APB나 예약 잠금 같은 구역에서 해당 출입 그룹을 '우회 그룹'으로 쉽게 설정할 수 있습니다. 그러면 출입 그룹 구성원은 제한 없이 출입문을 출입할 수 있습니다.
 
 :::
 
-## Create Access Group
+## 출입 그룹 만들기
 
-1. Go to **ACCESS CONTROL** and click **ADD ACCESS LEVEL** button.
+1. **출입 통제**로 이동하여 **출입 등급 추가** 버튼을 클릭하세요.
 
-   Access level consists of door and time zone, and access group is made of access levels and users. So, it's necessary to create an access level first, and then assign users to access level to make an access group.
+   출입 등급은 출입문과 시간대로 구성되고, 출입 그룹은 출입 등급과 사용자로 구성됩니다. 따라서 먼저 출입 등급을 만든 다음, 출입 등급에 사용자를 할당하여 출입 그룹을 만들어야 합니다.
 
    <Image src='/img/how-to/37.png' width='800' alone />
 
-1. Create a door and a schedule, then click apply to create an access level.
+1. 출입문과 일정을 지정한 후 적용을 클릭하여 출입 등급을 만드세요.
 
    <Image src='/img/how-to/39.png' width='900' alone />
 
-1. Click **ADD ACCESS GROUP** button and add an access level and a user group or individual users, Then, click **Apply**.
+1. **출입 그룹 추가** 버튼을 클릭하고 출입 등급과 사용자 그룹 또는 개별 사용자를 추가한 후 **적용**을 클릭하세요.
 
    <Image src='/img/how-to/40.png' width='1000' alone />
 
-1. Check the new access group's list.
+1. 새 출입 그룹 목록을 확인하세요.
 
    <Image src='/img/how-to/41.png' width='1000' alone />
 
-1. Go to user tap and check access group from the user list.
+1. 사용자 탭으로 이동하여 사용자 목록에서 출입 그룹을 확인하세요.
 
    <Image src='/img/how-to/42.png' width='1000' alone />
 
 :::info
 
-If you create a new user from the device directly and the device is not assigned to a door, the device will be recognized for T&A use only. So, the new user can make an authentication even when the full access is disabled on that device. 
+장치에서 직접 새 사용자를 생성했는데 해당 장치가 출입문에 할당되어 있지 않으면, 장치는 근태 관리 전용으로 인식됩니다. 따라서 해당 장치에서 전체 출입이 비활성화되어 있어도 새 사용자는 인증할 수 있습니다.
 
 :::
 
-## Video Demo
+## 동영상 데모
 
 <video controls width="100%">
    <source src="https://supremadocs.blob.core.windows.net/mov/access_group.mp4" type="video/mp4" />

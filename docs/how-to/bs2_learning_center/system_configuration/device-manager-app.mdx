@@ -1,46 +1,46 @@
-# How to use Suprema Device Manager App
+# Suprema Device Manager App 사용하기
 
-## What is Suprema Device Manager App?
+## Suprema Device Manager App이란?
 
-XPass D2 configuration app via BLE communication.
+BLE 통신으로 XPass D2를 설정하는 앱입니다.
 
 <Image src='/img/how-to/dm1.jpg' className='none' width='1000' alone />
 
 :::caution
 
-Device manager app can be used with XPass D2 FW 1.1.0 or higher. Manager app is compatible with all the XPass D2 models (MDB, GDB, and GKDB).
+Device Manager 앱은 XPass D2 펌웨어 1.1.0 이상에서 사용할 수 있습니다. 모든 XPass D2 모델(MDB, GDB, GKDB)과 호환됩니다.
 
 :::
 
-## What settings Suprema Device Manager App supports?
+## Suprema Device Manager App에서 지원하는 설정
 
-It supports all the required XPass D2 settings even including FW upgrade.
+펌웨어 업그레이드를 포함하여 XPass D2에 필요한 모든 설정을 지원합니다.
 
 <Image src='/img/how-to/dm2.jpg' width='1000' alone />
 
-## How can it be used?
+## 사용 방법
 
-1. Download Suprema device manager app and start the app.
+1. Suprema Device Manager 앱을 다운로드한 후 실행하세요.
 
    <Image src='/img/how-to/dm7.jpg' width='100' alone />
 
    :::caution
 
-   Device Manager app requires a **permission of LOCATION** for an essential authority.
+   Device Manager 앱을 사용하려면 필수 권한으로 **위치 권한**이 필요합니다.
 
-   If you do not allow the permission, application will not perform well. 
+   권한을 허용하지 않으면 앱이 제대로 동작하지 않습니다. 
 
    :::
 
-1. Tap **Template Management** to create a template.
+1. **Template Management**를 눌러 템플릿을 만드세요.
 
    <Image src='/img/how-to/img_8020_1_.png' width='300' alone />
 
-1. Change the necessary settings with the device admin password and save the template.The device admin password is for access permission control. Once the admin password is set. Password not matched apps cannot access to the device until the device factory reset is made.
+1. 장치 관리자 비밀번호와 함께 필요한 설정을 변경한 후 템플릿을 저장하세요. 장치 관리자 비밀번호는 접근 권한을 제어하는 데 사용합니다. 관리자 비밀번호를 설정하면 장치를 공장 초기화하기 전까지 비밀번호가 일치하지 않는 앱은 장치에 접근할 수 없습니다.
 
    <Image src='/img/how-to/img_8022.png' width='300' alone />
 
-1. Choose the template and tap **Start** button and approach the app near to the device.
+1. 템플릿을 선택하고 **Start** 버튼을 누른 후 모바일 기기를 장치 가까이 가져가세요.
 
    <div className='grid-container'>
 
@@ -50,53 +50,53 @@ It supports all the required XPass D2 settings even including FW upgrade.
 
    </div>
 
-1. Once it succeeds to finish the configuration settings, the app shows the success message.
+1. 설정이 완료되면 앱에 성공 메시지가 표시됩니다.
 
    <Image src='/img/how-to/img_8027.png' width='300' alone />
 
-## Additional Functionality
+## 추가 기능
 
-1. Tap **Device Discovery**.
+1. **Device Discovery**를 누르세요.
 
    <Image src='/img/how-to/img_8020_1_.png' width='300' alone />
 
-1. Choose the device to connect, or near to the device.
+1. 연결할 장치를 선택하거나 장치 가까이 가져가세요.
 
    <Image src='/img/how-to/img_8033.png' width='300' alone />
 
-1. Enter the password to access.
+1. 접근하려면 비밀번호를 입력하세요.
 
    <Image src='/img/how-to/img_8028.png' width='300' alone />
 
-1. Tap the right top icon and select the menu item.
+1. 오른쪽 위의 아이콘을 누르고 메뉴 항목을 선택하세요.
 
    <Image src='/img/how-to/img_8030.png' width='300' alone />
 
-1. FW upgrade, Device Restart, Scan Card, and Change PW are supported.
+1. 펌웨어 업그레이드, 장치 재시작, 카드 스캔, 비밀번호 변경을 지원합니다.
 
    :::info
 
-   For the FW upgrade, FW files should be stored in the mobile device memory.
+   펌웨어를 업그레이드하려면 펌웨어 파일이 모바일 기기의 메모리에 저장되어 있어야 합니다.
 
    :::
 
-## When can the device manager app make a connection?
+## Device Manager 앱으로 연결할 수 있는 조건
 
-If anyone can download the app and make a connection and change the settings of the reader that is already in use, it can create a security issue. Therefore, there is a below mechanism protecting the existing connection.
+누구나 앱을 다운로드하여 이미 사용 중인 리더에 연결하고 설정을 변경할 수 있다면 보안 문제가 생길 수 있습니다. 따라서 다음과 같이 기존 연결을 보호하는 방식이 적용되어 있습니다.
 
-* When the device is out of the box. There is a default key. The device manager app can access with the private key entered by the device admin password. Once the connection is made, the key value of the device default key is changed to the entered private key values.
+* 장치를 처음 개봉한 상태에는 기본 키가 있습니다. Device Manager 앱은 장치 관리자 비밀번호로 입력한 개인 키로 접근할 수 있습니다. 연결이 이루어지면 장치의 기본 키 값이 입력한 개인 키 값으로 변경됩니다.
 
    <Image src='/img/how-to/dm4.jpg' className='none' width='1000' alone />
 
-* Simply, when the device is already in use status. The device manager app cannot make a connection with the default key. It is checked by whether or not the device has RS485 key received from a master device, or the device has a changed Wiegand output setting.
+* 장치가 이미 사용 중인 상태라면 Device Manager 앱은 기본 키로 연결할 수 없습니다. 사용 중인지는 장치가 마스터 장치로부터 RS-485 키를 받았는지, 또는 Wiegand 출력 설정이 변경되었는지로 확인합니다.
 
    <Image src='/img/how-to/dm5.jpg' className='none' width='1000' alone />
 
-* In order to return to the default key, the device needs a factory restore by pressing a reset button on the back for four times consecutively. Then, the device will remove all the previous connection and return the default key. For the security side, since the device will become disconnected and occur tamper event, administrators will need to check the necessity measures after checking the situation.
+* 기본 키로 되돌리려면 장치 뒷면의 리셋 버튼을 연속으로 4번 눌러 공장 초기화해야 합니다. 그러면 장치는 이전 연결을 모두 제거하고 기본 키로 돌아갑니다. 보안 측면에서는 장치 연결이 끊어지고 탬퍼 이벤트가 발생하므로 관리자는 상황을 확인한 후 필요한 조치를 취해야 합니다.
 
    <Image src='/img/how-to/dm6.jpg' className='none' width='1000' alone />
 
-## Video Demo
+## 데모 동영상
 
 <video controls width="100%">
    <source src="https://supremadocs.blob.core.windows.net/mov/device_mp_24.mp4" type="video/mp4" />

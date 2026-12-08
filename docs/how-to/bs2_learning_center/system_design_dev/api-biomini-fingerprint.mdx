@@ -1,12 +1,12 @@
-# How to enroll fingerprint on BioMini via BioStar 2 API
+# BioStar 2 API로 BioMini에 지문 등록하기
 
-You can enroll fingerprint on BioMini by calling BioStar 2 API.
+BioStar 2 API를 호출하여 BioMini에 지문을 등록할 수 있습니다.
 
-BioMini is only enrollment device but can't authenticate fingerprint. Thus, it doesn't appear in GET/devices.
+BioMini는 등록 전용 장치로 지문 인증은 할 수 없습니다. 따라서 GET/devices에 나타나지 않습니다.
 
-To utilize BioMini with BioStar 2 API, you should download BioMini SDK and install it. If you need BioMini SDK, contact our sales team (`sales_id@supremainc.com`).
+BioStar 2 API에서 BioMini를 사용하려면 BioMini SDK를 다운로드하여 설치해야 합니다. BioMini SDK가 필요하면 영업팀(`sales_id@supremainc.com`)에 문의하세요.
 
-1. Install BioMini SDK and copy two DLL files in the path (`C:\Program Files (x86)\Suprema\BioMini\bin`).
+1. BioMini SDK를 설치하고 경로(`C:\Program Files (x86)\Suprema\BioMini\bin`)에 있는 DLL 파일 두 개를 복사하세요.
 
    * UFScanner.dll
 
@@ -14,28 +14,28 @@ To utilize BioMini with BioStar 2 API, you should download BioMini SDK and insta
 
    <Image src='/img/how-to/biomini_api_1.jpg' width='800' alone />
 
-   Paste the copied files to your project.
+   복사한 파일을 프로젝트에 붙여 넣으세요.
 
    <Image src='/img/how-to/biomini_api_2.jpg' width='800' alone />
 
-1. In your project, add the DLL titled **Suprema.UFScanner** as reference and add the namespace **Suprema**.
+1. 프로젝트에서 **Suprema.UFScanner** DLL을 참조로 추가하고 **Suprema** 네임스페이스를 추가하세요.
 
    <Image src='/img/how-to/biomini_api_3.png' width='800' alone />
 
-1. Declare variables and constant. Then, initialize and configure BioMini.
+1. 변수와 상수를 선언한 후 BioMini를 초기화하고 설정하세요.
 
    <Image src='/img/how-to/biomini_api_4.png' width='800' alone />
 
-   * Line 18, 44: The size of fingerprint template is 384 bytes.
+   * 18, 44행: 지문 템플릿의 크기는 384바이트입니다.
 
-1. Create new function in order to enroll fingerprint on BioMini.
+1. BioMini에 지문을 등록하는 새 함수를 만드세요.
 
    <Image src='/img/how-to/biomini_api_5_new.jpg' width='800' alone />
    
    <Image src='/img/how-to/biomini_api_6.jpg' width='800' alone />
 
-   * Line 233-236: 1 fingerprint should have 2 templates respectively so that you need to declare two variables for storing each template.
+   * 233-236행: 지문 하나에 템플릿이 두 개씩 있어야 하므로 각 템플릿을 저장할 변수 두 개를 선언해야 합니다.
 
-   * Line 247-267: Scan Fingerprint with BioMini. (One fingerprint with two templates)
+   * 247-267행: BioMini로 지문을 스캔합니다(지문 하나에 템플릿 두 개).
 
-If you would like to get overall sample code for C#, contact us (`tech@supremainc.com`).
+C# 전체 샘플 코드가 필요하면 기술 지원팀(`tech@supremainc.com`)에 문의하세요.

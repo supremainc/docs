@@ -1,28 +1,28 @@
-# How to delete logs periodically (System Log Level configuration)
+# 주기적으로 로그 삭제하기(시스템 로그 레벨 설정)
 
 :::info
 
-This only applies to AC system logs.
+이 설정은 AC 시스템 로그에만 적용됩니다.
 
 :::
 
-Log data has important clues to the Technical Support team when you have an issue. As the contents of this log data become more detailed, issues can be solved more easily and quickly.
+로그 데이터는 문제가 발생했을 때 기술 지원팀에 중요한 단서가 됩니다. 로그 데이터의 내용이 자세할수록 문제를 더 쉽고 빠르게 해결할 수 있습니다.
 
-With BioStar 2.6.0, you can adjust the level for this log so that more detailed error messages will appear in the log due to level changes when major issues are encountered. Also, BioStar 2.6.0 can erase the log periodically in case the drive is too full to save space.
+BioStar 2.6.0에서는 로그 레벨을 조정할 수 있어, 중요한 문제가 발생했을 때 레벨을 변경하여 더 자세한 오류 메시지를 로그에 남길 수 있습니다. 또한 BioStar 2.6.0에서는 드라이브 공간이 부족할 때 공간을 확보할 수 있도록 로그를 주기적으로 삭제할 수 있습니다.
 
 <Image src='/img/how-to/how_to_automatically_delete_logs_periodically.jpg' width='1000' alone />
 
-* **System log duration**: The storage period is from 0 to 120, and the default is 60 days.
+* **시스템 로그 보관 기간**: 보관 기간은 0~120일이며, 기본값은 60일입니다.
 
-* The log categories can be divided into six categories: **System**, **Debug**, **Network**, **Web**, **SQL**, and **Web Socket**.
+* 로그 카테고리는 **System**, **Debug**, **Network**, **Web**, **SQL**, **Web Socket**의 6가지로 나뉩니다.
 
-* The log level can be set from 0 to 5, and if set to 5, no system log is left.
+* 로그 레벨은 0~5로 설정할 수 있으며, 5로 설정하면 시스템 로그를 남기지 않습니다.
 
    :::note
    
-   **log level:**
+   **로그 레벨:**
 
-   0 = Trace (log is too much left)
+   0 = Trace(로그가 매우 많이 남음)
 
    1 = Debug
 
@@ -32,10 +32,10 @@ With BioStar 2.6.0, you can adjust the level for this log so that more detailed 
 
    4 = Error
 
-   5 = No message (do not leave log)
+   5 = No message(로그를 남기지 않음)
 
    :::
 
-For prior to BioStar 2.6.0, in the log.conf file, log categories are divided into six categories (SYS, DBG, NET, WEB, SQL, WSS).
+BioStar 2.6.0 이전 버전에서는 log.conf 파일에서 로그 카테고리를 6가지(SYS, DBG, NET, WEB, SQL, WSS)로 구분합니다.
 
-If you modify the log level directly in the log.conf file, it will be applied when you turn the server off and on, and you can see the settings in the UI.
+log.conf 파일에서 로그 레벨을 직접 수정하면 서버를 껐다 켤 때 적용되며, 설정 내용은 UI에서 확인할 수 있습니다.

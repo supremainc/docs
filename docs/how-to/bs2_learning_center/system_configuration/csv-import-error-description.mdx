@@ -1,25 +1,25 @@
-# Added Error_Description Column to User List File (User_Import_Error) That Failed CSV Import
+# CSV 가져오기 실패 사용자 목록 파일(User_Import_Error)에서 실패 원인 확인하기
 
-**Affect Products & Versions**
+**적용 제품 및 버전**
 
-* **BioStar 2**: BioStar v2.8.16 or above
+* **BioStar 2**: BioStar v2.8.16 이상
 
-Many customers use the **CSV Import** function to register or edit a large number of users in BioStar 2. However, when trying to register or edit users with CSV fails, customers could check only the list of failed users, and it was challenging to find the cause of the failure.
+많은 고객이 BioStar 2에서 대량의 사용자를 등록하거나 편집할 때 **CSV 가져오기** 기능을 사용합니다. 그러나 CSV로 사용자를 등록하거나 편집하다 실패하면 실패한 사용자 목록만 확인할 수 있어 실패 원인을 찾기 어려웠습니다.
 
-Suprema has improved the function so that if the **CSV Import** function fails from BioStar 2.8.16 or later, the cause of the failure can be checked for each user so that customers can use the **CSV Import** function more conveniently.
+슈프리마는 고객이 **CSV 가져오기** 기능을 더 편리하게 사용할 수 있도록, BioStar 2.8.16부터 **CSV 가져오기**에 실패하면 사용자별로 실패 원인을 확인할 수 있게 기능을 개선했습니다.
 
-## Sample Case - User's expired date exceeds BioStar 2 specification
+## 예시 - 사용자 만료일이 BioStar 2 사양을 초과한 경우
 
-1. User 3 is newly registered through CSV import. In this file, the expired date of this user is configured to 2050.
+1. CSV 가져오기로 사용자 3을 새로 등록합니다. 이 파일에서 해당 사용자의 만료일은 2050년으로 설정되어 있습니다.
 
-   * Maximum user expired date specification of BioStar 2.8.16: December 31, 2030, 23:59:59.
+   * BioStar 2.8.16의 최대 사용자 만료일 사양: 2030년 12월 31일 23:59:59
 
       <Image src='/img/how-to/2.8.16-2-1.png' width='1000' alone />
 
-1. A failure pop-up occurs when **CSV Import** is performed. At this time, click the **Download** icon.
+1. **CSV 가져오기**를 실행하면 실패 팝업이 나타납니다. 이때 **다운로드** 아이콘을 클릭하세요.
 
    <Image src='/img/how-to/2.8.16-2-2.png' width='300' alone />
 
-1. When you open the downloaded CSV file, you can find the name of the failed user and the reason for the failure in the **Error_Description** column.
+1. 다운로드한 CSV 파일을 열면 **Error_Description** 열에서 실패한 사용자의 이름과 실패 원인을 확인할 수 있습니다.
 
    <Image src='/img/how-to/2.8.16-2-3.png' width='1000' alone />

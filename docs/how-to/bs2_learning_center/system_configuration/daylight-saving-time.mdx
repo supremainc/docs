@@ -1,103 +1,103 @@
-# How to configure Daylight Saving Time
+# 일광 절약 시간 설정하기
 
-You should configure Daylight Saving Time in three parts: BioStar 2 Server, BioStar 2 Client and Device. To utilize Daylight Saving Time, you must configure the same Daylight Saving Time for both BioStar 2 Client and device.
+일광 절약 시간은 BioStar 2 서버, BioStar 2 클라이언트, 장치의 세 부분에서 설정해야 합니다. 일광 절약 시간을 사용하려면 BioStar 2 클라이언트와 장치에 같은 일광 절약 시간을 설정해야 합니다.
 
-* **Applied version**: BioStar 2.6.0 or above
+* **적용 버전**: BioStar 2.6.0 이상
 
-* **Supported device**:
+* **지원 장치**:
 
    <Image src='/img/how-to/biostar2_dst_7.png' className='none' width='500' alone />
 
 :::note
 
-**New devices that support this feature**:
+**이 기능을 지원하는 신규 장치**:
 
-* FaceLite 2 V1.0.0 or above
+* FaceLite 2 V1.0.0 이상
 
-* XPass 2 V1.0.0 or above
+* XPass 2 V1.0.0 이상
 
-* FaceStation F2 V1.0.0 or above
+* FaceStation F2 V1.0.0 이상
 
-* X-Station 2 V1.0.0 or above
+* X-Station 2 V1.0.0 이상
 
 :::
 
-## BioStar 2 Server
+## BioStar 2 서버
 
-1. Go to **Setting** → **DAYLIGHT SAVING TIME**.
+1. **설정** → **일광 절약 시간**으로 이동하세요.
 
    <Image src='/img/how-to/biostar2_dst_1.png' width='1000' alone />
 
-1. Create new Daylight Saving Time by clicking **+ Add** button.
+1. **+ 추가** 버튼을 클릭하여 새 일광 절약 시간을 만드세요.
 
    <Image src='/img/how-to/biostar2_dst_2.png' width='1000' alone />
 
    <Image src='/img/how-to/biostar2_dst_3.png' width='700' alone />
 
-   * The maximum number of Daylight Saving Time you can create: Up to 200
+   * 만들 수 있는 일광 절약 시간의 최대 개수: 200개
 
-   * The maximum length of DST name: 48 letters
+   * 일광 절약 시간 이름의 최대 길이: 48자
 
-## BioStar 2 Client
+## BioStar 2 클라이언트
 
-1. Go to **Setting** → **PREFERENCE**.
+1. **설정** → **환경 설정**으로 이동하세요.
 
    <Image src='/img/how-to/biostar2_dst_4.png' width='1000' alone />
 
-1. Select Daylight Saving Time you want to configure. You can choose maximum two periods for Daylight Saving Time. **Please note that you cannot configure two Daylight Saving Time which period are overlapped**.
+1. 설정할 일광 절약 시간을 선택하세요. 일광 절약 시간은 최대 2개까지 선택할 수 있습니다. **기간이 겹치는 일광 절약 시간 2개는 함께 설정할 수 없습니다**.
 
    <Image src='/img/how-to/biostar2_dst_5.png' width='900' alone />
 
    :::info
 
-   * All users who login to BioStar 2 can configure **Daylight Saving Time** in **Setting** → **Preference**. In other word, a user without the privilege for monitoring can configure it as well.
+   * BioStar 2에 로그인한 모든 사용자는 **설정** → **환경 설정**에서 **일광 절약 시간**을 설정할 수 있습니다. 즉, 모니터링 권한이 없는 사용자도 설정할 수 있습니다.
 
-   * If **Daylight Saving Time** is configured in BioStar 2 Client (**Setting** → **PREFERENCE**), it cannot be modified or deleted. If you go to **Setting** → **DAYLIGHT SAVING TIME**, selected DST's icon is deactivated.
+   * BioStar 2 클라이언트(**설정** → **환경 설정**)에서 **일광 절약 시간**을 설정하면 해당 일광 절약 시간은 수정하거나 삭제할 수 없습니다. **설정** → **일광 절약 시간**으로 이동하면 선택한 일광 절약 시간의 아이콘이 비활성화되어 있습니다.
 
    :::
 
-1. During the **Daylight Saving Time**, the time of event logs (Monitoring & Real-time log) will apply +1 hour considering DST and Timezone.
+1. **일광 절약 시간** 동안에는 일광 절약 시간과 시간대를 고려하여 이벤트 로그(모니터링 및 실시간 로그)의 시간에 +1시간이 적용됩니다.
 
-## Device
+## 장치
 
-If you want to configure DST in BioStar 2.
+BioStar 2에서 장치의 일광 절약 시간을 설정하려면 다음과 같이 하세요.
 
-1. Go to the **Device** setting in BioStar 2.
+1. BioStar 2에서 **장치** 설정으로 이동하세요.
 
-1. Select **Daylight Saving Time**. You can select maximum two DST. Please note that you cannot configure two **Daylight Saving Time** which period are overlapped.
+1. **일광 절약 시간**을 선택하세요. 일광 절약 시간은 최대 2개까지 선택할 수 있습니다. 기간이 겹치는 **일광 절약 시간** 2개는 함께 설정할 수 없습니다.
 
    <Image src='/img/how-to/biostar2_dst_6.png' width='1000' alone />
 
 :::info
 
-* If Daylight Saving Time is configured in device menu, it can be modified or deleted unlike BioStar 2 Client. If you go to **Setting** → **DAYLIGHT SAVING TIME**, selected DST's icon is activated.
+* 장치 메뉴에서 일광 절약 시간을 설정하면 BioStar 2 클라이언트와 달리 수정하거나 삭제할 수 있습니다. **설정** → **일광 절약 시간**으로 이동하면 선택한 일광 절약 시간의 아이콘이 활성화되어 있습니다.
 
-* Master device (or Default device) can select maximum two **Daylight Saving Time**.
+* 마스터 장치(또는 기본 장치)는 **일광 절약 시간**을 최대 2개까지 선택할 수 있습니다.
 
-* Slave device cannot select Daylight Saving Time by itself but its time will be displayed based on **Daylight Saving Time** which is configured in Master Device.
+* 슬레이브 장치는 일광 절약 시간을 직접 선택할 수 없으며, 마스터 장치에 설정된 **일광 절약 시간**에 따라 시간이 표시됩니다.
 
-* The Event log is managed based on UTC-0. However, the information on UTC, Time Zone and whether DST (**Daylight Saving Time**) is applied or not is managed together.
+* 이벤트 로그는 UTC-0 기준으로 관리합니다. 단, UTC, 시간대, **일광 절약 시간**(DST) 적용 여부 정보도 함께 관리합니다.
 
 :::
 
-If you want to configure DST on the device directly.
+장치에서 직접 일광 절약 시간을 설정하려면 다음과 같이 하세요.
 
-1. Go to the Device menu on the device.
+1. 장치에서 장치 메뉴로 이동하세요.
 
-1. Go to **DEVICE** → **Daylight Saving Time**.
+1. **장치** → **일광 절약 시간**으로 이동하세요.
 
-1. If you create new **Daylight Saving Time**, the DST will be automatically named as DST 1 (Daylight Saving Time 1), DST 2 (Daylight Saving Time 2) in turn. The name of DST is different depending on device model.
+1. 새 **일광 절약 시간**을 만들면 DST 1(일광 절약 시간 1), DST 2(일광 절약 시간 2) 순서로 이름이 자동 지정됩니다. 일광 절약 시간 이름은 장치 모델에 따라 다릅니다.
 
-1. If you delete DST 1 (Daylight Saving Time 1), DST 2 (Daylight Saving Time 2) will be changed into DST 1 (Daylight Saving Time 1).
+1. DST 1(일광 절약 시간 1)을 삭제하면 DST 2(일광 절약 시간 2)가 DST 1(일광 절약 시간 1)로 바뀝니다.
 
 :::info
 
-* If you reset the device without network setting, **Daylight Saving Time** will be remained without initialization. 
+* 네트워크 설정을 제외하고 장치를 초기화하면 **일광 절약 시간**은 초기화되지 않고 유지됩니다. 
 
-* Visitor's start & expiry time depends on the server PC's Windows time zone.
+* 방문자의 시작 및 만료 시간은 서버 PC의 Windows 시간대를 따릅니다.
 
-* Visitor's update follows the BioStar 2 time zone, DST applied.
+* 방문자 업데이트는 일광 절약 시간이 적용된 BioStar 2 시간대를 따릅니다.
 
-* Visitor's authentication time follows the device's time, which follows the BioStar 2 time zone even with DST applied. 
+* 방문자 인증 시간은 장치 시간을 따르며, 장치 시간은 일광 절약 시간이 적용되더라도 BioStar 2 시간대를 따릅니다. 
 
 :::

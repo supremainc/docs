@@ -1,67 +1,67 @@
-# BioStar 2 Server and Device Port Usage
+# BioStar 2 서버 및 장치 포트 사용
 
-BioStar 2 uses several ports to establish device and data communication.
+BioStar 2는 장치 및 데이터 통신을 위해 여러 포트를 사용합니다.
 
-This information is crucial if you are installing the devices on remote networks with WAN or VPN.
+WAN이나 VPN을 사용하는 원격 네트워크에 장치를 설치할 때 이 정보는 매우 중요합니다.
 
-If you need more information regarding connection modes please refer to [Connection Modes in BioStar 2](connection-modes).
+연결 모드에 대한 자세한 정보는 [BioStar 2의 연결 모드](connection-modes)를 참고하세요.
 
-The server port of BioStar 2 is 51212 by default, but it can be configured to another port in **Setting** → **Server**.
+BioStar 2의 서버 포트는 기본값이 51212이며, **설정** → **서버**에서 다른 포트로 변경할 수 있습니다.
 
 :::info
 
-* **Maria DB** uses port 3312.
+* **Maria DB**는 3312 포트를 사용합니다.
 
-* **T&A module** uses port 3000, 3002.
+* **근태 관리 모듈**은 3000, 3002 포트를 사용합니다.
 
-* **Nginx** uses port 9000.
+* **Nginx**는 9000 포트를 사용합니다.
 
-To check out the full list of port usage, refer to our [Freshdesk FAQ article](https://support.supremainc.com/en/support/solutions/articles/24000005909--biostar-2-server-and-device-port-usage).
+전체 포트 사용 목록은 [Freshdesk FAQ 문서](https://support.supremainc.com/en/support/solutions/articles/24000005909--biostar-2-server-and-device-port-usage)를 참고하세요.
 
 :::
 
-## Server to Device
+## 서버에서 장치로
 
-With server to device mode, the device connection is initiated from the BioStar Client and the client makes a connection to the server. This is why you cannot see the device from another client when it's already connected to particular client. In this case, the port number is like the below.
+서버에서 장치로 모드에서는 BioStar 클라이언트에서 장치 연결을 시작하고 클라이언트가 서버에 연결합니다. 그래서 특정 클라이언트에 이미 연결된 장치는 다른 클라이언트에서 볼 수 없습니다. 이때 포트 번호는 다음과 같습니다.
 
 <Image src='/img/how-to/server1.jpg' width='1000' alone />
 
-If you are installing devices in a remote network, it is recommended that you use device to server, so that the device will automatically connect to the server if it loses connection.
+원격 네트워크에 장치를 설치한다면 장치에서 서버로 모드를 사용하는 것이 좋습니다. 그러면 연결이 끊겨도 장치가 자동으로 서버에 다시 연결됩니다.
 
-Refer to the images below to see what ports should be open and forwarded as necessary in your firewall and router.
+방화벽과 라우터에서 열고 포워딩해야 하는 포트는 다음 이미지를 참고하세요.
 
-## Server to Device Mode
+## 서버에서 장치로 모드
 
 <Image src='/img/how-to/server2.jpg' className='none' width='600' alone />
 
-## Device to Server Mode
+## 장치에서 서버로 모드
 
 <Image src='/img/how-to/server3.jpg' className='none' width='600' alone />
 
-## Changing the Web Server Port
+## 웹 서버 포트 변경하기
 
-The server HTTP port or HTTPS port which is used to communicate with the client can be changed in BioStar Setting.
+클라이언트와 통신하는 서버 HTTP 포트나 HTTPS 포트는 BioStar Setting에서 변경할 수 있습니다.
 
-BioStar Setting is included in the installation of BioStar. You can search for the application in the start menu.
+BioStar Setting은 BioStar를 설치할 때 함께 설치됩니다. 시작 메뉴에서 애플리케이션을 검색할 수 있습니다.
 
-You will have to stop the services to change the port.
+포트를 변경하려면 서비스를 중지해야 합니다.
 
 <Image src='/img/how-to/server4.jpg' width='600' alone />
 
-## Changing the Server Port
+## 서버 포트 변경하기
 
-The server port can be changed in **Setting** → **Server** in BioStar 2's menu.
+BioStar 2 메뉴의 **설정** → **서버**에서 서버 포트를 변경할 수 있습니다.
 
 <Image src='/img/how-to/server1.jpg' width='1000' alone />
 
-## Changing the Device Port
+## 장치 포트 변경하기
 
-You can change the device port in the device menu after selecting the device. It is found in the network tab.
+장치를 선택한 후 장치 메뉴의 네트워크 탭에서 장치 포트를 변경할 수 있습니다.
 
 <Image src='/img/how-to/2xfaq_server_and_device_port_use_006.png' width='1000' alone />
 
-Below is a screenshot of BioStation 2's device manual.
+다음은 BioStation 2 장치 설명서의 스크린샷입니다.
 
-For device with LCDs, you can set it on the device as well.
+LCD가 있는 장치는 장치에서도 설정할 수 있습니다.
 
 <Image src='/img/how-to/2xfaq_server_and_device_port_use_007.png' width='300' alone />

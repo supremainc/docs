@@ -1,143 +1,143 @@
-# How to create T&A settings for organizations with fixed shift
+# 고정 근무 조직의 근태 관리 설정하기
 
-A fixed shift is a shift when the employee works a defined number of hours for a particular time schedule.
+고정 근무는 직원이 정해진 시간표에 따라 정해진 시간만큼 근무하는 근무 형태입니다.
 
 :::note
 
-**Employee Scheduling Example: Company A**
+**직원 근무 일정 예시: A사**
 
-* **Day Start time**: 05:00
+* **하루 시작 시간**: 05:00
 
-* **Worktime**: Monday to Friday 08:00 to 17:00.
+* **근무 시간**: 월요일~금요일 08:00~17:00
 
-* **Overtime**: 17:00 to 23:59 (worktime will be normal worktime multiply by 2).
+* **초과 근무**: 17:00~23:59(정규 근무 시간의 2배로 계산)
 
-* **Lunchtime**: 12:00 to 13:00 (Automatically deducts one (1) hour from worktime).
+* **점심 시간**: 12:00~13:00(근무 시간에서 1시간 자동 공제)
 
-* **Breaktime**: Employees are to punch IN/OUT to record their breaktime.
+* **휴식 시간**: 직원이 출근/퇴근을 기록하여 휴식 시간을 기록합니다.
 
-* **Grace**: Employees have 15 minutes grace when checking IN and checking OUT.
+* **유예 시간**: 출근 및 퇴근 시 15분의 유예 시간이 있습니다.
 
-* **Rounding**: All worktimes are rounded to 1 min.
+* **반올림**: 모든 근무 시간은 1분 단위로 반올림합니다.
 
-* **Punch Type**: Worktime will be calculated based on the first and last punch.
+* **기록 유형**: 최초 기록과 최종 기록을 기준으로 근무 시간을 계산합니다.
 
 :::
 
-## Employee Scheduling Example: Company A
+## 직원 근무 일정 예시: A사
 
-1. Go to **Time Attendance** → **Shift** → **Pay code** and create pay code.
+1. **근태 관리** → **근무 일정** → **급여 코드**로 이동하여 급여 코드를 만드세요.
 
    :::info
 
-   The term **Pay Code** has been changed to **Time Code** in recent versions of BioStar 2. 
+   최신 BioStar 2 버전에서는 **급여 코드**(Pay Code)라는 용어가 **근태 코드**로 바뀌었습니다. 
 
    :::
 
-   Before we start designing a schedule plan for this work schedule, we need to check what types of pay code we need to create. Pay codes are used in attendance management and overtime management to specify at what rate employees' worktime should be calculated for different categories of time worked. If you set time rate as 2, BioStar will double the worktime, if you set time rate as 3, the worktime will be normal worktime multiply by 3.
+   이 근무 일정에 맞는 일정 계획을 설계하기 전에 어떤 급여 코드를 만들어야 하는지 확인해야 합니다. 급여 코드는 근태 관리와 초과 근무 관리에서 근무 유형별로 직원의 근무 시간을 어떤 비율로 계산할지 지정하는 데 사용합니다. 시간 비율을 2로 설정하면 BioStar가 근무 시간을 2배로 계산하고, 3으로 설정하면 정규 근무 시간의 3배로 계산합니다.
 
-   For company A, administrator need to create and assign the following pay codes;
+   A사의 관리자는 다음 급여 코드를 만들고 할당해야 합니다.
 
-   | Pay Code Name | Pay Code Type | Time Rate | Color | Option |
+   | 급여 코드 이름 | 급여 코드 유형 | 시간 비율 | 색상 | 옵션 |
    | --- | --- | --- | --- | --- |
-   | Regular | Attendance Management | 1 | Red | \- |
-   | Overtime Double | Overtime Management | 2 | Yellow | \- |
-   | Sick Leave | Leave Management | 1 | \- | Worked |
+   | Regular | 근태 관리 | 1 | 빨간색 | \- |
+   | Overtime Double | 초과 근무 관리 | 2 | 노란색 | \- |
+   | Sick Leave | 휴가 관리 | 1 | \- | 근무 인정 |
 
    <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_1.png' width='1000' alone />
 
    :::info
 
-   There are two options for Leave Management; Worked and Not Worked.
+   휴가 관리에는 근무 인정(Worked)과 근무 불인정(Not Worked)의 두 가지 옵션이 있습니다.
 
-   * Worked Leave is time off from work that employees can use without losing worktime. 
+   * 근무 인정 휴가는 근무 시간을 잃지 않고 사용할 수 있는 휴가입니다. 
 
-   * Not Worked is time off from work that employees can use while losing worktime. 
+   * 근무 불인정 휴가는 근무 시간이 차감되는 휴가입니다. 
 
    :::
 
-1. Go to **Time Attendance** → **Shift** → **Shift** and create shift.
+1. **근태 관리** → **근무 일정** → **근무 일정**으로 이동하여 근무 일정을 만드세요.
 
    :::info
 
-   Shift types are used to distinguish whether the worktime is fixed or allow employees to alter workday start and finish times.
+   근무 일정 유형은 근무 시간이 고정되어 있는지, 직원이 근무 시작 및 종료 시간을 조정할 수 있는지를 구분합니다.
 
    :::
 
-1. Set Type as **Fixed**, Day start time as **05:00** and allow **First check-in & Last check-out** option.
+1. 유형을 **고정**으로, 하루 시작 시간을 **05:00**으로 설정하고 **최초 출근 & 최종 퇴근** 옵션을 허용하세요.
 
    <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_2.jpg' width='800' alone /> 
 
    :::info
 
-   * Company A have traditional work arrangements which is fixed from 8am to 5pm.
+   * A사는 오전 8시부터 오후 5시까지 고정된 전통적인 근무 형태를 따릅니다.
 
-   * The daily 24 hour schedules cycles from this day start time.
+   * 하루 24시간 일정은 이 하루 시작 시간을 기준으로 반복됩니다.
 
-   * The first and last event of the day will be considered as **Check-In** and **Check-Out**. This option is beneficial for devices without T&A keys.
+   * 하루의 첫 번째 이벤트와 마지막 이벤트를 각각 **출근**과 **퇴근**으로 간주합니다. 이 옵션은 근태 키가 없는 장치에 유용합니다.
 
    :::
 
-1. Go to **Time Segment** and click **Add** to add work schedule.
+1. **시간 구간**(Time Segment)으로 이동하여 **추가**를 클릭해 근무 일정을 추가하세요.
 
-1. Select a **Regular** pay code from a drop down list and set **Start time** to 08:00 and **End time** to 17:00. Set **Min Duration** to 04:00 and **Meal Deduction** to 01:00.
+1. 드롭다운 목록에서 **Regular** 급여 코드를 선택하고 **시작 시간**을 08:00, **종료 시간**을 17:00으로 설정하세요. **최소 근무 시간**(Min Duration)을 04:00, **식사 시간 공제**를 01:00으로 설정하세요.
 
    <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_3.jpg' width='1000' alone />
 
    :::info
 
-   * Click **Select** button to display list of pay code that is assignable to work schedule. BioStar 2 only allows you to select one **Attendance Management** type of pay code per shift. 
+   * **선택** 버튼을 클릭하면 근무 일정에 할당할 수 있는 급여 코드 목록이 표시됩니다. BioStar 2에서는 근무 일정마다 **근태 관리** 유형의 급여 코드를 하나만 선택할 수 있습니다. 
 
-   * Grace allows employee can be late for 15 minutes while still getting credit from working the full shift.
+   * 유예 시간을 설정하면 직원이 15분 늦게 출근해도 전체 근무 시간을 인정받을 수 있습니다.
 
-   * When employees do not meet minimum duration, their attendance result will be **Absence**.
+   * 직원이 최소 근무 시간을 채우지 못하면 근태 결과가 **결근**으로 처리됩니다.
 
-   * The minimum period for meal will be 1 hour (60 minutes) which will be automatically deducted from total worktime, regardless of whether the full 1 hour (60 minutes) is taken or not.
+   * 최소 식사 시간은 1시간(60분)이며, 실제로 1시간(60분)을 모두 사용했는지와 관계없이 총 근무 시간에서 자동으로 공제됩니다.
 
    :::
 
-1. Go to **Time Segment** and click **Add** to add work schedule.
+1. **시간 구간**으로 이동하여 **추가**를 클릭해 근무 일정을 추가하세요.
 
-1. Select a **Overtime double** pay code from a drop down list and set **Start time** to 17:00 and **End time** to 23:59.
+1. 드롭다운 목록에서 **Overtime double** 급여 코드를 선택하고 **시작 시간**을 17:00, **종료 시간**을 23:59로 설정하세요.
 
    <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_4.jpg' width='1000' alone />
 
-1. Go to **Rounding** and set shift unit (min) as **1**.
+1. **반올림**으로 이동하여 근무 일정 단위(분)를 **1**로 설정하세요.
 
-   * Rounding means that worktime are rounded to a specific minutes intervals. We highly recommend using a unit that is even fraction of an hour such as ½ hour (30 minutes) or ¼ hour (15 minutes).
+   * 반올림은 근무 시간을 특정 분 단위로 맞추는 기능입니다. ½시간(30분)이나 ¼시간(15분)처럼 1시간을 균등하게 나누는 단위를 사용하는 것을 권장합니다.
 
-   * The point specifies the threshold for rounding up versus rounding down.
+   * 기준점은 올림과 내림을 구분하는 임계값을 지정합니다.
 
-1. Go to **Time Attendance** → **Shift** → **Schedule Template** and set type as **Weekly**.
+1. **근태 관리** → **근무 일정** → **일정 템플릿**으로 이동하여 유형을 **주별**로 설정하세요.
 
-   * Schedule template allows you to assign a permanent schedule cycle.
+   * 일정 템플릿을 사용하면 고정된 일정 주기를 할당할 수 있습니다.
 
-   * **Daily**: Use to assign a schedule for specific number of days (Maximum 31 days).
+   * **일별**: 특정 일수(최대 31일) 동안의 일정을 할당할 때 사용합니다.
 
-1. Drag down the schedule into Monday and click **Copy All** button to copy the schedules. Delete schedule from Saturday and Sunday.
+1. 일정을 월요일로 끌어다 놓고 **모두 복사** 버튼을 클릭해 일정을 복사하세요. 토요일과 일요일의 일정은 삭제하세요.
 
    <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_5.png' width='1000' alone />
 
-1. Go to **Time Attendance** → **Schedule** and create new schedule.
+1. **근태 관리** → **일정**으로 이동하여 새 일정을 만드세요.
 
-1. Select a **Schedule Template** from a drop down list and click the date on the calendar on which you want the schedule change to start and end. The schedule will take effect from the selected date forward.
+1. 드롭다운 목록에서 **일정 템플릿**을 선택하고, 달력에서 일정 변경을 시작하고 끝낼 날짜를 클릭하세요. 일정은 선택한 날짜부터 적용됩니다.
 
-1. Assign employees into the schedule. Assign users individually or by user group.
+1. 일정에 직원을 할당하세요. 사용자를 개별로 또는 사용자 그룹 단위로 할당할 수 있습니다.
 
    <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_6.png' width='1000' alone />
 
    :::info
 
-   * Holiday should be created from **Setting** → **Schedule** → **Holiday**. All holiday created from here will be automatically synchronized to Time Attendance.
+   * 휴일은 **설정** → **일정** → **휴일**에서 만들어야 합니다. 여기서 만든 휴일은 모두 근태 관리에 자동으로 동기화됩니다.
 
-   * The employee will remain on the schedule cycle until you change or remove the schedule.
+   * 일정을 변경하거나 제거하기 전까지 직원은 해당 일정 주기를 유지합니다.
 
    :::
 
-1. Go to **Time Attendance setting** and configure T&A devices.
+1. **근태 관리 설정**으로 이동하여 근태 관리 장치를 설정하세요.
 
-   * BioStar 2 will sync events logs of selected devices only.
+   * BioStar 2는 선택한 장치의 이벤트 로그만 동기화합니다.
 
-   * Refer to [How to Configure a T&A Device](ta-device-settings) to configure T&A keys for the device.
+   * 장치의 근태 키를 설정하려면 [근태 관리 장치 설정하기](ta-device-settings)를 참고하세요.
 
    <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_7.png' width='1000' alone />

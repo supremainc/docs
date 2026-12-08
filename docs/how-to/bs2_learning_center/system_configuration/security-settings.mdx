@@ -1,56 +1,56 @@
-# Enhanced Security Settings
+# 강화된 보안 설정
 
-Starting from BioStar 2 Version 2.7.11, SUPREMA has improved security related features.
+BioStar 2 버전 2.7.11부터 슈프리마는 보안 관련 기능을 개선했습니다.
 
-**Improved features are as followed**
+**개선된 기능은 다음과 같습니다.**
 
-1. Added logic to check file extensions to limit malicious file uploads.
+1. 악성 파일 업로드를 제한하기 위해 파일 확장자를 확인하는 로직을 추가했습니다.
 
-1. Improved to select whether to allow simultaneous access using the same account.
+1. 같은 계정으로 동시 접속을 허용할지 선택할 수 있도록 개선했습니다.
 
-1. Limited to connect only when the IP information of the account and the IP information of the accessing PC match when logging in by adding an IP address item to the user information.
+1. 사용자 정보에 IP 주소 항목을 추가하여, 로그인 시 계정의 IP 정보와 접속하는 PC의 IP 정보가 일치할 때만 접속할 수 있도록 제한했습니다.
 
-## Added logic to check file extensions to limit malicious file uploads
+## 악성 파일 업로드를 제한하기 위한 파일 확장자 확인 로직 추가
 
-Users must check the file extensions and its types before uploading files to edit or modify data in BioStar 2 server and for device display configuration.
+BioStar 2 서버에서 데이터를 편집하거나 수정하기 위해, 또는 장치 화면을 구성하기 위해 파일을 업로드하기 전에 파일 확장자와 유형을 확인해야 합니다.
 
-Check the table below for file extension types allowed in BioStar 2.
+BioStar 2에서 허용하는 파일 확장자 유형은 다음 표를 확인하세요.
 
 <Image src='/img/how-to/v11_7.png' width='700' alone />
 
-## Users can select whether to allow simultaneous access using the same account
+## 같은 계정의 동시 접속 허용 여부 선택
 
-Beginning from BioStar 2 Version 2.7.11, the user can activate or inactivate the simultaneous connection with one BioStar 2 log-in account. The default configuration is **Active**, user can open multiple BioStar 2 sessions with one account.
+BioStar 2 버전 2.7.11부터 BioStar 2 로그인 계정 하나로 동시에 접속하는 기능을 활성화하거나 비활성화할 수 있습니다. 기본 설정은 **활성**이며, 계정 하나로 여러 BioStar 2 세션을 열 수 있습니다.
 
-However, if a user **Inactive** this feature, the user will no longer be able to open multiple BioStar 2 sessions in one or multiple PC through one user account.
+이 기능을 **비활성**으로 설정하면 하나 또는 여러 PC에서 사용자 계정 하나로 여러 BioStar 2 세션을 열 수 없습니다.
 
 <Image src='/img/how-to/v11_8.png' width='900' alone />
 
-When this feature is set inactive, user will be automatically signed out from the originally logged in BioStar 2 session when user tries to log-in to new BioStar 2 session.
+이 기능이 비활성 상태일 때 새 BioStar 2 세션에 로그인하면 기존에 로그인되어 있던 BioStar 2 세션에서 자동으로 로그아웃됩니다.
 
-Furthermore, when clicking a random spot in the original (old) login session of BioStar 2, a pop-up message 'Login Required' warning will appear and automatically log out the user from the original (old) session.
+또한 기존(이전) BioStar 2 로그인 세션에서 아무 곳이나 클릭하면 'Login Required' 경고 팝업 메시지가 나타나고 기존(이전) 세션에서 자동으로 로그아웃됩니다.
 
 <Image src='/img/how-to/new_old_login_session_info.jpg' width='400' alone />
 
-## Limited Access: Access is granted only when the IP information of the account and the IP information of the accessing PC match when logging in by adding an IP address item to the user information
+## 접속 제한: 사용자 정보에 IP 주소 항목을 추가하여 로그인 시 계정의 IP 정보와 접속 PC의 IP 정보가 일치할 때만 접속 허용
 
-Starting from BioStar 2 Version 2.7.11, an improvement on configure limitation user PC IP has been made.
+BioStar 2 버전 2.7.11부터 사용자 PC IP 제한 설정 기능이 개선되었습니다.
 
-* **User** → (Selected User Page) → information section, **User IP** set up is supported.
+* **사용자** → (선택한 사용자 페이지) → 정보 영역에서 **사용자 IP**를 설정할 수 있습니다.
 
-* Unlike Name and Period, User IP is not a mandatory field. User can enroll a new user without **USER IP** information.
+* 이름, 기간과 달리 사용자 IP는 필수 항목이 아닙니다. **사용자 IP** 정보 없이도 새 사용자를 등록할 수 있습니다.
 
-* When **USER IP** is set for the user, that user can only access BioStar 2 using specifically registered **USER IP**.
+* 사용자에게 **사용자 IP**를 설정하면 해당 사용자는 등록된 **사용자 IP**에서만 BioStar 2에 접속할 수 있습니다.
 
 <Image src='/img/how-to/v11_10.png' width='1000' alone />
 
 :::caution
 
-* User IP format should be **XXX.XXX.XXX.XXX** and number should be 0\~255.
+* 사용자 IP 형식은 **XXX.XXX.XXX.XXX**이며 각 숫자는 0\~255여야 합니다.
 
    <Image src='/img/how-to/v11_11.png' width='600' alone />
 
-* Only one User IP address can be registered/set for one user.
+* 사용자 한 명에게 사용자 IP 주소를 하나만 등록/설정할 수 있습니다.
 
    <Image src='/img/how-to/v11_12.png' width='700' alone />
 

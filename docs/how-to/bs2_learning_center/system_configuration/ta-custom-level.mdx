@@ -1,22 +1,22 @@
-# Improved the Custom Level for T&A Management
+# 근태 관리를 위한 사용자 정의 등급 개선
 
-Before the BioStar 2.7.10, there were some limitation for the T&A custom admin user. For example, T&A custom admin user could not see the T&A rules and schedules which the admin user created. So T&A custom admin user could not check all T&A rules and schedules and could not understand the current operation correctly. Additionally, the T&A custom operator could not see and edit the rules and schedules which the higher authorized users, such as administrator and T&A operator, created.
+BioStar 2.7.10 이전에는 근태 관리 사용자 정의 관리자에게 몇 가지 제한이 있었습니다. 예를 들어, 근태 관리 사용자 정의 관리자는 관리자가 만든 근태 규칙과 일정을 볼 수 없었습니다. 따라서 근태 관리 사용자 정의 관리자는 모든 근태 규칙과 일정을 확인할 수 없어 현재 운영 상황을 정확히 파악하기 어려웠습니다. 또한 근태 관리 사용자 정의 운영자는 관리자, 근태 관리 운영자 등 상위 권한을 가진 사용자가 만든 규칙과 일정을 보거나 편집할 수 없었습니다.
 
-From BioStar 2.7.10, the T&A custom admin user can check **Time Code**, **Shift**, **Schedule Template**, **Rule** and **Schedule** no matter which authority the user has. Also, depends on the user's authority, the user can edit or read the items.
+BioStar 2.7.10부터 근태 관리 사용자 정의 관리자는 권한과 관계없이 **근태 코드**, **근무 일정**, **일정 템플릿**, **규칙**, **일정**을 확인할 수 있습니다. 또한 사용자 권한에 따라 해당 항목을 편집하거나 읽을 수 있습니다.
 
 <Image src='/img/how-to/v9_7.png' className='none' width='600' alone />
 
-## Change of the T&A custom admin user who has T&A read right
+## 근태 관리 읽기 권한이 있는 근태 관리 사용자 정의 관리자의 변경 사항
 
-* The custom admin user can check **Time Code**, **Shift**, **Schedule Template**, **Rule** and **Schedule** no matter which authority the user has.
+* 사용자 정의 관리자는 권한과 관계없이 **근태 코드**, **근무 일정**, **일정 템플릿**, **규칙**, **일정**을 확인할 수 있습니다.
 
    <Image src='/img/how-to/v9_8.png' width='800' alone />
 
    :::caution
 
-   * If the custom admin user has only a specific User Group (or Device Group and etc), the user can check about the dedicated group data.
+   * 사용자 정의 관리자에게 특정 사용자 그룹(또는 장치 그룹 등)만 할당되어 있다면 해당 그룹의 데이터만 확인할 수 있습니다.
 
-   * As the below images, the custom admin user can check the users in the 'User Group A' in the Schedule.
+   * 아래 이미지와 같이 사용자 정의 관리자는 일정에서 'User Group A'의 사용자를 확인할 수 있습니다.
 
    :::
 
@@ -26,22 +26,22 @@ From BioStar 2.7.10, the T&A custom admin user can check **Time Code**, **Shift*
 
    <Image src='/img/how-to/v9_11.png' width='1000' alone />
 
-* The custom admin user can manage **Report Type**, **User Group**, and **Users** in the main Report Search Condition.
+* 사용자 정의 관리자는 기본 보고서 검색 조건에서 **보고서 유형**, **사용자 그룹**, **사용자**를 관리할 수 있습니다.
 
    <Image src='/img/how-to/v9_12.png' width='1000' alone />
 
-* The custom admin user cannot save the filter or modify the columns.
+* 사용자 정의 관리자는 필터를 저장하거나 열을 수정할 수 없습니다.
 
    <Image src='/img/how-to/v9_13.png' width='1000' alone />
 
-* The custom admin user can update T&A report with configured period by the same user.
+* 사용자 정의 관리자는 자신이 설정한 기간으로 근태 보고서를 업데이트할 수 있습니다.
 
-* The custom admin user can see T&A device lists which the user has the authority to check.
+* 사용자 정의 관리자는 확인 권한이 있는 근태 관리 장치 목록을 볼 수 있습니다.
 
-* When the custom admin user clicks the T&A device from the registered list, the user can check T&A configuration on the device.
+* 사용자 정의 관리자가 등록된 목록에서 근태 관리 장치를 클릭하면 해당 장치의 근태 관리 설정을 확인할 수 있습니다.
 
    <Image src='/img/how-to/v9_14.png' width='1000' alone />
 
-* The custom admin user can check the **Sender Information** from the T&A setting page but cannot edit.
+* 사용자 정의 관리자는 근태 관리 설정 페이지에서 **발신자 정보**를 확인할 수 있지만 편집할 수는 없습니다.
 
    <Image src='/img/how-to/v9_15.png' width='1000' alone />

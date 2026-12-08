@@ -1,19 +1,19 @@
-# Can't Keep the Custom Language Resource File of BioStar 2 Upgrade Progress
+# BioStar 2 업그레이드 시 사용자 정의 언어 리소스 파일이 유지되지 않는 문제
 
-The BioStar 2 resource file is located at `BioStar 2 installed folder\nginx\html\resources` as the below image. This article is for the user who met an issue after upgrading BioStar 2 server when the user has a 'customized' or 'modified' language resource file for BioStar 2. The following sample image is language resource file list which are fundamentally supported in BioStar 2.
+BioStar 2 리소스 파일은 아래 이미지와 같이 `BioStar 2 installed folder\nginx\html\resources`에 있습니다. 이 문서는 BioStar 2의 언어 리소스 파일을 '사용자 정의'하거나 '수정'하여 사용하다가 BioStar 2 서버를 업그레이드한 후 문제가 발생한 사용자를 위한 문서입니다. 다음 이미지는 BioStar 2에서 기본으로 지원하는 언어 리소스 파일 목록입니다.
 
 <Image src='/img/how-to/v9_5.png' width='600' alone />
 
-If you have any BioStar 2 language resource file inquiry, please contact your regional sales representative OR leave a message through Suprema official web site.
+BioStar 2 언어 리소스 파일에 관해 문의할 사항이 있다면 지역 영업 담당자에게 연락하거나 슈프리마 공식 웹사이트에 메시지를 남기세요.
 
-* [Link for the direct contact info for regional sales representatives](https://www.supremainc.com/en/about/contact-us.asp)
+* [지역 영업 담당자 연락처 바로 가기](https://www.supremainc.com/en/about/contact-us.asp)
 
-If you created and used a custom resource file for the BioStar 2 server, all resource file include the custom resource file were deleted and not kept after the BioStar 2 upgrading before BioStar 2.7.10. So after the upgrading, you could not log in your BioStar 2 because the software configuration is still set in your custom language, but there is no resource file which the BioStar 2 server is looking for.
+BioStar 2.7.10 이전 버전에서는 BioStar 2 서버용 사용자 정의 리소스 파일을 만들어 사용했더라도, BioStar 2를 업그레이드하면 사용자 정의 리소스 파일을 포함한 모든 리소스 파일이 삭제되어 유지되지 않았습니다. 따라서 업그레이드 후에도 소프트웨어 설정은 여전히 사용자 정의 언어로 지정되어 있지만 BioStar 2 서버가 찾는 리소스 파일이 없어 BioStar 2에 로그인할 수 없었습니다.
 
-From BioStar 2.7.10, the custom resource file existence will be checked during the upgrading process. If the custom resource file exists, then the resource file will be kept even though other default resource files are deleted and newly installed. Also, if the resource file is deleted by chance or on purpose, then you can log in your BioStar 2 server in English configuration instead of blocking the user log in.
+BioStar 2.7.10부터는 업그레이드 과정에서 사용자 정의 리소스 파일이 있는지 확인합니다. 사용자 정의 리소스 파일이 있으면 다른 기본 리소스 파일을 삭제하고 새로 설치하더라도 해당 리소스 파일은 유지됩니다. 또한 리소스 파일이 실수로 또는 의도적으로 삭제되었더라도 로그인을 차단하지 않고 영어 설정으로 BioStar 2 서버에 로그인할 수 있습니다.
 
 :::caution
 
-If you **Delete** the BioStar 2 server with all data, then all resource files including the custom resource files will be deleted as designed.
+BioStar 2 서버를 모든 데이터와 함께 **삭제**하면 설계상 사용자 정의 리소스 파일을 포함한 모든 리소스 파일이 삭제됩니다.
 
 :::

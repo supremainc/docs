@@ -1,17 +1,17 @@
-# How to delete personal information when issuing Access on card
+# AoC 발급 시 개인 정보 삭제하기
 
-AoC (Access on Card) allows users to store biometric information and access information in the card.
+AoC(Access on Card)를 사용하면 생체 정보와 출입 정보를 카드에 저장할 수 있습니다.
 
-However, one critical point of AoC Smart card is that you can leave personal information on the server.
+그러나 AoC 스마트 카드를 사용해도 서버에 개인 정보가 남을 수 있다는 중요한 문제가 있습니다.
 
-In order to solve this problem, from BioStar 2 Version 2.6.0, there is a new added option, which automatically deletes personal information from the server when issuing AoC to eliminate this inconvenience.
+이 문제를 해결하기 위해 BioStar 2 2.6.0 버전부터 AoC를 발급할 때 서버에서 개인 정보를 자동으로 삭제하는 옵션이 새로 추가되었습니다.
 
-**Setting** → **Server** → **Activate Delete personal & credential data when issuing an AoC**
+**설정** → **서버** → **AoC 발급 시 개인 정보 및 크리덴셜 데이터 삭제** 활성화
 
-When you activate (turn on) the option above, all personal information will be deleted automatically when issuing Access on Card.
+위 옵션을 활성화(켜기)하면 AoC를 발급할 때 모든 개인 정보가 자동으로 삭제됩니다.
 
 <Image src='/img/how-to/how_to_delete_personal_information_when_issuing_access_on_card_01.png' width='1000' alone />
 
-Now, unlike in previous versions of BioStar 2, users no longer need to delete personal information on the DB for major projects manually.
+이제 이전 버전의 BioStar 2와 달리, 대규모 프로젝트에서 데이터베이스의 개인 정보를 직접 삭제하지 않아도 됩니다.
 
-Following personal information gets deleted: PIN, fingerprint, face, email, phone, birthday, gender (birthday and gender are data only in DB).
+삭제되는 개인 정보는 PIN, 지문, 얼굴, 이메일, 전화번호, 생일, 성별입니다. (생일과 성별은 데이터베이스에만 있는 데이터입니다.)

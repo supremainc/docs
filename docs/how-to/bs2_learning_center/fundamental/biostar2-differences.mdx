@@ -1,58 +1,58 @@
-# What is different with BioStar 2?
+# BioStar 2는 무엇이 다른가요?
 
-## BioStar 2 vs BioStar 1 Feature Comparison Overview
+## BioStar 2와 BioStar 1 기능 비교 개요
 
-BioStar 2 was created with fundamental conceptual changes to overcome the systematic limitation in BioStar 1.x and to provide consistent performance. So, it's important to know the changes and differences precisely and design a system that can make full use of each feature.
+BioStar 2는 BioStar 1.x의 구조적 한계를 극복하고 일관된 성능을 제공하기 위해 근본적인 개념부터 새롭게 설계되었습니다. 따라서 변경 사항과 차이점을 정확히 파악하고, 각 기능을 최대한 활용할 수 있도록 시스템을 설계하는 것이 중요합니다.
 
-| Category | Sub-Category | Topic | BioStar 1.x | BioStar 2.x |
+| 분류 | 세부 분류 | 항목 | BioStar 1.x | BioStar 2.x |
 |---|---|---|---|---|
-| **Device** | Connection | Server/Direct Mode | No auto update and reconnection with Direct | No functional difference between Server and Direct |
-| ^ | RS 485 Mode | Master/Slave Mode | Independent matching & user data management | Dummy device mode for slave mode |
-| ^| Supervised Input | DM-20 Supervised Input | - | Supported with DM-20 |
-| **User** | Credentials | No of FP & Card per user | Only one Card and device dependent no of fingerprints | Uniformed |
-| ^ | Auto Sync | User data auto sync | Manual management | Auto sync |
-| ^ | Admin | Admin/Operator | Device admin and user | Multi level of device admin right |
-| **Access Control** | Access Group | Access Level | No Access Level | Access Level & more combination |
-| **Zone** | \> | Global & Local Zone | No difference | User server as master |
-| **Server** | Auto Update | Auto server update | Manual management | Automatic update and download |
+| **장치** | 연결 | 서버/다이렉트 모드 | 다이렉트 모드에서 자동 업데이트 및 재연결 불가 | 서버 모드와 다이렉트 모드의 기능 차이 없음 |
+| ^ | RS 485 모드 | 마스터/슬레이브 모드 | 독립적인 매칭 및 사용자 데이터 관리 | 슬레이브 모드에서 더미 장치로 동작 |
+| ^| 감시 입력 | DM-20 감시 입력 | - | DM-20으로 지원 |
+| **사용자** | 크리덴셜 | 사용자별 지문 및 카드 수 | 카드 1장, 지문 수는 장치마다 다름 | 통일 |
+| ^ | 자동 동기화 | 사용자 데이터 자동 동기화 | 수동 관리 | 자동 동기화 |
+| ^ | 관리자 | 관리자/운영자 | 장치 관리자와 사용자 | 다단계 장치 관리자 권한 |
+| **출입 통제** | 출입 그룹 | 출입 등급 | 출입 등급 없음 | 출입 등급 및 더 다양한 조합 |
+| **구역** | \> | 글로벌 및 로컬 구역 | 차이 없음 | 서버를 마스터로 사용 |
+| **서버** | 자동 업데이트 | 서버 자동 업데이트 | 수동 관리 | 자동 업데이트 및 다운로드 |
 
-## Device Connection - Server/Direct Mode
+## 장치 연결 - 서버/다이렉트 모드
 
-With BioStar 1.x, there are functional differences according to direct mode or server mode. In order to use a realtime log update and device auto reconnection, it is necessary to use server mode, not direct mode. So, first time users often get confused with the connection mode and may have a chance to make a mistake. With BioStar 2, there is no functional difference between server mode and direct mode, and only has a direction difference. So, users can choose a device connection between Device → Server and Server → Device. So, users can make a device to find a server and try to make a connection, or can search and establish the device connection from the server. The default mode is Server → Device.
+BioStar 1.x에서는 다이렉트 모드와 서버 모드에 따라 기능 차이가 있습니다. 실시간 로그 업데이트와 장치 자동 재연결을 사용하려면 다이렉트 모드가 아닌 서버 모드를 사용해야 합니다. 이 때문에 처음 사용하는 사용자는 연결 모드를 혼동하여 실수하기 쉽습니다. BioStar 2에서는 서버 모드와 다이렉트 모드 간에 기능 차이가 없으며, 연결 방향만 다릅니다. 사용자는 장치 → 서버 또는 서버 → 장치 중에서 장치 연결 방향을 선택할 수 있습니다. 즉, 장치가 서버를 찾아 연결을 시도하게 하거나, 서버에서 장치를 검색하여 연결할 수 있습니다. 기본 모드는 서버 → 장치입니다.
 
 <Image src='/img/how-to/direction.png' width='800' className='none' alone />
 
 :::info
 
-In order to prevent any device IP change attempts, it's necessary and recommended to use Device → Server direction mode. 
+장치의 IP 변경 시도를 방지하려면 장치 → 서버 방향 모드를 사용하는 것을 권장합니다.
 
 :::
 
-## Master/Slave Device
+## 마스터/슬레이브 장치
 
-With BioStar 1.x, both Master and slave devices have user data and make an authentication decision. This structure was found to cause slow user data update and transfer speed between the devices connected through RS485 serial communication. So, Users often have to need to wait for an extended time to transfer the large number of user data to all the connected devices. In order to breakthrough this inconvenience and provide more consistent fast performance, BioStar 2 is designed to use slave devices as dummy reader only, which means slave devices do not have user data and make a matching, but only to send input credential data to its master device. With this change, one master device becomes able to support up to 31 slave devices, and can be used with up to eight fingerprint devices.
+BioStar 1.x에서는 마스터 장치와 슬레이브 장치 모두 사용자 데이터를 보유하고 인증을 판단합니다. 이 구조에서는 RS485 시리얼 통신으로 연결된 장치 간에 사용자 데이터 업데이트와 전송 속도가 느려지는 문제가 있었습니다. 그래서 사용자는 많은 사용자 데이터를 연결된 모든 장치에 전송할 때까지 오래 기다려야 했습니다. BioStar 2는 이러한 불편을 해소하고 더 일관되고 빠른 성능을 제공하기 위해 슬레이브 장치를 더미 리더로만 사용하도록 설계되었습니다. 즉, 슬레이브 장치는 사용자 데이터를 보유하거나 매칭하지 않고, 입력된 크리덴셜 데이터를 마스터 장치로 전송하기만 합니다. 이 변경으로 마스터 장치 1대가 최대 31대의 슬레이브 장치를 지원할 수 있으며, 지문 장치는 최대 8대까지 사용할 수 있습니다.
 
 <Image src='/img/how-to/master.png' width='800' className='none' alone />
 
-## Access Group & Access Level
+## 출입 그룹 및 출입 등급
 
-BioStar 2 supports 'Access Level' for more easier combination settings as a group of door-plus-timezone. With this layer, users can be more simply managed and allocated to access groups, and more number of combinations can be made to use full system spec.
+BioStar 2는 출입문과 시간대를 묶은 '출입 등급'을 지원하여 조합 설정을 더 쉽게 할 수 있습니다. 이 계층을 활용하면 사용자를 더 간단하게 관리하고 출입 그룹에 할당할 수 있으며, 더 많은 조합을 만들어 시스템 사양을 최대한 활용할 수 있습니다.
 
-One user can be assigned up to 16 access groups, and the number of door limitation for one access group is lifted with the advantage of access level.
+사용자 1명에게 최대 16개의 출입 그룹을 할당할 수 있으며, 출입 등급 덕분에 출입 그룹 하나에 설정할 수 있는 출입문 수의 제한이 없어졌습니다.
 
 <Image src='/img/how-to/ag_al_en_01.png' width='700' className='none' alone />
 
-| Category | BioStar 1.x | BioStar 2.x |
+| 분류 | BioStar 1.x | BioStar 2.x |
 | --- | --- | --- |
-| Max Number of Access Group / User | 4 | 16 |
-| Max Number of Access Group / Device | 32 | 128 x Access Level |
+| 사용자당 최대 출입 그룹 수 | 4 | 16 |
+| 장치당 최대 출입 그룹 수 | 32 | 128 x 출입 등급 |
 
 :::info
 
-The additional advantage of Access Group.
+출입 그룹의 추가 장점은 다음과 같습니다.
 
-* By setting a user group to a access group, it can automatically assign the same access group to new users in the user group.
+* 출입 그룹에 사용자 그룹을 설정하면, 해당 사용자 그룹에 새로 추가된 사용자에게도 같은 출입 그룹이 자동으로 할당됩니다.
 
-* By creating a certain access group with VIP or management members, it can be easy to set the access group to be **Bypass Group** for zones, such as APB and Scheduled Lock. So, the access group members can enter and exit doors without limitation.
+* VIP나 관리자 구성원으로 출입 그룹을 만들어 두면, 안티패스백(APB)이나 예약 잠금 같은 구역에서 해당 출입 그룹을 **우회 그룹**으로 쉽게 설정할 수 있습니다. 그러면 출입 그룹 구성원은 제한 없이 출입문을 출입할 수 있습니다.
 
 :::

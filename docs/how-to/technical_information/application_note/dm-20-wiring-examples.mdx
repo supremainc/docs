@@ -1,135 +1,135 @@
-# DM-20 Wiring Examples
+# DM-20 배선 예시
 
-## Door Control Module, DM-20
+## 출입문 제어 모듈 DM-20
 
-### Introduction
+### 소개
 
 <Image src='/img/how-to/dm-20_appnote_1.jpg' width='500' alone />
 
-DM-20 is a door control module that controls Wiegand readers and various I/O devices.
+DM-20은 Wiegand 리더와 다양한 I/O 장치를 제어하는 출입문 제어 모듈입니다.
 
-The DM-20 has 4 Supervised Input ports and various I/O interfaces. You can control the Wiegand reader's LED, Buzzer, Tamper, and more by engaging the DM-20 with BioStar 2.
+DM-20에는 4개의 감시 입력(Supervised Input) 포트와 다양한 I/O 인터페이스가 있습니다. DM-20을 BioStar 2와 연동하면 Wiegand 리더의 LED, 부저, 탬퍼 등을 제어할 수 있습니다.
 
-### Features
+### 기능
 
-* You can engage the DM-20 with BioStar 2 and control the Wiegand reader's LED, Buzzer, Tamper, and more.
+* DM-20을 BioStar 2와 연동하여 Wiegand 리더의 LED, 부저, 탬퍼 등을 제어할 수 있습니다.
 
-* The DM-20 can detect 4 states such as ON, OFF, Open, and Short Circuit by using the Supervised Input port. With the **Trigger and Action** function from BioStar 2, you can preset the operation to perform when the DM-20 detects a state of Open or Short-Circuit.
+* DM-20은 감시 입력 포트를 사용해 ON, OFF, 단선(Open), 단락(Short Circuit)의 4가지 상태를 감지할 수 있습니다. BioStar 2의 **트리거 & 액션** 기능을 사용하면 DM-20이 단선 또는 단락 상태를 감지했을 때 수행할 동작을 미리 설정할 수 있습니다.
 
-* 2 Wiegand readers can be connected to 1 DM-20 maximum. When the DM-20 is connected as daisy-chain topology via RS-485, you can connect up to 62 Wiegand readers.
+* DM-20 1대에 Wiegand 리더를 최대 2대까지 연결할 수 있습니다. RS-485를 통해 DM-20을 데이지 체인 방식으로 연결하면 Wiegand 리더를 최대 62대까지 연결할 수 있습니다.
 
-* The DM-20 has a power output port (12V, Maximum 1.5A) for Wiegand readers.
+* DM-20에는 Wiegand 리더용 전원 출력 포트(12V, 최대 1.5A)가 있습니다.
 
-* Supports various connections.
+* 다양한 연결을 지원합니다.
 
    * RS-485 x1
 
-   * TTL input x4
+   * TTL 입력 x4
 
-   * TTL output x6
+   * TTL 출력 x6
 
    * Wiegand x2
 
-   * Relay x4
+   * 릴레이 x4
 
-   * Supervised Input x4
+   * 감시 입력 x4
 
 :::info
 
-* Please refer to the DM-20 installation guide for cable connections.
+* 케이블 연결은 DM-20 설치 가이드를 참고하세요.
 
-* Please refer to the BioStar 2 administrator guide for Wiegand reader and DM-20 Supervised Input configurations.
+* Wiegand 리더와 DM-20 감시 입력 설정은 BioStar 2 관리자 가이드를 참고하세요.
 
 :::
 
-## Supervised Input
+## 감시 입력
 
-### Principal and Connection
+### 원리 및 연결
 
-The Supervised Input detects the voltage flow on the circuit and supervises the input device based on 4 states (Open, Short-Circuit, ON, OFF). The resistors need to be connected as below.
+감시 입력은 회로에 흐르는 전압을 감지하여 4가지 상태(단선, 단락, ON, OFF)를 기준으로 입력 장치를 감시합니다. 저항은 다음과 같이 연결해야 합니다.
 
-**Example of Supervised Input connection diagram**
+**감시 입력 연결 구성도 예시**
 
 <Image src='/img/how-to/dm-20_appnote_2.png' width='600' alone />
 
-When connecting resistors as above, the circuit has the resistance as below.
+위와 같이 저항을 연결하면 회로의 저항은 다음과 같습니다.
 
-* When the switch is closed (ON), the current flows from the switch to R2 instead of R1 to R2. Therefore, the circuit's resistance is 2.2 ㏀ (R2).
+* 스위치가 닫히면(ON) 전류가 R1에서 R2로 흐르지 않고 스위치에서 R2로 흐릅니다. 따라서 회로의 저항은 2.2 ㏀(R2)입니다.
 
-* When the switch is open (OFF), the current flows from R1 to R2. Therefore, the circuit's resistance is 4.4 ㏀ (R1 + R2).
+* 스위치가 열리면(OFF) 전류가 R1에서 R2로 흐릅니다. 따라서 회로의 저항은 4.4 ㏀(R1 + R2)입니다.
 
-* When the circuit is open, the resistance is infinite and the current does not flow.
+* 회로가 단선되면 저항이 무한대가 되어 전류가 흐르지 않습니다.
 
-* When the ground or the cable connected to the input port is shorted, the circuit's resistance is 0.
+* 접지나 입력 포트에 연결된 케이블이 단락되면 회로의 저항은 0입니다.
 
-**LED Status and Circuit Resistance of DM-20 based on the device's state** 
+**장치 상태에 따른 DM-20의 LED 상태 및 회로 저항** 
 
-| State | DM-20 LED Status | Circuit Resistance |
+| 상태 | DM-20 LED 상태 | 회로 저항 |
 | --- | --- | --- |
-| ON | Green | 2.2 ㏀ |
-| OFF | Off | 4.4 ㏀ |
-| Open | Orange | Infinite ㏀ |
-| Short | Red | 0 |
+| ON | 녹색 | 2.2 ㏀ |
+| OFF | 꺼짐 | 4.4 ㏀ |
+| 단선 | 주황색 | 무한대 ㏀ |
+| 단락 | 빨간색 | 0 |
 
-**Reference Voltage** 
+**기준 전압** 
 
-| State | 1K | 2.2K | 4.7K | 10K |
+| 상태 | 1K | 2.2K | 4.7K | 10K |
 | --- | --- | --- | --- | --- |
 | ON | 0.4\~0.7 V | 0.8\~1.3 V | 1.4\~1.8 V | 2\~2.4 V |
 | OFF | 0.8\~1.2 V | 1.4\~1.9 V | 1.9\~2.5 V | 2.5\~2.9 V |
-| Open | 3.1\~3.3 V | 3.1\~3.3 V | 3.1\~3.3 V | 3.1\~3.3 V |
-| Short | 0\~0.2 V | 0\~0.2 V | 0\~0.2 V | 0\~0.2 V |
+| 단선 | 3.1\~3.3 V | 3.1\~3.3 V | 3.1\~3.3 V | 3.1\~3.3 V |
+| 단락 | 0\~0.2 V | 0\~0.2 V | 0\~0.2 V | 0\~0.2 V |
 
 :::info
 
-* You can use the following resistors for the DM-20. 1 ㏀, 2.2 ㏀, 4.7 ㏀, 10 ㏀.
+* DM-20에는 1 ㏀, 2.2 ㏀, 4.7 ㏀, 10 ㏀ 저항을 사용할 수 있습니다.
 
-* The DM-20 supports 4 Supervised Input ports (IN0(SP), IN1 (SP), IN4 (SP), IN5 (SP)).
+* DM-20은 4개의 감시 입력 포트(IN0(SP), IN1 (SP), IN4 (SP), IN5 (SP))를 지원합니다.
 
    <Image src='/img/how-to/dm-20_appnote_3.png' width='400' alone />
 
 :::
 
-### BioStar 2 and DM-20
+### BioStar 2와 DM-20
 
-DM-20 added to the BioStar 2 can monitor the device or switch's open and short-circuit sates. You can configure the **Trigger and Action** and send out a preset signal or send an e-mail to the administrator when the DM-20 detects a certain state.
+BioStar 2에 추가한 DM-20은 장치나 스위치의 단선 및 단락 상태를 감시할 수 있습니다. **트리거 & 액션**을 설정하면 DM-20이 특정 상태를 감지했을 때 미리 설정한 신호를 보내거나 관리자에게 이메일을 보낼 수 있습니다.
 
-## Connection Diagram
+## 연결 구성도
 
-### Wiegand Reader x 2
+### Wiegand 리더 x 2
 
 <Image src='/img/how-to/dm-20_appnote_4.png' className='none' width='600' alone />
 
-### Wiegand Reader x 1, Slave Device x 1
+### Wiegand 리더 x 1, 슬레이브 장치 x 1
 
 <Image src='/img/how-to/dm-20_appnote_5.png' className='none' width='600' alone />
 
-## System Diagram
+## 시스템 구성도
 
-The DM-20 can configure doors in numerous ways. You can connect 2 Wiegand readers to 1 DM-20 and easily control many doors by connecting the slave device and the DM-20 in daisy chain via RS-485.
+DM-20으로 다양한 방식의 출입문을 구성할 수 있습니다. DM-20 1대에 Wiegand 리더 2대를 연결할 수 있으며, RS-485를 통해 슬레이브 장치와 DM-20을 데이지 체인 방식으로 연결하면 여러 출입문을 쉽게 제어할 수 있습니다.
 
-### Controlling 2 Doors
+### 출입문 2개 제어
 
-**Components: Master Device x 1, DM-20 x 1, Wiegand Reader x 2**
+**구성 요소: 마스터 장치 x 1, DM-20 x 1, Wiegand 리더 x 2**
 
 <Image src='/img/how-to/dm-20_appnote_6.png' className='none' width='600' alone />
 
-**Components: Master Device x 1, DM-20 x 1, Suprema Device (Slave) x 1, Wiegand x 2**
+**구성 요소: 마스터 장치 x 1, DM-20 x 1, 슈프리마 장치(슬레이브) x 1, Wiegand x 2**
 
 <Image src='/img/how-to/dm-20_appnote_7.png' className='none' width='600' alone />
 
-### Controlling 4 Doors
+### 출입문 4개 제어
 
-**Components: Master Device x 1, DM-20 x 1, Wiegand Reader x 2. Suprema Device (Slave) x 2**
+**구성 요소: 마스터 장치 x 1, DM-20 x 1, Wiegand 리더 x 2, 슈프리마 장치(슬레이브) x 2**
 
 <Image src='/img/how-to/dm-20_appnote_8.png' className='none' width='600' alone />
 
-**Components: Master Device x 1, DM-20 x 2, Wiegand Reader x 4**
+**구성 요소: 마스터 장치 x 1, DM-20 x 2, Wiegand 리더 x 4**
 
 <Image src='/img/how-to/dm-20_appnote_9.png' className='none' width='600' alone />
 
-### Anti-Passback
+### 안티패스백
 
-**Components: Master Device x 1, DM-20 x 1, Slave Device x 2, Wiegand Reader x 2**
+**구성 요소: 마스터 장치 x 1, DM-20 x 1, 슬레이브 장치 x 2, Wiegand 리더 x 2**
 
 <Image src='/img/how-to/dm-20_appnote_10.png' className='none' width='600' alone />

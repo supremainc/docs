@@ -1,83 +1,83 @@
-# How to configure Secure Tamper
+# 보안 탬퍼 설정하기
 
-When **Tamper On** option is ON: If the device is separated from the bracket (**Tamper On** event happens), the information on all users, logs, encryption key and SSL certificates configured in the device will be deleted promptly.
+**탬퍼 켜짐(Tamper On)** 옵션이 켜져 있을 때 장치가 브래킷에서 분리되면(**탬퍼 켜짐** 이벤트 발생) 장치에 설정된 모든 사용자 정보, 로그, 암호화 키, SSL 인증서가 즉시 삭제됩니다.
 
 :::note
 
-**Supported device**:
+**지원 장치**:
 
-* BioStation 2 V1.6.0 or above
+* BioStation 2 V1.6.0 이상
 
-* BioStation A2 V1.5.0 or above
+* BioStation A2 V1.5.0 이상
 
-* BioStation L2 V1.4.0 or above
+* BioStation L2 V1.4.0 이상
 
-* CoreStation V1.1.0 or above
+* CoreStation V1.1.0 이상
 
-* BioEntry P2 V1.1.0 or above
+* BioEntry P2 V1.1.0 이상
 
-* BioLite N2 V1.0.0 or above
+* BioLite N2 V1.0.0 이상
 
-* BioEntry W2 V1.2.0 or above
+* BioEntry W2 V1.2.0 이상
 
-* BioEntry R2 V1.0.0 or above
+* BioEntry R2 V1.0.0 이상
 
-* XPass D2 V1.0.0 or above
+* XPass D2 V1.0.0 이상
 
-* FaceStation 2 V1.1.0 or above
+* FaceStation 2 V1.1.0 이상
 
-* FaceStation F2 V1.0.0 or above
+* FaceStation F2 V1.0.0 이상
 
-* FaceLite V1.0.0 or above
+* FaceLite V1.0.0 이상
 
-* X-Station 2 V1.0.0 or above
+* X-Station 2 V1.0.0 이상
 
-* BioStation 3 V1.0.0 or above
+* BioStation 3 V1.0.0 이상
 
-* BioStation 2a V1.0.0 or above
+* BioStation 2a V1.0.0 이상
 
 :::
 
 :::info
 
-* Once the **Tamper On** event is generated, the users saved in BioStar 2 can no longer be synchronized with the device. In this case, you should transfer users to the device manually.
+* **탬퍼 켜짐** 이벤트가 발생하면 BioStar 2에 저장된 사용자를 더 이상 장치와 동기화할 수 없습니다. 이때는 사용자를 장치로 직접 전송해야 합니다.
 
-* Slave device is not supported.
+* 슬레이브 장치는 지원하지 않습니다.
 
 :::
 
-## How to configure
+## 설정 방법
 
-There are two cases to configure.
+설정 방법은 두 가지가 있습니다.
 
-### Case 1
+### 사례 1
 
-If you set **Secure communication with device** to **Not Use** in **Setting** → **SERVER**, you should follow below instructions to configure secure tamper.
+**설정** → **서버**에서 **장치와 보안 통신**을 **사용 안 함**으로 설정했다면 다음 지침에 따라 보안 탬퍼를 설정하세요.
 
 <Image src='/img/how-to/biostar2_secure_tamper_1.png' width='600' alone />
 
-1. Go to Device **Setting** → **Advanced**.
+1. 장치 **설정** → **고급**으로 이동하세요.
 
-1. Change **Secure Tamper** into **On**.
+1. **보안 탬퍼**를 **켜기**로 변경하세요.
 
    <Image src='/img/how-to/biostar2_secure_tamper_2.png' width='800' alone />
 
-1. When the Tamper On event happens, you can see below message in BioStar 2.
+1. 탬퍼 켜짐 이벤트가 발생하면 BioStar 2에 다음 메시지가 표시됩니다.
 
    <Image src='/img/how-to/biostar2_secure_tamper_3.png' width='400' alone />
 
-   Then, you can see the below event logs in Monitoring section. Especially, if you check the users and logs on the device directly, they would be deleted completely.
+   모니터링 화면에서 다음 이벤트 로그를 확인할 수 있습니다. 장치에서 사용자와 로그를 직접 확인하면 모두 삭제된 것을 볼 수 있습니다.
 
    <Image src='/img/how-to/biostar2_secure_tamper_4.png' width='1000' alone />
 
-### Case 2
+### 사례 2
 
-If you set **Secure communication with device** to **Use** in **Setting** → **SERVER**, you can see additional options below. Please see **Server & device encryption key manual management**.
+**설정** → **서버**에서 **장치와 보안 통신**을 **사용**으로 설정하면 다음과 같은 추가 옵션이 나타납니다. **서버 및 장치 암호화 키 수동 관리**를 확인하세요.
 
 <Image src='/img/how-to/biostar2_secure_tamper_5.png' width='1000' alone />
 
-If you change **Server & device encryption key manual management** into **Use**, you can see below warning message.
+**서버 및 장치 암호화 키 수동 관리**를 **사용**으로 변경하면 다음 경고 메시지가 나타납니다.
 
-Please note that, if you configure this setting, the function **Secure Tamper** will be applied automatically. Before you apply this setting, please be careful.
+이 설정을 적용하면 **보안 탬퍼** 기능이 자동으로 적용되므로 주의하세요.
 
 <Image src='/img/how-to/biostar2_secure_tamper_7.png' width='400' alone />

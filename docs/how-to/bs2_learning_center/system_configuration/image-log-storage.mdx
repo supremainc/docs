@@ -1,77 +1,77 @@
-# Image Log Storage Path and Auto Saving
+# 이미지 로그 저장 경로 및 자동 저장 설정하기
 
-Starting from BioStar 2 version2.7.2, user can pre-configure the image log storage path and auto-saving without having to view or check logs from the monitoring menu.
+BioStar 2 버전 2.7.2부터는 모니터링 메뉴에서 로그를 보거나 확인하지 않아도 이미지 로그 저장 경로와 자동 저장을 미리 설정할 수 있습니다.
 
-1. Configure the image log storage path.
+1. 이미지 로그 저장 경로를 설정하세요.
 
-   * Log in to **BioStar 2** → **Settings** → **Image Log** → **Storage Path Settings**.
+   * **BioStar 2**에 로그인한 후 **설정** → **이미지 로그** → **저장 경로 설정**으로 이동하세요.
 
       <Image src='/img/how-to/2-1.png' width='1000' alone />
 
-   * Configure the image log file path as below. Default value is `.\imagelog\`.
+   * 아래와 같이 이미지 로그 파일 경로를 설정하세요. 기본값은 `.\imagelog\`입니다.
 
    :::caution
 
-   Some of symbols (`/` `*` `?` `"` `<` `>` `|`) cannot be supported to set image log file path.
+   이미지 로그 파일 경로에는 일부 기호(`/` `*` `?` `"` `<` `>` `|`)를 사용할 수 없습니다.
 
    :::
 
    <Image src='/img/how-to/2-2.png' width='600' alone />
 
-1. Enable image log feature from the device.
+1. 장치에서 이미지 로그 기능을 활성화하세요.
 
-   * Register the device on your device list.
+   * 장치 목록에 장치를 등록하세요.
 
-   * Go to **Device** → (Selected Device) → **Advanced** → **Image Log** → enable **Image Log** → click **Apply** button on the bottom.
+   * **장치** → (선택한 장치) → **고급** → **이미지 로그**로 이동하여 **이미지 로그**를 활성화한 후 하단의 **적용** 버튼을 클릭하세요.
 
    <Image src='/img/how-to/2-3.png' width='1000' alone />
 
    :::info
 
-   Image log requires picture taking; not all SUPREMA devices support the image log feature. If your device has a camera for facial authentication, you can use the image log feature guided as below.
+   이미지 로그는 사진 촬영이 필요하므로 모든 슈프리마 장치에서 지원하지는 않습니다. 얼굴 인증용 카메라가 있는 장치라면 아래 안내에 따라 이미지 로그 기능을 사용할 수 있습니다.
 
    :::
 
-1. Check your image log saved correctly.
+1. 이미지 로그가 제대로 저장되었는지 확인하세요.
 
-   * Go to **Monitoring** → **Real-Time Log**.
+   * **모니터링** → **실시간 로그**로 이동하세요.
 
-   * Shown below sample: configure to save an image log when 1:1 authentication succeeded.
+   * 아래 예시는 1:1 인증 성공 시 이미지 로그를 저장하도록 설정한 경우입니다.
 
-   Go through the card authentication process and check the image log saved on the left below.
+   카드 인증을 진행한 후 왼쪽 아래에 저장된 이미지 로그를 확인하세요.
 
    <Image src='/img/how-to/2-4.png' width='1000' alone />
 
-   * When the image log is captured, the image automatically gets saved in image log file path which you configured in **Settings** → **Image Log** → **Storage Path Settings**.
+   * 이미지 로그가 촬영되면 이미지는 **설정** → **이미지 로그** → **저장 경로 설정**에서 지정한 이미지 로그 파일 경로에 자동으로 저장됩니다.
 
-   * Following sample is configured as `.\imagelog\`. Image file is saved under the '(device ID) folder'.
+   * 아래 예시는 경로를 `.\imagelog\`로 설정한 경우입니다. 이미지 파일은 '(장치 ID) 폴더'에 저장됩니다.
 
       <Image src='/img/how-to/2-5.png' width='600' alone />
 
-1. Image log auto saving without viewing or checking logs from the monitoring.
+1. 모니터링에서 로그를 보거나 확인하지 않아도 이미지 로그가 자동 저장됩니다.
 
-   * Even though your device is not connected to BioStar 2 server, or you were not checking all image logs through the monitoring page, image logs are saved automatically.
+   * 장치가 BioStar 2 서버에 연결되어 있지 않거나 모니터링 페이지에서 모든 이미지 로그를 확인하지 않았더라도 이미지 로그는 자동으로 저장됩니다.
 
-   * Case 1: did not check the image log, the log will be saved at the image log file path: If your device is connected with BioStar 2, but you did not check the image log, the log will be saved at the image log file path which you configured in **Settings** → **Image Log** → **Storage Path Settings**.
+   * 사례 1: 이미지 로그를 확인하지 않아도 이미지 로그 파일 경로에 저장됩니다. 장치가 BioStar 2에 연결되어 있지만 이미지 로그를 확인하지 않았다면, 로그는 **설정** → **이미지 로그** → **저장 경로 설정**에서 지정한 이미지 로그 파일 경로에 저장됩니다.
 
-   * Case 2: If your device is not connected with BioStar 2, image logs will be stored in the device and will be automatically saved at the image log file path.
+   * 사례 2: 장치가 BioStar 2에 연결되어 있지 않으면 이미지 로그는 장치에 저장되었다가 이미지 로그 파일 경로에 자동으로 저장됩니다.
 
-   1. Your device saved the image log when specific events happened, such as 1:1 authentication succeed, 1:N authentication succeed, etc. 
+   1. 장치는 1:1 인증 성공, 1:N 인증 성공 등 특정 이벤트가 발생하면 이미지 로그를 저장합니다. 
 
-   1. You need to add your device on your device tree. 
+   1. 장치 트리에 장치를 추가해야 합니다. 
 
       <Image src='/img/how-to/2-6.png' width='1000' alone />
 
-   1. Sync your device with BioStar 2 server. If your device does not get a sync, please do manually as below. 
+   1. 장치를 BioStar 2 서버와 동기화하세요. 장치가 동기화되지 않으면 아래와 같이 직접 동기화하세요. 
 
       <Image src='/img/how-to/2-7.png' width='1000' alone />
 
-   1. When device gets in sync, check the saved image logs as below. (Image log in the blue box is the old one, and in the red box is the new one.) 
+   1. 장치가 동기화되면 아래와 같이 저장된 이미지 로그를 확인하세요. (파란색 상자는 이전 이미지 로그, 빨간색 상자는 새 이미지 로그입니다.) 
 
       <Image src='/img/how-to/2-8.png' width='600' alone />
 
    :::info
 
-   Capability limitations of saved image logs is different for each device. Please double-check and confirm the limitation of your device from the User Guide Manual.
+   저장할 수 있는 이미지 로그 용량은 장치마다 다릅니다. 사용 중인 장치의 사용자 가이드에서 제한 사항을 확인하세요.
 
    :::

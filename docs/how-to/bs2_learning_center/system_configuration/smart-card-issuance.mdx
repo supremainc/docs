@@ -1,105 +1,105 @@
-# How to issue smart cards
+# 스마트 카드 발급하기
 
-The BioStar 2 system is designed to authenticate users by matching the authentication templates stored inside the device with their fingerprint templates. However, there are needs for securing personal information such as fingerprint templates. In BioStar 2, the administrator can use a concept called smart card which will allow issuing cards to store users' fingerprint templates inside the card and they carry it around for authentication. This will lead to a more secure environment since the devices don't need to hold the user information inside them.
+BioStar 2 시스템은 장치에 저장된 인증 템플릿과 사용자의 지문 템플릿을 매칭하여 사용자를 인증하도록 설계되어 있습니다. 하지만 지문 템플릿과 같은 개인 정보를 보호해야 할 필요가 있습니다. BioStar 2에서 관리자는 스마트 카드를 사용해 사용자의 지문 템플릿을 카드에 저장하여 발급할 수 있으며, 사용자는 이 카드를 가지고 다니며 인증에 사용합니다. 장치에 사용자 정보를 저장할 필요가 없으므로 더 안전한 환경을 구축할 수 있습니다.
 
-To issue a smart card, such as Access on Card or Secure Credential card, you will have to configure the smart card format first and apply it to the device.
+Access on Card나 Secure Credential 카드와 같은 스마트 카드를 발급하려면 먼저 스마트 카드 포맷을 설정하고 장치에 적용해야 합니다.
 
 :::info
 
-* While Access on Card doesn't need any user information transferred to the device, Secure Credential Card needs basic user information stored inside the device.
+* Access on Card는 장치에 사용자 정보를 전송할 필요가 없지만, Secure Credential 카드는 장치에 기본 사용자 정보가 저장되어 있어야 합니다.
 
-   Secure Credential Card is used when only to store the fingerprint template inside the card. 
+   Secure Credential 카드는 카드에 지문 템플릿만 저장할 때 사용합니다. 
 
-* To delete the user fingerprint template information from BioStar 2 DB after writing Access On Card, enable **Delete personal & credential data when issuing an AoC**.
+* Access On Card를 쓴 후 BioStar 2 데이터베이스에서 사용자 지문 템플릿 정보를 삭제하려면 **AoC 발급 시 개인 정보 및 크리덴셜 데이터 삭제**를 활성화하세요.
 
-   * Direction: **Settings** → **Server** → **Delete personal & credential data when issuing an AoC**
+   * 위치: **설정** → **서버** → **AoC 발급 시 개인 정보 및 크리덴셜 데이터 삭제**
 
-* In addition, please disable **Automatic User Synchronization**. If not, the BioStar 2 server will synchronize the user information to the connected devices automatically.
+* 또한 **사용자 자동 동기화**를 비활성화하세요. 비활성화하지 않으면 BioStar 2 서버가 연결된 장치로 사용자 정보를 자동으로 동기화합니다.
 
-* To understand the benefits and differences between the two smart cards, refer to the following link [FAQ](http://support.supremainc.com/solution/articles/24000015986--biostar-2-difference-between-secure-credential-and-access-on-card-smart-card-).
+* 두 스마트 카드의 장점과 차이점은 다음 링크를 참고하세요. [FAQ](http://support.supremainc.com/solution/articles/24000015986--biostar-2-difference-between-secure-credential-and-access-on-card-smart-card-)
 
 :::
 
-## Configuring a smart card format
+## 스마트 카드 포맷 설정하기
 
-1. Go to **Settings** → **Card Format** → **Add Smart Card**.
+1. **설정** → **카드 포맷** → **스마트 카드 추가**로 이동하세요.
 
    <Image src='/img/how-to/sc001.png' width='600' alone />
 
-1. Enter the name of the smart card format. There are 4 types of cards supported for the AoC card and the SC card, Mifare, iClass, DESFire, and iClass Seos (added in BioStar 2.6). Select the card that will be used for the smart card.
+1. 스마트 카드 포맷의 이름을 입력하세요. AoC 카드와 SC 카드에는 Mifare, iClass, DESFire, iClass Seos(BioStar 2.6에서 추가) 등 4가지 카드를 지원합니다. 스마트 카드로 사용할 카드를 선택하세요.
 
    <Image src='/img/how-to/2x_sc_seos_support_01.png' width='1000' alone />
 
    :::info
 
-   * You can use hexadecimal Keys starting in BioStar 2.6. Refer to the [How to Configure Hexadecimal Card Key](hexadecimal-card-key).
+   * BioStar 2.6부터 16진수 키를 사용할 수 있습니다. [16진수 카드 키 설정하기](hexadecimal-card-key)를 참고하세요.
 
-   * DESFire card supports one of two types of encryption methods.
+   * DESFire 카드는 다음 두 가지 암호화 방식 중 하나를 지원합니다.
 
-      * DES/3DES(Default)
+      * DES/3DES(기본값)
 
-      * AES(Optional)
+      * AES(선택 사항)
 
-   * Refer to the [FAQ article](http://support.supremainc.com/solution/articles/24000016523--biostar-2-do-suprema-devices-support-elite-key-seos-cards-) to check which devices/firmware support SEOS cards. 
+   * SEOS 카드를 지원하는 장치/펌웨어는 [FAQ 문서](http://support.supremainc.com/solution/articles/24000016523--biostar-2-do-suprema-devices-support-elite-key-seos-cards-)를 참고하세요. 
 
    :::
 
-1. You can select to use up to 2 card keys for the card. To use the Secondary Key, you will have to activate it first. Check the checkbox if you need to use the key.
+1. 카드에 사용할 카드 키를 최대 2개까지 선택할 수 있습니다. 보조 키를 사용하려면 먼저 활성화해야 합니다. 키를 사용하려면 확인란을 선택하세요.
 
    :::info
 
-   If you're trying to write a key to a blank card without a key, configure the primary key and turn on the secondary key but leave the secondary key blank.
+   키가 없는 빈 카드에 키를 쓰려면 기본 키를 설정하고 보조 키를 켜되 보조 키는 비워 두세요.
 
    <Image src='/img/how-to/2x_sc_smart_card_blank.png' width='1000' alone /> 
 
    :::
 
-1. You can configure how many templates you want to store inside the card and which block to start storing the information on. You can also configure the template size, if you don't have enough space on the card to fit the template.
+1. 카드에 저장할 템플릿 수와 정보 저장을 시작할 블록을 설정할 수 있습니다. 카드에 템플릿을 저장할 공간이 부족하면 템플릿 크기도 설정할 수 있습니다.
 
    <Image src='/img/how-to/sc004.png' width='1000' alone />
 
-## Applying the configured smart card format to the devices
+## 설정한 스마트 카드 포맷을 장치에 적용하기
 
-To make the device read the smart cards, you will have to set the device to have the smart card format.
+장치가 스마트 카드를 읽게 하려면 장치에 스마트 카드 포맷을 설정해야 합니다.
 
-1. Go to **Device** → **Select the device** → **Authentication Tab** → **Card ID Format**.
+1. **장치** → **장치 선택** → **인증 탭** → **카드 ID 포맷**으로 이동하세요.
 
-1. You will find the smart card format layout menu. Select the layout that you want to apply.
+1. 스마트 카드 포맷 레이아웃 메뉴에서 적용할 레이아웃을 선택하세요.
 
 <Image src='/img/how-to/sc005.png' width='500' alone />
 
-## Formatting a card
+## 카드 포맷하기
 
-The card needs to be formatted before being used as a smart card. The card information stored in the blocks will be deleted.
+카드를 스마트 카드로 사용하려면 먼저 포맷해야 합니다. 블록에 저장된 카드 정보는 삭제됩니다.
 
-1. Go to **User** → **Select a user** → **+ Card**.
+1. **사용자** → **사용자 선택** → **+ 카드**로 이동하세요.
 
    <Image src='/img/how-to/sc006.png' width='500' alone />
 
-1. Select **Read Card** from the **Card Type** menu.
+1. **카드 유형** 메뉴에서 **카드 읽기**를 선택하세요.
 
    <Image src='/img/how-to/sc007.png' width='700' alone />
 
-1. Select the device to format the card.
+1. 카드를 포맷할 장치를 선택하세요.
 
-1. Click **Format Card** and place the card on the device. If the format is successfully done, you will hear a sound from the device.
+1. **카드 포맷**을 클릭하고 장치에 카드를 대세요. 포맷이 완료되면 장치에서 소리가 납니다.
 
-## Issuing a smart card
+## 스마트 카드 발급하기
 
-1. From the same screen, please change the **Card Type** to **Enroll Smart Card**.
+1. 같은 화면에서 **카드 유형**을 **스마트 카드 등록**으로 변경하세요.
 
    <Image src='/img/how-to/sc009.png' width='700' alone />
 
-1. Select the device to enroll the smart card.
+1. 스마트 카드를 등록할 장치를 선택하세요.
 
-1. Select the smart card type. Access on Card and Secure Credential Card is supported.
+1. 스마트 카드 유형을 선택하세요. Access on Card와 Secure Credential 카드를 지원합니다.
 
-   1. The Access on Card will use the user ID same for the secure ID.
+   1. Access on Card는 사용자 ID를 보안 ID로 사용합니다.
 
-   1. The Secure Credential Card's secure ID can be modified.
+   1. Secure Credential 카드는 보안 ID를 수정할 수 있습니다.
 
-1. Select the fingerprint template to be written on the card. For example, click the **1st** button to select the 1st template to be written on the card. The template will get highlighted. A fingerprint must be added first to use the template.
+1. 카드에 쓸 지문 템플릿을 선택하세요. 예를 들어, **1번째** 버튼을 클릭하면 첫 번째 템플릿이 카드에 쓰이도록 선택됩니다. 선택한 템플릿은 강조 표시됩니다. 템플릿을 사용하려면 먼저 지문을 추가해야 합니다.
 
    <Image src='/img/how-to/sc010.png' width='700' alone />
 
-1. Click the **Write Smart Card** button.
+1. **스마트 카드 쓰기** 버튼을 클릭하세요.

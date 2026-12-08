@@ -1,128 +1,128 @@
-# How to export and import users
+# 사용자 내보내기 및 가져오기
 
-In BioStar 2 you can import users in bulk with their basic user information such as user name, user ID, card ID and etc.
+BioStar 2에서는 사용자 이름, 사용자 ID, 카드 ID 등 기본 사용자 정보와 함께 사용자를 일괄로 가져올 수 있습니다.
 
-You can export the user information in BioStar 2 in a CSV file and you can import them using CSV file as well.
+BioStar 2의 사용자 정보를 CSV 파일로 내보낼 수 있으며, CSV 파일을 사용해 가져올 수도 있습니다.
 
 :::info
 
-* CSV import does not allow you to import user fingerprint template. 
+* CSV 가져오기로는 사용자 지문 템플릿을 가져올 수 없습니다. 
 
-* CSV Import supports Batch Registration of Visual Face. Check the article below: [Supports Batch Registration of Visual Face Using CSV Import](csv-visual-face-batch)
+* CSV 가져오기는 비주얼 페이스 일괄 등록을 지원합니다. 다음 문서를 참고하세요. [CSV 가져오기로 비주얼 페이스 일괄 등록하기](csv-visual-face-batch)
 
-* CSV Import supports Mobile Access Card Enrollment. Check the article below: [Issuing Suprema Mobile Access Cards via BioStar 2 User CSV Import](csv-mobile-access-card)
+* CSV 가져오기는 모바일 출입 카드 등록을 지원합니다. 다음 문서를 참고하세요. [BioStar 2 사용자 CSV 가져오기로 Suprema Mobile Access 카드 발급하기](csv-mobile-access-card)
 
 :::
 
-Starting in BioStar 2.3, the CSV import feature was improved to have the following features:
+BioStar 2.3부터 CSV 가져오기 기능에 다음 기능이 추가되었습니다.
 
-1. Mapping of the columns.
+1. 열 매핑
 
-1. Option to preserve or overwrite users with same user ID.
+1. 사용자 ID가 같은 사용자를 유지하거나 덮어쓰는 옵션
 
-1. Error Output when import fails.
+1. 가져오기 실패 시 오류 출력
 
    :::info
 
-   Outputs the row that failed to import.
+   가져오기에 실패한 행을 출력합니다.
 
    :::
 
-## Exporting Users
+## 사용자 내보내기
 
-1. Click on the **USER** menu.
+1. **사용자** 메뉴를 클릭하세요.
 
-1. Select a user or multiple users to export.
+1. 내보낼 사용자를 한 명 이상 선택하세요.
 
    :::info
 
-   If you want to export all users in the server, click on the dropdown button and click **Select All**.
+   서버의 모든 사용자를 내보내려면 드롭다운 버튼을 클릭하고 **모두 선택**을 클릭하세요.
 
    <Image src='/img/how-to/2x_sc_csv_import_export_001.png' width='200' alone /> 
 
    :::
 
-1. Click on <IcMoreW/> below the user search bar.
+1. 사용자 검색창 아래의 <IcMoreW/>를 클릭하세요.
 
-1. Click **CSV Export**.
+1. **CSV 내보내기**를 클릭하세요.
 
    <Image src='/img/how-to/2x_sc_csv_import_export_002.png' width='200' alone />
 
-1. The csv file is stored in your Windows **Downloads** folder.
+1. CSV 파일은 Windows의 **다운로드** 폴더에 저장됩니다.
 
    <Image src='/img/how-to/2x_sc_csv_import_export_003.png' width='150' alone />
 
-## Sorting Before Exporting
+## 내보내기 전에 정렬하기
 
-You can click on the column names to **sort** the values by them. When you export them after sorting, the excel data are sorted as it's sorted on BioStar 2.
+열 이름을 클릭하면 해당 열을 기준으로 값을 **정렬**할 수 있습니다. 정렬한 후 내보내면 Excel 데이터도 BioStar 2에서 정렬한 순서대로 정렬됩니다.
 
 <Image src='/img/how-to/2x_sc_csv_import_export_009.png' width='1000' alone />
 
-## Importing Users
+## 사용자 가져오기
 
-The best method to know the import format is to export a user first.
+가져오기 형식을 확인하는 가장 좋은 방법은 먼저 사용자를 내보내 보는 것입니다.
 
-See the instructions above to export a user.
+사용자를 내보내는 방법은 위의 안내를 참고하세요.
 
-You can open a .csv file with any text editing tool or a program like Microsoft Excel.
+.csv 파일은 아무 텍스트 편집기나 Microsoft Excel 같은 프로그램으로 열 수 있습니다.
 
-The columns are separated with commas so it may be hard to read with a basic text editor.
+열이 쉼표로 구분되어 있어 일반 텍스트 편집기에서는 읽기 어려울 수 있습니다.
 
-However a program such as Microsoft Excel shows separate columns so it is easier to edit in such programs.
+Microsoft Excel 같은 프로그램에서는 열이 분리되어 표시되므로 편집하기가 더 쉽습니다.
 
-1. Export a user from BioStar 2 as shown in the instruction above.
+1. 위의 안내에 따라 BioStar 2에서 사용자를 내보내세요.
 
-1. Open the file with Windows Excel (or you can use any text editing tool).
+1. Windows Excel(또는 아무 텍스트 편집기)로 파일을 여세요.
 
-1. To add new users, use the same format to add extra rows.
+1. 새 사용자를 추가하려면 같은 형식으로 행을 추가하세요.
 
    <Image src='/img/how-to/2x_sc_csv_import_export_004.png' width='900' alone />
 
-1. Remember to save the file format as a .csv file (separated with commas) and not a `.txt` or excel file.
+1. 파일을 `.txt`나 Excel 파일이 아닌 .csv 파일(쉼표로 구분) 형식으로 저장하세요.
 
    <Image src='/img/how-to/2x_sc_csv_import_export_005.png' width='600' alone />
 
    :::info
 
-   * If you enter the user information in a language other than English or Korean, save the CSV file in UTF-8 format.
+   * 영어나 한국어가 아닌 언어로 사용자 정보를 입력했다면 CSV 파일을 UTF-8 형식으로 저장하세요.
 
-   * Supports DD/MM/YYYY format, Date format does not support MM/DD/YYYY format
+   * 날짜 형식은 DD/MM/YYYY를 지원하며, MM/DD/YYYY 형식은 지원하지 않습니다.
 
-   * If there are additional columns in the CSV file other than the basic user columns, BioStar 2 will fail to import the CSV file. 
+   * CSV 파일에 기본 사용자 열 외에 다른 열이 있으면 BioStar 2에서 CSV 파일을 가져오지 못합니다. 
 
    :::
 
-1. Go to the **USER** tab in BioStar 2.
+1. BioStar 2에서 **사용자** 탭으로 이동하세요.
 
-1. Click on <IcMoreW/>.
+1. <IcMoreW/>를 클릭하세요.
 
-1. Click **CSV Import**.
+1. **CSV 가져오기**를 클릭하세요.
 
    <Image src='/img/how-to/2x_sc_csv_import_export_006.png' width='150' alone />
 
-1. Select your file in your local PC and click **Next**.
+1. 로컬 PC에서 파일을 선택하고 **다음**을 클릭하세요.
 
-1. Check that the columns are set properly. The CSV Field name should match the User Data Field name if you used a csv format that was exported from BioStar 2.
+1. 열이 올바르게 설정되었는지 확인하세요. BioStar 2에서 내보낸 CSV 형식을 사용했다면 CSV 필드 이름과 사용자 데이터 필드 이름이 일치해야 합니다.
 
-1. Select an option for cases where the same ID exists in BioStar 2.
+1. BioStar 2에 같은 ID가 있을 때 적용할 옵션을 선택하세요.
 
    <Image src='/img/how-to/2x_sc_csv_import_export_007.png' width='400' alone />
 
-1. Click **Next**.
+1. **다음**을 클릭하세요.
 
    :::info
 
-   If an error occurs a popup message will appear that will allow you to download a file.
+   오류가 발생하면 파일을 다운로드할 수 있는 팝업 메시지가 나타납니다.
 
-   When you download this file, it will hold the row that failed to upload.
+   이 파일을 다운로드하면 업로드에 실패한 행이 들어 있습니다.
 
-   Check the content to see if there are any issue in those rows.
+   내용을 확인하여 해당 행에 문제가 있는지 살펴보세요.
 
    <Image src='/img/how-to/2x_sc_csv_import_export_008.png' width='300' alone /> 
 
    :::
 
-## Video Demo
+## 동영상 데모
 
 <video controls width="100%">
    <source src="https://supremadocs.blob.core.windows.net/mov/2x_sc_how_to_export_and_import_users.mp4" type="video/mp4" />

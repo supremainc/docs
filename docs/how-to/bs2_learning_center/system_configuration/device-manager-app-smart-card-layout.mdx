@@ -1,78 +1,78 @@
-# How to Use Custom Smart Card Layout on Suprema Device Manager App
+# Suprema Device Manager 앱에서 사용자 정의 스마트 카드 레이아웃 사용하기
 
-* Suprema Device Manager: v1.1.8 or above (Android OS)
+* Suprema Device Manager: v1.1.8 이상(Android OS)
 
-* XPass D2: v1.7.1 or above
+* XPass D2: v1.7.1 이상
 
-## What is Suprema Device Manager?
+## Suprema Device Manager란?
 
-* This app is an application that allows you to check or change the settings of XPass 2 and XPass D2 and upgrade firmware. This application can be installed and used on users' mobile devices.
+* XPass 2와 XPass D2의 설정을 확인하거나 변경하고 펌웨어를 업그레이드할 수 있는 애플리케이션입니다. 사용자의 모바일 기기에 설치하여 사용할 수 있습니다.
 
-* [How to use Suprema Device Manager App](device-manager-app)
+* [Suprema Device Manager App 사용하기](device-manager-app)
 
-## What is the Custom Smart Card, and why do you need this feature?
+## 사용자 정의 스마트 카드란 무엇이며 왜 필요한가요?
 
-* Among the cases where a third-party system is integrated with BioStar 2/Suprema devices, there are cases where the Suprema device needs to read a smart card issued by a third-party system other than BioStar 2. We added the Custom Smart Card Layout function on BioStar 2 and Suprema Device Manager to support some of these cases.
+* 타사 시스템을 BioStar 2나 슈프리마 장치와 연동할 때, 슈프리마 장치에서 BioStar 2가 아닌 타사 시스템에서 발급한 스마트 카드를 읽어야 하는 경우가 있습니다. 이러한 경우 중 일부를 지원하기 위해 BioStar 2와 Suprema Device Manager에 사용자 정의 스마트 카드 레이아웃 기능을 추가했습니다.
 
-* This article explains using the Suprema Device Manager app and the XPass D2 case.
-
-:::info
-
-* For an introduction to the Custom Smart Card Layout function of BioStar 2, please refer to the following article.
-
-* Relevant Article: [How to Setup Custom Smart Card Layout](https://support.supremainc.com/en/support/solutions/articles/24000087955)
-
-:::
-
-## Cases where Custom Smart Card Layout needs to be set up through Suprema Device Manager
-
-1. When XPass D2 is used as a dummy reader for a 3rd party device.
-
-1. When it is difficult to change XPass D2 settings through BioStar 2.
-
-## Preparations
-
-* Suprema Device Manager app (supported on Android OS)
-
-* XPass D2 with v1.7.1 firmware
+* 이 문서에서는 Suprema Device Manager 앱과 XPass D2를 사용하는 예를 설명합니다.
 
 :::info
 
-* If the firmware of your device is not v1.7.1, you can also upgrade the firmware through the Suprema Device Manager app (However, you must save the firmware on your mobile device).
+* BioStar 2의 사용자 정의 스마트 카드 레이아웃 기능 소개는 다음 문서를 참고하세요.
 
-* Refer to the linked document to understand how to upgrade XPass D2 firmware through the Surpema Device Manager app. [How to use Suprema Device Manager App](device-manager-app)
+* 관련 문서: [How to Setup Custom Smart Card Layout](https://support.supremainc.com/en/support/solutions/articles/24000087955)
 
 :::
 
-## Precautions
+## Suprema Device Manager에서 사용자 정의 스마트 카드 레이아웃을 설정해야 하는 경우
 
-* Custom Smart Cards function only supports two types: MIFARE and DESFire.
+1. XPass D2를 타사 장치의 더미 리더로 사용할 때
 
-* The customer needs to contact the Suprema team to receive consultation except for the above card types.
+1. BioStar 2에서 XPass D2 설정을 변경하기 어려울 때
+
+## 사전 준비
+
+* Suprema Device Manager 앱(Android OS 지원)
+
+* 펌웨어 v1.7.1이 설치된 XPass D2
+
+:::info
+
+* 장치의 펌웨어가 v1.7.1이 아니라면 Suprema Device Manager 앱에서 펌웨어를 업그레이드할 수도 있습니다. (단, 펌웨어 파일을 모바일 기기에 저장해 두어야 합니다.)
+
+* Suprema Device Manager 앱에서 XPass D2 펌웨어를 업그레이드하는 방법은 다음 문서를 참고하세요. [Suprema Device Manager App 사용하기](device-manager-app)
+
+:::
+
+## 주의 사항
+
+* 사용자 정의 스마트 카드 기능은 MIFARE와 DESFire 두 가지 유형만 지원합니다.
+
+* 위 카드 유형 이외의 카드는 슈프리마 팀에 문의하여 상담을 받아야 합니다.
 
    :::info
 
-   * Contact Suprema Sales ([Link](https://www.supremainc.com/en/about/contact-us.asp))
+   * 슈프리마 영업팀 문의([링크](https://www.supremainc.com/en/about/contact-us.asp))
 
-   * Contact Suprema Tech team ([Link](https://www.supremainc.com/en/support/main.asp))
+   * 슈프리마 기술팀 문의([링크](https://www.supremainc.com/en/support/main.asp))
 
    :::
 
-* Support only Binary data type.
+* Binary 데이터 유형만 지원합니다.
 
-* The customer needs to contact the Suprema team to receive consultation except for the above data type. Please refer to the contact info above.
+* 위 데이터 유형 이외의 유형은 슈프리마 팀에 문의하여 상담을 받아야 합니다. 위 연락처를 참고하세요.
 
-* Can configure the Byte order: MSB or LSB.
+* 바이트 순서를 MSB 또는 LSB로 설정할 수 있습니다.
 
    :::caution
 
-   * This is NOT the card with BIOMETRIC.
+   * 생체 정보가 포함된 카드가 **아닙니다**.
 
-   * The original Smart Card Layout function name has been changed to **Suprema Smart Card Layout**.
+   * 기존 스마트 카드 레이아웃 기능의 이름이 **슈프리마 스마트 카드 레이아웃**으로 변경되었습니다.
 
    :::
 
-### Steps 1 - 4 are the same for both MIFARE and DESFire cases
+### 1~4단계는 MIFARE와 DESFire 모두 같습니다
 
 <Image src='/img/how-to/devicemanagercustomsmart1.png' className='none' width='1000' alone />
 
@@ -80,6 +80,6 @@
 
    <Image src='/img/how-to/devicemanagercustomsmart2.png' className='none' width='1000' alone />
 
-1. DESFire & DESFIre Advanced
+1. DESFire & DESFire Advanced
 
    <Image src='/img/how-to/devicemanagercustomsmart3.png' className='none' width='1000' alone />

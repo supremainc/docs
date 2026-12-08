@@ -1,26 +1,26 @@
-# What is OSDP?
+# OSDP 개요
 
-## OSDP (Open Supervised Device Protocol)?
+## OSDP(Open Supervised Device Protocol)란?
 
-The AC industry has been using Wiegand interface to communicate between two different manufacturer's readers and control panels for years now. However, due to its limitation on maximum data size and only one way communication direction, only simple card serial numbers can be used, and it's necessary to run two different systems at the same time. With this background, OSDP was created to make an access control system industry to use RS485 standard protocol which is capable of handling larger data size in bidirectional two way communication. Especially, as OSDP enables to transmit biometric data, it's possible to connect Suprema devices to 3rd party controller panels which supports OSDP and biometric data management and create one single system.
+출입 통제 업계는 오랫동안 서로 다른 제조사의 리더와 컨트롤 패널 간 통신에 Wiegand 인터페이스를 사용해 왔습니다. 그러나 Wiegand는 최대 데이터 크기에 제한이 있고 단방향으로만 통신하기 때문에 단순한 카드 일련번호만 사용할 수 있으며, 두 개의 서로 다른 시스템을 동시에 운영해야 합니다. 이러한 배경에서 OSDP는 출입 통제 시스템 업계가 더 큰 데이터를 양방향으로 처리할 수 있는 RS485 표준 프로토콜을 사용할 수 있도록 만들어졌습니다. 특히 OSDP는 생체 인식 데이터를 전송할 수 있으므로, OSDP와 생체 인식 데이터 관리를 지원하는 타사 컨트롤 패널에 슈프리마 장치를 연결하여 하나의 시스템으로 구성할 수 있습니다.
 
-| Category | Wiegand | OSDP |
+| 분류 | Wiegand | OSDP |
 |---|:---:|:---:|
-| Reader to Controller | O | O |
-| Controller to Reader | X | O |
-| Beep Control | X | O |
-| LED Control | X | O |
-| Max Data Size | Up to 32 bytes | Up to 1024 bytes |
-| Biometric Data Transfer | X | O |
-| Communication Encryption | X | O |
-| Daisy Chain Cabling | X | O |
+| 리더 → 컨트롤러 | O | O |
+| 컨트롤러 → 리더 | X | O |
+| 비프음 제어 | X | O |
+| LED 제어 | X | O |
+| 최대 데이터 크기 | 최대 32바이트 | 최대 1024바이트 |
+| 생체 인식 데이터 전송 | X | O |
+| 통신 암호화 | X | O |
+| 데이지 체인 배선 | X | O |
 
-* One fingerprint template size is about 384 bytes
+* 지문 템플릿 1개의 크기는 약 384바이트입니다.
 
-## How OSDP handles fingerprint?
+## OSDP의 지문 처리 방식
 
-Through OSDP, it's possible to transmit fingerprint templates from a 3rd party controller to a Suprema device (BioStar 2 compatible devices only). Normally, 3rd party system does not have fingerprint matching feature in the controller, and it's configurable to use 1:1 matching. So, if the controller can store and use OSDP, it can send a fingerprint template for a specific user which is verified by a card input and let a Suprema device make a 1:1 fingerprint matching and transmit its matching result to the controller.
+OSDP를 사용하면 타사 컨트롤러에서 슈프리마 장치(BioStar 2 호환 장치만 해당)로 지문 템플릿을 전송할 수 있습니다. 일반적으로 타사 시스템의 컨트롤러에는 지문 매칭 기능이 없으며, 1:1 매칭을 사용하도록 설정할 수 있습니다. 따라서 컨트롤러가 지문 템플릿을 저장하고 OSDP를 사용할 수 있으면, 카드 입력으로 확인된 특정 사용자의 지문 템플릿을 슈프리마 장치로 보내 1:1 지문 매칭을 수행하게 하고 그 매칭 결과를 컨트롤러로 전송받을 수 있습니다.
 
 <Image src='/img/how-to/osdp4.png' width='600' className='none' alone />
 
-As OSDP specification has been updated several times and it can be interpreted different ways according to each system manufacturer, it's strongly recommended to check the compatibility with Suprema TS team before deploying the system. (Suprema adopted OSDP 2.1.5v.) Also, it's required to set the device to be slave mode to send out HID card data without checking and verifying as bypass. With a Mifare card, it's necessary to configure Wiegand setting to send out card data correctly through RS485 OSDP protocol. This is because HID cards contains their card format data, but Mifare cards don't store such.
+OSDP 규격은 여러 차례 업데이트되었고 시스템 제조사마다 다르게 해석할 수 있으므로, 시스템을 구축하기 전에 슈프리마 기술 지원팀과 호환성을 확인할 것을 적극 권장합니다. (슈프리마는 OSDP 2.1.5v를 채택했습니다.) 또한 HID 카드 데이터를 확인이나 검증 없이 그대로 전달하려면 장치를 슬레이브 모드로 설정해야 합니다. MIFARE 카드를 사용할 때는 RS485 OSDP 프로토콜로 카드 데이터를 올바르게 전송하도록 Wiegand 설정을 구성해야 합니다. HID 카드에는 카드 포맷 데이터가 들어 있지만, MIFARE 카드에는 이러한 데이터가 저장되어 있지 않기 때문입니다.

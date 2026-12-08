@@ -1,148 +1,148 @@
-# How to create T&A settings for organizations with flexible shift
+# 유연 근무 조직의 근태 관리 설정하기
 
-A flexible shift is a shift in which the employee chooses the time they begin and end their workday.
+유연 근무는 직원이 근무 시작 시간과 종료 시간을 직접 선택하는 근무 형태입니다.
 
 :::note
 
-**Employee Scheduling Example: Company B**
+**직원 근무 일정 예시: B사**
 
-* **Day Start time**: 05:00
+* **하루 시작 시간**: 05:00
 
-* **Punch Type**: Worktime will be calculated based on the first and last punch.
+* **기록 유형**: 최초 기록과 최종 기록을 기준으로 근무 시간을 계산합니다.
 
-* **Worktime**: Total hours per day. Employee can start work anytime between 6.00 and 10.00.
+* **근무 시간**: 하루 총 근무 시간 기준. 직원은 6:00~10:00 사이에 언제든지 근무를 시작할 수 있습니다.
 
-* **Overtime**: 1x their regular rate for hours less than 40 in a week, 1.5x their regular rate hours between 40 and 45, 2x their regular rate for hours beyond 45 hours in a week and maximum overtime is 60.
+* **초과 근무**: 주 40시간 미만은 정규 비율의 1배, 40~45시간은 1.5배, 45시간 초과는 2배를 적용하며, 최대 초과 근무 시간은 60시간입니다.
 
-* **Lunchtime**: Automatically deducts one (1) hour from worktime.
+* **점심 시간**: 근무 시간에서 1시간을 자동으로 공제합니다.
 
-* **Breaktime**: Employees are to punch IN/OUT to record their breaktime.
+* **휴식 시간**: 직원이 출근/퇴근을 기록하여 휴식 시간을 기록합니다.
 
-* **Rounding**: All worktimes are rounded to 1 min.
+* **반올림**: 모든 근무 시간은 1분 단위로 반올림합니다.
 
 :::
 
-## Employee Scheduling Example: Company B
+## 직원 근무 일정 예시: B사
 
-1. Go to **Time Attendance** → **Shift** → **Time Code** and create time code. 
+1. **근태 관리** → **근무 일정** → **근태 코드**로 이동하여 근태 코드를 만드세요. 
 
    :::info
 
-   The term **Pay Code** has been changed to **Time Code** in recent versions of BioStar 2.
+   최신 BioStar 2 버전에서는 **급여 코드**(Pay Code)라는 용어가 **근태 코드**로 바뀌었습니다.
 
    :::
 
-   Before we start designing a schedule plan for this work schedule, we need to check what types of Time Code we need to create. Time Codes are used in attendance management and overtime management to specify at what rate employees' worktime should be calculated for different categories of time worked. If you set time rate as 2, BioStar will double the worktime, if you set time rate as 3, the worktime will be normal worktime multiply by 3.
+   이 근무 일정에 맞는 일정 계획을 설계하기 전에 어떤 근태 코드를 만들어야 하는지 확인해야 합니다. 근태 코드는 근태 관리와 초과 근무 관리에서 근무 유형별로 직원의 근무 시간을 어떤 비율로 계산할지 지정하는 데 사용합니다. 시간 비율을 2로 설정하면 BioStar가 근무 시간을 2배로 계산하고, 3으로 설정하면 정규 근무 시간의 3배로 계산합니다.
 
-   For company B, administrator need to create and assign the following Time Codes;
+   B사의 관리자는 다음 근태 코드를 만들고 할당해야 합니다.
 
-   | Time Code Name | Time Code Type | Time Rate | Color | Option |
+   | 근태 코드 이름 | 근태 코드 유형 | 시간 비율 | 색상 | 옵션 |
    | --- | --- | --- | --- | --- |
-   | Regular | Attendance Management | 1 | Red | \- |
-   | Overtime 1.5x | Overtime Management | 1.5 | Green | \- |
-   | Overtime Double | Overtime Management | 2 | Yellow | \- |
-   | Sick Leave | Leave Management | 1 | \- | Worked |
+   | Regular | 근태 관리 | 1 | 빨간색 | \- |
+   | Overtime 1.5x | 초과 근무 관리 | 1.5 | 초록색 | \- |
+   | Overtime Double | 초과 근무 관리 | 2 | 노란색 | \- |
+   | Sick Leave | 휴가 관리 | 1 | \- | 근무 인정 |
 
    <Image src='/img/how-to/flex_shift_1.png' width='1000' alone />
 
    :::info
 
-   There are two options for Leave Management; Worked and Not Worked.
+   휴가 관리에는 근무 인정(Worked)과 근무 불인정(Not Worked)의 두 가지 옵션이 있습니다.
 
-   * Worked Leave is time off from work that employees can use without losing worktime.
+   * 근무 인정 휴가는 근무 시간을 잃지 않고 사용할 수 있는 휴가입니다.
 
-   * Not Worked is time off from work that employees can use while losing worktime. 
+   * 근무 불인정 휴가는 근무 시간이 차감되는 휴가입니다. 
 
    :::
 
-1. Go to **Time Attendance** → **Shift** → **Shift** and create shift.
+1. **근태 관리** → **근무 일정** → **근무 일정**으로 이동하여 근무 일정을 만드세요.
 
    :::info
 
-   Shift types are used to distinguish whether the worktime is fixed or allow employees to alter workday start and finish times.
+   근무 일정 유형은 근무 시간이 고정되어 있는지, 직원이 근무 시작 및 종료 시간을 조정할 수 있는지를 구분합니다.
 
    :::
 
-1. Set Type as **Flexible**, Day start time as **05:00** and allow **First check-in & Last check-out** option.
+1. 유형을 **유연**으로, 하루 시작 시간을 **05:00**으로 설정하고 **최초 출근 & 최종 퇴근** 옵션을 허용하세요.
 
    <Image src='/img/how-to/flex_shift_2.png' width='400' alone />
 
    :::info
 
-   * Company B allow greater flexibility in choosing the actual times employee arrive and leave the work place.
+   * B사는 직원이 실제 출근 및 퇴근 시간을 더 유연하게 선택할 수 있도록 허용합니다.
 
-   * The daily 24 hour schedules cycles from this day start time.
+   * 하루 24시간 일정은 이 하루 시작 시간을 기준으로 반복됩니다.
 
-   * The first and last event of the day will be considered as **Check-In** and **Check-Out**. This option is beneficial for devices without T&A keys.
+   * 하루의 첫 번째 이벤트와 마지막 이벤트를 각각 **출근**과 **퇴근**으로 간주합니다. 이 옵션은 근태 키가 없는 장치에 유용합니다.
 
-   * Employees to work an eight hour shift that typically begins between 6:00 and 10:00am and ends between 3:00 and 6:00pm.
+   * 직원은 하루 8시간 근무하며, 일반적으로 오전 6:00~10:00 사이에 근무를 시작하고 오후 3:00~6:00 사이에 근무를 마칩니다.
 
    :::
 
-1. Go to **Options** and select a **Regular** Time Code from a dropdown list.
+1. **옵션**으로 이동하여 드롭다운 목록에서 **Regular** 근태 코드를 선택하세요.
 
-1. Set **Punch in Time Limit** to 10:00 am. **Punch in Time Limit** prevent employees from clocking in later than their scheduled shift.
+1. **출근 시간 제한**(Punch in Time Limit)을 오전 10:00로 설정하세요. **출근 시간 제한**은 직원이 예정된 근무 일정보다 늦게 출근 기록을 하지 못하도록 합니다.
 
    <Image src='/img/how-to/flex_shift_3.png' width='900' alone />
 
    :::info
 
-   * The minimum period for meal will be 1 hour (60 minutes) which will be automatically deducted from total worktime, regardless of whether the full 1 hour (60 minutes) is taken or not.
+   * 최소 식사 시간은 1시간(60분)이며, 실제로 1시간(60분)을 모두 사용했는지와 관계없이 총 근무 시간에서 자동으로 공제됩니다.
 
-   * Employees can punch in/out to record their breaktime.
+   * 직원은 출근/퇴근을 기록하여 휴식 시간을 기록할 수 있습니다.
 
    :::
 
-1. Go to **Rounding** and set shift unit (min) as **1**.
+1. **반올림**으로 이동하여 근무 일정 단위(분)를 **1**로 설정하세요.
 
-   * Rounding means that worktime are rounded to a specific minutes intervals. We highly recommend using a unit that is even fraction of an hour such as ½ hour (30 minutes) or ¼ hour (15 minutes).
+   * 반올림은 근무 시간을 특정 분 단위로 맞추는 기능입니다. ½시간(30분)이나 ¼시간(15분)처럼 1시간을 균등하게 나누는 단위를 사용하는 것을 권장합니다.
 
-   * The point specifies the threshold for rounding up versus rounding down.
+   * 기준점은 올림과 내림을 구분하는 임계값을 지정합니다.
 
-1. Go to **Time Attendance** → **Shift** → **Schedule Template** and set type as **Weekly**.
+1. **근태 관리** → **근무 일정** → **일정 템플릿**으로 이동하여 유형을 **주별**로 설정하세요.
 
-   * Schedule template allows you to assign a permanent schedule cycle.
+   * 일정 템플릿을 사용하면 고정된 일정 주기를 할당할 수 있습니다.
 
-   * **Daily**: Use to assign a schedule for specific number of days (Maximum 31 days).
+   * **일별**: 특정 일수(최대 31일) 동안의 일정을 할당할 때 사용합니다.
 
-1. Drag down the schedule into Monday and click **Copy All** button to copy the schedules. Delete schedule from Saturday and Sunday.
+1. 일정을 월요일로 끌어다 놓고 **모두 복사** 버튼을 클릭해 일정을 복사하세요. 토요일과 일요일의 일정은 삭제하세요.
 
    <Image src='/img/how-to/flex_shift_4.png' width='1000' alone />
 
-1. Go to **Time Attendance** → **Shift** → **Rule** and create new rule.
+1. **근태 관리** → **근무 일정** → **규칙**으로 이동하여 새 규칙을 만드세요.
 
-1. Select a **Weekly overtime** and apply rule as follows;
+1. **주별 초과 근무**를 선택하고 다음과 같이 규칙을 적용하세요.
 
-   * After **40** hour(s), apply **Overtime 1.5x**.
+   * **40**시간 이후 **Overtime 1.5x**를 적용합니다.
 
-   * After **5** hour(s) of **Overtime 1.5x** apply **Overtime Double**.
+   * **Overtime 1.5x**를 **5**시간 적용한 이후 **Overtime Double**을 적용합니다.
 
-   * Max overtime **60** hours.
+   * 최대 초과 근무 시간은 **60**시간입니다.
 
-   * **Overtime**: 1x their regular rate for hours less than 40 in a week, 1.5x their regular rate hours between 40 and 45, 2x their regular rate for hours beyond 45 hours in a week and maximum overtime is 60.
+   * **초과 근무**: 주 40시간 미만은 정규 비율의 1배, 40~45시간은 1.5배, 45시간 초과는 2배를 적용하며, 최대 초과 근무 시간은 60시간입니다.
 
    <Image src='/img/how-to/flex_shift_5.png' width='700' alone />
 
-1. Go to **Time Attendance** → **Schedule** and create new schedule.
+1. **근태 관리** → **일정**으로 이동하여 새 일정을 만드세요.
 
-1. Select a **Schedule Template** from a drop down list and click the date on the calendar on which you want the schedule change to start and end. The schedule will take effect from the selected date forward.
+1. 드롭다운 목록에서 **일정 템플릿**을 선택하고, 달력에서 일정 변경을 시작하고 끝낼 날짜를 클릭하세요. 일정은 선택한 날짜부터 적용됩니다.
 
-1. Assign employees into the schedule. Assign users individually or by user group.
+1. 일정에 직원을 할당하세요. 사용자를 개별로 또는 사용자 그룹 단위로 할당할 수 있습니다.
 
    <Image src='/img/how-to/flex_shift_6.png' width='1000' alone />
 
    :::info
 
-   * Holiday should be created from **Setting** → **Schedule** → **Holiday**. All holiday created from here will be automatically synchronized to Time Attendance.
+   * 휴일은 **설정** → **일정** → **휴일**에서 만들어야 합니다. 여기서 만든 휴일은 모두 근태 관리에 자동으로 동기화됩니다.
 
-   * The employee will remain on the schedule cycle until you change or remove the schedule.
+   * 일정을 변경하거나 제거하기 전까지 직원은 해당 일정 주기를 유지합니다.
 
    :::
 
-1. Go to **Time Attendance setting** and configure T&A devices.
+1. **근태 관리 설정**으로 이동하여 근태 관리 장치를 설정하세요.
 
-   * BioStar 2 will sync events logs of selected devices only.
+   * BioStar 2는 선택한 장치의 이벤트 로그만 동기화합니다.
 
-   * Refer to [How to Configure a T&A Device](ta-device-settings) to configure T&A keys for the device.
+   * 장치의 근태 키를 설정하려면 [근태 관리 장치 설정하기](ta-device-settings)를 참고하세요.
 
    <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_7.png' width='1000' alone />

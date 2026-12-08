@@ -1,50 +1,50 @@
-# BioStar 2 and Web Security
+# BioStar 2와 웹 보안
 
-Web security is crucial in the modern world because 70% of all hacking is done through the web. Since the web holds the characteristic of easy access, it is also prone to be exposed to vulnerabilities. Hence, attacks through websites are not something that can be prevented by the administrator with careful consideration of tight security.
+전체 해킹의 70%가 웹을 통해 이루어지므로 오늘날 웹 보안은 매우 중요합니다. 웹은 접근하기 쉬운 특성이 있는 만큼 취약점에 노출되기도 쉽습니다. 따라서 웹사이트를 통한 공격은 관리자가 보안에 아무리 신경 써도 완전히 막기 어렵습니다.
 
-This article explains the differences of the two security protocols (HTTP and HTTPS) that are being by used by BioStar 2, which is a web-based security platform, and explains the reason why HTTPS should be used.
+이 문서에서는 웹 기반 보안 플랫폼인 BioStar 2에서 사용하는 두 가지 보안 프로토콜(HTTP와 HTTPS)의 차이점을 설명하고, HTTPS를 사용해야 하는 이유를 설명합니다.
 
 ## HTTP
 
-HTTP is an acronym for Hypertext Transfer Protocol. It is used to send and receive HTML (Hypertext Markup Language) documents. It is a protocol that sends data between the web client (user) and web server (service provider) through a web browser. It normally uses the TCP/UDP method and port 80.
+HTTP는 Hypertext Transfer Protocol의 약자입니다. HTML(Hypertext Markup Language) 문서를 주고받는 데 사용합니다. 웹 브라우저를 통해 웹 클라이언트(사용자)와 웹 서버(서비스 제공자) 간에 데이터를 전송하는 프로토콜입니다. 일반적으로 TCP/UDP 방식과 80번 포트를 사용합니다.
 
-HTTP does not maintain its own connection status so data exchange is done through **REQUEST** and **RESPONSE**. If this step does not exist, the web server cannot know what page the web browser is requesting, and the web browser cannot know what page the web server is transmitting.
+HTTP는 자체적으로 연결 상태를 유지하지 않으므로 **REQUEST**와 **RESPONSE**를 통해 데이터를 교환합니다. 이 단계가 없으면 웹 서버는 웹 브라우저가 어떤 페이지를 요청하는지 알 수 없고, 웹 브라우저는 웹 서버가 어떤 페이지를 전송하는지 알 수 없습니다.
 
-HTTP executes **REQUEST** and **RESPONSE** with unencrypted text so it is faster than HTTPS, but if someone intercepts the data and reads them, they can see the content of the page that the client is observing.
+HTTP는 암호화되지 않은 텍스트로 **REQUEST**와 **RESPONSE**를 실행하므로 HTTPS보다 빠르지만, 누군가 데이터를 가로채서 읽으면 클라이언트가 보고 있는 페이지의 내용을 볼 수 있습니다.
 
 ## HTTPS
 
-HTTPS is an acronym for Hypertext Transfer Protocol over Secure Socket Layer and is a form of HTTP with enhanced security. When HTTPS is used, all **REQUEST** and **RESPONSE** data is encrypted before data is sent to the network. This encrypted layer is composed of SSL (Secure Socket Layer) or TLS (Transport Layer Security). HTTPS may be slower than HTTP because it encrypts the communicated data but provides superior security.
+HTTPS는 Hypertext Transfer Protocol over Secure Socket Layer의 약자로, 보안이 강화된 HTTP입니다. HTTPS를 사용하면 모든 **REQUEST**와 **RESPONSE** 데이터가 네트워크로 전송되기 전에 암호화됩니다. 이 암호화 계층은 SSL(Secure Socket Layer) 또는 TLS(Transport Layer Security)로 구성됩니다. HTTPS는 통신 데이터를 암호화하므로 HTTP보다 느릴 수 있지만 훨씬 뛰어난 보안을 제공합니다.
 
 <Image src='/img/how-to/httpandhttps.png' className='none' width='1000' alone />
 
 :::note
 
-**SSL and TLS**
+**SSL과 TLS**
 
-SSL was developed by Netscape. It was used widely and the name changed to TLS when it was chosen as the international standard by IETF (Internet Engineering Task Force), which is the international organization for standardization. However, the name SSL is still used widely today.
+SSL은 Netscape가 개발했습니다. 널리 사용되다가 국제 표준화 기구인 IETF(Internet Engineering Task Force)에서 국제 표준으로 채택되면서 이름이 TLS로 바뀌었습니다. 하지만 지금도 SSL이라는 이름이 널리 사용됩니다.
 
 :::
 
-## SSL Certificate
+## SSL 인증서
 
-SSL certificate is necessary to utilize HTTPS. This is an electronic document that assures client and server communication by a third party (certification authority). When the client connects to the server, the server transmits SSL certificate information to the client and the client communicates after verifying that this certificate is credible.
+HTTPS를 사용하려면 SSL 인증서가 필요합니다. SSL 인증서는 제3자(인증 기관)가 클라이언트와 서버 간의 통신을 보증하는 전자 문서입니다. 클라이언트가 서버에 연결하면 서버는 클라이언트에 SSL 인증서 정보를 전송하고, 클라이언트는 이 인증서가 신뢰할 수 있는지 확인한 후 통신합니다.
 
-Hence there are no concerns of having private information such as login ID, password and etc. that are input on the web browser to be sniffed if SSL certificate is used. There are also benefits of identifying fraudulent sites and preventing data manipulations.
+따라서 SSL 인증서를 사용하면 웹 브라우저에 입력한 로그인 ID, 비밀번호 등의 개인 정보가 스니핑될 염려가 없습니다. 또한 사기 사이트를 식별하고 데이터 조작을 방지할 수 있다는 장점도 있습니다.
 
-### SSL Cryptography
+### SSL 암호화
 
-There are several concepts that should be grasped to understand SSL. SSL uses two encryption methods: symmetric-key encryption and asymmetric-key. The password which is used by these two encryptions is called the key. The encrypted result changes based on this key and therefore it is not possible to decrypt if the key is unknown.
+SSL을 이해하려면 알아야 할 몇 가지 개념이 있습니다. SSL은 대칭 키 암호화와 비대칭 키 암호화의 두 가지 암호화 방식을 사용합니다. 이 두 암호화 방식에서 사용하는 비밀번호를 키라고 합니다. 암호화 결과는 키에 따라 달라지므로 키를 모르면 복호화할 수 없습니다.
 
-#### Symmetric-Key Encryption (Symmetric Key)
+#### 대칭 키 암호화(대칭 키)
 
-The symmetric key uses the same key to encrypt and decrypt. For example, if encryption was done through the key 1245, the key necessary for decryption would be 1245.
+대칭 키 방식은 암호화와 복호화에 같은 키를 사용합니다. 예를 들어 1245라는 키로 암호화했다면 복호화에 필요한 키도 1245입니다.
 
 <Image src='/img/how-to/ssl_pre-shared_key.png' className='none' width='1000' alone />
 
-The size of symmetric keys are generally 128 or 256 bits and it is more difficult to crack passwords with larger keys. For example, the 128 bit key can have 2<sup>128</sup> = 340,282,366,920,938,463,463,374,607,431,768,211,456 different combinations of passwords and it would take thousands of years in order to crack a 128 bit key with brute-force attack.
+대칭 키의 크기는 일반적으로 128비트 또는 256비트이며, 키가 클수록 비밀번호를 해독하기 어렵습니다. 예를 들어 128비트 키는 2<sup>128</sup> = 340,282,366,920,938,463,463,374,607,431,768,211,456가지의 비밀번호 조합이 가능하며, 무차별 대입 공격으로 128비트 키를 해독하려면 수천 년이 걸립니다.
 
-#### Encryption Algorithms
+#### 암호화 알고리즘
 
 * AES (Advanced Encryption Standard)
 
@@ -64,103 +64,103 @@ The size of symmetric keys are generally 128 or 256 bits and it is more difficul
 
 * RC4
 
-#### Advantages
+#### 장점
 
-* Since one key is used, messages and files can be encrypted and decrypted alone by the key holder.
+* 키를 하나만 사용하므로 키를 가진 사람만 메시지와 파일을 암호화하고 복호화할 수 있습니다.
 
-* This method is 100\~1000 times faster than the public key encryption which uses two keys.
+* 키를 두 개 사용하는 공개 키 암호화보다 100\~1000배 빠릅니다.
 
-* Less resources are used because only one key is encrypted.
+* 키 하나만 암호화하므로 리소스를 적게 사용합니다.
 
-#### Disadvantages
+#### 단점
 
-* There needs to be a secure channel which will allow sending and receiving of the symmetric key.
+* 대칭 키를 안전하게 주고받을 수 있는 보안 채널이 필요합니다.
 
-* Since the sender and receiver uses the same key, the message received from a specific user cannot be verified. There is no method to check if the received message matches the original message if another user who has the same symmetric key changes the message in the middle. Hence, the user is vulnerable to hacks if the symmetric key is exposed.
+* 송신자와 수신자가 같은 키를 사용하므로 특정 사용자에게서 받은 메시지를 검증할 수 없습니다. 같은 대칭 키를 가진 다른 사용자가 중간에 메시지를 변경하면 받은 메시지가 원본 메시지와 일치하는지 확인할 방법이 없습니다. 따라서 대칭 키가 노출되면 해킹에 취약해집니다.
 
-* If there are many connecting users, a key distribution problem will occur and will consume corresponding system resources.
+* 연결하는 사용자가 많으면 키 분배 문제가 발생하고 그만큼 시스템 리소스를 소모합니다.
 
 :::note
 
-**Brute-force Attack**
+**무차별 대입 공격**
 
-This is an attack method that calculates every possible combination to crack a specific password. Most encryption methods are theoretically not safe from brute-force attacks. Encrypted information can be decrypted if enough time is available.
+특정 비밀번호를 해독하기 위해 가능한 모든 조합을 계산하는 공격 방법입니다. 이론적으로 대부분의 암호화 방식은 무차별 대입 공격에서 안전하지 않습니다. 시간이 충분하면 암호화된 정보를 복호화할 수 있습니다.
 
 :::
 
-### Asymmetric-Key Encryption (Public Key and Private Key)
+### 비대칭 키 암호화(공개 키와 개인 키)
 
-Symmetric-key encryption is useless when the key is leaked since it uses a single key. To prevent this issue, the public key encryption was conceived.
+대칭 키 암호화는 키를 하나만 사용하므로 키가 유출되면 쓸모가 없어집니다. 이 문제를 방지하기 위해 공개 키 암호화가 고안되었습니다.
 
-The public key method uses two keys (public key and private key). If a file is encrypted through key A, it can be decrypted with key B and if it is encrypted with key B it can be decrypted with key A. These keys work as pairs. Therefore, since A-B key are pairs, it cannot be decrypted with key C.
+공개 키 방식은 두 개의 키(공개 키와 개인 키)를 사용합니다. 키 A로 암호화한 파일은 키 B로 복호화할 수 있고, 키 B로 암호화한 파일은 키 A로 복호화할 수 있습니다. 이 키들은 쌍으로 동작합니다. 따라서 A-B 키가 쌍이므로 키 C로는 복호화할 수 없습니다.
 
-Public key is distributed with encryption and the private key is the key held by the distributor of the public key. In a server and client example, the private key is held by the server and the encrypted public key is provided to the client. The client encrypts the data with the public key provided by the server and transmits the data. The server decrypts the encrypted data with the private key. Even if the public key is exposed during this process, a malicious hacker would not know the private key so the data cannot be decrypted.
+공개 키는 암호화와 함께 배포되고, 개인 키는 공개 키를 배포한 사람이 보유합니다. 서버와 클라이언트를 예로 들면 개인 키는 서버가 보유하고 암호화된 공개 키는 클라이언트에 제공됩니다. 클라이언트는 서버가 제공한 공개 키로 데이터를 암호화하여 전송합니다. 서버는 암호화된 데이터를 개인 키로 복호화합니다. 이 과정에서 공개 키가 노출되더라도 악의적인 해커는 개인 키를 모르므로 데이터를 복호화할 수 없습니다.
 
 <Image src='/img/how-to/ssl_public_key.png' className='none' width='1000' alone />
 
-In addition to encrypting and securing data, the public key method can also be used to verify the identity of the person distributing the data. This method includes the server encrypting its own data through the private key and decrypting the data through the public key. In this case, the encrypted data can be decrypted by anyone who has a public key but encrypting is only possible by the server. If decryption is possible through the public key, it means that the key is a pair with the private key of the server. This encryption through the private key is called digital certification and decryption by the client is called signature verification. Therefore, the purpose of this method is not to protect data but to guarantee the identity of the person providing the data.
+공개 키 방식은 데이터를 암호화하여 보호하는 것 외에도 데이터를 배포하는 사람의 신원을 확인하는 데 사용할 수 있습니다. 이 방식에서는 서버가 자신의 데이터를 개인 키로 암호화하고, 공개 키로 데이터를 복호화합니다. 이때 암호화된 데이터는 공개 키를 가진 누구나 복호화할 수 있지만 암호화는 서버만 할 수 있습니다. 공개 키로 복호화할 수 있다면 그 키가 서버의 개인 키와 쌍이라는 의미입니다. 이처럼 개인 키로 암호화하는 것을 전자 서명이라고 하고, 클라이언트가 복호화하는 것을 서명 검증이라고 합니다. 따라서 이 방식의 목적은 데이터 보호가 아니라 데이터를 제공하는 사람의 신원을 보증하는 것입니다.
 
-#### Encryption Algorithms
+#### 암호화 알고리즘
 
 * RSA (Rivest-Shamir-Adleman cryptosystem)
 
 * DSA (Digital Signature Algorithm)
 
-#### Advantages
+#### 장점
 
-* A secure channel, which is necessary for a symmetric-key encryption, is not necessary since the public key is used.
+* 공개 키를 사용하므로 대칭 키 암호화에 필요한 보안 채널이 필요 없습니다.
 
-* Users are safe from external attacks because encryption and decryption is done through two different keys.
+* 서로 다른 두 키로 암호화와 복호화를 하므로 외부 공격으로부터 안전합니다.
 
-#### Disadvantages
+#### 단점
 
-* Asymmetric Encryption is around 100\~1000 times slower than symmetric-key encryption.
+* 비대칭 암호화는 대칭 키 암호화보다 약 100\~1000배 느립니다.
 
-* It requires more resources than symmetric-key encryption.
+* 대칭 키 암호화보다 리소스가 더 많이 필요합니다.
 
-## Combining Symmetric-Key and Asymmetric-Key Encryption
+## 대칭 키와 비대칭 키 암호화의 결합
 
-Symmetric-key encryption and asymmetric-key encryption both have their special advantages but also have problems of key transport and degraded performance. Consequently, a hybrid cryptosystem was developed to ameliorate these issues.
+대칭 키 암호화와 비대칭 키 암호화는 각각 고유한 장점이 있지만, 키 전달 문제와 성능 저하 문제도 있습니다. 이러한 문제를 개선하기 위해 하이브리드 암호 시스템이 개발되었습니다.
 
-The communication method using SSL certification and a hybrid cryptosystem is a combination of symmetric encryption and asymmetric encryption.
+SSL 인증서와 하이브리드 암호 시스템을 사용하는 통신 방식은 대칭 암호화와 비대칭 암호화를 결합한 것입니다.
 
 <Image src='/img/how-to/combining_sym_asym.png' className='none' width='600' alone />
 
-### Process
+### 처리 과정
 
-1. The website submits its own information and website's public key to the certification authority.
+1. 웹사이트가 자신의 정보와 웹사이트의 공개 키를 인증 기관에 제출합니다.
 
-1. The certification authority verifies the website information and the website's public key and then encrypts them with the certification authority's private key. This is the SSL certification.
+1. 인증 기관은 웹사이트 정보와 웹사이트의 공개 키를 확인한 후 인증 기관의 개인 키로 암호화합니다. 이것이 SSL 인증서입니다.
 
-1. The certification authority provides its public key to the web browser.
+1. 인증 기관은 자신의 공개 키를 웹 브라우저에 제공합니다.
 
-1. When the user connects to the website with a web browser, the website sends its SSL certification to the web browser. This SSL certificate holds the website's information and the website's public key encrypted with the private key of the certification authority.
+1. 사용자가 웹 브라우저로 웹사이트에 접속하면 웹사이트는 자신의 SSL 인증서를 웹 브라우저로 보냅니다. 이 SSL 인증서에는 인증 기관의 개인 키로 암호화된 웹사이트 정보와 웹사이트의 공개 키가 들어 있습니다.
 
-1. The web browser decrypts the SSL certification with the certification authority's public key and verifies the information.
+1. 웹 브라우저는 인증 기관의 공개 키로 SSL 인증서를 복호화하고 정보를 확인합니다.
 
-1. The pre-shared key is encrypted with the website's public key which is included in the SSL certificate and is sent to the website.
+1. 사전 공유 키를 SSL 인증서에 포함된 웹사이트의 공개 키로 암호화하여 웹사이트로 보냅니다.
 
-1. The website decrypts the encrypted pre-shared key sent by the web browser with its own private key and obtains the pre-shared key. Hence the pre-shared key created by the web browser has been safely transmitted to the website.
+1. 웹사이트는 웹 브라우저가 보낸 암호화된 사전 공유 키를 자신의 개인 키로 복호화하여 사전 공유 키를 얻습니다. 이렇게 웹 브라우저가 생성한 사전 공유 키가 웹사이트로 안전하게 전송됩니다.
 
-1. The communication between the web browser and the website is executed securely by utilizing the pre-shared key.
+1. 웹 브라우저와 웹사이트는 사전 공유 키를 사용해 안전하게 통신합니다.
 
 :::info
 
-The pre-shared key is a key necessary for symmetric-key encryption and the communication between the web browser and the website is encrypted through symmetric-key encryption.
+사전 공유 키는 대칭 키 암호화에 필요한 키이며, 웹 브라우저와 웹사이트 간의 통신은 대칭 키 암호화로 암호화됩니다.
 
 :::
 
-## Conclusion
+## 결론
 
-HTTPS provides robust security by utilizing the SSL certificate. BioStar 2 supports both HTTP and HTTPS and provides certifications to be used in HTTPS communication. This certification is not a certificate signed by an official Certification Authority.
+HTTPS는 SSL 인증서를 사용해 강력한 보안을 제공합니다. BioStar 2는 HTTP와 HTTPS를 모두 지원하며, HTTPS 통신에 사용할 인증서를 제공합니다. 이 인증서는 공인 인증 기관이 서명한 인증서가 아닙니다.
 
-You will be able to use BioStar 2 with enhanced security on HTTPS if you purchase SSL certificate signed by an officially authorized authority.
+공인 인증 기관이 서명한 SSL 인증서를 구입하면 HTTPS에서 보안이 강화된 BioStar 2를 사용할 수 있습니다.
 
 :::note
 
-**Certificate authority**
+**인증 기관**
 
-You can learn more about the types of Certification Authorities at Wikipedia.
+인증 기관의 종류에 대한 자세한 내용은 Wikipedia에서 확인할 수 있습니다.
 
 * https://en.wikipedia.org/wiki/Certificate_authority
 

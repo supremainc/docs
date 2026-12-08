@@ -1,59 +1,59 @@
-# How To Search Registered Visitor Fingerprint
+# 등록된 방문자 지문 검색하기
 
-From BioStar 2.7.8, search for visitors using fingerprints is supported in the visit application page and the **VISITOR** menu.
+BioStar 2.7.8부터 방문 신청 페이지와 **방문자** 메뉴에서 지문으로 방문자를 검색할 수 있습니다.
 
-* If there is no fingerprint device in the Visitor PC setting, then the fingerprint search button will not show up.
+* 방문자 PC 설정에 지문 장치가 없으면 지문 검색 버튼이 표시되지 않습니다.
 
-* If one fingerprint is registered in multiple visitor's fingerprint data, then we cannot guarantee the searched data is correct or not.
+* 하나의 지문이 여러 방문자의 지문 데이터에 등록되어 있으면 검색 결과의 정확성을 보장할 수 없습니다.
 
-## Search for visitors using fingerprints from the Welcome Page (= Self-Registration Page of BioStar)
+## 환영 페이지(BioStar 셀프 등록 페이지)에서 지문으로 방문자 검색하기
 
-Once a user has been visited the site before, you can search the visitor through the fingerprint search button.
+이전에 현장을 방문한 적이 있는 사용자는 지문 검색 버튼으로 검색할 수 있습니다.
 
 :::caution
 
-If the user did not accept the terms and conditions and privacy policy OR the user data is already expired, then the user cannot be searched by the fingerprint.
+사용자가 이용 약관과 개인정보 처리방침에 동의하지 않았거나 사용자 데이터가 이미 만료되었으면 지문으로 사용자를 검색할 수 없습니다.
 
 :::
 
-1. Open the Visitor Welcome page and click the fingerprint search button.
+1. 방문자 환영 페이지를 열고 지문 검색 버튼을 클릭하세요.
 
    <Image src='/img/how-to/v8_12.png' width='1000' alone />
 
-1. If the user is already visited before, you will get a confirm pop-up window with the name and phone number indicated. But if the user cannot be found, then the alert pop-up will show as the below image.
+1. 이전에 방문한 적이 있는 사용자라면 이름과 전화번호가 표시된 확인 팝업 창이 나타납니다. 사용자를 찾을 수 없으면 아래 이미지와 같은 경고 팝업이 표시됩니다.
 
    <Image src='/img/how-to/v8_13.png' className='none' width='600' alone />
 
-1. If the Visitor information is correct as the user's and click **YES**, then the user can proceed to accept terms and update user information include the fingerprint.
+1. 방문자 정보가 사용자의 정보와 일치하여 **예**를 클릭하면, 사용자는 약관에 동의하고 지문을 포함한 사용자 정보를 업데이트할 수 있습니다.
 
    <Image src='/img/how-to/v8_14.png' width='1000' alone />
 
-## Search for visitors using fingerprints from the VISITOR menu
+## 방문자 메뉴에서 지문으로 방문자 검색하기
 
-At the information center (visitor center), a user can search for visitor data via fingerprint search. If you are the visitor who has a visiting history or who is a checked in visitor then can be searched from this menu.
+안내 데스크(방문자 센터)에서 지문 검색으로 방문자 데이터를 검색할 수 있습니다. 방문 기록이 있거나 체크인한 방문자는 이 메뉴에서 검색할 수 있습니다.
 
 :::caution
 
-* As the Welcome page, if the user did not accept the terms and conditions and privacy policy OR the user data is already expired, then the user cannot be searched by the fingerprint.
+* 환영 페이지와 마찬가지로, 사용자가 이용 약관과 개인정보 처리방침에 동의하지 않았거나 사용자 데이터가 이미 만료되었으면 지문으로 사용자를 검색할 수 없습니다.
 
-* You cannot search the expired user who already did **Check Out**.
+* 이미 **체크아웃**하여 만료된 사용자는 검색할 수 없습니다.
 
 :::
 
-1. Go to **BioStar 2** → **Visitor** menu and click **Search Visitor** button to search by fingerprint.
+1. **BioStar 2** → **방문자** 메뉴로 이동하여 **방문자 검색** 버튼을 클릭해 지문으로 검색하세요.
 
-1. If the fingerprint is found from the stored data, it will show the visitor's user name and phone number.
+1. 저장된 데이터에서 지문을 찾으면 방문자의 사용자 이름과 전화번호가 표시됩니다.
 
    <Image src='/img/how-to/v8_15.png' width='900' alone />
 
-1. If a searched user is a visitor who just registered but not **Check In**, then you can review and edit the user information and **Check In** on the visitor detail page. If a searched user is a visitor who already **Check In**, then you can review and edit the current user information and **Check Out** on the visitor detail page.
+1. 검색된 사용자가 등록만 하고 **체크인**하지 않은 방문자라면 방문자 상세 페이지에서 사용자 정보를 검토 및 편집하고 **체크인**할 수 있습니다. 검색된 사용자가 이미 **체크인**한 방문자라면 방문자 상세 페이지에서 현재 사용자 정보를 검토 및 편집하고 **체크아웃**할 수 있습니다.
 
    <Image src='/img/how-to/v8_16.png' width='800' alone />
 
-1. The fingerprint search priority will be as the below.
+1. 지문 검색 우선순위는 다음과 같습니다.
 
-   * Priority 1: Search the check in data and today's visiting request list and show the result.
+   * 우선순위 1: 체크인 데이터와 오늘의 방문 신청 목록을 검색하여 결과를 표시합니다.
 
-   * Priority 2: Search the check in data and the future date from today's visiting request list and show the result.
+   * 우선순위 2: 체크인 데이터와 오늘 이후 날짜의 방문 신청 목록을 검색하여 결과를 표시합니다.
 
-   * The past day's visiting request is regarded as a **NEED TO BE DELETED** data and not to search.
+   * 지난 날짜의 방문 신청은 **삭제 대상** 데이터로 간주하여 검색하지 않습니다.

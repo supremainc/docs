@@ -1,89 +1,89 @@
-# The Configuration For the Connection of When Using the "Secure Communication With Device" Function
+# 장치와 보안 통신 사용 시 연결 구성
 
-This article introduces the configuration for the connection when using the **Secure communication with device** function in both **Server to Device** mode and **Device to Server** mode.
+이 문서에서는 **서버에서 장치로** 모드와 **장치에서 서버로** 모드에서 **장치와 보안 통신** 기능을 사용할 때의 연결 구성을 소개합니다.
 
-You can find the concept of **Secure communication with device**, as well as the configuration for the connection when using the **Secure communication with device**.
+**장치와 보안 통신**의 개념과 이 기능을 사용할 때의 연결 구성을 확인할 수 있습니다.
 
 :::info
 
-To understand the definition of each connection mode, such as **Server to Device** mode or **Device to Server** mode, please refer to the following article.
+**서버에서 장치로** 모드, **장치에서 서버로** 모드 등 각 연결 모드의 정의는 다음 문서를 참고하세요.
 
-* [BioStar 2 Server and Device Port Usage](server-device-port-usage)
+* [BioStar 2 서버 및 장치 포트 사용](server-device-port-usage)
 
 :::
 
-### Server to Device Mode
+### 서버에서 장치로 모드
 
 <Image src='/img/how-to/std_mode.png' className='none' width='600' alone />
 
-### Device to Server Mode
+### 장치에서 서버로 모드
 
 <Image src='/img/how-to/dts_mode.png' className='none' width='600' alone />
 
-## Concept
+## 개념
 
-What is the **Secure communication with device**?
+**장치와 보안 통신**이란 무엇인가요?
 
-To secure the data that will be transferred between the BioStar 2 server and the Suprema Device, the users can use the specific function **Secure communication with device** in BioStar 2. If the function is enabled, the certificate will be transferred from the BioStar 2 server to the Suprema device. To know how you can enable the function, please refer to the following procedures.
+BioStar 2 서버와 슈프리마 장치 간에 전송되는 데이터를 보호하기 위해 BioStar 2의 **장치와 보안 통신** 기능을 사용할 수 있습니다. 이 기능을 활성화하면 BioStar 2 서버에서 슈프리마 장치로 인증서가 전송됩니다. 기능을 활성화하는 방법은 다음 절차를 참고하세요.
 
-* Add the device to the **BioStar 2 server** → Go to **Settings** → **Security** → **Advanced Security Settings** → Enable the function **Secure communication with device** and click **Apply**.
+* **BioStar 2 서버**에 장치를 추가하고 **설정** → **보안** → **고급 보안 설정**으로 이동한 다음 **장치와 보안 통신** 기능을 활성화하고 **적용**을 클릭하세요.
 
    <Image src='/img/how-to/concept.png' width='700' alone />
 
-* For more details, please refer to the following article.
+* 자세한 내용은 다음 문서를 참고하세요.
 
-   [How to configure Secure Communication between Device and Server (TLS/SSL)](secure-communication-tls)
+   [장치와 서버 간 보안 통신 설정하기(TLS/SSL)](secure-communication-tls)
 
-## The configuration for the connection
+## 연결 구성
 
-How will the Suprema device be connected to BioStar 2 when the **Secure communication with device** function has been enabled?
+**장치와 보안 통신** 기능을 활성화하면 슈프리마 장치는 BioStar 2에 어떻게 연결될까요?
 
-Once the **Secure communication with device** function have been enabled, the BioStar 2 server will transfer the certificate to the Suprema device in order to configure the secure communication between them. And, in order to understand which process is applied when using either **Device to Server** mode or **Server to Device** mode, please refer to the following two cases.
+**장치와 보안 통신** 기능을 활성화하면 BioStar 2 서버는 장치와 보안 통신을 구성하기 위해 슈프리마 장치로 인증서를 전송합니다. **장치에서 서버로** 모드와 **서버에서 장치로** 모드에서 각각 어떤 과정이 적용되는지 다음 두 가지 사례를 참고하세요.
 
-### If using the "Server to Device" mode
+### "서버에서 장치로" 모드를 사용할 때
 
 <Image src='/img/how-to/4.std_mode.png' className='none' width='700' alone />
 
-1. The Suprema device needs to be connected to BioStar 2 first, according to the following sequences.
+1. 먼저 다음 순서에 따라 슈프리마 장치가 BioStar 2에 연결되어야 합니다.
 
-   1. The BioStar 2 Server sends a request for the connection using a random port to the port of the Suprema device 51211.
+   1. BioStar 2 서버가 임의의 포트를 사용해 슈프리마 장치의 51211 포트로 연결을 요청합니다.
 
-   1. When the device receives a connection request, it sends a response using port 51211 to the BioStar 2 Server's random port.
+   1. 장치는 연결 요청을 받으면 51211 포트를 사용해 BioStar 2 서버의 임의 포트로 응답을 보냅니다.
 
-   1. The Suprema device is connected to the BioStar 2 server.
+   1. 슈프리마 장치가 BioStar 2 서버에 연결됩니다.
 
-1. If you enable the **Secure communication with device** function in BioStar 2, the BioStar 2 Server sends the certificate for secure communication by using its random port to the Suprema device's port 51211 through the existing connection.
+1. BioStar 2에서 **장치와 보안 통신** 기능을 활성화하면 BioStar 2 서버는 기존 연결을 통해 자신의 임의 포트에서 슈프리마 장치의 51211 포트로 보안 통신용 인증서를 전송합니다.
 
-1. After completing transferring the certificate, the existing connection between the Suprema device and the BioStar 2 server is temporarily disconnected.
+1. 인증서 전송이 완료되면 슈프리마 장치와 BioStar 2 서버 간의 기존 연결이 일시적으로 끊어집니다.
 
-1. BioStar 2 server is reconnected with the Suprema device again by using the same sequences of Step 1.
+1. BioStar 2 서버는 1단계와 같은 순서로 슈프리마 장치에 다시 연결됩니다.
 
 :::info
 
-BioStar 2's random port to be used at this time may not be the same as the one used in Step 1. 
+이때 사용하는 BioStar 2의 임의 포트는 1단계에서 사용한 포트와 다를 수 있습니다. 
 
 :::
 
-### If using the "Device to Server" mode
+### "장치에서 서버로" 모드를 사용할 때
 
 <Image src='/img/how-to/5._dts_mode.png' className='none' width='700' alone />
 
-1. The Suprema device needs to be connected to BioStar 2 first, according to the following sequences.
+1. 먼저 다음 순서에 따라 슈프리마 장치가 BioStar 2에 연결되어야 합니다.
 
-   1. The Suprema device sends a request for the connection using a random port to the port of the BioStar 2 server 51212.
+   1. 슈프리마 장치가 임의의 포트를 사용해 BioStar 2 서버의 51212 포트로 연결을 요청합니다.
 
-   1. When the BioStar 2 server receives a connection request, it sends a response using port 51212 to the Suprema device's random port.
+   1. BioStar 2 서버는 연결 요청을 받으면 51212 포트를 사용해 슈프리마 장치의 임의 포트로 응답을 보냅니다.
 
-   1. The Suprema device is connected to the BioStar 2 server.
+   1. 슈프리마 장치가 BioStar 2 서버에 연결됩니다.
 
-1. If you enable the **Secure communication with device** function in the BioStar 2, the BioStar 2 Server sends the certificate for secure communication by using its port 51212 to the Suprema device's random port through the existing connection.
+1. BioStar 2에서 **장치와 보안 통신** 기능을 활성화하면 BioStar 2 서버는 기존 연결을 통해 51212 포트에서 슈프리마 장치의 임의 포트로 보안 통신용 인증서를 전송합니다.
 
-1. After completing transferring the certificate, the existing connection between the Suprema device and the BioStar 2 server is temporarily disconnected.
+1. 인증서 전송이 완료되면 슈프리마 장치와 BioStar 2 서버 간의 기존 연결이 일시적으로 끊어집니다.
 
-1. The BioStar 2 server is reconnected with the Suprema device again using the same sequences as Step 1. However, at this time of reconnection, the BioStar 2 port to be used is not 51212, but 51213.
+1. BioStar 2 서버는 1단계와 같은 순서로 슈프리마 장치에 다시 연결됩니다. 단, 재연결 시 사용하는 BioStar 2 포트는 51212가 아니라 51213입니다.
 
 :::info
 
-The random port of the Suprema device used at this time may not be the same as the one used in Step 1. 
+이때 사용하는 슈프리마 장치의 임의 포트는 1단계에서 사용한 포트와 다를 수 있습니다. 
 
 :::

@@ -1,77 +1,77 @@
-# How To Read The Encoded FeliCa Standard Card Through Custom Smart Card Layout
+# 사용자 정의 스마트 카드 레이아웃으로 인코딩된 FeliCa Standard 카드 읽기
 
-* **Affected Version**: BioStar 2 v2.9.6 or above
+* **적용 버전**: BioStar 2 v2.9.6 이상
 
-* **Affected Products & Versions**: BioStaion 3 v1.3.0 or above
+* **적용 제품 및 버전**: BioStaion 3 v1.3.0 이상
 
-In v2.9.6, Suprema added the FeliCa standard to the Custom Smart Card function, a function that was first introduced in BioStar 2 v2.9.4. So, from v2.9.6, you can enroll and use the FeliCa standard card issued by a third-party system in BioStar 2 with some of Suprema devices.
+v2.9.6에서 슈프리마는 BioStar 2 v2.9.4에서 처음 도입한 사용자 정의 스마트 카드 기능에 FeliCa Standard를 추가했습니다. 따라서 v2.9.6부터는 타사 시스템에서 발급한 FeliCa Standard 카드를 BioStar 2와 일부 슈프리마 장치에 등록하여 사용할 수 있습니다.
 
-About the Custom Smart Card function, refer to the following article: [How to Setup Custom Smart Card Layout](custom-smart-card-layout)
+사용자 정의 스마트 카드 기능은 다음 문서를 참고하세요: [사용자 정의 스마트 카드 레이아웃 설정하기](custom-smart-card-layout)
 
-## Background
+## 배경
 
-The existing Custom Smart Card function only supports MIFARE and DESFire. To satisfy client's requests, Suprema has upgraded the function in v2.9.6 by adding the FeliCa standard.
+기존 사용자 정의 스마트 카드 기능은 MIFARE와 DESFire만 지원했습니다. 고객 요청에 따라 슈프리마는 v2.9.6에서 FeliCa Standard를 추가하여 이 기능을 개선했습니다.
 
-## Basic Concepts
+## 기본 개념
 
-The Custom Smart Card function allows the smart card issued by a third-party system to be read by BioStar 2 and some Suprema devices. In short, it means that the smart card issued by a third-party system can be enrolled and used in BioStar 2.
+사용자 정의 스마트 카드 기능을 사용하면 타사 시스템에서 발급한 스마트 카드를 BioStar 2와 일부 슈프리마 장치에서 읽을 수 있습니다. 즉, 타사 시스템에서 발급한 스마트 카드를 BioStar 2에 등록하여 사용할 수 있습니다.
 
-The upgrade of the Custom Smart Card function in v2.9.6 not only allows MIFARE/DESFire type in BioStar 2 but also a FeliCa standard smart card and use it with some Suprema devices.
+v2.9.6에서 개선된 사용자 정의 스마트 카드 기능은 BioStar 2에서 MIFARE/DESFire 유형뿐 아니라 FeliCa Standard 스마트 카드도 일부 슈프리마 장치와 함께 사용할 수 있게 합니다.
 
 <Image src='/img/how-to/1f.png' width='1000' alone />
 
 :::info
 
-Please be cautious that it DOES NOT mean that you can issue and use a smart card of FeliCa standard in BioStar 2 through this added new feature. 
+이 신규 기능은 BioStar 2에서 FeliCa Standard 스마트 카드를 발급하여 사용할 수 있다는 의미가 **아닙니다**. 
 
 :::
 
-## Execution Procedure
+## 실행 절차
 
-### Add the layout for smart card of FeliCa standard to be used
+### 사용할 FeliCa Standard 스마트 카드 레이아웃 추가하기
 
-1. Go to **Settings** and click **CARD FORMAT**.
+1. **설정**으로 이동한 후 **카드 포맷**을 클릭하세요.
 
    <Image src='/img/how-to/2f.png' width='900' alone />
 
-1. Click **Smart Card** and **ADD SMART CARD**.
+1. **스마트 카드**와 **스마트 카드 추가**를 클릭하세요.
 
    <Image src='/img/how-to/3f.png' width='900' alone />
 
-1. Select the option **Custom Smart Card** in **Smart Card Type** and then select FeliCa among the 3 card types. Then, put the card information such as **System Code**, **Service Code**, and **ID Field**. After that, click **Apply**.
+1. **스마트 카드 유형**에서 **사용자 정의 스마트 카드**를 선택한 후 3가지 카드 유형 중 FeliCa를 선택하세요. 그다음 **시스템 코드**, **서비스 코드**, **ID 필드** 등 카드 정보를 입력하고 **적용**을 클릭하세요.
 
    <Image src='/img/how-to/4f.png' width='1000' alone />
 
-### Appy the layout of Step 1 to the device
+### 1단계의 레이아웃을 장치에 적용하기
 
-1. Go to the **DEVICE** and select the device to be used.
+1. **장치**로 이동한 후 사용할 장치를 선택하세요.
 
    <Image src='/img/how-to/5f.png' width='700' alone />
 
-1. Go to the **Card Type** and enable the option in **Custom Smart Card**. And, select the box of FeliCa Standard in FeliCa and select the one among the generated layouts in **Custom Smart Card Layout**.
+1. **카드 유형**에서 **사용자 정의 스마트 카드** 옵션을 활성화하세요. 그다음 FeliCa에서 FeliCa Standard 확인란을 선택하고, **사용자 정의 스마트 카드 레이아웃**에서 생성한 레이아웃 중 하나를 선택하세요.
 
-   Follow the procedures in the picture below in order.
+   아래 그림의 순서대로 진행하세요.
 
    <Image src='/img/how-to/6f.png' width='1000' alone />
 
-### Enroll the FeliCa standard smart card to the device
+### FeliCa Standard 스마트 카드를 장치에 등록하기
 
-1. Go to the **USER** and select a user.
+1. **사용자**로 이동한 후 사용자를 선택하세요.
 
    <Image src='/img/how-to/7f.png' width='700' alone />
 
-1. Select the option **Card** in Credential.
+1. 크리덴셜에서 **카드** 옵션을 선택하세요.
 
    <Image src='/img/how-to/8f.png' width='900' alone />
 
-1. In the arising popup, select a **Smart Card** in **Card Type** and a device to be used in **Device**. And then, select **Custom Smart Card** in **Smart Card Type**. Then, enroll the FeliCa standard card to be used by selecting one option among 3 options in the **Registration Option**.
+1. 팝업 창이 나타나면 **카드 유형**에서 **스마트 카드**를 선택하고 **장치**에서 사용할 장치를 선택하세요. 그다음 **스마트 카드 유형**에서 **사용자 정의 스마트 카드**를 선택하세요. 마지막으로 **등록 옵션**의 3가지 옵션 중 하나를 선택하여 사용할 FeliCa Standard 카드를 등록하세요.
 
    :::info
 
-   If it's the first time to enroll the FeliCa standard card of smart card type, you need to select either **Register by Card Reader** or **Enter Manually**.
+   스마트 카드 유형의 FeliCa Standard 카드를 처음 등록할 때는 **카드 리더로 등록** 또는 **직접 입력** 중 하나를 선택해야 합니다.
 
    :::
 
-   Follow the procedures in the picture below in order.
+   아래 그림의 순서대로 진행하세요.
 
    <Image src='/img/how-to/9f.png' width='1000' alone />

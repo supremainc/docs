@@ -1,56 +1,56 @@
-# Possible integration options 2
+# 가능한 연동 방법 2
 
-Before we had the SVP Android SDK, you had to use Suprema products in two ways;
+SVP Android SDK가 나오기 전에는 슈프리마 제품을 다음 두 가지 방식으로 사용해야 했습니다.
 
-* BioStar 1/2 SW + Suprema Device + Official FW
+* BioStar 1/2 SW + 슈프리마 장치 + 공식 펌웨어
 
-* BioStar 2 Device SDK + Suprema Device + Official FW
+* BioStar 2 Device SDK + 슈프리마 장치 + 공식 펌웨어
 
-If you need to operate your system with Suprema devices as your preference, you had to integrate with BioStar Device SDK from the server side and request for the customized firmware. However, from now, you can develop your own firmware and make the device to work with your system without server side modification.
+원하는 방식으로 슈프리마 장치를 사용해 시스템을 운영하려면 서버 측에서 BioStar Device SDK로 연동하고 맞춤형 펌웨어를 요청해야 했습니다. 하지만 이제는 직접 펌웨어를 개발해 서버 측을 수정하지 않고도 장치가 시스템과 함께 동작하도록 만들 수 있습니다.
 
-## What SVP Android SDK Is
+## SVP Android SDK란
 
-The Suprema Versatile Platform (SVP) Android SDK is a programming interface designed to take advantage of the core functions of Suprema devices in other software. The SDK is made up of a set of APIs that make it easy to use the Suprema device's functionality for developing solution applications for time and attendance on Android.
+SVP(Suprema Versatile Platform) Android SDK는 다른 소프트웨어에서 슈프리마 장치의 핵심 기능을 활용할 수 있도록 설계된 프로그래밍 인터페이스입니다. 이 SDK는 Android에서 근태 관리 솔루션 애플리케이션을 개발할 때 슈프리마 장치의 기능을 쉽게 사용할 수 있도록 하는 API 모음으로 구성됩니다.
 
 <Image src='/img/how-to/android.png' width='600' className='none' alone />
 
-## What Omnis And Novus Are
+## Omnis와 Novus란
 
-Omnis is the Suprema's first SVP Android SDK applicable device whose hardware is based on BioStation A2. Novus is the Suprema's another SVP Android SDK applicable device which is the brand new product. With both devices, you can create your bespoke Time & Attendance / Workforce Management and Multimedia Workstation.
+Omnis는 SVP Android SDK를 적용할 수 있는 슈프리마의 첫 번째 장치로, 하드웨어는 BioStation A2를 기반으로 합니다. Novus는 SVP Android SDK를 적용할 수 있는 또 다른 슈프리마 장치로, 완전히 새로운 제품입니다. 두 장치를 사용하면 맞춤형 근태 관리/인력 관리 및 멀티미디어 워크스테이션을 만들 수 있습니다.
 
 <Image src='/img/how-to/omnisnovustb1.png' width='700' className='none' alone />
 
-*Figure 1. Omnis Novus Specification*
+*그림 1. Omnis와 Novus 사양*
 
 :::caution
 
-* You cannot change the BioStation A2 device to the OMNIS or the revert way by yourself.
+* BioStation A2 장치를 OMNIS로, 또는 그 반대로 직접 변경할 수 없습니다.
 
-* Please contact your regional sales representative to get more information about the Omnis and the Novus.
+* Omnis와 Novus에 대한 자세한 정보는 지역 영업 담당자에게 문의하세요.
 
-* [Regional Sales Representative Contact Info](https://www.supremainc.com/en/about/contact-us.asp)
+* [지역 영업 담당자 연락처](https://www.supremainc.com/en/about/contact-us.asp)
 
 :::
 
-## How To Integrate Your System with SVP Android SDK
+## SVP Android SDK로 시스템 연동하기
 
-SVP Android SDK is targetted for the sites where the full Time & Attendance system already exists. Before the SVP Android SDK released, you had to integrate a part of your server with BioStar Device SDK to get an interoperable system with Suprema biometric devices. But with SVP Android SDK, you can create your own application to use Suprema biometric solution.
+SVP Android SDK는 완전한 근태 관리 시스템을 이미 갖춘 현장을 대상으로 합니다. SVP Android SDK가 출시되기 전에는 슈프리마 생체 인식 장치와 연동되는 시스템을 구축하려면 서버의 일부를 BioStar Device SDK와 연동해야 했습니다. 하지만 SVP Android SDK를 사용하면 슈프리마 생체 인식 솔루션을 사용하는 자체 애플리케이션을 만들 수 있습니다.
 
-Unlike BioStar Device SDK, SVP Android SDK supports less APIs then before. As we mentioned, SVP Android SDK is for creating your customized firmware as an Android application, Suprema supports the basic APIs for operating the device and biometric solution. The latest version supports 32 APIs and 9 callback functions so the limitation of integration get reduced. For example, saving logs were mandatory for original Suprema devices and BioStar SDK supports Log APIs to manage logs, however, there is no Log APIs in SVP Android SDK. If you want to save logs in the device, collect and manage with your system, you can develop the features through basic Android APIs.
+SVP Android SDK는 BioStar Device SDK보다 지원하는 API가 적습니다. 앞서 설명한 것처럼 SVP Android SDK는 맞춤형 펌웨어를 Android 애플리케이션으로 만들기 위한 것이므로, 슈프리마는 장치와 생체 인식 솔루션을 운영하는 데 필요한 기본 API를 지원합니다. 최신 버전은 32개의 API와 9개의 콜백 함수를 지원하므로 연동 제약이 줄었습니다. 예를 들어 기존 슈프리마 장치에서는 로그 저장이 필수이고 BioStar SDK는 로그를 관리하는 로그 API를 지원하지만, SVP Android SDK에는 로그 API가 없습니다. 장치에 로그를 저장하고 자체 시스템으로 수집 및 관리하려면 기본 Android API로 해당 기능을 개발할 수 있습니다.
 
-The following table is a comparison between BioStar 2 Device SDK and SVP Android SDK.
+다음 표는 BioStar 2 Device SDK와 SVP Android SDK를 비교한 것입니다.
 
 <Image src='/img/how-to/biostar2devicesdkvssvpandroidsdk.png' width='700' className='none' alone />
 
-*Figure 2. BioStar 2 Device SDK vs SVP Android SDK*
+*그림 2. BioStar 2 Device SDK와 SVP Android SDK 비교*
 
-In the same manner as the BioStar Device SDK, SVP Android SDK supports online guide from installation to API description. You can check up the SVP Android SDK's online guide from the link below.
+BioStar Device SDK와 마찬가지로 SVP Android SDK도 설치부터 API 설명까지 온라인 가이드를 제공합니다. 다음 링크에서 SVP Android SDK 온라인 가이드를 확인할 수 있습니다.
 
-* [Suprema Knowledge Base for SVP Android SDK](http://kb.supremainc.com/svpsdk/doku.php?id=en:start)
+* [SVP Android SDK용 슈프리마 기술 자료](http://kb.supremainc.com/svpsdk/doku.php?id=en:start)
 
-* [Download Link for SVP Android SDK](https://github.com/Suprema-SVP/SVP_Android_SDK)
+* [SVP Android SDK 다운로드 링크](https://github.com/Suprema-SVP/SVP_Android_SDK)
 
-## Sample Operation Diagram with SVP Android SDK
+## SVP Android SDK 동작 구성도 예시
 
 <Image src='/img/how-to/sampleoperation1.png' width='900' className='none' alone />
 

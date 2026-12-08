@@ -1,33 +1,33 @@
-# Allowed Additional Symbols (-, _) in the User's Email Account Field
+# 사용자 이메일 계정 필드에 추가 기호(-, _) 사용하기
 
-Up to BioStar 2.8.12, the User Information had limitations with symbols. Putting 'hyphen (`-`)' or 'underscore (`_`)' in the fore most space or `@` sign for the email address was regarded as invalid values. So, the users could not enroll new users or update user information with such values.
+BioStar 2.8.12까지는 사용자 정보에 사용할 수 있는 기호에 제한이 있었습니다. 이메일 주소의 맨 앞이나 `@` 기호 바로 앞에 '하이픈(`-`)' 또는 '밑줄(`_`)'을 입력하면 잘못된 값으로 처리되었습니다. 이 때문에 이러한 값으로는 새 사용자를 등록하거나 사용자 정보를 업데이트할 수 없었습니다.
 
-Since variety of enterprises’ email policies differ, some customers could not enroll users with their appropriate information and could not use Suprema Mobile Access for some users. To meet their conveniences, Suprema improved BioStar’s email address policy.
+기업마다 이메일 정책이 다르기 때문에 일부 고객은 실제 정보로 사용자를 등록하지 못했고, 일부 사용자는 Suprema Mobile Access를 사용할 수 없었습니다. 이러한 불편을 해소하기 위해 슈프리마는 BioStar의 이메일 주소 정책을 개선했습니다.
 
-1. 'Hyphen' and 'underscore' can be put any where before `@` sign.
+1. '하이픈'과 '밑줄'은 `@` 기호 앞 어느 위치에나 입력할 수 있습니다.
 
-1. 'Dot' cannot be put in the fore most space or right before the `@` sign.
+1. '점'은 맨 앞이나 `@` 기호 바로 앞에 입력할 수 없습니다.
 
-1. CANNOT put other special symbols in the email address.
+1. 이메일 주소에 그 밖의 특수 기호는 입력할 수 없습니다.
 
 :::info
 
-* Can be enrolled: `Karina@suprema.com`, `K.rina@suprema.com`, `-Karina@suprema.com`, `Karina-@suprema.com`, `_Karina@suprema.com`, `Kraina_@suprema.com`
+* 등록 가능: `Karina@suprema.com`, `K.rina@suprema.com`, `-Karina@suprema.com`, `Karina-@suprema.com`, `_Karina@suprema.com`, `Kraina_@suprema.com`
 
-* Can not be enrolled: `.Karina@suprema.com`, `Karina.@suprema.com`, `Kari#na@suprema.com `
+* 등록 불가: `.Karina@suprema.com`, `Karina.@suprema.com`, `Kari#na@suprema.com `
 
 :::
 
-## Difference between BioStar 2.7.12 and 2.7.14
+## BioStar 2.7.12와 2.7.14의 차이
 
-1. Up to BioStar 2.7.12
+1. BioStar 2.7.12까지
 
-   CANNOT enroll user with email address `-laney.test@email.com` due to the position of hyphen symbol.
+   하이픈 기호의 위치 때문에 이메일 주소가 `-laney.test@email.com`인 사용자를 등록할 수 없습니다.
 
    <Image src='/img/how-to/2.7.14-email_1.png' width='1000' alone />
 
 1. BioStar 2.7.14
 
-   CAN enroll user with email address `-laney.test@email.com`.
+   이메일 주소가 `-laney.test@email.com`인 사용자를 등록할 수 있습니다.
 
    <Image src='/img/how-to/2.7.14-email_2.png' width='1000' alone />

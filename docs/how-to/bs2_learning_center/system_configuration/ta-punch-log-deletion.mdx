@@ -1,35 +1,35 @@
-# Supports Deleting Time & Attendance Punch Logs after a Certain Period
+# 일정 기간이 지난 근태 기록 삭제하기
 
-* **Affected Version**: BioStar 2.8.17, BioStar 2.9.0 or higher version
+* **적용 버전**: BioStar 2.8.17, BioStar 2.9.0 이상
 
-Unlike the BioStar 2 AC, in the case of the BioStar 2 TA server, there was no function to automatically delete old attendance records. In the case of users who have been using BioStar 2 for a long time or who use the T&A function and sites with many T&A records, the old T&A records took up system capacity.
+BioStar 2 출입 통제 서버와 달리 BioStar 2 근태 관리 서버에는 오래된 근태 기록을 자동으로 삭제하는 기능이 없었습니다. BioStar 2를 오래 사용했거나 근태 관리 기능을 사용하는 사용자, 근태 기록이 많은 사이트에서는 오래된 근태 기록이 시스템 용량을 차지했습니다.
 
-As of BioStar 2.8.17, Suprema has improved the function to delete the records of BioStar 2 TA when the user-specified period exceeds like the existing functions of BioStar 2 AC.
+BioStar 2.8.17부터 슈프리마는 기존 BioStar 2 출입 통제 기능과 마찬가지로, 사용자가 지정한 기간이 지나면 BioStar 2 근태 관리 기록을 삭제하도록 기능을 개선했습니다.
 
-## Cautions
+## 주의 사항
 
-1. When the function is activated, the ENTIRE T&A records that have exceeded the storage deadline as shown below:
+1. 이 기능을 활성화하면 보관 기한이 지난 아래의 근태 기록이 **모두** 삭제됩니다.
 
-   * Synchronized punch logs from the AC DB (records authenticated by the device).
+   * 출입 통제 DB에서 동기화된 근태 기록(장치에서 인증한 기록)
 
-   * Modified punch logs manually modified by administrators, etc.
+   * 관리자 등이 직접 수정한 근태 기록
 
-   * Leave records manually set by administrators, etc.
+   * 관리자 등이 직접 설정한 휴가 기록
 
-1. It is HIGHLY recommended to back up the BioStar 2 DB before using this function.
+1. 이 기능을 사용하기 전에 BioStar 2 DB를 백업할 것을 강력히 권장합니다.
 
-   * Once applied, all the already deleted attendance and leave records cannot be restored.
+   * 적용한 후에는 이미 삭제된 근태 기록과 휴가 기록을 복원할 수 없습니다.
 
-   * Ex) If you previously set it to 30 days and then changed it to 60 days, the 30-day record corresponding to the difference between the two settings is not stored in the DB and cannot be restored.
+   * 예) 이전에 30일로 설정했다가 60일로 변경하면, 두 설정의 차이에 해당하는 30일 분량의 기록은 DB에 저장되어 있지 않으므로 복원할 수 없습니다.
 
-## How to use the function
+## 기능 사용하기
 
-1. Go to **BioStar 2** → **Time Attendance** → **Setting** → **Punchlogs**.
+1. **BioStar 2** → **근태 관리** → **설정** → **근태 기록**으로 이동하세요.
 
    <Image src='/img/how-to/image1_2.8.17.png' width='400' alone />
 
-1. Activate the function through the Active/Inactive toggle at the bottom of the screen, and enter the expiration date to save time and attendance records. 
+1. 화면 하단의 활성/비활성 토글로 기능을 활성화하고, 근태 기록을 보관할 기한을 입력하세요. 
 
-1. Click the **Apply** icon on the right.
+1. 오른쪽의 **적용** 아이콘을 클릭하세요.
 
    <Image src='/img/how-to/image2_2.8.17.png' width='1000' alone />

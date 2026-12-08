@@ -1,61 +1,61 @@
-# How to Configure Group Matching
+# 그룹 매칭 설정하기
 
-Group Matching is a feature that has been introduced in BioStar 2.4.1.
+그룹 매칭은 BioStar 2.4.1에서 도입된 기능입니다.
 
-It is used for FaceStation 2 to allow 1:n matching up to 5000 users.
-
-:::info
-
-If you are not familiar with 1:n or 1:1 matching, refer to the [FAQ link](http://support.supremainc.com/solution/articles/24000006373--general-about-1-1-and-1-n-authentication).
-
-:::
-
-The reason why FaceStation 2 allows matching up to 3000 users is not because of the lack of storage space in the device, but because our algorithm is designed to guarantee a satisfactory performance up to that level.
-
-Group matching matches users only in the group that is specified. One matching group still has a maximum of 3000 users, but by combining multiple groups, you can have up to 5000 users in 1:n mode.
+FaceStation 2에서 최대 5000명까지 1:N 매칭을 할 수 있도록 하는 기능입니다.
 
 :::info
 
-* You can create a maximum of 10 matching groups.
-
-* Each group can hold up to 3000 face templates (1 face template enrolled per user).
-
-* Total sum of face templates with group matching (all groups combined) cannot exceed 5000.
+1:N 매칭 또는 1:1 매칭이 익숙하지 않다면 [FAQ 링크](http://support.supremainc.com/solution/articles/24000006373--general-about-1-1-and-1-n-authentication)를 참고하세요.
 
 :::
 
-## Configuration Process
+FaceStation 2의 매칭 인원이 3000명으로 제한되는 이유는 장치의 저장 공간이 부족해서가 아니라, 해당 수준까지 만족스러운 성능을 보장하도록 알고리즘이 설계되었기 때문입니다.
 
-1. Log in to BioStar 2.
+그룹 매칭은 지정한 그룹 안의 사용자끼리만 매칭합니다. 매칭 그룹 하나에는 여전히 최대 3000명까지 포함할 수 있지만, 여러 그룹을 조합하면 1:N 모드에서 최대 5000명까지 사용할 수 있습니다.
 
-1. Click on **Setting**.
+:::info
 
-1. Click Face **Group Matching**.
+* 매칭 그룹은 최대 10개까지 만들 수 있습니다.
+
+* 각 그룹에는 최대 3000개의 얼굴 템플릿(사용자당 얼굴 템플릿 1개 등록)을 저장할 수 있습니다.
+
+* 그룹 매칭에 사용하는 얼굴 템플릿의 총합(모든 그룹 합계)은 5000개를 넘을 수 없습니다.
+
+:::
+
+## 설정 절차
+
+1. BioStar 2에 로그인하세요.
+
+1. **설정**을 클릭하세요.
+
+1. 얼굴 **그룹 매칭**을 클릭하세요.
 
    <Image src='/img/how-to/2x_sc_group_matching_001.jpg' width='600' alone />
 
-1. Set **Group Matching** to **Use**.
+1. **그룹 매칭**을 **사용**으로 설정하세요.
 
-1. On **Group Matching Device Settings** click **+ Add**.
+1. **그룹 매칭 장치 설정**에서 **+ 추가**를 클릭하세요.
 
-1. Select your FaceStation 2 device.
+1. FaceStation 2 장치를 선택하세요.
 
-1. Click **Add**.
+1. **추가**를 클릭하세요.
 
-1. On **Matching Group Settings** click **+ Add**.
+1. **매칭 그룹 설정**에서 **+ 추가**를 클릭하세요.
 
-1. On the **Group Name** label enter the desired group name.
+1. **그룹 이름**에 원하는 그룹 이름을 입력하세요.
 
    <Image src='/img/how-to/2x_sc_group_matching_002.jpg' width='700' alone />
 
-1. On the **User Group** dropdown list, select one or multiple user groups that will be included in the group.
+1. **사용자 그룹** 드롭다운 목록에서 그룹에 포함할 사용자 그룹을 하나 이상 선택하세요.
 
-1. Click **Apply**.
+1. **적용**을 클릭하세요.
 
-1. Sync the device in the **DEVICE** menu.
+1. **장치** 메뉴에서 장치를 동기화하세요.
 
-Now when FaceStation 2 detects a face, the face group matching option will pop up.
+이제 FaceStation 2가 얼굴을 감지하면 얼굴 그룹 매칭 옵션이 나타납니다.
 
 <Image src='/img/how-to/2x_sc_group_matching_003.jpg' width='300' alone />
 
-The user will have to tap on their group and then the device will scan the user's face for authentication.
+사용자가 자신의 그룹을 누르면 장치가 사용자의 얼굴을 스캔하여 인증합니다.

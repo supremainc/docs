@@ -1,48 +1,48 @@
-# How to configure Wiegand Output
+# Wiegand 출력 설정하기
 
-With BioStar 2, Wiegand formats can be predefined and assigned to each device with simple configurations. Users can avoid repetitive applying of the same format to multiple devices one by one.
+BioStar 2에서는 Wiegand 포맷을 미리 정의해 두고 간단한 설정으로 각 장치에 할당할 수 있습니다. 같은 포맷을 여러 장치에 하나씩 반복해서 적용할 필요가 없습니다.
 
-1. Go to **Card Format** in Setting of BioStar 2.
+1. BioStar 2의 설정에서 **카드 포맷**으로 이동하세요.
 
    <Image src='/img/how-to/w1.png' width='900' alone />
 
-1. Select one of the default Wiegand format options or add a new Wiegand format by clicking on the table rows.
+1. 기본 Wiegand 포맷 중 하나를 선택하거나, 표의 행을 클릭해 새 Wiegand 포맷을 추가하세요.
 
    <Image src='/img/how-to/w2.png' width='1000' alone />
 
-1. Wiegand format can be set by assigning the total bits, ID field, and parity bits. For example, in order to configure 34 bits card format with parity bit checks by half of each even and odd parity check logic, it's necessary to set **Start Bit** and **End Bit** for each part.
+1. 전체 비트 수, ID 필드, 패리티 비트를 지정해 Wiegand 포맷을 설정할 수 있습니다. 예를 들어 절반씩 짝수 패리티와 홀수 패리티로 검사하는 34비트 카드 포맷을 설정하려면 각 부분의 **시작 비트(Start Bit)**와 **종료 비트(End Bit)**를 설정해야 합니다.
 
    <Image src='/img/how-to/w8.png' width='1000' alone />
 
-1. Go to **Device** and expand the **Advanced** setting tap and scroll down and set to use **Out** and choose one of predefined format.
+1. **장치**로 이동하여 **고급** 설정 탭을 펼친 후 아래로 스크롤하여 **출력(Out)**을 사용하도록 설정하고 미리 정의한 포맷 중 하나를 선택하세요.
 
    <Image src='/img/how-to/wiegand-w3.png' width='1000' alone />
 
-1. Check **Pulse Width** and **Pulse Interval**, and adjust it if they are not matched to the 3rd party system values.
+1. **펄스 폭(Pulse Width)**과 **펄스 간격(Pulse Interval)**을 확인하고, 타사 시스템의 값과 일치하지 않으면 조정하세요.
 
    <Image src='/img/how-to/w4.png' width='600' alone />
 
-1. Set **Enable Fail Code** or **Bypass Mode** depending on the system usage. 
+1. 시스템 사용 환경에 따라 **실패 코드 사용(Enable Fail Code)** 또는 **Bypass 모드(Bypass Mode)**를 설정하세요. 
 
    :::info
 
-   * **Enable Fail Code**: Set to send out a fail code at auth failure. It enables 3rd party system to be able to detect auth fail events by checking the designated failure code number.
+   * **실패 코드 사용**: 인증에 실패하면 실패 코드를 전송하도록 설정합니다. 타사 시스템은 지정된 실패 코드 번호를 확인해 인증 실패 이벤트를 감지할 수 있습니다.
 
-   * **Bypass Mode**: It makes the device send out Card Data to the 3rd party device without making an authentication. With this mode, the device works as a dummy device, and card data can only be transmitted through Wiegand. 
+   * **Bypass 모드**: 장치가 인증을 수행하지 않고 카드 데이터를 타사 장치로 전송합니다. 이 모드에서 장치는 더미 장치로 동작하며, 카드 데이터는 Wiegand를 통해서만 전송됩니다. 
 
    :::
 
-1. Click **Apply**, and check the wiring between the devices, and swipe a card or put a fingerprint on the sensor.
+1. **적용**을 클릭하고 장치 간 배선을 확인한 후 카드를 대거나 센서에 지문을 올려 보세요.
 
    <Image src='/img/how-to/w5.jpg' width='600' alone />
 
-1. Check 3rd party system monitoring, and input value. If there are no events and responses, check the wiring and pulse and Wiegand format. If there are error message, please try to change the card ID format and reading mode, such as **Byte Order**.
+1. 타사 시스템의 모니터링 화면과 입력값을 확인하세요. 이벤트나 응답이 없으면 배선, 펄스, Wiegand 포맷을 확인하세요. 오류 메시지가 표시되면 카드 ID 포맷과 **바이트 순서(Byte Order)** 같은 읽기 모드를 변경해 보세요.
 
-   * **From Lenel Onguard**
+   * **Lenel Onguard 화면**
 
       <Image src='/img/how-to/w6.png' width='900' alone />
 
-## Video Demo
+## 데모 동영상
 
 <video controls width="100%">
    <source src="https://supremadocs.blob.core.windows.net/mov/wiegand_out.mp4" type="video/mp4" />

@@ -1,70 +1,70 @@
-# How to add devices
+# 장치 추가하기
 
-BioStar 2 supports two connection modes shown in the image below. Check the fundamental course contents for more information.
+BioStar 2는 아래 이미지와 같이 두 가지 연결 모드를 지원합니다. 자세한 내용은 기초 과정의 내용을 참고하세요.
 
 <Image src='/img/how-to/direction.png' className='none' width='1000' alone />
 
-## Add devices to the BioStar 2 server
+## BioStar 2 서버에 장치 추가하기
 
-1. Go to **Device** and click **Search Device**.
+1. **장치**로 이동하여 **장치 검색**을 클릭하세요.
 
    <Image src='/img/how-to/12.png' width='1000' alone />
 
-1. Select the devices you want to add to your server.
+1. 서버에 추가할 장치를 선택하세요.
 
-   BioStar 2 has two communication modes, **Device** → **Server** and **Server** → **Device**.
+   BioStar 2에는 **장치** → **서버**와 **서버** → **장치**의 두 가지 통신 모드가 있습니다.
 
-   There's no functional difference between the two. However, **Device** → **Server** direction can prevent the device connection from being changed or disconnected from the designated server.
+   두 모드 사이에 기능 차이는 없습니다. 다만 **장치** → **서버** 방향을 사용하면 장치 연결이 변경되거나 지정된 서버와의 연결이 끊어지는 것을 방지할 수 있습니다.
 
    <Image src='/img/how-to/14.png' width='1000' alone />
 
-   If you want to change the device IP address or their communication modes to **Device** → **Server**, click **Set IP** instead of **Add** button.
+   장치의 IP 주소를 변경하거나 통신 모드를 **장치** → **서버**로 변경하려면 **추가** 버튼 대신 **IP 설정**을 클릭하세요.
 
    <Image src='/img/how-to/15.png' width='1000' alone />
 
-1. Set the server IP address and click **Apply**. Then, the device will automatically try to make a connection.
+1. 서버 IP 주소를 설정하고 **적용**을 클릭하세요. 그러면 장치가 자동으로 연결을 시도합니다.
 
    <Image src='/img/how-to/16.png' width='600' alone />
 
-1. With the **Device** → **Server** direction, the device will be shown on the **Waiting Device** list. Refresh the browser to check the connection. Once you find the device, you can confirm and add it to the server by right-clicking on the device tree and clicking **Add Waiting Device** button.
+1. **장치** → **서버** 방향에서는 장치가 **대기 장치** 목록에 표시됩니다. 브라우저를 새로 고쳐 연결을 확인하세요. 장치를 찾으면 장치 트리를 마우스 오른쪽 버튼으로 클릭하고 **대기 장치 추가** 버튼을 클릭하여 서버에 추가할 수 있습니다.
 
    <Image src='/img/how-to/17.png' width='700' alone />
 
    <Image src='/img/how-to/18.png' width='1000' alone />
 
-## Add slave devices connected via RS-485 interface
+## RS-485 인터페이스로 연결된 슬레이브 장치 추가하기
 
-1. Check the physical device connection and change the device to be the master device in the device setting.
+1. 장치의 물리적 연결을 확인하고, 장치 설정에서 장치를 마스터 장치로 변경하세요.
 
    <Image src='/img/how-to/19.png' width='600' alone />
 
    :::info
 
-   * **Master**: Making logical decisions and controlling local zone.
+   * **마스터**: 논리적 판단을 수행하고 로컬 구역을 제어합니다.
 
-   * **Slave**: Become a dummy reader to send credential input to the master device.
+   * **슬레이브**: 마스터 장치로 크리덴셜 입력을 전송하는 더미 리더 역할을 합니다.
 
-   * **logical decisions**: The master device matches user biometric information and user information received from the slave device, opens the door according to the result, and delivers the result to the slave device. It also controls the Local Zone.
+   * **논리적 판단**: 마스터 장치는 슬레이브 장치에서 받은 사용자 생체 정보와 사용자 정보를 매칭하고, 그 결과에 따라 출입문을 열며, 결과를 슬레이브 장치로 전달합니다. 또한 로컬 구역을 제어합니다.
 
    :::
 
-1. Change the device to be **Slave Mode** to be searchable by the master device. Connect to the master device via RS-485 cable, and check the physical wiring connection, and go to BioStar 2 and **DEVICE** tap and right-click on the device tree and then click **Search Slave Device**.
+1. 마스터 장치에서 검색할 수 있도록 장치를 **슬레이브 모드**로 변경하세요. RS-485 케이블로 마스터 장치에 연결하고 물리적 배선 연결을 확인한 후, BioStar 2의 **장치** 탭에서 장치 트리를 마우스 오른쪽 버튼으로 클릭하고 **슬레이브 장치 검색**을 클릭하세요.
 
    <Image src='/img/how-to/20.png' width='1000' alone />
 
    <Image src='/img/how-to/22.png' width='1000' alone />
 
-1. Check the search result and click **Add** button.
+1. 검색 결과를 확인하고 **추가** 버튼을 클릭하세요.
 
-   Up to 31 slave devices can be connected through a daisy chain, and up to 8 fingerprint devices can be connected among the total.
+   데이지 체인으로 슬레이브 장치를 최대 31대까지 연결할 수 있으며, 이 중 지문 장치는 최대 8대까지 연결할 수 있습니다.
 
-   But, if there's a need of making many fingerprint matching with multiple devices at the same time, it's recommended to use the limited number of slave fingerprint devices for the optimal matching performance.
+   다만 여러 장치에서 동시에 지문 매칭을 많이 수행해야 한다면, 최적의 매칭 성능을 위해 슬레이브 지문 장치의 수를 제한하여 사용하는 것을 권장합니다.
 
    <Image src='/img/how-to/23.png' width='500' alone />
 
    <Image src='/img/how-to/25.png' width='1000' alone />
 
-## Video Demo
+## 동영상 데모
 
 <video controls width="100%">
    <source src="https://supremadocs.blob.core.windows.net/mov/devices.mp4" type="video/mp4" />

@@ -1,44 +1,44 @@
-# How to Configure Hexadecimal Card Key
+# 16진수 카드 키 설정하기
 
-Until BioStar 2.6, the card key value was entered as decimal numbers in the smart card layout.
+BioStar 2.6 이전에는 스마트 카드 레이아웃에서 카드 키 값을 10진수로 입력했습니다.
 
-However, the actual key value stored in the card was converted to an ASCII value.
+그러나 실제로 카드에 저장되는 키 값은 ASCII 값으로 변환되었습니다.
 
-This caused confusion when integrating existing solutions with BioStar 2 because the industry standard uses hexadecimal values for the card key.
+업계 표준은 카드 키에 16진수 값을 사용하므로, 기존 솔루션을 BioStar 2와 연동할 때 혼란이 생겼습니다.
 
-Hence to allow easy integration, the card key configuration is now entered in hexadecimal form in BioStar 2.6.
+이에 따라 연동을 쉽게 할 수 있도록 BioStar 2.6부터는 카드 키를 16진수 형식으로 입력합니다.
 
-## Configuring Card Key in Smart Card Layout
+## 스마트 카드 레이아웃에서 카드 키 설정하기
 
-1. Log in to BioStar 2 with an administrator account with **Setting** configuration privileges.
+1. **설정** 권한이 있는 관리자 계정으로 BioStar 2에 로그인하세요.
 
-1. Click **Settings**.
+1. **설정**을 클릭하세요.
 
-1. Click **CARD FORMAT**.
+1. **카드 포맷**을 클릭하세요.
 
    <Image src='/img/how-to/2x_sc_smart_card_key_001.png' width='900' alone />
 
-1. Right-Click **Smart Card**.
+1. **스마트 카드**를 마우스 오른쪽 버튼으로 클릭하세요.
 
-1. Click **ADD SMART CARD**.
+1. **스마트 카드 추가**를 클릭하세요.
 
-1. Enter a **Name** for the smart card layout.
+1. 스마트 카드 레이아웃의 **이름**을 입력하세요.
 
-1. Check **Primary Key**.
+1. **기본 키**(Primary Key)를 선택하세요.
 
-1. Enter a hexadecimal key in the **New Primary Key** textbox.
+1. **새 기본 키** 입력란에 16진수 키를 입력하세요.
 
-1. Repeat entering the key in the **Confirm New Primary Key** textbox.
+1. **새 기본 키 확인** 입력란에 키를 한 번 더 입력하세요.
 
    :::note
 
-   **Possible key input ranges**
+   **입력 가능한 키 범위**
 
-   * Mifare: 6 byte range of 0 to FFFFFFFFFFFF
+   * Mifare: 6바이트, 0 ~ FFFFFFFFFFFF
 
-   * iClass: 8 byte range of 0 to FFFFFFFFFFFFFFFF
+   * iClass: 8바이트, 0 ~ FFFFFFFFFFFFFFFF
 
-   * Desfire: 16 Byte range of 0 to FFFF FFFF FFFF FFFF FFFF FFFF FFFF FFFF
+   * Desfire: 16바이트, 0 ~ FFFF FFFF FFFF FFFF FFFF FFFF FFFF FFFF
 
    :::
 
@@ -46,46 +46,46 @@ Hence to allow easy integration, the card key configuration is now entered in he
 
    :::info
 
-   If an odd hexadecimal value is input, 0 will be added in the beginning of the value.
+   16진수 값을 홀수 자릿수로 입력하면 값 앞에 0이 추가됩니다.
 
-   If the max length is not filled, the key will be filled with FF automatically.
+   최대 길이를 채우지 않으면 나머지는 자동으로 FF로 채워집니다.
 
-   In example:
+   예시:
 
-   * User enters **1230** → Result: 12 30 FF FF FF
+   * **1230** 입력 → 결과: 12 30 FF FF FF
 
-   * User enters **AF0** → Result: 0A F0 FF FF FF FF
+   * **AF0** 입력 → 결과: 0A F0 FF FF FF FF
 
    :::
 
-1. Check the **Secondary Key** to Active.
+1. **보조 키**(Secondary Key)를 선택하여 활성화하세요.
 
    <Image src='/img/how-to/2x_sc_smart_card_key_003.png' width='200' alone />
 
-1. If you had no key configured on the card previously, check the **Secondary Key** and leave it blank.
+1. 이전에 카드에 설정한 키가 없다면 **보조 키**를 선택하고 비워 두세요.
 
    :::caution
 
-   If you previously configured the key value in lower versions of BioStar 2, you will have to convert the value to a hexadecimal number first. Use the Hex converter tool on the right to convert the value.
+   이전 버전의 BioStar 2에서 키 값을 설정했다면 먼저 그 값을 16진수로 변환해야 합니다. 오른쪽의 16진수 변환 도구를 사용하여 값을 변환하세요.
 
    <Image src='/img/how-to/2x_sc_smart_card_key_004.png' width='500' alone />
 
    :::
 
-1. Change the **Start Block Index** to configure where the layout will be written if it is required.
+1. 필요하면 **시작 블록 인덱스**를 변경하여 레이아웃을 기록할 위치를 설정하세요.
 
-1. Change the **Template Count** if desired. Be wary of your card size.
+1. 필요하면 **템플릿 수**를 변경하세요. 카드 용량에 유의하세요.
 
-1. Change the **Template size** if required.
+1. 필요하면 **템플릿 크기**를 변경하세요.
 
-1. Click **Apply**.
+1. **적용**을 클릭하세요.
 
-1. Go to the **DEVICE** menu.
+1. **장치** 메뉴로 이동하세요.
 
-1. Select your device.
+1. 장치를 선택하세요.
 
-1. Select your **Layout** in **Authentication** → **Smart Card Layout**.
+1. **인증** → **스마트 카드 레이아웃**에서 **레이아웃**을 선택하세요.
 
-1. Click **Apply**.
+1. **적용**을 클릭하세요.
 
    <Image src='/img/how-to/2x_sc_smart_card_key_005.png' width='900' alone />

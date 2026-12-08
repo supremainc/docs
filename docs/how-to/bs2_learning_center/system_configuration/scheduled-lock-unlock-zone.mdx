@@ -1,54 +1,54 @@
-# How to configure a Scheduled Lock/Unlock Zone
+# 예약 잠금/열림 구역 설정하기
 
-As you use an access control system, there are time you need to unlock entrances or doors for guests and employees to pass by. On the other hand, there are times you need to lock the doors so that no one can enter a building or a facility. In BioStar 2, you can use **Scheduled Lock/Unlock Zone** to meet such needs.
+출입 통제 시스템을 사용하다 보면 방문객과 직원이 지나갈 수 있도록 출입구나 출입문을 열어 두어야 할 때가 있습니다. 반대로 아무도 건물이나 시설에 들어올 수 없도록 출입문을 잠가야 할 때도 있습니다. BioStar 2에서는 **예약 잠금/열림 구역**으로 이러한 요구를 충족할 수 있습니다.
 
-To use **Scheduled Lock/Unlock zone**, a BioStar 2 AC Standard License has to be activated.
+**예약 잠금/열림 구역**을 사용하려면 BioStar 2 AC Standard 라이선스를 활성화해야 합니다.
 
-[How to Activate Biostar 2 License](license-activation)
+[BioStar 2 라이선스 활성화하기](license-activation)
 
-**Scheduled Lock/Unlock zone** is a feature based on the doors not the devices. To create a door using the device, check the link below.
+**예약 잠금/열림 구역**은 장치가 아닌 출입문을 기반으로 하는 기능입니다. 장치로 출입문을 만드는 방법은 다음 링크를 확인하세요.
 
-[How to add and configure doors](door-settings)
+[출입문 추가 및 설정하기](door-settings)
 
-## How to configure Scheduled Lock Zone
+## 예약 잠금 구역 설정 방법
 
-1. Go to **Zone** → **Add Zone** → select **Scheduled Lock** → **Apply**.
+1. **구역** → **구역 추가** → **예약 잠금** 선택 → **적용**으로 이동하세요.
 
    <Image src='/img/how-to/scheduled_lock_001.png' width='600' alone />
 
-1. Configure the detail settings of the Scheduled Lock Zone.
+1. 예약 잠금 구역의 세부 설정을 구성하세요.
 
    <Image src='/img/how-to/scheduled_lock_002.png' width='900' alone />
 
-   1. If **Door Lock Type** is set as Exit Allowed, the users will be able to exit using the exit device of the door. It can be set as Access not allowed.
+   1. **출입문 잠금 유형(Door Lock Type)**을 퇴실 허용으로 설정하면 사용자가 출입문의 퇴실 장치로 나갈 수 있습니다. 출입 불허로 설정할 수도 있습니다.
 
-   1. Select a predefined schedule or create a schedule for the Scheduled Lock Zone.
+   1. 미리 정의된 일정을 선택하거나 예약 잠금 구역에 사용할 일정을 새로 만드세요.
 
-   1. On the Alarm tab, you can select the action that will be done when someone tries to authenticate during the scheduled lock time.
+   1. 알람 탭에서 예약 잠금 시간에 누군가 인증을 시도할 때 수행할 동작을 선택할 수 있습니다.
 
-   1. You can set a Bypass Group which is an access group that is allowed to pass the door even the scheduled lock is activated on the configured time.
+   1. 설정한 시간에 예약 잠금이 활성화되어 있어도 출입문을 통과할 수 있는 출입 그룹인 우회 그룹을 설정할 수 있습니다.
 
-1. Click the **Apply** button.
+1. **적용** 버튼을 클릭하세요.
 
    <Image src='/img/how-to/scheduled_lock_003.png' width='800' alone />
 
-## How to configure Scheduled Unlock Zone
+## 예약 열림 구역 설정 방법
 
-1. Go to **Zone** → **Add Zone** → select **Scheduled Unlock** → **Apply**.
+1. **구역** → **구역 추가** → **예약 열림** 선택 → **적용**으로 이동하세요.
 
    <Image src='/img/how-to/scheduled_lock_004.png' width='600' alone />
 
-1. Configure the detail settings of the Scheduled Unlock Zone.
+1. 예약 열림 구역의 세부 설정을 구성하세요.
 
    <Image src='/img/how-to/scheduled_lock_005.png' width='900' alone />
 
-   The Scheduled Unlock Zone has a feature where you can set it to start by a user authentication. If you set this option as active, a user who belongs to the access group configured to the Scheduled Unlock Authentication has to authenticate during the configured time to start the Scheduled Unlock. This is to prevent the door to be opened when there is nobody in charge at the site.
+   예약 열림 구역은 사용자 인증으로 시작하도록 설정하는 기능이 있습니다. 이 옵션을 활성화하면 예약 열림 인증에 설정된 출입 그룹에 속한 사용자가 설정한 시간에 인증해야 예약 열림이 시작됩니다. 이는 현장에 담당자가 없을 때 출입문이 열리는 것을 막기 위한 것입니다.
 
-1. Click the **Apply** button.
+1. **적용** 버튼을 클릭하세요.
 
    <Image src='/img/how-to/scheduled_lock_006.png' width='800' alone />
 
-## Video Demo
+## 동영상 데모
 
 <video controls width="100%">
    <source src="https://supremadocs.blob.core.windows.net/mov/how_to_configure_a_scheduled_lock_unlock_zone.mp4" type="video/mp4" />

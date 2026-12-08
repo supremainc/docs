@@ -1,114 +1,114 @@
-# How to Configure an Alarm Zone
+# 알람 구역 설정하기
 
-Alarm zone has been introduced with BioStar 2.5. It is used to detect any attempts of intrusion during an armed period.
+알람 구역은 BioStar 2.5에서 도입되었으며, 경계 기간 중의 침입 시도를 감지하는 데 사용합니다.
 
-You can trigger the device to make sounds or send a relay on the event of an intrusion.
+침입이 발생하면 장치에서 소리를 내거나 릴레이 신호를 보내도록 설정할 수 있습니다.
 
-This is basically something you would turn on at the end of the day after closing your offices and you would disarm the device when you start work on the next day.
+일반적으로 업무를 마치고 사무실을 닫을 때 경계를 설정하고, 다음 날 업무를 시작할 때 해제합니다.
 
 <Image src='/img/how-to/2x_sysconfig_alarm_zone_001.png' className='none' width='500' alone />
 
-Refer to the bottom of the article to see which devices support this zone.
+이 구역을 지원하는 장치는 문서 하단에서 확인하세요.
 
-Note that only local zone with RS485 connection is supported right now. Global zone, which would be server matching of the zone information is currently unavailable.
+현재는 RS485로 연결된 로컬 구역만 지원합니다. 구역 정보를 서버에서 매칭하는 글로벌 구역은 현재 사용할 수 없습니다.
 
-The alarm zone can detect intrusion based on the configured input. Sensors on the door are also used for detecting intrusion.
+알람 구역은 설정된 입력을 기반으로 침입을 감지합니다. 출입문의 센서도 침입 감지에 사용됩니다.
 
-You can configure various output and sound for the Alarm status. In the Trigger & Action menu you can configure the zone settings so that an email is sent to the administrator on a specific event.
+알람 상태에 대해 다양한 출력과 소리를 설정할 수 있습니다. 트리거 & 액션 메뉴에서 특정 이벤트가 발생했을 때 관리자에게 이메일이 발송되도록 구역 설정을 구성할 수 있습니다.
 
-While it has an armed status, users will be unable to enter and an attempt to authenticate will be logged as intrusion alarm access denied. For further information on the types of event logs, please refer to the knowledge base configuration guide regarding Alarm Zone.
+경계 상태에서는 사용자가 출입할 수 없으며, 인증을 시도하면 침입 알람 출입 거부로 기록됩니다. 이벤트 로그 유형에 대한 자세한 내용은 알람 구역 관련 기술 자료의 설정 가이드를 참고하세요.
 
-## Configuration
+## 설정
 
-1. Add a device to BioStar 2.
+1. BioStar 2에 장치를 추가하세요.
 
-1. Add the device to a door.
+1. 출입문에 장치를 추가하세요.
 
    :::info
 
-   Refer to door configuration link [How to add and configure doors](door-settings).
+   출입문 설정 방법은 [출입문 추가 및 설정하기](door-settings)를 참고하세요.
 
    :::
 
-1. Click the **ZONE** menu.
+1. **구역** 메뉴를 클릭하세요.
 
-1. Click **ADD ZONE**.
+1. **구역 추가**를 클릭하세요.
 
    <Image src='/img/how-to/2x_sysconfig_alarm_zone_002.png' width='300' alone />
 
    :::info
 
-   You need a BioStar 2 AC Standard License to use the Zone menu. 
+   구역 메뉴를 사용하려면 BioStar 2 AC Standard 라이선스가 필요합니다.
 
    :::
 
-1. Select Intrusion Alarm and click **Apply**.
+1. 침입 알람을 선택하고 **적용**을 클릭하세요.
 
    <Image src='/img/how-to/2x_sysconfig_alarm_zone_003.png' width='1000' alone />
 
-1. Select a **Name** for your Alarm zone.
+1. 알람 구역의 **이름**을 입력하세요.
 
    :::info
 
-   Currently only Local Mode (RS-485 connection) is available with BioStar 2.5. 
+   현재 BioStar 2.5에서는 로컬 모드(RS-485 연결)만 사용할 수 있습니다.
 
    :::
 
-1. Select your **Door** that will sense the intrusion.
+1. 침입을 감지할 **출입문**을 선택하세요.
 
-1. Set the Zone to **Active**.
+1. 구역을 **활성**으로 설정하세요.
 
-1. Set the **Delay Time** as required.
+1. 필요에 따라 **지연 시간**을 설정하세요.
 
    :::info
 
-   * **Arm Delay Time**: Device will wait and make a beep sound for the number of seconds configured before arming.
+   * **경계 지연 시간**: 장치가 경계를 설정하기 전에 설정된 시간(초) 동안 대기하며 비프음을 냅니다.
 
-   * **Disarm Delay Time**: Device will not make an alarm action on **Intrusion alarm detected** event for the configured number of seconds when intrusion is detected. 
+   * **해제 지연 시간**: 침입이 감지되면 설정된 시간(초) 동안 **Intrusion alarm detected** 이벤트에 대한 알람 동작을 하지 않습니다.
 
    :::
 
-1. Click **+ Add** to choose the method to arm/disarm the device.
+1. **+ 추가**를 클릭하여 장치의 경계/해제 방법을 선택하세요.
 
    :::note
 
-   **There are 3 methods to arm/disarm the device.**
+   **장치를 경계/해제하는 방법은 3가지입니다.**
 
-   1. **Access Card**: This will require registering a CSN/Wiegand Card for arming and user authentication to arm/disarm the device. You can make up to 128 Access Cards.
+   1. **출입 카드**: 경계용 CSN/Wiegand 카드를 등록하고, 사용자 인증을 거쳐 장치를 경계/해제합니다. 출입 카드는 최대 128개까지 만들 수 있습니다.
 
-   1. **Device**: This option is available for devices that have a keypad.
+   1. **장치**: 키패드가 있는 장치에서 사용할 수 있는 옵션입니다.
 
-      * A2: Press the red Arm button that appears on the LCD screen beside the menu button. Press the same button to disarm.
+      * A2: LCD 화면의 메뉴 버튼 옆에 표시되는 빨간색 경계 버튼을 누르세요. 해제하려면 같은 버튼을 누르세요.
 
-      * BioStation 2, BioStation L2: Press F1 for 1 second to arm and press F2 for 1 second.
+      * BioStation 2, BioStation L2: 경계하려면 F1을 1초간 누르고, 해제하려면 F2를 1초간 누르세요.
 
-   1. **Input**: Use this option to arm/disarm a device with external input signals. 
+   1. **입력**: 외부 입력 신호로 장치를 경계/해제할 때 사용하는 옵션입니다.
 
    :::
 
-1. Choose the **Access Group** that will be able to arm/disarm the zone. Up to 128 access groups may be configured.
+1. 구역을 경계/해제할 수 있는 **출입 그룹**을 선택하세요. 출입 그룹은 최대 128개까지 설정할 수 있습니다.
 
    <Image src='/img/how-to/2x_sysconfig_alarm_zone_004.png' width='1000' alone />
 
-1. Configure the input to detect intrusion by clicking **+ Add**. The door sensor is also used to detect intrusion.
+1. **+ 추가**를 클릭하여 침입을 감지할 입력을 설정하세요. 출입문 센서도 침입 감지에 사용됩니다.
 
    <Image src='/img/how-to/2x_sysconfig_alarm_zone_005.png' width='1000' alone />
 
-1. Configure the Alarm to trigger on a specific event by clicking + Add and choosing your option. You can configure a sound to be made by the device or send an output relay.
+1. + 추가를 클릭하고 옵션을 선택하여 특정 이벤트에서 알람이 동작하도록 설정하세요. 장치에서 소리를 내거나 출력 릴레이 신호를 보내도록 설정할 수 있습니다.
 
-   The events shown in the image below are the events available for the Alarm zone.
+   아래 이미지는 알람 구역에서 사용할 수 있는 이벤트입니다.
 
    <Image src='/img/how-to/2x_sysconfig_alarm_zone_006.png' width='1000' alone />
 
    :::info
 
-   If you want to turn off the **Alert Sound** after an Alarm event you have to **Clear Alarm** in the **Monitoring** → **Device Status** menu.
+   알람 이벤트 후 **경고음**을 끄려면 **모니터링** → **장치 상태** 메뉴에서 **알람 해제**를 해야 합니다.
 
    :::
 
-## Video Demonstration
+## 동영상 데모
 
-Below is a sample video of arming an A2 with device arm/disarm setting. An authentication attempt is made during arm status. Then the zone is disarmed.
+아래는 장치 경계/해제 설정으로 A2를 경계하는 예시 동영상입니다. 경계 상태에서 인증을 시도한 다음 구역을 해제합니다.
 
 <video controls width="100%">
    <source src="https://supremadocs.blob.core.windows.net/mov/2x_sysconfig_a2_alarm_final.mp4" type="video/mp4" />
@@ -116,26 +116,26 @@ Below is a sample video of arming an A2 with device arm/disarm setting. An authe
 
 :::caution
 
-You can clear the alarm in the **Zone Status** tab of the **Monitoring** page but, you cannot disable the arm status within BioStar 2's menu. 
+**모니터링** 페이지의 **구역 상태** 탭에서 알람을 해제할 수 있지만, BioStar 2 메뉴에서 경계 상태를 해제할 수는 없습니다.
 
 :::
 
-## Supported Devices
+## 지원 장치
 
 :::caution
 
-Other entry devices do not support this zone.
+그 밖의 Entry 장치는 이 구역을 지원하지 않습니다.
 
 :::
 
-* The devices below support alarm zone from BioStar 2.5: 
+* 아래 장치는 BioStar 2.5부터 알람 구역을 지원합니다.
 
    <Image src='/img/how-to/alarmzone1.png' width='700' alone />
 
-* The devices below support alarm zone from BioStar 2.6.0: 
+* 아래 장치는 BioStar 2.6.0부터 알람 구역을 지원합니다.
 
    <Image src='/img/how-to/alarmzone2.png' width='700' alone />
 
-* The devices below support alarm zone from BioStar 2.9: 
+* 아래 장치는 BioStar 2.9부터 알람 구역을 지원합니다.
 
    <Image src='/img/how-to/intrusion_alarm_zone_supported_devices.png' width='700' alone />

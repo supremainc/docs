@@ -1,123 +1,123 @@
-# How to calculate exact worktime/breaktime for devices without T&A key?
+# 근태 키가 없는 장치에서 근무 시간/휴식 시간 정확하게 계산하기
 
 :::note
 
-**This guide is for devices WITHOUT function keys only**
+**이 가이드는 기능 키가 없는 장치에만 해당합니다**
 
-This configuration method applies to devices like **XPass 2**, **BioEntry W2**, **BioEntry W3** that do NOT have touchscreen or keypad for T&A key selection.
+이 설정 방법은 근태 키를 선택할 터치스크린이나 키패드가 없는 **XPass 2**, **BioEntry W2**, **BioEntry W3** 같은 장치에 적용됩니다.
 
-For devices WITH function keys (BioStation 3, BioStation 2a, X-Station 2, FaceStation F2, BioLite N2, FaceStation 2), please refer to: [How to Configure a T&A Device](ta-device-settings)
+기능 키가 있는 장치(BioStation 3, BioStation 2a, X-Station 2, FaceStation F2, BioLite N2, FaceStation 2)는 [근태 관리 장치 설정하기](ta-device-settings)를 참고하세요.
 
 :::
 
-## Overview
+## 개요
 
-For devices **WITH function keys** (touchscreen/keypad such as BioStation 3, BioStation 2a, X-Station 2, FaceStation F2, BioLite N2, FaceStation 2), you can configure multiple T&A codes (Code 1 and Code 2) in a single device as shown in [How to Configure a T&A Device](ta-device-settings). Users select Check In/Out at the device during authentication, and BioStar calculates worktime and breaktime based on their selection.
+**기능 키가 있는** 장치(BioStation 3, BioStation 2a, X-Station 2, FaceStation F2, BioLite N2, FaceStation 2 등 터치스크린/키패드 장치)는 [근태 관리 장치 설정하기](ta-device-settings)에서 설명한 것처럼 장치 하나에 여러 근태 코드(코드 1, 코드 2)를 설정할 수 있습니다. 사용자는 인증할 때 장치에서 출근/퇴근을 선택하고, BioStar는 이 선택을 기준으로 근무 시간과 휴식 시간을 계산합니다.
 
-However, for devices **WITHOUT function keys** (e.g., XPass 2, BioEntry W2, BioEntry W3), this method does not work. These devices cannot display T&A options for users to select, so you cannot assign multiple codes to one device. Instead, each T&A function (Check In, Check Out, Break Start, Break End) must be assigned to a separate physical device or door location.
+하지만 **기능 키가 없는** 장치(예: XPass 2, BioEntry W2, BioEntry W3)에서는 이 방법을 사용할 수 없습니다. 이러한 장치는 사용자가 선택할 근태 옵션을 표시할 수 없으므로 장치 하나에 여러 코드를 할당할 수 없습니다. 대신 각 근태 기능(출근, 퇴근, 휴식 시작, 휴식 종료)을 별도의 물리적 장치나 출입문 위치에 할당해야 합니다.
 
 :::note
 
-**Common Mistake**
+**흔한 실수**
 
-Assigning both **Check In** (Code 1) and **Check Out** (Code 2) to a single XPass 2 or BioEntry W2 device will cause incorrect T&A results and missing punch logs. 
+XPass 2나 BioEntry W2 장치 하나에 **출근**(코드 1)과 **퇴근**(코드 2)을 모두 할당하면 근태 결과가 잘못 계산되고 근태 기록이 누락됩니다. 
 
 :::
 
-Following guideline shows how to configure check in and check out functions for devices without T&A function keys.
+다음은 근태 기능 키가 없는 장치에서 출근 및 퇴근 기능을 설정하는 방법입니다.
 
-## Configuration Steps
+## 설정 단계
 
 :::note
 
-**Key Principle**
+**핵심 원칙**
 
-Each T&A function (Check In, Check Out, Break Start, Break End) must be assigned to a **SEPARATE physical device** or **separate door location** when using devices without function keys.
+기능 키가 없는 장치를 사용할 때는 각 근태 기능(출근, 퇴근, 휴식 시작, 휴식 종료)을 **별도의 물리적 장치**나 **별도의 출입문 위치**에 할당해야 합니다.
 
 :::
 
-1. Prepare two devices. One device for IN and another device for OUT.
+1. 장치 두 대를 준비하세요. 한 대는 출근용, 다른 한 대는 퇴근용입니다.
 
-1. Go to **Time Attendance** → **Setting** and register two devices as T&A device.
+1. **근태 관리** → **설정**으로 이동하여 두 장치를 근태 관리 장치로 등록하세요.
 
-1. Choose **IN** device and set it mode to **Fixed** option with **Break End**.
+1. **출근** 장치를 선택하고 모드를 **고정** 옵션의 **휴식 종료**로 설정하세요.
 
    <Image src='/img/how-to/fixed_1.png' width='900' alone />
 
-1. Choose **OUT** device and set it mode to **Fixed** option with **Break Start**.
+1. **퇴근** 장치를 선택하고 모드를 **고정** 옵션의 **휴식 시작**으로 설정하세요.
 
    <Image src='/img/how-to/fixed_2.png' width='900' alone /> 
 
-## T&A Calculation Results
+## 근태 계산 결과
 
-BioStar will calculate worktime and breaktime based on the punch without pressing any T&A key. However, the result is always **Missing Break Start, Missing Break End** in BioStar versions before 2.4.
+BioStar는 근태 키를 누르지 않아도 기록을 기준으로 근무 시간과 휴식 시간을 계산합니다. 단, BioStar 2.4 이전 버전에서는 결과가 항상 **휴식 시작 누락, 휴식 종료 누락**으로 표시됩니다.
 
 <Image src='/img/how-to/fixed_3.png' width='700' alone />
 
-Starting version 2.4, if you are using **First check-in & Last check-out** with **Break by Punch**, check **Handle Exception of Fixed Break/Meal T&A Key**. This should make your report result to be normal.
+2.4 버전부터는 **최초 출근 & 최종 퇴근**과 **기록 기반 휴식**을 함께 사용한다면 **고정 휴식/식사 근태 키 예외 처리**(Handle Exception of Fixed Break/Meal T&A Key)를 선택하세요. 보고서 결과가 정상적으로 표시됩니다.
 
 <Image src='/img/how-to/2x_ta_work_time_calculation_001.png' width='900' alone />
 
-## Device Type Quick Reference
+## 장치 유형별 요약
 
 <div className='overflow-x col4--25-20-30'>
 
-| Device Type | Examples | T&A Configuration Method | Notes |
+| 장치 유형 | 예시 | 근태 관리 설정 방법 | 참고 |
 | --- | --- | --- | --- |
-| **WITH Function Keys** (Touchscreen / Keypad) | BioStation 3<br/>BioStation 2a<br/>X-Station 2<br/>FaceStation F2<br/>BioLite N2<br/>FaceStation 2 | **Multiple codes in ONE device** (up to 16 codes)<br/>Users select T&A type at device | Can assign multiple T&A punch types (Check In, Check Out, Break Start, Break End, Meal Time Start, Meal Time End) |
-| **WITHOUT Function Keys** | XPass 2<br/>BioEntry W2<br/>BioEntry W3 | **One T&A type per device**<br/>Use Fixed mode or By Schedule mode | Cannot assign multiple codes<br/>Each device performs only one T&A function |
+| **기능 키 있음**(터치스크린 / 키패드) | BioStation 3<br/>BioStation 2a<br/>X-Station 2<br/>FaceStation F2<br/>BioLite N2<br/>FaceStation 2 | **장치 하나에 여러 코드**(최대 16개)<br/>사용자가 장치에서 근태 유형 선택 | 여러 근태 기록 유형(출근, 퇴근, 휴식 시작, 휴식 종료, 식사 시작, 식사 종료)을 할당할 수 있음 |
+| **기능 키 없음** | XPass 2<br/>BioEntry W2<br/>BioEntry W3 | **장치당 근태 유형 하나**<br/>고정 모드 또는 일정별 모드 사용 | 여러 코드를 할당할 수 없음<br/>각 장치는 하나의 근태 기능만 수행 |
 
 </div>
 
 :::info
 
-BioStar 2 supports up to 16 T&A codes per device. However, there are 6 different T&A punch log types: Check In, Check Out, Break Start, Break End, Meal Time Start, and Meal Time End.
+BioStar 2는 장치당 최대 16개의 근태 코드를 지원합니다. 단, 근태 기록 유형은 출근, 퇴근, 휴식 시작, 휴식 종료, 식사 시작, 식사 종료의 6가지입니다.
 
 :::
 
-For devices **WITH function keys**, you can configure multiple codes and assign them to different T&A types. Users will select the appropriate type at the device during authentication.
+**기능 키가 있는** 장치는 여러 코드를 설정하고 각 코드를 서로 다른 근태 유형에 할당할 수 있습니다. 사용자는 인증할 때 장치에서 알맞은 유형을 선택합니다.
 
-For devices **WITHOUT function keys**, you can only assign one T&A type per device using Fixed mode (e.g., this device is always **Check In**) or By Schedule mode (e.g., automatically changes between **Check In** during morning hours and **Check Out** during evening hours).
+**기능 키가 없는** 장치는 고정 모드(예: 이 장치는 항상 **출근**) 또는 일정별 모드(예: 오전에는 **출근**, 저녁에는 **퇴근**으로 자동 전환)를 사용하여 장치당 근태 유형을 하나만 할당할 수 있습니다.
 
-## Frequently Asked Questions
+## 자주 묻는 질문
 
 <details className='faqs'>
-<summary>**Can I assign both Check In and Check Out to one XPass 2 device?**</summary>
+<summary>**XPass 2 장치 하나에 출근과 퇴근을 모두 할당할 수 있나요?**</summary>
 
-**No**. XPass 2 does not have function keys, so users cannot select between Check In/Out. You must use **separate physical devices** or configure each device with **Fixed mode** for a single T&A function.
+**아니요**. XPass 2에는 기능 키가 없으므로 사용자가 출근/퇴근을 선택할 수 없습니다. **별도의 물리적 장치**를 사용하거나, 각 장치를 하나의 근태 기능만 수행하도록 **고정 모드**로 설정해야 합니다.
 
 </details>
 
 <details className='faqs'>
-<summary>**What happens if I configure Code 1 and Code 2 on the same XPass 2 device like the example in "How to Configure a T&A Device"?**</summary>
+<summary>**"근태 관리 장치 설정하기"의 예시처럼 XPass 2 장치 하나에 코드 1과 코드 2를 설정하면 어떻게 되나요?**</summary>
 
-T&A logs will be recorded incorrectly, causing:
+근태 로그가 잘못 기록되어 다음과 같은 문제가 발생합니다.
 
-* Wrong worktime calculations
+* 근무 시간 계산 오류
 
-* Missing punch events
+* 근태 이벤트 누락
 
-* Duplicated entries
+* 중복 기록
 
-* Time spent investigating and correcting T&A results
+* 근태 결과를 조사하고 수정하는 데 드는 시간
 
 </details>
 
 <details className='faqs'>
-<summary>**I only have one XPass 2 or BioEntry W2 device. What should I do?**</summary>
+<summary>**XPass 2 또는 BioEntry W2 장치가 한 대뿐입니다. 어떻게 해야 하나요?**</summary>
 
-You have two options:
+두 가지 방법이 있습니다.
 
-* Use **By Schedule** mode: The device automatically changes T&A type based on time (suitable for fixed shift workers).
+* **일정별** 모드 사용: 장치가 시간에 따라 근태 유형을 자동으로 전환합니다(고정 근무 직원에게 적합).
 
-* Install a second device at exit location for Check Out.
+* 퇴근용 장치를 출구 위치에 한 대 더 설치합니다.
 
 </details>
 
-## Troubleshooting
+## 문제 해결
 
-| Problem | Cause | Solution |
+| 문제 | 원인 | 해결 방법 |
 | --- | --- | --- |
-| T&A results show incorrect Check In/Out times | Both Code 1 and Code 2 assigned to one device without function keys | Reconfigure: Use separate devices with Fixed mode |
-| **Missing Break Start/End** messages | Break devices not configured | Configure additional devices for Break Start/End if needed |
-| Users cannot select T&A type at device | Device has no function keys (expected behavior) | Use Fixed mode or By Schedule mode |
+| 근태 결과에 출근/퇴근 시간이 잘못 표시됨 | 기능 키가 없는 장치 하나에 코드 1과 코드 2를 모두 할당함 | 다시 설정: 별도의 장치를 고정 모드로 사용 |
+| **휴식 시작/종료 누락** 메시지 | 휴식용 장치가 설정되지 않음 | 필요하면 휴식 시작/종료용 장치를 추가로 설정 |
+| 사용자가 장치에서 근태 유형을 선택할 수 없음 | 장치에 기능 키가 없음(정상 동작) | 고정 모드 또는 일정별 모드 사용 |

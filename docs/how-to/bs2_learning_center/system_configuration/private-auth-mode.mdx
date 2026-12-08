@@ -1,79 +1,79 @@
-# How to configure a private authentication mode
+# 사설 인증 모드 설정하기
 
-Suprema devices can have a specific operation mode that is required for authentication. However, there will be situations where different types of authentication modes need to be used per different user to provide an easy way to authenticate or for higher security by forcing the users to use more credentials that the device is set to require.
+슈프리마 장치에는 인증에 필요한 특정 동작 모드를 설정할 수 있습니다. 하지만 사용자에게 더 쉬운 인증 방법을 제공하거나, 장치에 설정된 것보다 더 많은 크리덴셜을 사용하도록 강제해 보안을 높이기 위해 사용자마다 다른 인증 모드를 사용해야 할 때가 있습니다.
 
-## How it works
+## 작동 방식
 
-Each user can have a specific authentication mode set that will provide an extra option for authentication or to overwrite the default settings of the device.
+사용자마다 특정 인증 모드를 설정할 수 있으며, 이를 통해 추가 인증 옵션을 제공하거나 장치의 기본 설정을 덮어쓸 수 있습니다.
 
-## How to set a private authentication mode on user
+## 사용자에게 사설 인증 모드 설정하기
 
-1. Select a user from the user menu and move down to the **Credential** menu.
+1. 사용자 메뉴에서 사용자를 선택하고 **크리덴셜** 메뉴로 이동하세요.
 
    <Image src='/img/how-to/private1.png' width='1000' alone />
 
-1. Click on the **Auth Mode**'s toggle button to enable the **Private Authentication Mode**.
+1. **인증 모드**의 토글 버튼을 클릭해 **사설 인증 모드**를 활성화하세요.
 
    <Image src='/img/how-to/private2.png' width='500' alone />
 
-1. Click the **+ Add** button.
+1. **+ 추가** 버튼을 클릭하세요.
 
    <Image src='/img/how-to/private3.png' width='500' alone />
 
-1. Configure a certain authentication mode and click the **OK** button.
+1. 원하는 인증 모드를 설정하고 **확인** 버튼을 클릭하세요.
 
    <Image src='/img/how-to/private4.png' width='800' alone />
 
-   * Extended Auth Mode with FaceStation F2.
+   * FaceStation F2의 확장 인증 모드
 
-      This mode allows you to combine user authentication methods, including faces. Otherwise, you can use the device's basic authentication mode.
+      이 모드에서는 얼굴을 포함한 사용자 인증 방식을 조합할 수 있습니다. 또는 장치의 기본 인증 모드를 사용할 수 있습니다.
 
       <Image src='/img/how-to/private4-1.png' width='800' alone />
 
-1. Save the changes.
+1. 변경 사항을 저장하세요.
 
-## Include/Exclude Device Default Authentication Mode
+## 장치 기본 인증 모드 포함/제외
 
-In BioStar 2, there is an additional option to choose whether to include or exclude the authentication mode of the device. If this is set as **Include**, it means that the user can use the other authentication modes set on the device. If this is set as **Exclude**, then it means that the user can only use the authentication mode is set as private authentication.
+BioStar 2에는 장치의 인증 모드를 포함할지 제외할지 선택하는 추가 옵션이 있습니다. **포함**으로 설정하면 사용자는 장치에 설정된 다른 인증 모드도 사용할 수 있습니다. **제외**로 설정하면 사용자는 사설 인증으로 설정된 인증 모드만 사용할 수 있습니다.
 
 <Image src='/img/how-to/private10.png' width='500' alone />
 
 <Image src='/img/how-to/private11.png' width='500' alone />
 
-## Scenarios for Include Device Default Authentication Mode
+## 장치 기본 인증 모드 포함 시나리오
 
-1. When the device has a similar authentication mode to the private authentication mode.
+1. 장치에 사설 인증 모드와 유사한 인증 모드가 있을 때
 
-   **Device**
+   **장치**
 
    <Image src='/img/how-to/private5.png' width='500' alone />
 
-   **User**
+   **사용자**
 
    <Image src='/img/how-to/private6.png' width='500' alone />
 
-   In this case, when the user uses a card to authenticate, this user will need to place the card, then scan the fingerprint, and then input the PIN. The device's authentication mode will be ignored since the private authentication mode has a specific mode when authenticating with the card. The user will still be able to use fingerprint-only authentication, ID + fingerprint authentication, and ID + PIN authentication. The rest of the users will be able to all authentication modes that are set on the device.
+   이때 사용자가 카드로 인증하면 카드를 대고 지문을 스캔한 다음 PIN을 입력해야 합니다. 사설 인증 모드에 카드 인증 시 사용할 모드가 지정되어 있으므로 장치의 인증 모드는 무시됩니다. 이 사용자는 지문 단독 인증, ID + 지문 인증, ID + PIN 인증은 계속 사용할 수 있습니다. 나머지 사용자는 장치에 설정된 모든 인증 모드를 사용할 수 있습니다.
 
-1. When the device does not have an authentication mode that is set as the private authentication mode.
+1. 장치에 사설 인증 모드로 설정한 인증 모드가 없을 때
 
-   **Device**
+   **장치**
 
    <Image src='/img/how-to/private7.png' width='500' alone />
 
-   **User**
+   **사용자**
 
    <Image src='/img/how-to/private6.png' width='500' alone />
 
-   In this case, all users that don't have a private authentication mode related to the card will not be able to authenticate using a card. However, the user with the private authentication will be able to use a card for the authentication. Also, the user will still be able to use fingerprint only, ID + fingerprint, or ID + PIN.
+   이때 카드 관련 사설 인증 모드가 없는 사용자는 카드로 인증할 수 없습니다. 하지만 사설 인증이 설정된 사용자는 카드로 인증할 수 있습니다. 또한 이 사용자는 지문 단독, ID + 지문, ID + PIN 인증도 계속 사용할 수 있습니다.
 
-## Scenario for Exclude Device Default Authentication Mode
+## 장치 기본 인증 모드 제외 시나리오
 
-**Device**
+**장치**
 
 <Image src='/img/how-to/private8.png' width='500' alone />
 
-**User**
+**사용자**
 
 <Image src='/img/how-to/private9.png' width='500' alone />
 
-In this case, the user with the private authentication mode needs to place the card, then scan a finger, and then input a PIN to authenticate. However, the user will not be able to use the fingerprint-only authentication.
+이때 사설 인증 모드가 설정된 사용자는 카드를 대고 지문을 스캔한 다음 PIN을 입력해야 인증할 수 있습니다. 하지만 지문 단독 인증은 사용할 수 없습니다.

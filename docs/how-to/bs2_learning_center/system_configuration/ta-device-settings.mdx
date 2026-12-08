@@ -1,109 +1,109 @@
-# How to Configure a T&A Device
+# 근태 관리 장치 설정하기
 
-You must configure T&A devices and the devices' T&A mode in order for the devices' logs to be reflected on the T&A report.
+장치의 로그가 근태 보고서에 반영되려면 근태 관리 장치와 장치의 근태 관리 모드를 설정해야 합니다.
 
-## Configuring a T&A Device
+## 근태 관리 장치 설정하기
 
-1. Go to the **Time Attendance** menu.
+1. **근태 관리** 메뉴로 이동하세요.
 
-1. Click on the setting (gear) icon.
+1. 설정(톱니바퀴) 아이콘을 클릭하세요.
 
    <Image src='/img/how-to/2x_sc_configure_t&a_device001.jpg' width='300' alone />
 
-1. Check the devices you want to use as a T&A device.
+1. 근태 관리 장치로 사용할 장치를 선택하세요.
 
-1. Click **+ Register**.
+1. **+ 등록**을 클릭하세요.
 
    <Image src='/img/how-to/2x_sc_configure_t&a_device002.png' width='1000' alone />
 
-Now the devices will appear on the **Registered Devices** list.
+이제 **등록된 장치** 목록에 장치가 나타납니다.
 
-## Configuring the T&A Mode
+## 근태 관리 모드 설정하기
 
-Device with a touchscreen/keypad and devices without them have different options for T&A Modes.
+터치스크린/키패드가 있는 장치와 없는 장치는 근태 관리 모드 옵션이 다릅니다.
 
 :::note
 
-* **Available T&A Modes by device type**
+* **장치 유형별 사용 가능한 근태 관리 모드**
 
-   * With touchscreen/keypad: Not Use, By User, By Schedule, Last Choice, Fixed
+   * 터치스크린/키패드 있음: 사용 안 함, 사용자 선택, 일정 기준, 마지막 선택, 고정
 
-   * Without touchscreen/keypad: Not Use, By Schedule, Fixed
+   * 터치스크린/키패드 없음: 사용 안 함, 일정 기준, 고정
 
-* **Device Type Notice**
+* **장치 유형 참고 사항**
 
-   The configuration shown below applies to devices **WITH touchscreen/keypad** (e.g., BioStation 3, BioStation 2a, X-Station 2, FaceStation F2, BioLite N2, FaceStation 2).
+   아래 설정은 **터치스크린/키패드가 있는** 장치(예: BioStation 3, BioStation 2a, X-Station 2, FaceStation F2, BioLite N2, FaceStation 2)에 적용됩니다.
 
-   For devices **WITHOUT touchscreen/keypad** (e.g., XPass 2, BioEntry W2, BioEntry W3):
+   **터치스크린/키패드가 없는** 장치(예: XPass 2, BioEntry W2, BioEntry W3)는 다음에 유의하세요.
 
-   * Do NOT assign multiple codes in the same device configuration.
+   * 같은 장치 설정에 여러 코드를 할당하지 마세요.
 
-   * Each T&A function (Check In, Check Out, Break Start, etc.) must be assigned to a SEPARATE physical device using Fixed mode.
+   * 각 근태 기능(출근, 퇴근, 휴식 시작 등)은 고정 모드를 사용해 서로 다른 물리적 장치에 각각 할당해야 합니다.
 
-   * See: [How to calculate exact worktime/breaktime for devices without T&A key?](ta-worktime-without-ta-key)
+   * 참고: [근태 키가 없는 장치에서 정확한 근무 시간/휴식 시간 계산하기](ta-worktime-without-ta-key)
 
 :::
 
-Below is a configuration example where the user selects a T&A event after authentication.
+다음은 사용자가 인증 후 근태 이벤트를 선택하는 설정 예시입니다.
 
-1. Select **By User** for **T&A Mode**.
+1. **근태 관리 모드**에서 **사용자 선택**을 선택하세요.
 
-1. Change **T&A Required** to **Yes**.
+1. **근태 필수**를 **예**로 변경하세요.
 
-1. For **Code 1**, set **Label** to Checking In.
+1. **코드 1**의 **레이블**을 Checking In으로 설정하세요.
 
-1. For **Code 1**, set the **T&A type** to Check In.
+1. **코드 1**의 **근태 유형**을 출근으로 설정하세요.
 
-1. For **Code 2**, set the **Label** to Checking Out.
+1. **코드 2**의 **레이블**을 Checking Out으로 설정하세요.
 
-1. For **Code 2**, set the **T&A type** to Check Out.
+1. **코드 2**의 **근태 유형**을 퇴근으로 설정하세요.
 
-1. Click **Apply**.
+1. **적용**을 클릭하세요.
 
    <Image src='/img/how-to/2x_sc_configure_t&a_device003.png' width='1000' alone />
 
-When a user authentication succeeds, the device screen will display the options (Check In or Check Out) and the user selects one to record the T&A event.
+사용자 인증에 성공하면 장치 화면에 옵션(출근 또는 퇴근)이 표시되고, 사용자가 하나를 선택하면 근태 이벤트가 기록됩니다.
 
 :::note
 
-**T&A Punch Log Types**
+**근태 기록 유형**
 
-* There are 6 different T&A Punch Log types: Check In, Check Out, Break Start, Break End, Meal Time Start, Meal Time End.
+* 근태 기록 유형은 출근, 퇴근, 휴식 시작, 휴식 종료, 식사 시작, 식사 종료 등 6가지입니다.
 
-* BioStar 2 supports up to 16 T&A codes per device. For devices with touchscreen/keypad, you can assign multiple codes to different T&A types, and users will select the appropriate type at the device. 
+* BioStar 2는 장치당 근태 코드를 최대 16개까지 지원합니다. 터치스크린/키패드가 있는 장치는 여러 코드를 서로 다른 근태 유형에 할당할 수 있으며, 사용자는 장치에서 알맞은 유형을 선택합니다. 
 
 :::
 
-## T&A Mode Options
+## 근태 관리 모드 옵션
 
-The meanings of the available T&A Modes are as follows:
+사용 가능한 근태 관리 모드의 의미는 다음과 같습니다.
 
-* **By User**: User will have to select their T&A event type. If **T&A Required** is checked on, authentication will not complete until the user select's hir or her T&A event type.
+* **사용자 선택**: 사용자가 근태 이벤트 유형을 직접 선택해야 합니다. **근태 필수**를 선택하면 사용자가 근태 이벤트 유형을 선택할 때까지 인증이 완료되지 않습니다.
 
-* **By Schedule**: The T&A type will change automatically based on the schedule that is configured. You can create a new schedule in **Setting** → **Schedule** → **Add Schedule**.
+* **일정 기준**: 설정된 일정에 따라 근태 유형이 자동으로 바뀝니다. **설정** → **일정** → **일정 추가**에서 새 일정을 만들 수 있습니다.
 
    <Image src='/img/how-to/2x_sc_configure_t_a_device005.png' width='1000' alone />
 
    <Image src='/img/how-to/2x_sc_configure_t&a_device004.png' width='1000' alone />
 
-* **Last Choice**: The T&A type will remain with the last choice made by the user. For instance, if a user entered using the Check In T&A type, the device T&A type will remain as Check In until someone else changes it.
+* **마지막 선택**: 사용자가 마지막으로 선택한 근태 유형이 유지됩니다. 예를 들어, 사용자가 출근 근태 유형으로 입실했다면 다른 사람이 변경할 때까지 장치의 근태 유형이 출근으로 유지됩니다.
 
-* **Fixed**: The T&A type will always be one fixed T&A type. The user will not have to press a T&A key.
+* **고정**: 근태 유형이 항상 하나로 고정됩니다. 사용자는 근태 키를 누를 필요가 없습니다.
 
-* **Not Use**: The T&A type is not recorded. This may be an option if you are not calculating break times and are only using First Check-in & Last Check-out option in your shift.
+* **사용 안 함**: 근태 유형을 기록하지 않습니다. 휴식 시간을 계산하지 않고 근무 일정에서 최초 출근 & 최종 퇴근 옵션만 사용한다면 이 옵션을 선택할 수 있습니다.
 
-## Frequently Asked Questions
+## 자주 묻는 질문
 
 <details className='faqs'>
-<summary>**Does Code 1 have to be "Check In" and Code 2 "Check Out"?**</summary>
+<summary>**코드 1은 반드시 "출근", 코드 2는 "퇴근"이어야 하나요?**</summary>
 
-For devices with function keys, the code number does not matter. The system uses the Label (Caption) field to determine the T&A type. However, using Code 1 for **Check In** and Code 2 for **Check Out** is recommended for consistency.
+기능 키가 있는 장치에서는 코드 번호가 중요하지 않습니다. 시스템은 레이블(캡션) 필드를 기준으로 근태 유형을 판단합니다. 다만 일관성을 위해 코드 1은 **출근**, 코드 2는 **퇴근**으로 사용하는 것이 좋습니다.
 
 </details>
 
 <details className='faqs'>
-<summary>**What does the system refer to - the Caption or the Code number?**</summary>
+<summary>**시스템은 캡션과 코드 번호 중 무엇을 참조하나요?**</summary>
 
-The system primarily refers to the Caption (Label) field, not the code number. The code number is an identifier, but the Caption determines the T&A function in the log.
+시스템은 코드 번호가 아니라 주로 캡션(레이블) 필드를 참조합니다. 코드 번호는 식별자일 뿐이며, 로그의 근태 기능은 캡션이 결정합니다.
 
 </details>

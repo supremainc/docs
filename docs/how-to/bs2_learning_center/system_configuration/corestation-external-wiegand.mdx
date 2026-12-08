@@ -1,16 +1,16 @@
-# How to configure CoreStation with an external wiegand device
+# CoreStation에 외부 Wiegand 장치 설정하기
 
 :::info
 
-If you would like to get basic information about configuration of CoreStation, please refer to [How to configure CoreStation](corestation-settings).
+CoreStation 설정에 대한 기본 정보는 [CoreStation 설정하기](corestation-settings)를 참고하세요.
 
 :::
 
-In this article, you will be able to learn how to connect an external Wiegand device to CoreStations. And use it for certain operations such as authentication and entrance management with a door.
+이 문서에서는 CoreStation에 외부 Wiegand 장치를 연결하고, 출입문의 인증 및 출입 관리 등에 사용하는 방법을 설명합니다.
 
 :::note
 
-**Materials used in this example**:
+**이 예시에서 사용한 장비**:
 
 * HID Proximity Reader 5355
 
@@ -20,97 +20,97 @@ In this article, you will be able to learn how to connect an external Wiegand de
 
 :::
 
-1. When you take a look at the [CoreStation (CS-40) manual](/device/corestation_40), you can see a wiring diagram for the product.
+1. [CoreStation(CS-40) 매뉴얼](/device/corestation_40)에서 제품의 배선도를 확인할 수 있습니다.
 
    <Image src='/img/how-to/wiegand_in.png' width='900' alone />
 
-1. In this example, we will make use of **Wiegand 2** input as well as a power supply on this side.
+1. 이 예시에서는 **Wiegand 2** 입력과 이쪽의 전원 공급 단자를 사용합니다.
 
-1. When you find the correct manual for the Wiegand reader product that you use, you can also find its wiring diagram in it. Wire your Wiegand reader properly to CoreStation.
+1. 사용하는 Wiegand 리더 제품의 매뉴얼에서 배선도를 확인하고, Wiegand 리더를 CoreStation에 올바르게 배선하세요.
 
-1. When you have wired it correctly you should have the wiring set up as below.
+1. 올바르게 배선하면 아래와 같이 구성됩니다.
 
    :::info
 
-   TTL Output ports 4&5 will be used for LED & Buzzer.
+   TTL 출력 포트 4와 5는 LED와 버저에 사용합니다.
 
    :::
 
    <Image src='/img/how-to/final_picture.png' width='800' alone />
 
-1. Now let's go to BioStar 2, go to the Device menu, and click Search Device, add the CoreStation device.
+1. 이제 BioStar 2의 장치 메뉴로 이동하여 장치 검색을 클릭하고 CoreStation 장치를 추가하세요.
 
    <Image src='/img/how-to/corestation_device.png' width='900' alone />
 
-1. Right-click on added CoreStation 40, and click **Add Wiegand Device**, in the new popup window **Add Wiegand Device** add **Wiegand Reader 2**.
+1. 추가한 CoreStation 40을 마우스 오른쪽 버튼으로 클릭하고 **Wiegand 장치 추가**를 클릭한 후, 새로 나타난 **Wiegand 장치 추가** 팝업 창에서 **Wiegand Reader 2**를 추가하세요.
 
    <Image src='/img/how-to/add_wiegand_device.png' width='1000' alone />
 
-1. Click on added Wiegand Reader 2 and set the settings as you like. If you would like to control LED/Buzzer, you can set it to a certain output.
+1. 추가한 Wiegand Reader 2를 클릭하고 원하는 대로 설정하세요. LED/버저를 제어하려면 특정 출력으로 설정할 수 있습니다.
 
    :::info
 
-   In this example, since Output 4 & Output 5 are close to Wiegand 2 Input, we will assign them to these output ports.
+   이 예시에서는 출력 4와 출력 5가 Wiegand 2 입력과 가까우므로 이 출력 포트에 할당합니다.
 
    :::
 
    <Image src='/img/how-to/led_buzzer.png' width='1000' alone />
 
-1. Now go to the user tab, and select a user, in this example the default administrator is selected. Let's click on the **+ Card** button on a Credential section to assign a card to this user.
+1. 이제 사용자 탭으로 이동하여 사용자를 선택하세요. 이 예시에서는 기본 관리자를 선택했습니다. 크리덴셜 항목에서 **+ 카드** 버튼을 클릭하여 이 사용자에게 카드를 할당하세요.
 
    <Image src='/img/how-to/credential.png' width='900' alone />
 
-1. In the **Enroll Card** popup window, please set appropriate Wiegand settings according to the type of card that you will use. The device will scan the card to obtain its card ID information automatically. In our case 26-bit SIA Standard will be used as the card format.
+1. **카드 등록** 팝업 창에서 사용할 카드 유형에 맞게 Wiegand 설정을 지정하세요. 장치가 카드를 스캔하여 카드 ID 정보를 자동으로 가져옵니다. 이 예시에서는 카드 포맷으로 26-bit SIA Standard를 사용합니다.
 
-   1. Set Registration Option as **Register by Card Reader**.
+   1. 등록 옵션을 **카드 리더로 등록**으로 설정하세요.
 
-   1. Set Device as **Wiegand Reader 2**.
+   1. 장치를 **Wiegand Reader 2**로 설정하세요.
 
-   1. Click **Read Card** and scan the device with the card.
+   1. **카드 읽기**를 클릭하고 장치에 카드를 스캔하세요.
 
-   1. Click **Enroll**.
+   1. **등록**을 클릭하세요.
 
       <Image src='/img/how-to/wiegand_card.png' width='500' alone />
 
       :::info
 
-      Do not forget to hit the **Apply** button on all main menus to take the changes into effect.
+      변경 사항을 적용하려면 모든 주 메뉴에서 **적용** 버튼을 꼭 클릭하세요.
 
       <Image src='/img/how-to/apply.png' width='1000' alone />
 
       :::
 
-1. Go to the Monitoring menu and click on the Real-time log. When you scan cards on the Wiegand reader, you will be able to see that the Wiegand reader sends card information to CoreStation for authentication, and that authentication is successful with the card ID that we registered for the user. You will also be able to hear the Buzzer sound and see LED lights turn to green when scanning the card.
+1. 모니터링 메뉴로 이동하여 실시간 로그를 클릭하세요. Wiegand 리더에 카드를 스캔하면 Wiegand 리더가 인증을 위해 CoreStation으로 카드 정보를 보내고, 사용자에게 등록한 카드 ID로 인증에 성공하는 것을 확인할 수 있습니다. 카드를 스캔할 때 버저 소리가 나고 LED가 녹색으로 바뀌는 것도 확인할 수 있습니다.
 
    <Image src='/img/how-to/real_time_wiegand.png' width='1000' alone />
 
-1. Now let's take this a little bit further. Go to the Door menu and click on the **Add Door** button. Set its appropriate name (in this example we will call it **Suprema**).
+1. 이제 조금 더 나아가 보겠습니다. 출입문 메뉴로 이동하여 **출입문 추가** 버튼을 클릭하세요. 알맞은 이름을 설정하세요. (이 예시에서는 **Suprema**로 지정합니다.)
 
-   1. Set the entry device as Wiegand Reader.
+   1. 입실 장치를 Wiegand 리더로 설정하세요.
 
-   1. Set Door Relay as Relay 2.
+   1. 출입문 릴레이를 릴레이 2로 설정하세요.
 
-   1. Set **Exit** button and Door Sensor to Supervised Inputs 4&5.
+   1. **퇴실** 버튼과 출입문 센서를 감시 입력 4와 5로 설정하세요.
 
-   1. Set the Open Time, this will dictate how much time you will have between locking and unlocking when the relay goes ON and OFF.
+   1. 열림 시간을 설정하세요. 이 값은 릴레이가 켜지고 꺼질 때 열림과 잠금 사이의 시간을 결정합니다.
 
       <Image src='/img/how-to/door_config.png' width='1000' alone />
 
-1. Go back to devices and click on CoreStation. Scroll down and expand the Advanced tab and turn on Supervised Inputs 4&5 as we had set them up for Exit button and Door Sensor. The resistance can stay as 2.2K Ohms, as they are default. When you hit apply you can see that Supervised Inputs 4&5 will turn on their Green LEDs.
+1. 장치로 돌아가 CoreStation을 클릭하세요. 아래로 스크롤하여 고급 탭을 펼치고, 퇴실 버튼과 출입문 센서로 설정한 감시 입력 4와 5를 켜세요. 저항은 기본값인 2.2K Ohm으로 두면 됩니다. 적용을 클릭하면 감시 입력 4와 5의 녹색 LED가 켜지는 것을 확인할 수 있습니다.
 
    :::info
 
-   For the reasons why 2.2k Ohms of **circuit resistance** for these **Supervised Inputs** are necessary, please refer to article [DM-20 Wiring Examples](../../technical_information/application_note/dm-20-wiring-examples).
+   이 **감시 입력**에 2.2k Ohm의 **회로 저항**이 필요한 이유는 [DM-20 배선 예시](../../technical_information/application_note/dm-20-wiring-examples) 문서를 참고하세요.
 
    :::
 
    <Image src='/img/how-to/supervised_inputs.png' width='1000' alone />
 
-1. Now go back to the Monitoring menu → Real-Time log. Scan the card on the Wiegand reader. You will now see that not only authentication is successful but also the Door Relay will go ON and OFF, indicating the door is being unlocked and locked. You can also notice this by seeing the red LED turning ON and OFF on Relay 2, as well as the tipping sound that is coming from it. The time delay between unlocking and locking will depend on Open Time that you set in step 11.
+1. 이제 모니터링 메뉴 → 실시간 로그로 돌아가세요. Wiegand 리더에 카드를 스캔하세요. 이제 인증에 성공할 뿐 아니라 출입문 릴레이가 켜지고 꺼지면서 출입문이 열리고 잠기는 것을 확인할 수 있습니다. 릴레이 2의 빨간색 LED가 켜지고 꺼지는 것과 릴레이에서 나는 딸깍 소리로도 이를 알 수 있습니다. 열림과 잠금 사이의 지연 시간은 11단계에서 설정한 열림 시간에 따라 달라집니다.
 
    <Image src='/img/how-to/door_lock.png' width='1000' alone />
 
-## Relay work video
+## 릴레이 동작 동영상
 
 <video controls width="100%">
    <source src="https://supremadocs.blob.core.windows.net/mov/lxio6068.mp4" type="video/mp4" />

@@ -1,33 +1,33 @@
-# Support to Log in to Biostar 2 with Active Directory Account
+# Active Directory 계정으로 BioStar 2에 로그인하기
 
-To meet the market requirement to manage user and administrator privileges through a single directory, Suprema has improved the function to log in to BioStar 2 through an Active Directory account starting with BioStar 2.8.16.
+슈프리마는 단일 디렉터리로 사용자 및 관리자 권한을 관리하려는 시장의 요구에 따라, BioStar 2.8.16부터 Active Directory 계정으로 BioStar 2에 로그인하는 기능을 개선했습니다.
 
 :::info
 
-If you are new to BioStar 2's Active Directory integration, please refer to the below document.
+BioStar 2의 Active Directory 연동을 처음 사용한다면 아래 문서를 참고하세요.
 
 * [\[BioStar 2\] How To Configure Active Directory in BioStar2](https://support.supremainc.com/en/support/solutions/articles/24000044140)
 
-* [\[BioStar 2\] How To Confirm Active Directory Information](https://support.supremainc.com/en/support/solutions/articles/24000041940) 
+* [\[BioStar 2\] How To Confirm Active Directory Information](https://support.supremainc.com/en/support/solutions/articles/24000041940)
 
 :::
 
-## How to enable the "Use for BioStar 2 Login"
+## "BioStar 2 로그인에 사용" 활성화하기
 
-Go to **Settings** → **Active Directory** → **Active Directory Server**.
+**설정** → **Active Directory** → **Active Directory 서버**로 이동하세요.
 
 <Image src='/img/how-to/2.8.16-7-1.png' width='350' alone />
 
-## Precautions
+## 주의 사항
 
-1. Only Active Directory users synced to BioStar 2 can log in, and you must set operator Level for this user.
+1. BioStar 2에 동기화된 Active Directory 사용자만 로그인할 수 있으며, 해당 사용자에게 운영자 등급을 설정해야 합니다.
 
-1. When syncing with Active Directory, Active Directory users who have the same login ID as the Login ID used in BioStar 2 or whose ID is **1** will be excluded.
+1. Active Directory와 동기화할 때 BioStar 2에서 사용하는 로그인 ID와 같은 로그인 ID를 가진 Active Directory 사용자나 ID가 **1**인 사용자는 제외됩니다.
 
-1. Except for User ID 1 (Administrator) user, the window for entering Login ID/Password is not displayed on the user detail page regardless of Operator Level.
+1. 사용자 ID 1(관리자)을 제외하고는 운영자 등급과 관계없이 사용자 상세 페이지에 로그인 ID/비밀번호 입력란이 표시되지 않습니다.
 
-   Sample:
+   예시:
 
    <Image src='/img/how-to/active_directory_account_use_for_biostar_2.jpg' width='800' alone />
 
-1. User ID **1 (Administrator)** can log in to use BioStar 2 if there is an issue such as a system failure in the Active Directory server.
+1. Active Directory 서버에 시스템 장애 등의 문제가 발생하면 사용자 ID **1**(관리자)로 로그인하여 BioStar 2를 사용할 수 있습니다.

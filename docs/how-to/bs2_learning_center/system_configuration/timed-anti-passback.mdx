@@ -1,142 +1,142 @@
-# How to Use the New Feature "Timed Anti Passback"
+# 시간 안티패스백 기능 사용하기
 
-* **Affected Version**: BioStar v2.9.5 or above
+* **적용 버전**: BioStar v2.9.5 이상
 
-From v.2.9.5 of BioStar 2, the function **Timed Anti Passback (Timed APB)** has been introduced newly. With this new function, the user can set the reset time for anti-passback about the specific door to limit frequent access attempts to that door. With this feature, once the user authenticates on the entry device, the user cannot re-authenticate on the same entry device or the exit device connected with the entry device until the defined **Reset time** has been gone.
+BioStar 2 v2.9.5부터 **시간 안티패스백(Timed APB)** 기능이 새로 도입되었습니다. 이 기능을 사용하면 특정 출입문에 대한 안티패스백 초기화 시간을 설정하여 해당 출입문에 대한 잦은 출입 시도를 제한할 수 있습니다. 사용자가 입실 장치에서 인증하면, 설정한 **초기화 시간**이 지나기 전까지 같은 입실 장치나 입실 장치와 연결된 퇴실 장치에서 다시 인증할 수 없습니다.
 
 :::info
 
-To use this new feature, there is no need to use the paid-for versions of the BioStar 2 license since this option can be set directly in the configured door in DOOR, not the Anti-passback Zone of **ZONE** in BioStar 2. 
+이 옵션은 BioStar 2의 **구역**에 있는 안티패스백 구역이 아니라 출입문 메뉴에서 설정한 출입문에 직접 설정하므로, 이 기능을 사용하기 위해 BioStar 2 유료 라이선스가 필요하지 않습니다. 
 
 :::
 
-## Expectation effectiveness
+## 기대 효과
 
-This function can be expected to prevent unauthorized people from using the authorized person's authentication method to go through the door without permission. To understand it deeply, please refer to the below example case.
+이 기능은 권한이 없는 사람이 권한이 있는 사람의 인증 수단을 사용해 허가 없이 출입문을 통과하는 것을 방지합니다. 자세한 내용은 아래 예시를 참고하세요.
 
-* Example Case, A case for using the new function **Timed Anti Passback**.
+* 예시: 새 기능 **시간 안티패스백**을 사용하는 경우
 
-Let's say there is two people, person A and Person B, Person A has brought one's card for authentication but Person B has forgotten the card, so Person A enters the door using Person A's card and throughs (passes) the card to person B, when this new feature **Times Anti Passback** was not applied, Person B still could access the door. However, now, due to the specific time set feature **Reset Time**, the unauthorized person can no longer enter the door using the same Person A's card until the card used passes the defined **Reset Time**.
+A와 B 두 사람이 있다고 가정합니다. A는 인증용 카드를 가져왔지만 B는 카드를 잊고 왔습니다. A가 자신의 카드로 출입문에 들어간 뒤 카드를 B에게 건네주면, **시간 안티패스백** 기능을 적용하지 않았을 때는 B도 출입문을 통과할 수 있었습니다. 이제는 특정 시간을 설정하는 **초기화 시간** 기능 덕분에, 카드를 사용한 후 설정한 **초기화 시간**이 지나기 전까지 권한이 없는 사람이 A의 카드로 출입문에 들어갈 수 없습니다.
 
-## Major Features
+## 주요 기능
 
-1. Under BioStar 2 v2.9.7 or lower version, this new function can be applied to the door that consists of either **the Entry device only** or **the Entry device + the Exit device**.
+1. BioStar 2 v2.9.7 이하 버전에서는 **입실 장치만** 또는 **입실 장치 + 퇴실 장치**로 구성된 출입문에 이 기능을 적용할 수 있습니다.
 
    <Image src='/img/how-to/1_t.png' width='1000' alone />
 
-   However, from BioStar 2 v2.9.8 or higher version, this new function can be applied to the device itself, such as **the Entry device** **the exit device** or **the Entry device + the Exit device**, NOT the door.
+   BioStar 2 v2.9.8 이상 버전부터는 출입문이 아니라 **입실 장치**, **퇴실 장치** 또는 **입실 장치 + 퇴실 장치**와 같이 장치 자체에 이 기능을 적용할 수 있습니다.
 
    <Image src='/img/how-to/2t.png' width='1000' alone />
 
-1. The **Timed Anti Passback** event code is supported in Event Log of Monitoring in BioStar 2.
+1. BioStar 2 모니터링의 이벤트 로그에서 **시간 안티패스백** 이벤트 코드를 지원합니다.
 
    <Image src='/img/how-to/3t.png' width='1000' alone />
 
-1. Under BioStar 2 v2.9.7 or lower version, unlike the Anti-passback inside of the **Zone** menu, **Timed Anti Passback** DOES NOT support the **Bypass Group** function.
+1. BioStar 2 v2.9.7 이하 버전에서는 **구역** 메뉴의 안티패스백과 달리 **시간 안티패스백**이 **우회 그룹** 기능을 지원하지 않습니다.
 
    :::info
 
-   Example, Bypass Group function of Anti-passback in ZONE.
+   예시: 구역의 안티패스백 우회 그룹 기능
 
    <Image src='/img/how-to/4t.png' width='800' alone /> 
 
    :::
 
-   However, from BioStar 2 v2.9.8 or higher version, **Timed Anti PassBack** function also supports the **Bypass Group** function.
+   BioStar 2 v2.9.8 이상 버전부터는 **시간 안티패스백** 기능도 **우회 그룹** 기능을 지원합니다.
 
    <Image src='/img/how-to/5t.png' width='1000' alone />
 
-1. The input unit is in minutes (min.), with a default setting of 10 minutes. Users can input a time between 0 and 60 minutes.
+1. 입력 단위는 분이며, 기본값은 10분입니다. 0분에서 60분 사이의 시간을 입력할 수 있습니다.
 
-## Precautions
+## 주의 사항
 
-1. You cannot use this new function at the same time as the existing **Anti-passback** function. So, you must be careful about the 2 exceptional cases below when using the **Timed Antipass Back** function.
+1. 이 기능은 기존 **안티패스백** 기능과 동시에 사용할 수 없습니다. 따라서 **시간 안티패스백** 기능을 사용할 때는 아래 두 가지 예외 상황에 주의해야 합니다.
 
-   * **Case 1. A case where you already use "anti-passback" in ZONE**
+   * **사례 1. 구역에서 이미 '안티패스백'을 사용 중일 때**
 
-      If you try to set the **Timed Anti Passback** after configuring the Anti-passback zone, you will see the error popup below. On the contrary, when you try configuring the Anti-passback zone after already setting the **Timed Anti Passback**, you will also see the error popup below.
+      안티패스백 구역을 설정한 후 **시간 안티패스백**을 설정하려고 하면 아래와 같은 오류 팝업이 표시됩니다. 반대로 **시간 안티패스백**을 이미 설정한 상태에서 안티패스백 구역을 설정하려고 해도 아래와 같은 오류 팝업이 표시됩니다.
 
       <Image src='/img/how-to/6t.png' width='1000' alone />
 
-   * **Case 2. In case you want to set "anti-passback" in DOOR**
+   * **사례 2. 출입문에서 '안티패스백'을 설정하려고 할 때**
 
-      If Soft APB or Hard APB in Anti PassBack, the option **Timed APB** will be automatically deactivated. Timed Anti Passback CAN NOT BE USED WITH Anti PassBack Soft APB or Hard APB.
+      안티패스백에서 소프트 APB 또는 하드 APB를 설정하면 **시간 APB** 옵션이 자동으로 비활성화됩니다. 시간 안티패스백은 안티패스백의 소프트 APB 또는 하드 APB와 **함께 사용할 수 없습니다**.
 
       <Image src='/img/how-to/7t.png' width='1000' alone />
 
-1. Supports the Alarm Function.
+1. 알람 기능을 지원합니다.
 
-   * **If using BioStar 2 v2.9.7 or lower version:**
+   * **BioStar 2 v2.9.7 이하 버전 사용 시:**
 
-      The alarm function Does Not support **Timed Anti Passback** yet but only supports **Anti PassBack** in the configured door.
+      알람 기능은 아직 **시간 안티패스백**을 지원하지 않으며, 설정한 출입문의 **안티패스백**만 지원합니다.
 
       <Image src='/img/how-to/8t.png' width='700' alone />
 
-   * **If using BioStar 2 v2.9.8 or higher version:**
+   * **BioStar 2 v2.9.8 이상 버전 사용 시:**
 
-      The alarm function supports both **Timed Anti Passback** and **Anti PassBack** for the configured door.
+      알람 기능은 설정한 출입문의 **시간 안티패스백**과 **안티패스백**을 모두 지원합니다.
 
       <Image src='/img/how-to/9t.png' width='700' alone />
 
-1. If the door is set up with a wireless door lock, **Timed Anti Passback** CAN NOT be used.
+1. 출입문에 무선 도어락을 설정한 경우 **시간 안티패스백**을 사용할 수 없습니다.
 
-1. **Timed Anti PassBack** and **Use sensor when Entry Confirmed APB** enabled features cannot be used simultaneously.
+1. **시간 안티패스백**과 **입실 확인 APB 시 센서 사용**(Use sensor when Entry Confirmed APB) 기능은 동시에 사용할 수 없습니다.
 
    <Image src='/img/how-to/10t.png' width='1000' alone />
 
-## Execution Procedure
+## 실행 절차
 
-1. Click **DOOR** in BioStar 2.
+1. BioStar 2에서 **출입문**을 클릭하세요.
 
    <Image src='/img/how-to/11t.png' width='400' alone />
 
-1. Click **ADD DOOR**.
+1. **출입문 추가**를 클릭하세요.
 
    <Image src='/img/how-to/12t.png' width='300' alone />
 
-1. Set the configuration you want to use.
+1. 사용할 설정을 구성하세요.
 
    <Image src='/img/how-to/13t.png' width='1000' alone />
 
    :::info
 
-   You can select the **Entry device only** or the **Entry device** + **Exit device** depending on your environment.
+   환경에 따라 **입실 장치만** 또는 **입실 장치** + **퇴실 장치**를 선택할 수 있습니다.
 
    <Image src='/img/how-to/14t.png' width='1000' alone /> 
 
    :::
 
-1. If using BioStar 2 v2.9.7 or lower version.
+1. BioStar 2 v2.9.7 이하 버전을 사용 중일 때
 
-   Enable **Timed APB** and set the applicable **Reset Time** in Timed Anti PassBack. After completing it, click **Apply**.
+   **시간 APB**를 활성화하고 시간 안티패스백에서 적용할 **초기화 시간**을 설정하세요. 설정을 마치면 **적용**을 클릭하세요.
 
    <Image src='/img/how-to/15t.png' width='1000' alone />
 
-   After completing it, if you want set **Bypass Group**, select some specific access groups in **Bypass Group**.
+   **우회 그룹**을 설정하려면 **우회 그룹**에서 특정 출입 그룹을 선택하세요.
 
    <Image src='/img/how-to/16t.png' width='900' alone />
 
-   And then, if you want to set the Alarm for **Timed Anti PassBack**, configure the alarm by clicking the **Add** button. If completing all settings, click **Apply**.
+   **시간 안티패스백**에 대한 알람을 설정하려면 **추가** 버튼을 클릭해 알람을 설정하세요. 모든 설정을 마치면 **적용**을 클릭하세요.
 
    <Image src='/img/how-to/17t.png' width='1000' alone />
 
-1. After completing Step 4, you can go through the set door (if using BioStar 2 v2.9.7 or lower version) or the set device (if using BioStar 2 v2.9.8 or higher version) only after the set-**Reset Time** has passed.
+1. 4단계를 마치면 설정한 **초기화 시간**이 지난 후에만 설정한 출입문(BioStar 2 v2.9.7 이하 버전) 또는 설정한 장치(BioStar 2 v2.9.8 이상 버전)를 통과할 수 있습니다.
 
-   For example, if you set the **Reset Time** to 1 minute, you can go through the set door 1 minute only after you have passed.
+   예를 들어 **초기화 시간**을 1분으로 설정하면, 통과한 후 1분이 지나야 설정한 출입문을 다시 통과할 수 있습니다.
 
    :::info
 
-   If you want to disable the set **Timed Anti PassBack**, please follow the below guide per the BioStar 2 version used.
+   설정한 **시간 안티패스백**을 비활성화하려면 사용 중인 BioStar 2 버전에 따라 아래 안내를 따르세요.
 
-   1. If using BioStar 2 v2.9.7 or lower version:
+   1. BioStar 2 v2.9.7 이하 버전 사용 시:
 
-      Disable **Timed APB** and click **Apply**.
+      **시간 APB**를 비활성화하고 **적용**을 클릭하세요.
 
       <Image src='/img/how-to/18t.png' width='1000' alone />
 
-   1. If using BioStar 2 v2.9.8 or higher version:
+   1. BioStar 2 v2.9.8 이상 버전 사용 시:
 
-      Select **No device** and click **Apply**.
+      **장치 없음**을 선택하고 **적용**을 클릭하세요.
 
       <Image src='/img/how-to/19t.png' width='1000' alone /> 
 

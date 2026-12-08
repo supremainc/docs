@@ -1,97 +1,97 @@
-# How to configure Secure Communication between Device and Server (TLS/SSL)
+# 장치와 서버 간 보안 통신 설정하기(TLS/SSL)
 
-## Concept
+## 개념
 
-A transport layer security (TLS/SSL) feature for the communication between the server and device has been implemented in BioStar 2.4.
+BioStar 2.4부터 서버와 장치 간 통신에 전송 계층 보안(TLS/SSL) 기능을 적용했습니다.
 
-This feature would stop malicious users from connecting to the device by pretending to be the server with the same server IP.
+이 기능은 악의적인 사용자가 같은 서버 IP로 서버를 가장하여 장치에 연결하는 것을 막습니다.
 
 <Image src='/img/how-to/2x_sc_secure_communication_ssl_tls_01.png' className='none' width='400' alone />
 
-This security option is achieved by storing a digital certificate in the device.
+이 보안 옵션은 장치에 디지털 인증서를 저장하는 방식으로 구현됩니다.
 
-When the device connects to the server, it will exchange an encryption key (session key) using the digital certificate to provide server identity verification.
+장치가 서버에 연결할 때 디지털 인증서를 사용해 암호화 키(세션 키)를 교환하여 서버의 신원을 확인합니다.
 
 <Image src='/img/how-to/2x_sc_secure_communication_ssl_tls_02.png' className='none' width='600' alone />
 
 :::info
 
-BioStar 2 supports TLS version 1.1 and 1.2. For more generic security information refer to the [FAQ article](http://support.supremainc.com/solution/articles/24000013983--biostar-2-personal-information-and-communication-security-encryption-tls).
+BioStar 2는 TLS 1.1 및 1.2 버전을 지원합니다. 일반적인 보안 정보는 [FAQ 문서](http://support.supremainc.com/solution/articles/24000013983--biostar-2-personal-information-and-communication-security-encryption-tls)를 참고하세요.
 
 :::
 
-## Configuration
+## 설정
 
 :::warning
 
-Access to devices can be limited when this feature is turned on.
+이 기능을 켜면 장치 접근이 제한될 수 있습니다.
 
-It will take several minutes for the devices to reconnect to the server.
+장치가 서버에 다시 연결되기까지 몇 분 정도 걸립니다.
 
-**Port 51213 should be enabled if TLS/SSL: is used.**
+**TLS/SSL을 사용하려면 51213 포트를 활성화해야 합니다.**
 
 :::
 
 :::note
 
-**Supported Devices / Firmware versions**
+**지원 장치 / 펌웨어 버전**
 
-* BioEntry W2 FW 1.1.0 or later
+* BioEntry W2 FW 1.1.0 이상
 
-* BioStation L2 FW 1.2.0 or later
+* BioStation L2 FW 1.2.0 이상
 
-* BioStation A2 FW 1.3.0 or later
+* BioStation A2 FW 1.3.0 이상
 
-* BioStation 2 FW 1.4.0 or later
+* BioStation 2 FW 1.4.0 이상
 
-* FaceStation 2 FW 1.1.0 or later
+* FaceStation 2 FW 1.1.0 이상
 
-* CS-40 FW 1.0.0 or later
+* CS-40 FW 1.0.0 이상
 
-* BioEntry P2 FW 1.0.0 or later
+* BioEntry P2 FW 1.0.0 이상
 
-* BioLite N2 FW 1.0.0 or later
+* BioLite N2 FW 1.0.0 이상
 
-* FaceLite FW 1.0.0 or later
+* FaceLite FW 1.0.0 이상
 
-* XPass 2 FW 1.0.0 or later
+* XPass 2 FW 1.0.0 이상
 
-* FaceStation F2 FW 1.0.0 or later
+* FaceStation F2 FW 1.0.0 이상
 
-* X-Station 2 FW 1.0.0 or later
+* X-Station 2 FW 1.0.0 이상
 
-* BioStation 3 FW 1.0.0 or later
+* BioStation 3 FW 1.0.0 이상
 
-* BioEntry W3 FW 1.0.0 or later
+* BioEntry W3 FW 1.0.0 이상
 
-* CS-20 FW 1.0.0 or later
+* CS-20 FW 1.0.0 이상
 
 :::
 
-Follow the steps below to configure the secure communication. It is not turned on by default.
+다음 단계에 따라 보안 통신을 설정하세요. 이 기능은 기본적으로 꺼져 있습니다.
 
-1. Log in to BioStar 2.
+1. BioStar 2에 로그인하세요.
 
-1. Click **Setting**.
+1. **설정**을 클릭하세요.
 
-1. Click **Server**.
+1. **서버**를 클릭하세요.
 
-1. On the **Secure Communication with Device** tab, set **Secure communication with device** as **Use**.
+1. **장치와 보안 통신** 탭에서 **장치와 보안 통신**을 **사용**으로 설정하세요.
 
-   If you want to use an external certificate from a CA (certificate authority) such as VeriSign, Comodo, GoDaddy and etc., check Use external certificates and **Upload** the file.
+   VeriSign, Comodo, GoDaddy 등 CA(인증 기관)의 외부 인증서를 사용하려면 외부 인증서 사용을 선택하고 파일을 **업로드**하세요.
 
    <Image src='/img/how-to/2x_sc_secure_communication_ssl_tls_03.png' width='1000' alone />
 
    :::caution
 
-   * Do not turn off the secure communication option if the device is physically disconnected from the network while using the secure communication feature.
+   * 보안 통신 기능을 사용하는 중에 장치가 네트워크에서 물리적으로 분리되었다면 보안 통신 옵션을 끄지 마세요.
 
-   * If the feature is turned off, the certificate of your BioStar 2 will be deleted and the device will not be able to connect to the server again.
+   * 이 기능을 끄면 BioStar 2의 인증서가 삭제되어 장치가 서버에 다시 연결할 수 없습니다.
 
-   * To connect the device to the server again, the certificate saved in the device must be deleted or the device must be reset to factory default.
+   * 장치를 서버에 다시 연결하려면 장치에 저장된 인증서를 삭제하거나 장치를 공장 초기화해야 합니다.
 
-   * For devices without LCD, such as W2 or P2, you can factory default the device with the reset buttons as shown in the device manual.
+   * W2, P2처럼 LCD가 없는 장치는 장치 설명서에 안내된 대로 리셋 버튼으로 공장 초기화할 수 있습니다.
 
-   * Refer to the FAQ article: [Factory Default W2 / P2](http://support.supremainc.com/solution/articles/24000014900--both-biostar-network-and-factory-default-w2) 
+   * FAQ 문서를 참고하세요: [Factory Default W2 / P2](http://support.supremainc.com/solution/articles/24000014900--both-biostar-network-and-factory-default-w2) 
 
    :::

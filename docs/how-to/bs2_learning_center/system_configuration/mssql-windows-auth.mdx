@@ -1,67 +1,67 @@
-# Supports Windows Authentication for MS SQL Database Server Connections
+# MS SQL 데이터베이스 서버 연결에 Windows 인증 사용하기
 
-From BioStar 2.7.14, Windows Authentication Mode for MS SQL database Connection is supported. To use the Windows Authentication mode in your BioStar 2 Server, you need to configure the login account setting of MSSQL Database Server according to the article below.
+BioStar 2.7.14부터 MS SQL 데이터베이스 연결에 Windows 인증 모드를 지원합니다. BioStar 2 서버에서 Windows 인증 모드를 사용하려면 아래 내용에 따라 MSSQL 데이터베이스 서버의 로그인 계정을 설정해야 합니다.
 
 :::info
 
-* If you used MS SQL Server Authentication mode in the former version and try to upgrade to BioStar 2.7.14 or later, you can select ONLY **SQL Server Authentication** mode.
+* 이전 버전에서 MS SQL Server 인증 모드를 사용하다가 BioStar 2.7.14 이상으로 업그레이드하면 **SQL Server Authentication** 모드만 선택할 수 있습니다.
 
-* You can convert from **SQL Server Authentication** mode to **Windows Authentication** mode or in the opposite direction in BioStar 2.7.14 or later.
+* BioStar 2.7.14 이상에서는 **SQL Server Authentication** 모드를 **Windows Authentication** 모드로, 또는 그 반대로 전환할 수 있습니다.
 
 :::
 
-Depends on Windows Account Policy of a server machine, there are two ways to configure MSSQL Windows Authentication.
+서버 컴퓨터의 Windows 계정 정책에 따라 MSSQL Windows 인증을 설정하는 방법은 두 가지입니다.
 
-## Basic Configuration for Non Active Directory PC environment
+## Active Directory를 사용하지 않는 PC 환경의 기본 설정
 
-* Run the MS SQL Server Management Studio.
+* MS SQL Server Management Studio를 실행하세요.
 
-* Go to **Security** → **Logins** → **NT AUTHORITY\SYSTEMS** and double click.
+* **Security** → **Logins** → **NT AUTHORITY\SYSTEMS**로 이동하여 더블 클릭하세요.
 
-* Go to **Server Roles** and assign public and sysadmin roles.
+* **Server Roles**로 이동하여 public 및 sysadmin 역할을 할당하세요.
 
-* Go to **User Mapping** page and choose master, AC DB, TA DB, and VE DB you created.
+* **User Mapping** 페이지로 이동하여 master와 직접 만든 AC DB, TA DB, VE DB를 선택하세요.
 
 <Image src='/img/how-to/2.7.14-sql_1.png' width='1000' alone />
 
-## Basic Configuration for Active Directory PC environment
+## Active Directory를 사용하는 PC 환경의 기본 설정
 
-* Login MS SQL Server Management Studio program with administrator account.
+* 관리자 계정으로 MS SQL Server Management Studio에 로그인하세요.
 
-* Right click at **Security** → **Logins** and choose **New Login...**.
+* **Security** → **Logins**를 마우스 오른쪽 버튼으로 클릭하고 **New Login...** 메뉴를 선택하세요.
 
-* Choose **Windows authentication** mode and click **Search** button.
+* **Windows authentication** 모드를 선택하고 **Search** 버튼을 클릭하세요.
 
    <Image src='/img/how-to/2.7.14-sql_2.png' width='1000' alone />
 
-* Click **Locations** button and choose your Active Directory.
+* **Locations** 버튼을 클릭하고 Active Directory를 선택하세요.
 
    <Image src='/img/how-to/2.7.14-sql_3.png' width='900' alone />
 
-* Check your name and click **OK**.
+* 이름을 확인하고 **OK**를 클릭하세요.
 
    <Image src='/img/how-to/2.7.14-sql_4.png' width='900' alone />
 
-* Go to **Server Roles** tab and assign **sysadmin** authority.
+* **Server Roles** 탭으로 이동하여 **sysadmin** 권한을 할당하세요.
 
    <Image src='/img/how-to/2.7.14-sql_5.png' width='800' alone />
 
-* Go to **User Mapping** tab and make default schema of master, AC DB, TA DB and VE DB to **dbo**.
+* **User Mapping** 탭으로 이동하여 master, AC DB, TA DB, VE DB의 기본 스키마를 **dbo**로 설정하세요.
 
-* Click **OK**.
+* **OK**를 클릭하세요.
 
    <Image src='/img/how-to/2.7.14-sql_6.png' width='800' alone />
 
-## Installation Change
+## 설치 과정 변경 사항
 
-* During the installation, you can find **mssql windows auth**. Check box if you choose **Custom Installation** → **MS-SQL**.
+* 설치 중 **사용자 정의 설치** → **MS-SQL**을 선택하면 **mssql windows auth** 확인란이 표시됩니다.
 
-* If Windows Authentication mode is activated, the ID and password input box will be deactivated.
+* Windows 인증 모드를 활성화하면 ID 및 비밀번호 입력란이 비활성화됩니다.
 
 <Image src='/img/how-to/2.7.14-sql_7.png' width='500' alone />
 
 :::caution
 
-If there is any issue during checking the DB connection, you cannot move on to the next step. 
+DB 연결을 확인하는 중 문제가 발생하면 다음 단계로 진행할 수 없습니다. 
 
 :::

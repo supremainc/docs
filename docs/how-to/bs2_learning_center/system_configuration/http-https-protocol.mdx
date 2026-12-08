@@ -1,73 +1,73 @@
-# How to configure HTTP or HTTPS protocol
+# HTTP 또는 HTTPS 프로토콜 설정하기
 
-Starting Biostar 2.5, the default protocol that BioStar 2 web server uses is HTTPS to ensure better security in the communication between the server and client.
+BioStar 2.5부터 BioStar 2 웹 서버는 서버와 클라이언트 간 통신 보안을 강화하기 위해 HTTPS를 기본 프로토콜로 사용합니다.
 
-You can still change to HTTP, but no information will be encrypted in that communication protocol.
+HTTP로 변경할 수도 있지만, 이때는 통신 내용이 전혀 암호화되지 않습니다.
 
-Below is the port configuration for HTTPS you will see on installation.
+아래는 설치 시 표시되는 HTTPS 포트 설정 화면입니다.
 
-Use a different port than 443 if it is being used.
+443 포트가 이미 사용 중이면 다른 포트를 사용하세요.
 
 <Image src='/img/how-to/2x_sysconfig_https_default_001.jpg' width='500' alone />
 
-Do not be alarmed when the connection to your BioStar 2 client shows as not secure.
+BioStar 2 클라이언트 연결이 안전하지 않음으로 표시되더라도 걱정하지 마세요.
 
-This is because the server's certificate has to be installed on the client PC first.
+클라이언트 PC에 서버 인증서를 먼저 설치해야 하기 때문입니다.
 
-Follow the guideline below to resolve the error message.
+아래 안내에 따라 오류 메시지를 해결하세요.
 
 <Image src='/img/how-to/2x_sysconfig_https_default_002.png' width='800' alone />
 
 :::caution
 
-If you are going to use the HTTPS protocol, you must apply the certificate (steps 8 and following). If the certificate is not applied, you will experience slowness and other erratic behavior on the web client such as no response to clicks. 
+HTTPS 프로토콜을 사용하려면 반드시 인증서를 적용해야 합니다(8단계 이후). 인증서를 적용하지 않으면 웹 클라이언트가 느려지거나 클릭에 반응하지 않는 등 비정상적으로 동작할 수 있습니다. 
 
 :::
 
-## Configuration for HTTPS
+## HTTPS 설정
 
-1. Open **BioStar Setting**.
+1. **BioStar Setting**을 실행하세요.
 
-   If the default HTTPS port (443) is used by another service, change it to another value.
+   기본 HTTPS 포트(443)를 다른 서비스가 사용 중이면 다른 값으로 변경하세요.
 
    <Image src='/img/how-to/2x_faq_bs2_https_004.png' width='500' alone />
 
-1. Open BioStar 2's web browser with `https:<server IP>:<port number>` on Chrome.
+1. Chrome에서 `https:<server IP>:<port number>`로 BioStar 2 웹 페이지를 여세요.
 
-   It will appear with a warning page as below:
+   아래와 같은 경고 페이지가 나타납니다.
 
    <Image src='/img/how-to/2x_faq_bs2_https_005.png' width='400' alone />
 
    <Image src='/img/how-to/2x_faq_bs2_https_007.png' width='700' alone />
 
-1. Click Proceed to **XXX.XXX.XX.XX (unsafe)**.
+1. **XXX.XXX.XX.XX(으)로 이동(안전하지 않음)** 링크를 클릭하세요.
 
-1. Log in with a BioStar 2 administrator account.
+1. BioStar 2 관리자 계정으로 로그인하세요.
 
    <Image src='/img/how-to/2x_faq_bs2_https_001.png' width='500' alone />
 
-1. Go to **Setting** → **HTTPS**.
+1. **설정** → **HTTPS**로 이동하세요.
 
    <Image src='/img/how-to/2x_faq_bs2_https_009.png' width='1000' alone />
 
-1. Click **Cert.Download** button to obtain a file named `cert-register.zip`.
+1. **인증서 다운로드(Cert.Download)** 버튼을 클릭하여 `cert-register.zip` 파일을 내려받으세요.
 
    <Image src='/img/how-to/2x_faq_bs2_https_010.png' width='800' alone />
 
-1. Unzip the `cert-register.zip` and run `cert-register.exe` file.
+1. `cert-register.zip`의 압축을 풀고 `cert-register.exe` 파일을 실행하세요.
 
    <Image src='/img/how-to/2x_faq_bs2_https_011.png' width='600' alone />
 
-1. On the **Enrollment Certification** window, enter the IP address of BioStar 2 server along with the HTTPS port you assigned on step 4 and then click **Enrollment** button.
+1. **Enrollment Certification** 창에서 BioStar 2 서버의 IP 주소와 4단계에서 지정한 HTTPS 포트를 입력한 후 **Enrollment** 버튼을 클릭하세요.
 
    <Image src='/img/how-to/2x_faq_bs2_https_012.png' width='300' alone />
 
-1. Read the **Security Warning** message and click **Yes**.
+1. **보안 경고** 메시지를 읽고 **예**를 클릭하세요.
 
    <Image src='/img/how-to/2x_faq_bs2_https_013.png' width='500' alone />
 
-1. Once the tool has successfully installed the certificate, you will see the following window to complete the process. Please click **OK** to confirm it.
+1. 인증서가 정상적으로 설치되면 아래와 같이 완료 창이 나타납니다. **확인**을 클릭하세요.
 
    <Image src='/img/how-to/2x_faq_bs2_https_014.png' width='150' alone />
 
-1. To verify the installation, restart the web browser and try to open the BioStar 2 web page. Make sure error message you encountered on step 2 is no longer presented.
+1. 설치를 확인하려면 웹 브라우저를 다시 시작한 후 BioStar 2 웹 페이지를 열어 보세요. 2단계에서 나타났던 오류 메시지가 더 이상 표시되지 않는지 확인하세요.

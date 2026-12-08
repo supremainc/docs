@@ -1,17 +1,17 @@
-# Supporting Automatic backup function for "setting.conf" file
+# "setting.conf" 파일 자동 백업 기능 지원
 
-When the setting.conf file is corrupted, BioStar 2 Administrator can not access the login page of BioStar 2.
+setting.conf 파일이 손상되면 BioStar 2 관리자는 BioStar 2 로그인 페이지에 접속할 수 없습니다.
 
-The corrupted case of the setting.conf file could be occurred by an upgrade progress or an unexpected server machine power off. From BioStar 2.7.10, the auto-backup feature of setting.conf file is added to prevent the corrupted **setting.conf** file.
+setting.conf 파일은 업그레이드 과정이나 예기치 않은 서버 전원 차단으로 손상될 수 있습니다. BioStar 2.7.10부터 **setting.conf** 파일 손상에 대비하여 setting.conf 파일 자동 백업 기능이 추가되었습니다.
 
-The backup file of the **setting.conf** file will be located in `C:\Program Files\BioStar 2(x64)\logs`.
+**setting.conf** 파일의 백업 파일은 `C:\Program Files\BioStar 2(x64)\logs`에 저장됩니다.
 
 <Image src='/img/how-to/v9_6.png' width='900' alone />
 
-There are two types to the backup file of the **setting.conf** file.
+**setting.conf** 파일의 백업 파일은 두 가지 유형이 있습니다.
 
-* Normal case for backup progress → In this case, it is backed up with such as `setting.conf.[timestamp].c` or `setting.conf.[timestamp].s`.
+* 백업이 정상적으로 진행된 경우 → `setting.conf.[timestamp].c` 또는 `setting.conf.[timestamp].s` 형식으로 백업됩니다.
 
-* Abnormal case for backup progress → In this case, it is backed up with such as `setting.conf.[timestamp].err`. (Corrupted **setting.conf**)
+* 백업이 비정상적으로 진행된 경우 → `setting.conf.[timestamp].err` 형식으로 백업됩니다. (손상된 **setting.conf**)
 
-If **setting.conf** is corrupted during running BioStar 2 server, BioStar 2 Server will automatically restore **setting.conf** file to most recent timestamp.
+BioStar 2 서버 실행 중에 **setting.conf**가 손상되면 BioStar 2 서버가 가장 최근 타임스탬프의 **setting.conf** 파일로 자동 복원합니다.

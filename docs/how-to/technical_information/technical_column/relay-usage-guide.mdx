@@ -1,19 +1,19 @@
-# Proper Use of Relays
+# 릴레이 올바르게 사용하기
 
-This article is intended to introduce a basic application guide for relays in access control devices. Additionally, a means to prevent undesired arcing in relay contacts is proposed, to suppress unintended radiation and maintain relay lifespan.
+이 문서에서는 출입 통제 장치에서 릴레이를 사용하는 기본 적용 가이드를 소개합니다. 또한 의도하지 않은 전자파 방사를 억제하고 릴레이 수명을 유지하기 위해 릴레이 접점에서 원치 않는 아크가 발생하지 않도록 방지하는 방법을 제안합니다.
 
-A relay is a switch operated by electrical means such as electromagnets. It is widely used to control electric loads with low power signals. For access control systems, it is mainly used to control electric strikes or alarm signals.
+릴레이는 전자석 같은 전기적 수단으로 동작하는 스위치입니다. 저전력 신호로 전기 부하를 제어하는 데 널리 사용합니다. 출입 통제 시스템에서는 주로 전기 스트라이크나 알람 신호를 제어하는 데 사용합니다.
 
-## Typical Diagram
+## 일반적인 구성도
 
-A typical diagram of a relay application is illustrated below. For some event; if the relay activation signal is asserted, the relay driver circuit is closed to energize the relay's electromagnet which results in a change of the switch state. In this scenario, the load is powered via external DC power supply.
+릴레이를 적용한 일반적인 구성도는 다음과 같습니다. 어떤 이벤트가 발생해 릴레이 활성화 신호가 들어오면 릴레이 구동 회로가 닫히면서 릴레이의 전자석에 전원이 공급되고, 그 결과 스위치 상태가 바뀝니다. 이 구성에서는 외부 DC 전원 공급 장치가 부하에 전원을 공급합니다.
 
 <Image src='/img/how-to/relay_connection_typical.png' className='none' width='500' alone />
 
-## Prevent Reverse Current Flow
+## 역전류 방지
 
-A special care should be taken when using inductive loads such as electric strikes. If the circuit is switched off, the current flow of the inductive load cannot be cut off to zero immediately - a transient arc could be formed across the contacts of the relay. These arcs degrade the internal contacts of the relay, limiting the lifespan of the device. Another harmful effect of the arcs is unintended radiation of electromagnetic field that not only could violate EMI regulations but also could compromise system stability.
+전기 스트라이크 같은 유도성 부하를 사용할 때는 특히 주의해야 합니다. 회로가 차단되어도 유도성 부하에 흐르는 전류는 즉시 0으로 차단되지 않아 릴레이 접점 사이에 순간적인 아크가 발생할 수 있습니다. 이러한 아크는 릴레이 내부 접점을 열화시켜 장치 수명을 단축합니다. 또한 의도하지 않은 전자기장을 방사하여 EMI 규정을 위반할 수 있을 뿐 아니라 시스템 안정성을 해칠 수도 있습니다.
 
-To suppress those undesired arcs, it is crucial to place protective circuits accordingly. In our application above, a diode placed across the terminals of the inductive load should be sufficient, as illustrated below.
+이러한 원치 않는 아크를 억제하려면 적절한 보호 회로를 배치하는 것이 중요합니다. 위 구성에서는 다음 그림과 같이 유도성 부하의 단자 양단에 다이오드를 배치하는 것으로 충분합니다.
 
 <Image src='/img/how-to/relay_connection_suppress.png' className='none' width='500' alone />

@@ -1,41 +1,41 @@
-# How to enable user group synchronization in Active Directory
+# Active Directory 사용자 그룹 동기화 사용하기
 
-Active Directory function is supported starting with BioStar 2 Version 2.7.5.
+Active Directory 기능은 BioStar 2 2.7.5 버전부터 지원합니다.
 
-Furthermore, with BioStar 2 Version 2.7.8, unlike previous versions of BioStar 2 Version 2.7.8, users can now selectively synchronize user information through the **User Group** section.
+또한 BioStar 2 2.7.8 버전부터는 이전 버전과 달리 **사용자 그룹** 항목에서 사용자 정보를 선택적으로 동기화할 수 있습니다.
 
-Go to **Setting** → **Active Directory**, you can set up the **Active Directory** setting with the screen below.
+**설정** → **Active Directory**로 이동하면 아래 화면에서 **Active Directory** 설정을 구성할 수 있습니다.
 
-Red square area **User Group** is newly added from BioStar 2 Version 2.7.8.
+빨간색 사각형으로 표시된 **사용자 그룹** 영역은 BioStar 2 2.7.8 버전에서 새로 추가되었습니다.
 
 <Image src='/img/how-to/active_directory_01.png' width='1000' alone />
 
-The initial value is **Inactive**, which synchronizes all users.
+초깃값은 **비활성**이며, 이때는 모든 사용자를 동기화합니다.
 
-Once you move the bar to **Active**, now BioStar 2 will synchronize users according to the **User Group Base DN** and **User Group** setting.
+막대를 **활성**으로 옮기면 BioStar 2는 **사용자 그룹 Base DN**과 **사용자 그룹** 설정에 따라 사용자를 동기화합니다.
 
 <Image src='/img/how-to/active_directory_02.png' width='1000' alone />
 
-## User Group Base DN
+## 사용자 그룹 Base DN
 
-When you click the button **Pull User Group** after inserting the value, the user group information of AD server gets imported.
+값을 입력한 후 **사용자 그룹 가져오기(Pull User Group)** 버튼을 클릭하면 AD 서버의 사용자 그룹 정보를 가져옵니다.
 
 :::info
 
-Initial value **None** before you click the button.
+버튼을 클릭하기 전의 초깃값은 **없음**입니다.
 
 :::
 
-## User Group
+## 사용자 그룹
 
-* If **User Group** is selected, **Update** button gets activated.
+* **사용자 그룹**을 선택하면 **업데이트** 버튼이 활성화됩니다.
 
-* The information is saved once you click **Update**. If the user group information does not get updated at least once, an error will popup when user attempts to synchronize.
+* **업데이트**를 클릭하면 정보가 저장됩니다. 사용자 그룹 정보를 한 번도 업데이트하지 않은 상태에서 동기화를 시도하면 오류 팝업이 표시됩니다.
 
-* If **Pull User Group** is selected once again, the existing User Group settings get reset.
+* **사용자 그룹 가져오기**를 다시 선택하면 기존 사용자 그룹 설정이 초기화됩니다.
 
 :::info
 
-User Group information on AD is not displayed in BioStar.
+AD의 사용자 그룹 정보는 BioStar에 표시되지 않습니다.
 
 :::

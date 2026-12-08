@@ -1,42 +1,42 @@
-# Improved Image Extraction for Visual Face Credentials
+# 비주얼 페이스 크리덴셜의 개선된 이미지 추출 알아보기
 
-* **Affected Version**: BioStar 2.9.0 or above
+* **적용 버전**: BioStar 2.9.0 이상
 
-This article guides you about improved image extraction for Visual Face Credentials in BioStar 2 and algorithm comparison.
+이 문서에서는 BioStar 2에서 개선된 비주얼 페이스 크리덴셜 이미지 추출 방식과 알고리즘 비교를 안내합니다.
 
-Suprema has applied improved algorithms to FaceStation F2 v2.x.x and BioStation 3 so that customers can experience improved Visual Face performance. At the same time, in the BioStar 2 server, the method of extracting images for Visual Face credentials in v2.9.0 has been improved to increase the convenience of customers.
+슈프리마는 고객이 향상된 비주얼 페이스 성능을 경험할 수 있도록 FaceStation F2 v2.x.x와 BioStation 3에 개선된 알고리즘을 적용했습니다. 동시에 고객 편의성을 높이기 위해 BioStar 2 서버 v2.9.0에서 비주얼 페이스 크리덴셜용 이미지를 추출하는 방식을 개선했습니다.
 
-## Improved Image Extraction for Visual Face Credentials on BioStar 2
+## BioStar 2의 비주얼 페이스 크리덴셜 이미지 추출 개선 사항
 
-### BioStar 2 v2.9.0 or above: NEW
+### BioStar 2 v2.9.0 이상: 신규
 
-1. The user photo for the Visual Face credential is uploaded to BioStar 2.
+1. 비주얼 페이스 크리덴셜용 사용자 사진을 BioStar 2에 업로드합니다.
 
-1. According to the algorithm in BioStar 2, the face part to be used as the Visual Face credential is extracted, and the original photo is cropped with the Warped Image.
+1. BioStar 2의 알고리즘에 따라 비주얼 페이스 크리덴셜로 사용할 얼굴 부분을 추출하고, 원본 사진을 워프 이미지(Warped Image)로 자릅니다.
 
-1. Check if devices can extract the Visual Face Template from the cropped Warped Image on BioStar 2.
+1. BioStar 2에서 잘라낸 워프 이미지로부터 장치가 비주얼 페이스 템플릿을 추출할 수 있는지 확인합니다.
 
 <Image src='/img/how-to/2.9.0_l1-1.png' className='none' width='1000' alone />
 
-### BioStar 2 v2.8.6 - v2.8.17: Previous
+### BioStar 2 v2.8.6~v2.8.17: 이전 방식
 
-1. The user photo for the Visual Face credential is uploaded to BioStar 2.
+1. 비주얼 페이스 크리덴셜용 사용자 사진을 BioStar 2에 업로드합니다.
 
-1. According to the algorithm in BioStar 2, the face part to be used as the Visual Face credential is extracted, and the original photo is cropped with the Warped Image.
+1. BioStar 2의 알고리즘에 따라 비주얼 페이스 크리덴셜로 사용할 얼굴 부분을 추출하고, 원본 사진을 워프 이미지로 자릅니다.
 
-1. Transfer the Warped Image to the FaceStation F2 device.
+1. 워프 이미지를 FaceStation F2 장치로 전송합니다.
 
-1. Check if the Visual Face Template can be extracted from the Warped Image received by the FaceStation F2 device.
+1. FaceStation F2 장치가 받은 워프 이미지에서 비주얼 페이스 템플릿을 추출할 수 있는지 확인합니다.
 
-   * For this reason, in the past, original photos for Visual Face could be registered in BioStar 2 but could not be transferred to the device.
+   * 이 때문에 이전에는 비주얼 페이스용 원본 사진을 BioStar 2에 등록할 수는 있어도 장치로 전송할 수 없는 경우가 있었습니다.
 
 <Image src='/img/how-to/2.9.0_l1-2.png' className='none' width='1000' alone />
 
-## Visual Face Algorithm Comparison Table
+## 비주얼 페이스 알고리즘 비교표
 
 <Image src='/img/how-to/2.9.0_l1-3.png' width='600' alone />
 
-* "TEMPLATES" of the old algorithm (FaceStation F2 v1.x.x) and the new algorithm (BioStar 2.9.0 and above, FaceStation F2 v2.x.x, BioStation 3) are NOT compatible with each other.
+* 이전 알고리즘(FaceStation F2 v1.x.x)과 새 알고리즘(BioStar 2.9.0 이상, FaceStation F2 v2.x.x, BioStation 3)의 '템플릿'은 서로 **호환되지 않습니다**.
 
-* "WARPED IMAGES" of BioStar 2.9.0 and above, FaceStation F2, and BioStation 3 are compatible.
+* BioStar 2.9.0 이상, FaceStation F2, BioStation 3의 '워프 이미지'는 서로 호환됩니다.
 

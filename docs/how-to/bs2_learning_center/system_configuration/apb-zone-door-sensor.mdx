@@ -1,18 +1,18 @@
-# APB zone based on the door status (Door sensor)
+# 출입문 상태(출입문 센서) 기반 APB 구역 사용하기
 
-Sometimes Anti-Passback status doesn't show the actual status when a user does not actually enter the gate after successful authentication.
+사용자가 인증에 성공한 후 실제로 게이트를 통과하지 않으면 안티패스백 상태가 실제 상태와 다르게 표시될 수 있습니다.
 
-BioStar 2 has an additional option using the door status (Door sensor) to show the actual Anti-Passback status.
+BioStar 2에는 출입문 상태(출입문 센서)를 사용하여 실제 안티패스백 상태를 표시하는 추가 옵션이 있습니다.
 
-With the option enabled, your Anti-Passback zone considers **two factors**; 1. Authentication, 2. Door sensor.
+이 옵션을 활성화하면 안티패스백 구역은 1. 인증, 2. 출입문 센서의 **두 가지 요소**를 함께 고려합니다.
 
 :::info
 
-* To use this feature, you need to match both BioStar 2 server version and device firmware version.
+* 이 기능을 사용하려면 BioStar 2 서버 버전과 장치 펌웨어 버전을 모두 맞춰야 합니다.
 
-* BioStar 2 Version: V2.8.3 or later
+* BioStar 2 버전: V2.8.3 이상
 
-* **Star-marked versions(\*)** are released in 2020 3Q. (*July 29, 2020*)
+* **별표(\*)가 표시된 버전**은 2020년 3분기에 출시되었습니다. (*2020년 7월 29일*)
 
 :::
 
@@ -20,40 +20,40 @@ With the option enabled, your Anti-Passback zone considers **two factors**; 1. A
 
 :::note
 
-**New devices support this feature:**
+**이 기능을 지원하는 신규 장치:**
 
-* FaceStation F2 FW 1.0.0 or above with BioStar V2.8.6 or above.
+* FaceStation F2 FW 1.0.0 이상 및 BioStar V2.8.6 이상
 
-* X-Station 2 FW 1.0.0 or above with BioStar V2.8.11 or above.
+* X-Station 2 FW 1.0.0 이상 및 BioStar V2.8.11 이상
 
 :::
 
-## How to enable the door-status-based APB?
+## 출입문 상태 기반 APB 활성화하기
 
-1. Door setting
+1. 출입문 설정
 
-   * Door sensor is necessary.
+   * 출입문 센서가 필요합니다.
 
-   * Enable the option **User sensor when Entry Confirmed APB enabled** (Default is off).
+   * **입실 확인 APB 활성화 시 센서 사용(User sensor when Entry Confirmed APB enabled)** 옵션을 활성화하세요. (기본값은 꺼짐)
 
    <Image src='/img/how-to/apbdoorsensor_01.png' width='1000' alone />
 
-1. APB zone setting
+1. APB 구역 설정
 
-   The Anti-passback status can follow the rule for each door based on the option **Entry Confirmed APB**.
+   **입실 확인 APB(Entry Confirmed APB)** 옵션에 따라 출입문별 규칙으로 안티패스백 상태를 판단할 수 있습니다.
 
    <Image src='/img/how-to/apbdoorsensor_02.png' width='1000' alone />
 
-## How differently does it work when the option is enabled & disabled?
+## 옵션 활성화 여부에 따른 동작 차이
 
-**Device 1 with 'Use Sensor when Entry Confirmed APB enabled' ON**
+**'입실 확인 APB 활성화 시 센서 사용'이 켜진 장치 1**
 
-The APB alert is not triggered even when you authenticate without the exit door authentication until the door opened/closed.
+출구 출입문에서 인증하지 않고 다시 인증하더라도, 출입문이 열렸다 닫히기 전까지는 APB 경고가 발생하지 않습니다.
 
 <Image src='/img/how-to/apbdoorsensor_03.png' width='1000' alone />
 
-**Device 2 with 'Use Sensor when Entry Confirmed APB enabled' OFF**
+**'입실 확인 APB 활성화 시 센서 사용'이 꺼진 장치 2**
 
-The APB alert is triggered even if your door was not opened.
+출입문이 열리지 않았더라도 APB 경고가 발생합니다.
 
 <Image src='/img/how-to/apbdoorsensor_04.png' width='1000' alone />

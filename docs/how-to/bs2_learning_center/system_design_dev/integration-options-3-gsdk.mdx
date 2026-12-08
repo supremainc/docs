@@ -1,121 +1,121 @@
-# Possible Integration Option 3 : G-SDK
+# 가능한 연동 방법 3: G-SDK
 
-In addition to the integration method using BioStar2 SW API or BioStar2 Device SDK, G-SDK is recently released as a new integration option for device management, user management, and log management.
+BioStar2 SW API나 BioStar2 Device SDK를 사용하는 연동 방법 외에, 장치 관리, 사용자 관리, 로그 관리를 위한 새로운 연동 방법으로 G-SDK가 출시되었습니다.
 
-## What is G-SDK?
+## G-SDK란
 
-G-SDK is one of the integration options for communicating with BioStar 2 devices. It is a lightweight, scalable, and cross-platform solution which will expedite your development.
+G-SDK는 BioStar 2 장치와 통신하기 위한 연동 방법 중 하나입니다. 가볍고 확장성이 뛰어난 크로스 플랫폼 솔루션으로 개발 속도를 높여 줍니다.
 
-## How G-SDK works?
+## G-SDK 동작 방식
 
 <Image src='/img/how-to/gsdk_gsdkarchitecture.png' width='600' className='none' alone />
 
-*Figure 1. G-SDK architecture*
+*그림 1. G-SDK 아키텍처*
 
-G-SDK consists of Device Gateway in gRPC Server and gRPC Client Libraries.
+G-SDK는 gRPC 서버의 Device Gateway와 gRPC 클라이언트 라이브러리로 구성됩니다.
 
-Based on gRPC, it supports many programming languages such as Java, C#, Python, Node.js, Go, etc. (gRPC (gRPC Remote Procedure Calls) is an open source remote procedure call (RPC) system initially developed at Google in 2015.)
+gRPC를 기반으로 하므로 Java, C#, Python, Node.js, Go 등 다양한 프로그래밍 언어를 지원합니다. (gRPC(gRPC Remote Procedure Calls)는 2015년 Google에서 처음 개발한 오픈 소스 원격 프로시저 호출(RPC) 시스템입니다.)
 
-**Multi-language support**
+**다중 언어 지원**
 
-* Language-neutral IDL
+* 언어 중립적인 IDL
 
-* Native client libraries
+* 네이티브 클라이언트 라이브러리
 
-**Device Gateway** that communicates with BioStar 2 device can be run on a server or cloud. **Core modules** use BioStar 2 protocols and written by GO language.
+BioStar 2 장치와 통신하는 **Device Gateway**는 서버나 클라우드에서 실행할 수 있습니다. **핵심 모듈**은 BioStar 2 프로토콜을 사용하며 Go 언어로 작성되었습니다.
 
 <Image src='/img/how-to/gsdk_structure.png' width='600' className='none' alone />
 
-*Figure 2. Device Gateway Structure*
+*그림 2. Device Gateway 구조*
 
-## What is different from BioStar 2 Device SDK?
+## BioStar 2 Device SDK와의 차이점
 
-Existing BioStar 2 Device SDK provides C++ library with C#. G-SDK is released to provide flexible development for those who would like to meet the requirements below.
+기존 BioStar 2 Device SDK는 C++ 라이브러리와 C#을 제공합니다. G-SDK는 다음 요구 사항을 충족하려는 개발자에게 유연한 개발 환경을 제공하기 위해 출시되었습니다.
 
-Let's take a look for an easy comparison between BioStar 2 Device SDK and G-SDK.
+BioStar 2 Device SDK와 G-SDK를 간단히 비교해 보겠습니다.
 
 <Image src='/img/how-to/gsdk_comparison.png' width='1000' className='none' alone />
 
-*Figure 3. BioStar 2 Device SDK vs G-SDK*
+*그림 3. BioStar 2 Device SDK와 G-SDK 비교*
 
-One of the biggest advantages of G-SDK compare to Device SDK is that it supports various languages. For the last years, Device SDK users have had difficulty using development language other than C++ or C# which is in the sample code.
+Device SDK와 비교한 G-SDK의 가장 큰 장점은 다양한 언어를 지원한다는 점입니다. 그동안 Device SDK 사용자는 샘플 코드로 제공되는 C++나 C# 외의 개발 언어를 사용하기 어려웠습니다.
 
-Since BioStar 2 Device SDK can communicate with C++ library, you have to use C++ language or need to marshall all the APIs and structures in the library into other languages. Currently BioStar 2 Device SDK provides only C# marshalling sample.
+BioStar 2 Device SDK는 C++ 라이브러리로 통신하므로 C++ 언어를 사용하거나, 라이브러리의 모든 API와 구조체를 다른 언어로 마샬링해야 합니다. 현재 BioStar 2 Device SDK는 C# 마샬링 샘플만 제공합니다.
 
-This is a limitation of BioStar 2 Device SDK due to the structure.
+이는 구조상 BioStar 2 Device SDK가 가진 제한 사항입니다.
 
 <Image src='/img/how-to/gsdk_devicesdkstructure.png' width='1000' className='none' alone />
 
-*Figure 4. BioStar 2 Device SDK structure*
+*그림 4. BioStar 2 Device SDK 구조*
 
-### How G-SDK can support so many languages?
+### G-SDK가 다양한 언어를 지원하는 이유
 
-It is because G-SDK is based on gRPC. gRPC is an open RPC framework that supports many languages developed by Google.
+G-SDK가 gRPC를 기반으로 하기 때문입니다. gRPC는 Google이 개발한, 다양한 언어를 지원하는 오픈 RPC 프레임워크입니다.
 
-Basically, the device gateway is the one that communicates with BioStar 2 device. Your client applications can connect to it using gRPC client libraries.
+기본적으로 BioStar 2 장치와 통신하는 것은 Device Gateway입니다. 클라이언트 애플리케이션은 gRPC 클라이언트 라이브러리를 사용해 Device Gateway에 연결할 수 있습니다.
 
 <Image src='/img/how-to/gsdk_gsdkstructure.png' width='1000' className='none' alone />
 
-*Figure 5. G-SDK structure*
+*그림 5. G-SDK 구조*
 
-## What are the next features?
+## 향후 추가될 기능
 
 1. **Master Gateway**
 
-   G-SDK can support up to 1000 device connections with a Device gateway.
+   G-SDK는 Device Gateway 하나로 최대 1,000대의 장치 연결을 지원합니다.
 
-   Currently, Master gateway that will support up to 100,000 device connections is under development.
+   현재 최대 100,000대의 장치 연결을 지원하는 Master Gateway를 개발하고 있습니다.
 
-   Master Gateway helps you handle multiple Device gateways and it can be deployed on a cloud server or provide mobile direct accessibility too.
+   Master Gateway를 사용하면 여러 Device Gateway를 관리할 수 있으며, 클라우드 서버에 배포하거나 모바일에서 직접 접근하도록 할 수도 있습니다.
 
    <Image src='/img/how-to/gsdk_mastergateway.png' width='800' className='none' alone />
 
-   *Figure 6. Device Gateway vs Master Gateway*
+   *그림 6. Device Gateway와 Master Gateway 비교*
 
-2. **Advanced AC API**
+2. **고급 출입 통제 API**
 
-   G-SDK doesn't support advanced AC such as Zone, Wiegand or RS485 but it supports only simple configurations & features.
+   G-SDK는 구역, Wiegand, RS485 같은 고급 출입 통제 기능은 지원하지 않으며, 간단한 설정과 기능만 지원합니다.
 
-   In the future, G-SDK will support all the APIs that are supported in the BioStar 2 Device SDK: Zone, Wiegand, RS485, etc.
+   향후 G-SDK는 구역, Wiegand, RS485 등 BioStar 2 Device SDK에서 지원하는 모든 API를 지원할 예정입니다.
 
-3. **More language support samples**
+3. **더 많은 언어 지원 샘플**
 
-   G-SDK provides C#, Java, Python, Go and Node samples. Furthermore, G-SDK is planning to support Android, iOS, Ruby samples.
+   G-SDK는 C#, Java, Python, Go, Node 샘플을 제공합니다. 또한 Android, iOS, Ruby 샘플도 지원할 예정입니다.
 
-## Summary of G-SDK
+## G-SDK 요약
 
-* **Supported OS**
+* **지원 운영 체제**
 
    Windows, x86/Arm Linux, Mac OS
 
-* **Recommended Requirements**
+* **권장 사양**
 
-   2.0 GHz CPU, 4 GB (32 bit) or 8 GB (64 bit) RAM
+   2.0 GHz CPU, 4 GB (32 bit) 또는 8 GB (64 bit) RAM
 
-* **Minimum Requirements**
+* **최소 사양**
 
-   1.0 GHz CPU, 1 GB (32 bit) or 2 GB (64 bit) RAM
+   1.0 GHz CPU, 1 GB (32 bit) 또는 2 GB (64 bit) RAM
 
-* **Maximum number of devices**
+* **최대 장치 수**
 
-   Up to 1,000
+   최대 1,000대
 
-* **Supported Language**
+* **지원 언어**
 
    C++, Java, Python, Go, Ruby, C#, Node.js, Android Java, Objective-C, PHP, Web
 
-* **Supported API**
+* **지원 API**
 
-   The basic AC APIs (Access control, User management, Event log etc) except advanced features such as Zone, Wiegand, RS485 features.
+   구역, Wiegand, RS485 같은 고급 기능을 제외한 기본 출입 통제 API(출입 통제, 사용자 관리, 이벤트 로그 등)
 
-* **Supported Device**
+* **지원 장치**
 
-   All BioStar 2 devices
+   모든 BioStar 2 장치
 
-* **Download**
+* **다운로드**
 
    https://github.com/biostar-dev/g-sdk/releases
 
-* **Manual**
+* **매뉴얼**
 
    https://biostar-dev.github.io/g-sdk/

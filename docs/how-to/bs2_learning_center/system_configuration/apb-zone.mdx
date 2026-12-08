@@ -1,90 +1,90 @@
-# How to configure an Anti-Passback (APB) Zone?
+# 안티패스백(APB) 구역 설정하기
 
-## Configuring a Local Anti-Passback Zone
+## 로컬 안티패스백 구역 설정하기
 
-For local anti-passback, you do not need an AC license. Follow the steps below to configure a local APB.
+로컬 안티패스백에는 AC 라이선스가 필요하지 않습니다. 아래 단계에 따라 로컬 APB를 설정하세요.
 
-1. Add a master device to BioStar 2 in the **DEVICE** menu.
+1. **장치** 메뉴에서 BioStar 2에 마스터 장치를 추가하세요.
 
-1. Add a slave device to the master device in the **DEVICE** menu with a RS485 connection.
-
-   :::info
-
-   Refer to [How to add devices](add-devices) to learn how to add master and slave devices. 
-
-   :::
-
-1. Click on the **DOOR** menu.
-
-1. Click **ADD DOOR**.
-
-1. Select your **Entry Device**.
-
-1. Select your **Exit Device**.
+1. **장치** 메뉴에서 RS485로 연결된 슬레이브 장치를 마스터 장치에 추가하세요.
 
    :::info
 
-   Anti-Passback tab will appear when you add the exit device.
+   마스터 장치와 슬레이브 장치를 추가하는 방법은 [장치 추가하기](add-devices)를 참고하세요.
 
    :::
 
-1. Configure the **Door Relay**, **Exit Button**, **Door Sensor** as necessary.
+1. **출입문** 메뉴를 클릭하세요.
 
-1. On the **Anti PassBack** tab, select type to **Hard**.
+1. **출입문 추가**를 클릭하세요.
+
+1. **입실 장치**를 선택하세요.
+
+1. **퇴실 장치**를 선택하세요.
 
    :::info
 
-   Soft Anti-Passback records logs but allows user entry on anti-passback violation.
-
-   Hard Anti-Passback records logs and does not allow user entry on anti-passback violation.
+   퇴실 장치를 추가하면 안티패스백 탭이 나타납니다.
 
    :::
 
-1. On **Reset Time**, set the time when the anti-passback violation will be reset (after \# of minutes).
+1. 필요에 따라 **출입문 릴레이**, **퇴실 버튼**, **출입문 센서**를 설정하세요.
 
-1. Click **Apply** to apply the settings.
+1. **안티패스백** 탭에서 유형을 **하드**로 선택하세요.
+
+   :::info
+
+   소프트 안티패스백은 안티패스백 위반 시 로그를 기록하지만 사용자의 출입은 허용합니다.
+
+   하드 안티패스백은 안티패스백 위반 시 로그를 기록하고 사용자의 출입을 허용하지 않습니다.
+
+   :::
+
+1. **초기화 시간**에서 안티패스백 위반이 초기화될 시간(분)을 설정하세요.
+
+1. **적용**을 클릭하여 설정을 적용하세요.
 
    <Image src='/img/how-to/2xsc_local_anti_passback_zone_001.png' width='1000' alone />
 
-## Configuring the Anti-Passback Zone
+## 안티패스백 구역 설정하기
 
-Before you start, check the license activation status. If a standard edition is activated, the **Zone** tap can be seen from the left menu buttons as below.
+시작하기 전에 라이선스 활성화 상태를 확인하세요. Standard 에디션이 활성화되어 있으면 아래와 같이 왼쪽 메뉴 버튼에 **구역** 탭이 표시됩니다.
 
 <Image src='/img/how-to/65.png' width='800' alone />
 
-1. Click **ADD ZONE** and select **Anti-passback** and click **Apply**.
+1. **구역 추가**를 클릭하고 **안티패스백**을 선택한 후 **적용**을 클릭하세요.
 
    <Image src='/img/how-to/66.png' width='700' alone />
 
-1. Enter the name of the APB zone, and make configuration as desired. If you want to block users who violate the APB rule, set the type to **Hard APB** and check **Reset Time** not to be shorter than the expected duration of the block time. And set **Entry Devices** and **Exit Devices**.
+1. APB 구역의 이름을 입력하고 원하는 대로 설정하세요. APB 규칙을 위반한 사용자를 차단하려면 유형을 **하드 APB**로 설정하고, **초기화 시간**이 예상 차단 시간보다 짧지 않은지 확인하세요. 그리고 **입실 장치**와 **퇴실 장치**를 설정하세요.
 
    <Image src='/img/how-to/sc_zone_apb.png' width='900' alone />
 
    :::info
 
-   * For a ethernet based zone, select **Global** for the **Mode**. The server will be the master device making anti-passback decisions. 
+   * 이더넷 기반 구역에서는 **모드**를 **글로벌**로 선택하세요. 서버가 마스터 장치가 되어 안티패스백을 판단합니다.
 
-   * When choosing the **Global** mode you have the option to select a network failure action.
+   * **글로벌** 모드를 선택하면 네트워크 장애 시 동작을 선택할 수 있습니다.
 
-      * If the device cannot communicate with the server, it will operate based on your configured action.
+      * 장치가 서버와 통신할 수 없으면 설정한 동작에 따라 작동합니다.
 
-      * Refer to the administrator's manual (help menu) for details.
+      * 자세한 내용은 관리자 매뉴얼(도움말 메뉴)을 참고하세요.
 
    :::
 
-1. Set an action if needed to make an alarm sound using the device relay.
+1. 필요하면 장치 릴레이를 사용하여 알람이 울리도록 액션을 설정하세요.
 
    <Image src='/img/how-to/68.png' width='500' alone />
 
-1. Set the APB Bypass group who will enter the doors in the APB zone regardless of the APB rule. It's recommended to be used for the admin users for the convenient fix and revision at the site.
+1. APB 규칙과 관계없이 APB 구역의 출입문을 출입할 수 있는 APB 우회 그룹을 설정하세요. 현장에서 편리하게 수정하고 조치할 수 있도록 관리자 사용자에게 사용하는 것을 권장합니다.
 
    <Image src='/img/how-to/69.png' width='600' alone />
 
-1. After finishing the setting, test the APB and check alert and the zone status from monitoring.
+1. 설정을 마친 후 APB를 테스트하고 모니터링에서 경고와 구역 상태를 확인하세요.
 
    <Image src='/img/how-to/70.png' width='800' alone />
 
-## Video Demo
+## 동영상 데모
 
 <video controls width="100%">
    <source src="https://supremadocs.blob.core.windows.net/mov/apb.mp4" type="video/mp4" />

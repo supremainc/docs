@@ -1,50 +1,50 @@
-# How to Configure SMTP and Test the Recipient Address
+# SMTP 설정 및 수신자 주소 테스트하기
 
-To directly send email links from the BioStar 2 interface to recipients for Visual Face Mobile Enrollment and QR access keys, it is important to set up the SMTP setting. After configuring the SMTP setting, we can check whether the mail is being sent properly by sending a test mail to the recipient address. This page includes how to set up the SMTP Settings including 2-Step Verification in Gmail and Outlook Office 365.
+비주얼 페이스 모바일 등록 및 QR 출입 키 이메일 링크를 BioStar 2 화면에서 수신자에게 직접 보내려면 SMTP를 설정해야 합니다. SMTP를 설정한 후 수신자 주소로 테스트 메일을 보내 메일이 정상적으로 발송되는지 확인할 수 있습니다. 이 페이지에서는 Gmail과 Outlook Office 365의 2단계 인증을 포함한 SMTP 설정 방법을 설명합니다.
 
-**Location**
+**위치**
 
-1. Settings
+1. 설정
 
-1. Email Setting
+1. 이메일 설정
 
-1. Email Contents Setting
+1. 이메일 내용 설정
 
-1. Click the SMTP Settings tab
+1. SMTP 설정 탭 클릭
 
-## How to Configure SMTP through Gmail
+## Gmail로 SMTP 설정하기
 
-As of May 2022, Google no longer supports SMTP usage of third-party apps by directly inputting their username and password required for login at Gmail. Therefore, to use Gmail to configure the SMTP, the user must create 2-step verification and a separate app password that is generated in the process below.
+2022년 5월부터 Google은 타사 앱에서 Gmail 로그인에 필요한 사용자 이름과 비밀번호를 직접 입력하는 방식의 SMTP 사용을 더 이상 지원하지 않습니다. 따라서 Gmail로 SMTP를 설정하려면 2단계 인증을 설정하고, 아래 과정에서 생성하는 별도의 앱 비밀번호를 사용해야 합니다.
 
-### 2-Step Verification through Gmail
+### Gmail 2단계 인증
 
 :::info
 
-[Link](https://evermap.com/Tutorial_AMM_UseAppPasswords.asp) for the process for using Google with two factor authentication.
+Google 2단계 인증 사용 과정은 [이 링크](https://evermap.com/Tutorial_AMM_UseAppPasswords.asp)를 참고하세요.
 
 :::
 
-1. Log into your Gmail account and go to the Security tab.
+1. Gmail 계정에 로그인하고 보안 탭으로 이동하세요.
 
    <Image src='/img/how-to/smtp_settings_1.png' width='1000' alone />
 
-1. Under Security, select **2-Step Verification** and turn it on.
+1. 보안에서 **2단계 인증**을 선택하고 켜세요.
 
    <Image src='/img/how-to/smtp_settings_2.png' width='800' alone />
 
-1. To configure 2-Step Verification, log into your account again.
+1. 2단계 인증을 설정하려면 계정에 다시 로그인하세요.
 
    <Image src='/img/how-to/smtp_settings_3.png' width='1000' alone />
 
-1. Use your phone to complete configuration.
+1. 휴대폰으로 설정을 완료하세요.
 
    <Image src='/img/how-to/smtp_settings_4.png' width='500' alone />
 
-1. Create the **App passwords**.
+1. **앱 비밀번호**를 만드세요.
 
    <Image src='/img/how-to/smtp_settings_5.png' width='600' alone />
 
-1. Add new App Name (ex. custom name: Suprema) and press Generate.
+1. 새 앱 이름(예: 사용자 지정 이름 Suprema)을 추가하고 생성을 누르세요.
 
    <Image src='/img/how-to/smtp_settings_6.png' width='600' alone />
 
@@ -52,86 +52,86 @@ As of May 2022, Google no longer supports SMTP usage of third-party apps by dire
 
    :::info
 
-   This password will be used to log into your SMTP server. Please record this password as it will not be displayed once you press **DONE**.
+   이 비밀번호는 SMTP 서버에 로그인할 때 사용합니다. **완료**를 누르면 비밀번호가 다시 표시되지 않으므로 따로 기록해 두세요.
 
    :::
 
-1. Click the **SMTP Settings** tab.
+1. **SMTP 설정** 탭을 클릭하세요.
 
-   (**Settings** → **Email Settings** → **Email Contents Settings** → **SMTP Settings** tab)
+   (**설정** → **이메일 설정** → **이메일 내용 설정** → **SMTP 설정** 탭)
 
-1. Fill out the information below.
+1. 다음 정보를 입력하세요.
 
    <Image src='/img/how-to/smtp_settings_8.png' width='400' alone />
 
-   * **SMTP Server Name**: Enter the value at the blank space according to your preference.
+   * **SMTP 서버 이름**: 원하는 값을 입력하세요.
 
-   * **Description**: Enter the value at the blank space according to your preference.
+   * **설명**: 원하는 값을 입력하세요.
 
-   * **Server Address**: smtp.gmail.com
+   * **서버 주소**: smtp.gmail.com
 
-   * **Port**: 587
+   * **포트**: 587
 
-   * **User Name**: User's Gmail address.
+   * **사용자 이름**: 사용자의 Gmail 주소
 
-   * **Password**: Generated app password created in Step 6.
+   * **비밀번호**: 6단계에서 생성한 앱 비밀번호
 
-   * **Security Type**: TLS
+   * **보안 유형**: TLS
 
-   * **Sender**: User's Gmail address.
+   * **발신자**: 사용자의 Gmail 주소
 
-1. After clicking **Apply**, input Test Mail Recipient Address and press Send Mail.
+1. **적용**을 클릭한 후 테스트 메일 수신자 주소를 입력하고 메일 보내기를 누르세요.
 
    <Image src='/img/how-to/smtp_settings_9.png' width='700' alone />
 
-1. Check for successful test mail at the Recipient Address.
+1. 수신자 주소로 테스트 메일이 정상적으로 도착했는지 확인하세요.
 
    <Image src='/img/how-to/smtp_settings_10.png' width='300' alone />
 
    <Image src='/img/how-to/smtp_settings_11.png' width='700' alone />
 
-## How to Configure SMTP through Office365
+## Office365로 SMTP 설정하기
 
-Unlike Google, Office365's email is not blocked. Therefore, the username and password used for the login at the email can be used directly to configure the SMTP settings in BioStar 2.
+Google과 달리 Office365 이메일은 차단되지 않습니다. 따라서 이메일 로그인에 사용하는 사용자 이름과 비밀번호를 그대로 사용해 BioStar 2에서 SMTP를 설정할 수 있습니다.
 
-1. Open **SMTP Settings** tab.
+1. **SMTP 설정** 탭을 여세요.
 
-   (**Settings** → **Email Settings** → **Email Contents Settings** → **SMTP Settings** tab)
+   (**설정** → **이메일 설정** → **이메일 내용 설정** → **SMTP 설정** 탭)
 
-1. Fill out the information below.
+1. 다음 정보를 입력하세요.
 
    <Image src='/img/how-to/smtp_settings_12.png' width='400' alone />
 
-   * **SMTP Server Name**: Enter the value at the blank space according to your preference.
+   * **SMTP 서버 이름**: 원하는 값을 입력하세요.
 
-   * **Description**: Enter the value at the blank space according to your preference.
+   * **설명**: 원하는 값을 입력하세요.
 
-   * **Server Address**: smtp.office365.com
+   * **서버 주소**: smtp.office365.com
 
-   * **Port**: 587
+   * **포트**: 587
 
-   * **User Name**: User's Office365 password.
+   * **사용자 이름**: 사용자의 Office365 이름
 
-   * **Password**: User's Office365 password.
+   * **비밀번호**: 사용자의 Office365 비밀번호
 
-   * **Security Type**: TLS
+   * **보안 유형**: TLS
 
-   * **Sender**: User's Office365 email address.
+   * **발신자**: 사용자의 Office365 이메일 주소
 
-1. After clicking **Apply**, input **Test Mail Recipient Address** and press **Send Email**.
+1. **적용**을 클릭한 후 **테스트 메일 수신자 주소**를 입력하고 **이메일 보내기**를 누르세요.
 
-1. Check for successful test mail at the Recipient Address.
+1. 수신자 주소로 테스트 메일이 정상적으로 도착했는지 확인하세요.
 
    <Image src='/img/how-to/smtp_settings_10.png' width='300' alone />
 
    <Image src='/img/how-to/smtp_settings_14.png' width='1000' alone />
 
-### 2-Step Verification through Office365
+### Office365 2단계 인증
 
-Even though 2-Step Verification is not mandatory to configure SMTP settings in Office365, it still can be configured. The process is very similar to the 2-Step Verification with Gmail, and you can follow the steps provided in this link to configure 2-Step Verification.
+Office365에서 SMTP를 설정할 때 2단계 인증이 필수는 아니지만 설정할 수는 있습니다. 과정은 Gmail의 2단계 인증과 매우 비슷하며, 다음 링크의 단계에 따라 2단계 인증을 설정할 수 있습니다.
 
-* [2-Step Verification for Microsoft Account](https://support.microsoft.com/en-us/account-billing/turning-two-step-verification-on-or-off-for-your-microsoft-account-b1a56fc2-caf3-a5a1-f7e3-4309e99987ca#:-:text=To%20turn%20two%2Dstep%20verification,verification%20to%20turn%20it%20off)
+* [Microsoft 계정 2단계 인증](https://support.microsoft.com/en-us/account-billing/turning-two-step-verification-on-or-off-for-your-microsoft-account-b1a56fc2-caf3-a5a1-f7e3-4309e99987ca#:-:text=To%20turn%20two%2Dstep%20verification,verification%20to%20turn%20it%20off)
 
 <Image src='/img/how-to/smtp_settings_15.png' width='400' alone />
 
-The only thing you need to change from the original format of SMTP settings in Office365 once you have enabled 2-Step Verification is the **Password**. Add the App Password generated from creating the 2-Step Verification at Office365 to configure the SMTP.
+2단계 인증을 활성화한 후 Office365의 기존 SMTP 설정에서 변경할 항목은 **비밀번호**뿐입니다. Office365에서 2단계 인증을 설정할 때 생성한 앱 비밀번호를 입력해 SMTP를 설정하세요.

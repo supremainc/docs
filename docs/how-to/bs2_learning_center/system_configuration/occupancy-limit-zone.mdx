@@ -1,71 +1,71 @@
-# How To Configure an Occupancy Limit Zone
+# 인원 제한 구역 설정하기
 
-**Affect Products & Versions**
+**적용 제품 및 버전**
 
-* **Device**:
+* **장치**:
 
-   * FaceStation 2 v1.5.0 or later
+   * FaceStation 2 v1.5.0 이상
 
-   * FaceStaiton F2 v1.1.0 or later
+   * FaceStaiton F2 v1.1.0 이상
 
-* **BioStar 2**: BioStar v2.8.11 or later
+* **BioStar 2**: BioStar v2.8.11 이상
 
-The Occupancy Limit Zone enables an administrator to manage and control the population density of a place to prevent overcrowding and monitor the zone status. You can use this feature to manage the indoor space to avoid overcrowding for COVID-19 policies. Suprema's Occupancy Limit Zone allows only a limited number of people to enter based on the authentication record from the entry/exit device and restricts entry beyond that, enabling monitoring of the occupants in the zone. 
+인원 제한 구역을 사용하면 관리자가 특정 장소의 인원 밀집도를 관리하고 통제하여 과밀을 방지하고 구역 상태를 모니터링할 수 있습니다. 이 기능을 활용해 COVID-19 방역 정책에 따라 실내 공간의 과밀을 방지할 수 있습니다. 슈프리마의 인원 제한 구역은 입실/퇴실 장치의 인증 기록을 바탕으로 정해진 인원만 입장을 허용하고 그 이상은 입장을 제한하며, 구역 내 인원을 모니터링할 수 있습니다. 
 
 :::caution
 
-* BioStar 2 AC license is required to use the Occupancy Limit Zone feature.
+* 인원 제한 구역 기능을 사용하려면 BioStar 2 AC 라이선스가 필요합니다.
 
-* For further license information, please visit [\[BioStar 2\] Server License Specification](https://support.supremainc.com/en/support/solutions/articles/24000017584).
+* 라이선스에 대한 자세한 내용은 [\[BioStar 2\] Server License Specification](https://support.supremainc.com/en/support/solutions/articles/24000017584)을 참고하세요.
 
 :::
 
-## How to Configure Occupancy Limit Zone
+## 인원 제한 구역 설정 방법
 
-You can set the Occupancy Limit Zone following the steps below.
+다음 단계에 따라 인원 제한 구역을 설정할 수 있습니다.
 
-1. Go **Zone** and click **Add Zone**.
+1. **구역**으로 이동한 후 **구역 추가**를 클릭하세요.
 
-1. Choose **Occupancy Limit** to create a new zone.
+1. **인원 제한**을 선택해 새 구역을 만드세요.
 
    <Image src='/img/how-to/olzone_1.png' width='1000' alone />
 
-1. Enter a name for the Zone and select devices to configure the Zone.
+1. 구역 이름을 입력하고 구역에 설정할 장치를 선택하세요.
 
-   * Please note that Occupancy Limit Zone only supports FaceStation 2 and FaceStation F2.
+   * 인원 제한 구역은 FaceStation 2와 FaceStation F2만 지원합니다.
 
       <Image src='/img/how-to/olzone_2.png' width='1000' alone />
 
-   * Occupancy Limit Zone only supports Global mode.
+   * 인원 제한 구역은 글로벌 모드만 지원합니다.
 
       <Image src='/img/how-to/olzone_3.png' width='1000' alone />
 
-1. Enter the number of people that can enter this zone at one time in Limit.
+1. 제한 항목에 이 구역에 동시에 입장할 수 있는 인원 수를 입력하세요.
 
-   You can enter numbers from 0 to 10,000.
+   0부터 10,000까지 입력할 수 있습니다.
 
-   * **Limit 0**: people can enter the zone without a limit.
+   * **제한 0**: 인원 제한 없이 구역에 입장할 수 있습니다.
 
       <Image src='/img/how-to/olzone_4.png' width='1000' alone />
 
-   * **Count Alert**: Set an alert to an administrator or set to save event logs before Count reaches the occupancy limit.
+   * **인원 경고(Count Alert)**: 인원 수가 제한 인원에 도달하기 전에 관리자에게 경고를 보내거나 이벤트 로그를 저장하도록 설정합니다.
 
-      * You can set up two alerts and should enter numbers smaller than the Limit value. The values of the alerts must be different.
+      * 경고는 두 개까지 설정할 수 있으며, 제한 값보다 작은 수를 입력해야 합니다. 두 경고의 값은 서로 달라야 합니다.
 
       <Image src='/img/how-to/olzone_5.png' width='1000' alone />
 
-   * **Auto Count Reset**: Set the time to automatically initialize Count. The Count will be initialized at the time you set every day.
+   * **인원 자동 초기화(Auto Count Reset)**: 인원 수를 자동으로 초기화할 시간을 설정합니다. 매일 설정한 시간에 인원 수가 초기화됩니다.
 
       <Image src='/img/how-to/olzone_6.png' width='1000' alone />
 
-   * **Network Failure Action**: Set whether to allow users to enter or leave when a network error occurs in the device set in the zone. If you set it to Allow Entry and Exit, it stops entry restrictions when the device loses network connection, so people can enter the zone even if Count in the zone exceeds the occupancy limit.
+   * **네트워크 장애 시 동작(Network Failure Action)**: 구역에 설정된 장치에 네트워크 오류가 발생했을 때 사용자의 입실 또는 퇴실을 허용할지 설정합니다. 입실 및 퇴실 허용으로 설정하면 장치의 네트워크 연결이 끊겼을 때 입장 제한이 중단되므로, 구역 내 인원 수가 제한 인원을 초과해도 구역에 입장할 수 있습니다.
 
       <Image src='/img/how-to/olzone_7.png' width='1000' alone />
 
-1. If there are users who should be able to access this zone regardless of the rules, set Bypass Group.
+1. 규칙과 관계없이 이 구역에 출입할 수 있어야 하는 사용자가 있다면 우회 그룹을 설정하세요.
 
    <Image src='/img/how-to/olzone_8.png' width='1000' alone />
 
-## Video Demonstration
+## 동영상 시연
 
 <YouTube className='fit--content' videoId="wwkZZ2L53a4" />

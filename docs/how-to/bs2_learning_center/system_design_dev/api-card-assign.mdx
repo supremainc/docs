@@ -1,43 +1,43 @@
-# How to assign the card after you create new card
+# 새 카드를 생성한 후 사용자에게 할당하기
 
-## Step 1: Create new card
+## 1단계: 새 카드 생성하기
 
-If you want to create new card via BioStar 2 API, you should use one of API in the below list.
+BioStar 2 API로 새 카드를 생성하려면 다음 목록의 API 중 하나를 사용하세요.
 
 <Image src='/img/how-to/new_card_1.png' width='1000' alone />
 
-### Example 1 - Create New CSN Card
+### 예시 1 - 새 CSN 카드 생성
 
 [POST] /cards/csn_card
 
 :::info
 
-**card_id** means the card number displayed on the screen of BioStar 2.
+**card_id**는 BioStar 2 화면에 표시되는 카드 번호입니다.
 
 :::
 
-### Example 2 - Create New Wiegand Card
+### 예시 2 - 새 Wiegand 카드 생성
 
 [POST] /cards/wiegand_card
 
 :::info
 
-* **card_id** means the card number displayed on the screen of BioStar 2.
+* **card_id**는 BioStar 2 화면에 표시되는 카드 번호입니다.
 
-* **wiegand_format_id** means the unique id for wiegand format. You can check the wiegand format options by calling [GET] /cards/wiegand_cards/formats API.
+* **wiegand_format_id**는 Wiegand 포맷의 고유 ID입니다. [GET] /cards/wiegand_cards/formats API를 호출하면 Wiegand 포맷 옵션을 확인할 수 있습니다.
 
 :::
 
-## Step 2: Assign the card to certain user
+## 2단계: 특정 사용자에게 카드 할당하기
 
-To assign the card to certain user you should call below API.
+특정 사용자에게 카드를 할당하려면 다음 API를 호출하세요.
 
 <Image src='/img/how-to/new_card_2.png' width='1000' alone />
 
 :::info
 
-* **card_id** means the card number displayed on the screen of BioStar 2.
+* **card_id**는 BioStar 2 화면에 표시되는 카드 번호입니다.
 
-* **id** means the unique number allocated when the card is stored in BioStar 2 DB. It is not displayed on the screen so that you can check it by calling [GET] /cards/unassigned API.
+* **id**는 카드가 BioStar 2 데이터베이스에 저장될 때 할당되는 고유 번호입니다. 화면에는 표시되지 않으므로 [GET] /cards/unassigned API를 호출하여 확인할 수 있습니다.
 
 :::

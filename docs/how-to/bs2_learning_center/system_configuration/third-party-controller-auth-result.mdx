@@ -1,71 +1,71 @@
-# How to control authentication result with a third party controller
+# 타사 컨트롤러로 인증 결과 제어하기
 
-When you use a Suprema device to send Wiegand signals to a controller, you will always have one LED / Sound type that shows on reading the card regardless of authentication success or failure on the controller side.
+슈프리마 장치를 사용해 컨트롤러로 Wiegand 신호를 보내면, 컨트롤러 측의 인증 성공 여부와 관계없이 카드를 읽을 때 항상 한 가지 LED/소리 유형만 표시됩니다.
 
-In BioStar version 2.4 and above, you can control the device LED / Sound with the controller using the device input.
+BioStar 2.4 이상에서는 장치 입력을 사용하여 컨트롤러에서 장치의 LED/소리를 제어할 수 있습니다.
 
-## Configuring the Device
+## 장치 설정하기
 
-You must update the firmware of the devices to the versions compatible with BioStar 2.4.
+장치의 펌웨어를 BioStar 2.4와 호환되는 버전으로 업데이트해야 합니다.
 
 :::info
 
-Refer to the **BioStar 2 Overview** → **Versions** menu in the administrator guide for compatible firmware versions.
+호환되는 펌웨어 버전은 관리자 가이드의 **BioStar 2 개요** → **버전** 메뉴를 참고하세요.
 
-You can access it by pressing the **Help** button. 
+**도움말** 버튼을 눌러 접근할 수 있습니다. 
 
 :::
 
-The devices (with LCD) that can use the Pop-up / Sound control features are as follows:
+팝업/소리 제어 기능을 사용할 수 있는 장치(LCD 있음)는 다음과 같습니다.
 
-* Access Granted & Access Denied
+* 출입 허용 및 출입 거부
 
 * BioStation L2, BioStation 2, BioStation A2, BioLite N2, FaceStation 2, FaceLite, FaceStation F2
 
-The devices (without LCD) that can use the LED / Sound control features are as follows:
+LED/소리 제어 기능을 사용할 수 있는 장치(LCD 없음)는 다음과 같습니다.
 
-* Access Granted, Access Denied, Red LED, Green LED, Device Sound
+* 출입 허용, 출입 거부, 빨간색 LED, 초록색 LED, 장치 소리
 
-* Generation 1 devices: XPass S2, XPass, BioEntry Plus, BioEntry W
+* 1세대 장치: XPass S2, XPass, BioEntry Plus, BioEntry W
 
-* Generation 2 devices: BioEntry W2, XPass 2
+* 2세대 장치: BioEntry W2, XPass 2
 
 <br/>
 
-1. Log in to BioStar 2.
+1. BioStar 2에 로그인하세요.
 
-1. Go to **DEVICE** menu.
+1. **장치** 메뉴로 이동하세요.
 
-1. Click on the desired device.
+1. 원하는 장치를 클릭하세요.
 
-1. Go to **Advanced** → **Trigger & Action**.
+1. **고급** → **트리거 & 액션**으로 이동하세요.
 
-1. Click **+ Add**.
+1. **+ 추가**를 클릭하세요.
 
-1. On **Trigger** select **Input**.
+1. **트리거**에서 **입력**을 선택하세요.
 
-1. Choose which input **Port** will be used for this function.
+1. 이 기능에 사용할 입력 **포트**를 선택하세요.
 
-1. Configure the **Switch**, **Duration** of the input signal, and used **Schedule** as necessary.
+1. 필요에 따라 입력 신호의 **스위치**, **지속 시간**, 사용할 **일정**을 설정하세요.
 
-1. On **Action** select **Function**.
+1. **액션**에서 **기능**을 선택하세요.
 
-1. On the **Configuration** option choose your desired action.
+1. **구성** 옵션에서 원하는 액션을 선택하세요.
 
-   * **Configuration options of devices with LCD**
+   * **LCD가 있는 장치의 구성 옵션**
 
       <Image src='/img/how-to/2x_sc_led_control_1.png' width='1000' alone />
 
-   * **Configuration options of devices without LCD**
+   * **LCD가 없는 장치의 구성 옵션**
 
       <Image src='/img/how-to/2x_sc_led_control_2.png' width='1000' alone />
 
-## Sample Configuration
+## 설정 예시
 
-* **Configuration**: BioStation 2 input 0 configured to Access Granted and BioStation 2 input 1 configured to Access Denied.
+* **구성**: BioStation 2의 입력 0을 출입 허용으로, 입력 1을 출입 거부로 설정합니다.
 
-* **Result**: On making a signal to input 0, the device will show an Access Granted icon and make an Access Granted sound.
+* **결과**: 입력 0에 신호가 들어오면 장치에 출입 허용 아이콘이 표시되고 출입 허용 소리가 납니다.
 
-* On making a signal to input 1, the device will show an Access Denied icon and make an Access Denied sound.
+* 입력 1에 신호가 들어오면 장치에 출입 거부 아이콘이 표시되고 출입 거부 소리가 납니다.
 
 <Image src='/img/how-to/2x_sc_led_control_3.png' width='1000' alone />
