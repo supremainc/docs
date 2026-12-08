@@ -47,9 +47,10 @@ Check each device’s connection status from the status icons in the device list
 | <StatusOK /> | <Cmd sid='device_online_tooltip' product='air' className='bold' /> | The device is online, so you can control it remotely. |
 | <StatusFail /> | <Cmd sid='device_offline_tooltip' product='air' className='bold' /> | The device is offline. |
 | <StatusUpdating /> | <Cmd sid='device_fw_updating_tooltip' product='air' className='bold' /> | A firmware update is in progress. |
-| <IcAirWarn width='20px' height='20px' /> | <Cmd sid='devices_status_not_synced' product='air' className='bold' /> | Automatic synchronization between the device and the server failed. For more information about re-syncing, see <DocLink inner='#resyncing-offline-devices' />. |
 | <IcAirResync width='20px' height='20px' /> | <Cmd sid='devices_status_syncing_with_server' product='air' className='bold' /> | The device is synchronizing with the server. |
+| <IcAirWarn width='20px' height='20px' /> | <Cmd sid='devices_status_not_synced' product='air' className='bold' /> | Automatic synchronization between the device and the server failed. For more information about re-syncing, see <DocLink inner='#resyncing-offline-devices' />. |
 | <IcAirFailed width='20px' height='20px' /> | <Cmd sid='device_status_sync_failed' product='air' className='bold' /> | Synchronization with the server failed. |
+| None | **Not connected** | The device has no network connection. (e.g., Airfob Patch) |
 
 ### Device information {/* #device-information */}
 
@@ -133,7 +134,7 @@ Use the controls at the top of the device list to manage multiple devices at onc
 
 * <IcAirUpd width='24px' height='24px' title='Update Status' />: Update the status of the selected devices in the device list.
 
-## Resync offline devices {/* #resyncing-offline-devices */}
+## Re-sync offline devices {/* #resyncing-offline-devices */}
 
 If a device has been offline for a long time, its information may no longer match the server, and you may need to resync it manually.
 
