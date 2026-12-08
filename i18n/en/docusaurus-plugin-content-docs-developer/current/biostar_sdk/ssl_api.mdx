@@ -87,8 +87,11 @@ typedef uint32_t BS2_SSL_FIPS_MODE;
 | TLS version | TLS 1.2 \~ TLS 1.3. The highest version both the SDK and the device support is used. [BS2_SetSSLProtocolVersion](bs2_setsslprotocolversion) narrows the range. |
 | Cipher suite (TLS 1.2) | `ECDHE-ECDSA-AES128-GCM-SHA256`<br/>`ECDHE-ECDSA-AES256-GCM-SHA384`<br/>`ECDHE-RSA-AES128-GCM-SHA256`<br/>`ECDHE-RSA-AES256-GCM-SHA384` |
 | Cipher suite (TLS 1.3) | `TLS_AES_256_GCM_SHA384`<br/>`TLS_AES_128_GCM_SHA256` |
+| Key exchange group | Groups with ML-KEM (TLS 1.3): `X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`, `MLKEM768`, `MLKEM1024`, `MLKEM512`<br/>Elliptic curves: X25519, P-256, X448, P-384, P-521, brainpoolP256r1, brainpoolP384r1, brainpoolP512r1 |
 
-The SDK accepts only cipher suites that use ECDHE key exchange with AES-GCM. Cipher suites with CBC, RSA key exchange, DHE, ChaCha20 or anonymous key exchange are not accepted.
+The SDK accepts only cipher suites that use ECDHE key exchange with AES-GCM. Cipher suites with CBC, RSA key exchange, DHE, ChaCha20 or anonymous key exchange are not accepted, and neither are finite field Diffie-Hellman groups (ffdhe).
+
+The groups with ML-KEM are the post-quantum key exchange of TLS 1.3 (ML-KEM, FIPS 203). The SDK prefers them to the elliptic curves, so the TLS session with a device whose firmware offers such a group uses the ML-KEM key exchange without any setting. The TLS session with any other device uses an elliptic curve key exchange (ECDHE) as before. For the device models and firmware versions, refer to [Device Compatibility](#device-compatibility).
 
 The policy is set by the SDK itself, so it does not depend on an OpenSSL configuration file on the host, and there is no API that widens it.
 
@@ -102,13 +105,19 @@ The `PreferMethod` callback function of [BS2_SetSSLHandler](bs2_setsslhandler) i
 
 ## Certificate Requirements {/* #certificate-requirements */}
 
-<Badge only>+ v2.10.0</Badge> The server certificate returned by the `GetServerCaFilePath` callback function and the certificates of its chain must meet the following requirements.
+<Badge only>+ v2.10.0</Badge> The server certificate returned by the `GetServerCaFilePath` callback function must meet the following requirements.
 
 - An RSA key of 2048 bits or more, or an ECC key of 224 bits or more
 
 - A SHA-2 signature (a certificate signed with SHA-1 or MD5 cannot be used)
 
 A certificate that does not meet the requirements is refused when the SDK loads it, and the device connection fails with `BS_SDK_ERROR_SSL_INVALID_CERT`. If you use a certificate that was issued a long time ago, check it before upgrading the SDK. The certificates created by the example script of the SDK package (`generate_test_certificate`; RSA 4096, SHA-256) meet the requirements.
+
+:::info
+
+The signature requirement does not apply to a self-signed server certificate. The key requirement applies to it as well.
+
+:::
 
 ## When to Set the TLS Version Range and the FIPS Mode {/* #when-to-set */}
 
@@ -183,10 +192,76 @@ The SDK never changes the mode by itself. When the module is not available, the 
 
 ### Notes
 
-- A device whose firmware uses OpenSSL 1.0.2 or earlier cannot connect in FIPS mode. It connects in the normal mode as before.
+- A device whose firmware uses OpenSSL 1.0.2 or earlier cannot connect in FIPS mode. It connects in the normal mode as before. For the device models and firmware versions, refer to [Device Compatibility](#device-compatibility).
 
 - The server private key file must be in PKCS#8 form. For details, refer to [BS2_SetSSLHandler](bs2_setsslhandler).
 
 - The certificate of the module (CMVP #5586) lists 64-bit environments only. The x86 libraries of the package provide the same function, but 32-bit use is outside the tested environments of the certificate.
 
 - FIPS mode applies only to the TLS sessions between the SDK and the devices. It does not apply to communication that does not use TLS.
+
+## Device Compatibility {/* #device-compatibility */}
+
+<Badge only>+ v2.10.0</Badge> Whether a device connects over SSL depends on the mode of the context (normal mode or FIPS mode) and on the TLS library of the device firmware. The certificate is not part of it: the same server certificate, root CA and server private key are used in both modes. In FIPS mode the server private key file must be in PKCS#8 form.
+
+The tables also show which firmware includes a FIPS provider of its own and with which firmware the TLS session uses the ML-KEM key exchange. The firmware information is as of December 2026.
+
+### By TLS Library of the Firmware
+
+| TLS library of the firmware | TLS version | Normal mode (default) | FIPS mode | ML-KEM key exchange |
+| --- | --- | --- | --- | --- |
+| OpenSSL 1.0.1, 1.0.2 | TLS 1.2 | Connects | **Does not connect** | No |
+| OpenSSL 1.1.0 | TLS 1.2 | Connects | Connects | No |
+| OpenSSL 1.1.1, 3.0 | TLS 1.3 | Connects | Connects | No |
+| OpenSSL 3.5 | TLS 1.3 | Connects | Connects | Yes |
+
+- The TLS version is what the SDK and the device use with the default TLS version range (TLS 1.2 \~ TLS 1.3). If [BS2_SetSSLProtocolVersion](bs2_setsslprotocolversion) narrows the range to TLS 1.3, a device of the first two rows does not connect in either mode.
+
+- OpenSSL 1.0.1 and 1.0.2 do not have the extended master secret extension, which FIPS mode requires for TLS 1.2. Nothing in the SDK or in the certificate can change that; such a device needs a firmware with a newer TLS library.
+
+- A device that does not connect in FIPS mode fails with an SSL error at its next connection. A device that is already connected is not affected while it stays connected.
+
+- An installation that has devices of the first row together with devices of the other rows should run all of them in the normal mode. The mode belongs to the context, not to a device.
+
+- The ML-KEM key exchange is the post-quantum key exchange of TLS 1.3. It uses `X25519MLKEM768`, a group that combines ML-KEM (FIPS 203) with X25519. It is used without any setting between SDK v2.10.0 or later and a firmware based on OpenSSL 3.5 or later, and it is the same in both modes. "No" is not a connection failure: the TLS session with such a device uses an elliptic curve key exchange (ECDHE) as before.
+
+### By Model
+
+| Model | Firmware version | TLS library of the firmware | FIPS provider of the firmware | TLS version | Normal mode | FIPS mode | ML-KEM key exchange |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| BioStation 2 | V1.10.0 or later | OpenSSL 1.1.1i | - | TLS 1.3 | Connects | Connects | No |
+| BioStation A2 | V1.0.0 or later | OpenSSL 1.0.1e | - | TLS 1.2 | Connects | **Does not connect** | No |
+| BioStation L2 | Earlier than V1.6.1 | OpenSSL 1.0.1p | - | TLS 1.2 | Connects | **Does not connect** | No |
+|  | V1.6.1 or later | OpenSSL 1.1.1i | - | TLS 1.3 | Connects | Connects | No |
+| BioEntry W2 | Earlier than V1.6.3 | OpenSSL 1.0.1p | - | TLS 1.2 | Connects | **Does not connect** | No |
+|  | V1.6.3 or later | OpenSSL 1.1.1i | - | TLS 1.3 | Connects | Connects | No |
+| FaceStation 2 | V1.0.0 or later | OpenSSL 1.0.1j | - | TLS 1.2 | Connects | **Does not connect** | No |
+| CoreStation 40 | Earlier than V1.4.2 | OpenSSL 1.0.2k | - | TLS 1.2 | Connects | **Does not connect** | No |
+|  | V1.4.2 or later | OpenSSL 1.1.1i | - | TLS 1.3 | Connects | Connects | No |
+| BioEntry P2 | Earlier than V1.4.1 | OpenSSL 1.0.2k | - | TLS 1.2 | Connects | **Does not connect** | No |
+|  | V1.4.1 or later | OpenSSL 1.1.1i | - | TLS 1.3 | Connects | Connects | No |
+| XPass 2 | Earlier than V1.2.3 | OpenSSL 1.0.2 | - | TLS 1.2 | Connects | **Does not connect** | No |
+|  | V1.2.3 or later | OpenSSL 1.1.1i | - | TLS 1.3 | Connects | Connects | No |
+| BioLite N2 | V1.4.0 or later | OpenSSL 1.1.1g | - | TLS 1.3 | Connects | Connects | No |
+| FaceLite | V1.3.0 or later | OpenSSL 1.1.1g | - | TLS 1.3 | Connects | Connects | No |
+| X-Station 2 | V1.0.0 or later | OpenSSL 1.1.0 | - | TLS 1.2 | Connects | Connects | No |
+| FaceStation F2 | V1.0.0 or later | BoringSSL | - | Being verified | Connects | Being verified | Being verified |
+| BioStation 3 | Earlier than V1.6.0 | OpenSSL 1.1.1h | - | TLS 1.3 | Connects | Connects | No |
+|  | V1.6.0 or later | OpenSSL 3.5.9 | 3.5.9 | TLS 1.3 | Connects | Connects | Yes |
+| BioStation 2a | V1.0.0 or later | OpenSSL 3.0.10 | - | TLS 1.3 | Connects | Connects | No |
+| BioEntry W3 | All | OpenSSL 3.0.10 | - | TLS 1.3 | Connects | Connects | No |
+| CoreStation 20, Door Interface 24 | All | OpenSSL 3.0.10 | - | TLS 1.3 | Connects | Connects | No |
+| BioStation 3 Max | Earlier than V1.2.0 | OpenSSL 3.5.0 | - | TLS 1.3 | Connects | Connects | Yes |
+|  | V1.2.0 or later | OpenSSL 3.5.9 | 3.5.9 | TLS 1.3 | Connects | Connects | Yes |
+| XPass Q2 | All | OpenSSL 3.5.0 | - | TLS 1.3 | Connects | Connects | Yes |
+| XPass 2 (V2) | All | OpenSSL 3.5.6 | 3.1.2 | TLS 1.3 | Connects | Connects | Being verified |
+
+- `FIPS provider of the firmware` is the version of the OpenSSL FIPS provider that the firmware includes. "-" means that the firmware includes none.
+
+- `FIPS mode` is the mode of the context ([BS2_SetSSLFipsMode](bs2_setsslfipsmode)), and the column shows whether the device connects to a context in FIPS mode. The two columns are independent. A device needs no FIPS provider to connect to an SDK in FIPS mode; it needs a TLS library that supports the extended master secret extension.
+
+- BioEntry R2 and XPass D2 are not in the table. They are readers that work connected to a device and have no SSL communication with the SDK.
+
+- A firmware version that is not listed for a model (for example BioStation 2 earlier than V1.10.0) is not covered by this table.
+
+- Items shown as "Being verified" are updated as soon as they are confirmed.

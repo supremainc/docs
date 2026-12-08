@@ -34,7 +34,7 @@ To apply the new setting to a connected device, disconnect it with [BS2_Disconne
 
 Note the following in FIPS mode.
 
-- A device whose firmware uses OpenSSL 1.0.2 or earlier cannot connect in FIPS mode. It connects in the normal mode as before. If such a device was already connected before FIPS mode was set, it stays connected and fails at its next connection. Do not set FIPS mode for a site that has such devices.
+- A device whose firmware uses OpenSSL 1.0.2 or earlier cannot connect in FIPS mode. It connects in the normal mode as before. If such a device was already connected before FIPS mode was set, it stays connected and fails at its next connection. Do not set FIPS mode for a site that has such devices. For the device models and firmware versions, refer to [SSL API](ssl_api#device-compatibility).
 
 - The server private key file returned by the `GetServerPrivateKeyFilePath` callback function of [BS2_SetSSLHandler](bs2_setsslhandler) must be in PKCS#8 form (`-----BEGIN PRIVATE KEY-----` or `-----BEGIN ENCRYPTED PRIVATE KEY-----`). A key in the older encrypted form (`-----BEGIN RSA PRIVATE KEY-----` followed by `Proc-Type: 4,ENCRYPTED`) is refused and the device connection fails with `BS_SDK_ERROR_SSL_INVALID_KEY`. For how to convert the key, refer to [BS2_SetSSLHandler](bs2_setsslhandler). The normal mode accepts both forms.
 

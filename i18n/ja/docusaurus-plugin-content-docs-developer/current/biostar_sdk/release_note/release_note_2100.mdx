@@ -146,7 +146,7 @@ Release<Separator/>TBD
 
    Enable the mode before the first device is connected. A device that is already connected keeps its session until it connects again.
 
-   In FIPS mode a device whose firmware uses OpenSSL 1.0.2 or earlier cannot connect; it connects in the normal mode as before. The server private key must be in PKCS#8 form.
+   In FIPS mode a device whose firmware uses OpenSSL 1.0.2 or earlier cannot connect; it connects in the normal mode as before. For the result by device model and firmware version, refer to [SSL API](../ssl_api#device-compatibility). The server private key must be in PKCS#8 form.
 
    The certificate of the module lists 64-bit environments only. The 32-bit files provide the same function, but 32-bit use is outside the tested environments of the certificate.
 
@@ -174,7 +174,9 @@ Release<Separator/>TBD
 
    The SDK accepts only ECDHE key exchange with AES-GCM: ECDHE-RSA / ECDHE-ECDSA with AES128-GCM-SHA256 or AES256-GCM-SHA384 in TLS 1.2, and TLS_AES_256_GCM_SHA384 / TLS_AES_128_GCM_SHA256 in TLS 1.3. A device that supports none of them fails to connect with `BS_SDK_ERROR_SSL_CANNOT_CONNECT` (-3002).
 
-   The server certificate and the certificates of its chain must use an RSA key of 2048 bits or more (or an ECC key of 224 bits or more) and a SHA-2 signature. Other certificates are refused with `BS_SDK_ERROR_SSL_INVALID_CERT` (-3004). Check the server certificate before upgrading.
+   For the key exchange of TLS 1.3 the SDK also accepts the groups with ML-KEM (post-quantum, FIPS 203) and prefers them to the elliptic curves. The TLS session with a device whose firmware offers such a group uses `X25519MLKEM768` without any setting; any other device uses an elliptic curve key exchange (ECDHE) as before. For the device models and firmware versions, refer to [SSL API](../ssl_api#device-compatibility).
+
+   The server certificate must use an RSA key of 2048 bits or more (or an ECC key of 224 bits or more) and a SHA-2 signature. Other certificates are refused with `BS_SDK_ERROR_SSL_INVALID_CERT` (-3004). Check the server certificate before upgrading.
 
    - Refer to function [BS2_SetSSLHandler](../bs2_setsslhandler)
 

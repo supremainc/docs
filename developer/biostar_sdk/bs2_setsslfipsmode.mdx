@@ -34,7 +34,7 @@ FIPS 모드를 사용하려면 FIPS 모드를 사용하는 **컴퓨터마다 한
 
 FIPS 모드에서는 다음 사항에 유의하세요.
 
-- 펌웨어가 OpenSSL 1.0.2 이하를 사용하는 장치는 FIPS 모드에서 연결할 수 없습니다. 일반 모드에서는 이전과 같이 연결됩니다. 이러한 장치가 FIPS 모드를 설정하기 전에 이미 연결되어 있었다면 연결이 유지되다가 다음 연결에서 실패합니다. 이러한 장치가 있는 현장에서는 FIPS 모드를 설정하지 마세요.
+- 펌웨어가 OpenSSL 1.0.2 이하를 사용하는 장치는 FIPS 모드에서 연결할 수 없습니다. 일반 모드에서는 이전과 같이 연결됩니다. 이러한 장치가 FIPS 모드를 설정하기 전에 이미 연결되어 있었다면 연결이 유지되다가 다음 연결에서 실패합니다. 이러한 장치가 있는 현장에서는 FIPS 모드를 설정하지 마세요. 해당하는 장치 모델과 펌웨어 버전은 [SSL API](ssl_api#device-compatibility)를 참고하세요.
 
 - [BS2_SetSSLHandler](bs2_setsslhandler)의 `GetServerPrivateKeyFilePath` 콜백 함수가 반환하는 서버 개인 키 파일은 PKCS#8 형식(`-----BEGIN PRIVATE KEY-----` 또는 `-----BEGIN ENCRYPTED PRIVATE KEY-----`)이어야 합니다. 이전 방식으로 암호화된 형식(`-----BEGIN RSA PRIVATE KEY-----` 다음 줄이 `Proc-Type: 4,ENCRYPTED`)은 거부되며 장치 연결이 `BS_SDK_ERROR_SSL_INVALID_KEY`로 실패합니다. 변환 방법은 [BS2_SetSSLHandler](bs2_setsslhandler)를 참고하세요. 일반 모드에서는 두 형식을 모두 사용할 수 있습니다.
 
