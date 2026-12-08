@@ -42,15 +42,15 @@ Haz clic en <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu
 
 Compruebe el estado de conexión de cada dispositivo mediante los iconos de estado en la lista de dispositivos.
 
-* <StatusOK /> **Verde**: El dispositivo está en línea, puede controlarse de forma remota y puede aceptar y actualizar la autenticación por QR.
-
-* <StatusFail /> **Rojo**: El dispositivo está desconectado.
-
-* <StatusUpdating /> **Naranja**: Se está actualizando el firmware.
-
-* ⚪ **No conectado**: El dispositivo no tiene conexión a la red. (p. ej., Airfob Patch)
-
-* <IcAirWarn /> **Advertencia**: Se requiere sincronización entre el servidor y el dispositivo. Consulte <DocLink inner='#resyncing-offline-devices' /> para ver las instrucciones de resincronización.
+| Ícono | Estado | Descripción |
+| :-: | --- | --- |
+| <StatusOK /> | <Cmd sid='device_online_tooltip' product='air' className='bold' /> | El dispositivo está en línea. Los registros y las reglas de acceso se actualizan en tiempo real. Es posible el control remoto. |
+| <StatusFail /> | <Cmd sid='device_offline_tooltip' product='air' className='bold' /> | El dispositivo está sin conexión. |
+| <StatusUpdating /> | <Cmd sid='device_fw_updating_tooltip' product='air' className='bold' /> | La actualización del firmware está en curso. |
+| <IcAirResync width='20px' height='20px' /> | <Cmd sid='devices_status_syncing_with_server' product='air' className='bold' /> | El dispositivo se está sincronizando con el servidor. |
+| <IcAirWarn width='20px' height='20px' /> | <Cmd sid='devices_status_not_synced' product='air' className='bold' /> | Falló la sincronización automática entre el dispositivo y el servidor. Para obtener más información sobre cómo resincronizar, consulte <DocLink inner='#resyncing-offline-devices' />. |
+| <IcAirFailed width='20px' height='20px' /> | <Cmd sid='device_status_sync_failed' product='air' className='bold' /> | Falló la sincronización con el servidor. |
+| Ninguno | **No conectado** | El dispositivo no tiene conexión a la red. (p. ej., Airfob Patch) |
 
 ### Información del dispositivo {/* #device-information */}
 
@@ -126,15 +126,15 @@ Usa los controles en la parte superior de la lista de dispositivos para administ
 
 * <IcAirByte width='24px' height='24px' title='RF Card Byte Order' />: Cambia el orden de bytes de la tarjeta RF del dispositivo seleccionado en la lista a <Cmd>MSB</Cmd> o <Cmd>LSB</Cmd>.
 
-  * <Cmd>MSB</Cmd>: Procesa los datos de la tarjeta en orden de unidades de byte grandes a pequeñas, almacenando secuencialmente el número de serie de la tarjeta (CSN) de izquierda a derecha.
+  * <Cmd>MSB</Cmd>: Procesa los datos de la tarjeta desde el byte más significativo hasta el byte menos significativo y almacena el número de serie de la tarjeta (CSN) secuencialmente de izquierda a derecha.
 
-  * <Cmd>LSB</Cmd>: Procesa los datos de la tarjeta en orden de unidades de byte pequeñas a grandes, almacenando el número de serie de la tarjeta (CSN).
+  * <Cmd>LSB</Cmd>: Procesa los datos de la tarjeta desde el byte menos significativo hasta el byte más significativo y almacena el número de serie de la tarjeta (CSN).
 
 * <IcAirDset width='24px' height='24px' title='Load Device Setting' />: Importa los ajustes del dispositivo configurados originalmente en modo autónomo.
 
 * <IcAirUpd width='24px' height='24px' title='Update Status' />: Actualiza el estado de los dispositivos seleccionados en la lista de dispositivos.
 
-## Resincronizar dispositivos sin conexión {/* #resyncing-offline-devices */}
+## Re-sincronizar dispositivos sin conexión {/* #resyncing-offline-devices */}
 
 Si un dispositivo ha estado sin conexión durante mucho tiempo, su información puede dejar de coincidir con la del servidor, y puede ser necesario resincronizarlo manualmente.
 
