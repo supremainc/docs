@@ -764,6 +764,7 @@ function createSidebars(preview) {
                 'how-to/bs2_learning_center/system_configuration/visual-face-import-by-user-id',
                 'how-to/bs2_learning_center/system_configuration/user-partial-update-bs3-fw-100',
                 'how-to/bs2_learning_center/system_configuration/login-mfa',
+                'how-to/bs2_learning_center/system_configuration/suprema-mobile-credential',
               ]
             },
             {
