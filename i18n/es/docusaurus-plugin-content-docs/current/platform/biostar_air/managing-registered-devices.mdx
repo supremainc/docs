@@ -47,9 +47,10 @@ Compruebe el estado de conexión de cada dispositivo mediante los iconos de esta
 | <StatusOK /> | <Cmd sid='device_online_tooltip' product='air' className='bold' /> | El dispositivo está en línea, por lo que puede controlarlo de forma remota. |
 | <StatusFail /> | <Cmd sid='device_offline_tooltip' product='air' className='bold' /> | El dispositivo está sin conexión. |
 | <StatusUpdating /> | <Cmd sid='device_fw_updating_tooltip' product='air' className='bold' /> | La actualización del firmware está en curso. |
-| <IcAirWarn width='20px' height='20px' /> | <Cmd sid='devices_status_not_synced' product='air' className='bold' /> | Falló la sincronización automática entre el dispositivo y el servidor. Para obtener más información sobre cómo resincronizar, consulte <DocLink inner='#resyncing-offline-devices' />. |
 | <IcAirResync width='20px' height='20px' /> | <Cmd sid='devices_status_syncing_with_server' product='air' className='bold' /> | El dispositivo se está sincronizando con el servidor. |
+| <IcAirWarn width='20px' height='20px' /> | <Cmd sid='devices_status_not_synced' product='air' className='bold' /> | Falló la sincronización automática entre el dispositivo y el servidor. Para obtener más información sobre cómo resincronizar, consulte <DocLink inner='#resyncing-offline-devices' />. |
 | <IcAirFailed width='20px' height='20px' /> | <Cmd sid='device_status_sync_failed' product='air' className='bold' /> | Falló la sincronización con el servidor. |
+| Ninguno | **No conectado** | El dispositivo no tiene conexión a la red. (p. ej., Airfob Patch) |
 
 ### Información del dispositivo {/* #device-information */}
 
@@ -133,7 +134,7 @@ Usa los controles en la parte superior de la lista de dispositivos para administ
 
 * <IcAirUpd width='24px' height='24px' title='Update Status' />: Actualiza el estado de los dispositivos seleccionados en la lista de dispositivos.
 
-## Resincronizar dispositivos sin conexión {/* #resyncing-offline-devices */}
+## Re-sincronizar dispositivos sin conexión {/* #resyncing-offline-devices */}
 
 Si un dispositivo ha estado sin conexión durante mucho tiempo, su información puede dejar de coincidir con la del servidor, y puede ser necesario resincronizarlo manualmente.
 
