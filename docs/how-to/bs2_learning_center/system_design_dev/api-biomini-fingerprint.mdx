@@ -1,0 +1,41 @@
+# How to enroll fingerprint on BioMini via BioStar 2 API
+
+You can enroll fingerprint on BioMini by calling BioStar 2 API.
+
+BioMini is only enrollment device but can't authenticate fingerprint. Thus, it doesn't appear in GET/devices.
+
+To utilize BioMini with BioStar 2 API, you should download BioMini SDK and install it. If you need BioMini SDK, contact our sales team (`sales_id@supremainc.com`).
+
+1. Install BioMini SDK and copy two DLL files in the path (`C:\Program Files (x86)\Suprema\BioMini\bin`).
+
+   * UFScanner.dll
+
+   * Suprema.UFScanner.dll
+
+   <Image src='/img/how-to/biomini_api_1.jpg' width='800' alone />
+
+   Paste the copied files to your project.
+
+   <Image src='/img/how-to/biomini_api_2.jpg' width='800' alone />
+
+1. In your project, add the DLL titled **Suprema.UFScanner** as reference and add the namespace **Suprema**.
+
+   <Image src='/img/how-to/biomini_api_3.png' width='800' alone />
+
+1. Declare variables and constant. Then, initialize and configure BioMini.
+
+   <Image src='/img/how-to/biomini_api_4.png' width='800' alone />
+
+   * Line 18, 44: The size of fingerprint template is 384 bytes.
+
+1. Create new function in order to enroll fingerprint on BioMini.
+
+   <Image src='/img/how-to/biomini_api_5_new.jpg' width='800' alone />
+   
+   <Image src='/img/how-to/biomini_api_6.jpg' width='800' alone />
+
+   * Line 233-236: 1 fingerprint should have 2 templates respectively so that you need to declare two variables for storing each template.
+
+   * Line 247-267: Scan Fingerprint with BioMini. (One fingerprint with two templates)
+
+If you would like to get overall sample code for C#, contact us (`tech@supremainc.com`).

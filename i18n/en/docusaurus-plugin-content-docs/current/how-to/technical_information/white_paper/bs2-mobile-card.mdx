@@ -1,0 +1,133 @@
+# BioStar 2 Mobile Card
+
+Smartphone adoption has already exceeded 50% worldwide and reached 65% in developed markets. As smartphones spread rapidly, many industries have tried to put them to active use, and access control is no exception.
+
+Storing user information and credentials on the smartphone people carry every day, instead of on easily lost plastic cards, improves both security and convenience. Several companies have already developed systems that use smartphones as credentials for user authentication, based on Near Field Communication (NFC) as well as Bluetooth Low Energy (BLE).
+
+However, these mobile card systems still had the same limits as conventional systems: cards had to be issued for a fee through a separate portal service, or a separate reader was required.
+
+Unlike other systems, Suprema's BioStar 2 Mobile Card is issued directly from BioStar 2, with no portal service. It also works together with the BioStar 2 Mobile app, which controls BioStar 2 features and monitors system logs, so users get a single, unified user experience (UX).
+
+## Everything in one system
+
+BioStar 2 Mobile Card requires no separate portal service. Administrators issue mobile cards directly from BioStar 2 or the BioStar 2 Mobile app they already use. Users only need to add the received mobile card to the BioStar 2 Mobile app to start using it. Revoking an issued card is just as easy.
+
+Imagine issuing access cards to hundreds or thousands of employees while also managing separate access cards for visitors. Card purchases, badge printing, and administration add up to a significant amount of time and money. Now imagine using BioStar 2 and the BioStar 2 Mobile app to issue employees mobile cards that store their biometric data and access permissions, and to issue visitors mobile cards valid for a set period. The system becomes far more convenient and less costly to operate.
+
+## Personal information, fully protected
+
+BioStar 2 Mobile Card stores not only general user information and access permissions but also biometric data on the smartphone. Because all information stays on the smartphone instead of on the access control device, it remains secure. In addition, BioStar 2 and access control devices store no information from the smartphone.
+
+Users can use BioStar 2 Mobile Card as both an **Access on Card**[^1] and a **Secure Credential Card**[^2].
+
+## NFC and BLE: the most advanced mobile communication technologies
+
+BioStar 2 Mobile Card supports both NFC and BLE. Android devices use both NFC and BLE, while iOS devices use BLE only.
+
+<Image src='/img/how-to/os_nfc_ble.png' className='none' width='500' alone />
+
+:::info
+
+NFC works only on devices that support Host Card Emulation (HCE).
+
+:::
+
+## FAQ
+
+<details className='faqs'>
+<summary>**What do I need to use BioStar 2 Mobile Card?**</summary>
+
+First, make sure your smartphone supports NFC or BLE. If you already use BioStar 2 and Suprema devices, you can start using mobile cards after a few updates.
+
+* Android smartphones: Android 5.0 Lollipop or later
+
+* iPhone: iOS 9.0 or later
+
+* BioStar 2.6.2 (Advanced license or higher)
+
+* BioStar 2 Mobile app 2.4.1 or later (free)
+
+* A Suprema device that reads NFC or BLE cards
+
+</details>
+
+<details className='faqs'>
+<summary>**Can I keep using my existing plastic access cards?**</summary>
+
+Of course. With NFC cards, MIFARE, DESFire, FeliCa, and iCLASS cards work alongside mobile cards. Devices that support Multi-RF also read EM and HID Prox cards. BLE cards are currently supported only on the FaceStation 2 AWB model, but this model also supports Multi-RF and NFC cards, so it reads almost any card.
+
+</details>
+
+<details className='faqs'>
+<summary>**How is communication between the mobile card and the device protected?**</summary>
+
+The BioStar 2 Mobile app protects all user information with the AES encryption algorithm. Both BLE and NFC communication are protected with 128-bit AES encryption, and data stored on the smartphone is protected as well. To prevent unauthorized use by others, the smartphone lock screen and app login add further protection.
+
+</details>
+
+<details className='faqs'>
+<summary>**Do I need to purchase BioStar 2 or the BioStar 2 Mobile app?**</summary>
+
+No. BioStar 2 Mobile Card is issued directly from the free version of BioStar 2.4.1, with no separate service portal. The BioStar 2 Mobile app is also free and available on Google Play and the App Store.
+
+</details>
+
+<details className='faqs'>
+<summary>**Can I use mobile cards with my existing system?**</summary>
+
+If your devices read NFC or BLE, mobile cards can be used through system integration development. Suprema provides a web API that lets other systems implement certain BioStar 2 features, and supports hardware integration through the SDK.
+
+</details>
+
+<details className='faqs'>
+<summary>**Which Suprema devices support mobile cards?**</summary>
+
+From Suprema's latest facial authentication access control and time attendance terminals to outdoor fingerprint access control devices, all of the following support mobile cards.
+
+* BioStation 3 Max: NFC, BLE
+
+* BioEntry W3: NFC, BLE
+
+* BioStation 2a: NFC, BLE
+
+* BioStation 3: NFC, BLE
+
+* FaceStation F2: NFC, BLE
+
+* FaceStation 2: NFC, BLE
+
+* BioLite N2: NFC, BLE
+
+* BioEntry W2: NFC, BLE
+
+* BioEntry P2: NFC
+
+* BioEntry R2: NFC
+
+* X-Station 2: NFC, BLE
+
+* XPass Q2: NFC, BLE
+
+* XPass 2: NFC, BLE
+
+* XPass D2: NFC, BLE
+
+* FaceLite: NFC, BLE
+
+* BioStation A2: NFC
+
+* BioStation 2: NFC
+
+* BioStation L2: NFC
+
+:::info
+
+For more information on each device, see the [Suprema website](https://www.supremainc.com/).
+
+:::
+
+</details>
+
+[^1]: Access on Card: Stores the user ID, access group, period, fingerprint templates, and PIN on the access card.
+
+[^2]: Secure Credential Card: Stores a user ID set by the administrator, fingerprint templates, and PIN on the access card.
