@@ -864,17 +864,7 @@ function createSidebars(preview) {
                 'how-to/bs2_learning_center/system_configuration/occupancy-limit-zone',
               ]
             },
-            {
-              type: 'category',
-              label: '보고서',
-              link: {
-                type: 'doc',
-                id: 'how-to/bs2_learning_center/system_configuration/report',
-              },
-              items: [
-                'how-to/bs2_learning_center/system_configuration/ac-report',
-              ]
-            },
+            'how-to/bs2_learning_center/system_configuration/ac-report',
             {
               type: 'category',
               label: '근태관리',
@@ -980,17 +970,7 @@ function createSidebars(preview) {
                 'how-to/bs2_learning_center/system_configuration/odbc-driver-17',
               ]
             },
-            {
-              type: 'category',
-              label: '인테그레이션',
-              link: {
-                type: 'doc',
-                id: 'how-to/bs2_learning_center/system_configuration/integration',
-              },
-              items: [
-                'how-to/bs2_learning_center/system_configuration/milestone-integration',
-              ]
-            },
+            'how-to/bs2_learning_center/system_configuration/milestone-integration',
             {
               type: 'category',
               label: '방문자',
@@ -1083,13 +1063,7 @@ function createSidebars(preview) {
             'how-to/technical_information/application_note/dm-20-wiring-examples',
           ]
         },
-        {
-          type: 'category',
-          label: '보안 취약점 공지',
-          items: [
-            'how-to/technical_information/vuln_notices/vulnerability-announcements',
-          ]
-        }
+        'how-to/technical_information/vuln_notices/vulnerability-announcements',
       ]
     }
   ],
