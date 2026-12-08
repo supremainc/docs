@@ -75,8 +75,8 @@ typedef uint32_t BS2_SSL_FIPS_MODE;
 
 | 정의 | 값 | 설명 |
 | --- | --- | --- |
-| BS2_SSL_FIPS_MODE_DISABLED | 0 | 일반 모드입니다. 새로 생성한 Context의 기본값입니다. |
-| BS2_SSL_FIPS_MODE_ENABLED | 1 | FIPS 모드입니다. Context의 TLS 세션이 암호 연산에 OpenSSL FIPS provider 3.5.9(CMVP 인증서 #5586의 모듈)를 사용합니다. |
+| BS2_SSL_FIPS_MODE_DISABLED | 0 | 일반 모드입니다. Context의 TLS 세션이 FIPS 모듈을 사용하지 않습니다. |
+| BS2_SSL_FIPS_MODE_ENABLED | 1 | FIPS 모드입니다. Context의 TLS 세션이 암호 연산에 OpenSSL FIPS provider 3.5.9(CMVP 인증서 #5586의 모듈)를 사용합니다. 새로 생성한 Context의 기본값입니다. |
 
 ## TLS 버전과 cipher suite {/* #tls-policy */}
 
@@ -145,7 +145,21 @@ ML-KEM을 포함한 그룹은 TLS 1.3의 양자내성 키 교환(ML-KEM, FIPS 20
 
 ## FIPS 모드 {/* #fips-mode */}
 
-<Badge only>+ v2.10.0</Badge> [BS2_SetSSLFipsMode](bs2_setsslfipsmode)로 FIPS 모드를 설정하면 해당 Context의 TLS 세션이 암호 연산에 OpenSSL FIPS provider 3.5.9(CMVP 인증서 #5586의 모듈)를 사용합니다. FIPS 모드는 기본적으로 꺼져 있으며 Context 하나에 속하는 설정입니다. FIPS 모드를 사용하지 않는 애플리케이션은 아래의 파일과 절차가 필요하지 않습니다.
+<Badge only>+ v2.10.0</Badge> FIPS 모드에서는 Context의 TLS 세션이 암호 연산에 OpenSSL FIPS provider 3.5.9(CMVP 인증서 #5586의 모듈)를 사용합니다. FIPS 모드는 Context 하나에 속하는 설정이며, **Context는 FIPS 모드로 시작합니다.** [BS2_SetSSLFipsMode](bs2_setsslfipsmode)로 모드를 변경할 수 있습니다.
+
+:::caution
+
+**v2.10.0부터 Context는 FIPS 모드로 시작합니다.** FIPS 모드에는 컴퓨터에 설치된 FIPS 모듈이 필요합니다. 모듈이 설치되어 있지 않으면 해당 Context의 **SSL 연결이 모두 실패**하며, [BS2_ConnectDevice](bs2_connectdevice)나 [BS2_ConnectDeviceViaIP](bs2_connectdeviceviaip)가 `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE`(-10300)을 반환합니다. SSL 통신을 사용하려면 다음 중 하나를 수행하세요.
+
+- FIPS 모드를 사용하려면 SDK 라이브러리가 있는 폴더에서 `fips_install.bat`(Windows) 또는 `fips_install.sh`(Linux)를 실행하여 모듈을 설치하세요.
+
+- 일반 모드를 사용하려면 첫 번째 장치를 연결하기 전에 `BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_DISABLED)`를 호출하세요. 모듈의 설치 여부와 관계없이 성공합니다.
+
+SSL 통신을 사용하지 않는 애플리케이션은 영향을 받지 않습니다.
+
+:::
+
+일반 모드를 사용하는 애플리케이션은 아래의 파일과 절차가 필요하지 않습니다.
 
 TLS 버전, cipher suite, 인증서 요건은 일반 모드와 FIPS 모드에서 동일합니다.
 
@@ -181,14 +195,14 @@ sh fips_install.sh
 
 ### 설정과 확인
 
-[BS2_SetSSLFipsMode](bs2_setsslfipsmode)의 반환 값으로 FIPS 모드가 설정되었는지 확인할 수 있습니다.
+Context는 FIPS 모드로 시작하므로 FIPS 모드를 사용하기 위해 함수를 호출할 필요는 없습니다. 이 컴퓨터에서 FIPS 모드를 사용할 수 있는지는 `BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_ENABLED)`의 반환 값으로 장치를 연결하기 전에 확인할 수 있습니다.
 
 | 반환 값 | 설명 |
 | --- | --- |
-| `BS_SDK_SUCCESS` | FIPS 모드가 설정되었습니다. [BS2_GetSSLFipsMode](bs2_getsslfipsmode)가 `BS2_SSL_FIPS_MODE_ENABLED`를 반환합니다. |
-| `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` (-10300) | 이 컴퓨터에 모듈이 설치되어 있지 않거나 모듈이 시작되지 않았습니다. Context는 일반 모드로 유지됩니다. |
+| `BS_SDK_SUCCESS` | 모듈을 사용할 수 있으며 Context가 FIPS 모드입니다. [BS2_GetSSLFipsMode](bs2_getsslfipsmode)가 `BS2_SSL_FIPS_MODE_ENABLED`를 반환합니다. |
+| `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` (-10300) | 이 컴퓨터에 모듈이 설치되어 있지 않거나 모듈이 시작되지 않았습니다. 모드는 바뀌지 않습니다. FIPS 모드인 Context는 FIPS 모드로 유지되며 SSL 연결이 모두 실패합니다. |
 
-SDK는 모드를 스스로 바꾸지 않습니다. 모듈을 사용할 수 없으면 함수 호출이 실패하고 Context는 일반 모드로 유지되며, FIPS 모드가 설정된 동안 SDK가 스스로 일반 모드로 돌아가지도 않습니다. FIPS 모드가 필수인 애플리케이션은 `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE`이 반환되었을 때 진행 여부를 판단해야 합니다.
+SDK는 모드를 스스로 바꾸지 않습니다. 모듈을 사용할 수 없더라도 SDK가 일반 모드로 TLS 세션을 대신 처리하지 않으며, SSL 연결은 `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE`로 실패합니다. 이 경우 모듈을 설치하거나, `BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_DISABLED)`를 호출하여 일반 모드를 사용하세요. FIPS 모드가 필수인 애플리케이션은 일반 모드로 전환하지 말고 모듈을 설치해야 합니다.
 
 ### 유의 사항
 
@@ -208,7 +222,7 @@ SDK는 모드를 스스로 바꾸지 않습니다. 모듈을 사용할 수 없�
 
 ### 펌웨어의 TLS 라이브러리별
 
-| 펌웨어의 TLS 라이브러리 | TLS 버전 | 일반 모드 (기본값) | FIPS 모드 | ML-KEM 키 교환 |
+| 펌웨어의 TLS 라이브러리 | TLS 버전 | 일반 모드 | FIPS 모드 (기본값) | ML-KEM 키 교환 |
 | --- | --- | --- | --- | --- |
 | OpenSSL 1.0.1, 1.0.2 | TLS 1.2 | 연결됨 | **연결 안 됨** | 아니요 |
 | OpenSSL 1.1.0 | TLS 1.2 | 연결됨 | 연결됨 | 아니요 |
@@ -221,7 +235,7 @@ SDK는 모드를 스스로 바꾸지 않습니다. 모듈을 사용할 수 없�
 
 - FIPS 모드에서 연결되지 않는 장치는 다음 연결에서 SSL 에러로 실패합니다. 이미 연결된 장치는 연결이 유지되는 동안에는 영향을 받지 않습니다.
 
-- 첫 번째 행의 장치와 다른 행의 장치가 함께 있는 현장은 모든 장치를 일반 모드로 운영하세요. 모드는 장치가 아니라 Context에 속하는 설정입니다.
+- 첫 번째 행의 장치와 다른 행의 장치가 함께 있는 현장은 모든 장치를 일반 모드로 운영하세요. 일반 모드는 `BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_DISABLED)`로 설정합니다. 모드는 장치가 아니라 Context에 속하는 설정입니다.
 
 - ML-KEM 키 교환은 TLS 1.3의 양자내성 키 교환이며, ML-KEM(FIPS 203)과 X25519를 결합한 그룹 `X25519MLKEM768`을 사용합니다. SDK v2.10.0 이상과 OpenSSL 3.5 이상을 사용하는 펌웨어 사이에서 별도의 설정 없이 사용되며, 두 모드에서 동일합니다. "아니요"는 연결 실패를 의미하지 않습니다. 이러한 장치와의 TLS 세션은 이전과 같이 타원곡선 키 교환(ECDHE)을 사용합니다.
 

@@ -2,7 +2,9 @@
 
 <Badge only>+ v2.10.0</Badge> Context의 TLS 세션에 설정된 FIPS 모드를 가져옵니다.
 
-FIPS 모드는 장치별 설정이 아니라 Context에 속하는 설정이며, 기본값은 `BS2_SSL_FIPS_MODE_DISABLED`입니다. [BS2_SetSSLFipsMode](bs2_setsslfipsmode)로 FIPS 모드를 설정하는 데 성공한 뒤에만 `BS2_SSL_FIPS_MODE_ENABLED`가 반환됩니다.
+FIPS 모드는 장치별 설정이 아니라 Context에 속하는 설정이며, 기본값은 `BS2_SSL_FIPS_MODE_ENABLED`입니다. [BS2_SetSSLFipsMode](bs2_setsslfipsmode)로 `BS2_SSL_FIPS_MODE_DISABLED`를 설정하기 전까지 `BS2_SSL_FIPS_MODE_ENABLED`가 반환됩니다.
+
+이 함수는 Context의 모드를 반환하며, FIPS 모듈이 컴퓨터에 설치되어 있는지는 알려 주지 않습니다. 모듈을 사용할 수 있는지 확인하는 방법은 [BS2_SetSSLFipsMode](bs2_setsslfipsmode)를 참고하세요.
 
 :::info
 

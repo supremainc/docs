@@ -18,7 +18,7 @@
 
 - TLS 1.3 지원 및 TLS 버전 범위 설정 추가
 
-- SSL 연결의 FIPS 모드 추가
+- SSL 연결의 FIPS 모드 추가 (기본값)
 
 1. 신규 장치의 연결을 지원합니다.
 
@@ -138,9 +138,11 @@
 
    - 함수 [BS2_SetSSLProtocolVersion](../bs2_setsslprotocolversion) 추가
 
-1. SSL 연결의 FIPS 모드가 추가되었습니다.
+1. SSL 연결의 FIPS 모드가 추가되었으며, FIPS 모드가 기본값입니다.
 
-   [BS2_SetSSLFipsMode](../bs2_setsslfipsmode)로 FIPS 모드를 켜면, 해당 SDK Context의 TLS 세션은 패키지에 포함된 OpenSSL FIPS provider 3.5.9(CMVP 인증서 #5586의 모듈)만으로 암호 연산을 합니다. 기본값은 꺼짐이며, SDK Context마다 따로 설정합니다.
+   **SSL 통신을 사용하는 애플리케이션은 반드시 확인하세요.** SDK Context는 FIPS 모드로 시작하며, FIPS 모드에는 컴퓨터에 설치된 FIPS 모듈이 필요합니다. 모듈이 설치되어 있지 않으면 SSL 연결이 모두 `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` (-10300)로 실패합니다. SDK 라이브러리가 있는 폴더에서 `fips_install.bat`(Windows) 또는 `fips_install.sh`(Linux)를 실행하여 모듈을 설치하거나, 첫 장치를 연결하기 전에 `BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_DISABLED)`를 호출하여 일반 모드를 사용하세요. 일반 모드는 v2.9.x와 같이 동작합니다. SSL 통신을 사용하지 않는 애플리케이션은 영향을 받지 않습니다.
+
+   FIPS 모드에서는 해당 SDK Context의 TLS 세션이 패키지에 포함된 OpenSSL FIPS provider 3.5.9(CMVP 인증서 #5586의 모듈)만으로 암호 연산을 합니다. 모드는 [BS2_SetSSLFipsMode](../bs2_setsslfipsmode)로 SDK Context마다 따로 설정합니다.
 
    FIPS 모드를 사용하는 컴퓨터마다 모듈을 한 번 설치해야 합니다. SDK 라이브러리가 있는 폴더에서 `fips_install.bat`(Windows) 또는 `fips_install.sh`(Linux)를 실행하세요. 설치하지 않은 컴퓨터에서는 [BS2_SetSSLFipsMode](../bs2_setsslfipsmode)가 `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` (-10300)을 반환하고 일반 모드로 남습니다.
 

@@ -75,8 +75,8 @@ typedef uint32_t BS2_SSL_FIPS_MODE;
 
 | Definition | Value | Description |
 | --- | --- | --- |
-| BS2_SSL_FIPS_MODE_DISABLED | 0 | Normal mode. The default of every new context. |
-| BS2_SSL_FIPS_MODE_ENABLED | 1 | FIPS mode. The TLS sessions of the context use the OpenSSL FIPS provider 3.5.9, the module of CMVP certificate #5586, for cryptographic operations. |
+| BS2_SSL_FIPS_MODE_DISABLED | 0 | Normal mode. The TLS sessions of the context do not use the FIPS module. |
+| BS2_SSL_FIPS_MODE_ENABLED | 1 | FIPS mode. The TLS sessions of the context use the OpenSSL FIPS provider 3.5.9, the module of CMVP certificate #5586, for cryptographic operations. The default of every new context. |
 
 ## TLS Versions and Cipher Suites {/* #tls-policy */}
 
@@ -145,7 +145,21 @@ To apply the new setting to a connected device, disconnect it with [BS2_Disconne
 
 ## FIPS Mode {/* #fips-mode */}
 
-<Badge only>+ v2.10.0</Badge> When FIPS mode is set with [BS2_SetSSLFipsMode](bs2_setsslfipsmode), the TLS sessions of that context use the OpenSSL FIPS provider 3.5.9, the module of CMVP certificate #5586, for cryptographic operations. The mode is off by default and belongs to one context. An application that does not use FIPS mode needs none of the files and steps below.
+<Badge only>+ v2.10.0</Badge> In FIPS mode the TLS sessions of a context use the OpenSSL FIPS provider 3.5.9, the module of CMVP certificate #5586, for cryptographic operations. The mode belongs to one context, and **a context starts in FIPS mode.** [BS2_SetSSLFipsMode](bs2_setsslfipsmode) changes the mode.
+
+:::caution
+
+**From v2.10.0 a context starts in FIPS mode.** FIPS mode needs the FIPS module installed on the computer. If the module is not installed, **every SSL connection** of the context fails, and [BS2_ConnectDevice](bs2_connectdevice) or [BS2_ConnectDeviceViaIP](bs2_connectdeviceviaip) returns `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` (-10300). To use the SSL communication, do one of the following.
+
+- To use FIPS mode, install the module: run `fips_install.bat` (Windows) or `fips_install.sh` (Linux) in the folder of the SDK library.
+
+- To use the normal mode, call `BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_DISABLED)` before the first device is connected. It succeeds whether or not the module is installed.
+
+An application that does not use the SSL communication is not affected.
+
+:::
+
+An application that uses the normal mode needs none of the files and steps below.
 
 The TLS versions, the cipher suites and the certificate requirements are the same in the normal mode and in FIPS mode.
 
@@ -181,14 +195,14 @@ The script runs the self tests of the module on that computer and writes `fipsmo
 
 ### Setting and Checking the Mode
 
-The return value of [BS2_SetSSLFipsMode](bs2_setsslfipsmode) tells whether FIPS mode is set.
+A context starts in FIPS mode, so no call is needed to use FIPS mode. Whether FIPS mode can be used on this computer can be checked before a device is connected, with the return value of `BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_ENABLED)`.
 
 | Return value | Description |
 | --- | --- |
-| `BS_SDK_SUCCESS` | FIPS mode is set. [BS2_GetSSLFipsMode](bs2_getsslfipsmode) returns `BS2_SSL_FIPS_MODE_ENABLED`. |
-| `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` (-10300) | The module is not installed on this computer, or it did not start. The context stays in the normal mode. |
+| `BS_SDK_SUCCESS` | The module can be used and the context is in FIPS mode. [BS2_GetSSLFipsMode](bs2_getsslfipsmode) returns `BS2_SSL_FIPS_MODE_ENABLED`. |
+| `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` (-10300) | The module is not installed on this computer, or it did not start. The mode is unchanged. A context in FIPS mode stays in it, and all of its SSL connections fail. |
 
-The SDK never changes the mode by itself. When the module is not available, the call fails and the context stays in the normal mode, and while FIPS mode is set the SDK does not go back to the normal mode by itself. An application for which FIPS mode is mandatory has to decide whether to continue when `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` is returned.
+The SDK never changes the mode by itself. When the module is not available, the SDK does not serve the TLS session in the normal mode instead: the SSL connection fails with `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE`. In that case install the module, or call `BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_DISABLED)` to use the normal mode. An application for which FIPS mode is mandatory must install the module instead of changing to the normal mode.
 
 ### Notes
 
@@ -208,7 +222,7 @@ The tables also show which firmware includes a FIPS provider of its own and with
 
 ### By TLS Library of the Firmware
 
-| TLS library of the firmware | TLS version | Normal mode (default) | FIPS mode | ML-KEM key exchange |
+| TLS library of the firmware | TLS version | Normal mode | FIPS mode (default) | ML-KEM key exchange |
 | --- | --- | --- | --- | --- |
 | OpenSSL 1.0.1, 1.0.2 | TLS 1.2 | Connects | **Does not connect** | No |
 | OpenSSL 1.1.0 | TLS 1.2 | Connects | Connects | No |
@@ -221,7 +235,7 @@ The tables also show which firmware includes a FIPS provider of its own and with
 
 - A device that does not connect in FIPS mode fails with an SSL error at its next connection. A device that is already connected is not affected while it stays connected.
 
-- An installation that has devices of the first row together with devices of the other rows should run all of them in the normal mode. The mode belongs to the context, not to a device.
+- An installation that has devices of the first row together with devices of the other rows should run all of them in the normal mode, which is set with `BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_DISABLED)`. The mode belongs to the context, not to a device.
 
 - The ML-KEM key exchange is the post-quantum key exchange of TLS 1.3. It uses `X25519MLKEM768`, a group that combines ML-KEM (FIPS 203) with X25519. It is used without any setting between SDK v2.10.0 or later and a firmware based on OpenSSL 3.5 or later, and it is the same in both modes. "No" is not a connection failure: the TLS session with such a device uses an elliptic curve key exchange (ECDHE) as before.
 

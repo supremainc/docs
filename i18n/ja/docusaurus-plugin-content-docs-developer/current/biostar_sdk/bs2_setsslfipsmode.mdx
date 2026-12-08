@@ -2,11 +2,23 @@
 
 <Badge only>+ v2.10.0</Badge> Sets the FIPS mode for the TLS sessions of a context.
 
-In FIPS mode the TLS sessions between the context and the devices use the OpenSSL FIPS provider 3.5.9, the module of CMVP certificate #5586, for cryptographic operations. The default is `BS2_SSL_FIPS_MODE_DISABLED` (the normal mode), and nothing changes for an application that does not call this function.
+In FIPS mode the TLS sessions between the context and the devices use the OpenSSL FIPS provider 3.5.9, the module of CMVP certificate #5586, for cryptographic operations. The default is `BS2_SSL_FIPS_MODE_ENABLED` (FIPS mode): a context starts in FIPS mode.
+
+:::caution
+
+**From v2.10.0 a context starts in FIPS mode.** FIPS mode needs the FIPS module installed on the computer. If the module is not installed, **every SSL connection** of the context fails, and [BS2_ConnectDevice](bs2_connectdevice) or [BS2_ConnectDeviceViaIP](bs2_connectdeviceviaip) returns `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` (-10300). To use the SSL communication, do one of the following.
+
+- To use FIPS mode, install the module: run `fips_install.bat` (Windows) or `fips_install.sh` (Linux) in the folder of the SDK library.
+
+- To use the normal mode, call `BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_DISABLED)` before the first device is connected. It succeeds whether or not the module is installed.
+
+An application that does not use the SSL communication is not affected.
+
+:::
 
 The FIPS mode applies only to the context the function is called on. Other contexts of the same process keep their own mode, and any other use of OpenSSL by the application is not affected.
 
-The SDK never changes the mode by itself. When the module is not available, the call fails and the context stays in the normal mode, so the return value of this function tells whether FIPS mode is set. Passing `BS2_SSL_FIPS_MODE_DISABLED` returns the context to the normal mode at any time, and a new context always starts in the normal mode.
+The SDK never changes the mode by itself. When the module is not available, the SDK does not serve the TLS session in the normal mode instead. Whether FIPS mode can be used on this computer is told by the return value of this function when `BS2_SSL_FIPS_MODE_ENABLED` is passed. Passing `BS2_SSL_FIPS_MODE_DISABLED` changes the context to the normal mode at any time, and a new context always starts in FIPS mode.
 
 :::info
 
@@ -72,7 +84,7 @@ If `context` is NULL, `BS_SDK_ERROR_NULL_POINTER` will be returned.
 
 If `mode` is neither of the two values, `BS_SDK_ERROR_INVALID_PARAM` will be returned and the mode is left as it was.
 
-If `BS2_SSL_FIPS_MODE_ENABLED` is requested but the module is not installed on this computer or does not start, `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` (-10300) will be returned and the context stays in the normal mode. This covers the following cases.
+If `BS2_SSL_FIPS_MODE_ENABLED` is requested but the module is not installed on this computer or does not start, `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` (-10300) will be returned and the mode is unchanged: a context in FIPS mode stays in FIPS mode, and a context in the normal mode stays in the normal mode. This covers the following cases.
 
 - `fipsmodule.cnf` is missing (the installation script has not been run)
 
@@ -98,12 +110,13 @@ result = BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_ENABLED);
 if (result == BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE)
 {
     // fips_install has not been run on this computer, or the module did not start.
-    // The context is still in the normal mode: stop here if FIPS mode is mandatory.
-    return result;
+    // The context stays in FIPS mode and no SSL connection would succeed.
+    // Stop here if FIPS mode is mandatory (install the module), or go on in the normal mode:
+    result = BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_DISABLED);
 }
 
 BS2_SSL_FIPS_MODE mode = BS2_SSL_FIPS_MODE_DISABLED;
-BS2_GetSSLFipsMode(context, &mode);              // BS2_SSL_FIPS_MODE_ENABLED
+BS2_GetSSLFipsMode(context, &mode);              // The mode the TLS sessions will use.
 
 result = BS2_Initialize(context);
 
@@ -122,12 +135,13 @@ result = (BS2ErrorCode)API.BS2_SetSSLFipsMode(sdkContext, (UInt32)BS2SslFipsMode
 if (result == BS2ErrorCode.BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE)
 {
     // fips_install has not been run on this computer, or the module did not start.
-    // The context is still in the normal mode: stop here if FIPS mode is mandatory.
-    return;
+    // The context stays in FIPS mode and no SSL connection would succeed.
+    // Stop here if FIPS mode is mandatory (install the module), or go on in the normal mode:
+    result = (BS2ErrorCode)API.BS2_SetSSLFipsMode(sdkContext, (UInt32)BS2SslFipsModeEnum.DISABLED);
 }
 
 UInt32 mode = 0;
-API.BS2_GetSSLFipsMode(sdkContext, out mode);       // BS2SslFipsModeEnum.ENABLED
+API.BS2_GetSSLFipsMode(sdkContext, out mode);       // The mode the TLS sessions will use.
 
 result = (BS2ErrorCode)API.BS2_Initialize(sdkContext);
 

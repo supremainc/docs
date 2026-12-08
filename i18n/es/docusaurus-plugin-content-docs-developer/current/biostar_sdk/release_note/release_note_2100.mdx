@@ -18,7 +18,7 @@ Release<Separator/>TBD
 
 - Added TLS 1.3 and the TLS protocol version setting
 
-- Added the FIPS mode of the SSL connection
+- Added the FIPS mode of the SSL connection (on by default)
 
 1. Supports new devices.
 
@@ -138,9 +138,11 @@ Release<Separator/>TBD
 
    - Added function [BS2_SetSSLProtocolVersion](../bs2_setsslprotocolversion)
 
-1. Added the FIPS mode of the SSL connection.
+1. Added the FIPS mode of the SSL connection. FIPS mode is the default.
 
-   With [BS2_SetSSLFipsMode](../bs2_setsslfipsmode), the TLS sessions of an SDK context use only the OpenSSL FIPS provider 3.5.9 in the package (the module of CMVP certificate #5586) for cryptographic operations. The mode is off by default and belongs to one SDK context.
+   **Applications that use the SSL communication must check this.** An SDK context starts in FIPS mode, and FIPS mode needs the FIPS module installed on the computer. If the module is not installed, every SSL connection fails with `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` (-10300). Install the module by running `fips_install.bat` (Windows) or `fips_install.sh` (Linux) in the folder of the SDK library, or call `BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_DISABLED)` before the first device is connected to use the normal mode. The normal mode behaves as in v2.9.x. An application that does not use the SSL communication is not affected.
+
+   In FIPS mode the TLS sessions of an SDK context use only the OpenSSL FIPS provider 3.5.9 in the package (the module of CMVP certificate #5586) for cryptographic operations. The mode is set for each SDK context with [BS2_SetSSLFipsMode](../bs2_setsslfipsmode).
 
    The module has to be installed once on every computer that uses the mode. Run `fips_install.bat` (Windows) or `fips_install.sh` (Linux) in the folder of the SDK library. On a computer where it was not installed, [BS2_SetSSLFipsMode](../bs2_setsslfipsmode) returns `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` (-10300) and the context stays in the normal mode.
 
