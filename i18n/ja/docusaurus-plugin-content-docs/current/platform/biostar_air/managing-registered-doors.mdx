@@ -1,10 +1,10 @@
 ---
 id: managing-registered-doors
 title: 登録済みドアの管理
-description: 登録済みのドアに入退室デバイスを割り当て、リレーと出入レベルを設定し、個別または複数ドアの入退室スケジュールを管理します。 セキュリティ、避難、勤怠管理（T&A）のために、体系的に入退室を制御できます。
+description: 登録済みのドアに入退室デバイスを割り当て、リレーと出入レベルを設定し、個別または複数ドアの入退室スケジュールを管理します。セキュリティ、避難、勤怠管理（T&A）のために、体系的に入退室を制御できます。
 ---
 
-登録済みのドアに入退室デバイスを割り当て、リレーと出入レベルを設定し、入退室スケジュールを設定します。 セキュリティ、避難、勤怠管理（T&A）のために、体系的に入退室を制御できます。
+登録済みのドアに入退室デバイスを割り当て、リレーと出入レベルを設定し、入退室スケジュールを設定します。セキュリティ、避難、勤怠管理（T&A）のために、体系的に入退室を制御できます。
 
 :::tip
 
@@ -16,7 +16,7 @@ description: 登録済みのドアに入退室デバイスを割り当て、リ�
 
 ## ドア一覧を確認
 
-ドア一覧では、BioStar Airに登録されたすべてのドアを一目で確認できます。 各ドアの名前、割り当てられたデバイス、グループ、アクセスレベルなどの主要な情報を確認できます。 また、各ドアをクリックして詳細を確認し、設定を変更できます。
+ドア一覧では、BioStar Airに登録されたすべてのドアを一目で確認できます。各ドアの名前、割り当てられたデバイス、グループ、アクセスレベルなどの主要な情報を確認できます。また、各ドアをクリックして詳細を確認し、設定を変更できます。
 
 登録済みドアを確認するには、画面左のサイドバーで <Cmd sid='door_menu' product='air' /> → <Cmd sid='door_submenu' product='air' /> をクリックします。
 
@@ -26,7 +26,7 @@ description: 登録済みのドアに入退室デバイスを割り当て、リ�
 
 ドア一覧には次の情報が表示されます。
 
-* <Cmd sid='door_status_column1' product='air' />：ドアの名前です。 通常はデバイス登録時に自動で割り当てられ、管理者はドア名を変更できます。
+* <Cmd sid='door_status_column1' product='air' />：ドアの名前です。通常はデバイス登録時に自動で割り当てられ、管理者はドア名を変更できます。
 
 * <Cmd sid='door_product_column2' product='air' />：入室するユーザーを認証するデバイスです。
 
@@ -34,11 +34,21 @@ description: 登録済みのドアに入退室デバイスを割り当て、リ�
 
 * <Cmd sid='door_product_column4' product='air' />：ドアに割り当てられたグループ名です。
 
-* <Cmd sid='dcal.web.doors.alColumnHeader' product='air' />：ドアに割り当てられたアクセスレベルです。 アクセスレベルの割り当ての詳細は <DocLink inner='#batchDoorAccessLevels' /> を参照してください。
+* <Cmd sid='dcal.web.doors.alColumnHeader' product='air' />：ドアに割り当てられたアクセスレベルです。アクセスレベルの割り当ての詳細は <DocLink inner='#batchDoorAccessLevels' /> を参照してください。
 
 * <Cmd sid='door_product_column5' product='air' />：ドアに関する説明です。
 
 * <Cmd sid='door_product_column6' product='air' />：ドアに接続されているカメラ情報が表示されます。 <Cmd sid='door_product_column6' product='air' /> 列は <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> → <Cmd sid='site_setting_qr_reader_tab' product='air' />で <Cmd sid='site_setting_video_management' product='air' /> 機能を有効にする必要があります。
+
+:::info
+
+ドアとカメラを連携する方法については、次のドキュメントを参照してください。
+
+* BioStar Airデバイスをゲートウェイとして使用して、ONVIF互換IPカメラを連携できます。詳しくは、<DocLink docId='platform/biostar_air/ip-camera-support-and-configuration' />を参照してください。
+
+* OpenEye Web Services (OWS)と連携して、入退室イベントの録画映像をOpenEyeで再生できます。詳細については、<DocLink docId='platform/biostar_air/openeye-vms-integration' />を参照してください。
+
+:::
 
 ### 追加機能
 
@@ -48,13 +58,13 @@ description: 登録済みのドアに入退室デバイスを割り当て、リ�
 
 * <IcAirRemove width='24px' height='24px' title='Delete' />：一覧で選択したドアを削除します。
 
-* <IcAirLock width='24px' height='24px' title='Set Access' />：一覧で選択したドアの出入レベルを設定できます。 詳しくは <DocLink inner='#batchDoorAccessLevels' /> をご参照ください。
+* <IcAirLock width='24px' height='24px' title='Set Access' />：一覧で選択したドアの出入レベルを設定できます。詳しくは <DocLink inner='#batchDoorAccessLevels' /> をご参照ください。
 
-* <IcAirSchedule width='24px' height='24px' title='Schedule Settings' />：ドアの開閉状態のスケジュールを設定します。 詳細については <DocLink docId='platform/biostar_air/managing-door-schedules' /> を参照してください。
+* <IcAirSchedule width='24px' height='24px' title='Schedule Settings' />：ドアの開閉状態のスケジュールを設定します。詳細については <DocLink docId='platform/biostar_air/managing-door-schedules' /> を参照してください。
 
-* <IcAirGroup width='24px' height='24px' title='Manage Groups' />：一覧で選択したドアをグループ化できます。 グループ管理の詳細については <DocLink docId='platform/biostar_air/managing-door-groups' /> を参照してください。
+* <IcAirGroup width='24px' height='24px' title='Manage Groups' />：一覧で選択したドアをグループ化できます。グループ管理の詳細については <DocLink docId='platform/biostar_air/managing-door-groups' /> を参照してください。
 
-* <IcAirReport width='24px' height='24px' title='Report' />：ドアレポートを生成できます。 レポート作成の詳細については <DocLink inner='#generatingDoorReports' /> を参照してください。
+* <IcAirReport width='24px' height='24px' title='Report' />：ドアレポートを生成できます。レポート作成の詳細については <DocLink inner='#generatingDoorReports' /> を参照してください。
 
 ### フィルタリング {/* #deviceFiltering */}
 
@@ -72,7 +82,7 @@ description: 登録済みのドアに入退室デバイスを割り当て、リ�
 
 ### デバイスと一緒に追加する
 
-モバイルアプリでデバイスを登録する際、最終段階で <Cmd en='Create a door with this device'>このデバイスでドアを作成する</Cmd> オプションを選択すると、ドアが作成されます。 モバイルアプリでデバイスを登録する方法の詳細は、<DocLink docId='platform/biostar_air/manage-device-with-app' /> を参照してください。
+モバイルアプリでデバイスを登録する際、最終段階で <Cmd en='Create a door with this device'>このデバイスでドアを作成する</Cmd> オプションを選択すると、ドアが作成されます。モバイルアプリでデバイスを登録する方法の詳細は、<DocLink docId='platform/biostar_air/manage-device-with-app' /> を参照してください。
 
 <Image src='/img/air/bsair-door-mng-register-device-as-door.png' width='50%' />
 
@@ -98,7 +108,7 @@ BioStar Air ポータルで新しいドアを追加するには、次の手順�
 
 * 各デバイスは**1つのドア**のみに割り当てることができます。
 
-* デバイスが既に登録されているのに利用可能なデバイス一覧に表示されない場合は、そのデバイスが他のドアに割り当てられていないか確認してください。 他のドアに割り当てられている場合は、そのドアから削除してから再試行してください。
+* デバイスが既に登録されているのに利用可能なデバイス一覧に表示されない場合は、そのデバイスが他のドアに割り当てられていないか確認してください。他のドアに割り当てられている場合は、そのドアから削除してから再試行してください。
 
 * **1台の装置を出入口とエレベーターに同時に割り当てることはできません**。
 
@@ -108,11 +118,11 @@ BioStar Air ポータルで新しいドアを追加するには、次の手順�
 
 **マスター/スレーブ装置を使用する出入口**
 
-* 出入口はマスター装置（XPass 2、CoreStation 20）が制御します。
+* ドアはマスター装置（BioStation 3、BioEntry W3、X-Station 2、XPass 2、またはCoreStation 20）が制御します。マスター装置とスレーブ装置の構成の詳細は、<DocLink docId='platform/biostar_air/add-secondary-device-to-reader#supported-combinations' />をご覧ください。
 
-* マスター装置に設定されたXPass 2は、割り当てられた補助装置やモジュールの数に関係なく、1つの出入口にのみ割り当て可能です。
+* マスターに設定された装置は、割り当てられた補助装置やモジュール数に関係なく、一つのドアにのみ割り当てることができます。
 
-* XPass 2をマスター装置に設定すると、最大31台の補助装置を割り当て、補助Secure I/O 2（SIO2）でリレーを制御する新しいドアを追加できます。
+* マスターに設定された装置には最大31台の補助装置を割り当てることができ、補助Secure I/O 2（SIO2）でリレーを制御する新しいドアを追加できます。
 
 * CoreStation 20（CS-20）とSecure I/O 2（SIO2）を使用するドアは作成できません。
 
@@ -120,17 +130,15 @@ BioStar Air ポータルで新しいドアを追加するには、次の手順�
 
 ### 出入口構成の制限事項
 
-出入口の構成には、以下の制限があります。
+ドアの入口／出口装置の構成には制限があります。詳しくは、<DocLink docId='platform/biostar_air/add-secondary-device-to-reader#supported-combinations' />を参照してください。
 
-* XPass D2 1台 + SIO2（リレーはSIO2所有）
+:::info
 
-* XPass 2 1台 + XPass D2（リレーはXPass 2所有）
+* OSDP/Wiegandデバイス1台または2台（リレーはCS-20側）
 
-* XPass D2 2台（リレーはXPass 2所有）
+* ドアごとにSecure I/O 2（SIO2）は1台のみ使用可能（リレーはI/O用）
 
-* OSDP/Wiegand装置1台または2台（リレーはCS-20所有）
-
-* 出入口あたりSIO2は1台のみ許可（リレーはI/O用）：XPass D2と同じXPass 2に配線する必要があります。
+:::
 
 ## ドアの編集 {/* #editingDoors */}
 
@@ -138,7 +146,7 @@ BioStar Air ポータルで新しいドアを追加するには、次の手順�
 
 1. 画面左のサイドバーで <Cmd sid='door_menu' product='air' /> → <Cmd sid='door_submenu' product='air' /> をクリックしてください。
 
-2. 一覧で編集するドアをクリックします。 または、ドアの左にあるチェックボックスをクリックしてから、画面上部の左側サイドバーの <IcAirEdit /> ボタンをクリックします。
+2. 一覧で編集するドアをクリックします。
 
 3. <Cmd sid='edit_door.title' product='air' /> パネルが表示されたら、<Cmd sid='add_doors.door_name' product='air' /> と <Cmd sid='door_product_column5' product='air' /> を編集します。
 
@@ -170,7 +178,7 @@ BioStar Air ポータルで新しいドアを追加するには、次の手順�
 
    * <Cmd sid='device_editable_fields_door_sensor' product='air' /> に設定するポートを選択します。
 
-   * <Cmd sid='add_doors.open_time' product='air' /> でドアが開いた状態を保つ時間を設定します。 （既定値：3秒）
+   * <Cmd sid='add_doors.open_time' product='air' /> でドアが開いた状態を保つ時間を設定します。（既定値：3秒）
 
 7. <Cmd sid='dcal.web.doors.alColumnHeader' product='air' /> セクションで、該当ドアに割り当てる、または解除する出入レベルのチェックボックスをクリックしてください。
 
@@ -180,7 +188,7 @@ BioStar Air ポータルで新しいドアを追加するには、次の手順�
 
 :::info
 
-* セキュリティ上、リレーは常に出入口のセキュリティ側にある装置に接続する必要があります。 通常は出口装置のリレーを使用するか、SIO2モジュールを利用することを推奨します。
+* セキュリティ上、リレーは常に出入口のセキュリティ側にある装置に接続する必要があります。通常は出口装置のリレーを使用するか、SIO2モジュールを利用することを推奨します。
 
 * クラウドに直接接続して構成する場合、入口装置と出口装置にそれぞれネットワークケーブルを接続する必要があります。
 
@@ -220,13 +228,13 @@ BioStar Air ポータルで新しいドアを追加するには、次の手順�
 
 * <Cmd sid='full_access' product='air' /> 出入レベルはシステムが自動管理するため、変更できません。
 
-* 設定変更中に一部のドアでエラーが発生し、出入レベルの一部が適用されない場合があります。 出入レベルの変更に失敗したドアは、案内ウィンドウに表示されます。 再試行するには、<Cmd sid='dcal.web.setAccess.partialRetry' product='air' /> ボタンをクリックしてください。
+* 設定変更中に一部のドアでエラーが発生し、出入レベルの一部が適用されない場合があります。出入レベルの変更に失敗したドアは、案内ウィンドウに表示されます。再試行するには、<Cmd sid='dcal.web.setAccess.partialRetry' product='air' /> ボタンをクリックしてください。
 
 :::
 
 ## ドアレポートの生成 {/* #generatingDoorReports */}
 
-ドアレポートを生成して管理者のメールに送信できます。 ドアレポートはドアを通過したユーザーに関する情報を提供します。
+ドアレポートを生成して管理者のメールに送信できます。ドアレポートはドアを通過したユーザーに関する情報を提供します。
 
 1. 画面左のサイドバーで <Cmd sid='door_menu' product='air' /> → <Cmd sid='door_submenu' product='air' /> をクリックしてください。
 

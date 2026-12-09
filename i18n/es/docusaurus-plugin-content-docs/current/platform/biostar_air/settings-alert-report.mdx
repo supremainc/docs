@@ -2,15 +2,9 @@
 id: settings-alert-report
 title: Configurar alertas y informes
 description: Este artículo ofrece instrucciones paso a paso para configurar alertas de eventos e informes automáticos en BioStar Air.
-keywords:
-  - BioStar Air
-  - Configuración de alertas
-  - Configuración de informes
-  - Alertas del sistema
-  - Informes de usuario
 ---
 
-Configurar alertas e informes permite detectar y rastrear automáticamente eventos del sistema y situaciones de seguridad. Este artículo explica cómo configurar las opciones de alertas e informes en BioStar Air.
+Configure alertas e informes para detectar y rastrear automáticamente eventos del sistema y situaciones de seguridad. En este artículo se explica cómo configurar las opciones de alertas e informes en BioStar Air.
 
 La configuración de alertas e informes ofrece los siguientes beneficios.
 
@@ -20,7 +14,7 @@ La configuración de alertas e informes ofrece los siguientes beneficios.
 
 ## Agregar alertas {/* #addAlert */}
 
-Configura alertas para registros de eventos específicos y para el estado del sistema en el sitio.
+Configure alertas para determinados registros de eventos y el estado del sistema en el sitio.
 
 1. Haz clic en <Cmd sid="settings_menu" product="air" /> → <Cmd sid="alerts.alert_sub_menu_title" product="air" /> en la barra lateral izquierda.
 
@@ -30,7 +24,7 @@ Configura alertas para registros de eventos específicos y para el estado del si
 
    <Image src='/img/air/bsair-settings-alert-add-event-log.png' />
 
-4. Después de configurar cada elemento, haz clic en <Cmd sid="save_btn" product="air" /> para guardar.
+4. Configure las opciones y, luego, haga clic en <Cmd sid="save_btn" product="air" />.
 
 ### Establecer condiciones {/* #conditionSettings */}
 
@@ -40,15 +34,17 @@ En la pestaña <Cmd sid="alerts.event_log_type" product="air" />, establece cond
 
 <Image src='/img/air/bsair-settings-alert-event-log-setting.png' />
 
-* <Cmd sid="alerts.events_block_title" product="air" />: Selecciona los tipos de eventos para los que se enviará una alerta. También se puede seleccionar un <Cmd sid="alerts.preset_events_block_title" product="air" /> predefinido.
+* <Cmd sid="alerts.events_block_title" product="air" />: Seleccione los tipos de eventos que activan alertas. También puede seleccionar un <Cmd sid="alerts.preset_events_block_title" product="air" /> predefinido.
 
-* <Cmd sid="door_label" product="air" />: Selecciona una puerta. Envía una alerta cuando ocurra un evento en la puerta seleccionada. Se pueden seleccionar varias puertas.
+* <Cmd sid="door_label" product="air" />: Seleccione puertas. El sistema envía una alerta cuando ocurre un evento en una puerta seleccionada. Puede seleccionar más de una puerta.
 
-* <Cmd sid="alerts.frequency_and_duration_label" product="air" />: Envía una alerta cuando los eventos ocurran con una frecuencia determinada dentro del período de tiempo definido. Por ejemplo, configura el sistema para que envíe una alerta si un evento ocurre tres veces en cinco minutos.
+* <Cmd sid="alerts.frequency_and_duration_label" product="air" />: Envía una alerta cuando los eventos ocurren con una frecuencia especificada dentro del período de tiempo definido. Por ejemplo, configúrelo para que envíe una alerta si un evento ocurre tres o más veces en cinco minutos.
 
 :::tip
 
-En BioStar Air, a partir de la versión 2.12, es posible configurar alertas en tiempo real para eventos de desconexión de red de los dispositivos.
+* En BioStar Air versión 2.12 o posterior, puede configurar alertas en tiempo real para eventos de desconexión de red de los dispositivos.
+
+* En la versión 2.14 de BioStar Air o posterior, puede configurar alertas en tiempo real para eventos de zona de intrusión, como armado, desarmado, alarmas y fallas al armar o desarmar.
 
 :::
 
@@ -80,7 +76,7 @@ Selecciona el método de envío en <Cmd sid="alerts.alert_send_by" product="air"
 
 :::info
 
-Los mensajes de texto solo se pueden enviar después de recargar los créditos de SMS. Los créditos de SMS restantes se pueden consultar en <Cmd sid='settings_menu' product='air' /> → <Cmd sid='credit_center_submenu' product='air' />.
+Puede enviar mensajes de texto solo después de recargar sus créditos de SMS. Consulte sus créditos de SMS restantes en <Cmd sid='settings_menu' product='air' /> → <Cmd sid='credit_center_submenu' product='air' />.
 
 :::
 
@@ -96,7 +92,7 @@ Genera informes automáticamente en intervalos definidos y envíalos a los admin
 
    <Image src='/img/air/bsair-settings-alert-add-report.png' />
 
-4. Después de configurar cada elemento, haz clic en <Cmd sid="save_btn" product="air" /> para guardar.
+4. Configure las opciones y, luego, haga clic en <Cmd sid="save_btn" product="air" />.
 
 ### Configurar condiciones {/* #reportConditionSettings */}
 
@@ -134,7 +130,7 @@ Los informes se entregan **únicamente por correo electrónico**. No se envían 
 
 2. Haz clic en la alerta o el informe que deseas editar en la lista.
 
-3. Cuando aparezca el panel <Cmd sid="alerts.edit_alert_header" product="air" /> o <Cmd sid="alerts.edit_report_header" product="air" />, edita los elementos necesarios.
+3. Cuando aparezca el panel <Cmd sid="alerts.edit_alert_header" product="air" /> o <Cmd sid="alerts.edit_report_header" product="air" />, edite la configuración según sea necesario.
 
 4. Haz clic en <Cmd sid="save_btn" product="air" /> en la parte inferior para guardar los cambios.
 
@@ -142,7 +138,7 @@ Los informes se entregan **únicamente por correo electrónico**. No se envían 
 
 1. Haz clic en <Cmd sid="settings_menu" product="air" /> → <Cmd sid="alerts.alert_sub_menu_title" product="air" /> en la barra lateral izquierda.
 
-2. Selecciona la casilla de la alerta o del informe que deseas eliminar en la lista. Se puede seleccionar más de un elemento.
+2. Seleccione en la lista la casilla de verificación de la alerta o el informe que desea eliminar. Puede seleccionar más de uno.
 
 3. Haga clic en <IcAirRemove title='Delete' /> en la esquina superior izquierda de la lista.
 

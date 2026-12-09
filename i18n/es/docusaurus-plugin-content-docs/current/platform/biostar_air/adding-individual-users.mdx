@@ -8,17 +8,17 @@ keywords:
   - Agregar usuarios
 ---
 
-Este documento ofrece instrucciones paso a paso para agregar y administrar usuarios individuales en BioStar Air. Cubre todo el proceso: seleccionar el tipo de usuario (regular o temporal), emitir las credenciales correspondientes y establecer los niveles de acceso y los períodos de validez. También muestra cómo editar o eliminar la información del usuario agregado.
+Este documento proporciona instrucciones paso a paso para agregar y administrar usuarios individuales en BioStar Air. Abarca todo el proceso de seleccionar el tipo de usuario (regular o temporal), emitir las credenciales correspondientes y configurar los niveles de acceso y los períodos de validez. También incluye cómo editar o eliminar la información del usuario agregado.
 
 :::tip
 
-Vea el siguiente video para seguir una guía paso a paso sobre el proceso completo de agregar un nuevo usuario.
+Vea el siguiente video para obtener una guía paso a paso de todo el proceso de agregar un nuevo usuario.
 
 <YouTube className='fit--content' videoId="FTgpsYPlP8k" />
 
 :::
 
-## Agregar usuarios {/* #addingUsers */}
+## Comience a agregar un usuario {/* #addingUsers */}
 
 <Tabs groupId='platform'>
 <TabItem value='web' label='Web'>
@@ -54,7 +54,7 @@ Cuando aparezca la ventana <Cmd sid='add_a_user' product='air' />, ingrese y con
 
 4. Toque <IcAdd title='Add' /> en la parte superior de la lista de usuarios.
 
-Cuando aparezca la pantalla <Cmd sid='add_a_user' product='air' />, ingrese y configure la información requerida en cada sección. Rellene los campos obligatorios de todas las secciones y haga clic en <Cmd sid="add_user_card_activate_btn" product="air" /> en la esquina inferior derecha.
+Cuando aparezca la pantalla <Cmd sid='add_a_user' product='air' />, ingrese y configure la información requerida en cada sección. Complete los campos obligatorios en todas las secciones y toque <Cmd sid="add_user_card_activate_btn" product="air" /> en la parte inferior derecha.
 
 </Column>
 </Columns>
@@ -80,7 +80,7 @@ Ingrese la información básica del nuevo usuario en la sección <Cmd sid="user_
 </TabItem>
 </Tabs>
 
-* <Cmd sid="user_form_input1" product="air" />: Ingrese un ID específico manualmente o permita que el sistema lo genere de forma secuencial.
+* <Cmd sid="user_form_input1" product="air" />: Ingrese un ID manualmente o permita que el sistema lo genere de forma secuencial.
 
 * <Cmd sid="user_form_input3" product="air" />: Seleccione el idioma predeterminado del usuario.
 
@@ -152,7 +152,7 @@ Ingrese la información básica del nuevo usuario en la sección <Cmd sid="user_
 <Tabs groupId='platform'>
 <TabItem value='web' label='Web'>
 
-Seleccione si el usuario que está agregando en la sección <Cmd sid="credential_detail" product="air" /> es un usuario regular o un visitante. Los tipos de credenciales que se pueden emitir varían según el tipo de usuario.
+En la sección <Cmd sid="credential_detail" product="air" />, seleccione si el usuario que está agregando es un usuario regular o un visitante. Los tipos de credenciales que se pueden emitir varían según el tipo de usuario.
 
 * <Cmd sid="user_regular_card_type" product="air" />: Un usuario que es miembro regular de una organización o instalación y que requiere acceso a largo plazo. Se pueden emitir todos los tipos de credenciales.
 
@@ -165,7 +165,7 @@ Seleccione si el usuario que está agregando en la sección <Cmd sid="credential
 </TabItem>
 <TabItem value='mobile' label='Mobile'>
 
-Seleccione si el usuario que está agregando en <Cmd sid="credential_detail" product="air" /> es un usuario regular o un visitante. Los tipos de credenciales que se pueden emitir varían según el tipo de usuario.
+En <Cmd sid='select_user_card_type_label' product='air' />, seleccione si el usuario que está agregando es un usuario regular o un visitante. Los tipos de credenciales que se pueden emitir varían según el tipo de usuario.
 
 <Image src='/img/air/bsair-app-mng-user-add-type.png' width='60%' className='none' />
 
@@ -178,9 +178,9 @@ Seleccione si el usuario que está agregando en <Cmd sid="credential_detail" pro
 
 :::info
 
-* A los usuarios <Cmd sid="user_regular_card_type" product="air" /> se les asigna automáticamente el nivel de acceso completo, mientras que los usuarios <Cmd sid="user_temporary_card_type" product="air" /> deben seleccionar manualmente un nivel de acceso.
+* A los usuarios <Cmd sid="user_regular_card_type" product="air" /> se les pueden asignar automáticamente todos los niveles de acceso, mientras que para los usuarios <Cmd sid="user_temporary_card_type" product="air" /> debe seleccionar los niveles de acceso manualmente.
 
-* La opción <Cmd sid="user_table_column8" product="air" /> es compatible con BioStar Air versión 2.6 o superior.
+* <Cmd sid="user_table_column8" product="air" /> es compatible con BioStar Air versión 2.6 o posterior.
 
 :::
 
@@ -254,7 +254,7 @@ Introduzca la información del usuario y, a continuación, configure las credenc
 
   :::
 
-* <Cmd sid="card_type_option5" product="air" />: Agregue hasta dos imágenes de perfil para la Autenticación facial. Puede subir una imagen existente o inscribirla mediante un lector conectado. Alternativamente, envíe al usuario un enlace por correo electrónico o SMS para que inscriba su rostro directamente con la cámara de su dispositivo móvil.
+* <Cmd sid="card_type_option5" product="air" />: Agregue hasta dos imágenes de perfil facial para la autenticación de acceso. Puede cargar una imagen existente o inscribirla con un dispositivo. Como alternativa, envíe al usuario un enlace por correo electrónico o SMS para que pueda inscribirse directamente con la cámara de su dispositivo móvil.
 
   <Tabs groupId='platform'>
   <TabItem value='web' label='Web'>
@@ -263,9 +263,9 @@ Introduzca la información del usuario y, a continuación, configure las credenc
 
   * <Cmd sid="select_file" product="air" />: Seleccione un archivo de imagen guardado localmente para subirlo.
 
-  * <Cmd sid='register_on_device' product='air' />: Utilice el lector conectado para registrar una imagen facial.
+  * <Cmd sid='register_on_device' product='air' />: Use un dispositivo registrado para inscribir una imagen facial.
 
-  * <Cmd sid="register_on_mobile" product="air" />: Escanee un código QR con la cámara del dispositivo móvil para abrir un enlace y registrar una imagen facial.
+  * <Cmd sid="register_on_mobile" product="air" />: Escanee un código QR con la cámara del dispositivo móvil para abrir un enlace para inscribir una imagen facial.
 
     <Image src='/img/air/bsair-add-user-credential-credential-type-face-qr.png' width='50%' />
 
@@ -290,11 +290,11 @@ Introduzca la información del usuario y, a continuación, configure las credenc
 
   * <Cmd sid='user_list_send_face_registration_tooltip' product='air' />: Enviar al usuario por correo electrónico un enlace de inscripción facial para que pueda inscribir su rostro directamente con la cámara de su dispositivo móvil.
 
-  * <Cmd sid='use_as_profile_image' product='air' />: Puede usar la imagen actualmente configurada como foto de perfil para su credencial facial.
+  * <Cmd sid='use_as_profile_image' product='air' />: Use la imagen de perfil actual del usuario como la credencial facial.
 
   :::note
 
-  Para obtener más información sobre cómo registrar una foto de rostro, consulte <Cmd sid='view_photo_guide' product='air' />.
+  Para obtener más información sobre cómo inscribir una foto facial, toque <Cmd sid='view_photo_guide' product='air' />.
 
   :::
 
@@ -304,7 +304,7 @@ Introduzca la información del usuario y, a continuación, configure las credenc
   </TabItem>
   </Tabs>
 
-* <Cmd sid='device_authentication_2fa_pin' product='air' />: Establezca un PIN de 4 a 16 dígitos para usar como parte de la autenticación de dos factores (2FA).
+* <Cmd sid='device_authentication_2fa_pin' product='air' />: Establezca un PIN de 4 a 16 dígitos para usarlo en la autenticación en dos pasos (2FA).
 
   <Tabs groupId='platform'>
   <TabItem value='web' label='Web'>
@@ -318,6 +318,12 @@ Introduzca la información del usuario y, a continuación, configure las credenc
 
   </TabItem>
   </Tabs>
+
+:::info
+
+Active <Cmd sid='site_setting_video_service_openeye' product='air' /> para registrar la placa del vehículo de un usuario para el acceso al portón. Para obtener más información, consulte <DocLink docId='platform/biostar_air/openeye-vms-integration' />.
+
+:::
 
 ## Enviar enlace de invitación {/* #sendingInvitationLink */}
 
@@ -365,15 +371,15 @@ Después de seleccionar las credenciales, configure el período de vigencia de l
 
 * <Cmd sid="user_form_input19" product="air" />: Seleccione los niveles de planta a los que el usuario puede acceder.
 
-* <Cmd sid='user_device_manager' product='air' />: Permita que un usuario administre los permisos de acceso en un lector específico.
+* <Cmd sid='user_device_manager' product='air' />: Permita que el usuario administre los permisos de acceso en ciertos dispositivos.
 
-* <Cmd sid="mobile_consecutive_tag" product="air" />: Permite lecturas consecutivas de tarjetas móviles sin tiempo de espera. Esta función está disponible en la aplicación Suprema Pass versión 2.9.0 o superior.
+* <Cmd sid="mobile_consecutive_tag" product="air" />: Permita que el usuario presente una tarjeta móvil de forma consecutiva sin esperar. Esta función es compatible con la aplicación Suprema Pass versión 2.9.0 o posterior.
 
 :::info
 
 * Para obtener más información sobre la configuración de niveles de planta, consulte <DocLink docId='platform/biostar_air/manage-floor-level' />.
 
-* La opción <Cmd sid='user_device_manager' product='air' /> está disponible solo para usuarios de BioStation 3 y X-Station 2. Los usuarios designados como administradores de dispositivo pueden acceder al menú de administrador en los dispositivos BioStation 3 y X-Station 2.
+* La opción <Cmd sid='user_device_manager' product='air' /> está disponible solo para usuarios de BioStation 3 y X-Station 2. Los usuarios configurados como administradores de dispositivo pueden acceder al menú de administrador en BioStation 3 y X-Station 2.
 
 :::
 
@@ -389,7 +395,7 @@ Haga clic en <IcAirL /> o <IcAirR /> debajo de Plantilla de tarjeta en el panel 
 </TabItem>
 <TabItem value='mobile' label='Mobile'>
 
-Seleccione la pestaña <IcAirL /> o <IcAirR /> en <Cmd sid='card_template_preview_header' product='air' /> para cambiar el diseño de la plantilla de tarjeta.
+Toque <IcAirL /> o <IcAirR /> en <Cmd sid='card_template_preview_header' product='air' /> para cambiar el diseño de la plantilla de la tarjeta.
 
 <Image src='/img/air/bsair-app-mng-user-add-card-template.png' width='30%' />
 

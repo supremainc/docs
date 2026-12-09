@@ -8,7 +8,7 @@ keywords:
   - アクセス制御設定
 ---
 
-BioStar Airの管理者アカウントおよび役割管理により、サイトのアクセス権を効果的に制御できます。 オブザーバー（Observer）、オペレーター（Operator）、管理者（Administrator）、マスター（Master）の4つの役割を割り当て、各担当者に必要な権限のみを付与することで、セキュリティと運用効率を両立させます。
+BioStar Airの管理者アカウントおよび役割管理により、サイトのアクセス権を効果的に制御できます。オブザーバー（Observer）、オペレーター（Operator）、管理者（Administrator）、マスター（Master）の4つの役割を割り当て、各担当者に必要な権限のみを付与することで、セキュリティと運用効率を両立させます。
 
 本書では、管理者の招待から役割割当、権限管理、アカウントのロックまで、管理者アカウントのライフサイクル全体を案内します。
 
@@ -36,7 +36,7 @@ BioStar Airの管理者アカウントおよび役割管理により、サイト
 
 ### 管理者一覧
 
-<Cmd sid='title_techincians_settings' product='air' /> メニューではすべての管理者の一覧を確認できます。 管理者一覧には次の情報が含まれます。
+<Cmd sid='title_techincians_settings' product='air' /> メニューではすべての管理者の一覧を確認できます。管理者一覧には次の情報が含まれます。
 
 * <Cmd sid='admin_table_name_column' product='air' />：管理者の名前です。
 
@@ -48,11 +48,11 @@ BioStar Airの管理者アカウントおよび役割管理により、サイト
 
 * <Cmd sid='column_admin_date' product='air' />：管理者が招待された日付です。
 
-* <Cmd sid='column_admin_level' product='air' />：管理者の権限レベルです。 詳しくは <DocLink inner='#administrator-levels' /> を参照してください。
+* <Cmd sid='column_admin_level' product='air' />：管理者の権限レベルです。詳しくは <DocLink inner='#administrator-levels' /> を参照してください。
 
-* <Cmd sid='invitation_status' product='air' />：管理者アカウントの招待状況です。 詳しくは <DocLink inner='#invitationStatus' /> を参照してください。
+* <Cmd sid='invitation_status' product='air' />：管理者アカウントの招待状況です。詳しくは <DocLink inner='#invitationStatus' /> を参照してください。
 
-* <Cmd sid='column_admin_account_status' product='air' />：管理者アカウントのロック状態です。 アカウントをロックまたはロック解除できます。 詳しくは <DocLink inner='#deactiveAdmin' /> を参照してください。
+* <Cmd sid='column_admin_account_status' product='air' />：管理者アカウントのロック状態です。アカウントをロックまたはロック解除できます。詳しくは <DocLink inner='#deactiveAdmin' /> を参照してください。
 
 ### 招待状況 {/* #invitationStatus */}
 
@@ -60,25 +60,25 @@ BioStar Airの管理者アカウントおよび役割管理により、サイト
 
 #### 登録待ち 
 
-招待された管理者がメールでの招待を受け入れ、登録を完了するまで、招待状況は <Cmd sid='pending_status' product='air' /> と表示されます。 招待された管理者はメール内のリンクをクリックしてアカウントを登録するか、ログインしてサイトにアクセスできます。
+招待された管理者がメールでの招待を受け入れ、登録を完了するまで、招待状況は <Cmd sid='pending_status' product='air' /> と表示されます。招待された管理者はメール内のリンクをクリックしてアカウントを登録するか、ログインしてサイトにアクセスできます。
 
 <Image src='/img/air/bsair-settings-admin-invite-resend-link-pending-status.png' />
 
 :::info
 
-招待された管理者は最大7日以内に招待を承諾できます。7日を過ぎると招待は失効し、状態は <Cmd sid='user_status_expired' product='air' /> に変更されます。 招待が失効した場合、該当アカウントが再登録できるよう招待リンクを再送できます。 招待リンクの再送の詳細は <DocLink inner='#resendInvitation' /> を参照してください。
+招待された管理者は最大7日以内に招待を承諾できます。7日を過ぎると招待は失効し、状態は <Cmd sid='user_status_expired' product='air' /> に変更されます。招待が失効した場合、該当アカウントが再登録できるよう招待リンクを再送できます。招待リンクの再送の詳細は <DocLink inner='#resendInvitation' /> を参照してください。
 
 :::
 
 #### 登録完了 
 
-招待された管理者がメールの招待を受け入れて登録を完了すると、招待状況は <Cmd sid='user_status_accepted' product='air' /> に変更されます。 登録が完了した管理者はログインして、付与された役割に応じたメニューと機能にアクセスできます。
+招待された管理者がメールの招待を受け入れて登録を完了すると、招待状況は <Cmd sid='user_status_accepted' product='air' /> に変更されます。登録が完了した管理者はログインして、付与された役割に応じたメニューと機能にアクセスできます。
 
 <Image src='/img/air/bsair-settings-admin-list-signup-complete.png' />
 
 #### 招待の取り消し状態
 
-招待した管理者のメールアドレスを誤って入力した場合や、もはや管理者招待が不要になった場合、招待を取り消せます。 招待を取り消すと、招待状況が <Cmd sid='user_status_revoked' product='air' /> に変更されます。 管理者招待の取り消しの詳細は <DocLink inner='#cancelInvitation' /> を参照してください。
+招待した管理者のメールアドレスを誤って入力した場合や、もはや管理者招待が不要になった場合、招待を取り消せます。招待を取り消すと、招待状況が <Cmd sid='user_status_revoked' product='air' /> に変更されます。管理者招待の取り消しの詳細は <DocLink inner='#cancelInvitation' /> を参照してください。
 
 <Image src='/img/air/bsair-settings-admin-invite-revoke-status.png' />
 
@@ -122,7 +122,7 @@ BioStar Airの各管理者レベルは特定の権限を持ち、高いレベル
 
 * 設定、ユーザー、またはデバイスを変更することは**できません**。
 
-* メニューへのアクセスが制限されます。 ほとんどのメニューは画面に表示されません。
+* メニューへのアクセスが制限されます。ほとんどのメニューは画面に表示されません。
 
 #### <Cmd sid='operator_role' product='air' className='normal' /> {/* #operator */}
 
@@ -134,7 +134,7 @@ BioStar Airの各管理者レベルは特定の権限を持ち、高いレベル
 
 #### <Cmd sid='admin_role' product='air' className='normal' /> {/* #administrator */}
 
-* 新しい管理者を**招待できます**。 ただし、<Cmd sid='master_role' product='air' className='bold' /> 役割を割り当てることはできません。
+* 新しい管理者を**招待できます**。ただし、<Cmd sid='master_role' product='air' className='bold' /> 役割を割り当てることはできません。
 
 * **すべてのデバイス制御**権限があり、設定を変更して接続されたデバイスを管理できます。
 
@@ -172,7 +172,7 @@ BioStar Airの各管理者レベルは特定の権限を持ち、高いレベル
 
 5. 招待状を送信するには、<Cmd sid='send_btn' product='air' /> をクリックします。
 
-招待されたアカウントは管理者一覧で <Cmd sid='invitation_status' product='air' /> が <Cmd sid='pending_status' product='air' /> と表示されます。 招待されたアカウントがメールで招待を受け入れると、<Cmd sid='invitation_status' product='air' /> は <Cmd sid='user_status_accepted' product='air' /> に変更されます。
+招待されたアカウントは管理者一覧で <Cmd sid='invitation_status' product='air' /> が <Cmd sid='pending_status' product='air' /> と表示されます。招待されたアカウントがメールで招待を受け入れると、<Cmd sid='invitation_status' product='air' /> は <Cmd sid='user_status_accepted' product='air' /> に変更されます。
 
 <Image src='/img/air/bsair-settings-admin-invite-pending-status.png' />
 
@@ -180,15 +180,15 @@ BioStar Airの各管理者レベルは特定の権限を持ち、高いレベル
 
 * 招待されたアカウントは最大7日以内に招待を承諾できます。7日を過ぎると招待は失効し、状態は <Cmd sid='user_status_expired' product='air' /> に変更されます。
 
-* 各管理者は固有のメールアドレスを持つ必要があります。 必要に応じてエイリアスアドレス（例：erik+training@example.com）を使用できます。
+* 各管理者は固有のメールアドレスを持つ必要があります。必要に応じてエイリアスアドレス（例：erik+training@example.com）を使用できます。
 
-* 招待メールを受け取った管理者は、メール内のリンクをクリックします。 アカウントを持っていない管理者は登録を行います。 既にアカウントを持っている管理者は、ログイン後すぐに**サイト**にアクセスできます。
+* 招待メールを受け取った管理者は、メール内のリンクをクリックします。アカウントを持っていない管理者は登録を行います。既にアカウントを持っている管理者は、ログイン後すぐに**サイト**にアクセスできます。
 
 :::
 
 ## 招待の取り消し {/* #cancelInvitation */}
 
-招待されたアカウントがまだ招待を承諾していない場合、招待を取り消せます。 招待を取り消すと、登録待ちのアカウントはメールの招待リンクで登録できなくなります。
+招待されたアカウントがまだ招待を承諾していない場合、招待を取り消せます。招待を取り消すと、登録待ちのアカウントはメールの招待リンクで登録できなくなります。
 
 1. 管理者一覧で招待状況が <Cmd sid='pending_status' product='air' /> のアカウントのチェックボックスをクリックします。 1人以上のアカウントを選択できます。
 
@@ -204,7 +204,7 @@ BioStar Airの各管理者レベルは特定の権限を持ち、高いレベル
 
 ## 招待リンクの再送 {/* #resendInvitation */}
 
-招待されたアカウントが招待メールを受け取っていない、招待メールを紛失した、または招待リンクが期限切れになった場合、招待リンクを再送できます。 招待リンクを再送すると、当該ユーザーは新しい招待リンクで登録できます。
+招待されたアカウントが招待メールを受け取っていない、招待メールを紛失した、または招待リンクが期限切れになった場合、招待リンクを再送できます。招待リンクを再送すると、当該ユーザーは新しい招待リンクで登録できます。
 
 1. 管理者一覧で招待状況が <Cmd sid='pending_status' product='air' />、<Cmd sid='user_status_expired' product='air' />、または <Cmd sid='user_status_revoked' product='air' /> のアカウントのチェックボックスをクリックします。 1人以上のアカウントを選択できます。
 
@@ -220,7 +220,7 @@ BioStar Airの各管理者レベルは特定の権限を持ち、高いレベル
 
 ## 管理者のロック/ロック解除 {/* #deactiveAdmin */}
 
-メール招待を受け入れて登録を完了した管理者は、<Cmd sid='column_admin_account_status' product='air' /> オプションでアカウントをロックまたはロック解除できます。 アカウントをロックすると、その管理者はサイトにログインできなくなります。アカウント情報は保持され、必要に応じて後で再有効化できます。
+メール招待を受け入れて登録を完了した管理者は、<Cmd sid='column_admin_account_status' product='air' /> オプションでアカウントをロックまたはロック解除できます。アカウントをロックすると、その管理者はサイトにログインできなくなります。アカウント情報は保持され、必要に応じて後で再有効化できます。
 
 ロックされた管理者は <Cmd sid='column_admin_account_status' product='air' /> 列が <Cmd sid='admin_status_disabled' product='air' /> と表示され、ロック解除された管理者は <Cmd sid='admin_status_active' product='air' /> と表示されます。
 
@@ -256,7 +256,7 @@ BioStar Airの各管理者レベルは特定の権限を持ち、高いレベル
 
 ## 管理者の役割変更 {/* #changing-an-administrators-role */}
 
-管理者は自分より低いレベルの管理者の役割を変更できます。 従業員の業務変更、責任範囲の拡大・縮小、組織再編などの際に役割を調整します。 役割を縮小すると、該当の管理者は以前アクセスできた機能にアクセスできなくなります。
+管理者は自分より低いレベルの管理者の役割を変更できます。従業員の業務変更、責任範囲の拡大・縮小、組織再編などの際に役割を調整します。役割を縮小すると、該当の管理者は以前アクセスできた機能にアクセスできなくなります。
 
 1. 管理者一覧で役割を変更する管理者を探します。
 
@@ -274,7 +274,7 @@ BioStar Airの各管理者レベルは特定の権限を持ち、高いレベル
 
 ## オーバーライド状態の解除
 
-SCIMで同期された管理者の権限またはロック状態をローカルで手動で変更すると、<Cmd sid='sso_scim.identity_source.override' product='air' /> 状態になります。 ローカルの変更を取り消し、SCIM管理状態に戻せます。
+SCIMで同期された管理者の権限またはロック状態をローカルで手動で変更すると、<Cmd sid='sso_scim.identity_source.override' product='air' /> 状態になります。ローカルの変更を取り消し、SCIM管理状態に戻せます。
 
 1. 管理者一覧で <Cmd sid='sso_scim.identity_source.override' product='air' /> 状態の管理者のチェックボックスをクリックします。 1人以上の管理者を選択できます。
 

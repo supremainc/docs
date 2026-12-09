@@ -1,0 +1,253 @@
+---
+id: add-secondary-device-to-reader
+title: インテリジェントデバイスにスレーブデバイスを追加する
+description: インテリジェントデバイスをマスターデバイスに設定し、RS-485でスレーブデバイスを接続する方法を説明します。
+---
+
+インテリジェントデバイスをマスターデバイスに設定すると、他のデバイスをRS-485で接続してスレーブデバイスとして使用できます。コントローラなしで一台のインテリジェントデバイスが扉を制御し、ネットワーク接続はマスターデバイスにのみ必要です。
+
+次のような状況でこの構成を使用してください。
+
+* 扉に入室用デバイスと退室用デバイスを一緒に設置する場合
+
+* 扉ごとにネットワークケーブルとポートを個別に用意するのが難しい場合
+
+* コントローラなしでデバイスだけで扉を構成したい場合
+
+:::info
+
+BioStar Air 2.14バージョン以降では、**BioStation 3**、**BioEntry W3**、**X-Station 2**、**XPass 2**をマスターデバイスとして使用できます。マスターデバイスには、他のインテリジェントデバイス、**XPass D2**、I/Oモジュール（**Secure I/O 2 (SIO2)**、**OM-120**）をスレーブデバイスとして接続できます。
+
+:::
+
+## サポートされるデバイスの組み合わせ {/* #supported-combinations */}
+
+マスターデバイスによって接続できるスレーブデバイスが異なります。デバイスを設置する前に、次の表で使用する組み合わせを確認してください。
+
+<Table className='compatibility--table'>
+<Thead>
+<Row>
+<Th rowspan='2'>
+
+<p>スレーブ</p>
+<p>マスター</p>
+
+</Th>
+<Th>ダミーデバイス</Th>
+<Th colspan='2'>I/Oモジュール</Th>
+<Th colspan='4'>インテリジェントデバイス</Th>
+</Row>
+
+<Row>
+<Th>XPass D2</Th>
+<Th>SIO2</Th>
+<Th>OM-120</Th>
+<Th>XPass 2</Th>
+<Th>BioStation 3</Th>
+<Th>BioEntry W3</Th>
+<Th>X-Station 2</Th>
+</Row>
+
+</Thead>
+<Tbody>
+
+<Row>
+<Td>**BioStation 3**</Td>
+<Td>v2.14</Td>
+<Td>サポート</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+</Row>
+
+<Row>
+<Td>**BioEntry W3**</Td>
+<Td>v2.14</Td>
+<Td>サポート</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+</Row>
+
+<Row>
+<Td>**XPass 2**</Td>
+<Td>サポート</Td>
+<Td>サポート</Td>
+<Td>サポート</Td>
+<Td>v2.14</Td>
+<Td>—</Td>
+<Td>—</Td>
+<Td>v2.14</Td>
+</Row>
+
+<Row>
+<Td>**X-Station 2**</Td>
+<Td>v2.14</Td>
+<Td>サポート</Td>
+<Td>サポート</Td>
+<Td>v2.14</Td>
+<Td>—</Td>
+<Td>—</Td>
+<Td>v2.14</Td>
+</Row>
+
+<Row>
+<Td>**CoreStation 20**</Td>
+<Td>サポート</Td>
+<Td>—</Td>
+<Td>サポート</Td>
+<Td>v2.14</Td>
+<Td>—</Td>
+<Td>—</Td>
+<Td>v2.14</Td>
+</Row>
+
+</Tbody>
+</Table>
+
+:::note
+
+* **サポート**: v2.14より前のバージョンからサポートされています
+
+* **v2.14**: v2.14からサポートされています
+
+* **—**: サポートされない組み合わせ
+
+:::
+
+:::tip
+
+性能の高いデバイスをマスターデバイスに指定してください。例えば、顔認証デバイス（BioStation 3、BioEntry W3）とXPass 2を一緒に使用する場合は、顔認証デバイスをマスターデバイスに指定する必要があります。
+
+:::
+
+:::info
+
+CoreStation 20にスレーブデバイスを接続する方法は <DocLink docId='platform/biostar_air/add-manage-device-to-panel' />を参照してください。
+
+:::
+
+## 開始する前に {/* #before-you-start */}
+
+次の事項を確認してください。
+
+* **ファームウェアバージョン**: マスターデバイスとスレーブデバイスとして使用するインテリジェントデバイスのファームウェアを **2.14** 以上にアップグレードしてください。ファームウェアのアップグレードに関する詳細は <DocLink docId='platform/biostar_air/how-to-upgrade-firmware' /> を参照してください。
+
+* **RS-485配線**: マスターデバイスとスレーブデバイスがRS-485で正しく接続されていることを確認してください。配線方法は各デバイスの設置ガイドを参照してください。
+
+* **通信速度（ボーレート）**: RS-485で接続されたすべてのデバイスの通信速度を同じ値に設定してください。通信速度が異なると、デバイス検索結果にスレーブデバイスが表示されません。
+
+* **XPass D2の初期化**: 以前別のマスターデバイスに接続していたXPass D2は、既存のセキュリティキー（SCBキー）を保持しているため、検索されません。デバイスを検索する前に、XPass D2の **INIT** ボタンで工場出荷時設定に初期化してください。
+
+## マスター/スレーブデバイスの構成 {/* #configureMasterSlave */}
+
+<Steps>
+<Step>
+
+### マスターデバイスの設定 {/* #configureMaster */}
+
+1. 画面左のサイドバーで <Cmd sid='device_menu' product='air' /> → <Cmd sid='device_submenu' product='air' /> をクリックします。
+
+2. デバイス一覧でマスターデバイスとして使用するデバイスをクリックしてください。
+
+3. <Cmd sid='device_edit_title' product='air' /> ウィンドウが表示されたら、<Cmd sid='new_layout_nav_title_network' product='air' /> → <Cmd sid='cameras_list_column_serial' product='air' />に移動してください。
+
+   <Image src='/img/air/bsair-device-edit-device-serial.png' />
+
+4. <Cmd sid='device_xpass2_rs485' product='air' /> オプションを <Cmd sid='device_xpass2_rs485_master' product='air' />に変更してください。
+
+5. <Cmd sid='device_xpass2_rs485_baudrate' product='air' /> オプションでスレーブデバイスと同じ値を選択してください。
+
+6. 変更を保存するには、下部の <Cmd sid='save_btn' product='air' /> をクリックします。
+
+:::info
+
+デバイス別の推奨通信速度（ボーレート）は各デバイスの設置ガイドを参照してください。
+
+:::
+
+</Step>
+<Step>
+
+### スレーブデバイスの追加 {/* #addSlave */}
+
+1. デバイス一覧でマスターデバイスに設定したデバイスの一番右にある <IcAirMore title='More' /> ボタンをクリックしてください。
+
+   <Image src='/img/air/bsair-device-master-add-slave.png' />
+
+2. ポップアップメニューで <Cmd sid='add_slave_devices' product='air' /> をクリックすると、<Cmd sid='add_slave_devices' product='air' /> ウィンドウが表示されます。
+
+   <Image src='/img/air/bsair-device-master-find-slave.png' />
+
+3. <Cmd sid='find_devices' product='air' /> ボタンをクリックして、マスターデバイスに接続されているデバイスを検索してください。
+
+4. 検索されたデバイスが一覧に表示されたら、デバイス横のチェックボックスをクリックして追加するデバイスを選択してください。
+
+5. 選択が完了したら、<Cmd sid='add_btn' product='air' /> ボタンをクリックしてください。
+
+追加したスレーブデバイスは、デバイス一覧でマスターデバイスの下に階層的に表示されます。
+
+<Image src='/img/air/bsair-device-list-master-with-slave.png' />
+
+:::info
+
+検索結果には、RS-485で正しく接続され設定されたデバイスのみが表示されます。スレーブデバイスが表示されない場合は <DocLink inner='#troubleshooting' />を参照してください。
+
+:::
+
+</Step>
+<Step>
+
+### スレーブデバイスの構成 {/* #configureSlave */}
+
+スレーブデバイスを使用するには、ドアの割り当てなど必要な設定を手動で構成する必要があります。
+
+* ドアにデバイスを割り当てる方法は <DocLink docId='platform/biostar_air/manage-door' />を参照してください。
+
+* デバイス情報と設定オプションは <DocLink docId='platform/biostar_air/device-info-settings' />を参照してください。
+
+* 登録済みデバイスを編集または削除する方法は <DocLink docId='platform/biostar_air/managing-registered-devices' /> を参照してください。
+
+:::info
+
+マスター装置につき、スレーブ装置は最大31台まで接続できます。詳細については、各デバイスのインストールガイドを参照してください。
+
+:::
+
+</Step>
+</Steps>
+
+## 制限事項 {/* #limitation */}
+
+* 顔認証デバイス（**BioStation 3**、**BioEntry W3**）は、**XPass 2**、**X-Station 2**、**CoreStation 20**のスレーブデバイスとして使用できません。 **SIO2**は**CoreStation 20**のスレーブデバイスとして使用できません。詳細については、<DocLink inner='#supported-combinations' />をご参照ください。
+
+* ファームウェア2.14で新たにサポートされる組み合わせは、ファームウェア2.14以上でのみ使用できます。
+
+* デバイスを検索する前に、RS-485で接続されたすべてのデバイスの伝送速度（Baud rate）が同じである必要があります。
+
+* スレーブデバイスを追加しても、ドア割り当てなどの設定は自動的には適用されません。
+
+## スレーブデバイスが検索されない場合 {/* #troubleshooting */}
+
+<Cmd sid='find_devices' product='air' /> ボタンをクリックしてもスレーブデバイスが表示されない場合は、次の項目を確認してください。
+
+| 確認項目 | 対処方法 |
+| --- | --- |
+| RS-485 配線 | 配線と接続ポートが正しいことを確認してください。 |
+| 伝送速度（Baud rate） | マスターデバイスとスレーブデバイスの伝送速度を同じ値に設定してください。 |
+| マスターデバイスの設定 | マスターデバイスのRS-485設定が <Cmd sid='device_xpass2_rs485_master' product='air' /> になっていることを確認してください。 |
+| ファームウェアバージョン | マスター機器とスレーブ機器のファームウェアがバージョン 2.14 以上であることを確認してください。 |
+| サポートされる組み合わせ | <DocLink inner='#supported-combinations' />で、使用したい組み合わせがサポートされているか確認してください。 |
+| 以前に接続していた XPass D2 | **INIT** ボタンを押して工場出荷時設定に初期化した後、再度検索してください。 |
+
+:::info
+
+* XPass D2の詳細については、[XPass D2 インストールガイド](../../device/xpass_d2)を参照してください。
+
+* Secure I/O 2 (SIO2)の詳細については、[Secure I/O 2 インストールガイド](../../device/securemodule)を参照してください。
+
+:::

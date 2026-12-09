@@ -8,7 +8,7 @@ keywords:
   - 一括ユーザー
 ---
 
-ユーザーをまとめて追加する必要がある場合は、BioStar Airの一括ユーザー追加機能をご利用ください。 CSVファイルをアップロードすることで、数十〜数百人分の従業員情報を数分でシステムに登録できます。 ユーザー情報を入力すると同時に、プロフィール画像を一括でアップロードすることもできます。 本ドキュメントでは、CSVテンプレートのダウンロード、ファイルの準備、アップロード、プロフィール画像の管理、およびアップロード後のユーザー情報の検証方法を手順に沿って案内します。
+ユーザーをまとめて追加する必要がある場合は、BioStar Airの一括ユーザー追加機能をご利用ください。 CSVファイルをアップロードすることで、数十〜数百人分の従業員情報を数分でシステムに登録できます。ユーザー情報を入力すると同時に、プロフィール画像を一括でアップロードすることもできます。本ドキュメントでは、CSVテンプレートのダウンロード、ファイルの準備、アップロード、プロフィール画像の管理、およびアップロード後のユーザー情報の検証方法を手順に沿って案内します。
 
 :::tip
 
@@ -46,7 +46,7 @@ CSVテンプレートをダウンロードし、各ユーザーの必須情報�
 
   <Image src='/img/air/bsair-user-group-list-check-ids.png' />
 
-* <Cmd sid='user_csv_example_header12' product='air' className='bold' />：<Cmd sid='access_menu' product='air' /> → <Cmd sid='access_levels_submenu' product='air' />でアクセスレベルIDを確認できます。 <Cmd sid='full_access' product='air' className='bold' />は常に**1**に設定されます。 複数のアクセスレベルを指定する際はカンマ（`,`）を区切りとして使用できます。
+* <Cmd sid='user_csv_example_header12' product='air' className='bold' />：<Cmd sid='access_menu' product='air' /> → <Cmd sid='access_levels_submenu' product='air' />でアクセスレベルIDを確認できます。<Cmd sid='full_access' product='air' className='bold' />は常に**1**に設定されます。複数のアクセスレベルを指定する際はカンマ（`,`）を区切りとして使用できます。
 
   <Image src='/img/air/bsair-ac-level-list-check-ids.png' />
 
@@ -56,7 +56,7 @@ CSVテンプレートをダウンロードし、各ユーザーの必須情報�
 
 :::caution
 
-<Cmd sid='user_csv_example_header7' product='air' className='bold' />と<Cmd sid='user_csv_example_header8' product='air' className='bold' />は重複してはいけません。 重複する値を入力してCSVファイルをアップロードするとエラーが発生する可能性があります。
+<Cmd sid='user_csv_example_header7' product='air' className='bold' />と<Cmd sid='user_csv_example_header8' product='air' className='bold' />は重複してはいけません。重複する値を入力してCSVファイルをアップロードするとエラーが発生する可能性があります。
 
 :::
 
@@ -74,7 +74,7 @@ CSVテンプレートをダウンロードし、各ユーザーの必須情報�
 
   * 複数の項目を単一フィールドに入力する場合はスラッシュ（`/`）で区切ってください。
 
-  * カード名は小さい引用符（`'`）で囲むことができます。 ダブルクォート（`'`）を使用するとエラーが発生する可能性があります。
+  * カード名は小さい引用符（`'`）で囲むことができます。ダブルクォート（`'`）を使用するとエラーが発生する可能性があります。
 
     > ✅ 'CardName' | ❌ 'CardName'
 
@@ -124,7 +124,7 @@ CSVファイルの準備が完了したらアップロードしてください�
 
    :::note
 
-   ユーザーのプロファイル画像が用意されている場合は、<Cmd sid='face_register_upload_face_photo' product='air' />オプションを有効にします。 詳細については<DocLink inner='#uploadProfileImages' />を参照してください。
+   ユーザーのプロファイル画像が用意されている場合は、<Cmd sid='face_register_upload_face_photo' product='air' />オプションを有効にします。詳細については<DocLink inner='#uploadProfileImages' />を参照してください。
 
    :::
 
@@ -136,7 +136,7 @@ CSVファイルの準備が完了したらアップロードしてください�
 
 7. データに問題がなければ、右下の <Cmd sid='user_actions_import_btn' product='air' /> ボタンをクリックしてください。
 
-アップロードが完了すると、次の画面でユーザーの画像を読み込むか、モバイルカードを一括発行できます。 希望する操作を選択してください。
+アップロードが完了すると、次の画面でユーザーの画像を読み込むか、モバイルカードを一括発行できます。希望する操作を選択してください。
 
 <Image src='/img/air/bsair-add-bulk-import-user-csv-complete.png' />
 
@@ -152,7 +152,7 @@ CSVファイルの準備が完了したらアップロードしてください�
 
 ### CSVファイルの検証
 
-CSVアップロードプロセスが改善され、**行ごとのエラーのフィードバック**を提供するため、問題の解決が容易になりました。 アップロード中にエラーが発生した場合、エラー内容を確認できる詳細レポートを提供します。 レポートをダウンロードするには、<Cmd sid='user_actions_import_download_btn_text' product='air' />ボタンをクリックしてください。
+CSVアップロードプロセスが改善され、**行ごとのエラーのフィードバック**を提供するため、問題の解決が容易になりました。アップロード中にエラーが発生した場合、エラー内容を確認できる詳細レポートを提供します。レポートをダウンロードするには、<Cmd sid='user_actions_import_download_btn_text' product='air' />ボタンをクリックしてください。
 
 <Image src='/img/air/bsair-add-bulk-import-user-csv-error.png' />
 
@@ -194,4 +194,4 @@ CSVアップロードプロセスが改善され、**行ごとのエラーのフ
 
 ## トラブルシューティング
 
-CSVアップロードに関して問題が発生した場合は、一般的な問題の解決に役立つ<DocLink docId='platform/biostar_air/troubleshooting-adding-users-in-bulk' />を確認してください。 このドキュメントには、データの検証と重複の除去に役立つExcelの式も含まれています。
+CSVアップロードに関して問題が発生した場合は、一般的な問題の解決に役立つ<DocLink docId='platform/biostar_air/troubleshooting-adding-users-in-bulk' />を確認してください。このドキュメントには、データの検証と重複の除去に役立つExcelの式も含まれています。
