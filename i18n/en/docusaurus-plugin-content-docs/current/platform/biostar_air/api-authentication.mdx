@@ -23,7 +23,7 @@ You can obtain tokens in the following two ways.
 
 | Environment | Base URL | Description |
 | --- | --- | --- |
-| Demo (TEST) | [https://sp-demo-api.airfob.com/v1](https://sp-demo-api.airfob.com/v1) | When the application type is registered as a "Demo", you can download the demo environment site and site master account information as a csv file. |
+| Demo (TEST) | [https://sp-demo-api.airfob.com/v1](https://sp-demo-api.airfob.com/v1) | When the application type is registered as a "Demo", you can download the demo environment site and site master account information as a CSV file. |
 | Production (LIVE) | [https://sp-api.airfob.com/v1](https://sp-api.airfob.com/v1) | (**Auto-Routing**) Automatically selects the global or EU server based on the client region. |
 | ^ | [https://sp-a-api.airfob.com/v1](https://sp-a-api.airfob.com/v1) | (**Global only**) Connects to the global server environment. |
 | ^ | [https://sp-e-api.airfob.com/v1](https://sp-e-api.airfob.com/v1) | (**EU only**) Connects to the EU server environment. |
@@ -50,7 +50,7 @@ Get the following information from the site administrator. In BioStar Air, the a
 | --- | --- | --- |
 | <Cmd sid='api_credentials_api_host' product='air' /> | - | The server address to call the API. Example: `https://sp-api.airfob.com/v1` |
 | <Cmd sid='api_credentials_access_key' product='air' /> | `client_id` | The value that identifies the API key. Starts with `bsa_ac_`. |
-| <Cmd sid='api_credentials_secret_key' product='air' /> | `client_secret` | A secret value that appears only once when you create or reissue an API key. |
+| <Cmd sid='api_credentials_secret_key' product='air' /> | `client_secret` | A secret value that appears only once when you create an API key or rotate its secret key. |
 
 </div>
 
@@ -275,7 +275,7 @@ If the site administrator changes the API key settings, previously issued tokens
 | --- | --- |
 | Disable or revoke the API key | They become invalid immediately. All requests return a `401` error. |
 | Change the validity period or IP allowlist | The system checks the updated conditions on every request. Requests that do not meet the conditions return a `401` error. |
-| Reissue the secret key | They remain valid until each token's expiration time. To block access immediately, disable or revoke the API key. |
+| Rotate the secret key | They remain valid until each token's expiration time. To block access immediately, disable or revoke the API key. |
 
 :::tip
 
@@ -300,7 +300,7 @@ If an API call returns a `401` error, try reissuing the token only once. If toke
 
 :::info
 
-For security, `401` error responses don't show the specific cause. The same message is returned when the credentials are invalid and when the API key is disabled. The site administrator can check the cause of the authentication failure in the BioStar Air change log.
+For security, `401` error responses don't show the specific cause. The same message is returned when the credentials are invalid and when the API key is disabled. The site administrator can check the cause of the authentication failure in <Cmd sid='audit_logs_submenu' product='air' />.
 
 :::
 

@@ -122,29 +122,25 @@ BioStar Air 포털에서 새 출입문을 추가하려면 다음 단계를 따�
 
 **마스터/슬레이브 장치를 사용하는 출입문**
 
-* 출입문은 마스터 장치(XPass 2, CoreStation 20)가 제어합니다.
+* 출입문은 마스터 장치(BioStation 3, BioEntry W3, X-Station 2, XPass 2, or CoreStation 20)가 제어합니다. 마스터 장치와 슬레이브 장치 구성에 대한 자세한 내용은 <DocLink docId='platform/biostar_air/add-secondary-device-to-reader#supported-combinations' />를 참고하세요.
 
-* 마스터 장치로 설정된 XPass 2는 할당된 보조 장치, 모듈 수에 관계 없이 한 개의 출입문에만 할당할 수 있습니다.
+* 마스터로 설정된 장치는 할당된 보조 장치, 모듈 수에 관계 없이 한 개의 출입문에만 할당할 수 있습니다.
 
-* 마스터 장치로 설정된 XPass 2는 최대 31개의 보조 장치를 할당할 수 있으며, 보조 Secure I/O 2(SIO2)로 릴레이를 제어하는 새로운 출입문을 추가할 수 있습니다.
+* 마스터로 설정된 장치는 최대 31개의 보조 장치를 할당할 수 있으며, 보조 Secure I/O 2(SIO2)로 릴레이를 제어하는 새로운 출입문을 추가할 수 있습니다.
 
-* CoreStation 20(CS-20)과 Secure I/O 2(SIO2)을 사용하는 출입문은 생성할 수 없습니다.
+* CoreStation 20(CS-20)과 Secure I/O 2(SIO2)를 사용하는 출입문은 생성할 수 없습니다.
 
 :::
 
 ### 출입문 구성 제한 사항
 
-출입문 구성에는 아래와 같은 제한 사항이 있습니다.
+출입문의 입구 및 출구 장치 구성에는 제한 사항이 있습니다. 자세한 내용은 <DocLink docId='platform/biostar_air/add-secondary-device-to-reader#supported-combinations' />를 참고하세요.
 
-* XPass D2 1개 + SIO2 (릴레이는 SIO2 소유)
+:::info
 
-* XPass 2 1개 + XPass D2 (릴레이는 XPass 2 소유)
+출입문 당 Secure I/O 2(SIO2)는 1개만 허용합니다.
 
-* XPass D2 2개 (릴레이는 XPass D2 소유)
-
-* 1개 또는 2개의 OSDP/Wiegand 장치 (릴레이는 CS-20 소유)
-
-* 출입문 당 SIO2는 1개만 허용 (릴레이는 I/O 용): XPass D2와 동일한 XPass 2에 배선 필요
+:::
 
 
 ## 출입문 수정 {/* #editingDoors */}

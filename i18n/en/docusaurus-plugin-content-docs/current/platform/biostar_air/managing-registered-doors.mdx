@@ -118,11 +118,11 @@ Follow the steps below to add a new door in the BioStar Air portal.
 
 **Doors that use primary/secondary devices**
 
-* A primary device (XPass 2 or CoreStation 20) controls the door.
+* A primary device (BioStation 3, BioEntry W3, X-Station 2, XPass 2, or CoreStation 20) controls the door. For more information about the primary and secondary device configuration, see <DocLink docId='platform/biostar_air/add-secondary-device-to-reader#supported-combinations' />.
 
-* An XPass 2 configured as a primary device can be assigned to only one door, regardless of how many secondary devices or modules are assigned.
+* A device configured as a primary device can be assigned to only one door, regardless of how many secondary devices or modules are assigned.
 
-* An XPass 2 configured as a primary device can have up to 31 secondary devices assigned, and you can add a new door whose relay is controlled by a secondary Secure I/O 2 (SIO2).
+* A primary device can have up to 31 secondary devices assigned, and you can add a new door whose relay is controlled by a secondary Secure I/O 2 (SIO2).
 
 * You cannot create doors that use a CoreStation 20 (CS-20) with a Secure I/O 2 (SIO2).
 
@@ -130,17 +130,13 @@ Follow the steps below to add a new door in the BioStar Air portal.
 
 ### Door configuration limitations
 
-The following limitations apply to door configuration.
+There are limitations when you set up entry and exit devices for doors. For more information, see <DocLink docId='platform/biostar_air/add-secondary-device-to-reader#supported-combinations' />.
 
-* 1 XPass D2 + SIO2 (relay owned by SIO2)
+:::info
 
-* 1 XPass 2 + XPass D2 (relay owned by XPass 2)
+Only 1 Secure I/O 2 (SIO2) is allowed per door.
 
-* 2 XPass D2 (relay owned by XPass D2)
-
-* 1 or 2 OSDP/Wiegand devices (relay owned by CS-20)
-
-* Only one SIO2 is allowed per door (relay for I/O): it must be wired to the same XPass 2 as the XPass D2
+:::
 
 ## Edit doors {/* #editingDoors */}
 

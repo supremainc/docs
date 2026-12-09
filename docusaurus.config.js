@@ -243,6 +243,10 @@ const config = {
         {
           to: '/device/vionyx_webserver',
           from: '/docs/device/vionyx_webserver',
+        },
+        {
+          to: '/platform/biostar_air/add-secondary-device-to-reader',
+          from: '/platform/biostar_air/use-xp2-primary-device',
         }
       ]
     } ],

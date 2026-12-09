@@ -40,7 +40,7 @@ OpenEye 번호판 인식(License Plate Recognition, LPR)을 사용하면, OpenEy
 
 ## OpenEye 계정 연결 {/* #linking-openeye-account */}
 
-OWS 계정을 한 번 연결하면 BioStar Air에 다시 로그인해도 연결 상태가 유지됩니다.
+OWS 계정은 <Cmd sid='settings_menu' product='air' />에서 연결을 해제하기 전까지 계속 연결된 상태로 유지됩니다.
 
 1. 화면 왼쪽 사이드바에서 <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' />를 클릭하세요.
 
@@ -80,7 +80,7 @@ OWS 계정을 한 번 연결하면 BioStar Air에 다시 로그인해도 연결 
 
 ## 출입문에 카메라 할당 {/* #assigning-camera-to-door */}
 
-출입 이벤트와 영상을 연결하려면 출입문을 촬영하는 OpenEye 카메라를 출입문에 할당해야 합니다.
+BioStar Air에서 게이트를 출입문으로 등록하고 OpenEye LPR 카메라를 출입문에 할당하세요.
 
 1. 화면 왼쪽 사이드바에서 <Cmd sid='door_menu' product='air' /> → <Cmd sid='door_submenu' product='air' />을 클릭하세요.
 
@@ -92,7 +92,7 @@ OWS 계정을 한 번 연결하면 BioStar Air에 다시 로그인해도 연결 
 
    :::
 
-1. <Cmd sid='door_auxiliary_device' product='air' /> 섹션의 <Cmd sid='door_product_column6' product='air' /> 옵션에서 출입문을 촬영하는 OpenEye 카메라를 선택하세요.
+1. <Cmd sid='door_auxiliary_device' product='air' /> 섹션의 <Cmd sid='door_product_column6' product='air' /> 옵션에서 게이트를 촬영하는 OpenEye LPR 카메라를 선택하세요.
 
    <Image src='/img/air/bsair-video-assaign-camera-to-door.png' />
 
@@ -337,6 +337,32 @@ URL을 분실했거나 보안을 위해 토큰을 변경해야 할 때는 토큰
 :::caution
 
 토큰을 재발급하면 이전 URL은 즉시 사용할 수 없습니다. OpenEye의 주소를 바꾸기 전까지 번호판 인식으로 게이트를 열 수 없습니다.
+
+:::
+
+## 토큰 삭제 {/* #deleting-token */}
+
+OpenEye LPR 연동을 더 이상 사용하지 않거나 토큰이 유출되어 즉시 사용을 중단해야 할 때는 토큰을 삭제하세요.
+
+1. BioStar Air 화면 왼쪽 사이드바에서 <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' />를 클릭하세요.
+
+1. <Cmd sid='site_setting_qr_reader_tab' product='air' /> 탭을 클릭하세요.
+
+1. <Cmd sid='site_setting_video_management' product='air' />에서 <Cmd sid='lpr_settings' product='air' />을 클릭하세요.
+
+1. <Cmd sid='lpr_settings' product='air' /> 창에서 <Cmd sid='lpr_delete_token' product='air' /> 버튼을 클릭하세요.
+
+   <Image src='/img/air/bsair-settings-site-ows-set-lpr-delete-token.png' />
+
+1. 경고 메시지 창이 나타나면 내용을 확인하고 <Cmd sid='site_settings_confirm_btn' product='air' /> 버튼을 클릭하세요. 
+
+1. <Cmd sid='lpr_token' product='air' />과 <Cmd sid='lpr_full_address_url' product='air' /> 항목이 비워집니다. 변경 사항을 저장하려면 <Cmd sid='save_btn' product='air' /> 버튼을 클릭하거나 새 토큰을 생성하세요.
+
+:::caution
+
+* 토큰 삭제는 <Cmd sid='save_btn' product='air' /> 버튼을 클릭해야 적용됩니다. 저장하기 전까지는 기존 토큰이 그대로 유지됩니다.
+
+* 토큰을 삭제하면 OpenEye가 번호판 판독 결과를 BioStar Air로 보낼 수 없으므로 번호판 인식으로 게이트를 열 수 없습니다. 다시 사용하려면 새 토큰을 생성하고 OpenEye의 **Address**를 새 URL로 바꾸세요. 자세한 내용은 <DocLink inner='#generate-token-in-biostar-air' />을 참고하세요.
 
 :::
 

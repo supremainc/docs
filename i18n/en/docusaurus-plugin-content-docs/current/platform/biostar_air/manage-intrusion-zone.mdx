@@ -34,7 +34,7 @@ Before adding an intrusion zone, check the following.
 
   * Doors with one or more devices offline
 
-  * Doors whose device model or firmware version is not supported
+  * Doors whose device model is not supported or whose firmware is earlier than v2.14
 
 * **Arm/disarm permissions**: Create access levels in advance for users who arm or disarm.
 
@@ -191,11 +191,19 @@ Enroll a dedicated card to use when you start arming and disarming. You must enr
 
 1. Click <Cmd sid='add_btn' product='air' /> to the right of <Cmd sid='card' product='air' />.
 
-2. Select the card type (<Cmd sid='rf_card_type_csn' product='air' /> or <Cmd sid='rf_card_type_wiegand' product='air' />), and enter the card information.
+2. Select the card type (<Cmd sid='rf_card_type_csn' product='air' /> or <Cmd sid='rf_card_type_wiegand' product='air' />).
 
    <Image src='/img/air/bsair-zone-intrusion-alrm-disarm-add-card.png' className='none' width='70%' />
 
-3. To save the card information you entered, click <Cmd sid='save_btn' product='air' />.
+3. In <Cmd sid='newest_rf_card_text_device' product='air' />, select the device to scan the card with.
+
+4. Hold the card to the selected device, and in <Cmd sid='wiegand_card_id' product='air' />, click <Cmd sid='user_newest_button_read' product='air' />.
+
+5. Check the scanned card information.
+
+6. In <Cmd sid='rf_card_name' product='air' />, enter the card name.
+
+7. To save the card information you entered, click <Cmd sid='save_btn' product='air' />.
 
 :::note
 
@@ -227,7 +235,19 @@ Specify the devices to use for arming and disarming.
 
    * <Cmd sid='arm_type' product='air' />: Select the actions available on the selected device.
 
+     * <Cmd sid='arm' product='air' />: The device can only arm the zone.
+
+     * <Cmd sid='disarm' product='air' />: The device can only disarm the zone.
+
+     * <Cmd sid='arm_and_disarm' product='air' />: The device can both arm and disarm the zone.
+
    * <Cmd sid='input_type' product='air' />: Select the method to start arming and disarming.
+
+     * <Cmd sid='card' product='air' />: Arm or disarm by scanning a card.
+
+     * <Cmd sid='key' product='air' />: Arm or disarm by pressing a key on the device.
+
+     * <Cmd sid='card_or_key' product='air' />: Arm or disarm using either a card or a key.
 
 3. Click <Cmd sid='save_btn' product='air' />.
 
@@ -291,7 +311,7 @@ In the [BioStar Air Admin Portal](https://admin.biostarair.com), administrators 
 
 ### Arm and disarm from the app {/* #armDisarmFromApp */}
 
-An administrator can select an intrusion zone in the BioStar Air app to arm or disarm it. The app does not require RFID card authentication, and only master administrators and administrators can use it.
+An administrator can select an intrusion zone in the BioStar Air app to arm or disarm it. The app does not require RFID card authentication, and only Site Masters and Site Administrators can use it.
 
 <Columns>
 <Column className='width--40'>
@@ -325,14 +345,16 @@ The intrusion zone state changes based on the status signal from the alarm panel
 | <Cmd sid='zone_status_disarmed' product='air' /> | Normal, disarmed state | Disarm succeeds / Intrusion zone is first created | Arm succeeds → <Cmd sid='zone_status_armed' product='air' /> |
 | <Cmd sid='zone_status_armed' product='air' /> | Normal, armed state | Arm succeeds | Alarm triggered → <Cmd sid='zone_status_alarm' product='air' /> |
 | <Cmd sid='zone_status_alarm' product='air' /> | Alarm triggered while armed | An alarm is triggered while armed (for example, a door opens) | Clear the alarm in the Admin Portal → <Cmd sid='zone_status_armed' product='air' /><br />Disarm succeeds → <Cmd sid='zone_status_disarmed' product='air' /> |
-| <Cmd sid='zone_status_arm_error' product='air' /> | Arm failed state | Alarm panel or device does not respond<br />Firmware or user synchronization is in progress | Recovery → <Cmd sid='zone_status_armed' product='air' /><br />Disarm succeeds → <Cmd sid='zone_status_disarmed' product='air' /> |
-| <Cmd sid='zone_status_disarm_error' product='air' /> | Disarm failed state | Alarm panel or device does not respond<br />Firmware or user synchronization is in progress | Recovery → <Cmd sid='zone_status_disarmed' product='air' /><br />Arm succeeds → <Cmd sid='zone_status_armed' product='air' /> |
-| <Cmd sid='zone_status_alarm_activating_error' product='air' /> | Alarm activation failed on some devices | Some devices are offline, so the alarm command cannot be delivered | Recovery → <Cmd sid='zone_status_alarm' product='air' /> |
-| <Cmd sid='zone_status_alarm_clearing_error' product='air' /> | Alarm clearing failed on some devices | Some devices are offline, so the clear alarm command cannot be delivered | Recovery → Previous target state (<Cmd sid='zone_status_armed' product='air' /> or <Cmd sid='zone_status_disarmed' product='air' />) |
+| <Cmd sid='zone_status_arm_error' product='air' /> | Arm failed state | Alarm panel or device does not respond<br />Firmware or user synchronization is in progress | **Recovery** → <Cmd sid='zone_status_armed' product='air' /><br />Disarm succeeds → <Cmd sid='zone_status_disarmed' product='air' /> |
+| <Cmd sid='zone_status_disarm_error' product='air' /> | Disarm failed state | Alarm panel or device does not respond<br />Firmware or user synchronization is in progress | **Recovery** → <Cmd sid='zone_status_disarmed' product='air' /><br />Arm succeeds → <Cmd sid='zone_status_armed' product='air' /> |
+| <Cmd sid='zone_status_alarm_activating_error' product='air' /> | Alarm activation failed on some devices | Some devices are offline, so the alarm command cannot be delivered | **Recovery** → <Cmd sid='zone_status_alarm' product='air' /> |
+| <Cmd sid='zone_status_alarm_clearing_error' product='air' /> | Alarm clearing failed on some devices | Some devices are offline, so the clear alarm command cannot be delivered | **Recovery** → Previous target state (<Cmd sid='zone_status_armed' product='air' /> or <Cmd sid='zone_status_disarmed' product='air' />) |
 
 :::info
 
-In an error state, when a device comes back online or the task completes, the intrusion zone changes to the last requested target state (<Cmd sid='zone_status_armed' product='air' /> or <Cmd sid='zone_status_disarmed' product='air' />).
+* In an error state, when a device comes back online or the task completes, the intrusion zone changes to the last requested target state (<Cmd sid='zone_status_armed' product='air' /> or <Cmd sid='zone_status_disarmed' product='air' />).
+
+* **Recovered** means the device is back online or the task is complete.
 
 :::
 

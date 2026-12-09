@@ -24,7 +24,7 @@ BioStar Air Cloud API는 Bearer 토큰(JWT) 기반 인증을 사용합니다. AP
 
 | 환경 | Base URL | 설명 |
 | --- | --- | --- |
-| Demo(TEST) | [https://sp-demo-api.airfob.com/v1](https://sp-demo-api.airfob.com/v1) | 애플리케이션 유형을 'Demo'로 등록하면 데모 환경 사이트와 사이트 마스터 계정 정보를 csv 파일로 다운로드할 수 있습니다. |
+| Demo(TEST) | [https://sp-demo-api.airfob.com/v1](https://sp-demo-api.airfob.com/v1) | 애플리케이션 유형을 'Demo'로 등록하면 데모 환경 사이트와 사이트 마스터 계정 정보를 CSV 파일로 다운로드할 수 있습니다. |
 | Production (LIVE) | [https://sp-api.airfob.com/v1](https://sp-api.airfob.com/v1) | (**자동 라우팅**) 클라이언트 지역에 따라 글로벌 또는 EU 서버를 자동 선택합니다. |
 | ^ | [https://sp-a-api.airfob.com/v1](https://sp-a-api.airfob.com/v1) | (**글로벌 전용**) 글로벌 서버 환경으로 연결됩니다. |
 | ^ | [https://sp-e-api.airfob.com/v1](https://sp-e-api.airfob.com/v1) | (**EU 전용**) EU 서버 환경으로 연결됩니다. |
@@ -52,7 +52,7 @@ BioStar Air Cloud API는 Bearer 토큰(JWT) 기반 인증을 사용합니다. AP
 | --- | --- | --- |
 | <Cmd sid='api_credentials_api_host' product='air' /> | - | API를 호출할 서버 주소입니다. 예: `https://sp-api.airfob.com/v1` |
 | <Cmd sid='api_credentials_access_key' product='air' /> | `client_id` | API 키를 식별하는 값입니다. `bsa_ac_`로 시작합니다. |
-| <Cmd sid='api_credentials_secret_key' product='air' /> | `client_secret` | API 키를 생성하거나 재발급할 때 한 번만 표시되는 비밀 값입니다. |
+| <Cmd sid='api_credentials_secret_key' product='air' /> | `client_secret` | API 키를 생성하거나 보안 키를 재발급할 때 한 번만 표시되는 비밀 값입니다. |
 
 </div>
 
@@ -303,7 +303,7 @@ API 호출에서 `401` 오류가 반환되면 토큰을 한 번만 다시 발급
 
 :::info
 
-보안을 위해 `401` 오류 응답에는 구체적인 원인이 표시되지 않습니다. 인증 정보가 잘못되었을 때와 API 키가 비활성화되었을 때 같은 메시지가 반환됩니다. 사이트 관리자는 BioStar Air의 변경 로그에서 인증 실패 원인을 확인할 수 있습니다.
+보안을 위해 `401` 오류 응답에는 구체적인 원인이 표시되지 않습니다. 인증 정보가 잘못되었을 때와 API 키가 비활성화되었을 때 같은 메시지가 반환됩니다. 사이트 관리자는 BioStar Air의 <Cmd sid='audit_logs_submenu' product='air' />에서 인증 실패 원인을 확인할 수 있습니다.
 
 :::
 

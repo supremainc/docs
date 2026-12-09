@@ -1,7 +1,7 @@
 ---
 id: site-additional-settings
 title: 추가 기능 설정하기
-description: QR 코드 리더기, IP 카메라 및 OpenEye 비디오 관리 연동, 웹훅 등 BioStar Air의 확장 기능을 활성화하고 구성하는 방법을 안내합니다.
+description: IP 카메라 및 OpenEye 비디오 관리 연동, 웹훅 등 BioStar Air의 확장 기능을 활성화하고 구성하는 방법을 안내합니다.
 ---
 
 ONVIF 카메라 및 OpenEye 비디오 관리 연동, 외부 시스템으로의 이벤트 전송(웹훅) 등 사이트 운영에 필요한 확장 기능을 활성화하거나 비활성화할 수 있습니다.
@@ -12,38 +12,38 @@ ONVIF 카메라 및 OpenEye 비디오 관리 연동, 외부 시스템으로의 �
 
 * <Cmd sid='site_setting_video_management' product='air' />: BioStar Air와 비디오 감시를 통합합니다. 이 기능을 활성화한 후 드롭다운 목록에서 사이트에 사용할 비디오 서비스를 하나 선택하세요.
 
-   <Image src='/img/air/bsair-settings-site-additional-video.png' />
+  <Image src='/img/air/bsair-settings-site-additional-video.png' />
 
-   * <Cmd sid='site_setting_video_service_biostar' product='air' /> (Beta): BioStar Air와 호환되는 장치와 동일한 네트워크에 연결된 IP 카메라를 연동합니다. 이벤트 로그 재생 시간을 설정하려면 <Cmd sid='setting_label' product='air' /> 버튼을 클릭하세요. 자세한 내용은 <DocLink docId='platform/biostar_air/ip-camera-support-and-configuration' />를 참고하세요.
+  * <Cmd sid='site_setting_video_service_biostar' product='air' /> (Beta): BioStar Air와 호환되는 장치와 동일한 네트워크에 연결된 IP 카메라를 연동합니다. 이벤트 로그 재생 시간을 설정하려면 <Cmd sid='setting_label' product='air' /> 버튼을 클릭하세요. 자세한 내용은 <DocLink docId='platform/biostar_air/ip-camera-support-and-configuration' />를 참고하세요.
 
-   * <Cmd sid='site_setting_video_service_openeye' product='air' />: OpenEye Web Services (OWS)와 연동하여 출입 이벤트의 녹화 영상을 OpenEye에서 재생합니다. <Cmd sid='link_ows_account' product='air' /> 버튼을 클릭하여 OpenEye 계정을 연결하세요. 자세한 내용은 <DocLink docId='platform/biostar_air/openeye-vms-integration' />를 참고하세요.
+  * <Cmd sid='site_setting_video_service_openeye' product='air' />: OpenEye Web Services (OWS)와 연동하여 출입 이벤트의 녹화 영상을 OpenEye에서 재생합니다. <Cmd sid='link_ows_account' product='air' /> 버튼을 클릭하여 OpenEye 계정을 연결하세요. 자세한 내용은 <DocLink docId='platform/biostar_air/openeye-vms-integration' />를 참고하세요.
 
-   :::note
+  :::note
 
-   사이트당 하나의 비디오 서비스만 사용할 수 있습니다.
+  사이트당 하나의 비디오 서비스만 사용할 수 있습니다.
 
-   :::
+  :::
 
 * <Cmd sid='site_setting_webhook_title' product='air' />: 웹훅을 활성화하여 BioStar Air의 이벤트를 외부 시스템으로 전송할 수 있습니다. 이 기능을 활성화한 후 아래 필드를 구성하세요.
 
-   <Image src='/img/air/bsair-settings-site-additional-feature-webhook.png' />
+  <Image src='/img/air/bsair-settings-site-additional-feature-webhook.png' />
 
-   * <Cmd sid='site_setting_webhook_url' product='air' />: 이벤트를 수신할 외부 서버의 엔드포인트 주소를 입력하세요. 예: `https://example.com/webhook-endpoint`
+  * <Cmd sid='site_setting_webhook_url' product='air' />: 이벤트를 수신할 외부 서버의 엔드포인트 주소를 입력하세요. 예: `https://example.com/webhook-endpoint`
 
-   * <Cmd sid='site_setting_webhook_secret' product='air' />: 웹훅 요청이 신뢰할 수 있는 발신 서버에서 전송되었는지 검증하는 보안 토큰입니다. 발신 서버는 보안 키를 이용해 데이터 본문(Payload)을 SHA256으로 암호화하고, 헤더에 `X-Signature`로 전송합니다.
+  * <Cmd sid='site_setting_webhook_secret' product='air' />: 웹훅 요청이 신뢰할 수 있는 발신 서버에서 전송되었는지 검증하는 보안 토큰입니다. 발신 서버는 보안 키를 이용해 데이터 본문(Payload)을 SHA256으로 암호화하고, 헤더에 `X-Signature`로 전송합니다.
 
-   * <Cmd sid='site_setting_webhook_form_send_text' product='air' />: 웹훅이 올바르게 작동하는지 확인할 수 있습니다. 테스트 메시지를 전송하여 외부 서버가 요청을 수신하고 응답하는지 검증하세요.
+  * <Cmd sid='site_setting_webhook_form_send_text' product='air' />: 웹훅이 올바르게 작동하는지 확인할 수 있습니다. 테스트 메시지를 전송하여 외부 서버가 요청을 수신하고 응답하는지 검증하세요.
 
-   :::note
+  :::note
 
-   * 필요한 정보를 모두 입력했다면 <Cmd sid='save_btn' product='air' /> 버튼을 클릭하세요.
+  * 필요한 정보를 모두 입력했다면 <Cmd sid='save_btn' product='air' /> 버튼을 클릭하세요.
 
-   * 입력한 정보를 초기화하려면 <Cmd sid='new_button_reset' product='air' /> 버튼을 클릭하세요.
+  * 입력한 정보를 초기화하려면 <Cmd sid='new_button_reset' product='air' /> 버튼을 클릭하세요.
 
-   :::
+  :::
 
 :::info
 
-BioStar Air 2.14 버전 이상부터 <Cmd sid='site_setting_qr_label' product='air' /> 옵션은 개별 장치에서 설정할 수 있습니다.
+BioStar Air 2.14 버전 이상부터 <Cmd sid='site_setting_qr_label' product='air' /> 옵션은 개별 장치에서 설정할 수 있습니다. 자세한 내용은 <DocLink docId='platform/biostar_air/device-info-settings' />를 참고하세요.
 
 :::
