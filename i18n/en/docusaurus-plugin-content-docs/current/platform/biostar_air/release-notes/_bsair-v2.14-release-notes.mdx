@@ -14,7 +14,7 @@ Whether you are connecting existing security systems or planning a new installat
 
 ### OpenEye Integration
 
-BioStar Air now integrates with OpenEye Web Services to connect cloud-based video surveillance and access control.
+BioStar Air now integrates with **OpenEye Web Services** to connect cloud-based video surveillance and access control.
 
 Administrators can link cameras to doors and view live or recorded video alongside door events in BioStar Air. This provides visual context when reviewing access activity and reduces the need to switch between systems during an investigation.
 
@@ -32,27 +32,27 @@ With this update, you can:
 
 - Unlock BioStar Air doors from OpenEye.
 
-- Use license plate recognition (LPR) cameras to open parking gates through BioStar Air.
+- Use **License Plate Recognition (LPR)** cameras to open parking gates through BioStar Air.
 
 This gives customers a more connected workflow for reviewing events, checking activity at doors, and managing vehicle access.
 
 :::info
 
-For more information about OpenEye integration, see <DocLink docId='platform/biostar_air/openeye-vms-integration' />.
+For more information about **OpenEye integration**, see <DocLink docId='platform/biostar_air/openeye-vms-integration' />.
 
 :::
 
 ### Intrusion Zones
 
-BioStar Air now supports intrusion zones for connected alarm panels.
+BioStar Air now supports **intrusion zones** for connected alarm panels.
 
-Intrusion zones bring access control and alarm operation into the same user experience. Authorized users can arm and disarm connected alarm panels using BioStar Air readers and credentials, while administrators can manage zone permissions and monitor alarm status in BioStar Air.
+**Intrusion zones** bring access control and alarm operation into the same user experience. Authorized users can arm and disarm connected alarm panels using BioStar Air readers and credentials, while administrators can manage zone permissions and monitor alarm status in BioStar Air.
 
 Organizations retain the flexibility to choose an alarm system that fits their requirements and can often reuse suitable existing panels.
 
 With this update, administrators can:
 
-- Create intrusion zones and assign protected doors.
+- Create **intrusion zones** and assign protected doors.
 
 - Configure devices used to arm and disarm each zone.
 
@@ -70,7 +70,7 @@ Authorized users can also arm and disarm zones from the BioStar Air app. This re
 
 * Available reader-based arm and disarm methods depend on the reader model. On-screen operation is supported on X-Station 2 and BioStation 3.
 
-* For more information about managing intrusion zones, see <DocLink docId='platform/biostar_air/manage-intrusion-zone' />.
+* For more information about managing **intrusion zones**, see <DocLink docId='platform/biostar_air/manage-intrusion-zone' />.
 
 * For more information about wiring an alarm panel to the CS-20, see <DocLink docId='platform/biostar_air/wiring-alarm-panel-to-cs20' />.
 
@@ -80,7 +80,7 @@ Authorized users can also arm and disarm zones from the BioStar Air app. This re
 
 ### API Keys and Secrets
 
-BioStar Air now supports API keys and secrets for dedicated integration access.
+BioStar Air now supports **API keys** and **secret keys** for dedicated integration access.
 
 Previously, integrations required separate administrator accounts. With this update, integrations can use dedicated credentials with site-scoped access and predefined permissions.
 
@@ -100,13 +100,13 @@ This gives customers and developers a more manageable way to connect BioStar Air
 
 :::info
 
-For more information about managing API keys and secret keys, see <DocLink docId='platform/biostar_air/site-api-credentials' />.
+For more information about managing **API keys** and **secret keys**, see <DocLink docId='platform/biostar_air/site-api-credentials' />.
 
 :::
 
 ### Distributed Architecture Improvements
 
-BioStar Air now supports more reader models in its distributed architecture, expanding the options available when planning entry and exit reader installations.
+BioStar Air now supports BioStation 3, BioEntry W3, and X-Station 2 as primary devices, and XPass 2 and X-Station 2 as secondary devices, expanding the options available when planning entry and exit reader installations.
 
 A primary reader connects to the network through Ethernet, while a secondary reader connects to it through RS-485. This allows the two readers to share one Ethernet connection, reducing network cabling and switch-port requirements.
 
@@ -126,20 +126,26 @@ This expands the range of installations that can use distributed architecture an
 
 Updated X-Station 2 firmware adds capabilities already available on other BioStar Air-compatible readers.
 
-The update adds Anti-Passback, custom card formats, and local synchronization of user and access data. This makes X-Station 2 easier to include in installations that use these capabilities across multiple reader models.
+The update adds **Anti-Passback**, **custom card formats**, and **local synchronization of user and access data**. This makes X-Station 2 easier to include in installations that use these capabilities across multiple reader models.
 
 With this update, X-Station 2 supports:
 
-- Anti-Passback enforcement.
+- **Anti-Passback** enforcement.
 
-- Custom card formats.
+- **Custom card formats**.
 
-- Local synchronization of user and access data.
+- **Local synchronization of user and access data**.
 
 This gives customers more consistent functionality across their readers and greater flexibility when choosing devices for different doors.
 
 :::info
 
-X-Station 2 must be updated to the new firmware to use these capabilities.
+X-Station 2 must be updated to firmware v2.14 to use these capabilities.
 
 :::
+
+### Notes on Firmware and App Upgrades
+
+* Intrusion zones and the new primary/secondary combinations require device firmware v2.14
+
+* Arming/disarming from the app requires the latest BioStar Air app.

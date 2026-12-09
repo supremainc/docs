@@ -16,7 +16,7 @@ For more information about obtaining an access token, see <DocLink docId='platfo
 
 Limit your API integration to the scope below whenever possible.
 
-* User lifecycle management (create/update/delete)
+* User lifecycle management (create/update/suspend)
 
 * Credential management (mobile, RF card, biometric)
 
@@ -50,7 +50,7 @@ Always include a Bearer token in the `Authorization` header.
 
   > e.g., RF card, mobile, LinkPass
 
-* A token issued with an API key uses the permission scope (role) set for that API key. To create or update users, use an API key with a role that allows that action.
+* A token issued with an API key uses the permission scope (role) set for that API key. To create, update, or suspend users, use an API key with the Operator role or higher.
 
 :::
 

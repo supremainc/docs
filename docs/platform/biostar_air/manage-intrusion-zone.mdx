@@ -34,7 +34,7 @@ description: BioStar Air에서 CS-20과 연결한 알람 패널로 경비 구역
 
   * 장치가 하나 이상 오프라인인 출입문
 
-  * 장치 모델이나 펌웨어 버전을 지원하지 않는 출입문
+  * 출입문에 등록된 장치가 미지원 모델이거나 펌웨어 2.14 버전 이전인 경우
 
 * **경비 설정 및 해제 권한**: 경비를 설정하거나 해제할 사용자에게 부여할 출입 레벨을 미리 만들어 두세요.
 
@@ -191,9 +191,17 @@ BioStar Air는 릴레이로 명령을 보낸 뒤 **Supervised Input**으로 알�
 
 1. <Cmd sid='card' product='air' /> 항목 오른쪽의 <Cmd sid='add_btn' product='air' /> 버튼을 클릭하세요.
 
-1. 카드 종류(<Cmd sid='rf_card_type_csn' product='air' /> 또는 <Cmd sid='rf_card_type_wiegand' product='air' />)를 선택하고 카드 정보를 입력하세요.
+1. 카드 종류(<Cmd sid='rf_card_type_csn' product='air' /> 또는 <Cmd sid='rf_card_type_wiegand' product='air' />)를 선택하세요.
 
    <Image src='/img/air/bsair-zone-intrusion-alrm-disarm-add-card.png' className='none' width='70%' />
+
+1. <Cmd sid='newest_rf_card_text_device' product='air' />에서 카드를 스캔할 장치를 선택하세요.
+
+1. 선택한 장치에 카드를 대고, <Cmd sid='wiegand_card_id' product='air' />의 <Cmd sid='user_newest_button_read' product='air' />를 클릭하세요.
+
+1. 스캔한 카드 정보를 확인하세요.
+
+1. <Cmd sid='rf_card_name' product='air' />에서 카드 이름을 입력하세요.
 
 1. 입력한 카드 정보를 저장하려면 <Cmd sid='save_btn' product='air' /> 버튼을 클릭하세요.
 
@@ -227,7 +235,19 @@ XP2-GKDPB나 XPD2-GKDB 장치에서는 카드 대신 PIN을 사용할 수 있습
 
    * <Cmd sid='arm_type' product='air' />: 선택한 장치로 할 수 있는 작업을 선택하세요.
 
+     - <Cmd sid='arm' product='air' />: 장치로 구역의 경비 설정만 할 수 있습니다.
+
+     - <Cmd sid='disarm' product='air' />: 장치로 구역의 경비 해제만 할 수 있습니다.
+
+     - <Cmd sid='arm_and_disarm' product='air' />: 장치로 구역의 경비 설정과 해제를 모두 할 수 있습니다.
+
    * <Cmd sid='input_type' product='air' />: 경비 설정 및 해제를 시작하는 방식을 선택하세요.
+
+      - <Cmd sid='card' product='air' />: 카드를 스캔해 경비를 설정하거나 해제합니다.
+
+      - <Cmd sid='key' product='air' />: 장치의 키를 눌러 경비를 설정하거나 해제합니다.
+
+      - <Cmd sid='card_or_key' product='air' />: 카드나 키 중 하나를 사용해 경비를 설정하거나 해제합니다.
 
 1. <Cmd sid='save_btn' product='air' /> 버튼을 클릭하세요.
 
@@ -291,7 +311,7 @@ XP2-GKDPB나 XPD2-GKDB 장치에서는 카드 대신 PIN을 사용할 수 있습
 
 ### 앱에서 경비 설정 및 해제 {/* #armDisarmFromApp */}
 
-관리자는 BioStar Air 앱에서 경비 구역을 선택해 경비를 설정하거나 해제할 수 있습니다. 앱에서는 RFID 카드 인증이 필요하지 않으며, 사이트 마스터와 관리자만 사용할 수 있습니다.
+관리자는 BioStar Air 앱에서 경비 구역을 선택해 경비를 설정하거나 해제할 수 있습니다. 앱에서는 RFID 카드 인증이 필요하지 않으며, 사이트 마스터(Site Masters)와 사이트 관리자(Site Administrators)만 사용할 수 있습니다.
 
 <Columns>
 <Column className='width--40'>
@@ -325,14 +345,16 @@ XP2-GKDPB나 XPD2-GKDB 장치에서는 카드 대신 PIN을 사용할 수 있습
 | <Cmd sid='zone_status_disarmed' product='air' /> | 경비가 해제된 정상 상태 | 경비 해제 성공 / 경비 구역을 처음 만들었을 때 | 경비 설정 성공 → <Cmd sid='zone_status_armed' product='air' /> |
 | <Cmd sid='zone_status_armed' product='air' /> | 경비가 설정된 정상 상태 | 경비 설정 성공 | 알람 발생 → <Cmd sid='zone_status_alarm' product='air' /> |
 | <Cmd sid='zone_status_alarm' product='air' /> | 경비 중에 알람이 발생한 상태 | 경비 중에 알람 발생(예: 출입문 열림) | 관리자 포털에서 알람 해제 → <Cmd sid='zone_status_armed' product='air' /><br />경비 해제 성공 → <Cmd sid='zone_status_disarmed' product='air' /> |
-| <Cmd sid='zone_status_arm_error' product='air' /> | 경비 설정에 실패한 상태 | 알람 패널 또는 장치 응답 실패<br />펌웨어 또는 사용자 동기화 진행 중 | 복구 → <Cmd sid='zone_status_armed' product='air' /><br />경비 해제 성공 → <Cmd sid='zone_status_disarmed' product='air' /> |
-| <Cmd sid='zone_status_disarm_error' product='air' /> | 경비 해제에 실패한 상태 | 알람 패널 또는 장치 응답 실패<br />펌웨어 또는 사용자 동기화 진행 중 | 복구 → <Cmd sid='zone_status_disarmed' product='air' /><br />경비 설정 성공 → <Cmd sid='zone_status_armed' product='air' /> |
-| <Cmd sid='zone_status_alarm_activating_error' product='air' /> | 일부 장치에서 알람을 활성화하지 못한 상태 | 일부 장치가 오프라인이라 알람 명령을 전달하지 못함 | 복구 → <Cmd sid='zone_status_alarm' product='air' /> |
-| <Cmd sid='zone_status_alarm_clearing_error' product='air' /> | 일부 장치에서 알람을 해제하지 못한 상태 | 일부 장치가 오프라인이라 알람 해제 명령을 전달하지 못함 | 복구 → 이전 목표 상태(<Cmd sid='zone_status_armed' product='air' /> 또는 <Cmd sid='zone_status_disarmed' product='air' />) |
+| <Cmd sid='zone_status_arm_error' product='air' /> | 경비 설정에 실패한 상태 | 알람 패널 또는 장치 응답 실패<br />펌웨어 또는 사용자 동기화 진행 중 | **복구** → <Cmd sid='zone_status_armed' product='air' /><br />경비 해제 성공 → <Cmd sid='zone_status_disarmed' product='air' /> |
+| <Cmd sid='zone_status_disarm_error' product='air' /> | 경비 해제에 실패한 상태 | 알람 패널 또는 장치 응답 실패<br />펌웨어 또는 사용자 동기화 진행 중 | **복구** → <Cmd sid='zone_status_disarmed' product='air' /><br />경비 설정 성공 → <Cmd sid='zone_status_armed' product='air' /> |
+| <Cmd sid='zone_status_alarm_activating_error' product='air' /> | 일부 장치에서 알람을 활성화하지 못한 상태 | 일부 장치가 오프라인이라 알람 명령을 전달하지 못함 | **복구** → <Cmd sid='zone_status_alarm' product='air' /> |
+| <Cmd sid='zone_status_alarm_clearing_error' product='air' /> | 일부 장치에서 알람을 해제하지 못한 상태 | 일부 장치가 오프라인이라 알람 해제 명령을 전달하지 못함 | **복구** → 이전 목표 상태(<Cmd sid='zone_status_armed' product='air' /> 또는 <Cmd sid='zone_status_disarmed' product='air' />) |
 
 :::info
 
-오류 상태에서 장치가 다시 온라인이 되거나 작업이 완료되면, 경비 구역은 마지막으로 요청한 목표 상태(<Cmd sid='zone_status_armed' product='air' /> 또는 <Cmd sid='zone_status_disarmed' product='air' />)로 변경됩니다.
+* 오류 상태에서 장치가 다시 온라인이 되거나 작업이 완료되면, 경비 구역은 마지막으로 요청한 목표 상태(<Cmd sid='zone_status_armed' product='air' /> 또는 <Cmd sid='zone_status_disarmed' product='air' />)로 변경됩니다.
+
+* **복구**는 장치가 다시 온라인 상태가되거나 작업이 완료된 상태를 의미합니다.
 
 :::
 

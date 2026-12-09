@@ -7,7 +7,7 @@ keywords: [BioStar Air, 출입 통제, 장치 호환성]
 
 BioStar Air는 분산형 및 중앙 집중식 접근 제어 아키텍처 모두를 지원하는 유연한 기기 관리를 제공합니다. 클라우드를 통해 기기를 등록, 구성, 모니터링, 업데이트, 운영할 수 있으며, 각 사이트(Site)의 출입문, 배선, 보안 요구사항에 맞는 최적의 구성을 선택할 수 있습니다.
 
-사이트(Site)에서는 클라우드에 직접 연결되는 엣지 장치를 사용하거나, RS-485 또는 Wiegand를 통해 리더 장치를 관리하는 제어 패널을 사용할 수 있습니다. 두 아키텍처는 동일한 사이트 내에서 함께 구성할 수 있어, 신규 설치, 바이오메트릭 출입 제어, 중앙 집중식 패널 기반 구성 등 다양한 환경을 지원합니다.
+사이트(Site)에서는 클라우드에 직접 연결되는 엣지 장치를 사용하거나, RS-485 또는 Wiegand를 통해 리더 장치를 관리하는 제어 패널을 사용할 수 있습니다. 두 아키텍처는 동일한 사이트 내에서 함께 구성할 수 있어, 신규 설치, 바이오메트릭 출입 제어, 기존 시스템 개선(Retrofit), 중앙 집중식 패널 기반 구성 등 다양한 환경을 지원합니다.
 
 
 
@@ -17,9 +17,15 @@ BioStar Air는 다양한 출입 통제 장치와 호환되며, 슈프리마 장�
 
 <Image src='/img/common/bsair-cloud-architecture.webp' alone />
 
+:::info
+
+마스터 및 슬레이브 장치 구성에 대한 자세한 내용은 <DocLink docId='platform/biostar_air/add-secondary-device-to-reader' />를 참고하세요.
+
+:::
+
 ### 리더 장치
 
-* **XPass 2** (MDPB, GDPB, GKDPB)
+* **XPass 2** (MDPB, MAPB, GDPB, GKDPB)
 
 * **X-Station 2** (DPB, APB)
 
