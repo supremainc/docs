@@ -24,15 +24,15 @@
 
 1. 장치에서 사용자를 등록하거나 편집하세요. 아래와 같이 모니터링 로그에서 사용자 업데이트 성공 로그를 확인할 수 있습니다.
 
-   * User update succeeded (BioStar): 서버에서 장치로 데이터를 동기화하여 발생한 사용자 업데이트 이벤트입니다.
+   * <Cmd sid='eventType.8704' product='2' /> (BioStar): 서버에서 장치로 데이터를 동기화하여 발생한 사용자 업데이트 이벤트입니다.
 
-   * User update succeeded (Device): 장치 측에서 발생한 사용자 업데이트 이벤트입니다.
+   * <Cmd sid='eventType.8704' product='2' /> (Device): 장치 측에서 발생한 사용자 업데이트 이벤트입니다.
 
    <Image src='/img/how-to/device_enrolled.jpg' width='1000' alone />
 
 :::info
 
-* 서버가 데이터베이스 업데이트에 실패하면 'Fail to save to the server DB' 이벤트가 발생할 수 있습니다. 이때 업데이트된 사용자 데이터는 장치 측에만 반영됩니다.
+* 서버가 데이터베이스 업데이트에 실패하면 <Cmd sid='eventType.49152' product='2' /> 이벤트가 발생할 수 있습니다. 이때 업데이트된 사용자 데이터는 장치 측에만 반영됩니다.
 
 * 이 기능을 많이 사용하여 사용자 업데이트 로그가 대량으로 생성되면 서버 응답 속도에 영향을 줄 수 있습니다.
 

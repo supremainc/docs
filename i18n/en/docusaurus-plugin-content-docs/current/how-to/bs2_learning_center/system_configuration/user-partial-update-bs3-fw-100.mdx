@@ -46,7 +46,7 @@ ONLY below user information is effective. Exception: **Batch Edit** all synchron
 
    <Image src='/img/how-to/supports_user_information_partial_update_biostation_3_firmware_version_1.0.0_and_above_3.png' width='500' alone />
 
-1. Add new user information, in this case, fingerprint will be added as a new credential.
+1. Add new user information. In this case, fingerprint will be added as a new credential.
 
    <Image src='/img/how-to/supports_user_information_partial_update_biostation_3_firmware_version_1.0.0_and_above_4.jpg' width='500' alone />
 
@@ -60,14 +60,14 @@ ONLY below user information is effective. Exception: **Batch Edit** all synchron
 
 ## Newly added logs for user information partial update
 
-* User partial update failed.
+* <Cmd sid='eventType.10752' product='2' />
 
-* User partial update failed (User does not exist)
+* <Cmd sid='eventType.10756' product='2' />
 
-* User partial update failed (Exceeded max credential count)
+* <Cmd sid='eventType.10755' product='2' />
 
-* User partial update failed (Different fingerprint template format)
+* <Cmd sid='eventType.10754' product='2' />
 
-* User partial update failed (Visual face extraction failed)
+* <Cmd sid='eventType.10753' product='2' />
 
 The above logs could be found & Searched in **BioStar 2** → **Monitoring** on both Event log and Real-time log.

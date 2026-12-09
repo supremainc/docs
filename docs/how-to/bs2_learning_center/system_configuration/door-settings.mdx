@@ -26,7 +26,7 @@
 
    * **출입문 센서**를 사용하여 출입문 상태를 모니터링할 수 있습니다. BioStar 2 시스템 관리자나 사용자는 센서 감지를 통해 출입문이 열려 있는지 닫혀 있는지 실제 상태를 알 수 있습니다. 또한 예상치 못한 출입문 상태에 대해 알람을 발생시킬 수도 있습니다.
 
-   * BioStar 2 출입문 설정에서 출입문 센서를 설정하고 출입문에 출입문 상태 센서를 배선할 것을 적극 권장합니다. **Door unlocked** 로그 없이 **Door opened** 로그가 감지되면 BioStar 2 소프트웨어나 BioStar 2 제품에서 **Forced door opened** 로그를 생성하며, 추가로 **Forced door open alarmed**를 생성하여 사용자에게 알릴 수 있습니다.
+   * BioStar 2 출입문 설정에서 출입문 센서를 설정하고 출입문에 출입문 상태 센서를 배선할 것을 적극 권장합니다. <Cmd sid='eventType.20480' product='2' /> 로그 없이 <Cmd sid='eventType.20992' product='2' /> 로그가 감지되면 BioStar 2 소프트웨어나 BioStar 2 제품에서 <Cmd sid='eventType.21504' product='2' /> 로그를 생성하며, 추가로 <Cmd sid='eventType.22016' product='2' /> 로그를 생성하여 사용자에게 알릴 수 있습니다.
 
    * 출입문에 장치를 추가하면 장치의 인증 모드가 **출입 불가**로 바뀝니다.
 
@@ -42,11 +42,11 @@
 
    <Image src='/img/how-to/35.png' width='900' alone />
 
-   예: 출입문의 장시간 열림 알람 설정. 이 설정을 사용하면 출입문 열림 상태가 장시간 열림 시간보다 오래 지속될 때 Held door open alarmed 로그가 생성됩니다.
+   예: 출입문의 장시간 열림 알람 설정. 이 설정을 사용하면 출입문 열림 상태가 장시간 열림 시간보다 오래 지속될 때 <Cmd sid='eventType.22528' product='2' /> 로그가 생성됩니다.
 
    <Image src='/img/how-to/heldopen_alarm_01.png' width='1000' alone />
 
-   예: 출입문의 강제 열림 알람 설정. 이 설정을 사용하면 사용자 인증, 설정된 퇴실 버튼 누름, BioStar 2의 열림 버튼 클릭 등으로 일반적으로 생성되는 Door unlocked 로그 없이 Door opened 로그가 감지될 때 Forced door open alarmed 로그가 생성됩니다.
+   예: 출입문의 강제 열림 알람 설정. 이 설정을 사용하면 사용자 인증, 설정된 퇴실 버튼 누름, BioStar 2의 열림 버튼 클릭 등으로 일반적으로 생성되는 <Cmd sid='eventType.20480' product='2' /> 로그 없이 <Cmd sid='eventType.20992' product='2' /> 로그가 감지될 때 <Cmd sid='eventType.22016' product='2' /> 로그가 생성됩니다.
 
    <Image src='/img/how-to/forcedopen_alarm_02.png' width='1000' alone />
 

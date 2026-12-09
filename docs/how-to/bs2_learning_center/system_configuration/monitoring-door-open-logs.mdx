@@ -10,7 +10,7 @@
 
    * BioLite N2 버전 1.5.0
 
-이전 버전의 BioStar 2에서는 모니터링 메뉴의 이벤트 로그와 실시간 로그 모두에서 출입문 열림 로그가 **Door unlocked**로만 표시되었습니다.
+이전 버전의 BioStar 2에서는 모니터링 메뉴의 이벤트 로그와 실시간 로그 모두에서 출입문 열림 로그가 <Cmd sid='eventType.20480' product='2' />로만 표시되었습니다.
 
 <Image src='/img/how-to/improved_door_open_logs_1.png' width='1000' alone />
 
@@ -18,11 +18,11 @@
 
 **새로 추가된 출입문 열림 로그**
 
-* Door open requested by exit button
+* <Cmd sid='eventType.18944' product='2' />
 
-* Door open requested by the operator
+* <Cmd sid='eventType.19200' product='2' />
 
-* Door open requested by exit button (Relay does not activate)
+* <Cmd sid='eventType.18945' product='2' />
 
 이제 BioStar 2 버전 2.9.0에서는 출입문 열림 로그를 상세하게 제공합니다. 상세한 출입문 열림 로그는 모니터링 메뉴의 이벤트 로그와 실시간 로그에서 모두 확인할 수 있습니다. 또한 이러한 상세 출입문 열림 이벤트를 트리거 & 액션과 이미지 로그에 추가할 수 있습니다.
 
@@ -36,9 +36,9 @@
 
 ### 모니터링 메뉴의 이벤트 로그와 실시간 로그에서 확인할 수 있는 신규 로그
 
-* Door open request by exit button
+* <Cmd sid='eventType.18944' product='2' />
 
-* Door open request by the operator
+* <Cmd sid='eventType.19200' product='2' />
 
    운영자가 BioStar 2 출입문 상태 메뉴에서 열림 버튼을 클릭하면 출입문 열림 시간은 출입문의 열림 시간 설정을 그대로 사용합니다.
 
@@ -46,10 +46,10 @@
 
    <Image src='/img/how-to/improved_door_open_logs_4.png' width='1000' alone />
 
-   BioStar 2 버전 2.9.0(신규 로그 **Door unlock requested by operator**가 표시됨)
+   BioStar 2 버전 2.9.0(신규 로그 <Cmd sid='eventType.24068' product='2' />가 표시됨)
 
    <Image src='/img/how-to/improved_door_open_logs_5.png' width='600' alone />
 
-* Door open request by exit button (Relay does not activate)
+* <Cmd sid='eventType.18945' product='2' />
 
    릴레이를 동작시키지 **않는** 퇴실 버튼의 경우입니다.
