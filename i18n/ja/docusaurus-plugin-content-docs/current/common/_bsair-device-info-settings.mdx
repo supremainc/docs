@@ -44,11 +44,11 @@
 
 * <Cmd sid='keypad_use_rf_card_number' product='air' />：RFカード番号をキーパッドで入力して使用できます。
 
-   :::note
+  :::note
 
-   この機能はキーパッドをサポートする**XP2-GKDPB**モデルのみで利用できます。
+  この機能はキーパッドをサポートする**XP2-GKDPB**モデルのみで利用できます。
 
-   :::
+  :::
 
 </Include>
 
@@ -62,13 +62,13 @@
 
 * <Cmd sid='device_editable_fields_qr_reader' product='air' />：デバイスにRS‑485のQRリーダーが接続されていることを確認できます。
 
-   :::note
+  :::note
 
   * QRリーダーを該当デバイスと接続して使用する場合、他のRS-485デバイスを使用できません。
 
   * SIO2を使用する場合、その出入り口に接続されているデバイスでQRリーダーを使用できません。
 
-   :::
+  :::
 
 </Include>
 
@@ -120,11 +120,11 @@
 
 * <Cmd sid='device_card_field_data_reading_method' product='air' />：CSN（デフォルト）または Wiegand 形式を選択できます。
 
-   :::note
+  :::note
 
-   Wiegand形式には5つの基本形式が含まれています。 <Cmd sid='settings_menu' product='air' /> → <Cmd sid='card_format_submenu' product='air' /> で、さらに多くの形式を追加できます。カスタムカード形式の設定の詳細は <DocLink docId='platform/biostar_air/custom-wiegand-card-formats' /> を参照してください。
+  Wiegand形式には5つの基本形式が含まれています。 <Cmd sid='settings_menu' product='air' /> → <Cmd sid='card_format_submenu' product='air' /> で、さらに多くの形式を追加できます。カスタムカード形式の設定の詳細は <DocLink docId='platform/biostar_air/custom-wiegand-card-formats' /> を参照してください。
 
-   :::
+  :::
 
 </Include>
 
@@ -152,9 +152,11 @@ Wiegandカードとして、<Cmd sid='device_card_wiegand_card_iclass' product='
 
 デバイスのネットワーク設定を変更できます。
 
+#### <Cmd sid='device_bs3_network_tcp_ip' product='air' className='normal' />
+
 * <Cmd sid='device_editable_fields_use_dhcp' product='air' />：デバイスがIPアドレスを自動的に取得するように設定できます。
 
-   ネットワーク設定を手動で構成するには、<Cmd sid='device_editable_fields_use_dhcp' product='air' /> オプションを無効にして次のフィールドに入力します。
+  ネットワーク設定を手動で構成するには、<Cmd sid='device_editable_fields_use_dhcp' product='air' /> オプションを無効にして次のフィールドに入力します。
 
   * <Cmd sid='device_editable_fields_ip_address' product='air' />
 
@@ -164,7 +166,47 @@ Wiegandカードとして、<Cmd sid='device_card_wiegand_card_iclass' product='
 
   * <Cmd sid='device_editable_fields_subnet_mask' product='air' />
 
+#### <Cmd sid='cameras_list_column_serial' product='air' className='normal' />
+
+RS-485通信方式で接続されたデバイスのモードと伝送速度を設定できます。
+
+* <Cmd sid='device_xpass2_rs485' product='air' />：RS-485モードを設定してください。
+
+* <Cmd sid='device_xpass2_rs485_baudrate' product='air' />：RS-485の伝送速度を設定してください。マスターデバイスとスレーブデバイスの伝送速度は同一である必要があります。
+
+:::info
+
+マスターおよびスレーブデバイスの構成の詳細は <DocLink docId='platform/biostar_air/add-secondary-device-to-reader' />をご覧ください。
+
+:::
+
 </Xclude>
+
+<Include type={props.type} ref='bs3'>
+
+#### <Cmd sid='device_bs3_network_wlan' product='air' className='normal' />
+
+デバイスの無線LAN設定を構成できます。
+
+* <Cmd sid='device_bs3_network_use_wlan' product='air' />：無線LAN機能をオンまたはオフにしてください。
+
+* <Cmd sid='device_bs3_network_operation' product='air' />：デバイスが無線ネットワークに接続する方式を選択してください。
+
+* <Cmd sid='device_bs3_network_authorization_type' product='air' />：無線ネットワークに接続する際に使用する認証方式を選択してください。
+
+* <Cmd sid='device_bs3_network_authorization_key' product='air' />：無線ネットワークへの接続に必要なキー（パスワード）を入力してください。
+
+* <Cmd sid='device_bs3_network_ssid' product='air' />：接続する無線ネットワークの名前（SSID）を入力してください。英字、数字、特殊記号を組み合わせて最大32文字まで入力できます。英字は大文字/小文字を区別します。
+
+* <Cmd sid='device_bs3_network_encryption_type' product='air' />：無線ネットワークで送受信するデータを暗号化する方式を選択してください。選択した <Cmd sid='device_bs3_network_authorization_type' product='air' />によって使用できる暗号化方式が異なります。
+
+:::info
+
+無線LANはBS3-APWBモデルでのみ使用できます。
+
+:::
+
+</Include>
 
 <Include type={props.type} ref='cs-20'>
 
@@ -189,14 +231,6 @@ Wiegandカードとして、<Cmd sid='device_card_wiegand_card_iclass' product='
 * <Cmd sid='device_cs20_baud_rate' product='air' />は独立して別の速度を設定でき、既定値は`115200`です。
 
 :::
-
-</Include>
-
-<Include type={props.type} ref='xpass2'>
-
-* <Cmd sid='device_xpass2_rs485' product='air' />：装置をマスターモードに設定して、XPass D2を補助装置として追加できます。
-
-* <Cmd sid='device_xpass2_rs485_baudrate' product='air' />：装置と補助装置間のシリアル通信速度を設定できます。
 
 </Include>
 
@@ -288,11 +322,11 @@ Supervised InputポートをInputポートとして使用するよう設定で�
 
 * <Cmd sid='new_layout_nav_title_authentication_auth_timeout' product='air' />：設定した時間内にクレデンシャルを認証できない場合、認証は失敗します。
 
-   :::note
+  :::note
 
-   この機能は **XP2-GKDPB** モデルでのみ利用できます。
+  この機能は **XP2-GKDPB** モデルでのみ利用できます。
 
-   :::
+  :::
 
 </Include>
 
@@ -348,10 +382,6 @@ Supervised InputポートをInputポートとして使用するよう設定で�
 
   * <Cmd sid='new_layout_device_bew3_block_8_4_value3' product='air' />：デバイスをマスク着用の確認または体温測定専用としてのみ使用できます。この場合、認証に関係なく、マスクを着用しているか基準温度以下のユーザーはすべて入場できます。
 
-* <Cmd sid='bs3_qr_barcode_toogle1' product='air' />：デバイスのカメラによるQR/バーコード認証の使用可否を設定できます。
-
-* <Cmd sid='bs3_qr_barcode_toogle2' product='air' />：付与した CSN カードまたは Wiegand カードと同じデータを持つ QR コードで認証できるように設定できます。この機能を使用するには、<Cmd sid='bs3_qr_barcode_toogle1' product='air' /> オプションを有効にする必要があります。
-
 :::info
 
 顔以外のクレデンシャルを使用する際は、主に「前」と「後」が重要です。
@@ -360,11 +390,31 @@ Supervised InputポートをInputポートとして使用するよう設定で�
 
 </Include>
 
+<Include type={props.type} ref='bs3,xs2'>
+
+---
+
+### <Cmd sid='qr_barcode' product='air' className='normal' />
+
+デバイスのQR/バーコード認証に関する設定を変更できます。
+
+* <Cmd sid='bs3_qr_barcode_toogle1' product='air' />：デバイスのカメラによるQR/バーコード認証の使用可否を設定できます。
+
+* <Cmd sid='bs3_qr_barcode_toogle2' product='air' />：付与した CSN カードまたは Wiegand カードと同じデータを持つ QR コードで認証できるように設定できます。この機能を使用するには、<Cmd sid='bs3_qr_barcode_toogle1' product='air' /> オプションを有効にする必要があります。
+
+</Include>
+
+<Include type={props.type} ref='xs2'>
+
+* <Cmd sid='device_qr_barcode_label_scan_timeout' product='air' />：デバイスがQR/バーコード認証を行う際、設定した時間内に認証が完了しない場合は認証に失敗します。
+
+</Include>
+
 <Xclude type={props.type} ref='cs-20'>
 
 ---
 
-### <Cmd sid='new_layout_nav_title_tna' product='air' className='normal' />(Time & Attendance, T&A) {/* #tna */}
+### <Cmd sid='new_layout_nav_title_tna' product='air' className='normal' /> {/* #tna */}
 
 この機能を有効にすると、<Cmd sid='device_edit_tna_event_label' product='air' className='bold' /> が **イベントログ** に記録され、<Cmd sid='tna_report' product='air' className='bold' /> に使用されます。
 
@@ -376,11 +426,11 @@ Supervised InputポートをInputポートとして使用するよう設定で�
 
   * <Cmd sid='device_edit_tna_mode_option2' product='air' />：画面に勤怠キーを表示し、認証時にユーザーが勤怠イベントを選択できます。
 
-     :::note
+    :::note
 
     <Cmd sid='device_edit_tna_mobile_required_label' product='air' />オプションを有効にすると、ユーザーが認証する際に必ず勤怠イベントを登録する必要があります。
 
-     :::
+    :::
 
   </Include>
 
@@ -440,11 +490,11 @@ Supervised InputポートをInputポートとして使用するよう設定で�
 
   * <Cmd sid='device_bs3_sound_home_screen_txt3' product='air' />：管理者が入力した内容をホーム画面に表示できます。
 
-   :::note
+  :::note
 
   <Cmd sid='audit_action_update' product='air' /> ボタンをクリックして保存すると、画像や通知が編集画面に表示されませんが、デバイスには引き続き表示されます。
 
-   :::
+  :::
 
 #### <Cmd sid='device_bs3_sound_home_screen_sound' product='air' className='normal' /> {/* #device_bs3_sound_home_screen_sound */}
 

@@ -1,0 +1,379 @@
+---
+id: openeye-vms-integration
+title: OpenEye VMS と連携する
+description: BioStar Air を OpenEye Web Services（OWS）と連携し、入退室イベントの録画映像を OpenEye で再生する方法、および OpenEye のナンバープレート認識（LPR）でゲートを開く方法を説明します。
+---
+
+BioStar Air を OpenEye Web Services（OWS）と連携すると、入退室イベントが発生した瞬間を、該当する出入口を撮影している OpenEye カメラの録画映像で確認できます。管理者は、OpenEye で別途時間検索をしなくても、BioStar Air のイベントログから該当時点の映像を直接開けます。
+
+OpenEye のナンバープレート認識（License Plate Recognition、LPR）を使用すると、OpenEye カメラが認識したナンバープレート情報を BioStar Air に送信し、登録済み車両のゲートを開くこともできます。
+
+:::info
+
+* BioStar Air は映像を直接再生しません。再生ボタンをクリックすると、新しいタブで OpenEye Web Viewer が開きます。映像検索などの高度な機能は OpenEye で使用してください。
+
+* サイトごとに使用できるビデオサービスは一つのみです。 **OpenEye ビデオ管理**を選択すると、**BioStar Air ビデオ管理**は使用できません。 **BioStar Air ビデオ管理**の詳細については、<DocLink docId='platform/biostar_air/ip-camera-support-and-configuration' />を参照してください。
+
+:::
+
+## 主な機能
+
+* BioStar Air と OpenEye の双方向連携により、クラウドベースの入退室管理と映像監視を連携させます。
+
+* 管理者は BioStar Air のイベントログから、出入口に関連する録画映像を OpenEye Web Viewer で直接再生できます。
+
+* BioStar Air にクレデンシャルとして登録された車両番号を使用して、車両の出入りをサポートします。
+
+## 開始する前に {/* #before-you-start */}
+
+連携を開始する前に、次の項目を準備してください。
+
+* 録画機器とカメラが一台以上登録された OpenEye（OWS）アカウント
+
+* 連携する会社にアクセスできる OWS アカウントのログイン情報（メールアドレス、パスワード）
+
+* ナンバープレート認識（License Plate Recognition、LPR）機能に対応するための、OWS の Integration 管理権限
+
+* BioStar Air サイトのサイト管理者またはマスター権限
+
+* BioStar Air サイトに登録された互換デバイスが少なくとも 1 台
+
+## OpenEye アカウントの接続 {/* #linking-openeye-account */}
+
+OWS アカウントは、<Cmd sid='settings_menu' product='air' />で接続を解除するまで、接続された状態のまま維持されます。
+
+1. 画面左のサイドバーで <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> をクリックします。
+
+2. <Cmd sid='site_setting_qr_reader_tab' product='air' /> タブをクリックします。
+
+3. <Cmd sid='site_setting_video_management' product='air' />を有効にしてください。
+
+4. ドロップダウンリストで <Cmd sid='site_setting_video_service_openeye' product='air' /> を選択してください。アカウントを接続するまでは <Cmd sid='setup_needed' product='air' /> が表示されます。
+
+   <Image src='/img/air/bsair-video-openeye-enable.png' />
+
+5. <Cmd sid='link_ows_account' product='air' /> ボタンをクリックしてください。
+
+6. <Cmd sid='link_ows_account' product='air' /> ウィンドウが表示されたら、以下の情報を入力し、<Cmd sid='new_popup_import_users_btn_next' product='air' /> ボタンをクリックしてください。
+
+   <Image src='/img/air/bsair-video-openeye-link-ows-account.png' />
+
+   * <Cmd sid='link_ows_account_username' product='air' />: OpenEyeにログインする際に使用するメールアドレスを入力してください。
+
+   * <Cmd sid='link_ows_account_password' product='air' />: OpenEyeにログインする際に使用するパスワードを入力してください。
+
+7. 連携する <Cmd sid='link_ows_account_company' product='air' /> を選択し、<Cmd sid='link_ows_account_connect' product='air' /> ボタンをクリックしてください。
+
+   <Image src='/img/air/bsair-video-openeye-link-account-select-company.png' />
+
+接続に成功すると、<Cmd sid='link_ows_account_connection_status' product='air' /> に <Cmd sid='link_ows_account_status_connected' product='air' /> が表示され、<Cmd sid='link_ows_account_connected_account' product='air' /> にOWSアカウントと会社名が表示されます。
+
+<Image src='/img/air/bsair-video-openeye-connected.png' />
+
+:::info
+
+* パスワードはサーバーに暗号化して保存され、保存後は画面に再表示されません。
+
+* OpenEyeアカウントの接続を解除するには、<Cmd sid='disconnect_ows_account_action' product='air' /> ボタンをクリックしてください。
+
+:::
+
+## ドアへのカメラ割り当て {/* #assigning-camera-to-door */}
+
+BioStar Airでゲートをドアとして登録し、OpenEye LPRカメラをそのドアに割り当ててください。
+
+1. 画面左のサイドバーで <Cmd sid='door_menu' product='air' /> → <Cmd sid='door_submenu' product='air' /> をクリックしてください。
+
+2. 画面右上の <Cmd sid='add_doors.title' product='air' /> ボタンをクリックします。既存のドアにカメラを割り当てるには、一覧でドアをクリックしてください。
+
+   :::note
+
+   新しいドアを追加する場合は、<Cmd sid='add_doors.door_name' product='air' />、<Cmd sid='door_product_column2' product='air' />、<Cmd sid='door_product_column3' product='air' />、<Cmd sid='add_doors.door_relay' product='air' /> など、ドア情報を設定してください。詳しくは、<DocLink docId='platform/biostar_air/managing-registered-doors' />を参照してください。
+
+   :::
+
+3. <Cmd sid='door_auxiliary_device' product='air' />セクションの<Cmd sid='door_product_column6' product='air' />オプションで、ゲートを撮影するOpenEye LPRカメラを選択してください。
+
+   <Image src='/img/air/bsair-video-assaign-camera-to-door.png' />
+
+   :::note
+
+   カメラ一覧には、接続されたOWSアカウントのカメラが録画デバイスごとにまとめて表示されます。検索ボックスにカメラ名を入力して、目的のカメラを検索できます。
+
+   :::
+
+4. 変更を保存するには、<Cmd sid='save_btn' product='air' /> をクリックします。
+
+ドア一覧の <Cmd sid='door_product_column6' product='air' /> 列で、各ドアに割り当てられたカメラを確認できます。 <IcAirCam title='Play' /> ボタンをクリックすると、連携されたOpenEyeのWebページに移動し、ライブ映像を再生できます。
+
+<Image src='/img/air/bsair-video-door-list-with-camera.png' />
+
+## イベントログから映像を再生 {/* #playing-video-from-event-logs */}
+
+カメラが割り当てられたドアでイベントが発生すると、イベントログからその時点の録画映像を再生できます。
+
+1. 画面左のサイドバーで <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='event_logs_submenu' product='air' /> をクリックします。
+
+2. 映像を確認したいイベントを探し、<IcAirCam title='Play' /> ボタンをクリックしてください。
+
+   <Image src='/img/air/bsair-video-log-event-play-camera.png' />
+
+3. 連携されたOpenEyeのWebページが開き、イベントが発生した時点の録画映像が再生されます。
+
+<Image src='/img/air/bsair-video-ows-web-viewer.png' alone caption />
+
+:::info
+
+* OpenEyeにログインしていない場合は、先にOpenEyeのログイン画面が表示されます。
+
+* 映像を視聴できるカメラと権限は、OpenEyeアカウントの設定によって異なります。
+
+:::
+
+:::tip
+
+<Cmd sid='door_product_column6' product='air' /> 列はデフォルトで非表示になっています。 <Cmd sid='door_product_column6' product='air' /> 列を表示するには <Cmd sid='logs_column_filters_action_btn' product='air' />(<IcAirColumn />) アイコンをクリックしてください。 <Cmd sid='column_filter_modal_title' product='air' /> ウィンドウが表示されたら <Cmd sid='door_product_column6' product='air' /> を選択し、<Cmd sid='save_btn' product='air' /> ボタンをクリックしてください。
+
+<Image src='/img/air/bsair-video-log-event-column-setting.png' width='50%' />
+
+:::
+
+### 動画がリンクされるイベント {/* #supported-events */}
+
+カメラが割り当てられた出入口で発生した次のイベントにのみ、再生ボタンが表示されます。
+
+* <Cmd sid='event_log_access_granted' product='air' className='normal' />
+
+* <Cmd sid='apb.zoneForm.auth.denied' product='air' className='normal' />
+
+* <Cmd sid='event_log_access_failed' product='air' className='normal' />
+
+* <Cmd sid='alerts.door_forced_open' product='air' className='normal' />
+
+* <Cmd sid='alerts.door_held_open' product='air' className='normal' />
+
+* <Cmd sid='DOOR_SENSOR_ON' product='air' className='normal' />
+
+* <Cmd sid='DOOR_SENSOR_OFF' product='air' className='normal' />
+
+## OpenEye LPR 連携 {/* #connecting-openeye-lpr */}
+
+OpenEye のナンバープレート認識（License Plate Recognition、LPR）機能を連携すると、OpenEye カメラが認識したナンバープレート情報でゲートを開けられます。 OpenEye と BioStar Air の両方で設定するため、両方の画面を開いたまま進めてください。
+
+:::caution
+
+OpenEye LPR 連携は **ベータ** 機能です。メニューのパスと設定手順は正式リリース時に変更される可能性があります。
+
+:::
+
+<Steps>
+<Step>
+
+### OpenEye でアラート連携を追加 {/* #add-alert-feed-in-openeye */}
+
+1. OpenEye (OWS) で **Management** → **Integrations** に移動してください。
+
+   <Image src='/img/air/ows-management-integrations-dropdown.png' alone className='none' />
+
+2. **Add New Integration** ボタンをクリックしてください。
+
+   <Image src='/img/air/ows-add-new-integration-btn.png' alone className='none' />
+
+3. **Add New Integration** リストで **Alert Feed** を選択してください。
+
+   <Image src='/img/air/ows-integration-list-alert-feed.png' alone className='none' />
+
+4. **Next** ボタンをクリックします。
+
+5. **General Settings** タブで **Enable Alert Feed integration** が選択されていることを確認してください。
+
+   <Image src='/img/air/ows-manage-integrations-general-settings.png' alone className='none' />
+
+6. **Alert Feed** タブをクリックしてください。
+
+7. **HTTPS Alert Push Integration** セクションの **Name** を入力してください。（例：`BSA LPR`）
+
+   <Image src='/img/air/ows-manage-integrations-alert-feed-tab.png' alone className='none' />
+
+:::info
+
+**Address** を入力する必要があるため、この画面は閉じずに次の手順に進んでください。
+
+:::
+
+</Step>
+<Step>
+
+### BioStar Air でトークンを生成 {/* #generate-token-in-biostar-air */}
+
+1. BioStar Air 画面左のサイドバーで <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> をクリックしてください。
+
+2. <Cmd sid='site_setting_qr_reader_tab' product='air' /> タブをクリックします。
+
+3. <Cmd sid='site_setting_video_management' product='air' /> で <Cmd sid='lpr_settings' product='air' /> をクリックしてください。
+
+   <Image src='/img/air/bsair-settings-site-addtional-manage-video-lpr.png' />
+
+4. <Cmd sid='lpr_settings' product='air' /> ウィンドウで <Cmd sid='lpr_generate_token' product='air' /> ボタンをクリックしてください。
+
+   <Image src='/img/air/bsair-settings-site-ows-set-lpr.png' />
+
+5. <Cmd sid='lpr_full_address_url' product='air' /> をコピーしてください。
+
+   <Image src='/img/air/bsair-settings-site-ows-set-lpr-generate-full-url.png' />
+
+6. <Cmd sid='lpr_gate_relay_settings' product='air' /> で、ナンバープレートの入場が許可されたときにゲートを開くリレーを選択してください。
+
+   * <Cmd sid='lpr_biostar_device_relay' product='air' />(デフォルト): BioStar Air デバイスのリレーでゲートを開けられます。
+
+   * <Cmd sid='lpr_openeye_camera_relay' product='air' />: OpenEyeの録画機器のリレーでゲートを開けることができます。
+
+7. <Cmd sid='save_btn' product='air' /> ボタンをクリックしてください。
+
+:::caution
+
+* トークンは生成後、再表示されません。 URLをコピーしたことを確認してから保存してください。
+
+* <Cmd sid='lpr_full_address_url' product='air' />にはサイトのアクセストークンが含まれているため、安全に管理してください。
+
+:::
+
+</Step>
+<Step>
+
+### OpenEyeにアドレスを入力する {/* #enter-address-in-openeye */}
+
+1. OpenEye画面に戻り、コピーしたURLを**Address**に貼り付けてください。
+
+   <Image src='/img/air/ows-manage-integrations-alert-feed-tab.png' alone className='none' />
+
+2. **Save**ボタンをクリックしてください。
+
+</Step>
+<Step>
+
+### ゲートを出入口として設定する {/* #set-up-gate-as-door */}
+
+BioStar Airでゲートを出入口として登録し、LPRカメラを割り当ててください。
+
+1. 画面左のサイドバーで <Cmd sid='door_menu' product='air' /> → <Cmd sid='door_submenu' product='air' /> をクリックしてください。
+
+2. 画面右上の <Cmd sid='add_doors.title' product='air' /> ボタンをクリックします。
+
+   :::note
+
+   新しいドアを追加する場合は、<Cmd sid='add_doors.door_name' product='air' />、<Cmd sid='door_product_column2' product='air' />、<Cmd sid='door_product_column3' product='air' />、<Cmd sid='add_doors.door_relay' product='air' /> など、ドア情報を設定してください。詳しくは、<DocLink docId='platform/biostar_air/managing-registered-doors' />を参照してください。
+
+   :::
+
+3. <Cmd sid='door_auxiliary_device' product='air' /> セクションの <Cmd sid='door_product_column6' product='air' /> オプションで、ドアを撮影しているOpenEyeカメラを選択してください。
+
+   <Image src='/img/air/bsair-video-assaign-camera-to-door.png' />
+
+   :::note
+
+   カメラ一覧には、接続されたOWSアカウントのカメラが録画デバイスごとにまとめて表示されます。検索ボックスにカメラ名を入力して、目的のカメラを検索できます。
+
+   :::
+
+4. 変更を保存するには、<Cmd sid='save_btn' product='air' /> をクリックします。
+
+</Step>
+<Step>
+
+### ユーザーに車両ナンバープレートを登録する {/* #register-license-plate */}
+
+1. 画面左のサイドバーで <Cmd sid='user_menu' product='air' /> → <Cmd sid='user_submenu' product='air' /> をクリックします。
+
+2. 画面右上の <Cmd sid='add_user_btn' product='air' /> → <Cmd sid='add_a_user' product='air' /> をクリックしてください。既存ユーザーに車両ナンバープレートを登録するには、一覧でユーザーをクリックし、右上の <IcAirEdit title='Edit' /> ボタンをクリックしてください。
+
+3. <Cmd sid='credential_detail' product='air' /> セクションの <Cmd sid='license_plate' product='air' /> で <Cmd sid='add_btn' product='air' /> ボタンをクリックしてください。
+
+   <Image src='/img/air/bsair-user-add-license-number.png' />
+
+4. <Cmd sid='license_plate' product='air' /> と <Cmd sid='license_plate_name' product='air' /> を入力してください。
+
+   <Image src='/img/air/bsair-user-license-plate.png' />
+
+   :::note
+
+   車両ナンバープレートは最大32文字まで入力でき、ナンバープレート照合時には空白、ハイフン、大文字/小文字は無視されます。
+
+   :::
+
+5. <Cmd sid='save_btn' product='air' /> ボタンをクリックしてください。
+
+6. 追加したユーザー情報を保存するには、下部の <Cmd sid='save_btn' product='air' /> ボタンをクリックしてください。
+
+:::info
+
+* <Cmd sid='site_setting_video_service_openeye' product='air' /> 機能を有効にする必要があります。有効にすると、<Cmd sid='credential_detail' product='air' /> セクションに <Cmd sid='license_plate' product='air' /> が表示されます。
+
+* ユーザーに割り当てられたアクセスレベルにゲートの出入口が含まれている必要があります。これにより、追加した車両ナンバープレートでゲートを開けられます。出入レベルの詳細は <DocLink docId='platform/biostar_air/manage-access-level' /> を参照してください。
+
+:::
+
+</Step>
+</Steps>
+
+## トークンの再発行 {/* #rotating-token */}
+
+URLを紛失した場合や、セキュリティのためにトークンを変更する必要がある場合は、トークンを再発行してください。
+
+1. BioStar Air 画面左のサイドバーで <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> をクリックしてください。
+
+2. <Cmd sid='site_setting_qr_reader_tab' product='air' /> タブをクリックします。
+
+3. <Cmd sid='site_setting_video_management' product='air' /> で <Cmd sid='lpr_settings' product='air' /> をクリックしてください。
+
+4. <Cmd sid='lpr_settings' product='air' /> ウィンドウで <Cmd sid='lpr_rotate_token' product='air' /> ボタンをクリックしてください。
+
+   <Image src='/img/air/bsair-settings-site-ows-set-lpr-reissue-token.png' />
+
+5. <Cmd sid='lpr_full_address_url' product='air' /> をコピーし、<Cmd sid='save_btn' product='air' /> ボタンをクリックしてください。
+
+6. OpenEyeの**Address**を新しいURLに変更して保存してください。
+
+:::caution
+
+トークンを再発行すると、以前のURLは直ちに使用できなくなります。 OpenEyeのアドレスを変更するまでは、ナンバープレート認識でゲートを開けることはできません。
+
+:::
+
+## トークンの削除 {/* #deleting-token */}
+
+OpenEye LPR連携を今後使用しない場合、またはトークンが漏えいして直ちに使用を停止する必要がある場合は、トークンを削除してください。
+
+1. BioStar Air 画面左のサイドバーで <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> をクリックしてください。
+
+2. <Cmd sid='site_setting_qr_reader_tab' product='air' /> タブをクリックします。
+
+3. <Cmd sid='site_setting_video_management' product='air' /> で <Cmd sid='lpr_settings' product='air' /> をクリックしてください。
+
+4. <Cmd sid='lpr_settings' product='air' /> ウィンドウで、<Cmd sid='lpr_delete_token' product='air' /> ボタンをクリックしてください。
+
+   <Image src='/img/air/bsair-settings-site-ows-set-lpr-delete-token.png' />
+
+5. 警告メッセージが表示されたら内容を確認し、<Cmd sid='site_settings_confirm_btn' product='air' /> ボタンをクリックしてください。 
+
+6. <Cmd sid='lpr_token' product='air' />と<Cmd sid='lpr_full_address_url' product='air' />の項目がクリアされます。変更を保存するには、<Cmd sid='save_btn' product='air' /> ボタンをクリックするか、新しいトークンを生成してください。
+
+:::caution
+
+* トークンの削除は、<Cmd sid='save_btn' product='air' /> ボタンをクリックして初めて適用されます。保存するまでは、既存のトークンがそのまま維持されます。
+
+* トークンを削除すると、OpenEyeがナンバープレート読み取り結果をBioStar Airに送信できなくなるため、ナンバープレート認識でゲートを開けられません。再度使用するには、新しいトークンを生成し、OpenEyeの**Address**を新しいURLに変更してください。詳細については、<DocLink inner='#generate-token-in-biostar-air' />をご参照ください。
+
+:::
+
+## 制限事項 {/* #limitations */}
+
+* サイトごとに、単一のビデオ管理サービスにのみ接続できます。
+
+* 録画映像は出入口イベントにのみリンクされ、カメラが割り当てられた出入口にのみ適用されます。詳しくは、<DocLink inner='#supported-events' />を参照してください。
+
+* OpenEye LPR 連携は **ベータ** 機能です。メニューのパスと設定手順は正式リリース時に変更される可能性があります。
+
+* LPRトークンは一度生成すると再表示されません。 URLを紛失した場合は <DocLink inner='#rotating-token' />を参照してください。
+
+* ナンバープレートでゲートを開けるには、ユーザーのアクセスレベルにゲート出入口が含まれている必要があります。アクセスレベルに出入口を追加する方法は <DocLink docId='platform/biostar_air/manage-access-level' />を参照してください。

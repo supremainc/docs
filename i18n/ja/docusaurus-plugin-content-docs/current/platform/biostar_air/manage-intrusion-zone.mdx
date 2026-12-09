@@ -1,0 +1,451 @@
+---
+id: manage-intrusion-zone
+title: 侵入ゾーンを管理する
+description: BioStar AirでCS-20に接続したアラームパネルを用いて侵入ゾーンを構成し、警戒の設定／解除の権限と方法を指定する手順を説明します。
+---
+
+**侵入ゾーン**(Intrusion Zone)を使用すると、BioStar Airで外部アラームパネルの警戒を設定または解除でき、アラームパネルから送信される状態信号で要求が成功したかどうかを確認できます。ユーザーは、通常の入退室に使用しているデバイスとRFIDカードで警戒を設定または解除できるため、別途アラームキーパッドの使い方を習得したり、入退室デバイスの横にアラーム機器を追加で設置したりする必要はありません。
+
+侵入ゾーンでは、次の項目を一つの場所で指定します。
+
+* 警戒中に通行を遮断する **保護対象ドア（Protected Doors）**
+
+* 警戒を設定または解除できる **ユーザー**（アクセスレベル）
+
+* 警戒の設定／解除に使用する **デバイス** と **入力方法**
+
+* アラームパネルに接続された **CS-20のリレーと入力**
+
+## 開始前に {/* #beforeStart */}
+
+侵入ゾーンを追加する前に、次の事項を確認してください。
+
+* **アラームパネル**: 無電圧接点（Dry contact）のリレーパルスで警戒を設定および解除できる入力が必要です。また、警戒中かどうかを知らせるリレー出力も必要です。
+
+* **CoreStation 20(CS-20)**: アラームパネルはCS-20のアラームリレーと **Supervised Input** に接続します。アラームパネルを接続しても、CS-20はドアコントローラーの機能をそのまま維持します。
+
+* **配線**: アラームパネルとCS-20の配線を先に完了しておく必要があります。アラームパネルに適した制御方式と配線方法は <DocLink docId='platform/biostar_air/wiring-alarm-panel-to-cs20' /> を参照してください。
+
+* **保護対象ドア（Protected Doors）**: 侵入ゾーンに指定するドアを事前に登録しておく必要があります。次のドアは保護対象ドアの一覧に表示されません。
+
+  * すでに別の侵入ゾーンに割り当てられているドア
+
+  * 入室側デバイスと退室側デバイスがどちらもないドア
+
+  * 一台以上のデバイスがオフラインになっているドア
+
+  * 出入口に登録されているデバイスが非対応モデル、またはファームウェアが2.14より前のバージョンの場合
+
+* **警戒の設定／解除権限**: 警戒を設定または解除するユーザーに付与するアクセスレベルをあらかじめ作成しておいてください。
+
+:::info
+
+* BioStar AirでCoreStation 20を登録する方法は <DocLink docId='platform/biostar_air/register-panels' /> を参照してください。
+
+* CoreStation 20のアラームリレーと **Supervised Input** の接続に関する詳細は、[CoreStation 20 インストールガイド](/device/corestation_20/installation)を参照してください。
+
+* アクセスレベルの管理方法については、<DocLink docId='platform/biostar_air/manage-access-level' />をご参照ください。
+
+:::
+
+### 対応デバイス {/* #supportedReaders */}
+
+BioStar Airと互換性のある次のデバイスで使用できます。ただし、デバイスのモデルによって利用できる方法が異なります。
+
+<div className='table-fixed'>
+
+| デバイス | カード | PIN | 画面ボタン |
+| --- | :-: | :-: | :-: |
+| XPass 2 | ✔️ | XP2-GKDPBモデルのみ対応 | ❌ |
+| XPass D2 | ✔️ | XPD2-GKDBモデルのみ対応 | ❌ |
+| X-Station 2 | ✔️ | ❌ | ✔️ |
+| BioEntry W3 | ✔️ | ❌ | ❌ |
+| BioStation 3 | ✔️ | ❌ | ✔️ |
+
+</div>
+
+## 警備区域一覧を確認する {/* #intrusionZoneList */}
+
+画面左側のサイドバーで <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_intrusion_alarm_menu' product='air' />をクリックしてください。
+
+<Image src='/img/air/bsair-zone-intrusion-list.png' />
+
+一覧で、サイトに構成された警備区域と各区域の現在の状態を確認できます。
+
+* <Cmd sid='zone_name' product='air' />：警備区域の名前です。
+
+* <Cmd sid='current_state' product='air' />：アラームパネルが報告した警備区域の現在の状態と、その状態が開始された時刻です。状態ごとの意味は <DocLink inner='#zoneStatus' />を参照してください。
+
+* <Cmd sid='protected_doors' product='air' />：警備中に出入りを禁止するドアです。
+
+* <Cmd sid='associated_cs20' product='air' />：アラームパネルに接続されたCS-20です。
+
+* <Cmd sid='zone_status_event' product='air' />：警備区域で最も最近発生したイベントです。
+
+一覧上部にある次の機能を使用できます。
+
+* <IcAirArm width='24px' height='24px' /> <Cmd sid='arm' product='air' /> / <IcAirDis width='24px' height='24px' /> <Cmd sid='disarm' product='air' />：選択した警備区域の警備を設定または解除します。詳しくは、<DocLink inner='#armDisarmFromWeb' />を参照してください。
+
+* <IcAirZClear width='24px' height='24px' /> <Cmd sid='zone_status_clear_alarm' product='air' />：アラーム状態の警備区域のアラームを解除します。
+
+* <IcAirSwch width='24px' height='24px' /> <Cmd sid='zone_status_force_switch' product='air' />：警備の設定または解除に失敗した警備区域の状態を強制的に切り替えます。
+
+* <IcAirRevB width='24px' height='24px' /> <Cmd sid='zone_delete_btn' product='air' />：選択した警備区域を削除します。
+
+* <IcAirRef width='24px' height='24px' /> <Cmd sid='presence_refresh' product='air' />：一覧を最新の状態に更新します。
+
+## 警備区域の追加 {/* #addingIntrusionZone */}
+
+1. 画面左側のサイドバーで <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_intrusion_alarm_menu' product='air' />をクリックしてください。
+
+2. 画面右上の <Cmd sid='add_intrusion_zone' product='air' /> ボタンをクリックしてください。
+
+3. <Cmd sid='add_intrusion_zone' product='air' /> ウィンドウが表示されたら、次の順序で設定してください。
+
+<Steps>
+<Step>
+
+### <Cmd sid='intrusion_zone_basic_setup' product='air' className='normal' /> {/* #basicSetup */}
+
+<Cmd sid='intrusion_zone_basic_setup' product='air' /> セクションで、警備ゾーンの基本情報を入力してください。
+
+<Image src='/img/air/bsair-zone-intrusion-basic.png' />
+
+* <Cmd sid='intrusion_zone_current_state' product='air' />：アラームパネルから受信した現在の状態です。読み取り専用で、編集できません。
+
+* <Cmd sid='zone_name' product='air' />：警備ゾーンの名前を入力してください。場所が分かりやすい名前を使用してください。最大32文字まで入力できます。
+
+* <Cmd sid='description_column' product='air' />：警備ゾーンの説明を255文字以内で入力してください。任意です。
+
+* <Cmd sid='protected_doors' product='air' />: 警備中にアクセスをブロックするドアまたはドアグループを選択してください。対象ゾーンが警備状態の場合、選択したドアから入退室できません。
+
+* <Cmd sid='user_group_with_arm_permission' product='air' />：警備を設定または解除できるアクセスレベルを選択してください。このアクセスレベルに属するユーザーは、自身のRFIDカードで警備を設定または解除できます。
+
+* <Cmd sid='intrusion_arm_delay_time' product='air' />：警備の設定を要求してから実際に警備が設定されるまでの待機時間（秒）を入力してください。
+
+* <Cmd sid='intrusion_disarm_delay_time' product='air' />：警備の解除を要求してから実際に警備が解除されるまでの待機時間（秒）を入力してください。
+
+:::info
+
+<Cmd sid='intrusion_arm_delay_time' product='air' /> および <Cmd sid='intrusion_disarm_delay_time' product='air' /> は最大60秒まで設定できます。
+
+:::
+
+</Step>
+<Step>
+
+### <Cmd sid='alarm_panel_control' product='air' className='normal' /> {/* #alarmPanelControl */}
+
+<Cmd sid='alarm_panel_control' product='air' /> セクションで、アラームパネルに接続されているCoreStation 20（CS-20）、リレー、および入力を指定してください。この設定は実際の配線と一致している必要があります。
+
+<Image src='/img/air/bsair-zone-intrusion-config-alarm-panel.png' />
+
+* <Cmd sid='cs20_controller' product='air' />：アラームパネルに接続されたCS-20を選択してください。
+
+* <Cmd sid='control_mode' product='air' />：アラームパネルの入力方式に合った制御方式を選択してください。
+
+  * <Cmd sid='keyswitch_toggle_relay' product='air' />：アラームパネルにキー・スイッチ方式の入力が1つだけある場合に選択してください。リレーがパルスを送信するたびに、警備中と警備解除の状態が交互に切り替わります。
+
+  * <Cmd sid='dual_relay_arm_disarm' product='air' />：アラームパネルに警備設定入力と警備解除入力が別々にある場合に選択してください。選択するには、CS-20に未使用のアラームリレーが2つ必要です。
+
+* <Cmd sid='relay_configuration' product='air' />：選択した制御方式に応じてリレーを指定してください。
+
+  * <Cmd sid='toggle_relay' product='air' />：<Cmd sid='keyswitch_toggle_relay' product='air' /> 方式で、アラームパネルにパルスを送信するリレーを選択してください。
+
+    <Image src='/img/air/bsair-zone-intrusion-config-alarm-panel-key-switch.png' />
+
+  * <Cmd sid='arm_relay' product='air' /> / <Cmd sid='disarm_relay' product='air' />：<Cmd sid='dual_relay_arm_disarm' product='air' /> 方式で、警備設定信号と警備解除信号を送信するリレーをそれぞれ選択してください。
+
+    <Image src='/img/air/bsair-zone-intrusion-config-alarm-panel-dual-relay.png' />
+
+  * <Cmd sid='pulse_duration' product='air' />: リレーがパルスを維持する時間を0.1\~10秒の範囲で入力してください。アラームパネルのマニュアルで要求される値を確認してください。 <Cmd sid='dual_relay_arm_disarm' product='air' /> 方式では、リレーごとに個別に設定します。
+
+  * <Cmd sid='confirmation_timeout' product='air' />: コマンド送信後、アラームパネルの状態信号を待機する最大時間（秒）です。この時間内に状態が変わらない場合、要求は失敗として処理します。
+
+* <Cmd sid='alarm_status_input' product='air' />: アラームパネルの状態リレー出力に接続されたCS-20の **Supervised Input** を選択してください。
+
+* <Cmd sid='input_state_mapping' product='air' />: アラームパネルが警戒中のとき、状態リレーが閉じるか開くかを選択してください。
+
+  * <Cmd sid='closed_means_armed_no' product='air' />: 状態リレーが閉じた場合、警戒中と判断します。
+
+  * <Cmd sid='open_means_armed_nc' product='air' />: 状態リレーが開いた場合、警戒中と判断します。
+
+:::info
+
+BioStar Airは、リレーでコマンドを送信した後、**Supervised Input** でアラームパネルの実際の状態を確認します。リレーパルスはあくまでコマンドであるため、**Supervised Input** が状態変更を確認してはじめて、侵入ゾーンの状態が変更されます。
+
+:::
+
+</Step>
+<Step>
+
+### <Cmd sid='intrusion_zone_arm_method' product='air' className='normal' /> {/* #armDisarmMethod */}
+
+<Cmd sid='intrusion_zone_arm_method' product='air' /> セクションで、警戒の設定および解除に使用するカードとデバイスを指定してください。
+
+<Image src='/img/air/bsair-zone-intrusion-alrm-disarm.png' />
+
+#### <Cmd sid='card' product='air' className='normal' />
+
+警戒の設定および解除を開始する際に使用する専用カードを登録してください。 BioStation 3またはX-Station 2の画面ボタンのみを使用する場合を除き、このカードは必ず登録する必要があります。
+
+1. <Cmd sid='card' product='air' /> 項目の右側にある <Cmd sid='add_btn' product='air' /> ボタンをクリックしてください。
+
+2. カードの種類（<Cmd sid='rf_card_type_csn' product='air' /> または <Cmd sid='rf_card_type_wiegand' product='air' />）を選択してください。
+
+   <Image src='/img/air/bsair-zone-intrusion-alrm-disarm-add-card.png' className='none' width='70%' />
+
+3. <Cmd sid='newest_rf_card_text_device' product='air' />でカードをスキャンするデバイスを選択してください。
+
+4. 選択したデバイスにカードをかざし、<Cmd sid='wiegand_card_id' product='air' />の<Cmd sid='user_newest_button_read' product='air' />をクリックしてください。
+
+5. スキャンしたカード情報を確認してください。
+
+6. <Cmd sid='rf_card_name' product='air' />でカード名を入力してください。
+
+7. 入力したカード情報を保存するには、<Cmd sid='save_btn' product='air' /> ボタンをクリックしてください。
+
+:::note
+
+**PINで警戒を設定または解除するには**
+
+XP2-GKDPBまたはXPD2-GKDBデバイスでは、カードの代わりにPINを使用できます。
+
+1. 使用するPINを <Cmd sid='rf_card_type_csn' product='air' /> のカード番号として登録してください。
+
+2. 該当デバイスの設定で <Cmd sid='keypad_use_rf_card_number' product='air' /> オプションを有効にしてください。
+
+ユーザーはデバイスでPINを入力して **#** キーを押し、その後、自分のRFIDカードで認証します。
+
+デバイス設定の詳細は <DocLink docId='platform/biostar_air/device-info-settings#xpass2' />(XPass 2) を参照してください。
+
+:::
+
+#### <Cmd sid='arm_disarm_devices' product='air' className='normal' />
+
+警戒の設定および解除に使用するデバイスを指定してください。
+
+1. <Cmd sid='arm_disarm_devices' product='air' /> 項目の右側にある <Cmd sid='add_btn' product='air' /> ボタンをクリックしてください。
+
+2. <Cmd sid='add_device' product='air' /> ウィンドウが表示されたら、次の項目を設定してください。
+
+   <Image src='/img/air/bsair-zone-intrusion-alrm-disarm-add-device.png' width='50%' />
+
+   * <Cmd sid='device_column' product='air' />：警備の設定および解除に使用するデバイスを選択してください。保護ドアに設置されたデバイスのみ選択できます。
+
+   * <Cmd sid='arm_type' product='air' />：選択したデバイスで実行できる操作を選択してください。
+
+     * <Cmd sid='arm' product='air' />：デバイスでゾーンの警戒設定のみ行えます。
+
+     * <Cmd sid='disarm' product='air' />：デバイスでゾーンの警戒解除のみ行えます。
+
+     * <Cmd sid='arm_and_disarm' product='air' />：デバイスでゾーンの警戒設定と解除の両方を行えます。
+
+   * <Cmd sid='input_type' product='air' />：警備の設定および解除を開始する方法を選択してください。
+
+     * <Cmd sid='card' product='air' />：カードをスキャンして警戒を設定または解除します。
+
+     * <Cmd sid='key' product='air' />：デバイスのキーを押して警戒を設定または解除します。
+
+     * <Cmd sid='card_or_key' product='air' />：カードまたはキーのいずれかを使用して警戒を設定または解除します。
+
+3. <Cmd sid='save_btn' product='air' /> ボタンをクリックしてください。
+
+:::info
+
+<Cmd sid='key' product='air' /> オプションは、画面ボタン（BioStation 3、X-Station 2）を押すか、キーパッド（XP2-GKDPB、XPD2-GKDB）でカード番号を入力する際に使用します。
+
+:::
+
+</Step>
+<Step>
+
+### 警備エリアの保存 {/* #saveIntrusionZone */}
+
+すべての設定が完了したら、<Cmd sid='save_btn' product='air' /> ボタンをクリックしてください。
+
+:::caution
+
+* 警備エリアを保存すると、保護ドアのデバイスに設定が送信されます。デバイスの同期中は、警備エリアを変更できません。
+
+* 同名の警備エリアがある場合、または選択したドアが既に別の警備エリアに割り当てられている場合は保存できません。
+
+:::
+
+</Step>
+</Steps>
+
+## 警備の設定および解除 {/* #armDisarm */}
+
+### デバイスで警備の設定および解除 {/* #armDisarmFromReader */}
+
+ユーザーは <Cmd sid='arm_disarm_devices' product='air' /> で指定されたデバイスで、次の方法で警備を設定または解除できます。いずれの方法でも、最後に自分のRFIDカードで認証する必要があります。
+
+| 方式 | 使用方法 | 対応デバイス |
+| --- | --- | --- |
+| カード | 警備設定/解除カードをデバイスにタップし、自分のRFIDカードで認証します。 | XPass 2、XPass D2、X-Station 2、BioEntry W3、BioStation 3 |
+| PIN | PINを入力して **#** キーを押した後、自分のRFIDカードで認証します。 | XP2-GKDPB, XPD2-GKDB |
+| 画面ボタン | 画面で **Arm** または **Disarm** ボタンを押した後、自分のRFIDカードで認証します。 | X-Station 2、BioStation 3 |
+
+:::info
+
+ユーザーがデバイスで警備を設定または解除する方法は、<DocLink docId='platform/biostar_air/arm-disarm-alarm-with-reader' /> をご参照ください。
+
+:::
+
+### 管理者ポータルで警備の設定および解除 {/* #armDisarmFromWeb */}
+
+管理者は [BioStar Air 管理者ポータル](https://admin.biostarair.com) で、警備エリアの警備を直接設定または解除できます。
+
+1. 画面左側のサイドバーで <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_intrusion_alarm_menu' product='air' />をクリックしてください。
+
+2. 一覧で、警備を設定または解除する警備エリアのチェックボックスをクリックしてください。一つ以上の警備エリアを選択できます。
+
+3. リスト上部の <Cmd sid='arm' product='air' /> または <Cmd sid='disarm' product='air' /> ボタンをクリックしてください。
+
+   <Image src='/img/air/bsair-zone-intrusion-list-alrm-disarm.png' />
+
+4. 確認メッセージが表示されたら <Cmd sid='btn_yes' product='air' /> ボタンをクリックします。
+
+5. リストの <Cmd sid='current_state' product='air' /> 列で、状態が <Cmd sid='zone_status_armed' product='air' /> または <Cmd sid='zone_status_disarmed' product='air' /> に変わったことを確認してください。
+
+### アプリで警備設定／解除 {/* #armDisarmFromApp */}
+
+管理者はBioStar Airアプリで警備ゾーンを選択し、警備を設定または解除できます。アプリではRFIDカード認証は不要で、サイトマスター（Site Masters）とサイト管理者（Site Administrators）のみが使用できます。
+
+<Columns>
+<Column className='width--40'>
+
+<Image src='/img/air/bsair-app-zone-intrusion-arm-disarm.png' className='none' />
+
+</Column>
+<Column className='padding--l40'>
+
+1. BioStar Airアプリにログインしてください。
+
+2. 画面の下部にある <Cmd sid='site_setting_tab_management' product='air' /> をタップします。
+
+3. <Cmd sid='zone_intrusion_alarm_menu' product='air' /> カードをタップしてください。
+
+4. 警備ゾーン一覧で、警備を設定または解除するゾーンを長押ししてください。
+
+5. <Cmd sid='arm' product='air' /> または <Cmd sid='disarm' product='air' /> ボタンをタップしてください。
+
+</Column>
+</Columns>
+
+## 警備ゾーンの状態 {/* #zoneStatus */}
+
+警備ゾーンの状態は、アラームパネルが送信するステータス信号とデバイスの応答に応じて変化します。
+
+<Image src='/img/air/bsair-zone-intrusion-list-alarm-status.png' />
+
+| 状態 | 意味 | 発生条件 | 次の状態 |
+| --- | --- | --- | --- |
+| <Cmd sid='zone_status_disarmed' product='air' /> | 警備が解除された正常状態 | 警備解除成功 / 警備ゾーンを初めて作成したとき | 警備設定成功 → <Cmd sid='zone_status_armed' product='air' /> |
+| <Cmd sid='zone_status_armed' product='air' /> | 警備が設定された正常状態 | 警備設定成功 | アラーム発生 → <Cmd sid='zone_status_alarm' product='air' /> |
+| <Cmd sid='zone_status_alarm' product='air' /> | 警備中にアラームが発生した状態 | 警備中にアラームが発生（例：出入口の扉開放） | 管理者ポータルでアラーム解除 → <Cmd sid='zone_status_armed' product='air' /><br />警備解除成功 → <Cmd sid='zone_status_disarmed' product='air' /> |
+| <Cmd sid='zone_status_arm_error' product='air' /> | 警備設定に失敗した状態 | アラームパネルまたはデバイスの応答に失敗<br />ファームウェアまたはユーザー同期の実行中 | **復旧** → <Cmd sid='zone_status_armed' product='air' /><br />警戒解除に成功 → <Cmd sid='zone_status_disarmed' product='air' /> |
+| <Cmd sid='zone_status_disarm_error' product='air' /> | 警備解除に失敗した状態 | アラームパネルまたはデバイスの応答に失敗<br />ファームウェアまたはユーザー同期の実行中 | **復旧** → <Cmd sid='zone_status_disarmed' product='air' /><br />警戒設定に成功 → <Cmd sid='zone_status_armed' product='air' /> |
+| <Cmd sid='zone_status_alarm_activating_error' product='air' /> | 一部のデバイスでアラームを有効化できなかった状態 | 一部のデバイスがオフラインのため、アラームコマンドを伝達できない | **復旧** → <Cmd sid='zone_status_alarm' product='air' /> |
+| <Cmd sid='zone_status_alarm_clearing_error' product='air' /> | 一部のデバイスでアラームを解除できなかった状態 | 一部のデバイスがオフラインのため、アラーム解除コマンドを伝達できない | **復旧** → 以前の目標状態（<Cmd sid='zone_status_armed' product='air' /> または <Cmd sid='zone_status_disarmed' product='air' />） |
+
+:::info
+
+* エラー状態でデバイスが再びオンラインになるか作業が完了すると、警備エリアは最後に要求した目標状態（<Cmd sid='zone_status_armed' product='air' /> または <Cmd sid='zone_status_disarmed' product='air' />）に変更されます。
+
+* **復旧**とは、デバイスが再びオンライン状態になった、または作業が完了した状態を意味します。
+
+:::
+
+### デバイスの警備中表示 {/* #deviceIndicator */}
+
+import CheckStatus from './_bsair-zone-intrusion-armed-status.mdx';
+
+<CheckStatus />
+
+## アラーム解除および強制切り替え {/* #clearAlarmForceSwitch */}
+
+### アラーム解除 {/* #clearAlarm */}
+
+警備エリアが <Cmd sid='zone_status_alarm' product='air' /> 状態のときにアラームを解除するには、次の手順に従ってください。アラームを解除すると、警備エリアは <Cmd sid='zone_status_armed' product='air' /> 状態に切り替わります。
+
+1. 一覧でアラームを解除する警備エリアのチェックボックスをクリックしてください。
+
+2. 一覧上部の <IcAirZClear /> <Cmd sid='zone_status_clear_alarm' product='air' /> ボタンをクリックしてください。
+
+### 強制切り替え {/* #forceSwitch */}
+
+警備設定または解除に失敗すると、警備エリアはエラー状態のままになります。エラー状態では次のリクエストを送信したり警備エリアを編集したりできないため、再試行するか <Cmd sid='zone_status_force_switch' product='air' /> で状態を整理する必要があります。
+
+1. 一覧で状態を切り替える警備エリアのチェックボックスをクリックしてください。
+
+2. 一覧上部の <IcAirSwch /> <Cmd sid='zone_status_force_switch' product='air' /> ボタンをクリックしてください。
+
+3. 確認メッセージが表示されたら <Cmd sid='btn_yes' product='air' /> ボタンをクリックします。
+
+:::caution
+
+強制切り替えを行うと、警備エリア、アラームパネル、保護対象の出入口デバイスの状態が一致しない場合があります。強制切り替えの前に、アラームパネルとデバイスの現在の状態を必ず確認してください。
+
+:::
+
+## 警備エリアの編集 {/* #editIntrusionZone */}
+
+1. 一覧で編集する警備エリアをクリックしてください。
+
+2. <Cmd sid='edit_intrusion_zone' product='air' /> ウィンドウが表示されたら、必要な項目を修正してください。各項目の説明は、<DocLink inner='#addingIntrusionZone' />を参照してください。
+
+   <Image src='/img/air/bsair-zone-intrusion-edit.png' />
+
+3. <Cmd sid='save_btn' product='air' /> ボタンをクリックしてください。
+
+:::info
+
+次の状態では、警備区域を編集できません。
+
+* <Cmd sid='zone_status_armed' product='air' />: 先に警備を解除してください。
+
+* 警備の設定または解除リクエストを処理中: リクエストが完了するまで待ってください。
+
+* 警備の設定または解除に失敗した状態: 再試行するか、<DocLink inner='#forceSwitch' />で状態をクリアしてください。
+
+* <Cmd sid='zone_status_alarm' product='air' /> またはアラームの有効化/解除に失敗した状態: 先にアラームを解除してください。
+
+:::
+
+## 警備区域の削除 {/* #deleteIntrusionZone */}
+
+1. 一覧で削除する警備区域のチェックボックスをクリックしてください。一つ以上の警備エリアを選択できます。
+
+2. 一覧上部の <IcAirRevB /> <Cmd sid='zone_delete_btn' product='air' /> ボタンをクリックしてください。
+
+3. 確認メッセージが表示されたら、<Cmd sid='zone_delete_btn' product='air' /> ボタンをクリックします。
+
+:::info
+
+* 削除操作は取り消せません。警備区域に割り当てられたドアとデバイスは、サイトから削除されません。
+
+* <Cmd sid='zone_status_armed' product='air' />または<Cmd sid='zone_status_alarm' product='air' />状態の警備区域は削除できません。 <Cmd sid='zone_status_disarmed' product='air' /> 状態のときに再試行してください。
+
+* 接続できないデバイスがある警備区域は削除されず、スキップされます。
+
+:::
+
+## 制限事項 {/* #limitations */}
+
+* アラームパネルはCoreStation 20(CS-20)を介してのみ接続できます。 CS-20のアラームリレーでコマンドを送信し、**Supervised Input**でアラームパネルの状態を読み取ります。
+
+* アラームパネルは、無電圧接点（Dry contact）のリレーパルスで警備を設定および解除でき、状態を通知するリレー出力を備えている必要があります。
+
+* 警備中の区域を編集するには、先に警備を解除してください。
+
+* 警備の設定または解除に失敗した場合は、再試行するか、<Cmd sid='zone_status_force_switch' product='air' />で状態をクリアしてから次のリクエストを送信してください。
+
+* アラームパネルの状態が不明な場合、またはデバイスのファームウェアが対応していない場合は、警備を設定できません。
+
+* 警備を設定する際、保護ドアの一部のデバイスがオフラインの場合、そのデバイスはネットワークに再接続されるまで保護されません。オンラインのデバイスは直ちに保護されます。
+
+* キーパッドで警備設定/解除用のカード番号を入力する方法は、キーパッドモデル（XP2-GKDPB、XPD2-GKDB）でのみ使用できます。
+
+* 警備中は保護ドアでアクセスが拒否され、イベントログに<Cmd sid='event_alarm_option_access_denied' product='air' />として記録されます。
