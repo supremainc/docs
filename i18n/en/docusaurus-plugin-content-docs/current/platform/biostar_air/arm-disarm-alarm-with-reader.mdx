@@ -1,0 +1,93 @@
+---
+id: arm-disarm-alarm-with-reader
+title: Arm and Disarm Using a Device
+description: Learn how to arm or disarm an intrusion zone using the device you use for entry and your RFID card.
+---
+
+You can arm or disarm a building or office using the device and RFID card you normally use for entry. Arm when you leave work, and disarm before you enter when you arrive at work. You don't need to use a separate alarm keypad.
+
+## Before you start {/* #beforeStart */}
+
+Check the following.
+
+* **Permissions**: An administrator must grant you permission to arm or disarm. Ask your administrator whether you have permission.
+
+* **RFID card**: When you arm or disarm, you must always authenticate with your RFID card at the end.
+
+* **Device**: Available only on devices designated by an administrator for arming or disarming. Each device may be set for arming only, disarming only, or both.
+
+* **Methods**: Available methods differ depending on the device model and the administrator's settings.
+
+  | Method | What you need | Supported devices |
+  | --- | --- | --- |
+  | [Card](#armDisarmWithCard) | Arm/disarm card and your RFID card | XPass 2, XPass D2, X-Station 2, BioEntry W3, BioStation 3 |
+  | [PIN](#armDisarmWithPin) | Arm/disarm PIN and your RFID card | XPass 2 (XP2-GKDPB), XPass D2 (XPD2-GKDB) |
+  | [On-screen buttons](#armDisarmOnScreen) | Your RFID card | X-Station 2, BioStation 3 |
+
+:::info
+
+An administrator issues the arm/disarm card and tells you the arm/disarm PIN. The arm/disarm card is a separate card from your access card.
+
+:::
+
+## Arm and disarm with a card {/* #armDisarmWithCard */}
+
+Tap the arm/disarm card on the device, and then authenticate with your RFID card.
+
+<Image src='/img/air/bsair-arm-disarm-with-card.png' alone />
+
+1. Tap the arm/disarm card on the device.
+
+2. Tap your RFID card on the device to authenticate.
+
+3. Check the device's indicators to confirm whether the system is armed or disarmed. For more information, see <DocLink inner='#checkStatus' />.
+
+## Arm and disarm with a PIN {/* #armDisarmWithPin */}
+
+On devices with a keypad (XP2-GKDPB, XPD2-GKDB), you can enter a PIN instead of using an arm/disarm card.
+
+<Image src='/img/air/bsair-arm-disarm-with-keypad.png' alone />
+
+1. Enter the arm/disarm PIN on the device keypad, and then press the **#** key.
+
+2. Tap your RFID card on the device to authenticate.
+
+3. Check the device's indicators to confirm whether the system is armed or disarmed. For more information, see <DocLink inner='#checkStatus' />.
+
+## Arm and disarm with on-screen buttons {/* #armDisarmOnScreen */}
+
+On devices with a screen (X-Station 2, BioStation 3), you can arm or disarm using the buttons on the screen.
+
+<Image src='/img/air/bsair-arm-disarm-with-screen-keypad.png' alone />
+
+1. On the device screen, press **Arm** or **Disarm**.
+
+2. Tap your RFID card on the device to authenticate.
+
+3. On the device screen, check whether the system is armed or disarmed. For more information, see <DocLink inner='#checkStatus' />.
+
+## Check arm/disarm status {/* #checkStatus */}
+
+import CheckStatus from './_bsair-zone-intrusion-armed-status.mdx';
+
+<CheckStatus />
+
+:::info
+
+If the administrator set an arming delay or disarming delay, it may take some time after authentication for the system to arm or disarm. If you arm the system, exit the building within the delay time (up to 60 seconds).
+
+:::
+
+## Enter while armed {/* #enterWhileArmed */}
+
+While the system is armed, authenticating with your access card at a protected door does not unlock it. This prevents the alarm from sounding if you enter an armed intrusion zone by mistake.
+
+* If you have disarm permission, disarm first using one of the following methods, and then enter.
+
+  * <DocLink inner='#armDisarmWithCard' />
+
+  * <DocLink inner='#armDisarmWithPin' />
+
+  * <DocLink inner='#armDisarmOnScreen' />
+
+* If you do not have disarm permission, contact the administrator or a user with disarm permission.

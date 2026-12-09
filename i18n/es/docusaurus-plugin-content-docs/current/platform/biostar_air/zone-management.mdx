@@ -1,20 +1,26 @@
 ---
 id: zone-management
 title: Administración de Zonas
-description: Esta guía explica cómo crear zonas en BioStar Air, controlar el flujo de acceso con reglas de Anti-Passback (APB), revisar infracciones y eliminarlas.
+description: Aprenda a crear zonas en BioStar Air, controlar el flujo de acceso de los usuarios con reglas de anti-passback (APB), ver y borrar infracciones, y administrar zonas de intrusión integradas con un panel de alarma.
 ---
 
-Las zonas son agrupaciones lógicas de puertas y dispositivos. Se usan para anti-passback, estado en sitio, conteo de personas y otras aplicaciones futuras.
+Una zona es una agrupación lógica de puertas y dispositivos que admite anti-passback (APB), verificaciones del estado de presencia en el sitio, recuento de personas, integración con un panel de alarma y otras funciones que se agregarán en el futuro.
 
 ## Comprender las zonas y el anti-passback (APB)
 
-Al usar zonas para el anti-passback, el administrador debe definir puntos de entrada y puntos de salida para la zona. Estos puntos determinan cuándo un usuario con credencial está dentro o fuera de la zona. Un usuario con credencial no puede reingresar a la zona sin salir primero, aunque use una credencial diferente. El anti-passback también se usa para definir puntos claros de entrada y salida, y evita que los usuarios regresen y salgan por una entrada.
+Para aplicar anti-passback a una zona, el administrador primero debe definir los puntos de entrada y salida de la zona. Con base en estos puntos, el sistema determina si un usuario está dentro o fuera de la zona. Un usuario no puede volver a ingresar a la zona, incluso con una credencial diferente, sin antes salir de ella. El anti-passback también define puntos claros de entrada y salida, evitando que los usuarios regresen sobre sus pasos y salgan por una entrada.
 
 ## Zona perimetral
 
-Al igual que el anti-passback, BioStar Air define una **zona perimetral** que determina el estado en sitio de un usuario con credencial. Esto es importante para las funciones **En sitio ahora** y **Pase de lista**. De forma opcional, se puede configurar la zona perimetral para anti-passback.
+Al igual que el anti-passback, BioStar Air ofrece una **zona perimetral** que determina el estado de presencia en el sitio de un usuario. Esto es importante para las funciones **En sitio ahora** y **Pase de lista**. También puede aplicar anti-passback a la zona perimetral si es necesario.
 
-Consulte los siguientes documentos para saber cómo administrar las zonas y las infracciones de APB en el portal de BioStar Air.
+## Zona de intrusión
+
+Una **zona de intrusión** es una zona en BioStar Air que arma y desarma un panel de alarma externo conectado a CoreStation 20 (CS-20). Los usuarios pueden armar o desarmar la zona con el dispositivo y la tarjeta RFID que ya utilizan para el acceso, por lo que no necesitan un teclado de alarma independiente en la puerta ni aprender a usarlo.
+
+En una zona de intrusión, especifique las puertas protegidas para bloquear el acceso cuando esté armada, los usuarios (niveles de acceso) que pueden armar o desarmar, y los dispositivos usados para armar y desarmar. Mientras está armada, se deniega el acceso en las puertas protegidas, y BioStar Air verifica el estado real de la zona de intrusión usando señales de estado del panel de alarma.
+
+Consulte los siguientes documentos para saber cómo administrar las zonas, las infracciones de APB y las zonas de intrusión en el portal de BioStar Air.
 
 ---
 

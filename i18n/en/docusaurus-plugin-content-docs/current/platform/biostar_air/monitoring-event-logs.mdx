@@ -8,7 +8,7 @@ keywords:
   - BioStar Air
 ---
 
-One of the key advantages of a cloud access control platform is the ability to monitor site activity anytime, anywhere. This document explains how to monitor and analyze event logs in BioStar Air.
+One of the key advantages of a cloud access control platform is that you can monitor site activity anytime, anywhere. This document explains how to monitor and analyze event logs in BioStar Air.
 
 :::tip
 
@@ -32,7 +32,7 @@ The <Cmd sid="event_logs_submenu" product="air" /> screen shows a table with det
 </TabItem>
 <TabItem value='mobile' label='Mobile'>
 
-This guide explains how to check the event log in the mobile app.
+Follow these steps to view event logs in the mobile app.
 
 <Image src='/img/air/bsair-mobile-monitoring-eventlog.png' className='none' />
 
@@ -48,9 +48,9 @@ This guide explains how to check the event log in the mobile app.
 
 * <Cmd sid='logs_filters_action_btn' product='air' />: Filter event logs.
 
-* <IcSearch width='20' height='20' title='Search' />: Search by specific keywords. Enter one of the following: RF card ID, user ID, email, or name.
+* <IcSearch width='20' height='20' title='Search' />: Search by keyword. Enter one of the following: RF card ID, user ID, email, or name.
 
-* <IcAirReportApp width="20" height="20" title="Report" />: Generate reports. For more information on report creation, refer to <DocLink inner='#generatingReports' />.
+* <IcAirReportApp width="20" height="20" title="Report" />: Generate reports. For more information on report creation, see <DocLink inner='#generatingReports' />.
 
 * <IcAirDown width="20" height="20" title="Download" />: Download reports as CSV or PDF files.
 
@@ -79,9 +79,9 @@ Customize table columns to show or hide information. Reorder columns to place fr
 
 :::info
 
-* When you click <Cmd sid="column_filter_modal_save_btn" product="air" />, the settings remain even after navigating to another menu. When you click <Cmd sid='column_filter_modal_apply_btn' product='air' />, the changes apply only to the current list and revert after you leave the page.
+* When you click <Cmd sid="column_filter_modal_save_btn" product="air" />, the settings are kept when you go to another menu. When you click <Cmd sid='column_filter_modal_apply_btn' product='air' />, the changes apply only to the current list and revert after you leave the page.
 
-* <Cmd sid="audit_logs_submenu" product="air" /> does not support the <Cmd sid="column_filter_modal_title" product="air" /> feature.
+* <Cmd sid="audit_logs_submenu" product="air" /> does not support <Cmd sid="column_filter_modal_title" product="air" />.
 
 :::
 
@@ -95,19 +95,19 @@ Add the <Cmd sid='card_type_rf' product='air' /> column to the event log to view
 
 3. Click the <Cmd sid='column_filter_modal_save_btn' product='air' /> or <Cmd sid='column_filter_modal_apply_btn' product='air' /> button.
 
-4. The <Cmd sid='card_type_rf' product='air' /> column is displayed in the event log list.
+4. The <Cmd sid='card_type_rf' product='air' /> column appears in the event log list.
 
 <Image src='/img/air/bsair-monitoring-eventlog-list-rf-card.png' />
 
 :::info
 
-The RF card number is shown in the event log only when a user has a single card assigned. If a user has multiple RF cards assigned, the RF card number will not be shown.
+The RF card number appears in the event log only when a user has one RF card assigned. If a user has multiple RF cards, no card number appears.
 
 :::
 
 ## Filter logs {/* #filtering-event-logs */}
 
-Filter logs to quickly find the information you need. Click <IcAirLogfilter width='20' height='20' title='Filters' /> at the top of the log list. When the <Cmd sid="logs_filters_action_btn" product="air" /> window appears, select the desired value for each item.
+Filter logs to quickly find the information you need. Click <IcAirLogfilter width='20' height='20' title='Filters' /> at the top of the log list. When the <Cmd sid="logs_filters_action_btn" product="air" /> window appears, select the values you need for each filter.
 
 <Image src='/img/air/bsair-monitoring-eventlog-list-filter.png' />
 
@@ -115,13 +115,15 @@ Filter logs to quickly find the information you need. Click <IcAirLogfilter widt
 
 * Click <Cmd sid="column_filter_modal_save_btn" product="air" /> or <Cmd sid="filters_action2" product="air" /> to save the settings so they remain after navigating to another menu. Click <Cmd sid='column_filter_modal_apply_btn' product='air' /> or <Cmd sid='filters_action3' product='air' /> to apply the changes only to the current list; they will revert when you navigate away.
 
-* <Cmd sid='column_filter_modal_reset_btn' product='air' /> or <Cmd sid='filters_action1' product='air' /> to cancel the changes and return to the initial state.
+* Click <Cmd sid='column_filter_modal_reset_btn' product='air' /> or <Cmd sid='filters_action1' product='air' /> to cancel the changes and return to the initial state.
+
+* If you use an intrusion zone, events such as arm/disarm, authentication success/failure, intrusion detection/alarm clearing, and force switch are recorded in the event log. When you authenticate at a protected door while the intrusion zone is armed, access is denied and recorded as <Cmd sid='event_alarm_option_access_denied' product='air' />. This feature requires BioStar Air 2.14 or later. For more information about intrusion zones, see <DocLink docId='platform/biostar_air/manage-intrusion-zone' />.
 
 :::
 
 ## Configure reports {/* #generatingReports */}
 
-Generate reports for events that occurred during a specific period by filtering log data.
+Generate reports for events that occurred during a certain period by filtering log data.
 
 1. Click the <IcAirReport width="20" height="20" title="Report" /> button at the top of the log list.
 
@@ -129,17 +131,17 @@ Generate reports for events that occurred during a specific period by filtering 
 
    <Image src='/img/air/bsair-monitoring-eventlog-report-setting.png' />
 
-3. Select the items to include in the report.
+3. Select the data to include in the report.
 
 4. Click <Cmd sid="report_form_text_add" product="air" /> to save the configured report.
 
-5. A report is created with the name set in <Cmd sid="report_form_text_title" product="air" />.
+5. The report appears in <Cmd sid="report_form_text_title" product="air" /> with the name you entered.
 
    <Image src='/img/air/bsair-monitoring-eventlog-report-added.png' />
 
 6. To download the generated report, click the <IcAirDown width="20" height="20" title="Download" /> button next to the report name.
 
-7. When the <Cmd sid="report_download_popup_title" product="air" /> window appears, select the period to query events and click <Cmd sid="report_download_popup_button_title" product="air" />.
+7. When the <Cmd sid="report_download_popup_title" product="air" /> window appears, select the period of events to include and click <Cmd sid="report_download_popup_button_title" product="air" />.
 
    <Image src='/img/air/bsair-monitoring-eventlog-report-download.png' />
 
@@ -163,16 +165,16 @@ To enable personal data masking, click the <IcAirMask width="20" height="20" tit
 
 Use the toolbar at the top of the log list to manage logs more efficiently.
 
-* To sort logs by date, select a date and time range, then click <Cmd sid="column_filter_modal_apply_btn" product="air" />. Click <Cmd sid="column_filter_modal_reset_btn" product="air" /> to reset the date.
+* To filter logs by date, select a date and time range, then click <Cmd sid="column_filter_modal_apply_btn" product="air" />. Click <Cmd sid="column_filter_modal_reset_btn" product="air" /> to reset the date.
 
   <Image src='/img/air/bsair-monitoring-eventlog-set-datetime.png' />
 
-* In the <Cmd sid="search_placeholder" product="air" /> input field, enter specific keywords to search logs. Enter one of the following: RF card ID, user ID, email, or name.
+* In the <Cmd sid="search_placeholder" product="air" /> input field, enter keywords to search logs. Enter one of the following: RF card ID, user ID, email, or name.
 
 * Click <IcAirDown width="20" height="20" title="Export" /> to save logs as a CSV or PDF file.
 
 * Click <IcAirRef width="20" height="20" title="Refresh" /> at the top of the list to refresh logs.
 
-* To refresh at a specific interval, select 5 seconds or 1 minute in <Cmd sid="auto_refresh_btn" product="air" /> at the bottom left of the list.
+* To refresh at a certain interval, select 5 seconds or 1 minute in <Cmd sid="auto_refresh_btn" product="air" /> at the bottom left of the list.
 
   <Image src='/img/air/bsair-monitoring-eventlog-auto-refresh.png' />

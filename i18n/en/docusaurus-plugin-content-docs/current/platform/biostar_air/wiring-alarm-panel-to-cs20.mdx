@@ -1,0 +1,201 @@
+---
+id: wiring-alarm-panel-to-cs20
+title: Wire the Alarm Panel to CS-20
+description: Learn how to wire an alarm panel to CoreStation 20 (CS-20) for use in BioStar Air intrusion zones and how to choose a control mode that matches the alarm panel.
+---
+
+To arm or disarm an alarm panel in BioStar Air, you must first wire the alarm panel to CoreStation 20 (CS-20). CS-20 sends commands to the alarm panel through an alarm relay and reads the alarm panel status through a **Supervised Input**. CS-20 continues to function as a door controller while connected to the alarm panel.
+
+Learn how to choose a control mode for the alarm panel and wire the alarm panel based on the selected mode. For more information about setting up intrusion zones in BioStar Air after wiring, see <DocLink docId='platform/biostar_air/manage-intrusion-zone' />.
+
+:::caution
+
+* Make sure to check the alarm panel manual and specifications before wiring. Input terminal names, pulse requirements, and how to set up status outputs vary by alarm panel.
+
+* Turn off the power to the alarm panel and CS-20 before wiring.
+
+* Because wiring methods may vary by installation environment, request technical support from a Suprema distributor if needed.
+
+:::
+
+## Before you start {/* #beforeStart */}
+
+Check the following.
+
+* **Alarm panel requirements**
+
+  * It must have an input that arms and disarms the panel with a dry contact relay pulse.
+
+  * It must have a relay output (status output) that indicates whether it is armed. Set up the status output on the alarm panel. You cannot set up the status output in BioStar Air.
+
+* **CoreStation 20 (CS-20)**: CS-20 must be registered in the BioStar Air site. For information about how to register, see <DocLink docId='platform/biostar_air/register-panels' />.
+
+* **Ports to use**: Check which alarm relays and input ports are not in use on CS-20. Ports that are already in use for another purpose cannot be assigned to an intrusion zone. For the CS-20 terminal layout, see the [CoreStation 20 installation guide](/device/corestation_20/installation).
+
+## Select a control mode {/* #selectControlMode */}
+
+CoreStation 20 (CS-20) supports two control modes. Select the mode that matches the alarm panel input configuration. Both modes send commands through a dry contact relay pulse and check the alarm panel status through a separate **Supervised Input**.
+
+<div className='table-fixed'>
+
+| Control mode | When to use | Required CS-20 ports | Supported alarm panels |
+| --- | --- | --- | --- |
+| <Cmd sid='keyswitch_toggle_relay' product='air' className='normal' /> | When the alarm panel has only one keyswitch input and it alternates between armed and disarmed each time it receives a pulse | 1 alarm relay<br />1 **Supervised Input** | Bosch Solution 2000<br />Bosch Solution 3000<br />Bosch Solution 4000<br />DSC PowerSeries Neo<br />Texecom Premier Elite 24<br />Ness D8x Deluxe<br />Ness D16x Deluxe |
+| <Cmd sid='dual_relay_arm_disarm' product='air' className='normal' /> | When the alarm panel has separate arm and disarm inputs | 2 alarm relays<br />1 **Supervised Input** | Bosch Solution 2000<br />Bosch Solution 3000<br />Bosch Solution 4000 |
+
+</div>
+
+:::info
+
+Some alarm panels support both modes. Check the supported input configuration in the alarm panel manual.
+
+:::
+
+## Keyswitch toggle relay wiring {/* #keyswitchToggleRelay */}
+
+One alarm relay on the CS-20 handles both arming and disarming. BioStar Air sends pulses through the same relay for both arm and disarm commands, and then checks the changed status through the **Supervised Input**.
+
+<Image src='/img/air/bsair-cs-20-alarm-panel-wired-keyswitch.png' alone />
+
+<Steps>
+<Step>
+
+### Connect the command relay {/* #keyswitchConnectRelay */}
+
+Connect one alarm relay on the CS-20 to the alarm panel's arm/disarm input. The relay operates for the configured pulse duration (from 0.1 to 10 seconds) and sends an arm/disarm signal.
+
+</Step>
+<Step>
+
+### Connect the status output {/* #keyswitchConnectStatus */}
+
+Connect the alarm panel status relay output to the CS-20 **Supervised Input**. The relay stays open or closed to indicate whether the alarm panel is armed or disarmed.
+
+</Step>
+<Step>
+
+### Configure in BioStar Air {/* #keyswitchConfigure */}
+
+1. Click <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_intrusion_alarm_menu' product='air' /> in the left sidebar.
+
+2. Click <Cmd sid='add_intrusion_zone' product='air' /> in the upper-right corner of the screen.
+
+3. When the <Cmd sid='add_intrusion_zone' product='air' /> window appears, set the following in the <Cmd sid='alarm_panel_control' product='air' /> section.
+
+<Image src='/img/air/bsair-zone-intrusion-alarm-panel-key-switch.png' />
+
+* <Cmd sid='control_mode' product='air' />: Select <Cmd sid='keyswitch_toggle_relay' product='air' />.
+
+* <Cmd sid='toggle_relay' product='air' />: Select the alarm relay connected in step <Num num='1' />.
+
+* <Cmd sid='pulse_duration' product='air' />: Enter the pulse duration required by the alarm panel, from 0.1 to 10 seconds.
+
+* <Cmd sid='alarm_status_input' product='air' />: Select the **Supervised Input** connected in step <Num num='2' />.
+
+* <Cmd sid='input_state_mapping' product='air' />: If the status relay closes when the alarm panel is armed, select <Cmd sid='closed_means_armed_no' product='air' />, or if it opens, select <Cmd sid='open_means_armed_nc' product='air' />.
+
+:::info
+
+For more information about adding an intrusion zone, see <DocLink docId='platform/biostar_air/manage-intrusion-zone#alarmPanelControl' />.
+
+:::
+
+</Step>
+</Steps>
+
+:::caution
+
+In keyswitch toggle relay mode, the alarm panel toggles its status each time it receives a pulse. If you send a command when the alarm panel status is unknown, the alarm panel may do the opposite of what you intend, so BioStar Air blocks arming in this case. If you cannot determine the status, operate the alarm panel manually so that the **Supervised Input** can check the current status.
+
+:::
+
+## Dual relay wiring {/* #dualRelay */}
+
+Use two alarm relays on the CS-20 to send arm and disarm commands separately. BioStar Air sends a pulse to the relay that matches the command, and then checks the changed status through the **Supervised Input**.
+
+<Image src='/img/air/bsair-cs-20-alarm-panel-wired-dual-relay.png' alone />
+
+<Steps>
+<Step>
+
+### Connect the arm relay {/* #dualConnectArmRelay */}
+
+Connect one alarm relay on the CS-20 to the alarm panel's arm input. The relay operates for the configured pulse duration (from 0.1 to 10 seconds) and sends an arm signal.
+
+</Step>
+<Step>
+
+### Connect the disarm relay {/* #dualConnectDisarmRelay */}
+
+Connect another alarm relay on the CS-20 to the alarm panel's disarm input. The relay operates for the configured pulse duration (from 0.1 to 10 seconds) and sends a disarm signal.
+
+</Step>
+<Step>
+
+### Connect the status output {/* #dualConnectStatus */}
+
+Connect the alarm panel status relay output to the CS-20 **Supervised Input**. The relay stays open or closed to indicate whether the alarm panel is armed or disarmed.
+
+</Step>
+<Step>
+
+### Configure in BioStar Air {/* #dualConfigure */}
+
+1. Click <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_intrusion_alarm_menu' product='air' /> in the left sidebar.
+
+2. Click <Cmd sid='add_intrusion_zone' product='air' /> in the upper-right corner of the screen.
+
+3. When the <Cmd sid='add_intrusion_zone' product='air' /> window appears, set the following in the <Cmd sid='alarm_panel_control' product='air' /> section.
+
+<Image src='/img/air/bsair-zone-intrusion-alarm-panel-dual-relay.png' />
+
+* <Cmd sid='control_mode' product='air' />: Select <Cmd sid='dual_relay_arm_disarm' product='air' />. This option is available only when the CS-20 has two unused alarm relays.
+
+* <Cmd sid='arm_relay' product='air' />: Select the alarm relay that you connected in step <Num num='1' />.
+
+* <Cmd sid='disarm_relay' product='air' />: Select the alarm relay that you connected in step <Num num='2' />.
+
+* <Cmd sid='pulse_duration' product='air' />: Enter the pulse duration that the alarm panel requires for each relay, from 0.1 to 10 seconds.
+
+* <Cmd sid='alarm_status_input' product='air' />: Select the **Supervised Input** that you connected in step <Num num='3' />.
+
+* <Cmd sid='input_state_mapping' product='air' />: If the status relay closes when the alarm panel is armed, select <Cmd sid='closed_means_armed_no' product='air' />, or if it opens, select <Cmd sid='open_means_armed_nc' product='air' />.
+
+:::info
+
+For more information about adding an intrusion zone, see <DocLink docId='platform/biostar_air/manage-intrusion-zone#alarmPanelControl' />.
+
+:::
+
+</Step>
+</Steps>
+
+## Verify the wiring {/* #verifyWiring */}
+
+After you complete the wiring and configuration, verify operation as follows.
+
+1. Make sure the intrusion zone <Cmd sid='current_state' product='air' /> in the BioStar Air intrusion zone list matches the alarm panel's actual status.
+
+   <Image src='/img/air/bsair-zone-intrusion-list-alarm-status.png' />
+
+2. Arm the intrusion zone, and make sure the alarm panel changes to the armed status. The intrusion zone status must also change to <Cmd sid='zone_status_armed' product='air' />.
+
+3. Disarm the intrusion zone, and make sure the alarm panel and intrusion zone status both change to <Cmd sid='zone_status_disarmed' product='air' />.
+
+:::info
+
+To learn how to arm or disarm in the BioStar Air admin portal, see <DocLink docId='platform/biostar_air/manage-intrusion-zone#armDisarmFromWeb' />.
+
+:::
+
+:::note
+
+**When the status doesn't change or is reversed**
+
+* If the intrusion zone status appears opposite to the alarm panel status, reverse the <Cmd sid='input_state_mapping' product='air' /> setting.
+
+* If you send a command and the alarm panel doesn't respond, make sure the relay wiring and <Cmd sid='pulse_duration' product='air' /> meet the alarm panel requirements.
+
+* If the alarm panel responds but the intrusion zone status doesn't change, check the status output wiring and the alarm panel status output settings. If status confirmation doesn't complete within <Cmd sid='confirmation_timeout' product='air' />, the system treats the request as failed.
+
+:::

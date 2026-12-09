@@ -8,7 +8,7 @@ keywords:
   - BioStar Air
 ---
 
-Una de las ventajas clave de una plataforma de control de acceso en la nube es la capacidad de monitorear la actividad del sitio en cualquier momento y desde cualquier lugar. Este documento explica cómo monitorear y analizar los registros de eventos en BioStar Air.
+Una de las ventajas clave de una plataforma de control de acceso en la nube es que puede monitorear la actividad del sitio en cualquier momento y desde cualquier lugar. Este documento explica cómo monitorear y analizar los registros de eventos en BioStar Air.
 
 :::tip
 
@@ -32,7 +32,7 @@ La pantalla <Cmd sid="event_logs_submenu" product="air" /> muestra una tabla con
 </TabItem>
 <TabItem value='mobile' label='Mobile'>
 
-Esta guía explica cómo consultar el registro de eventos en la aplicación móvil.
+Siga estos pasos para ver los registros de eventos en la aplicación móvil.
 
 <Image src='/img/air/bsair-mobile-monitoring-eventlog.png' className='none' />
 
@@ -48,7 +48,7 @@ Esta guía explica cómo consultar el registro de eventos en la aplicación móv
 
 * <Cmd sid='logs_filters_action_btn' product='air' />: Filtrar registros de eventos.
 
-* <IcSearch width='20' height='20' title='Search' />: Buscar por palabras clave específicas. Ingrese uno de los siguientes: ID de tarjeta RF, ID de usuario, correo electrónico o nombre.
+* <IcSearch width='20' height='20' title='Search' />: Buscar por palabra clave. Ingrese uno de los siguientes: ID de tarjeta RF, ID de usuario, correo electrónico o nombre.
 
 * <IcAirReportApp width="20" height="20" title="Report" />: Generar informes. Para obtener más información sobre la creación de informes, consulte <DocLink inner='#generatingReports' />.
 
@@ -79,9 +79,9 @@ Personalice las columnas de la tabla para mostrar u ocultar información. Reorde
 
 :::info
 
-* Al hacer clic en <Cmd sid="column_filter_modal_save_btn" product="air" />, la configuración se mantiene incluso después de navegar a otro menú. Al hacer clic en <Cmd sid='column_filter_modal_apply_btn' product='air' />, los cambios se aplican solo a la lista actual y se revierten al abandonar la página.
+* Al hacer clic en <Cmd sid="column_filter_modal_save_btn" product="air" />, la configuración se mantiene incluso si navega a otro menú. Al hacer clic en <Cmd sid='column_filter_modal_apply_btn' product='air' />, los cambios se aplican solo a la lista actual y se revierten después de salir de la página.
 
-* <Cmd sid="audit_logs_submenu" product="air" /> no admite la <Cmd sid="column_filter_modal_title" product="air" />.
+* <Cmd sid="audit_logs_submenu" product="air" /> no admite <Cmd sid="column_filter_modal_title" product="air" />.
 
 :::
 
@@ -101,13 +101,13 @@ Agregue la columna <Cmd sid='card_type_rf' product='air' /> al registro de event
 
 :::info
 
-El número de tarjeta RF se muestra en el registro de eventos solo cuando el usuario tiene una sola tarjeta asignada. Si el usuario tiene varias tarjetas RF asignadas, el número no se mostrará.
+El número de tarjeta RF aparece en el registro de eventos solo cuando el usuario tiene asignada una tarjeta RF. Si el usuario tiene varias tarjetas RF, no aparece ningún número de tarjeta.
 
 :::
 
 ## Filtrar registros {/* #filtering-event-logs */}
 
-Filtre los registros para encontrar rápidamente la información que necesita. Haga clic en <IcAirLogfilter width='20' height='20' title='Filters' /> en la parte superior de la lista de registros. Cuando aparezca la ventana <Cmd sid="logs_filters_action_btn" product="air" />, seleccione el valor deseado para cada elemento.
+Filtre los registros para encontrar rápidamente la información que necesita. Haga clic en <IcAirLogfilter width='20' height='20' title='Filters' /> en la parte superior de la lista de registros. Cuando aparezca la ventana <Cmd sid="logs_filters_action_btn" product="air" />, seleccione los valores que necesita para cada filtro.
 
 <Image src='/img/air/bsair-monitoring-eventlog-list-filter.png' />
 
@@ -117,11 +117,13 @@ Filtre los registros para encontrar rápidamente la información que necesita. H
 
 * Haga clic en <Cmd sid='column_filter_modal_reset_btn' product='air' /> o <Cmd sid='filters_action1' product='air' /> para cancelar los cambios y volver al estado inicial.
 
+* Si usa una zona de intrusión, eventos como armar/desarmar, autenticación correcta/fallida, detección de intrusión/restablecimiento de alarma y el forzado del interruptor se registran en el registro de eventos. Cuando se autentica en una puerta protegida mientras la zona de intrusión está armada, se deniega el acceso y se registra como <Cmd sid='event_alarm_option_access_denied' product='air' />. Esta función requiere BioStar Air 2.14 o una versión posterior. Para obtener más información sobre las zonas de intrusión, consulte <DocLink docId='platform/biostar_air/manage-intrusion-zone' />.
+
 :::
 
 ## Configurar informes {/* #generatingReports */}
 
-Genere informes de los eventos ocurridos durante un período determinado, filtrando los datos de los registros.
+Genere informes de los eventos ocurridos durante un período determinado filtrando los datos del registro.
 
 1. Haga clic en el botón <IcAirReport width="20" height="20" title="Report" /> en la parte superior de la lista de registros.
 
@@ -129,17 +131,17 @@ Genere informes de los eventos ocurridos durante un período determinado, filtra
 
    <Image src='/img/air/bsair-monitoring-eventlog-report-setting.png' />
 
-3. Seleccione los elementos que desea incluir en el informe.
+3. Seleccione los datos que desea incluir en el informe.
 
 4. Haga clic en <Cmd sid="report_form_text_add" product="air" /> para guardar el informe configurado.
 
-5. Se crea un informe con el nombre establecido en <Cmd sid="report_form_text_title" product="air" />.
+5. El informe aparece en <Cmd sid="report_form_text_title" product="air" /> con el nombre que ingresó.
 
    <Image src='/img/air/bsair-monitoring-eventlog-report-added.png' />
 
 6. Para descargar el informe generado, haga clic en el botón <IcAirDown width="20" height="20" title="Download" /> junto al nombre del informe.
 
-7. Cuando aparezca la ventana <Cmd sid="report_download_popup_title" product="air" />, seleccione el período para consultar los eventos y haga clic en <Cmd sid="report_download_popup_button_title" product="air" />.
+7. Cuando aparezca la ventana <Cmd sid="report_download_popup_title" product="air" />, seleccione el período de eventos que desea incluir y haga clic en <Cmd sid="report_download_popup_button_title" product="air" />.
 
    <Image src='/img/air/bsair-monitoring-eventlog-report-download.png' />
 
@@ -163,16 +165,16 @@ Para habilitar el enmascaramiento de datos personales, haga clic en el botón <I
 
 Utilice la barra de herramientas en la parte superior de la lista para gestionar los registros de forma más eficiente.
 
-* Para ordenar los registros por fecha, seleccione un rango de fecha y hora y, a continuación, haga clic en <Cmd sid="column_filter_modal_apply_btn" product="air" />. Haga clic en <Cmd sid="column_filter_modal_reset_btn" product="air" /> para restablecer la fecha.
+* Para filtrar los registros por fecha, seleccione un rango de fecha y hora y, a continuación, haga clic en <Cmd sid="column_filter_modal_apply_btn" product="air" />. Haga clic en <Cmd sid="column_filter_modal_reset_btn" product="air" /> para restablecer la fecha.
 
   <Image src='/img/air/bsair-monitoring-eventlog-set-datetime.png' />
 
-* En el campo de entrada <Cmd sid="search_placeholder" product="air" />, ingrese palabras clave específicas para buscar en los registros. Ingrese uno de los siguientes: ID de tarjeta RF, ID de usuario, correo electrónico o nombre.
+* En el campo de entrada <Cmd sid="search_placeholder" product="air" />, ingrese palabras clave para buscar registros. Ingrese uno de los siguientes: ID de tarjeta RF, ID de usuario, correo electrónico o nombre.
 
 * Haga clic en <IcAirDown width="20" height="20" title="Export" /> para guardar los registros como un archivo CSV o PDF.
 
 * Haga clic en <IcAirRef width="20" height="20" title="Refresh" /> en la parte superior de la lista para actualizar los registros.
 
-* Para actualizar a intervalos específicos, seleccione 5 segundos o 1 minuto en <Cmd sid="auto_refresh_btn" product="air" /> en la parte inferior izquierda de la lista.
+* Para actualizar en un intervalo determinado, seleccione 5 segundos o 1 minuto en <Cmd sid="auto_refresh_btn" product="air" /> en la parte inferior izquierda de la lista.
 
   <Image src='/img/air/bsair-monitoring-eventlog-auto-refresh.png' />

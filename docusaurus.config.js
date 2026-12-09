@@ -247,6 +247,10 @@ const config = {
         {
           to: '/platform/clue/add-device',
           from: '/platform/clue/allocate-device-to-place',
+        },
+        {
+          to: '/platform/biostar_air/add-secondary-device-to-reader',
+          from: '/platform/biostar_air/use-xp2-primary-device',
         }
       ]
     } ],

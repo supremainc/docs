@@ -1,0 +1,201 @@
+---
+id: wiring-alarm-panel-to-cs20
+title: アラームパネルとCS-20を配線する
+description: BioStar Airの侵入ゾーンで使用できるように、アラームパネルをCoreStation 20（CS-20）に配線する方法と、アラームパネルに適した制御方式を選択する方法を案内します。
+---
+
+BioStar Airでアラームパネルの警戒をセットまたは解除するには、まずアラームパネルをCoreStation 20（CS-20）に配線する必要があります。 CS-20はアラームリレーでアラームパネルにコマンドを送信し、**Supervised Input**でアラームパネルの状態を読み取ります。アラームパネルを接続しても、CS-20はドアコントローラーの機能をそのまま維持します。
+
+本ドキュメントでは、アラームパネルに適した制御方式の選び方と、方式に応じた配線方法を説明します。配線完了後、BioStar Airで侵入ゾーンを設定する方法は<DocLink docId='platform/biostar_air/manage-intrusion-zone' />を参照してください。
+
+:::caution
+
+* 配線する前に、アラームパネルのマニュアルと仕様を必ず確認してください。アラームパネルごとに入力端子の名称、パルス要件、状態出力の設定方法が異なります。
+
+* 配線作業を行う前に、アラームパネルとCS-20の電源を切ってください。
+
+* 設置環境により配線方法が異なる場合があるため、必要に応じてSuprema代理店に技術サポートを依頼してください。
+
+:::
+
+## 開始前に {/* #beforeStart */}
+
+次の事項を確認してください。
+
+* **アラームパネルの要件**
+
+  * 無電圧接点（Dry contact）のリレーパルスで、警戒をセット／解除できる入力が必要です。
+
+  * 警戒中かどうかを知らせるリレー出力（状態出力）が必要です。状態出力はアラームパネル側で直接設定してください。 BioStar Airでは設定できません。
+
+* **CoreStation 20（CS-20）**: BioStar AirサイトにCS-20が登録されている必要があります。登録方法は<DocLink docId='platform/biostar_air/register-panels' />を参照してください。
+
+* **使用するポート**: CS-20で未使用のアラームリレーおよび入力ポートを確認してください。すでに別用途で使用中のポートは、侵入ゾーンに割り当てることはできません。 CS-20の端子配置は、[CoreStation 20 インストールガイド](/device/corestation_20/installation)を参照してください。
+
+## 制御方式の選択 {/* #selectControlMode */}
+
+CoreStation 20（CS-20）は二つの制御方式をサポートしています。アラームパネルの入力構成に合った方式を選択してください。いずれの方式でも、無電圧接点（Dry contact）のリレーパルスでコマンドを送信し、別途**Supervised Input**でアラームパネルの状態を確認します。
+
+<div className='table-fixed'>
+
+| 制御方式 | 使用する場合 | 必要なCS-20ポート | 対応アラームパネル |
+| --- | --- | --- | --- |
+| <Cmd sid='keyswitch_toggle_relay' product='air' className='normal' /> | アラームパネルにキースイッチ方式の入力が一つしかなく、パルスを受けるたびに警戒中と警戒解除の状態が交互に切り替わる場合 | アラームリレー 1個<br />**Supervised Input** 1個 | Bosch Solution 2000<br />Bosch Solution 3000<br />Bosch Solution 4000<br />DSC PowerSeries Neo<br />Texecom Premier Elite 24<br />Ness D8x Deluxe<br />Ness D16x Deluxe |
+| <Cmd sid='dual_relay_arm_disarm' product='air' className='normal' /> | アラームパネルに警戒設定入力と警戒解除入力が別々にある場合 | アラームリレー 2個<br />**Supervised Input** 1個 | Bosch Solution 2000<br />Bosch Solution 3000<br />Bosch Solution 4000 |
+
+</div>
+
+:::info
+
+一部のアラームパネルは両方式に対応しています。アラームパネルのマニュアルで、対応している入力構成を確認してください。
+
+:::
+
+## キースイッチ・トグルリレー方式の配線 {/* #keyswitchToggleRelay */}
+
+CS-20のアラームリレー1個で、警戒設定と警戒解除の両方を処理します。 BioStar Airは、警戒設定と警戒解除の両方のコマンドを同じリレーでパルス送信した後、**Supervised Input**で切り替わった状態を確認します。
+
+<Image src='/img/air/bsair-cs-20-alarm-panel-wired-keyswitch.png' alone />
+
+<Steps>
+<Step>
+
+### コマンドリレーの接続 {/* #keyswitchConnectRelay */}
+
+CS-20のアラームリレー1個を、アラームパネルの警戒設定/解除入力に接続してください。リレーは設定したパルス時間(0.1\~10秒)の間動作して、警戒設定/解除信号を送信します。
+
+</Step>
+<Step>
+
+### ステータス出力の接続 {/* #keyswitchConnectStatus */}
+
+アラームパネルのステータスリレー出力を、CS-20の**Supervised Input**に接続してください。リレーが開状態または閉状態を維持し、警戒中か警戒解除状態かを示します。
+
+</Step>
+<Step>
+
+### BioStar Airでの設定 {/* #keyswitchConfigure */}
+
+1. 画面左側のサイドバーで <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_intrusion_alarm_menu' product='air' />をクリックしてください。
+
+2. 画面右上の <Cmd sid='add_intrusion_zone' product='air' /> ボタンをクリックしてください。
+
+3. <Cmd sid='add_intrusion_zone' product='air' /> ウィンドウが表示されたら、<Cmd sid='alarm_panel_control' product='air' /> セクションで次のように設定してください。
+
+<Image src='/img/air/bsair-zone-intrusion-alarm-panel-key-switch.png' />
+
+* <Cmd sid='control_mode' product='air' />: <Cmd sid='keyswitch_toggle_relay' product='air' />を選択してください。
+
+* <Cmd sid='toggle_relay' product='air' />: <Num num='1' /> 段階で接続したアラームリレーを選択してください。
+
+* <Cmd sid='pulse_duration' product='air' />: アラームパネルが要求するパルス時間を0.1~10秒の範囲で入力してください。
+
+* <Cmd sid='alarm_status_input' product='air' />: <Num num='2' /> 段階で接続した**Supervised Input**を選択してください。
+
+* <Cmd sid='input_state_mapping' product='air' />: アラームパネルが警戒中のときにステータスリレーが閉じる場合は<Cmd sid='closed_means_armed_no' product='air' />、開く場合は<Cmd sid='open_means_armed_nc' product='air' />を選択してください。
+
+:::info
+
+侵入ゾーンの追加方法の詳細については、<DocLink docId='platform/biostar_air/manage-intrusion-zone#alarmPanelControl' />を参照してください。
+
+:::
+
+</Step>
+</Steps>
+
+:::caution
+
+キースイッチのトグル方式では、パルスを受信するたびに状態が反転します。アラームパネルの状態が不明なときにコマンドを送信すると、意図とは逆に動作する可能性があるため、BioStar Airはこの場合、警備設定をブロックします。状態が不明な場合は、アラームパネルを直接操作して、**Supervised Input**が現在の状態を確認できるようにしてください。
+
+:::
+
+## デュアルリレー方式の配線 {/* #dualRelay */}
+
+CS-20のアラームリレー2個を使用して、警備設定コマンドと警備解除コマンドを別々に送信します。 BioStar Airは、コマンドに対応するリレーへパルスを送信した後、**Supervised Input**で変更後の状態を確認します。
+
+<Image src='/img/air/bsair-cs-20-alarm-panel-wired-dual-relay.png' alone />
+
+<Steps>
+<Step>
+
+### 警備設定リレーの接続 {/* #dualConnectArmRelay */}
+
+CS-20のアラームリレー1個を、アラームパネルの警備設定入力に接続してください。リレーが設定されたパルス時間（0.1\~10秒）の間動作し、警備設定信号を送信します。
+
+</Step>
+<Step>
+
+### 警備解除リレーの接続 {/* #dualConnectDisarmRelay */}
+
+CS-20の別のアラームリレー1個を、アラームパネルの警備解除入力に接続してください。リレーが設定されたパルス時間（0.1\~10秒）の間動作し、警備解除信号を送信します。
+
+</Step>
+<Step>
+
+### 状態出力の接続 {/* #dualConnectStatus */}
+
+アラームパネルのステータスリレー出力を、CS-20の**Supervised Input**に接続してください。リレーが開状態または閉状態を維持し、警戒中か警戒解除状態かを示します。
+
+</Step>
+<Step>
+
+### BioStar Airで設定 {/* #dualConfigure */}
+
+1. 画面左側のサイドバーで <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_intrusion_alarm_menu' product='air' />をクリックしてください。
+
+2. 画面右上の <Cmd sid='add_intrusion_zone' product='air' /> ボタンをクリックしてください。
+
+3. <Cmd sid='add_intrusion_zone' product='air' /> ウィンドウが表示されたら、<Cmd sid='alarm_panel_control' product='air' /> セクションで次のように設定してください。
+
+<Image src='/img/air/bsair-zone-intrusion-alarm-panel-dual-relay.png' />
+
+* <Cmd sid='control_mode' product='air' />: <Cmd sid='dual_relay_arm_disarm' product='air' />を選択してください。選択するには、CS-20に未使用のアラームリレーが2つ必要です。
+
+* <Cmd sid='arm_relay' product='air' />: <Num num='1' />手順で接続したアラームリレーを選択してください。
+
+* <Cmd sid='disarm_relay' product='air' />: <Num num='2' />手順で接続したアラームリレーを選択してください。
+
+* <Cmd sid='pulse_duration' product='air' />: リレーごとに、アラームパネルが要求するパルス時間を0.1~10秒の範囲で個別に入力してください。
+
+* <Cmd sid='alarm_status_input' product='air' />: <Num num='3' />手順で接続した**Supervised Input**を選択してください。
+
+* <Cmd sid='input_state_mapping' product='air' />: アラームパネルが警戒中のときにステータスリレーが閉じる場合は<Cmd sid='closed_means_armed_no' product='air' />、開く場合は<Cmd sid='open_means_armed_nc' product='air' />を選択してください。
+
+:::info
+
+侵入ゾーンの追加方法の詳細については、<DocLink docId='platform/biostar_air/manage-intrusion-zone#alarmPanelControl' />を参照してください。
+
+:::
+
+</Step>
+</Steps>
+
+## 配線の確認 {/* #verifyWiring */}
+
+配線と設定が完了したら、次の手順で動作を確認してください。
+
+1. BioStar Airの侵入ゾーンリストで、侵入ゾーンの<Cmd sid='current_state' product='air' />がアラームパネルの実際の状態と同じかどうかを確認してください。
+
+   <Image src='/img/air/bsair-zone-intrusion-list-alarm-status.png' />
+
+2. 警備を設定し、アラームパネルが警備中に切り替わることを確認してください。侵入ゾーンの状態も<Cmd sid='zone_status_armed' product='air' />に変更される必要があります。
+
+3. 警戒を解除し、アラームパネルと警戒ゾーンの状態がいずれも<Cmd sid='zone_status_disarmed' product='air' />に変更されることを確認してください。
+
+:::info
+
+BioStar Air管理者ポータルで警戒を設定または解除する方法については、<DocLink docId='platform/biostar_air/manage-intrusion-zone#armDisarmFromWeb' />をご参照ください。
+
+:::
+
+:::note
+
+**状態が変わらない、または逆に表示される場合**
+
+* 警戒ゾーンの状態がアラームパネルと逆に表示される場合は、<Cmd sid='input_state_mapping' product='air' />設定を逆に変更してください。
+
+* コマンドを送信してもアラームパネルが反応しない場合は、リレー配線と<Cmd sid='pulse_duration' product='air' />がアラームパネルの要件に合っているか確認してください。
+
+* アラームパネルは反応しますが、警戒ゾーンの状態が変更されない場合は、状態出力の配線とアラームパネルの状態出力設定を確認してください。状態確認が<Cmd sid='confirmation_timeout' product='air' />内に完了しない場合、リクエストは失敗として処理されます。
+
+:::

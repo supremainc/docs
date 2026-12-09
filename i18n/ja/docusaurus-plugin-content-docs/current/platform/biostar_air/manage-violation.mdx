@@ -4,7 +4,7 @@ title: APB違反を確認する
 description: BioStar Airでアンチパスバック（APB）違反を照会し、解除する方法を案内します。
 ---
 
-<Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_violations_menu' product='air' /> メニューでは、ゾーンに設定したアンチパスバック（APB）ルールに違反したユーザーを確認し、必要に応じて違反状態を解除できます。 ゾーンとAPBモードをまだ設定していない場合は、先に <DocLink docId='platform/biostar_air/manage-zone' /> を参照してください。
+<Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_violations_menu' product='air' /> メニューでは、ゾーンに設定したアンチパスバック（APB）ルールに違反したユーザーを確認し、必要に応じて違反状態を解除できます。ゾーンとAPBモードをまだ設定していない場合は、先に <DocLink docId='platform/biostar_air/manage-zone' /> を参照してください。
 
 ## 違反が発生する場合 {/* #whenViolationsOccur */}
 
@@ -48,7 +48,7 @@ description: BioStar Airでアンチパスバック（APB）違反を照会し�
 </TabItem>
 </Tabs>
 
-一覧で、現在アクティブなAPB違反のユーザーを確認できます。 アクティブなAPB違反がない場合、システムは一覧の代わりに空の状態画面を表示します。
+一覧で、現在アクティブなAPB違反のユーザーを確認できます。アクティブなAPB違反がない場合、システムは一覧の代わりに空の状態画面を表示します。
 
 * <Cmd sid='violations_col_user' product='air' />：APB違反を発生させたユーザーです。
 
@@ -72,9 +72,9 @@ description: BioStar Airでアンチパスバック（APB）違反を照会し�
 
 <Image src='/img/air/bsair-zone-violations-mng-tools.png' />
 
-* <Cmd sid='violations_clear_one_btn' product='air' />：一覧で選択したユーザーのAPB違反を解除できます。 詳しくは <DocLink inner='#clearingViolations' /> をご参照ください。
+* <Cmd sid='violations_clear_one_btn' product='air' />：一覧で選択したユーザーのAPB違反を解除できます。詳しくは <DocLink inner='#clearingViolations' /> をご参照ください。
 
-* <Cmd sid='presence_refresh' product='air' />：一覧をすぐに更新し、最新状態にします。 一覧下部の<Cmd sid='auto_refresh_btn' product='air' />で自動更新間隔(<Cmd sid='auto_refresh_option1' product='air' />/<Cmd sid='auto_refresh_option2' product='air' />/<Cmd sid='auto_refresh_option3' product='air' />)を選択すると、設定した周期で一覧を自動更新します。
+* <Cmd sid='presence_refresh' product='air' />：一覧をすぐに更新し、最新状態にします。一覧下部の<Cmd sid='auto_refresh_btn' product='air' />で自動更新間隔(<Cmd sid='auto_refresh_option1' product='air' />/<Cmd sid='auto_refresh_option2' product='air' />/<Cmd sid='auto_refresh_option3' product='air' />)を選択すると、設定した周期で一覧を自動更新します。
 
 * <Cmd sid='violations_search_placeholder' product='air' />：ユーザー名で検索できます。
 
@@ -128,7 +128,7 @@ APB違反を解除すると、システムはユーザーのアクティブなAP
 
 :::info
 
-* <Cmd sid='violations_clear_one_btn' product='air' /> はユーザーのアクティブなAPB違反状態のみを初期化します。 システムは、APB違反が発生した元のイベントを削除せず、イベントログにそのまま残します。
+* <Cmd sid='violations_clear_one_btn' product='air' /> はユーザーのアクティブなAPB違反状態のみを初期化します。システムは、APB違反が発生した元のイベントを削除せず、イベントログにそのまま残します。
 
 * ゾーンを無効化しても、システムは既に発生したAPB違反を維持し、違反一覧から解除できます。
 
@@ -173,7 +173,7 @@ APB違反を解除すると、システムはユーザーのアクティブなAP
 <Tabs groupId='platform'>
 <TabItem value='web' label='Web'>
 
-1. 一覧でAPB違反を解除するユーザーのチェックボックスをクリックします。 一人以上のユーザーを選択できます。
+1. 一覧でAPB違反を解除するユーザーのチェックボックスをクリックします。一人以上のユーザーを選択できます。
 
 2. 一覧上部の<Cmd sid='violations_clear_selected_btn' product='air' /> ボタンをクリックしてください。
 
@@ -194,7 +194,7 @@ APB違反を解除すると、システムはユーザーのアクティブなAP
 
 1. 一覧でAPB違反を解除するユーザーを長押しします。
 
-2. 解除するユーザーを選択します。 一人以上のユーザーを選択できます。
+2. 解除するユーザーを選択します。一人以上のユーザーを選択できます。
 
 3. 画面下部の <Cmd sid='violations_clear_selected_btn' product='air' /> ボタンをタップします。
 

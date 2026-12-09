@@ -2,15 +2,9 @@
 id: settings-alert-report
 title: アラートとレポートの設定
 description: BioStar Airでイベントの通知と自動レポートを設定する手順を案内します。
-keywords:
-  - BioStar Air
-  - アラートの設定
-  - レポートの設定
-  - システムアラート
-  - ユーザーレポート
 ---
 
-アラートとレポートを設定すると、システムイベントやセキュリティ状況を自動で検知して追跡できます。 この文書では、BioStar Airでアラートとレポートの設定を構成する方法を案内します。
+アラートとレポートを設定すると、システムイベントやセキュリティ状況を自動で検知して追跡できます。この文書では、BioStar Airでアラートとレポートの設定を構成する方法を案内します。
 
 アラートおよびレポートの設定により、次の効果が得られます。
 
@@ -40,15 +34,17 @@ keywords:
 
 <Image src='/img/air/bsair-settings-alert-event-log-setting.png' />
 
-* <Cmd sid='alerts.events_block_title' product='air' />：通知を設定するイベント種類を選択します。 事前定義された <Cmd sid='alerts.preset_events_block_title' product='air' /> を選択できます。
+* <Cmd sid='alerts.events_block_title' product='air' />：通知を設定するイベント種類を選択します。事前定義された <Cmd sid='alerts.preset_events_block_title' product='air' /> を選択できます。
 
-* <Cmd sid='door_label' product='air' />：ドアを選択します。 選択したドアでイベントが発生した場合に通知を送信します。 1つ以上のドアを選択できます。
+* <Cmd sid='door_label' product='air' />：ドアを選択します。選択したドアでイベントが発生した場合に通知を送信します。 1つ以上のドアを選択できます。
 
-* <Cmd sid='alerts.frequency_and_duration_label' product='air' />：設定した時間内に特定の頻度でイベントが発生した場合に通知を送信します。 例えば、5分間に3回以上イベントが発生した場合に通知を送信するよう設定できます。
+* <Cmd sid='alerts.frequency_and_duration_label' product='air' />：設定した時間内に特定の頻度でイベントが発生した場合に通知を送信します。例えば、5分間に3回以上イベントが発生した場合に通知を送信するよう設定できます。
 
 :::tip
 
-BioStar Air 2.12 以上では、デバイスのネットワーク切断イベントをリアルタイム通知として設定できます。
+* BioStar Air 2.12 以上では、デバイスのネットワーク切断イベントをリアルタイム通知として設定できます。
+
+* BioStar Air 2.14以降では、**警備エリア**イベント（例：警備設定、警備解除、アラーム発生、警備設定の失敗、警備解除の失敗など）に対するリアルタイム通知を設定できます。
 
 :::
 
@@ -72,21 +68,21 @@ BioStar Air 2.12 以上では、デバイスのネットワーク切断イベン
 
 ### 通知対象の設定 {/* #alertTargetSettings */}
 
-<Cmd sid='alerts.alert_target' product='air' /> で通知を受け取る対象を設定できます。 管理者権限別にユーザーを選択したり、個別のユーザーを選択できます。
+<Cmd sid='alerts.alert_target' product='air' /> で通知を受け取る対象を設定できます。管理者権限別にユーザーを選択したり、個別のユーザーを選択できます。
 
 ### 送信方法の設定 {/* #alertSendMethodSettings */}
 
-<Cmd sid='alerts.alert_send_by' product='air' /> で通知の送信手段を選択します。 メール、SMS、アプリのプッシュ通知の方法で通知を送信できます。
+<Cmd sid='alerts.alert_send_by' product='air' /> で通知の送信手段を選択します。メール、SMS、アプリのプッシュ通知の方法で通知を送信できます。
 
 :::info
 
-SMS送信を利用するには、SMSクレジットをチャージする必要があります。 残りのSMSクレジットは<Cmd sid='settings_menu' product='air' /> → <Cmd sid='credit_center_submenu' product='air' />で確認できます。
+SMS送信を利用するには、SMSクレジットをチャージする必要があります。残りのSMSクレジットは<Cmd sid='settings_menu' product='air' /> → <Cmd sid='credit_center_submenu' product='air' />で確認できます。
 
 :::
 
 ## レポート作成 {/* #reportGeneration */}
 
-特定の時間間隔でレポートを自動生成して管理者に送信できます。 イベントログの発生状況およびユーザー状況に関するレポートを作成できます。
+特定の時間間隔でレポートを自動生成して管理者に送信できます。イベントログの発生状況およびユーザー状況に関するレポートを作成できます。
 
 1. 画面左のサイドバーで <Cmd sid='settings_menu' product='air' /> → <Cmd sid='alerts.alert_sub_menu_title' product='air' /> をクリックします。
 
@@ -112,11 +108,11 @@ SMS送信を利用するには、SMSクレジットをチャージする必要�
 
   * <Cmd sid='alerts.report_user' product='air' />：選択した期間のユーザー状況に関するレポートを作成します。
 
-* <Cmd sid='label_title_schedule' product='air' />：レポート作成の頻度を選択してください。 <Cmd sid='weekly_option' product='air' />、<Cmd sid='monthly_option' product='air' /> の中から選択できます。
+* <Cmd sid='label_title_schedule' product='air' />：レポート作成の頻度を選択してください。<Cmd sid='weekly_option' product='air' />、<Cmd sid='monthly_option' product='air' /> の中から選択できます。
 
 ### 通知対象の設定 {/* #reportAlertTargetSettings */}
 
-<Cmd sid='alerts.alert_target' product='air' /> で通知を受け取る対象を設定できます。 管理者権限別にユーザーを選択したり、個別のユーザーを選択できます。
+<Cmd sid='alerts.alert_target' product='air' /> で通知を受け取る対象を設定できます。管理者権限別にユーザーを選択したり、個別のユーザーを選択できます。
 
 ### 送信方法の設定 {/* #reportAlertSendMethodSettings */}
 
@@ -142,7 +138,7 @@ SMS送信を利用するには、SMSクレジットをチャージする必要�
 
 1. 画面左のサイドバーで <Cmd sid='settings_menu' product='air' /> → <Cmd sid='alerts.alert_sub_menu_title' product='air' /> をクリックします。
 
-2. 一覧で編集するアラートまたはレポートのチェックボックスをクリックします。 1つ以上の項目を選択できます。
+2. 一覧で削除するアラートまたはレポートのチェックボックスをクリックしてください。 1つ以上の項目を選択できます。
 
 3. 一覧の左上にある<IcAirRemove title='Delete' />ボタンをクリックしてください。
 

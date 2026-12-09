@@ -16,7 +16,7 @@ Watch the following video for a tutorial on registering and managing doors.
 
 ## Explore the door list
 
-The door list displays all doors registered in BioStar Air at a glance. View key information for each door, such as its name, assigned devices, group, and access levels. Click a door in the list to view details and modify settings.
+The door list shows all doors registered in BioStar Air. View key information for each door, such as its name, assigned devices, group, and access levels. Click a door in the list to view details and modify settings.
 
 Click <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_submenu" product="air" /> in the left sidebar to view registered doors.
 
@@ -34,15 +34,25 @@ The door list provides the following information.
 
 * <Cmd sid="door_product_column4" product="air" />: Name of the group assigned to the door.
 
-* <Cmd sid='dcal.web.doors.alColumnHeader' product='air' />: Access level the system assigns to the door. For more information on assigning access levels, see <DocLink inner='#batchDoorAccessLevels' />.
+* <Cmd sid='dcal.web.doors.alColumnHeader' product='air' />: Access levels assigned to the door. For more information on assigning access levels, see <DocLink inner='#batchDoorAccessLevels' />.
 
 * <Cmd sid='door_product_column5' product='air' />: Description of the door.
 
-* <Cmd sid='door_product_column6' product='air' />: Displays camera information linked to the door. <Cmd sid='door_product_column6' product='air' /> column appears only after you enable the <Cmd sid='site_setting_video_management' product='air' /> feature at <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> → <Cmd sid='site_setting_qr_reader_tab' product='air' />.
+* <Cmd sid='door_product_column6' product='air' />: Camera information linked to the door. The <Cmd sid='door_product_column6' product='air' /> column appears only after you enable the <Cmd sid='site_setting_video_management' product='air' /> feature at <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> → <Cmd sid='site_setting_qr_reader_tab' product='air' />.
+
+:::info
+
+For more information about how to integrate doors with cameras, see the following documents.
+
+* Use a BioStar Air device as a gateway to integrate ONVIF-compatible IP cameras. For more information, see <DocLink docId='platform/biostar_air/ip-camera-support-and-configuration' />.
+
+* Integrating with OpenEye Web Services (OWS) lets you play recorded video of access events in OpenEye. For more information, see <DocLink docId='platform/biostar_air/openeye-vms-integration' />.
+
+:::
 
 ### Additional features
 
-When one or more doors are selected in the list, administrators can manage them using the following tools.
+Select one or more doors in the list to manage them with the following features.
 
 * <IcAirRef width='24px' height='24px' title='Refresh' />: Refresh the door list.
 
@@ -50,7 +60,7 @@ When one or more doors are selected in the list, administrators can manage them 
 
 * <IcAirLock width='24px' height='24px' title='Set Access' />: Set access levels for the selected doors. For more information, see <DocLink inner='#batchDoorAccessLevels' />.
 
-* <IcAirSchedule width='24px' height='24px' title='Schedule Settings' />: Set a schedule for door open and locked states. For more information on managing door schedules, see <DocLink docId='platform/biostar_air/managing-door-schedules' />.
+* <IcAirSchedule width='24px' height='24px' title='Schedule Settings' />: Set a schedule for door unlocked and locked states. For more information on managing door schedules, see <DocLink docId='platform/biostar_air/managing-door-schedules' />.
 
 * <IcAirGroup width='24px' height='24px' title='Manage Groups' />: Group the selected doors. For more information on managing door groups, see <DocLink docId='platform/biostar_air/managing-door-groups' />.
 
@@ -64,7 +74,7 @@ Filter the door list by door group. Click the <Cmd sid='door_product_column4' pr
 
 :::info
 
-To reset the applied filters, click <IcAirFilter title='Filter' /> and select <Cmd sid='column_filter_modal_reset_btn' product='air' />.
+To clear the applied filters, click <IcAirFilter title='Filter' /> and select <Cmd sid='column_filter_modal_reset_btn' product='air' />.
 
 :::
 
@@ -90,7 +100,7 @@ Follow the steps below to add a new door in the BioStar Air portal.
 
 4. Select <Cmd sid="door_product_column2" product="air" /> and <Cmd sid="door_product_column3" product="air" />.
 
-5. Click <Cmd sid="save_btn" product="air" /> to save and add the door settings.
+5. Click <Cmd sid="save_btn" product="air" /> to save the settings and add the door.
 
 :::note
 
@@ -106,31 +116,29 @@ Follow the steps below to add a new door in the BioStar Air portal.
 
 :::note
 
-Doors that use primary/secondary devices
+**Doors that use primary/secondary devices**
 
-* The door is controlled by a primary device (XPass 2 or CoreStation 20).
+* A primary device (BioStation 3, BioEntry W3, X-Station 2, XPass 2, or CoreStation 20) controls the door. For more information about the primary and secondary device configuration, see <DocLink docId='platform/biostar_air/add-secondary-device-to-reader#supported-combinations' />.
 
-* An XPass 2 configured as a primary can be assigned to only one door, regardless of how many secondary devices or modules are assigned.
+* A device configured as a primary device can be assigned to only one door, regardless of how many secondary devices or modules are assigned.
 
-* An XPass 2 configured as a primary can have up to 31 slave devices assigned, and it can add a new door whose relay is controlled by a slave Secure I/O 2 (SIO2).
+* A primary device can have up to 31 secondary devices assigned, and you can add a new door whose relay is controlled by a secondary Secure I/O 2 (SIO2).
 
-* Doors that use a CoreStation 20 (CS-20) together with a Secure I/O 2 (SIO2) cannot be created.
+* You cannot create doors that use a CoreStation 20 (CS-20) with a Secure I/O 2 (SIO2).
 
 :::
 
 ### Door configuration limitations
 
-The following limitations apply to door configuration.
+There are limitations when you set up entry and exit devices for doors. For more information, see <DocLink docId='platform/biostar_air/add-secondary-device-to-reader#supported-combinations' />.
 
-* 1 XPass D2 + SIO2 (relay owned by SIO2)
-
-* 1 XPass 2 + XPass D2 (relay owned by XPass 2)
-
-* 2 XPass D2 (relay owned by XPass 2)
+:::info
 
 * 1 or 2 OSDP/Wiegand devices (relay owned by CS-20)
 
-* Only one SIO2 is allowed per door (relay for I/O): it must be wired to the same XPass 2 as the XPass D2
+* Only one SIO2 is allowed per door (relay for I/O)
+
+:::
 
 ## Edit doors {/* #editingDoors */}
 
@@ -138,13 +146,13 @@ Follow these steps to edit door details and settings.
 
 1. Click <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_submenu" product="air" /> in the left sidebar.
 
-2. Click the door you want to edit in the list. Or select the checkbox to the left of the door and click <IcAirEdit /> in the top left sidebar.
+2. Click the door you want to edit in the list.
 
 3. When the <Cmd sid="edit_door.title" product="air" /> panel appears, edit <Cmd sid="add_doors.door_name" product="air" /> and <Cmd sid="door_product_column5" product="air" />.
 
    <Image src='/img/air/bsair-door-mng-registered-door-edit.png' />
 
-4. Select the device for door entry authentication from the <Cmd sid="door_entry_and_exit" product="air" /> section.
+4. Select the devices that authenticate users at the door in the <Cmd sid="door_entry_and_exit" product="air" /> section.
 
    * <Cmd sid="door_product_column2" product="air" />: Select the device that authenticates users entering the door.
 
@@ -160,15 +168,15 @@ Follow these steps to edit door details and settings.
 
    :::note
 
-   To use the camera, enable the <Cmd sid='site_setting_video_management' product='air' /> feature under <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> → <Cmd sid='site_setting_qr_reader_tab' product='air' />.
+   To use cameras, enable the <Cmd sid='site_setting_video_management' product='air' /> feature under <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> → <Cmd sid='site_setting_qr_reader_tab' product='air' />.
 
    :::
 
 6. Configure additional settings.
 
-   * If installed, select the port to set to <Cmd sid="device_editable_fields_exit_btn" product="air" />.
+   * If an exit button is installed, select the port to use for <Cmd sid="device_editable_fields_exit_btn" product="air" />.
 
-   * Select the port to set to <Cmd sid="device_editable_fields_door_sensor" product="air" />.
+   * Select the port to use for <Cmd sid="device_editable_fields_door_sensor" product="air" />.
 
    * Set how long the door remains open in <Cmd sid="add_doors.open_time" product="air" />. (Default: 3 seconds)
 
@@ -180,7 +188,7 @@ Follow these steps to edit door details and settings.
 
 :::info
 
-* For security, the relay must always connect to the device on the secure side of the door. Use the exit device's relay or an SIO2 module.
+* For security, the relay must always connect to the device on the secure side of the door. We recommend using the exit device's relay or an SIO2 module.
 
 * When configured for a direct cloud connection, both the entry and exit devices require separate network cables.
 
@@ -196,7 +204,7 @@ Assign or unassign an access level for multiple doors at once, instead of editin
 
 1. Click <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_submenu" product="air" /> in the left sidebar.
 
-2. Select the check box for at least one door to set access levels.
+2. Select the check boxes for the doors whose access levels you want to set.
 
 3. Click <IcAirLock width='24px' height='24px' title='Set Access' /> at the top of the door list.
 
@@ -208,7 +216,7 @@ Assign or unassign an access level for multiple doors at once, instead of editin
 
    * <Cmd sid='dcal.web.setAccess.legendNone' product='air' />: The system removes the access level from the selected doors.
 
-   * <Cmd sid='manage_device_group_checkbox_state_two' product='air' />: Only certain selected doors have the access level assigned.
+   * <Cmd sid='manage_device_group_checkbox_state_two' product='air' />: Only some of the selected doors have the access level assigned.
 
    * <Cmd sid='dcal.web.setAccess.legendAll' product='air' />: All selected doors have the access level assigned.
 
@@ -218,15 +226,15 @@ Assign or unassign an access level for multiple doors at once, instead of editin
 
 * If one or more doors are offline, the system applies the changes when the device reconnects.
 
-* The <Cmd sid='full_access' product='air' /> access level is managed automatically by the system, so it cannot be changed.
+* The system manages the <Cmd sid='full_access' product='air' /> access level automatically, so you cannot change it.
 
-* Errors on certain doors may prevent the system from applying access levels. A dialog shows doors where the access level change failed. To try again, click <Cmd sid='dcal.web.setAccess.partialRetry' product='air' />.
+* Errors on some doors may prevent the system from applying access levels. A dialog shows doors where the access level change failed. To try again, click <Cmd sid='dcal.web.setAccess.partialRetry' product='air' />.
 
 :::
 
 ## Generate door reports {/* #generatingDoorReports */}
 
-Generate door reports and send them to the administrator's email. A door report provides information about users who accessed through the door.
+Generate door reports and send them to the administrator's email. A door report provides information about users who passed through the door.
 
 1. Click <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_submenu" product="air" /> in the left sidebar.
 
@@ -236,11 +244,11 @@ Generate door reports and send them to the administrator's email. A door report 
 
    <Image src='/img/air/bsair-door-mng-registered-door-report.png' />
 
-4. Select the items to include in the report.
+4. Select the data to include in the report.
 
 5. Click <Cmd sid="report_form_text_add" product="air" /> to save the report.
 
-6. A <Cmd sid="report_form_text_title" product="air" /> is created and a download link is sent to the administrator's email.
+6. The report appears in <Cmd sid="report_form_text_title" product="air" />, and a download link is sent to the administrator's email.
 
 <Image src='/img/air/bsair-door-mng-registered-door-report-list.png' />
 
