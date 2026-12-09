@@ -1,0 +1,125 @@
+# BioStation A2 및 FaceStation 2용 SIP 기반 VoIP 서버
+
+## 설정 가이드
+
+BioStar 2.3부터 BioStation A2의 영상 통화 기능을 사용할 수 있습니다.
+
+영상 통화 기능을 사용하려면 펌웨어 버전 1.2 이상과 SIP 기반 VoIP 서버가 필요합니다.
+
+SIP 기반 VoIP 서버의 설치 및 설정 방법은 첨부 문서를 참고하세요.
+
+BioStar 2.4.1부터 FaceStation 2에서도 VoIP 기능을 사용할 수 있습니다.
+
+[SIP 서버 설정 가이드](/img/how-to/sip_server_configuration_guide_for_a2.pdf)
+
+:::info
+
+* 공식적으로는 로컬 Asterisk VoIP 서버만 지원합니다. 현재 다른 서비스와의 호환성은 보장하지 않습니다.
+
+* 다음 코덱을 사용합니다.
+
+   * 비디오: VP8, H.264(최대 1080P 해상도), MPEG4
+
+   * H.264 코덱에 최적화되어 있습니다.
+
+* 장치에서 사용자에게 전화를 걸 때 영상 통화를 할 수 있습니다. 이 기능을 지원하는 SIP 클라이언트가 필요합니다.
+
+:::
+
+## 지원 프로토콜
+
+내부 테스트는 PC용 Linphone과 MicroSIP 애플리케이션으로 진행했습니다.
+
+SIP 전화기(하드웨어)는 모든 SIP 버전을 지원하지 않으므로 SIP 전화기에서 이 기능이 동작한다고 보장할 수 없습니다.
+
+하드웨어 SIP 전화기를 사용하려면 다음 프로토콜을 지원하는지 확인하세요.
+
+* Session Initiation Protocol, RFC 3261
+
+   * 8 General User Agent behaviour
+
+   * 9 Cancelling a request
+
+   * 10 Registrations
+
+   * 12 Dialogs
+
+   * 13 Initiating a session
+
+   * 14 Modifying an existing session
+
+   * 15 Terminating a session
+
+   * 17 Transactions
+
+   * 18 Transports
+
+   * 22.4 The Digest Authentication Scheme
+
+* Session Initiation Protocol (SIP): Locating SIP Servers, RFC 3263
+
+* Session Description Protocol, RFC 4566
+
+* An Offer/Answer Model with the Session Description Protocol (SDP), RFC 3264
+
+* An Extension to the Session Initiation Protocol (SIP), RFC 3581 (rport 파라미터 사용)
+
+* Session Initiation Protocol (SIP) INFO Method and Package Framework, RFC 6086
+
+   * 4 The INFO Method
+
+* The Session Initiation Protocol (SIP) Refer Method, RFC 3515
+
+   * 2 The REFER Method
+
+* Session Description Protocol (SDP) Security Descriptions for Media Streams, RFC 4568
+
+* Managing Client-Initiated Connections in the Session Initiation Protocol (+sip.instance 파라미터), RFC 5626
+
+* Connection reuse in the Session Initiation Protocol (alias 파라미터), RFC 5923
+
+* Correct Transaction Handling for 2xx Response to Session Initiation Protocol (SIP) INVITE Requests, RFC 6026
+
+* A privacy mechanism for the Session Initiation Protocol, RFC 3323
+
+* Private Extensions to the Session Initiation Protocol (SIP) for Asserted Identity within Trusted Networks, RFC 3325
+
+* Interactive Connectivity Establishment (ICE), RFC 5245
+
+* Traversal Using Relays around NAT (TURN): Relay Extensions to Session Traversal Utilities for NAT (STUN), RFC 5766
+
+* Session Traversal Utilities for NAT (STUN), RFC 5389
+
+* Traversal Using Relays around NAT (TURN) Resolution Mechanism, RFC 5928
+
+* Re-INVITE and Target-Refresh Request Handling, RFC 6141(5장만 해당)
+
+* Reliability of Provisional Responses in the Session Initiation Protocol (SIP), RFC 3262
+
+## 인터폰 옵션 비교
+
+BioStation T2의 영상 통화 기능을 사용해 본 적이 있다면 아래 내용을 참고하여 BioStation T2와 BioStation A2의 영상 통화 기능 차이를 확인하세요.
+
+**BioStation T2에서는 다음 세 가지 방식으로 영상 통화 기능을 사용할 수 있습니다.**
+
+1. BioStar Videophone
+
+   슈프리마에서 개발한 독립형 소프트웨어 애플리케이션으로, 슈프리마 고유의 프로토콜로 BioStation T2와 통신합니다. SIP 기반 전화기나 아날로그 전화기 같은 타사 전화기와 함께 사용할 수는 없지만, 간단한 통화와 출입문 제어만 필요한 소규모 기업에 적합합니다.
+
+1. VoIP
+
+   SIP 기반 VoIP 서버와 함께 BioStation T2를 사용할 수도 있습니다. 기존 VoIP 인프라를 그대로 활용할 수 있어 중대형 기업에 적합합니다. SIP 프로토콜은 비디오 스트리밍을 지원하지만, BioStation T2는 비디오 스트리밍을 지원하지 않고 음성만 지원합니다. 기존 VoIP 인프라가 없다면 VoIP 서버를 직접 설치해야 한다는 점이 가장 큰 어려움입니다. 대표적인 SIP 기반 VoIP 서버로는 [Asterisk 서버](http://www.asterisk.org/)가 있습니다.
+
+1. 아날로그 영상 통화기
+
+   BioStation T2와 함께 코맥스(Commax)의 아날로그 영상 통화기를 사용할 수 있습니다.
+
+**BioStation A2에서는 한 가지 방식으로만 영상 통화 기능을 사용할 수 있습니다.**
+
+1. VoIP
+
+   SIP 기반 VoIP 서버와 함께 BioStation A2를 사용할 수 있습니다. BioStation T2와 달리 BioStation A2는 비디오 스트리밍도 지원합니다. BioStation A2는 Asterisk 서버, 모바일 및 Windows용 SIP 클라이언트와의 동작 테스트를 완료했습니다.
+
+**인터폰 옵션별 차이는 다음 이미지를 참고하세요.**
+
+<Image src='/img/how-to/tc_appnote_setting_up_a_voip_server_for_a2_interphone_options.png' className='none' width='600' alone />
