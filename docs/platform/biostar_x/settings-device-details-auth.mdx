@@ -2,7 +2,6 @@
 id: settings-device-details-auth
 title: 인증 설정하기
 description: 장치의 사용자 인증과 관련된 다양한 설정 방법을 안내합니다.
-keywords: [장치, 인증]
 ---
 
 import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-force.mdx';
@@ -61,6 +60,8 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
   * X-Station 2 펌웨어 1.0.0 이상
 
   * FaceStation F2 펌웨어 1.0.0 이상
+
+  * XPass 2a 펌웨어 1.0.0 이상
 
   * XPass 2 펌웨어 1.0.0 이상
 
@@ -173,7 +174,7 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
 
 <Image src='/img/biostarx-setting-device-detail-fingerprint.png' />
 
-* <Cmd sid='device.info.securityLevel' product='2' />: 지문을 인증할 때 사용할 보안 등급을 설정하세요. 보안 등급이 높을수록 [본인 거부율(FRR)](../../reference/glossary#frr)이 높아지지만 [타인 수락율(FAR)](../../reference/glossary#far)이 낮아집니다.
+* <Cmd sid='device.info.securityLevel' product='2' />: 지문을 인증할 때 사용할 보안 등급을 설정하세요. 보안 등급이 높을수록 [본인 거부율(FRR)](../../reference/glossary#frr)이 높아지지만 [타인 수락률(FAR)](../../reference/glossary#far)이 낮아집니다.
 
 * <Cmd sid='device.info.scanTimeout' product='2' />: 지문 스캔 대기 시간을 설정하세요. 설정한 시간 동안 지문을 스캔하지 못하면 인증을 실패합니다.
 
@@ -218,7 +219,7 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
 
 <Image src='/img/biostarx-setting-device-detail-face.png' />
 
-* <Cmd sid='device.info.securityLevel' product='2' />: 얼굴을 인증할 때 사용할 보안 등급을 설정하세요. 보안 등급이 높을수록 [본인 거부율(FRR)](../../reference/glossary#frr)이 높아지지만 [타인 수락율(FAR)](../../reference/glossary#far)이 낮아집니다.
+* <Cmd sid='device.info.securityLevel' product='2' />: 얼굴을 인증할 때 사용할 보안 등급을 설정하세요. 보안 등급이 높을수록 [본인 거부율(FRR)](../../reference/glossary#frr)이 높아지지만 [타인 수락률(FAR)](../../reference/glossary#far)이 낮아집니다.
 
 * <Cmd sid='face.operationMode.enrollTime' product='2' />: 사용자 얼굴을 등록할 때 설정한 시간 동안 얼굴을 등록하지 못하면 얼굴 등록이 취소됩니다.
 
@@ -453,7 +454,7 @@ Wiegand 카드 종류를 선택하고 Wiegand 형식을 설정할 수 있습니�
 
 * <Cmd>NFC</Cmd>: 모바일 기기에서 NFC 통신을 통해 모바일 카드를 인식합니다.
 
-* <Cmd>BLE</Cmd>: 저전력 블루투스(Bluetooth Low Energy, BLE) 통신를 통해 모바일 카드를 인식합니다.
+* <Cmd>BLE</Cmd>: 저전력 블루투스(Bluetooth Low Energy, BLE) 통신을 통해 모바일 카드를 인식합니다.
 
 ### <Cmd sid='device.info.templateOnMobile' product='2' className='normal' /> {/* #deviceInfotemplateOnMobile */}
 

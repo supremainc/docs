@@ -20,9 +20,11 @@ description: 권한이 있는 사용자가 카드로 더블 배지(Double Badge)
 
 * 인증을 통한 출입문 제어는 다음 장치와 펌웨어 버전부터 지원합니다. 이 기능은 지원하는 장치로 구성된 출입문에서 사용할 수 있습니다.
 
-   * XPass 2 펌웨어 1.5.3 이상
+  * XPass 2a 펌웨어 1.0.0 이상
 
-   * FaceStation F2 펌웨어 2.3.0 이상
+  * XPass 2 펌웨어 1.5.3 이상
+
+  * FaceStation F2 펌웨어 2.3.0 이상
 
 * 카드 계열 크리덴셜(CSN, Wiegand, 스마트 카드, 모바일 카드의 CSN/ToM)에서만 동작합니다. 템플릿 크리덴셜이나 지문, 얼굴 등 생체 인증은 대상이 아니며 일반 출입 인증으로 처리됩니다.
 
@@ -82,7 +84,7 @@ description: 권한이 있는 사용자가 카드로 더블 배지(Double Badge)
 
 * 제어 권한 사용자로 지정된 사용자가 출입 그룹 변경 등으로 해당 출입문의 출입 권한을 잃으면 목록에 <Cmd sid='door.authDoorControl.noAccessBadge' product='2' /> 상태로 구분되어 표시됩니다. 이 상태에서는 저장할 수 없으므로 출입 권한을 다시 부여하거나 목록에서 제거하세요.
 
-   <Image src='/img/biostarx-setting-door-auth-control-not-allow-users.png' />
+  <Image src='/img/biostarx-setting-door-auth-control-not-allow-users.png' />
 
 * 제어 권한 사용자를 한 명도 지정하지 않은 상태에서는 저장할 수 없습니다.
 
@@ -96,6 +98,6 @@ description: 권한이 있는 사용자가 카드로 더블 배지(Double Badge)
 
 * 인증을 통한 출입문 제어 상태는 <Cmd sid='shell.header.arena' /> 화면의 출입문 미리보기 패널에서 확인할 수 있으며, 인증을 통한 출입문 제어로 발생한 기록은 <Cmd sid='arena.eventTable.title' /> 목록에서 <Cmd sid='eventType.23824' product='2' />로 표시됩니다. 출입문 모니터링에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/monitoring-door' />를 참고하세요.
 
-   <Image src='/img/biostarx-setting-door-auth-control-monitoring.png' />
+  <Image src='/img/biostarx-setting-door-auth-control-monitoring.png' />
 
 * 설정 변경 이력은 감사 추적에 기록됩니다. 자세한 내용은 <DocLink docId='platform/biostar_x/settings-system-audit-trail-ac' />를 참고하세요.

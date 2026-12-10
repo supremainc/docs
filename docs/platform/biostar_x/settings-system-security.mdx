@@ -2,7 +2,6 @@
 id: settings-system-security
 title: 시스템 보안 강화하기
 description: BioStar X의 비밀번호 정책, 개인정보 암호화, 장치 간 통신 보안을 설정하여 시스템 보안을 강화하세요.
-keywords: [시스템 보안, 암호화]
 ---
 
 조직의 보안 정책에 맞춰 **BioStar X**의 보안 설정을 구성하세요. 비밀번호 정책, 개인정보 암호화, 장치 간 통신 보안, 동시 접속 제어 등을 선택적으로 설정할 수 있습니다.
@@ -21,11 +20,11 @@ keywords: [시스템 보안, 암호화]
 
 1. 보안과 관련한 각 항목을 설정하세요.
 
-    * <Cmd sid='setting.systemSecurity.loginPassword' product='2' />: 로그인 비밀번호와 관련된 보안 수준을 설정합니다. 자세한 내용은 <DocLink inner='#password-policy-configuration' />을 참고하세요.
+   * <Cmd sid='setting.systemSecurity.loginPassword' product='2' />: 로그인 비밀번호와 관련된 보안 수준을 설정합니다. 자세한 내용은 <DocLink inner='#password-policy-configuration' />을 참고하세요.
 
-    * <Cmd sid='setting.server.secure.comm.title' product='2' />: 개인 정보와 장치 간 통신 보안을 강화할 수 있습니다. 자세한 내용은 <DocLink inner='#advanced-security-configuration' />을 참고하세요.
+   * <Cmd sid='setting.server.secure.comm.title' product='2' />: 개인 정보와 장치 간 통신 보안을 강화할 수 있습니다. 자세한 내용은 <DocLink inner='#advanced-security-configuration' />을 참고하세요.
 
-    * <Cmd sid='setting.systemSecurity.sessionSecurity' product='2' />: 세션 보안을 강화할 수 있습니다. 자세한 내용은 <DocLink inner='#session-security-configuration' />를 참고하세요.
+   * <Cmd sid='setting.systemSecurity.sessionSecurity' product='2' />: 세션 보안을 강화할 수 있습니다. 자세한 내용은 <DocLink inner='#session-security-configuration' />를 참고하세요.
 
 1. 설정을 저장하려면 화면 오른쪽 하단의 <Cmd sid="button.apply" product='2' />을 클릭하세요.
 
@@ -159,9 +158,9 @@ keywords: [시스템 보안, 암호화]
 
   외부 인증서를 사용하려면 <Cmd sid='setting.sever.secure.comm.extcert.menu' product='2' /> 옵션을 <Cmd sid="common.use" product='2' />으로 설정하고 아래 항목을 등록하세요.
 
-    * <Cmd sid="setting.sever.secure.comm.extcert.root.menu" product='2' />, <Cmd sid="setting.sever.secure.comm.extcert.public.menu" product='2' />, <Cmd sid="setting.sever.secure.comm.extcert.private.menu" product='2' /> 파일을 각각 업로드하세요.
+  * <Cmd sid="setting.sever.secure.comm.extcert.root.menu" product='2' />, <Cmd sid="setting.sever.secure.comm.extcert.public.menu" product='2' />, <Cmd sid="setting.sever.secure.comm.extcert.private.menu" product='2' /> 파일을 각각 업로드하세요.
 
-    * 비밀키에 암호가 설정되어 있으면 <Cmd sid="setting.sever.secure.comm.extcert.passphrase.menu" product='2' />와 <Cmd sid="setting.sever.secure.comm.extcert.passphraseconfirm.menu" product='2' />에 동일한 값을 입력하세요. (선택 사항)
+  * 비밀키에 암호가 설정되어 있으면 <Cmd sid="setting.sever.secure.comm.extcert.passphrase.menu" product='2' />와 <Cmd sid="setting.sever.secure.comm.extcert.passphraseconfirm.menu" product='2' />에 동일한 값을 입력하세요. (선택 사항)
 
   :::note
 
@@ -177,7 +176,7 @@ keywords: [시스템 보안, 암호화]
 
 <Cmd sid="setting.server.secure.comm.data_encryption" product='2' /> 옵션을 활성화하기 전에 아래 내용을 반드시 확인하세요.
 
-* 활성화하면 보안을 강화하기 위해 장치에서 템퍼(Tamper) 이벤트가 발생할 때 사용자, 로그, 암호화 키 값이 함께 삭제되도록 설정되므로 주의하세요.
+* 활성화하면 보안을 강화하기 위해 장치에서 탬퍼(Tamper) 이벤트가 발생할 때 사용자, 로그, 암호화 키 값이 함께 삭제되도록 설정되므로 주의하세요.
 
 * <Cmd sid='ROLE_CODE_ADMIN' product='2' className='normal' /> 계정을 제외한 사용자에게 로그인 비밀번호 또는 PIN이 설정되어 있으면 해시 키 값을 적용할 수 없습니다. 로그인 비밀번호 또는 PIN을 삭제한 후 다시 시도하세요. 비밀번호와 PIN은 보안 요구 사항을 충족하기 위해 복호화할 수 없는 방식으로 암호화되기 때문입니다.
 
@@ -209,6 +208,8 @@ keywords: [시스템 보안, 암호화]
 * BioStation 2a 펌웨어 1.0.0 이상
 
 * X-Station 2 펌웨어 1.0.0 이상
+
+* XPass 2a 펌웨어 1.0.0 이상
 
 * XPass 2 펌웨어 1.0.0 이상
 
