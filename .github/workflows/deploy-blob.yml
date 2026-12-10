@@ -119,15 +119,41 @@ jobs:
             --delete-destination=false \
             --compare-hash=MD5 \
             --put-md5
-      - name: Upload HTML (이전 파일은 아직 삭제하지 않음)
+      - name: Upload HTML and delete stale files (assets 제외)
+        # HTML을 올리면서 이번 빌드에 없는 이전 파일을 같은 sync에서 삭제한다.
+        # sync는 실행할 때마다 폴더마다 목록을 조회하므로(배포 1회당 약 6,600회) 업로드와 삭제를 한 번에 처리한다.
+        # assets/는 배포 전부터 열려 있던 페이지가 이전 JS 청크를 계속 요청하므로 여기서 지우지 않고
+        # 마지막 단계에서 유예 기간 후 정리한다. .deploy/는 정리 단계의 상태 파일이므로 삭제하지 않는다.
+        # --exclude-regex가 삭제에도 적용되는지는 이전 dry-run 검사로 확인했으며,
+        # 혹시 assets/나 .deploy/가 삭제되면 sync 전후 파일 수를 비교해 실패로 처리한다.
         env:
           AZCOPY_AUTO_LOGIN_TYPE: AZCLI
+          EXCLUDE_REGEX: '^((en|es|ja)/)?assets/|^\.deploy/'
         run: |
-          azcopy sync build "https://${STORAGE_ACCOUNT}.blob.core.windows.net/\$web" \
+          set -euo pipefail
+          DEST="https://${STORAGE_ACCOUNT}.blob.core.windows.net/\$web"
+          count_protected() {
+            for p in assets/ en/assets/ es/assets/ ja/assets/ .deploy/; do
+              az storage blob list --account-name "$STORAGE_ACCOUNT" --container-name '$web' \
+                --prefix "$p" --num-results '*' --auth-mode login --only-show-errors \
+                --query "length(@)" -o tsv
+            done | awk '{ s += $1 } END { print s + 0 }'
+          }
+
+          before=$(count_protected)
+          azcopy sync build "$DEST" \
             --recursive \
-            --delete-destination=false \
+            --delete-destination=true \
             --compare-hash=MD5 \
+            --exclude-regex="$EXCLUDE_REGEX" \
             --put-md5
+          after=$(count_protected)
+
+          echo "assets/·.deploy/ 파일 수: sync 전 ${before}개, sync 후 ${after}개"
+          if [ "$after" -lt "$before" ]; then
+            echo "::error::sync 중에 assets/ 또는 .deploy/ 파일 $((before - after))개가 삭제되었습니다. --exclude-regex가 삭제에 적용되지 않았을 수 있습니다. 워크플로를 다시 실행하면 현재 빌드의 assets는 다시 업로드됩니다."
+            exit 1
+          fi
       - name: Purge Front Door cache
         # 퍼지는 요청만 보내고 완료를 기다리지 않는다(완료까지 5~10분 이상 걸림).
         # 퍼지가 끝나기 전에 에지에 남은 이전 HTML은 이전 assets를 참조하지만,
@@ -137,14 +163,55 @@ jobs:
             --resource-group "$RESOURCE_GROUP" \
             --profile-name "$AFD_PROFILE" \
             --endpoint-name "$AFD_ENDPOINT" \
-            --content-paths "/*"
-      - name: Delete stale files
-        # 퍼지가 끝난 뒤에 이번 빌드에 없는 이전 파일을 삭제한다.
+            --content-paths "/*" \
+            --no-wait
+      - name: Clean up stale assets (유예 기간 후 삭제)
+        # 이번 빌드에 없는 assets 파일을 처음 발견한 시각을 .deploy/stale-assets.tsv에 기록하고,
+        # 유예 기간(GRACE_DAYS)이 지난 파일만 삭제한다. 다시 빌드에 포함된 파일은 기록에서 빠지므로 삭제되지 않는다.
         env:
           AZCOPY_AUTO_LOGIN_TYPE: AZCLI
+          GRACE_DAYS: 7
+          MANIFEST: .deploy/stale-assets.tsv
         run: |
-          azcopy sync build "https://${STORAGE_ACCOUNT}.blob.core.windows.net/\$web" \
-            --recursive \
-            --delete-destination=true \
-            --compare-hash=MD5 \
-            --put-md5
+          set -euo pipefail
+          export LC_ALL=C
+          DEST="https://${STORAGE_ACCOUNT}.blob.core.windows.net/\$web"
+          now=$(date -u +%s)
+
+          # 현재 빌드의 assets 목록. 비정상적으로 적으면 전체가 정리 대상이 되므로 중단한다.
+          ( cd build && find assets en/assets es/assets ja/assets -type f 2>/dev/null ) | sort -u > current.txt
+          if [ "$(wc -l < current.txt)" -lt 1000 ]; then
+            echo "::error::현재 빌드의 assets 파일이 너무 적습니다($(wc -l < current.txt)개). 정리를 중단합니다."
+            exit 1
+          fi
+
+          # 원본(blob)의 assets 목록
+          for p in assets/ en/assets/ es/assets/ ja/assets/; do
+            az storage blob list --account-name "$STORAGE_ACCOUNT" --container-name '$web' \
+              --prefix "$p" --num-results '*' --auth-mode login --only-show-errors \
+              --query "[].name" -o tsv
+          done | sort -u > remote.txt
+
+          # 이전 기록(없으면 빈 파일)
+          az storage blob download --account-name "$STORAGE_ACCOUNT" --container-name '$web' \
+            --name "$MANIFEST" --file prev.tsv --auth-mode login --only-show-errors >/dev/null 2>&1 || : > prev.tsv
+
+          comm -23 remote.txt current.txt > stale.txt
+          : > delete.txt; : > next.tsv
+          awk -F'\t' -v now="$now" -v grace="$((GRACE_DAYS * 86400))" '
+            FILENAME == ARGV[1] { since[$1] = $2; next }
+            {
+              s = ($1 in since) ? since[$1] : now
+              if (now - s >= grace) print $1 > "delete.txt"
+              else printf "%s\t%s\n", $1, s > "next.tsv"
+            }' prev.tsv stale.txt
+
+          echo "원본 assets: $(wc -l < remote.txt)개, 현재 빌드: $(wc -l < current.txt)개"
+          echo "빌드에 없는 assets: $(wc -l < stale.txt)개 (유예 중: $(wc -l < next.tsv)개, 삭제: $(wc -l < delete.txt)개)"
+
+          if [ -s delete.txt ]; then
+            azcopy remove "$DEST" --list-of-files=delete.txt
+          fi
+          az storage blob upload --account-name "$STORAGE_ACCOUNT" --container-name '$web' \
+            --name "$MANIFEST" --file next.tsv --overwrite --auth-mode login --only-show-errors \
+            --content-type "text/plain; charset=utf-8" >/dev/null
