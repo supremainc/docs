@@ -247,3 +247,9 @@ Release<Separator/>TBD
    - Refer to function [BS2_SetDeviceSSLEventListener](../bs2_setdevicessleventlistener)
 
    - C# wrapper declarations added: [BS2_GetSSLHandshakeTimeout](../bs2_getsslhandshaketimeout), [BS2_SetSSLHandshakeTimeout](../bs2_setsslhandshaketimeout), [BS2_SetMaxConnectThreadCount](../bs2_setmaxconnectthreadcount), [BS2_RemoveSlaveDevice](../bs2_removeslavedevice)
+
+1. Fixed the C++ example (Example_Cpp) not building from the package.
+
+   The example projects link `BS_SDK_V2.lib` from `Example/cli/cpp/Lib/Window/lib/x86` or `x64`, and the package did not contain that folder. The package now contains it, with the same files as `Lib/Window/lib` of the same package. The x86 Release configuration of the DeviceAPI, UserAPI and GlobalFireAlarmZoneAPI projects had no include and library settings; they were added.
+
+   The build does not copy the DLLs. Before you run an example, copy the DLLs of that folder next to the built executable.

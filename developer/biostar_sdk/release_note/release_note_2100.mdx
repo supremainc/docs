@@ -247,3 +247,9 @@
    - 함수 [BS2_SetDeviceSSLEventListener](../bs2_setdevicessleventlistener) 참조
 
    - C# 래퍼 선언 추가: [BS2_GetSSLHandshakeTimeout](../bs2_getsslhandshaketimeout), [BS2_SetSSLHandshakeTimeout](../bs2_setsslhandshaketimeout), [BS2_SetMaxConnectThreadCount](../bs2_setmaxconnectthreadcount), [BS2_RemoveSlaveDevice](../bs2_removeslavedevice)
+
+1. 패키지의 C++ 예제(Example_Cpp)가 빌드되지 않던 문제를 수정했습니다.
+
+   예제 프로젝트는 `Example/cli/cpp/Lib/Window/lib/x86` 또는 `x64`의 `BS_SDK_V2.lib`를 링크하는데, 패키지에 이 폴더가 없었습니다. 이제 패키지에 이 폴더가 포함되며, 같은 패키지의 `Lib/Window/lib`와 동일한 파일이 들어 있습니다. DeviceAPI, UserAPI, GlobalFireAlarmZoneAPI 프로젝트의 x86 Release 구성에 빠져 있던 include 및 라이브러리 설정도 추가했습니다.
+
+   빌드 과정에서 DLL은 복사되지 않습니다. 예제를 실행하기 전에 이 폴더의 DLL을 빌드된 실행 파일과 같은 폴더에 복사하십시오.
