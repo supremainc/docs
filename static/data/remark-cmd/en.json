@@ -7257,5 +7257,22 @@
   "visitor.highSecurityCardBlocked": "Only Suprema Card credentials can be issued in High Security mode. Change the card type of the visit site.",
   "visitor.highSecuritySiteCardNotice": "Only Suprema Card can be selected in High Security mode. Other cards already registered cannot be authenticated.",
   "ACB_ERROR_CODE.131150": "A device cannot be assigned to the Site Entry Devices and Site Exit Devices.",
-  "user.supremaCardLayoutFormat": "Suprema Card<br/>Layout Format"
+  "user.supremaCardLayoutFormat": "Suprema Card<br/>Layout Format",
+  "settings.activeDirectory.plainLdapWarning": "Secure Transfer is off, so the directory account password and user data are sent unencrypted. This information can be intercepted on the network. To protect it, turn on Secure Transfer. To turn it on, place the keystore file (ad.jks) containing the directory server certificate in the installation directory and enter the keystore password.",
+  "ACB_ERROR_CODE.397322": "Cannot move the user group. You can assign up to {0} access groups to each user. Please reduce the number of access groups and try again.",
+  "eventType.4148": "1:1 authentication succeeded (Suprema Card + Fingerprint)",
+  "eventType.4149": "1:1 authentication succeeded (Suprema Card + Fingerprint + PIN)",
+  "eventType.4150": "1:1 authentication succeeded (Suprema Card + Face)",
+  "eventType.4151": "1:1 authentication succeeded (Suprema Card + Face + PIN)",
+  "eventType.4152": "1:1 authentication succeeded (Suprema Card + Face + Fingerprint)",
+  "eventType.4153": "1:1 authentication succeeded (Suprema Card + Fingerprint + Face)",
+  "eventType.4660": "1:1 duress fingerprint authentication succeeded (Suprema Card + Fingerprint)",
+  "eventType.4661": "1:1 duress fingerprint authentication succeeded (Suprema Card + Fingerprint + PIN)",
+  "eventType.4664": "1:1 duress fingerprint authentication succeeded (Suprema Card + Face + Fingerprint)",
+  "eventType.4665": "1:1 duress fingerprint authentication succeeded (Suprema Card + Fingerprint + Face)",
+  "eventType.4787": "1:1 duress PIN authentication succeeded (Suprema Card + PIN)",
+  "eventType.4789": "1:1 duress PIN authentication succeeded (Suprema Card + Fingerprint + PIN)",
+  "eventType.4791": "1:1 duress PIN authentication succeeded (Suprema Card + Face + PIN)",
+  "eventType.4146": "1:1 authentication succeeded (Suprema Card)",
+  "eventType.4147": "1:1 authentication succeeded (Suprema Card + PIN)"
 }
