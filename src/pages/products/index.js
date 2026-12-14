@@ -74,9 +74,9 @@ function ProductCard({ product }) {
           {external ? t('directory.card.linkExternal', '사이트 열기 ↗') : t('directory.card.link', '문서 보기 →')}
         </span>
       </span>
-      {product.img && (
-        <span className={styles.cardImage}>
-          <img src={product.img} alt='' loading='lazy' decoding='async' />
+      {(product.photo || product.img) && (
+        <span className={clsx(styles.cardImage, product.photo && styles.cardPhoto)}>
+          <img src={product.photo || product.img} alt='' loading='lazy' decoding='async' />
         </span>
       )}
     </Link>

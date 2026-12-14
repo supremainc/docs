@@ -294,6 +294,20 @@
   object-fit: cover;
 }
 
+/* 정면 제품 사진(배경 투명): 제품 전체가 보이도록 여백을 두고 맞춤 */
+.cardPhoto {
+  flex-basis: 116px;
+  background: var(--sd-photo-bg);
+}
+
+.cardPhoto img {
+  inset: 14px 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 28px);
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(16, 24, 40, 0.16));
+}
+
 @media (max-width: 996px) {
   .layout {
     grid-template-columns: 1fr;
