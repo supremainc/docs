@@ -2,7 +2,6 @@
 id: edit-user
 title: 사용자 정보 수정하기
 description: 개별 사용자 또는 여러 사용자의 정보를 수정하고 출입 권한을 변경하는 과정을 안내합니다.
-keywords: [ 사용자, 사용자 그룹 ]
 ---
 
 등록된 사용자의 정보를 수정하는 방법을 안내합니다. 개별 사용자의 기본 정보, 출입 권한, 크리덴셜을 수정하거나 여러 사용자의 정보를 일괄로 수정할 수 있습니다.
@@ -23,13 +22,13 @@ keywords: [ 사용자, 사용자 그룹 ]
 
 1. 사용자 정보를 수정할 수 있는 창이 나타납니다.
 
-    <Image src='/img/biostarx-edit-user-screen.png' />
+   <Image src='/img/biostarx-edit-user-screen.png' />
 
 1. 원하는 항목을 수정하세요.
 
 1. 크리덴셜 항목을 수정하려면 <IcEdit /> 버튼을 클릭하고, 삭제하려면 <IcClose /> 버튼을 클릭하세요.
 
-    <Image src='/img/biostarx-edit-user-credentials.png' />
+   <Image src='/img/biostarx-edit-user-credentials.png' />
 
 1. 수정 사항을 저장하려면 화면 오른쪽 상단의 <Cmd sid='common.save' /> 버튼을 클릭하세요.
 
@@ -55,17 +54,23 @@ keywords: [ 사용자, 사용자 그룹 ]
 
 1. 화면 오른쪽 상단의 <Cmd sid='common.batchEdit' /> 버튼을 클릭하세요.
 
-    <Image src='/img/biostarx-batch-edit-users.png' />
+   <Image src='/img/biostarx-batch-edit-users.png' />
 
 1. <Cmd sid='common.batchEdit' /> 화면이 나타나면 원하는 항목의 체크박스를 클릭하고 수정하세요.
 
-    <Image src='/img/biostarx-edit-user-batch-edit.png' />
+   <Image src='/img/biostarx-edit-user-batch-edit.png' />
 
 1. 수정한 정보를 저장하려면 화면 오른쪽 상단의 <Cmd sid='common.save' /> 버튼을 클릭하세요.
 
 :::info
 
 * 사용자의 ID 및 이름, 이메일, 전화번호, 크리덴셜과 같은 개인정보는 일괄 수정할 수 없습니다.
+
+* 출입 그룹은 사용자별로 최대 16개까지 선택할 수 있으며, <Cmd sid="setting.server.limitExpansion" product='2' /> 옵션을 활성화하면 최대 2,048개까지 선택할 수 있습니다. 최대 개수에 이르면 더 선택할 수 없고 에러 메시지가 나타납니다. 옵션에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-server-server#limit-expansion' />를 참고하세요.
+
+* 일괄 수정에서 선택한 출입 그룹은 대상 사용자의 기존 출입 그룹에 추가되지 않고 기존 출입 그룹을 대체합니다.
+
+* 사용자 그룹을 통해 할당된 출입 그룹과 합해 최대 개수를 넘는 사용자가 있으면, 저장할 때 에러 메시지가 나타나고 수정 내용이 저장되지 않습니다. 사용자 그룹을 변경할 때도 마찬가지입니다.
 
 * 수정한 정보를 취소하려면 화면 오른쪽 상단의 <Cmd sid='common.cancel' /> 버튼을 클릭하세요.
 

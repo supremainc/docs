@@ -1,11 +1,10 @@
 ---
 id: settings-device-using-functions
 title: 장치 관리 기능 사용하기
-description: 장치를 재연결하거나 동기화, 일괄 편집, 삭제, 설정 내보내기/가져오기 기능에 대해 안내합니다.
-keywords: [장치]
+description: 장치를 재연결하거나 동기화, 일괄 편집, 삭제, 설정 내보내기/가져오기 기능과 장치 동기화 실패 해결 방법을 안내합니다.
 ---
 
-**BioStar X**에서 장치의 기타 기능을 사용하는 방법을 안내합니다. 장치를 재연결하거나 동기화, 정보 일괄 편집, 삭제, 설정 내보내기/가져오기 기능을 제공하며, 장치 삭제 시 보안 통신 인증서를 함께 삭제하는 옵션도 함께 안내합니다.
+**BioStar X**에서 장치의 기타 기능을 사용하는 방법을 안내합니다. 장치를 재연결하거나 동기화, 정보 일괄 편집, 삭제, 설정 내보내기/가져오기 기능을 제공하며, 장치 삭제 시 보안 통신 인증서를 함께 삭제하는 옵션과 장치 동기화 실패를 해결하는 방법도 함께 안내합니다.
 
 ## 개별 장치의 관리 기능
 
@@ -330,5 +329,59 @@ keywords: [장치]
 :::info
 
 열 설정을 초기화하려면 <Cmd sid='columnSetting.button.defaultColumn' product='2' /> 버튼을 클릭하세요.
+
+:::
+
+
+## 장치 동기화 실패 해결 {/* #sync-failure */}
+
+장치에 저장할 수 있는 데이터의 한도를 넘거나 장치가 지원하지 않는 데이터를 보내면, 장치는 데이터를 저장하지 않고 동기화에 실패합니다. 이때 장치 목록의 <Cmd sid='common.deviceStatus' product='2' /> 열에 동기화 실패와 그 사유가 표시됩니다. 사유를 확인하고 원인이 되는 데이터를 정리한 뒤 장치를 다시 동기화하세요.
+
+### 동기화 실패 사유 확인 {/* #sync-failure-reasons */}
+
+1. <Cmd sid='shell.header.launcher' /> 페이지에서 <Cmd sid='shell.header.setting' />을 클릭하세요.
+
+1. 화면 왼쪽 사이드바에서 <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />를 클릭하세요.
+
+1. 장치 목록의 <Cmd sid='common.deviceStatus' product='2' /> 열에서 사유를 확인하세요.
+
+<Image src='/img/biostarx-setting-device-list-status.png' />
+
+장치 상태 열에 표시되는 동기화 실패 사유는 다음과 같습니다. 동기화 실패 사유가 여러 개라도 한 가지만 표시되며, 사유를 알 수 없을 때는 <Cmd sid='device.status.syncError' product='2' />만 표시됩니다.
+
+| 장치 상태 | 원인 | 중단되는 동기화 |
+| --- | --- | :--: |
+| <Cmd sid='device.syncStatus.userFull' product='2' /> | 사용자 수가 장치의 최대 사용자 수를 넘었습니다. | 사용자 |
+| <Cmd sid='device.syncStatus.fingerprintFull' product='2' /> | 지문 수가 장치의 최대 지문 수를 넘었습니다. | 사용자 |
+| <Cmd sid='device.syncStatus.cardFull' product='2' /> | 카드 수가 장치의 최대 카드 수를 넘었습니다. | 사용자 |
+| <Cmd sid='device.syncStatus.faceFull' product='2' /> | 얼굴 수가 장치의 최대 얼굴 수를 넘었습니다. | 사용자 |
+| <Cmd sid='device.syncStatus.lockOverrideFull' product='2' /> | 비상 개방 수가 장치의 최대 비상 개방 수를 넘었습니다. | 사용자 |
+| <Cmd sid='device.syncStatus.notSupportedVersion' product='2' /> | 장치 펌웨어가 데이터 형식을 지원하지 않습니다. | 사용자 |
+| <Cmd sid='device.syncStatus.accessGroupFull' product='2' /> | 사용자의 출입 그룹 수가 장치의 사용자별 최대 출입 그룹 수를 넘었습니다. <Cmd sid="setting.server.limitExpansion" product='2' />을 지원하지 않는 장치에 출입 그룹이 16개를 넘는 사용자를 보낼 때도 표시됩니다. | 사용자 |
+| <Cmd sid='device.syncStatus.accessGroupTotalFull' product='2' /> | 장치에 저장된 사용자들의 출입 그룹 수 합계가 장치 한도를 넘었습니다. | 사용자 |
+| <Cmd sid='device.syncStatus.deviceAccessGroupFull' product='2' /> | 장치로 보내는 출입 그룹 수가 장치의 최대 출입 그룹 수를 넘었습니다. | 출입 그룹 |
+| <Cmd sid='device.syncStatus.scheduleFull' product='2' /> | 장치로 보내는 스케줄 수가 장치의 최대 스케줄 수를 넘었습니다. 장치에는 한도까지만 저장되고, 나머지 스케줄과 이후의 수정·삭제는 반영되지 않습니다. | 스케줄 |
+
+:::info
+
+* 동기화에 실패한 장치는 표에 있는 해당 동기화만 중단되고, 다른 동기화는 계속 진행됩니다. 예를 들어 스케줄 동기화에 실패한 장치도 사용자 정보는 계속 동기화됩니다.
+
+* <Cmd sid="setting.server.limitExpansion" product='2' /> 옵션에 대한 자세한 내용은 자세한 내용은 <DocLink docId='platform/biostar_x/settings-server-server#limit-expansion' />를 참고하세요.
+
+:::
+
+### 동기화 실패 해제 {/* #sync-failure-resolve */}
+
+사유가 표시된 동기화 실패는 원인이 되는 데이터를 줄이는 것만으로 해제되지 않습니다. 다음 순서로 해제하세요.
+
+1. 사유에 해당하는 데이터를 장치 한도 이하로 줄이세요. 예를 들어 최대 스케줄 수 초과일 때는 스케줄을 삭제하고, 사용자별 최대 출입 그룹 수 초과일 때는 해당 사용자의 출입 그룹을 줄이세요.
+
+1. 장치 목록에서 해당 장치를 선택하고 <Cmd sid='button.syncDevice' product='2' /> 버튼을 클릭하세요.
+
+:::info
+
+* 출입 그룹이나 스케줄 관련 사유로 실패한 장치가 펌웨어 업그레이드로 <Cmd sid="setting.server.limitExpansion" product='2' />을 지원하게 되면, 시스템이 해당 장치를 자동으로 다시 동기화합니다. 지원 장치와 펌웨어 버전은 <DocLink docId='platform/biostar_x/settings-server-server#limit-expansion' />를 참고하세요.
+
+* <Cmd sid='arena.title' /> 페이지에서는 동기화에 실패한 장치가 <Cmd sid='arena.tree.syncError' />로만 표시되고 사유는 표시되지 않습니다. 사유는 장치 목록에서 확인하세요.
 
 :::

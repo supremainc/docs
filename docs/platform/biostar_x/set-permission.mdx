@@ -2,7 +2,6 @@
 id: set-permission
 title: 사용자 권한 설정하기
 description: BioStar X 사용자의 관리자 권한과 출입 권한을 설정하는 방법을 안내합니다.
-keywords: [ 사용자, 권한 ]
 ---
 
 조직의 보안 정책에 따라 사용자별로 **BioStar X** 운영 권한과 출입 권한을 차별화하여 설정할 수 있습니다. 관리자 등급을 통해 주요 메뉴 접근을 제한하고, 출입 그룹을 통해 물리적 공간 접근을 제어할 수 있습니다. 또한 IP 주소 제한과 다중 인증을 통해 보안을 강화할 수 있습니다.
@@ -56,13 +55,13 @@ import AccountList from '../../common/_account-list.mdx';
 
 1. 화면 오른쪽 상단의 <IcAccount width='26' height='26' /> 버튼을 클릭하세요.
 
-    <Image src='/img/biostarx-user-account-popup.png' />
+   <Image src='/img/biostarx-user-account-popup.png' />
 
 1. 드롭다운 메뉴에서 <Cmd sid='auth.passwordChange.title' />을 클릭하세요.
 
 1. <Cmd sid='auth.passwordChange.title' /> 창이 나타나면 현재 비밀번호와 새 비밀번호를 입력하세요.
 
-    <Image src='/img/biostarx-user-change-pw.png' />
+   <Image src='/img/biostarx-user-change-pw.png' />
 
 1. 모든 항목을 입력했으면 <Cmd sid='common.button.change' /> 버튼을 클릭하세요.
 
@@ -98,7 +97,15 @@ import AccountList from '../../common/_account-list.mdx';
 
 :::info
 
-출입 그룹 추가 및 설정에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />를 참고하세요.
+* 사용자 한 명에게 출입 그룹을 최대 16개까지 할당할 수 있습니다. <Cmd sid="setting.server.limitExpansion" product='2' /> 옵션을 활성화하면 최대 2,048개까지 할당할 수 있습니다. 자세한 내용은 <DocLink docId='platform/biostar_x/settings-server-server#limit-expansion' />를 참고하세요.
+
+* 출입 그룹 수는 직접 선택한 출입 그룹과 사용자 그룹을 통해 할당된 출입 그룹을 합해, 중복을 제외하고 계산합니다. 최대 개수에 이르면 선택하지 않은 출입 그룹은 비활성화되어 더 이상 선택할 수 없습니다.
+
+* 사용자 그룹을 변경해 출입 그룹 수가 최대 개수를 넘으면 사용자 정보를 저장할 수 없습니다.
+
+* 출입 그룹이 16개를 넘는 사용자에게는 <Cmd sid='user.accessOnCard' product='2' />를 발급할 수 없습니다. 자세한 내용은 <DocLink docId='platform/biostar_x/enroll-credential-card#accessOnCard' />를 참고하세요.
+
+* 출입 그룹 추가 및 설정에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />를 참고하세요.
 
 :::
 

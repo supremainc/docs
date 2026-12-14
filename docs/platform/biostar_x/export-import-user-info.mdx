@@ -2,7 +2,6 @@
 id: export-import-user-info
 title: 사용자 정보 내보내기/가져오기
 description: 사용자 정보를 내보내거나 가져오기를 통해 이전 버전 또는 다른 서버의 사용자 정보를 활용할 수 있습니다.
-keywords: [사용자 정보, 내보내기, 가져오기]
 ---
 
 사용자 정보를 내보내거나 가져오기를 통해 이전 버전 또는 다른 서버의 사용자 정보를 활용할 수 있습니다.
@@ -151,6 +150,8 @@ CSV 파일의 정보를 가져오는 중 오류가 발생했다면 오류가 발
 
 * 데이터 파일을 적용할 장치를 정확하게 선택하지 않으면 해당 장치에서 데이터 파일을 인식할 수 없습니다.
 
+* 출입 그룹이 16개를 넘는 사용자를 포함해 내보낸 데이터 파일은 **BioStar X** 1.0.3 이하 버전에서 가져올 수 없습니다.
+
 * <Cmd sid='team.menu.export.exportReason' />는 필수 입력 항목이 아닙니다. 내보내기 사유는 <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.acAuditLog' />에서 기록을 확인할 수 있습니다.
 
 :::
@@ -174,3 +175,11 @@ CSV 파일의 정보를 가져오는 중 오류가 발생했다면 오류가 발
 1. 로컬에 저장된 데이터 파일(*.tgz*)을 선택하세요.
 
 데이터 파일을 가져오는데 성공하면 화면에 메시지가 나타납니다.
+
+:::info
+
+* 출입 그룹은 사용자별로 최대 16개까지 할당할 수 있으며, <Cmd sid="setting.server.limitExpansion" product='2' /> 옵션을 활성화하면 최대 2,048개까지 할당할 수 있습니다. 출입 그룹 수가 최대 개수를 넘는 사용자는 가져오지 않고, 나머지 사용자만 가져옵니다. 옵션에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-server-server#limit-expansion' />를 참고하세요.
+
+* 가져오지 못한 사용자가 있으면 결과 창에 성공한 사용자 수와 실패한 사용자 수가 표시됩니다. 실패한 사용자와 사유는 오류 파일(CSV)을 다운받아 확인하세요.
+
+:::
