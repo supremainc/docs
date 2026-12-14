@@ -75,7 +75,10 @@ function ProductCard({ product }) {
         </span>
       </span>
       {(product.photo || product.img) && (
-        <span className={clsx(styles.cardImage, product.photo && styles.cardPhoto)}>
+        <span
+          className={clsx(styles.cardImage, product.photo && styles.cardPhoto)}
+          style={product.photo && product.photoScale ? { '--photo-scale': product.photoScale } : undefined}
+        >
           <img src={product.photo || product.img} alt='' loading='lazy' decoding='async' />
         </span>
       )}

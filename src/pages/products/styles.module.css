@@ -306,6 +306,7 @@
   height: calc(100% - 28px);
   object-fit: contain;
   filter: drop-shadow(0 4px 8px rgba(16, 24, 40, 0.16));
+  transform: scale(var(--photo-scale, 1)); /* 제품 크기 비율(ProductCatalog의 photoScale) */
 }
 
 @media (max-width: 996px) {

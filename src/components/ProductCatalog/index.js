@@ -13,6 +13,7 @@ import { translate } from '@docusaurus/Translate';
  * - url: 제품 문서 첫 페이지 경로
  * - logo: 제품 로고 (light: 밝은 화면용, dark: 어두운 화면용, height: 표시 높이 px, suffix: 로고 뒤에 붙일 글자). 있으면 제품 디렉터리 카드에서 제품명 대신 로고를 보여 줌
  * - photo: 제품 디렉터리 카드용 정면 사진(배경 투명, static/img/directory). 있으면 img 대신 쓰고 제품 전체가 보이게 표시
+ * - photoScale: 사진 크기 비율(예: 0.7 = 70%). 실제 제품 크기 차이를 보여 줄 때 사용, 없으면 1
  * - img: 제품 이미지 (없으면 생략 → 제품 디렉터리 카드에 이미지 칸이 나타나지 않음)
  * - desc: 한 줄 설명 (translate id로 번역됨)
  * - tags: 특징 태그. 제품 디렉터리의 '인증 방식' 필터는 Face, Fingerprint, QR/Barcode 태그를 사용합니다.
@@ -133,37 +134,37 @@ export function useProductCatalog() {
     ];
 
     const controller = [
-      { key: 'corestation_20', title: 'CoreStation 20', url: '/device/corestation_20/', img: require('@site/static/img/cover/corestation20.webp').default,
+      { key: 'corestation_20', title: 'CoreStation 20', url: '/device/corestation_20/', photo: require('@site/static/img/directory/corestation_20.webp').default, img: require('@site/static/img/cover/corestation20.webp').default,
         desc: translate({ id: 'externalLinks.CoreStation20.desc', message: '강력한 보안, 유연한 확장성' }),
         tags: ['ACU', '2 Door'] },
-      { key: 'corestation_40', title: 'CoreStation', url: '/device/corestation_40/', img: require('@site/static/img/cover/corestation.webp').default,
+      { key: 'corestation_40', title: 'CoreStation', url: '/device/corestation_40/', photo: require('@site/static/img/directory/corestation_40.webp').default, img: require('@site/static/img/cover/corestation.webp').default,
         desc: translate({ id: 'externalLinks.CoreStation.desc', message: '지능형 바이오인식 컨트롤러' }),
         tags: ['ACU'] },
-      { key: 'enclosure', title: 'Enclosure', url: '/device/enclosure/', img: require('@site/static/img/cover/encr10.webp').default,
+      { key: 'enclosure', title: 'Enclosure', url: '/device/enclosure/', photo: require('@site/static/img/directory/enclosure.webp').default, img: require('@site/static/img/cover/encr10.webp').default,
         desc: translate({ id: 'externalLinks.CoreStationEnclosure.desc', message: 'CoreStation 전용 함체' }),
         tags: ['Protection', 'for CoreStation'] },
     ];
 
     const peripheral = [
-      { key: 'doorinterface', title: 'Door Interface', url: '/device/doorinterface/', img: require('@site/static/img/cover/doorinterface.webp').default,
+      { key: 'doorinterface', title: 'Door Interface', url: '/device/doorinterface/', photo: require('@site/static/img/directory/doorinterface.webp').default, img: require('@site/static/img/cover/doorinterface.webp').default,
         desc: translate({ id: 'externalLinks.peripheral.di24.desc', message: '확장 가능한 제어, 끊김 없는 출입' }),
         tags: ['2 Door', '4 Reader'] },
-      { key: 'inputmodule', title: 'Input Module', url: '/device/inputmodule/', img: require('@site/static/img/cover/inputmodule.webp').default,
+      { key: 'inputmodule', title: 'Input Module', url: '/device/inputmodule/', photo: require('@site/static/img/directory/inputmodule.webp').default, img: require('@site/static/img/cover/inputmodule.webp').default,
         desc: translate({ id: 'externalLinks.peripheral.im120.desc', message: '다중 입력 확장 모듈' }),
         tags: ['Input Extension'] },
-      { key: 'outputmodule', title: 'Output Module', url: '/device/outputmodule/', img: require('@site/static/img/cover/outputmodule.webp').default,
+      { key: 'outputmodule', title: 'Output Module', url: '/device/outputmodule/', photo: require('@site/static/img/directory/outputmodule.webp').default, img: require('@site/static/img/cover/outputmodule.webp').default,
         desc: translate({ id: 'externalLinks.peripheral.om120.desc', message: '다중 출력 제어 모듈' }),
         tags: ['Output Extension', 'Elevator Control'] },
-      { key: 'doormodule', title: 'Door Module', url: '/device/doormodule/', img: require('@site/static/img/cover/doormodule.webp').default,
+      { key: 'doormodule', title: 'Door Module', url: '/device/doormodule/', photo: require('@site/static/img/directory/doormodule.webp').default, img: require('@site/static/img/cover/doormodule.webp').default,
         desc: translate({ id: 'externalLinks.peripheral.dm20.desc', message: '다중 출입문 보안 I/O 모듈' }),
         tags: ['Door Control', 'I/O Module'] },
-      { key: 'securemodule', title: 'Secure I/O 2', url: '/device/securemodule/', img: require('@site/static/img/cover/securemodule.webp').default,
+      { key: 'securemodule', title: 'Secure I/O 2', url: '/device/securemodule/', photo: require('@site/static/img/directory/securemodule.webp').default, img: require('@site/static/img/cover/securemodule.webp').default,
         desc: translate({ id: 'externalLinks.peripheral.sio2.desc', message: '출입문 보안 컨트롤 모듈' }),
         tags: ['Door Control', 'Relay'] },
-      { key: 'extendedmodule', title: 'Extended Module', url: '/device/extendedmodule/', img: require('@site/static/img/cover/extendedmodule.webp').default,
+      { key: 'extendedmodule', title: 'Extended Module', url: '/device/extendedmodule/', photo: require('@site/static/img/directory/extendedmodule.webp').default, img: require('@site/static/img/cover/extendedmodule.webp').default,
         desc: translate({ id: 'externalLinks.peripheral.extendedmodule.desc', message: '확장형 통신 및 보안 모듈' }),
         tags: ['Extension', 'SAM'] },
-      { key: 'extendedmodule_sc', title: 'Extended Module-SC', url: '/device/extendedmodule_sc/', img: require('@site/static/img/cover/extendedmodule-sc.webp').default,
+      { key: 'extendedmodule_sc', title: 'Extended Module-SC', url: '/device/extendedmodule_sc/', photo: require('@site/static/img/directory/extendedmodule_sc.webp').default, img: require('@site/static/img/cover/extendedmodule-sc.webp').default,
         desc: translate({ id: 'externalLinks.peripheral.extendedmodule.desc', message: '확장형 통신 및 보안 모듈' }),
         tags: ['Extension'] },
     ];
