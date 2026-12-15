@@ -26,11 +26,11 @@ As you can see from the figure 1, the SDK-based application gets the list of new
 
 Figure 2 explains how events are transferred from the readers to the T&A software. When the users identify themselves on the readers, the authentication events are stored on the devices. The BioStar SDK-based application retrieves the events from the devices at a certain interval. When there are newly stored authentication events, the application inserts the events into the database of the T&A software. If your T&A software offers server-level API, the SDK-based application will call the APIs instead of accessing the database directly.
 
-## BioStar2 Local API
+## BioStar 2 Local API
 
 So far we have looked at BioStar Device SDK. With the BioStar 1 system, we only had BioStar Device SDK, which means that it was not possible to either request data from a BioStar 1 server or control devices connected to the server by sending commands to the server. You always had to deal with the devices directly. Dealing with the devices directly is not an easy task because you have to implement user and device management on your own. If you need to use advanced access control rules like access groups, things get more complicated.
 
-To ease these difficulties, we are now offering BioStar2 Local API, server-level RESTful API, with which you can communicate with BioStar 2 server. Therefore, you can get data from the server, create users and access control properties like access groups and time schedules. You can also control devices through BioStar2 Local API. We are not going to take a look at what RESTful API is about, because it's out of scope of this article. You can find detailed information on RESTful API from [Wikipedia](https://en.wikipedia.org/wiki/Representational_state_transfer).
+To ease these difficulties, we are now offering BioStar 2 Local API, server-level RESTful API, with which you can communicate with BioStar 2 server. Therefore, you can get data from the server, create users and access control properties like access groups and time schedules. You can also control devices through BioStar 2 Local API. We are not going to take a look at what RESTful API is about, because it's out of scope of this article. You can find detailed information on RESTful API from [Wikipedia](https://en.wikipedia.org/wiki/Representational_state_transfer).
 
 With the server-level API, you can focus your own logic leaving all the complicated tasks like user/device/access control management to BioStar 2 server. This will greatly shorten the development time.
 
@@ -48,9 +48,9 @@ If you look at Figure 3, you will notice that the middleware is communicating wi
 
 Figure 4 explains how authentication events can be transferred from BioStar 2 to the T&A software. When users authenticate themselves, the authentication events are automatically transferred to BioStar 2 by default. The middleware can request BioStar 2 Server to send the events after a certain time. Then, the middleware inserts the events into the database of the T&A software.
 
-## BioStar Device SDK vs BioStar2 Local API
+## BioStar Device SDK vs BioStar 2 Local API
 
-Now that we have taken a closer look at what BioStar Device SDK and BioStar2 Local API are about, it's time to discuss advantages and disadvantages of each option.
+Now that we have taken a closer look at what BioStar Device SDK and BioStar 2 Local API are about, it's time to discuss advantages and disadvantages of each option.
 
 | | BioStar Device SDK | BioStar API |
 |---|:---:|:---:|

@@ -1,8 +1,8 @@
-# How to Use the New Feature "Timed Anti Passback"
+# How to Use the New Feature "Timed Anti PassBack"
 
 * **Affected Version**: BioStar v2.9.5 or above
 
-From v.2.9.5 of BioStar 2, the function **Timed Anti Passback (Timed APB)** has been introduced newly. With this new function, the user can set the reset time for anti-passback about the specific door to limit frequent access attempts to that door. With this feature, once the user authenticates on the entry device, the user cannot re-authenticate on the same entry device or the exit device connected with the entry device until the defined **Reset time** has been gone.
+From v.2.9.5 of BioStar 2, the function **Timed Anti PassBack (Timed APB)** has been introduced newly. With this new function, the user can set the reset time for anti-passback about the specific door to limit frequent access attempts to that door. With this feature, once the user authenticates on the entry device, the user cannot re-authenticate on the same entry device or the exit device connected with the entry device until the defined **Reset time** has been gone.
 
 :::info
 
@@ -14,9 +14,9 @@ To use this new feature, there is no need to use the paid-for versions of the Bi
 
 This function can be expected to prevent unauthorized people from using the authorized person's authentication method to go through the door without permission. To understand it deeply, please refer to the below example case.
 
-* Example Case, A case for using the new function **Timed Anti Passback**.
+* Example Case, A case for using the new function **Timed Anti PassBack**.
 
-Let's say there is two people, person A and Person B, Person A has brought one's card for authentication but Person B has forgotten the card, so Person A enters the door using Person A's card and throughs (passes) the card to person B, when this new feature **Times Anti Passback** was not applied, Person B still could access the door. However, now, due to the specific time set feature **Reset Time**, the unauthorized person can no longer enter the door using the same Person A's card until the card used passes the defined **Reset Time**.
+Let's say there is two people, person A and Person B, Person A has brought one's card for authentication but Person B has forgotten the card, so Person A enters the door using Person A's card and throws (passes) the card to person B, when this new feature **Timed Anti PassBack** was not applied, Person B still could access the door. However, now, due to the specific time set feature **Reset Time**, the unauthorized person can no longer enter the door using the same Person A's card until the card used passes the defined **Reset Time**.
 
 ## Major Features
 
@@ -28,11 +28,11 @@ Let's say there is two people, person A and Person B, Person A has brought one's
 
    <Image src='/img/how-to/2t.png' width='1000' alone />
 
-1. The **Timed Anti Passback** event code is supported in Event Log of Monitoring in BioStar 2.
+1. The **Timed Anti PassBack** event code is supported in Event Log of Monitoring in BioStar 2.
 
    <Image src='/img/how-to/3t.png' width='1000' alone />
 
-1. Under BioStar 2 v2.9.7 or lower version, unlike the Anti-passback inside of the **Zone** menu, **Timed Anti Passback** DOES NOT support the **Bypass Group** function.
+1. Under BioStar 2 v2.9.7 or lower version, unlike the Anti-passback inside of the **Zone** menu, **Timed Anti PassBack** DOES NOT support the **Bypass Group** function.
 
    :::info
 
@@ -50,17 +50,17 @@ Let's say there is two people, person A and Person B, Person A has brought one's
 
 ## Precautions
 
-1. You cannot use this new function at the same time as the existing **Anti-passback** function. So, you must be careful about the 2 exceptional cases below when using the **Timed Antipass Back** function.
+1. You cannot use this new function at the same time as the existing **Anti-passback** function. So, you must be careful about the 2 exceptional cases below when using the **Timed Anti PassBack** function.
 
    * **Case 1. A case where you already use "anti-passback" in ZONE**
 
-      If you try to set the **Timed Anti Passback** after configuring the Anti-passback zone, you will see the error popup below. On the contrary, when you try configuring the Anti-passback zone after already setting the **Timed Anti Passback**, you will also see the error popup below.
+      If you try to set the **Timed Anti PassBack** after configuring the Anti-passback zone, you will see the error popup below. On the contrary, when you try configuring the Anti-passback zone after already setting the **Timed Anti PassBack**, you will also see the error popup below.
 
       <Image src='/img/how-to/6t.png' width='1000' alone />
 
    * **Case 2. In case you want to set "anti-passback" in DOOR**
 
-      If Soft APB or Hard APB in Anti PassBack, the option **Timed APB** will be automatically deactivated. Timed Anti Passback CAN NOT BE USED WITH Anti PassBack Soft APB or Hard APB.
+      If Soft APB or Hard APB in Anti PassBack, the option **Timed APB** will be automatically deactivated. Timed Anti PassBack CAN NOT BE USED WITH Anti PassBack Soft APB or Hard APB.
 
       <Image src='/img/how-to/7t.png' width='1000' alone />
 
@@ -68,17 +68,17 @@ Let's say there is two people, person A and Person B, Person A has brought one's
 
    * **If using BioStar 2 v2.9.7 or lower version:**
 
-      The alarm function Does Not support **Timed Anti Passback** yet but only supports **Anti PassBack** in the configured door.
+      The alarm function Does Not support **Timed Anti PassBack** yet but only supports **Anti PassBack** in the configured door.
 
       <Image src='/img/how-to/8t.png' width='700' alone />
 
    * **If using BioStar 2 v2.9.8 or higher version:**
 
-      The alarm function supports both **Timed Anti Passback** and **Anti PassBack** for the configured door.
+      The alarm function supports both **Timed Anti PassBack** and **Anti PassBack** for the configured door.
 
       <Image src='/img/how-to/9t.png' width='700' alone />
 
-1. If the door is set up with a wireless door lock, **Timed Anti Passback** CAN NOT be used.
+1. If the door is set up with a wireless door lock, **Timed Anti PassBack** CAN NOT be used.
 
 1. **Timed Anti PassBack** and **Use sensor when Entry Confirmed APB** enabled features cannot be used simultaneously.
 
