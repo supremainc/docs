@@ -4,7 +4,7 @@ You must configure T&A devices and the devices' T&A mode in order for the device
 
 ## Configuring a T&A Device
 
-1. Go to the **Time Attendance** menu.
+1. Go to the <Cmd sid='setting.server.license.ta' product='2' /> menu.
 
 1. Click on the setting (gear) icon.
 
@@ -16,7 +16,7 @@ You must configure T&A devices and the devices' T&A mode in order for the device
 
    <Image src='/img/how-to/2x_sc_configure_t&a_device002.png' width='1000' alone />
 
-Now the devices will appear on the **Registered Devices** list.
+Now the devices will appear on the <Cmd sid='setting.registerDevices' product='2' /> list.
 
 ## Configuring the T&A Mode
 
@@ -46,19 +46,19 @@ Device with a touchscreen/keypad and devices without them have different options
 
 Below is a configuration example where the user selects a T&A event after authentication.
 
-1. Select **By User** for **T&A Mode**.
+1. Select <Cmd sid='device.tna.mode.byUser' product='2' /> for <Cmd sid='device.info.mode' product='2' />.
 
-1. Change **T&A Required** to **Yes**.
+1. Change <Cmd sid='device.info.tnaRequired' product='2' /> to **Yes**.
 
-1. For **Code 1**, set **Label** to Checking In.
+1. For <Cmd sid='device.tna.eventKey.f1' product='2' />, set <Cmd sid='device.tna.label' product='2' /> to Checking In.
 
-1. For **Code 1**, set the **T&A type** to Check In.
+1. For <Cmd sid='device.tna.eventKey.f1' product='2' />, set the <Cmd sid='setting.typeCode' product='2' /> to Check In.
 
-1. For **Code 2**, set the **Label** to Checking Out.
+1. For <Cmd sid='device.tna.eventKey.f2' product='2' />, set the <Cmd sid='device.tna.label' product='2' /> to Checking Out.
 
-1. For **Code 2**, set the **T&A type** to Check Out.
+1. For <Cmd sid='device.tna.eventKey.f2' product='2' />, set the <Cmd sid='setting.typeCode' product='2' /> to Check Out.
 
-1. Click **Apply**.
+1. Click <Cmd sid='tna.settings.apply' product='2' />.
 
    <Image src='/img/how-to/2x_sc_configure_t&a_device003.png' width='1000' alone />
 
@@ -78,26 +78,26 @@ When a user authentication succeeds, the device screen will display the options 
 
 The meanings of the available T&A Modes are as follows:
 
-* **By User**: User will have to select their T&A event type. If **T&A Required** is checked on, authentication will not complete until the user selects his or her T&A event type.
+* <Cmd sid='device.tna.mode.byUser' product='2' />: User will have to select their T&A event type. If <Cmd sid='device.info.tnaRequired' product='2' /> is checked on, authentication will not complete until the user selects his or her T&A event type.
 
-* **By Schedule**: The T&A type will change automatically based on the schedule that is configured. You can create a new schedule in **Setting** → **Schedule** → **Add Schedule**.
+* <Cmd sid='device.tna.mode.bySchedule' product='2' />: The T&A type will change automatically based on the schedule that is configured. You can create a new schedule in <Cmd sid='setting.setting' product='2' /> → <Cmd sid='schedule.schedule' product='2' /> → <Cmd sid='button.addSchedule' product='2' />.
 
    <Image src='/img/how-to/2x_sc_configure_t_a_device005.png' width='1000' alone />
 
    <Image src='/img/how-to/2x_sc_configure_t&a_device004.png' width='1000' alone />
 
-* **Last Choice**: The T&A type will remain with the last choice made by the user. For instance, if a user entered using the Check In T&A type, the device T&A type will remain as Check In until someone else changes it.
+* <Cmd sid='device.tna.mode.lastChoice' product='2' />: The T&A type will remain with the last choice made by the user. For instance, if a user entered using the Check In T&A type, the device T&A type will remain as Check In until someone else changes it.
 
-* **Fixed**: The T&A type will always be one fixed T&A type. The user will not have to press a T&A key.
+* <Cmd sid='device.tna.mode.fixed' product='2' />: The T&A type will always be one fixed T&A type. The user will not have to press a T&A key.
 
-* **Not Use**: The T&A type is not recorded. This may be an option if you are not calculating break times and are only using First Check-in & Last Check-out option in your shift.
+* <Cmd sid='device.tna.mode.unused' product='2' />: The T&A type is not recorded. This may be an option if you are not calculating break times and are only using First Check-in & Last Check-out option in your shift.
 
 ## Frequently Asked Questions
 
 <details className='faqs'>
 <summary>**Does Code 1 have to be "Check In" and Code 2 "Check Out"?**</summary>
 
-For devices with function keys, the code number does not matter. The system uses the Label (Caption) field to determine the T&A type. However, using Code 1 for **Check In** and Code 2 for **Check Out** is recommended for consistency.
+For devices with function keys, the code number does not matter. The system uses the Label (Caption) field to determine the T&A type. However, using Code 1 for <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' /> and Code 2 for <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' /> is recommended for consistency.
 
 </details>
 

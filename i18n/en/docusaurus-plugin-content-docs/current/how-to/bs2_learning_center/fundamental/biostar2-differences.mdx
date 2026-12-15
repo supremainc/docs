@@ -6,15 +6,15 @@ BioStar 2 was created with fundamental conceptual changes to overcome the system
 
 | Category | Sub-Category | Topic | BioStar 1.x | BioStar 2.x |
 |---|---|---|---|---|
-| **Device** | Connection | Server/Direct Mode | No auto update and reconnection with Direct | No functional difference between Server and Direct |
-| ^ | RS 485 Mode | Master/Slave Mode | Independent matching & user data management | Dummy device mode for slave mode |
+| <Cmd sid='common.device' product='2' /> | Connection | Server/Direct Mode | No auto update and reconnection with Direct | No functional difference between Server and Direct |
+| ^ | RS-485 Mode | Master/Slave Mode | Independent matching & user data management | Dummy device mode for slave mode |
 | ^| Supervised Input | DM-20 Supervised Input | - | Supported with DM-20 |
-| **User** | Credentials | No of FP & Card per user | Only one Card and device dependent no of fingerprints | Uniformed |
+| <Cmd sid='common.user' product='2' /> | Credentials | No of FP & Card per user | Only one Card and device dependent no of fingerprints | Uniformed |
 | ^ | Auto Sync | User data auto sync | Manual management | Auto sync |
 | ^ | Admin | Admin/Operator | Device admin and user | Multi level of device admin right |
-| **Access Control** | Access Group | Access Level | No Access Level | Access Level & more combination |
+| <Cmd sid='setting.server.license.ac' product='2' /> | Access Group | Access Level | No Access Level | Access Level & more combination |
 | **Zone** | \> | Global & Local Zone | No difference | User server as master |
-| **Server** | Auto Update | Auto server update | Manual management | Automatic update and download |
+| <Cmd sid='common.server' product='2' /> | Auto Update | Auto server update | Manual management | Automatic update and download |
 
 ## Device Connection - Server/Direct Mode
 
@@ -53,6 +53,6 @@ The additional advantage of Access Group.
 
 * By setting a user group to a access group, it can automatically assign the same access group to new users in the user group.
 
-* By creating a certain access group with VIP or management members, it can be easy to set the access group to be **Bypass Group** for zones, such as APB and Scheduled Lock. So, the access group members can enter and exit doors without limitation.
+* By creating a certain access group with VIP or management members, it can be easy to set the access group to be <Cmd sid='zone.apb.bypassGroup' product='2' /> for zones, such as APB and Scheduled Lock. So, the access group members can enter and exit doors without limitation.
 
 :::

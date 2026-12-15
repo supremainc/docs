@@ -16,7 +16,7 @@ When only one factor of user information got updated or edited, even the not cha
 
 :::info
 
-ONLY below user information is effective. Exception: **Batch Edit** all synchronized even for non-edited factors.
+ONLY below user information is effective. Exception: <Cmd sid='button.batchEdit' product='2' /> all synchronized even for non-edited factors.
 
 :::
 
@@ -40,7 +40,7 @@ ONLY below user information is effective. Exception: **Batch Edit** all synchron
 
 <br/>
 
-1. **BioStar 2** Version 2.9.0 → **User**.
+1. **BioStar 2** Version 2.9.0 → <Cmd sid='common.user' product='2' />.
 
    User's information include: User Name, User Profile Picture, Pin, Visual Face, and Card for credential
 
@@ -60,14 +60,14 @@ ONLY below user information is effective. Exception: **Batch Edit** all synchron
 
 ## Newly added logs for user information partial update
 
-* **User partial update failed**
+* <Cmd sid='eventType.10752' product='2' />
 
-* **User partial update failed (User does not exist)**
+* <Cmd sid='eventType.10756' product='2' />
 
-* **User partial update failed (Exceeded max credential count)**
+* <Cmd sid='eventType.10755' product='2' />
 
-* **User partial update failed (Different fingerprint template format)**
+* <Cmd sid='eventType.10754' product='2' />
 
-* **User partial update failed (Face extraction failed)**
+* <Cmd sid='eventType.10753' product='2' />
 
-The above logs could be found & Searched in **BioStar 2** → **Monitoring** on both **Event Log** and **Real-time Log**.
+The above logs could be found & Searched in **BioStar 2** → <Cmd sid='common.monitoring' product='2' /> on both <Cmd sid='audit.menu.event_log' product='2' /> and <Cmd sid='monitoring.realTimeEvent' product='2' />.

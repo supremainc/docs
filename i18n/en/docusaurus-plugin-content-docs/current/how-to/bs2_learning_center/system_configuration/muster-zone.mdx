@@ -22,7 +22,7 @@ This zone is only available as a Global zone, which means that the server takes 
 
    :::info
 
-   Refer to the article to learn how to configure **Access Groups** ([How to make access groups](access-group-creation)) and **Doors** ([How to add and configure doors](door-settings)).
+   Refer to the article to learn how to configure <Cmd sid='audit.user.access_groups' product='2' /> ([How to make access groups](access-group-creation)) and <Cmd sid='reportApp.doors' product='2' /> ([How to add and configure doors](door-settings)).
 
    :::
 
@@ -30,15 +30,15 @@ This zone is only available as a Global zone, which means that the server takes 
 
 1. Click **ADD ZONE**.
 
-1. Select **Muster** and click **Apply**.
+1. Select <Cmd sid='zone.muster' product='2' /> and click <Cmd sid='button.apply' product='2' />.
 
-1. **Name** your muster zone.
+1. <Cmd sid='zone.occupancy.list.name' product='2' /> your muster zone.
 
-1. Only **Global** zone is available.
+1. Only <Cmd sid='zone.globalZone.global' product='2' /> zone is available.
 
 1. Configure your **Entry and Exit Devices**.
 
-1. Select your **Access Groups** to choose which users to track.
+1. Select your <Cmd sid='audit.user.access_groups' product='2' /> to choose which users to track.
 
    :::info
 
@@ -50,7 +50,7 @@ This zone is only available as a Global zone, which means that the server takes 
 
    <Image src='/img/how-to/2x_sc_muster_zone_01.png' width='1000' alone />
 
-1. Configure your **Max Time Limit** if you want to track how long a user should stay in the zone until an alert is made. If you do not want to use this feature, leave the value as 0.
+1. Configure your <Cmd sid='zone.muster.timeLimit' product='2' /> if you want to track how long a user should stay in the zone until an alert is made. If you do not want to use this feature, leave the value as 0.
 
    :::info
 
@@ -58,19 +58,19 @@ This zone is only available as a Global zone, which means that the server takes 
 
    :::
 
-1. If you want to configure an alarm action when the max time limit has exceeded, click **+ Add** on **Alarm** → **Action**.
+1. If you want to configure an alarm action when the max time limit has exceeded, click <Cmd sid='button.addplus' product='2' /> on <Cmd sid='common.alarm' product='2' /> → <Cmd sid='common.action' product='2' />.
 
-1. Select if you want to configure an **Alert Sound** on the device or send out a relay signal through **Output** and click **Apply**.
+1. Select if you want to configure an <Cmd sid='zone.intrusion.outputType.alertSound' product='2' /> on the device or send out a relay signal through <Cmd sid='zone.intrusion.outputType.output' product='2' /> and click <Cmd sid='button.apply' product='2' />.
 
    <Image src='/img/how-to/2x_sc_muster_zone_02.png' width='1000' alone />
 
 ## Checking the Muster Zone Status
 
-1. Click on the **MONITORING** tab.
+1. Click on the <Cmd sid='common.gnb.monitoring' product='2' /> tab.
 
 1. Click the **Zone Status** tab.
 
-1. Click **Muster Status** on the View column.
+1. Click <Cmd sid='monitoring.tracking' product='2' /> on the View column.
 
    <Image src='/img/how-to/2x_sc_muster_zone_03.png' width='1000' alone />
 
@@ -84,13 +84,13 @@ This zone is only available as a Global zone, which means that the server takes 
 
    :::
 
-1. If a **Max Time Limit** was configured, the exceeded user will be marked as a red row.
+1. If a <Cmd sid='zone.muster.timeLimit' product='2' /> was configured, the exceeded user will be marked as a red row.
 
    <Image src='/img/how-to/2x_sc_muster_zone_05.png' width='1000' alone />
 
    :::info
 
-   The **Exceeded** event will clear when the user exit and enters the zone again. 
+   The <Cmd sid='monitoring.tracking.exceed' product='2' /> event will clear when the user exit and enters the zone again. 
 
    :::
 
@@ -98,15 +98,15 @@ This zone is only available as a Global zone, which means that the server takes 
 
    <Image src='/img/how-to/2x_sc_muster_zone_06.png' width='150' alone />
 
-1. For a text file export of the report, click **CSV Export**.
+1. For a text file export of the report, click <Cmd sid='button.downloadToCsv' product='2' />.
 
-1. For a PDF export, click **Print**.
+1. For a PDF export, click <Cmd sid='button.print' product='2' />.
 
-1. Change the **File Format** to **PDF**.
+1. Change the <Cmd sid='printOption.fileFormat' product='2' /> to **PDF**.
 
    <Image src='/img/how-to/2x_sc_muster_zone_07.png' width='500' alone />
 
-1. Click **Print**.
+1. Click <Cmd sid='button.print' product='2' />.
 
    <Image src='/img/how-to/2x_sc_muster_zone_08.png' width='1000' alone />
 
@@ -126,7 +126,7 @@ You can configure **Muster Zone Alarm Detected** event to send an email to the c
 
 <Image src='/img/how-to/2x_sc_muster_zone_09.png' width='1000' alone />
 
-Below is a sample email notice you would receive when a user exceeds the configured **max time limit** in the muster zone.
+Below is a sample email notice you would receive when a user exceeds the configured <Cmd sid='zone.muster.timeLimit' product='2' /> in the muster zone.
 
 <Image src='/img/how-to/2x_sc_muster_zone_10.png' width='450' alone />
 

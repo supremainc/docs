@@ -42,11 +42,11 @@ While it has an armed status, users will be unable to enter and an attempt to au
 
    :::
 
-1. Select Intrusion Alarm and click **Apply**.
+1. Select Intrusion Alarm and click <Cmd sid='button.apply' product='2' />.
 
    <Image src='/img/how-to/2x_sysconfig_alarm_zone_003.png' width='1000' alone />
 
-1. Select a **Name** for your Alarm zone.
+1. Select a <Cmd sid='zone.occupancy.list.name' product='2' /> for your Alarm zone.
 
    :::info
 
@@ -54,21 +54,21 @@ While it has an armed status, users will be unable to enter and an attempt to au
 
    :::
 
-1. Select your **Door** that will sense the intrusion.
+1. Select your <Cmd sid='common.door' product='2' /> that will sense the intrusion.
 
 1. Set the Zone to **Active**.
 
-1. Set the **Delay Time** as required.
+1. Set the <Cmd sid='zone.intrusion.delayTime' product='2' /> as required.
 
    :::info
 
    * **Arm Delay Time**: Device will wait and make a beep sound for the number of seconds configured before arming.
 
-   * **Disarm Delay Time**: Device will not make an alarm action on **Intrusion alarm detected** event for the configured number of seconds when intrusion is detected. 
+   * **Disarm Delay Time**: Device will not make an alarm action on <Cmd sid='eventType.38912' product='2' /> event for the configured number of seconds when intrusion is detected. 
 
    :::
 
-1. Click **+ Add** to choose the method to arm/disarm the device.
+1. Click <Cmd sid='button.addplus' product='2' /> to choose the method to arm/disarm the device.
 
    :::note
 
@@ -76,21 +76,21 @@ While it has an armed status, users will be unable to enter and an attempt to au
 
    1. **Access Card**: This will require registering a CSN/Wiegand Card for arming and user authentication to arm/disarm the device. You can make up to 128 Access Cards.
 
-   1. **Device**: This option is available for devices that have a keypad.
+   1. <Cmd sid='common.device' product='2' />: This option is available for devices that have a keypad.
 
       * A2: Press the red Arm button that appears on the LCD screen beside the menu button. Press the same button to disarm.
 
       * BioStation 2, BioStation L2: Press F1 for 1 second to arm and press F2 for 1 second.
 
-   1. **Input**: Use this option to arm/disarm a device with external input signals. 
+   1. <Cmd sid='zone.intrusion.inputType.input' product='2' />: Use this option to arm/disarm a device with external input signals. 
 
    :::
 
-1. Choose the **Access Group** that will be able to arm/disarm the zone. Up to 128 access groups may be configured.
+1. Choose the <Cmd sid='zone.forcedUnlock.firstManInGroups' product='2' /> that will be able to arm/disarm the zone. Up to 128 access groups may be configured.
 
    <Image src='/img/how-to/2x_sysconfig_alarm_zone_004.png' width='1000' alone />
 
-1. Configure the input to detect intrusion by clicking **+ Add**. The door sensor is also used to detect intrusion.
+1. Configure the input to detect intrusion by clicking <Cmd sid='button.addplus' product='2' />. The door sensor is also used to detect intrusion.
 
    <Image src='/img/how-to/2x_sysconfig_alarm_zone_005.png' width='1000' alone />
 
@@ -102,7 +102,7 @@ While it has an armed status, users will be unable to enter and an attempt to au
 
    :::info
 
-   If you want to turn off the **Alert Sound** after an Alarm event you have to **Clear Alarm** in the **Monitoring** → **Device Status** menu.
+   If you want to turn off the <Cmd sid='zone.intrusion.outputType.alertSound' product='2' /> after an Alarm event you have to <Cmd sid='reportApp.doorControl.actions.clearAlarm' product='2' /> in the <Cmd sid='common.monitoring' product='2' /> → <Cmd sid='common.deviceStatus' product='2' /> menu.
 
    :::
 
@@ -116,7 +116,7 @@ Below is a sample video of arming an A2 with device arm/disarm setting. An authe
 
 :::caution
 
-You can clear the alarm in the **Zone Status** tab of the **Monitoring** page but, you cannot disable the arm status within BioStar 2's menu. 
+You can clear the alarm in the **Zone Status** tab of the <Cmd sid='common.monitoring' product='2' /> page but, you cannot disable the arm status within BioStar 2's menu. 
 
 :::
 

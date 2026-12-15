@@ -6,27 +6,27 @@ BioStar 2 supports two connection modes shown in the image below. Check the fund
 
 ## Add devices to the BioStar 2 server
 
-1. Go to **Device** and click **Search Device**.
+1. Go to <Cmd sid='common.device' product='2' /> and click <Cmd sid='device.searchDevice' product='2' />.
 
    <Image src='/img/how-to/12.png' width='1000' alone />
 
 1. Select the devices you want to add to your server.
 
-   BioStar 2 has two communication modes, **Device** → **Server** and **Server** → **Device**.
+   BioStar 2 has two communication modes, <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' /> and <Cmd sid='common.server' product='2' /> → <Cmd sid='common.device' product='2' />.
 
-   There's no functional difference between the two. However, **Device** → **Server** direction can prevent the device connection from being changed or disconnected from the designated server.
+   There's no functional difference between the two. However, <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' /> direction can prevent the device connection from being changed or disconnected from the designated server.
 
    <Image src='/img/how-to/14.png' width='1000' alone />
 
-   If you want to change the device IP address or their communication modes to **Device** → **Server**, click **Set IP** instead of **Add** button.
+   If you want to change the device IP address or their communication modes to <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' />, click <Cmd sid='button.setIp' product='2' /> instead of <Cmd sid='common.add' product='2' /> button.
 
    <Image src='/img/how-to/15.png' width='1000' alone />
 
-1. Set the server IP address and click **Apply**. Then, the device will automatically try to make a connection.
+1. Set the server IP address and click <Cmd sid='button.apply' product='2' />. Then, the device will automatically try to make a connection.
 
    <Image src='/img/how-to/16.png' width='600' alone />
 
-1. With the **Device** → **Server** direction, the device will be shown on the **Waiting Device** list. Refresh the browser to check the connection. Once you find the device, you can confirm and add it to the server by right-clicking on the device tree and clicking **Add Waiting Device** button.
+1. With the <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' /> direction, the device will be shown on the <Cmd sid='menu.device.waitingDevice' product='2' /> list. Refresh the browser to check the connection. Once you find the device, you can confirm and add it to the server by right-clicking on the device tree and clicking <Cmd sid='device.menu.addWaitingDevice' product='2' /> button.
 
    <Image src='/img/how-to/17.png' width='700' alone />
 
@@ -40,21 +40,21 @@ BioStar 2 supports two connection modes shown in the image below. Check the fund
 
    :::info
 
-   * **Master**: Making logical decisions and controlling local zone.
+   * <Cmd sid='device.rs485.master' product='2' />: Making logical decisions and controlling local zone.
 
-   * **Slave**: Become a dummy reader to send credential input to the master device.
+   * <Cmd sid='device.rs485.slave' product='2' />: Become a dummy reader to send credential input to the master device.
 
    * **logical decisions**: The master device matches user biometric information and user information received from the slave device, opens the door according to the result, and delivers the result to the slave device. It also controls the Local Zone.
 
    :::
 
-1. Change the device to be **Slave Mode** to be searchable by the master device. Connect to the master device via RS-485 cable, and check the physical wiring connection, and go to BioStar 2 and **DEVICE** tap and right-click on the device tree and then click **Search Slave Device**.
+1. Change the device to be **Slave Mode** to be searchable by the master device. Connect to the master device via RS-485 cable, and check the physical wiring connection, and go to BioStar 2 and <Cmd sid='common.gnb.device' product='2' /> tap and right-click on the device tree and then click <Cmd sid='device.menu.searchSlaveDevice' product='2' />.
 
    <Image src='/img/how-to/20.png' width='1000' alone />
 
    <Image src='/img/how-to/22.png' width='1000' alone />
 
-1. Check the search result and click **Add** button.
+1. Check the search result and click <Cmd sid='common.add' product='2' /> button.
 
    Up to 31 slave devices can be connected through a daisy chain, and up to 8 fingerprint devices can be connected among the total.
 

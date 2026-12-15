@@ -28,13 +28,13 @@ For one controller maximum of 16 OM-120 devices can be connected using a RS-485 
 
 ## Physical Configuration and Settings
 
-When configuring an elevator with BioStar 2, the three mandatory elements are **controller**, **reader**, **module**.
+When configuring an elevator with BioStar 2, the three mandatory elements are <Cmd sid='elevator.list.column.controller' product='2' />, <Cmd sid='elevator.list.column.reader' product='2' />, <Cmd sid='elevator.list.column.module' product='2' />.
 
-* **Controller** is used to check and match the credentials what are scanned on the reader with the access groups, and also to control the relay of the slave device. It can only select one master device.
+* <Cmd sid='elevator.list.column.controller' product='2' /> is used to check and match the credentials what are scanned on the reader with the access groups, and also to control the relay of the slave device. It can only select one master device.
 
-* **Reader** is installed inside the elevator and is used to scan the credentials. It can select multiple devices amongst Master device, slave device and/or Wiegand device.
+* <Cmd sid='elevator.list.column.reader' product='2' /> is installed inside the elevator and is used to scan the credentials. It can select multiple devices amongst Master device, slave device and/or Wiegand device.
 
-* **Module** is used to send a control signal to the buttons on the elevator as a result of the authentication result on the controller. It can only be set with the OM-120, and multiple modules can be selected.
+* <Cmd sid='elevator.list.column.module' product='2' /> is used to send a control signal to the buttons on the elevator as a result of the authentication result on the controller. It can only be set with the OM-120, and multiple modules can be selected.
 
 <Image src='/img/how-to/om120_option_en_01.png' width='1000' alone />
 
@@ -48,7 +48,7 @@ The physical connections and the features of each device in the elevator control
 
 * To configure the elevator control, the **AC Advanced** License must be activated.
 
-* Up to 4 readers can be selected under **Reader** of per floor configuration.
+* Up to 4 readers can be selected under <Cmd sid='elevator.list.column.reader' product='2' /> of per floor configuration.
 
 * BioEntry Plus, BioLite Net, and BioEntry W does not support OM-120.
 
@@ -64,7 +64,7 @@ With BioStar 2.4.0 one controller is needed per elevator, therefore for four ele
 
 After the physical connection is completed, from BioStar 2 the privileges to each floor and the setting of access groups must be completed for the elevator buttons to be correctly activated.
 
-Click **ADD FLOOR LEVEL** on the **Access Control** menu. Select the registered elevator and then select the name of each floor that you wish to configure access privileges. This action is to configure the floor levels that each elevator will be operating.
+Click <Cmd sid='ac.al.main.addFloorlevel.button' product='2' /> on the <Cmd sid='setting.server.license.ac' product='2' /> menu. Select the registered elevator and then select the name of each floor that you wish to configure access privileges. This action is to configure the floor levels that each elevator will be operating.
 
 :::info
 
@@ -78,7 +78,7 @@ The elevator setting below is an example of Elevator 1 which operates up to the 
 
 *Floor level setting screen*
 
-After the Floor Level is correctly configured, click **ADD ACCESS GROUP** on the **ACCESS CONTROL** menu and select the users that are to be given floor levels.
+After the Floor Level is correctly configured, click <Cmd sid='button.func.addAccessGroup' product='2' /> on the <Cmd sid='setting.server.license.ac' product='2' /> menu and select the users that are to be given floor levels.
 
 <Image src='/img/how-to/om120_agforfl_en.png' width='700' alone />
 

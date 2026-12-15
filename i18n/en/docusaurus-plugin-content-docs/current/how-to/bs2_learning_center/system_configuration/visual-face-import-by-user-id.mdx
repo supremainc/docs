@@ -34,11 +34,11 @@ Now with BioStar 2 Version 2.9.0 You can enrolle user's visual face when the fil
 
    :::
 
-2. **BioStar 2** → **User** → <IcMoreW/> → **Visual Face Import**
+2. **BioStar 2** → <Cmd sid='common.user' product='2' /> → <IcMoreW/> → **Visual Face Import**
 
    <Image src='/img/how-to/supports_visual_face_2.png' width='200' alone />
 
-3. **Visual Face Import** → **Face Image Directory** → Browse: Click the file which was separately made for Visual Templates in Step 1
+3. **Visual Face Import** → <Cmd sid='user.list.csvImport.visualFaceImageFolder' product='2' /> → Browse: Click the file which was separately made for Visual Templates in Step 1
 
    <Image src='/img/how-to/supports_visual_face_3.png' width='400' alone />
 
@@ -52,15 +52,15 @@ When a user already has visual face.
 
    * If there is no user ID that matches the visual face template file name then BioStar 2 will automatically make a new user ID using the visual face template file name.
 
-* **Preserve**: If the user is already added in BioStar 2, the visual face template file will be added to the added user ID. However, if the user ID already holds one visual face template, it will simply move on to the next user.
+* <Cmd sid='user.list.visualFaceImport.preserve' product='2' />: If the user is already added in BioStar 2, the visual face template file will be added to the added user ID. However, if the user ID already holds one visual face template, it will simply move on to the next user.
 
-* **Overwrite**: This option will delete the previously added visual face template on all added users and then add the new visual face template.
+* <Cmd sid='user.list.csvImport.duplicateUser.overwrite' product='2' />: This option will delete the previously added visual face template on all added users and then add the new visual face template.
 
-* **Use as Profile Image**: when new user by using file name as user ID & Use as profile Image are both checked.
+* <Cmd sid='userCredential.enroll.useProfile' product='2' />: when new user by using file name as user ID & Use as profile Image are both checked.
 
    * The new user account will have the same image for the profile picture and visual face template.
 
-   * When **Use as profile image** is checked for original users, the newly added visual face template will also be used as the user’s profile picture.
+   * When <Cmd sid='user.imageRegistration.useProfile' product='2' /> is checked for original users, the newly added visual face template will also be used as the user’s profile picture.
 
 :::info
 
@@ -70,7 +70,7 @@ Warning Message will be shown as below, by downloading one can find the reason f
 
 <Image src='/img/how-to/supports_visual_face_4.png' width='300' alone />
 
-Click **Download** to see the reason for failed visual face templates.
+Click <Cmd sid='button.download' product='2' /> to see the reason for failed visual face templates.
 
 <Image src='/img/how-to/supports_visual_face_5.png' width='600' alone />
 

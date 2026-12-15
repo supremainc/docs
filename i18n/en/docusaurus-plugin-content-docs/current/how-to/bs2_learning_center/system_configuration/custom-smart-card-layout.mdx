@@ -12,7 +12,7 @@ Are you using BioStar 2 software and Suprema devices through integration with 3r
 
 :::caution
 
-Please be aware that the **Custom Smart Card Layout** feature only supports reading custom smart cards; issuing (printing) custom smart cards is currently not one of its features. Furthermore, for RS-485 master device without a custom smart card layout feature, the custom smart card reading feature will also not work on the connected slave device. 
+Please be aware that the <Cmd sid='device.batch.customSmartCardLayout' product='2' /> feature only supports reading custom smart cards; issuing (printing) custom smart cards is currently not one of its features. Furthermore, for RS-485 master device without a custom smart card layout feature, the custom smart card reading feature will also not work on the connected slave device. 
 
 :::
 
@@ -50,9 +50,9 @@ The capability to skip bytes during data reading through byte-skipping settings.
 
 [\[Tutorial Video\] How to Configure Custom Smart Card Layout](https://suprema5-my.sharepoint.com/personal/phit_ahn_suprema_co_kr/_layouts/15/stream.aspx?id=%2Fpersonal%2Fphit%5Fahn%5Fsuprema%5Fco%5Fkr%2FDocuments%2FArticles%2F%5BTutorial%20Video%5D%20How%20to%20Configure%20Custom%20Smart%20Card%20Layout%2Emp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0RpcmVjdCJ9fQ&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview)
 
-The custom smart card layout set in the video can be applied to numerous devices connected to BioStar 2 version 2.9.4 with the **Device Batch Edit** feature.
+The custom smart card layout set in the video can be applied to numerous devices connected to BioStar 2 version 2.9.4 with the <Cmd sid='device.batchEdit' product='2' /> feature.
 
-Log in to BioStar 2 version 2.9.4 and higher → Devices → Select multiple devices with the **Custom Smart Card** layout feature, enable **Custom Smart Card**, and select the particular layout you have previously created.
+Log in to BioStar 2 version 2.9.4 and higher → Devices → Select multiple devices with the <Cmd sid='common.customSmartCard' product='2' /> layout feature, enable <Cmd sid='common.customSmartCard' product='2' />, and select the particular layout you have previously created.
 
 <Image src='/img/how-to/how_to_setup_custom_smart_card_layout_2.png' className='none' width='1000' alone />
 
@@ -62,9 +62,9 @@ Log in to BioStar 2 version 2.9.4 and higher → Devices → Select multiple dev
 
 1. Go to Devices.
 
-1. Select the device supporting the **Custom Smart Card** feature.
+1. Select the device supporting the <Cmd sid='common.customSmartCard' product='2' /> feature.
 
-1. **Authentication** → **Card Type**
+1. <Cmd sid='common.authentication' product='2' /> → <Cmd sid='user.cardType' product='2' />
 
 1. Enable Custom Smart Card.
 
@@ -82,9 +82,9 @@ The custom smart card feature is set as 'disabled' by default.
 
 1. Go to User.
 
-1. Click on one of the users to add a custom card credential or click on **ADD USER** to create a new user with a custom card credential.
+1. Click on one of the users to add a custom card credential or click on <Cmd sid='button.func.addUser' product='2' /> to create a new user with a custom card credential.
 
-1. **Credential** → **Card** → **Card Type** → **Smart Card**
+1. <Cmd sid='common.credential' product='2' /> → <Cmd sid='common.card' product='2' /> → <Cmd sid='user.cardType' product='2' /> → <Cmd sid='user.cardEnrol.cardTypeSmart' product='2' />
 
 1. Select the device support Custom Smart Card feature.
 
@@ -94,7 +94,7 @@ The custom smart card feature is set as 'disabled' by default.
 
    :::info
 
-   **Credential** → **Card** → **Card Type** → **Read Card**
+   <Cmd sid='common.credential' product='2' /> → <Cmd sid='common.card' product='2' /> → <Cmd sid='user.cardType' product='2' /> → <Cmd sid='user.cardEnrol.cardTypeRead' product='2' />
    
    The read card feature in BioStar 2 can be applied to custom smart cards as well.
 

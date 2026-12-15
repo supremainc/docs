@@ -58,29 +58,29 @@ As of May 2022, Google no longer supports SMTP usage of third-party apps by dire
 
 1. Click the **SMTP Settings** tab.
 
-   (**Settings** → **Email Settings** → **Email Contents Settings** → **SMTP Settings** tab)
+   (<Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.emailSetting' product='2' /> → **Email Contents Settings** → **SMTP Settings** tab)
 
 1. Fill out the information below.
 
    <Image src='/img/how-to/smtp_settings_8.png' width='400' alone />
 
-   * **SMTP Server Name**: Enter the value at the blank space according to your preference.
+   * <Cmd sid='setting.triggerAction.smtpServer' product='2' />: Enter the value at the blank space according to your preference.
 
-   * **Description**: Enter the value at the blank space according to your preference.
+   * <Cmd sid='common.description' product='2' />: Enter the value at the blank space according to your preference.
 
-   * **Server Address**: smtp.gmail.com
+   * <Cmd sid='device.info.serverIP' product='2' />: smtp.gmail.com
 
-   * **Port**: 587
+   * <Cmd sid='setting.mobileCredential.mobileCredentialPort' product='2' />: 587
 
-   * **User Name**: User's Gmail address.
+   * <Cmd sid='settings.activeDirectory.UserName' product='2' />: User's Gmail address.
 
-   * **Password**: Generated app password created in Step 6.
+   * <Cmd sid='common.password' product='2' />: Generated app password created in Step 6.
 
-   * **Security Type**: TLS
+   * <Cmd sid='setting.triggerAction.securityType' product='2' />: TLS
 
-   * **Sender**: User's Gmail address.
+   * <Cmd sid='setting.triggerAction.sender' product='2' />: User's Gmail address.
 
-1. After clicking **Apply**, input Test Mail Recipient Address and press Send Mail.
+1. After clicking <Cmd sid='button.apply' product='2' />, input Test Mail Recipient Address and press Send Mail.
 
    <Image src='/img/how-to/smtp_settings_9.png' width='700' alone />
 
@@ -96,29 +96,29 @@ Unlike Google, Office365's email is not blocked. Therefore, the username and pas
 
 1. Open **SMTP Settings** tab.
 
-   (**Settings** → **Email Settings** → **Email Contents Settings** → **SMTP Settings** tab)
+   (<Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.emailSetting' product='2' /> → **Email Contents Settings** → **SMTP Settings** tab)
 
 1. Fill out the information below.
 
    <Image src='/img/how-to/smtp_settings_12.png' width='400' alone />
 
-   * **SMTP Server Name**: Enter the value at the blank space according to your preference.
+   * <Cmd sid='setting.triggerAction.smtpServer' product='2' />: Enter the value at the blank space according to your preference.
 
-   * **Description**: Enter the value at the blank space according to your preference.
+   * <Cmd sid='common.description' product='2' />: Enter the value at the blank space according to your preference.
 
-   * **Server Address**: smtp.office365.com
+   * <Cmd sid='device.info.serverIP' product='2' />: smtp.office365.com
 
-   * **Port**: 587
+   * <Cmd sid='setting.mobileCredential.mobileCredentialPort' product='2' />: 587
 
-   * **User Name**: User's Office365 name.
+   * <Cmd sid='settings.activeDirectory.UserName' product='2' />: User's Office365 name.
 
-   * **Password**: User's Office365 password.
+   * <Cmd sid='common.password' product='2' />: User's Office365 password.
 
-   * **Security Type**: TLS
+   * <Cmd sid='setting.triggerAction.securityType' product='2' />: TLS
 
-   * **Sender**: User's Office365 email address.
+   * <Cmd sid='setting.triggerAction.sender' product='2' />: User's Office365 email address.
 
-1. After clicking **Apply**, input **Test Mail Recipient Address** and press **Send Email**.
+1. After clicking <Cmd sid='button.apply' product='2' />, input <Cmd sid='common.emailContent.smtpTestMail' product='2' /> and press <Cmd sid='setting.triggerAction.transferEmail' product='2' />.
 
 1. Check for successful test mail at the Recipient Address.
 
@@ -134,4 +134,4 @@ Even though 2-Step Verification is not mandatory to configure SMTP settings in O
 
 <Image src='/img/how-to/smtp_settings_15.png' width='400' alone />
 
-The only thing you need to change from the original format of SMTP settings in Office365 once you have enabled 2-Step Verification is the **Password**. Add the App Password generated from creating the 2-Step Verification at Office365 to configure the SMTP.
+The only thing you need to change from the original format of SMTP settings in Office365 once you have enabled 2-Step Verification is the <Cmd sid='common.password' product='2' />. Add the App Password generated from creating the 2-Step Verification at Office365 to configure the SMTP.

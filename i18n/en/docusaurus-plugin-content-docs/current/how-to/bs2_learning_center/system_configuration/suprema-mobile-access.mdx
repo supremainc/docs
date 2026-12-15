@@ -66,21 +66,21 @@ From BioStar 2 version 2.7.14, you do not need to have a clean factory default c
 
 1. Configure Airfob Portal information to BioStar 2 Settings.
 
-   * Go to **BioStar 2** → **Settings** → **Mobile Access**.
+   * Go to **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.mobileCredential' product='2' />.
 
    * BioStar 2 Mobile Credential setting should be based on the portal site data.
 
-   * **Email** & **Password**: The data of the user who signed in the portal.
+   * <Cmd sid='common.email' product='2' /> & <Cmd sid='setting.mobileCredential.password' product='2' />: The data of the user who signed in the portal.
 
-   * **Site ID**: The Site ID which user created through the portal.
+   * <Cmd sid='setting.mobileCredential.siteId' product='2' />: The Site ID which user created through the portal.
 
       <Image src='/img/how-to/how_to_find_site_id_in_portal.airfob.png' width='1000' alone />
 
    * The domain and the port below are default. Please don't change it.
 
-   * **Domain**: https://api.mc.suprema.io (default)
+   * <Cmd sid='setting.mobileCredential.mobileCredentialServerAddress' product='2' />: https://api.mc.suprema.io (default)
 
-   * **Port**: protocol port number of portal site (default).
+   * <Cmd sid='setting.mobileCredential.mobileCredentialPort' product='2' />: protocol port number of portal site (default).
 
       <Image src='/img/how-to/mobile_access_site_id_info.jpg' width='1000' alone />
 
@@ -94,13 +94,13 @@ From BioStar 2 version 2.7.14, you do not need to have a clean factory default c
 
 1. Add a device to BioStar 2 Software and Airfob Portal.
 
-   * Go to **BioStar 2** → **Device** → **Search Device** or **Advanced Search** to search a connected device.
+   * Go to **BioStar 2** → <Cmd sid='common.device' product='2' /> → <Cmd sid='device.searchDevice' product='2' /> or <Cmd sid='button.advancedSearch' product='2' /> to search a connected device.
 
       <Image src='/img/how-to/device_search.png' width='310' alone />
 
       <Image src='/img/how-to/added_devcie.png' width='600' alone />
 
-   * Go to **BioStar 2** → **Settings** → **Mobile Credential** and click **+ Add** button from Device Registration.
+   * Go to **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='audit.menu.setting.mobileCredential' product='2' /> and click <Cmd sid='button.addplus' product='2' /> button from Device Registration.
 
    * Device will communicate with Airfob Portal and obtain a certificate.
 
@@ -108,11 +108,11 @@ From BioStar 2 version 2.7.14, you do not need to have a clean factory default c
 
 1. Add new user to BioStar 2.
 
-   * Go to **BioStar 2** → **User** → **ADD USER**.
+   * Go to **BioStar 2** → <Cmd sid='common.user' product='2' /> → <Cmd sid='button.func.addUser' product='2' />.
 
    * Enter user name, and email address (mandatory).
 
-   * Click **Credential** → **Mobile** and enter the card ID to register the Suprema Mobile Access card.
+   * Click <Cmd sid='common.credential' product='2' /> → <Cmd sid='user.card.mobileCard' product='2' /> and enter the card ID to register the Suprema Mobile Access card.
 
    <Image src='/img/how-to/add_new_user_in_biostar_2_for_mobile_access.jpg' width='800' alone />
 
@@ -136,7 +136,7 @@ From BioStar 2 version 2.7.14, you do not need to have a clean factory default c
 
 1. When you issue the Mobile Credential card, you can put character, '` `' (space), number and '`_`' (under bar) for user name.
 
-1. If the card is blocked, the card number will be updated in **Setting** → **Card** → **Blacklisted Card**.
+1. If the card is blocked, the card number will be updated in <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.card' product='2' /> → **Blacklisted Card**.
 
 1. If you delete users (delete selected users / delete all users), then issued cards will be automatically deleted from the Airfob Portal.
 

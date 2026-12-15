@@ -22,13 +22,13 @@ To use this function, BioStar 2 and X-Station 2 firmware versions must match.
 
 :::
 
-**Device** → X-Station 2 detail page → **Authentication** → **QR/Barcode**
+<Cmd sid='common.device' product='2' /> → X-Station 2 detail page → <Cmd sid='common.authentication' product='2' /> → <Cmd sid='user.credential.barcode' product='2' />
 
 <Image src='/img/how-to/2.8.16-6-1.png' width='900' alone />
 
 :::note
 
-**Background**
+<Cmd sid='device.info.background' product='2' />
 
 * This feature is useful who is looking for Integration with Visitor Management System + QR code. With 3rd party Visitor Management System, you can generate the QR code for Visitors. However, this data is not available to use with Suprema system.
 
@@ -44,7 +44,7 @@ Suprema is offering [Introduction to the New BioStar 2 Local API](https://suppor
 
 ## Feature notice
 
-1. **Use QR as Card** is available only when **Use QR/Barcode** is Enabled.
+1. <Cmd sid='device.info.normalize' product='2' /> is available only when <Cmd sid='device.info.useBarcode' product='2' /> is Enabled.
 
 1. This function is not supported for BioStar 2 QR.
 
@@ -62,11 +62,11 @@ Suprema is offering [Introduction to the New BioStar 2 Local API](https://suppor
 
    :::info
 
-   For comparison, we prepared one device supported by the **Use QR as Card** function and one not supported.
+   For comparison, we prepared one device supported by the <Cmd sid='device.info.normalize' product='2' /> function and one not supported.
 
    :::
 
-1. User Tom taps the CSN card (RF card) he has on the X-Station 2. At this time, both X-Station 2 return **Access Granted** for user Tom.
+1. User Tom taps the CSN card (RF card) he has on the X-Station 2. At this time, both X-Station 2 return <Cmd sid='device.triggeraction.action.function.accessGranted' product='2' /> for user Tom.
 
    <Image src='/img/how-to/2.8.16-6-4.png' width='1000' alone />
 
@@ -80,6 +80,6 @@ Suprema is offering [Introduction to the New BioStar 2 Local API](https://suppor
 
       <Image src='/img/how-to/2.8.16-6-5.png' width='200' alone />
 
-1. User Tom tries to authenticate on X-Station 2 with the above QR code. Only enabled devices with the **Use QR as Card** function will return **Access Granted**.
+1. User Tom tries to authenticate on X-Station 2 with the above QR code. Only enabled devices with the <Cmd sid='device.info.normalize' product='2' /> function will return <Cmd sid='device.triggeraction.action.function.accessGranted' product='2' />.
 
    <Image src='/img/how-to/2.8.16-6-6.png' width='1000' alone />

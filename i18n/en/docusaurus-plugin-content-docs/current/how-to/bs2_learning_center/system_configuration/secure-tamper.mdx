@@ -1,6 +1,6 @@
 # How to configure Secure Tamper
 
-When **Tamper On** option is ON: If the device is separated from the bracket (**Tamper On** event happens), the information on all users, logs, encryption key and SSL certificates configured in the device will be deleted promptly.
+When <Cmd sid='device.displaySound.event.tamperOn' product='2' /> option is ON: If the device is separated from the bracket (<Cmd sid='device.displaySound.event.tamperOn' product='2' /> event happens), the information on all users, logs, encryption key and SSL certificates configured in the device will be deleted promptly.
 
 :::note
 
@@ -40,7 +40,7 @@ When **Tamper On** option is ON: If the device is separated from the bracket (**
 
 :::info
 
-* Once the **Tamper On** event is generated, the users saved in BioStar 2 can no longer be synchronized with the device. In this case, you should transfer users to the device manually.
+* Once the <Cmd sid='device.displaySound.event.tamperOn' product='2' /> event is generated, the users saved in BioStar 2 can no longer be synchronized with the device. In this case, you should transfer users to the device manually.
 
 * Slave device is not supported.
 
@@ -52,13 +52,13 @@ There are two cases to configure.
 
 ### Case 1
 
-If you set **Secure communication with device** to **Not Use** in **Setting** → **SERVER**, you should follow below instructions to configure secure tamper.
+If you set <Cmd sid='setting.sever.secure.comm.menu' product='2' /> to <Cmd sid='common.notUse' product='2' /> in <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />, you should follow below instructions to configure secure tamper.
 
 <Image src='/img/how-to/biostar2_secure_tamper_1.png' width='600' alone />
 
-1. Go to Device **Setting** → **Advanced**.
+1. Go to Device <Cmd sid='setting.setting' product='2' /> → <Cmd sid='device.info.advanced' product='2' />.
 
-1. Change **Secure Tamper** into **On**.
+1. Change <Cmd sid='device.info.tamperOn' product='2' /> into **On**.
 
    <Image src='/img/how-to/biostar2_secure_tamper_2.png' width='800' alone />
 
@@ -72,12 +72,12 @@ If you set **Secure communication with device** to **Not Use** in **Setting** �
 
 ### Case 2
 
-If you set **Secure communication with device** to **Use** in **Setting** → **SERVER**, you can see additional options below. Please see **Server & device encryption key manual management**.
+If you set <Cmd sid='setting.sever.secure.comm.menu' product='2' /> to <Cmd sid='common.use' product='2' /> in <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />, you can see additional options below. Please see **Server & device encryption key manual management**.
 
 <Image src='/img/how-to/biostar2_secure_tamper_5.png' width='1000' alone />
 
 If you change **Server & device encryption key manual management** into **Use**, you can see below warning message.
 
-Please note that, if you configure this setting, the function **Secure Tamper** will be applied automatically. Before you apply this setting, please be careful.
+Please note that, if you configure this setting, the function <Cmd sid='device.info.tamperOn' product='2' /> will be applied automatically. Before you apply this setting, please be careful.
 
 <Image src='/img/how-to/biostar2_secure_tamper_7.png' width='400' alone />

@@ -14,9 +14,9 @@ With this new feature, users can use wireless communication to authenticate even
 
 What you need to know before starting **Wireless Door Lock Integration** of CoreStation:
 
-1. Only **CSN Cards** that types of **MIFARE** or **DESFire** can be supported for this function.
+1. Only **CSN Cards** that types of <Cmd sid='setting.cardFormat.mifare' product='2' /> or <Cmd sid='setting.cardFormat.desfire' product='2' /> can be supported for this function.
 
-1. This feature operates on the basis of related **license activation**.
+1. This feature operates on the basis of related <Cmd sid='setting.xlicense.activation' product='2' />.
 
 1. The supported OSDP version is **v2.2** for now.
 
@@ -44,11 +44,11 @@ Below the v.2.9.3 or lower version of BioStar 2, the configuration of the door l
 
    1. OSDP antenna sends the result to the Wireless Door Lock via **wireless communication (BLE)**.
 
-   1. Wireless door lock displays the results of either **Green LED** or **Red LED** depending on the results from CoreStation.
+   1. Wireless door lock displays the results of either <Cmd sid='device.triggeraction.action.function.greenled' product='2' /> or <Cmd sid='device.triggeraction.action.function.redled' product='2' /> depending on the results from CoreStation.
 
    :::info
 
-   When adding the **OSDP antenna** and **Wireless Door Lock** in BioStar 2, you can see the icon on each product as below. 
+   When adding the <Cmd sid='device.info.osdpModule' product='2' /> and **Wireless Door Lock** in BioStar 2, you can see the icon on each product as below. 
 
    :::
 
@@ -90,7 +90,7 @@ Please find the below major features on **Wireless Door Lock**.
 
 1. You should purchase and use separately the **TWO types of products** (**OSDP Antenna and Wireless Door Lock**) manufactured by U&Z to use this new feature. To check which models are available in each product, please refer to the below.
 
-   * **OSDP Antenna**: **Only one** model can be supported.
+   * <Cmd sid='device.info.osdpModule' product='2' />: **Only one** model can be supported.
 
       * CX8936 BLE
 
@@ -132,7 +132,7 @@ Please find the below major features on **Wireless Door Lock**.
 
       :::
 
-1. When using the Wireless Door Lock, the user's card data is encrypted by **SCB key** and then, the encrypted data is sent to the OSDP antenna. The key is generated automatically when adding the CoreStation in BioStar 2.
+1. When using the Wireless Door Lock, the user's card data is encrypted by <Cmd sid='device.info.scbKey' product='2' /> and then, the encrypted data is sent to the OSDP antenna. The key is generated automatically when adding the CoreStation in BioStar 2.
 
    :::info
 
@@ -142,11 +142,11 @@ Please find the below major features on **Wireless Door Lock**.
 
    <Image src='/img/how-to/p8.jpg' width='700' alone />
 
-1. When trying to authenticate at the Wireless Door Lock using the **CSN card**, you can get the below results.
+1. When trying to authenticate at the Wireless Door Lock using the <Cmd sid='device.card.CSN' product='2' />, you can get the below results.
 
-   * If the authentication **SUCCEEDS**, the **Green LED** is turned on the Wireless Door Lock.
+   * If the authentication **SUCCEEDS**, the <Cmd sid='device.triggeraction.action.function.greenled' product='2' /> is turned on the Wireless Door Lock.
 
-   * If the authentication **FAILS**, the **Red LED** is turned on the Wireless Door Lock.
+   * If the authentication **FAILS**, the <Cmd sid='device.triggeraction.action.function.redled' product='2' /> is turned on the Wireless Door Lock.
 
 ## Precautions
 
@@ -168,13 +168,13 @@ Please find the below major features on **Wireless Door Lock**.
 
 1. You **CAN NOT directly enroll** the card to be used by reading the card on the Wireless Door Lock. So you need to enroll the card to be used on the other added device in BioStar 2 in advance and then, synchronize the enrolled card to the CoreStation.
 
-1. You can check the **BATTERY Status** of the Wireless Door Lock in the **Wireless Door Lock Status** of **MONITORING** in BioStar 2.
+1. You can check the <Cmd sid='device.info.batteryStatus' product='2' /> of the Wireless Door Lock in the <Cmd sid='monitoring.doorLockStatus' product='2' /> of <Cmd sid='common.gnb.monitoring' product='2' /> in BioStar 2.
 
    <Image src='/img/how-to/p9.jpg' width='1000' alone />
 
    :::info
 
-   You can get the changed battery status of Wireless Door Lock whenever the battery status has been changed by selecting options among the 3 types of battery status (**Low battery level**, **Critical battery level** and **Empty battery**) and setting the alert with it at **Alert** in **Settings** of BioStar 2.
+   You can get the changed battery status of Wireless Door Lock whenever the battery status has been changed by selecting options among the 3 types of battery status (<Cmd sid='device.info.BatteryGoodStatus' product='2' />, <Cmd sid='device.info.BatteryHalfStatus' product='2' /> and <Cmd sid='device.info.BatteryLowStatus' product='2' />) and setting the alert with it at <Cmd sid='setting.preference.sound.alert' product='2' /> in <Cmd sid='common.permission.module.setting' product='2' /> of BioStar 2.
 
    <Image src='/img/how-to/p10.jpg' width='500' alone /> 
 
@@ -186,25 +186,25 @@ Please find the below major features on **Wireless Door Lock**.
 
 :::info
 
-You **SHOULD** purchase the **license** first before following these procedures. So please contact our sales representative in your region first and then, purchase the license file depending on the NUMBER of Wireless Door Lock you want to use. 
+You **SHOULD** purchase the <Cmd sid='common.license' product='2' /> first before following these procedures. So please contact our sales representative in your region first and then, purchase the license file depending on the NUMBER of Wireless Door Lock you want to use. 
 
 :::
 
 ### Set the CoreStation and enroll the card
 
-1. Once you have purchased the license, log in to BioStar 2 and go to **LICENSE** in **Settings**.
+1. Once you have purchased the license, log in to BioStar 2 and go to <Cmd sid='common.license' product='2' /> in <Cmd sid='common.permission.module.setting' product='2' />.
 
    <Image src='/img/how-to/p11.png' width='100' alone />
 
-   Then, go to **Device License** and click **Browse**.
+   Then, go to <Cmd sid='setting.server.license.device' product='2' /> and click <Cmd sid='button.browse' product='2' />.
 
    <Image src='/img/how-to/p12.png' width='700' alone />
 
-   After that, select and open your license file. Then, you can find the information on the license. At this time, click **Activate** if there is no problem.
+   After that, select and open your license file. Then, you can find the information on the license. At this time, click <Cmd sid='setting.server.license.button.activate' product='2' /> if there is no problem.
 
    <Image src='/img/how-to/p13.png' width='1000' alone />
 
-1. Add your **CoreStation** in **DEVICE**.
+1. Add your **CoreStation** in <Cmd sid='common.gnb.device' product='2' />.
 
    <Image src='/img/how-to/p14.png' width='700' alone />
 
@@ -216,7 +216,7 @@ You **SHOULD** purchase the **license** first before following these procedures.
 
    :::info
 
-   Only CSN Cards that types of **MIFARE** or **DESFire** can be supported for this function. 
+   Only CSN Cards that types of <Cmd sid='setting.cardFormat.mifare' product='2' /> or <Cmd sid='setting.cardFormat.desfire' product='2' /> can be supported for this function. 
 
    :::
 
@@ -228,13 +228,13 @@ You **SHOULD** purchase the **license** first before following these procedures.
 
       **Option 1.**
 
-      Go to **USERS** and select the user in which the card has been enrolled. Then, click **Transfer to Device** and select your **CoreStation**. And then, click **Transfer**.
+      Go to <Cmd sid='common.users' product='2' /> and select the user in which the card has been enrolled. Then, click <Cmd sid='user.header.transferToDevice' product='2' /> and select your **CoreStation**. And then, click <Cmd sid='button.transfer' product='2' />.
 
       <Image src='/img/how-to/p17.png' width='1000' alone />
 
       **Option 2.**
 
-      **Right-Click** on the added CoreStation in BioStar 2. And then, click **Sync Device** or **Delete data & Sync Device**.
+      **Right-Click** on the added CoreStation in BioStar 2. And then, click <Cmd sid='button.syncDevice' product='2' /> or <Cmd sid='device.sync_all' product='2' />.
 
       <Image src='/img/how-to/p18.png' width='400' alone />
 
@@ -256,19 +256,19 @@ You **SHOULD** purchase the **license** first before following these procedures.
 
    :::
 
-1. After that, go to DEVICE in BioStar 2 and then, **right-click** on the added CoreStation 40. Then, select **Add OSDP Device** and click **OK**.
+1. After that, go to DEVICE in BioStar 2 and then, **right-click** on the added CoreStation 40. Then, select <Cmd sid='device.menu.addOsdpDevice' product='2' /> and click <Cmd sid='button.ok' product='2' />.
 
    <Image src='/img/how-to/p21.png' width='1000' alone />
 
-1. Then, you can find the RS485 port available now. At this time, select the **Port** of CoreStation which is **connected to the OSDP antenna**.
+1. Then, you can find the RS485 port available now. At this time, select the <Cmd sid='setting.mobileCredential.mobileCredentialPort' product='2' /> of CoreStation which is **connected to the OSDP antenna**.
 
    <Image src='/img/how-to/p22.png' width='600' alone />
 
-1. Then, you can find the information for the **connected OSDP antenna** into the selected port. If the information is correct, then click **Apply**.
+1. Then, you can find the information for the **connected OSDP antenna** into the selected port. If the information is correct, then click <Cmd sid='button.apply' product='2' />.
 
    <Image src='/img/how-to/p23.png' width='1000' alone />
 
-   After that, you can find the added **OSDP Antenna** on your CoreStation.
+   After that, you can find the added <Cmd sid='device.info.osdpModule' product='2' /> on your CoreStation.
 
    <Image src='/img/how-to/p24.png' width='300' alone />
 
@@ -282,7 +282,7 @@ It is possible to automatically add a Wireless Door Lock to the OSDP antenna onl
 
 :::
 
-1. Scan the **SERVICEKEY card** on the Wireless Door Lock to be used. Then, If the **SERVICEKEY card** is recognized normally, the LED of the Wireless Door Lock will turn **BLUE**.
+1. Scan the **SERVICEKEY card** on the Wireless Door Lock to be used. Then, If the **SERVICEKEY card** is recognized normally, the LED of the Wireless Door Lock will turn <Cmd sid='device.info.ledBuzzer.color.blue' product='2' />.
 
    :::info
 
@@ -292,7 +292,7 @@ It is possible to automatically add a Wireless Door Lock to the OSDP antenna onl
 
    :::
 
-1. Before the **BLUE LED** on the Wireless Door Lock goes off, Right-click the added OSDP Antenna and select **Auto Add Wireless Door Lock**.
+1. Before the **BLUE LED** on the Wireless Door Lock goes off, Right-click the added OSDP Antenna and select <Cmd sid='device.menu.autoAddWirelessDoorLock' product='2' />.
 
    <Image src='/img/how-to/p27.png' width='500' alone />
 
@@ -300,7 +300,7 @@ It is possible to automatically add a Wireless Door Lock to the OSDP antenna onl
 
    <Image src='/img/how-to/p28.png' width='700' alone />
 
-1. Then, to complete the adding the Wireless Door Lock, you need to right-click on the added Wireless Door Lock and select **Activate Wireless Door Lock**.
+1. Then, to complete the adding the Wireless Door Lock, you need to right-click on the added Wireless Door Lock and select <Cmd sid='device.menu.activeWirelessDoorLock' product='2' />.
 
    <Image src='/img/how-to/p29.png' width='500' alone />
 
@@ -310,15 +310,15 @@ It is possible to automatically add a Wireless Door Lock to the OSDP antenna onl
 
 1. To verify this function, scan the enrolled card on the Wireless Door Lock.
 
-   * If the authentication **SUCCEEDS**, the **Green LED** is turned on the Wireless Door Lock.
+   * If the authentication **SUCCEEDS**, the <Cmd sid='device.triggeraction.action.function.greenled' product='2' /> is turned on the Wireless Door Lock.
 
-   * If the authentication **FAILS**, the **Red LED** is turned on the Wireless Door Lock.
+   * If the authentication **FAILS**, the <Cmd sid='device.triggeraction.action.function.redled' product='2' /> is turned on the Wireless Door Lock.
 
    Example, Authentication success
 
    <Image src='/img/how-to/p31.png' width='500' alone />
 
-   You can find the authentication results as well in the **Event Log** of **MONITORING** in BioStar 2.
+   You can find the authentication results as well in the <Cmd sid='audit.menu.event_log' product='2' /> of <Cmd sid='common.gnb.monitoring' product='2' /> in BioStar 2.
 
    <Image src='/img/how-to/p32.png' width='1000' alone />
 

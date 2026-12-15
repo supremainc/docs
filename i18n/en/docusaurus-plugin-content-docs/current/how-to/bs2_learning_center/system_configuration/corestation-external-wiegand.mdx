@@ -42,7 +42,7 @@ In this article, you will be able to learn how to connect an external Wiegand de
 
    <Image src='/img/how-to/corestation_device.png' width='900' alone />
 
-1. Right-click on added CoreStation 40, and click **Add Wiegand Device**, in the new popup window **Add Wiegand Device** add **Wiegand Reader 2**.
+1. Right-click on added CoreStation 40, and click <Cmd sid='device.menu.addWiegandDevice' product='2' />, in the new popup window <Cmd sid='device.menu.addWiegandDevice' product='2' /> add **Wiegand Reader 2**.
 
    <Image src='/img/how-to/add_wiegand_device.png' width='1000' alone />
 
@@ -56,25 +56,25 @@ In this article, you will be able to learn how to connect an external Wiegand de
 
    <Image src='/img/how-to/led_buzzer.png' width='1000' alone />
 
-1. Now go to the user tab, and select a user, in this example the default administrator is selected. Let's click on the **+ Card** button on a Credential section to assign a card to this user.
+1. Now go to the user tab, and select a user, in this example the default administrator is selected. Let's click on the <Cmd sid='button.addCard' product='2' /> button on a Credential section to assign a card to this user.
 
    <Image src='/img/how-to/credential.png' width='900' alone />
 
-1. In the **Enroll Card** popup window, please set appropriate Wiegand settings according to the type of card that you will use. The device will scan the card to obtain its card ID information automatically. In our case 26-bit SIA Standard will be used as the card format.
+1. In the <Cmd sid='user.header.card' product='2' /> popup window, please set appropriate Wiegand settings according to the type of card that you will use. The device will scan the card to obtain its card ID information automatically. In our case 26-bit SIA Standard will be used as the card format.
 
-   1. Set Registration Option as **Register by Card Reader**.
+   1. Set Registration Option as <Cmd sid='common.registerByCardReader' product='2' />.
 
    1. Set Device as **Wiegand Reader 2**.
 
-   1. Click **Read Card** and scan the device with the card.
+   1. Click <Cmd sid='common.readCard' product='2' /> and scan the device with the card.
 
-   1. Click **Enroll**.
+   1. Click <Cmd sid='button.enroll' product='2' />.
 
       <Image src='/img/how-to/wiegand_card.png' width='500' alone />
 
       :::info
 
-      Do not forget to hit the **Apply** button on all main menus to take the changes into effect.
+      Do not forget to hit the <Cmd sid='button.apply' product='2' /> button on all main menus to take the changes into effect.
 
       <Image src='/img/how-to/apply.png' width='1000' alone />
 
@@ -84,13 +84,13 @@ In this article, you will be able to learn how to connect an external Wiegand de
 
    <Image src='/img/how-to/real_time_wiegand.png' width='1000' alone />
 
-1. Now let's take this a little bit further. Go to the Door menu and click on the **Add Door** button. Set its appropriate name (in this example we will call it **Suprema**).
+1. Now let's take this a little bit further. Go to the Door menu and click on the <Cmd sid='button.func.addDoor' product='2' /> button. Set its appropriate name (in this example we will call it <Cmd sid='setting.server.fingerprintTemplateOption.suprema' product='2' />).
 
    1. Set the entry device as Wiegand Reader.
 
    1. Set Door Relay as Relay 2.
 
-   1. Set **Exit** button and Door Sensor to Supervised Inputs 4&5.
+   1. Set <Cmd sid='zone.intrusion.exit' product='2' /> button and Door Sensor to Supervised Inputs 4&5.
 
    1. Set the Open Time, this will dictate how much time you will have between locking and unlocking when the relay goes ON and OFF.
 

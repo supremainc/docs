@@ -26,9 +26,9 @@ Below can be an example of how you can realize features that are changed in 2.4.
 
 Admin Item Settings and Admin Menu Settings can be properly configured to reflect the example above.
 
-This user is an Assistant Manager, he can **Edit** or **Read** records for **Device**, **Door**, and **Time and Attendance** in order to manage his subordinate workers.
+This user is an Assistant Manager, he can <Cmd sid='button.edit' product='2' /> or <Cmd sid='common.read' product='2' /> records for <Cmd sid='common.device' product='2' />, <Cmd sid='common.door' product='2' />, and **Time and Attendance** in order to manage his subordinate workers.
 
-But he can only **Read** information of **User**, and cannot edit general **Account Settings** of the system as well as who has access to certain areas (**Access Group**).
+But he can only <Cmd sid='common.read' product='2' /> information of <Cmd sid='common.user' product='2' />, and cannot edit general **Account Settings** of the system as well as who has access to certain areas (<Cmd sid='common.permission.module.accessGroup' product='2' />).
 
 You will be able to see in Step 7 when you set **Custom Level**, you can see how this can be implemented.
 
@@ -44,7 +44,7 @@ You will be able to see in Step 7 when you set **Custom Level**, you can see how
 
    <Image src='/img/how-to/custome_level_-_2.png' width='1000' alone />
 
-1. Let's go to the Door menu to setup Door Group, right-click on All Doors and click **Add Group** to add Door Group.
+1. Let's go to the Door menu to setup Door Group, right-click on All Doors and click <Cmd sid='door.addDoorGroup' product='2' /> to add Door Group.
 
    * You can see the Door Group created below it, here it is named to IT Main Office A1.
 
@@ -54,7 +54,7 @@ You will be able to see in Step 7 when you set **Custom Level**, you can see how
 
    <Image src='/img/how-to/custom_level_-_4.png' width='1000' alone />
 
-1. Now move on to Device Tab and just as we've done it, right-click on All Devices to click **Add Device Group**.
+1. Now move on to Device Tab and just as we've done it, right-click on All Devices to click <Cmd sid='device.menu.addDeviceGroup' product='2' />.
 
    * You can see the Device Group created below it, here it is named to BioStation L2 (IT).
 
@@ -64,7 +64,7 @@ You will be able to see in Step 7 when you set **Custom Level**, you can see how
 
    <Image src='/img/how-to/custome_level_-_6.png' width='1000' alone />
 
-1. Let's go to **Settings** → **Account** → **Add Custom Level**.
+1. Let's go to <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.account' product='2' /> → <Cmd sid='setting.account.addCustomOperator' product='2' />.
 
    <Image src='/img/how-to/custom_level_-_it_assist.png' width='600' alone />
 
@@ -72,13 +72,13 @@ You will be able to see in Step 7 when you set **Custom Level**, you can see how
 
    * We will create a User Group in the next step, and then you can come back to this menu to assign the created User Group.
 
-   * This user will only have **Read** rights for all of the **Admin Menu Settings**.
+   * This user will only have <Cmd sid='common.read' product='2' /> rights for all of the <Cmd sid='settings.account.menu.setting' product='2' />.
 
    <Image src='/img/how-to/it_assit.png' width='1000' alone />
 
 1. Finally, let's create a user by going to User menu.
 
-   * Likewise, right-click on All Users and click **Add User Group**, here it is named **IT**.
+   * Likewise, right-click on All Users and click <Cmd sid='user.addUserGroup' product='2' />, here it is named **IT**.
 
    <Image src='/img/how-to/user_group_it.png' width='300' alone />
 
@@ -106,11 +106,11 @@ You will be able to see in Step 7 when you set **Custom Level**, you can see how
 
 1. Now to test this, I will create a user named Kantakana, who is an IT Specialist working under Max in the IT Department that also belongs to the User Group of **IT**.
 
-   This user will have an operator level of just **User** which is set by default that is only able to read his own information as well as his own Time Attendance records.
+   This user will have an operator level of just <Cmd sid='common.user' product='2' /> which is set by default that is only able to read his own information as well as his own Time Attendance records.
 
    * To do this please log out of Max's account, and then log back in as the default administrator (User ID = 1).
 
-   * Go to the User menu and click **ADD USER** and then create a user as below.
+   * Go to the User menu and click <Cmd sid='button.func.addUser' product='2' /> and then create a user as below.
 
    * Try enrolling the fingerprint of this user with your device using one of your fingers.
 

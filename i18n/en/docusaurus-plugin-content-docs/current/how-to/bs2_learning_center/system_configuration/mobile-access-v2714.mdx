@@ -20,31 +20,31 @@ New features for Suprema Mobile Access (Credential) updated in BioStar v2.7.14 a
 
 ## Merged Mobile Credential's Advanced part into General items , and renamed the menu to Mobile Access
 
-Updated Part: **BioStar 2** → **Settings** → **Mobile Access**
+Updated Part: **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.mobileCredential' product='2' />
 
-In BioStar 2.7.14, we merged Domain, Port, and Site ID into **General** items.
+In BioStar 2.7.14, we merged Domain, Port, and Site ID into <Cmd sid='common.backup.general' product='2' /> items.
 
 <Image src='/img/how-to/mobile_access_setting_has_changed.jpg' width='1000' alone />
 
 ## Change of Mobile Access Usage
 
-1. When you enable **Use** the Mobile Credential Access, **Site ID**, **Password**, and **Email** are required values.
+1. When you enable **Use** the Mobile Credential Access, <Cmd sid='setting.mobileCredential.siteId' product='2' />, <Cmd sid='common.password' product='2' />, and <Cmd sid='common.email' product='2' /> are required values.
 
    <Image src='/img/how-to/mobile_access_main_page.jpg' width='1000' alone />
 
-   * **Email**, **Password**: The data of the user who signed in the portal. https://mc.suprema.io
+   * <Cmd sid='common.email' product='2' />, <Cmd sid='common.password' product='2' />: The data of the user who signed in the portal. https://mc.suprema.io
 
       <Image src='/img/how-to/mobile_access_site_id_info.jpg' width='1000' alone />
 
-   * **Site ID**: The site ID which user created through the portal. https://mc.suprema.io
+   * <Cmd sid='setting.mobileCredential.siteId' product='2' />: The site ID which user created through the portal. https://mc.suprema.io
 
       <Image src='/img/how-to/how_to_find_site_id_in_portal.airfob.png' width='1000' alone />
 
-1. After typing in all values, **Connect** button gets activated.
+1. After typing in all values, <Cmd sid='setting.mobileCredential.connect' product='2' /> button gets activated.
 
    <Image src='/img/how-to/mobile_access_site_id_info.jpg' width='1000' alone />
 
-1. When you click the **Connect** button, then BioStar 2 will synchronize the information to the **Airfob Portal** and check if the information is valid.
+1. When you click the <Cmd sid='setting.mobileCredential.connect' product='2' /> button, then BioStar 2 will synchronize the information to the **Airfob Portal** and check if the information is valid.
 
    :::info
 
@@ -62,31 +62,31 @@ In BioStar 2.7.14, we merged Domain, Port, and Site ID into **General** items.
 
    :::info
 
-   If ONLY **Site ID** is wrong, the connection will be set up but will show up error pop-up window to correct **Site ID**.
+   If ONLY <Cmd sid='setting.mobileCredential.siteId' product='2' /> is wrong, the connection will be set up but will show up error pop-up window to correct <Cmd sid='setting.mobileCredential.siteId' product='2' />.
 
    :::
 
-1. You can add new devices in the **Site** through **+ Add** button on the right side.
+1. You can add new devices in the **Site** through <Cmd sid='button.addplus' product='2' /> button on the right side.
 
    <Image src='/img/how-to/add_device_to_mobile_access.png' width='1000' alone />
 
-   Once you click **+ Add** in Device Registration, devices in Device Menu of BioStar 2 will be shown. From BioStar v2.7.14, the upgraded hardware of XPass D2 is available to use for Suprema Mobile Access. Follow this article for → [Supported Devices List of Mobile Access](https://support.supremainc.com/en/support/solutions/articles/24000058364--suprema-mobile-access-supported-devices-list-of-mobile-access).
+   Once you click <Cmd sid='button.addplus' product='2' /> in Device Registration, devices in Device Menu of BioStar 2 will be shown. From BioStar v2.7.14, the upgraded hardware of XPass D2 is available to use for Suprema Mobile Access. Follow this article for → [Supported Devices List of Mobile Access](https://support.supremainc.com/en/support/solutions/articles/24000058364--suprema-mobile-access-supported-devices-list-of-mobile-access).
 
 1. If you have registered devices already to the Airfob portal, it will be deployed as blue box at the bottom.
 
    <Image src='/img/how-to/device_registration_for_mobile_access_done.jpg' width='1000' alone />
 
-   If you click **Sync** button on the right side of the device, the key for connection setup will be overwritten on the device.
+   If you click <Cmd sid='user.credential.sync' product='2' /> button on the right side of the device, the key for connection setup will be overwritten on the device.
 
-   If you click **Delete** button on the most right side of the device, device will be automatically removed from Airfob Portal and key will be deleted from the device at the same time.
+   If you click <Cmd sid='button.delete' product='2' /> button on the most right side of the device, device will be automatically removed from Airfob Portal and key will be deleted from the device at the same time.
 
-1. You can sort devices by **Device ID** and **Device Name**.
+1. You can sort devices by <Cmd sid='common.deviceId' product='2' /> and <Cmd sid='common.deviceName' product='2' />.
 
-1. When you try to set Mobile Credential Set, **Not Use** with registered devices in the list, the pop-up message will come up. 
+1. When you try to set Mobile Credential Set, <Cmd sid='common.notUse' product='2' /> with registered devices in the list, the pop-up message will come up. 
 
    <Image src='/img/how-to/2.7.14-mobile_7.png' width='300' alone />
 
-   * ONLY IF all devices' synchronization keys are deleted properly, then Mobile Access Set will turn to **Not Use**.
+   * ONLY IF all devices' synchronization keys are deleted properly, then Mobile Access Set will turn to <Cmd sid='common.notUse' product='2' />.
 
    * Otherwise, the **Use** status will be kept and failed devices are left in the list.
 

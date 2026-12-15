@@ -6,7 +6,7 @@ BioStar 2 version 2.9.3 allows users to generate Access Control (AC) reports.
 
 Access Control (AC) Report provides registered users information in BioStar 2 software, on-site information shown in BioStar 2 software, including event logs, and generates a referable report.
 
-You can find the **Report** Menu at the bottom lefthand side of the menu bar. **Report** Menu consists of **Saved Reports** → **User** → **Event**.
+You can find the <Cmd sid='reportApp.report' product='2' /> Menu at the bottom lefthand side of the menu bar. <Cmd sid='reportApp.report' product='2' /> Menu consists of <Cmd sid='reportApp.savedReports' product='2' /> → <Cmd sid='reportApp.user' product='2' /> → <Cmd sid='reportApp.event' product='2' />.
 
 <Image src='/img/how-to/generate_access_control_ac_report_1.png' width='1000' alone />
 
@@ -48,7 +48,7 @@ You can find the **Report** Menu at the bottom lefthand side of the menu bar. **
 
 * User: Private Auth Mode By User
 
-   * Generally, not all users have **Private Auth Mode** set up; in this report menu, you can see those with **Private Auth Mode** activated.
+   * Generally, not all users have <Cmd sid='user.authMode.privateMode' product='2' /> set up; in this report menu, you can see those with <Cmd sid='user.authMode.privateMode' product='2' /> activated.
 
 * User: Number Of Credentials By User
 
@@ -152,27 +152,27 @@ You can find the **Report** Menu at the bottom lefthand side of the menu bar. **
 
 :::caution
 
-Each report page has **Save Report** → **Export** → **Print** → **Column Setting**.
+Each report page has <Cmd sid='reportApp.saveReport' product='2' /> → <Cmd sid='reportApp.export' product='2' /> → <Cmd sid='reportApp.print' product='2' /> → <Cmd sid='reportApp.columnSetting' product='2' />.
 
 :::
 
 <Image src='/img/how-to/generate_access_control_ac_report_2.png' width='1000' alone />
 
-* **Column Setting**: includes list number, User ID, User Name, Email, User Group, Access Group, Status, Period, Operator Level, Department, Title, and Telephone.
+* <Cmd sid='menu.columnSetting' product='2' />: includes list number, User ID, User Name, Email, User Group, Access Group, Status, Period, Operator Level, Department, Title, and Telephone.
 
-* **Save Report**: Save the selected users or user groups template with the column setting data.
+* <Cmd sid='reportApp.saveReport' product='2' />: Save the selected users or user groups template with the column setting data.
 
-* **Export**: You can export the report in PDF or CSV format.
+* <Cmd sid='reportApp.export' product='2' />: You can export the report in PDF or CSV format.
 
 <Image src='/img/how-to/generate_access_control_ac_report_3.png' width='600' alone />
 
-You can configure a schedule to automatically generate custom reports created by setting the **DYNAMIC** period. **BioStar 2 Admin Login** is required to use **Automatic Report Schedule**.
+You can configure a schedule to automatically generate custom reports created by setting the <Cmd sid='reportApp.dynamic' product='2' /> period. **BioStar 2 Admin Login** is required to use <Cmd sid='reportApp.schedulePageTitle' product='2' />.
 
-To generate the report automatically, you must make the **DYNAMIC** type report and save the report.
+To generate the report automatically, you must make the <Cmd sid='reportApp.dynamic' product='2' /> type report and save the report.
 
 ### Make DYNAMIC report
 
-1. Go to **REPORT** → **Event** → **Custom Report**.
+1. Go to <Cmd sid='common.gnb.report' product='2' /> → <Cmd sid='common.event' product='2' /> → <Cmd sid='reportApp.customReport' product='2' />.
 
    <Image src='/img/how-to/generate_access_control_ac_report_4.png' width='250' alone />
 
@@ -180,7 +180,7 @@ To generate the report automatically, you must make the **DYNAMIC** type report 
 
    <Image src='/img/how-to/generate_access_control_ac_report_5.png' width='900' alone />
 
-1. Choose **DYNAMIC** and select a specific period.
+1. Choose <Cmd sid='reportApp.dynamic' product='2' /> and select a specific period.
 
    <Image src='/img/how-to/generate_access_control_ac_report_6.png' width='450' alone />
 
@@ -188,7 +188,7 @@ To generate the report automatically, you must make the **DYNAMIC** type report 
 
    <Image src='/img/how-to/generate_access_control_ac_report_7.png' width='800' alone />
 
-1. Confirm the report content, and click **Save Report** to save the filtered Dynamic Report so that you can load the report information to **Automatic Schedule**. **This is important to move to the next step**.
+1. Confirm the report content, and click <Cmd sid='reportApp.saveReport' product='2' /> to save the filtered Dynamic Report so that you can load the report information to **Automatic Schedule**. **This is important to move to the next step**.
 
    <Image src='/img/how-to/generate_access_control_ac_report_8.png' width='1000' alone />
 
@@ -202,7 +202,7 @@ To generate the report automatically, you must make the **DYNAMIC** type report 
 
 ### Configure the file location and the login information of BioStar 2
 
-1. Click **Settings**.
+1. Click <Cmd sid='common.permission.module.setting' product='2' />.
 
 1. Update the Automatic Report Export Path manually.
 
@@ -218,13 +218,13 @@ To generate the report automatically, you must make the **DYNAMIC** type report 
 
 ### Configure Automatic Report Schedule and Format
 
-1. Click on **Schedule** on the top menu bar of **REPORT**.
+1. Click on <Cmd sid='reportApp.mainMenu.schedule' product='2' /> on the top menu bar of <Cmd sid='common.gnb.report' product='2' />.
 
-1. Click **Add Schedule** to update the Automatic Report Configuration.
+1. Click <Cmd sid='button.addSchedule' product='2' /> to update the Automatic Report Configuration.
 
    <Image src='/img/how-to/generate_access_control_ac_report_12.png' width='1000' alone />
 
-1. Choose the saved custom report from steps 1-6 and set the **Frequency** → **Daily with Generate Time**.
+1. Choose the saved custom report from steps 1-6 and set the <Cmd sid='reportApp.frequency' product='2' /> → **Daily with Generate Time**.
 
    :::info
 
@@ -244,7 +244,7 @@ The settings menu in BioStar 2 report is mainly used for setting the automatic r
 
 <Image src='/img/how-to/generate_access_control_ac_report_15.png' width='1000' alone />
 
-In **BioStar 2** → **Report** → **Setting** In order to create a customized automatic scheduled report, in setting you must set up **Automatic Report Export Path** and also set up **BioStar 2 Admin Login** If you do not plan on using a customized automatic scheduled report, you do not have to fill in the data and set it up.
+In **BioStar 2** → <Cmd sid='reportApp.report' product='2' /> → <Cmd sid='setting.setting' product='2' /> In order to create a customized automatic scheduled report, in setting you must set up <Cmd sid='reportApp.exportReportPath' product='2' /> and also set up **BioStar 2 Admin Login** If you do not plan on using a customized automatic scheduled report, you do not have to fill in the data and set it up.
 
 <Image src='/img/how-to/2xtraining_custom_user_field_005.png' width='1000' alone />
 

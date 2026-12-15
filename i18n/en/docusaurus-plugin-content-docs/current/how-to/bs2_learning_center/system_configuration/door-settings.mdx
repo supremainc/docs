@@ -6,15 +6,15 @@ With the door setting, you can set basic relay and door level alarm configuratio
 
 :::
 
-1. Go to the **DOOR** tap and click **ADD Door** button. If you have more than several doors and different floors, we recommend you to create a door group first by right-clicking on **All Doors**.
+1. Go to the <Cmd sid='common.gnb.door' product='2' /> tap and click <Cmd sid='button.func.addDoor' product='2' /> button. If you have more than several doors and different floors, we recommend you to create a door group first by right-clicking on <Cmd sid='menu.door.allDoorGroups' product='2' />.
 
    <Image src='/img/how-to/26.png' width='1000' alone />
 
-   Then, click one of the created door groups, and click **ADD DOOR** button. The door group is already assigned, and the group name will be shown on the information section. Then, enter the name of the door and its description (if necessary).
+   Then, click one of the created door groups, and click <Cmd sid='button.func.addDoor' product='2' /> button. The door group is already assigned, and the group name will be shown on the information section. Then, enter the name of the door and its description (if necessary).
 
    <Image src='/img/how-to/27.png' width='1000' alone />
 
-1. Set **Entry Device** and select **Exit Device** if the door uses two different devices for entry and exit. And set **Door Relay**, **Exit Button**, and **Door Sensor** as you want for the door. 
+1. Set <Cmd sid='door.entryDevice' product='2' /> and select <Cmd sid='door.exitDevice' product='2' /> if the door uses two different devices for entry and exit. And set <Cmd sid='common.doorRelay' product='2' />, <Cmd sid='door.exitButton' product='2' />, and <Cmd sid='door.doorSensor' product='2' /> as you want for the door. 
 
    :::info
 
@@ -24,11 +24,11 @@ With the door setting, you can set basic relay and door level alarm configuratio
 
    * Therefore, it's necessary to set to use a door relay from an exit device or a door IO device, such as Secure IO 2 and DM-20, to avoid the security risk of exposing a relay wiring to the outside.
 
-   * **Door Sensor** can be used to monitor the door status. BioStar 2 System Administrator or users can know the physical door status via the sensor detection whether the door is opened or closed. Moreover, it can be used to generate an alarm for any unexpected door statuses.
+   * <Cmd sid='door.doorSensor' product='2' /> can be used to monitor the door status. BioStar 2 System Administrator or users can know the physical door status via the sensor detection whether the door is opened or closed. Moreover, it can be used to generate an alarm for any unexpected door statuses.
 
-   * It is highly recommended to set the door sensor in BioStar 2 Door Configuration and wire the door status sensor to the door. If the **Door opened** log is detected without the occurrence of the **Door unlocked** log, BioStar 2 software or BioStar 2 Products will generate a **Forced door opened** log and can generate an additional **Forced door open alarmed** to notify the user.
+   * It is highly recommended to set the door sensor in BioStar 2 Door Configuration and wire the door status sensor to the door. If the <Cmd sid='eventType.20992' product='2' /> log is detected without the occurrence of the <Cmd sid='eventType.20480' product='2' /> log, BioStar 2 software or BioStar 2 Products will generate a <Cmd sid='eventType.21504' product='2' /> log and can generate an additional <Cmd sid='eventType.22016' product='2' /> to notify the user.
 
-   * Once a device is added to the door, the device authentication mode changes to **No Access**.
+   * Once a device is added to the door, the device authentication mode changes to <Cmd sid='door.authDoorControl.noAccessBadge' product='2' />.
 
    * In order to allow user access, configure [How to make access groups](access-group-creation). 
 
@@ -36,7 +36,7 @@ With the door setting, you can set basic relay and door level alarm configuratio
 
    <Image src='/img/how-to/28.png' width='1000' alone />
 
-1. If the door sensor is applied, Held Open and Forced Open alarm can be set to use. Click the **+ Add** button on the left and set to use 'Output' and select the device to make an 'Output' and the relay to send out an output signal. But if you want to make an alert only, you need to set the device which is not used for the door relay or other important output to the 'Device' and its relay to 'Output'. This is because it can be mixed and create an unplanned relay output.
+1. If the door sensor is applied, Held Open and Forced Open alarm can be set to use. Click the <Cmd sid='button.addplus' product='2' /> button on the left and set to use 'Output' and select the device to make an 'Output' and the relay to send out an output signal. But if you want to make an alert only, you need to set the device which is not used for the door relay or other important output to the 'Device' and its relay to 'Output'. This is because it can be mixed and create an unplanned relay output.
 
    <Image src='/img/how-to/29.png' width='1000' alone />
 
@@ -52,9 +52,9 @@ With the door setting, you can set basic relay and door level alarm configuratio
 
 1. Set the hold open time from 1 sec to 15 min range. If the door is opened longer than this held open time setting, the alert event occurs to call attention to the situation.
 
-1. In the same way, the **Forced Open** alarm can be set to make an alert.
+1. In the same way, the <Cmd sid='door.forcedOpen' product='2' /> alarm can be set to make an alert.
 
-1. When you are done with the setting, make sure to click **Apply**, and check the setting result from the door list.
+1. When you are done with the setting, make sure to click <Cmd sid='button.apply' product='2' />, and check the setting result from the door list.
 
    <Image src='/img/how-to/34.png' width='1000' alone />
 

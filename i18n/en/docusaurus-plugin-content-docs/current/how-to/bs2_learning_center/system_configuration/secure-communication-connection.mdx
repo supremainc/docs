@@ -1,8 +1,8 @@
 # The Configuration For the Connection of When Using the "Secure Communication With Device" Function
 
-This article introduces the configuration for the connection when using the **Secure communication with device** function in both **Server to Device** mode and **Device to Server** mode.
+This article introduces the configuration for the connection when using the <Cmd sid='setting.sever.secure.comm.menu' product='2' /> function in both **Server to Device** mode and **Device to Server** mode.
 
-You can find the concept of **Secure communication with device**, as well as the configuration for the connection when using the **Secure communication with device**.
+You can find the concept of <Cmd sid='setting.sever.secure.comm.menu' product='2' />, as well as the configuration for the connection when using the <Cmd sid='setting.sever.secure.comm.menu' product='2' />.
 
 :::info
 
@@ -22,11 +22,11 @@ To understand the definition of each connection mode, such as **Server to Device
 
 ## Concept
 
-What is the **Secure communication with device**?
+What is the <Cmd sid='setting.sever.secure.comm.menu' product='2' />?
 
-To secure the data that will be transferred between the BioStar 2 server and the Suprema Device, the users can use the specific function **Secure communication with device** in BioStar 2. If the function is enabled, the certificate will be transferred from the BioStar 2 server to the Suprema device. To know how you can enable the function, please refer to the following procedures.
+To secure the data that will be transferred between the BioStar 2 server and the Suprema Device, the users can use the specific function <Cmd sid='setting.sever.secure.comm.menu' product='2' /> in BioStar 2. If the function is enabled, the certificate will be transferred from the BioStar 2 server to the Suprema device. To know how you can enable the function, please refer to the following procedures.
 
-* Add the device to the **BioStar 2 server** → Go to **Settings** → **Security** → **Advanced Security Settings** → Enable the function **Secure communication with device** and click **Apply**.
+* Add the device to the **BioStar 2 server** → Go to <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.systemSecurity' product='2' /> → <Cmd sid='setting.server.secure.comm.title' product='2' /> → Enable the function <Cmd sid='setting.sever.secure.comm.menu' product='2' /> and click <Cmd sid='button.apply' product='2' />.
 
    <Image src='/img/how-to/concept.png' width='700' alone />
 
@@ -36,9 +36,9 @@ To secure the data that will be transferred between the BioStar 2 server and the
 
 ## The configuration for the connection
 
-How will the Suprema device be connected to BioStar 2 when the **Secure communication with device** function has been enabled?
+How will the Suprema device be connected to BioStar 2 when the <Cmd sid='setting.sever.secure.comm.menu' product='2' /> function has been enabled?
 
-Once the **Secure communication with device** function have been enabled, the BioStar 2 server will transfer the certificate to the Suprema device in order to configure the secure communication between them. And, in order to understand which process is applied when using either **Device to Server** mode or **Server to Device** mode, please refer to the following two cases.
+Once the <Cmd sid='setting.sever.secure.comm.menu' product='2' /> function have been enabled, the BioStar 2 server will transfer the certificate to the Suprema device in order to configure the secure communication between them. And, in order to understand which process is applied when using either **Device to Server** mode or **Server to Device** mode, please refer to the following two cases.
 
 ### If using the "Server to Device" mode
 
@@ -52,7 +52,7 @@ Once the **Secure communication with device** function have been enabled, the Bi
 
    1. The Suprema device is connected to the BioStar 2 server.
 
-1. If you enable the **Secure communication with device** function in BioStar 2, the BioStar 2 Server sends the certificate for secure communication by using its random port to the Suprema device's port 51211 through the existing connection.
+1. If you enable the <Cmd sid='setting.sever.secure.comm.menu' product='2' /> function in BioStar 2, the BioStar 2 Server sends the certificate for secure communication by using its random port to the Suprema device's port 51211 through the existing connection.
 
 1. After completing transferring the certificate, the existing connection between the Suprema device and the BioStar 2 server is temporarily disconnected.
 
@@ -76,7 +76,7 @@ BioStar 2's random port to be used at this time may not be the same as the one u
 
    1. The Suprema device is connected to the BioStar 2 server.
 
-1. If you enable the **Secure communication with device** function in the BioStar 2, the BioStar 2 Server sends the certificate for secure communication by using its port 51212 to the Suprema device's random port through the existing connection.
+1. If you enable the <Cmd sid='setting.sever.secure.comm.menu' product='2' /> function in the BioStar 2, the BioStar 2 Server sends the certificate for secure communication by using its port 51212 to the Suprema device's random port through the existing connection.
 
 1. After completing transferring the certificate, the existing connection between the Suprema device and the BioStar 2 server is temporarily disconnected.
 

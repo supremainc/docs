@@ -20,7 +20,7 @@ However, for devices **WITHOUT function keys** (e.g., XPass 2, BioEntry W2, BioE
 
 **Common Mistake**
 
-Assigning both **Check In** (Code 1) and **Check Out** (Code 2) to a single XPass 2 or BioEntry W2 device will cause incorrect T&A results and missing punch logs. 
+Assigning both <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' /> (Code 1) and <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' /> (Code 2) to a single XPass 2 or BioEntry W2 device will cause incorrect T&A results and missing punch logs. 
 
 :::
 
@@ -38,13 +38,13 @@ Each T&A function (Check In, Check Out, Break Start, Break End) must be assigned
 
 1. Prepare two devices. One device for IN and another device for OUT.
 
-1. Go to **Time Attendance** → **Setting** and register two devices as T&A device.
+1. Go to <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='setting.setting' product='2' /> and register two devices as T&A device.
 
-1. Choose **IN** device and set it mode to **Fixed** option with **Break End**.
+1. Choose <Cmd sid='timeCard.in' product='2' /> device and set it mode to <Cmd sid='device.tna.mode.fixed' product='2' /> option with <Cmd sid='PUNCH_TYPE_BREAK_END' product='2' />.
 
    <Image src='/img/how-to/fixed_1.png' width='900' alone />
 
-1. Choose **OUT** device and set it mode to **Fixed** option with **Break Start**.
+1. Choose <Cmd sid='timeCard.out' product='2' /> device and set it mode to <Cmd sid='device.tna.mode.fixed' product='2' /> option with <Cmd sid='PUNCH_TYPE_BREAK_START' product='2' />.
 
    <Image src='/img/how-to/fixed_2.png' width='900' alone /> 
 
@@ -54,7 +54,7 @@ BioStar will calculate worktime and breaktime based on the punch without pressin
 
 <Image src='/img/how-to/fixed_3.png' width='700' alone />
 
-Starting version 2.4, if you are using **First check-in & Last check-out** with **Break by Punch**, check **Handle Exception of Fixed Break/Meal T&A Key**. This should make your report result to be normal.
+Starting version 2.4, if you are using <Cmd sid='rule.firstInLastOut' product='2' /> with <Cmd sid='shift.breakByPunch' product='2' />, check <Cmd sid='ta.shift.options.exceptionhandle' product='2' />. This should make your report result to be normal.
 
 <Image src='/img/how-to/2x_ta_work_time_calculation_001.png' width='900' alone />
 
@@ -77,7 +77,7 @@ BioStar 2 supports up to 16 T&A codes per device. However, there are 6 different
 
 For devices **WITH function keys**, you can configure multiple codes and assign them to different T&A types. Users will select the appropriate type at the device during authentication.
 
-For devices **WITHOUT function keys**, you can only assign one T&A type per device using Fixed mode (e.g., this device is always **Check In**) or By Schedule mode (e.g., automatically changes between **Check In** during morning hours and **Check Out** during evening hours).
+For devices **WITHOUT function keys**, you can only assign one T&A type per device using Fixed mode (e.g., this device is always <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' />) or By Schedule mode (e.g., automatically changes between <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' /> during morning hours and <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' /> during evening hours).
 
 ## Frequently Asked Questions
 
@@ -108,7 +108,7 @@ T&A logs will be recorded incorrectly, causing:
 
 You have two options:
 
-* Use **By Schedule** mode: The device automatically changes T&A type based on time (suitable for fixed shift workers).
+* Use <Cmd sid='device.tna.mode.bySchedule' product='2' /> mode: The device automatically changes T&A type based on time (suitable for fixed shift workers).
 
 * Install a second device at exit location for Check Out.
 

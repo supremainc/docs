@@ -43,7 +43,7 @@ BioStar 2.8.10 or above are needed.
 
 <Image src='/img/how-to/2.8.10-1-3.png' width='800' alone />
 
-1. Confirm if BioStar 2 and device firmware are versions that support **Intelligent Slave**.
+1. Confirm if BioStar 2 and device firmware are versions that support <Cmd sid='device.info.intelligentPD' product='2' />.
 
 1. Confirm your device is in RS-485 Default mode.
 
@@ -61,15 +61,15 @@ BioStar 2.8.10 or above are needed.
 
 1. Check the Intelligent Slave at the end of the network on the device detail page.
 
-   * **Exception Code**: The default is **Disabled**. Suprema device can send to aggregate accurate logs in exceptional situations such as authentication failures or the no card of the verified user information. Depending on the system requirement of the 3rd party ACU, you can enable this option and set it in decimal or hexadecimal. You can enter decimal numbers from 0 to 18446744073709551615, and you can enter hexadecimal numbers from 0 to FFFFFFFFFFFFFFFF or hexadecimal characters. (Up to 8 bytes)
+   * <Cmd sid='device.info.ipdUseFailCode' product='2' />: The default is **Disabled**. Suprema device can send to aggregate accurate logs in exceptional situations such as authentication failures or the no card of the verified user information. Depending on the system requirement of the 3rd party ACU, you can enable this option and set it in decimal or hexadecimal. You can enter decimal numbers from 0 to 18446744073709551615, and you can enter hexadecimal numbers from 0 to FFFFFFFFFFFFFFFF or hexadecimal characters. (Up to 8 bytes)
 
       <Image src='/img/how-to/2.8.10-1-6.png' width='1000' alone />
 
-   * **Output Info**: You can output either your Card ID or User ID when authentication is successfully done.
+   * <Cmd sid='device.info.ipdCardFormat' product='2' />: You can output either your Card ID or User ID when authentication is successfully done.
 
       <Image src='/img/how-to/2.8.10-1-7.png' width='300' alone />
 
-   * **OSDP ID**: You can enter the OSDP address of the device. You MUST enter the value between 0 and 126.
+   * <Cmd sid='device.info.osdpOsdpID' product='2' />: You can enter the OSDP address of the device. You MUST enter the value between 0 and 126.
 
       <Image src='/img/how-to/2.8.10-1-8.png' width='300' alone />
 
