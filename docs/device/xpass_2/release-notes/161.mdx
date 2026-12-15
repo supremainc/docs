@@ -3,9 +3,9 @@ id: 161
 title: 펌웨어 버전 1.6.1
 ---
 
-# 펌웨어 버전 1.6.1 (빌드 번호 1.6.1_261201)
+# 펌웨어 버전 1.6.1 (빌드 번호 1.6.1_261210)
 
-릴리즈<Separator/>2026-12-07
+릴리즈<Separator/>2026-12-15
 
 :::caution
 
@@ -24,6 +24,12 @@ title: 펌웨어 버전 1.6.1
 ## 신규 기능 및 개선
 
 ---
+
+    {/* (XPASSII-745) XP2a 기능 지원
+    (XPASSII-685) XPQ2 기능 지원 */}
+1. 신규 장치 연결 지원
+    - XPass 2a
+    - XPass Q2
 
     {/* (XPASSII-771) [BSX-370] Removal of Per-User Access Group Limit */}
 1. 사용자당 할당할 수 있는 **출입 그룹** 수를 최대 16개에서 2048개로 확장
@@ -59,14 +65,34 @@ title: 펌웨어 버전 1.6.1
 1. MIFARE DUOX® 칩 기반의 **슈프리마 카드** 지원
     - 이미 설치된 장치는 펌웨어를 업그레이드한 뒤 BioStar X v1.0.4 이상에서 장치 인증서를 적용해야 슈프리마 카드를 사용할 수 있습니다.
 
-    {/* (XPASSII-654) [BDP-1480] Auth Fail Lockout (EN-60839) */}
-1. PIN 인증 반복 실패 시 장치를 잠그는 **인증 실패 잠금** 기능 추가
-
     {/* (XPASSII-778) FIPS140-3 OpenSSL 적용 */}
 1. OpenSSL 3.5.7 적용
 
     {/* (XPASSII-765) CRA 취약점 개선 */}
 1. 보안 취약점 개선
+
+    {/* (XPASSII-641) [BSF-2722] ATQ, SAK, ATS 값으로 구분할 수 없는 Elite Config Card 관련 개선 */}
+1. HID Elite Key 설정 카드 인식 개선
+
+    {/* (XPASSII-621) [BSF-2503] 서버와 장치간 시간 동기화 관련 동작 개선 */}
+1. 서버와 장치 간 시간 동기화 관련 동작 개선
+
+## 버그 수정
+
+---
+
+<BugLists>
+
+    {/* (XPASSII-769) osdp command 로 baudrate 변경 후 장치 재시작시 변경한 baudrate로 적용이 안되는 문제 */}
+1. OSDP 명령으로 슬레이브 장치의 전송 속도를 변경해도 장치를 재시작하면 115200bps로 되돌아가는 문제 <Badge>1.5.3</Badge>
+
+    {/* (XPASSII-763) Lock Override 카드로 경비 진입/해제 인증시 경비동작 대신 Lock Override 기능이 실행되는 문제 */}
+1. 경비/해제 인증 시 등록된 카드가 경비/해제가 아닌 비상 개방으로 동작하는 문제 <Badge>1.5.2</Badge>
+
+    {/* (XPASSII-760) 사용자에 Lock Override 카드가 설정되어 있으면 Trigger&Action으로 하위 Wiegand Reader가 Disable Device 동작이 안되는 현상  */}
+1. 사용자에게 비상 개방 카드가 설정되어 있으면 작업 조건 및 동작으로 하위 Wiegand 리더가 장치 잠금되지 않는 문제 <Badge>1.5.2</Badge>
+
+</BugLists>
 
 ---
 

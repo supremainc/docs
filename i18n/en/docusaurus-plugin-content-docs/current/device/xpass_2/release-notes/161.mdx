@@ -3,9 +3,9 @@ id: 161
 title: Firmware Version 1.6.1
 ---
 
-# Firmware Version 1.6.1 (Build No. 1.6.1_261201)
+# Firmware Version 1.6.1 (Build No. 1.6.1_261210)
 
-Release<Separator/>2026-12-07
+Release<Separator/>2026-12-15
 
 :::caution
 
@@ -24,6 +24,12 @@ To check whether your device can be downgraded and whether the new BLE chip is i
 ## New Features and Improvements
 
 ---
+
+    {/* (XPASSII-745) XP2a 기능 지원
+    (XPASSII-685) XPQ2 기능 지원 */}
+1. Supported new devices
+    - XPass 2a
+    - XPass Q2
 
     {/* (XPASSII-771) [BSX-370] Removal of Per-User Access Group Limit */}
 1. Expanded the maximum number of **Access Groups** that can be assigned per user from 16 to 2048
@@ -59,14 +65,34 @@ To check whether your device can be downgraded and whether the new BLE chip is i
 1. Added support for **Suprema Card** based on the MIFARE DUOX® chip
     - For devices already installed, upgrade the firmware and then apply the device certificate in BioStar X v1.0.4 or later to use Suprema Card.
 
-    {/* (XPASSII-654) [BDP-1480] Auth Fail Lockout (EN-60839) */}
-1. Added **Auth Fail Lockout** feature, which locks the device after repeated PIN authentication failures.
-
     {/* (XPASSII-778) FIPS140-3 OpenSSL 적용 */}
 1. Applied OpenSSL 3.5.7
 
     {/* (XPASSII-765) CRA 취약점 개선 */}
 1. Improved security vulnerabilities
+
+    {/* (XPASSII-641) [BSF-2722] ATQ, SAK, ATS 값으로 구분할 수 없는 Elite Config Card 관련 개선 */}
+1. Improved recognition of HID Elite Key configuration cards
+
+    {/* (XPASSII-621) [BSF-2503] 서버와 장치간 시간 동기화 관련 동작 개선 */}
+1. Improved time synchronization behavior between server and devices.
+
+## Bug Fixes
+
+---
+
+<BugLists>
+
+    {/* (XPASSII-769) osdp command 로 baudrate 변경 후 장치 재시작시 변경한 baudrate로 적용이 안되는 문제 */}
+1. Baudrate of a slave device changed via an OSDP command reverting to 115200 bps after the device restarts. <Badge>1.5.3</Badge>
+
+    {/* (XPASSII-763) Lock Override 카드로 경비 진입/해제 인증시 경비동작 대신 Lock Override 기능이 실행되는 문제 */}
+1. Registered card operating as a lock override instead of arm/disarm during arm/disarm authentication. <Badge>1.5.2</Badge>
+
+    {/* (XPASSII-760) 사용자에 Lock Override 카드가 설정되어 있으면 Trigger&Action으로 하위 Wiegand Reader가 Disable Device 동작이 안되는 현상  */}
+1. Child Wiegand reader not being locked by **Trigger & Action** when a **Lock Override** card is assigned to a user. <Badge>1.5.2</Badge>
+
+</BugLists>
 
 ---
 
