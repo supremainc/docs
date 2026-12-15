@@ -793,6 +793,7 @@ function createSidebars(preview) {
             'platform/biostar_x/view-user-by-access',
             'platform/biostar_x/login-with-mfa',
             'platform/biostar_x/batch-import-face',
+            'platform/biostar_x/face-duplicate-check',
             'platform/biostar_x/migration-face',
             'platform/biostar_x/lockoverride'
           ]

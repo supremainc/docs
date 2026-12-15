@@ -28,6 +28,8 @@ description: 출입 통제와 관련된 생성, 수정, 삭제, 조회 등 모�
 
 * 1.0.3 버전으로 업그레이드한 이후 새로 생성되는 감사 로그는 <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.system.security' /> 메뉴의 <Cmd sid='setting.sever.secure.comm.encrypt.db' product='2' /> 옵션과 무관하게 암호화된 상태로 저장됩니다.
 
+* 1.0.4 버전 이상에서는 얼굴 중복 검사에서 중복으로 판정된 얼굴을 중복을 무시하고 등록한 기록도 확인할 수 있습니다. 이 기록은 <Cmd sid='audit.column.subAction' />에 <Cmd sid='audit.user.visualface_duplicate_ignored' />으로 표시됩니다. 기록 형식은 <DocLink docId='platform/biostar_x/face-duplicate-check#audit-format' />를 참고하세요.
+
 * BioStar 2에서 **BioStar X**로 업그레이드한 후 감사 로그가 일부 기록되지 않으면 <DocLink docId='platform/biostar_x/migration-x#checkCert' />를 참고하세요.
 
 :::
@@ -53,11 +55,11 @@ description: 출입 통제와 관련된 생성, 수정, 삭제, 조회 등 모�
 
 * <Cmd sid='audit.column.target' />과 <Cmd sid='audit.column.modifiedFields' /> 값이 2건 이상이면 첫 항목만 표시되고, 나머지는 오른쪽에 잔여 건수 배지(예: **+208**)로 압축됩니다. 잔여 건수가 1,000건 이상이면 **+999**로 표기하며, 정확한 총 건수는 상세 팝업 제목에서 확인할 수 있습니다. 배지를 클릭하면 해당 셀의 상세 팝업이 열립니다.
 
-   <Image src='/img/biostarx-settings-system-audit-trail-list-badge.png' />
+  <Image src='/img/biostarx-settings-system-audit-trail-list-badge.png' />
 
 * 셀 값이 길면 한 줄로 말줄임 처리됩니다. 마우스를 오버하면 전체 값이 툴팁으로 표시되며, 툴팁을 벗어나는 길이는 `...`으로 줄여 표기됩니다.
 
-   <Image src='/img/biostarx-settings-system-audit-trail-list-tooltip.png' />
+  <Image src='/img/biostarx-settings-system-audit-trail-list-tooltip.png' />
 
 :::
 

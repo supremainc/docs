@@ -26,11 +26,11 @@ description: 사용자 정보를 내보내거나 가져오기를 통해 이전 �
 
 1. 화면 오른쪽 상단의 <IcMoreW /> 버튼을 클릭하고 <Cmd sid='team.menu.export.title' /> → <Cmd sid='team.menu.export.csv' />를 선택하세요.
 
-    <Image src='/img/biostarx-user-export-csv.png' />
+   <Image src='/img/biostarx-user-export-csv.png' />
 
 1. <Cmd sid='team.menu.export.csv' /> <Cmd sid='team.menu.export.title' /> 창이 나타나면, <Cmd sid='team.menu.export.exportReason' />(선택 사항)를 입력하고 <Cmd sid='common.button.download' /> 버튼을 클릭하세요.
 
-    <Image src='/img/biostarx-user-export-csv-popup.png' />
+   <Image src='/img/biostarx-user-export-csv-popup.png' />
 
 1. 로컬의 원하는 경로에 CSV 파일을 저장하세요.
 
@@ -51,11 +51,11 @@ description: 사용자 정보를 내보내거나 가져오기를 통해 이전 �
 
 1. <Cmd sid='team.menu.export.csv' /> <Cmd sid='team.menu.import.title' /> 창에서 <Cmd sid='user.list.csvImport.importStartRow' />을 설정하고 <Cmd sid='common.button.next' /> 버튼을 클릭하세요.
 
-    <Image src='/img/biostarx-user-import-01.png' />
+   <Image src='/img/biostarx-user-import-01.png' />
 
 1. CSV 파일의 사용자 데이터 필드와 **BioStar X**의 사용자 데이터 필드가 자동으로 매핑되어 나타납니다. <Cmd sid='user.list.csvImport.reMapping' product='2' />을 클릭하면 이름이 동일한 필드끼리 재매핑됩니다.
 
-    <Image src='/img/biostarx-user-import-02.png' width='50%' />
+   <Image src='/img/biostarx-user-import-02.png' width='50%' />
 
 1. **BioStar X**에 이미 사용자 ID가 등록된 사용자 데이터를 유지할지 CSV 파일의 정보로 덮어쓰기 할지 선택하고 <Cmd sid='common.apply' />을 클릭하세요.
 
@@ -75,7 +75,7 @@ CSV 파일의 정보를 가져오는 중 오류가 발생했다면 오류가 발
 
 * **BioStar X** QR은 CSV 가져오기를 통해 발급할 수 없습니다.
 
-* CSV 가져오기를 통해 사용자의 얼굴을 등록할 수 있습니다. 자세한 내용은 <DocLink docId='platform/biostar_x/batch-import-face#import-csv' />를 참고하세요.
+* CSV 가져오기를 통해 사용자의 얼굴을 등록할 수 있습니다. 가져오는 얼굴은 얼굴 중복 검사를 거쳐 등록됩니다. 자세한 내용은 <DocLink docId='platform/biostar_x/batch-import-face#import-csv' />를 참고하세요.
 
 * CSV 가져오기를 통해 사용자의 PIN을 등록할 수 있습니다. 자세한 내용은 <DocLink docId='platform/biostar_x/enroll-credential-pin' />를 참고하세요.
 
@@ -100,7 +100,7 @@ CSV 파일의 정보를 가져오는 중 오류가 발생했다면 오류가 발
 
 * 서로 다른 지문 템플릿 형식을 사용할 경우 데이터를 가져올 수 없습니다. 예를 들어, 슈프리마 지문 템플릿 형식을 사용하는 장치에서 내보내기 한 데이터를 ISO 지문 템플릿 형식을 사용하는 장치에서 가져올 수 없습니다.
 
-* 사용자 데이터를 가져올 때 **BioStar X** 서버에 등록한 지문과 얼굴 크리덴셜이 이미 존재할 경우 기존 데이터에 덮어씌워집니다.
+* 사용자 데이터를 가져올 때 **BioStar X** 서버에 등록한 지문과 얼굴 크리덴셜이 이미 존재할 경우 기존 데이터에 덮어씌워집니다. 단, 가져오는 얼굴이 얼굴 중복 검사를 통과하지 못하면 기존 얼굴을 유지합니다. 자세한 내용은 <DocLink inner='#importdata' />를 참고하세요.
 
 * 오래된 펌웨어 버전을 사용하는 장치의 데이터를 불러올 수 없습니다. 장치의 펌웨어를 호환하는 버전으로 업그레이드하세요. 
 
@@ -134,11 +134,11 @@ CSV 파일의 정보를 가져오는 중 오류가 발생했다면 오류가 발
 
 1. 화면 오른쪽 상단의 <IcMoreW /> 버튼을 클릭하고 <Cmd sid='team.menu.export.title' /> → <Cmd sid='team.menu.export.dataFile' />을 선택하세요.
 
-    <Image src='/img/biostarx-user-export-data.png' />
+   <Image src='/img/biostarx-user-export-data.png' />
 
 1. <Cmd sid='team.menu.dialog.exprotDataFile.title' /> 창에서 데이터 파일을 적용할 장치를 선택하세요.
 
-    <Image src='/img/biostarx-user-export-data-select-device.png' />
+   <Image src='/img/biostarx-user-export-data-select-device.png' />
 
 1. <Cmd sid='team.menu.export.exportReason' />(선택 사항)를 입력하고 <Cmd sid='common.apply' /> 버튼을 클릭하세요.
 
@@ -170,11 +170,39 @@ CSV 파일의 정보를 가져오는 중 오류가 발생했다면 오류가 발
 
 1. 화면 오른쪽 상단의 <IcMoreW /> 버튼을 클릭하고 <Cmd sid='team.menu.import.title' /> → <Cmd sid='team.menu.import.dataFile' />을 선택하세요.
 
-    <Image src='/img/biostarx-user-import-data.png' />
+   <Image src='/img/biostarx-user-import-data.png' />
 
-1. 로컬에 저장된 데이터 파일(*.tgz*)을 선택하세요.
+1. <Cmd sid='setting.eventLogImport.DataFileImport.label' /> 창이 나타나면 <Cmd sid='common.button.browse' /> 버튼을 클릭해 로컬에 저장된 데이터 파일(*.tgz*)을 선택하세요.
+
+   <Image src='/img/biostarx-user-import-data-popup.png' />
+
+1. 다른 사용자에게 이미 등록된 얼굴도 등록하려면 <Cmd sid='team.import.faceDuplicateCheck.enrollDuplicates' /> 옵션을 <Cmd sid='common.use' />으로 설정하세요.
+
+1. 데이터 파일을 가져오려면 <Cmd sid='common.apply' /> 버튼을 클릭하세요.
 
 데이터 파일을 가져오는데 성공하면 화면에 메시지가 나타납니다.
+
+:::note
+
+**얼굴 중복 검사**
+
+데이터 파일을 가져올 때 **BioStar X**가 사용자마다 얼굴 중복 검사를 수행합니다.
+
+* <Cmd sid='team.import.faceDuplicateCheck.enrollDuplicates' /> 옵션을 <Cmd sid='common.notUse' />으로 설정하면 가져오는 얼굴 중 하나라도 다른 사용자와 중복일 때 사용자와 나머지 크리덴셜은 등록되고 해당 사용자의 얼굴은 모두 등록되지 않습니다. 얼굴이 등록되지 않은 사용자는 성공 건수에 포함되며, 오류 파일(CSV)에 사유가 기재됩니다. 오류 파일을 확인하고 얼굴을 다시 등록하세요.
+
+* 이미 등록된 사용자를 덮어쓸 때 가져오는 얼굴이 검사를 통과하지 못하면 기존 얼굴을 유지합니다. 얼굴 외의 정보는 데이터 파일의 정보로 덮어씁니다.
+
+* <Cmd sid='team.import.faceDuplicateCheck.enrollDuplicates' /> 옵션을 <Cmd sid='common.notUse' />으로 설정하면 같은 파일 안에서 서로 중복인 얼굴은 먼저 나온 사용자의 얼굴만 등록됩니다.
+
+* <Cmd sid='team.import.faceDuplicateCheck.enrollDuplicates' /> 옵션을 <Cmd sid='common.use' />으로 설정하면 같은 파일 안에서 서로 중복인 얼굴도 모두 등록됩니다. 중복을 무시하고 등록한 내역은 <Cmd sid='setting.menu.auditTrail.acAuditLog' />에서 확인하세요.
+
+* 한 사용자의 얼굴끼리 서로 다른 사람으로 판정되면 옵션 설정과 관계없이 얼굴을 등록하지 않습니다.
+
+* 오류 파일의 실패 사유는 화면 언어와 관계없이 영문으로 기재됩니다.
+
+자세한 내용은 <DocLink docId='platform/biostar_x/face-duplicate-check' />를 참고하세요.
+
+:::
 
 :::info
 

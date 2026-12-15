@@ -1,0 +1,210 @@
+---
+id: face-duplicate-check
+title: 얼굴 중복 검사하기
+description: 같은 얼굴이 여러 사용자에게 등록되거나 한 사용자에게 다른 사람의 얼굴이 등록되지 않도록 얼굴 중복 여부를 검사하는 방법을 안내합니다.
+---
+
+같은 얼굴이 여러 사용자에게 등록되어 있으면 한 사람이 다른 사용자의 출입 권한으로 출입할 수 있습니다. 한 사용자에게 다른 사람의 얼굴이 함께 등록되어 있으면 대리 출입이 가능해집니다. **BioStar X**는 얼굴을 등록할 때 이런 중복을 자동으로 검사해 등록을 막고, 이미 등록된 얼굴도 관리자가 직접 검사할 수 있도록 지원합니다.
+
+:::info
+
+* 얼굴 중복 검사는 **BioStar X** 1.0.4 이상에서 사용할 수 있습니다.
+
+* 얼굴 크리덴셜만 검사합니다. IR 페이스와 지문은 검사하지 않습니다.
+
+:::
+
+## 검사 종류 {/* #check-types */}
+
+얼굴 중복 검사는 두 가지 검사로 이루어지며, 항상 동일인 검사를 먼저 수행합니다.
+
+| 검사 | 확인 내용 | 결과 |
+|---|---|---|
+| 동일인 검사 | 한 사용자에게 등록된 얼굴끼리 같은 사람의 얼굴인지 확인합니다. | 서로 다른 사람으로 판정되면 **동일인 아님**으로 표시합니다. |
+| 중복 검사 | 검사할 얼굴이 다른 사용자에게 이미 등록되어 있는지 확인합니다. | 같은 얼굴을 가진 사용자가 있으면 **중복 얼굴**로 표시하고, 해당 사용자 목록을 보여줍니다. |
+
+검사 시점에 따라 다음과 같이 구분합니다.
+
+* **자동 검사**: 새 얼굴을 등록할 때 **BioStar X**가 저장 전에 자동으로 검사합니다. 검사를 끌 수 없습니다.
+
+* **수동 검사**: 이미 등록된 얼굴을 관리자가 직접 검사합니다. 자세한 내용은 [등록된 얼굴 검사하기](#manual-check)를 참고하세요.
+
+## 등록 경로별 동작 {/* #behavior-by-path */}
+
+얼굴을 등록하는 경로에 따라 중복이 발견되었을 때의 동작이 다릅니다.
+
+| 등록 경로 | 동일인 아님 또는 중복일 때 | 중복을 무시하고 등록 |
+|---|---|---|
+| 사용자 상세의 얼굴 등록 창(장치 스캔, 사진 올리기) | 얼굴을 등록할 수 없으며, 결과와 중복 사용자 목록을 표시합니다. | 가능 |
+| 프로필 이미지 등록(얼굴 크리덴셜로 사용), 신분증 스캔 | 프로필 이미지는 반영되고, 얼굴은 얼굴 등록 창으로 넘어가 처리합니다. | 가능 |
+| CSV 가져오기 | 사용자 정보는 등록되고, 해당 행의 얼굴은 모두 등록되지 않습니다. | 가져오기 시작 시 선택 |
+| 얼굴 가져오기 | 해당 사용자의 얼굴만 등록되지 않고, 나머지는 계속 등록합니다. | 가져오기 시작 시 선택 |
+| 데이터 파일 가져오기 | 사용자 정보는 등록되고, 해당 사용자의 얼굴은 모두 등록되지 않습니다. | 가져오기 시작 시 선택 |
+| 얼굴 등록 모바일 링크 | 얼굴을 등록할 수 없습니다. 링크 사용자에게 다른 사용자의 정보는 표시하지 않습니다. | 불가 |
+| 장치에서 등록한 사용자의 자동 동기화, 장치의 사용자 관리에서 업로드 | 서버에서 검사하지 않고 등록합니다. | 해당 없음 |
+
+:::caution
+
+* <Cmd sid='user.faceDuplicate.notSamePerson.badge' />으로 판정된 얼굴은 어떤 경로에서도 중복을 무시하고 등록할 수 없습니다.
+
+* 중복을 무시하고 등록한 얼굴은 <Cmd sid='setting.menu.auditTrail.acAuditLog' />에 기록됩니다. 자세한 내용은 <DocLink inner='#audit' />를 참고하세요.
+
+* 경로별 상세 동작은 다음 문서를 참고하세요.
+
+  * <DocLink docId='platform/biostar_x/enroll-credential-face' />
+
+  * <DocLink docId='platform/biostar_x/add-user-by-scanning-passport' />
+
+  * <DocLink docId='platform/biostar_x/batch-import-face' />
+
+  * <DocLink docId='platform/biostar_x/export-import-user-info' />
+
+:::
+
+## 등록된 얼굴 검사하기 {/* #manual-check */}
+
+이미 등록된 얼굴은 자동 검사 대상이 아닙니다. 다음과 같은 상황에서는 사용자 목록에서 직접 얼굴 중복 검사를 실행하세요.
+
+* **BioStar X** 1.0.4 이전에 등록한 얼굴이 있을 때
+
+* 장치에서 등록한 사용자를 자동 동기화하거나 장치의 사용자 관리에서 업로드했을 때
+
+* 얼굴 등록 창이나 가져오기에서 중복을 무시하고 등록했을 때
+
+* <Cmd sid='setting.server.faceCheckSecurityLevel' />을 변경했을 때
+
+### 검사 실행 {/* #run-manual-check */}
+
+1. <Cmd sid='shell.header.launcher' /> 페이지에서 <Cmd sid='shell.header.user' />를 클릭하세요.
+
+1. 사용자 목록에서 검사할 사용자의 체크박스를 클릭하세요. 현재 검색 조건에 해당하는 모든 사용자를 검사하려면 목록 상단의 <Cmd sid='common.selectAll' />을 클릭하세요.
+
+1. 화면 오른쪽 상단의 <IcMoreW /> 버튼을 클릭하고 <Cmd sid='team.user.list.visualFaceDuplicateCheck.button.check' />를 선택하세요.
+
+    <Image src='/img/biostarx-user-list-check-duplcated-face.png' />
+
+1. 검사가 시작되면 예상 소요 시간이 표시됩니다. 검사가 끝날 때까지 기다리세요.
+
+검사가 끝나면 결과가 나타납니다. 중복된 얼굴이 없으면 중복이 없다는 안내 메시지가 나타나고, 중복된 얼굴이 있으면 검사 종류에 따라 해당하는 사용자 목록이 나타납니다.
+
+<Image src='/img/biostarx-user-list-check-duplcated-face-result.png' className='none' />
+
+:::info
+
+* <Cmd sid='team.user.list.visualFaceDuplicateCheck.button.check' /> 메뉴는 사용자 메뉴의 전체 권한이 있는 관리자에게만 표시됩니다. 관리자의 운영 권한에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-manage-account' />를 참고하세요.
+
+* 검사 중에 취소하거나 창을 닫으면 확인 메시지가 나타납니다. <Cmd sid='team.user.list.visualFaceDuplicateCheck.button.continueCheck' />를 클릭하면 검사를 계속하고, <Cmd sid='team.user.list.visualFaceDuplicateCheck.button.stopAndExit' />를 클릭하면 검사를 중단합니다. 중단한 검사의 결과는 저장되지 않으며, 다시 실행하면 처음부터 검사합니다.
+
+* 검사를 완료하지 못하면 실패 메시지가 나타납니다. <Cmd sid='team.user.list.visualFaceDuplicateCheck.button.tryAgain' /> 버튼을 클릭하면 같은 사용자를 처음부터 다시 검사합니다.
+
+* 여러 관리자가 동시에 검사를 실행할 수 있습니다. 같은 관리자가 검사 중에 새 검사를 시작하면 이전 검사는 중단됩니다.
+
+* 선택한 사용자에게 검사할 수 있는 얼굴이 없으면 검사를 시작하지 않습니다. 검사 대상이 아닌 얼굴에 대한 자세한 내용은 [제한 사항](#limitations)을 참고하세요.
+
+* 사용자가 많을수록 검사 시간이 길어집니다.
+
+:::
+
+### 검사 결과 확인 {/* #check-result */}
+
+<Cmd sid='team.user.list.visualFaceDuplicateCheck.result.title' /> 창은 <Cmd sid='team.user.list.visualFaceDuplicateCheck.result.samePerson.title' /> 결과와 <Cmd sid='team.user.list.visualFaceDuplicateCheck.result.duplicates.title' /> 결과로 나뉘어 표시됩니다.
+
+<Image src='/img/biostarx-user-face-duplicate-check-result.png' caption />
+
+* <Cmd sid='team.user.list.visualFaceDuplicateCheck.result.samePerson.title' />: 등록된 얼굴끼리 서로 다른 사람으로 판정된 사용자를 표시합니다. 괄호 안의 숫자는 해당 사용자 수입니다. 사용자마다 얼굴 이미지와 ID(이름)를 한 행으로 보여줍니다.
+
+* <Cmd sid='team.user.list.visualFaceDuplicateCheck.result.duplicates.title' />: 같은 얼굴이 등록된 사용자들을 묶음별로 표시합니다. 괄호 안의 숫자는 묶음 수입니다.
+
+  * 묶음 제목은 **ID(이름) 외 N명** 형식이며, 맨 위 행이 검사한 사용자, 그 아래 행이 같은 얼굴이 등록된 다른 사용자입니다.
+
+  * 각 행에는 중복 근거가 된 얼굴 이미지와 ID(이름)가 표시됩니다. ID(이름)를 클릭하면 해당 사용자의 상세 화면이 새 탭으로 열립니다.
+
+* 조회 권한이 없는 사용자는 ID와 이름, 얼굴 이미지 없이 <Cmd sid='team.user.list.visualFaceDuplicateCheck.target.noPermission' />으로 표시됩니다.
+
+:::info
+
+* 동일인 검사에서 <Cmd sid='user.faceDuplicate.notSamePerson.badge' />으로 판정된 사용자는 중복 검사를 하지 않습니다. 먼저 해당 사용자의 얼굴을 정리하세요.
+
+* 검사는 결과만 표시하며 얼굴 크리덴셜을 변경하거나 삭제하지 않습니다.
+
+:::
+
+### 중복 얼굴 정리 {/* #resolve-duplicates */}
+
+1. 결과 창에서 사용자의 ID(이름)를 클릭해 사용자 상세 화면으로 이동하세요.
+
+1. 잘못 등록된 얼굴 크리덴셜을 삭제하거나 다시 등록하고 사용자 정보를 저장하세요. 얼굴 크리덴셜 등록에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/enroll-credential-face' />를 참고하세요.
+
+1. <Cmd sid='team.user.list.visualFaceDuplicateCheck.result.title' /> 창으로 돌아와 <Cmd sid='team.user.list.visualFaceDuplicateCheck.button.checkAgain' /> 버튼을 클릭하세요. 정리한 내용이 반영된 결과로 목록이 갱신됩니다.
+
+1. 검사를 마치려면 <Cmd sid='common.button.ok' /> 버튼을 클릭하세요.
+
+## 검사 기준 설정하기 {/* #security-level */}
+
+<Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.server.server' />의 <Cmd sid='setting.server.faceCheckSecurityLevel' /> 옵션에서 동일인 검사와 중복 검사의 판정 기준을 설정할 수 있습니다. 자세한 내용은 <DocLink docId='platform/biostar_x/settings-server-server#face-check-security-level' />를 참고하세요.
+
+## 중복 무시 등록 이력 확인하기 {/* #audit */}
+
+중복을 무시하고 얼굴을 등록하면, 얼굴이 저장된 사용자마다 <Cmd sid='setting.menu.auditTrail.acAuditLog' />가 기록됩니다. 얼굴 등록 창, 프로필 이미지 등록, 신분증 스캔, CSV 가져오기, 얼굴 가져오기, 데이터 파일 가져오기, BioStar X Mobile, API 등 등록 경로와 관계없이 같은 형식으로 기록됩니다.
+
+1. <Cmd sid='shell.header.launcher' /> 페이지에서 <Cmd sid='shell.header.setting' />을 클릭하세요.
+
+1. <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.acAuditLog' />를 클릭하세요.
+
+1. <Cmd sid='audit.filter.subAction' /> 필터에서 <Cmd sid='audit.user.visualface_duplicate_ignored' />을 선택하세요. 중복 무시 등록 기록만 조회됩니다.
+
+   <Image src='/img/biostarx-settings-audit-trail-duplicated-check.png' />
+
+1. 기록을 확인한 뒤 필요하면 <DocLink inner='#manual-check' />을 참고하여 중복을 정리하세요.
+
+감사 로그 화면 사용 방법에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-system-audit-trail-ac' />를 참고하세요.
+
+### 기록 내용 {/* #audit-format */}
+
+중복 무시 등록 기록은 다음과 같이 표시됩니다.
+
+| 열 | 값 |
+|---|---|
+| <Cmd sid='audit.column.action' /> | <Cmd sid='action.operation' /> |
+| <Cmd sid='audit.column.target' /> | 얼굴이 저장된 사용자의 **ID(이름)** |
+| <Cmd sid='audit.column.subAction' /> | <Cmd sid='audit.user.visualface_duplicate_ignored' /> |
+| <Cmd sid='audit.column.modifiedFields' /> | 표시하지 않음 |
+| <Cmd sid='audit.column.details' /> | 중복 내역 |
+
+<Cmd sid='audit.column.details' /> 열의 중복 내역은 화면 언어와 관계없이 다음 형식으로 표시됩니다.
+
+<Image src='/img/biostarx-settings-audit-trail-duplicated-check-example.png' alone />
+
+> `Face<number> → <중복 사용자 ID>(<중복 사용자 이름>) Face<number>, ...`
+
+* 저장된 얼굴마다 하나의 묶음으로 표시하며, 묶음 사이는 ` / `로 구분합니다.
+
+* 중복 사용자는 ID 순으로 쉼표(`,`)로 구분해 표시합니다. 이름이 없는 사용자는 ID만 표시합니다.
+
+* 조회 권한과 관계없이 중복 사용자의 ID와 이름을 모두 기록합니다.
+
+* 저장 직후 중복 내역을 확인하지 못하면 `?`로 표시합니다. 얼굴은 정상 저장된 상태입니다.
+
+| 상황 | <Cmd sid='audit.column.details' /> |
+|---|---|
+| 첫 번째 얼굴이 ID 2, ID 8 사용자와 중복 | `Face1 → 2(Sophia Reed) Face1, 8(Isla Fisher) Face2` |
+| 첫 번째와 두 번째 얼굴이 모두 중복(ID 5 사용자는 이름 없음) | `Face1 → 2(Sophia Reed) Face1 / Face2 → 5 Face1` |
+| 저장 직후 중복 내역 확인 실패 | `?` |
+
+:::info
+
+중복으로 등록에 실패한 기록과 얼굴 중복 검사 실행 기록은 감사 로그에 남지 않습니다.
+
+:::
+
+## 제한 사항 {/* #limitations */}
+
+* **검사 대상이 아닌 얼굴**: FaceStation 2, FaceLite와 같이 IR 페이스를 지원하는 장치에서 등록해 가져온 얼굴은 중복 검사 대상이 아니며, 화면에 별도로 표시되지 않습니다. 이 얼굴을 검사하려면 얼굴 등록 창에서 장치로 다시 스캔하거나 사진을 올려 다시 등록하세요. IR 페이스는 중복 검사 대상이 아닙니다.
+
+* **장치에서 등록한 사용자**: 장치에서 등록한 사용자를 자동 동기화하거나 장치의 사용자 관리에서 업로드하면 서버에서 중복 검사를 하지 않습니다. 장치의 얼굴 <Cmd sid='device.info.duplicateCheck' product='2' /> 옵션은 해당 장치에 등록된 사용자끼리만 비교합니다. 서버로 가져온 뒤에는 [등록된 얼굴 검사하기](#manual-check)로 확인하세요.
+
+* **얼굴 이미지를 표시할 수 없을 때**: <Cmd sid="settings.expertSettings.detail.storeVisualFaceImageOptionLabel" product='2' /> 옵션을 사용하지 않거나 <Cmd sid="setting.server.hideCredentialFaces" product='2' /> 옵션을 활성화하면 중복 사용자 목록에 얼굴 이미지 대신 사람 모양 아이콘이 표시됩니다. ID(이름)를 클릭해 사용자 상세 화면에서 확인하세요. 해당 옵션에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-server-server' />를 참고하세요.
+
+* **외부 시스템 연동**: API로 사용자를 저장하면 중복 검사를 하지 않습니다. 외부 시스템에서 얼굴을 등록할 때는 사용자를 저장하기 전에 얼굴 중복 검사 API를 먼저 호출하세요. 중복을 무시하고 저장할 때는 사용자 저장 요청에 중복 무시 등록 여부를 함께 보내면 감사 로그에 기록됩니다.
+
+* **BioStar X Mobile**: 얼굴을 등록할 때 자동으로 검사하며, 이미 등록된 얼굴은 사용자 수정 화면에서 얼굴별로 검사할 수 있습니다. 사용자 목록에서 여러 사용자를 한 번에 검사하는 기능은 **BioStar X** 웹에서만 제공합니다.

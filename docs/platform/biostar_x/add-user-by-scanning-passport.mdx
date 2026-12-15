@@ -40,7 +40,7 @@ description: 신분증을 스캔해 사용자 정보를 자동으로 가져와 �
 
    :::note
 
-   이 메시지는 <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.passportScan' />에서 <Cmd sid='setting.passportScan.face' /> 옵션을 <Cmd sid='setting.passportScan.faceAlwaysConfirm' />으로 설정했을 때 나타납니다. <Cmd sid='setting.passportScan.faceDoNotAsk' /> 옵션으로 설정하면 이 메시지가 나타나지 않고 바로 얼굴 크리덴셜로 등록됩니다.
+   이 메시지는 <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.passportScan' />에서 <Cmd sid='setting.passportScan.face' /> 옵션의 <Cmd sid='setting.passportScan.faceAlwaysConfirm' />을 <Cmd sid='setting.passportScan.faceAsk' />로 설정했을 때 나타납니다. <Cmd sid='setting.passportScan.faceDoNotAsk' />으로 설정하면 이 메시지가 나타나지 않고 바로 얼굴 크리덴셜로 등록됩니다. 단, 신분증 사진이 얼굴 중복 검사를 통과하지 못하면 설정과 관계없이 얼굴 등록 창이 나타납니다. 자세한 내용은 <DocLink inner='#duplicate-check' />를 참고하세요.
 
    :::
 
@@ -68,7 +68,7 @@ description: 신분증을 스캔해 사용자 정보를 자동으로 가져와 �
 
    :::note
 
-   이 메시지는 <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.passportScan' />에서 <Cmd sid='setting.passportScan.face' /> 옵션을 <Cmd sid='setting.passportScan.faceAlwaysConfirm' />으로 설정했을 때 나타납니다. <Cmd sid='setting.passportScan.faceDoNotAsk' /> 옵션으로 설정하면 이 메시지가 나타나지 않고 바로 얼굴 크리덴셜로 등록됩니다.
+   이 메시지는 <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.passportScan' />에서 <Cmd sid='setting.passportScan.face' /> 옵션의 <Cmd sid='setting.passportScan.faceAlwaysConfirm' />을 <Cmd sid='setting.passportScan.faceAsk' />로 설정했을 때 나타납니다. <Cmd sid='setting.passportScan.faceDoNotAsk' />으로 설정하면 이 메시지가 나타나지 않고 바로 얼굴 크리덴셜로 등록됩니다. 단, 신분증 사진이 얼굴 중복 검사를 통과하지 못하면 설정과 관계없이 얼굴 등록 창이 나타납니다. 자세한 내용은 <DocLink inner='#duplicate-check' />를 참고하세요.
 
    :::
 
@@ -78,7 +78,23 @@ description: 신분증을 스캔해 사용자 정보를 자동으로 가져와 �
 
 :::info
 
-신분증 스캔으로 수정하려는 사용자의 얼굴 크리덴셜이 2개 이상 등록되어 있다면 첫 번째 등록된 얼굴 크리덴셜을 덮어쓰기 합니다.
+신분증 스캔으로 수정하려는 사용자의 얼굴 크리덴셜이 2개 이상 등록되어 있다면 첫 번째 등록된 얼굴 크리덴셜을 덮어쓰기 합니다. 신분증 사진이 얼굴 중복 검사를 통과하지 못해 얼굴을 등록하지 않으면 첫 번째 얼굴 크리덴셜은 그대로 유지됩니다.
+
+:::
+
+## 얼굴 중복 검사 {/* #duplicate-check */}
+
+신분증 사진을 얼굴 크리덴셜로 등록할 때 **BioStar X**가 얼굴 중복 검사를 수행합니다. 사용자에게 다른 얼굴이 있으면 신분증 사진과 같은 사람인지 확인하고(동일인 검사), 다른 사용자에게 같은 얼굴이 등록되어 있는지(중복 검사) 확인합니다.
+
+* 검사를 통과하면 설정에 따라 확인 메시지를 표시하거나 바로 얼굴 크리덴셜로 등록합니다.
+
+* 동일인 아님이나 중복 얼굴로 판정되면 <Cmd sid='userCredential.enroll.visualFaceEnroll' product='2' /> 창이 나타납니다. <Cmd sid='userCredential.enroll.visualFaceEnroll' product='2' /> 창에서 문제를 해결하거나 중복을 무시하고 등록하세요. 처리 방법은 <DocLink docId='platform/biostar_x/enroll-credential-face#duplicate-check' />을 참고하세요.
+
+:::info
+
+* 얼굴이 동일인 아님이나 중복 얼굴로 판정되어도 프로필 이미지는 신분증 사진으로 반영됩니다. <Cmd sid='userCredential.enroll.visualFaceEnroll' product='2' /> 창에서 <Cmd sid='userCredential.enroll.useProfile' product='2' /> 옵션을 선택해도 프로필 이미지는 바뀌지 않습니다.
+
+* 얼굴 중복 검사에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/face-duplicate-check' />를 참고하세요.
 
 :::
 

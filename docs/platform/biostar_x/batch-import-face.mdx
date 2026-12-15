@@ -2,7 +2,6 @@
 id: batch-import-face
 title: 얼굴 일괄 등록하기
 description: 사용자의 얼굴을 일괄 등록할 수 있는 방법을 안내합니다.
-keywords: [얼굴, 등록, 일괄, 크리덴셜, 인증]
 ---
 
 사용자의 얼굴을 일괄 등록할 수 있는 방법을 안내합니다. CSV 파일로 가져오기 기능을 사용하거나 사용자 아이디와 일치하는 파일 이름을 가진 얼굴 사진을 불러와 등록해 여러 명의 사용자 얼굴을 한 번에 등록할 수 있습니다. 또는 여러 명의 사용자에게 이메일로 얼굴 등록 링크를 전송해 모바일 장치에서 직접 얼굴을 등록할 수도 있습니다.
@@ -42,17 +41,19 @@ CSV 가져오기 기능으로 사용자의 얼굴을 일괄 등록할 수 있습
 
 1. CSV 가져오기 창이 나타나면 <Cmd sid='user.list.csvImport.importStartRow' />을 설정하고 <Cmd sid='common.button.next' /> 버튼을 클릭하세요.
 
-    <Image src='/img/biostarx-user-import-01.png' />
+   <Image src='/img/biostarx-user-import-01.png' />
 
 1. **BioStar X**에 이미 등록된 사용자 데이터를 유지할지 CSV 파일의 정보로 덮어쓰기 할지 선택하고 <Cmd sid='common.apply' /> 버튼을 클릭하세요.
 
-    <Image src='/img/biostarx-user-import-03.png' />
+   <Image src='/img/biostarx-user-import-03.png' />
 
 1. <Cmd sid='user.list.csvImport.visualFaceImageFolder' product='2' /> 항목에서 <Cmd sid='button.browse' product='2' /> 버튼을 클릭하세요.
 
-    <Image src='/img/biostarx-new-user-credential-face-import-csv.png' />
+   <Image src='/img/biostarx-new-user-credential-face-import-csv.png' />
 
 1. 얼굴 이미지가 저장된 경로를 선택하고 <Cmd sid='button.upload' product='2' /> 버튼을 클릭하세요.
+
+1. 다른 사용자에게 이미 등록된 얼굴도 등록하려면 <Cmd sid='team.import.faceDuplicateCheck.enrollDuplicates' /> 옵션을 <Cmd sid='common.use' />으로 설정하세요. 자세한 내용은 <DocLink inner='#duplicate-check' />를 참고하세요.
 
 1. CSV 가져오기를 완료하려면 <Cmd sid='common.button.next' /> 버튼을 클릭하세요.
 
@@ -60,7 +61,11 @@ CSV 파일의 정보를 가져오는 중 오류가 발생했다면 오류가 발
 
 :::info
 
-가져올 CSV 파일과 얼굴 이미지 파일은 동일한 경로를 사용할 것을 권장합니다.
+* 가져올 CSV 파일과 얼굴 이미지 파일은 동일한 경로를 사용할 것을 권장합니다.
+
+* <Cmd sid='team.import.faceDuplicateCheck.enrollDuplicates' /> 옵션을 <Cmd sid='common.notUse' />으로 설정하면 한 행의 얼굴 중 하나라도 다른 사용자와 중복될 때 사용자 정보만 등록되고 해당 행의 얼굴은 모두 등록되지 않습니다. 얼굴끼리 서로 다른 사람으로 판정되면 옵션 설정과 관계없이 얼굴을 등록하지 않습니다. 결과 화면에서 <Cmd sid='common.downloadFailureReport' /> 버튼을 클릭해 오류 파일(CSV)을 다운받아 사유를 확인하고 얼굴을 다시 등록하세요. 얼굴이 유일한 인증 수단인 사용자는 얼굴을 다시 등록하기 전까지 출입할 수 없습니다.
+
+  <Image src='/img/biostarx-new-user-credential-face-import-csv-fails.png' />
 
 :::
 
@@ -74,23 +79,25 @@ CSV 파일의 정보를 가져오는 중 오류가 발생했다면 오류가 발
 
 1. <Cmd sid='user.list.visualFaceImport.title' /> 창이 나타나면 <Cmd sid='common.button.browse' /> 버튼을 클릭하세요.
 
-    <Image src='/img/biostarx-new-user-credential-face-import.png' />
+   <Image src='/img/biostarx-new-user-credential-face-import.png' />
 
 1. 얼굴 이미지가 저장된 경로를 선택하세요.
 
 1. <Cmd sid='user.list.visualFaceImport.newImport' /> 옵션에서 얼굴 이미지를 불러올 방식을 선택하세요.
 
-    * <Cmd sid='user.list.visualFaceImport.default' />: 얼굴 이미지 파일명과 사용자 아이디가 일치하는 이미지를 가져옵니다.
+   * <Cmd sid='user.list.visualFaceImport.default' />: 얼굴 이미지 파일명과 사용자 아이디가 일치하는 이미지를 가져옵니다.
 
-    * <Cmd sid='user.list.visualFaceImport.createUser' />: 등록된 사용자 아이디와 얼굴 이미지 파일명이 일치하면 이미지를 불러오고, 일치하지 않으면 해당 파일 이름을 사용자 아이디로 사용해 신규 사용자를 생성하고 얼굴 인증 수단으로 등록합니다.
+   * <Cmd sid='user.list.visualFaceImport.createUser' />: 등록된 사용자 아이디와 얼굴 이미지 파일명이 일치하면 이미지를 불러오고, 일치하지 않으면 해당 파일 이름을 사용자 아이디로 사용해 신규 사용자를 생성하고 얼굴 인증 수단으로 등록합니다.
 
 1. <Cmd sid='user.list.visualFileImport.duplicateUser' /> 옵션에서 <Cmd sid='user.list.csvImport.duplicateUser.preserve' product='2' /> 또는 <Cmd sid='user.list.csvImport.duplicateUser.overwrite' product='2' />를 선택하세요.
 
-    * <Cmd sid='user.list.csvImport.duplicateUser.preserve' />: 등록된 사용자의 얼굴 이미지를 유지합니다.
+   * <Cmd sid='user.list.csvImport.duplicateUser.preserve' />: 등록된 사용자의 얼굴 이미지를 유지합니다.
 
-    * <Cmd sid='user.list.csvImport.duplicateUser.overwrite' />: 등록된 사용자의 얼굴 이미지를 새로 가져오는 얼굴 이미지로 덮어씁니다.
+   * <Cmd sid='user.list.csvImport.duplicateUser.overwrite' />: 등록된 사용자의 얼굴 이미지를 새로 가져오는 얼굴 이미지로 덮어씁니다.
 
 1. 가져오는 얼굴 이미지를 프로필 이미지로 사용하려면 <Cmd sid='team.user.credential.visualFace.useAsProfileImage' /> 옵션을 클릭해 활성화하세요.
+
+1. 다른 사용자에게 이미 등록된 얼굴도 등록하려면 <Cmd sid='team.import.faceDuplicateCheck.enrollDuplicates' /> 옵션을 <Cmd sid='common.use' />으로 설정하세요.
 
 1. <Cmd sid='common.start' /> 버튼을 클릭하세요.
 
@@ -98,7 +105,9 @@ CSV 파일의 정보를 가져오는 중 오류가 발생했다면 오류가 발
 
 :::info
 
-얼굴 이미지는 한 명의 사용자 아이디당 1개까지 가져올 수 있습니다.
+* 얼굴 이미지는 한 명의 사용자 아이디당 1개까지 가져올 수 있습니다.
+
+* <Cmd sid='team.import.faceDuplicateCheck.enrollDuplicates' /> 옵션을 <Cmd sid='common.notUse' />으로 설정하면 다른 사용자와 중복인 얼굴은 등록되지 않고, 나머지 얼굴은 계속 등록합니다. 옵션을 <Cmd sid='common.use' />으로 설정해도 동일인 아님으로 판정된 얼굴은 등록되지 않습니다. 자세한 내용은 <DocLink inner='#duplicate-check' />를 참고하세요.
 
 :::
 
@@ -121,11 +130,11 @@ CSV 파일의 정보를 가져오는 중 오류가 발생했다면 오류가 발
 
 1. 화면 오른쪽 상단의 <IcMoreW /> 버튼을 클릭하고 <Cmd sid='team.menu.sendFaceMobileEnrollLink' />를 선택하세요.
 
-    <Image src='/img/biostarx-user-face-mobile-link.png' />
+   <Image src='/img/biostarx-user-face-mobile-link.png' />
 
 1. 메시지 창이 나타나면 <Cmd sid='common.button.ok' /> 버튼을 클릭하세요.
 
-    <Image src='/img/biostarx-user-face-mobile-link-warning.png' width='60%' />
+   <Image src='/img/biostarx-user-face-mobile-link-warning.png' width='60%' />
 
 선택한 사용자의 이메일로 얼굴 등록 링크를 전송합니다. 사용자가 업로드 완료하면 사용자 정보에 얼굴 정보가 추가됩니다.
 
@@ -146,5 +155,30 @@ CSV 파일의 정보를 가져오는 중 오류가 발생했다면 오류가 발
 * 전송된 얼굴 등록 모바일 링크는 24시간 뒤 만료됩니다.
 
 * 얼굴 사진을 업로드하여 얼굴 모바일 등록에 성공하면 등록 성공 메시지가 화면에 나타납니다. 등록에 실패한 경우 등록 실패 메시지와 실패 사유가 표시되며, 사용자는 다른 사진을 이용하여 얼굴 등록을 다시 시도할 수 있습니다.
+
+* 업로드한 얼굴이 다른 사용자에게 이미 등록되어 있거나 이미 등록된 본인의 얼굴과 다른 사람으로 판정되면 얼굴을 등록할 수 없습니다. 이때 링크 사용자에게는 다른 사용자의 정보를 표시하지 않고, 다시 시도하거나 관리자에게 문의하라는 메시지만 표시합니다. 모바일 링크에서는 중복을 무시하고 등록할 수 없습니다.
+
+:::
+
+## 얼굴 중복 검사 {/* #duplicate-check */}
+
+CSV 가져오기와 얼굴 가져오기로 얼굴을 등록할 때도 **BioStar X**가 사용자마다 얼굴 중복 검사를 수행합니다. 중복으로 판정된 사용자의 얼굴만 등록하지 않고 나머지는 계속 등록하므로, 한 사용자의 실패로 가져오기 전체가 중단되지 않습니다.
+
+* <Cmd sid='team.import.faceDuplicateCheck.enrollDuplicates' /> 옵션을 <Cmd sid='common.notUse' />으로 설정하면 중복 얼굴은 등록되지 않습니다. 같은 파일 안에서 서로 중복인 얼굴은 먼저 처리된 사용자의 얼굴에만 등록됩니다. 결과 화면에서 성공 건수와 실패 건수를 확인하고, 오류 파일(CSV)을 다운받아 실패한 사용자와 사유를 확인하세요.
+
+* <Cmd sid='team.import.faceDuplicateCheck.enrollDuplicates' /> 옵션을 <Cmd sid='common.use' />으로 설정하면 중복 얼굴도 등록합니다. 같은 파일 안에서 서로 중복인 얼굴도 모두 등록되며, 성공 건수에 포함되고 오류 파일에는 기재되지 않습니다. 중복을 무시하고 등록한 내역은 <Cmd sid='setting.menu.auditTrail.acAuditLog' />에서 확인하고 정리하세요.
+
+* 한 사용자의 얼굴끼리 서로 다른 사람으로 판정(<Cmd sid='user.faceDuplicate.notSamePerson.badge' />)되면 옵션 설정과 관계없이 얼굴을 등록하지 않습니다.
+
+* 오류 파일의 실패 사유는 화면 언어와 관계없이 영문으로 기재됩니다. 실패 사유에는 같은 얼굴이 등록된 사용자 수와 ID가 표시되며, 조회 권한이 없는 사용자는 `No Permission to View`로 표시됩니다.
+
+  | 실패 사유 예시 | 의미 |
+  |---|---|
+  | `User enrolled, but 1st Face was not enrolled. This face is already enrolled for 3 other users: 2, 8, and 21` | 사용자는 등록되었지만 첫 번째 얼굴이 다른 사용자 3명에게 이미 등록되어 있어 얼굴을 등록하지 않았습니다. |
+  | `User enrolled, but faces were not enrolled. 1st Face and 2nd Face belong to different people.` | 사용자는 등록되었지만 사용자의 얼굴끼리 서로 다른 사람으로 판정되어 얼굴을 등록하지 않았습니다. |
+
+:::info
+
+얼굴 중복 검사에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/face-duplicate-check' />를 참고하세요.
 
 :::

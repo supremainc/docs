@@ -225,6 +225,8 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
 
 * <Cmd sid='device.info.motionSensor' product='2' />: 장치 주변의 움직임을 감지하는 감도를 설정하세요.
 
+* <Cmd sid='device.info.duplicateCheck' product='2' />: 얼굴을 등록할 때 중복 등록 여부를 검사할 수 있습니다. 이 옵션은 해당 장치에 등록된 사용자끼리만 비교합니다. 장치에서 등록한 사용자를 서버로 가져온 뒤 다른 장치나 서버의 사용자와 중복인지 확인하려면 <DocLink docId='platform/biostar_x/face-duplicate-check#manual-check' />를 참고하세요.
+
 * <Cmd sid='device.authmode.settings.ambientBrightness' product='2' />: 장치 주변의 밝기를 감지하여 IR LED 세기를 조절할 수 있습니다.
 
 * <Cmd sid='device.info.faceLFD' product='2' />: 위조 얼굴 검사 등급을 설정하세요. 위조 얼굴 등록 검사 강화 등급이 높을수록 실제 얼굴에 대한 거부율도 높아질 수 있습니다.
@@ -236,8 +238,6 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
   * <Cmd sid='device.info.enable' product='2' />: 얼굴 등록 절차를 1단계로 설정합니다.
 
   * <Cmd sid='device.info.disabled' product='2' />: 얼굴 등록 절차를 3단계로 설정합니다. 고품질의 얼굴 템플릿을 등록하려면 <Cmd sid='device.info.disabled' product='2' />으로 설정하세요.
-
-* <Cmd sid='device.info.duplicateCheck' product='2' />: 얼굴을 등록할 때 중복 등록 여부를 검사할 수 있습니다.
 
 * <Cmd sid='device.info.faceDetectSetting' product='2' />: 얼굴을 인증할 때 사용자의 얼굴을 인식하는 환경을 설정하세요.
 
