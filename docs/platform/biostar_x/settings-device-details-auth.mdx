@@ -239,7 +239,7 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
 
   * <Cmd sid='device.info.disabled' product='2' />: 얼굴 등록 절차를 3단계로 설정합니다. 고품질의 얼굴 템플릿을 등록하려면 <Cmd sid='device.info.disabled' product='2' />으로 설정하세요.
 
-* <Cmd sid='device.info.faceDetectSetting' product='2' />: 얼굴을 인증할 때 사용자의 얼굴을 인식하는 환경을 설정하세요.
+* <Cmd sid='device.info.faceDetectSetting' product='2' />: 얼굴을 인증할 때 사용자의 얼굴을 인식하는 환경을 설정하세요. <Cmd sid='device.info.faceFakeDetection' product='2' />이 <Cmd sid='device.face.fushionMatchingLevel4' product='2' />이면 이 옵션은 고정된 값으로 동작합니다. 자세한 내용은 <DocLink inner='#most-secure-level-2-fixed' />을 참고하세요.
 
   - <Cmd sid='device.info.faceMaxRotation' product='2' />: 허용 가능한 얼굴의 최대 회전 각도를 설정하세요.
 
@@ -253,7 +253,11 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
 
   * <Cmd sid='device.info.face.operation_mode.disable' product='2' />: 장치의 인증 범위 안에서 사용자가 걸어가면서도 얼굴을 인증할 수 있도록 빠르게 인증을 수행할 수 있습니다.
 
-* <Cmd sid='device.info.faceFakeDetection' product='2' />: 사진 등의 위조 얼굴을 이용한 사용자 인증을 방지할 수 있습니다. <Cmd sid='device.info.faceOperationMode' product='2' /> 옵션을 <Cmd sid='device.info.face.operation_mode.enable' product='2' />로 설정하면 활성화됩니다.
+* <Cmd sid='device.info.faceFakeDetection' product='2' />: 사진 등의 위조 얼굴을 이용한 사용자 인증을 방지할 수 있습니다. <Cmd sid='device.info.faceOperationMode' product='2' /> 옵션을 <Cmd sid='device.info.face.operation_mode.enable' product='2' />로 설정하면 표시됩니다. 단계가 높을수록 위조 얼굴을 엄격하게 검출하지만, 실제 얼굴에 대한 거부율도 높아질 수 있습니다.
+
+  * <Cmd sid='device.face.fushionMatchingLevel0' product='2' /> / <Cmd sid='device.face.fushionMatchingLevel1' product='2' /> / <Cmd sid='device.face.fushionMatchingLevel2' product='2' /> / <Cmd sid='device.face.fushionMatchingLevel3' product='2' />
+
+  * <Cmd sid='device.face.fushionMatchingLevel4' product='2' />: 3D 마스크를 이용한 위조 공격까지 방어하는 최고 단계입니다. [지원 장치](#level4supportedDevice)에서만 표시됩니다. 자세한 내용은 <DocLink inner='#most-secure-level-2' />을 참고하세요.
 
 * <Cmd sid='device.info.storeVisualFaceImage' product='2' />: 얼굴의 실제 이미지와 특징 정보만 추출한 템플릿을 저장합니다. 실제 이미지를 저장하지 않으려면 이 설정을 비활성화하세요.
 
@@ -299,7 +303,76 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
 
   * BioStation 3 펌웨어 1.5.0 이상
 
+* <Cmd sid='device.face.fushionMatchingLevel4' product='2' /> 단계를 지원하는 장치와 펌웨어 버전은 다음을 참고하세요. 그 외 장치에서는 <Cmd sid='device.face.fushionMatchingLevel3' product='2' />까지만 표시됩니다. <Anchor id='level4supportedDevice' />
+
+  * BioStation 3 펌웨어 1.6.0 이상
+
+  * BioStation 3 Max 펌웨어 1.2.0 이상
+
+  * BioEntry W3 펌웨어 1.0.6 이상
+
 :::
+
+### 위조 얼굴 검출 최고 단계 사용 {/* #most-secure-level-2 */}
+
+<Cmd sid='device.face.fushionMatchingLevel4' product='2' />은 사진이나 영상뿐 아니라 3D 마스크를 이용한 위조 공격까지 방어하는 <Cmd sid='device.info.faceFakeDetection' product='2' />의 최고 단계입니다. 높은 보안 수준이 필요한 출입구에 사용하세요. 이 단계는 얼굴을 인식하는 조건이 엄격하므로 아래 제약 사항을 먼저 확인하세요.
+
+:::caution
+
+다음 환경에서는 얼굴 인증이나 등록에 실패할 수 있습니다.
+
+* 장치와 얼굴 사이의 거리가 100cm보다 멀 때
+
+* 사용자가 마스크를 착용했을 때
+
+* 어둡거나 역광인 곳에서 인증할 때
+
+:::
+
+1. <Cmd sid='device.info.faceOperationMode' product='2' /> 옵션을 <Cmd sid='device.info.face.operation_mode.enable' product='2' />로 설정하세요.
+
+1. <Cmd sid='device.info.faceFakeDetection' product='2' /> 옵션에서 <Cmd sid='device.face.fushionMatchingLevel4' product='2' />을 선택하세요.
+
+   <Image src='/img/biostarx-setting-device-detail-face-level4.png' />
+
+1. <Cmd sid='device.info.ultraSecureConfirmTitle' product='2' /> 창이 나타나면 고정되는 값과 제약 사항을 확인하고 <Cmd sid='device.info.ultraSecureSet' product='2' /> 버튼을 클릭하세요. 창을 취소하거나 닫으면 이전 단계가 유지됩니다.
+
+   <Image src='/img/biostarx-setting-device-detail-face-level4-confirm.png' />
+
+1. 설정을 저장하려면 화면 하단의 <Cmd sid='button.apply' product='2' /> 버튼을 클릭하세요.
+
+#### 고정 설정 {/* #most-secure-level-2-fixed */}
+
+<Cmd sid='device.face.fushionMatchingLevel4' product='2' />을 사용하는 동안 아래 옵션은 변경할 수 없으며, 화면에는 장치가 실제로 동작하는 값이 표시됩니다.
+
+<div className='table-fixed'>
+
+| > | 옵션 | 고정 값 |
+|---|---|---|
+| <Cmd sid='user.credential.face' product='2' /> | <Cmd sid='device.info.faceMaxRotation' product='2' /> | 25° |
+| ^ | <Cmd sid='device.info.faceDetectDist' product='2' /> | 30\~100cm |
+| ^  | <Cmd sid='device.info.faceWideSearch' product='2' /> | <Cmd sid='common.off' product='2' /> |
+| <Cmd sid='device.mask.title' product='2' /> | <Cmd sid='device.mask.useMask' product='2' /> | <Cmd sid='common.notUse' product='2' /> |
+
+</div>
+
+:::info
+
+* 고정되기 전에 저장한 값은 삭제되지 않습니다. 다른 단계로 변경하면 저장한 값으로 돌아가며 다시 편집할 수 있습니다.
+
+* <Cmd sid='device.info.faceOperationMode' product='2' />를 <Cmd sid='device.info.face.operation_mode.disable' product='2' />로 저장한 뒤 다시 <Cmd sid='device.info.face.operation_mode.enable' product='2' />로 변경하면 <Cmd sid='device.info.faceFakeDetection' product='2' />은 <Cmd sid='device.face.fushionMatchingLevel1' product='2' />으로 표시됩니다. 최고 단계를 사용하려면 다시 선택하세요.
+
+:::
+
+#### 다중 얼굴 인증 사용 시 {/* #level4Limitation */}
+
+<Cmd sid='device.face.fushionMatchingLevel4' product='2' />과 <Cmd sid='device.info.multiFaceAuth.label' product='2' />은 동시에 사용할 수 없습니다.
+
+* <Cmd sid='device.face.fushionMatchingLevel4' product='2' /> 상태에서 <Cmd sid='device.info.multiFaceAuth.label' product='2' />을 <Cmd sid='common.use' product='2' />으로 설정하면 설정된 인증 모드와 관계없이 얼굴 인증 모드로 동작한다는 안내 창이 나타난 뒤 <Cmd sid='device.info.multiFaceAuth.ultraSecureConfirmTitle' product='2' /> 창이 나타납니다. <Cmd sid='device.info.multiFaceAuth.ultraSecureConfirmUse' product='2' /> 버튼을 클릭하면 <Cmd sid='device.info.faceFakeDetection' product='2' />이 <Cmd sid='device.face.fushionMatchingLevel1' product='2' />으로 변경됩니다. 창을 취소하거나 닫으면 두 설정 모두 변경되지 않습니다.
+
+* <Cmd sid='device.info.multiFaceAuth.label' product='2' />을 사용 중일 때는 <Cmd sid='device.face.fushionMatchingLevel4' product='2' />을 선택할 수 없습니다.
+
+이 제약은 <Cmd sid='device.info.multiFaceAuth.label' product='2' />을 지원하는 장치에만 해당합니다.
 
 
 ## QR/바코드 설정

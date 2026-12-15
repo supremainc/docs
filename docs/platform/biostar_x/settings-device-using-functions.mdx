@@ -81,6 +81,8 @@ description: 장치를 재연결하거나 동기화, 일괄 편집, 삭제, 설�
 
    * <Cmd sid='device.info.authenticationMode' product='2' />는 모델명이 동일한 장치를 선택했을 때만 일괄 편집할 수 있습니다.
 
+   * <Cmd sid='device.info.multiFaceAuth.label' product='2' />을 일괄로 <Cmd sid='common.use' product='2' />으로 설정하면, <Cmd sid='device.info.faceFakeDetection' product='2' />이 <Cmd sid='device.face.fushionMatchingLevel4' product='2' />인 장치에는 적용되지 않습니다. 해당 장치는 결과 창의 <Cmd sid='device.batchedit.popup.notapplicabledevice' product='2' /> 목록에 표시되며, 나머지 장치에는 정상 적용됩니다. 자세한 내용은 <DocLink docId='platform/biostar_x/settings-device-details-auth#level4Limitation' />를 참고하세요.
+
    :::
 
 * <Cmd sid='button.firmwareUpgrade' product='2' />: 장치의 펌웨어를 간편하게 업그레이드할 수 있습니다. 자세한 내용은 <DocLink docId='platform/biostar_x/settings-device-upgrade-firmware' />를 참고하세요.
@@ -234,6 +236,8 @@ description: 장치를 재연결하거나 동기화, 일괄 편집, 삭제, 설�
 :::info
 
 * 특정 기능을 지원하지 않는 장치에서 내보낸 파일을 지원하는 장치로 가져오면, 해당 기능은 꺼진 상태로 적용되어 대상 장치에서 미리 켜둔 옵션이 꺼집니다. 반대로 기능을 지원하는 장치에서 내보낸 파일을 지원하지 않는 장치로 가져오면, 해당 기능은 적용되지 않고 나머지 설정만 적용됩니다. 두 경우 모두 가져오기 실패로 처리되지 않으며, 실패 목록에도 포함되지 않습니다.
+
+* 가져온 파일의 <Cmd sid='device.info.faceFakeDetection' product='2' /> 값이 <Cmd sid='device.face.fushionMatchingLevel4' product='2' />이라도, 대상 장치의 펌웨어가 <Cmd sid='device.face.fushionMatchingLevel4' product='2' />을 지원하지 않으면 이 값은 적용되지 않습니다. 이때 대상 장치의 <Cmd sid='device.info.faceFakeDetection' product='2' />은 기존 값을 유지하고, 나머지 설정만 적용되며, 별도의 안내 메시지는 나타나지 않습니다. <Cmd sid='device.face.fushionMatchingLevel4' product='2' />을 지원하는 장치와 펌웨어 버전은 [위조 얼굴 검출 최고 단계 지원 장치](settings-device-details-auth#level4supportedDevice)를 참고하세요.
 
 * 장치 라이선스가 있어야 동작하는 설정은 해당 라이선스가 적용되지 않은 장치에는 적용되지 않습니다. 반대로 라이선스가 적용되지 않은 장치에서 내보낸 파일을 라이선스가 적용된 장치로 가져오면, 해당 설정은 꺼진 상태로 적용되어 대상 장치에서 미리 켜둔 옵션이 꺼집니다. 두 경우 모두 가져오기 실패로 처리되지 않으며, 실패 목록에도 포함되지 않습니다.
 
