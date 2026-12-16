@@ -6,7 +6,7 @@ Previously, Suprema BioStar 2 FW supported the below OSDP slave usage.
 
 1. Suprema device handles the Access On Card (Template On Card) and sends the result to the 3rd party ACU.
 
-The customers who want to manage their user information on Suprema device and send out the card data of the verified users from Suprema device can not to use Suprema device without FW change.
+The customers who want to manage their user information on Suprema device and send out the card data of the verified users from Suprema device could not use Suprema device without FW change.
 
 From v2.8.10 with upcoming FW, Suprema supports Intelligent Slave Feature.
 
@@ -61,7 +61,7 @@ BioStar 2.8.10 or above are needed.
 
 1. Check the Intelligent Slave at the end of the network on the device detail page.
 
-   * <Cmd sid='device.info.ipdUseFailCode' product='2' />: The default is **Disabled**. Suprema device can send to aggregate accurate logs in exceptional situations such as authentication failures or the no card of the verified user information. Depending on the system requirement of the 3rd party ACU, you can enable this option and set it in decimal or hexadecimal. You can enter decimal numbers from 0 to 18446744073709551615, and you can enter hexadecimal numbers from 0 to FFFFFFFFFFFFFFFF or hexadecimal characters. (Up to 8 bytes)
+   * <Cmd sid='device.info.ipdUseFailCode' product='2' />: The default is **Disabled**. Suprema device can send an exception code to aggregate accurate logs in exceptional situations such as authentication failures or the no card of the verified user information. Depending on the system requirement of the 3rd party ACU, you can enable this option and set it in decimal or hexadecimal. You can enter decimal numbers from 0 to 18446744073709551615, and you can enter hexadecimal numbers from 0 to FFFFFFFFFFFFFFFF or hexadecimal characters. (Up to 8 bytes)
 
       <Image src='/img/how-to/2.8.10-1-6.png' width='1000' alone />
 
