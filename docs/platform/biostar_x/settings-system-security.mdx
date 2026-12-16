@@ -52,13 +52,25 @@ description: BioStar X의 비밀번호 정책, 개인정보 암호화, 장치 �
 * <Cmd sid="setting.server.passwordLevelStrong" product='2' />: 비밀번호를 설정할 때 10\~32 영문 문자(대문자와 소문자, 최소 한 글자 이상의 대문자 포함)와 숫자, 특수 기호를 조합해야 합니다.
 
 
-### 비밀번호 변경 주기 설정
+### 비밀번호 변경 주기 설정 {/* #password-update-cycle */}
 
-비밀번호 사용 기간을 제한하려면  <Cmd sid="setting.systemSecurity.passwordUpdateCycle" product='2' /> 옵션에서 토글 버튼을 클릭해 <Cmd sid="common.active" product='2' /> 상태로 변경하세요. 사용자는 설정한 기간마다 비밀번호를 변경해야 합니다. 비밀번호 변경 주기를 초과하면 로그인 시 비밀번호 변경 요청 메시지가 표시됩니다.
+비밀번호 사용 기간을 제한하려면 <Cmd sid="setting.systemSecurity.passwordUpdateCycle" product='2' /> 옵션에서 토글 버튼을 클릭해 <Cmd sid="common.active" product='2' /> 상태로 변경하고 기간을 입력하세요. 마지막으로 비밀번호를 변경한 날부터 설정한 기간이 지나면 사용자는 다음 로그인 때 비밀번호를 변경해야 **BioStar X**를 사용할 수 있습니다. 자세한 내용은 <DocLink docId='platform/biostar_x/change-login-password#changeExpiredPassword' />를 참고하세요.
 
 :::info
 
-1일부터 180일까지 설정할 수 있습니다.
+* 1일부터 180일까지 설정할 수 있습니다.
+
+* 기간은 날짜 단위로 계산합니다. 예를 들어 1일로 설정하면 비밀번호를 변경한 다음 날부터 로그인할 때 비밀번호 변경 창이 나타납니다.
+
+* 비밀번호를 한 번도 변경하지 않은 계정은 계정을 생성한 날부터 기간을 계산합니다.
+
+* 아이디가 **1**인 최초 관리자 계정에도 적용됩니다.
+
+* **Active Directory** 또는 **Entra ID** 계정으로 로그인하는 사용자에게는 적용되지 않습니다.
+
+* 설정을 변경하면 사용자가 다음에 로그인할 때부터 적용됩니다.
+
+* 비밀번호 변경 내역은 감사 로그에 기록됩니다.
 
 :::
 
