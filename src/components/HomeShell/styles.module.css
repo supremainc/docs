@@ -143,6 +143,12 @@
   font-size: 14.5px;
 }
 
+/* 로고로 표시하는 메뉴(플랫폼): 글자 메뉴보다 위아래 여백을 넉넉하게 */
+.navItem:has(.navLogo) {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
 /* 플랫폼 로고(밝은/어두운 화면용 자동 전환) */
 .navLogo {
   display: inline-flex;
