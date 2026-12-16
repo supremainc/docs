@@ -165,6 +165,44 @@
   padding: 8px 0 6px;
 }
 
+/* 홈 메뉴 중 하위 문서가 있는 항목(예: 제품 활용 가이드): 링크 + 오른쪽 펼치기 버튼 */
+.homeItemRow {
+  position: relative;
+}
+
+.homeItemRow > a {
+  padding-right: 40px;
+}
+
+.homeItemToggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--sd-text-3);
+  cursor: pointer;
+}
+
+.homeItemToggle:hover {
+  background: var(--sd-bg-muted);
+  color: var(--sd-text);
+}
+
+.homeSub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 0 4px 26px;
+}
+
 /* 펼치기/접기 애니메이션 */
 .collapse {
   display: grid;

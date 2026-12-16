@@ -4,7 +4,7 @@ import Link from '@docusaurus/Link';
 import { useLocation } from '@docusaurus/router';
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import { translate } from '@docusaurus/Translate';
-import { useProductCatalog, useDeviceCategories } from '@site/src/components/ProductCatalog';
+import { useProductCatalog, useDeviceCategories, useDocExists } from '@site/src/components/ProductCatalog';
 import styles from './styles.module.css';
 
 /* ---------- 아이콘 (24px, 선 아이콘) ---------- */
@@ -75,6 +75,7 @@ export function Icon({ name, size = 18, className }) {
 function useHomeNav() {
   const catalog = useProductCatalog();
   const deviceCategories = useDeviceCategories();
+  const docExists = useDocExists();
 
   return useMemo(() => {
     const t = (id, message) => translate({ id, message });
@@ -84,7 +85,16 @@ function useHomeNav() {
       home: [
         { label: t('homeNav.directory', '제품 디렉터리'), to: '/products', icon: 'grid' },
         { label: t('homeNav.compares', '제품 기능 및 사양 비교'), to: '/reference/compares/', icon: 'compare' },
-        { label: t('homeNav.howto', '제품 활용 가이드'), to: '/how-to/', icon: 'book' },
+        {
+          label: t('homeNav.howto', '제품 활용 가이드'),
+          to: '/how-to/',
+          icon: 'book',
+          // 펼치면 보이는 하위 문서 (onlyIfDoc: 문서가 있을 때만 표시)
+          children: [
+            { label: t('homeNav.howto.hardening', 'BioStar X 보안 강화'), to: '/how-to/bsx_hardening/' },
+            { label: t('homeNav.howto.bs2', 'BioStar 2 시스템 구성'), to: '/how-to/bs2_system_configuration/', onlyIfDoc: true },
+          ].filter((c) => !c.onlyIfDoc || docExists(c.to)),
+        },
         { label: 'Document Hub', to: '/dochub', icon: 'download' },
         { label: t('homeNav.changelog', '업데이트 내역'), to: '/changelog', icon: 'history' },
         { label: t('homeNav.glossary', '용어집'), to: '/reference/glossary', icon: 'glossary' },
@@ -101,7 +111,7 @@ function useHomeNav() {
         { key: 'apps', label: t('homeNav.group.apps', '앱·도구'), items: catalog.apps.map(toItem) },
       ],
     };
-  }, [catalog, deviceCategories]);
+  }, [catalog, deviceCategories, docExists]);
 }
 
 /* ---------- 왼쪽 메뉴 ---------- */
@@ -192,9 +202,36 @@ export function HomeSidebar() {
     <nav className={clsx(styles.sidebar, !animate && styles.noAnimate)} aria-label={translate({ id: 'homeNav.ariaLabel', message: '문서 메뉴' })}>
       <div className={styles.homeGroup}>
         <div className={styles.groupTitle}>{translate({ id: 'homeNav.group.home', message: '홈' })}</div>
-        {nav.home.map((item) => (
-          <NavLink key={item.to} item={item} isActive={isActive} showIcon />
-        ))}
+        {nav.home.map((item) =>
+          item.children && item.children.length ? (
+            <div key={item.to}>
+              <div className={styles.homeItemRow}>
+                <NavLink item={item} isActive={isActive} showIcon />
+                <button
+                  type='button'
+                  className={styles.homeItemToggle}
+                  aria-expanded={!!open[`home.${item.to}`]}
+                  aria-label={translate(
+                    { id: 'homeNav.expand', message: '{label} 하위 메뉴 펼치기' },
+                    { label: item.label },
+                  )}
+                  onClick={() => toggle(`home.${item.to}`)}
+                >
+                  <Icon name='chevronRight' size={14} className={clsx(styles.chevron, open[`home.${item.to}`] && styles.chevronOpen)} />
+                </button>
+              </div>
+              <Collapse open={!!open[`home.${item.to}`]}>
+                <div className={styles.homeSub}>
+                  {item.children.map((child) => (
+                    <NavLink key={child.to} item={child} isActive={isActive} depth={1} />
+                  ))}
+                </div>
+              </Collapse>
+            </div>
+          ) : (
+            <NavLink key={item.to} item={item} isActive={isActive} showIcon />
+          ),
+        )}
       </div>
 
       {nav.groups.map((group) => {

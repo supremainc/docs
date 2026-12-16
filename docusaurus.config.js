@@ -393,6 +393,13 @@ const config = {
         },
         items: [
           {
+            to: '/',
+            label: 'Home',
+            position: 'right',
+            // 홈 화면에서만 선택 상태로 표시 (preview의 /docs/ 경로, 언어 경로 포함)
+            activeBaseRegex: '^/(docs/)?((en|es|ja)/)?$',
+          },
+          {
             to: '/products',
             label: 'Product Directory',
             position: 'right',

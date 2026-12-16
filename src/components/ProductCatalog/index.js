@@ -1,6 +1,27 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { translate } from '@docusaurus/Translate';
+import { useAllDocsData } from '@docusaurus/plugin-content-docs/client';
+import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
+
+/*
+ * 이 사이트 빌드에 실제로 있는 문서인지 확인합니다.
+ * onlyIfDoc: true인 항목은 문서가 있을 때만 메뉴·제품 디렉터리에 나옵니다.
+ * (예: preview에만 있거나 main 빌드에서 제외된 문서. main에 문서가 들어오면 자동으로 나타남)
+ */
+const normPath = (p) => p.replace(/\/+$/, '');
+export function useDocExists() {
+  const allDocs = useAllDocsData();
+  const { withBaseUrl } = useBaseUrlUtils();
+  const paths = useMemo(() => {
+    const set = new Set();
+    Object.values(allDocs).forEach((plugin) =>
+      plugin.versions.forEach((v) => v.docs.forEach((d) => set.add(normPath(d.path)))),
+    );
+    return set;
+  }, [allDocs]);
+  return useCallback((url) => paths.has(normPath(withBaseUrl(url))), [paths, withBaseUrl]);
+}
 
 /**
  * 슈프리마 제품 목록(카탈로그)
@@ -21,6 +42,7 @@ import { translate } from '@docusaurus/Translate';
 
 export function useProductCatalog() {
   const { i18n: { currentLocale } } = useDocusaurusContext();
+  const docExists = useDocExists();
 
   return useMemo(() => {
     const platform = [
@@ -51,6 +73,14 @@ export function useProductCatalog() {
         title: 'CLUe',
         url: '/platform/clue/',
         desc: translate({ id: 'catalog.platform.clue.desc', message: '클라우드 출입인증 매니지드 서비스' }),
+      },
+      // BioStar 2: 제품 활용 가이드의 'BioStar 2 시스템 구성' 문서로 연결 (문서가 있을 때만 표시)
+      {
+        key: 'biostar_2',
+        title: 'BioStar 2',
+        url: '/how-to/bs2_system_configuration/',
+        onlyIfDoc: true,
+        desc: translate({ id: 'catalog.platform.biostar2.desc', message: 'BioStar 2 시스템 구성과 기능별 설정 방법 안내' }),
       },
     ];
 
@@ -123,6 +153,10 @@ export function useProductCatalog() {
         desc: translate({ id: 'externalLinks.XPassQ2.desc', message: '카드 및 QR/바코드 인증 지원 출입 통제 장치' }),
         tags: ['Card', 'QR/Barcode'] },
       { key: 'xpass_2', title: 'XPass 2', url: '/device/xpass_2/', photo: require('@site/static/img/directory/xpass_2_d2.webp').default, img: require('@site/static/img/cover/xpass2.webp').default,
+        desc: translate({ id: 'externalLinks.XPass2.desc', message: '옥외형 콤팩트 RFID 장치' }),
+        tags: ['RFID'] },
+      // XPass 2a: XPass 2와 같은 폼 팩터(멀리언·갱 박스·키패드)라 사진과 설명을 함께 씀. 문서가 있을 때만 표시
+      { key: 'xpass_2a', title: 'XPass 2a', url: '/device/xpass_2a/', onlyIfDoc: true, photo: require('@site/static/img/directory/xpass_2_d2.webp').default, img: require('@site/static/img/cover/xpass2.webp').default,
         desc: translate({ id: 'externalLinks.XPass2.desc', message: '옥외형 콤팩트 RFID 장치' }),
         tags: ['RFID'] },
       { key: 'xpass_d2', title: 'XPass D2', url: '/device/xpass_d2/', photo: require('@site/static/img/directory/xpass_2_d2.webp').default, img: require('@site/static/img/cover/xpassd2.webp').default,
@@ -207,8 +241,12 @@ export function useProductCatalog() {
         desc: translate({ id: 'catalog.apps.cssetupmanager.desc', message: '현장에서 CoreStation의 네트워크와 배선 상태를 확인하는 웹 서버' }) },
     ];
 
-    return { platform, aiCamera, biometric, rfMobile, controller, peripheral, integration, developer, apps };
-  }, [currentLocale]);
+    const keep = (list) => list.filter((p) => !p.onlyIfDoc || docExists(p.url));
+    return {
+      platform: keep(platform), aiCamera: keep(aiCamera), biometric: keep(biometric), rfMobile: keep(rfMobile),
+      controller: keep(controller), peripheral: keep(peripheral), integration: keep(integration), developer: keep(developer), apps: keep(apps),
+    };
+  }, [currentLocale, docExists]);
 }
 
 /** 장치 분류 순서와 이름. 왼쪽 메뉴와 제품 디렉터리가 같은 순서를 씁니다. */
