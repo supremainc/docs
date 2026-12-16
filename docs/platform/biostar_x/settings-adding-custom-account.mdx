@@ -40,13 +40,13 @@ keywords: [계정, 운영 권한, 커스텀 권한]
 
 ### <Cmd sid='settings.account.menu.detailSetting' product='2' className='normal' /> {/* #detailSetting */}
 
-아이템에 대한 상세 권한을 설정하세요. 각 메뉴에 대한 수정 및 보기 권한을 부여할 그룹을 선택할 수 있습니다. 아이템 상세 권한은 <Cmd sid='common.permission.module.userGroup' product='2' />, <Cmd sid='common.permission.module.deviceGroup' product='2' />, <Cmd sid='common.permission.module.doorGroup' product='2' />, <Cmd sid='common.permission.module.accessGroup' product='2' />에 대해 설정할 수 있으며, 각 메뉴에서 이미 생성되어 있는 그룹 정보를 기준으로 설정할 수 있습니다.
+아이템에 대한 상세 권한을 설정하세요. 각 메뉴에 대한 수정 및 보기 권한을 부여할 그룹을 선택할 수 있습니다. 아이템 상세 권한은 <Cmd sid='common.permission.module.userGroup' product='2' />, <Cmd sid='common.permission.module.deviceGroup' product='2' />, <Cmd sid='common.permission.module.doorGroup' product='2' />, <Cmd sid='common.permission.module.accessGroup' product='2' />에 대해 설정할 수 있으며, 각 메뉴에서 이미 생성되어 있는 그룹 정보를 기준으로 설정할 수 있습니다. 활성화된 라이선스에 따라 설정할 수 있는 항목이 추가될 수 있습니다.
 
 <Image src='/img/biostarx-settings-account-add-custom-permission-details-item.png' />
 
 :::info
 
-* 원하는 그룹이 없을 경우 해당 메뉴로 이동하여 새 그룹을 추가하세요. 그룹 추가에 대한 자세한 내용은 다음 문서를 참고하세요.
+* 원하는 그룹이 없으면 해당 메뉴로 이동하여 새 그룹을 추가하세요. 그룹 추가에 대한 자세한 내용은 다음 문서를 참고하세요.
 
   * <DocLink docId='platform/biostar_x/user-group-manage' />
 
@@ -57,6 +57,18 @@ keywords: [계정, 운영 권한, 커스텀 권한]
   * <DocLink docId='platform/biostar_x/settings-manage-elevators-group' />
 
   * <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />
+
+  * <DocLink docId='platform/biostar_x/settings-videos-camera#addCameraPermission' />
+
+* 라이선스에 따라 다음 항목을 추가로 설정할 수 있습니다.
+
+  * <Cmd sid='common.permission.module.elevatorGroup' product='2' />: 권한을 부여할 엘리베이터 그룹을 선택합니다.
+
+  * <Cmd sid='setting.account.item.advAC' product='2' />: 권한을 부여할 고급 출입 통제를 선택합니다. 안티패스백, 화재 경보, 인터락 등 고급 출입 통제를 개별로 선택할 수 있습니다.
+
+  * <Cmd sid='setting.account.item.map' product='2' />: 권한을 부여할 구역을 선택합니다.
+
+  * <Cmd sid='common.permission.module.cameraGroup' product='2' />: 권한을 부여할 카메라 그룹을 선택합니다. 선택한 그룹은 구역과 층의 <Cmd sid='setting.area.label.addCamera' /> 창에 표시되는 카메라 목록에도 적용됩니다.
 
 * <Cmd sid='setting.account.item.map' product='2' /> 권한은 **에센셜**(Essential) 라이선스 이상에서 사용할 수 있습니다. 라이선스 정책에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/licensing' />을 참고하세요.
 
@@ -81,6 +93,14 @@ keywords: [계정, 운영 권한, 커스텀 권한]
 * <Cmd sid='shell.header.data' /> 메뉴의 <Cmd sid='settings.account.menu.fullAccess' product='2' className='bold' />은 보고서 저장 및 자동 보고서 일정 추가, 설정에 접근할 수 있습니다.
 
 * <Cmd sid='shell.header.dashboard' /> 메뉴의 <Cmd sid='settings.account.menu.readOnly' product='2' className='bold' /> 권한만으로도 새 대시보드와 위젯을 생성할 수 있습니다.
+
+* <Cmd sid='setting.menu.map.area' /> 또는 <Cmd sid='setting.menu.map.floor' /> 메뉴 권한만 있어도 구역과 층에 카메라를 배치할 수 있습니다. <Cmd sid='shell.header.arena' />, <Cmd sid='shell.header.data' />, <Cmd sid='setting.menu.video.video' />, <Cmd sid='setting.menu.video.vmsIntegration' /> 메뉴 권한은 필요하지 않습니다.
+
+  * <Cmd sid='settings.account.menu.fullAccess' product='2' className='bold' />: <Cmd sid='setting.area.label.addCamera' /> 창에서 카메라를 선택해 추가할 수 있습니다. 목록에는 권한 등급의 <Cmd sid='common.permission.module.cameraGroup' product='2' />에서 허용한 카메라만 표시됩니다.
+
+  * <Cmd sid='settings.account.menu.readOnly' product='2' className='bold' />: 이미 배치된 카메라만 확인할 수 있으며, 카메라를 추가할 수 없습니다.
+
+  이 권한으로는 영상을 재생하거나 카메라 설정을 변경할 수 없습니다. 비디오 기능을 사용하려면 해당 메뉴의 권한을 함께 부여하세요.
 
 * <Cmd sid='settings.account.menu.item' product='2' /> 목록에 없는 메뉴는 권한과 무관하게 진입할 수 있습니다.
 
