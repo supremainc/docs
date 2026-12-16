@@ -1,23 +1,23 @@
-# Fixed Constraint That Wiegand Card ID Cannot Start with 0
+# Wiegand 카드 ID가 0으로 시작할 수 없는 제약 해결
 
-**Affect Products & Versions**
+**영향받는 제품 및 버전**
 
-* **BioStar 2**: BioStar v2.8.16 or above
+* **BioStar 2**: BioStar v2.8.16 이상
 
-In BioStar 1, customers could register Wiegand cards with Facility Code 0. However, these Wiegand cards could not be registered in the previous versions of BioStar 2. Suprema has improved the function to register Wiegand cards with Facility Code 0 starting from BioStar 2.8.16 for the convenience of customers.
+BioStar 1에서는 Facility Code가 0인 Wiegand 카드를 등록할 수 있었습니다. 그러나 이전 버전의 BioStar 2에서는 이러한 Wiegand 카드를 등록할 수 없었습니다. Suprema는 고객 편의를 위해 BioStar 2.8.16부터 Facility Code가 0인 Wiegand 카드를 등록할 수 있도록 기능을 개선했습니다.
 
 <Image src='/img/how-to/2.8.16-1-1.png' width='600' alone />
 
 :::caution
 
-Please notice that this improvement does NOT refer to the following cases.
+이 개선 사항은 다음 경우에는 해당하지 않습니다.
 
 :::
 
-* Facility Code is 0XXXX
+* Facility Code가 0XXXX일 때
 
    <Image src='/img/how-to/2.8.16-1-2.png' width='600' alone />
 
-* Card ID is 0XXXX
+* 카드 ID가 0XXXX일 때
 
    <Image src='/img/how-to/2.8.16-1-3.png' width='600' alone />

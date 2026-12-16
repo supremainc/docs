@@ -1,15 +1,15 @@
-# 14 Subjects of CoreStation FAQ
+# CoreStation FAQ 14가지 주제
 
-## 1. CoreStation Network Reset and Factory Default
+## 1. CoreStation 네트워크 초기화 및 공장 초기화
 
 <details className='faqs'>
-<summary>**How to reset CoreStation network?**</summary>
+<summary>**CoreStation 네트워크를 초기화하려면 어떻게 하나요?**</summary>
 
-Push init button on CoreStation more than 3 seconds.
+CoreStation의 init 버튼을 3초 이상 누르세요.
 
 :::info
 
-For more details, please refer to the link below.
+자세한 내용은 아래 링크를 참고하세요.
 
 [Network Reset and Factory Reset for Devices without an LCD Screen](https://support.supremainc.com/en/support/solutions/articles/24000014900)
 
@@ -18,31 +18,31 @@ For more details, please refer to the link below.
 </details>
 
 <details className='faqs'>
-<summary>**How to do factory default setting of CoreStation?**</summary>
+<summary>**CoreStation을 공장 초기화하려면 어떻게 하나요?**</summary>
 
-1. Factory default setting by BioStar 2
+1. BioStar 2에서 공장 초기화
 
-   * Connect CoreStation with BioStar 2
+   * CoreStation을 BioStar 2에 연결
 
-   * Go to **Server** and set **Secure Communication with Device** as **USE** and click **Apply**
+   * <Cmd sid='setting.server' product='2' />로 이동해 <Cmd sid='setting.sever.secure.comm.menu' product='2' />을 <Cmd sid='common.use' product='2' />으로 설정하고 <Cmd sid='button.apply' product='2' /> 클릭
 
-   * Wait until CoreStation connects to Server
+   * CoreStation이 서버에 연결될 때까지 대기
 
-   * Push init button on CoreStation 4 times straight
+   * CoreStation의 init 버튼을 연속으로 4번 누름
 
-1. Factory default setting by CoreStation SETUP Manager
+1. CoreStation SETUP Manager에서 공장 초기화
 
-   * Connect CoreStation with PC
+   * CoreStation을 PC에 연결
 
-   * Access web browser at `https://169.254.0.1:3001`
+   * 웹 브라우저에서 `https://169.254.0.1:3001`에 접속
 
-   * Log in CoreStation SETUP Manager
+   * CoreStation SETUP Manager에 로그인
 
-   * Click **Factory Default** button on configuration page 
+   * 설정 페이지에서 <Cmd sid='audit.device.factory_reset' product='2' /> 버튼 클릭 
 
    :::info
 
-   For more details, please refer to the link below.
+   자세한 내용은 아래 링크를 참고하세요.
 
    [How to configure CS-40 IP configuration via SETUP Manager](https://support.supremainc.com/en/support/solutions/articles/24000051368--corestation-how-to-configure-corestation-ip-configuration-via-setup-manager) 
 
@@ -50,18 +50,18 @@ For more details, please refer to the link below.
 
 </details>
 
-## 2. CoreStation Network Setting
+## 2. CoreStation 네트워크 설정
 
 <details className='faqs'>
-<summary>**How to set CoreStation IP?**</summary>
+<summary>**CoreStation IP를 설정하려면 어떻게 하나요?**</summary>
 
-1. Connect CoreStation with PC in 1:1 and access web browser at `https://169.254.0.1:3001` and log in CoreStation SETUP Manager. You can configure CoreStation IP.
+1. CoreStation을 PC에 1:1로 연결하고 웹 브라우저에서 `https://169.254.0.1:3001`에 접속한 다음 CoreStation SETUP Manager에 로그인하세요. CoreStation IP를 설정할 수 있습니다.
 
-1. Connect CoreStation with BioStar 2 and configure CoreStation IP in Device setting. 
+1. CoreStation을 BioStar 2에 연결하고 장치 설정에서 CoreStation IP를 설정하세요. 
 
    :::info
 
-   For more details, please refer to the link below.
+   자세한 내용은 아래 링크를 참고하세요.
 
    [Suprema CS-40 SETUP Manager](https://support.supremainc.com/en/support/solutions/articles/24000052471-suprema-corestation-setup-manager)
 
@@ -71,37 +71,37 @@ For more details, please refer to the link below.
 
 </details>
 
-## 3. The number of door controlled by CoreStation
+## 3. CoreStation이 제어하는 출입문 수
 
 <details className='faqs'>
-<summary>**How many doors does a CoreStation support?**</summary>
+<summary>**CoreStation은 출입문을 몇 개까지 지원하나요?**</summary>
 
-CoreStation has built-in 4 relays which are to control 4 doors. By adding slave device via RS485, it can control up to 52 doors and via Wiegand, control up to 132 doors.
+CoreStation에는 출입문 4개를 제어하는 릴레이 4개가 내장되어 있습니다. RS485로 슬레이브 장치를 추가하면 출입문을 최대 52개까지, Wiegand로 추가하면 최대 132개까지 제어할 수 있습니다.
 
 </details>
 
 <details className='faqs'>
-<summary>**How many RS485 (OSDP) devices can be connected to CoreStation?**</summary>
+<summary>**CoreStation에 RS485 (OSDP) 장치를 몇 대까지 연결할 수 있나요?**</summary>
 
-64ch. Each port supports up to 31 slave devices with daisy chain.
-
-</details>
-
-<details className='faqs'>
-<summary>**How many Wiegand devices can be connected to CoreStation?**</summary>
-
-132ch. CoreStation has 4 Wiegand ports and 64ea DM-20 which has 2 Wiegand ports can connect to CoreStation by RS485.
+64채널입니다. 각 포트는 데이지 체인으로 슬레이브 장치를 최대 31대까지 지원합니다.
 
 </details>
 
 <details className='faqs'>
-<summary>**How many doors can DM-20 support?**</summary>
+<summary>**CoreStation에 Wiegand 장치를 몇 대까지 연결할 수 있나요?**</summary>
 
-DM-20 has 4 relays which support 4 doors with RS485 devices.
+132채널입니다. CoreStation에는 Wiegand 포트가 4개 있으며, Wiegand 포트가 2개인 DM-20을 RS485로 CoreStation에 최대 64대 연결할 수 있습니다.
+
+</details>
+
+<details className='faqs'>
+<summary>**DM-20은 출입문을 몇 개까지 지원하나요?**</summary>
+
+DM-20에는 릴레이가 4개 있어 RS485 장치와 함께 출입문 4개를 지원합니다.
 
 :::info
 
-For more details, please refer to the link below.
+자세한 내용은 아래 링크를 참고하세요.
 
 [Maximum Slave Devices with CS-40](https://support.supremainc.com/en/support/solutions/articles/24000024806)
 
@@ -111,30 +111,30 @@ For more details, please refer to the link below.
 
 </details>
 
-## 4. How to use 3rd party reader with CoreStation
+## 4. CoreStation에서 타사 리더 사용하기
 
 <details className='faqs'>
-<summary>**Can we use 3rd party card reader with CoreStation?**</summary>
+<summary>**CoreStation에서 타사 카드 리더를 사용할 수 있나요?**</summary>
 
-Yes. All standard card readers that support Wiegand output can work with CoreStation.
+예. Wiegand 출력을 지원하는 모든 표준 카드 리더는 CoreStation과 함께 동작합니다.
 
 </details>
 
 <details className='faqs'>
-<summary>**Can we use 3rd party keypad reader with CoreStation?**</summary>
+<summary>**CoreStation에서 타사 키패드 리더를 사용할 수 있나요?**</summary>
 
-NO. CoreStation doesn't support the single key output from Wiegand signal so it cannot use with 3rd party keypad reader.
+아니요, CoreStation은 Wiegand 신호의 단일 키 출력을 지원하지 않으므로 타사 키패드 리더와 함께 사용할 수 없습니다.
 
 </details>
 
 <details className='faqs'>
-<summary>**Can we use 3rd party fingerprint reader with CoreStation?**</summary>
+<summary>**CoreStation에서 타사 지문 리더를 사용할 수 있나요?**</summary>
 
-Yes. 3rd party fingerprint reader can connect with CoreStation by Wiegand. CoreStation has a matcher that supports Suprema template. You can either use Suprema fingerprint slave reader BER2 or Suprema intelligent fingerprint reader by RS485 (OSDP) connection.
+예. 타사 지문 리더는 Wiegand로 CoreStation에 연결할 수 있습니다. CoreStation에는 슈프리마 템플릿을 지원하는 매처가 있습니다. 슈프리마 지문 슬레이브 리더인 BER2 또는 슈프리마 지능형 지문 리더를 RS485 (OSDP)로 연결해 사용할 수 있습니다.
 
 :::info
 
-For more details, please refer to the link below.
+자세한 내용은 아래 링크를 참고하세요.
 
 [OSDP Protocol Support](https://support.supremainc.com/en/support/solutions/articles/24000016700--biostar-2-osdp-protocol-support) 
 
@@ -142,23 +142,23 @@ For more details, please refer to the link below.
 
 </details>
 
-## 5. How to use XPD2 or BER2 with 3rd party controller
+## 5. 타사 컨트롤러에서 XPD2 또는 BER2 사용하기
 
 <details className='faqs'>
-<summary>**Can we use XPD2 with 3rd party controller?**</summary>
+<summary>**XPD2를 타사 컨트롤러와 함께 사용할 수 있나요?**</summary>
 
-Yes. XPD2 can connect with 3rd party controller by Wiegand or RS485. You can easily configure XPD2 setting via Suprema Device Manager Application via mobile phone.
+예. XPD2는 Wiegand 또는 RS485로 타사 컨트롤러에 연결할 수 있습니다. 휴대폰의 Suprema Device Manager 애플리케이션으로 XPD2 설정을 쉽게 구성할 수 있습니다.
 
 </details>
 
 <details className='faqs'>
-<summary>**Can we use BER2 with 3rd party controller?**</summary>
+<summary>**BER2를 타사 컨트롤러와 함께 사용할 수 있나요?**</summary>
 
-Yes. If the 3rd party controller can store fingerprint template, BER2 can be used with the ACU.
+예. 타사 컨트롤러가 지문 템플릿을 저장할 수 있으면 BER2를 해당 ACU와 함께 사용할 수 있습니다.
 
 :::info
 
-For more details, please refer to the link below.
+자세한 내용은 아래 링크를 참고하세요.
 
 [Suprema Device Manager Mobile App New Features and Configuration Guide](https://support.supremainc.com/en/support/solutions/articles/24000037496--biostar-2-suprema-device-manager-mobile-app-new-features-and-configuration-guide)
 
@@ -168,23 +168,23 @@ For more details, please refer to the link below.
 
 </details>
 
-## 6. How to replace a 3rd party controller and Wiegand reader with CoreStation, XPD2 and/or BER2
+## 6. 타사 컨트롤러와 Wiegand 리더를 CoreStation, XPD2, BER2로 교체하기
 
 <details className='faqs'>
-<summary>**Can we connect Wiegand cable with RS485 cable of XPD2 and BER2?**</summary>
+<summary>**XPD2와 BER2의 Wiegand 케이블과 RS485 케이블을 함께 연결할 수 있나요?**</summary>
 
-Yes. Check Wiegand cable at the site is shielded twisted 2 pair cable. If it is, you can connect Wiegand 3 core cable with RS485 cable (TRX+,TRX-,GND) of XPD2 and/or BER2.
+예. 현장의 Wiegand 케이블이 차폐 트위스트 2페어 케이블인지 확인하세요. 차폐 트위스트 2페어 케이블이면 Wiegand 3심 케이블을 XPD2 또는 BER2의 RS485 케이블(TRX+,TRX-,GND)에 연결할 수 있습니다.
 
 </details>
 
 <details className='faqs'>
-<summary>**How many can XPD2 and BER2 connect with CoreStation when being cabled by RS485 and Wiegand cable together?**</summary>
+<summary>**RS485와 Wiegand 케이블로 함께 연결할 때 CoreStation에 XPD2와 BER2를 몇 대까지 연결할 수 있나요?**</summary>
 
-Max.10ea.
+최대 10대입니다.
 
 :::info
 
-For more details, please refer to the link below.
+자세한 내용은 아래 링크를 참고하세요.
 
 [How to replace a 3rd party controller and Wiegand RFID readers with Suprema CS-40 controller, BER2 and/or XPD2](https://support.supremainc.com/en/support/solutions/articles/24000051367--corestation-how-to-replace-a-3rd-party-controller-and-wiegand-rfid-readers-with-suprema-corestation) 
 
@@ -192,29 +192,29 @@ For more details, please refer to the link below.
 
 </details>
 
-## 7. Suprema platform compatibility with CoreStation
+## 7. 슈프리마 플랫폼과 CoreStation의 호환성
 
 <details className='faqs'>
-<summary>**Which Suprema device can be used with CoreStation?**</summary>
+<summary>**CoreStation과 함께 사용할 수 있는 슈프리마 장치는 무엇인가요?**</summary>
 
-1. Slave RFID reader: XPD2
+1. 슬레이브 RFID 리더: XPD2
 
-1. Slave Biometric reader: BER2
+1. 슬레이브 생체 인식 리더: BER2
 
-1. All intelligent biometric readers
+1. 모든 지능형 생체 인식 리더
 
-1. All peripherals
+1. 모든 주변 장치
 
 </details>
 
 <details className='faqs'>
-<summary>**Does XPD2 support Airfob Pass?**</summary>
+<summary>**XPD2는 Airfob Pass를 지원하나요?**</summary>
 
-Yes. XPD2 supports Airfob Pass (Suprema Mobile Access)
+예. XPD2는 Airfob Pass(슈프리마 모바일 출입)를 지원합니다
 
 :::info
 
-For more details, please refer to the link below.
+자세한 내용은 아래 링크를 참고하세요.
 
 [Upgraded Hardware Introduction : XPass D2 (Rev 2)](https://support.supremainc.com/en/support/solutions/articles/24000054221--biostar-2-upgraded-hardware-introduction-xpass-d2-rev-2-) 
 
@@ -222,23 +222,23 @@ For more details, please refer to the link below.
 
 </details>
 
-## 8. Maximum Biometric Devices with CoreStation
+## 8. CoreStation에 연결할 수 있는 최대 생체 인식 장치 수
 
 <details className='faqs'>
-<summary>**How many fingerprint reader can connect with CoreStation?**</summary>
+<summary>**CoreStation에 지문 리더를 몇 대까지 연결할 수 있나요?**</summary>
 
-64ch. Performance would be different depending on the number of users at the site. CoreStation matching speed is 400,000/1sec for Genuine Matching which is 1:N matching where the user's fingerprint template is in the device.
+64채널입니다. 현장의 사용자 수에 따라 성능이 달라질 수 있습니다. CoreStation의 매칭 속도는 사용자의 지문 템플릿이 장치에 있는 1:N 매칭인 Genuine Matching 기준으로 초당 400,000건입니다.
 
 </details>
 
 <details className='faqs'>
-<summary>**How many face authentication reader can connect with CoreStation?**</summary>
+<summary>**CoreStation에 얼굴 인증 리더를 몇 대까지 연결할 수 있나요?**</summary>
 
-5ch. Face reader can connect to each RS-485 port of CoreStation one by one.
+5채널입니다. CoreStation의 각 RS-485 포트에 얼굴 인식 리더를 한 대씩 연결할 수 있습니다.
 
 :::info
 
-For more details, please refer to the link below.
+자세한 내용은 아래 링크를 참고하세요.
 
 [Maximum Slave Devices with CS-40](https://support.supremainc.com/en/support/solutions/articles/24000024806) 
 
@@ -246,16 +246,16 @@ For more details, please refer to the link below.
 
 </details>
 
-## 9. Integration
+## 9. 연동
 
 <details className='faqs'>
-<summary>**Which VMS system can be used with CoreStation?**</summary>
+<summary>**CoreStation과 함께 사용할 수 있는 VMS 시스템은 무엇인가요?**</summary>
 
-Milestone. Suprema BioStar 2 software is integrated with Milestone XProtect. You can monitor video and control from a single interface.
+Milestone입니다. 슈프리마 BioStar 2 소프트웨어는 Milestone XProtect와 연동됩니다. 하나의 인터페이스에서 영상을 모니터링하고 제어할 수 있습니다.
 
 :::info
 
-For more details, please refer to the link below.
+자세한 내용은 아래 링크를 참고하세요.
 
 [Milestone VMS Integration](https://support.supremainc.com/en/support/solutions/articles/24000018675--biostar-2-milestone-vms-integration)
 
@@ -264,15 +264,15 @@ For more details, please refer to the link below.
 </details>
 
 <details className='faqs'>
-<summary>**How can we integrate CoreStation with 3rd party software?**</summary>
+<summary>**CoreStation을 타사 소프트웨어와 어떻게 연동하나요?**</summary>
 
-You can use BioStar 2 Device SDK. Please download it from the link. 
+BioStar 2 Device SDK를 사용할 수 있습니다. 아래 링크에서 다운로드하세요. 
 
 :::info
 
-For more details, please refer to the link below.
+자세한 내용은 아래 링크를 참고하세요.
 
-[BioStar 2 Device SDK manual](/developer/biostar_sdk/start)
+[BioStar 2 Device SDK 매뉴얼](/developer/biostar_sdk/start)
 
 [BioStar 2 Device SDK Download Link](https://download.supremainc.com/) 
 
@@ -280,32 +280,32 @@ For more details, please refer to the link below.
 
 </details>
 
-## 10. Power
+## 10. 전원
 
 <details className='faqs'>
-<summary>**What is the specification of Power AUX IN of CoreStation?**</summary>
+<summary>**CoreStation의 Power AUX IN 사양은 무엇인가요?**</summary>
 
 12V DC, 3A
 
 </details>
 
 <details className='faqs'>
-<summary>**What is the power output of CoreStation?**</summary>
+<summary>**CoreStation의 전원 출력은 얼마인가요?**</summary>
 
-12V, up to 1.5A. Slave device or Wiegand device or lock etc. can be powered within 1.5A. In case of exceeding 1.5A, you need separate power supply.
+12V, 최대 1.5A입니다. 슬레이브 장치, Wiegand 장치, 잠금장치 등에 1.5A 이내로 전원을 공급할 수 있습니다. 1.5A를 초과하면 별도의 전원 공급 장치가 필요합니다.
 
 </details>
 
-## 11. Installation
+## 11. 설치
 
 <details className='faqs'>
-<summary>**How to connect slave device with CoreStation by RS485?**</summary>
+<summary>**슬레이브 장치를 CoreStation에 RS485로 연결하려면 어떻게 하나요?**</summary>
 
-Use an AWG24 twisted pair with a maximum length of 1.2km for RS485 cable which has 120 ohm impedance. It is mandatory to wire in parallel format.
+RS485 케이블로는 임피던스가 120옴이고 최대 길이가 1.2km인 AWG24 트위스트 페어 케이블을 사용하세요. 반드시 병렬 방식으로 배선해야 합니다.
 
 :::info
 
-For more details, please refer to the link below.
+자세한 내용은 아래 링크를 참고하세요.
 
 [Daisy Chain and RS485 Connection](https://support.supremainc.com/en/support/solutions/articles/24000017277--both-biostar-daisy-chain-and-rs485-connection) 
 
@@ -313,69 +313,69 @@ For more details, please refer to the link below.
 
 </details>
 
-## 12. Configuration
+## 12. 설정
 
 <details className='faqs'>
-<summary>**Can we use PIN Only Mode with XPass D2 Keypad reader?**</summary>
+<summary>**XPass D2 키패드 리더에서 PIN 전용 모드를 사용할 수 있나요?**</summary>
 
-Yes. You can create virtual card number in User Configuration in BioStar 2 and enable XPD2 authentication mode to **Input card ID from keypad** available.
+예. BioStar 2의 사용자 설정에서 가상 카드 번호를 생성하고 XPD2 인증 모드를 **키패드로 카드 ID 입력**으로 사용할 수 있도록 활성화하세요.
 
 </details>
 
 <details className='faqs'>
-<summary>**Can we configure supervised input?**</summary>
+<summary>**Supervised Input을 설정할 수 있나요?**</summary>
 
-Yes. CoreStation input No. 0\~7. can be used for normal TTL input or supervised input.
+예. CoreStation 입력 번호는 0\~7입니다. 이 입력은 일반 TTL 입력 또는 Supervised Input으로 사용할 수 있습니다.
 
 </details>
 
 <details className='faqs'>
-<summary>**Can we use fire alarm panel with CoreStation?**</summary>
+<summary>**CoreStation에서 화재 경보 패널을 사용할 수 있나요?**</summary>
 
-Yes. you can connect CoreStation input with fire alarm panel. BioStar 2 Standard license is required.
+예. CoreStation 입력을 화재 경보 패널에 연결할 수 있습니다. BioStar 2 Standard 라이선스가 필요합니다.
 
 :::info
 
-For more details, please refer to the link below.
+자세한 내용은 아래 링크를 참고하세요.
 
 [Using Card Only or PIN Only Mode with XPass D2](https://support.supremainc.com/en/support/solutions/articles/24000030386--biostar-2-using-card-only-or-pin-only-mode-with-xpass-d2)
 
 [CoreStation 2 Sample Door Configuration](https://support.supremainc.com/en/support/solutions/articles/24000020224--biostar-2-corestation-2-sample-door-configuration)
 
-[How to configure Fire Alarm Zone?](fire-alarm-zone) 
+[화재 경보 구역은 어떻게 설정하나요?](fire-alarm-zone) 
 
 :::
 
 </details>
 
-## 13. Offline function
+## 13. 오프라인 기능
 
 <details className='faqs'>
-<summary>**When the host computer to go offline, can CoreStation work?**</summary>
+<summary>**호스트 컴퓨터가 오프라인이 되면 CoreStation이 동작하나요?**</summary>
 
-Yes. It works in local zone mode. CoreStation has capacity of storing 5,000,000 logs. When the network is back, it will upload all the logs to the host. However, it is not supported in global zone mode.
+예. 로컬 구역 모드에서 동작합니다. CoreStation은 로그를 5,000,000개까지 저장할 수 있습니다. 네트워크가 복구되면 모든 로그를 호스트에 업로드합니다. 단, 글로벌 구역 모드에서는 지원하지 않습니다.
 
 </details>
 
 <details className='faqs'>
-<summary>**When slave device is cut from CoreStation, can the slave work?**</summary>
+<summary>**슬레이브 장치가 CoreStation과 연결이 끊어지면 슬레이브 장치가 동작하나요?**</summary>
 
-NO. It's not supported.
+아니요, 지원하지 않습니다.
 
 </details>
 
 <details className='faqs'>
-<summary>**Can we connect CoreStation to another CoreStation by RS485 for back-up?**</summary>
+<summary>**백업을 위해 CoreStation을 다른 CoreStation에 RS485로 연결할 수 있나요?**</summary>
 
-NO. It's not supported.
+아니요, 지원하지 않습니다.
 
 </details>
 
-## 14. Replacement function
+## 14. 교체 기능
 
 <details className='faqs'>
-<summary>**When CoreStation is failed and should be replaced, do we have to reconfigure settings?**</summary>
+<summary>**CoreStation이 고장 나서 교체해야 할 때 설정을 다시 해야 하나요?**</summary>
 
-Yes. Currently, you should reconfigure all the settings. but we are working on developing f/w to restore configuration of the CoreStation.
+예. 현재는 모든 설정을 다시 구성해야 합니다. 슈프리마는 CoreStation의 설정을 복원하는 펌웨어를 개발하고 있습니다.
 
 </details>

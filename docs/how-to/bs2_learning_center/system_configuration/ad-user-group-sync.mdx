@@ -1,41 +1,41 @@
-# How to enable user group synchronization in Active Directory
+# Active Directory에서 사용자 그룹 동기화를 활성화하는 방법
 
-Active Directory function is supported starting with BioStar 2 Version 2.7.5.
+Active Directory 기능은 BioStar 2 버전 2.7.5부터 지원합니다.
 
-Furthermore, with BioStar 2 Version 2.7.8, unlike previous versions of BioStar 2 Version 2.7.8, users can now selectively synchronize user information through the **User Group** section.
+또한 BioStar 2 버전 2.7.8부터는 이전 버전과 달리 <Cmd sid='common.permission.module.userGroup' product='2' /> 항목에서 사용자 정보를 선택적으로 동기화할 수 있습니다.
 
-Go to **Setting** → **Active Directory**, you can set up the **Active Directory** setting with the screen below.
+<Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.activeDirectory' product='2' />로 이동하면 아래 화면에서 <Cmd sid='common.activeDirectory' product='2' /> 설정을 구성할 수 있습니다.
 
-Red square area **User Group** is newly added from BioStar 2 Version 2.7.8.
+빨간색 사각형 영역의 <Cmd sid='common.permission.module.userGroup' product='2' />은 BioStar 2 버전 2.7.8에서 새로 추가되었습니다.
 
 <Image src='/img/how-to/active_directory_01.png' width='1000' alone />
 
-The initial value is **Inactive**, which synchronizes all users.
+초기값은 **비활성**이며, 이때는 모든 사용자를 동기화합니다.
 
-Once you move the bar to **Active**, now BioStar 2 will synchronize users according to the **User Group Base DN** and **User Group** setting.
+막대를 **활성**으로 옮기면 BioStar 2는 <Cmd sid='settings.activeDirectory.userGroupBaseDN' product='2' />과 <Cmd sid='common.permission.module.userGroup' product='2' /> 설정에 따라 사용자를 동기화합니다.
 
 <Image src='/img/how-to/active_directory_02.png' width='1000' alone />
 
-## User Group Base DN
+## 사용자 그룹 기본 DN
 
-When you click the button **Pull User Group** after inserting the value, the user group information of AD server gets imported.
+값을 입력한 뒤 <Cmd sid='settings.activeDirectory.pullUserGroup' product='2' /> 버튼을 클릭하면 AD 서버의 사용자 그룹 정보를 가져옵니다.
 
 :::info
 
-Initial value **None** before you click the button.
+버튼을 클릭하기 전 초기값은 <Cmd sid='common.none' product='2' />입니다.
 
 :::
 
-## User Group
+## 사용자 그룹
 
-* If **User Group** is selected, **Update** button gets activated.
+* <Cmd sid='common.permission.module.userGroup' product='2' />을 선택하면 <Cmd sid='button.update' product='2' /> 버튼이 활성화됩니다.
 
-* The information is saved once you click **Update**. If the user group information does not get updated at least once, an error will popup when user attempts to synchronize.
+* <Cmd sid='button.update' product='2' />를 클릭하면 정보가 저장됩니다. 사용자 그룹 정보를 한 번도 업데이트하지 않으면 동기화를 시도할 때 오류 팝업이 표시됩니다.
 
-* If **Pull User Group** is selected once again, the existing User Group settings get reset.
+* <Cmd sid='settings.activeDirectory.pullUserGroup' product='2' />를 다시 선택하면 기존 사용자 그룹 설정이 초기화됩니다.
 
 :::info
 
-User Group information on AD is not displayed in BioStar.
+AD의 사용자 그룹 정보는 BioStar에 표시되지 않습니다.
 
 :::
