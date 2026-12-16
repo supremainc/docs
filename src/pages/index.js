@@ -77,18 +77,21 @@ function FeatureIcon({ name }) {
 /* ---------- 1. 제목 + 검색 ---------- */
 function Hero() {
   return (
-    <section className={styles.hero}>
-      <Heading as='h1' className={styles.heroTitle}>
-        {t('home.hero.title', '어떤 문서를 찾고 계신가요?')}
-      </Heading>
-      <p className={styles.heroLead}>
-        {t('home.hero.lead1', '플랫폼, 장치, 인테그레이션, API·SDK 문서를 한곳에서 찾아보세요.')}{' '}
-        {t('home.hero.lead2', '설치부터 연동까지, 하려는 작업에 맞는 문서를 바로 찾을 수 있습니다.')}
-      </p>
-      <div className={styles.heroSearch}>
-        <SearchBar placeholder={t('home.hero.searchPlaceholder', '제품명이나 키워드로 문서 검색')} />
-      </div>
-    </section>
+    <div className={styles.heroRow}>
+      <section className={styles.hero}>
+        <Heading as='h1' className={styles.heroTitle}>
+          {t('home.hero.title', '어떤 문서를 찾고 계신가요?')}
+        </Heading>
+        <p className={styles.heroLead}>
+          {t('home.hero.lead1', '플랫폼, 장치, 인테그레이션, API·SDK 문서를 한곳에서 찾아보세요.')}{' '}
+          {t('home.hero.lead2', '설치부터 연동까지, 하려는 작업에 맞는 문서를 바로 찾을 수 있습니다.')}
+        </p>
+        <div className={styles.heroSearch}>
+          <SearchBar placeholder={t('home.hero.searchPlaceholder', '제품명이나 키워드로 문서 검색')} />
+        </div>
+      </section>
+      <AiCard />
+    </div>
   );
 }
 
@@ -373,36 +376,82 @@ function PopularDocs({ items }) {
 }
 
 /* ---------- 6. AI 어시스턴트 안내 ---------- */
-function AiBand() {
+/*
+ * AI 어시스턴트 바로 열기: 슈프리마 문서(llms.txt)를 참고하라는 질문을 넣은 채로 각 AI 서비스를 새 탭에서 엽니다.
+ * - ChatGPT, Claude, Perplexity: 주소(?q=)로 질문을 넣어 열기
+ * - Gemini: 주소로 질문을 넣는 방법을 공식 지원하지 않아, 질문을 복사한 뒤 Gemini를 열기(사용자가 붙여 넣기)
+ * 아이콘: 각 회사의 공식 아이콘 파일을 받으면 static/img/ai/에 넣고 icon 값을 채우면 됩니다.
+ */
+const AI_SERVICES = [
+  { key: 'chatgpt', name: 'ChatGPT', url: (q) => `https://chatgpt.com/?q=${encodeURIComponent(q)}` },
+  { key: 'claude', name: 'Claude', url: (q) => `https://claude.ai/new?q=${encodeURIComponent(q)}` },
+  { key: 'perplexity', name: 'Perplexity', url: (q) => `https://www.perplexity.ai/search?q=${encodeURIComponent(q)}` },
+  { key: 'gemini', name: 'Gemini', url: () => 'https://gemini.google.com/app', copyFirst: true },
+];
+
+function AiCard() {
   const { siteConfig } = useDocusaurusContext();
   const llmsUrl = `${siteConfig.url}${useBaseUrl('/llms.txt')}`;
-  const shown = llmsUrl.replace(/^https?:\/\//, '');
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
+  const prompt = translate(
+    { id: 'home.ai.prompt', message: '다음 문서를 참고해서 슈프리마 제품에 대한 내 질문에 답해 줘: {url}' },
+    { url: llmsUrl },
+  );
+  const [status, setStatus] = useState('');
+  const flash = (msg) => {
+    setStatus(msg);
+    setTimeout(() => setStatus(''), 4000);
+  };
+
+  const openGemini = async (e, service) => {
+    if (!service.copyFirst) return;
+    e.preventDefault();
+    try {
+      await navigator.clipboard.writeText(prompt);
+      flash(t('home.ai.geminiCopied', '질문을 복사했습니다. Gemini 입력창에 붙여 넣으세요.'));
+    } catch {
+      flash('');
+    }
+    window.open(service.url(prompt), '_blank', 'noopener,noreferrer');
+  };
+
+  const copyAddress = async () => {
     try {
       await navigator.clipboard.writeText(llmsUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      flash(t('home.ai.copied', '복사됨'));
     } catch {
-      setCopied(false);
+      flash('');
     }
   };
 
   return (
-    <section className={styles.aiBand}>
-      <div className={styles.aiText}>
-        <Heading as='h2' className={styles.aiTitle}>{t('home.ai.title', 'AI 어시스턴트와 함께 보기')}</Heading>
-        <p className={styles.aiDesc}>
-          {t('home.ai.desc', '모든 문서를 AI가 읽기 쉬운 형태로 제공합니다. 아래 주소를 AI 어시스턴트에 붙여 넣으면 슈프리마 문서를 기준으로 답변을 받을 수 있습니다.')}
-        </p>
+    <aside className={styles.aiCard} aria-labelledby='home-ai-title'>
+      <Heading as='h2' id='home-ai-title' className={styles.aiTitle}>
+        {t('home.ai.title', 'AI 어시스턴트와 함께 보기')}
+      </Heading>
+      <p className={styles.aiDesc}>
+        {t('home.ai.desc2', '슈프리마 문서를 기준으로 답하도록 AI 어시스턴트를 바로 열 수 있습니다.')}
+      </p>
+      <div className={styles.aiButtons}>
+        {AI_SERVICES.map((s) => (
+          <a
+            key={s.key}
+            className={styles.aiBtn}
+            href={s.url(prompt)}
+            target='_blank'
+            rel='noopener noreferrer'
+            onClick={(e) => openGemini(e, s)}
+          >
+            {s.name}
+          </a>
+        ))}
       </div>
-      <div className={styles.aiCopy}>
-        <code>{shown}</code>
-        <button type='button' onClick={copy} className={styles.aiCopyBtn} aria-live='polite'>
-          {copied ? t('home.ai.copied', '복사됨') : t('home.ai.copy', '복사')}
+      <p className={styles.aiFoot}>
+        <button type='button' className={styles.aiLinkBtn} onClick={copyAddress}>
+          {t('home.ai.copyAddress', '다른 AI 도구용 주소(llms.txt) 복사')}
         </button>
-      </div>
-    </section>
+        <span className={styles.aiStatus} aria-live='polite'>{status}</span>
+      </p>
+    </aside>
   );
 }
 
@@ -420,7 +469,6 @@ export default function Home() {
           <PlatformSection />
           <News items={news} />
           <PopularDocs items={popular} />
-          <AiBand />
         </div>
       </HomeShell>
     </Layout>

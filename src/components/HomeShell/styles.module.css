@@ -104,7 +104,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .homeGroup {
@@ -115,7 +115,7 @@
 
 .groupTitle {
   padding: 4px 10px 8px;
-  font-size: 13.5px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--sd-accent-text);
 }
@@ -127,6 +127,7 @@
   padding: 7px 10px;
   border-radius: 8px;
   color: var(--sd-text-2);
+  font-weight: 600;
   line-height: 1.4;
   text-decoration: none;
 }
@@ -139,7 +140,32 @@
 
 .navItemNested {
   padding-left: 16px;
-  font-size: 13.5px;
+  font-size: 14.5px;
+}
+
+/* 플랫폼 로고(밝은/어두운 화면용 자동 전환) */
+.navLogo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+}
+
+.navLogo img {
+  display: block;
+  width: auto;
+}
+
+/* 로고 + 글자(예: BioStar X 로고 + Mobile): 로고 속 BioStar 글자와 밑선을 맞춤 */
+.navLogoSuffixed {
+  align-items: flex-end;
+}
+
+.navLogoSuffix {
+  margin: 0 0 3px 4px;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sd-text);
 }
 
 .navItemActive,
@@ -153,16 +179,27 @@
   flex: none;
 }
 
+/* 분류 상자: 펼치면 상자가 아래로 늘어나 하위 메뉴를 감쌈 */
 .group {
   display: flex;
   flex-direction: column;
+  border: 1px solid var(--sd-border-strong);
+  border-radius: 10px;
+  background: var(--sd-surface-raised);
+  transition: border-color 0.15s;
+}
+
+.group:hover {
+  border-color: var(--sd-accent);
 }
 
 .groupBody {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 8px 0 6px;
+  margin: 0 8px;
+  padding: 6px 0 8px;
+  border-top: 1px solid var(--sd-border);
 }
 
 /* 홈 메뉴 중 하위 문서가 있는 항목(예: 제품 활용 가이드): 링크 + 오른쪽 펼치기 버튼 */
@@ -258,17 +295,11 @@
 
 .sectionToggle {
   justify-content: space-between;
-  padding: 9px 10px 9px 12px;
-  border: 1px solid var(--sd-border-strong);
-  border-radius: 8px;
-  background: var(--sd-surface-raised);
+  padding: 10px 10px 10px 12px;
+  border-radius: 10px;
   color: var(--sd-accent-text);
-  font-size: 13.5px;
+  font-size: 16px;
   font-weight: 700;
-}
-
-.sectionToggle:hover {
-  border-color: var(--sd-accent);
 }
 
 .subToggle {
@@ -276,6 +307,7 @@
   padding: 7px 10px;
   border-radius: 8px;
   color: var(--sd-text-2);
+  font-weight: 600;
 }
 
 .subToggle:hover {
@@ -299,7 +331,7 @@
 }
 
 .count {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 500;
 }
 

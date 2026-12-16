@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
+import ThemedImage from '@theme/ThemedImage';
 import { useLocation } from '@docusaurus/router';
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import { translate } from '@docusaurus/Translate';
@@ -79,7 +80,10 @@ function useHomeNav() {
 
   return useMemo(() => {
     const t = (id, message) => translate({ id, message });
-    const toItem = (p) => (/^https?:\/\//.test(p.url) ? { label: p.title, href: p.url } : { label: p.title, to: p.url });
+    const toItem = (p) => ({
+      ...(/^https?:\/\//.test(p.url) ? { label: p.title, href: p.url } : { label: p.title, to: p.url }),
+      logo: p.logo, // 플랫폼은 로고로 표시
+    });
 
     return {
       home: [
@@ -122,6 +126,23 @@ function useIsActive() {
   return (to) => Boolean(to) && norm(pathname) === norm(withBaseUrl(to));
 }
 
+/* 왼쪽 메뉴 로고: 제품 디렉터리 카드 로고의 2/3 크기 */
+const NAV_LOGO_SCALE = 0.66;
+
+function NavLogo({ logo, label }) {
+  const { withBaseUrl } = useBaseUrlUtils();
+  return (
+    <span className={clsx(styles.navLogo, logo.suffix && styles.navLogoSuffixed)}>
+      <ThemedImage
+        alt={logo.suffix ? label.replace(` ${logo.suffix}`, '') : label}
+        sources={{ light: withBaseUrl(logo.light), dark: withBaseUrl(logo.dark) }}
+        style={{ height: Math.round(logo.height * NAV_LOGO_SCALE) }}
+      />
+      {logo.suffix && <span className={styles.navLogoSuffix}>{logo.suffix}</span>}
+    </span>
+  );
+}
+
 function NavLink({ item, isActive, depth = 0, showIcon = false }) {
   const active = isActive(item.to);
   const linkProps = item.href
@@ -134,7 +155,7 @@ function NavLink({ item, isActive, depth = 0, showIcon = false }) {
       aria-current={active ? 'page' : undefined}
     >
       {showIcon && item.icon && <Icon name={item.icon} className={styles.navIcon} />}
-      <span>{item.label}</span>
+      {item.logo ? <NavLogo logo={item.logo} label={item.label} /> : <span>{item.label}</span>}
     </Link>
   );
 }
