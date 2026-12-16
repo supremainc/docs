@@ -15,9 +15,11 @@ description: 신분증 스캔 시 가져올 사용자 정보와 얼굴 크리덴
 
 1. 신분증을 스캔할 때 가져올 데이터를 선택하세요.
 
-   * <Cmd sid='setting.passportScan.name' />: 신분증에 기재된 이름을 가져옵니다.
+   * <Cmd sid='setting.passportScan.name' /> - <Cmd sid='setting.passportScan.nameOrder' />: 신분증에 기재된 성과 이름을 가져와 사용자 이름에 입력합니다. 사용자 이름에 입력할 성과 이름의 순서를 선택하세요. 성과 이름은 공백으로 구분해 입력됩니다.
 
-     * <Cmd sid='setting.passportScan.nameOrder' />: 성과 이름이 표시되는 순서를 선택하세요.
+     * <Cmd sid='setting.passportScan.nameOrderFirstLast' />: 이름 다음에 성을 입력합니다(예: GILDONG HONG). 기본값입니다.
+
+      * <Cmd sid='setting.passportScan.nameOrderLastFirst' />: 성 다음에 이름을 입력합니다(예: HONG GILDONG).
 
    * <Cmd sid='setting.passportScan.profileImage' />: 신분증에 기재된 프로필 이미지를 가져옵니다.
 
@@ -30,6 +32,10 @@ description: 신분증 스캔 시 가져올 사용자 정보와 얼굴 크리덴
 1. 설정을 저장하려면 <Cmd sid='button.apply' product='2' /> 버튼을 클릭하세요.
 
 :::info
+
+* <Cmd sid='setting.passportScan.name' /> 옵션이 선택되어 있지 않으면 <Cmd sid='setting.passportScan.nameOrder' />를 선택할 수 없습니다.
+
+* <Cmd sid='setting.passportScan.nameOrder' />를 바꿔도 이미 등록된 사용자의 이름은 바뀌지 않습니다. 바꾼 순서는 다음 신분증 스캔부터 적용됩니다.
 
 * <Cmd sid='setting.passportScan.profileImage' /> 옵션이 선택되어 있지 않으면 <Cmd sid='setting.passportScan.face' /> 옵션을 선택할 수 없습니다.
 
