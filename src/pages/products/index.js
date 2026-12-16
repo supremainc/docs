@@ -60,6 +60,8 @@ export default function Redirect2Product() {
          return <Redirect to={useBaseUrl(`/device/facestation_f2`)} />;
       case 'xps2':
          return <Redirect to={useBaseUrl(`/device/xpass_s2`)} />;
+      case 'xp2a':
+         return <Redirect to={useBaseUrl(`/device/xpass_2a`)} />;
       default:
          return <Redirect to={useBaseUrl(`/`)} />;
    }
