@@ -8,13 +8,13 @@
 
 * <Cmd sid='shift.dayStartTime' product='2' />: 05:00
 
-* **근무 시간**: 월요일~금요일 08:00~17:00.
+* <Cmd sid='timeCard.workTime' product='2' />: 월요일~금요일 08:00~17:00.
 
 * <Cmd sid='rule.overtime' product='2' />: 17:00~23:59(근무 시간은 일반 근무 시간의 2배로 계산).
 
 * **점심시간**: 12:00~13:00(근무 시간에서 1시간을 자동으로 공제).
 
-* **휴식 시간**: 직원은 휴식 시간을 기록하기 위해 IN/OUT을 인증해야 합니다.
+* <Cmd sid='shift.breakTime' product='2' />: 직원은 휴식 시간을 기록하기 위해 IN/OUT을 인증해야 합니다.
 
 * <Cmd sid='shift.grace' product='2' />: 직원은 출근과 퇴근 시 15분의 허용 시간이 있습니다.
 
@@ -74,7 +74,7 @@
 
    * 하루 24시간 스케줄은 이 하루 시작 시간부터 반복됩니다.
 
-   * 하루의 첫 번째 이벤트와 마지막 이벤트가 **출근**과 **퇴근**으로 간주됩니다. 이 옵션은 근태 키가 없는 장치에 유용합니다.
+   * 하루의 첫 번째 이벤트와 마지막 이벤트가 <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' />과 <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' />으로 간주됩니다. 이 옵션은 근태 키가 없는 장치에 유용합니다.
 
    :::
 

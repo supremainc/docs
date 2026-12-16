@@ -10,13 +10,13 @@ A flexible shift is a shift in which the employee chooses the time they begin an
 
 * <Cmd sid='reportHeader.punchType' product='2' />: Worktime will be calculated based on the first and last punch.
 
-* **Worktime**: Total hours per day. Employee can start work anytime between 6.00 and 10.00.
+* <Cmd sid='timeCard.workTime' product='2' />: Total hours per day. Employee can start work anytime between 6.00 and 10.00.
 
 * <Cmd sid='rule.overtime' product='2' />: 1x their regular rate for hours less than 40 in a week, 1.5x their regular rate hours between 40 and 45, 2x their regular rate for hours beyond 45 hours in a week and maximum overtime is 60.
 
 * **Lunchtime**: Automatically deducts one (1) hour from worktime.
 
-* **Breaktime**: Employees are to punch IN/OUT to record their breaktime.
+* <Cmd sid='shift.breakTime' product='2' />: Employees are to punch IN/OUT to record their breaktime.
 
 * <Cmd sid='shift.rounding' product='2' />: All worktimes are rounded to 1 min.
 
@@ -73,7 +73,7 @@ A flexible shift is a shift in which the employee chooses the time they begin an
 
    * The daily 24 hour schedules cycles from this day start time.
 
-   * The first and last event of the day will be considered as **Check-In** and **Check-Out**. This option is beneficial for devices without T&A keys.
+   * The first and last event of the day will be considered as <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' /> and <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' />. This option is beneficial for devices without T&A keys.
 
    * Employees to work an eight hour shift that typically begins between 6:00 and 10:00am and ends between 3:00 and 6:00pm.
 

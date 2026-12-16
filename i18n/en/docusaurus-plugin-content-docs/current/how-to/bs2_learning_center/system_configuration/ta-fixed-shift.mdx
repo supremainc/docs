@@ -8,13 +8,13 @@ A fixed shift is a shift when the employee works a defined number of hours for a
 
 * <Cmd sid='shift.dayStartTime' product='2' />: 05:00
 
-* **Worktime**: Monday to Friday 08:00 to 17:00.
+* <Cmd sid='timeCard.workTime' product='2' />: Monday to Friday 08:00 to 17:00.
 
 * <Cmd sid='rule.overtime' product='2' />: 17:00 to 23:59 (worktime will be normal worktime multiply by 2).
 
 * **Lunchtime**: 12:00 to 13:00 (Automatically deducts one (1) hour from worktime).
 
-* **Breaktime**: Employees are to punch IN/OUT to record their breaktime.
+* <Cmd sid='shift.breakTime' product='2' />: Employees are to punch IN/OUT to record their breaktime.
 
 * <Cmd sid='shift.grace' product='2' />: Employees have 15 minutes grace when checking IN and checking OUT.
 
@@ -74,7 +74,7 @@ A fixed shift is a shift when the employee works a defined number of hours for a
 
    * The daily 24 hour schedules cycles from this day start time.
 
-   * The first and last event of the day will be considered as **Check-In** and **Check-Out**. This option is beneficial for devices without T&A keys.
+   * The first and last event of the day will be considered as <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' /> and <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' />. This option is beneficial for devices without T&A keys.
 
    :::
 
