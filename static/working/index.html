@@ -107,6 +107,10 @@
   .cell .vrange{margin-top:2px;}
   .cell .vrange input.tinput{font-size:13px;padding:4px 4px;border-radius:7px 0 0 7px;}
   .cell .vrange input.tinput::placeholder{font-size:10.5px;}
+  /* 휴가 종료: 시작 시각 기준 자동 계산 (읽기 전용) */
+  .tinput.auto-end{background:#f3f2ee;color:var(--muted);cursor:default;}
+  .tinput.auto-end:focus{outline:none;border-color:var(--line-strong);}
+  .cell .vrange input.tinput.auto-end{border-radius:7px;width:100%;}
   .tilde{font-family:var(--mono);color:var(--faint);font-size:18px;padding-bottom:9px;}
 
   .calc-result{
@@ -441,7 +445,7 @@
       <div class="field calc-vac">
         <label for="calcVac">휴가 (사무실 근무와 별도로 실근무에 합산)</label>
         <select class="vsel" id="calcVac">
-          <option value="">휴가 없음</option>
+          <option value="">휴가 선택</option>
           <option value="annual">연차휴가(1일)</option>
           <option value="half">연차휴가(4시간)</option>
           <option value="quarter">연차휴가(2시간)</option>
@@ -455,8 +459,8 @@
         </div>
         <span class="tilde">~</span>
         <div class="field">
-          <label for="calcVout">휴가 종료 (선택)</label>
-          <input type="text" class="tinput" id="calcVout" inputmode="numeric" maxlength="5" placeholder="--:--">
+          <label for="calcVout">휴가 종료</label>
+          <input type="text" class="tinput auto-end" id="calcVout" maxlength="5" placeholder="--:--" readonly tabindex="-1">
         </div>
       </div>
       <div class="calc-meta" id="calcMeta"></div>
@@ -608,7 +612,7 @@
             <li>예) 08:00~12:20 (체류 4시간 20분) → <b>실근무 4시간</b> (20분은 업무 종료 후 휴게)</li>
           </ul>
         </li>
-        <li><em>휴가</em>: 연차(8시간), 반차(4시간), 반반차(2시간), 반차+반반차(6시간)는 휴게시간과 무관하게 <b>실근무로 인정</b>되어 사무실 근무시간과 합산됩니다. 반차·반반차·반차+반반차는 필요 시 시간대(몇 시~몇 시)를 입력할 수 있고, 연차는 시간대 없이 8시간으로 인정됩니다. ※ 토·일·공휴일에는 휴가를 사용할 수 없어 선택란이 표시되지 않습니다.
+        <li><em>휴가</em>: 연차휴가(1일·8시간), (4시간), (2시간), (6시간)은 휴게시간과 무관하게 <b>실근무로 인정</b>되어 사무실 근무시간과 합산됩니다. 4·2·6시간 휴가는 필요 시 <b>시작 시각만 입력하면 종료 시각이 자동으로 계산</b>되고, 연차휴가(1일)은 시간대 없이 8시간으로 인정됩니다. ※ 토·일·공휴일에는 휴가를 사용할 수 없어 선택란이 표시되지 않습니다.
           <ul>
             <li>예) 반차 4시간 + 사무실 근무 4시간(12:00~16:00) → 휴게 없이 <b>실근무 8시간</b></li>
             <li>예) 반반차 2시간 + 사무실 근무 4시간(12:00~16:00) → <b>실근무 6시간</b></li>
@@ -617,7 +621,7 @@
           </ul>
         </li>
         <li><em>야근식대</em>: 평일에 <code>11시간 30분 이상</code> 체류하면 인당 12,000원 지원 대상입니다(달력 칸과 계산기에 <span class="chip meal">야근식대</span> 표시).</li>
-        <li><em>코어타임</em>: 월~목 10:00~15:00, 금 10:00~12:00. 이 시간을 다 채우지 못하면 달력 칸에 <span class="badge core" style="display:inline-block;">코어타임</span> 경고가 뜹니다(휴가로 메꿔야 하는 시간). ※ 휴가가 있는 날과 근무 미편성 가능일에는 이 자동 경고가 표시되지 않습니다.</li>
+        <li><em>코어타임</em>: 월~목 10:00~15:00, 금 10:00~12:00. 이 시간을 다 채우지 못하면 달력 칸에 <span class="badge core" style="display:inline-block;">코어타임</span> 경고가 뜹니다(휴가로 메꿔야 하는 시간). ※ 2·4·6시간 휴가를 쓴 날은 근무 시간과 휴가 시간대를 합쳐 코어타임을 채웠는지 확인합니다(휴가 시작 시각을 입력한 경우). 연차휴가(1일)과 근무 미편성 가능일에는 경고가 표시되지 않습니다.</li>
         <li><em>근무 미편성 가능일</em>: 매월 셋째 주 금요일(월요일이 있는 주가 첫째 주)은 선택적 미출근 가능일로, 달력에 <span class="badge off" style="display:inline-block;">근무 미편성 가능일</span>로 표시됩니다. 이 날은 <b>코어타임이 없어 자유롭게 근무</b>할 수 있습니다. 금요일에 출근을 아예 안 하려면 이 날이거나 연차뿐입니다(반반차로 대체 불가).</li>
         <li><em>공휴일</em>: 2026·2027년 한국 공휴일과 대체공휴일이 달력에 <span class="badge hol" style="display:inline-block;">공휴일명</span>으로 표시되고 날짜가 빨간색이 됩니다(제헌절 7/17 포함). 공휴일에는 코어타임·야근식대 규칙이 적용되지 않습니다.</li>
         <li><em>야간근로수당</em>: 야간(<code>22:00~06:00</code>)에 근무한 시간이 한 달 <code>6시간</code>을 초과하면 그 초과분이 <b>야간근로수당 지급시간</b>으로 요약에 표시됩니다(= 총 야간근로시간 − 6시간). 실 근무시간으로 인정되는 밤 시간은 22:00~23:30까지이며, 그 이후~06:00 근무는 실근무엔 포함되지 않지만 야간근로수당 산정에는 포함됩니다. 자정을 넘겨 근무한 경우 퇴근 시간을 <b>24:00 이후 표기</b>로 입력하세요(예: 익일 01:30 → <code>25:30</code>).</li>
@@ -629,7 +633,7 @@
   </main>
   </div>
 
-  <div class="footnote">V3.5 | Technical Writing</div>
+  <div class="footnote">V3.6</div>
 </div>
 
 <!-- 월별 기준근로시간 모달 -->
@@ -701,6 +705,14 @@ function normalizeVac(v){
   return v || '';
 }
 function vacHours(key){ return (VAC[normalizeVac(key)] || VAC['']).hours; }
+// 휴가 시작 시각 + 휴가 길이(2/4/6시간) → 종료 시각 자동 계산. 계산 불가 시 ''
+function autoVacEnd(key, vinStr){
+  if(!vacUsesRange(key)) return '';
+  const s = toMin(vinStr);
+  if(s === null) return '';
+  const e = s + vacHours(key);
+  return e < 1440 ? minToHHMM(e) : '';
+}
 function vacLabel(key){ return (VAC[normalizeVac(key)] || VAC['']).label; }
 // 캘린더 배지용 전체 명칭 (근태 파일 표기와 동일)
 function vacFullLabel(key){
@@ -946,6 +958,21 @@ function meetsCore(dow, inMin, outMin, isHol){
   const r = coreRange(dow);
   if(!r) return true;
   return inMin <= r[0] && outMin >= r[1];
+}
+// 근무 구간 + 휴가 구간을 합쳐 코어타임 전체를 빈틈없이 덮는지 확인
+function coreCovered(dow, isHol, intervals){
+  if(isHol) return true;
+  const r = coreRange(dow);
+  if(!r) return true;
+  const iv = intervals.filter(x => x && x[0] !== null && x[1] !== null && x[1] > x[0])
+                      .sort((a,b) => a[0] - b[0]);
+  let reach = r[0];                       // 코어타임 시작부터 어디까지 덮였는지
+  for(const [s,e] of iv){
+    if(s > reach) break;                  // 빈틈 발생
+    if(e > reach) reach = e;
+    if(reach >= r[1]) return true;
+  }
+  return reach >= r[1];
 }
 // 야근식대: 평일(공휴일 제외) & 체류 11시간 30분(690분) 이상
 function isMealSupport(dow, stayMin, isHol){
@@ -1246,9 +1273,12 @@ function renderCalc(){
 }
 attachTimeMask(calcIn, renderCalc);
 attachTimeMask(calcOut, renderCalc, {overnight:true});
-attachTimeMask(calcVin, renderCalc);
-attachTimeMask(calcVout, renderCalc);
-calcVac.addEventListener('change', renderCalc);
+// 휴가 시작 입력 → 종료 시각 자동 계산 (종료 칸은 읽기 전용)
+attachTimeMask(calcVin, ()=>{ calcVout.value = autoVacEnd(calcVac.value, calcVin.value); renderCalc(); });
+calcVac.addEventListener('change', ()=>{
+  if(calcVin.value) calcVout.value = autoVacEnd(calcVac.value, calcVin.value);
+  renderCalc();
+});
 
 /* 탭2: 출근 + 원하는 실근무 → 퇴근 시간 */
 const leaveIn = document.getElementById('leaveIn');
@@ -1486,7 +1516,7 @@ function buildCalendar(){
     if(vacAllowed){
       vacEl = document.createElement('select');
       vacEl.className = 'vsel';
-      [['','휴가 없음'],['annual','연차휴가(1일)'],['half','연차휴가(4시간)'],['quarter','연차휴가(2시간)'],['half_quarter','연차휴가(6시간)']]
+      [['','휴가 선택'],['annual','연차휴가(1일)'],['half','연차휴가(4시간)'],['quarter','연차휴가(2시간)'],['half_quarter','연차휴가(6시간)']]
         .forEach(([v,t])=>{ const o=document.createElement('option'); o.value=v; o.textContent=t; vacEl.appendChild(o); });
       vacEl.value = normalizeVac(monthData[dateKey]?.vac || '');
       cell.appendChild(vacEl);
@@ -1498,8 +1528,9 @@ function buildCalendar(){
       vinEl.type='text'; vinEl.className='tinput'; vinEl.inputMode='numeric'; vinEl.maxLength=5;
       vinEl.placeholder='휴가시작'; vinEl.title='휴가 시작'; vinEl.value = monthData[dateKey]?.vin || '';
       voutEl = document.createElement('input');
-      voutEl.type='text'; voutEl.className='tinput'; voutEl.inputMode='numeric'; voutEl.maxLength=5;
-      voutEl.placeholder='휴가종료'; voutEl.title='휴가 종료'; voutEl.value = monthData[dateKey]?.vout || '';
+      voutEl.type='text'; voutEl.className='tinput auto-end'; voutEl.readOnly = true; voutEl.tabIndex = -1;
+      voutEl.placeholder='휴가종료'; voutEl.title='휴가 종료 (시작 시각 입력 시 자동 계산)';
+      voutEl.value = monthData[dateKey]?.vout || '';   // 저장된 값은 그대로 표시
       vrange.appendChild(vinEl); vrange.appendChild(voutEl);
       cell.appendChild(vrange);
     }
@@ -1599,8 +1630,20 @@ function buildCalendar(){
       } else if(r.clamped){
         const b=document.createElement('span'); b.className='badge clamp'; b.textContent='인정시간'; badges.appendChild(b);
       }
-      // 코어타임 미충족 (휴가 없는 순수 근무일에만 확인, 근무 미편성 가능일 제외)
-      if(r.officeValid && r.vh === 0 && day !== offDay && !meetsCore(dow, im, om, !!hol)){
+      // 코어타임 미충족 (근무 미편성 가능일·연차휴가(1일) 제외)
+      //  - 휴가 없는 날: 근무 시간만으로 확인
+      //  - 2·4·6시간 휴가: 근무 구간 + 휴가 구간을 합쳐 확인 (휴가 시간대 입력 시)
+      let coreMiss = false;
+      if(day !== offDay && normalizeVac(vac) !== 'annual'){
+        if(r.vh === 0){
+          coreMiss = r.officeValid && !meetsCore(dow, im, om, !!hol);
+        } else if(vin !== null && vout !== null && vout > vin){
+          const ivs = [[vin, vout]];
+          if(r.officeValid) ivs.push([im, om]);
+          coreMiss = !coreCovered(dow, !!hol, ivs);
+        }
+      }
+      if(coreMiss){
         const b=document.createElement('span'); b.className='badge core'; b.textContent='코어타임'; badges.appendChild(b);
       }
       // 휴가 시간대 길이가 휴가 종류와 다르면 경고
@@ -1623,12 +1666,23 @@ function buildCalendar(){
     }
     attachTimeMask(inEl, onChange);
     attachTimeMask(outEl, onChange, {overnight:true});
-    if(vinEl) attachTimeMask(vinEl, onChange);
-    if(voutEl) attachTimeMask(voutEl, onChange);
+    if(vinEl){
+      // 휴가 시작이 실제로 바뀔 때만 종료 시각 재계산 → 기존 저장값은 건드리지 않음
+      let lastVin = vinEl.value;
+      attachTimeMask(vinEl, ()=>{
+        if(vinEl.value !== lastVin){
+          lastVin = vinEl.value;
+          voutEl.value = autoVacEnd(vacEl.value, vinEl.value);
+        }
+        onChange();
+      });
+    }
     if(vacEl){
       vacEl.addEventListener('change', ()=>{
         // 시간대를 쓰지 않는 휴가로 바꾸면 입력했던 휴가 시간대를 비움
         if(!vacUsesRange(vacEl.value)){ vinEl.value = ''; voutEl.value = ''; }
+        // 2·4·6시간끼리 종류를 바꾸면 시작 시각 기준으로 종료 시각 재계산
+        else if(vinEl.value){ voutEl.value = autoVacEnd(vacEl.value, vinEl.value); }
         // 연차는 근무시간과 연계 불가 → 출근·퇴근 입력 삭제
         if(normalizeVac(vacEl.value) === 'annual'){ inEl.value = ''; outEl.value = ''; }
         toggleVRange();
