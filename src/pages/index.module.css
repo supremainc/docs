@@ -734,7 +734,7 @@
 
 .aiButtons {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
   margin-top: 4px;
 }
@@ -743,13 +743,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 7px 6px;
+  gap: 8px;
+  padding: 8px 10px;
   border: 1px solid var(--sd-inverse-border);
   border-radius: 8px;
   background: var(--sd-inverse-surface);
   color: var(--sd-inverse-text);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
   text-decoration: none;

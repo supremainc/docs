@@ -126,8 +126,8 @@ function useIsActive() {
   return (to) => Boolean(to) && norm(pathname) === norm(withBaseUrl(to));
 }
 
-/* 왼쪽 메뉴 로고: 제품 디렉터리 카드 로고의 2/3 크기 */
-const NAV_LOGO_SCALE = 0.66;
+/* 왼쪽 메뉴 로고: 제품 디렉터리 카드 로고의 약 56% 크기 */
+const NAV_LOGO_SCALE = 0.56;
 
 function NavLogo({ logo, label }) {
   const { withBaseUrl } = useBaseUrlUtils();

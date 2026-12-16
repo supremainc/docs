@@ -11,6 +11,7 @@ import { usePluginData } from '@docusaurus/useGlobalData';
 import { translate } from '@docusaurus/Translate';
 import SearchBar from '@theme/SearchBar';
 import HomeShell from '@site/src/components/HomeShell';
+import AiIcon from '@site/src/components/AiIcon';
 import bsxImage from './biostarx_sec2_1.webp';
 import airImage from './biostarair-home.webp';
 import styles from './index.module.css';
@@ -378,15 +379,15 @@ function PopularDocs({ items }) {
 /* ---------- 6. AI 어시스턴트 안내 ---------- */
 /*
  * AI 어시스턴트 바로 열기: 슈프리마 문서(llms.txt)를 참고하라는 질문을 넣은 채로 각 AI 서비스를 새 탭에서 엽니다.
- * - ChatGPT, Claude, Perplexity: 주소(?q=)로 질문을 넣어 열기
- * - Gemini: 주소로 질문을 넣는 방법을 공식 지원하지 않아, 질문을 복사한 뒤 Gemini를 열기(사용자가 붙여 넣기)
- * 아이콘: 각 회사의 공식 아이콘 파일을 받으면 static/img/ai/에 넣고 icon 값을 채우면 됩니다.
+ * - 모두 주소(?q=)로 질문을 넣어 엶
+ * - Gemini: Gemini 앱은 주소로 질문을 받지 않아, Google 검색의 AI 모드(Gemini 기반, udm=50)로 엶
+ *   (문서 페이지의 'Copy page' 버튼과 같은 방식)
  */
 const AI_SERVICES = [
   { key: 'chatgpt', name: 'ChatGPT', url: (q) => `https://chatgpt.com/?q=${encodeURIComponent(q)}` },
   { key: 'claude', name: 'Claude', url: (q) => `https://claude.ai/new?q=${encodeURIComponent(q)}` },
   { key: 'perplexity', name: 'Perplexity', url: (q) => `https://www.perplexity.ai/search?q=${encodeURIComponent(q)}` },
-  { key: 'gemini', name: 'Gemini', url: () => 'https://gemini.google.com/app', copyFirst: true },
+  { key: 'gemini', name: 'Gemini', url: (q) => `https://www.google.com/search?udm=50&q=${encodeURIComponent(q)}` },
 ];
 
 function AiCard() {
@@ -400,18 +401,6 @@ function AiCard() {
   const flash = (msg) => {
     setStatus(msg);
     setTimeout(() => setStatus(''), 4000);
-  };
-
-  const openGemini = async (e, service) => {
-    if (!service.copyFirst) return;
-    e.preventDefault();
-    try {
-      await navigator.clipboard.writeText(prompt);
-      flash(t('home.ai.geminiCopied', '질문을 복사했습니다. Gemini 입력창에 붙여 넣으세요.'));
-    } catch {
-      flash('');
-    }
-    window.open(service.url(prompt), '_blank', 'noopener,noreferrer');
   };
 
   const copyAddress = async () => {
@@ -439,8 +428,8 @@ function AiCard() {
             href={s.url(prompt)}
             target='_blank'
             rel='noopener noreferrer'
-            onClick={(e) => openGemini(e, s)}
           >
+            <AiIcon name={s.key} size={16} />
             {s.name}
           </a>
         ))}
