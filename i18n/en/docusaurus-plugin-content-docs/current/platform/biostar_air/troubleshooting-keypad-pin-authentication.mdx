@@ -1,0 +1,154 @@
+---
+id: troubleshooting-keypad-pin-authentication
+title: Keypad PIN Authentication Doesn't Work
+description: Learn how to set up PIN-only access on XPass 2 Keypad (XP2-GKDPB) and XPass D2 Keypad (XPD2-GKDB), and what to check when PIN authentication fails.
+---
+
+On devices with a keypad (XP2-GKDPB, XPD2-GKDB), users can unlock the door by entering only a PIN without presenting a card. If the door does not unlock after you enter a PIN, follow the instructions in this document to check device and user settings.
+
+## How keypad PIN authentication works {/* #howItWorks */}
+
+BioStar Air treats the number entered on the keypad as an RF card number (CSN). In other words, entering a PIN on the keypad is the same as presenting an RF card with that number. Therefore, to access using only a PIN, all of the following conditions must be met.
+
+* The device must have the <Cmd sid='keypad_use_rf_card_number' product='air' /> option turned on.
+
+* On the device, <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' /> must allow <Cmd sid='card_type_rf' product='air' /> authentication.
+
+* The user must have an enrolled <Cmd sid='card_type_rf' product='air' /> credential to use as a PIN.
+
+:::info
+
+The <Cmd sid='device_authentication_2fa_pin' product='air' /> option in authentication methods and user credentials differs from this feature. <Cmd sid='device_authentication_2fa_pin' product='air' /> is a PIN that you enter as a second authentication factor after authenticating with a card. To access using only a PIN without a card, see the instructions in this document.
+
+:::
+
+## Set up PIN authentication {/* #configurePinAuthentication */}
+
+### Configure device {/* #configureDevice */}
+
+1. Click <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> in the left sidebar.
+
+2. Click the keypad device in the list. The <Cmd sid="device_edit_title" product="air" /> window appears.
+
+3. In the <Cmd sid='new_layout_nav_title_detail' product='air' /> section, turn on the <Cmd sid='keypad_use_rf_card_number' product='air' /> option.
+
+   <Image src='/img/air/bsair-troubleshooting-device-edit-rfid-pin.png' />
+
+4. In the <Cmd sid='new_layout_nav_title_authentication' product='air' /> section, under <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />, make sure <Cmd sid='card_type_rf' product='air' /> authentication is allowed during the schedule when users access with the keypad.
+
+   <Image src='/img/air/bsair-troubleshooting-device-edit-authentication.png' />
+
+   To add an authentication method, click <Cmd sid='add_btn' product='air' />, and in the <Cmd sid='new_layout_device_auth_popup_credential_add' product='air' /> window, select <Cmd sid='card_type_rf' product='air' /> and the schedule to apply.
+
+   :::note
+
+   Don't select <Cmd sid='device_authentication_2fa_pin' product='air' />. If you select <Cmd sid='card_type_rf' product='air' /> with <Cmd sid='device_authentication_2fa_pin' product='air' />, users must present a card and then enter a PIN, so PIN-only access is not available.
+
+   :::
+
+5. Click <Cmd sid="save_btn" product="air" /> at the bottom to save the changes.
+
+:::info
+
+For more information about device settings, see the XPass 2 and XPass D2 sections in <DocLink docId='platform/biostar_air/device-info-settings' />.
+
+:::
+
+### Enroll user credentials {/* #registerCredential */}
+
+1. Click <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_submenu" product="air" /> in the left sidebar.
+
+2. In the list, click the user to assign a PIN to.
+
+3. On the user information screen, click <IcAirEdit title='Edit' /> in the upper-right corner.
+
+4. When the <Cmd sid='user_edit_header' product='air' /> window appears, turn on the <Cmd sid='card_type_rf' product='air' /> option in the <Cmd sid='credential_detail' product='air' /> section.
+
+   <Image src='/img/air/bsair-troubleshooting-user-edit-credential-rfcard.png' />
+
+5. Click <Cmd sid="add_btn" product="air" />.
+
+6. Select <Cmd sid='rf_card_type_csn' product='air' /> in <Cmd sid='rf_card_type' product='air' />, and enter the PIN to assign to the user in <Cmd sid='user_form_card_id_label' product='air' />.
+
+   <Image src='/img/air/bsair-troubleshooting-user-edit-credential-csn-input-pin.png' />
+
+7. In the <Cmd sid='add_rf_card' product='air' /> window, click <Cmd sid='save_btn' product='air' />.
+
+8. Click <Cmd sid='save_btn' product='air' /> at the bottom of the <Cmd sid='user_edit_header' product='air' /> window.
+
+9. Enter the enrolled PIN on the device keypad and check that the door unlocks.
+
+:::info
+
+For more information about RF card credentials, see <DocLink docId='platform/biostar_air/user-card-types#rfCard' />.
+
+:::
+
+## Step-by-step troubleshooting guide {/* #troubleshootingSteps */}
+
+If PIN authentication still fails after you set it up, check the following in order.
+
+<Steps>
+<Step>
+
+### Is this a supported keypad device?
+
+The PIN entry feature works only on the XPass 2 keypad (XP2-GKDPB) and XPass D2 keypad (XPD2-GKDB) devices. This feature is not available on models without a keypad.
+
+</Step>
+<Step>
+
+### Is the <Cmd sid='keypad_use_rf_card_number' product='air' /> option turned on?
+
+If the <Cmd sid='keypad_use_rf_card_number' product='air' /> option is turned off, the device does not process keypad input as a card number. Follow <DocLink inner='#configureDevice' /> and turn on the option in the <Cmd sid='new_layout_nav_title_detail' product='air' /> section of the device.
+
+</Step>
+<Step>
+
+### Is <Cmd sid='card_type_rf' product='air' /> authentication allowed in the current time slot?
+
+If the device still rejects the PIN after you turn on the <Cmd sid='keypad_use_rf_card_number' product='air' /> option, check <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />.
+
+* Make sure <Cmd sid='card_type_rf' product='air' /> authentication is added to <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />.
+
+* Make sure the schedule applied to <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' /> is active during the time slot when the PIN is entered. Authentication fails if the PIN is entered outside the schedule.
+
+</Step>
+<Step>
+
+### Did you select <Cmd sid='device_authentication_2fa_pin' product='air' />?
+
+If you selected <Cmd sid='device_authentication_2fa_pin' product='air' /> with <Cmd sid='card_type_rf' product='air' /> in the <Cmd sid='new_layout_device_auth_popup_credential_add' product='air' /> window, the device requests the card first. To access with PIN only, use an authentication method with only <Cmd sid='card_type_rf' product='air' /> selected.
+
+<Image src='/img/air/bsair-troubleshooting-auth-no-rf-2fa.png' />
+
+In user credentials, <Cmd sid='device_authentication_2fa_pin' product='air' /> is a second authentication factor that you enter after authenticating with a card. You don't need it for PIN-only access.
+
+</Step>
+<Step>
+
+### Does the user have a card with the same number as the PIN?
+
+Check the user's <Cmd sid='card_type_rf' product='air' /> credential.
+
+* Make sure <Cmd sid='rf_card_type' product='air' /> is set to <Cmd sid='rf_card_type_csn' product='air' />.
+
+* Make sure <Cmd sid='user_form_card_id_label' product='air' /> matches the PIN the user enters.
+
+* Make sure the <Cmd sid='card_type_rf' product='air' /> credential is enabled.
+
+</Step>
+<Step>
+
+### Does the user have access permission for this door?
+
+PIN authentication follows the same access permissions as RF card authentication. Make sure the door is included in the user's access level and the user's validity period has not expired. For more information, see <DocLink docId='platform/biostar_air/manage-access-level' />.
+
+</Step>
+</Steps>
+
+:::info
+
+If the issue persists after you check all the above, check authentication failure events in <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='event_logs_submenu' product='air' />, and contact <Support />. For more information about <Cmd sid='event_logs_submenu' product='air' />, see <DocLink docId='platform/biostar_air/monitoring-event-logs' />.
+
+:::

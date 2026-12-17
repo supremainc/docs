@@ -1,0 +1,154 @@
+---
+id: troubleshooting-keypad-pin-authentication
+title: 키패드 PIN 인증이 작동하지 않아요
+description: XPass 2 키패드(XP2-GKDPB)와 XPass D2 키패드(XPD2-GKDB) 장치에서 카드 없이 PIN만으로 출입하도록 설정하는 방법과 PIN 인증이 실패할 때 확인할 항목을 안내합니다.
+---
+
+키패드가 있는 장치(XP2-GKDPB, XPD2-GKDB)에서는 사용자가 카드를 제시하지 않고 PIN만 입력해 출입문을 열 수 있습니다. PIN을 입력해도 출입문이 열리지 않을 때는 이 문서의 안내에 따라 장치와 사용자 설정을 확인하세요.
+
+## 키패드 PIN 인증의 동작 방식 {/* #howItWorks */}
+
+BioStar Air는 키패드로 입력한 숫자를 RF 카드의 카드 번호(CSN)로 처리합니다. 즉, 키패드로 PIN을 입력하는 것은 해당 번호의 RF 카드를 제시하는 것과 같습니다. 따라서 PIN만으로 출입하려면 다음 조건을 모두 충족해야 합니다.
+
+* 장치에서 <Cmd sid='keypad_use_rf_card_number' product='air' /> 옵션이 켜져 있어야 합니다.
+
+* 장치의 <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />에서 <Cmd sid='card_type_rf' product='air' /> 인증이 허용되어 있어야 합니다.
+
+* 사용자에게 PIN으로 사용할 <Cmd sid='card_type_rf' product='air' /> 크리덴셜이 등록되어 있어야 합니다.
+
+:::info
+
+인증 방식과 사용자 크리덴셜에 있는 <Cmd sid='device_authentication_2fa_pin' product='air' />은 이 기능과 다릅니다. <Cmd sid='device_authentication_2fa_pin' product='air' />은 카드로 인증한 다음 두 번째 인증 수단으로 입력하는 PIN입니다. 카드 없이 PIN만으로 출입하려면 이 문서의 안내를 참고하세요.
+
+:::
+
+## PIN 인증 설정 {/* #configurePinAuthentication */}
+
+### 장치 설정 {/* #configureDevice */}
+
+1. 화면 왼쪽 사이드바에서 <Cmd sid='device_menu' product='air' /> → <Cmd sid='device_submenu' product='air' />를 클릭하세요.
+
+1. 목록에서 키패드 장치를 클릭하세요. <Cmd sid='device_edit_title' product='air' /> 창이 나타납니다.
+
+1. <Cmd sid='new_layout_nav_title_detail' product='air' /> 섹션에서 <Cmd sid='keypad_use_rf_card_number' product='air' /> 옵션을 켜세요.
+
+   <Image src='/img/air/bsair-troubleshooting-device-edit-rfid-pin.png' />
+
+1. <Cmd sid='new_layout_nav_title_authentication' product='air' /> 섹션의 <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />에서 사용자가 키패드로 출입하는 스케줄에 <Cmd sid='card_type_rf' product='air' /> 인증이 허용되는지 확인하세요.
+
+   <Image src='/img/air/bsair-troubleshooting-device-edit-authentication.png' />
+
+   인증 방식을 새로 추가하려면 <Cmd sid='add_btn' product='air' /> 버튼을 클릭하고, <Cmd sid='new_layout_device_auth_popup_credential_add' product='air' /> 창에서 <Cmd sid='card_type_rf' product='air' />와 적용할 스케줄을 선택하세요.
+
+   :::note
+
+   <Cmd sid='device_authentication_2fa_pin' product='air' />은 선택하지 마세요. <Cmd sid='card_type_rf' product='air' />와 <Cmd sid='device_authentication_2fa_pin' product='air' />을 함께 선택하면 사용자가 카드를 제시한 다음 PIN을 추가로 입력해야 하므로 PIN만으로는 출입할 수 없습니다.
+
+   :::
+
+1. 변경 사항을 저장하려면 하단의 <Cmd sid='save_btn' product='air' /> 버튼을 클릭하세요.
+
+:::info
+
+장치 설정 항목에 대한 자세한 내용은 <DocLink docId='platform/biostar_air/device-info-settings' />의 XPass 2, XPass D2 항목을 참고하세요.
+
+:::
+
+### 사용자 크리덴셜 등록 {/* #registerCredential */}
+
+1. 화면 왼쪽 사이드바에서 <Cmd sid='user_menu' product='air' /> → <Cmd sid='user_submenu' product='air' />를 클릭하세요.
+
+1. 목록에서 PIN을 부여할 사용자를 클릭하세요.
+
+1. 사용자 정보 화면에서 오른쪽 상단의 <IcAirEdit title='Edit' /> 버튼을 클릭하세요.
+
+1. <Cmd sid='user_edit_header' product='air' /> 창이 나타나면 <Cmd sid='credential_detail' product='air' /> 섹션의 <Cmd sid='card_type_rf' product='air' /> 옵션을 켜세요.
+
+   <Image src='/img/air/bsair-troubleshooting-user-edit-credential-rfcard.png' />
+
+1. <Cmd sid='add_btn' product='air' /> 버튼을 클릭하세요.
+
+1. <Cmd sid='rf_card_type' product='air' />에서 <Cmd sid='rf_card_type_csn' product='air' />을 선택하고, 사용자에게 부여할 PIN을 <Cmd sid='user_form_card_id_label' product='air' />에 입력하세요.
+
+   <Image src='/img/air/bsair-troubleshooting-user-edit-credential-csn-input-pin.png' />
+
+1. <Cmd sid='add_rf_card' product='air' /> 창에서 <Cmd sid='save_btn' product='air' /> 버튼을 클릭하세요.
+
+1. <Cmd sid='user_edit_header' product='air' /> 창 하단의 <Cmd sid='save_btn' product='air' /> 버튼을 클릭하세요.
+
+1. 장치의 키패드로 등록한 PIN을 입력해 출입문이 열리는지 확인하세요.
+
+:::info
+
+RF 카드 크리덴셜에 대한 자세한 내용은 <DocLink docId='platform/biostar_air/user-card-types#rfCard' />를 참고하세요.
+
+:::
+
+## 단계별 문제 해결 안내 {/* #troubleshootingSteps */}
+
+설정을 마쳤는데도 PIN 인증이 실패하면 다음 항목을 순서대로 확인하세요.
+
+<Steps>
+<Step>
+
+### 지원하는 키패드 장치인가요?
+
+키패드로 PIN을 입력하는 기능은 XPass 2 키패드(XP2-GKDPB)와 XPass D2 키패드(XPD2-GKDB) 장치에서만 사용할 수 있습니다. 키패드가 없는 모델에서는 이 기능을 사용할 수 없습니다.
+
+</Step>
+<Step>
+
+### <Cmd sid='keypad_use_rf_card_number' product='air' /> 옵션이 켜져 있나요?
+
+<Cmd sid='keypad_use_rf_card_number' product='air' /> 옵션이 꺼져 있으면 장치가 키패드 입력을 카드 번호로 처리하지 않습니다. <DocLink inner='#configureDevice' />에 따라 장치의 <Cmd sid='new_layout_nav_title_detail' product='air' /> 섹션에서 옵션을 켜세요.
+
+</Step>
+<Step>
+
+### 지금 시간대에 <Cmd sid='card_type_rf' product='air' /> 인증이 허용되나요?
+
+<Cmd sid='keypad_use_rf_card_number' product='air' /> 옵션이 켜져 있음에도 장치가 PIN을 거부한다면 <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />을 확인하세요.
+
+* <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />에 <Cmd sid='card_type_rf' product='air' /> 인증이 추가되어 있는지 확인하세요.
+
+* <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />에 적용한 스케줄이 PIN을 입력하는 시간대에 활성화되어 있는지 확인하세요. 스케줄에 포함되지 않은 시간에는 같은 PIN을 입력해도 인증에 실패합니다.
+
+</Step>
+<Step>
+
+### <Cmd sid='device_authentication_2fa_pin' product='air' />을 선택하지 않았나요?
+
+<Cmd sid='new_layout_device_auth_popup_credential_add' product='air' /> 창에서 <Cmd sid='card_type_rf' product='air' />와 함께 <Cmd sid='device_authentication_2fa_pin' product='air' />을 선택했다면 장치는 카드를 먼저 요구합니다. PIN만으로 출입하려면 <Cmd sid='card_type_rf' product='air' />만 선택한 인증 방식을 사용하세요.
+
+<Image src='/img/air/bsair-troubleshooting-auth-no-rf-2fa.png' />
+
+사용자 크리덴셜의 <Cmd sid='device_authentication_2fa_pin' product='air' />은 카드로 인증한 다음 입력하는 두 번째 인증 수단입니다. PIN만으로 출입할 때는 필요하지 않습니다.
+
+</Step>
+<Step>
+
+### 사용자에게 PIN과 같은 번호의 카드가 등록되어 있나요?
+
+사용자의 <Cmd sid='card_type_rf' product='air' /> 크리덴셜을 확인하세요.
+
+* <Cmd sid='rf_card_type' product='air' />가 <Cmd sid='rf_card_type_csn' product='air' />인지 확인하세요.
+
+* <Cmd sid='user_form_card_id_label' product='air' />가 사용자가 입력하는 PIN과 일치하는지 확인하세요.
+
+* <Cmd sid='card_type_rf' product='air' /> 크리덴셜이 활성화되어 있는지 확인하세요.
+
+</Step>
+<Step>
+
+### 사용자에게 해당 출입문의 출입 권한이 있나요?
+
+PIN 인증은 RF 카드 인증과 같은 출입 권한을 따릅니다. 사용자의 출입 레벨에 해당 출입문이 포함되어 있는지, 사용자의 유효 기간이 지나지 않았는지 확인하세요. 자세한 내용은 <DocLink docId='platform/biostar_air/manage-access-level' />을 참고하세요.
+
+</Step>
+</Steps>
+
+:::info
+
+위 항목을 모두 확인했는데도 문제가 계속되면 <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='event_logs_submenu' product='air' />에서 인증 실패 이벤트를 확인하고, <Support />에 문의하세요. <Cmd sid='event_logs_submenu' product='air' />에 대한 자세한 내용은 <DocLink docId='platform/biostar_air/monitoring-event-logs' />를 참고하세요.
+
+:::

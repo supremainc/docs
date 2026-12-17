@@ -40,15 +40,17 @@
 
 </Xclude>
 
-<Include type={props.type} ref='xpass2'>
+<Include type={props.type} ref='xpass2,xpassd2'>
 
 * <Cmd sid='keypad_use_rf_card_number' product='air' />: RF 카드 번호를 키패드로 입력해 사용할 수 있습니다.
 
   :::note
 
-  이 기능은 키패드를 지원하는 **XP2-GKDPB** 모델에서만 지원합니다.
+  이 기능은 키패드를 지원하는 **XP2-GKDPB**, **XPD2-GKDB** 모델에서만 지원합니다.
 
   :::
+
+  카드 없이 PIN만으로 출입하는 방법은 [키패드 PIN 인증 설정](troubleshooting-keypad-pin-authentication#configurePinAuthentication)을 참고하세요.
 
 </Include>
 
@@ -286,15 +288,19 @@ Supervised Input 포트를 Input 포트로 사용하도록 설정할 수 있으�
 
 * <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />: 인증 방식을 추가할 수 있습니다. <Cmd sid='add_btn' product='air' /> 버튼을 클릭해 인증 방식을 추가하세요.
 
-  * **XP2-MDPB** / **XP2-GDPB**: 인증 방식으로 RF 카드만 선택할 수 있습니다.
+  * **XP2-MDPB** / **XP2-GDPB**: 인증 방식으로 <Cmd sid='card_type_rf' product='air' />만 선택할 수 있습니다.
 
-  * **XP2-GKDPB**: 인증 방식으로 RF 카드와 PIN을 조합하여 선택할 수 있습니다.
+  * **XP2-GKDPB**: 인증 방식으로 <Cmd sid='card_type_rf' product='air' />와 <Cmd sid='device_authentication_2fa_pin' product='air' />을 조합하여 선택할 수 있습니다.
 
 </Include>
 
 <Include type={props.type} ref='xpassd2'>
 
-* <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />: 인증 방식을 추가할 수 있습니다. <Cmd sid='add_btn' product='air' /> 버튼을 클릭해 인증 방식을 추가하세요. 인증 방식으로 RF 카드만 선택할 수 있습니다.
+* <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />: 인증 방식을 추가할 수 있습니다. <Cmd sid='add_btn' product='air' /> 버튼을 클릭해 인증 방식을 추가하세요.
+
+  * **XPD2-MDB** / **XPD2-GDB**: 인증 방식으로 <Cmd sid='card_type_rf' product='air' />만 선택할 수 있습니다.
+
+  * **XPD2-GKDB**: 인증 방식으로 <Cmd sid='card_type_rf' product='air' />와 <Cmd sid='device_authentication_2fa_pin' product='air' />을 조합하여 선택할 수 있습니다.
 
 </Include>
 
