@@ -40,7 +40,7 @@ For more details, skip this and go to the below **Detail Procedure for BioStar 2
 
 If you are using BioStar 2 version 2.7.12 or you want to register a device through Airfob Pass App, refer the below overall procedure.
 
-* This is a brief explanation about the set up procedure.
+* Brief explanation for a set up procedure.
 
 <Image src='/img/how-to/j1k71bqxceq4scvoa29mjk_qexwpkjaopw.png' className='none' width='1000' alone />
 
@@ -62,9 +62,9 @@ From BioStar 2 version 2.7.14, you do not need to have a clean factory default c
 
    * 50 free Credits are given when a new **Regular** site is created for demo and test purpose. No Maintenance Credits are given.
 
-      <Image src='/img/how-to/airfob_portal_main_page_done.jpg' width='1000' alone />
+     <Image src='/img/how-to/airfob_portal_main_page_done.jpg' width='1000' alone />
 
-1. Configure Airfob Portal information to BioStar 2 Settings.
+2. Configure Airfob Portal information to BioStar 2 Settings.
 
    * Go to **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.mobileCredential' product='2' />.
 
@@ -72,9 +72,9 @@ From BioStar 2 version 2.7.14, you do not need to have a clean factory default c
 
    * <Cmd sid='common.email' product='2' /> & <Cmd sid='setting.mobileCredential.password' product='2' />: The data of the user who signed in the portal.
 
-   * <Cmd sid='setting.mobileCredential.siteId' product='2' />: The Site ID which user created through the portal.
+   * <Cmd sid='setting.mobileCredential.siteId' product='2' />: The site ID which user created through the portal.
 
-      <Image src='/img/how-to/how_to_find_site_id_in_portal.airfob.png' width='1000' alone />
+     <Image src='/img/how-to/how_to_find_site_id_in_portal.airfob.png' width='1000' alone />
 
    * The domain and the port below are default. Please don't change it.
 
@@ -82,7 +82,7 @@ From BioStar 2 version 2.7.14, you do not need to have a clean factory default c
 
    * <Cmd sid='setting.mobileCredential.mobileCredentialPort' product='2' />: protocol port number of portal site (default).
 
-      <Image src='/img/how-to/mobile_access_site_id_info.jpg' width='1000' alone />
+     <Image src='/img/how-to/mobile_access_site_id_info.jpg' width='1000' alone />
 
    * If you want to know more details for the configuration of Mobile Credential, click [Enhancement in Suprema Mobile Access Usage in 2.7.14](mobile-access-v2714).
 
@@ -92,21 +92,21 @@ From BioStar 2 version 2.7.14, you do not need to have a clean factory default c
 
    :::
 
-1. Add a device to BioStar 2 Software and Airfob Portal.
+3. Add a device to BioStar 2 Software and Airfob Portal.
 
    * Go to **BioStar 2** → <Cmd sid='common.device' product='2' /> → <Cmd sid='device.searchDevice' product='2' /> or <Cmd sid='button.advancedSearch' product='2' /> to search a connected device.
 
-      <Image src='/img/how-to/device_search.png' width='310' alone />
+     <Image src='/img/how-to/device_search.png' width='310' alone />
 
-      <Image src='/img/how-to/added_devcie.png' width='600' alone />
+     <Image src='/img/how-to/added_devcie.png' width='600' alone />
 
    * Go to **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='audit.menu.setting.mobileCredential' product='2' /> and click <Cmd sid='button.addplus' product='2' /> button from Device Registration.
 
    * Device will communicate with Airfob Portal and obtain a certificate.
 
-      <Image src='/img/how-to/add_red_device_to_mobile_access.png' width='1000' alone />
+     <Image src='/img/how-to/add_red_device_to_mobile_access.png' width='1000' alone />
 
-1. Add new user to BioStar 2.
+4. Add new user to BioStar 2.
 
    * Go to **BioStar 2** → <Cmd sid='common.user' product='2' /> → <Cmd sid='button.func.addUser' product='2' />.
 
@@ -118,17 +118,17 @@ From BioStar 2 version 2.7.14, you do not need to have a clean factory default c
 
    <Image src='/img/how-to/tt-bkjgpejnl_h_e1dzinintqzimqmmszq.png' width='1000' alone />
 
-1. Confirm the email and authenticate the created mobile credential on a mobile.
+5. Confirm the email and authenticate the created mobile credential on a mobile.
 
    1. Please confirm the email of the new user of BioStar 2 to his or her mobile and click the download link from the email content.
 
-   1. You need to make sure that the requested field is correctly filled in.
+   2. You need to make sure that the requested field is correctly filled in.
 
       <Image src='/img/how-to/neruf0uffdgpdtzsnjj3zp1xq1arihmlmg.png' width='300' alone />
 
-   1. Turn on BLE or NFC of your mobile configuration.
+   3. Turn on BLE or NFC of your mobile configuration.
 
-   1. Place your Mobile Access card on the device.
+   4. Place your Mobile Access card on the device.
 
       <Image src='/img/how-to/qxcpdredq0mmoyyefqcd8iljzcujq-dvvq.png' width='300' alone />
 
@@ -136,11 +136,11 @@ From BioStar 2 version 2.7.14, you do not need to have a clean factory default c
 
 1. When you issue the Mobile Credential card, you can put character, '` `' (space), number and '`_`' (under bar) for user name.
 
-1. If the card is blocked, the card number will be updated in <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.card' product='2' /> → **Blacklisted Card**.
+2. If the card is blocked, the card number will be updated in <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.card' product='2' /> → **Blacklisted Card**.
 
-1. If you delete users (delete selected users / delete all users), then issued cards will be automatically deleted from the Airfob Portal.
+3. If you delete users (delete selected users / delete all users), then issued cards will be automatically deleted from the Airfob Portal.
 
-1. Even though you delete all users, Administrator user will remain and the Mobile Access card for Administrator will be kept.
+4. Even though you delete all users, Administrator user will remain and the Mobile Access card for Administrator will be kept.
 
 ### Suprema Mobile Access Q&A
 
@@ -258,9 +258,9 @@ NO. Currently (BioStar 2.8.2) it does only support regular sites. BioStar 2 will
 
 * Related Webinars:
 
-   * [Overview of BioStar 2’s Latest Release and How To Use Suprema Mobile Access](https://support.supremainc.com/en/support/solutions/articles/24000054883)
+  * [Overview of BioStar 2’s Latest Release and How To Use Suprema Mobile Access](https://support.supremainc.com/en/support/solutions/articles/24000054883)
 
-   * [Overview of Suprema Mobile Access's Features](https://support.supremainc.com/en/support/solutions/articles/24000055757)
+  * [Overview of Suprema Mobile Access's Features](https://support.supremainc.com/en/support/solutions/articles/24000055757)
 
 * YouTube channel: [MOCA SYSTEM Inc](https://www.youtube.com/channel/UCCO6H0SkkzwfiEDM7NvFOaA/videos)
 

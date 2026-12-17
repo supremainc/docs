@@ -18,7 +18,7 @@ This zone is only available as a Global zone, which means that the server takes 
 
 1. Log in to BioStar 2 with an administrator account with **ZONE** configuration privileges.
 
-1. Users, doors, and access groups should be configured beforehand.
+2. Users, doors, and access groups should be configured beforehand.
 
    :::info
 
@@ -26,19 +26,19 @@ This zone is only available as a Global zone, which means that the server takes 
 
    :::
 
-1. Click on the **ZONE** menu.
+3. Click the **ZONE** menu.
 
-1. Click **ADD ZONE**.
+4. Click **ADD ZONE**.
 
-1. Select <Cmd sid='zone.muster' product='2' /> and click <Cmd sid='button.apply' product='2' />.
+5. Select <Cmd sid='zone.muster' product='2' /> and click <Cmd sid='button.apply' product='2' />.
 
-1. Enter the <Cmd sid='zone.occupancy.list.name' product='2' /> of your muster zone.
+6. Enter the <Cmd sid='zone.occupancy.list.name' product='2' /> of your muster zone.
 
-1. Only <Cmd sid='zone.globalZone.global' product='2' /> zone is available.
+7. Only <Cmd sid='zone.globalZone.global' product='2' /> zone is available.
 
-1. Configure your **Entry and Exit Devices**.
+8. Configure your **Entry and Exit Devices**.
 
-1. Select your <Cmd sid='audit.user.access_groups' product='2' /> to choose which users to track.
+9. Select your <Cmd sid='audit.user.access_groups' product='2' /> to choose which users to track.
 
    :::info
 
@@ -50,31 +50,31 @@ This zone is only available as a Global zone, which means that the server takes 
 
    <Image src='/img/how-to/2x_sc_muster_zone_01.png' width='1000' alone />
 
-1. Configure your <Cmd sid='zone.muster.timeLimit' product='2' /> if you want to track how long a user should stay in the zone until an alert is made. If you do not want to use this feature, leave the value as 0.
+10. Configure your <Cmd sid='zone.muster.timeLimit' product='2' /> if you want to track how long a user should stay in the zone until an alert is made. If you do not want to use this feature, leave the value as 0.
 
-   :::info
+    :::info
 
-   Maximum value for Max Time Limit is 4320 minutes (3 days).
+    Maximum value for Max Time Limit is 4320 minutes (3 days).
 
-   :::
+    :::
 
-1. If you want to configure an alarm action when the max time limit has exceeded, click <Cmd sid='button.addplus' product='2' /> on <Cmd sid='common.alarm' product='2' /> → <Cmd sid='common.action' product='2' />.
+11. If you want to configure an alarm action when the max time limit has exceeded, click <Cmd sid='button.addplus' product='2' /> on <Cmd sid='common.alarm' product='2' /> → <Cmd sid='common.action' product='2' />.
 
-1. Select if you want to configure an <Cmd sid='zone.intrusion.outputType.alertSound' product='2' /> on the device or send out a relay signal through <Cmd sid='zone.intrusion.outputType.output' product='2' /> and click <Cmd sid='button.apply' product='2' />.
+12. Select if you want to configure an <Cmd sid='zone.intrusion.outputType.alertSound' product='2' /> on the device or send out a relay signal through <Cmd sid='zone.intrusion.outputType.output' product='2' /> and click <Cmd sid='button.apply' product='2' />.
 
-   <Image src='/img/how-to/2x_sc_muster_zone_02.png' width='1000' alone />
+    <Image src='/img/how-to/2x_sc_muster_zone_02.png' width='1000' alone />
 
 ## Checking the Muster Zone Status
 
 1. Click on the <Cmd sid='common.gnb.monitoring' product='2' /> tab.
 
-1. Click the **Zone Status** tab.
+2. Click the **Zone Status** tab.
 
-1. Click <Cmd sid='monitoring.tracking' product='2' /> on the View column.
+3. Click <Cmd sid='monitoring.tracking' product='2' /> on the View column.
 
    <Image src='/img/how-to/2x_sc_muster_zone_03.png' width='1000' alone />
 
-1. The status will be updated every minute, but if you want to update it before that click the circular arrow button.
+4. The status will be updated every minute, but if you want to update it before that click the circular arrow button.
 
    <Image src='/img/how-to/2x_sc_muster_zone_04.png' width='1000' alone />
 
@@ -84,31 +84,31 @@ This zone is only available as a Global zone, which means that the server takes 
 
    :::
 
-1. If a <Cmd sid='zone.muster.timeLimit' product='2' /> was configured, the exceeded user will be marked as a red row.
+5. If a <Cmd sid='zone.muster.timeLimit' product='2' /> was configured, the exceeded user will be marked as a red row.
 
    <Image src='/img/how-to/2x_sc_muster_zone_05.png' width='1000' alone />
 
    :::info
 
-   The <Cmd sid='monitoring.tracking.exceed' product='2' /> event will clear when the user exit and enters the zone again. 
+   The <Cmd sid='monitoring.tracking.exceed' product='2' /> event will clear when the user exit and enters the zone again.
 
    :::
 
-1. Click on <IcMoreW/> to export a report.
+6. Click on <IcMoreW/> to export a report.
 
    <Image src='/img/how-to/2x_sc_muster_zone_06.png' width='150' alone />
 
-1. For a text file export of the report, click <Cmd sid='button.downloadToCsv' product='2' />.
+7. For a text file export of the report, click <Cmd sid='button.downloadToCsv' product='2' />.
 
-1. For a PDF export, click <Cmd sid='button.print' product='2' />.
+8. For a PDF export, click <Cmd sid='button.print' product='2' />.
 
-1. Change the <Cmd sid='printOption.fileFormat' product='2' /> to **PDF**.
+9. Change the <Cmd sid='printOption.fileFormat' product='2' /> to **PDF**.
 
    <Image src='/img/how-to/2x_sc_muster_zone_07.png' width='500' alone />
 
-1. Click <Cmd sid='button.print' product='2' />.
+10. Click <Cmd sid='button.print' product='2' />.
 
-   <Image src='/img/how-to/2x_sc_muster_zone_08.png' width='1000' alone />
+    <Image src='/img/how-to/2x_sc_muster_zone_08.png' width='1000' alone />
 
 :::caution
 
@@ -130,7 +130,7 @@ Below is a sample email notice you would receive when a user exceeds the configu
 
 <Image src='/img/how-to/2x_sc_muster_zone_10.png' width='450' alone />
 
-## Video Demonstration
+## Video Demo
 
 <video controls width="100%">
    <source src="https://supremadocs.blob.core.windows.net/mov/x2_sc_muster_zone_video.mp4" type="video/mp4" />

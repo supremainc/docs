@@ -44,7 +44,7 @@ The below data is backed up in your current BioStar 2 when using this function.
 
    * VIDEO
 
-1. Folders
+2. Folders
 
    * cert
 
@@ -68,7 +68,7 @@ The below data is backed up in your current BioStar 2 when using this function.
 
    * db (`C:\Program Files\BioStar 2(x64)\ve`)
 
-1. CONF files
+3. CONF files
 
    * setting.conf
 
@@ -86,7 +86,7 @@ Users can restore the backup data by using an extra application named **biostar-
 
 <Image src='/img/how-to/restore_icon.png' width='100' alone />
 
-## Major Features
+## Key features
 
 ### Set the cycle for backup of the data
 
@@ -102,19 +102,19 @@ There are a total of four options (<Cmd sid='backup.notuse' product='2' /> / <Cm
 
 * <Cmd sid='backup.notuse' product='2' />: If selecting this option, the data will not be backed up regularly and automatically. Instead, you can back up the data by clicking the <Cmd sid='backup.backupNow' product='2' /> in <Cmd sid='common.backup.general' product='2' />.
 
-   <Image src='/img/how-to/pic2.png' width='1000' alone />
+  <Image src='/img/how-to/pic2.png' width='1000' alone />
 
 * <Cmd sid='backup.daily' product='2' />: If selecting it, the data will be backed up at the set time daily.
 
-   <Image src='/img/how-to/pic3.png' width='1000' alone />
+  <Image src='/img/how-to/pic3.png' width='1000' alone />
 
 * <Cmd sid='backup.weekly' product='2' />: If selecting it, the data will be backed up at the set time and day weekly.
 
-   <Image src='/img/how-to/pic4.png' width='1000' alone />
+  <Image src='/img/how-to/pic4.png' width='1000' alone />
 
 * <Cmd sid='backup.monthly' product='2' />: If selecting it, the data will be backed up at the set time and date monthly.
 
-   <Image src='/img/how-to/pic5.png' width='1000' alone />
+  <Image src='/img/how-to/pic5.png' width='1000' alone />
 
    :::info
 
@@ -124,7 +124,7 @@ There are a total of four options (<Cmd sid='backup.notuse' product='2' /> / <Cm
 
 * Example
 
-   <Image src='/img/how-to/pic6.png' width='900' alone />
+  <Image src='/img/how-to/pic6.png' width='900' alone />
 
 ### Set the number of files to keep
 
@@ -138,7 +138,7 @@ The allowable number range is **from 1 to 100**.
 
 * Example
 
-   <Image src='/img/how-to/pic7.png' width='1000' alone />
+  <Image src='/img/how-to/pic7.png' width='1000' alone />
 
 ### Use the extra application to restore
 
@@ -148,7 +148,7 @@ Restoring the data is processed through the extra tool named **biostar-restore**
 
 If the backup data was generated using a version lower than the current one, it cannot be restored through this new function.
 
-* Example,
+* Sample:
 
    If the backup data is generated in v.2.9.3, it CANNOT be restored in v.2.9.4 or a higher version of BioStar 2.
 
@@ -158,7 +158,7 @@ If the backup data was generated using a version lower than the current one, it 
 
    :::
 
-## Precautions
+## Warning
 
 In the case of using **MSSQL**, you will meet the two types of warning popups below and each function CANNOT work normally if you don't assign the **sysadmin** of the **Server Role** to the database user.
 
@@ -168,11 +168,11 @@ If you are in the above case, please check first if the sysadmin has already bee
 
 * Error Case 1
 
-   <Image src='/img/how-to/pic9.png' width='300' alone />
+  <Image src='/img/how-to/pic9.png' width='300' alone />
 
 * Error Case 2
 
-   <Image src='/img/how-to/pic10.png' width='500' alone />
+  <Image src='/img/how-to/pic10.png' width='500' alone />
 
 ## Execution Procedure
 
@@ -182,7 +182,7 @@ If you are in the above case, please check first if the sysadmin has already bee
 
    <Image src='/img/how-to/pic11.png' width='700' alone />
 
-1. Click <Cmd sid='backup.backupNow' product='2' />.
+2. Click <Cmd sid='backup.backupNow' product='2' />.
 
    <Image src='/img/how-to/pic12.png' width='1000' alone />
 
@@ -192,7 +192,7 @@ If you are in the above case, please check first if the sysadmin has already bee
 
    :::
 
-1. Go to `C:\Program Files\BioStar 2(x64)\Backup` generated correctly and check if the file is the correct one generated when you tried to make it.
+3. Go to `C:\Program Files\BioStar 2(x64)\Backup` generated correctly and check if the file is the correct one generated when you tried to make it.
 
    <Image src='/img/how-to/pic13.png' width='500' alone />
 
@@ -202,7 +202,7 @@ If you are in the above case, please check first if the sysadmin has already bee
 
    <Image src='/img/how-to/pic14.png' width='400' alone />
 
-1. Restore the backup file according to the database you use.
+2. Restore the backup file according to the database you use.
 
    1. If using MariaDB,
 
@@ -210,22 +210,22 @@ If you are in the above case, please check first if the sysadmin has already bee
 
       <Image src='/img/how-to/pic15.png' width='500' alone />
 
-   1. If using MSSQL,
+   2. If using MSSQL,
 
       Select the file and apply it after clicking the **Select File** button. Then, click the **Restore** button.
 
       <Image src='/img/how-to/pic16.png' width='500' alone />
 
-1. Then, you will see an additional popup appear below. Then, click <Cmd sid='button.yes' product='2' />.
+3. Then, you will see an additional popup appear below. Then, click <Cmd sid='button.yes' product='2' />.
 
    <Image src='/img/how-to/pic17.png' width='350' alone />
 
-1. Finally, the restoration is completed normally if you see the popup below.
+4. Finally, the restoration is completed normally if you see the popup below.
 
    However, please note that the popup does not disappear even when the restoration is completed normally.
 
    <Image src='/img/how-to/pic18.png' width='500' alone />
 
-1. You must log into BioStar 2 again once the restoration has been completed.
+5. You must log into BioStar 2 again once the restoration has been completed.
 
    After logging into BioStar 2, please check whether the restoration has been completed normally.

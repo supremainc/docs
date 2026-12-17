@@ -38,15 +38,15 @@ Each T&A function (Check In, Check Out, Break Start, Break End) must be assigned
 
 1. Prepare two devices. One device for IN and another device for OUT.
 
-1. Go to <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='setting.setting' product='2' /> and register two devices as T&A device.
+2. Go to <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='setting.setting' product='2' /> and register two devices as T&A device.
 
-1. Choose <Cmd sid='timeCard.in' product='2' /> device and set it mode to <Cmd sid='device.tna.mode.fixed' product='2' /> option with <Cmd sid='PUNCH_TYPE_BREAK_END' product='2' />.
+3. Choose <Cmd sid='timeCard.in' product='2' /> device and set it mode to <Cmd sid='device.tna.mode.fixed' product='2' /> option with <Cmd sid='PUNCH_TYPE_BREAK_END' product='2' />.
 
    <Image src='/img/how-to/fixed_1.png' width='900' alone />
 
-1. Choose <Cmd sid='timeCard.out' product='2' /> device and set it mode to <Cmd sid='device.tna.mode.fixed' product='2' /> option with <Cmd sid='PUNCH_TYPE_BREAK_START' product='2' />.
+4. Choose <Cmd sid='timeCard.out' product='2' /> device and set it mode to <Cmd sid='device.tna.mode.fixed' product='2' /> option with <Cmd sid='PUNCH_TYPE_BREAK_START' product='2' />.
 
-   <Image src='/img/how-to/fixed_2.png' width='900' alone /> 
+   <Image src='/img/how-to/fixed_2.png' width='900' alone />
 
 ## T&A Calculation Results
 
@@ -62,7 +62,7 @@ Starting version 2.4, if you are using <Cmd sid='rule.firstInLastOut' product='2
 
 <div className='overflow-x col4--25-20-30'>
 
-| Device Type | Examples | T&A Configuration Method | Notes |
+| Device type | Example | T&A Configuration Method | References |
 | --- | --- | --- | --- |
 | **WITH Function Keys** (Touchscreen / Keypad) | BioStation 3<br/>BioStation 2a<br/>X-Station 2<br/>FaceStation F2<br/>BioLite N2<br/>FaceStation 2 | **Multiple codes in ONE device** (up to 16 codes)<br/>Users select T&A type at device | Can assign multiple T&A punch types (Check In, Check Out, Break Start, Break End, Meal Time Start, Meal Time End) |
 | **WITHOUT Function Keys** | XPass 2<br/>BioEntry W2<br/>BioEntry W3 | **One T&A type per device**<br/>Use Fixed mode or By Schedule mode | Cannot assign multiple codes<br/>Each device performs only one T&A function |
@@ -79,7 +79,7 @@ For devices **WITH function keys**, you can configure multiple codes and assign 
 
 For devices **WITHOUT function keys**, you can only assign one T&A type per device using Fixed mode (e.g., this device is always <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' />) or By Schedule mode (e.g., automatically changes between <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' /> during morning hours and <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' /> during evening hours).
 
-## Frequently Asked Questions
+## Frequently asked questions
 
 <details className='faqs'>
 <summary>**Can I assign both Check In and Check Out to one XPass 2 device?**</summary>

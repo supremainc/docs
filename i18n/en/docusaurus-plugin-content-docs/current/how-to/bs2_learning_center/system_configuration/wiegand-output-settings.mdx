@@ -6,41 +6,41 @@ With BioStar 2, Wiegand formats can be predefined and assigned to each device wi
 
    <Image src='/img/how-to/w1.png' width='900' alone />
 
-1. Select one of the default Wiegand format options or add a new Wiegand format by clicking on the table rows.
+2. Select one of the default Wiegand format options or add a new Wiegand format by clicking on the table rows.
 
    <Image src='/img/how-to/w2.png' width='1000' alone />
 
-1. Wiegand format can be set by assigning the total bits, ID field, and parity bits. For example, in order to configure 34 bits card format with parity bit checks by half of each even and odd parity check logic, it's necessary to set <Cmd sid='setting.cardFormat.startBit' product='2' /> and <Cmd sid='setting.cardFormat.endBit' product='2' /> for each part.
+3. Wiegand format can be set by assigning the total bits, ID field, and parity bits. For example, in order to configure 34 bits card format with parity bit checks by half of each even and odd parity check logic, it's necessary to set <Cmd sid='setting.cardFormat.startBit' product='2' /> and <Cmd sid='setting.cardFormat.endBit' product='2' /> for each part.
 
    <Image src='/img/how-to/w8.png' width='1000' alone />
 
-1. Go to <Cmd sid='common.device' product='2' /> and expand the <Cmd sid='device.info.advanced' product='2' /> setting tab and scroll down and set to use **Out** and choose one of predefined format.
+4. Go to <Cmd sid='common.device' product='2' /> and expand the <Cmd sid='device.info.advanced' product='2' /> setting tab and scroll down and set to use **Out** and choose one of predefined format.
 
    <Image src='/img/how-to/wiegand-w3.png' width='1000' alone />
 
-1. Check **Pulse Width** and **Pulse Interval**, and adjust it if they are not matched to the 3rd party system values.
+5. Check **Pulse Width** and **Pulse Interval**, and adjust it if they are not matched to the 3rd party system values.
 
    <Image src='/img/how-to/w4.png' width='600' alone />
 
-1. Set <Cmd sid='device.info.enableFailCode' product='2' /> or <Cmd sid='device.info.wiegandEnableBypassMode' product='2' /> depending on the system usage. 
+6. Set <Cmd sid='device.info.enableFailCode' product='2' /> or <Cmd sid='device.info.wiegandEnableBypassMode' product='2' /> depending on the system usage. 
 
    :::info
 
    * <Cmd sid='device.info.enableFailCode' product='2' />: Set to send out a fail code at auth failure. It enables 3rd party system to be able to detect auth fail events by checking the designated failure code number.
 
-   * <Cmd sid='device.info.wiegandEnableBypassMode' product='2' />: It makes the device send out Card Data to the 3rd party device without making an authentication. With this mode, the device works as a dummy device, and card data can only be transmitted through Wiegand. 
+   * <Cmd sid='device.info.wiegandEnableBypassMode' product='2' />: It makes the device send out Card Data to the 3rd party device without making an authentication. With this mode, the device works as a dummy device, and card data can only be transmitted through Wiegand.
 
    :::
 
-1. Click <Cmd sid='button.apply' product='2' />, and check the wiring between the devices, and swipe a card or put a fingerprint on the sensor.
+7. Click <Cmd sid='button.apply' product='2' />, and check the wiring between the devices, and swipe a card or put a fingerprint on the sensor.
 
    <Image src='/img/how-to/w5.jpg' width='600' alone />
 
-1. Check 3rd party system monitoring, and input value. If there are no events and responses, check the wiring and pulse and Wiegand format. If there are error message, please try to change the card ID format and reading mode, such as <Cmd sid='settings.usbAgent.byteOrder' product='2' />.
+8. Check 3rd party system monitoring, and input value. If there are no events and responses, check the wiring and pulse and Wiegand format. If there are error message, please try to change the card ID format and reading mode, such as <Cmd sid='settings.usbAgent.byteOrder' product='2' />.
 
    * **From Lenel OnGuard**
 
-      <Image src='/img/how-to/w6.png' width='900' alone />
+     <Image src='/img/how-to/w6.png' width='900' alone />
 
 ## Video Demo
 

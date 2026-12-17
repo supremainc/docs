@@ -46,9 +46,9 @@ Suprema is offering [Introduction to the New BioStar 2 Local API](https://suppor
 
 1. <Cmd sid='device.info.normalize' product='2' /> is available only when <Cmd sid='device.info.useBarcode' product='2' /> is Enabled.
 
-1. This function is not supported for BioStar 2 QR.
+2. This function is not supported for BioStar 2 QR.
 
-1. This function is not supported for Smart Card.
+3. This function is not supported for Smart Card.
 
 ## Sample user scenario
 
@@ -56,7 +56,7 @@ Suprema is offering [Introduction to the New BioStar 2 Local API](https://suppor
 
    <Image src='/img/how-to/2.8.16-6-2.png' width='1000' alone />
 
-1. Prepare the X-Station 2 QR model device.
+2. Prepare the X-Station 2 QR model device.
 
    <Image src='/img/how-to/2.8.16-6-3.png' width='900' alone />
 
@@ -66,11 +66,11 @@ Suprema is offering [Introduction to the New BioStar 2 Local API](https://suppor
 
    :::
 
-1. User Tom taps the CSN card (RF card) he has on the X-Station 2. At this time, both X-Station 2 return <Cmd sid='device.triggeraction.action.function.accessGranted' product='2' /> for user Tom.
+3. User Tom taps the CSN card (RF card) he has on the X-Station 2. At this time, both X-Station 2 return <Cmd sid='device.triggeraction.action.function.accessGranted' product='2' /> for user Tom.
 
    <Image src='/img/how-to/2.8.16-6-4.png' width='1000' alone />
 
-1. Generates a QR code with the same value as the CSN that Tom has.
+4. Generates a QR code with the same value as the CSN that Tom has.
 
    * **QR type**: Free Text
 
@@ -78,8 +78,8 @@ Suprema is offering [Introduction to the New BioStar 2 Local API](https://suppor
 
    * **QR sample**:
 
-      <Image src='/img/how-to/2.8.16-6-5.png' width='200' alone />
+     <Image src='/img/how-to/2.8.16-6-5.png' width='200' alone />
 
-1. User Tom tries to authenticate on X-Station 2 with the above QR code. Only enabled devices with the <Cmd sid='device.info.normalize' product='2' /> function will return <Cmd sid='device.triggeraction.action.function.accessGranted' product='2' />.
+5. User Tom tries to authenticate on X-Station 2 with the above QR code. Only enabled devices with the <Cmd sid='device.info.normalize' product='2' /> function will return <Cmd sid='device.triggeraction.action.function.accessGranted' product='2' />.
 
    <Image src='/img/how-to/2.8.16-6-6.png' width='1000' alone />

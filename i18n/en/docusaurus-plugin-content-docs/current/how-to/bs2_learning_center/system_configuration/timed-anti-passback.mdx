@@ -18,7 +18,7 @@ This function can be expected to prevent unauthorized people from using the auth
 
 Let's say there is two people, person A and Person B, Person A has brought one's card for authentication but Person B has forgotten the card, so Person A enters the door using Person A's card and throws (passes) the card to person B, when this new feature <Cmd sid='timedAPB.title' product='2' /> was not applied, Person B still could access the door. However, now, due to the specific time set feature <Cmd sid='door.resetTime' product='2' />, the unauthorized person can no longer enter the door using the same Person A's card until the card used passes the defined <Cmd sid='door.resetTime' product='2' />.
 
-## Major Features
+## Key features
 
 1. Under BioStar 2 v2.9.7 or lower version, this new function can be applied to the door that consists of either the <Cmd sid='door.dualAuthentication.device.entryDeviceOnly' product='2' /> or the <Cmd sid='door.entryDevice' product='2' /> + the <Cmd sid='door.exitDevice' product='2' />.
 
@@ -28,17 +28,17 @@ Let's say there is two people, person A and Person B, Person A has brought one's
 
    <Image src='/img/how-to/2t.png' width='1000' alone />
 
-1. The <Cmd sid='timedAPB.title' product='2' /> event code is supported in Event Log of Monitoring in BioStar 2.
+2. The <Cmd sid='timedAPB.title' product='2' /> event code is supported in Event Log of Monitoring in BioStar 2.
 
    <Image src='/img/how-to/3t.png' width='1000' alone />
 
-1. Under BioStar 2 v2.9.7 or lower version, unlike the Anti-passback inside of the **Zone** menu, <Cmd sid='timedAPB.title' product='2' /> DOES NOT support the <Cmd sid='zone.apb.bypassGroup' product='2' /> function.
+3. Under BioStar 2 v2.9.7 or lower version, unlike the Anti-passback inside of the **Zone** menu, <Cmd sid='timedAPB.title' product='2' /> DOES NOT support the <Cmd sid='zone.apb.bypassGroup' product='2' /> function.
 
    :::info
 
    Example, Bypass Group function of Anti-passback in ZONE.
 
-   <Image src='/img/how-to/4t.png' width='800' alone /> 
+   <Image src='/img/how-to/4t.png' width='800' alone />
 
    :::
 
@@ -46,9 +46,9 @@ Let's say there is two people, person A and Person B, Person A has brought one's
 
    <Image src='/img/how-to/5t.png' width='1000' alone />
 
-1. The input unit is in minutes (min.), with a default setting of 10 minutes. Users can input a time between 0 and 60 minutes.
+4. The input unit is in minutes (min.), with a default setting of 10 minutes. Users can input a time between 0 and 60 minutes.
 
-## Precautions
+## Warning
 
 1. You cannot use this new function at the same time as the existing <Cmd sid='zone.antiPassback' product='2' /> function. So, you must be careful about the 2 exceptional cases below when using the <Cmd sid='timedAPB.title' product='2' /> function.
 
@@ -56,31 +56,31 @@ Let's say there is two people, person A and Person B, Person A has brought one's
 
       If you try to set the <Cmd sid='timedAPB.title' product='2' /> after configuring the Anti-passback zone, you will see the error popup below. On the contrary, when you try configuring the Anti-passback zone after already setting the <Cmd sid='timedAPB.title' product='2' />, you will also see the error popup below.
 
-      <Image src='/img/how-to/6t.png' width='1000' alone />
+     <Image src='/img/how-to/6t.png' width='1000' alone />
 
    * **Case 2. In case you want to set "anti-passback" in DOOR**
 
       If Soft APB or Hard APB in Anti PassBack, the option <Cmd sid='timedAPB.field' product='2' /> will be automatically deactivated. Timed Anti PassBack CAN NOT BE USED WITH Anti PassBack Soft APB or Hard APB.
 
-      <Image src='/img/how-to/7t.png' width='1000' alone />
+     <Image src='/img/how-to/7t.png' width='1000' alone />
 
-1. Supports the Alarm Function.
+2. Supports the Alarm Function.
 
    * **If using BioStar 2 v2.9.7 or lower version:**
 
       The alarm function Does Not support <Cmd sid='timedAPB.title' product='2' /> yet but only supports <Cmd sid='door.antiPassBack' product='2' /> in the configured door.
 
-      <Image src='/img/how-to/8t.png' width='700' alone />
+     <Image src='/img/how-to/8t.png' width='700' alone />
 
    * **If using BioStar 2 v2.9.8 or higher version:**
 
       The alarm function supports both <Cmd sid='timedAPB.title' product='2' /> and <Cmd sid='door.antiPassBack' product='2' /> for the configured door.
 
-      <Image src='/img/how-to/9t.png' width='700' alone />
+     <Image src='/img/how-to/9t.png' width='700' alone />
 
-1. If the door is set up with a wireless door lock, <Cmd sid='timedAPB.title' product='2' /> CAN NOT be used.
+3. If the door is set up with a wireless door lock, <Cmd sid='timedAPB.title' product='2' /> CAN NOT be used.
 
-1. <Cmd sid='timedAPB.title' product='2' /> and **Use sensor when Entry Confirmed APB** enabled features cannot be used simultaneously.
+4. <Cmd sid='timedAPB.title' product='2' /> and **Use sensor when Entry Confirmed APB** enabled features cannot be used simultaneously.
 
    <Image src='/img/how-to/10t.png' width='1000' alone />
 
@@ -90,11 +90,11 @@ Let's say there is two people, person A and Person B, Person A has brought one's
 
    <Image src='/img/how-to/11t.png' width='400' alone />
 
-1. Click <Cmd sid='button.func.addDoor' product='2' />.
+2. Click <Cmd sid='button.func.addDoor' product='2' />.
 
    <Image src='/img/how-to/12t.png' width='300' alone />
 
-1. Set the configuration you want to use.
+3. Set the configuration you want to use.
 
    <Image src='/img/how-to/13t.png' width='1000' alone />
 
@@ -102,11 +102,11 @@ Let's say there is two people, person A and Person B, Person A has brought one's
 
    You can select the <Cmd sid='door.dualAuthentication.device.entryDeviceOnly' product='2' /> or the <Cmd sid='door.entryDevice' product='2' /> + <Cmd sid='door.exitDevice' product='2' /> depending on your environment.
 
-   <Image src='/img/how-to/14t.png' width='1000' alone /> 
+   <Image src='/img/how-to/14t.png' width='1000' alone />
 
    :::
 
-1. If using BioStar 2 v2.9.7 or lower version.
+4. If using BioStar 2 v2.9.7 or lower version.
 
    Enable <Cmd sid='timedAPB.field' product='2' /> and set the applicable <Cmd sid='door.resetTime' product='2' /> in Timed Anti PassBack. After completing it, click <Cmd sid='button.apply' product='2' />.
 
@@ -120,7 +120,7 @@ Let's say there is two people, person A and Person B, Person A has brought one's
 
    <Image src='/img/how-to/17t.png' width='1000' alone />
 
-1. After completing Step 4, you can go through the set door (if using BioStar 2 v2.9.7 or lower version) or the set device (if using BioStar 2 v2.9.8 or higher version) only after the set-<Cmd sid='door.resetTime' product='2' /> has passed.
+5. After completing Step 4, you can go through the set door (if using BioStar 2 v2.9.7 or lower version) or the set device (if using BioStar 2 v2.9.8 or higher version) only after the set-<Cmd sid='door.resetTime' product='2' /> has passed.
 
    For example, if you set the <Cmd sid='door.resetTime' product='2' /> to 1 minute, you can go through the set door 1 minute only after you have passed.
 
@@ -134,10 +134,10 @@ Let's say there is two people, person A and Person B, Person A has brought one's
 
       <Image src='/img/how-to/18t.png' width='1000' alone />
 
-   1. If using BioStar 2 v2.9.8 or higher version:
+   2. If using BioStar 2 v2.9.8 or higher version:
 
       Select <Cmd sid='door.dualAuthentication.device.noDevice' product='2' /> and click <Cmd sid='button.apply' product='2' />.
 
-      <Image src='/img/how-to/19t.png' width='1000' alone /> 
+      <Image src='/img/how-to/19t.png' width='1000' alone />
 
    :::

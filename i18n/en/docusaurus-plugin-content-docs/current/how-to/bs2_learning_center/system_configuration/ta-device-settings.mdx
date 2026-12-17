@@ -6,13 +6,13 @@ You must configure T&A devices and the devices' T&A mode in order for the device
 
 1. Go to the <Cmd sid='setting.server.license.ta' product='2' /> menu.
 
-1. Click on the setting (gear) icon.
+2. Click on the setting (gear) icon.
 
    <Image src='/img/how-to/2x_sc_configure_t&a_device001.jpg' width='300' alone />
 
-1. Check the devices you want to use as a T&A device.
+3. Check the devices you want to use as a T&A device.
 
-1. Click **+ Register**.
+4. Click **+ Register**.
 
    <Image src='/img/how-to/2x_sc_configure_t&a_device002.png' width='1000' alone />
 
@@ -26,9 +26,9 @@ Device with a touchscreen/keypad and devices without them have different options
 
 * **Available T&A Modes by device type**
 
-   * With touchscreen/keypad: Not Use, By User, By Schedule, Last Choice, Fixed
+  * With touchscreen/keypad: Not Use, By User, By Schedule, Last Choice, Fixed
 
-   * Without touchscreen/keypad: Not Use, By Schedule, Fixed
+  * Without touchscreen/keypad: Not Use, By Schedule, Fixed
 
 * **Device Type Notice**
 
@@ -36,11 +36,11 @@ Device with a touchscreen/keypad and devices without them have different options
 
    For devices **WITHOUT touchscreen/keypad** (e.g., XPass 2, BioEntry W2, BioEntry W3):
 
-   * Do NOT assign multiple codes in the same device configuration.
+  * Do NOT assign multiple codes in the same device configuration.
 
-   * Each T&A function (Check In, Check Out, Break Start, etc.) must be assigned to a SEPARATE physical device using Fixed mode.
+  * Each T&A function (Check In, Check Out, Break Start, etc.) must be assigned to a SEPARATE physical device using Fixed mode.
 
-   * See: [How to calculate exact worktime/breaktime for devices without T&A key?](ta-worktime-without-ta-key)
+  * See: [How to calculate exact worktime/breaktime for devices without T&A key?](ta-worktime-without-ta-key)
 
 :::
 
@@ -48,17 +48,17 @@ Below is a configuration example where the user selects a T&A event after authen
 
 1. Select <Cmd sid='device.tna.mode.byUser' product='2' /> for <Cmd sid='device.info.mode' product='2' />.
 
-1. Change <Cmd sid='device.info.tnaRequired' product='2' /> to **Yes**.
+2. Change <Cmd sid='device.info.tnaRequired' product='2' /> to **Yes**.
 
-1. For <Cmd sid='device.tna.eventKey.f1' product='2' />, set <Cmd sid='device.tna.label' product='2' /> to Checking In.
+3. For <Cmd sid='device.tna.eventKey.f1' product='2' />, set <Cmd sid='device.tna.label' product='2' /> to Checking In.
 
-1. For <Cmd sid='device.tna.eventKey.f1' product='2' />, set the <Cmd sid='setting.typeCode' product='2' /> to Check In.
+4. For <Cmd sid='device.tna.eventKey.f1' product='2' />, set the <Cmd sid='setting.typeCode' product='2' /> to Check In.
 
-1. For <Cmd sid='device.tna.eventKey.f2' product='2' />, set the <Cmd sid='device.tna.label' product='2' /> to Checking Out.
+5. For <Cmd sid='device.tna.eventKey.f2' product='2' />, set the <Cmd sid='device.tna.label' product='2' /> to Checking Out.
 
-1. For <Cmd sid='device.tna.eventKey.f2' product='2' />, set the <Cmd sid='setting.typeCode' product='2' /> to Check Out.
+6. For <Cmd sid='device.tna.eventKey.f2' product='2' />, set the <Cmd sid='setting.typeCode' product='2' /> to Check Out.
 
-1. Click <Cmd sid='tna.settings.apply' product='2' />.
+7. Click <Cmd sid='tna.settings.apply' product='2' />.
 
    <Image src='/img/how-to/2x_sc_configure_t&a_device003.png' width='1000' alone />
 
@@ -82,9 +82,9 @@ The meanings of the available T&A Modes are as follows:
 
 * <Cmd sid='device.tna.mode.bySchedule' product='2' />: The T&A type will change automatically based on the schedule that is configured. You can create a new schedule in <Cmd sid='setting.setting' product='2' /> → <Cmd sid='schedule.schedule' product='2' /> → <Cmd sid='button.addSchedule' product='2' />.
 
-   <Image src='/img/how-to/2x_sc_configure_t_a_device005.png' width='1000' alone />
+  <Image src='/img/how-to/2x_sc_configure_t_a_device005.png' width='1000' alone />
 
-   <Image src='/img/how-to/2x_sc_configure_t&a_device004.png' width='1000' alone />
+  <Image src='/img/how-to/2x_sc_configure_t&a_device004.png' width='1000' alone />
 
 * <Cmd sid='device.tna.mode.lastChoice' product='2' />: The T&A type will remain with the last choice made by the user. For instance, if a user entered using the Check In T&A type, the device T&A type will remain as Check In until someone else changes it.
 
@@ -92,7 +92,7 @@ The meanings of the available T&A Modes are as follows:
 
 * <Cmd sid='device.tna.mode.unused' product='2' />: The T&A type is not recorded. This may be an option if you are not calculating break times and are only using First Check-in & Last Check-out option in your shift.
 
-## Frequently Asked Questions
+## Frequently asked questions
 
 <details className='faqs'>
 <summary>**Does Code 1 have to be "Check In" and Code 2 "Check Out"?**</summary>

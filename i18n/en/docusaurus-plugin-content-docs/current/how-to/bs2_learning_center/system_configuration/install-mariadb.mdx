@@ -6,8 +6,8 @@ Before installing BioStar 2, please refer to the BioStar 2 Installation Guide at
 
 **Minimum System Requirements**
 
-| \> | Item | Small | Medium | Enterprise |
-|---|---|---|---|---|
+| \> | Option | Small | Medium | Enterprise |
+| --- | --- | --- | --- | --- |
 | Environment | Total Devices | 1 to 50 | 51 to 100 | 101 to 1,000 |
 | System requirement (Server) | OS | \> | \> | Windows 10, Windows 11, Windows Server 2016, Windows Server 2019, Windows Server 2022<br/>- Windows virtual environments on Mac Boot Camp are not supported. |
 | ^ | Database | \> | \> | MariaDB 11.4.4, MS SQL Server 2012 SP3, MS SQL Server 2014 SP2, MS SQL Server 2016 SP1, MS SQL Server 2017, MS SQL Server 2019, MS SQL Server 2022<br/>- TLS 1.2 is supported for MS SQL secure communication.<br/>- For enterprise environment, it is recommended to install an MS SQL database.<br/>- MariaDB 11.4.4 is not supported on Windows Server 2012 operating system, so BioStar 2 cannot be upgraded to version 2.9.10 or later. |
@@ -16,59 +16,59 @@ Before installing BioStar 2, please refer to the BioStar 2 Installation Guide at
 | ^ | SSD | 512 GB | 1 TB | 1 TB |
 | System requirement (Client) | CPU | 1 GHz | 1 GHz | 1 GHz |
 | ^ | RAM | 4 GB | 4 GB | 4 GB |
-| ^ | Web Browser | \> | \> | Google Chrome version 100 or later |
+| ^ | Web browser | \> | \> | Google Chrome version 100 or later |
 
-## BioStar 2 Installation
+## BioStar 2 installation
 
 1. Download the latest BioStar 2 Setup file at BioStar 2 Package. You can choose the (x64) or (x86) setup based on your computer's system requirements.
 
-1. After downloading the BioStar 2 setup file, right-click and click **Extract All...**.
+2. After downloading the BioStar 2 setup file, right-click and click **Extract All...**.
 
-1. Right-click the BioStar 2 Setup and run as administrator.
+3. Right-click the BioStar 2 Setup and run as administrator.
 
-1. Select Setup Language.
+4. Select Setup Language.
 
-1. After carefully reading the license agreement, select **I accept the agreement** and click **Next** to proceed.
+5. After carefully reading the license agreement, select **I accept the agreement** and click **Next** to proceed.
 
    <Image src='/img/how-to/mariadb_installation_2.png' width='500' alone />
 
-1. The first account that will be used to login to BioStar 2 will be the admin. Customize the admin password based on the password requirements displayed at the Setup. Please note that it is difficult to recover the admin password, so make sure to not forget the admin password once you have set it. Click **Next** to proceed.
+6. The first account that will be used to login to BioStar 2 will be the admin. Customize the admin password based on the password requirements displayed at the Setup. Please note that it is difficult to recover the admin password, so make sure to not forget the admin password once you have set it. Click **Next** to proceed.
 
    <Image src='/img/how-to/mariadb_installation_3.png' width='500' alone />
 
-1. Choose **Express installation** as the Database installation type.
+7. Choose **Express installation** as the Database installation type.
 
    <Image src='/img/how-to/mariadb_installation_4.png' width='500' alone />
 
-1. Set the password for the MariaDB root account. The procedure is very similar to the setup for the admin password.
+8. Set the password for the MariaDB root account. The procedure is very similar to the setup for the admin password.
 
-1. Select destination location for the installation.
+9. Select destination location for the installation.
 
-1. Select the folder for the Encrypt Key Storage Directory. The encrypt key is critical for operating BioStar 2, and please do not alter the location of the file or the file once you have set the location. Click **Next** to proceed.
+10. Select the folder for the Encrypt Key Storage Directory. The encrypt key is critical for operating BioStar 2, and please do not alter the location of the file or the file once you have set the location. Click **Next** to proceed.
 
-   <Image src='/img/how-to/mariadb_installation_5.png' width='500' alone />
+    <Image src='/img/how-to/mariadb_installation_5.png' width='500' alone />
 
-1. Read the Responsibility for protecting personal information.
+11. Read the Responsibility for protecting personal information.
 
-   <Image src='/img/how-to/mariadb_installation_6.png' width='500' alone />
+    <Image src='/img/how-to/mariadb_installation_6.png' width='500' alone />
 
-1. Here, you can customize the port setting. Change the default port setting if that port is being used.
+12. Here, you can customize the port setting. Change the default port setting if that port is being used.
 
-   <Image src='/img/how-to/mariadb_installation_7.png' width='500' alone />
+    <Image src='/img/how-to/mariadb_installation_7.png' width='500' alone />
 
-1. Select the components to be installed at BioStar 2. Choose the USB Device Agent if the installation of the USB Fingerprint Reader (BioMini Plus 2) or the USB Card Reader (DE620) is required. If you install the USB Device Agent, you will need to restart your computer to complete the installation process.
+13. Select the components to be installed at BioStar 2. Choose the USB Device Agent if the installation of the USB Fingerprint Reader (BioMini Plus 2) or the USB Card Reader (DE620) is required. If you install the USB Device Agent, you will need to restart your computer to complete the installation process.
 
-   <Image src='/img/how-to/mariadb_installation_8.png' width='500' alone />
+    <Image src='/img/how-to/mariadb_installation_8.png' width='500' alone />
 
-   1. If BioMini Plus 2 is currently connected to your PC, please remove it from the USB port before installation.
+    1. If BioMini Plus 2 is currently connected to your PC, please remove it from the USB port before installation.
 
-   1. Install the certificate for the Thumbprint.
+    2. Install the certificate for the Thumbprint.
 
-   1. Install the Suprema Fingerprint Scanner Driver and the InstallDriver for the USB Card Reader(DE620).
+    3. Install the Suprema Fingerprint Scanner Driver and the InstallDriver for the USB Card Reader(DE620).
 
-1. After the installation process has been completed, open BioStar 2 Settings to confirm the system status. Check the Service Status and the HTTPS Port.
+14. After the installation process has been completed, open BioStar 2 Settings to confirm the system status. Check the Service Status and the HTTPS Port.
 
-   <Image src='/img/how-to/mariadb_installation_9.png' width='500' alone />
+    <Image src='/img/how-to/mariadb_installation_9.png' width='500' alone />
 
 ## How to Install Certificate for BioStar 2
 

@@ -16,7 +16,7 @@ In this article, you will be able to learn how to connect an external Wiegand de
 
 * CoreStation
 
-* HID Prox Card 125kHz
+* HID Prox Card 125 kHz
 
 :::
 
@@ -24,11 +24,11 @@ In this article, you will be able to learn how to connect an external Wiegand de
 
    <Image src='/img/how-to/wiegand_in.png' width='900' alone />
 
-1. In this example, we will make use of **Wiegand 2** input as well as a power supply on this side.
+2. In this example, we will make use of **Wiegand 2** input as well as a power supply on this side.
 
-1. When you find the correct manual for the Wiegand reader product that you use, you can also find its wiring diagram in it. Wire your Wiegand reader properly to CoreStation.
+3. When you find the correct manual for the Wiegand reader product that you use, you can also find its wiring diagram in it. Wire your Wiegand reader properly to CoreStation.
 
-1. When you have wired it correctly you should have the wiring set up as below.
+4. When you have wired it correctly you should have the wiring set up as below.
 
    :::info
 
@@ -38,15 +38,15 @@ In this article, you will be able to learn how to connect an external Wiegand de
 
    <Image src='/img/how-to/final_picture.png' width='800' alone />
 
-1. Now let's go to BioStar 2, go to the Device menu, and click Search Device, add the CoreStation device.
+5. Now let's go to BioStar 2, go to the Device menu, and click Search Device, add the CoreStation device.
 
    <Image src='/img/how-to/corestation_device.png' width='900' alone />
 
-1. Right-click on added CoreStation 40, and click <Cmd sid='device.menu.addWiegandDevice' product='2' />, in the new popup window <Cmd sid='device.menu.addWiegandDevice' product='2' /> add **Wiegand Reader 2**.
+6. Right-click on added CoreStation 40, and click <Cmd sid='device.menu.addWiegandDevice' product='2' />, in the new popup window <Cmd sid='device.menu.addWiegandDevice' product='2' /> add **Wiegand Reader 2**.
 
    <Image src='/img/how-to/add_wiegand_device.png' width='1000' alone />
 
-1. Click on added Wiegand Reader 2 and set the settings as you like. If you would like to control LED/Buzzer, you can set it to a certain output.
+7. Click on added Wiegand Reader 2 and set the settings as you like. If you would like to control LED/Buzzer, you can set it to a certain output.
 
    :::info
 
@@ -56,19 +56,19 @@ In this article, you will be able to learn how to connect an external Wiegand de
 
    <Image src='/img/how-to/led_buzzer.png' width='1000' alone />
 
-1. Now go to the user tab, and select a user, in this example the default administrator is selected. Let's click on the <Cmd sid='button.addCard' product='2' /> button on a Credential section to assign a card to this user.
+8. Now go to the user tab, and select a user, in this example the default administrator is selected. Let's click on the <Cmd sid='button.addCard' product='2' /> button on a Credential section to assign a card to this user.
 
    <Image src='/img/how-to/credential.png' width='900' alone />
 
-1. In the <Cmd sid='user.header.card' product='2' /> popup window, please set appropriate Wiegand settings according to the type of card that you will use. The device will scan the card to obtain its card ID information automatically. In our case 26-bit SIA Standard will be used as the card format.
+9. In the <Cmd sid='user.header.card' product='2' /> popup window, please set appropriate Wiegand settings according to the type of card that you will use. The device will scan the card to obtain its card ID information automatically. In our case 26-bit SIA Standard will be used as the card format.
 
    1. Set Registration Option as <Cmd sid='common.registerByCardReader' product='2' />.
 
-   1. Set Device as **Wiegand Reader 2**.
+   2. Set Device as **Wiegand Reader 2**.
 
-   1. Click <Cmd sid='common.readCard' product='2' /> and scan the device with the card.
+   3. Click <Cmd sid='common.readCard' product='2' /> and scan the device with the card.
 
-   1. Click <Cmd sid='button.enroll' product='2' />.
+   4. Click <Cmd sid='button.enroll' product='2' />.
 
       <Image src='/img/how-to/wiegand_card.png' width='500' alone />
 
@@ -80,35 +80,35 @@ In this article, you will be able to learn how to connect an external Wiegand de
 
       :::
 
-1. Go to the Monitoring menu and click on the Real-time log. When you scan cards on the Wiegand reader, you will be able to see that the Wiegand reader sends card information to CoreStation for authentication, and that authentication is successful with the card ID that we registered for the user. You will also be able to hear the Buzzer sound and see LED lights turn to green when scanning the card.
+10. Go to the Monitoring menu and click on the Real-time log. When you scan cards on the Wiegand reader, you will be able to see that the Wiegand reader sends card information to CoreStation for authentication, and that authentication is successful with the card ID that we registered for the user. You will also be able to hear the Buzzer sound and see LED lights turn to green when scanning the card.
 
-   <Image src='/img/how-to/real_time_wiegand.png' width='1000' alone />
+    <Image src='/img/how-to/real_time_wiegand.png' width='1000' alone />
 
-1. Now let's take this a little bit further. Go to the Door menu and click on the <Cmd sid='button.func.addDoor' product='2' /> button. Set its appropriate name (in this example we will call it <Cmd sid='setting.server.fingerprintTemplateOption.suprema' product='2' />).
+11. Now let's take this a little bit further. Go to the Door menu and click on the <Cmd sid='button.func.addDoor' product='2' /> button. Set its appropriate name (in this example we will call it <Cmd sid='setting.server.fingerprintTemplateOption.suprema' product='2' />).
 
-   1. Set the entry device as Wiegand Reader.
+    1. Set the entry device as Wiegand Reader.
 
-   1. Set Door Relay as Relay 2.
+    2. Set Door Relay as Relay 2.
 
-   1. Set <Cmd sid='zone.intrusion.exit' product='2' /> button and Door Sensor to Supervised Inputs 4&5.
+    3. Set <Cmd sid='zone.intrusion.exit' product='2' /> button and Door Sensor to Supervised Inputs 4&5.
 
-   1. Set the Open Time, which will dictate how much time you will have between locking and unlocking when the relay goes ON and OFF.
+    4. Set the Open Time, which will dictate how much time you will have between locking and unlocking when the relay goes ON and OFF.
 
-      <Image src='/img/how-to/door_config.png' width='1000' alone />
+       <Image src='/img/how-to/door_config.png' width='1000' alone />
 
-1. Go back to devices and click on CoreStation. Scroll down and expand the Advanced tab and turn on Supervised Inputs 4&5 as we had set them up for Exit button and Door Sensor. The resistance can stay as 2.2K Ohms, as they are default. When you hit apply you can see that Supervised Inputs 4&5 will turn on their Green LEDs.
+12. Go back to devices and click on CoreStation. Scroll down and expand the Advanced tab and turn on Supervised Inputs 4&5 as we had set them up for Exit button and Door Sensor. The resistance can stay as 2.2K Ohms, as they are default. When you hit apply you can see that Supervised Inputs 4&5 will turn on their Green LEDs.
 
-   :::info
+    :::info
 
-   Refer to the [DM-20 Wiring Examples](../../technical_information/application_note/dm-20-wiring-examples) document to learn why <Cmd sid='device.info.supervisedInput' product='2' /> requires a 2.2k Ohms **circuit resistance**.
+    Refer to the [DM-20 Wiring Examples](../../technical_information/application_note/dm-20-wiring-examples) document to learn why <Cmd sid='device.info.supervisedInput' product='2' /> requires a 2.2k Ohms **circuit resistance**.
 
-   :::
+    :::
 
-   <Image src='/img/how-to/supervised_inputs.png' width='1000' alone />
+    <Image src='/img/how-to/supervised_inputs.png' width='1000' alone />
 
-1. Now go back to the Monitoring menu → Real-Time log. Scan the card on the Wiegand reader. You will now see that not only authentication is successful but also the Door Relay will go ON and OFF, indicating the door is being unlocked and locked. You can also notice this by seeing the red LED turning ON and OFF on Relay 2, as well as the clicking sound that is coming from it. The time delay between unlocking and locking will depend on Open Time that you set in step 11.
+13. Now go back to the Monitoring menu → Real-Time log. Scan the card on the Wiegand reader. You will now see that not only authentication is successful but also the Door Relay will go ON and OFF, indicating the door is being unlocked and locked. You can also notice this by seeing the red LED turning ON and OFF on Relay 2, as well as the clicking sound that is coming from it. The time delay between unlocking and locking will depend on Open Time that you set in step 11.
 
-   <Image src='/img/how-to/door_lock.png' width='1000' alone />
+    <Image src='/img/how-to/door_lock.png' width='1000' alone />
 
 ## Relay work video
 

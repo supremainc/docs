@@ -14,29 +14,29 @@ You can configure One Device Mode with no additional task. You just have to conn
 
 1. Connect a 3rd-party device with a Suprema reader using a Wiegand cable. At this point, the Wiegand input port should be connected in the Suprema reader.
 
-1. Set connection mode to either <Cmd sid='device.rs485.master' product='2' /> or **Default**.
+2. Set connection mode to either <Cmd sid='device.rs485.master' product='2' /> or **Default**.
 
    :::info
 
-   One Device (Legacy) Mode supports all types of devices if the Wiegand input setting is configured. The <Cmd sid='device.rs485.slave' product='2' /> device does not support One Device Mode. Only Master or Default (Standalone) can be supported. 
+   One Device (Legacy) Mode supports all types of devices if the Wiegand input setting is configured. The <Cmd sid='device.rs485.slave' product='2' /> device does not support One Device Mode. Only Master or Default (Standalone) can be supported.
 
    :::
 
-1. Change <Cmd sid='device.info.formatType' product='2' /> into <Cmd sid='common.wiegand' product='2' /> and select the suitable Wiegand format. In addition, select <Cmd sid='device.cardFormat.wiegand' product='2' />.
+3. Change <Cmd sid='device.info.formatType' product='2' /> into <Cmd sid='common.wiegand' product='2' /> and select the suitable Wiegand format. In addition, select <Cmd sid='device.cardFormat.wiegand' product='2' />.
 
    <Image src='/img/how-to/biostar2_one_device_mode_2.png' width='800' alone />
 
-1. In the Advanced Setting, configure **Wiegand Input/Output** into <Cmd sid='device.info.wiegandIn' product='2' /> then select the suitable <Cmd sid='device.card.wiegand.format' product='2' />.
+4. In the Advanced Setting, configure **Wiegand Input/Output** into <Cmd sid='device.info.wiegandIn' product='2' /> then select the suitable <Cmd sid='device.card.wiegand.format' product='2' />.
 
    <Image src='/img/how-to/biostar2_one_device_mode_3.png' width='800' alone />
 
-1. We will test <Cmd sid='common.card' product='2' /> + <Cmd sid='device.info.fingerprint' product='2' /> authentication with these settings.
+5. We will test <Cmd sid='common.card' product='2' /> + <Cmd sid='device.info.fingerprint' product='2' /> authentication with these settings.
 
    1. In Suprema reader, we configure Auth Mode to <Cmd sid='common.card' product='2' /> + <Cmd sid='device.info.fingerprint' product='2' />.
 
       <Image src='/img/how-to/biostar2_one_device_mode_4.png' width='700' alone />
 
-   1. Once you succeed in card authentication on a 3rd-party device, the Wiegand input signal will be sent to the Suprema reader. After that, the Suprema reader requests you to scan fingerprints on it. If you succeeded in scanning fingerprints on the Suprema reader, the below event will happen as if <Cmd sid='common.card' product='2' /> + <Cmd sid='device.info.fingerprint' product='2' /> authentication is generated in one device.
+   2. Once you succeed in card authentication on a 3rd-party device, the Wiegand input signal will be sent to the Suprema reader. After that, the Suprema reader requests you to scan fingerprints on it. If you succeeded in scanning fingerprints on the Suprema reader, the below event will happen as if <Cmd sid='common.card' product='2' /> + <Cmd sid='device.info.fingerprint' product='2' /> authentication is generated in one device.
 
       <Image src='/img/how-to/biostar2_one_device_mode_5.png' width='1000' alone />
 

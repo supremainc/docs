@@ -16,7 +16,7 @@ A flexible shift is a shift in which the employee chooses the time they begin an
 
 * **Lunchtime**: Automatically deducts one (1) hour from worktime.
 
-* <Cmd sid='shift.breakTime' product='2' />: Employees are to punch IN/OUT to record their breaktime.
+* <Cmd sid='shift.breakTime' product='2' />: Employees are to punch IN/OUT to record their break time.
 
 * <Cmd sid='shift.rounding' product='2' />: All worktimes are rounded to 1 min.
 
@@ -24,7 +24,7 @@ A flexible shift is a shift in which the employee chooses the time they begin an
 
 ## Employee Scheduling Example: Company B
 
-1. Go to <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.payCode' product='2' /> and create time code. 
+1. Go to <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.payCode' product='2' /> and create time code.
 
    :::info
 
@@ -32,15 +32,15 @@ A flexible shift is a shift in which the employee chooses the time they begin an
 
    :::
 
-   Before we start designing a schedule plan for this work schedule, we need to check what types of Time Code we need to create. Time Codes are used in attendance management and overtime management to specify at what rate employees' worktime should be calculated for different categories of time worked. If you set time rate as 2, BioStar will double the worktime, if you set time rate as 3, the worktime will be normal worktime multiply by 3.
+   Before we start designing a schedule plan for this work schedule, we need to check what types of pay code we need to create. Pay codes are used in attendance management and overtime management to specify at what rate employees' worktime should be calculated for different categories of time worked. If you set time rate as 2, BioStar will double the worktime, if you set time rate as 3, the worktime will be normal worktime multiply by 3.
 
    For company B, administrator need to create and assign the following Time Codes;
 
    | Time Code Name | Time Code Type | Time Rate | Color | Option |
    | --- | --- | --- | --- | --- |
    | Regular | Attendance Management | 1 | Red | \- |
-   | Overtime 1.5x | Overtime Management | 1.5 | Green | \- |
-   | Overtime Double | Overtime Management | 2 | Yellow | \- |
+   | Overtime 1.5x | Overtime | 1.5 | Green | \- |
+   | Overtime Double | Overtime | 2 | Yellow | \- |
    | Sick Leave | Leave Management | 1 | \- | Worked |
 
    <Image src='/img/how-to/flex_shift_1.png' width='1000' alone />
@@ -55,7 +55,7 @@ A flexible shift is a shift in which the employee chooses the time they begin an
 
    :::
 
-1. Go to <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.shift' product='2' /> and create shift.
+2. Go to <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.shift' product='2' /> and create shift.
 
    :::info
 
@@ -63,7 +63,7 @@ A flexible shift is a shift in which the employee chooses the time they begin an
 
    :::
 
-1. Set Type as <Cmd sid='shift.type.flexible' product='2' />, Day start time as **05:00** and allow <Cmd sid='rule.firstInLastOut' product='2' /> option.
+3. Set Type as <Cmd sid='shift.type.flexible' product='2' />, Day start time as **05:00** and allow <Cmd sid='rule.firstInLastOut' product='2' /> option.
 
    <Image src='/img/how-to/flex_shift_2.png' width='400' alone />
 
@@ -79,9 +79,9 @@ A flexible shift is a shift in which the employee chooses the time they begin an
 
    :::
 
-1. Go to <Cmd sid='shift.options' product='2' /> and select a <Cmd sid='report.regular' product='2' /> Time Code from a dropdown list.
+4. Go to <Cmd sid='shift.options' product='2' /> and select a <Cmd sid='report.regular' product='2' /> Time Code from a dropdown list.
 
-1. Set <Cmd sid='shift.punchInTimeLimit' product='2' /> to 10:00 am. <Cmd sid='shift.punchInTimeLimit' product='2' /> prevent employees from clocking in later than their scheduled shift.
+5. Set <Cmd sid='shift.punchInTimeLimit' product='2' /> to 10:00 am. <Cmd sid='shift.punchInTimeLimit' product='2' /> prevent employees from clocking in later than their scheduled shift.
 
    <Image src='/img/how-to/flex_shift_3.png' width='900' alone />
 
@@ -93,56 +93,56 @@ A flexible shift is a shift in which the employee chooses the time they begin an
 
    :::
 
-1. Go to <Cmd sid='shift.rounding' product='2' /> and set shift unit (min) as **1**.
+6. Go to <Cmd sid='shift.rounding' product='2' /> and set shift unit (min) as **1**.
 
    * Rounding means that worktime are rounded to a specific minutes intervals. We highly recommend using a unit that is even fraction of an hour such as ½ hour (30 minutes) or ¼ hour (15 minutes).
 
    * The point specifies the threshold for rounding up versus rounding down.
 
-1. Go to <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.scheduleTemplate' product='2' /> and set type as <Cmd sid='scheduleTemplate.type.weekly' product='2' />.
+7. Go to <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.scheduleTemplate' product='2' /> and set type as <Cmd sid='scheduleTemplate.type.weekly' product='2' />.
 
    * Schedule template allows you to assign a permanent schedule cycle.
 
    * <Cmd sid='scheduleTemplate.type.daily' product='2' />: Use to assign a schedule for specific number of days (Maximum 31 days).
 
-1. Drag down the schedule into Monday and click <Cmd sid='scheduleTemplate.copyAll' product='2' /> button to copy the schedules. Delete schedule from Saturday and Sunday.
+8. Drag down the schedule into Monday and click <Cmd sid='scheduleTemplate.copyAll' product='2' /> button to copy the schedules. Delete schedule from Saturday and Sunday.
 
    <Image src='/img/how-to/flex_shift_4.png' width='1000' alone />
 
-1. Go to <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='rule.rule' product='2' /> and create new rule.
+9. Go to <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='rule.rule' product='2' /> and create new rule.
 
-1. Select a <Cmd sid='rule.weeklyOvertime' product='2' /> and apply rule as follows;
+10. Select a <Cmd sid='rule.weeklyOvertime' product='2' /> and apply rule as follows;
 
-   * After **40** hour(s), apply **Overtime 1.5x**.
+    * After **40** hour(s), apply **Overtime 1.5x**.
 
-   * After **5** hour(s) of **Overtime 1.5x** apply **Overtime Double**.
+    * After **5** hour(s) of **Overtime 1.5x** apply **Overtime Double**.
 
-   * Max overtime **60** hours.
+    * Max overtime **60** hours.
 
-   * <Cmd sid='rule.overtime' product='2' />: 1x their regular rate for hours less than 40 in a week, 1.5x their regular rate hours between 40 and 45, 2x their regular rate for hours beyond 45 hours in a week and maximum overtime is 60.
+    * <Cmd sid='rule.overtime' product='2' />: 1x their regular rate for hours less than 40 in a week, 1.5x their regular rate hours between 40 and 45, 2x their regular rate for hours beyond 45 hours in a week and maximum overtime is 60.
 
-   <Image src='/img/how-to/flex_shift_5.png' width='700' alone />
+    <Image src='/img/how-to/flex_shift_5.png' width='700' alone />
 
-1. Go to <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='ta.schedule' product='2' /> and create new schedule.
+11. Go to <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='ta.schedule' product='2' /> and create new schedule.
 
-1. Select a <Cmd sid='tab.scheduleTemplate' product='2' /> from a drop down list and click the date on the calendar on which you want the schedule change to start and end. The schedule will take effect from the selected date forward.
+12. Select a <Cmd sid='tab.scheduleTemplate' product='2' /> from a drop down list and click the date on the calendar on which you want the schedule change to start and end. The schedule will take effect from the selected date forward.
 
-1. Assign employees into the schedule. Assign users individually or by user group.
+13. Assign employees into the schedule. Assign users individually or by user group.
 
-   <Image src='/img/how-to/flex_shift_6.png' width='1000' alone />
+    <Image src='/img/how-to/flex_shift_6.png' width='1000' alone />
 
-   :::info
+    :::info
 
-   * Holiday should be created from <Cmd sid='setting.setting' product='2' /> → <Cmd sid='schedule.schedule' product='2' /> → <Cmd sid='schedule.holiday' product='2' />. All holiday created from here will be automatically synchronized to Time Attendance.
+    * Holiday should be created from <Cmd sid='setting.setting' product='2' /> → <Cmd sid='schedule.schedule' product='2' /> → <Cmd sid='schedule.holiday' product='2' />. All holiday created from here will be automatically synchronized to Time Attendance.
 
-   * The employee will remain on the schedule cycle until you change or remove the schedule.
+    * The employee will remain on the schedule cycle until you change or remove the schedule.
 
-   :::
+    :::
 
-1. Go to **Time Attendance setting** and configure T&A devices.
+14. Go to **Time Attendance setting** and configure T&A devices.
 
-   * BioStar 2 will sync events logs of selected devices only.
+    * BioStar 2 will sync events logs of selected devices only.
 
-   * Refer to [How to Configure a T&A Device](ta-device-settings) to configure T&A keys for the device.
+    * Refer to [How to Configure a T&A Device](ta-device-settings) to configure T&A keys for the device.
 
-   <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_7.png' width='1000' alone />
+    <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_7.png' width='1000' alone />

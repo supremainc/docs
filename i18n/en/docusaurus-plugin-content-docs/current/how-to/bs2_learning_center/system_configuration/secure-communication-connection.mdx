@@ -28,9 +28,9 @@ To secure the data that will be transferred between the BioStar 2 server and the
 
 * Add the device to the **BioStar 2 server** → Go to <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.systemSecurity' product='2' /> → <Cmd sid='setting.server.secure.comm.title' product='2' /> → Enable the function <Cmd sid='setting.sever.secure.comm.menu' product='2' /> and click <Cmd sid='button.apply' product='2' />.
 
-   <Image src='/img/how-to/concept.png' width='700' alone />
+  <Image src='/img/how-to/concept.png' width='700' alone />
 
-* For more details, please refer to the following article.
+* For more information, see the following documents.
 
    [How to configure Secure Communication between Device and Server (TLS/SSL)](secure-communication-tls)
 
@@ -48,19 +48,19 @@ Once the <Cmd sid='setting.sever.secure.comm.menu' product='2' /> function have 
 
    1. The BioStar 2 Server sends a request for the connection using a random port to the port of the Suprema device 51211.
 
-   1. When the device receives a connection request, it sends a response using port 51211 to the BioStar 2 Server's random port.
+   2. When the device receives a connection request, it sends a response using port 51211 to the BioStar 2 Server's random port.
 
-   1. The Suprema device is connected to the BioStar 2 server.
+   3. The Suprema device is connected to the BioStar 2 server.
 
-1. If you enable the <Cmd sid='setting.sever.secure.comm.menu' product='2' /> function in BioStar 2, the BioStar 2 Server sends the certificate for secure communication by using its random port to the Suprema device's port 51211 through the existing connection.
+2. If you enable the <Cmd sid='setting.sever.secure.comm.menu' product='2' /> function in BioStar 2, the BioStar 2 Server sends the certificate for secure communication by using its random port to the Suprema device's port 51211 through the existing connection.
 
-1. After completing transferring the certificate, the existing connection between the Suprema device and the BioStar 2 server is temporarily disconnected.
+3. After completing transferring the certificate, the existing connection between the Suprema device and the BioStar 2 server is temporarily disconnected.
 
-1. BioStar 2 server is reconnected with the Suprema device again by using the same sequences of Step 1.
+4. BioStar 2 server is reconnected with the Suprema device again by using the same sequences of Step 1.
 
 :::info
 
-BioStar 2's random port to be used at this time may not be the same as the one used in Step 1. 
+BioStar 2's random port to be used at this time may not be the same as the one used in Step 1.
 
 :::
 
@@ -72,18 +72,18 @@ BioStar 2's random port to be used at this time may not be the same as the one u
 
    1. The Suprema device sends a request for the connection using a random port to the port of the BioStar 2 server 51212.
 
-   1. When the BioStar 2 server receives a connection request, it sends a response using port 51212 to the Suprema device's random port.
+   2. When the BioStar 2 server receives a connection request, it sends a response using port 51212 to the Suprema device's random port.
 
-   1. The Suprema device is connected to the BioStar 2 server.
+   3. The Suprema device is connected to the BioStar 2 server.
 
-1. If you enable the <Cmd sid='setting.sever.secure.comm.menu' product='2' /> function in the BioStar 2, the BioStar 2 Server sends the certificate for secure communication by using its port 51212 to the Suprema device's random port through the existing connection.
+2. If you enable the <Cmd sid='setting.sever.secure.comm.menu' product='2' /> function in the BioStar 2, the BioStar 2 Server sends the certificate for secure communication by using its port 51212 to the Suprema device's random port through the existing connection.
 
-1. After completing transferring the certificate, the existing connection between the Suprema device and the BioStar 2 server is temporarily disconnected.
+3. After completing transferring the certificate, the existing connection between the Suprema device and the BioStar 2 server is temporarily disconnected.
 
-1. The BioStar 2 server is reconnected with the Suprema device again using the same sequences as Step 1. However, at this time of reconnection, the BioStar 2 port to be used is not 51212, but 51213.
+4. BioStar 2 server is reconnected with the Suprema device again by using the same sequences of Step 1. However, at this time of reconnection, the BioStar 2 port to be used is not 51212, but 51213.
 
 :::info
 
-The random port of the Suprema device used at this time may not be the same as the one used in Step 1. 
+The random port of the Suprema device used at this time may not be the same as the one used in Step 1.
 
 :::

@@ -216,74 +216,74 @@ In the scenario below, we will send a custom signal from BioStation A2 Device wh
 
    <Image src='/img/how-to/2xtraining_trigger_action003.png' width='400' alone />
 
-1. Click <Cmd sid='button.func.addTriggerAndAction' product='2' />.
+2. Click <Cmd sid='button.func.addTriggerAndAction' product='2' />.
 
    <Image src='/img/how-to/2xtraining_trigger_action005.png' width='200' alone />
 
-1. Enter a name for this trigger on the <Cmd sid='setting.alert.config.name' product='2' /> textbox.
+3. Enter a name for this trigger on the <Cmd sid='setting.alert.config.name' product='2' /> textbox.
 
-1. Click on the schedule drop box. Click <Cmd sid='button.plusAddSchedule' product='2' />. If you have a pre-configured schedule, you can use that one by selecting it.
+4. Click on the schedule drop box. Click <Cmd sid='button.plusAddSchedule' product='2' />. If you have a pre-configured schedule, you can use that one by selecting it.
 
    <Image src='/img/how-to/2xtraining_trigger_action006.png' width='1000' alone />
 
-1. Configure the schedule as necessary and click <Cmd sid='button.ok' product='2' />. In this case, I would like the trigger to be on all day except for Sunday.
+5. Configure the schedule as necessary and click <Cmd sid='button.ok' product='2' />. In this case, I would like the trigger to be on all day except for Sunday.
 
    <Image src='/img/how-to/2xtraining_trigger_action008.png' width='1000' alone />
 
-1. Now select the newly created schedule on the <Cmd sid='triggerAction.schedule' product='2' /> drop box.
+6. Now select the newly created schedule on the <Cmd sid='triggerAction.schedule' product='2' /> drop box.
 
-1. Select the <Cmd sid='common.door' product='2' /> radio button.
+7. Select the <Cmd sid='common.door' product='2' /> radio button.
 
-1. Select the door this will affect. The BioStation A2 Device is installed on Door 3 in this example.
+8. Select the door this will affect. The BioStation A2 Device is installed on Door 3 in this example.
 
-1. Check <Cmd sid='eventType.21504' product='2' />.
+9. Check <Cmd sid='eventType.21504' product='2' />.
 
-1. Select your device (BioStation A2).
+10. Select your device (BioStation A2).
 
-1. Relay 0 is already used for the door lock so relay 1 will be used for the output.
+11. Relay 0 is already used for the door lock so relay 1 will be used for the output.
 
-   <Image src='/img/how-to/2xtraining_trigger_action010.png' width='1000' alone />
+    <Image src='/img/how-to/2xtraining_trigger_action010.png' width='1000' alone />
 
-1. Click on the <Cmd sid='door.signal' product='2' /> drop down box.
+12. Click on the <Cmd sid='door.signal' product='2' /> drop down box.
 
-1. Click **Add Signal**.
+13. Click **Add Signal**.
 
-1. Fill in the details as desired and click <Cmd sid='button.apply' product='2' />.
+14. Fill in the details as desired and click <Cmd sid='button.apply' product='2' />.
 
-   <Image src='/img/how-to/2xtraining_trigger_action012.png' width='600' alone />
+    <Image src='/img/how-to/2xtraining_trigger_action012.png' width='600' alone />
 
-1. Click on the <Cmd sid='door.signal' product='2' /> drop box and select the signal you just created and click <Cmd sid='button.apply' product='2' />.
+15. Click on the <Cmd sid='door.signal' product='2' /> drop box and select the signal you just created and click <Cmd sid='button.apply' product='2' />.
 
-1. Now when there is a forced door open event, the custom signal is sent to relay 1.
+16. Now when there is a forced door open event, the custom signal is sent to relay 1.
 
-   <Image src='/img/how-to/2xtraining_trigger_action014.png' width='1000' alone />
+    <Image src='/img/how-to/2xtraining_trigger_action014.png' width='1000' alone />
 
 ## Setting Up an Email Alert on BioStar
 
 1. Click <Cmd sid='setting.setting' product='2' /> → <Cmd sid='settings.customInterface.quickAction.triggerAction' product='2' />.
 
-1. Click on your desired trigger.
+2. Click on your desired trigger.
 
-1. On Device / BioStar tab, click **BioStar** and check **BioStar**.
+3. On Device / BioStar tab, click **BioStar** and check **BioStar**.
 
    <Image src='/img/how-to/2xtraining_trigger_action016.png' width='1000' alone />
 
-1. Click on the <IcSet2/> icon on the action tab to setup your email.
+4. Click on the <IcSet2/> icon on the action tab to setup your email.
 
-1. Set up your SMTP. If you are unsure what the settings are, please follow this article.
+5. Set up your SMTP. If you are unsure what the settings are, please follow this article.
 
    [How to Configure SMTP and Test the Recipient Address](https://support.supremainc.com/en/support/solutions/articles/24000081661--biostar-2-how-to-configure-smtp-and-test-the-recipient-address)
 
    <Image src='/img/how-to/how_to_configure_trigger_action_smtp_section.jpg' width='400' alone />
 
-1. Add a <Cmd sid='setting.triggerAction.recipient' product='2' /> and click <Cmd sid='button.apply' product='2' />.
+6. Add a <Cmd sid='setting.triggerAction.recipient' product='2' /> and click <Cmd sid='button.apply' product='2' />.
 
    <Image src='/img/how-to/how_to_configure_trigger_action_received_email_section.jpg' width='400' alone />
 
-1. Now create a forced door open event.
+7. Now create a forced door open event.
 
    <Image src='/img/how-to/2xtraining_trigger_action024.png' width='1000' alone />
 
-1. The administrator will receive an alert email.
+8. The administrator will receive an alert email.
 
    <Image src='/img/how-to/how_to_configure_trigger_action_image.jpg' width='400' alone />

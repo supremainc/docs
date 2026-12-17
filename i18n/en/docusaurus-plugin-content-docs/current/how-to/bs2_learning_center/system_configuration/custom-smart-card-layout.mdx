@@ -4,15 +4,15 @@
 
 * **Affected Products & Versions**:
 
-   * XPass D2 Firmware Version v1.7.1 (Released in April 2023) and above
+  * XPass D2 Firmware Version v1.7.1 (Released in April 2023) and above
 
-   * Device Manager App v1.1.8 (Android, Released in January 2023) and above
+  * Device Manager App v1.1.8 (Android, Released in January 2023) and above
 
 Are you using BioStar 2 software and Suprema devices through integration with 3rd party and needed ways to read smart cards issued by the 3rd party? BioStar 2 version 2.9.4 now supports a Custom Smart Card Layout feature, allowing 3rd party issued smart card to be read.
 
 :::caution
 
-Please be aware that the <Cmd sid='device.batch.customSmartCardLayout' product='2' /> feature only supports reading custom smart cards; issuing (printing) custom smart cards is currently not one of its features. Furthermore, for RS-485 master device without a custom smart card layout feature, the custom smart card reading feature will also not work on the connected slave device. 
+Please be aware that the <Cmd sid='device.batch.customSmartCardLayout' product='2' /> feature only supports reading custom smart cards; issuing (printing) custom smart cards is currently not one of its features. Furthermore, for RS-485 master device without a custom smart card layout feature, the custom smart card reading feature will also not work on the connected slave device.
 
 :::
 
@@ -22,7 +22,7 @@ In BioStar 2 Version 2.9.4, Smart Cards are categorized into two main types. <Cm
 
    Suprema Smart Cards are specifically issued using Suprema Device or through BioStar 2 software containing each user's biometric information.
 
-1. <Cmd sid='device.card.customSmartCard' product='2' />
+2. <Cmd sid='device.card.customSmartCard' product='2' />
 
    Custom Smart Cards, on the other hand, are cards issued by third-party products or systems without biometric data.
 
@@ -44,7 +44,7 @@ Notable feature of Custom Smart Card Layout.
 
 The smart card byte order has been supported since BioStar 2 version 2.8.16. This feature ensures smart card data is read and processed correctly, regardless of the byte order used in the card's data structure. This compatibility feature eliminates potential issues related to byte order mismatches, making it easier to work correctly.
 
-The capability to skip bytes during data reading through byte-skipping settings. This feature is especially useful when specific card data is stored within a larger data block. By defining the number of bytes to skip, retrieving the necessary information from the card, enhances data retrieval efficiency.
+Capability to skip bytes during data reading through byte-skipping settings. This feature is especially useful when specific card data is stored within a larger data block. By defining the number of bytes to skip, retrieving the necessary information from the card, enhances data retrieval efficiency.
 
 <Image src='/img/how-to/how_to_setup_custom_smart_card_layout_1.png' width='700' alone />
 
@@ -58,15 +58,15 @@ Log in to BioStar 2 version 2.9.4 and higher → Devices → Select multiple dev
 
 ## \[Custom Smart Card\] features setup in "BioStar 2 Software → Devices"
 
-1. Login to BioStar 2.
+1. Log in to BioStar 2.
 
-1. Go to Devices.
+2. Go to Devices.
 
-1. Select the device supporting the <Cmd sid='common.customSmartCard' product='2' /> feature.
+3. Select the device supporting the <Cmd sid='common.customSmartCard' product='2' /> feature.
 
-1. <Cmd sid='common.authentication' product='2' /> → <Cmd sid='user.cardType' product='2' />
+4. <Cmd sid='common.authentication' product='2' /> → <Cmd sid='user.cardType' product='2' />
 
-1. Enable Custom Smart Card.
+5. Enable Custom Smart Card.
 
 :::info
 
@@ -78,24 +78,24 @@ The custom smart card feature is set as 'disabled' by default.
 
 ## How to enroll custom smart cards to users in BioStar 2 Version 2.9.4 and above
 
-1. Login to BioStar 2.
+1. Log in to BioStar 2.
 
-1. Go to User.
+2. Go to User.
 
-1. Click on one of the users to add a custom card credential or click on <Cmd sid='button.func.addUser' product='2' /> to create a new user with a custom card credential.
+3. Click on one of the users to add a custom card credential or click on <Cmd sid='button.func.addUser' product='2' /> to create a new user with a custom card credential.
 
-1. <Cmd sid='common.credential' product='2' /> → <Cmd sid='common.card' product='2' /> → <Cmd sid='user.cardType' product='2' /> → <Cmd sid='user.cardEnrol.cardTypeSmart' product='2' />
+4. <Cmd sid='common.credential' product='2' /> → <Cmd sid='common.card' product='2' /> → <Cmd sid='user.cardType' product='2' /> → <Cmd sid='user.cardEnrol.cardTypeSmart' product='2' />
 
-1. Select the device support Custom Smart Card feature.
+5. Select the device support Custom Smart Card feature.
 
    <Image src='/img/how-to/how_to_setup_custom_smart_card_layout_4.png' className='none' width='1000' alone />
 
-1. Registration Option for the custom smart card works the same as enrolling CSN card in BioStar 2 software.
+6. Registration Option for the custom smart card works the same as enrolling CSN card in BioStar 2 software.
 
    :::info
 
    <Cmd sid='common.credential' product='2' /> → <Cmd sid='common.card' product='2' /> → <Cmd sid='user.cardType' product='2' /> → <Cmd sid='user.cardEnrol.cardTypeRead' product='2' />
-   
+
    The read card feature in BioStar 2 can be applied to custom smart cards as well.
 
    * [How to Use Custom Smart Card Layout](https://support.supremainc.com/en/support/solutions/articles/24000087590)

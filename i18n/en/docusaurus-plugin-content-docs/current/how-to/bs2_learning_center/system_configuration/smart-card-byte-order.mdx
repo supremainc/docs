@@ -24,23 +24,23 @@ This function is available only when you match the version of BioStar 2 and the 
 
    * You CANNOT set when the Suprema device is connected as a slave device of another Suprema device.
 
-1. Options are only applicable for Wiegand output and OSDP output.
+2. Options are only applicable for Wiegand output and OSDP output.
 
    * Write Smart Card and Read Card are not affected.
 
-1. Operation according to RS-485 Mode.
+3. Operation according to RS-485 Mode.
 
    * Default, Master, Slave (but connected via Ethernet): Operates according to the device's **Smart Card Output Byte Order** setting.
 
    * When connected to the Slave device of the Suprema device: The Slave transmits the Card ID to the Master device and operates according to the **Smart Card Output Byte Order** setting in the Master device.
 
-1. Operation according to Wiegand Output.
+4. Operation according to Wiegand Output.
 
    * When Output info is Card ID: Operates according to the setting.
 
    * When Output info is User ID: Not influenced.
 
-1. Actions according to the card type.
+5. Actions according to the card type.
 
    * MIFARE, DESFire: Operates according to the **Smart Card Output Byte Order** setting.
 

@@ -6,8 +6,8 @@ It is a tool which helps test and document **REST API** easily.
 
 **Request methods for REST API**
 
-| Type | Explanation |
-|:---:|---|
+| Type | Description |
+| :-: | --- |
 | **GET** | The GET method requests a representation of the specified resource. Requests using GET should only retrieve data. |
 | **POST** | The POST method is used to submit an entity to the specified resource. |
 | **PUT** | The PUT method replaces all current representations of the target resource with the request payload. |
@@ -27,9 +27,9 @@ We provide the information on BioStar 2 API through the Swagger UI so that you c
 
 1. Click **Try it out** button which located in the right upper corner to edit the request body.
 
-1. Enter the values to login BioStar 2.
+2. Enter the values to login BioStar 2.
 
-1. After enter the values, click **Execute** button in below the screen to check the result about response message.
+3. After enter the values, click **Execute** button in below the screen to check the result about response message.
 
    <Image src='/img/how-to/newapi_2.png' width='1000' alone />
 
@@ -71,22 +71,22 @@ You can download the Postman through searching Google.
 
 1. Execute login API in Postman.
 
-1. If you succeed to login, copy the value of **bs-session-id** in the response's headers.
+2. If you succeed to login, copy the value of **bs-session-id** in the response's headers.
 
-1. Select GET in the dropdown list and then enter URL to call retrieving user API.
+3. Select GET in the dropdown list and then enter URL to call retrieving user API.
 
    > `https://192.168.16.35:456/api/users`
 
-1. Select Headers and click **Bulk Edit**.
+4. Select Headers and click **Bulk Edit**.
 
-1. Enter the values such as below:
+5. Enter the values such as below:
 
    * bs-session-id:[You copied value]
 
    * content-type:application/json
 
-1. Click the Send button.
+6. Click the Send button.
 
-1. The response result will be displayed at the bottom of the section.
+7. The response result will be displayed at the bottom of the section.
 
 <YouTube className='fit--content' videoId="QiMGhmbZwug" />
