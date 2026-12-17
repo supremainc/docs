@@ -40,15 +40,17 @@ Modifique los ajustes básicos del dispositivo.
 
 </Xclude>
 
-<Include type={props.type} ref='xpass2'>
+<Include type={props.type} ref='xpass2,xpassd2'>
 
 * <Cmd sid='keypad_use_rf_card_number' product='air' />: Permite que los usuarios ingresen un número de tarjeta RF en el teclado.
 
   :::note
 
-  Esta función es compatible únicamente con el modelo **XP2-GKDPB**, que tiene un teclado.
+  Esta función es compatible únicamente con los modelos **XP2-GKDPB** y **XPD2-GKDB**, que tienen un teclado.
 
   :::
+
+  Para saber cómo acceder usando solo un PIN sin una tarjeta, consulte [Configurar la autenticación con PIN del teclado](troubleshooting-keypad-pin-authentication#configurePinAuthentication).
 
 </Include>
 
@@ -286,15 +288,19 @@ Configure el puerto Supervised Input para que funcione como puerto de entrada y 
 
 * <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />: Agregue métodos de autenticación. Haga clic en <Cmd sid='add_btn' product='air' /> para agregar un método de autenticación.
 
-  * **XP2-MDPB** / **XP2-GDPB**: Solo se pueden seleccionar tarjetas RF como método de autenticación.
+  * **XP2-MDPB** / **XP2-GDPB**: Puede seleccionar únicamente <Cmd sid='card_type_rf' product='air' /> como método de autenticación.
 
-  * **XP2-GKDPB**: Puede usar una combinación de tarjeta RF y PIN como método de autenticación.
+  * **XP2-GKDPB**: Puede combinar <Cmd sid='card_type_rf' product='air' /> y <Cmd sid='device_authentication_2fa_pin' product='air' /> como método de autenticación.
 
 </Include>
 
 <Include type={props.type} ref='xpassd2'>
 
-* <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />: Agregue métodos de autenticación. Haga clic en <Cmd sid='add_btn' product='air' /> para agregar un método de autenticación. Solo se pueden seleccionar tarjetas RF como método de autenticación.
+* <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />: Agregue métodos de autenticación. Haga clic en <Cmd sid='add_btn' product='air' /> para agregar un método de autenticación.
+
+  * **XPD2-MDB** / **XPD2-GDB**: Puede seleccionar únicamente <Cmd sid='card_type_rf' product='air' /> como método de autenticación.
+
+  * **XPD2-GKDB**: Puede combinar <Cmd sid='card_type_rf' product='air' /> y <Cmd sid='device_authentication_2fa_pin' product='air' /> como método de autenticación.
 
 </Include>
 

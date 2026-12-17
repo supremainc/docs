@@ -567,6 +567,7 @@ function createSidebars(preview) {
           items: [
             'platform/biostar_air/troubleshooting-adding-users-in-bulk',
             'platform/biostar_air/troubleshooting-suprema-pass-app',
+            'platform/biostar_air/troubleshooting-keypad-pin-authentication',
             'platform/biostar_air/location-services-issues',
             'platform/biostar_air/video-troubleshooting',
           ]
