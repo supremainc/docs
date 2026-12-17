@@ -247,6 +247,8 @@
   }
   .modal-head h3{margin:0;font-size:16px;font-weight:700;}
   .modal-close{border:none;background:transparent;font-size:20px;color:var(--muted);cursor:pointer;line-height:1;padding:2px 6px;}
+  .modal-yearnav{display:flex;align-items:center;gap:8px;}
+  .modal-yearnav .navbtn{width:28px;height:28px;font-size:16px;}
   .modal-close:hover{color:var(--ink);}
   .modal-body{padding:16px 22px 22px;}
   .modal-body .modal-desc{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.6;}
@@ -626,6 +628,7 @@
         <li><em>공휴일</em>: 2026·2027년 한국 공휴일과 대체공휴일이 달력에 <span class="badge hol" style="display:inline-block;">공휴일명</span>으로 표시되고 날짜가 빨간색이 됩니다(제헌절 7/17 포함). 공휴일에는 코어타임·야근식대 규칙이 적용되지 않습니다.</li>
         <li><em>야간근로수당</em>: 야간(<code>22:00~06:00</code>)에 근무한 시간이 한 달 <code>6시간</code>을 초과하면 그 초과분이 <b>야간근로수당 지급시간</b>으로 요약에 표시됩니다(= 총 야간근로시간 − 6시간). 실 근무시간으로 인정되는 밤 시간은 22:00~23:30까지이며, 그 이후~06:00 근무는 실근무엔 포함되지 않지만 야간근로수당 산정에는 포함됩니다. 자정을 넘겨 근무한 경우 퇴근 시간을 <b>24:00 이후 표기</b>로 입력하세요(예: 익일 01:30 → <code>25:30</code>).</li>
         <li><em>휴일 근무</em>: 주말·공휴일에 한 근무는 기준근로시간에 포함되지 않고 <b>휴일 근무 시간</b>으로 따로 집계됩니다(별도 인정·정산). 휴일근무는 <code>1일 최대 8시간</code>까지만 인정되며, 초과분은 인정되지 않습니다(달력 칸에 <span class="badge core" style="display:inline-block;">8시간 초과 미인정</span> 표시).</li>
+        <li><em>기준근로시간</em>: 2026년까지는 <b>역일 기준</b>((역일수 ÷ 7 × 40) − (평일 공휴일 수 × 8))으로, <b>2027년 1월부터는 근무일수 기준</b>(근무일수 × 8)으로 계산합니다. 근무일수는 평일(월~금)에서 공휴일을 뺀 날 수입니다. 최대근로시간은 두 기간 모두 (역일수 ÷ 7 × 52)입니다.</li>
       </ul>
     </div>
   </details>
@@ -633,21 +636,22 @@
   </main>
   </div>
 
-  <div class="footnote">V3.6</div>
+  <div class="footnote">V3.7</div>
 </div>
 
 <!-- 월별 기준근로시간 모달 -->
 <div class="modal-overlay" id="stdModal" style="display:none;">
   <div class="modal">
     <div class="modal-head">
-      <h3 id="stdModalTitle">월별 기준근로시간</h3>
+      <div class="modal-yearnav">
+        <button class="navbtn" id="stdPrevYear" aria-label="이전 해">‹</button>
+        <h3 id="stdModalTitle">월별 기준근로시간</h3>
+        <button class="navbtn" id="stdNextYear" aria-label="다음 해">›</button>
+      </div>
       <button class="modal-close" id="stdModalClose" aria-label="닫기">✕</button>
     </div>
     <div class="modal-body">
-      <div class="modal-desc">
-        기준근로시간 = (역일수 ÷ 7 × 40) − (평일 공휴일 수 × 8) · 소수점 버림<br>
-        최대근로시간 = (역일수 ÷ 7 × 52) · 소수점 버림
-      </div>
+      <div class="modal-desc" id="stdModalDesc"></div>
       <table class="std-tbl" id="stdTbl"></table>
     </div>
   </div>
@@ -1051,7 +1055,13 @@ function weekdayHolidayCount(year, month){ // 평일(월~금)에 걸린 공휴�
   }
   return c;
 }
+/* 2027.1.1부터 월 기준근로시간 산정 방식 변경 (People팀 공지)
+   - 2026년까지: 역일 기준 (역일수/7 × 40) − (평일 공휴일 수 × 8)
+   - 2027년부터: 근무일수 기준 (근무일수 × 8) */
+const WORKDAY_BASIS_FROM = 2027;
+function usesWorkdayBasis(year){ return year >= WORKDAY_BASIS_FROM; }
 function standardHours(year, month){ // 기준근로시간 (시간 단위, 정수)
+  if(usesWorkdayBasis(year)) return workdaysInMonth(year, month) * 8;
   const days = new Date(year, month+1, 0).getDate();
   const hol = weekdayHolidayCount(year, month);
   return Math.floor(days/7*40 - hol*8);
@@ -1070,7 +1080,9 @@ function workdaysInMonth(year, month){ // 근무일 수 = 평일(월~금) − �
   return c;
 }
 // 빡셈도: 기준근로시간 ÷ 근무일 수가 하루 8시간을 넘으면 '빡셈', 아니면 '보통'
+//  ※ 근무일수 기준(2027~)은 모든 달이 하루 8시간으로 같아 난이도 차이가 없음 → 'even'
 function monthDifficulty(year, month){
+  if(usesWorkdayBasis(year)) return 'even';
   const wd = workdaysInMonth(year, month);
   if(wd <= 0) return 'normal';
   const perDay = standardHours(year, month) * 60 / wd;   // 하루 평균 필요 분
@@ -1398,10 +1410,16 @@ function renderSummary(){
   maxSub.textContent = '최대 ' + mxH + '시간';
 
   // 이번 달 빡셈도 (요약 우측) — '근무 강도' 라벨로 의미를 명확히
+  //  2027년부터는 모든 달이 하루 8시간으로 같아 난이도 배지를 숨김
   const diff = monthDifficulty(curYear, curMonth);
-  summaryDiff.className = 'diff-badge ' + diff;
-  summaryDiff.innerHTML = `<span class="diff-lab">난이도</span>${diff === 'hard' ? '빡셈' : '보통'}`;
-  summaryDiff.title = '기준근로시간 ÷ 근무일 수 = 하루 평균 필요 근무시간. 하루 8시간을 넘으면 빡셈입니다.';
+  if(diff === 'even'){
+    summaryDiff.style.display = 'none';
+  } else {
+    summaryDiff.style.display = '';
+    summaryDiff.className = 'diff-badge ' + diff;
+    summaryDiff.innerHTML = `<span class="diff-lab">난이도</span>${diff === 'hard' ? '빡셈' : '보통'}`;
+    summaryDiff.title = '기준근로시간 ÷ 근무일 수 = 하루 평균 필요 근무시간. 하루 8시간을 넘으면 빡셈입니다.';
+  }
 
   // 남은 실 근무시간 (기준근로시간 기준)
   const leftMin = stdMin - total;
@@ -1900,25 +1918,47 @@ document.getElementById('bulkBtn').addEventListener('click', ()=>{
 const stdModal = document.getElementById('stdModal');
 const stdTbl = document.getElementById('stdTbl');
 const stdModalTitle = document.getElementById('stdModalTitle');
+const stdModalDesc = document.getElementById('stdModalDesc');
+let stdYear = curYear;
 function buildStdTable(year){
+  stdYear = year;
+  const workdayBasis = usesWorkdayBasis(year);
   stdModalTitle.textContent = year + '년 월별 기준근로시간';
-  let html = '<tr><th>월</th><th>역일수</th><th>공휴일<br>(평일)</th><th>근무일 수</th><th>기준근로시간</th><th>최대근로시간</th><th>난이도</th></tr>';
+  stdModalDesc.innerHTML = workdayBasis
+    ? '<b>근무일수 기준</b> (2027.1.1부터 적용)<br>' +
+      '기준근로시간 = 근무일수 × 8<br>' +
+      '최대근로시간 = (역일수 ÷ 7 × 52) · 소수점 버림<br>' +
+      '※ 모든 달이 하루 8시간으로 같아 난이도 차이가 없습니다.'
+    : '<b>역일 기준</b> (2026년까지 적용)<br>' +
+      '기준근로시간 = (역일수 ÷ 7 × 40) − (평일 공휴일 수 × 8) · 소수점 버림<br>' +
+      '최대근로시간 = (역일수 ÷ 7 × 52) · 소수점 버림';
+
+  let html = workdayBasis
+    ? '<tr><th>월</th><th>근무일 수</th><th>기준근로시간</th><th>최대근로시간</th></tr>'
+    : '<tr><th>월</th><th>역일수</th><th>공휴일<br>(평일)</th><th>근무일 수</th><th>기준근로시간</th><th>최대근로시간</th><th>난이도</th></tr>';
   for(let m = 0; m < 12; m++){
     const days = new Date(year, m+1, 0).getDate();
     const hol  = weekdayHolidayCount(year, m);
     const wd   = workdaysInMonth(year, m);
     const std  = standardHours(year, m);
     const mx   = maxHours(year, m);
-    const diff = monthDifficulty(year, m);
     const cur  = (year === curYear && m === curMonth) ? ' class="cur"' : '';
-    html += `<tr${cur}><td class="mon">${m+1}월</td><td>${days}</td><td>${hol}</td>` +
-            `<td class="wd">${wd}일</td>` +
-            `<td class="std">${std}시간</td><td class="mx">${mx}시간</td>` +
-            `<td><span class="diff-dot ${diff}"></span> ${diff === 'hard' ? '빡셈' : '보통'}</td></tr>`;
+    if(workdayBasis){
+      html += `<tr${cur}><td class="mon">${m+1}월</td><td class="wd">${wd}일</td>` +
+              `<td class="std">${std}시간</td><td class="mx">${mx}시간</td></tr>`;
+    } else {
+      const diff = monthDifficulty(year, m);
+      html += `<tr${cur}><td class="mon">${m+1}월</td><td>${days}</td><td>${hol}</td>` +
+              `<td class="wd">${wd}일</td>` +
+              `<td class="std">${std}시간</td><td class="mx">${mx}시간</td>` +
+              `<td><span class="diff-dot ${diff}"></span> ${diff === 'hard' ? '빡셈' : '보통'}</td></tr>`;
+    }
   }
   stdTbl.innerHTML = html;
 }
 function openStdModal(){ buildStdTable(curYear); stdModal.style.display = 'flex'; }
+document.getElementById('stdPrevYear').addEventListener('click', ()=> buildStdTable(stdYear - 1));
+document.getElementById('stdNextYear').addEventListener('click', ()=> buildStdTable(stdYear + 1));
 function closeStdModal(){ stdModal.style.display = 'none'; }
 document.getElementById('stdTableBtn').addEventListener('click', openStdModal);
 document.getElementById('stdModalClose').addEventListener('click', closeStdModal);
