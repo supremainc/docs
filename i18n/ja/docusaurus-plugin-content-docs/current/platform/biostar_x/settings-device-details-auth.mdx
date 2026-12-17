@@ -267,7 +267,7 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
 
 * <Cmd sid='device.info.antiTailgating.label' product='2' />：デバイスカメラの撮影範囲内で2人以上の顔を同時に検知すると、共連れと判断して認証を中断します。
 
-* <Cmd sid='device.info.multiFaceAuth.label' product='2' />：デバイスカメラの撮影範囲内にいる複数のユーザーの顔を順番に認証します。
+* <Cmd sid='device.info.multiFaceAuth.label' product='2' />：デバイスカメラの撮影範囲内にいる複数のユーザーの顔を順番に認証します。 <Anchor id='multiFaceAuth' />
 
   :::note
 
@@ -275,7 +275,11 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
 
   * このオプションを <Cmd sid='common.use' product='2' /> に設定すると、デバイスに設定された <Cmd sid='device.info.authenticationMode' product='2' /> に関係なく、顔認証専用で動作します。
 
-  * このオプションを使用するデバイスでは、<Cmd sid='device.info.tna' product='2' />および<Cmd sid='device.info.serverPrivateMsg' product='2' />機能は使用できません。
+  * このオプションを<Cmd sid='common.use' product='2' />に設定すると、デバイスで勤怠イベントを登録できません。デバイスのホーム画面に勤怠キーが表示されません。 BioStar Xまたはデバイス画面で<Cmd sid='device.info.tnaMode' product='2' />を変更することはできますが、どのモードを選択しても、認証イベントに勤怠イベントは含まれません。
+
+    認証イベントおよび入退室イベントは正常に記録されるため、日次勤務ルールで<Cmd sid='shift.firstInLastOut' product='2' />オプションを有効にすると、出退勤時刻を管理できます。詳細については、<DocLink docId='platform/biostar_x/tna-rule-shift-day#fixed' />を参照してください。
+
+  * このオプションを使用するデバイスでは、<Cmd sid='device.info.serverPrivateMsg' product='2' />機能を使用できません。
 
   :::
 
