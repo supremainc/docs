@@ -1,0 +1,148 @@
+---
+id: user
+title: Utilisateur
+description: Décrit comment enregistrer, modifier, supprimer et gérer les utilisateurs.
+keywords:
+  - Enrôlement
+  - Editer
+  - Supprimer
+  - Gérer
+---
+
+Décrit comment enregistrer, modifier, supprimer et gérer les utilisateurs.
+
+:::info
+
+Lorsque vous utilisez le mode Suprema CLUe, l’enregistrement, la modification et la suppression des utilisateurs sont disponibles uniquement sur le serveur Suprema CLUe, et non sur l’appareil.
+
+:::
+
+## Enregistrement des informations de l’utilisateur {/* #registering-user-information */}
+
+Vous pouvez enregistrer les informations de l’utilisateur, notamment les données d’authentification biométrique.
+
+1. Appuyez sur <Image src='/img/common/ico-menu2.svg' ico alone />, saisissez le mot de passe, puis accédez au menu.
+
+2. Sélectionnez <Cmd sid='ui_166' product='dev' /> → <Image src='/img/common/ico-add2.svg' ico alone /> et définissez les éléments souhaités. Les informations sur l’utilisation des utilisateurs s’affichent.
+
+   <Image src='/img/device/xs2-user-add.png' className='none' />
+
+   * <Image src='/img/common/ico-photo1.svg' ico alone />: Vous pouvez enregistrer une photo de l’utilisateur.
+
+   * **Nom** : Saisissez le nom de l’utilisateur.
+
+   * **ID** : Saisissez un nombre entre 1 et 4294967295 pour enregistrer un ID utilisateur. Si <Cmd sid='ui_168' product='dev' /> est défini sur <Cmd sid='ui_237' product='dev' />, vous pouvez utiliser une combinaison de caractères alphanumériques et de symboles `_` `-` comme ID, avec un maximum de 32 caractères.
+
+   * <Cmd sid='ui_312' product='dev' />: <Badge only>XS2-ODPB, XS2-OAPB</Badge> Vous pouvez enregistrer une empreinte digitale pour l’authentification de l’utilisateur. Appuyez sur <Cmd sid='ui_312' product='dev' /> → <Cmd sid='ui_108' product='dev' /> et suivez les instructions à l’écran pour enrôler une empreinte digitale. Pour enrôler d’autres empreintes digitales, appuyez sur <Image src='/img/common/ico-add2.svg' ico alone />. Pour plus d’informations sur l’enrôlement d’empreintes digitales, reportez-vous à [Enrôlement d’empreintes digitales utilisateur](#enrolling-user-fingerprint).
+
+   * <Cmd sid='ui_323' product='dev' /> : Vous pouvez enrôler une carte pour l’authentification de l’utilisateur. Appuyez sur <Cmd sid='ui_323' product='dev' /> → <Cmd sid='ui_108' product='dev' />, puis scannez la carte pour l’attribuer à l’utilisateur sur l’unité d’authentification par carte RF. Pour enrôler d’autres cartes, cliquez sur <Image src='/img/common/ico-add2.svg' ico alone />.
+
+   * <Cmd sid='ui_040' product='dev' /> : Vous pouvez saisir le code PIN que vous souhaitez utiliser. Appuyez sur <Cmd sid='ui_040' product='dev' /> → <Cmd sid='ui_108' product='dev' /> et saisissez le code PIN que vous souhaitez utiliser. Pour confirmer, saisissez à nouveau le code PIN, puis appuyez sur <Cmd sid='ui_037' product='dev' />. Pour éviter toute fuite d’informations, saisissez un code PIN de 4 à 16 chiffres.
+
+      :::info
+
+      Lors de l'utilisation de la fonction <Cmd sid='ui_128' product='dev' />, saisissez un nombre d'au moins 8 chiffres.
+
+      :::
+
+   * <Cmd sid='ui_172' product='dev' /> : Vous pouvez sélectionner les autorisations à attribuer à l’utilisateur.
+
+      :::info
+
+      Les menus disponibles varient selon le niveau utilisateur défini.
+
+     * <Cmd sid='ui_075' product='dev' /> : Il s’agit d’un niveau utilisateur général, et le menu n’est pas disponible.
+
+     * <Cmd sid='ui_300' product='dev' /> : Vous pouvez utiliser tous les menus.
+
+     * <Cmd sid='ui_194' product='dev' /> : Vous pouvez utiliser les menus <Cmd sid='ui_256' product='dev' />, <Cmd sid='ui_366' product='dev' />, <Cmd sid='ui_280' product='dev' />, <Cmd sid='ui_344' product='dev' />, <Cmd sid='ui_255' product='dev' />.
+
+     * <Cmd sid='ui_171' product='dev' /> : Vous pouvez utiliser les menus <Cmd sid='ui_166' product='dev' />, <Cmd sid='ui_255' product='dev' />.
+
+      :::
+
+   * <Cmd sid='ui_250' product='dev' /> : Vous pouvez définir la durée d’utilisation du compte utilisateur.
+
+   * <Cmd sid='ui_363' product='dev' />: <Badge only>XS2-ODPB, XS2-OAPB</Badge> Sélectionnez cette option pour enregistrer une empreinte digitale de contrainte. Si quelqu’un vous contraint ou si vous devez ouvrir la porte de force, l’authentification avec cette empreinte digitale peut envoyer un signal d’alarme à BioStar X.
+
+   * <Cmd sid='ui_064' product='dev' />: Vous pouvez modifier la méthode d’authentification pour chaque utilisateur.
+
+3. Appuyez sur <Cmd sid='ui_295' product='dev' /> pour terminer l’enregistrement des informations de l’utilisateur.
+
+## Enrôlement des empreintes digitales de l’utilisateur <Badge only>XS2-ODPB, XS2-OAPB</Badge> {/* #enrolling-user-fingerprint */}
+
+1. Appuyez sur <Image src='/img/common/ico-menu2.svg' ico alone />, saisissez le mot de passe, puis accédez au menu.
+
+2. Cliquez sur <Cmd sid='ui_166' product='dev' /> → <Image src='/img/common/ico-add2.svg' ico alone />.
+
+3. Sélectionnez <Image src='/img/common/ico-add-finger-xs2.png' ico alone /> <Cmd sid='ui_312' product='dev' /> → <Cmd sid='ui_108' product='dev' />.
+
+4. Après avoir scanné l’empreinte du doigt à enrôler, scannez à nouveau l’empreinte de ce même doigt.
+
+:::info
+
+* L’enregistrement d’empreintes digitales est disponible uniquement pour les produits XS2-ODPB et XS2-OAPB.
+
+* Placez le doigt suffisamment profondément pour qu’il soit entièrement en contact avec le capteur.
+
+* Placez le centre de l’empreinte digitale au centre du capteur.
+
+* Si un doigt a une coupure ou si l’empreinte digitale est floue, sélectionnez un autre doigt pour l’enrôlement.
+
+* Saisissez avec précision en suivant les instructions à l’écran lors de l’authentification par empreinte digitale.
+
+* Si vous redressez le doigt de sorte que la zone de contact avec le capteur diminue, ou si l’angle du doigt est incorrect, l’authentification par empreinte digitale peut ne pas être effectuée.
+
+:::
+
+## Modification des informations utilisateur
+
+L’utilisateur disposant des droits de gestion des utilisateurs ou l’administrateur peut modifier les informations utilisateur enregistrées. Vous pouvez ajouter l’empreinte digitale ou la carte de l’utilisateur, et modifier le code PIN et les autorisations.
+
+1. Appuyez sur <Image src='/img/common/ico-menu2.svg' ico alone />, saisissez le mot de passe, puis accédez au menu.
+
+2. Cliquez sur <Cmd sid='ui_166' product='dev' /> → <Image src='/img/common/ico-search.svg' ico alone />.
+
+3. Sélectionnez vos critères de recherche. Vous pouvez rechercher des utilisateurs avec <Cmd sid='ui_299' product='dev' />, <Cmd sid='ui_167' product='dev' />, <Cmd sid='ui_253' product='dev' />, <Cmd sid='ui_312' product='dev' />, <Cmd sid='ui_323' product='dev' />.
+
+4. Sélectionnez l’utilisateur à modifier.
+
+5. Modifiez les informations en vous reportant à [Enregistrement des informations utilisateur](#registering-user-information), puis appuyez sur <Cmd sid='ui_037' product='dev' />.
+
+   * Pour supprimer un utilisateur, sélectionnez <Image src='/img/common/ico-delete.svg' ico alone /> et appuyez sur <Cmd sid='ui_037' product='dev' />.
+
+:::info
+
+* La recherche par empreinte digitale est disponible uniquement sur XS2-ODPB et XS2-OAPB.
+
+* <Cmd sid='ui_320' product='dev' /> peut être enregistré sur le serveur Suprema CLUe.
+
+:::
+
+## Supprimer tous les utilisateurs
+
+Vous pouvez supprimer tous les utilisateurs enregistrés en une seule fois.
+
+1. Appuyez sur <Image src='/img/common/ico-menu2.svg' ico alone />, saisissez le mot de passe, puis accédez au menu.
+
+2. Select <Cmd sid='ui_166' product='dev' /> → <Image src='/img/common/ico-delete.svg' ico alone />.
+
+3. Sélectionnez <Cmd sid='ui_303' product='dev' /> pour vérifier, puis appuyez sur <Cmd sid='ui_037' product='dev' />.
+
+4. Pour supprimer tous les utilisateurs, appuyez sur <Cmd sid='ui_367' product='dev' />.
+
+## Afficher l’utilisation des utilisateurs
+
+Vous pouvez voir en un coup d’œil les utilisateurs enregistrés et le nombre de cartes.
+
+1. Appuyez sur <Image src='/img/common/ico-menu2.svg' ico alone />, saisissez le mot de passe, puis accédez au menu.
+
+2. Cliquez sur <Cmd sid='ui_166' product='dev' /> → <Image src='/img/common/ico-info2.svg' ico alone />. Les informations sur l’utilisation des utilisateurs s’affichent.
+
+   <Image src='/img/device/xs2-user-usage.png' />
+
+:::info
+
+Le nombre d’empreintes digitales ne peut être vérifié que sur les produits XS2-ODPB et XS2-OAPB.
+
+:::

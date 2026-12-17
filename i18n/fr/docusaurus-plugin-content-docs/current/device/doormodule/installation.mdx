@@ -1,0 +1,83 @@
+---
+id: installation
+title: Installation
+description: Fournit l’ensemble du processus ainsi que des exemples de connexion nécessaires à l’installation du produit.
+keywords:
+  - Installation
+  - Interface de porte
+  - Equipement
+---
+
+Fournit les procédures d’installation complètes et des exemples de raccordement requis pour l’appareil.
+
+## Utiliser le support
+
+1. Fixez fermement le support à l’aide des vis de fixation à l’emplacement où le produit sera monté.
+
+   :::info
+
+   Si vous installez le produit sur un mur en béton, percez un trou, insérez une cheville en PVC et fixez-la avec une vis de fixation.
+
+   :::
+
+2. Montez le produit sur le support fixé.
+
+   <Image src='/img/device/installation-mounting-bracket-fix-dm20.svg' className='none' width={250} alone />
+
+<PageBreak />
+
+## Utiliser l’entretoise
+
+Fixez fermement le produit à l’emplacement de montage à l’aide d’entretoises et de vis de fixation.
+
+<Image src='/img/device/installation-mounting-spacer-fix-dm20.svg' className='none' width={500} alone />
+
+:::info
+
+Si vous installez le produit sur un mur en béton, percez un trou, insérez une cheville en PVC et fixez-la avec une vis de fixation.
+
+:::
+
+<PageBreak />
+
+{/* ## 전원 연결 */}
+import PowerConnection from "../../common/_device-power-connection.mdx";
+
+<PowerConnection />
+
+<PageBreak />
+
+## Connexion RS-485
+
+<Image src='/img/device/installation-rs485-connection-dm20.png' width='65%' className='none' />
+
+:::info
+
+* Utilisez une paire torsadée AWG24 d’une longueur maximale de 1,2 km pour le câble RS-485.
+
+* Il est recommandé d’utiliser des câbles RS-485 avec une impédance caractéristique de 120 Ω.
+
+* En cas de connexion RS-485 en chaînage (daisy chain), raccordez la résistance de terminaison (120 Ω) aux deux extrémités du chaînage. Si la connexion est effectuée au milieu de la ligne, le niveau du signal diminue et les performances de communication se dégradent. Veillez à la raccorder aux deux extrémités du chaînage.
+
+* Vous pouvez connecter jusqu’à 31 lecteurs de cartes au produit, et jusqu’à 7 dispositifs biométriques peuvent être connectés en combinaison avec 24 lecteurs de cartes.
+
+* Si un XPass ou un XPass 2 est connecté à l’appareil maître, seule l’authentification par carte peut être utilisée.
+
+:::
+
+<PageBreak />
+
+{/* ## 릴레이 연결 */}
+import RelayConnectioin from "../../common/_device-indoor-module-relay-connection.mdx";
+
+<RelayConnectioin />
+
+{/* ## Wiegand 연결 */}
+import WiegandConnection from "../../common/_device-wiegand-connection.mdx";
+
+<WiegandConnection />
+
+{/* ## 출입문 센서 및 퇴실 버튼 연결 */}
+import RtsConnection from "../../common/_device-door-sensor-connection.mdx";
+
+<RtsConnection />

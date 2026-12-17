@@ -1,0 +1,72 @@
+---
+id: references
+title: Références
+description: Guide de référence technique pour la configuration réseau, les paramètres de sécurité et les exigences de conformité de BioStar X.
+---
+
+Ce document fournit des informations de référence technique essentielles pour déployer et sécuriser BioStar X. Retrouvez en un coup d’œil les configurations des ports réseau, les paramètres de sécurité recommandés et les principales exigences de conformité. Consultez la section des ressources externes pour obtenir une assistance supplémentaire et des directives détaillées.
+
+## Ports réseau par défaut de BioStar X
+
+| Service | Objectif | Port(s) par défaut | Notes / Recommandations |
+| --- | --- | --- | --- |
+| Service de passerelle unifiée | HTTPS (accès au système) | 443 | Par défaut pour la connexion administrateur/opérateur. Modifiable via <Cmd>Service Manager</Cmd> → <Cmd>Service Settings</Cmd>. |
+| Service Web principal | HTTPS (interface utilisateur interne) | 5002 | À faire passer de préférence par un proxy sur le port 443 ; limiter l’accès direct. |
+| ^ | CloudNgrok | 52000 | Désactiver si non nécessaire. |
+| ^ | Thrift RPC | 9310 | Limiter aux services de confiance. |
+| Service principal | WebSocket | 9002 | Interne uniquement. |
+| ^ | FastCGI | 9000 | Doit être lié localement. |
+| ^ | API | 9010 | Sécuriser avec TLS et authentification. |
+| Service de coordination | Communication client | 21810 | Interne uniquement. |
+| Serveur principal | Serveur TCP | 51212 | Communications des appareils en **clair** — bloquer si possible. |
+| ^ | Serveur SSL | 51213 | Communications des appareils **à privilégier** (TLS). |
+| ^ | gRPC | 51219 | Communications de service internes uniquement. |
+| Service de cache | Client | 10800 | Équivalent à Redis — ne pas exposer à l’extérieur. |
+| ^ | Communication | 47500 | Interne uniquement. |
+| ^ | Découverte | 47100 | Interne uniquement. |
+
+## Fonctionnalités de sécurité par défaut dans BioStar X
+
+| Fonctionnalité | Emplacement dans l’interface utilisateur | Défaut | Recommandation |
+| --- | --- | --- | --- |
+| Modifier l’identifiant et le mot de passe de connexion administrateur par défaut | <Cmd sid='shell.header.user' /> → Edit Default Admin (`UID:1`) | admin / MDP installateur | À modifier immédiatement après l’installation. |
+| Séparation des accès (rôles) | <Cmd sid='shell.header.user' /> → Sélectionner un utilisateur → <Cmd sid='common.permission' product='2' /> → <Cmd sid='user.accountLevel' product='2' /> | Prédéfinis : <Cmd sid='setting.account.administrator' product='2' />, <Cmd sid='setting.account.userOperator' product='2' />, <Cmd sid='setting.account.monitoringOperator' product='2' /> | Créer des rôles personnalisés selon les besoins. |
+| Stratégie de robustesse des mots de passe | <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.system.security' /> → <Cmd sid='setting.systemSecurity.loginPassword' product='2' /> → <Cmd sid='setting.server.passwordLevel' product='2' /> | <Cmd sid='setting.server.passwordLevelMedium' product='2' /> | Définir sur <Cmd sid='setting.server.passwordLevelStrong' product='2' />, imposer la MFA. |
+| Sécurité des sessions (connexion simultanée) | <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.system.security' /> → <Cmd sid='setting.systemSecurity.sessionSecurity' product='2' /> → <Cmd sid='setting.systemSecurity.useSimultaneousConnection' product='2' /> | <Cmd sid='common.active' product='2' /> | Définir sur <Cmd sid='common.inactive' product='2' /> pour empêcher le partage d’identifiants. |
+| Authentification multifacteur | <Cmd sid='shell.header.user' /> → Sélectionner un utilisateur → <Cmd sid='common.permission' product='2' /> → <Cmd sid='common.fingerprintLogin' product='2' /> | <Cmd sid='common.notUse' product='2' /> | Activer pour les comptes <Cmd sid='setting.account.administrator' product='2' />, <Cmd sid='setting.account.userOperator' product='2' />, <Cmd sid='setting.account.monitoringOperator' product='2' />. |
+| Communication sécurisée avec l'équipement | <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.system.security' /> → <Cmd sid='setting.server.secure.comm.title' product='2' /> → <Cmd sid='setting.sever.secure.comm.menu' product='2' /> | <Cmd sid='common.notUse' product='2' /> | Activer et utiliser le port SSL (51213). |
+| Gestion des clés de hachage des appareils | <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.system.security' /> → <Cmd sid='setting.server.secure.comm.title' product='2' /> → <Cmd sid='setting.server.secure.comm.data_encryption' product='2' /> | <Cmd sid='common.notUse' product='2' /> | Activer pour la protection anti-sabotage dans les déploiements hautement sécurisés. |
+| Sauvegarde système | <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.system.systemBackup' /> | <Cmd sid='common.manual' product='2' /> | Activer <Cmd sid='common.backup.autoBackup' product='2' />. |
+| Intégration de répertoire | <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.directoryIntegration.root' /> | Non configuré | Intégrer à Entra ID ou à Active Directory lorsque disponible. |
+| Paramètres des journaux (rétention et niveaux) | <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.server.root' /> → <Cmd sid='setting.menu.server.server' /> | <Cmd sid='setting.server.logRetainDays' product='2' /> : 60 jours<br /><Cmd sid='setting.server.logLevel' product='2' /> : <Cmd sid='setting.server.logLevel.info' product='2' /> | Ajuster selon les exigences de conformité. Transférer vers le SIEM. |
+| Chiffrer les données personnelles dans la base de données | <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.system.security' /> → <Cmd sid='setting.server.secure.comm.title' product='2' /> → <Cmd sid='setting.sever.secure.comm.encrypt.db' product='2' /> | <Cmd sid='common.notUse' product='2' /> | Activer en production. |
+| Stocker l’image du visage | <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.server.server' /> → <Cmd sid='settings.expertSettings.enableButton' product='2' /> → <Cmd sid='settings.expertSettings.detail.storeVisualFaceImageOptionLabel' product='2' /> | <Cmd sid='common.use' product='2' /> | Désactiver sauf justification. |
+
+## Cartographie de conformité (vue rapide)
+
+<div className='table-fixed'>
+
+| Contrôle de sécurité | Domaines de conformité pris en charge |
+| --- | --- |
+| Chiffrement de la base de données (PII, biométrie) | RGPD, CCPA, ISO 27001 |
+| Rétention et transfert des journaux système | ISO 27001, PCI-DSS |
+| MFA pour les comptes d’administrateur/d’opérateur | NIST 800-63, ISO 27001 |
+| Communications sécurisées avec les appareils (TLS) | RGPD, ISO 27001 |
+| Fonctionnalité de sauvegarde et de restauration | ISO 27001, SOC 2 |
+| Intégration d’annuaire (Entra ID / Active Directory) | SOX, ISO 27001, SOC 2 |
+
+</div>
+
+## Références externes
+
+* [Base de connaissances Suprema – Communication sécurisée avec l’appareil](https://kb.supremainc.com/knowledge/doku.php?id=en:how_to_configure_secure_communication_between_device_and_server_tls_ssl)
+
+* [Base de connaissances Suprema – Gestion du Hashkey de l’appareil](https://kb.supremainc.com/knowledge/doku.php?id=en:how_to_manually_manage_server_device_encryption_key)
+
+* [Base de connaissances Suprema – Importer/exporter les journaux de l’appareil via USB](https://kb.supremainc.com/knowledge/doku.php?id=en:how_to_import_export_user_log_between_biostar_2_and_suprema_reader_using_usb_memory)
+
+* [Base de connaissances Suprema – Guide de mise à niveau du firmware USB de BioEntry W3](https://kb.supremainc.com/knowledge/lib/exe/fetch.php?media=en:bew3_usb_fw_upgrade_en.pdf)
+
+* [Base de connaissances Suprema – Comment configurer Secure Tamper](https://kb.supremainc.com/knowledge/doku.php?id=en:how_to_configure_secure_tamper)
+
+* [Microsoft – Windows Security Compliance Toolkit](https://learn.microsoft.com/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10)

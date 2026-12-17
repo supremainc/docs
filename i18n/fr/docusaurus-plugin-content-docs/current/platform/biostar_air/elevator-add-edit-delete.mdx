@@ -1,0 +1,112 @@
+---
+id: elevator-add-edit-delete
+title: Gérer les ascenseurs
+description: Configurez le contrôle d’accès des ascenseurs pour gérer l’accès à chaque étage. Connectez le module OM-120 à l’appareil, configurez les relais des boutons d’étage et gérez les calendriers d’accès.
+keywords:
+  - Ascenseur
+  - Contrôle d’accès par étage
+  - OM-120
+  - BioStar Air
+---
+
+Pour configurer le contrôle d’accès des ascenseurs, connectez d’abord le module OM-120 à l’appareil de contrôle d’accès. Définissez ensuite le nom et le numéro de relais de chaque étage, puis limitez les horaires d’accès par étage à l’aide de calendriers afin d’améliorer la sécurité.
+
+## Prérequis
+
+Respectez les exigences suivantes pour activer la fonctionnalité de contrôle d’accès des ascenseurs.
+
+* [Module Suprema OM-120](https://supremainc.com/en/hardware/pd_om-120.asp) : chaque module prend en charge jusqu’à 12 étages. La connexion de jusqu’à 12 modules OM-120 à un seul appareil de contrôle d’accès permet de prendre en charge jusqu’à 144 étages.
+
+* Un appareil compatible avec BioStar Air pouvant se connecter à l’OM-120 est requis.
+
+* Un câblage approprié vers le panneau de commande de l’ascenseur est requis. Pour les détails de câblage, contactez le fabricant de l’ascenseur.
+
+* Les calendriers d’accès par étage priment, et les paramètres de jours fériés peuvent remplacer les règles d’accès normales.
+
+## Connecter des appareils et des modules
+
+1. Cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur l’appareil de contrôle d’accès équipé d’un module OM-120 dans la liste des appareils.
+
+3. Dans la section <Cmd sid='module_found_slots_title' product='air' />, cliquez sur <Cmd sid='add_btn' product='air' />.
+
+   <Image src='/img/air/bsair-elevator-mng-device-modules.png' />
+
+4. Sélectionnez le module OM-120 connecté à l’appareil, puis cliquez sur <Cmd sid='save_btn' product='air' />.
+
+## Enregistrer les ascenseurs
+
+1. Cliquez sur <Cmd sid="elevator_menu" product="air" /> → <Cmd sid="elevators_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur <Cmd sid="elevators.add_elevator_btn" product="air" /> en haut à droite de l’écran.
+
+   <Image src='/img/air/bsair-elevator-mng.png' />
+
+3. Lorsque le panneau <Cmd sid="add_elevator.title" product="air" /> apparaît, saisissez <Cmd sid="add_elevator.device_info.field1" product="air" /> et <Cmd sid="add_elevator.device_info.field2" product="air" /> (facultatif).
+
+   <Image src='/img/air/bsair-elevator-mng-add.png' />
+
+4. Dans la section <Cmd sid='add_elevator.assign_device_and_modules.title' product='air' />, sélectionnez l’appareil et le module pour l’authentification d’accès.
+
+   * <Cmd sid='add_elevator.assign_device_and_modules.field1' product='air' />: Sélectionnez le dispositif pour l’authentification d’accès.
+
+      :::caution
+
+      Si le dispositif n’apparaît pas dans la liste, assurez-vous qu’il a été attribué à une porte. Un dispositif ne peut pas être attribué à la fois à une porte et à un ascenseur.
+
+      :::
+
+   * <Cmd sid='add_elevator.assign_device_and_modules.field2' product='air' /> : sélectionnez le module OM-120 qui contrôlera le relais du bouton d’étage de l’ascenseur.
+
+   * <Cmd sid="add_elevator.assign_device_and_modules.field3" product="air" />: Définissez la durée pendant laquelle le bouton d’étage reste actif une fois l’authentification terminée. Passé ce délai, le relais n’envoie plus de signal au bouton d’étage.
+
+5. Dans la section <Cmd sid='add_elevator.floors_configuration.title' product='air' />, saisissez le nombre d’étages à contrôler, puis cliquez sur <Cmd sid='add_elevator.floors_configuration.apply_btn' product='air' />.
+
+6. Définissez le nom, le numéro de relais et le calendrier de chaque étage.
+
+   <Image src='/img/air/bsair-elevator-mng-add-config-floor.png' alone caption />
+
+   * <Cmd sid='add_elevator.floors_configuration.floors_table.column1' product='air' /> : saisissez le nom de l’étage. Utilisez des noms facilement identifiables tels que 1F, Hall ou Étage des conférences.
+
+   * <Cmd sid='add_elevator.floors_configuration.floors_table.column2' product='air' /> : sélectionnez la sortie de relais correspondant à chaque bouton d’étage sur le panneau de commande de l’ascenseur.
+
+   * <Cmd sid='add_elevator.floors_configuration.floors_table.column3' product='air' /> : définissez le calendrier d’accès à chaque étage. Par exemple, limitez l’accès à l’étage de maintenance en dehors des heures de travail.
+
+7. Cliquez sur <Cmd sid='save_btn' product='air' /> pour enregistrer les paramètres de l’ascenseur et finaliser son enregistrement.
+
+:::info
+
+* Chaque module OM-120 prend en charge jusqu’à 12 étages. Connectez plusieurs modules OM-120 en cascade pour étendre la prise en charge jusqu’à 144 étages.
+
+* Dans la section <Cmd sid='add_elevator.floors_configuration.title' product='air' />, cliquez sur <IcAirRemove title='Delete' /> pour supprimer un étage.
+
+* Pour plus d’informations sur l’enregistrement des horaires, consultez <DocLink docId='platform/biostar_air/manage-schedule' />.
+
+:::
+
+## Modifier les ascenseurs
+
+Suivez ces étapes pour modifier les détails ou les paramètres d’un ascenseur enregistré.
+
+1. Cliquez sur <Cmd sid="elevator_menu" product="air" /> → <Cmd sid="elevators_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Dans la liste, cliquez sur l’ascenseur à modifier. Sinon, cochez la case de l’ascenseur et cliquez sur <IcAirEdit title='Edit' /> en haut de la liste.
+
+3. Lorsque le panneau <Cmd sid='edit_elevator.title' product='air' /> apparaît, modifiez les informations nécessaires ou ajustez les paramètres.
+
+   <Image src='/img/air/bsair-elevator-mng-edit.png' />
+
+4. Cliquez sur <Cmd sid='save_btn' product='air' /> pour enregistrer les modifications.
+
+## Supprimer les ascenseurs
+
+Suivez ces étapes pour supprimer un ascenseur enregistré.
+
+1. Cliquez sur <Cmd sid="elevator_menu" product="air" /> → <Cmd sid="elevators_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cochez la case de l’ascenseur à supprimer dans la liste. Sélectionnez un ou plusieurs ascenseurs.
+
+3. Cliquez sur <IcAirRemove title='Delete' /> en haut de la liste.
+
+4. Lorsqu’un message d’avertissement s’affiche, cliquez sur <Cmd sid='btn_yes' product='air' />.

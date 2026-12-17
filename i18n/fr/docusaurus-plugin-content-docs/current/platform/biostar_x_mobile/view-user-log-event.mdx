@@ -1,0 +1,80 @@
+---
+id: view-user-log-event
+title: Afficher les événements du journal de l’utilisateur
+description: Vous pouvez consulter les événements du journal d’un utilisateur pour vérifier son historique d’accès.
+keywords:
+  - Utilisateur
+  - Événements du journal
+---
+
+Consultez l’historique d’accès d’un utilisateur pour détecter des accès anormaux ou des accès en dehors des horaires autorisés. Filtrez les événements du journal pour trouver facilement l’historique correspondant à une période et un emplacement donnés.
+
+## Consulter l’historique d’accès d’un utilisateur
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-user-log-event.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+1. Sur l’écran d’accueil de l’application, appuyez sur <Cmd>USER</Cmd>.
+
+   :::note
+
+   Vous pouvez également y accéder via le menu latéral. Appuyez sur <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>User</Cmd>.
+
+   :::
+
+2. Dans la liste des utilisateurs, appuyez sur l’utilisateur dont vous souhaitez consulter les événements du journal.
+
+3. Dans les détails de l’utilisateur, appuyez sur <IcAppLog title='Log' width='20px' height='20px' /> en haut à droite.
+
+4. Dans <Cmd>Event Log</Cmd>, vous pouvez consulter l’historique d’accès de l’utilisateur.
+
+   <Image src='/img/mobile/bsx-mobile-app-user-log-filter.png' width='252px' alone />
+
+Les événements du journal les plus récents s’affichent en premier, et vous pouvez consulter l’emplacement d’accès et les détails de l’événement.
+
+</Column>
+</Columns>
+
+## Filtrer les événements du journal
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-user-log-event-filter.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+Vous pouvez filtrer les événements du journal d’un utilisateur selon diverses conditions, comme la date et l’heure, le type d’événement et l’emplacement d’accès.
+
+1. Appuyez sur <IcAppLogFiltered title='Filter' width='20px' height='20px' /> en haut à droite de l’écran Event Log.
+
+2. Lorsque les critères de filtre apparaissent, définissez les critères souhaités.
+
+   * <Cmd>Period</Cmd>: Définissez la période pendant laquelle l’événement du journal s’est produit.
+
+   * <Cmd>Time</Cmd>: Définissez l’heure à laquelle l’événement du journal s’est produit.
+
+   * <Cmd>Event</Cmd>: Sélectionnez le type d’événement du journal. Par exemple, sélectionnez l’authentification d’accès réussie ou l’authentification d’accès échouée.
+
+   * <Cmd>User</Cmd>: Consultez les événements du journal pour des utilisateurs autres que l’utilisateur actuel.
+
+   * <Cmd>Device</Cmd>: Sélectionnez l’appareil sur lequel l’événement du journal s’est produit.
+
+   * <Cmd>Door</Cmd>: Sélectionnez la porte où l’événement du journal s’est produit.
+
+3. Pour filtrer les événements du journal selon les critères sélectionnés, appuyez sur <Cmd>Apply</Cmd>.
+
+:::info
+
+Pour réinitialiser les conditions de filtrage, appuyez sur <IcAppLogFiltered title='Filtré' width='20px' height='20px' /> → <IcAppReset title='Réinitialiser' width='20px' height='20px' /> dans le coin supérieur droit de l’écran.
+
+:::
+
+</Column>
+</Columns>

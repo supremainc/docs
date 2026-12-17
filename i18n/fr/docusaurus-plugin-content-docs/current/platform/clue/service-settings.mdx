@@ -1,0 +1,81 @@
+---
+id: service-settings
+title: Configurer les services
+description: Découvrez comment sélectionner et configurer un type de service d’accès dans un groupe Place CLUe.
+---
+
+Définissez la méthode de service d’accès pour chaque groupe Place. Les Places enfants héritent automatiquement du type de service et des identifiants configurés pour le groupe Place ; vous n’avez donc pas besoin de configurer chaque Place séparément.
+
+CLUe prend en charge deux méthodes de service d’accès.
+
+* <Cmd sid='vendor' product='clue' className='bold' /> : Méthode qui demande l’approbation d’accès à un client via une API externe.
+
+* <Cmd sid='membership' product='clue' className='bold' /> : Méthode dans laquelle CLUe contrôle l’accès de manière autonome, sans intégration externe.
+
+Cliquez sur <Cmd sid='service' product='clue' /> dans la barre latérale gauche des paramètres du groupe Place.
+
+<ProdImg src='/img/clue/clue-basic-setup-services.png' alt='Services' />
+
+## Configurer <Cmd sid='vendor' product='clue' className='normal' />
+
+La méthode <Cmd sid='vendor' product='clue' className='bold' /> appelle une API client externe avant le déverrouillage de la porte afin de décider d’autoriser ou non l’accès. Elle prend en charge les codes QR et l’authentification faciale.
+
+### Méthode QR
+
+Lorsqu’un utilisateur scanne un code QR, le serveur CLUe appelle l’API client et obtient directement la décision d’accès. Sélectionnez l’une des deux méthodes suivantes selon le type de code QR que vous utilisez.
+
+* **CLUe QR** : Un code QR dynamique émis directement par CLUe.
+
+* **Customer QR** : Sélectionnez cette option lorsque le client génère et gère ses propres codes QR.
+
+<ProdImg src='/img/clue/clue-basic-setup-qr-code.png' alone caption='QR Case' />
+
+### Méthode d’authentification faciale
+
+Si vous utilisez l’authentification faciale, n’enrôlez que l’image du visage. Le serveur CLUe extrait le gabarit et le synchronise avec l’appareil. Si la correspondance faciale réussit, CLUe décide d’autoriser ou non l’accès via l’API client, comme pour la méthode QR. Pour plus d’informations sur l’enrôlement des utilisateurs pour l’authentification faciale, consultez la [documentation de l’API CLUe](../../developer/clue?api=create-user-enroll-face).
+
+<ProdImg src='/img/clue/clue-basic-setup-face.png' alone caption='Face Case' />
+
+### Configurer le code de vérification client
+
+Pour utiliser la méthode <Cmd sid='vendor' product='clue' className='bold' />, indiquez où et comment le serveur CLUe appelle l’API client ou partenaire, ainsi que le code de vérification client.
+
+<ProdImg src='/img/clue/clue-basic-setup-access-service-verify.png' alt='Access Service Verify' />
+
+Le code <Cmd sid='vendor' product='clue' className='normal' /> est un format de code que l’équipe Suprema CLUe développe et teste à l’avance pour déterminer quelle API client appeler. Après avoir saisi ce code, le système appelle automatiquement l’API pour chaque méthode d’authentification dans les Places enfants sans paramètres supplémentaires, et contrôle l’accès en fonction des valeurs de réponse spécifiées.
+
+:::note
+
+**Comment obtenir un code de vérification client**
+
+L’équipe CLUe gère ces codes séparément afin que les codes d’autres clients ne soient pas divulgués. L’équipe CLUe génère des codes de vérification client séparément après examen des spécifications de l’API. Contactez directement l’équipe CLUe pour plus de détails.
+
+:::
+
+## Configurer <Cmd sid='membership' product='clue' className='normal' />
+
+La méthode <Cmd sid='membership' product='clue' className='bold' /> permet au système CLUe de décider du contrôle d’accès de manière autonome, sans intervention d’un client externe ou d’un tiers. Vous pouvez également utiliser cette méthode lorsque vous utilisez CLUe uniquement via le portail web ou l’application mobile.
+
+<Image src='/img/clue/clue-basic-setup-membership-setup.png' alt='Membership setup' alone />
+
+<Image src='/img/clue/clue-basic-setup-membership-setup-web-mobile.png' alt='Membership setup web and mobile' alone />
+
+Avec le paramètre <Cmd sid='membership' product='clue' />, vous pouvez sélectionner les identifiants à appliquer aux Places enfants.
+
+<ProdImg src='/img/clue/clue-basic-setup-access-service-membership.png' alt='Access Service Membership' />
+
+:::note
+
+**Une Place peut-elle utiliser des paramètres différents de ceux de son groupe de Places ?**
+
+Oui, vous pouvez définir la méthode d’authentification sur la page des paramètres de la Place. Cependant, vous ne pouvez pas changer la méthode d’accès de <Cmd sid='membership' product='clue' /> à <Cmd sid='vendor' product='clue' />, ni inversement. Ainsi, si des clients d’un même groupe de Places ont besoin de méthodes d’accès différentes, nous vous recommandons de créer un groupe de Places distinct pour chaque cas d’usage.
+
+:::
+
+<NextStep>
+<NextItem to='customer-api-integration'>
+
+Découvrez comment enregistrer une API client dans un groupe de Places CLUe et l’associer à des identifiants afin d’intégrer les décisions d’accès du client au contrôle d’accès CLUe.
+
+</NextItem>
+</NextStep>

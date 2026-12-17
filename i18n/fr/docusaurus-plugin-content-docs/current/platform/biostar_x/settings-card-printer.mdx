@@ -1,0 +1,222 @@
+---
+id: settings-card-printer
+title: Imprimer des cartes
+description: Intégrez BioStar X à cardPresso pour imprimer des cartes avec le design de votre choix.
+keywords:
+  - cardPresso
+  - imprimante de cartes
+---
+
+Intégrez **BioStar X** à cardPresso pour imprimer des cartes avec le design de votre choix. cardPresso est un logiciel professionnel de conception et d’impression de cartes. cardPresso vous permet de créer différents modèles de cartes et d’y disposer les informations utilisateur.
+
+## Avant de commencer
+
+Pour utiliser la fonction d’impression de cartes de **BioStar X**, installez cardPresso et connectez-le à **BioStar X**. Une licence cardPresso édition XXL est requise pour utiliser la fonction de serveur d’impression Web dans cardPresso.
+
+:::info
+
+* Pour plus d’informations sur les types de licence du programme cardPresso, consultez le [lien suivant](https://www.cardpresso.com/cardpresso-software/editions/).
+
+* La fonction de serveur d’impression Web est prise en charge uniquement sur les systèmes d’exploitation Windows.
+
+:::
+
+### Installer et configurer cardPresso {/* #installing-configuring-cardPresso */}
+
+Pour installer cardPresso et configurer le serveur d’impression Web, suivez les étapes ci-dessous. 
+
+:::note
+
+Selon la version installée, le chemin de menu ou l’écran peut varier.
+
+:::
+
+1. Téléchargez la dernière version de cardPresso correspondant au système d’exploitation du PC utilisé comme serveur d’impression Web depuis [cardPresso Download](https://www.cardpresso.com/downloads-cp). 
+
+2. Installez le programme et activez la licence délivrée par cardPresso.
+
+3. Exécutez cardPresso, puis créez un modèle de carte.
+
+   <Image src='/img/common/cardpresso-new-card-template.png' alone caption />
+
+4. Enregistrez le modèle de carte que vous avez créé à l’emplacement de votre choix sur le serveur sur lequel **BioStar X** est installé. (par exemple, *C:\template\example.card*)
+
+5. Cliquez avec le bouton droit sur le bureau du PC sur lequel cardPresso est installé, puis cliquez sur **Nouveau** → **Raccourci** dans le menu contextuel. {/* New → Shortcut */}
+
+6. Saisissez ce qui suit dans le champ **Emplacement de l’élément**, puis cliquez sur **Suivant**.
+
+   ```
+   "C:\Program Files (x86)\cardPresso\cardPresso.exe" /PRINTSERVER
+   ```
+
+   <Image src='/img/cardpresso-print-server-short-cut.png' width={400} />
+
+   :::note
+
+   Le chemin d’installation de cardPresso peut varier selon l’environnement d’installation. Après avoir confirmé l’emplacement d’installation de cardPresso, mettez à jour le chemin ci-dessus en conséquence.
+
+   :::
+
+7. Saisissez un nom pour le raccourci, puis cliquez sur **Terminer**.
+
+8. Double-cliquez sur le raccourci du serveur d’impression Web cardPresso sur le bureau pour l’exécuter.
+
+9. Lorsque la fenêtre du serveur d’impression web de cardPresso s’affiche, cliquez sur **Paramètres**.
+
+   <Image src='/img/biostarx-settings-card-printer-installation2.png' />
+
+   * **Address**: Saisissez l’adresse IP du PC qui exécute le serveur d’impression Web.
+
+   * **Port**: Le numéro de port que cardPresso utilise pour recevoir les demandes d’impression.
+
+   * **Groupes d’utilisateurs autorisés** : Sélectionnez le groupe d’utilisateurs autorisé à accéder au serveur d’impression Web.
+
+10. Une fois les paramètres configurés, cliquez sur **Enregistrer**.
+
+11. Cliquez sur <Image src='/img/common/ico-card-printer-play.png' ico alone /> dans l’angle inférieur droit de l’écran pour démarrer le service. Si le paramétrage est correct, l’icône devient <Image src='/img/common/ico-card-printer-stop.png' ico alone /> et le message **listen OK** s’affiche.
+
+    <Image src='/img/biostarx-settings-card-printer-installation3.png' />
+
+    :::note
+
+    Ne fermez pas la fenêtre avant la fin de l’impression des cartes.
+
+    :::
+
+## Connecter cardPresso à BioStar X
+
+Pour connecter cardPresso à **BioStar X**, configurez-le comme indiqué ci-dessous.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.credential.root' /> → <Cmd sid="setting.menu.cardPrinter.root" /> dans la barre latérale gauche.
+
+3. Définissez <Cmd sid="common.cardPrinter.cardpressoSetting" product='2' /> sur <Cmd sid="common.use" product='2' />, puis renseignez chaque champ.
+
+   <Image src='/img/biostarx-settings-card-printer.png' className='none' />
+
+   * <Cmd sid="common.cardPrinter.id" product='2' /> : Saisissez l’identifiant de connexion cardPresso. (par défaut : ADMIN)
+
+   * <Cmd sid="common.cardPrinter.password" product='2' /> : Saisissez le mot de passe de connexion cardPresso. (par défaut : admin)
+
+   * <Cmd sid="common.cardPrinter.ipAddress" product='2' /> : Saisissez l’adresse IP du PC sur lequel s’exécute le serveur d’impression Web.
+
+   * <Cmd sid="common.cardPrinter.ipAddressPort" product='2' /> : Affiche le numéro de port que cardPresso utilise pour recevoir les opérations d’impression.
+
+   * <Cmd sid="common.cardPrinter.printerName" product='2' /> : Saisissez le nom de l’imprimante à utiliser comme imprimante de cartes. Vous pouvez le trouver dans le **Panneau de configuration** de Windows → **Périphériques et imprimantes**.
+
+   * <Cmd sid="common.cardPrinter.cardTemplate" product='2' />: Cliquez sur <Cmd sid="button.plusAdd" product='2' /> pour ajouter un <Cmd sid="common.cardPrinter.cardTemplate" product='2' />. Dans le champ <Cmd sid="setting.server.card_template.configure.th.name" product='2' />, saisissez le chemin complet incluant le nom et l’extension du fichier de modèle de carte.
+
+     * Le nom du fichier de modèle de carte peut contenir des lettres, des chiffres et des caractères spéciaux.
+
+     * Jusqu’à 20 modèles de carte sont pris en charge.
+
+     * Exemple de chemin : C:\template\example.card
+
+   * <Cmd sid="common.cardPrinter.printTestLabel" product='2' /> : Effectue une impression de test du modèle de carte.
+
+4. Une fois la configuration terminée, cliquez sur <Cmd sid="button.apply" product='2' />.
+
+## Effectuer une impression de test du modèle de carte
+
+Vous pouvez effectuer une impression de test d’un modèle de carte avec les informations de l’administrateur.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.credential.root' /> → <Cmd sid="setting.menu.cardPrinter.root" /> dans la barre latérale gauche.
+
+3. Sélectionnez le modèle de carte que vous souhaitez imprimer, puis cliquez sur <Cmd sid="common.cardPrinter.testPrint" product='2' />.
+
+   <Image src='/img/biostarx-settings-card-printer1.png' className='none' />
+
+4. Un modèle de carte contenant les informations de l’administrateur est imprimé.
+
+## Imprimer des modèles de carte par utilisateur {/* #printing-card-template-per-user */}
+
+Vous pouvez imprimer des cartes à l’aide de modèles de carte contenant les informations propres à chaque utilisateur.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.user' />.
+
+2. Cliquez sur <Cmd sid='team.user.dialog.newUser' /> en haut à droite de l’écran. La fenêtre <Cmd sid='team.user.dialog.newUser' /> s’affiche.
+
+3. Remplissez le formulaire et cliquez sur <Cmd sid="button.printCard" product='2' />.
+
+   * Les informations utilisateur peuvent contenir des lettres de l’alphabet anglais, des chiffres et des caractères spéciaux.
+
+   <Image src='/img/biostarx-settings-card-printer-user.png' />
+
+4. Sélectionnez le modèle de carte que vous souhaitez imprimer et cliquez sur <Cmd sid="common.cardPrinter.print" product='2' />.
+
+   <Image src='/img/biostarx-settings-card-printer-user1.png' className='none' />
+
+5. Lorsque la fenêtre contextuelle demandant si vous souhaitez imprimer la carte s’affiche, cliquez sur <Cmd sid="common.cardPrinter.ok" product='2' />.
+
+   <Image src='/img/biostarx-settings-card-printer-user2.png' className='none' />
+
+Un nouvel utilisateur est créé et une carte est imprimée à l’aide d’un modèle de carte contenant les informations utilisateur.
+
+## Ajouter des champs utilisateur personnalisés {/* #adding-custom-user-fields */}
+
+Vous pouvez imprimer une carte à l’aide d’un modèle de carte auquel ont été ajoutés des champs utilisateur personnalisés.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.server.server' />.
+
+3. Dans la section <Cmd sid='setting.server.userDeviceManagement' product='2' />, cliquez sur <Cmd sid="button.plusAdd" product='2' /> dans <Cmd sid="setting.server.custom_field.title" product='2' />, saisissez <Cmd sid="setting.server.custom_field.configure.th.name" product='2' />, puis sélectionnez <Cmd sid="setting.server.custom_field.configure.th.type" product='2' />. L'**ID** d'attribut du modèle de carte est déterminé par l'ordre des entrées <Cmd sid="setting.server.custom_field.title" product='2' /> que vous ajoutez.
+
+   <Image src='/img/biostarx-settings-card-printer-custom-user.png' />
+
+   Dans l'ordre des ID d'attribut BioStar X, **Order 1** correspond à **CUSTOM1**. Pour plus d’informations sur les ID d’attributs de BioStar X, consultez <DocLink inner='#card-template-attribute-ids' />.
+
+4. Une fois les paramètres définis, cliquez sur <Cmd sid="button.apply" product='2' /> tout en bas de l’écran.
+
+5. Dans cardPresso, cliquez sur **File** → **Open Template** pour ouvrir le fichier de modèle de carte. Ajoutez un nouvel attribut et saisissez l'**ID** comme **XML item ID name** correspondant à l'ordre des ID d'attribut BioStar X.
+
+   <Image src='/img/biostarx-settings-card-printer-template.png' />
+
+6. Une fois la configuration terminée, cliquez sur **File** → **Save**.
+
+7. Revenez à **BioStar X** et sélectionnez l'utilisateur auquel appliquer le modèle de carte sur la page <Cmd sid='shell.header.user' />.
+
+8. Les entrées de champs utilisateur personnalisés que vous avez ajoutées s'affichent. Renseignez les champs selon le formulaire, puis cliquez sur <Cmd sid="button.printCard" product='2' />.
+
+   <Image src='/img/biostarx-settings-card-printer-custom-user1.png' />
+
+9. Sélectionnez le modèle de carte que vous souhaitez imprimer et cliquez sur <Cmd sid="common.cardPrinter.print" product='2' />.
+
+   <Image src='/img/biostarx-settings-card-printer-user1.png' className='none' />
+
+10. Lorsque la fenêtre contextuelle demandant si vous souhaitez imprimer la carte s’affiche, cliquez sur <Cmd sid="common.cardPrinter.ok" product='2' />.
+
+    <Image src='/img/biostarx-settings-card-printer-user2.png' className='none' />
+
+Les informations de l'utilisateur sont enregistrées et une carte est imprimée à l'aide d'un modèle de carte comportant des champs utilisateur personnalisés ajoutés.
+
+## ID d'attributs du modèle de carte {/* #card-template-attribute-ids */}
+
+Les ID d'attributs pris en charge dans **BioStar X** sont les suivants. Lors de la création d'un modèle de carte, saisissez l'ID d'attribut en tant que **XML item ID name** approprié.
+
+<div className='overflow-x cols3--20-40-40'>
+
+| Non. | Données utilisateur BioStar X | Nom de l’ID d’élément XML |
+| :-: | :-: | :-: |
+| 1 | ID de l'utilisateur | ID |
+| 2 | Nom de l'utilisateur | NAME |
+| 3 | E-mail | EMAIL |
+| 4 | Département | DEPARTMENT |
+| 5 | Téléphone | TELEPHONE |
+| 6 | Filtre des groupes d'utilisateur | GROUP |
+| 7 | Photo de profil | PHOTO |
+| 8 | Champ personnalisé 1 | CUSTOM1 |
+| 9 | Champ personnalisé 2 | CUSTOM2 |
+| 10 | Champ personnalisé 3 | CUSTOM3 |
+| 11 | Champ personnalisé 4 | CUSTOM4 |
+| 12 | Champ personnalisé 5 | CUSTOM5 |
+| 13 | Champ personnalisé 6 | CUSTOM6 |
+| 14 | Champ personnalisé 7 | CUSTOM7 |
+| 15 | Champ personnalisé 8 | CUSTOM8 |
+| 16 | Champ personnalisé 9 | CUSTOM9 |
+| 17 | Champ personnalisé 10 | CUSTOM10 |
+
+</div>

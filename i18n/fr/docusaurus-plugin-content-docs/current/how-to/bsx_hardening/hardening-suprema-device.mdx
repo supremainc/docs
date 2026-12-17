@@ -1,0 +1,233 @@
+---
+id: hardening-suprema-device
+title: Durcissement des appareils Suprema
+description: Ce document fournit des recommandations de durcissement pour les appareils de contrôle d’accès fabriqués par Suprema et connectés à BioStar X.
+---
+
+Ce document fournit des recommandations de durcissement pour les appareils de contrôle d’accès fabriqués par Suprema et connectés à BioStar X.
+
+Alors que le durcissement du serveur et de l’application BioStar X protège le système central, les appareils de contrôle d’accès sont installés aux points d’entrée physiques et peuvent être exposés à un accès au réseau local, à des altérations physiques, à une utilisation non autorisée ou à un firmware obsolète. Le durcissement au niveau de l’appareil doit être considéré comme une composante essentielle de la posture de sécurité globale.
+
+Ce document couvre les points suivants :
+
+* S’applique aux appareils de contrôle d’accès Suprema connectés à BioStar X.
+
+* Couvre la maintenance du firmware, la gestion des journaux d’événements de l’appareil, la configuration des administrateurs et les contrôles opérationnels côté appareil.
+
+* Les capacités des appareils peuvent varier selon le modèle et la version du firmware.
+
+## Maintenir le firmware des appareils à jour
+
+Maintenez le firmware des appareils Suprema à jour avec la dernière version prise en charge et approuvée pour l’environnement du client.
+
+### Bonnes pratiques générales
+
+* Tenez un inventaire de tous les appareils connectés (nom du modèle, ID de l’appareil, version du firmware, emplacement d’installation, rôle).
+
+* Consultez les notes de version du firmware Suprema avant la mise à jour.
+
+* Testez les mises à jour du firmware sur un appareil hors production avant un déploiement à grande échelle.
+
+* Planifiez les mises à jour du firmware pendant une fenêtre de maintenance.
+
+* Assurez-vous que l’appareil dispose d’une alimentation stable pendant la mise à jour. Ne débranchez pas l’alimentation ni le réseau.
+
+* Après la mise à jour, confirmez que l’appareil se reconnecte à BioStar X et que toutes les fonctions fonctionnent normalement.
+
+### Mise à jour du firmware via le logiciel
+
+Dans la mesure du possible, effectuez les mises à jour du firmware via le logiciel de gestion plutôt que directement depuis l’appareil.
+
+1. Téléchargez le fichier de firmware approprié pour le modèle d’appareil cible dans le [Suprema Download Center](https://download.supremainc.com/download-center/pages/login.asp). 
+
+2. Consultez les notes de version et les notes de compatibilité.
+
+3. Confirmez que l’appareil est en ligne et communique normalement.
+
+4. Sauvegardez ou confirmez la synchronisation des utilisateurs, des crédentiels, des journaux et de la configuration de l’appareil.
+
+5. Sélectionnez l’appareil cible et lancez Firmware Upgrade.
+
+6. Attendez que la mise à niveau se termine et que l’appareil redémarre.
+
+7. Vérifiez la version du firmware après le redémarrage.
+
+L’appareil se reconnecte à BioStar X ; l’authentification, le contrôle des portes et le téléversement du journal des événements fonctionnent normalement ; les paramètres de communication sécurisée et de hashkey restent conformes aux attentes.
+
+:::caution
+
+* N’installez pas un firmware destiné à un autre modèle d’appareil. 
+
+* N’interrompez pas le processus de mise à niveau. 
+
+* Certaines mises à niveau du firmware peuvent restreindre les possibilités de rétrogradation — consultez toujours les notes de version avant la mise à niveau.
+
+:::
+
+### Mise à niveau du firmware directement depuis l’appareil / USB
+
+Certains appareils Suprema prennent en charge la mise à niveau du firmware en connectant une clé USB directement à l’appareil.
+
+1. Enregistrez le fichier de mise à niveau du firmware sur une clé USB prise en charge.
+
+   :::note
+
+   Il est recommandé d’enregistrer un seul fichier sur la clé USB.
+
+   :::
+
+2. Connectez la clé USB à l’appareil.
+
+3. Lorsque vous y êtes invité, authentifiez-vous à l’aide d’un identifiant de niveau administrateur.
+
+4. Attendez que le fichier de firmware soit transféré vers l’appareil.
+
+5. Lorsque cela est indiqué, retirez la clé USB.
+
+6. Attendez que la mise à niveau du firmware se termine et que l’appareil redémarre automatiquement.
+
+7. Vérifiez la version du firmware et validez le fonctionnement de l’appareil.
+
+:::caution
+
+Un administrateur de l’appareil doit être configuré avant de pouvoir procéder à une mise à niveau du firmware côté appareil. Ne débranchez pas l’alimentation pendant la mise à niveau du firmware.
+
+:::
+
+## Conservation et protection du journal des événements de l’appareil
+
+Conservez les journaux d’événements de l’appareil et assurez-vous qu’ils sont téléversés régulièrement dans BioStar X.
+
+### Politique de journalisation de l’appareil
+
+* Les journaux de l’appareil sont conservés localement jusqu’à la capacité prise en charge par l’appareil, sauf s’ils sont supprimés ou écrasés.
+
+* Les administrateurs ne doivent pas s’appuyer uniquement sur le stockage local de l’appareil pour l’archivage à long terme à des fins d’audit.
+
+* Le téléversement automatique des journaux vers BioStar X doit être activé chaque fois que possible.
+
+* Les journaux d’événements doivent être examinés et sauvegardés conformément à la politique d’audit et de conformité de l’organisation.
+
+* Assurez-vous que les paramètres de date, d’heure, de fuseau horaire et d’heure d’été de l’appareil sont correctement configurés. Activez Time Sync lorsqu’il est pris en charge.
+
+### Considération relative à Secure Tamper
+
+Certains appareils Suprema prennent en charge le comportement **Secure Tamper**. Si la protection anti-sabotage est activée et qu’un événement de sabotage se produit, l’appareil peut supprimer les données sensibles stockées sur l’appareil, y compris les utilisateurs, les journaux, les clés de chiffrement et les certificats SSL. Activez le transfert automatique des journaux afin de réduire le risque de perdre les journaux stockés localement sur l’appareil.
+
+:::note
+
+**Bonnes pratiques opérationnelles**
+
+* Traitez les événements de sabotage de l’appareil comme des incidents de sécurité.
+
+* Après un événement de sabotage, inspectez physiquement l’appareil avant de procéder à un nouvel enrôlement ou à un redéploiement.
+
+* Ne désactivez pas les protections liées au sabotage sans approbation de sécurité documentée.
+
+:::
+
+## Configurer l’administrateur de l’appareil
+
+Configurez un administrateur de l’appareil sur les appareils Suprema pris en charge et restreignez l’accès au menu de l’administrateur de l’appareil. Les appareils ne doivent pas être déployés en production sans protection administrateur.
+
+:::info
+
+Les privilèges de l’administrateur de l’appareil sont distincts des autorisations utilisateur BioStar X.
+
+:::
+
+:::note
+
+**Bonne pratique**
+
+* Enregistrez au moins un administrateur de l’appareil avant le déploiement en production.
+
+* Utilisez des identifiants d’administrateur uniques, attribués uniquement au personnel autorisé.
+
+* Utilisez des méthodes d’authentification robustes (carte + PIN, biométrie + PIN ou authentification administrateur multi-identifiants).
+
+* Révisez régulièrement les attributions d’administrateur de l’appareil.
+
+* Retirez immédiatement l’accès administrateur lorsque les fonctions du personnel changent.
+
+* Documentez les procédures de récupération d’urgence au cas où les identifiants administrateur seraient perdus.
+
+:::
+
+### Configurer l’administrateur de l’appareil depuis le logiciel
+
+1. Connectez-vous à BioStar X avec un compte administrateur.
+
+2. Créez ou sélectionnez l’utilisateur qui agira en tant qu’administrateur de l’appareil.
+
+3. Enrôlez l’identifiant requis (carte, PIN, empreinte digitale ou visage).
+
+4. Attribuez un privilège de niveau administrateur ou le rôle d’administrateur de l’appareil approprié.
+
+5. Transférez ou synchronisez l’utilisateur vers l’appareil cible.
+
+6. Confirmez sur l’appareil que l’identifiant d’administrateur permet d’accéder au menu d’administration.
+
+### Configurer l’administrateur de l’appareil directement depuis l’appareil
+
+1. Accédez au menu de l’appareil.
+
+2. Ouvrez le menu d’enrôlement des utilisateurs ou de configuration de l’administrateur.
+
+3. Enrôlez l’utilisateur administrateur et l’identifiant.
+
+4. Attribuez des privilèges de niveau administrateur.
+
+5. Enregistrez la configuration.
+
+6. Testez l’authentification de l’administrateur en accédant de nouveau au menu d’administration.
+
+## Durcissement du réseau de l’appareil et des services locaux
+
+Configurez les paramètres réseau et de services locaux de l’appareil selon le principe de fonctionnalité minimale.
+
+### Actions recommandées
+
+* Utilisez un adressage IP de l’appareil stable et documenté (réservez l’IP dans le DHCP ou documentez l’IP statique avec le masque de sous-réseau, la passerelle, le DNS, le port, l’ID de l’appareil et l’emplacement).
+
+* Vérifiez l’adresse du serveur BioStar X et le port du serveur utilisés par l’appareil.
+
+* Désactivez les fonctionnalités côté appareil qui ne sont pas requises.
+
+  > p. ex., RTSP, interphone IP
+
+* Si RTSP, l’interphone ou d’autres services optionnels sont requis, configurez des identifiants robustes et restreignez l’accès aux seuls systèmes de confiance.
+
+* Activez Time Sync lorsqu’il est pris en charge.
+
+* Après Restore Default ou Factory Default, vérifiez de nouveau les paramètres réseau, les niveaux d’administration, les certificats racines, la communication sécurisée et la connexion à BioStar X.
+
+## Liste de contrôle du durcissement opérationnel côté appareil
+
+* [ ] Maintenez le firmware à jour avec la dernière version prise en charge.
+
+* [ ] Tenez un inventaire du modèle de l’appareil, de l’ID de l’appareil, de la version du firmware, de l’emplacement et du rôle.
+
+* [ ] Configurez l’accès administrateur de l’appareil avant la mise en production.
+
+* [ ] Limitez les privilèges d’administration au personnel autorisé uniquement.
+
+* [ ] Activez la communication sécurisée avec BioStar X lorsque cela est pris en charge.
+
+* [ ] Activez <Cmd sid='setting.server.secure.comm.data_encryption' product='2' className='normal' /> et <Cmd sid='device.info.tamperOn' product='2' className='normal' /> lorsque cela est approprié au niveau de risque du déploiement.
+
+* [ ] Définissez <Cmd sid='setting.server.logUploadType' product='2' className='normal' /> sur <Cmd sid='common.auto' product='2' className='normal' /> lorsque cela est possible.
+
+* [ ] Confirmer que les journaux d’événements de l’appareil sont régulièrement téléversés vers BioStar X.
+
+* [ ] Sécuriser physiquement l’installation de l’appareil et le câblage.
+
+* [ ] Considérer les événements de sabotage, les redémarrages inattendus, les modifications du firmware et les trous dans les journaux comme des événements pertinents pour la sécurité.
+
+* [ ] Revoir la configuration de l’appareil après des mises à niveau du firmware, un remplacement d’appareil ou des opérations de restauration.
+
+* [ ] Utiliser un adressage réseau stable et documenté pour les appareils en production.
+
+* [ ] Désactiver les fonctionnalités côté appareil qui ne sont pas requises pour le déploiement.
+
+* [ ] Limiter les opérations Restore Default et Factory Default aux seuls administrateurs autorisés.

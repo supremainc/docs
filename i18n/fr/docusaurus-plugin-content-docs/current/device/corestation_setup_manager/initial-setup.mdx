@@ -1,0 +1,65 @@
+---
+id: initial-setup
+title: Configuration initiale de l’appareil
+description: Consignes relatives aux procédures initiales d’utilisation de CoreStation Setup Manager.
+keywords:
+  - CoreStation
+  - Configuration initiale
+  - Installation du certificat
+  - Enregistrement de l’administrateur
+---
+
+CoreStation Setup Manager fournit un service Web. Par conséquent, après avoir terminé le câblage pour mettre en place un système de contrôle d’accès centralisé à l’aide de CoreStation, vous pouvez accéder à CoreStation Setup Manager depuis n’importe quel endroit via un navigateur Web et vérifier l’état de connexion de CoreStation.
+
+Si vous utilisez CoreStation Setup Manager pour la première fois, connectez CoreStation et procédez à la configuration initiale.
+
+1. Terminez le raccordement des câbles à CoreStation.
+
+2. Veuillez lancer le navigateur Web.
+
+   :::info
+
+   Utilisez le navigateur Web Chrome version 75 ou ultérieure.
+
+   :::
+
+3. Saisissez l’adresse IP par défaut `https://169.254.0.1:3001` dans le champ d’adresse du navigateur Web.
+
+4. Cliquez sur **Download https certification** sur l’écran de connexion. Lors du premier accès à CoreStation Setup Manager, vous devez installer le certificat afin d’utiliser correctement HTTPS.
+
+   <Image src='/img/device/initial-main.png' width='80%' alone />
+
+5. Exécutez le fichier **cs_client.crt**.
+
+6. Lorsque la fenêtre **Open File** - **Security Warning** s’affiche, cliquez sur **Open**.
+
+7. Dans la fenêtre **Certificate details**, cliquez sur **Install Certificate…**. L’assistant **Certificate Import Wizard** se lance.
+
+8. Cliquez sur **Next** pour continuer.
+
+9. Sélectionnez le magasin de certificats, puis cliquez sur **Next** → **Finish** → **OK**.
+
+10. Saisissez votre identifiant utilisateur et votre mot de passe de connexion. L’identifiant utilisateur et le mot de passe de connexion pour le premier accès sont tous deux « admin ».
+
+11. Pour enregistrer le compte administrateur, configurez chaque élément puis cliquez sur **OK**.
+
+    <Image src='/img/device/initial-setup-new-user.png' alone />
+
+    | Nom                 | Description de la fonctionnalité                                                                                            |
+    | --- | --- |
+    | **ID**               | L’ID est automatiquement défini sur **0** et ne peut pas être modifié.                                                   |
+    | **Nom**             | Saisissez le nom de l’administrateur.<br/>- Vous pouvez saisir un nom comportant jusqu’à 48 caractères.                             |
+    | **Niveau d’opérateur**   | Le niveau d’opérateur est automatiquement défini sur **Administrateur** et ne peut pas être modifié.                             |
+    | **ID de connexion**         | Saisissez l’ID de connexion.<br/>- L’ID de connexion peut comporter jusqu’à 32 caractères.                          |
+    | **Mot de passe**         | Saisissez le mot de passe de connexion.<br/>- Le mot de passe de connexion doit être une combinaison de caractères alphanumériques et de symboles, d’une longueur de 7 à 32 caractères. |
+    | **Confirmer le mot de passe** | Saisissez de nouveau le mot de passe de connexion pour confirmation.                                                       |
+
+12. Vous serez redirigé vers l’écran de connexion. Connectez-vous avec le compte administrateur enregistré.
+
+:::info
+
+* Le compte administrateur ne peut être configuré que lors du premier accès à CoreStation Setup Manager, et un seul utilisateur peut être désigné. Une fois l’enregistrement terminé, l’ID utilisateur par défaut et le mot de passe de connexion utilisés lors du premier accès ne peuvent plus être utilisés. En outre, le compte administrateur peut consulter et modifier tous les paramètres, y compris l’initialisation d’usine.
+
+* À partir de la version 1.01 de CoreStation Setup Manager, le grade d’administrateur **Level 1** a été renommé **Administrateur**, et les comptes administrateur **Level 2** à **Level 3** ne sont plus pris en charge.
+
+:::

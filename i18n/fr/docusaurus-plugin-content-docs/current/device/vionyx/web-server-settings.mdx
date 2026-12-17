@@ -1,0 +1,101 @@
+---
+id: web-server-settings
+title: Accéder au serveur Web et le configurer
+description: Cette rubrique explique comment définir un mot de passe et se connecter lors du premier accès au serveur Web ViOnyx.
+keywords:
+  - Serveur Web
+  - Mot de passe
+  - Se connecter
+---
+
+Cette rubrique explique comment définir un mot de passe et se connecter lors du premier accès au serveur Web ViOnyx.
+
+## Accéder au serveur Web de la caméra {/* #access-web-server */}
+
+:::info
+
+* Utilisez un ordinateur connecté au même réseau que la caméra.
+
+* Si l’appareil n’obtient pas d’adresse IP après la réinitialisation d’usine, il passe à l’adresse IP par défaut (`https://192.168.1.100`). Ouvrez cette adresse dans un navigateur web.
+
+:::
+
+1. Demandez le package d’installation (*VionyxTool.zip*) auprès de [Suprema Sales](https://www.supremainc.com/en/support/main.asp).
+
+2. Extrayez le fichier d’installation, puis exécutez *ViOnyxTool_X.X.X.exe*.
+
+   <Image src="/img/camera/web-server-settings1.png" width={800} />
+
+3. Cliquez sur <Cmd sid='search_for_cameras' product='cam' />.
+
+4. Dans la liste des caméras détectées, repérez le <Cmd sid='device_id' product='cam' />(S/N) de la caméra à connecter, puis vérifiez l’adresse <Cmd>IP ADDRESS</Cmd>.
+
+   <Image src="/img/camera/web-server-settings2.png" width={800} />
+
+5. Ouvrez un navigateur Web et accédez à l’adresse IP attribuée à la caméra (`https://{IP ADDRESS}`).
+
+   > Exemple : `https://192.168.1.100/`
+
+6. La page du serveur Web ViOnyx s’affiche.
+
+## Définir le mot de passe
+
+Lors du premier accès au serveur Web ViOnyx, définissez un mot de passe.
+
+1. Consultez [Accéder au serveur Web de la caméra](#access-web-server), puis ouvrez un navigateur Web et accédez à l’adresse IP attribuée à la caméra (`https://{IP ADDRESS}`).
+
+   > Exemple : `https://192.168.1.100/`
+
+   <Image src="/img/camera/password-setting1-vionyx.png" width={572} />
+
+2. Consultez les exigences relatives au mot de passe ci-dessous, puis saisissez un mot de passe dans le champ <Cmd sid='password' product='cam' />.
+
+   :::note
+
+   **Exigences relatives au mot de passe**
+
+   * **Longueur** : saisissez entre 12 et 64 caractères.
+
+   * **Composition des caractères** : doit inclure au moins 1 caractère de chacun des types suivants : lettres majuscules anglaises (A-Z), lettres minuscules anglaises (a-z), chiffres (0-9) et caractères spéciaux (`"` `!` `@` `#` `$` `%` `^` `&` `*` `(` `)` `-` `_` `=` `+` `[` `]` `{` `}`).
+
+     * Les espaces, le hangul et les autres caractères Unicode ne sont pas autorisés.
+
+   * **Règles de sécurité** : afin d’éviter les failles de sécurité, les motifs suivants ne sont pas autorisés.
+
+     * Séquences consécutives de 4 lettres ou chiffres ou plus (p. ex., abcd, 1234, 4321)
+
+     * Caractères ou chiffres identiques répétés 4 fois ou plus (p. ex., aaaa, 1111)
+
+     * Contient l’identifiant utilisateur (insensible à la casse)
+
+     * Mots ou motifs courants faciles à deviner (p. ex., password, qwerty)
+
+   * **Confirmation du mot de passe** : les valeurs des champs <Cmd sid='password' product='cam' /> et <Cmd sid='confirm_password' product='cam' /> doivent correspondre exactement.
+
+   :::
+
+3. Saisissez à nouveau le même mot de passe dans le champ <Cmd sid='confirm_password' product='cam' />.
+
+4. Lorsque toutes les exigences relatives au mot de passe sont remplies, <Cmd sid='submit' product='cam' /> s’active. Cliquez sur le bouton pour terminer la définition de votre mot de passe.
+
+:::caution
+
+Veillez à ne pas perdre votre mot de passe. Si vous perdez votre mot de passe, vous devrez réinitialiser la caméra.
+
+:::
+
+## Comment se connecter
+
+Une fois le mot de passe défini, vous serez automatiquement redirigé vers la page de connexion. Saisissez l’identifiant administrateur et le mot de passe que vous avez défini pour accéder au serveur Web ViOnyx.
+
+<Image src="/img/camera/password-setting2-vionyx.png" width={572} />
+
+1. Saisissez **admin** dans le champ <Cmd sid='id' product='cam' />.
+
+   * Modifiez l’identifiant administrateur (**admin**) dans <Cmd sid='system' product='cam' /> → <Cmd sid='account_management' product='cam' />.
+
+2. Saisissez le mot de passe que vous avez défini dans le champ <Cmd sid='password' product='cam' />.
+
+3. Cliquez sur le bouton <Cmd sid='sign_in' product='cam' />. Après vous être connecté avec succès, la visionneuse vidéo en direct du ViOnyx Web Server s’affiche.
+
+4. Reportez-vous au [ViOnyx Web Server](../vionyx_webserver) pour configurer la caméra.

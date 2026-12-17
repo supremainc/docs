@@ -1,0 +1,533 @@
+---
+id: add-user
+title: Enregistrer des utilisateurs
+description: Découvrez comment enregistrer des utilisateurs via l’application mobile BioStar X.
+keywords:
+  - BioStar
+  - Téléphone Mobile
+  - Enregistrer des utilisateurs
+  - Ajouter
+---
+
+Lorsque vous devez ajouter un nouvel utilisateur ou un visiteur temporaire au système, vous pouvez enregistrer les informations de base et les autorisations, et enrôler en même temps les méthodes d’authentification.
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-all-users-tap-add.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+1. Sur l’écran d’accueil de l’application, appuyez sur <Cmd>USER</Cmd>.
+
+   :::note
+
+   Vous pouvez également y accéder via le menu latéral. Appuyez sur <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>User</Cmd>.
+
+   :::
+
+2. Appuyez sur <IcAdd title='Add user' /> dans le coin supérieur droit de l’écran.
+
+3. Saisissez les informations de base de l’utilisateur et configurez les identifiants.
+
+</Column>
+</Columns>
+
+## Enrôler une image de profil
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-add-user-profile-image.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+Pour enregistrer l’image de profil d’un utilisateur, appuyez sur l’icône de profil en haut de l’écran.
+
+* <Cmd>Prendre une photo</Cmd> : Prenez une photo avec l’appareil photo de votre appareil mobile et utilisez-la comme image de profil.
+
+* <Cmd>Depuis la galerie</Cmd> : Sélectionnez une photo enregistrée sur votre appareil mobile et utilisez-la comme image de profil.
+
+:::info
+
+Pour supprimer l’image de profil enrôlée, appuyez sur <Cmd>Remove Picture</Cmd>.
+
+:::
+
+</Column>
+</Columns>
+
+## Saisir les informations de l’utilisateur et définir les autorisations
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-add-user-basic-info.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+* <Cmd>ID</Cmd> : L’ID unique attribué à l’utilisateur. La valeur générée automatiquement par le système est préremplie. Vous pouvez également la saisir manuellement.
+
+* <Cmd>Nom</Cmd> : Saisissez le nom de l’utilisateur.
+
+* <Cmd>Niveau de compte</Cmd> : Sélectionnez le niveau de compte de l’utilisateur.
+
+  | Niveau de compte | > | Autorisations par menu |
+  | --- | --- | --- |
+  | <Cmd>None</Cmd> | \- | Jamais |
+  | <Cmd>Administrator</Cmd> | Tous les menus | Toutes les autorisations |
+  | <Cmd>User Operator</Cmd> | <Cmd sid='shell.header.user' /> | Lecture, écriture |
+  | <Cmd>Monitoring Operator</Cmd> | <Cmd sid='shell.header.arena' />, <Cmd sid='shell.header.data' />, <Cmd sid='shell.header.dashboard' /> | Lecture, écriture |
+  | <Cmd>T&A Operator</Cmd> | <Cmd sid='common.gnb.time_attendance' product='2' /> | Lecture, écriture |
+  | <Cmd>Visitor Operator</Cmd> | <Cmd sid='common.gnb.visitor' product='2' /> | Lecture, écriture |
+
+   :::note
+
+   Lorsque vous définissez un niveau d’administrateur, vous pouvez définir un identifiant de connexion et un mot de passe afin que l’utilisateur puisse se connecter au serveur BioStar X.
+
+  <Image src='/img/mobile/bsx-mobile-app-add-user-assign-admin.png' width='40%' alone />
+
+   :::
+
+* <Cmd>Groupe d’utilisateurs</Cmd> : Sélectionnez le groupe auquel appartient l’utilisateur.
+
+* <Cmd>E-mail</Cmd> : Saisissez l’adresse e-mail de l’utilisateur.
+
+* <Cmd>Téléphone</Cmd> : Saisissez le numéro de téléphone de l’utilisateur.
+
+* <Cmd>Statut</Cmd> : Activez ou désactivez le compte utilisateur.
+
+* <Cmd>Période</Cmd> : Définissez la période d’utilisation du compte utilisateur. La définition des dates de début et de fin limite l’utilisation du compte utilisateur à cette période.
+
+* <Cmd>Groupe d’accès</Cmd> : Sélectionnez le groupe d’accès de l’utilisateur.
+
+import UserNameIDrule from '../../common/_bsx-user-id-name-rule.mdx';
+
+<UserNameIDrule />
+
+:::info
+
+* Les valeurs d’ID utilisateur disponibles peuvent varier selon l’option <Cmd sid="setting.userDevice.useridType" product='2' /> du menu <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.server.server' />. Pour plus d’informations, voir <DocLink docId='platform/biostar_x/settings-server-server#userid-type' target='_blank' />.
+
+* Les niveaux <Cmd>T&A Operator</Cmd> et <Cmd>Visitor Operator</Cmd> nécessitent une licence distincte. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' target='_blank' />.
+
+* Pour plus d’informations sur l’ajout et la configuration des groupes d’accès, voir <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' target='_blank' />.
+
+:::
+
+</Column>
+</Columns>
+
+## Enrôler des identifiants
+
+Lorsque vous enregistrez un utilisateur, vous pouvez également enrôler un moyen d’authentification afin qu’il puisse accéder au système de contrôle d’accès. Vous pouvez enrôler les empreintes digitales, le visage, les informations de carte et le mot de passe de l’utilisateur en tant qu’identifiants. Les identifiants peuvent être ajoutés ou modifiés lors de l’enregistrement ou de la mise à jour d’un utilisateur.
+
+<Columns className='mt--50'>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-add-user-credential-pin.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+### Enrôler un PIN {/* #enrollPin */}
+
+Enrôlez un identifiant PIN afin que l’utilisateur puisse obtenir l’accès en saisissant un PIN sur l’appareil.
+
+1. Appuyez sur <Cmd>Credential</Cmd> → <Cmd>PIN</Cmd>.
+
+2. Lorsque la fenêtre de saisie du PIN s’affiche, saisissez les chiffres du PIN dans l’ordre.
+
+3. Une fois la saisie terminée, appuyez sur <Cmd>OK</Cmd>.
+
+:::info
+
+* Le PIN doit comporter 4\~16 chiffres et contenir uniquement des chiffres.
+
+* Vous pouvez enrôler au maximum un identifiant PIN par utilisateur.
+
+:::
+
+</Column>
+</Columns>
+
+<Columns className='mt--50'>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-add-user-credential-fingerprint.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+### Enrôler des empreintes digitales {/* #enrollFingerprint */}
+
+Vous pouvez enrôler l’empreinte digitale de l’utilisateur comme moyen d’authentification pour le contrôle d’accès. Enrôlez les informations d’empreinte digitale de l’utilisateur au moyen d’un appareil prenant en charge l’authentification par empreinte digitale.
+
+:::note
+
+**Avant d’enrôler des empreintes digitales...**
+
+* Assurez-vous que le doigt de l’utilisateur est propre et sec.
+
+* N’enrôlez pas des doigts blessés ni des doigts dont les empreintes sont peu visibles.
+
+:::
+
+1. Appuyez sur <Cmd>Credential</Cmd> → <Cmd>Fingerprint</Cmd>.
+
+2. Appuyez sur <Cmd>Device</Cmd> pour sélectionner un appareil afin d’enrôler l’empreinte digitale.
+
+3. Dans la fenêtre contextuelle <Cmd>Add Device</Cmd>, sélectionnez un appareil pour l’enrôlement de l’empreinte digitale, puis appuyez sur <Cmd>Yes</Cmd>.
+
+4. Utilisez <Cmd>Scan Quality</Cmd> pour ajuster la qualité de l’empreinte digitale. La valeur par défaut est **80**. Si la qualité n’atteint pas le niveau requis, vous ne pouvez pas enrôler l’empreinte digitale.
+
+5. Appuyez sur <IcAdd title='Add' /> dans le coin supérieur droit de l’écran.
+
+6. Lorsque <Cmd>1st Fingerprint</Cmd> apparaît dans la liste, appuyez dessus.
+
+7. Lorsque la fenêtre contextuelle de lecture d’empreinte digitale apparaît, scannez l’empreinte digitale sur l’appareil sélectionné.
+
+8. Pour vérifier l’empreinte digitale, scannez à nouveau la même empreinte digitale. 
+
+9. Une fois la numérisation de l’empreinte digitale terminée, appuyez sur <Cmd>OK</Cmd>.
+
+   <Image src='/img/mobile/bsx-mobile-app-add-user-credential-fingerprint-success.png' width='30%' alone />
+
+:::info
+
+* La liste des appareils affiche uniquement les appareils de lecture d’empreintes digitales enregistrés sur le serveur BioStar X et prenant en charge l’enrôlement des empreintes digitales.
+
+* Répétez les étapes 5 à 9 pour enrôler d’autres empreintes digitales. Un utilisateur peut avoir jusqu’à 10 empreintes digitales enrôlées.
+
+* Pour modifier une empreinte digitale enrôlée, appuyez sur l’identifiant d’empreinte digitale et répétez les étapes précédentes.
+
+:::
+
+</Column>
+</Columns>
+
+<Columns className='mt--50'>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-add-user-credential-ir-face.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+### Enrôler le visage IR
+
+Vous pouvez enrôler le visage de l’utilisateur comme moyen d’authentification pour le contrôle d’accès. L’enrôlement du visage IR est une méthode d’authentification qui capture le visage de l’utilisateur à l’aide d’une caméra infrarouge.
+
+1. Appuyez sur <Cmd>Credential</Cmd> → <Cmd>IR Face</Cmd>.
+
+2. Appuyez sur <Cmd>Device</Cmd>, sélectionnez un appareil prenant en charge l’enrôlement du visage IR, puis appuyez sur <Cmd>Yes</Cmd>.
+
+3. Ajustez <Cmd>Face Pose Variation</Cmd> pour définir la sensibilité de la position, de l’angle et de la distance du visage. La valeur par défaut est **4**. Définissez une valeur élevée pour obtenir un gabarit de visage IR précis.
+
+4. Appuyez sur <IcAdd title='Add' /> dans le coin supérieur droit de l’écran.
+
+5. Lorsque <Cmd>1st IR Face</Cmd> apparaît dans la liste, appuyez dessus.
+
+6. Lorsque la fenêtre contextuelle d’enrôlement du visage s’affiche, scannez le visage sur l’appareil sélectionné. Lorsque le visage est reconnu, l’image du visage s’affiche dans la fenêtre contextuelle.
+
+   <Image src='/img/mobile/bsx-mobile-app-add-user-credential-ir-face-success.png' width='30%' alone />
+
+7. Pour terminer l’enrôlement du visage IR, appuyez sur <Cmd>OK</Cmd>.
+
+:::info
+
+* Les appareils pouvant enrôler un visage IR sont les suivants :
+
+  * FaceStation 2
+
+  * FaceLite
+
+* Un utilisateur peut avoir jusqu’à 5 visages IR.
+
+* Si le taux d’authentification du visage est faible, supprimez les informations du visage et enrôlez un nouveau visage.
+
+* Pour modifier un visage IR enrôlé, appuyez sur l’identifiant du visage IR et répétez les étapes précédentes.
+
+:::
+
+</Column>
+</Columns>
+
+<Columns className='mt--50'>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-add-user-credential-face.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+### Enrôler un visage
+
+Vous pouvez enrôler le visage de l’utilisateur comme moyen d’authentification pour le contrôle d’accès. L’enrôlement facial est une méthode d’authentification qui capture le visage de l’utilisateur à l’aide d’une caméra. Dans l’application mobile BioStar X, vous pouvez également importer une image du visage enregistrée sur votre appareil mobile ou prendre une photo avec la caméra pour enrôler un visage. Vous pouvez également scanner un visage sur un appareil qui prend en charge l’authentification faciale et l’enrôler.
+
+1. Appuyez sur <Cmd>Credential</Cmd> → <Cmd>Face</Cmd>.
+
+2. Appuyez sur <Cmd>Device</Cmd>. Sélectionnez un appareil qui prend en charge l’enrôlement du visage, puis appuyez sur <Cmd>Yes</Cmd>.
+
+   :::note
+
+   * Si vous ne sélectionnez pas d’appareil, vous pouvez importer une photo depuis votre appareil mobile ou prendre une photo avec la caméra pour enrôler un visage.
+
+   * Si vous sélectionnez un appareil, vous pouvez scanner un visage sur cet appareil et l’enrôler.
+
+   :::
+
+3. Appuyez sur <IcAdd title='Add' /> dans le coin supérieur droit de l’écran.
+
+4. Lorsque <Cmd>1st Face</Cmd> apparaît dans la liste, appuyez dessus.
+
+5. Dans la fenêtre contextuelle, sélectionnez une méthode d’enrôlement du visage.
+
+   * <Cmd>Take photo</Cmd> : prend une photo avec l’appareil photo de votre appareil mobile pour enrôler un visage.
+
+   * <Cmd>From Gallery</Cmd> : sélectionne une photo enregistrée sur votre appareil mobile pour enrôler un visage.
+
+   * <Cmd>Device Scan</Cmd> : scanne un visage avec l’appareil sélectionné dans <Cmd>Device</Cmd>.
+
+6. Lorsque le visage est reconnu, l’image du visage s’affiche dans la fenêtre contextuelle.
+
+   <Image src='/img/mobile/bsx-mobile-app-add-user-credential-face-success.png' width='30%' alone />
+
+7. Pour terminer l’enrôlement du visage, appuyez sur <Cmd>OK</Cmd>.
+
+:::info
+
+* Pour utiliser l’image du visage enrôlée comme image de profil, activez l’option <Cmd>Use as Profile Image</Cmd>.
+
+* L’application nécessite une autorisation pour prendre une photo du visage avec l’appareil photo de votre appareil mobile ou importer une photo enregistrée. Appuyez sur Autoriser dans la fenêtre contextuelle de demande d’autorisation pour enrôler la photo du visage.
+
+* Pour modifier un visage enrôlé, appuyez sur l’identifiant du visage et répétez les étapes précédentes.
+
+:::
+
+</Column>
+</Columns>
+
+### Enrôler une carte d’accès
+
+Vous pouvez enrôler une nouvelle carte d’accès ou attribuer une carte d’accès enrôlée comme méthode d’authentification pour l’accès. Il existe trois façons d’enrôler une carte d’accès : la scanner sur un lecteur de cartes, attribuer une carte déjà enrôlée ou saisir manuellement le numéro de carte.
+
+#### Carte CSN
+
+1. Appuyez sur <Cmd>Credential</Cmd> → <Cmd>Card</Cmd>.
+
+2. Appuyez sur <IcAdd title='Add' /> dans le coin supérieur droit de l’écran.
+
+3. Dans <Cmd>Card Type</Cmd>, sélectionnez <Cmd>CSN</Cmd> et appuyez sur <Cmd>Yes</Cmd>.
+
+4. Dans <Cmd>Registration Option</Cmd>, sélectionnez une méthode d’enrôlement.
+
+   <Image src='/img/mobile/bsx-mobile-app-add-user-credential-csn.png' className='none' width='70%' alone />
+
+   * <Num num='1' /> <Cmd>Register by Card Reader</Cmd> : Scannez la carte sur un lecteur de cartes pour l’enrôler. Dans <Cmd>Device</Cmd>, sélectionnez l’appareil pour lire la carte, puis appuyez sur <Cmd>Read Card</Cmd>. Présentez la carte au lecteur de cartes pour la scanner. Lorsque la carte est scannée avec succès, le numéro de carte s’affiche dans <Cmd>Card ID</Cmd>.
+
+   * <Num num='2' /> <Cmd>Assign Card</Cmd> : Attribuez une carte d’accès enrôlée à un utilisateur. Sélectionnez l’un des numéros de carte enrôlés dans la liste.
+
+   * <Num num='3' /> <Cmd>Enter Manually</Cmd> : Saisissez le numéro de carte manuellement. Saisissez le numéro de carte dans le champ <Cmd>Card ID</Cmd>. Pour utiliser l’ID de l’utilisateur comme numéro de carte, appuyez sur <Cmd>Use User ID</Cmd>.
+
+5. Pour terminer l’enrôlement de la carte, appuyez sur <Cmd>OK</Cmd> dans le coin supérieur droit de l’écran.
+
+6. Lorsque vous revenez à la liste des cartes, le numéro de carte enrôlé s’affiche.
+
+   <Image src='/img/mobile/bsx-mobile-app-add-user-credential-csn-success.png' width='30%' alone />
+
+:::info
+
+Pour ne plus utiliser une carte enrôlée, appuyez sur le bouton d’activation de la carte pour le régler sur <Cmd>Blocked</Cmd>.
+
+:::
+
+#### Carte Wiegand
+
+1. Appuyez sur <Cmd>Credential</Cmd> → <Cmd>Card</Cmd>.
+
+2. Appuyez sur <IcAdd title='Add' /> dans le coin supérieur droit de l’écran.
+
+3. Dans <Cmd>Card Type</Cmd>, sélectionnez <Cmd>Wiegand</Cmd> et appuyez sur <Cmd>Yes</Cmd>.
+
+4. Dans <Cmd>Card Data Format</Cmd>, sélectionnez le format de carte à utiliser.
+
+5. Dans <Cmd>Registration Option</Cmd>, sélectionnez une méthode d’enrôlement.
+
+   <Image src='/img/mobile/bsx-mobile-app-add-user-credential-wiegand.png' className='none' width='70%' alone />
+
+   * <Num num='1' /> <Cmd>Register by Card Reader</Cmd> : Scannez la carte sur un lecteur de cartes pour l’enrôler. Dans <Cmd>Device</Cmd>, sélectionnez l’appareil pour lire la carte, puis appuyez sur <Cmd>Read Card</Cmd>. Présentez la carte au lecteur de cartes pour la scanner. Lorsque la carte est scannée avec succès, le numéro de carte s’affiche dans <Cmd>Facility Code</Cmd> et <Cmd>Card ID</Cmd>.
+
+   * <Num num='2' /> <Cmd>Assign Card</Cmd> : Attribuez une carte d’accès enrôlée à un utilisateur. Sélectionnez l’un des numéros de carte enrôlés dans la liste.
+
+   * <Num num='3' /> <Cmd>Enter Manually</Cmd> : Saisissez le numéro de carte manuellement. Saisissez le numéro de carte dans les champs <Cmd>Facility Code</Cmd> et <Cmd>Card ID</Cmd>.
+
+6. Pour terminer l’enrôlement de la carte, appuyez sur <Cmd>OK</Cmd> dans le coin supérieur droit de l’écran.
+
+7. Lorsque vous revenez à la liste des cartes, le numéro de carte enrôlé s’affiche.
+
+   <Image src='/img/mobile/bsx-mobile-app-add-user-credential-wiegand-success.png' width='30%' alone />
+
+:::info
+
+Pour ne plus utiliser une carte enrôlée, appuyez sur le bouton d’activation de la carte pour le régler sur <Cmd>Blocked</Cmd>.
+
+:::
+
+### Carte à puce
+
+:::info
+
+* Pour émettre une carte à puce, le type de carte correct doit être défini. Pour plus d’informations sur les formats de carte, consultez <DocLink docId='platform/biostar_x/settings-credential-smart-format' target='_blank' />.
+
+* Les informations utilisateur stockées sur la carte à puce s’appuient sur les informations stockées dans **BioStar X**. Si vous ne stockez pas les informations utilisateur mises à jour, des informations incorrectes peuvent être enregistrées sur la carte à puce. De plus, si les informations utilisateur mises à jour ne sont pas synchronisées avec l’appareil, celui-ci peut ne pas réussir à effectuer l’authentification.
+
+* Pour ajouter des informations d’authentification par PIN, enrôlez d’abord un PIN. Pour plus d’informations sur l’enrôlement d’un PIN, consultez <DocLink inner='#enrollPin' />.
+
+* Pour ajouter des informations d’identification par empreinte digitale, enrôlez d’abord une empreinte digitale. Pour plus d’informations sur l’enrôlement des empreintes digitales, consultez <DocLink inner='#enrollFingerprint' />.
+
+:::
+
+#### Accès sur carte
+
+Les informations utilisateur (ID de la carte, PIN, groupe d’accès, période, modèle d’empreinte digitale, modèle facial et mode d’authentification privé) peuvent être stockées sur la carte.
+
+1. Appuyez sur <Cmd>Credential</Cmd> → <Cmd>Card</Cmd>.
+
+2. Appuyez sur <IcAdd title='Add' /> dans le coin supérieur droit de l’écran.
+
+3. Dans <Cmd>Card Type</Cmd>, sélectionnez <Cmd>Smart Card</Cmd>, puis appuyez sur <Cmd>Yes</Cmd>.
+
+   <Image src='/img/mobile/bsx-mobile-app-add-user-credential-smartcard-aoc.png' width='30%' alone />
+
+4. Dans <Cmd>Device</Cmd>, sélectionnez l’appareil sur lequel enrôler la carte, puis appuyez sur <Cmd>Yes</Cmd>.
+
+   :::note
+
+   La disposition de la carte définie pour l’appareil sélectionné dans <Cmd>Device</Cmd> s’affiche dans <Cmd>Card Layout Format</Cmd>.
+
+   :::
+
+5. (Facultatif) Pour ajouter l’authentification par empreinte digitale, appuyez sur <Cmd>Fingerprint</Cmd> et sélectionnez une empreinte digitale enrôlée.
+
+   <Image src='/img/mobile/bsx-mobile-app-add-user-credential-smartcard-aoc-add-finger.png' width='30%' alone />
+
+6. (Facultatif) Pour ajouter le mode d’authentification privé, appuyez sur <Cmd>Private Auth Mode</Cmd> et sélectionnez la méthode d’authentification à utiliser.
+
+   <Image src='/img/mobile/bsx-mobile-app-add-user-credential-smartcard-aoc-add-pam.png' width='30%' alone />
+
+7. Pour enrôler la carte, appuyez sur <Cmd>Writes Smart Card</Cmd>.
+
+8. Présentez la carte au dispositif sélectionné pour enregistrer les informations de l’utilisateur sur la carte.
+
+9. Lorsque l’enrôlement de la carte est terminé, appuyez sur <Cmd>OK</Cmd> dans l’angle supérieur droit de l’écran.
+
+#### Carte d'identité sécurisée
+
+Les informations utilisateur (ID de la carte, PIN, modèle d’empreinte digitale et modèle facial) peuvent être stockées sur la carte.
+
+1. Appuyez sur <Cmd>Credential</Cmd> → <Cmd>Card</Cmd>.
+
+2. Appuyez sur <IcAdd title='Add' /> dans le coin supérieur droit de l’écran.
+
+3. Dans <Cmd>Card Type</Cmd>, sélectionnez <Cmd>Smart Card</Cmd>, puis appuyez sur <Cmd>Yes</Cmd>.
+
+   <Image src='/img/mobile/bsx-mobile-app-add-user-credential-smartcard-aoc.png' width='30%' alone />
+
+4. Dans <Cmd>Device</Cmd>, sélectionnez l’appareil sur lequel enrôler la carte, puis appuyez sur <Cmd>Yes</Cmd>.
+
+   :::note
+
+   La disposition de la carte définie pour l’appareil sélectionné dans <Cmd>Device</Cmd> s’affiche dans <Cmd>Card Layout Format</Cmd>.
+
+   :::
+
+5. Appuyez sur <Cmd>Smart Card Type</Cmd>, sélectionnez <Cmd>Secure Credential Card</Cmd>, puis appuyez sur <Cmd>Yes</Cmd>.
+
+   <Image src='/img/mobile/bsx-mobile-app-add-user-credential-smartcard-scc-select.png' width='30%' alone />
+
+6. (Facultatif) Pour ajouter l’authentification par empreinte digitale, appuyez sur <Cmd>Fingerprint</Cmd> et sélectionnez une empreinte digitale enrôlée.
+
+   <Image src='/img/mobile/bsx-mobile-app-add-user-credential-smartcard-scc-add-finger.png' width='30%' alone />
+
+7. Pour enrôler la carte, appuyez sur <Cmd>Writes Smart Card</Cmd>.
+
+   <Image src='/img/mobile/bsx-mobile-app-add-user-credential-smartcard-scc-type.png' width='30%' alone />
+
+8. Présentez la carte au dispositif sélectionné pour enregistrer les informations de l’utilisateur sur la carte.
+
+9. Lorsque l’enrôlement de la carte est terminé, appuyez sur <Cmd>OK</Cmd> dans l’angle supérieur droit de l’écran.
+
+#### Lire la carte / formatage
+
+Vous pouvez formater des cartes à puce et réécrire les informations.
+
+1. Appuyez sur <Cmd>Credential</Cmd> → <Cmd>Card</Cmd>.
+
+2. Appuyez sur <IcAdd title='Add' /> dans le coin supérieur droit de l’écran.
+
+3. Dans <Cmd>Card Type</Cmd>, sélectionnez <Cmd>Read Card</Cmd> et appuyez sur <Cmd>Yes</Cmd>.
+
+   <Image src='/img/mobile/bsx-mobile-app-add-user-credential-smartcard-read.png' width='30%' alone />
+
+4. Dans <Cmd>Device</Cmd>, sélectionnez l’appareil pour lire la carte, puis appuyez sur <Cmd>Yes</Cmd>.
+
+   :::note
+
+   La disposition de la carte définie pour l’appareil sélectionné dans <Cmd>Device</Cmd> s’affiche dans <Cmd>Card Layout Format</Cmd>.
+
+   :::
+
+5. Appuyez sur <Cmd>Read Card</Cmd> et présentez la carte à l’appareil pour la scanner.
+
+   <Image src='/img/mobile/bsx-mobile-app-add-user-credential-smartcard-read-card.png' width='30%' alone />
+
+6. Après avoir vérifié les informations de la carte, appuyez sur <Cmd>Format Card</Cmd> pour formater la carte.
+
+:::info
+
+Les cartes à puce personnalisées ne peuvent pas être formatées.
+
+:::
+
+## Terminer l’enregistrement de l’utilisateur
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-add-user-complete.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+Après avoir défini les informations de base, les autorisations et les identifiants de l’utilisateur, appuyez sur <IcSave title='Save' /> dans l’angle supérieur droit de l’écran pour terminer l’enregistrement de l’utilisateur.
+
+* Dans la section <Cmd>Credential</Cmd>, chaque type d’identifiant affiche le nombre d’identifiants enrôlés.
+
+* Pour supprimer un identifiant enrôlé, appuyez sur l’identifiant à supprimer. Appuyez ensuite sur <IcAppDelete title='Delete' /> dans l’angle supérieur droit de l’écran. Sélectionnez l’identifiant à supprimer, puis appuyez sur <Cmd>OK</Cmd>.
+
+  <Image src='/img/mobile/bsx-mobile-app-add-user-credential-remove.png' width='70%' className='none' alone />
+
+:::info
+
+Pour plus d’informations sur l’enregistrement et la gestion des utilisateurs dans BioStar X, consultez <DocLink docId='platform/biostar_x/how-to-guide-user' target='_blank' />.
+
+:::
+
+</Column>
+</Columns>
+
+## Vérifier les informations utilisateur
+
+Les utilisateurs enregistrés apparaissent dans la liste des utilisateurs. Chaque utilisateur comporte les informations suivantes.
+
+<Image src='/img/mobile/bsx-mobile-app-all-users-info.png' width='500px' className='none' alone />
+
+* Nom Utilisateur
+
+* ID utilisateur | Groupe d’utilisateurs
+
+* Informations d’identification enrôlées : Empreinte digitale / Visage IR / Visage / Carte / PIN

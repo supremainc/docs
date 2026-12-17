@@ -1,0 +1,146 @@
+---
+id: installation
+title: Installation
+description: Fournit les procédures d’installation complètes et des exemples de raccordement requis pour l’appareil.
+keywords:
+  - Support
+  - Alimentation
+  - Réseau
+  - Entrée
+  - Relai
+  - Autonome
+  - I/O sécurisé
+  - Wiegand
+---
+
+import InstallationBracketNotes from '../../common/_installation-bracket-notes.mdx';
+
+Fournit les procédures d’installation complètes et des exemples de raccordement requis pour l’appareil.
+
+## Fixation du support et du produit
+
+:::info
+
+Ce document décrit la procédure d’installation basée sur les modèles BS3M-ODB et BS3M-OAPB. Installez les modèles BS3M-DB et BS3M-APB de la même manière.
+
+:::
+
+1. Déterminez l’emplacement où monter le produit.
+
+   <Image src='/img/device/installation-recommended-fsf2.png' className='none' width='35%' alone />
+
+   <InstallationBracketNotes height1={124} height2={127} />
+
+   <PageBreak />
+
+2. Fixez fermement le support à l’aide des vis de fixation à l’emplacement où le produit sera monté.
+
+   <Image src='/img/device/installation-device1-bs3m.svg' className='none' width='30%' alone />
+
+   :::info
+
+   * Si vous installez le produit sur un mur en béton, percez un trou, insérez une cheville en PVC et fixez-la avec une vis de fixation.
+
+   * Pour éviter les interférences RF, une distance minimale de séparation doit être respectée.
+
+   <Columns>
+   <Column className='text--center'>
+
+   <Image src='/img/device/installation-wall1-bs3m.png' className='none' width='60%' />
+
+   <div className='overflow-x'>
+
+   | Épaisseur du mur | Distance |
+   | :-: | :-: |
+   | 100 mm | 200 mm |
+   | 120 mm | 180 mm |
+   | 150 mm | 150 mm |
+
+   </div>
+
+   </Column>
+
+   <Column className='text--center'>
+
+   <Image src='/img/device/installation-wall2-bs3m.png' className='none' width='60%' />
+
+   </Column>
+   </Columns>
+
+   * Lors de l’utilisation d’une carte d’accès mobile, installez les appareils en respectant une distance minimale de 1 m entre eux afin d’éviter les interférences BLE.
+
+   :::
+
+   <PageBreak />
+
+3. Après avoir installé le cache-câbles, serrez fermement les six vis du cache-câbles, puis montez le produit sur le support de fixation.
+
+   <Image src='/img/device/installation-device2-fsf2.png' className='none' width='25%' alone />
+
+   :::info
+
+   Assurez-vous que le cache-câbles est complètement fermé après l’avoir raccordé au produit afin de maintenir les caractéristiques de résistance à l’eau et à la poussière (indice IP65).
+
+   :::
+
+4. Tournez les vis de fixation pour assembler le produit au support.
+
+   <Image src='/img/device/installation-device3-fsf2.png' className='none' width='25%' alone />
+
+   :::info
+
+   Lors de l’assemblage du produit avec le support, vous pouvez utiliser la vis de fixation du support incluse (en forme d’étoile) à la place de la vis de fixation du produit, pour une sécurité renforcée.
+
+   :::
+
+{/* ## 전원 연결 */}
+import PowerConnection from "../../common/_device-power-connection.mdx";
+
+<PowerConnection />
+
+{/* ## 네트워크 연결 */}
+import NetworkConnection from "../../common/_device-network-connection.mdx";
+
+<NetworkConnection />
+
+{/* ## Input 연결 */}
+import InputConnection from "../../common/_device-input-connetion.mdx";
+
+<InputConnection />
+
+<PageBreak />
+
+{/* ## 릴레이 연결 */}
+import RelayConnectioin from "../../common/_device-relay-connection.mdx";
+
+<RelayConnectioin />
+
+<PageBreak />
+
+{/* ## 독립형 연결 */}
+import StandaloneConnection from "../../common/_device-standalone-connection.mdx";
+
+<StandaloneConnection />
+
+{/* 공통 노트 */}
+import CommonNotes from "../../common/_device-connection-standalone-secure-notes.mdx";
+
+<CommonNotes product='BioStation 3 Max' product_2='FaceStation 2, FaceLite' />
+
+<PageBreak />
+
+{/* ## Secure I/O 2 연결 */}
+import SecureIOConnection from "../../common/_device-secure-io2-connection.mdx";
+
+<SecureIOConnection />
+
+{/* 공통 노트 */}
+
+<CommonNotes product='BioStation 3 Max' product_2='FaceStation 2, FaceLite' />
+
+<PageBreak />
+
+{/* ## Wiegand 연결 */}
+import WiegandConnection from "../../common/_device-wiegand-connection.mdx";
+
+<WiegandConnection />

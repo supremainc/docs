@@ -1,0 +1,56 @@
+---
+id: product-specifications
+title: Spécifications du produit
+description: Fournit les principales spécifications du produit, notamment ses dimensions, ses fonctionnalités et ses performances.
+keywords:
+  - Identifiants
+  - Général
+  - Capacité
+  - Interface
+  - Électrique
+  - Dimensions
+---
+
+Fournit les principales spécifications du produit, notamment ses dimensions, ses fonctionnalités et ses performances.
+
+import specs from '@site/static/specs/bs2a_specs.json';
+
+{/* 크리덴셜 */}
+
+<SpecSection data={specs.biostation2a.credentials} />
+
+{/* 일반 */}
+
+<SpecSection data={specs.biostation2a.general} />
+
+{/* 저장 용량 */}
+
+<SpecSection data={specs.biostation2a.storage} />
+
+{/* 인터페이스 */}
+
+<SpecSection data={specs.biostation2a.interface} />
+
+{/* 전기 규격 */}
+
+<SpecSection data={specs.biostation2a.power} />
+
+## Dimensions et poids
+
+<Image src='/img/device/bs2a-dimension.svg' className='none' />
+
+---
+
+:::note
+
+<Anno id='anno1'>1)</Anno> La portée de détection RF peut varier en fonction de l’environnement d’installation.
+
+<Anno id='anno2'>2)</Anno> Le nombre d’utilisateurs enregistrés sans aucune donnée d’identifiant.
+
+:::
+
+:::info
+
+Les spécifications du produit sont susceptibles d’être modifiées sans préavis afin d’améliorer les performances.
+
+:::

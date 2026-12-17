@@ -1,0 +1,61 @@
+---
+id: settings-event-log-import
+title: Importer les journaux d’événements
+description: Découvrez comment importer les journaux d’événements.
+keywords:
+  - Evènement
+  - Journal
+  - Importer
+---
+
+Importez les journaux de l’appareil sur le serveur **BioStar X** pour consulter les événements. Cette fonctionnalité est disponible lorsque l’option <Cmd sid='setting.server.logUploadType' product='2' /> est définie sur <Cmd sid='common.manual' product='2' /> dans les paramètres <Cmd sid='setting.server' product='2' />.
+
+:::info
+
+Pour plus d’informations sur l’option <Cmd sid='setting.server.logUploadType' product='2' />, consultez <DocLink docId='platform/biostar_x/settings-server-server#basic-setting' />.
+
+:::
+
+## Importer manuellement
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.event.root' /> → <Cmd sid='setting.menu.event.eventLogImport' /> dans la barre latérale gauche.
+
+3. Dans <Cmd sid='setting.eventLogImport.UpdateLog.label' />, sélectionnez la période d’importation des journaux.
+
+   <Image src='/img/biostarx-settings-event-log-from-device.png' />
+
+   * <Cmd sid='setting.eventLogImport.UpdateLog.dropdown.SinceLast' product='2' /> : importe les journaux depuis la date du dernier journal enregistré sur le serveur **BioStar X**.
+
+   * <Cmd sid='setting.eventLogImport.UpdateLog.dropdown.All' product='2' /> : importe tous les journaux depuis l’appareil.
+
+   * <Cmd sid='setting.eventLogImport.UpdateLog.dropdown.UserDefined' product='2' /> : sélectionnez cette option pour définir les dates de début et de fin de l’importation des journaux.
+
+4. Cliquez sur <Cmd sid='button.updateLog' product='2' /> pour importer les journaux.
+
+## Importer depuis un périphérique de stockage externe
+
+Importez dans **BioStar X** des journaux d’événements stockés sur un périphérique de stockage externe (USB).
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.event.root' /> → <Cmd sid='setting.menu.event.eventLogImport' /> dans la barre latérale gauche.
+
+3. Cliquez sur <Cmd sid='button.browse' product='2' /> sous <Cmd sid='menu.dataImport' product='2' />.
+
+   <Image src='/img/biostarx-settings-event-log-import-data.png' />
+
+4. Sélectionnez le fichier de données (*.tgz*) enregistré localement.
+
+Si le fichier de données est importé avec succès, un message s’affiche à l’écran.
+
+:::info
+
+* Les données exportées depuis des appareils exécutant une version de micrologiciel plus ancienne ne peuvent pas être importées dans **BioStar X**. Utilisez toujours la dernière version du firmware.
+
+* Seuls les fichiers de données exportés à partir des modèles suivants peuvent être importés : BioStation 3 Max, BioStation 3, X-Station 2, FaceStation F2, FaceLite, FaceStation 2, BioStation A2 et BioStation 2.
+
+* Si les journaux d’événements importés ne proviennent pas de portes, d’ascenseurs ou de zones configurés dans le système **BioStar X**, certaines informations peuvent apparaître vides.
+
+:::

@@ -1,0 +1,147 @@
+---
+id: installation
+title: Installation
+description: Fournit les procédures d’installation complètes et des exemples de raccordement requis pour l’appareil.
+keywords:
+  - Support
+  - Alimentation
+  - Réseau
+  - Entrée
+  - Relai
+  - Autonome
+  - I/O sécurisé
+  - Wiegand
+---
+
+Fournit les procédures d’installation complètes et des exemples de raccordement requis pour l’appareil.
+
+## Fixation du support et du produit
+
+1. Déterminez la position correcte d’installation du support à l’aide du gabarit de perçage fourni. Fixez fermement le support à l’aide des vis de fixation à l’emplacement où le produit sera monté.
+
+   <Image src='/img/device/installation-device1-bep2.png' className='none' alone />
+
+   :::info
+
+   * Si vous installez le produit sur un mur en béton, percez un trou, insérez une cheville en PVC et fixez-la avec une vis de fixation.
+
+   * Pour éviter les interférences RF, une distance minimale de séparation doit être respectée.
+
+   <Columns>
+   <Column className='text--center'>
+
+   <Image src='/img/device/installation-wall1-bep2.png' className='none' width='50%' />
+
+   <div className='overflow-x'>
+
+   | Épaisseur du mur | Distance |
+   | :-: | :-: |
+   | 100 mm | 250 mm |
+   | 120 mm | 250 mm |
+   | 150 mm | 180 mm |
+
+   </div>
+
+   </Column>
+
+   <Column className='text--center'>
+
+   <Image src='/img/device/installation-wall2-bep2.png' className='none' width='50%' />
+
+   </Column>
+   </Columns>
+
+   :::
+
+2. Montez le produit sur le support fixé.
+
+   <Image src='/img/device/installation-device2-bep2.png' className='none' alone />
+
+3. Tournez les vis de fixation pour assembler le produit au support.
+
+   <Image src='/img/device/installation-device3-bep2.png' className='none' alone />
+
+   :::info
+
+   Lors de l’assemblage du produit avec le support, vous pouvez utiliser la vis de fixation du support incluse (en forme d’étoile) à la place de la vis de fixation du produit, pour une sécurité renforcée.
+
+   :::
+
+<PageBreak />
+
+## Connexion de l’alimentation
+
+<Image src='/img/device/installation-power-connection-ber2.png' width='60%' className='none' />
+
+:::caution
+
+* Utilisez un adaptateur secteur approuvé IEC/EN 62368-1 qui prend en charge une consommation électrique supérieure à celle du produit. Si vous souhaitez connecter et utiliser un autre appareil avec l’adaptateur d’alimentation, utilisez un adaptateur dont l’intensité nominale est égale ou supérieure à la consommation totale requise pour le terminal et l’autre appareil.
+
+  * Reportez-vous à la section [Power](product-specifications#specs.power) des spécifications du produit pour connaître les spécifications de consommation de courant maximale.
+
+* NE rallongez PAS le câble d’alimentation lorsque vous utilisez l’adaptateur secteur.
+
+* Utilisez une alimentation distincte pour Secure I/O 2, la serrure électrique et le produit, chacun séparément. Si vous connectez ces appareils ensemble et utilisez une seule alimentation, ils peuvent mal fonctionner.
+
+* Utilisez une paire torsadée AWG24 d’une longueur maximale de 1,2 km pour le câble RS-485.
+
+* Il est recommandé d’utiliser des câbles RS-485 avec une impédance caractéristique de 120 Ω.
+
+* En cas de connexion RS-485 en chaînage (daisy chain), raccordez la résistance de terminaison (120 Ω) aux deux extrémités du chaînage. Si la connexion est effectuée au milieu de la ligne, le niveau du signal diminue et les performances de communication se dégradent. Veillez à la raccorder aux deux extrémités du chaînage.
+
+* Si un XPass ou un XPass 2 est connecté à l’appareil maître, seule l’authentification par carte peut être utilisée.
+
+:::
+
+<PageBreak />
+
+## Initialiser la connexion RS-485 {/* #rs485-reset */}
+
+1. Mettez sous tension.
+
+2. Appuyez sur le bouton de réinitialisation pendant plus de 1 seconde. La LED s’allume en vert.
+
+3. Lorsque vous entendez un bip, l’initialisation de la connexion RS-485 est terminée.
+
+:::info
+
+Si vous souhaitez connecter un appareil déjà connecté à l’appareil maître à un autre appareil maître, vous devez initialiser la connexion RS-485 de cet appareil.
+
+:::
+
+## Réinitialisation du débit de transmission RS-485
+
+Vous pouvez choisir et définir les performances de communication souhaitées.
+
+1. Mettez sous tension.
+
+2. Appuyez sur le bouton de réinitialisation pendant plus de 2 secondes. Lorsque vous passez en mode de réglage, la LED clignote en vert.
+
+3. Lorsque la LED de l’appareil clignote en vert, appuyez sur le bouton de réinitialisation autant de fois que souhaité. Le débit de transmission est défini en fonction du nombre d’appuis, et vous pouvez vérifier le débit défini grâce à la couleur de la LED.
+
+   <div className='overflow-x'>
+
+   | Nombre d’appuis | Débit de transmission | Couleur de la LED |
+   | :-: | :-: | :-: |
+   | 1    | 9600      | Bleu ciel   |
+   | 2    | 19200     | Bleu   |
+   | 3    | 38400     | Violet   |
+   | 4    | 57600     | Blanc     |
+   | 5    | 115200    | Rouge   |
+
+   </div>
+
+4. La couleur de la LED correspondant au débit de transmission sélectionné clignote pendant 5 secondes. Lorsque vous entendez un bip, le réglage du débit de transmission est terminé.
+
+:::info
+
+Si vous n’appuyez pas sur le bouton de réinitialisation après être passé en mode de réglage, le débit de transmission sera automatiquement réglé sur 115200.
+
+:::
+
+<PageBreak />
+
+{/* ## 공장 초기화 */}
+import Factoryreset from "../../common/_device-factory-reset.mdx";
+
+<Factoryreset name='green' />

@@ -1,0 +1,66 @@
+---
+id: settings-advanced-ac-interlock
+title: Interlock
+description: Découvrez comment configurer l’interverrouillage. L’interverrouillage est une méthode de contrôle d’accès qui renforce la sécurité en bloquant l’accès par d’autres portes lorsqu’une porte est ouverte.
+keywords:
+  - Contrôle d’accès avancé
+  - Interlock
+---
+
+L’interverrouillage est une méthode de contrôle d’accès utilisée dans les zones où la sécurité est essentielle. Lorsque vous configurez l’interverrouillage dans un emplacement comportant au moins deux portes, il fonctionne comme suit.
+
+* Il surveille en temps réel l’état de chaque porte via des capteurs de porte et des relais.
+
+* Si une porte est ouverte ou déverrouillée, toutes les autres portes se verrouillent automatiquement.
+
+* Vous pouvez le configurer pour bloquer tout accès supplémentaire tant qu’un utilisateur reste dans la zone.
+
+Cela empêche plusieurs portes de s’ouvrir en même temps et renforce la sécurité.
+
+:::info
+
+* Une seule zone d’interverrouillage peut inclure jusqu’à quatre portes.
+
+* Vous ne pouvez configurer l’interverrouillage que pour des portes composées d’appareils connectés à CoreStation.
+
+* Les appareils utilisés dans une zone d’interverrouillage ne peuvent pas être utilisés dans une autre zone d’interverrouillage.
+
+* Les portes utilisées dans une zone d’interverrouillage ne peuvent pas être utilisées dans d’autres paramètres, à l’exception des paramètres d’alarme incendie.
+
+:::
+
+## Enregistrer une zone d’interverrouillage {/* #addInterlockZone */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.advancedAc.root' />.
+
+3. Cliquez sur <Cmd sid='button.func.addZone' product='2' />.
+
+4. Sélectionnez <Cmd sid='zone.interLock' product='2' />, puis cliquez sur <Cmd sid='button.apply' product='2' />.
+
+5. Dans la section <Cmd sid='common.information' product='2' />, saisissez le nom de la zone d’interverrouillage à ajouter.
+
+   <Image src='/img/biostarx-settings-adv-ac-add-interlock.png' />
+
+6. Dans la section <Cmd sid='common.setting' product='2' />, définissez les paramètres de la zone d’interverrouillage. Pour plus d’informations, voir <DocLink inner='#setting' />.
+
+7. Dans la section <Cmd sid='common.option' product='2' />, vous pouvez configurer le blocage de l’accès tant qu’un utilisateur est présent.
+
+8. Dans la section <Cmd sid='common.alarm' product='2' />, définissez les actions à exécuter lorsque des événements spécifiques se produisent dans la zone d’interverrouillage.
+
+:::info
+
+Les sections <Cmd sid='common.option' product='2' /> et <Cmd sid='common.alarm' product='2' /> ne sont disponibles que lorsque, dans la section <Cmd sid='common.setting' product='2' />, vous définissez <Cmd sid='zone.pause.doorselected' product='2' />.
+
+:::
+
+## Options de configuration {/* #setting */}
+
+Les paramètres détaillés des zones d’interverrouillage sont les suivants.
+
+* <Cmd sid='zone.globalZone' product='2' /> : Définissez la portée. Les paramètres des zones d’interverrouillage ne prennent en charge que le mode <Cmd sid='zone.globalZone.local' product='2' /> et nécessitent des appareils connectés à CoreStation via RS-485.
+
+* <Cmd sid='zone.pause.activatedAndDeactivated' product='2' /> : Activez le paramètre ou désactivez-le temporairement.
+
+* <Cmd sid='zone.pause.doorselected' product='2' />: Sélectionnez les portes à inclure dans la zone d’interverrouillage. Vous devez sélectionner au moins deux portes et vous ne pouvez ajouter que des portes avec un capteur de porte connecté.

@@ -1,0 +1,84 @@
+---
+id: installation
+title: Installation
+description: Fournit l’ensemble du processus ainsi que des exemples de connexion nécessaires à l’installation du produit.
+keywords:
+  - Installation
+  - Alimentation
+  - RS-485
+  - Relai
+  - AUX
+  - Coffret
+  - Anti effraction
+---
+
+Fournit les procédures d’installation complètes et des exemples de raccordement requis pour l’appareil.
+
+## Fixation du produit
+
+1. Fixez l’entretoise à l’aide des vis de fixation à l’emplacement où le produit sera monté.
+
+2. Serrez le produit sur l’entretoise fixée à l’aide des vis de fixation.
+
+   <Image src='/img/device/installation-device-om120.svg' className='none' width='30%' alone />
+
+<PageBreak />
+
+{/* ## 전원 연결 */}
+import PowerConnection from "../../common/_device-power-connection.mdx";
+
+<PowerConnection />
+
+<PageBreak />
+
+## Connexion RS-485
+
+<Image src='/img/device/installation-rs485-connection-om120.png' width='70%' className='none' />
+
+:::info
+
+* Utilisez une paire torsadée AWG24 d’une longueur maximale de 1,2 km pour le câble RS-485.
+
+* Il est recommandé d’utiliser des câbles RS-485 avec une impédance caractéristique de 120 Ω.
+
+* Connectez des résistances de terminaison (120 Ω) aux deux extrémités de la connexion RS-485 en chaîne. Si la connexion est effectuée au milieu de la ligne, le niveau du signal diminue et les performances de communication se dégradent. Veillez à la raccorder aux deux extrémités du chaînage. Réglez l’interrupteur de la résistance de terminaison de ce produit sur ON.
+
+* Ce produit peut connecter jusqu’à 31 appareils à un seul appareil maître.
+
+:::
+
+## Raccordement du relais
+
+<Image src='/img/device/installation-relay-om120.png' className='none' width='70%' />
+
+:::info
+
+* La méthode de raccordement du relais peut varier selon le type d’ascenseur. Pour plus de détails, contactez l’entreprise de construction de l’ascenseur.
+
+* Chaque sortie de relais doit être correctement raccordée au panneau de commande et aux boutons d’étage.
+
+:::
+
+<PageBreak />
+
+{/* ## AUX 입력 연결 */}
+import AuxConnection from "../../common/_device-aux-connection.mdx";
+
+<AuxConnection />
+
+<PageBreak />
+
+## Installation du boîtier {/* #install-enclosure */}
+
+Pour une protection physique et électrique, le produit peut être installé à l’intérieur du boîtier (ENCR-10). Le boîtier comprend une carte LED d’état d’alimentation, une carte de distribution d’alimentation, une alimentation et un contact d’autoprotection. Le boîtier est vendu séparément.
+
+{/* ## OM120 함체 설치 */}
+import InstallEnclosureOM120 from "../../common/_device-install-enclosure-om120.mdx";
+
+<InstallEnclosureOM120 />
+
+:::info
+
+Pour plus d’informations sur l’installation du produit, contactez <Support />.
+
+:::

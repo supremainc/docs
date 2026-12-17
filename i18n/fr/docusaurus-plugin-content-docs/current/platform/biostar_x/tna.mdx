@@ -1,0 +1,153 @@
+---
+id: tna
+title: Utiliser la gestion des temps de présence
+description: Définir des règles de présence, consulter les enregistrements de travail enregistrés sur les appareils ou imprimer des rapports
+keywords:
+  - Gestion des temps de présence
+  - Journaux d'accès
+  - Rapports
+---
+
+Définissez des règles de présence, consultez les enregistrements de travail enregistrés sur les appareils ou imprimez des rapports. La fonctionnalité <Cmd sid='shell.header.tna' className='normal' /> est fournie sous forme de plugin et nécessite une licence distincte.
+
+:::info
+
+La fonctionnalité <Cmd sid='shell.header.tna' className='normal' /> est disponible via une option complémentaire. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+
+:::
+
+## Avant de commencer
+
+Pour utiliser la fonctionnalité <Cmd sid='shell.header.tna' className='normal' />, appliquez la licence, puis téléchargez et installez le fichier d'installation distinct.
+
+### Appliquer une licence
+
+Découvrez comment appliquer la licence <Cmd sid='shell.header.tna' className='normal' />. Après avoir acheté la licence <Cmd sid='shell.header.tna' className='normal' /> auprès de votre revendeur **BioStar X**, suivez les instructions ci-dessous pour l'appliquer.
+
+import LicenseApply from '../../common/_bsx-license-apply.mdx'
+
+<LicenseApply />
+
+### Installer le plugin
+
+Pour utiliser la fonctionnalité <Cmd sid='shell.header.tna' className='normal' />, téléchargez et installez un fichier d'installation distinct. Suivez les instructions ci-dessous pour installer le plugin.
+
+1. Accédez au [Suprema Download Center](https://download.supremainc.com/) et téléchargez le fichier d'installation du plugin <Cmd sid='shell.header.tna' className='normal' /> (*BioStar X TA.X.Y.Z.BB.exe*).
+
+2. Exécutez le fichier d’installation, puis suivez les instructions pour terminer l’installation.
+
+3. Exécutez le fichier d’installation téléchargé.
+
+4. Sélectionnez la langue à utiliser, puis cliquez sur <Cmd code='biostar2.install.ok' className='bold'/>.
+
+   <Image src='/img/biostarx-install-select-language.png' />
+
+5. Pour poursuivre l'installation, sélectionnez <Cmd code='biostar2.install.agree' className='bold'/>, puis cliquez sur <Cmd code='biostar2.install.next' className='bold'/>.
+
+   <Image src='/img/biostarx-tna-install-agree.png' />
+
+6. Saisissez le mot de passe du compte root pour la base de données et cliquez sur <Cmd code='biostar2.install.next' className='bold'/>.
+
+   <Image src='/img/biostarx-tna-install-input-db-pw.png' />
+
+7. Lisez les informations sur la gestion et la responsabilité des informations personnelles stockées dans la base de données, puis cliquez sur <Cmd code='biostar2.install.next' className='bold'/> pour poursuivre l’installation.
+
+   <Image src='/img/biostarx-tna-install-read-covenant.png' />
+
+8. Définissez le port de communication avec **BioStar X** et cliquez sur <Cmd code='biostar2.install.next' className='bold'/>.
+
+   <Image src='/img/biostarx-tna-install-set-port.png' />
+
+   :::note
+
+   Vous pouvez utiliser le numéro de port par défaut (3002) ou le modifier pour un autre numéro de port. Si vous modifiez le numéro de port, assurez-vous que le port est ouvert dans le pare-feu.
+
+   :::
+
+9. Sélectionnez les composants à installer, puis cliquez sur <Cmd code='biostar2.install.next' className='bold'/>.
+
+   <Image src='/img/biostarx-tna-install-additional.png' />
+
+10. Lorsque vous avez terminé la préparation de l'installation, cliquez sur <Cmd code='biostar2.install.btnInstall' className='bold'/>.
+
+    <Image src='/img/biostarx-tna-install-complete.png' />
+
+:::info
+
+* Dans le nom du fichier téléchargé, `X.Y.Z` correspond aux informations de version et `BB` au numéro de build.
+
+* Pour le mot de passe du compte root de la base de données, utilisez le mot de passe que vous avez défini lors de l’installation de **BioStar X**.
+
+:::
+
+## Menu <Cmd sid='shell.header.tna' className='bold' />
+
+Après avoir terminé l’installation de la licence et du plug-in de <Cmd sid='shell.header.tna' className='normal' />, le menu <Cmd sid='shell.header.tna' /> est ajouté à la page <Cmd sid='shell.header.launcher' />.
+
+<Image src='/img/biostarx-tna-main.png' />
+
+Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.tna' />, ou sélectionnez <Cmd sid='shell.header.tna' /> dans la liste des raccourcis située dans le coin supérieur gauche de l'écran.
+
+## Connexion <Cmd sid='shell.header.tna' className='bold' />
+
+Un écran de connexion distinct s’affiche la première fois que vous accédez à la fonctionnalité <Cmd sid='shell.header.tna' className='normal' />. Connectez-vous à l’aide du compte administrateur **BioStar X**. Après vous être connecté à la fonctionnalité <Cmd sid='shell.header.tna' className='normal' /> avec un compte administrateur, vous pouvez utiliser la fonctionnalité <Cmd sid='shell.header.tna' className='normal' /> sans vous reconnecter.
+
+<Image src='/img/biostarx-tna-login.png' />
+
+## Configuration initiale
+
+1. Lorsque vous vous connectez à la fonctionnalité <Cmd sid='shell.header.tna' className='normal' /> pour la première fois, vous devez ajouter un appareil pour Time & Attendance afin d’effectuer la configuration initiale. Cliquez sur <Cmd sid='common.setting' product='2' /> à l'écran.
+
+   <Image src='/img/biostarx-tna-initial-setting.png' />
+
+2. Sélectionnez un appareil pour Time & Attendance dans la liste des appareils.
+
+   <Image src='/img/biostarx-tna-initial-setting-register-device.png' />
+
+3. Cliquez sur <IcAdd /> <Cmd sid='setting.register' product='2' /> lorsqu’il est activé.
+
+   <Image src='/img/biostarx-tna-initial-setting-select-device.png' />
+
+4. Si l'appareil sélectionné apparaît dans la liste <Cmd sid='setting.registerDevices' product='2' />, cliquez sur <Cmd sid='setting.setting' product='2' />.
+
+   <Image src='/img/biostarx-tna-initial-setting-selected-device.png' />
+
+5. Lorsque la fenêtre <Cmd sid='setting.setting' product='2' /> s’affiche, renseignez les paramètres de base pour Time & Attendance.
+
+### Définir le mode de pointage
+
+Définissez le mode de pointage et les événements de pointage.
+
+<Image src='/img/biostarx-tna-initial-setting-device-setting.png' />
+
+* <Cmd sid='device.info.mode' product='2' />: Sélectionnez la manière d’enregistrer les événements de pointage.
+
+  * <Cmd sid='device.tna.mode.byUser' product='2' />: Les utilisateurs peuvent sélectionner un événement de pointage pendant l’authentification.
+
+  * <Cmd sid='device.tna.mode.bySchedule' product='2' />: Les événements de pointage changent automatiquement selon le planning que vous avez défini. Vous pouvez sélectionner un horaire à appliquer aux événements de présence.
+
+  * <Cmd sid='device.tna.mode.lastChoice' product='2' />: Les utilisateurs peuvent continuer d’utiliser le dernier événement de pointage qu’ils ont utilisé.
+
+  * <Cmd sid='device.tna.mode.fixed' product='2' /> : seul l’événement de présence sélectionné peut être utilisé.
+
+  * <Cmd sid='device.tna.mode.unused' product='2' />: N'enregistre pas les événements de présence.
+
+* <Cmd sid='device.info.tnaRequired' product='2' />: Définissez si l’enregistrement d’un événement de pointage est requis lors de l’authentification. Disponible lorsque <Cmd sid='device.info.mode' product='2' /> est défini sur <Cmd sid='device.tna.mode.byUser' product='2' />.
+
+* <Cmd sid='device.info.tnaEvent' product='2' />: Modifie les noms des événements de pointage ou ajoute des plannings utilisés lorsque <Cmd sid='device.info.mode' product='2' /> est défini sur <Cmd sid='device.tna.mode.bySchedule' product='2' />.
+
+  * <Cmd sid='device.tna.eventKey' product='2' />: Affiche une liste de touches que vous pouvez utiliser pour enregistrer le pointage.
+
+  * <Cmd sid='device.tna.label' product='2' />: Modifie les noms des événements de pointage pour chaque touche de pointage.
+
+  * <Cmd sid='device.tna.schedule' product='2' />: Définissez le planning vers lequel basculer automatiquement lorsque <Cmd sid='device.info.mode' product='2' /> est défini sur <Cmd sid='device.tna.mode.bySchedule' product='2' />. Pour plus d’informations sur les paramètres d’horaire, voir <DocLink docId='platform/biostar_x/settings-schedule' />.
+
+:::info
+
+* Les appareils qui ne prennent pas en charge un écran LCD peuvent définir <Cmd sid='device.info.mode' product='2' /> sur <Cmd sid='device.tna.mode.bySchedule' product='2' /> ou <Cmd sid='device.tna.mode.fixed' product='2' />. Vous pouvez enregistrer des événements de présence fixes ou des événements de présence qui changent selon un planning prédéfini. 
+
+* Ces modèles d’appareils prennent en charge les modes <Cmd sid='device.tna.mode.bySchedule' product='2' /> et <Cmd sid='device.tna.mode.fixed' product='2' /> : XPass Q2, XPass 2, XPass D2, BioEntry W3, BioEntry P2 et BioEntry W2.
+
+* Pour plus d'informations sur le menu <Cmd sid='setting.setting' product='2' />, voir <DocLink docId='platform/biostar_x/tna-settings' />.
+
+:::

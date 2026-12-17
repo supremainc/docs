@@ -1,0 +1,164 @@
+---
+id: getting-started
+title: Premiers pas
+description: Présente les procédures initiales pour commencer à utiliser l’appareil.
+keywords:
+  - Composants
+  - Nom
+  - Fonctionnalité
+  - Câble
+  - Connecteur
+---
+
+Présente les procédures initiales pour commencer à utiliser l’appareil.
+
+## Composants
+
+<Table className='component'>
+<Tbody>
+
+<Row className='center white'>
+<Td rowspan={3}><Image src='/img/device/component-device-di24.svg' className='none' height={350} alone /></Td>
+<Td><Image src='/img/device/component-quick-guide.svg' className='none' alone /></Td>
+</Row>
+
+<Row className='center'>
+<Td>Guide rapide</Td>
+</Row>
+
+<Row className='center white'>
+<Td><Image src='/img/device/component-oss-guide.svg' className='none' alone /></Td>
+</Row>
+
+<Row className='center'>
+
+<Td>Interface de porte</Td>
+
+<Td>Guide des logiciels open source</Td>
+
+</Row>
+
+<Row className='center white'>
+<Td><Image src='/img/device/component-fixing-screws6.svg' className='none' alone /></Td>
+<Td><Image src='/img/device/component-diode4.svg' className='none' alone /></Td>
+</Row>
+
+<Row className='center'>
+
+<Td>Vis de fixation x6</Td>
+
+<Td>Diode x4</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+import Componentsnote from '../../common/_getting-started-components-note.mdx'
+
+<Componentsnote />
+
+<PageBreak />
+
+## Nom et fonction de chaque élément
+
+<Columns className='partname'>
+<Column>
+
+<Magnify src='/img/device/product-part-di24.svg' width={600} zoomFactor={.4} mgWidth={500} mgHeight={500} alone />
+
+</Column>
+<Column className='padding--l20'>
+
+| Non. | Nom |
+| :-: | --- |
+| 1 | Connexion **AUX IN (0:2)** |
+| 2 | Connexion **RS-485** |
+| 3 | Commutateur de résistance de terminaison **RS-485** |
+| 4 | Connexion **SUPERVISED INPUT (3:5)** ou **Input (3:5)**  |
+| 5 | Connexion **RELAY 2 (Alarm)** |
+| 6 | Connexion **OUTPUT (3:5)** |
+| 7 | Commutateur de résistance de terminaison **RS-485 1** |
+| 8 | Connexion **WIEGAND 1** |
+| 9 | Connexion **RS-485 1** |
+| 10 | Connexion **RELAY 3 (Lock)** |
+| 11 | Connexion d’alimentation pour Door Interface (DC 12V / DC 24V IN) |
+| 12 | Bouton **RESET**  |
+| 13 | Bouton **INIT** |
+| 14 | Connexion **RELAY 1 (Lock)** |
+| 15 | Connexion **WIEGAND 0** |
+| 16 | Connexion **RS-485 0** |
+| 17 | Commutateur de résistance de terminaison **RS-485 0** |
+| 18 | Connexion **OUTPUT (0:2)** |
+| 19 | Connexion **RELAY 0 (Alarm)** |
+| 20 | Connexion **SUPERVISED INPUT (0:2)** ou **Input (0:2)** |
+
+</Column>
+</Columns>
+
+:::info
+
+* Appuyez sur le bouton **INIT** pendant plus de 2 secondes après avoir initialisé le produit relié à l’appareil, afin de le connecter à un autre appareil.
+
+* Appuyez sur le bouton **RESET** pour redémarrer le produit.
+
+* Vous pouvez utiliser la sortie d’alimentation du lecteur du produit (12 Vdc, jusqu’à 0,6 A / 24 Vdc, jusqu’à 0,3 A) comme alimentation du lecteur lors du raccordement du produit au lecteur. Vous pouvez connecter deux lecteurs consommant 0,3 A à partir d’une sortie d’alimentation de 12 Vdc.
+
+:::
+
+<PageBreak />
+
+### LED d’état du Door Interface
+
+L’état du produit peut être vérifié sur la LED STATUS située sur le côté droit de la face avant du produit, qui affiche l’état de l’Ethernet, du RS-485, du RS-485 0 et du RS-485 1, dans cet ordre, chaque seconde.
+
+| Objet | DEL | Statut |
+| --- | --- | --- |
+| RS-485 | Magenta/bleu clignotant | Périphérique maître normal |
+| ^ | Magenta/jaune clignotant | Périphérique maître déconnecté |
+| RS-485 0 | Jaune/bleu clignotant | Périphérique esclave normal |
+| ^ | Jaune/jaune clignotant | Périphérique esclave déconnecté |
+| ^ | Jaune/rouge clignotant | Aucun périphérique esclave |
+| RS-485 1 | Vert/bleu clignotant | Périphérique esclave normal |
+| ^ | Vert/jaune clignotant | Périphérique esclave déconnecté |
+| ^ | Vert/rouge clignotant | Aucun périphérique esclave |
+| Système | Blanc/blanc clignotant | Verrouillage du système (conditions de fonctionnement et comportement de BioStar X) + anti-sabotage activé |
+| ^ | Blanc/magenta clignotant | Verrouillage du système (conditions de fonctionnement et comportement de l’appareil) + anti-sabotage activé |
+| ^ | Blanc/bleu clignotant | Tamper Actif |
+| ^ | Blanc/cyan clignotant | Connexion à BioStar X réussie + anti-sabotage activé |
+| ^ | Blanc/vert clignotant | Connexion à BioStar X réussie |
+| ^ | Blanc/jaune clignotant | Verrouillage du système (conditions de fonctionnement et comportement de BioStar X) |
+| ^ | Blanc/rouge clignotant | Verrouillage du système (conditions de fonctionnement et comportement de l’appareil) |
+
+<PageBreak />
+
+### Exemple d’installation
+
+Ce produit permet de configurer facilement jusqu’à 2 portes d’accès en tant que module d’extension.
+
+S’intègre à BioStar X pour permettre à la fois le contrôle d’accès et la gestion des temps et présences, et fournit diverses interfaces, notamment RS-485 (OSDP), Wiegand, entrée supervisée et AUX.
+
+<Image src='/img/device/installation-example-di24.png' width="70%" className='none' />
+
+<PageBreak />
+
+### Schéma du système
+
+Ce produit prend en charge 3 ports RS-485 et, en chaînant plusieurs Door Interfaces au périphérique maître, vous pouvez configurer jusqu’à 34 portes.
+
+<Image src='/img/device/system-configuration-di24.png' width='75%' className='none' />
+
+:::info
+
+* Jusqu’à 2 appareils peuvent être connectés par port pour RS-485 0 et RS-485 1.
+
+* Si plus de 3 appareils sont connectés à un même port RS-485, l’appareil souhaité peut ne pas apparaître dans la liste des appareils pouvant être connectés lors de la recherche d’appareils esclaves.
+
+* Lorsque vous connectez la Door Interface en tant qu’esclave au port hôte de l’appareil maître, vous pouvez ouvrir les portes d’accès en identifiant le code d’établissement de la carte via Facility Code for Offline Mode, même si la connexion avec l’appareil maître est perdue pour les appareils esclaves connectés à la Door Interface.
+
+:::
+
+<PageBreak />
+
+### Schéma de connexion global
+
+<Magnify src='/img/device/system-di24.svg' width='80%' zoomFactor={.4} mgWidth={500} mgHeight={500} />

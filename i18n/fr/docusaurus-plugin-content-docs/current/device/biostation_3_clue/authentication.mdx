@@ -1,0 +1,217 @@
+---
+id: authentication
+title: Authentification
+description: Décrit les méthodes d’authentification prises en charge et les procédures d’authentification.
+keywords:
+  - Mode d’authentification
+  - Opération
+  - PIN
+  - Visage visuel
+  - T&A (gestion des temps et des présences)
+---
+
+Décrit les méthodes d’authentification prises en charge et les procédures d’authentification.
+
+:::info
+
+Si vous utilisez le mode Suprema CLUe, vous pouvez uniquement enrôler, modifier et supprimer les modes d’authentification sur le serveur Suprema CLUe, et non sur l’appareil.
+
+:::
+
+## Mode d’authentification
+
+Définissez le mode d’authentification. Vous pouvez combiner <Cmd sid='ui_228' product='dev' />, <Cmd sid='ui_040' product='dev' />, <Cmd sid='ui_323' product='dev' /> et <Cmd sid='ui_020' product='dev' /> pour le mode d’authentification. Vous pouvez également définir des horaires pour chaque mode d’authentification.
+
+### Enregistrement d’un mode d’authentification {/* #registering-auth-mode */}
+
+1. Appuyez sur <Image src='/img/common/ico-menu.svg' ico alone />, saisissez le mot de passe et accédez au menu.
+
+2. Appuyez sur <Cmd sid='ui_256' product='dev' /> → <Cmd sid='ui_261' product='dev' />.
+
+3. Sélectionnez <Image src='/img/common/ico-add.svg' ico alone />.
+
+4. Lorsque vous appuyez sur <Image src='/img/common/ico-add1.svg' ico alone />, les identifiants pouvant être ajoutés s’affichent à l’écran. Sélectionnez les identifiants à ajouter. Appuyez sur <Image src='/img/common/ico-cancel.svg' ico alone /> pendant l’ajout de l’identifiant ; l’identifiant ajouté sera supprimé.
+
+   <Image src='/img/device/bs3-authmode.png' />
+
+5. Après avoir défini le mode d’authentification souhaité, définissez <Cmd sid='ui_203' product='dev' />.
+
+   <div className='overflow-x'>
+
+   | Categorie | Description |
+   | :-: | --- |
+   | Visage visuel | - <Image src='/img/common/ico-authmode-face-bs3.png' ico alone />: Ce mode utilise uniquement l’authentification faciale.<br/>- <Image src='/img/common/ico-authmode-face-bs3.png' ico alone /> + <Image src='/img/common/ico-authmode-pin-bs3.png' ico alone />: Ce mode requiert une authentification faciale suivie de la saisie du code PIN. |
+   | Carte / code QR | - <Image src='/img/common/ico-authmode-card-bs3.png' ico alone />: Ce mode utilise uniquement l’authentification par carte / code QR.<br/>- <Image src='/img/common/ico-authmode-card-bs3.png' ico alone /> + <Image src='/img/common/ico-authmode-face-bs3.png' ico alone />: Ce mode requiert une authentification par carte / code QR suivie d’une authentification faciale.<br/>- <Image src='/img/common/ico-authmode-card-bs3.png' ico alone /> + <Image src='/img/common/ico-authmode-pin-bs3.png' ico alone />: Ce mode requiert une authentification par carte / code QR suivie de la saisie du code PIN.<br/>- <Image src='/img/common/ico-authmode-card-bs3.png' ico alone /> + <Image src='/img/common/ico-authmode-face-bs3.png' ico alone /> / <Image src='/img/common/ico-authmode-pin-bs3.png' ico alone />: Ce mode requiert une authentification par carte / code QR suivie soit d’une authentification faciale, soit de la saisie du code PIN.<br/>- <Image src='/img/common/ico-authmode-card-bs3.png' ico alone /> + <Image src='/img/common/ico-authmode-face-bs3.png' ico alone /> + <Image src='/img/common/ico-authmode-pin-bs3.png' ico alone />: Ce mode utilise à la fois l’authentification faciale et la saisie du code PIN après l’authentification par carte / code QR. |
+   | ID | - <Image src='/img/common/ico-authmode-id-bs3.png' ico alone /> + <Image src='/img/common/ico-authmode-face-bs3.png' ico alone />: Ce mode requiert la saisie de l’ID suivie d’une authentification faciale.<br/>- <Image src='/img/common/ico-authmode-id-bs3.png' ico alone /> + <Image src='/img/common/ico-authmode-pin-bs3.png' ico alone />: Ce mode requiert la saisie de l’ID suivie de la saisie du code PIN.<br/>- <Image src='/img/common/ico-authmode-id-bs3.png' ico alone /> + <Image src='/img/common/ico-authmode-face-bs3.png' ico alone /> / <Image src='/img/common/ico-authmode-pin-bs3.png' ico alone />: Ce mode requiert la saisie de l’ID suivie soit d’une authentification faciale, soit de la saisie du code PIN.<br/>- <Image src='/img/common/ico-authmode-id-bs3.png' ico alone /> + <Image src='/img/common/ico-authmode-face-bs3.png' ico alone /> + <Image src='/img/common/ico-authmode-pin-bs3.png' ico alone />: Ce mode utilise à la fois l’authentification faciale et la saisie du code PIN après la saisie de l’ID. |
+
+   </div>
+
+   :::info
+
+   * <Cmd sid='ui_203' product='dev' /> peut être configuré sur le serveur Suprema CLUe. Si aucun planning n’est défini, seul <Cmd sid='ui_361' product='dev' /> peut être sélectionné.
+
+   * Pour utiliser l’authentification <Cmd sid='ui_042' product='dev' />, vous devez cliquer sur <Cmd sid='ui_256' product='dev' /> et activer <Cmd sid='ui_041' product='dev' /> dans <Cmd sid='ui_265' product='dev' />, et une licence d’appareil distincte est requise. Pour plus d’informations, reportez-vous à [Licence](settings#license).
+
+   :::
+
+6. Pour enregistrer les paramètres, appuyez sur <Cmd sid='ui_037' product='dev' />.
+
+### Modification du mode d’authentification
+
+1. Appuyez sur <Image src='/img/common/ico-menu.svg' ico alone />, saisissez le mot de passe et accédez au menu.
+
+2. Appuyez sur <Cmd sid='ui_256' product='dev' /> → <Cmd sid='ui_261' product='dev' />.
+
+3. Sélectionnez le mode d’authentification à modifier.
+
+4. Modifiez le mode d’authentification en vous référant à [Enregistrement du mode d’authentification](#registering-auth-mode), puis appuyez sur <Cmd sid='ui_037' product='dev' />.
+
+### Supprimer le mode d’authentification
+
+1. Appuyez sur <Image src='/img/common/ico-menu.svg' ico alone />, saisissez le mot de passe et accédez au menu.
+
+2. Appuyez sur <Cmd sid='ui_256' product='dev' /> → <Cmd sid='ui_261' product='dev' />.
+
+3. Appuyez sur <Image src='/img/common/ico-delete.svg' ico alone /> et sélectionnez le mode d’authentification à supprimer. Vous pouvez sélectionner plusieurs options.
+
+4. Pour supprimer l’élément sélectionné, appuyez sur <Cmd sid='ui_037' product='dev' />.
+
+## Opération
+
+### Appariement du serveur
+
+Vous pouvez configurer la correspondance côté serveur.
+
+1. Appuyez sur <Image src='/img/common/ico-menu.svg' ico alone />, saisissez le mot de passe et accédez au menu.
+
+2. Après avoir appuyé sur <Cmd sid='ui_256' product='dev' />, activez <Cmd sid='ui_265' product='dev' /> dans <Cmd sid='ui_187' product='dev' />.
+
+   <Image src='/img/device/bs3-auth-option.png' />
+
+   * <Cmd sid='ui_187' product='dev' /> : Lorsque vous configurez la correspondance côté serveur, l’appareil authentifie les utilisateurs, y compris ceux de Suprema CLUe, selon le mode d’authentification configuré. Cette option peut être utilisée lorsque l’appareil contient trop d’informations sur les utilisateurs ou lorsqu’il est installé à l’extérieur.
+
+:::info
+
+* <Cmd sid='ui_185' product='dev' /> ne peut utiliser que des cartes et des identifiants.
+
+* Si vous utilisez <Cmd sid='ui_185' product='dev' />, activez la correspondance sur serveur sur l’appareil et sur le serveur Suprema CLUe.
+
+* Si vous utilisez le mode Suprema CLUe, <Cmd sid='ui_185' product='dev' /> est activé automatiquement.
+
+:::
+
+### Authentification QR
+
+Vous pouvez activer l’authentification par code QR.
+
+1. Appuyez sur <Image src='/img/common/ico-menu.svg' ico alone />, saisissez le mot de passe et accédez au menu.
+
+2. Après avoir appuyé sur <Cmd sid='ui_256' product='dev' />, activez <Cmd sid='ui_265' product='dev' /> pour <Cmd sid='ui_041' product='dev' />.
+
+   <Image src='/img/device/bs3-auth-option.png' />
+
+   * <Cmd sid='ui_041' product='dev' />: Définissez si l’authentification par code QR via la caméra de l’appareil doit être utilisée.
+
+   * <Cmd sid='ui_329' product='dev' /> : Vous pouvez configurer l’authentification avec un code QR contenant les mêmes données que la carte CSN ou la carte Wiegand délivrée à l’utilisateur. Ce paramètre ne peut être défini que lorsque <Cmd sid='ui_041' product='dev' /> est activé.
+
+   :::info
+
+   Une licence d’appareil distincte est requise pour utiliser <Cmd sid='ui_041' product='dev' />. Pour plus d’informations, reportez-vous à [Licence](settings#license).
+
+   :::
+
+## Visage visuel
+
+Vous pouvez modifier la configuration de l’authentification faciale.
+
+1. Appuyez sur <Image src='/img/common/ico-menu.svg' ico alone />, saisissez le mot de passe et accédez au menu.
+
+2. Sélectionnez <Cmd sid='ui_256' product='dev' /> → <Cmd sid='ui_228' product='dev' />.
+
+3. Modifiez l’élément souhaité.
+
+   <Image src='/img/device/bs3-auth-clue.png' />
+
+   * <Cmd sid='ui_140' product='dev' /> : Définissez la sensibilité de détection de mouvement autour de l’appareil. Lorsque <Cmd sid='ui_140' product='dev' /> est défini sur <Cmd sid='ui_091' product='dev' />, touchez l’écran pour vous authentifier par reconnaissance faciale.
+
+   * <Cmd sid='ui_115' product='dev' /> : Si le visage n’est pas enrôlé dans le délai défini, l’enregistrement du visage sera annulé.
+
+   * <Cmd sid='ui_260' product='dev' /> : Si l’authentification n’est pas terminée dans le délai défini, l’authentification échoue.
+
+   * <Cmd sid='ui_117' product='dev' /> : Vous pouvez vérifier la présence de visages en double lors de l’enregistrement du visage.
+
+   * <Cmd sid='ui_229' product='dev' /> : Définissez la position et la taille de la zone dans laquelle l’appareil détecte les visages lors de l’authentification faciale.
+
+      :::info
+
+      Pour des performances optimales, il est recommandé d’utiliser les paramètres par défaut pour les sous-options de <Cmd sid='ui_229' product='dev' />. Les valeurs par défaut de chaque option sont les suivantes :
+
+     * Angle maximum de rotation de la tête : 15
+
+     * Distance de détection : min. 30 cm, max. 100 cm
+
+     * Recherche étendue : désactivée
+
+      :::
+
+   * <Cmd sid='ui_149' product='dev' /> : Vous pouvez définir le niveau de sécurité pour l’authentification 1:N.
+
+   * <Cmd sid='ui_278' product='dev' /> : Vous pouvez définir le mode de fonctionnement de l’appareil pour l’authentification faciale.
+
+     * <Cmd sid='ui_359' product='dev' /> : La correspondance visuelle et infrarouge fonctionnent conjointement pour augmenter la précision de l’authentification faciale.
+
+     * <Cmd sid='ui_159' product='dev' /> : Les utilisateurs peuvent effectuer une authentification rapide en marchant dans la plage d’authentification de l’appareil.
+
+   * <Cmd sid='ui_247' product='dev' /> : Vous pouvez empêcher l’authentification des utilisateurs avec des visages usurpés, comme des photos. Activé lorsque <Cmd sid='ui_278' product='dev' /> est défini sur <Cmd sid='ui_359' product='dev' />.
+
+      :::info
+
+     * Les performances de l’anti-usurpation faciale ont été améliorées afin de réussir le test iBeta Level 1 ISO 30107-3 de détection des attaques de présentation.
+
+     * En plein soleil, il est recommandé d’utiliser la fonction <Cmd sid='ui_247' product='dev' /> comme <Cmd sid='ui_152' product='dev' />.
+
+      :::
+
+   * <Cmd sid='ui_070' product='dev' /> : Vous pouvez modifier les paramètres avancés de l’authentification faciale, tels que la détection du masque.
+
+     * <Cmd sid='ui_368' product='dev' /> : Vous pouvez définir le mode de confirmation en fonction de l’objectif.
+
+     * <Cmd sid='ui_264' product='dev' /> : Définissez s’il faut envoyer une notification lorsque l’authentification échoue parce que l’utilisateur ne porte pas de masque.
+
+     * <Cmd sid='ui_123' product='dev' /> : Vous pouvez définir s’il faut utiliser la détection du masque. <Cmd sid='ui_165' product='dev' /> : Si cette option est activée, les utilisateurs sans masque se voient refuser l’authentification, et les événements sans masque sont enregistrés dans les journaux. <Cmd sid='ui_164' product='dev' /> : Si cette option est activée, les utilisateurs sans masque peuvent tout de même s’authentifier, mais les événements sans masque sont enregistrés dans les journaux.
+
+     * <Cmd sid='ui_124' product='dev' /> : Définissez la sensibilité de détection du port du masque. Cette option est activée lorsque <Cmd sid='ui_123' product='dev' /> est défini sur <Cmd sid='ui_161' product='dev' />.
+
+      :::info
+
+     * Lors de l’utilisation de <Cmd sid='ui_123' product='dev' />, définissez <Cmd sid='ui_368' product='dev' /> en fonction de l’usage de l’appareil.
+
+     * <Cmd sid='ui_267' product='dev' /> : Après l’authentification, vérifiez si l’utilisateur porte un masque.
+
+     * <Cmd sid='ui_369' product='dev' /> : Authentifiez après avoir vérifié si l’utilisateur porte un masque. Dans ce mode, les utilisateurs sans masque ne peuvent pas s’authentifier.
+
+     * <Cmd sid='ui_370' product='dev' /> : Le terminal peut uniquement être utilisé pour vérifier si un masque est porté. Lorsque ce mode est activé, tout utilisateur portant un masque peut y accéder, quelle que soit l’authentification.
+
+      :::
+
+## T&A (gestion des temps et des présences)
+
+Vous pouvez définir la méthode d’enregistrement du mode T&A.
+
+1. Appuyez sur <Image src='/img/common/ico-menu.svg' ico alone />, saisissez le mot de passe et accédez au menu.
+
+2. Sélectionnez <Cmd sid='ui_256' product='dev' /> → <Cmd sid='ui_079' product='dev' />.
+
+3. Modifiez l’élément souhaité.
+
+   <Image src='/img/device/bs3-auth2.png' />
+
+   * <Cmd sid='ui_083_list' product='dev' /> : Définissez comment utiliser le mode de pointage.
+
+   * <Cmd sid='ui_086' product='dev' /> : Enregistrez les événements T&A. Pour enregistrer des événements de pointage, sélectionnez <Cmd sid='ui_086' product='dev' /> → <Image src='/img/common/ico-add.svg' ico alone /> puis définissez l’icône à afficher à l’écran, <Cmd sid='ui_085' product='dev' />, et <Cmd sid='ui_203' product='dev' />.
+
+   * <Cmd sid='ui_082' product='dev' /> : Définissez de sorte que l’utilisateur doive sélectionner un événement T&A lors de l’authentification. Disponible lorsque <Cmd sid='ui_083_list' product='dev' /> est défini sur <Cmd sid='ui_199' product='dev' />.
+
+   * <Cmd sid='ui_081' product='dev' /> : Définissez de sorte que seul un événement T&A sélectionné par l’administrateur soit utilisé. Disponible lorsque <Cmd sid='ui_083_list' product='dev' /> est défini sur <Cmd sid='ui_071' product='dev' />.
+
+   * <Cmd sid='ui_279' product='dev' /> : Définissez si vous souhaitez utiliser le code de tâche.

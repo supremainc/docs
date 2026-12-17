@@ -1,0 +1,403 @@
+---
+id: configure-network
+title: Configurer les paramètres réseau
+description: Cette section explique comment définir l’adresse IPv4 et le port. Configurez un profil ONVIF pour les connexions NVR/VMS. Connectez-vous au service cloud CLUe pour la synchronisation des utilisateurs. Configurez l’accès externe avec Cloudflare Tunnel.
+---
+
+Les paramètres réseau définissent l’adresse IPv4 de l’appareil, le sous-réseau, la passerelle et les serveurs DNS. Ils définissent les ports pour l’interface Web et le streaming vidéo en direct. Sélectionnez l’attribution automatique (DHCP) ou manuelle (statique) selon votre environnement réseau.
+
+Configurez le profil utilisé par le NVR/VMS pour se connecter via ONVIF. Connectez-vous au service cloud externe Suprema CLUe pour synchroniser les informations utilisateur. Cloudflare Tunnel permet d’accéder à l’interface Web depuis l’extérieur du réseau.
+
+Vérifiez les paramètres réseau dans les situations suivantes.
+
+* Lorsque le réseau prend en charge le DHCP et que vous devez laisser l’appareil obtenir automatiquement une adresse IP.
+
+* Lorsque vous avez besoin d’un accès réseau stable avec une adresse IP fixe.
+
+* Lorsque les ports par défaut entrent en conflit avec d’autres appareils ou que vous devez modifier les ports pour des raisons de sécurité.
+
+* Lors d’une connexion via ONVIF à un NVR/VMS ancien qui ne prend pas en charge le profil T
+
+* Lors de la synchronisation des informations utilisateur avec le service cloud Suprema CLUe
+
+* Lors de l’accès à l’interface Web de l’appareil depuis l’extérieur du réseau sans redirection de port ni adresse IP publique
+
+:::info
+
+La modification des paramètres réseau, en particulier de l’adresse IP, peut interrompre les connexions actives. Reconnectez-vous à l’aide de la nouvelle adresse IP.
+
+:::
+
+## Adresse IP automatique
+
+Le DHCP attribue automatiquement des adresses IP sur le réseau. Dans la plupart des environnements réseau standard, la configuration s’effectue automatiquement sans paramètres supplémentaires.
+
+1. Cliquez sur <Cmd sid='settings' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='network' product='cam' /> → <Cmd sid='network' product='cam' /> dans la barre latérale gauche.
+
+3. Sélectionnez <Cmd sid='dhcp' product='cam' /> dans <Cmd sid='ip_type' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-network-dhcp.png' />
+
+4. Si vous avez besoin d’adresses de serveur **DNS**, saisissez-les dans les champs de saisie <Cmd sid='dns_n' product='cam' replace='1' /> et <Cmd sid='dns_n' product='cam' replace='2' />.
+
+5. Ajustez la valeur **MTU** (unité de transmission maximale) selon vos besoins dans le champ de saisie <Cmd sid='mtu' product='cam' />.
+
+   * La valeur par défaut est 1500.
+
+   * Définissez une valeur comprise entre 1280 et 1500.
+
+6. Cliquez sur <Cmd sid='save' product='cam' /> pour enregistrer les paramètres réseau.
+
+Si l’enregistrement des paramètres a réussi, l’adresse IP attribuée s’affiche dans les champs de saisie <Cmd sid='ip_address' product='cam' />, <Cmd sid='subnet_mask' product='cam' /> et <Cmd sid='gateway' product='cam' />.
+
+:::info
+
+Le mode DHCP est défini par défaut et fonctionne automatiquement dans la plupart des environnements réseau standard sans paramètres supplémentaires.
+
+:::
+
+## Adresse IP statique
+
+Définissez l’adresse IP manuellement lorsque le réseau nécessite une adresse IP fixe pour un accès stable.
+
+1. Cliquez sur <Cmd sid='settings' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='network' product='cam' /> → <Cmd sid='network' product='cam' /> dans la barre latérale gauche.
+
+3. Sélectionnez <Cmd sid='static' product='cam' /> dans <Cmd sid='ip_type' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-network-static.png' />
+
+4. Saisissez l’adresse IPv4 attribuée dans le champ de saisie <Cmd sid='ip_address' product='cam' />.
+
+   > Exemple : 192.168.111.11
+
+5. Saisissez le masque de sous-réseau dans le champ de saisie <Cmd sid='subnet_mask' product='cam' />.
+
+   > Exemple : 255.255.255.0
+
+6. Saisissez l’adresse de la passerelle dans le champ de saisie <Cmd sid='gateway' product='cam' />.
+
+7. Saisissez l’adresse du serveur DNS dans les champs de saisie <Cmd sid='dns_n' product='cam' replace='1' /> et <Cmd sid='dns_n' product='cam' replace='2' />.
+
+8. Ajustez la valeur dans le champ de saisie <Cmd sid='mtu' product='cam' /> selon vos besoins.
+
+   * La valeur par défaut est 1500.
+
+   * Définissez une valeur comprise entre 1280 et 1500.
+
+9. Cliquez sur <Cmd sid='save' product='cam' /> pour enregistrer les paramètres réseau.
+
+:::note
+
+Si vous ne saisissez pas une adresse valide dans chaque champ de saisie, une bordure rouge apparaît autour du champ et <Cmd sid='save' product='cam' /> est désactivé. Après avoir correctement renseigné tous les champs de saisie, réessayez.
+
+:::
+
+## Paramètres des ports {/* #port-settings */}
+
+Dans la section <Cmd sid='port' product='cam' />, définissez les numéros de port utilisés pour accéder à l’interface Web (HTTP, HTTPS) et pour la diffusion vidéo (RTSP).
+
+1. Cliquez sur <Cmd sid='settings' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='network' product='cam' /> → <Cmd sid='network' product='cam' /> dans la barre latérale gauche.
+
+3. Définissez les ports requis dans la section <Cmd sid='port' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-network-port.png' />
+
+   * <Cmd sid='http' product='cam' /> : Port d’accès non chiffré à l’interface Web (par défaut : 8000)
+
+   * <Cmd sid='https' product='cam' /> : Port pour l’accès chiffré à l’interface Web (par défaut : 443)
+
+   * <Cmd sid='rtsp' product='cam' /> : Port pour la diffusion vidéo via le protocole RTSP (par défaut : 554)
+
+4. Cliquez sur <Cmd sid='save' product='cam' /> pour enregistrer les paramètres des ports.
+
+:::info
+
+* Saisissez un nombre compris entre 1 et 65535 dans chaque champ de saisie de port.
+
+* N’attribuez pas le même numéro de port à plusieurs services. Chaque port doit avoir un numéro unique.
+
+* Si un port est différent de la valeur par défaut, incluez le numéro de port dans l’URL de l’interface Web.
+
+  > Exemple : si le port HTTPS est 4000 : `https://{ip_address}:4000`
+
+:::
+
+## Paramètres de transmission vidéo et de chiffrement {/* #rtsp-settings */}
+
+Dans la section <Cmd sid='rtsp' product='cam' />, configurez les paramètres de transmission vidéo et de chiffrement.
+
+1. Cliquez sur <Cmd sid='settings' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='network' product='cam' /> → <Cmd sid='network' product='cam' /> dans la barre latérale gauche.
+
+3. Définissez les options suivantes dans la section <Cmd sid='rtsp' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-network-rtsp.png' />
+
+   * <Cmd sid='transport' product='cam' /> : Sélectionnez le protocole de transport utilisé pour la diffusion vidéo.
+
+     * <Cmd>UDP</Cmd> : Permet une transmission plus rapide, mais la vidéo peut saccader selon l’état du réseau.
+
+     * <Cmd>TCP</Cmd> : Offre une transmission stable, mais une latence peut survenir par rapport à <Cmd>UDP</Cmd> selon les conditions du réseau.
+
+     * <Cmd>DUAL</Cmd> : Sélectionne automatiquement UDP ou TCP pour la diffusion en fonction des conditions du réseau. Il s’agit du paramètre par défaut recommandé pour les environnements généraux.
+
+     * <Cmd>TLS</Cmd> : Transmet le flux RTSP avec un chiffrement TLS. Renforce la sécurité, mais peut augmenter la charge du processeur. Vérifiez si le NVR/VMS connecté prend en charge TLS.
+
+   * <Cmd sid='secure_rtp' product='cam' /> : Active l’option de chiffrement du flux RTSP.
+
+4. Cliquez sur <Cmd sid='save' product='cam' /> pour enregistrer les paramètres.
+
+:::info
+
+Si vous avez besoin de chiffrer les données vidéo et audio, activez l’option <Cmd sid='secure_rtp' product='cam' />, puis vérifiez qu’elle est compatible avec le NVR/VMS connecté.
+
+:::
+
+:::caution
+
+Après avoir modifié l’option <Cmd sid='secure_rtp' product='cam' />, il peut être nécessaire de reconnecter la session RTSP existante. Configurez le NVR/VMS pour qu’il soit compatible avec la méthode de transport sélectionnée.
+
+:::
+
+## Paramètres ONVIF {/* #onvifSettings */}
+
+Dans la section <Cmd sid='onvif' product='cam' />, définissez le profil que le NVR/VMS utilise pour se connecter via ONVIF. Par défaut, l’appareil utilise uniquement le profil T. Activez le repli vers le profil S lors de la connexion à un NVR/VMS ancien qui ne prend pas en charge le profil T.
+
+<ProdImg src='/img/cam-server/cam-webserver-settings-network-onvif.png' />
+
+Vous pouvez sélectionner l’un des deux modes suivants.
+
+* <Cmd sid='onvif_mode_t_only' product='cam' /> : Se connecter en utilisant uniquement le profil T (Media2). Ce mode prend en charge les codecs H.264/H.265, HTTPS, les métadonnées et les événements ; il s’agit du choix par défaut recommandé pour les environnements NVR/VMS modernes.
+
+* <Cmd sid='onvif_mode_fallback' product='cam' /> : Le NVR/VMS tente d’abord une connexion via le profil T, puis se connecte via le profil S (Media1) si le profil T n’est pas pris en charge. Un NVR/VMS prenant en charge le profil T se connecte via le profil T dans ce mode.
+
+<div className='table-fixed'>
+
+| Objet | Profile T (Media2) | Profile S (Media1) |
+| --- | --- | --- |
+| Codec | H.264, H.265 | H.264, MJPEG |
+| Communication chiffrée | Prise en charge de HTTPS | Non pris en charge (communication en clair) |
+| Fonctionnalités avancées | Métadonnées, événements | Diffusion vidéo de base |
+| Environnement recommandé | Derniers NVR/VMS | Anciens NVR/VMS qui ne prennent pas en charge le profil T |
+
+</div>
+
+### Créer un compte réservé à ONVIF {/* #onvifOnlyAccount */}
+
+Créez un compte réservé à ONVIF pour l’authentification ONVIF et RTSP avant d’activer le repli vers le profil S. Si vous enregistrez les paramètres sans compte, le message <Cmd sid='onvif_err_account_required' product='cam' /> s’affiche et le système n’enregistre pas les paramètres.
+
+1. Cliquez sur le menu <Cmd sid='system' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='account_management' product='cam' /> dans la barre latérale gauche.
+
+3. Dans la section <Cmd sid='operator' product='cam' />, cliquez sur <Cmd sid='add_button' product='cam' />.
+
+4. Dans la fenêtre contextuelle <Cmd sid='add_operator' product='cam' />, saisissez le nom d’utilisateur et le mot de passe, puis sélectionnez <Cmd sid='onvif_only_account' product='cam' /> dans <Cmd sid='permission' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-network-onvif-add-operator.png' />
+
+5. Cliquez sur le bouton <Cmd sid='ok' product='cam' /> pour créer un compte réservé à ONVIF.
+
+### Activer le repli vers le profil S
+
+Activez le repli vers le profil S.
+
+1. Cliquez sur <Cmd sid='settings' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='network' product='cam' /> → <Cmd sid='network' product='cam' /> dans la barre latérale gauche.
+
+3. Dans la section <Cmd sid='onvif' product='cam' />, sélectionnez <Cmd sid='onvif_mode_fallback' product='cam' /> dans <Cmd sid='mode' product='cam' />.
+
+4. Lorsque la fenêtre contextuelle <Cmd sid='onvif_dialog_title' product='cam' /> s’affiche, consultez les précautions relatives au Profile S, puis cliquez sur le bouton <Cmd sid='confirm' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-network-onvif-warning.png' />
+
+5. Cliquez sur <Cmd sid='save' product='cam' /> pour enregistrer les paramètres.
+
+Lorsque les paramètres sont enregistrés avec succès, un message de confirmation s’affiche dans le coin supérieur droit de l’écran. Lors de l’ajout de l’appareil au NVR/VMS, saisissez l’identifiant et le mot de passe du compte réservé à ONVIF.
+
+Pour désactiver le repli sur Profile S, sélectionnez <Cmd sid='onvif_mode_t_only' product='cam' />, puis cliquez sur le bouton <Cmd sid='save' product='cam' />.
+
+:::caution
+
+Profile S envoie du trafic en texte brut non chiffré, ce qui l’expose à des attaques réseau. Profile S ne prend pas non plus en charge le codec H.265 ni HTTPS/TLS. Utilisez-le uniquement lors d’une connexion à des NVR/VMS plus anciens qui ne prennent pas en charge Profile T.
+
+:::
+
+:::info
+
+* Seuls les administrateurs peuvent modifier les paramètres ONVIF.
+
+* Chaque appareil n’autorise qu’un seul compte réservé à ONVIF. Le compte ne peut pas se connecter à l’interface web. Le système ne permet pas de modifier l’identifiant ni le mot de passe après la création.
+
+* Seules les actions suivantes sont disponibles pour le compte réservé à ONVIF : activer, désactiver ou supprimer. Si le compte est désactivé, le système ne peut pas activer le repli sur Profile S.
+
+* Pour supprimer le compte réservé à ONVIF, commencez par passer à <Cmd sid='onvif_mode_t_only' product='cam' />.
+
+* Les paramètres ONVIF mis à jour s’appliquent aux nouvelles connexions. Les flux connectés conservent la méthode de connexion actuelle jusqu’à leur reconnexion.
+
+:::
+
+## Connexion au cloud CLUe
+
+Suprema CLUe est un service de contrôle d’accès basé sur le cloud. Connectez-vous à CLUe pour synchroniser les informations utilisateur avec le service cloud CLUe.
+
+1. Cliquez sur <Cmd sid='settings' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='network' product='cam' /> → <Cmd sid='network' product='cam' /> dans la barre latérale gauche.
+
+3. Cliquez sur le bouton à bascule <Cmd sid='clue' product='cam' /> dans la section <Cmd sid='cloud' product='cam' /> pour l’activer.
+
+4. Le système vérifie la connexion Internet et la connexion au serveur CLUe. L’état de la connexion s’affiche à droite du bouton bascule <Cmd sid='clue' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-network-clue.png' />
+
+   * <Cmd sid='clue_status_connecting' product='cam' />: Connexion au serveur CLUe.
+
+   * <Cmd sid='clue_status_connected' product='cam' />: Connecté au serveur CLUe.
+
+   * <Cmd sid='clue_status_connection_failed' product='cam' />: Échec de la connexion au serveur CLUe. Vérifiez la connexion Internet et réessayez.
+
+   * <Cmd sid='clue_no_certification_status' product='cam' />: L’appareil n’est pas certifié CLUe.
+
+5. Activez les options requises. Activez le bouton bascule <Cmd sid='clue' product='cam' /> pour utiliser les options suivantes.
+
+   * <Cmd sid='clue_user_sync' product='cam' /> : synchronise les informations des utilisateurs avec le service cloud CLUe.
+
+   * <Cmd sid='clue_tunnel_use' product='cam' /> : utilise un tunnel pour accéder à l’appareil depuis l’extérieur via CLUe. Lorsque le tunnel se connecte, l’URL s’affiche dans le champ <Cmd sid='external_url' product='cam' />. Cliquez sur le bouton <Cmd sid='copy' product='cam' /> pour copier l’URL.
+
+:::info
+
+* Si la connexion réussit, le message <Cmd sid='clue_enabled' product='cam' /> s’affiche.
+
+* Si la connexion échoue, le message <Cmd sid='clue_disabled' product='cam' /> s’affiche. Vérifiez la connexion Internet et réessayez.
+
+* Désactivez le commutateur <Cmd sid='clue' product='cam' /> pour vous déconnecter du serveur CLUe. <Cmd sid='clue_user_sync' product='cam' /> et <Cmd sid='clue_tunnel_use' product='cam' /> deviennent indisponibles. Cependant, les informations d’enregistrement sur le serveur CLUe sont conservées.
+
+* Les réussites et les échecs de connexion à CLUe sont enregistrés dans le journal système.
+
+:::
+
+## Paramètres du tunnel {/* #tunnelSettings */}
+
+Dans la section <Cmd sid='tunnel' product='cam' />, utilisez Cloudflare Tunnel pour créer une URL externe permettant d’accéder à l’interface web de l’appareil depuis Internet. Utilisez cette option lorsqu’un accès à distance est requis sans redirection de ports sur le routeur ni d’adresse IP publique.
+
+Dans <Cmd sid='tunnel' product='cam' /> > <Cmd sid='tunnel_type' product='cam' />, sélectionnez l’une des options suivantes.
+
+| Type | Description | Informations requises |
+| --- | --- | --- |
+| <Cmd sid='tunnel_mode_off' product='cam' /> | Ne pas utiliser de tunnel. Il s’agit du paramètre par défaut. | Jamais |
+| <Cmd sid='tunnel_mode_cf_quick' product='cam' /> | Obtenez une URL externe temporaire sans compte Cloudflare. L’URL change lorsque l’appareil redémarre. | Jamais |
+| <Cmd sid='tunnel_mode_cf_named' product='cam' /> | Créez un tunnel avec un jeton d’API Cloudflare et utilisez une URL externe fixe avec votre domaine. | Compte Cloudflare, domaine |
+| <Cmd sid='tunnel_mode_cf_named_token' product='cam' /> | Connectez l’appareil à un tunnel créé dans le tableau de bord Cloudflare à l’aide d’un Connector token. | Compte Cloudflare, domaine, Connector token |
+
+:::tip
+
+Utilisez <Cmd sid='tunnel_mode_cf_quick' product='cam' /> pour les tests ou pour un accès à distance temporaire. Utilisez <Cmd sid='tunnel_mode_cf_named' product='cam' /> ou <Cmd sid='tunnel_mode_cf_named_token' product='cam' /> pour un accès continu avec une adresse fixe.
+
+:::
+
+:::info
+
+* Pour désactiver le tunnel, sélectionnez <Cmd sid='tunnel_mode_off' product='cam' /> dans <Cmd sid='tunnel_type' product='cam' />.
+
+* Pour utiliser le tunnel, l’appareil doit être connecté à Internet.
+
+* Toute personne connaissant l’URL externe peut accéder à la page de connexion de l’appareil. Utilisez des mots de passe forts pour les comptes administrateur et opérateur, et partagez l’URL externe uniquement avec les utilisateurs autorisés.
+
+* Le journal système enregistre les changements de mode tunnel.
+
+:::
+
+### Utiliser une URL externe temporaire
+
+Accédez à l’appareil à l’aide d’une URL externe temporaire sans compte Cloudflare.
+
+1. Cliquez sur <Cmd sid='settings' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='network' product='cam' /> → <Cmd sid='network' product='cam' /> dans la barre latérale gauche.
+
+3. Dans la section <Cmd sid='tunnel' product='cam' />, sélectionnez <Cmd sid='tunnel_mode_cf_quick' product='cam' /> dans <Cmd sid='tunnel_type' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-network-tunnel-quick.png' />
+
+4. Lorsqu’une URL externe temporaire est attribuée, elle s’affiche dans le champ <Cmd sid='external_url' product='cam' />. Cliquez sur le bouton <Cmd sid='copy' product='cam' /> pour copier l’URL, puis ouvrez-la dans un navigateur web.
+
+:::caution
+
+L’URL externe attribuée avec <Cmd sid='tunnel_mode_cf_quick' product='cam' /> change lorsque l’appareil redémarre. Après le redémarrage, vérifiez la nouvelle URL dans le champ <Cmd sid='external_url' product='cam' />.
+
+:::
+
+### Utiliser une URL externe fixe (jeton API)
+
+Saisissez un jeton API Cloudflare. L’appareil crée un tunnel dans Cloudflare et associe l’URL externe au nom d’hôte. Avant de commencer, préparez un compte Cloudflare et un domaine enregistré dans Cloudflare.
+
+1. Cliquez sur <Cmd sid='settings' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='network' product='cam' /> → <Cmd sid='network' product='cam' /> dans la barre latérale gauche.
+
+3. Dans la section <Cmd sid='tunnel' product='cam' />, sélectionnez <Cmd sid='tunnel_mode_cf_named' product='cam' /> dans <Cmd sid='tunnel_type' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-network-tunnel-named.png' />
+
+4. Saisissez les informations suivantes.
+
+   * <Cmd sid='tunnel_api_token' product='cam' />: Saisissez le jeton API émis dans le tableau de bord Cloudflare.
+
+   * <Cmd sid='tunnel_account_id' product='cam' />: Saisissez l’identifiant du compte Cloudflare.
+
+   * <Cmd sid='tunnel_hostname' product='cam' />: Saisissez le nom d’hôte à utiliser pour l’accès externe.
+
+     > Exemple: cam.example.com
+
+   * <Cmd sid='tunnel_name_option' product='cam' />: Saisissez un nom pour identifier le tunnel dans Cloudflare. Facultatif.
+
+5. Cliquez sur <Cmd sid='tunnel_verify' product='cam' /> pour vérifier les informations saisies.
+
+6. Cliquez sur <Cmd sid='tunnel_apply' product='cam' /> pour appliquer les paramètres.
+
+Lorsque le tunnel se connecte, l’URL externe s’affiche dans le champ <Cmd sid='external_url' product='cam' />. Cliquez sur <Cmd sid='copy' product='cam' /> pour copier l’URL.
+
+### Utiliser une URL externe fixe (Connector Token)
+
+Cette option connecte l’appareil à un tunnel créé dans le tableau de bord Cloudflare. Avant de commencer, effectuez les tâches suivantes dans le tableau de bord Cloudflare.
+
+* Créez un tunnel et copiez le Connector Token.
+
+* Ajoutez le Public Hostname du tunnel et définissez Service URL sur `http://127.0.0.1:81` ou `http://localhost:81`.
+
+Une fois les paramètres configurés, suivez ces étapes sur l’appareil.
+
+1. Cliquez sur <Cmd sid='settings' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='network' product='cam' /> → <Cmd sid='network' product='cam' /> dans la barre latérale gauche.
+
+3. Dans la section <Cmd sid='tunnel' product='cam' />, sélectionnez <Cmd sid='tunnel_mode_cf_named_token' product='cam' /> sous <Cmd sid='tunnel_type' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-network-tunnel-named-token.png' />
+
+4. Saisissez les informations suivantes.
+
+   * <Cmd sid='tunnel_connector_token' product='cam' />: Saisissez le Connector Token copié depuis le tableau de bord Cloudflare.
+
+   * <Cmd sid='tunnel_name_option' product='cam' />: Saisissez un nom pour identifier le tunnel. Facultatif.
+
+5. Cliquez sur <Cmd sid='tunnel_verify' product='cam' /> pour vérifier les informations saisies.
+
+6. Cliquez sur <Cmd sid='tunnel_apply' product='cam' /> pour appliquer les paramètres.
+
+Lorsque cloudflared se connecte, l’URL externe s’affiche automatiquement dans le champ <Cmd sid='external_url' product='cam' />.
+
+:::caution
+
+Les politiques de sécurité empêchent l’ouverture du tunnel si Service URL du Public Hostname n’est pas `http://127.0.0.1:81` ou `http://localhost:81`.
+
+:::

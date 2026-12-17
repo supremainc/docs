@@ -1,0 +1,112 @@
+---
+id: user
+title: Utilisateur
+description: Décrit comment enregistrer, modifier, supprimer et gérer les utilisateurs.
+keywords:
+  - Enrôlement
+  - Editer
+  - Supprimer
+  - Gérer
+---
+
+Décrit comment enregistrer, modifier, supprimer et gérer les utilisateurs.
+
+## Enregistrement des informations de l’utilisateur {/* #registering-user-information */}
+
+Vous pouvez enregistrer les informations de l’utilisateur, notamment les données d’authentification biométrique.
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_166' product='dev' /> → <Cmd sid='ui_173' product='dev' /> puis appuyez sur **OK**.
+
+   <Image src='/img/device/bs2a-user-add.png' />
+
+3. Sélectionnez l'élément souhaité et appuyez sur la touche <IcBw />. Après avoir configuré l'élément, appuyez sur **OK** pour enregistrer les informations de l'utilisateur.
+
+   * <Cmd sid='ui_020' product='dev' />: Saisissez un nombre compris entre 1 et 4294967295 pour enregistrer un ID utilisateur. Si <Cmd sid='ui_168' product='dev' /> est défini sur <Cmd sid='ui_237' product='dev' />, vous pouvez utiliser une combinaison de caractères alphanumériques et de symboles `_` `-` comme ID, avec un maximum de 32 caractères.
+
+   * <Cmd sid='ui_253' product='dev' />: Vous pouvez saisir le nom d'utilisateur à l'aide des touches numériques. Appuyez sur les touches <IcUp/>/<IcDown/> pour sélectionner des lettres ou des chiffres, puis appuyez sur **F1**/**F2** pour afficher d'autres caractères.
+
+   * <Cmd sid='ui_040' product='dev' /> : Vous pouvez saisir le code PIN que vous souhaitez utiliser. Saisissez le code PIN et appuyez sur **OK**. Pour confirmer, saisissez à nouveau le code PIN et appuyez sur **OK**. Pour éviter toute fuite d’informations, saisissez un code PIN de 4 à 16 chiffres.
+
+     :::info
+
+     Lors de l'utilisation de la fonction <Cmd sid='ui_128' product='dev' />, saisissez un nombre d'au moins 8 chiffres.
+
+     :::
+
+   * <Cmd sid='ui_312' product='dev' />: Vous pouvez enregistrer une empreinte digitale pour l’authentification de l’utilisateur. Après avoir scanné l’empreinte du doigt à enregistrer, scannez de nouveau l’empreinte du même doigt.
+
+   * <Cmd sid='ui_322' product='dev' /> : Vous pouvez enrôler une carte pour l’authentification de l’utilisateur. Présentez la carte pour l'attribuer à l'utilisateur.
+
+   * <Cmd sid='ui_172' product='dev' /> : Vous pouvez sélectionner les autorisations à attribuer à l’utilisateur.
+
+     :::info
+
+     Les menus disponibles varient selon le niveau utilisateur défini.
+
+     * <Cmd sid='ui_075' product='dev' /> : Il s’agit d’un niveau utilisateur général, et le menu n’est pas disponible.
+
+     * <Cmd sid='ui_300' product='dev' /> : Vous pouvez utiliser tous les menus.
+
+     * <Cmd sid='ui_194' product='dev' /> : Vous pouvez utiliser les menus <Cmd sid='ui_256' product='dev' />, <Cmd sid='ui_366' product='dev' />, <Cmd sid='ui_280' product='dev' />, <Cmd sid='ui_344' product='dev' />, <Cmd sid='ui_255' product='dev' />.
+
+     * <Cmd sid='ui_171' product='dev' /> : Vous pouvez utiliser les menus <Cmd sid='ui_166' product='dev' />, <Cmd sid='ui_255' product='dev' />.
+
+     :::
+
+   * <Cmd sid='ui_213' product='dev' />: Vous pouvez définir la date à partir de laquelle le compte utilisateur peut être utilisé. Appuyez sur les touches numériques pour saisir la date. Utilisez la touche <IcFw /> pour supprimer la date saisie et la touche <IcBw /> pour insérer un séparateur.
+
+   * <Cmd sid='ui_129' product='dev' />: Vous pouvez définir la date à laquelle l’utilisation du compte utilisateur prend fin. Appuyez sur les touches numériques pour saisir la date. Utilisez la touche <IcFw /> pour supprimer la date saisie et la touche <IcBw /> pour insérer un séparateur.
+
+   * <Cmd sid='ui_149' product='dev' />: Vous pouvez définir le niveau de sécurité pour l'authentification 1:1.
+
+   * <Cmd sid='ui_363' product='dev' />: Sélectionnez pour enrôler une empreinte digitale sous contrainte. Si quelqu’un vous contraint ou si vous devez ouvrir la porte de force, l’authentification avec cette empreinte digitale peut envoyer un signal d’alarme à BioStar X.
+
+   * <Cmd sid='ui_064' product='dev' />: Vous pouvez modifier la méthode d’authentification pour chaque utilisateur. Sélectionnez l'élément souhaité et modifiez le paramètre à l'aide des touches <IcFw />/<IcBw />.
+
+## Modification des informations utilisateur
+
+L'administrateur des utilisateurs ou le super administrateur peut modifier les informations des utilisateurs enregistrées. Vous pouvez ajouter l’empreinte digitale ou la carte de l’utilisateur, et modifier le code PIN et les autorisations.
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_166' product='dev' /> → <Cmd sid='ui_170' product='dev' /> puis appuyez sur **OK**.
+
+   <Image src='/img/device/bs2a-user-edt.png' />
+
+3. Sélectionnez la méthode de recherche à utiliser et appuyez sur la touche <IcBw />. Vous pouvez rechercher des utilisateurs par <Cmd sid='ui_020' product='dev' />, <Cmd sid='ui_253' product='dev' />, <Cmd sid='ui_312' product='dev' />, <Cmd sid='ui_322' product='dev' />.
+
+   * Si vous appuyez sur **OK** sans sélectionner de méthode de recherche, la liste complète des utilisateurs s'affichera.
+
+4. Sélectionnez l'utilisateur que vous souhaitez modifier et appuyez sur **F2**. Reportez-vous à [Enregistrement des informations utilisateur](#registering-user-information) pour modifier les informations.
+
+   * Pour supprimer un utilisateur, appuyez sur **F3**, puis sur **OK**.
+
+:::info
+
+<Cmd sid='ui_320' product='dev' /> peut être enregistré dans BioStar X. Pour plus d’informations sur l’enregistrement d’un groupe d’accès, veuillez consulter le <Linkto to='platform/biostar_x/settings-access-control-manage-access-group#addAccessGroup'>Guide de l’administrateur BioStar X</Linkto>.
+
+:::
+
+## Supprimer tous les utilisateurs
+
+Vous pouvez supprimer tous les utilisateurs enregistrés en une seule fois.
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_166' product='dev' /> → <Cmd sid='ui_176' product='dev' /> puis appuyez sur **OK**.
+
+   <Image src='/img/device/bs2a-delete-user.png' />
+
+3. Appuyez sur **OK** pour supprimer tous les utilisateurs. Appuyez sur **ESC** pour revenir à l’écran précédent.
+
+## Afficher l’utilisation des utilisateurs
+
+Vous pouvez afficher en un coup d’œil le nombre d’utilisateurs enregistrés, d’empreintes et de cartes.
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_166' product='dev' /> → <Cmd sid='ui_175' product='dev' /> puis appuyez sur **OK**. Les informations sur l’utilisation des utilisateurs s’affichent.
+
+   <Image src='/img/device/bs2a-user-usage.png' />

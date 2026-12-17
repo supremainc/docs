@@ -1,0 +1,166 @@
+---
+id: how-to-upgrade-firmware
+title: Mise à niveau du micrologiciel
+description: Fournit des instructions pour mettre à jour le micrologiciel des appareils individuellement ou en lot via le portail web et l’application mobile. Inclut également des vérifications de version et des conseils de dépannage pour BioStar Air.
+keywords:
+  - micrologiciel
+  - améliorer
+  - BioStar Air
+---
+
+Mettez à jour le micrologiciel de BioStar Air afin d’améliorer les performances de l’appareil, de renforcer la sécurité et de profiter de nouvelles fonctionnalités. Cette procédure simple peut être effectuée via le portail web BioStar Air ou l’application mobile.
+
+## Avant de commencer
+
+* Les appareils doivent être **en ligne** pour mettre à jour le micrologiciel. Vérifiez l’état de l’appareil dans la colonne <Cmd sid='device_product_column' product='air' /> de la liste des appareils. Un point vert (<StatusOK />) à côté de l’image de l’appareil indique que l’appareil est en ligne.
+
+* Pendant une mise à jour du micrologiciel, l’appareil devient **temporairement hors ligne**, mais il devrait se reconnecter sous **3 à 5 minutes**.
+
+* Nous recommandons d’effectuer les mises à jour du micrologiciel en dehors des heures ouvrées, car les appareils deviennent temporairement hors ligne.
+
+* Configurez les notifications pour recevoir des alertes lorsqu’une nouvelle version du micrologiciel est disponible. Pour plus d’informations sur les paramètres d’alerte, consultez <DocLink docId='platform/biostar_air/settings-alert-report#addAlert' />.
+
+:::info
+
+Pour plus d’informations sur la gestion des appareils, consultez <DocLink docId='platform/biostar_air/managing-registered-devices' />.
+
+:::
+
+## Mettre à niveau le micrologiciel d’un appareil individuel {/* #upgradingFirmwareAdeviceViaWebPortal */}
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+Connectez-vous au portail [BioStar Air](https://admin.biostarair.com) et suivez ces étapes pour mettre à jour le micrologiciel.
+
+1. Cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur l’appareil que vous souhaitez mettre à jour dans la liste des appareils.
+
+3. Lorsque la fenêtre <Cmd sid='device_edit_title' product='air' /> s’affiche, accédez à la section <Cmd sid='new_layout_nav_title_detail' product='air' />.
+
+4. Cliquez sur <Cmd sid="firmware_update_btn" product="air" />.
+
+   <Image src='/img/air/bsair-device-mng-fw-upgrade.png' caption />
+
+5. Lorsque la fenêtre <Cmd sid='release_note.modal.title' product='air' /> s’affiche, sélectionnez la dernière version du micrologiciel et cliquez sur <Cmd sid='release_note.modal.update' product='air' />.
+
+   <Image src='/img/air/bsair-device-mng-fw-upgrade-update.png' width='50%' />
+
+Attendez que l’appareil redémarre automatiquement et revienne en ligne. Un point vert (<StatusOK />) à côté de l’image de l’appareil indique que l’appareil est en ligne.
+
+:::info
+
+* Cliquez sur <Cmd sid='release_note.modal.releaseNote' product='air' /> pour consulter les notes de version de cette version du micrologiciel.
+
+* Cliquez sur <Cmd sid='release_note.panel.viewAllReleaseNotes' product='air' /> pour consulter les notes de version du micrologiciel pour tous les appareils.
+
+:::
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+Ce guide explique comment mettre à jour le micrologiciel à l’aide de l’application mobile.
+
+<Image src='/img/air/bsair-mobile-device-fw-update.png' className='none' />
+
+1. Ouvrez l’application BioStar Air sur votre appareil mobile et connectez-vous.
+
+2. Appuyez sur la carte <Cmd sid="devices_card" product="air" />.
+
+3. Dans la liste, appuyez sur l’appareil dont vous souhaitez mettre à jour le micrologiciel.
+
+4. Appuyez sur <Cmd sid="firmware_update_btn" product="air" />.
+
+5. Sélectionnez la dernière version du micrologiciel et appuyez sur <Cmd sid="btn_ok" product="air" />.
+
+6. Lorsque la fenêtre de message s’affiche, consultez les informations et appuyez sur <Cmd sid='device_btn_confirm' product='air' />.
+
+:::info
+
+* La mise à jour du micrologiciel peut prendre 5 à 10 minutes, pendant lesquelles l’appareil est indisponible.
+
+* N’éteignez pas l’appareil.
+
+* L’appareil redémarre automatiquement une fois la mise à jour du micrologiciel terminée.
+
+:::
+
+</TabItem>
+</Tabs>
+
+## Mettre à niveau le micrologiciel de plusieurs appareils à la fois {/* #upgradingFirmwareInBulkViaWebPortal */}
+
+1. Cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Vérifiez la version actuelle de chaque appareil dans la colonne <Cmd sid="device_fw_column" product="air" /> de la liste des appareils.
+
+3. Cliquez sur la flèche située à droite de la colonne <Cmd sid="device_fw_column" product="air" /> pour trier les appareils par version du micrologiciel.
+
+   <Image src='/img/air/bsair-device-mng-list-fw-column-align.png' />
+
+4. Cochez la case à gauche de chaque appareil que vous souhaitez mettre à niveau. Vous devez sélectionner des appareils du même type.
+
+5. Cliquez sur le bouton <IcAirFw width='24px' height='24px' title='Update Firmware' /> en haut de la liste des appareils.
+
+   <Image src='/img/air/bsair-device-mng-list-fw-update.png' />
+
+6. Lorsque la fenêtre <Cmd sid='release_note.modal.title' product='air' /> s’affiche, sélectionnez la dernière version du micrologiciel et cliquez sur <Cmd sid='release_note.modal.update' product='air' />.
+
+   <Image src='/img/air/bsair-device-mng-fw-upgrade-update.png' width='50%' />
+
+Attendez que les appareils sélectionnés redémarrent automatiquement et se reconnectent. Un point vert (<StatusOK />) à côté de l’image de l’appareil indique que l’appareil est en ligne.
+
+:::info
+
+* La mise à jour du micrologiciel peut prendre 5 à 10 minutes, pendant lesquelles l’appareil est indisponible.
+
+* N’éteignez pas l’appareil.
+
+* L’appareil redémarre automatiquement une fois la mise à jour du micrologiciel terminée.
+
+* Cliquez sur <Cmd sid='release_note.modal.releaseNote' product='air' /> pour consulter les notes de version de cette version du micrologiciel.
+
+* Cliquez sur <Cmd sid='release_note.panel.viewAllReleaseNotes' product='air' /> pour consulter les notes de version du micrologiciel pour tous les appareils.
+
+:::
+
+## Mise à niveau du micrologiciel de XPass D2 {/* #upgradeFirmwareForXPassD2 */}
+
+XPass D2 utilise deux composants de micrologiciel.
+
+* **MICOM** : comprend des mises à jour pour le fonctionnement de l’appareil, la communication RS-485, le traitement de l’authentification, la stabilité, ainsi que des corrections générales de bugs.
+
+* **BLE** : comprend des mises à jour liées à la communication Bluetooth.
+
+Le micrologiciel de XPass D2 doit être mis à jour dans l’ordre **MICOM** → **BLE**.
+
+1. Cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur l’onglet <Cmd sid='device_slaves_panels' product='air' />.
+
+3. Cochez la case XPass D2. Vous ne pouvez sélectionner qu’1 appareil.
+
+   <Image src='/img/air/bsair-device-panel-fw-up-xpd2-01.png' />
+
+4. Cliquez sur <IcAirFw width='24px' height='24px' title='Update Firmware' /> en haut de la liste.
+
+5. Lorsque la fenêtre <Cmd sid='release_note.modal.title' product='air' /> s’affiche, sélectionnez la version du micrologiciel **MICOM**.
+
+   <Image src='/img/air/bsair-device-panel-fw-up-xpd2-02.png' width='50%' />
+
+6. Cliquez sur <Cmd sid='release_note.modal.update' product='air' />.
+
+7. Attendez que l’appareil redémarre automatiquement et revienne en ligne. Un point vert (<StatusOK />) à côté de l’image de l’appareil indique que l’appareil est en ligne.
+
+8. Répétez la procédure de mise à niveau du micrologiciel pour sélectionner et mettre à jour la version du micrologiciel **BLE**.
+
+:::caution
+
+* La version du micrologiciel affichée à l’écran ne permet pas de vérifier individuellement l’état d’installation des composants **MICOM** et **BLE**. Poursuivez la mise à niveau du micrologiciel jusqu’à ce que la mise à niveau **BLE** soit terminée.
+
+* L’appareil revient en ligne après la mise à jour **MICOM**, puis à nouveau après la mise à jour **BLE**. Ne vous fiez pas uniquement au point vert indiquant l’état en ligne (<StatusOK />) pour confirmer que la mise à niveau complète est terminée. Confirmez que les deux étapes sont terminées.
+
+* Un seul appareil secondaire connecté via CS-20 peut faire l’objet d’une mise à niveau du micrologiciel à la fois.
+
+:::

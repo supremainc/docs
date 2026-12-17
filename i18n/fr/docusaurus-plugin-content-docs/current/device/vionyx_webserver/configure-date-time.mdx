@@ -1,0 +1,115 @@
+---
+id: configure-date-time
+title: Configurer la date et l’heure
+description: Guide pour définir le fuseau horaire et maintenir une heure précise via une saisie manuelle ou un serveur NTP.
+---
+
+Les paramètres de date et d’heure permettent de maintenir l’horloge de la caméra à l’heure exacte. Sélectionnez un fuseau horaire et réglez l’heure manuellement ou synchronisez-la automatiquement avec un serveur NTP. Une heure précise garantit la fiabilité des horodatages vidéo et des journaux d’événements IA.
+
+Vérifiez les paramètres de date et d’heure dans les situations suivantes.
+
+* Après l’installation de la caméra, définissez le fuseau horaire pour qu’il corresponde à la région d’utilisation.
+
+* Pour synchroniser l’horloge de la caméra en saisissant manuellement l’heure exacte.
+
+* Pour maintenir automatiquement une heure précise sur de longues périodes via un serveur NTP.
+
+* Pour harmoniser l’heure entre plusieurs caméras afin de simplifier l’analyse et le suivi vidéo.
+
+:::info
+
+Une heure inexacte sur la caméra réduit la fiabilité des journaux d’événements IA, des horodatages vidéo et des journaux système. Vérifiez régulièrement les paramètres de l’heure.
+
+:::
+
+## Paramètres du fuseau horaire
+
+Commencez par définir le fuseau horaire de la caméra en fonction de la région d’utilisation.
+
+1. Cliquez sur <Cmd sid='settings' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='basic' product='cam' /> → <Cmd sid='date_time' product='cam' /> dans la barre latérale gauche.
+
+3. Dans la section <Cmd sid='date' product='cam' />, sélectionnez la région dans <Cmd sid='time_zone' product='cam' />.
+
+   > Exemple : `(UTC+09:00) Asia/Seoul`
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-date-time.png' />
+
+4. Pour appliquer l’heure d’été au fuseau horaire, activez l’option <Cmd sid='daylight_savings' product='cam' /> en cochant sa case.
+
+5. Cliquez sur <Cmd sid='save' product='cam' /> en haut à droite de l’écran pour enregistrer le fuseau horaire sélectionné.
+
+:::info
+
+La valeur par défaut est définie sur `(UTC+09:00) Asia/Seoul`. Si la région d’utilisation est différente, modifiez le fuseau horaire.
+
+:::
+
+## Réglage manuel de l’heure
+
+Réglez l’heure de la caméra manuellement.
+
+1. Cliquez sur <Cmd sid='settings' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='basic' product='cam' /> → <Cmd sid='date_time' product='cam' /> dans la barre latérale gauche.
+
+3. Dans la section <Cmd sid='time' product='cam' />, sélectionnez <Cmd sid='manual' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-date-time-manual.png' />
+
+4. Saisissez la date actuelle dans le champ Date, ou cliquez sur l’icône de calendrier pour sélectionner une date.
+
+5. Saisissez l’heure actuelle dans le champ Heure, ou cliquez sur l’icône d’horloge pour sélectionner une heure.
+
+6. Cliquez sur <Cmd sid='apply' product='cam' /> pour appliquer le réglage manuel de l’heure.
+
+7. Cliquez sur <Cmd sid='save' product='cam' /> en haut à droite de l’écran pour enregistrer les paramètres de l’heure.
+
+:::info
+
+* Activez l’option <Cmd sid='pc_viewer_time_apply' product='cam' /> pour appliquer automatiquement l’heure du PC à la caméra. L’heure système du navigateur web est appliquée à la caméra.
+
+* Le mode manuel et la synchronisation automatique NTP ne peuvent pas être activés en même temps. La sélection du mode manuel désactive la synchronisation automatique NTP.
+
+:::
+
+## Synchronisation automatique de l’heure
+
+Utilisez un serveur NTP pour maintenir automatiquement l’heure de la caméra précise. Recommandé pour un fonctionnement à long terme.
+
+1. Cliquez sur <Cmd sid='settings' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='basic' product='cam' /> → <Cmd sid='date_time' product='cam' /> dans la barre latérale gauche.
+
+3. Dans la section <Cmd sid='time' product='cam' />, sélectionnez <Cmd sid='ntp_server_sync' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-date-time-sync-mode.png' />
+
+4. Saisissez l’adresse du serveur NTP dans le champ <Cmd sid='ntp_address_n' product='cam' replace='1' /> (obligatoire).
+
+   * Format d’URL : time.windows.com, time.nist.gov, etc.
+
+   * Adresse IP : 192.0.2.1, etc.
+
+5. (Facultatif) Saisissez des serveurs NTP supplémentaires dans <Cmd sid='ntp_address_n' product='cam' replace='2' />, <Cmd sid='ntp_address_n' product='cam' replace='3' /> et <Cmd sid='ntp_address_n' product='cam' replace='4' /> si nécessaire.
+
+   * Jusqu’à 4 serveurs sont pris en charge.
+
+   * Si <Cmd sid='ntp_address_n' product='cam' replace='1' /> ne répond pas, le système bascule automatiquement vers le serveur suivant.
+
+6. Cliquez sur <Cmd sid='save' product='cam' /> en haut à droite de l’écran pour enregistrer les paramètres de l’heure.
+
+Après la configuration, la caméra se synchronise automatiquement avec le serveur NTP et met périodiquement l’heure à jour.
+
+:::info
+
+**Serveurs NTP recommandés**
+
+* time.windows.com (NTP public de Windows)
+
+* time.nist.gov (NTP public du NIST)
+
+* pool.ntp.org (projet NTP Pool)
+
+:::

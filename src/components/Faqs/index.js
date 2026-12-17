@@ -9,6 +9,7 @@ import faqsKR from "@site/i18n/ko/faqs.json";
 import faqsEN from "@site/i18n/en/faqs.json";
 import faqsJA from "@site/i18n/ja/faqs.json";
 import faqsES from "@site/i18n/es/faqs.json";
+import faqsFR from "@site/i18n/fr/faqs.json";
 
 /**
  * FAQ 컴포넌트
@@ -61,6 +62,7 @@ export default function Faqs() {
     en: faqsEN,
     ja: faqsJA,
     es: faqsES,
+    fr: faqsFR
   };
   const { i18n: {currentLocale} } = useDocusaurusContext();
   const location = useLocation();

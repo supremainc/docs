@@ -55,6 +55,13 @@
                   "RS-485 RX: 1ea",
                   "INPUT: 2ea",
                   "RELAY: 1ea"
+                ],
+                "fr": [
+                  "POWER : 1",
+                  "RS-485 TX : 1",
+                  "RS-485 RX : 1",
+                  "INPUT : 2",
+                  "RELAY : 1"
                 ]
               }
             }
@@ -67,7 +74,8 @@
             "ko": "-20 °C ~ 50 °C",
             "en": "-20 °C ~ 50 °C",
             "es": "De -20 °C a 50 °C",
-            "ja": "-20 °C ~ 50 °C"
+            "ja": "-20 °C ~ 50 °C",
+            "fr": "De -20 °C à 50 °C"
           }
         },
         "storage_temp": {
@@ -77,7 +85,8 @@
             "ko": "-40 °C ~ 70 °C",
             "en": "-40 °C ~ 70 °C",
             "es": "De -40 °C a 70 °C",
-            "ja": "-40 °C ~ 70 °C"
+            "ja": "-40 °C ~ 70 °C",
+            "fr": "De -40 °C à 70 °C"
           }
         },
         "operating_humidity": {
@@ -87,7 +96,8 @@
             "ko": "0 % ~ 80 %, 비응축",
             "en": "0 % ~ 80 %, non-condensing",
             "es": "Del 0 % al 80 %, sin condensación",
-            "ja": "0 % ~ 80 %（結露なきこと）"
+            "ja": "0 % ~ 80 %（結露なきこと）",
+            "fr": "De 0 % à 80 %, sans condensation"
           }
         },
         "storage_humidity": {
@@ -97,7 +107,8 @@
             "ko": "0 % ~ 90 %, 비응축",
             "en": "0 % ~ 90 %, non-condensing",
             "es": "Del 0 % al 90 %, sin condensación",
-            "ja": "0 % ~ 90 %（結露なきこと）"
+            "ja": "0 % ~ 90 %（結露なきこと）",
+            "fr": "De 0 % à 90 %, sans condensation"
           }
         },
         "certifications": {
@@ -107,7 +118,8 @@
             "ko": "CE, UKCA, KC, FCC, RoHS, REACH, WEEE, ETL Listed to UL 294",
             "en": "CE, UKCA, KC, FCC, RoHS, REACH, WEEE, ETL Listed to UL 294",
             "es": "CE, UKCA, KC, FCC, RoHS, REACH, WEEE, ETL Listed to UL 294",
-            "ja": "CE、UKCA、KC、FCC、RoHS、REACH、WEEE、ETL Listed to UL 294"
+            "ja": "CE、UKCA、KC、FCC、RoHS、REACH、WEEE、ETL Listed to UL 294",
+            "fr": "CE, UKCA, KC, FCC, RoHS, REACH, WEEE, ETL Listed to UL 294"
           }
         }
       }
@@ -123,7 +135,8 @@
             "ko": "1채널",
             "en": "1 ch",
             "es": "1 canal",
-            "ja": "1 チャンネル"
+            "ja": "1 チャンネル",
+            "fr": "1 canal"
           }
         },
         "rs485_protocol": {
@@ -133,7 +146,8 @@
             "ko": "OSDP V2 호환",
             "en": "OSDP V2 compliant",
             "es": "Compatible con OSDP V2",
-            "ja": "OSDP V2 準拠"
+            "ja": "OSDP V2 準拠",
+            "fr": "Conforme OSDP V2"
           }
         },
         "input": {
@@ -143,7 +157,8 @@
             "ko": "2채널",
             "en": "2 ch",
             "es": "2 canales",
-            "ja": "2 チャンネル"
+            "ja": "2 チャンネル",
+            "fr": "2 canaux"
           }
         },
         "relay": {
@@ -153,7 +168,8 @@
             "ko": "1개",
             "en": "1 relay",
             "es": "1 relé",
-            "ja": "1 リレー"
+            "ja": "1 リレー",
+            "fr": "1 relais"
           }
         }
       }
@@ -173,7 +189,8 @@
                 "ko": "전류: 최대 0.5 A",
                 "en": "Current: Max. 0.5 A",
                 "es": "Corriente: Máx. 0.5 A",
-                "ja": "電流：最大 0.5 A"
+                "ja": "電流：最大 0.5 A",
+                "fr": "Courant : 0,5 A max."
               }
             }
           }
@@ -185,7 +202,8 @@
             "ko": [ "2 A @ 30 VDC Resistive load", "1 A @ 30 VDC Inductive load" ],
             "en": [ "2 A @ 30 VDC Resistive load", "1 A @ 30 VDC Inductive load" ],
             "es": [ "Carga resistiva de 2 A a 30 VCC", "Carga inductiva de 1 A a 30 VCC" ],
-            "ja": [ "2 A @ 30 VDC 抵抗負荷", "1 A @ 30 VDC 誘導負荷" ]
+            "ja": [ "2 A @ 30 VDC 抵抗負荷", "1 A @ 30 VDC 誘導負荷" ],
+            "fr": [ "Charge résistive : 2 A à 30 VDC", "Charge inductive : 1 A à 30 VDC" ]
           }
         }
       }

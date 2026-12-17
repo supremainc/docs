@@ -1,0 +1,158 @@
+---
+id: control-door
+title: Contrôle des portes
+description: Contrôler les portes et afficher des informations détaillées.
+keywords:
+  - Surveillance
+  - Porte
+---
+
+Découvrez comment contrôler les portes. Vous pouvez verrouiller une porte pendant une durée définie, afficher la caméra associée à la porte et effacer les alarmes qui surviennent.
+
+* Contrôlez les portes à distance pour gérer les accès. Vous pouvez déverrouiller ou verrouiller la porte pendant une durée définie.
+
+* La caméra associée permet une surveillance en temps réel de l’activité d’accès.
+
+* La fonctionnalité [anti-passback](../../reference/glossary#apb) empêche les accès non autorisés et assure une gestion précise des journaux d’accès.
+
+Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.arena' />, ou sélectionnez <Cmd sid='shell.header.arena' /> dans la liste des raccourcis située dans le coin supérieur gauche de l’écran. Sélectionnez la porte à contrôler, puis faites un clic droit. Sélectionnez une fonctionnalité dans le menu contextuel.
+
+<Image src='/img/biostarx-monitoring-door-popup.png' />
+
+:::info
+
+* Pour surveiller ou contrôler l’état des portes, la fonctionnalité <Cmd sid='setting.server.logUploadType' product='2' /> doit être activée. Activez cette fonctionnalité dans la section <Cmd sid='common.general' product='2' /> sous <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.server.server' />.
+
+* Pour utiliser l’option <Cmd sid='arena.tree.contextMenu.openVideo' />, le VMS doit être intégré et la porte ainsi que la caméra doivent être associées. De plus, cette fonctionnalité est disponible via une option complémentaire avec une licence **Essential** ou supérieure. Pour plus d'informations sur la politique de licence, consultez <DocLink docId='platform/biostar_x/licensing' />.
+
+* Pour contrôler plusieurs portes à la fois, voir <DocLink docId='platform/biostar_x/monitoring-batch-control' />.
+
+:::
+
+## Déverrouiller la porte {/* #door-open */}
+
+N’importe qui peut accéder à une porte déverrouillée. Cliquez sur <Cmd sid='arena.tree.contextMenu.unlock' /> dans le menu contextuel, puis sélectionnez une option.
+
+<Image src='/img/biostarx-monitoring-door-popup.png' />
+
+* <Cmd sid='arena.tree.contextMenu.unlockOnce' /> : Déverrouille la porte une seule fois.
+
+* <Cmd sid='arena.tree.contextMenu.unlockTimed' /> : déverrouille la porte pendant une durée définie. Saisissez la durée en secondes.
+
+* <Cmd sid='arena.tree.contextMenu.unlockPermanent' /> : Déverrouille la porte de manière permanente.
+
+Le déverrouillage temporaire de la porte fait passer l’icône du relais de porte de <IcFixedLock title='Lock' height='20' width='20' /> à <IcFixedUnlock title='UnLock' height='20' width='20' />. Le déverrouillage de la porte avec l’option <Cmd sid='arena.tree.contextMenu.lockTimed' /> ou <Cmd sid='arena.tree.contextMenu.lockPermanent' /> remplace l’icône par <IcFixedUnlock height='20' width='20' />.
+
+:::tip
+
+Déverrouillez temporairement la porte lorsque des invités viennent, afin qu’ils puissent entrer facilement. Après avoir déverrouillé la porte, veillez à la mettre sur <Cmd sid='arena.tree.contextMenu.normalize' />.
+
+:::
+
+## Normaliser la porte {/* #door-unlock */}
+
+Lorsque vous mettez la porte sur <Cmd sid='arena.tree.contextMenu.normalize' />, seuls les utilisateurs autorisés peuvent y accéder. Cliquez sur <Cmd sid='arena.tree.contextMenu.normalize' /> dans le menu contextuel.
+
+<Image src='/img/biostarx-monitoring-door-popup-normalize.png' />
+
+## Verrouiller la porte {/* #door-lock */}
+
+Lorsque vous mettez la porte sur <Cmd sid='arena.tree.contextMenu.lock' />, personne ne peut y accéder. Cliquez sur <Cmd sid='arena.tree.contextMenu.lock' /> dans le menu contextuel, puis sélectionnez une option.
+
+<Image src='/img/biostarx-monitoring-door-popup-lock.png' />
+
+* <Cmd sid='arena.tree.contextMenu.unlockTimed' /> : Verrouille la porte pendant une durée définie. Saisissez la durée en secondes.
+
+* <Cmd sid='arena.tree.contextMenu.lockPermanent' /> : Verrouille la porte sans limite de temps.
+
+Le verrouillage de la porte remplace l’icône du relais de porte par <IcFixedLock width='20' height='20' />.
+
+## Vérifier la caméra de la porte {/* #door-camera */}
+
+Vous pouvez afficher la caméra associée à la porte. Cliquez sur <Cmd sid='arena.tree.contextMenu.openVideo' /> dans le menu contextuel. Vous pouvez ajouter le flux de la caméra sélectionnée à une tuile vidéo dans la section <Cmd sid='shell.header.arena' /> et le lire.
+
+<Image src='/img/monitoring-door-control-open-video.png' />
+
+Vous pouvez également sélectionner une caméra et faire un clic droit dessus. Pour ajouter le flux de la caméra sélectionnée et le lire, cliquez sur <Cmd sid='arena.tree.contextMenu.openVideo' /> dans le menu contextuel.
+
+<Image src='/img/monitoring-door-camera-control-open-video.png' />
+
+:::info
+
+* Si plusieurs caméras sont associées à la porte, la première caméra associée apparaît dans la tuile vidéo.
+
+* Les vidéos sont ajoutées aux tuiles vidéo dans l'ordre, en commençant par le coin supérieur gauche de l'écran ; si l'écran actuel ne dispose pas d'espace, un message d'erreur s'affiche.
+
+* Pour plus d'informations sur la surveillance vidéo, voir <DocLink docId='platform/biostar_x/monitoring-video' />.
+
+* Si la caméra associée à la porte n’est pas visible, vérifiez les autorisations du groupe de caméras. Si un administrateur disposant d’autorisations personnalisées n’a pas défini les autorisations de groupe de caméras, il est possible que les caméras n’apparaissent pas. Pour plus d’informations sur la définition des autorisations de groupe de caméras, consultez <DocLink docId='platform/biostar_x/settings-videos-camera#addCameraPermission' />.
+
+* Cette fonctionnalité est disponible si vous achetez des options complémentaires avec une licence **Essential** ou supérieure. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+
+:::
+
+## Effacer l’alarme {/* #alarm-reset */}
+
+Vous pouvez acquitter une alarme survenue au niveau de la porte. Cliquez sur <Cmd sid='arena.tree.contextMenu.clearAlarm' /> dans le menu contextuel. Un message d’alarme s’affiche dans le coin supérieur droit de l’écran.
+
+<Image src='/img/biostarx-monitoring-door-popup-clear-alarm.png' />
+
+## Effacer l’anti-passback {/* #apb-reset */}
+
+Lorsqu'une violation d'anti-passback se produit, vous pouvez acquitter l'alarme APB. 
+
+1. Cliquez sur <Cmd sid='arena.tree.contextMenu.clearApb' /> dans le menu contextuel. 
+
+   <Image src='/img/biostarx-monitoring-door-popup-clear-apb.png' />
+
+2. Lorsque la fenêtre <Cmd sid='arena.tree.contextMenu.clearApb' /> s'affiche, elle présente la liste de tous les utilisateurs.
+
+   <Image src='/img/monitoring-door-monitoring-disable-apb.png' />
+
+3. Sélectionnez l’utilisateur ayant enfreint la règle anti-passback, puis cliquez sur <Cmd sid='common.apply' />.
+
+Un message de confirmation s’affiche dans l’angle supérieur droit de l’écran.
+
+:::info
+
+* <Glossary termid='apb'/>
+
+* Pour plus d'informations sur la configuration de l'**anti-passback** pour une porte, voir <DocLink docId='platform/biostar_x/settings-door-add#antipassback' />.
+
+:::
+
+## Armer / Désarmer
+
+Si l’armement est configuré pour la porte, vous pouvez l’armer ou la désarmer. Cliquez sur <Cmd sid='arena.tree.contextMenu.arm' /> ou <Cmd sid='arena.tree.contextMenu.disarm' /> dans le menu contextuel.
+
+<Image src='/img/biostarx-monitoring-door-arm-status.png' />
+
+Lorsqu’une porte est armée, l’icône de son état d’armement passe de <IcDisarm title='Disarm' width='20' height='20' /> à <IcArm title='Arm' width='20' height='20' />. L’icône <IcArm title='Arm' width='20' height='20' /> s’applique également au paramètre de contrôle d’accès correspondant.
+
+:::info
+
+Cette fonctionnalité est disponible en achetant des options complémentaires avec une licence **Essential**, ou avec une licence **Enterprise** ou supérieure. Pour plus d'informations sur la politique de licence, consultez <DocLink docId='platform/biostar_x/licensing' />.
+
+:::
+
+## Afficher les détails {/* #detail-view */}
+
+Vous pouvez afficher des informations détaillées sur la porte et l'historique de ses événements. Cliquez sur <Cmd sid='arena.tree.contextMenu.viewDetail' /> dans le menu contextuel. Un panneau apparaît dans le volet droit et affiche le contrôle de la porte, les détails de la porte et l'historique des événements.
+
+<Image src='/img/biostarx-monitoring-door-view-details.png' />
+
+* **Contrôle de porte**: Modifie l’état de la porte en verrouillée, déverrouillée, armée ou désarmée.
+
+  <Image src='/img/biostarx-monitoring-door-details-control.png' className='none' />
+
+* <Cmd sid='monitoring.multiControl.normalizeOverrides' /> : Disponible lorsqu’un administrateur a déverrouillé ou verrouillé la porte manuellement.
+
+* **Détails de la porte** : Affiche le nom, l'emplacement, l'état de la porte et les informations sur le périphérique esclave connecté.
+
+* <Cmd sid='arena.recentEvent' /> : Affiche la liste des événements récents survenus à la porte sélectionnée.
+
+:::info
+
+Pour plus d'informations sur les champs de la section des détails de la porte, voir <DocLink docId='platform/biostar_x/settings-door-add' />.
+
+:::

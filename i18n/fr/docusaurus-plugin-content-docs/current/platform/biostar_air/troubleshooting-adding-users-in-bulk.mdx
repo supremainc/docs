@@ -1,0 +1,178 @@
+---
+id: troubleshooting-adding-users-in-bulk
+title: Résoudre les problèmes d’ajout d’utilisateurs en masse
+description: Découvrez comment résoudre les problèmes courants lors de l’ajout d’utilisateurs en masse via le portail BioStar Air.
+keywords:
+  - Dépannage
+  - utilisateurs en masse
+  - BioStar Air
+---
+
+Plusieurs clients et partenaires ont signalé des problèmes lors de l’ajout en masse de listes d’utilisateurs. La plupart des problèmes sont dus à des fichiers CSV au format incorrect. Suivez exactement les instructions ci-dessous pour vous assurer que la fonctionnalité d’ajout en masse fonctionne comme prévu.
+
+:::info
+
+À partir de la v2.10, BioStar Air renvoie un rapport de validation lorsqu’un fichier CSV contenant des entrées non valides est importé. Corrigez les erreurs, puis importez à nouveau le fichier.
+
+<Image src='/img/air/bsair-add-bulk-import-user-csv-error.png' />
+
+:::
+
+## Préparer le fichier CSV
+
+### Télécharger le modèle CSV
+
+1. Accédez à <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur <Cmd sid="add_user_btn" product="air" /> → <Cmd sid="user_actions_import_title" product="air" /> en haut à droite de l’écran.
+
+3. Lorsque le panneau <Cmd sid="user_actions_import_title" product="air" /> apparaît, cliquez sur <Cmd sid="user_actions_import_download_btn_text" product="air" />.
+
+4. Enregistrez localement le fichier modèle CSV (*biostar-import-user-csv-example.csv*).
+
+### Utilisez exactement le format du modèle CSV
+
+* **N’ajoutez ni ne supprimez manuellement des colonnes**. Une colonne inattendue peut provoquer une erreur.
+
+* Si vous devez inclure des champs supplémentaires (par exemple, l’ID employé ou le service), utilisez la fonctionnalité <Cmd sid='user_setting_templ_action' product='air' />(<IcAirUtemplate />) en haut de la liste des utilisateurs pour les ajouter. Lorsqu’un champ est ajouté, le fichier CSV téléchargé inclut automatiquement la colonne correspondante.
+
+Saisissez les données correctement en vous référant aux exigences de chaque colonne.
+
+#### <Cmd sid='user_csv_example_header1' product='air' className='normal' />
+
+* Un identifiant numérique unique pour chaque utilisateur.
+
+* La colonne <Cmd sid="user_csv_example_header1" product="air" className="bold" /> **peut être laissée vide** et le système attribue automatiquement une valeur.
+
+* Si vous saisissez les identifiants utilisateur manuellement
+
+  * Utilisez **uniquement des chiffres**. 
+
+  * Utilisez une **valeur unique**.
+
+  * N’incluez pas de lettres, d’espaces, de tirets ou de caractères spéciaux.
+
+:::caution
+
+Si vous devez utiliser un ID employé propre à l’entreprise contenant des lettres, n’utilisez pas le champ <Cmd sid="user_csv_example_header1" product="air" className="bold" />. À la place, créez un champ utilisateur personnalisé avec la fonctionnalité <Cmd sid="user_setting_templ_action" product="air" />.
+
+:::
+
+#### <Cmd sid='user_csv_example_header7' product='air' className='normal' />
+
+* Utilisez un format d’e-mail valide. Reportez-vous aux [formules de validation](#excelFormulas) pour vérifier le format de l’e-mail.
+
+  * Aucun espace n’est autorisé.
+
+  * L’adresse e-mail doit inclure le signe arobase (`@`).
+
+  * Le domaine doit inclure un point (`.`) et un domaine de premier niveau.
+
+    > Exemple : example.com, gmail.com, suprema.co.kr
+
+  * Il ne doit pas y avoir de point supplémentaire après l’adresse.
+
+  * Aucun caractère spécial ou masqué n’est autorisé.
+
+  * Il doit s’agir d’une adresse e-mail. Des erreurs telles que « Not provided » peuvent se produire.
+
+* L’adresse e-mail **doit être unique**. Les doublons ne sont pas autorisés dans le fichier ni parmi les utilisateurs existants.
+
+* Une adresse e-mail est requise lors de la délivrance des titres d’accès ci-dessous.
+
+  * <Cmd sid='card_type_mobile' product='air' />
+
+  * <Cmd sid='card_type_option3' product='air' />
+
+  * <Cmd sid='card_type_option4' product='air' />
+
+* Les utilisateurs disposant uniquement d’une carte RFID n’ont pas besoin de renseigner une adresse e-mail.
+
+#### <Cmd sid='user_csv_example_header8' product='air' className='normal' />
+
+* Le numéro de téléphone est facultatif lorsque le titre d’accès n’est pas envoyé par SMS mobile.
+
+* Comme l’adresse e-mail, il **doit être unique**, et les doublons ne sont pas autorisés dans le fichier ni parmi les utilisateurs existants.
+
+* Utilisez l’e-mail pour envoyer les titres d’accès lorsque c’est possible. Les messages SMS entraînent des frais supplémentaires.
+
+#### Dates (<Cmd sid="user_csv_example_header5" product="air" className="normal" /> / <Cmd sid="user_csv_example_header6" product="air" className="normal" />)
+
+Tous les champs de date doivent respecter exactement le format indiqué ci-dessous.
+
+```plaintext
+YYYY-MM-DDTHH:MM:SS.sssZ
+
+Example:
+1995-05-09T00:00:00.000Z
+```
+
+Même des différences mineures — comme l’omission du « Z », l’utilisation de barres obliques (`/`) à la place de tirets (`—`), ou l’absence de l’heure — peuvent entraîner l’échec de l’importation.
+
+#### Exigences relatives aux titres d’accès
+
+| Type de titre d’accès          | Adresse e-mail ou numéro de téléphone |
+| --- | --- |
+| <Cmd sid='card_type_rf' product='air' /> uniquement | Non.                       |
+| <Cmd sid='card_type_mobile' product='air' /> / <Cmd sid='card_type_option3' product='air' /> / <Cmd sid='card_type_option4' product='air' /> | Oui, l’un des deux est obligatoire.    |
+
+* Les titres d’accès doivent être envoyés à une adresse e-mail ou à un numéro de téléphone.
+
+* Les deux peuvent être fournis, mais les **titres d’accès mobiles** **exigent au moins l’un des deux**.
+
+* L’e-mail est gratuit. Les SMS sont payants.
+
+## Formules Excel pour la prévalidation {/* #excelFormulas */}
+
+Avant d’importer les données, utilisez les formules suivantes dans des **colonnes d’aide** pour vérifier les données.
+
+### Validation des doublons d’adresse e-mail ou de numéro de téléphone
+
+```excel-formula title="Detect Duplicate Emails or Phone Numbers"
+=IF(E2="", "", IF(COUNTIF(E$2:E2, E2)>1, "Duplicate", "First Occurrence"))
+```
+
+### Validation du format de date
+
+```excel-formula title="Validate ISO 8601 Date Format (Column Q)"
+=IF(Q2="", "", IF(AND(LEN(Q2)=24, 
+  ISNUMBER(VALUE(MID(Q2,1,4))), MID(Q2,5,1)="-", 
+  ISNUMBER(VALUE(MID(Q2,6,2))), MID(Q2,8,1)="-", 
+  ISNUMBER(VALUE(MID(Q2,9,2))), MID(Q2,11,1)="T", 
+  ISNUMBER(VALUE(MID(Q2,12,2))), MID(Q2,14,1)=":", 
+  ISNUMBER(VALUE(MID(Q2,15,2))), MID(Q2,17,1)=":", 
+  ISNUMBER(VALUE(MID(Q2,18,2))), MID(Q2,20,1)=".", 
+  ISNUMBER(VALUE(MID(Q2,21,3))), RIGHT(Q2,1)="Z"), 
+  "Valid", "Invalid"))
+```
+
+### Validation du format de l’adresse e-mail
+
+```excel-formula title="Validate Email Format (Column E)"
+=IF(TRIM(E2)="", "", IF(AND(
+  ISNUMBER(FIND("@", E2)),
+  ISNUMBER(FIND(".", E2)),
+  FIND("@", E2) > 1,
+  FIND(".", E2, FIND("@", E2)) > FIND("@", E2) + 1,
+  LEN(E2) - LEN(SUBSTITUTE(E2, "@", "")) = 1,
+  ISERROR(FIND(" ", E2))
+), "Valid", "Invalid"))
+```
+
+## Vous rencontrez des erreurs ? {/* #common-errors */}
+
+* Avez-vous téléchargé le bon modèle et n’avez-vous pas ajouté de colonnes supplémentaires ?
+
+* Tous les champs obligatoires sont-ils renseignés pour les utilisateurs recevant un titre d’accès mobile ?
+
+* L’adresse e-mail et le numéro de téléphone sont-ils uniques entre le fichier et les utilisateurs existants ?
+
+* Les formats de date et d’e-mail sont-ils corrects, comme indiqué ci-dessus ?
+
+:::info
+
+* L’équipe de service ne fournit pas de services de modification de fichiers. Si le fichier ne parvient pas à être téléversé, utilisez les outils de validation ci-dessus pour identifier et résoudre le problème.
+
+* Ce document est conçu pour permettre des téléversements réussis sans dépannage manuel par l’équipe de service.
+
+:::

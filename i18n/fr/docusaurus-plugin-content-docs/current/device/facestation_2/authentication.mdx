@@ -1,0 +1,151 @@
+---
+id: authentication
+title: Authentification
+description: Décrit les méthodes d’authentification prises en charge et les procédures d’authentification.
+keywords:
+  - Mode d’authentification
+  - Opération
+  - PIN
+  - Visage visuel
+  - T&A (gestion des temps et des présences)
+---
+
+Décrit les méthodes d’authentification prises en charge et les procédures d’authentification.
+
+## Mode d’authentification
+
+Définissez le mode d’authentification. Vous pouvez combiner <Cmd sid='ui_228' product='dev' />, <Cmd sid='ui_040' product='dev' />, <Cmd sid='ui_322' product='dev' /> et <Cmd sid='ui_020' product='dev' /> pour le mode d’authentification, et vous pouvez également définir des horaires pour chaque mode d’authentification.
+
+### Enregistrement d’un mode d’authentification {/* #registering-auth-mode */}
+
+1. Cliquez sur <Image src='/img/common/ico-menu2.svg' ico alone /> et authentifiez-vous avec des privilèges d’administrateur.
+
+2. Appuyez sur <Cmd sid='ui_256' product='dev' /> → <Cmd sid='ui_261' product='dev' />.
+
+3. Sélectionnez <Image src='/img/common/ico-add2.svg' ico alone />.
+
+4. Appuyez sur <Image src='/img/common/ico-add3.svg' ico alone /> pour afficher à l’écran les identifiants pouvant être ajoutés. Sélectionnez les identifiants à ajouter. Vous pouvez supprimer les identifiants ajoutés en appuyant sur <Image src='/img/common/ico-cancel1.svg' ico alone /> lorsque des identifiants sont ajoutés.
+
+   <Image src='/img/device/fs2-auth-mode.png' />
+
+5. Après avoir défini le mode d’authentification souhaité, définissez <Cmd sid='ui_203' product='dev' />.
+
+   <div className='overflow-x'>
+
+   | Categorie | Description |
+   | :-: | --- |
+   | Visage visuel | - <Image src='/img/common/ico-authmode-face-fs2.png' ico alone />: Ce mode utilise uniquement l’authentification faciale.<br/>- <Image src='/img/common/ico-authmode-face-fs2.png' ico alone /> + <Image src='/img/common/ico-authmode-pin-bs2a.png' ico alone />: Ce mode authentifie par le visage, puis nécessite la saisie du code PIN. |
+   | Cartes | - <Image src='/img/common/ico-authmode-card-bs2a.png' ico alone />: Ce mode utilise uniquement l’authentification par carte.<br/>- <Image src='/img/common/ico-authmode-card-bs2a.png' ico alone /> + <Image src='/img/common/ico-authmode-face-fs2.png' ico alone />: Ce mode authentifie par carte, puis par le visage.<br/>- <Image src='/img/common/ico-authmode-card-bs2a.png' ico alone /> + <Image src='/img/common/ico-authmode-pin-bs2a.png' ico alone />: Ce mode authentifie par carte, puis nécessite la saisie du code PIN.<br/>- <Image src='/img/common/ico-authmode-card-bs2a.png' ico alone /> + <Image src='/img/common/ico-authmode-face-fs2.png' ico alone /> / <Image src='/img/common/ico-authmode-pin-bs2a.png' ico alone />: Ce mode authentifie par carte, puis par le visage ou nécessite la saisie du code PIN.<br/>- <Image src='/img/common/ico-authmode-card-bs2a.png' ico alone /> + <Image src='/img/common/ico-authmode-face-fs2.png' ico alone /> + <Image src='/img/common/ico-authmode-pin-bs2a.png' ico alone />: Ce mode utilise à la fois l’authentification faciale et la saisie du code PIN après authentification par carte. |
+   | ID | - <Image src='/img/common/ico-authmode-id-bs2a.png' ico alone /> + <Image src='/img/common/ico-authmode-face-fs2.png' ico alone />: Ce mode consiste à saisir l’ID, puis à s’authentifier par le visage.<br/>- <Image src='/img/common/ico-authmode-id-bs2a.png' ico alone /> + <Image src='/img/common/ico-authmode-pin-bs2a.png' ico alone />: Ce mode consiste à saisir l’ID, puis à saisir le code PIN.<br/>- <Image src='/img/common/ico-authmode-id-bs2a.png' ico alone /> + <Image src='/img/common/ico-authmode-face-fs2.png' ico alone /> / <Image src='/img/common/ico-authmode-pin-bs2a.png' ico alone />: Ce mode consiste à saisir l’ID, puis à s’authentifier par le visage ou à saisir le code PIN.<br/>- <Image src='/img/common/ico-authmode-id-bs2a.png' ico alone /> + <Image src='/img/common/ico-authmode-face-fs2.png' ico alone /> + <Image src='/img/common/ico-authmode-pin-bs2a.png' ico alone />: Ce mode utilise à la fois l’authentification faciale et la saisie du code PIN après la saisie de l’ID. |
+
+   </div>
+
+   :::info
+
+   * <Cmd sid='ui_203' product='dev' /> peut être configuré dans BioStar X. Si aucun horaire n’est défini, seul <Cmd sid='ui_361' product='dev' /> peut être sélectionné.
+
+   * Pour plus d’informations sur les paramètres <Cmd sid='ui_203' product='dev' />, veuillez consulter le <Linkto to='platform/biostar_x/settings-schedule'>Guide de l’administrateur BioStar X</Linkto>.
+
+   :::
+
+6. Pour enregistrer les paramètres, appuyez sur <Cmd sid='ui_037' product='dev' />.
+
+### Modification du mode d’authentification
+
+1. Cliquez sur <Image src='/img/common/ico-menu2.svg' ico alone /> et authentifiez-vous avec des privilèges d’administrateur.
+
+2. Appuyez sur <Cmd sid='ui_256' product='dev' /> → <Cmd sid='ui_261' product='dev' />.
+
+3. Sélectionnez le mode d’authentification à modifier.
+
+4. Modifiez le mode d’authentification en vous référant à [Enregistrement du mode d’authentification](#registering-auth-mode), puis appuyez sur <Cmd sid='ui_037' product='dev' />.
+
+### Supprimer le mode d’authentification
+
+1. Cliquez sur <Image src='/img/common/ico-menu2.svg' ico alone /> et authentifiez-vous avec des privilèges d’administrateur.
+
+2. Appuyez sur <Cmd sid='ui_256' product='dev' /> → <Cmd sid='ui_261' product='dev' />.
+
+3. Appuyez sur <Image src='/img/common/ico-delete.svg' ico alone /> et sélectionnez le mode d’authentification à supprimer. Vous pouvez sélectionner plusieurs options.
+
+4. Pour supprimer l’élément sélectionné, appuyez sur <Cmd sid='ui_037' product='dev' />.
+
+## Opération
+
+1. Cliquez sur <Image src='/img/common/ico-menu2.svg' ico alone /> et authentifiez-vous avec des privilèges d’administrateur.
+
+2. Après avoir appuyé sur <Cmd sid='ui_256' product='dev' />, modifiez l’élément souhaité dans <Cmd sid='ui_265' product='dev' />.
+
+   <Image src='/img/device/fs2-auth-option.png' />
+
+   * <Cmd sid='ui_310' product='dev' />: Ajuste l’intensité de la LED IR en détectant la luminosité ambiante. Modifiez les paramètres en fonction de l’environnement d’installation.
+
+   * <Cmd sid='ui_140' product='dev' /> : Définissez la sensibilité de détection de mouvement autour de l’appareil. Lorsque <Cmd sid='ui_140' product='dev' /> est défini sur <Cmd sid='ui_091' product='dev' />, touchez l’écran pour vous authentifier par reconnaissance faciale.
+
+   * <Cmd sid='ui_260' product='dev' /> : Si l’authentification n’est pas terminée dans le délai défini, l’authentification échoue.
+
+   * <Cmd sid='ui_185' product='dev' />: Lorsque la correspondance côté serveur est activée, l’appareil n’effectue pas l’authentification des utilisateurs ; BioStar X effectue l’authentification des utilisateurs. Cette option peut être utilisée lorsque l’appareil contient trop d’informations sur les utilisateurs ou lorsqu’il est installé à l’extérieur.
+
+     :::info
+
+     * <Cmd sid='ui_185' product='dev' /> ne peut utiliser que des cartes et des identifiants.
+
+     * Si vous utilisez <Cmd sid='ui_185' product='dev' />, vous devez activer la correspondance serveur à la fois sur l’appareil et dans BioStar X. Pour plus d’informations sur les paramètres de correspondance serveur de BioStar X, veuillez consulter le <Linkto to='platform/biostar_x/settings-server-server#servermatching'>Guide de l’administrateur BioStar X</Linkto>.
+
+     :::
+
+   * <Cmd sid='ui_232' product='dev' />: Définissez la sensibilité pour la position, l’angle et la distance du visage lors de l’enregistrement d’un visage. Réglez sur Élevé pour obtenir des modèles faciaux précis.
+
+   * <Cmd sid='ui_115' product='dev' /> : Si le visage n’est pas enrôlé dans le délai défini, l’enregistrement du visage sera annulé.
+
+   * <Cmd sid='ui_117' product='dev' /> : Vous pouvez vérifier la présence de visages en double lors de l’enregistrement du visage.
+
+## Reconnaissance faciale
+
+Vous pouvez modifier la configuration de l’authentification faciale.
+
+1. Cliquez sur <Image src='/img/common/ico-menu2.svg' ico alone /> et authentifiez-vous avec des privilèges d’administrateur.
+
+2. Après avoir appuyé sur <Cmd sid='ui_256' product='dev' />, modifiez l’élément souhaité dans <Cmd sid='ui_231' product='dev' />.
+
+   <Image src='/img/device/fs2-auth.png' />
+
+   * <Cmd sid='ui_149' product='dev' /> : Vous pouvez définir le niveau de sécurité pour l’authentification 1:N.
+
+   * <Cmd sid='ui_078' product='dev' />: Permet de vérifier si la correspondance de groupe est utilisée. L’utilisation de la correspondance de groupe vous permet de regrouper les visages de plusieurs utilisateurs afin d’augmenter la vitesse d’authentification.
+
+   * <Cmd sid='ui_360' product='dev' />: Activez cette option si le firmware de l’appareil qui enregistre les modèles faciaux est en version v1.0.1 ou antérieure.
+
+   * <Cmd sid='ui_248' product='dev' />: Cela peut empêcher l’enregistrement d’utilisateurs à l’aide de visages usurpés, tels que des photos. Vous pouvez régler l’intensité de <Cmd sid='ui_004' product='dev' /> à <Cmd sid='ui_006' product='dev' />, et plus le niveau augmente, plus l’intensité d’inspection se renforce.
+
+   * <Cmd sid='ui_158' product='dev' /> : Vous pouvez définir si l’enregistrement rapide du visage doit être utilisé. Lorsque l’enregistrement rapide du visage est activé, le processus d’enregistrement du visage est défini sur une étape ; lorsqu’il est désactivé, il est défini sur trois étapes.
+
+     :::info
+
+     * <Cmd sid='ui_078' product='dev' /> peut être défini dans BioStar X.
+
+     * Si <Cmd sid='ui_248' product='dev' /> est réglé sur un niveau élevé, l’enregistrement de vrais visages peut être rejeté. Si l’enregistrement échoue, réessayez ou réduisez l’intensité d’inspection.
+
+     * Pour enregistrer des gabarits faciaux de haute qualité, désactivez <Cmd sid='ui_158' product='dev' />.
+
+     :::
+
+## Mode de présence
+
+Vous pouvez définir la méthode d’enregistrement du mode T&A.
+
+1. Cliquez sur <Image src='/img/common/ico-menu2.svg' ico alone /> et authentifiez-vous avec des privilèges d’administrateur.
+
+2. Cliquez sur <Cmd sid='ui_256' product='dev' />, puis modifiez l’élément souhaité dans <Cmd sid='ui_083_list' product='dev' />.
+
+   <Image src='/img/device/fs2-auth1.png' />
+
+   * <Cmd sid='ui_083_list' product='dev' /> : Définissez comment utiliser le mode de pointage.
+
+   * <Cmd sid='ui_086' product='dev' /> : Enregistrez les événements T&A.
+
+   * <Cmd sid='ui_082' product='dev' /> : Définissez de sorte que l’utilisateur doive sélectionner un événement T&A lors de l’authentification. Disponible lorsque <Cmd sid='ui_083_list' product='dev' /> est défini sur <Cmd sid='ui_199' product='dev' />.
+
+   * <Cmd sid='ui_081' product='dev' /> : Définissez de sorte que seul un événement T&A sélectionné par l’administrateur soit utilisé. Disponible lorsque <Cmd sid='ui_083_list' product='dev' /> est défini sur <Cmd sid='ui_071' product='dev' />.
+
+   * <Cmd sid='ui_279' product='dev' /> : Définissez si vous souhaitez utiliser le code de tâche.

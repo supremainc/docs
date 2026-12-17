@@ -1,0 +1,112 @@
+---
+id: getting-started
+title: Premiers pas
+description: Présente les procédures initiales pour commencer à utiliser l’appareil.
+keywords:
+  - Composants
+  - Nom
+  - Fonctionnalité
+  - Câble
+  - Connecteur
+---
+
+Présente les procédures initiales pour commencer à utiliser l’appareil.
+
+## Composants
+
+<Table className='component'>
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-device-om120.svg' className='none' height={300} alone /></Td>
+
+<Td><Image src='/img/device/component-drilling-template-om120.svg' className='none' height={300} alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Module de sortie</Td>
+
+<Td>Gabarit de perçage</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+<Table className='component'>
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-screws12.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-spacer6.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-diode12.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Vis de fixation x12</Td>
+
+<Td>Entretoise x6</Td>
+
+<Td>Diode x12</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+{/* 구성품 노트 */}
+import Componentsnote from '../../common/_getting-started-components-note.mdx'
+
+<Componentsnote />
+
+<PageBreak />
+
+{/* 액세서리_함체(ENCR-10) */}
+import Accessoryencr10 from '../../common/_device-encr10-accessory.mdx'
+
+<Accessoryencr10 />
+
+<PageBreak />
+
+## Nom et fonction de chaque élément
+
+<Magnify src='/img/device/name-function-each-part-om120.svg' width={700} zoomFactor={.4} mgWidth={500} mgHeight={500} />
+
+:::info
+
+* Appuyez sur le bouton **INIT** pendant plus de 2 secondes après avoir initialisé le produit relié à l’appareil, afin de le connecter à un autre appareil.
+
+* Appuyez sur le bouton **RESET** pour redémarrer le produit.
+
+:::
+
+<PageBreak />
+
+### Voyant d’état LED
+
+Vous pouvez vérifier l’état de fonctionnement du produit grâce à la couleur du voyant d’état LED.
+
+| Objet | DEL | Statut |
+| --- | --- | --- |
+| **POWER** | Rouge allumée | Alimentation activée |
+| **STATUS** | Verte allumée | Connecté via une session sécurisée |
+| ^ | Bleue allumée | Non connecté au dispositif maître |
+| ^ | Rose allumée | Mise à jour du micrologiciel en cours |
+| ^ | Jaune allumée | Erreur de communication due à une clé différente ou à une perte de paquets dans OSDP, entraînant une erreur RS-485 |
+| ^ | Bleu ciel allumée | Connecté sans session sécurisée |
+| **RELAY (0~11)** | Rouge allumée | Fonctionnement du relais |
+| **RS-485 TX** | Orange clignotante | Transmission des données RS-485 en cours |
+| **RS-485 RX** | Vert clignotant | Réception de données RS-485 en cours |
+| **AUX IN (0, 1)** | Orange allumé | Réception du signal AUX en cours |
+
+<PageBreak />
+
+### Exemple d’installation
+
+Ce produit est un module d’extension qui contrôle l’accès aux étages d’un bâtiment. En se connectant aux appareils Suprema et à BioStar X, un module peut contrôler 12 étages.
+
+Lorsqu’il est connecté en guirlande RS-485, jusqu’à 192 étages peuvent être contrôlés par ascenseur.
+
+<Image src='/img/device/installation-example-om120.png' width="90%" className='none' />

@@ -1,0 +1,73 @@
+---
+id: configure-rtsp-onvif
+title: Intégrer RTSP et ONVIF
+description: Ce guide explique comment intégrer la caméra à des NVR/VMS tiers via des règles d’URL d’accès au streaming RTSP et le protocole ONVIF.
+---
+
+La caméra prend en charge le streaming RTSP (Real-Time Streaming Protocol) et le protocole ONVIF (Open Network Video Interface Forum) pour une intégration standard avec des NVR (Network Video Recorder) et des VMS (Video Management Software) tiers.
+
+Consultez ce guide dans les cas suivants :
+
+* Lorsque vous souhaitez obtenir la vidéo de la caméra via RTSP dans un NVR/VMS tiers
+
+* Lorsque vous souhaitez intégrer la caméra à un NVR/VMS compatible ONVIF
+
+* Lorsque vous souhaitez vérifier les informations de compte requises pour une URL d’accès RTSP ou une intégration ONVIF
+
+## Diffusion RTSP
+
+### Port et méthode de transport
+
+Modifiez le port RTSP et la méthode de transport dans les paramètres <Cmd sid='network' product='cam' />. Pour plus de détails sur les paramètres de port, la transmission vidéo et les paramètres de chiffrement, reportez-vous au document suivant.
+
+* [Paramètres de port](configure-network#port-settings)
+
+* [Paramètres de transmission vidéo et de chiffrement](configure-network#rtsp-settings)
+
+:::info
+
+Si vous avez modifié le port RTSP par rapport à la valeur par défaut (554), saisissez le numéro de port modifié dans la partie `{port}` de l’**URL de connexion** ci-dessous.
+
+:::
+
+### URL de connexion RTSP
+
+Pour obtenir la vidéo de la caméra via RTSP dans un NVR/VMS tiers, enregistrez une URL de connexion correspondant au canal et à la résolution.
+
+| Canal | Flux | URL de connexion |
+| --- | --- | --- |
+| Canal 1 - Fisheye (vidéo fisheye) | Flux principal (haute résolution) | `rtsp://{id}:{passwd}@{IP_address}:{port}/fisheye_primary` |
+| Canal 1 - Fisheye (vidéo fisheye) | Flux secondaire (faible résolution) | `rtsp://{id}:{passwd}@{IP_address}:{port}/fisheye_secondary` |
+| Canal 2 - Dewarp (vidéo redressée) | Flux principal (haute résolution) | `rtsp://{id}:{passwd}@{IP_address}:{port}/dewarp_primary` |
+
+* `{id}`, `{passwd}` : Saisissez l’identifiant et le mot de passe du compte utilisé pour accéder à la caméra.
+
+* `{IP_address}` : Saisissez l’adresse IP de la caméra.
+
+* `{port}` : Saisissez le numéro de port RTSP. La valeur par défaut est 554.
+
+## Intégration ONVIF
+
+### Spécifications prises en charge
+
+La caméra prend en charge ONVIF **Profile S** et **Profile T**.
+
+### Préparer un compte ONVIF dédié
+
+Conformément aux spécifications des normes de sécurité, le compte administrateur (admin) par défaut ne prend pas en charge les connexions ONVIF. Avant l’intégration ONVIF, ajoutez un compte opérateur dédié à ONVIF et utilisez les informations de ce compte pour accéder au NVR/VMS. Consultez <DocLink docId='device/vionyx_webserver/configure-network#onvifOnlyAccount' /> pour obtenir des instructions sur l’ajout d’un compte opérateur réservé à ONVIF.
+
+### Remarques d’intégration
+
+* **Protection de la synchronisation des paramètres**
+
+   Afin de maintenir la cohérence des données avec le moteur de paramètres web et d’éviter tout dysfonctionnement, les opérations d’écriture visant à modifier les paramètres internes de la caméra, tels que la résolution, le débit binaire et les propriétés du capteur d’image, via ONVIF ne sont pas prises en charge.
+
+* **Désactiver la fonction d’optimisation automatique du VMS**
+
+   Certains produits VMS proposent une fonctionnalité qui modifie automatiquement les paramètres de la caméra lors de la connexion, comme « Video Optimization » et « Auto Configuration ». Si cette fonctionnalité est activée, des erreurs d’intégration peuvent survenir ; désactivez donc l’option de correction/optimisation automatique des paramètres de la caméra dans le VMS.
+
+:::caution
+
+Si vous modifiez la méthode de transport RTSP, vous devrez peut-être rétablir la session RTSP existante. Configurez le NVR/VMS pour qu’il soit compatible avec la méthode de transport sélectionnée.
+
+:::

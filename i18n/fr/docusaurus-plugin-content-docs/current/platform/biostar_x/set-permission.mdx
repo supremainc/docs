@@ -1,0 +1,113 @@
+---
+id: set-permission
+title: Définir les autorisations des utilisateurs
+description: Découvrez comment définir les privilèges d’administration et les autorisations d’accès pour les utilisateurs de BioStar X.
+keywords:
+  - Utilisateur
+  - Autorisations
+---
+
+Selon la politique de sécurité de votre organisation, vous pouvez définir différents privilèges opérationnels et autorisations d’accès dans **BioStar X** pour chaque utilisateur. Vous pouvez restreindre l’accès aux menus principaux via les niveaux d’administrateur et contrôler l’accès aux espaces physiques via les groupes d’accès. Vous pouvez également renforcer la sécurité grâce aux restrictions d’adresse IP et à l’authentification multifacteur.
+
+Accédez à la page <Cmd sid='shell.header.launcher' /> → <Cmd sid='shell.header.user' />, puis définissez les autorisations d’accès à l’aide des deux méthodes ci-dessous.
+
+import EnterUserPage from '../../common/_enter-user-page.mdx';
+
+<EnterUserPage />
+
+Dans la section <Cmd sid='team.user.permission.title' />, vous pouvez définir les options suivantes. Consultez la description de chaque option et définissez les autorisations utilisateur appropriées.
+
+<Image src='/img/biostarx-new-user-permission.png' />
+
+## Sélectionnez le niveau d’administrateur {/* #operatorLevel */}
+
+Les menus auxquels vous pouvez accéder sont limités en fonction du niveau d’administrateur. Dans la section <Cmd sid='team.user.permission.title' />, sélectionnez le niveau d’administrateur de l’utilisateur sous <Cmd sid='user.bioStarOperator' product='2' />. Consultez la liste ci-dessous pour connaître les niveaux d’administrateur que vous pouvez attribuer aux utilisateurs.
+
+import AccountList from '../../common/_account-list.mdx';
+
+<AccountList />
+
+### Définir l’identifiant de connexion et le mot de passe
+
+Si vous avez sélectionné un niveau d’administrateur, vous devez définir l’identifiant et le mot de passe que l’utilisateur utilise pour se connecter à **BioStar X**.
+
+<Image src='/img/biostarx-new-user-permission-set-login.png' />
+
+:::info
+
+**Remarques pour définir un identifiant et un mot de passe**
+
+* Définissez l’identifiant comme une combinaison de lettres, de chiffres et de points (`.`), d’une longueur de 8 à 32 caractères. N’utilisez pas de guillemets simples (`'`).
+
+* Pour plus d’informations sur la configuration des politiques de mots de passe, consultez <DocLink docId='platform/biostar_x/settings-system-security#password-policy-configuration' />.
+
+* Évitez d’utiliser des mots de passe faibles.
+
+  * Lettres ou chiffres consécutifs (par exemple, abcd, 1234)
+
+  * Mots ou modèles courants (par exemple, qwerty, password)
+
+:::
+
+### Modifier le mot de passe de l’utilisateur connecté {/* #changeLoginUserPassword */}
+
+L’utilisateur peut modifier son mot de passe après s’être connecté à **BioStar X**.
+
+1. Connectez-vous à **BioStar X**.
+
+2. Cliquez sur <IcAccount width='26' height='26' /> dans le coin supérieur droit de l’écran.
+
+   <Image src='/img/biostarx-user-account-popup.png' />
+
+3. Cliquez sur <Cmd sid='auth.passwordChange.title' /> dans le menu déroulant.
+
+4. Lorsque la fenêtre <Cmd sid='auth.passwordChange.title' /> s’affiche, saisissez le mot de passe actuel et un nouveau mot de passe.
+
+   <Image src='/img/biostarx-user-change-pw.png' />
+
+5. Après avoir saisi tous les champs, cliquez sur <Cmd sid='common.button.change' />.
+
+## Configurer l’authentification multifacteur {/* #multiFactorAuth */}
+
+L’activation de <Cmd sid='common.fingerprintLogin' product='2' /> permet aux utilisateurs d’ajouter l’authentification par empreinte digitale lors de la connexion à **BioStar X**.
+
+:::info
+
+Pour plus d’informations sur la configuration de l’**authentification multifacteur**, consultez <DocLink docId='platform/biostar_x/login-with-mfa' />.
+
+:::
+
+## Configurer la connexion à l’aide de l’adresse IP d’un utilisateur {/* #userIp */}
+
+Si vous enregistrez l’adresse IP de l’utilisateur, celui-ci ne peut se connecter au PC que si elle correspond à l’adresse IP du compte. Cela renforce la sécurité. Dans la section <Cmd sid='team.user.permission.title' />, saisissez l’adresse IP de l’utilisateur dans le champ <Cmd sid='team.user.permission.userIp' />.
+
+:::info
+
+* Les adresses IP peuvent être saisies au format xxx.xxx.xxx.xxx, et chaque octet doit être un nombre compris entre 0 et 255.
+
+* Si aucune adresse IP n’est enregistrée, la connexion au PC est autorisée quelle que soit l’adresse IP.
+
+:::
+
+## Sélectionner un groupe d’accès {/* #accessGroup */}
+
+Définissez le groupe d’accès de l’utilisateur afin de restreindre l’accès par organisation ou par service. Dans la section <Cmd sid='team.user.permission.title' />, sélectionnez un groupe d’accès dans le champ <Cmd sid='team.user.permission.accessGroup' />.
+
+:::info
+
+Pour plus d’informations sur l’ajout et la configuration des groupes d’accès, consultez <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />.
+
+:::
+
+<NextStep>
+<NextItem to='set-user-advanced'>
+
+Dans la section <Cmd sid='common.advanced' product='2' />, vous pouvez définir le message à afficher sur l’appareil lorsque l’utilisateur demande l’accès ou exclure l’utilisateur de la synchronisation lors de la liaison avec <Cmd sid='settings.activeDirectory.title' product='2' className='normal' />.
+
+</NextItem>
+<NextItem to='edit-user'>
+
+Découvrez comment modifier les informations utilisateur.
+
+</NextItem>
+</NextStep>

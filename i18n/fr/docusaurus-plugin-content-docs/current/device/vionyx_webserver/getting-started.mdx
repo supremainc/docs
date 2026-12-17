@@ -1,0 +1,186 @@
+---
+id: getting-started
+title: Premiers pas
+description: Ce guide vous accompagne lors de l’installation du certificat, de la configuration du mot de passe et de la connexion lorsque vous accédez pour la première fois au serveur Web ViOnyx.
+---
+
+import PWRule from './_password-rule.mdx';
+
+Après avoir installé la caméra ViOnyx, effectuez la configuration initiale via un navigateur Web. Ce document explique toutes les étapes requises, de l’installation du certificat à la définition du mot de passe administrateur et à la connexion.
+
+:::info
+
+Si la caméra n’obtient pas d’adresse IP après une réinitialisation d’usine, elle passe à l’adresse IP par défaut (`https://192.168.1.100`). Connectez-vous à cette adresse dans votre navigateur Web.
+
+:::
+
+## Installation du certificat
+
+Le serveur Web ViOnyx utilise une connexion HTTPS sécurisée. Un avertissement de sécurité s’affiche lors de la première connexion, car la caméra utilise un certificat auto-signé. Découvrez comment vous connecter au serveur Web de manière sécurisée sans avertissements, après avoir ajouté le certificat au magasin de certificats approuvés de Windows.
+
+<Steps>
+<Step>
+
+### Télécharger le certificat
+
+1. Connectez-vous à la caméra dans votre navigateur Web à l’aide de l’adresse IP attribuée (`https://{IP_address}`).
+
+2. Si le message d’avertissement « **Votre connexion n’est pas privée** » s’affiche, cliquez sur **Paramètres avancés** en bas.
+
+   <ProdImg src='/img/cam-server/vionyx-web-unsafe-01.png' />
+
+3. Développez la section **Paramètres avancés**, puis cliquez sur **Continuer vers `https://{IP_address}` (dangereux)** ou sur un lien similaire pour continuer.
+
+   <ProdImg src='/img/cam-server/vionyx-web-unsafe-02.png' />
+
+4. Cliquez sur le lien <Cmd sid='download_root_ca_certificate' product='cam' /> en bas de l’écran de configuration du mot de passe.
+
+   <ProdImg src='/img/cam-server/vionyx-install-root-ca.png' width='70%' />
+
+5. Enregistrez localement le fichier de certificat `Suprema_ViOnyx_Device_{serial-number}_Root_CA.crt`.
+
+</Step>
+<Step>
+
+### Ouvrir la console de gestion Windows
+
+1. Appuyez sur <Start /> + <Kbd>R</Kbd> pour ouvrir la boîte de dialogue Exécuter.
+
+2. Saisissez `certmgr.msc`, puis appuyez sur <Kbd>Entrée</Kbd> pour ouvrir la **Console de gestion**.
+
+   <ProdImg src='/img/cam-server/yionyx-win-run.png' />
+
+</Step>
+<Step>
+
+### Exécuter l’assistant d’importation de certificats
+
+1. Dans le panneau de gauche de la **Console de gestion**, développez **Autorités de certification racines de confiance**.
+
+2. Cliquez avec le bouton droit sur **Certificats** dessous, puis sélectionnez **Toutes les tâches** → **Importer**.
+
+   <ProdImg src='/img/cam-server/yionyx-mng-console-import.png' />
+
+3. Dans l’Assistant d’importation de certificats, cliquez sur **Suivant**.
+
+   <ProdImg src='/img/cam-server/yionyx-cert-import-wizard-01.png' />
+
+4. Cliquez sur **Parcourir** et sélectionnez le fichier de certificat enregistré `Suprema_ViOnyx_Device_547849187_Root_CA.crt`.
+
+   <ProdImg src='/img/cam-server/yionyx-cert-import-wizard-02.png' />
+
+5. Cliquez sur **Suivant**.
+
+6. Sélectionnez **Placer tous les certificats dans le magasin suivant**.
+
+7. Assurez-vous que **Magasin de certificats** est défini sur **Autorités de certification racines de confiance**.
+
+   <ProdImg src='/img/cam-server/yionyx-cert-import-wizard-03.png' />
+
+8. Cliquez sur **Suivant**.
+
+9. Cliquez sur **Terminer** pour finaliser l’importation du certificat.
+
+   <ProdImg src='/img/cam-server/yionyx-cert-import-wizard-04.png' />
+
+10. Si un avertissement de sécurité s’affiche, cliquez sur **Oui**.
+
+11. Lorsque le message de réussite de l’importation du certificat s’affiche, cliquez sur **OK**.
+
+    <ProdImg src='/img/cam-server/yionyx-cert-import-wizard-complete.png' />
+
+</Step>
+<Step>
+
+### Vérifier l’installation du certificat
+
+Dans la console de gestion, sélectionnez **Autorités de certification racines de confiance** → **Certificats** pour confirmer que le certificat importé apparaît dans la liste.
+
+<ProdImg src='/img/cam-server/yionyx-cert-mng-imported-check.png' />
+
+</Step>
+</Steps>
+
+Une fois l’installation du certificat terminée, fermez complètement le navigateur Web et redémarrez-le, puis reconnectez-vous à l’aide de l’adresse IP de la caméra. Vous pouvez désormais vous connecter de manière sécurisée, sans avertissement de sécurité.
+
+## Définir un mot de passe
+
+Lors de la première connexion, définissez un mot de passe robuste pour renforcer la sécurité. ViOnyx applique une politique de mot de passe robuste afin de protéger la sécurité du système.
+
+1. Connectez-vous à la caméra dans votre navigateur Web à l’aide de l’adresse IP attribuée (`https://{IP_address}`).
+
+   <ProdImg src='/img/cam-server/password-setting1-vionyx.png' />
+
+2. Sur la page de configuration du mot de passe, saisissez un nouveau mot de passe dans le champ de saisie <Cmd sid='password' product='cam' />.
+
+3. Saisissez à nouveau le même mot de passe dans le champ <Cmd sid='confirm_password' product='cam' />.
+
+4. Assurez-vous que le mot de passe saisi respecte toutes les exigences suivantes.
+
+5. Lorsque toutes les conditions sont remplies, <Cmd sid='submit' product='cam' /> devient actif. Cliquez sur le bouton pour terminer la définition de votre mot de passe.
+
+:::note
+
+**Exigences relatives au mot de passe**
+
+Le mot de passe doit respecter toutes les exigences suivantes :
+
+* Les valeurs des champs <Cmd sid='password' product='cam' /> et <Cmd sid='confirm_password' product='cam' /> doivent correspondre exactement.
+
+<PWRule />
+
+:::
+
+:::caution
+
+Conservez le mot de passe que vous avez défini dans un endroit sûr. Si vous perdez le mot de passe, initialisez la caméra.
+
+:::
+
+## Se connecter
+
+Une fois le mot de passe défini, vous serez automatiquement redirigé vers la page de connexion. Saisissez l’identifiant administrateur et le mot de passe que vous avez défini pour accéder au serveur Web ViOnyx.
+
+<ProdImg src='/img/cam-server/password-setting2-vionyx.png' />
+
+1. Saisissez **admin** dans le champ de saisie <Cmd sid='id' product='cam' />.
+
+2. Saisissez le mot de passe que vous avez défini dans le champ de saisie <Cmd sid='password' product='cam' />.
+
+3. Cliquez sur <Cmd sid='sign_in' product='cam' />.
+
+Après une connexion réussie, le serveur Web ViOnyx ouvre la page <Cmd sid='live' product='cam' />.
+
+:::info
+
+Changez l’identifiant d’administrateur (admin) dans <Cmd sid='system' product='cam' /> → <Cmd sid='account_management' product='cam' />.
+
+:::
+
+<NextStep>
+<NextItem to='live-basic'>
+
+Explique les principales fonctionnalités et comment utiliser le menu <Cmd sid='live' product='cam' />.
+
+</NextItem>
+<NextItem to='configure-ai-events-and-rules'>
+
+Configurez les événements d’IA pour surveiller des situations spécifiques détectées par la caméra.
+
+</NextItem>
+<NextItem to='configure-camera-device'>
+
+Utilisez les paramètres de la caméra pour maintenir une qualité d’image optimale en fonction de l’environnement de prise de vue, configurer le réseau et appliquer des politiques de sécurité et de confidentialité. 
+
+</NextItem>
+<NextItem to='manage-people'>
+
+Enregistrez des utilisateurs pour activer la fonctionnalité de reconnaissance faciale par l’IA.
+
+</NextItem>
+<NextItem to='system-management'>
+
+Gérez systématiquement les informations sur les appareils, le micrologiciel, la maintenance, les comptes, l’audio et les journaux afin d’exploiter efficacement le système de caméras.
+
+</NextItem>
+</NextStep>

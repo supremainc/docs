@@ -1,0 +1,126 @@
+---
+id: add-operators
+title: Ajouter un opérateur
+description: Ce guide explique comment ajouter des comptes opérateur pour la gestion des caméras.
+keywords:
+  - Operateur
+  - Administrateur
+  - Compte
+  - Ajouter
+  - Autorisation
+  - Operateur
+---
+
+Ajoutez des comptes opérateur avec des autorisations limitées, en plus des administrateurs. Les opérateurs peuvent gérer certaines fonctionnalités de la caméra pour le compte des administrateurs.
+
+Ajoutez des opérateurs dans les situations suivantes.
+
+* Affectez du personnel supplémentaire à l’exploitation de la caméra.
+
+* Accordez uniquement des autorisations spécifiques.
+
+* Lorsque plusieurs personnes doivent collaborer pour gérer la caméra.
+
+* Accordez aux membres de l’équipe des autorisations en lecture seule ou de modification.
+
+:::info
+
+* Ajoutez jusqu’à 10 opérateurs.
+
+* Les opérateurs ne peuvent pas ajouter d’autres opérateurs. Seuls les administrateurs peuvent ajouter des opérateurs.
+
+* Les mots de passe des opérateurs suivent les mêmes règles que ceux des administrateurs. Pour plus d’informations, consultez <DocLink docId='device/vionyx_webserver/update-admin-password' />.
+
+* Chaque opérateur ne peut modifier que les informations de son propre compte.
+
+:::
+
+## Types d’autorisations des opérateurs
+
+Lors de l’ajout d’un opérateur, sélectionnez l’une des deux autorisations suivantes.
+
+* <Cmd sid='read_only' product='cam' className='bold' />: Affiche tous les paramètres et les journaux de la caméra ; ne peut pas modifier les paramètres.
+
+* <Cmd sid='read_write' product='cam' className='bold' />: Accède à tous les menus sauf le menu Administrateur ; peut modifier les paramètres de la caméra. Les opérateurs peuvent modifier leur propre mot de passe, mais pas ceux des autres opérateurs ni des administrateurs.
+
+## Ajouter un opérateur
+
+1. Cliquez sur le menu <Cmd sid='system' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='account_management' product='cam' /> dans la barre latérale gauche.
+
+   <Image src='/img/cam-server/cam-webserver-system-account-manage.png' />
+
+3. Dans la section <Cmd sid='operator' product='cam' />, cliquez sur <Cmd sid='add_button' product='cam' />.
+
+4. Lorsque la fenêtre contextuelle <Cmd sid='add_operator' product='cam' /> apparaît, saisissez les informations requises.
+
+   <Image src='/img/cam-server/cam-webserver-system-add-operator.png' />
+
+   * <Cmd sid='id' product='cam' />: Saisissez l’identifiant unique de l’opérateur.
+
+     * Jusqu’à 64 caractères.
+
+     * Peut inclure des caractères coréens, des lettres anglaises et des chiffres.
+
+     * Caractères spéciaux autorisés : `_`, `.`, `-`, `(`, `)`.
+
+     * Doit être unique et ne doit pas être identique à celui d’un autre opérateur.
+
+   * <Cmd sid='password' product='cam' />: Saisissez le mot de passe de l’opérateur. Respecte les mêmes règles que le mot de passe administrateur. Pour plus d’informations, consultez <DocLink docId='device/vionyx_webserver/update-admin-password' />.
+
+   * <Cmd sid='confirm_password' product='cam' />: Saisissez à nouveau le mot de passe.
+
+   * <Cmd sid='permission' product='cam' />: Sélectionnez l’autorisation de l’opérateur.
+
+   * <Cmd sid='enabled' product='cam' />: Activez ou désactivez le compte de l’opérateur.
+
+5. Après avoir saisi toutes les informations, cliquez sur <Cmd sid='ok' product='cam' />.
+
+Après avoir ajouté un nouvel opérateur, le nouveau compte apparaît dans la liste.
+
+:::info
+
+* Après avoir ajouté un opérateur, connectez-vous avec ce compte afin de vérifier que les autorisations sont correctement appliquées.
+
+* Transmettez à l’opérateur son identifiant et son mot de passe de manière sécurisée.
+
+:::
+
+## Modifier les autorisations d’un opérateur
+
+Modifier les autorisations d’un opérateur.
+
+1. Cliquez sur le menu <Cmd sid='system' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='account_management' product='cam' /> dans la barre latérale gauche.
+
+3. Dans la section <Cmd sid='operator' product='cam' />, cliquez sur l’opérateur dont vous souhaitez modifier les autorisations.
+
+4. Lorsque la fenêtre contextuelle de modification de l’opérateur s’affiche, modifiez l’option <Cmd sid='permission' product='cam' /> en choisissant l’autorisation souhaitée.
+
+5. Cliquez sur <Cmd sid='apply' product='cam' /> pour enregistrer les modifications.
+
+## Désactiver un opérateur
+
+Désactiver temporairement le compte d’un opérateur. Bloque l’accès sans supprimer le compte.
+
+1. Cliquez sur le menu <Cmd sid='system' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='account_management' product='cam' /> dans la barre latérale gauche.
+
+3. Dans la section <Cmd sid='operator' product='cam' />, cliquez sur l’opérateur à désactiver.
+
+4. Lorsque la fenêtre contextuelle de modification de l’opérateur s’affiche, basculez l’option <Cmd sid='enabled' product='cam' /> afin de désactiver le compte.
+
+5. Cliquez sur <Cmd sid='apply' product='cam' /> pour enregistrer les modifications.
+
+Les comptes d’opérateur désactivés ne peuvent pas se connecter.
+
+:::info
+
+* Les comptes d’opérateur désactivés peuvent être réactivés ultérieurement.
+
+* Si un opérateur est déjà connecté, l’accès lui sera refusé lors de sa prochaine tentative de connexion.
+
+:::

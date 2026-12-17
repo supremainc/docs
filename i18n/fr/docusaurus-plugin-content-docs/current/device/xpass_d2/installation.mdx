@@ -1,0 +1,181 @@
+---
+id: installation
+title: Installation
+description: Fournit les procédures d’installation complètes et des exemples de raccordement requis pour l’appareil.
+keywords:
+  - Support
+  - Alimentation
+  - Réseau
+  - Entrée
+  - Relai
+  - Autonome
+  - I/O sécurisé
+  - Wiegand
+---
+
+Fournit les procédures d’installation complètes et des exemples de raccordement requis pour l’appareil.
+
+## Fixation du support et du produit
+
+:::info
+
+Ce document explique la méthode d’installation basée sur le type mullion. Installez le type boîtier d’encastrement et le type clavier de la même manière.
+
+:::
+
+1. Fixez fermement le support à l’aide des vis de fixation à l’emplacement où le produit sera monté.
+
+   <Image src='/img/device/installation-device1-xpd2.svg' className='none' width={300} alone />
+
+   :::info
+
+   * Si vous installez le produit sur un mur en béton, percez un trou, insérez une cheville en PVC et fixez-la avec une vis de fixation.
+
+   * Pour éviter les interférences RF, une distance minimale de séparation doit être respectée.
+
+   <Badge only>XPD2-MDB</Badge>
+
+   <Columns>
+   <Column className='text--center'>
+
+   <Image src='/img/device/installation-wall1-xpd2-mdb.png' className='none' width={300} />
+
+   <div className='overflow-x'>
+
+   | Épaisseur du mur | Distance |
+   | :-: | :-: |
+   | 100 mm | 360 mm |
+   | 120 mm | 360 mm |
+   | 150 mm | 300 mm |
+
+   </div>
+
+   </Column>
+
+   <Column className='text--center'>
+
+   <Image src='/img/device/installation-wall2-xpd2-mdb.png' className='none' width={300} />
+
+   </Column>
+   </Columns>
+
+   <Badge only>XPD2-GDB, XPD2-GKDB</Badge>
+
+   <Columns>
+   <Column className='text--center'>
+
+   <Image src='/img/device/installation-wall1-xpd2-gdb.png' className='none' width={300} />
+
+   <div className='overflow-x'>
+
+   | Épaisseur du mur | Distance |
+   | :-: | :-: |
+   | 100 mm | 400 mm |
+   | 120 mm | 380 mm |
+   | 150 mm | 380 mm |
+
+   </div>
+
+   </Column>
+
+   <Column className='text--center'>
+
+   <Image src='/img/device/installation-wall2-xpd2-gdb.png' className='none' width={300} />
+
+   </Column>
+   </Columns>
+
+   * Lors de l’utilisation d’une carte d’accès mobile, installez les appareils en respectant une distance minimale de 1 m entre eux afin d’éviter les interférences BLE.
+
+   :::
+
+2. Montez le produit sur le support fixé.
+
+   <Image src='/img/device/installation-device2-xpd2.svg' className='none' width={250} alone />
+
+3. Tournez les vis de fixation pour assembler le produit au support.
+
+   <Image src='/img/device/installation-device3-xpd2.svg' className='none' width={250} alone />
+
+   :::info
+
+   Lors de l’assemblage du produit avec le support, vous pouvez utiliser la vis de fixation du support incluse (en forme d’étoile) à la place de la vis de fixation du produit, pour une sécurité renforcée.
+
+   :::
+
+<PageBreak />
+
+## Connexion de l’alimentation
+
+Ce produit peut être utilisé comme lecteur de cartes RFID ou de cartes mobiles en le connectant à un appareil maître ou à une CoreStation.
+
+<Image src='/img/device/installation-power-connection-xpd2.png' width='60%' className='none' />
+
+:::caution
+
+* Utilisez un adaptateur secteur approuvé IEC/EN 62368-1 qui prend en charge une consommation électrique supérieure à celle du produit. Si vous souhaitez connecter et utiliser un autre appareil avec l’adaptateur d’alimentation, utilisez un adaptateur dont l’intensité nominale est égale ou supérieure à la consommation totale requise pour le terminal et l’autre appareil.
+
+  * Reportez-vous à la section [Power](product-specifications#specs.power) des spécifications du produit pour connaître les spécifications de consommation de courant maximale.
+
+* NE rallongez PAS le câble d’alimentation lorsque vous utilisez l’adaptateur secteur.
+
+:::
+
+<PageBreak />
+
+## Connexion RS-485
+
+<Image src='/img/device/installation-rs485-connection-xpd2.png' width='53%' className='none' />
+
+:::info
+
+* Utilisez une paire torsadée AWG24 d’une longueur maximale de 1,2 km pour le câble RS-485.
+
+* Il est recommandé d’utiliser des câbles RS-485 avec une impédance caractéristique de 120 Ω.
+
+* En cas de connexion RS-485 en chaînage (daisy chain), raccordez la résistance de terminaison (120 Ω) aux deux extrémités du chaînage. Si la connexion est effectuée au milieu de la ligne, le niveau du signal diminue et les performances de communication se dégradent. Veillez à la raccorder aux deux extrémités du chaînage.
+
+:::
+
+## Connexions des câbles Wiegand et autres
+
+<Image src='/img/device/installation-wiegand-other-connection-xpd2.png' width='60%' className='none' />
+
+<PageBreak />
+
+{/* ## 공장 초기화 */}
+import Factoryreset from "../../common/_device-factory-reset.mdx";
+
+<Factoryreset name='green' />
+
+<PageBreak />
+
+## Réinitialisation du débit de transmission RS-485
+
+Vous pouvez choisir et définir les performances de communication souhaitées.
+
+1. Mettez sous tension.
+
+2. Appuyez sur le bouton de réinitialisation pendant plus de 2 secondes. Lorsque vous passez en mode de réglage, la LED clignote en vert.
+
+3. Lorsque la LED de l’appareil clignote en vert, appuyez sur le bouton de réinitialisation autant de fois que souhaité. Le débit de transmission est défini en fonction du nombre d’appuis, et vous pouvez vérifier le débit défini grâce à la couleur de la LED.
+
+   <div className='overflow-x'>
+
+   | Nombre d’appuis | Débit de transmission | Couleur de la LED |
+   | :-: | :-: | :-: |
+   | 1    | 9600      | Bleu ciel   |
+   | 2    | 19200     | Bleu   |
+   | 3    | 38400     | Violet   |
+   | 4    | 57600     | Blanc     |
+   | 5    | 115200    | Rouge   |
+
+   </div>
+
+4. La couleur de la LED correspondant au débit de transmission sélectionné clignote pendant 5 secondes. Lorsque vous entendez un bip, le réglage du débit de transmission est terminé.
+
+:::info
+
+Si vous n’appuyez pas sur le bouton de réinitialisation après être passé en mode de réglage, le débit de transmission sera automatiquement réglé sur 115200.
+
+:::

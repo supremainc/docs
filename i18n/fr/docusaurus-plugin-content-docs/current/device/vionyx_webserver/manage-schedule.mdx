@@ -1,0 +1,150 @@
+---
+id: manage-schedule
+title: Gérer les plannings
+description: Découvrez comment créer des horaires pour les jours et les heures d’exécution des actions de règle d’IA, et comment modifier ou supprimer des horaires.
+---
+
+Un horaire est un calendrier hebdomadaire créé en combinant des jours de la semaine et des créneaux horaires. Lorsqu’une action de règle d’IA utilise un horaire, l’action s’exécute uniquement pendant les créneaux horaires définis dans l’horaire. Un même horaire peut être utilisé pour plusieurs règles d’IA.
+
+Créez des horaires dans les situations suivantes.
+
+* Envoyer des webhooks uniquement pendant les heures ouvrables en semaine
+
+* Diffuser un son d’alerte de détection d’intrusion uniquement la nuit
+
+* Empêcher les relais de fonctionner le week-end
+
+:::info
+
+L’appareil fournit l’horaire **Always** par défaut. L’horaire Always fonctionne 24 heures par jour et ne peut pas être modifié ni supprimé.
+
+:::
+
+## Consulter la liste des horaires
+
+1. Cliquez sur le menu <Cmd sid='ai_and_rule_short' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='schedule' product='cam' /> dans la barre latérale gauche.
+
+   <ProdImg src='/img/cam-server/ai-rule-schedule-list.png' />
+
+La liste des horaires affiche les horaires enregistrés et les règles d’IA qui utilisent chaque horaire. 
+
+* À côté de <Cmd sid='schedule' product='cam' />(<Num num='1' />) en haut de l’écran, le système affiche le nombre d’horaires.
+
+* Saisissez le nom ou l’ID de l’horaire dans le champ de recherche (<Num num='2' />) pour trouver un horaire spécifique.
+
+* Sélectionnez une valeur dans la liste Rows per page (<Num num='3' />) pour définir le nombre d’horaires par page.
+
+* Pour modifier l’ordre de tri, sélectionnez un critère dans la liste <Cmd sid='sort_by_name' product='cam' />(<Num num='4' />).
+
+Les éléments suivants sont affichés dans la liste des horaires.
+
+| Objet | Description |
+| --- | --- |
+| <Cmd sid='column_id' product='cam' /> | L’ID unique de l’horaire. L’horaire Always correspond à `0`. |
+| <Cmd sid='name' product='cam' /> | Le nom de l’horaire. |
+| <Cmd sid='description' product='cam' /> | La description saisie lors de l’ajout ou de la modification de l’horaire. |
+| <Cmd sid='used_by' product='cam' /> | Règles d’IA qui utilisent l’horaire. Lorsqu’aucune règle d’IA n’utilise l’horaire, <Cmd sid='none' product='cam' /> s’affiche. Lorsque plusieurs règles d’IA s’appliquent, elles s’affichent au format <Cmd sid='used_by_more' product='cam' replace='N' />. |
+| <Cmd sid='actions' product='cam' /> | Cette fonctionnalité permet de modifier (<IcCamEdit />) ou de supprimer (<IcCamTrash />) des plannings. |
+
+## Ajouter un planning
+
+<Steps>
+<Step>
+
+### Commencer à ajouter un planning
+
+1. Cliquez sur <Cmd sid='add_button' product='cam' /> en haut à droite de l’écran de liste des plannings.
+
+2. Saisissez les informations du planning lorsque la fenêtre contextuelle <Cmd sid='add_schedule' product='cam' /> apparaît.
+
+   <ProdImg src='/img/cam-server/ai-rule-schedule-add.png' />
+
+</Step>
+<Step>
+
+### Saisir un nom et une description
+
+* <Cmd sid='name' product='cam' /> : Saisissez le nom du planning. Ce champ est obligatoire. Utilisez un nom unique pour chaque planning. Vous pouvez saisir jusqu’à 48 caractères.
+
+* <Cmd sid='description' product='cam' /> : Saisissez une description du planning. Par exemple, ajoutez une plage horaire appliquée, comme **Lun-Ven 09:00-18:00**, pour distinguer les plannings lors de leur sélection dans des règles.
+
+</Step>
+<Step>
+
+### Définir des créneaux horaires dans la grille horaire
+
+Sélectionnez les jours et les créneaux horaires d’exécution du planning dans <Cmd sid='timetable' product='cam' />. L’axe vertical indique le jour de la semaine (dimanche\~samedi) et l’axe horizontal indique l’heure (0\~24). Les créneaux horaires sélectionnés s’affichent sous forme de blocs.
+
+<ProdImg src='/img/cam-server/ai-rule-schedule-add-time-table.png' />
+
+* **Sélectionner des créneaux horaires** : Faites glisser de l’heure de début à l’heure de fin sur la ligne du jour souhaité. Sélectionnez par incréments de 10 minutes.
+
+* **Déplacer un créneau horaire** : Faites glisser le bloc vers la gauche ou la droite pour le déplacer à une autre heure.
+
+* **Sélectionner ou effacer 24 heures** : Cliquez sur <Cmd sid='timetable_24h' product='cam' /> à côté du nom du jour. La grille horaire sélectionne les 24 heures de ce jour. Cliquez de nouveau pour tout effacer.
+
+* **Supprimer un bloc** : Sélectionnez le bloc à supprimer. L’icône <IcClose title='Remove block' /> apparaît. Cliquez sur le bouton Remove block. {/* TODO: 블록 삭제 UI 동작 확인 */}
+
+  <Image src='/img/cam-server/ai-rule-schedule-add-time-table-delete.png' alone />
+
+* **Tout initialiser** : Pour effacer tous les créneaux horaires et les définir à nouveau, cliquez sur <Cmd sid='reset_timetable' product='cam' />.
+
+</Step>
+<Step>
+
+### Enregistrer le planning
+
+Une fois tous les paramètres définis, cliquez sur <Cmd sid='save' product='cam' />. Le système ajoute le planning enregistré à la liste des plannings. Sélectionnez-le dans les paramètres d’exécution de la règle IA.
+
+:::info
+
+* Le champ <Cmd sid='used_by' product='cam' /> est en lecture seule et affiche les règles IA qui utilisent le planning. Un planning nouvellement créé n’est encore utilisé par aucune règle IA ; il apparaît donc comme <Cmd sid='not_used' product='cam' />.
+
+* Pour appliquer un planning enregistré à une règle IA, consultez <DocLink docId='device/vionyx_webserver/set-ai-rule' />.
+
+:::
+
+</Step>
+</Steps>
+
+## Modifier le planning
+
+1. Dans la liste des plannings, cliquez sur le bouton <IcCamEdit title='Edit' /> à droite du planning.
+
+   <ProdImg src='/img/cam-server/ai-rule-schedule-edit-time-table.png' />
+
+2. Lorsque la fenêtre <Cmd sid='edit_schedule' product='cam' /> s’affiche, modifiez le nom, la description et le tableau horaire.
+
+   <ProdImg src='/img/cam-server/ai-rule-schedule-edit-time-table-popup.png' width='600px' />
+
+3. Cliquez sur <Cmd sid='save' product='cam' /> pour enregistrer les modifications.
+
+L’enregistrement du planning modifié l’applique à toutes les règles IA qui l’utilisent.
+
+:::info
+
+* Si plusieurs règles IA partagent un planning, vérifiez les règles IA concernées dans la colonne <Cmd sid='used_by' product='cam' /> avant de le modifier.
+
+* Le planning Always, le planning par défaut, ne peut pas être modifié.
+
+:::
+
+## Supprimer le Planning
+
+1. Dans la liste des plannings, cliquez sur le bouton <IcCamTrash title='delete' /> à droite du planning.
+
+   <ProdImg src='/img/cam-server/ai-rule-schedule-remove-time-table.png' />
+
+2. Si un message de confirmation s’affiche, vérifiez-le et cliquez sur <Cmd sid='ok' product='cam' />.
+
+Les plannings supprimés ne peuvent pas être récupérés.
+
+:::info
+
+* Ne supprimez pas les plannings utilisés par des règles IA. Dans les règles IA listées dans la colonne <Cmd sid='used_by' product='cam' />, sélectionnez un autre planning, puis essayez de le supprimer à nouveau.
+
+* Le planning Always, le planning par défaut, ne peut pas être supprimé.
+
+:::

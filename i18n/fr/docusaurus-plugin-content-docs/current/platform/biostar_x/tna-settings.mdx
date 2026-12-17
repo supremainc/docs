@@ -1,0 +1,88 @@
+---
+id: tna-settings
+title: Configurer la gestion des temps de présence
+description: Vous pouvez enregistrer des appareils pour la gestion des temps de présence ou définir les informations de l’expéditeur pour les e-mails de notification.
+keywords:
+  - T&A (gestion des temps et des présences)
+  - Paramétrage
+---
+
+Vous pouvez enregistrer des appareils pour la gestion des temps de présence ou définir les informations de l’expéditeur pour les e-mails de notification. Vous pouvez également définir le délimiteur utilisé pour exporter les rapports T&A au format CSV.
+
+## Accéder aux paramètres de gestion des temps de présence
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.tna' />.
+
+2. Cliquez sur <IcSet /> <Cmd sid='common.setting' product='2' /> dans le volet latéral gauche.
+
+   <Image src='/img/biostarx-tna-access-btn.png' />
+
+3. Configurez chaque option.
+
+<Image src='/img/biostarx-tna-settings.png' />
+
+## Paramètres de gestion des temps de présence
+
+### <Cmd sid='setting.devices' product='2' className='normal' />
+
+Voici une liste d’appareils que vous pouvez utiliser pour la gestion des temps de présence. Pour enregistrer un appareil pour la gestion des temps de présence, sélectionnez l’appareil et cliquez sur <Cmd sid='setting.register' product='2' />.
+
+<Image src='/img/biostarx-tna-settings-unregister-list.png' />
+
+### <Cmd sid='setting.registerDevices' product='2' className='normal' />
+
+Voici une liste d’appareils actuellement utilisés pour la gestion des temps de présence. 
+
+* Pour désenregistrer un appareil, sélectionnez l’appareil et cliquez sur <Cmd sid='setting.unregister' product='2' />.
+
+  <Image src='/img/biostarx-tna-settings-register-list.png' />
+
+* Pour modifier les paramètres de gestion des temps de présence d’un appareil enregistré, cliquez sur <Cmd sid='setting.setting' product='2' />. Pour plus d’informations sur les paramètres de présence, consultez <DocLink docId='platform/biostar_x/settings-device-details-advanced#attendance-management' />.
+
+  <Image src='/img/biostarx-tna-initial-setting-device-setting.png' />
+
+  Le paramètre <Cmd sid='setting.typeCode' product='2' /> associe <Cmd sid='device.tna.eventKey' product='2' /> aux types d’événements de présence. Les types d’événements de présence sont les suivants.
+
+  * <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' />
+
+  * <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' />
+
+  * <Cmd sid='PUNCH_TYPE_BREAK_START' product='2' />
+
+  * <Cmd sid='PUNCH_TYPE_BREAK_END' product='2' />
+
+  * <Cmd sid='PUNCH_TYPE_MEAL_START' product='2' />
+
+  * <Cmd sid='PUNCH_TYPE_MEAL_END' product='2' />
+
+:::info
+
+* Vous ne pouvez modifier les paramètres de gestion des temps de présence d’un appareil que lorsque vous êtes connecté à l’appareil.
+
+* Si vous supprimez un appareil enregistré via le menu <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />, l’appareil enregistré pour la gestion des temps de présence est également supprimé automatiquement.
+
+* Si vous définissez l’option <Cmd sid='device.info.multiFaceAuth.label' product='2' /> sur <Cmd sid='common.use' product='2' />, vous ne pouvez pas utiliser l’appareil pour la gestion des temps de présence. Pour plus d’informations sur <Cmd sid='device.info.multiFaceAuth.label' product='2' />, consultez <DocLink docId='platform/biostar_x/settings-device-details-auth#faceDetectionSettings' />.
+
+:::
+
+### <Cmd sid='setting.triggerAction.senderInfor' product='2' className='normal' /> {/* #senderInfo */}
+
+Vous pouvez définir les informations de l’expéditeur pour les e-mails de notification. Cliquez sur <Cmd sid='button.edit' product='2' />.
+
+<Image src='/img/biostarx-tna-settings-sender-info.png' />
+
+import EmailSmtpOptions from '../../common/_settings-email-settings.mdx';
+
+<EmailSmtpOptions />
+
+### <Cmd sid='setting.export' product='2' className='normal' />
+
+La fonctionnalité <Cmd sid='button.downloadToCsv' product='2' /> vous permet de choisir le délimiteur lors de l’exportation des rapports T&A.
+
+<Image src='/img/biostarx-tna-settings-export-csv.png' />
+
+### <Cmd sid='tna.settings.punchlogs.optionTitle' product='2' className='normal' />
+
+Vous pouvez définir la durée de conservation des journaux de pointage. Définissez l’option <Cmd sid='tna.settings.punchlogs.storeDays' product='2' /> sur <Cmd sid='common.active' product='2' /> et saisissez la période. Pour enregistrer les paramètres, cliquez sur <Cmd sid='tna.settings.apply' product='2' />.
+
+<Image src='/img/biostarx-tna-settings-save-period.png' />

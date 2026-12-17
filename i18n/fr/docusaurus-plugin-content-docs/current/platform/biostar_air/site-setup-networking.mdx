@@ -1,0 +1,96 @@
+---
+id: site-setup-networking
+title: Identifier les ports réseau et les appareils
+description: Configurer les ports réseau pour les appareils compatibles BioStar Air et vérifier les adresses MAC.
+keywords:
+  - réseau
+  - ports
+---
+
+import MacAddressCalculator from '@site/src/components/MacAddressCalculator';
+
+BioStar Air et les appareils compatibles doivent accéder à des ports réseau spécifiques pour garantir une connexion fluide. Les ports réseau permettent une communication sécurisée entre les appareils compatibles, les services cloud et les applications utilisateur. Les administrateurs peuvent avoir besoin de vérifier l’adresse MAC d’un appareil compatible BioStar Air à partir de son numéro de série pour des tâches de configuration réseau.
+
+## Ports réseau requis
+
+Vérifiez que les ports suivants sont ouverts sur le pare-feu réseau.
+
+* **6379**, **6381**: Ports Redis
+
+   Utilisés pour synchroniser les informations utilisateur, gérer la journalisation rapide des événements, gérer les sessions et servir de courtier de messages pour la signalisation entre les appareils et le cloud.
+
+* **5671**: AMQP sur TLS (RabbitMQ)
+
+   Fournit un protocole de messagerie sécurisé pour une communication en temps réel entre les services.
+
+* **443**: HTTPS (TLS)
+
+   Utilisé pour le trafic web sécurisé standard et requis pour les services suivants :
+
+  * Accès à l’application web du portail de gestion via un navigateur web
+
+  * Application mobile BioStar Air (iOS/Android)
+
+  * Appels d’API
+
+  * Mises à jour du micrologiciel de l’appareil via le cloud
+
+  * Services de connexion et d’authentification de l’appareil
+
+* Lors de l’utilisation de la fonctionnalité de gestion vidéo intégrée de BioStar Air :
+
+  * Domaine WebSocket : eu-wss-api.airfob.com
+
+  * Port WebSocket : 3500
+
+  * Ports TURN/STUN: 80, 443, 3478, 5349
+
+:::info
+
+Vérifiez l’accès aux points de terminaison suivants pour la connexion et l’authentification de l’appareil.
+
+* [https://e-afs-api.airfob.com/v1/device/login](https://e-afs-api.airfob.com/v1/device/login) (Europe)
+
+* [https://afs-api.airfob.com/v1/device/login](https://afs-api.airfob.com/v1/device/login) (Reste du monde)
+
+:::
+
+## Vérifier l’adresse MAC à partir du numéro de série
+
+Dans certains cas, les administrateurs doivent déterminer l’adresse MAC d’un lecteur compatible BioStar Air en n’utilisant que son numéro de série. Cela s’avère utile pour des tâches telles que l’ajout de l’appareil à une liste blanche avant de l’ajouter au réseau.
+
+### Étapes
+
+1. **Trouver le numéro de série** :
+
+   Repérez le numéro de série à 9 chiffres au dos de l’appareil.
+
+2. **Convertir le numéro de série en hexadécimal** :
+
+   Utilisez une calculatrice ou un outil en ligne pour convertir le numéro de série du décimal vers l’hexadécimal.
+
+3. **Extraire les 3 derniers octets** :
+
+   Prenez les six derniers caractères de la valeur hexadécimale. Ces six caractères représentent les 3 derniers octets.
+
+4. **Construire l’adresse MAC** :
+
+   L’adresse MAC commence toujours par `00:17:FC:`. Ajoutez les 3 derniers octets (six caractères) de la valeur hexadécimale, en séparant chaque paire par un deux-points.
+
+### Exemple
+
+1. **Numéro de série** : 546089489
+
+2. **Hexadécimal** : 208CAA11
+
+3. **3 derniers octets** : 8CAA11
+
+4. **Adresse MAC** : 00:17:FC:8C:AA:11
+
+Ces étapes permettent d’identifier avec précision un lecteur compatible BioStar Air sur le réseau à l’aide de son numéro de série.
+
+### Convertisseur d’adresse MAC
+
+Saisissez ci-dessous le numéro de série de l’appareil pour obtenir instantanément son adresse MAC.
+
+<MacAddressCalculator />

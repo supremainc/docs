@@ -1,0 +1,141 @@
+---
+id: partner-assign-admin
+title: Inviter un administrateur de site
+description: Découvrez comment inviter des administrateurs sur les sites clients et définir les autorisations dans le Partner Portal.
+keywords:
+  - Administrateur de site
+  - Inviter des administrateurs
+  - Paramètres d’autorisation
+---
+
+Les partenaires peuvent inviter des administrateurs sur les sites clients et définir des autorisations. Gérez des niveaux d’accès granulaires pour chaque administrateur afin de garantir la sécurité et l’efficacité opérationnelle des sites clients.
+
+:::info
+
+* Pour plus d’informations sur les niveaux et les rôles d’administrateur, consultez <DocLink docId='platform/biostar_air/managing-administrators#administrator-levels' />.
+
+* Pour plus d’informations sur l’invitation d’administrateurs et la définition des rôles dans le portail BioStar Air, consultez <DocLink docId='platform/biostar_air/managing-administrators' />.
+
+:::
+
+## Inviter un administrateur de site
+
+Découvrez comment inviter des administrateurs sur les sites clients et définir les autorisations dans le Partner Portal.
+
+1. Connectez-vous au [Partner Portal](https://partner.biostarair.com) avec un compte auquel le rôle <Cmd sid='admin_role' product='air' className='bold' /> ou un rôle supérieur est attribué.
+
+2. Cliquez sur <Cmd sid="menu.label.siteList" product="pn" /> dans la barre latérale gauche.
+
+3. Dans la liste des sites, cliquez sur le site auquel vous souhaitez attribuer un administrateur.
+
+4. Lorsque le panneau <Cmd sid='siteListPage.drawer.edit.title' product='pn' /> s’affiche, cliquez sur <Cmd sid='site.admin_technicans.title' product='pn' /> → <Cmd sid='siteListPage.drawer.edit.profile.adminsList.title' product='pn' /> dans cet ordre.
+
+   <Image src='/img/air/bsair-partner-admin-sitelist-edit-admin-list.png' />
+
+5. Cliquez sur <Cmd sid="common.button.invite" product="pn" />.
+
+6. Lorsque la fenêtre <Cmd sid='inviteAdminsModal.title' product='pn' /> s’affiche, sélectionnez le rôle d’administrateur à inviter dans le champ <Cmd sid='siteListPage.placeholder.adminType' product='pn' />.
+
+   <Image src='/img/air/bsair-partner-admin-sitelist-edit-invite-admin.png' />
+
+7. Saisissez l’adresse e-mail de l’administrateur à inviter.
+
+8. Cliquez sur <Cmd sid='common.button.add' product='pn' /> lorsqu’il devient actif.
+
+   <Image src='/img/air/bsair-partner-admin-sitelist-edit-invite-admin-email.png' width='60%' />
+
+9. Les administrateurs ajoutés apparaissent sous le champ d’adresse e-mail. Répétez les étapes 6 à 8 pour inviter d’autres administrateurs.
+
+   <Image src='/img/air/bsair-partner-admin-sitelist-edit-invited-list.png' width='60%' />
+
+10. Après avoir ajouté tous les administrateurs, cliquez sur <Cmd sid='common.button.ok' product='pn' />.
+
+11. Vérifiez les administrateurs ajoutés dans <Cmd sid='siteListPage.drawer.edit.profile.invitations.title' product='pn' />, puis cliquez sur <Cmd sid='common.button.apply' product='pn' /> pour envoyer l’e-mail d’invitation.
+
+12. Lorsque le message de réussite s’affiche, cliquez sur <Cmd sid='common.button.confirm' product='pn' />.
+
+## Vérifier l’état de l’invitation
+
+Vérifiez l’état de l’invitation des administrateurs invités sur le site. L’état de l’invitation est <Cmd sid='adminLCM.pending_status' product='pn' /> jusqu’à ce que l’administrateur invité accepte l’e-mail d’invitation. Les administrateurs invités disposent d’un délai maximal de 7 jours pour accepter l’invitation ; au-delà de 7 jours, l’invitation expire et l’état passe à <Cmd sid='adminLCM.user_status_expired' product='pn' />.
+
+1. Dans la liste des sites, cliquez sur le site sur lequel vous avez invité un administrateur.
+
+2. Lorsque le panneau <Cmd sid='siteListPage.drawer.edit.title' product='pn' /> s’affiche, cliquez sur <Cmd sid='site.admin_technicans.title' product='pn' /> → <Cmd sid='siteListPage.drawer.edit.profile.adminsList.title' product='pn' /> dans cet ordre.
+
+3. Vérifiez l’état de l’invitation dans <Cmd sid='siteListPage.drawer.edit.profile.adminsList.title' product='pn' />.
+
+Lorsque l’administrateur invité termine l’inscription au site, l’état passe de <Cmd sid='adminLCM.pending_status' product='pn' /> à <Cmd sid='adminLCM.user_status_accepted' product='pn' />.
+
+<Image src='/img/air/bsair-partner-admin-sitelist-edit-site-admin-list.png' />
+
+## Invitation révoquée
+
+Annulez l’invitation si l’adresse e-mail de l’administrateur invité a été saisie incorrectement ou si cet administrateur n’est plus nécessaire.
+
+1. Dans la liste des sites, cliquez sur le site sur lequel vous avez invité un administrateur.
+
+2. Lorsque le panneau <Cmd sid='siteListPage.drawer.edit.title' product='pn' /> s’affiche, cliquez sur <Cmd sid='site.admin_technicans.title' product='pn' /> → <Cmd sid='siteListPage.drawer.edit.profile.adminsList.title' product='pn' /> dans cet ordre.
+
+3. Dans <Cmd sid='siteListPage.drawer.edit.profile.adminsList.title' product='pn' />, pour tout administrateur dont l’état est <Cmd sid='adminLCM.pending_status' product='pn' />, cliquez sur <IcAirMore title='More' /> tout à droite.
+
+   <Image src='/img/air/bsair-partner-admin-sitelist-edit-site-admin-list-more.png' />
+
+4. Dans le menu contextuel, cliquez sur <Cmd sid='adminLCM.revoke_invitation' product='pn' />.
+
+5. Si un message contextuel s’affiche, vérifiez le message puis cliquez sur <Cmd sid='common.button.yes' product='pn' />.
+
+6. Lorsque le message de réussite de l’annulation de l’invitation s’affiche, cliquez sur <Cmd sid='common.button.close' product='pn' />.
+
+Lorsqu’une invitation est annulée, son état passe de <Cmd sid='adminLCM.pending_status' product='pn' /> à <Cmd sid='adminLCM.user_status_revoked' product='pn' />.
+
+## Renvoyer le lien d’invitation
+
+Renvoyez le lien d’invitation si l’administrateur invité n’a pas reçu l’e-mail d’invitation ou l’a perdu.
+
+1. Dans la liste des sites, cliquez sur le site sur lequel vous avez invité un administrateur.
+
+2. Lorsque le panneau <Cmd sid='siteListPage.drawer.edit.title' product='pn' /> s’affiche, cliquez sur <Cmd sid='site.admin_technicans.title' product='pn' /> → <Cmd sid='siteListPage.drawer.edit.profile.adminsList.title' product='pn' /> dans cet ordre.
+
+3. Dans <Cmd sid='siteListPage.drawer.edit.profile.adminsList.title' product='pn' />, pour les administrateurs dont l’état est <Cmd sid='adminLCM.pending_status' product='pn' />, <Cmd sid='adminLCM.user_status_expired' product='pn' /> ou <Cmd sid='adminLCM.user_status_revoked' product='pn' />, cliquez sur <IcAirMore title='More' /> tout à droite.
+
+   <Image src='/img/air/bsair-partner-admin-sitelist-edit-site-admin-list-more.png' />
+
+4. Dans le menu contextuel, cliquez sur <Cmd sid='adminLCM.resend_invitation_link' product='pn' />.
+
+5. Si un message contextuel s’affiche, vérifiez le message puis cliquez sur <Cmd sid='common.button.yes' product='pn' />.
+
+6. Lorsque le message de réussite du renvoi du lien d’invitation s’affiche, cliquez sur <Cmd sid='common.button.close' product='pn' />.
+
+## Verrouiller ou déverrouiller un compte administrateur
+
+Verrouillez ou déverrouillez les comptes d’administrateur attribués à un site.
+
+1. Cliquez sur <Cmd sid="menu.label.siteList" product="pn" /> dans la barre latérale gauche.
+
+2. Dans la liste des sites, cliquez sur le site pour lequel vous souhaitez gérer l’accès des administrateurs.
+
+3. Lorsque le panneau <Cmd sid='siteListPage.drawer.edit.title' product='pn' /> s’affiche, cliquez sur <Cmd sid='site.admin_technicans.title' product='pn' /> → <Cmd sid='siteListPage.drawer.edit.profile.adminsList.title' product='pn' /> dans cet ordre.
+
+   <Image src='/img/air/bsair-partner-admin-sitelist-edit-admin-list.png' />
+
+4. Dans <Cmd sid='siteListPage.drawer.edit.profile.adminsList.title' product='pn' />, cliquez sur le bouton de bascule dans la colonne <Cmd sid='adminLCM.column_admin_account_status' product='pn' /> pour verrouiller ou déverrouiller un compte d’administrateur.
+
+5. Cliquez sur <Cmd sid='common.button.apply' product='pn' /> en bas pour appliquer les modifications.
+
+## Supprimer un administrateur
+
+Supprimez le compte d’un administrateur invité. Lorsqu’un compte d’administrateur est supprimé, l’administrateur ne pourra plus se connecter au site et son accès sera entièrement révoqué. Une fois un compte d’administrateur supprimé, il ne peut pas être récupéré.
+
+1. Dans la liste des sites, cliquez sur le site sur lequel vous avez invité un administrateur.
+
+2. Lorsque le panneau <Cmd sid='siteListPage.drawer.edit.title' product='pn' /> s’affiche, cliquez sur <Cmd sid='site.admin_technicans.title' product='pn' /> → <Cmd sid='siteListPage.drawer.edit.profile.adminsList.title' product='pn' /> dans cet ordre.
+
+3. Dans <Cmd sid='siteListPage.drawer.edit.profile.adminsList.title' product='pn' />, cliquez sur <IcAirMore title='More' /> tout à droite de l’administrateur que vous souhaitez supprimer.
+
+   <Image src='/img/air/bsair-partner-admin-sitelist-edit-site-admin-list-more.png' />
+
+4. Dans le menu contextuel, cliquez sur <Cmd sid='common.button.delete' product='pn' />.
+
+5. Si un message contextuel s’affiche, consultez-le puis cliquez sur <Cmd sid='common.button.confirm' product='pn' />.
+
+6. Lorsque le message de réussite confirmant la suppression de l’administrateur s’affiche, cliquez sur <Cmd sid='common.button.close' product='pn' />.

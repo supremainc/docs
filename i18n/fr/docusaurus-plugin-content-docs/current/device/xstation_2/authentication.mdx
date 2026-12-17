@@ -1,0 +1,242 @@
+---
+id: authentication
+title: Authentification
+description: Décrit les méthodes d’authentification prises en charge et les procédures d’authentification.
+keywords:
+  - Mode d’authentification
+  - Opération
+  - PIN
+  - Empreinte digitale
+  - T&A (gestion des temps et des présences)
+---
+
+Décrit les méthodes d’authentification prises en charge et les procédures d’authentification.
+
+## Mode d’authentification
+
+Définissez le mode d’authentification. Vous pouvez combiner <Cmd sid='ui_312' product='dev' />, <Cmd sid='ui_040' product='dev' />, <Cmd sid='ui_323' product='dev' /> et <Cmd sid='ui_020' product='dev' /> pour le mode d’authentification, et vous pouvez également définir des horaires pour chaque mode d’authentification.
+
+:::info
+
+L’authentification par empreinte digitale est uniquement disponible pour les produits XS2-ODPB et XS2-OAPB.
+
+:::
+
+### Enregistrement d’un mode d’authentification {/* #registering-auth-mode */}
+
+1. Cliquez sur <Image src='/img/common/ico-menu2.svg' ico alone /> et authentifiez-vous avec des privilèges d’administrateur.
+
+2. Appuyez sur <Cmd sid='ui_256' product='dev' /> → <Cmd sid='ui_261' product='dev' />.
+
+3. Sélectionnez <Image src='/img/common/ico-add2.svg' ico alone />.
+
+4. Lorsque vous appuyez sur <Image src='/img/common/ico-add1.svg' ico alone />, les identifiants pouvant être ajoutés s’affichent à l’écran. Sélectionnez les identifiants à ajouter. Appuyez sur <Image src='/img/common/ico-cancel.svg' ico alone /> pendant l’ajout de l’identifiant ; l’identifiant ajouté sera supprimé.
+
+   <Image src='/img/device/xs2-auth-authmode.png' />
+
+5. Après avoir défini le mode d’authentification souhaité, définissez <Cmd sid='ui_203' product='dev' />.
+
+   <div className='overflow-x'>
+
+   | Categorie | Description |
+   | :-: | --- |
+   | Empreinte digitale | - <Image src='/img/common/ico-authmode-fingerprint.png' ico alone />: Ce mode utilise uniquement l’empreinte digitale.<br/>- <Image src='/img/common/ico-authmode-fingerprint.png' ico alone /> + <Image src='/img/common/ico-authmode-pin-bs3.png' ico alone />: Ce mode nécessite de saisir un code PIN après l’authentification par empreinte digitale. |
+   | Carte / code QR | - <Image src='/img/common/ico-authmode-card-bs3.png' ico alone />: Ce mode utilise uniquement l’authentification par carte / code QR.<br/>- <Image src='/img/common/ico-authmode-card-bs3.png' ico alone /> + <Image src='/img/common/ico-authmode-fingerprint.png' ico alone />: Ce mode nécessite une authentification par carte/code QR, suivie d’une authentification par empreinte digitale.<br/>- <Image src='/img/common/ico-authmode-card-bs3.png' ico alone /> + <Image src='/img/common/ico-authmode-pin-bs3.png' ico alone />: Ce mode requiert une authentification par carte / code QR suivie de la saisie du code PIN.<br/>- <Image src='/img/common/ico-authmode-card-bs3.png' ico alone /> + <Image src='/img/common/ico-authmode-fingerprint.png' ico alone /> / <Image src='/img/common/ico-authmode-pin-bs3.png' ico alone />: Ce mode permet une authentification par carte/code QR, suivie soit d’une authentification par empreinte digitale, soit de la saisie d’un code PIN.<br/>- <Image src='/img/common/ico-authmode-card-bs3.png' ico alone /> + <Image src='/img/common/ico-authmode-fingerprint.png' ico alone /> + <Image src='/img/common/ico-authmode-pin-bs3.png' ico alone />: Ce mode utilise à la fois l’authentification par empreinte digitale et la saisie d’un code PIN après l’authentification par carte/code QR. |
+   | ID | - <Image src='/img/common/ico-authmode-id-bs3.png' ico alone /> + <Image src='/img/common/ico-authmode-fingerprint.png' ico alone />: Ce mode nécessite de saisir un ID, suivi d’une authentification par empreinte digitale.<br/>- <Image src='/img/common/ico-authmode-id-bs3.png' ico alone /> + <Image src='/img/common/ico-authmode-pin-bs3.png' ico alone />: Ce mode requiert la saisie de l’ID suivie de la saisie du code PIN.<br/>- <Image src='/img/common/ico-authmode-id-bs3.png' ico alone /> + <Image src='/img/common/ico-authmode-fingerprint.png' ico alone /> / <Image src='/img/common/ico-authmode-pin-bs3.png' ico alone />: Ce mode permet de saisir un ID, suivi soit d’une authentification par empreinte digitale, soit de la saisie d’un code PIN.<br/>- <Image src='/img/common/ico-authmode-id-bs3.png' ico alone /> + <Image src='/img/common/ico-authmode-fingerprint.png' ico alone /> + <Image src='/img/common/ico-authmode-pin-bs3.png' ico alone />: Ce mode utilise à la fois l’authentification par empreinte digitale et la saisie d’un code PIN après la saisie d’un ID. |
+
+   </div>
+
+   :::info
+
+   * <Cmd sid='ui_203' product='dev' /> peut être configuré dans BioStar X. Si aucun horaire n’est défini, seul <Cmd sid='ui_361' product='dev' /> peut être sélectionné.
+
+   * Pour plus d’informations sur les paramètres <Cmd sid='ui_203' product='dev' />, veuillez consulter le <Linkto to='platform/biostar_x/settings-schedule'>Guide de l’administrateur BioStar X</Linkto>.
+
+   * Pour utiliser l’authentification <Cmd sid='ui_043' product='dev' /> sur les modèles XS2-DPB, XS2-APB, XS2-ODPB et XS2-OAPB, <Cmd sid='ui_043' product='dev' /> doit être activé dans <Cmd sid='ui_256' product='dev' /> → <Cmd sid='ui_044' product='dev' />, et une licence d’appareil distincte est requise. Pour plus d’informations, reportez-vous à [Licence](settings#license).
+
+   :::
+
+6. Pour enregistrer les paramètres, appuyez sur <Cmd sid='ui_037' product='dev' />.
+
+### Modification du mode d’authentification
+
+1. Cliquez sur <Image src='/img/common/ico-menu2.svg' ico alone /> et authentifiez-vous avec des privilèges d’administrateur.
+
+2. Appuyez sur <Cmd sid='ui_256' product='dev' /> → <Cmd sid='ui_261' product='dev' />.
+
+3. Sélectionnez le mode d’authentification à modifier.
+
+4. Modifiez le mode d’authentification en vous référant à [Enregistrement du mode d’authentification](#registering-auth-mode), puis appuyez sur <Cmd sid='ui_037' product='dev' />.
+
+### Supprimer le mode d’authentification
+
+1. Cliquez sur <Image src='/img/common/ico-menu2.svg' ico alone /> et authentifiez-vous avec des privilèges d’administrateur.
+
+2. Appuyez sur <Cmd sid='ui_256' product='dev' /> → <Cmd sid='ui_261' product='dev' />.
+
+3. Appuyez sur <Image src='/img/common/ico-delete.svg' ico alone /> et sélectionnez le mode d’authentification à supprimer. Vous pouvez sélectionner plusieurs options.
+
+4. Pour supprimer l’élément sélectionné, appuyez sur <Cmd sid='ui_037' product='dev' />.
+
+## Opération
+
+1. Cliquez sur <Image src='/img/common/ico-menu2.svg' ico alone /> et authentifiez-vous avec des privilèges d’administrateur.
+
+2. Après avoir appuyé sur <Cmd sid='ui_256' product='dev' />, modifiez l’élément souhaité dans <Cmd sid='ui_265' product='dev' />.
+
+   <Image src='/img/device/xs2-auth.png' />
+
+   * <Cmd sid='ui_260' product='dev' />: Si l’authentification n’est pas terminée dans le temps défini, l’authentification échoue. Réglable entre 3 et 20 secondes.
+
+   * <Cmd sid='ui_185' product='dev' />: Lorsque la correspondance côté serveur est activée, l’appareil n’effectue pas l’authentification des utilisateurs ; BioStar X effectue l’authentification des utilisateurs. Cette option peut être utilisée lorsque l’appareil contient trop d’informations sur les utilisateurs ou lorsqu’il est installé à l’extérieur.
+
+     :::info
+
+     Si vous utilisez <Cmd sid='ui_185' product='dev' />, vous devez activer la correspondance serveur à la fois sur l’appareil et dans BioStar X. Pour plus d’informations sur les paramètres de correspondance serveur de BioStar X, veuillez consulter le <Linkto to='platform/biostar_x/settings-server-server#servermatching'>Guide de l’administrateur BioStar X</Linkto>.
+
+     :::
+
+## PIN
+
+Définissez si le clavier aléatoire doit être utilisé lors de la saisie des mots de passe.
+
+1. Cliquez sur <Image src='/img/common/ico-menu2.svg' ico alone /> et authentifiez-vous avec des privilèges d’administrateur.
+
+2. Après avoir appuyé sur <Cmd sid='ui_256' product='dev' />, définissez si <Cmd sid='ui_040' product='dev' /> doit être utilisé dans <Cmd sid='ui_204' product='dev' />.
+
+   <Image src='/img/device/xs2-auth1.png' />
+
+   * <Cmd sid='ui_204' product='dev' />: Les positions des touches numériques peuvent être mélangées aléatoirement lors de la saisie d’un mot de passe afin d’éviter les fuites de mots de passe.
+
+## Option d’affichage du résultat d’authentification
+
+Vous pouvez définir l’option d’affichage du résultat d’authentification.
+
+1. Cliquez sur <Image src='/img/common/ico-menu2.svg' ico alone /> et authentifiez-vous avec des privilèges d’administrateur.
+
+2. Après avoir appuyé sur <Cmd sid='ui_256' product='dev' />, modifiez les éléments souhaités dans <Cmd sid='ui_259' product='dev' />.
+
+   <Image src='/img/device/xs2-auth2.png' />
+
+   * <Cmd sid='ui_169' product='dev' />: Vous pouvez sélectionner la manière dont l’ID utilisateur s’affiche sur l’écran de résultat d’authentification de l’appareil.
+
+     * <Cmd sid='ui_307' product='dev' />: Affiche l’intégralité de l’ID utilisateur.
+
+     * <Cmd sid='ui_316' product='dev' />: Affiche uniquement la première lettre de l’ID utilisateur.
+
+     * <Cmd sid='ui_357' product='dev' />: N’affiche pas l’ID utilisateur.
+
+   * <Cmd sid='ui_177' product='dev' />: Vous pouvez sélectionner la manière dont le nom d’utilisateur s’affiche sur l’écran de résultat d’authentification de l’appareil.
+
+     * <Cmd sid='ui_307' product='dev' /> : Affiche le nom d’utilisateur complet.
+
+     * <Cmd sid='ui_316' product='dev' /> : Affiche uniquement la première lettre du nom d’utilisateur.
+
+     * <Cmd sid='ui_357' product='dev' /> : N’affiche pas le nom d’utilisateur.
+
+## Options d’authentification QR/code-barres
+
+Vous pouvez configurer l’authentification QR/code-barres.
+
+1. Cliquez sur <Image src='/img/common/ico-menu2.svg' ico alone /> et authentifiez-vous avec des privilèges d’administrateur.
+
+2. Après avoir appuyé sur <Cmd sid='ui_256' product='dev' />, définissez la méthode d’authentification QR/code-barres dans <Cmd sid='ui_044' product='dev' />.
+
+<Badge only>XS2-QDPB, XS2-QAPB</Badge>
+
+<div className='grid-container'>
+
+<Image src='/img/device/xs2-qr-barcode-scanner.png' />
+<Image src='/img/device/xs2-qr-barcode-camera.png' />
+
+</div>
+
+* <Cmd sid='ui_043' product='dev' />: Définissez la méthode d’authentification QR/code-barres. Sélectionnez <Cmd sid='ui_330' product='dev' /> ou <Cmd sid='ui_385' product='dev' /> pour vous authentifier avec la caméra avant de l’appareil ou, respectivement, avec le scanner QR/code-barres situé en bas. La valeur par défaut est <Cmd sid='ui_385' product='dev' />.
+
+   :::info
+
+   Une licence d’appareil distincte est requise pour utiliser <Cmd sid='ui_330' product='dev' />. Pour plus d’informations, reportez-vous à [Licence](settings#license).
+
+   :::
+
+* <Cmd sid='ui_374' product='dev' />: Si le QR/code-barres n’est pas scanné dans le temps défini, l’authentification échoue. Définissez une valeur comprise entre 4 et 10 secondes. Disponible lorsque <Cmd sid='ui_043' product='dev' /> est défini sur <Cmd sid='ui_385' product='dev' />.
+
+* <Cmd sid='ui_375' product='dev' />: Si le QR/code-barres n’est pas scanné dans le temps défini, l’authentification échoue. Définissez une valeur comprise entre 3 et 20 secondes. Disponible lorsque <Cmd sid='ui_043' product='dev' /> est défini sur <Cmd sid='ui_330' product='dev' />.
+
+* <Cmd sid='ui_140' product='dev' />: Définissez la sensibilité de détection des mouvements autour de l’appareil. Disponible lorsque <Cmd sid='ui_043' product='dev' /> est défini sur <Cmd sid='ui_330' product='dev' />.
+
+* <Cmd sid='ui_329' product='dev' /> : Vous pouvez configurer l’authentification avec un code QR contenant les mêmes données que la carte CSN ou la carte Wiegand délivrée à l’utilisateur. Disponible lorsque <Cmd sid='ui_043' product='dev' /> est défini sur <Cmd sid='ui_330' product='dev' /> ou <Cmd sid='ui_385' product='dev' />.
+
+<Badge only>XS2-DPB, XS2-APB, XS2-ODPB, XS2-OAPB</Badge>
+
+<Image src='/img/device/xs2-qr-barcode-camera.png' />
+
+* <Cmd sid='ui_043' product='dev' />: Définissez la méthode d’authentification QR/code-barres. Sélectionnez <Cmd sid='ui_330' product='dev' /> pour vous authentifier avec la caméra avant de l’appareil. Lorsque <Cmd sid='ui_043' product='dev' /> est défini sur <Cmd sid='ui_330' product='dev' />, vous pouvez utiliser <Cmd sid='ui_375' product='dev' />, <Cmd sid='ui_140' product='dev' /> et <Cmd sid='ui_329' product='dev' />.
+
+   :::info
+
+   Une licence d’appareil distincte est requise pour utiliser <Cmd sid='ui_330' product='dev' />. Pour plus d’informations, reportez-vous à [Licence](settings#license).
+
+   :::
+
+* <Cmd sid='ui_375' product='dev' />: Si le QR/code-barres n’est pas scanné dans le temps défini, l’authentification échoue. Définissez une valeur comprise entre 3 et 20 secondes.
+
+* <Cmd sid='ui_140' product='dev' />: Définissez la sensibilité de détection des mouvements autour de l’appareil.
+
+* <Cmd sid='ui_329' product='dev' /> : Vous pouvez configurer l’authentification avec un code QR contenant les mêmes données que la carte CSN ou la carte Wiegand délivrée à l’utilisateur.
+
+## Paramètres d’empreinte digitale <Badge only>XS2-ODPB, XS2-OAPB</Badge>
+
+Vous pouvez modifier les paramètres d’authentification par empreinte digitale.
+
+1. Cliquez sur <Image src='/img/common/ico-menu2.svg' ico alone /> et authentifiez-vous avec des privilèges d’administrateur.
+
+2. Après avoir appuyé sur <Cmd sid='ui_256' product='dev' />, modifiez les éléments souhaités dans <Cmd sid='ui_312' product='dev' />.
+
+   <Image src='/img/device/xs2-auth4.png' />
+
+   * <Cmd sid='ui_149' product='dev' /> : Vous pouvez définir le niveau de sécurité pour l’authentification 1:N.
+
+   * <Cmd sid='ui_130' product='dev' />: Définissez le temps d’attente pour la correspondance des empreintes digitales. Si l’authentification n’est pas terminée dans le délai spécifié, elle échoue.
+
+   * <Cmd sid='ui_254' product='dev' />: L’image originale de l’empreinte digitale numérisée peut être affichée.
+
+   * <Cmd sid='ui_197' product='dev' />: Définissez la sensibilité du capteur de reconnaissance d’empreintes digitales. Augmentez la sensibilité pour obtenir des informations d’empreinte digitale plus précises.
+
+   * <Cmd sid='ui_003' product='dev' />: Définissez la vitesse d’authentification par empreinte digitale. Lorsque vous sélectionnez <Cmd sid='ui_275' product='dev' />, la vitesse d’authentification est définie en fonction du nombre total de modèles d’empreinte digitale enregistrés sur l’appareil.
+
+   * <Cmd sid='ui_342' product='dev' />: Définissez le format du modèle d’empreinte digitale. <Cmd sid='ui_057' product='dev' /> est défini par défaut. La modification du format du modèle rendra toutes les empreintes digitales enregistrées auparavant inutilisables ; soyez donc prudent lors de la modification.
+
+      :::info
+
+      Supprimez toutes les informations d’empreinte digitale des utilisateurs, puis changez le format du modèle. Si des informations d’empreintes digitales d’utilisateur sont enregistrées, vous ne pouvez pas changer le format du modèle. 
+
+      :::
+
+   * <Cmd sid='ui_198' product='dev' />: Réglez sur <Cmd sid='ui_277' product='dev' /> pour allumer le capteur d’empreinte digitale lorsqu’il détecte le doigt de l’utilisateur. Lorsque le paramètre est défini sur <Cmd sid='ui_362' product='dev' />, le capteur reste allumé même lorsqu’aucune empreinte digitale n’est en cours de numérisation.
+
+   * <Cmd sid='ui_249' product='dev' />: Définissez le niveau de détection des fausses empreintes digitales. Des niveaux plus élevés de détection des fausses empreintes digitales peuvent également augmenter le taux de rejet des empreintes digitales réelles.
+
+   * <Cmd sid='ui_116' product='dev' />: Évaluez la qualité des empreintes digitales numérisées afin d’enregistrer des informations d’empreinte digitale de haute qualité. Activer pour avertir l’utilisateur lorsque la qualité de l’empreinte digitale est faible, afin de l’aider à scanner correctement ses empreintes digitales.
+
+   * <Cmd sid='ui_118' product='dev' /> : Vérifier les doublons d’empreintes digitales lors de l’enrôlement.
+
+## Mode de présence
+
+Vous pouvez définir la méthode d’enregistrement du mode T&A.
+
+1. Cliquez sur <Image src='/img/common/ico-menu2.svg' ico alone /> et authentifiez-vous avec des privilèges d’administrateur.
+
+2. Cliquez sur <Cmd sid='ui_256' product='dev' />, puis modifiez l’élément souhaité dans <Cmd sid='ui_083_list' product='dev' />.
+
+   <Image src='/img/device/xs2-auth5.png' />
+
+   * <Cmd sid='ui_083_list' product='dev' /> : Définissez comment utiliser le mode de pointage.
+
+   * <Cmd sid='ui_086' product='dev' /> : Enregistrez les événements T&A. Pour enregistrer des événements de présence, sélectionnez <Cmd sid='ui_086' product='dev' /> → <Image src='/img/common/ico-add2.svg' ico alone /> et définissez les icônes à afficher à l’écran, <Cmd sid='ui_085' product='dev' /> et <Cmd sid='ui_203' product='dev' />.
+
+   * <Cmd sid='ui_082' product='dev' /> : Définissez de sorte que l’utilisateur doive sélectionner un événement T&A lors de l’authentification. Disponible lorsque <Cmd sid='ui_083_list' product='dev' /> est défini sur <Cmd sid='ui_199' product='dev' />.
+
+   * <Cmd sid='ui_081' product='dev' /> : Définissez de sorte que seul un événement T&A sélectionné par l’administrateur soit utilisé. Disponible lorsque <Cmd sid='ui_083_list' product='dev' /> est défini sur <Cmd sid='ui_071' product='dev' />.
+
+   * <Cmd sid='ui_279' product='dev' /> : Définissez si vous souhaitez utiliser le code de tâche.

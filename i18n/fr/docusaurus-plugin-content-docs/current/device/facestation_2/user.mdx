@@ -1,0 +1,134 @@
+---
+id: user
+title: Utilisateur
+description: Décrit comment enregistrer, modifier, supprimer et gérer les utilisateurs.
+keywords:
+  - Enrôlement
+  - Editer
+  - Supprimer
+  - Gérer
+---
+
+Décrit comment enregistrer, modifier, supprimer et gérer les utilisateurs.
+
+## Enregistrement des informations de l’utilisateur {/* #registering-user-information */}
+
+import EnrollingFace from '../../common/_enrolling-face-warning.mdx';
+
+Vous pouvez enregistrer les informations de l’utilisateur, notamment les données d’authentification biométrique.
+
+1. Cliquez sur <Image src='/img/common/ico-menu2.svg' ico alone /> et authentifiez-vous avec des privilèges d’administrateur.
+
+2. Cliquez sur <Cmd sid='ui_166' product='dev' /> → <Image src='/img/common/ico-add2.svg' ico alone />. L’assistant d’enrôlement du visage démarre.
+
+   <Image src='/img/device/fs2-user-enroll-face.png' />
+
+3. Cliquez sur <Cmd sid='ui_108' product='dev' /> pour poursuivre l’assistant d’enrôlement du visage. Pour ignorer, appuyez sur <Cmd sid='ui_065' product='dev' /> et vérifiez l’étape **5**.
+
+4. Si vous avez appuyé sur <Cmd sid='ui_108' product='dev' />, suivez les instructions à l’écran pour enrôler votre visage. L’enrôlement du visage comporte au total 3 étapes.
+
+   1. Enrôlement du visage de face
+
+      <Image src='/img/device/fs2-user-enroll-face1.svg' className='none' alone />
+
+   2. Déplacez votre visage de haut en bas
+
+      <Image src='/img/device/fs2-user-enroll-face2.svg' className='none' alone />
+
+   3. Déplacez votre visage de gauche à droite
+
+      <Image src='/img/device/fs2-user-enroll-face3.svg' className='none' alone />
+
+   L’utilisation de l’assistant d’enrôlement du visage n’enrôle que le visage de l’utilisateur. Une fois l’enrôlement du visage terminé, vous pouvez sélectionner l’utilisateur pour définir des informations supplémentaires.
+
+   :::note
+
+   **Veuillez noter ce qui suit lors de l’enrôlement de votre visage.**
+
+   <EnrollingFace />
+
+   :::
+
+5. Si vous avez appuyé sur <Cmd sid='ui_065' product='dev' />, sélectionnez l’élément souhaité et configurez-le.
+
+   <Image src='/img/device/fs2-user-add.png' />
+
+   * <Image src='/img/common/ico-photo2.svg' ico alone /> : Vous pouvez enregistrer une photo de l’utilisateur.
+
+   * **Nom** : Saisissez le nom de l’utilisateur.
+
+   * **ID** : Saisissez un nombre entre 1 et 4294967295 pour enregistrer un ID utilisateur. Si <Cmd sid='ui_168' product='dev' /> est défini sur <Cmd sid='ui_237' product='dev' />, vous pouvez utiliser une combinaison de caractères alphanumériques et de symboles `_` `-` comme ID, avec un maximum de 32 caractères.
+
+   * <Cmd sid='ui_228' product='dev' /> : Vous pouvez enrôler un visage pour l’authentification de l’utilisateur. Appuyez sur <Image src='/img/common/ico-add2.svg' ico alone /> et suivez les instructions à l’écran pour enrôler votre visage. Pour enrôler d’autres visages, cliquez sur <Image src='/img/common/ico-add2.svg' ico alone />.
+
+   * <Cmd sid='ui_322' product='dev' /> : Vous pouvez enrôler une carte pour l’authentification de l’utilisateur. Appuyez sur <Image src='/img/common/ico-add2.svg' ico alone /> et scannez la carte pour l’attribuer à l’utilisateur dans la section d’authentification par carte RF. Pour enrôler d’autres cartes, cliquez sur <Image src='/img/common/ico-add2.svg' ico alone />.
+
+   * <Cmd sid='ui_040' product='dev' /> : Vous pouvez saisir le code PIN que vous souhaitez utiliser. Saisissez le code PIN que vous souhaitez utiliser, puis confirmez-le en saisissant à nouveau le code PIN, puis appuyez sur <Cmd sid='ui_037' product='dev' />. Pour éviter toute fuite d’informations, saisissez un code PIN de 4 à 16 chiffres.
+
+   * <Cmd sid='ui_172' product='dev' /> : Vous pouvez sélectionner les autorisations à attribuer à l’utilisateur.
+
+     :::info
+
+     Les menus disponibles varient selon le niveau utilisateur défini.
+
+     * <Cmd sid='ui_075' product='dev' /> : Il s’agit d’un niveau utilisateur général, et le menu n’est pas disponible.
+
+     * <Cmd sid='ui_300' product='dev' /> : Vous pouvez utiliser tous les menus.
+
+     * <Cmd sid='ui_194' product='dev' /> : Vous pouvez utiliser les menus <Cmd sid='ui_256' product='dev' />, <Cmd sid='ui_366' product='dev' />, <Cmd sid='ui_280' product='dev' />, <Cmd sid='ui_344' product='dev' />, <Cmd sid='ui_255' product='dev' />.
+
+     * <Cmd sid='ui_171' product='dev' /> : Vous pouvez utiliser les menus <Cmd sid='ui_166' product='dev' />, <Cmd sid='ui_255' product='dev' />.
+
+     :::
+
+   * <Cmd sid='ui_230' product='dev' /> : Vous pouvez sélectionner un groupe pour le visage de l’utilisateur. Les groupes de visage ne peuvent être utilisés que si <Cmd sid='ui_078' product='dev' /> est activé et ne peuvent être enregistrés que dans BioStar X.
+
+   * <Cmd sid='ui_320' product='dev' /> : Vous pouvez vérifier le groupe d’accès de l’utilisateur. Les groupes d’accès ne peuvent être enregistrés que dans BioStar X.
+
+   * <Cmd sid='ui_064' product='dev' /> : Vous pouvez définir un mode d’authentification personnalisé. L’utilisation du mode d’authentification personnalisé vous permet de combiner des méthodes d’authentification, y compris l’authentification faciale, pour chaque utilisateur. Sinon, vous pouvez utiliser le mode d’authentification de base de l’appareil.
+
+6. Appuyez sur <Cmd sid='ui_037' product='dev' /> pour terminer l’enregistrement des informations utilisateur.
+
+## Modification des informations utilisateur
+
+L’utilisateur disposant des droits de gestion des utilisateurs ou l’administrateur peut modifier les informations utilisateur enregistrées. Vous pouvez ajouter une carte ou un visage, et modifier le code PIN et le niveau.
+
+1. Cliquez sur <Image src='/img/common/ico-menu2.svg' ico alone /> et authentifiez-vous avec des privilèges d’administrateur.
+
+2. Cliquez sur <Cmd sid='ui_166' product='dev' /> → <Image src='/img/common/ico-search.svg' ico alone />.
+
+3. Sélectionnez vos critères de recherche. Vous pouvez rechercher des utilisateurs à l’aide de <Cmd sid='ui_299' product='dev' />, <Cmd sid='ui_167' product='dev' />, <Cmd sid='ui_253' product='dev' />, <Cmd sid='ui_228' product='dev' />, <Cmd sid='ui_322' product='dev' />.
+
+4. Sélectionnez l’utilisateur à modifier.
+
+5. Modifiez les informations en vous reportant à [Enregistrement des informations utilisateur](#registering-user-information), puis appuyez sur <Cmd sid='ui_037' product='dev' />.
+
+   * Pour supprimer un utilisateur, sélectionnez <Image src='/img/common/ico-delete.svg' ico alone /> puis appuyez sur <Cmd sid='ui_367' product='dev' />.
+
+:::info
+
+<Cmd sid='ui_320' product='dev' /> peut être enregistré dans BioStar X. Pour plus d’informations sur l’enregistrement d’un groupe d’accès, veuillez consulter le <Linkto to='platform/biostar_x/settings-access-control-manage-access-group#addAccessGroup'>Guide de l’administrateur BioStar X</Linkto>.
+
+:::
+
+## Supprimer tous les utilisateurs
+
+Vous pouvez supprimer tous les utilisateurs enregistrés en une seule fois.
+
+1. Cliquez sur <Image src='/img/common/ico-menu2.svg' ico alone /> et authentifiez-vous avec des privilèges d’administrateur.
+
+2. Select <Cmd sid='ui_166' product='dev' /> → <Image src='/img/common/ico-delete.svg' ico alone />.
+
+3. Sélectionnez <Cmd sid='ui_303' product='dev' /> pour vérifier, puis appuyez sur <Cmd sid='ui_037' product='dev' />.
+
+4. Pour supprimer tous les utilisateurs, appuyez sur <Cmd sid='ui_367' product='dev' />.
+
+## Afficher l’utilisation des utilisateurs
+
+Vous pouvez voir en un coup d’œil le nombre d’utilisateurs, de visages et de cartes enregistrés.
+
+1. Cliquez sur <Image src='/img/common/ico-menu2.svg' ico alone /> et authentifiez-vous avec des privilèges d’administrateur.
+
+2. Cliquez sur <Cmd sid='ui_166' product='dev' /> → <Image src='/img/common/ico-info2.svg' ico alone />. Les informations sur l’utilisation des utilisateurs s’affichent.
+
+   <Image src='/img/device/fs2-user-usage.png' />

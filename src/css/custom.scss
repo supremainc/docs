@@ -144,6 +144,24 @@ html[lang='es-419'] *, html[lang='es'] {
   }
 }
 
+html[lang='fr-FR'] {
+  .markdown header {
+    h1.ce--only::after {
+      content: "Produits CE uniquement";
+    }
+  }
+  .theme-doc-sidebar-menu {
+    li.ce--only a span::after {
+      content: "Produits CE uniquement";
+    }
+  }
+  .cookie-consent-button {
+    font-size: .9rem !important;
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+}
+
 html[lang='ja-JP'] *, html[lang='ja'] * {
   font-family: 'Noto Sans JP', sans-serif;
   .cookie-consent-button {
@@ -191,7 +209,7 @@ html[lang='ja-JP'] *, html[lang='ja'] * {
   }
 }
 
-html[lang='en-US'] *, html[lang='es-419'] *, html[lang='es'] * {
+html[lang='en-US'] *, html[lang='es-419'] *, html[lang='es'] *, html[lang='fr-FR'] * {
   font-family: 'Noto Sans', sans-serif;
   .markdown {
     .bug--lists {

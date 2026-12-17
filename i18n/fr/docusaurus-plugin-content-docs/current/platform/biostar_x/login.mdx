@@ -1,0 +1,56 @@
+---
+id: login
+title: Connexion
+description: Connectez-vous à BioStar X depuis un navigateur Web.
+keywords:
+  - Connexion
+  - Navigateur web
+---
+
+Si vous avez terminé l’installation de **BioStar X** à l’aide du package d’installation, accédez-y dans un navigateur Web pour vérifier qu’il fonctionne correctement. **BioStar X** fournit un service Web, ce qui vous permet d’y accéder à tout moment et où que vous soyez.
+
+## Se connecter depuis un navigateur Web {/* #log-in-from-a-web-browser */}
+
+1. Sous Windows, cliquez sur <Start/> → **BioStar X** → **BioStar X**. 
+
+2. **BioStar X** s’ouvre dans un navigateur Web.
+
+   <Image src='/img/common/biostarx-login-web-browser-ip-address.png' alone />
+
+   :::note
+
+   * Vérifiez l’adresse d’accès à **BioStar X** dans la barre d’adresse du navigateur Web.
+
+   * Si vous avez installé **BioStar X** sur un autre PC, saisissez l’adresse IP de ce PC. Par exemple, `https://192.168.0.1`
+
+   * N’utilisez pas 'localhost' comme adresse d’accès à **BioStar X**.
+
+   * **BioStar X** traite toutes les requêtes via l’Unified Gateway. Par conséquent, l’accès Web et les appels d’API passent par le port de l’Unified Gateway (443 par défaut).
+
+   :::
+
+3. Lorsque l’écran de connexion s’affiche, connectez-vous avec un compte administrateur.
+
+   <Image src='/img/biostarx-login.png' />
+
+   :::note
+
+   * L’identifiant administrateur est **admin**. 
+
+   * Si vous voyez un avertissement **Not Secure** dans la barre d’adresse du navigateur Web, installez le certificat HTTPS. Pour plus d’informations sur l’installation d’un certificat, voir <DocLink docId='platform/biostar_x/settings-server-https' />.
+
+   :::
+
+Après vous être connecté, l’écran <Cmd sid='shell.header.launcher' /> s’affiche.
+
+<Image src='/img/biostarx-launcher.png' />
+
+:::info
+
+* Nous recommandons Chrome 100 ou version ultérieure.
+
+* Pour vérifier l’adresse IP externe du PC sur lequel **BioStar X** est installé, consultez [ce lien](https://whatismyipaddress.com/).
+
+* **BioStar X** utilise le **port 443** par défaut. Si un programme utilise le port **443**, fermez-le et essayez de vous connecter à nouveau. Si vous ne pouvez pas fermer le programme, exécutez le **BioStar X Service Manager** et modifiez le numéro de port. Pour plus d’informations, voir <DocLink docId='platform/biostar_x/change-port' />.
+
+:::

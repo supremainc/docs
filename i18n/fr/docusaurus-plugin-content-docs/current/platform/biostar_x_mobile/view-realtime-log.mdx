@@ -1,0 +1,124 @@
+---
+id: view-realtime-log
+title: Surveillance du journal en temps réel
+description: Surveillez les journaux en temps réel pour vérifier instantanément des événements tels que les tentatives d’accès et les alarmes.
+keywords:
+  - Journal en temps réel
+  - Surveillance
+  - Evènement
+---
+
+Affichez en temps réel les événements qui se produisent sur le serveur BioStar X. Sur l’écran d’accueil de l’application, appuyez sur <Cmd>Journal en temps réel</Cmd>.
+
+<Image src='/img/mobile/bsx-mobile-app-realtime-log.png' width='500px' className='none' alone />
+
+Utilisez la fonctionnalité <Cmd>Journal en temps réel</Cmd> dans les situations suivantes.
+
+* Surveiller les tentatives d’accès pendant les heures de pointe
+
+* Consulter en temps réel les événements actuellement reçus
+
+## Afficher les journaux en temps réel
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-realtime-log-list.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+Sur l’écran d’accueil de l’application, appuyez sur <Cmd>Journal en temps réel</Cmd>. Lorsque vous ouvrez pour la première fois l’écran Journal en temps réel (<Cmd>Real-time Log</Cmd>), la liste est vide.
+
+* Lorsqu’un nouvel événement se produit, il est automatiquement ajouté à la liste en temps réel. Le nombre de lignes dans la liste n’est pas limité, et les nouveaux événements sont ajoutés en haut.
+
+* Pour mettre en pause la réception des événements en temps réel, appuyez sur <IcAppPause title='Pause' width='20px' height='20px' /> dans le coin supérieur droit de l’écran. En pause, les nouveaux événements ne sont pas ajoutés à la liste, mais ils sont mis en file d’attente en arrière-plan. Pour reprendre la réception des événements en temps réel, appuyez sur <IcAppPlay title='Play' width='20px' height='20px' />. Les événements ajoutés à la file d’attente s’affichent avant les événements plus récents.
+
+* Pour effacer la liste du journal en temps réel, appuyez sur <IcAppClean title='Clean' width='20px' height='20px' /> dans le coin supérieur droit de l’écran. La liste du journal en temps réel est effacée, et les nouveaux événements sont ajoutés en temps réel au fur et à mesure qu’ils se produisent.
+
+* Filtrez la liste du journal en temps réel pour n’afficher que les journaux associés, tels que certains événements, utilisateurs, portes ou périphériques. Pour plus d’informations, reportez-vous à <DocLink inner='#viewSpecificLog' />.
+
+:::info
+
+* Si vous accédez à un autre menu puis revenez à <Cmd>Journal en temps réel</Cmd>, la liste du journal en temps réel est effacée et de nouveaux journaux sont ajoutés en temps réel au fur et à mesure qu’ils se produisent.
+
+* La date et l’heure affichées dans les journaux suivent les paramètres régionaux du serveur BioStar X. Pour plus d’informations sur les paramètres du format d’affichage de la date et de l’heure dans BioStar X, consultez <DocLink docId='platform/biostar_x/settings-preferences' />.
+
+* Vous pouvez également ouvrir l’écran Journal en temps réel en appuyant sur Menu latéral (<IcHamberg title='Hamburger icon' width={20} height={20} />) → <Cmd>Surveillance</Cmd> → <Cmd>Journal en temps réel</Cmd>.
+
+:::
+
+</Column>
+</Columns>
+
+## Afficher uniquement certains journaux {/* #viewSpecificLog */}
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-realtime-log-filter.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+Filtrez la liste du journal en temps réel pour n’afficher que les journaux associés, tels que certains événements, utilisateurs, portes ou périphériques. 
+
+1. Appuyez sur <IcAppFilter title='Filter' width='20px' height='20px' /> en haut à droite de l’écran. 
+
+2. Définissez les conditions de filtre suivantes pour n’afficher que les journaux souhaités.
+
+   * <Cmd>Porte</Cmd> : Une porte spécifique (par exemple, l’entrée principale du premier étage)
+
+   * <Cmd>Périphérique</Cmd> : Un périphérique spécifique (par exemple, un événement généré par un périphérique de contrôle d’accès spécifique)
+
+   * <Cmd>Utilisateur</Cmd> : Un utilisateur spécifique (par exemple, les enregistrements d’accès d’un utilisateur VIP)
+
+   * <Cmd>Événement</Cmd> : Un certain type d’événement (par exemple, échec d’authentification faciale, alarme d’intrusion, etc.)
+
+   * <Cmd>Ascenseur</Cmd> : Un certain ascenseur (par exemple, un ascenseur à un certain étage)
+
+   * <Cmd>Advanced AC</Cmd> : Certains événements avancés de contrôle d’accès (par exemple, anti-passback, alarme incendie, ouverture/verrouillage planifiés, etc.)
+
+3. Pour filtrer la liste des journaux selon les conditions définies, appuyez sur <Cmd>Apply</Cmd>.
+
+:::info
+
+* Pour réinitialiser les conditions de filtre, appuyez sur <IcAppFilter title='Filter' width='20px' height='20px' /> → <IcAppReset title='Reset' width='20px' height='20px' /> dans le coin supérieur droit de l’écran.
+
+* L’ascenseur et le contrôle d’accès avancé nécessitent une licence **Essential** ou supérieure. Pour plus d’informations sur la politique de licence, consultez <DocLink docId='platform/biostar_x/licensing' />.
+
+:::
+
+</Column>
+</Columns>
+
+## Afficher les détails du journal
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-realtime-log-details.png' width='252px' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+Appuyez sur une entrée de journal pour afficher les informations détaillées de ce journal.
+
+* <Cmd>Journal des événements</Cmd> : Le type d’événement. Indique quel type d’événement s’est produit.
+
+* <Cmd>Date et heure</Cmd> : La date et l’heure auxquelles l’événement s’est produit.
+
+* <Cmd>Porte</Cmd> : La porte où l’événement s’est produit.
+
+* <Cmd>ID de l’appareil</Cmd>/<Cmd>Appareil</Cmd> : L’ID et le nom de l’appareil où l’événement s’est produit.
+
+* <Cmd>Utilisateur</Cmd> : L’utilisateur qui a déclenché l’événement. Par exemple, pour un événement d’authentification d’accès, l’utilisateur qui a tenté d’accéder s’affiche.
+
+Appuyez sur les boutons en bas de la fenêtre contextuelle des détails pour effectuer les actions suivantes.
+
+* Appuyez sur <Cmd>COPY LOG</Cmd> pour copier les détails de l’événement dans le presse-papiers.
+
+* Pour fermer la fenêtre contextuelle des détails, appuyez sur <Cmd>OK</Cmd>.
+
+</Column>
+</Columns>

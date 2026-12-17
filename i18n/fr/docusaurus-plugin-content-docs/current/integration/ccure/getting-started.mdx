@@ -1,0 +1,221 @@
+---
+id: getting-started
+title: Prise en main
+description: Fournit une vue d’ensemble de l’intégration Suprema - C•CURE, y compris les prérequis, la configuration système minimale requise, les composants logiciels et une liste des appareils pris en charge.
+keywords:
+  - Prise en main
+  - Configuration requise
+  - Appareils pris en charge
+---
+
+Avant d’utiliser l’intégration Suprema - C•CURE pour mettre en œuvre la biométrie Suprema sur la plateforme C•CURE 9000 pour un système de contrôle d’accès, le serveur C•CURE 9000 v2.90, v3.0, v3.10 (ou version ultérieure) et le serveur Suprema BioStar 2, ainsi que le service Integration Setup, doivent être installés sur le même serveur/poste de travail où le serveur C•CURE est installé, et le client C•CURE 9000 v2.90, v3.0, v3.10 (ou version ultérieure) doit être installé sur les poste(s) de travail où il sera utilisé, ainsi que le client Integration Setup.
+
+Le serveur reçoit les journaux d’événements, les informations utilisateur, etc. des appareils connectés et les stocke. L’intégration peut être installée facilement. Avant l’installation, veuillez vérifier la configuration système minimale requise.
+
+Le programme d’installation de l’intégration Suprema - C•CURE pour le serveur et le client peut être fourni sur demande adressée à l’[équipe Suprema](https://support.supremainc.com).
+
+## Abréviations
+
+- Software House C•CURE 9000 (C•CURE)
+
+- BioStar 2 de Suprema (BioStar 2)
+
+- Intégration Suprema - C•CURE (« Integration » en abrégé)
+
+Cette intégration comprend les composants suivants :
+
+- Suprema - C•CURE Integration Service (Integration Service)
+
+- Suprema - C•CURE Integration Client (Integration Client)
+
+- Suprema - C•CURE Integration Configuration Tool (Integration CT)
+
+  - L’Integration CT est l’outil d’interface graphique Web permettant de configurer l’Integration Service (sans interface graphique) et d’ajuster également les paramètres relatifs à l’Integration Client.
+
+## Configuration système minimale requise
+
+<Table>
+<Thead>
+<Row>
+<Th colspan='2'>Serveur autonome C•CURE 9000, séries L, M, N, P</Th>
+</Row>
+<Row>
+<Th colspan='2'>Matériel et logiciels recommandés</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Processeur</Td>
+<Td>Intel® Core i7-3770 de 3e génération ou supérieur (8 MB, 3.4 GHz ou plus)</Td>
+</Row>
+<Row>
+<Td>Disques durs</Td>
+<Td>Deux disques : disque principal = 1TB ou plus (9000 Runtime) ; disque secondaire = 1TB ou plus (sauvegardes de données). Un SSD est recommandé.</Td>
+</Row>
+<Row>
+<Td>Vitesse du disque</Td>
+<Td>7200 RPM ou plus</Td>
+</Row>
+<Row>
+<Td>Mémoire</Td>
+<Td>16GB ou plus</Td>
+</Row>
+<Row>
+<Td>Carte réseau</Td>
+<Td>Port réseau Gigabit intégré</Td>
+</Row>
+<Row>
+<Td>Lecteur DVD</Td>
+<Td>Recommandé</Td>
+</Row>
+<Row>
+<Td>Carte vidéo</Td>
+<Td>Sous-système vidéo intégré (accélérateur vidéo dédié recommandé en cas d’utilisation en tant que poste de travail client)</Td>
+</Row>
+<Row>
+<Td>Prise en charge de la base de données (Anglais uniquement)</Td>
+<Td>
+SQL Server 2014 (SP1 ou version ultérieure) Express (64-bit)<br/>
+SQL Server 2016 Express/Standard/Enterprise SP1 et supérieur (64-bit)<br/>
+SQL Server 2017 Express (64-bit)<br/>
+SQL Server 2019 Express/Standard/Enterprise (64-bit)
+</Td>
+</Row>
+<Row>
+<Td>Prise en charge du système d’exploitation</Td>
+<Td>
+Windows 10 Professional & Enterprise (version 1809 ou version ultérieure) (64-bit)<br/>
+Windows Server 2016 SP1 et supérieur (64-bit)<br/>
+Windows Server 2019 (64-bit)
+</Td>
+</Row>
+<Row>
+<Td>Serveur Web</Td>
+<Td>IIS V8.0 ou ultérieur pour C•CURE Web, C•CURE Go et victor Web Service</Td>
+</Row>
+</Tbody>
+</Table>
+
+:::info
+
+IIS V8.0 est requis pour installer C•CURE Web sur la même machine que C•CURE Go ou victor Web Service.
+
+:::
+
+<Table>
+<Thead>
+<Row>
+<Th colspan='2'>Serveur autonome C•CURE 9000, séries Q, R, R+, S, S+, T ; serveur SAS, séries L, M, N, P</Th>
+</Row>
+<Row>
+<Th colspan='2'>Matériel et logiciels recommandés</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Processeur</Td>
+<Td>Intel Xeon E3-1240 v5 (3.5 GHz ou plus)</Td>
+</Row>
+<Row>
+<Td>Disques durs</Td>
+<Td>Deux disques : disque principal = 1TB ou plus (9000 Runtime) ; disque secondaire = 1TB ou plus (sauvegardes de données). Un SSD est recommandé.</Td>
+</Row>
+<Row>
+<Td>Vitesse du disque</Td>
+<Td>15000 RPM ou plus</Td>
+</Row>
+<Row>
+<Td>Mémoire</Td>
+<Td>32GB ou plus</Td>
+</Row>
+<Row>
+<Td>Carte réseau</Td>
+<Td>Intel Gigabit ET Quad Port Adapter, Gigabit Ethernet NIC, PCle x4</Td>
+</Row>
+<Row>
+<Td>Lecteur DVD</Td>
+<Td>Recommandé</Td>
+</Row>
+<Row>
+<Td>Carte vidéo</Td>
+<Td>Sous-système vidéo intégré (accélérateur vidéo dédié recommandé en cas d’utilisation en tant que poste de travail client)</Td>
+</Row>
+<Row>
+<Td>Prise en charge de la base de données (Anglais uniquement)</Td>
+<Td>
+SQL Server 2016 Standard & Enterprise SP1 et supérieur (64-bit)<br/>
+SQL Server 2019 Standard & Enterprise (64-bit)
+</Td>
+</Row>
+<Row>
+<Td>Prise en charge du système d’exploitation</Td>
+<Td>
+Windows 10 Professional & Enterprise (version 1809 ou version ultérieure) (64-bit)<br/>
+Windows Server 2016 SP1 et supérieur (64-bit)<br/>
+Windows Server 2019 (64-bit)
+</Td>
+</Row>
+<Row>
+<Td>Serveur Web</Td>
+<Td>IIS V8.0 ou ultérieur pour C•CURE Web, C•CURE Go et victor Web Service</Td>
+</Row>
+</Tbody>
+</Table>
+
+:::info
+
+IIS V8.0 est requis pour installer C•CURE Web sur la même machine que C•CURE Go ou victor Web Service.
+
+:::
+
+- Pour de meilleures performances, utilisez uniquement le système d’exploitation 64 bits.
+
+- Integration CT est optimisé pour MS Edge, Brave Browser ou Google Chrome.
+
+- Veuillez ne pas utiliser d’anciennes versions de Windows, car cela peut entraîner une instabilité du système en raison d’une incompatibilité des bibliothèques du système d’exploitation ; Microsoft a apporté des changements importants aux bibliothèques du système d’exploitation par rapport aux versions plus anciennes que celles spécifiées dans le tableau précédent.
+
+- Si MS SQL Server et Suprema BioStar 2 sont installés sur des PC différents, vous devez installer le Native Client sur le PC sur lequel BioStar 2 a été installé.
+
+  > https://www.microsoft.com/en-us/download/details.aspx?id=50402
+
+## Appareils pris en charge
+
+Périphériques RFID :
+
+- Famille XPass 2
+
+- Famille X-Station 2
+
+Périphériques de reconnaissance faciale :
+
+- FaceStation F2
+
+- BioStation 3
+
+- BioEntry W3
+
+Périphériques d’empreintes digitales :
+
+- Famille BioEntry (P2, W2)
+
+- BioLite N2
+
+- BioStation 2, BioStation A2
+
+- X-Station 2 (modèle Finger)
+
+- BioStation L2
+
+Appareils non pris en charge :
+
+- BioEntry R2
+
+- CoreStation
+
+- FaceStation 2 / FaceLite
+
+:::info
+
+Des lecteurs USB tels que BioMini Plus 2 / Slim 2 peuvent être pris en charge via une personnalisation. Pour cela, veuillez contacter `latam@supremainc.com`.
+
+:::

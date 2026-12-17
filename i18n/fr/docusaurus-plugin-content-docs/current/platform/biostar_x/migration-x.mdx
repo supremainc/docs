@@ -1,0 +1,127 @@
+---
+id: migration-x
+title: Améliorer
+description: Découvrez comment mettre à niveau BioStar 2 vers BioStar X et les points à vérifier avant de commencer la mise à niveau.
+keywords:
+  - Améliorer
+---
+
+Découvrez, étape par étape, comment mettre à niveau BioStar 2 vers **BioStar X**. Vérifiez les exigences système et les précautions avant de commencer la mise à niveau.
+
+## Avant de commencer {/* #start-before */}
+
+Vérifiez les éléments suivants avant d’effectuer la mise à niveau de BioStar 2 vers **BioStar X**.
+
+:::info[Important]
+
+### Configuration minimale requise
+
+* Avant de procéder à la mise à niveau, consultez <DocLink docId='platform/biostar_x/system-requirements' /> et confirmez que votre serveur répond aux exigences.
+
+* Si vous êtes dans un environnement BioStar 2 v2.9.11 ou ultérieur, vous pouvez effectuer la mise à niveau vers **BioStar X**.
+
+  * Si vous utilisez BioStar 2 v2.6.4 ou une version antérieure, effectuez d’abord une mise à niveau progressive jusqu’à la v2.9.11. Pour des instructions de mise à niveau de BioStar 2 étape par étape, consultez le **BioStar 2 Admin Guide**. 
+
+  * Vous ne pouvez pas effectuer la mise à niveau depuis BioStar 2 v2.9.10 ou une version antérieure.
+
+* Si les appareils suivants sont connectés à BioStar 2, la mise à niveau vers **BioStar X** n’est pas prise en charge. 
+
+  * XPass S2, XPass, BioEntry W, BioEntry Plus, BioLite Net
+
+---
+
+### Licence
+
+* Contactez votre revendeur et préparez au moins une licence BioStar X avant d’effectuer la mise à niveau vers **BioStar X**.
+
+* Une politique de licence différente s’applique lors de la mise à niveau vers **BioStar X** par rapport à BioStar 2.
+
+* Si vous effectuez la mise à niveau alors qu’une licence BioStar 2 AC de niveau Advanced ou supérieur est activée, les fonctionnalités et les paramètres de service ci-dessous sont supprimés.
+
+  * Carte graphique
+
+  * Cloud
+
+* Pour utiliser le service BioStar 2 T&A dans **BioStar X**, achetez séparément la licence **BioStar X T&A**.
+
+:::
+
+:::warning 
+
+### Vérifier le certificat {/* #checkCert */}
+
+Lorsque vous effectuez la mise à niveau de BioStar 2 vers BioStar X, les fichiers `biostar_cert.crt` dans `nginx\conf` et `nginx\cert` peuvent différer. Si vous effectuez la mise à niveau dans cet état, les problèmes suivants se produisent.
+
+* Certains journaux d’audit ne sont pas enregistrés.
+
+* La création de groupes d’utilisateurs, l’ajout de Wiegand et l’actualisation de l’arborescence échouent.
+
+Pour faire correspondre les fichiers de certificat avant la mise à niveau vers BioStar X, procédez comme suit.
+
+1. Arrêtez le service BioStar 2.
+
+2. Remplacez les fichiers `biostar_cert.crt` et `biostar_cert.key` dans `nginx\cert` par les fichiers de `nginx\conf`.
+
+3. Redémarrez le service BioStar 2.
+
+:::
+
+## Instructions d’installation de la mise à niveau {/* #upgrade-install */}
+
+1. Accédez au [Suprema Download Center](https://download.supremainc.com/), connectez-vous, puis téléchargez le package d’installation (*BioStar X Setup.X.Y.Z.BB.exe*).
+
+2. Exécutez le fichier d’installation téléchargé.
+
+3. Sélectionnez la langue à utiliser, puis cliquez sur <Cmd code='biostar2.install.ok' className='bold'/>.
+
+   <Image src='/img/biostarx-install-select-language.png' />
+
+4. Acceptez la politique de licence pour la transition de BioStar 2 vers **BioStar X**. Cochez la case, puis cliquez sur <Cmd code='biostar2.install.next' className='bold'/>.
+
+   <Image src='/img/biostarx-install-2-to-x-agree.png' />
+
+5. Pour poursuivre l'installation, sélectionnez <Cmd code='biostar2.install.agree' className='bold'/>, puis cliquez sur <Cmd code='biostar2.install.next' className='bold'/>.
+
+   <Image src='/img/biostarx-install-agree.png' />
+
+6. Lors de la mise à niveau depuis BioStar 2, le programme d’installation se connecte à votre base de données existante pour poursuivre l’installation. Cliquez sur <Cmd code='biostar2.install.next' className='bold'/>.
+
+   <Image src='/img/biostarx-upgrade-select-install-type.png' />
+
+7. Saisissez le mot de passe du compte root de la base de données existante et cliquez sur <Cmd code='biostar2.install.next' className='bold'/>.
+
+   <Image src='/img/biostarx-install-input-db-pw.png' />
+
+8. Définissez le chemin de stockage de la clé de chiffrement et cliquez sur <Cmd code='biostar2.install.next' className='bold'/>.
+
+   <Image src='/img/biostarx-install-set-encrypt-path.png' />
+
+9. Lisez les informations sur la gestion et la responsabilité des informations personnelles stockées dans la base de données, puis cliquez sur <Cmd code='biostar2.install.next' className='bold'/> pour poursuivre l’installation.
+
+   <Image src='/img/biostarx-install-read-covenant.png' />
+
+10. Lorsqu’un message concernant le numéro de port s’affiche, cliquez sur <Cmd code='biostar2.install.ok' className='bold' />.
+
+    <Image src='/img/biostarx-install-set-port-confirm.png' />
+
+11. Définissez le port de communication de **BioStar X** et cliquez sur <Cmd code='biostar2.install.next' className='bold'/>.
+
+    <Image src='/img/biostarx-upgrade-set-port.png' />
+
+12. Sélectionnez les composants de **BioStar X** et cliquez sur <Cmd code='biostar2.install.next' className='bold'/>. La sélection de **USB Device Agent** installe l’USB Agent et les pilotes requis pour utiliser BioMini, BioMini Plus 2, BioMini Slim 2 et DUALi DE-620.
+
+    <Image src='/img/biostarx-install-additional.png' />
+
+13. Lorsque vous avez terminé la préparation de l'installation, cliquez sur <Cmd code='biostar2.install.btnInstall' className='bold'/>.
+
+    <Image src='/img/biostarx-upgrade-complete.png' />
+
+14. Sélectionnez si vous souhaitez installer des programmes supplémentaires, puis cliquez sur **Finish**.
+
+    <Image src='/img/biostarx-install-additional-fin.png' />
+
+15. Suivez les instructions à l’écran d’installation pour terminer l’installation de **USB Device Agent**.
+
+import InstallNotes from '../../common/_install-note.mdx';
+
+<InstallNotes />

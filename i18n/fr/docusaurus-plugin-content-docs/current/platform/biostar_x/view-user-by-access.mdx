@@ -1,0 +1,56 @@
+---
+id: view-user-by-access
+title: Gérer les groupes d’accès
+description: Découvrez comment afficher les utilisateurs par groupe d’accès et explorer la structure des autorisations d’accès.
+keywords:
+  - Utilisateur
+  - Autorisations d’accès
+---
+
+Découvrez comment afficher et gérer les utilisateurs par groupe d’accès. Utilisez <Cmd sid='team.tree.accessExplorer' /> pour afficher les utilisateurs enregistrés par groupe d’accès et explorer la hiérarchie des autorisations d’accès dans la structure arborescente.
+
+:::info
+
+Pour vérifier les portes ou les étages d’un groupe d’accès dans <Cmd sid='team.tree.accessExplorer' />, vous devez d’abord configurer la fonctionnalité de contrôle d’accès. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-access-control' />.
+
+:::
+
+## Afficher les utilisateurs par groupe d’accès {/* #view-user-by-access */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.user' />.
+
+2. Dans le menu de la structure arborescente, cliquez sur <Cmd sid='team.tree.accessExplorer' />.
+
+   <Image src='/img/biostarx-user-access-explorer.png' />
+
+3. Dans <Cmd sid='team.user.tree.accessExplorerRootName' />, cliquez sur un groupe d’accès.
+
+Les utilisateurs du groupe d’accès sélectionné apparaissent dans la liste des utilisateurs.
+
+:::info
+
+Pour développer ou réduire les niveaux d’accès ou les niveaux d’étage sous un groupe d’accès, cliquez sur <IcAdd /> ou <IcMinus />.
+
+:::
+
+## Découvrir la structure arborescente {/* #learn-tree-view */}
+
+Le menu de la structure arborescente a la structure suivante.
+
+<Treeview />
+
+* Un **groupe d’accès** est un groupe de premier niveau qui inclut des niveaux d’accès, des niveaux d’étage, des groupes d’utilisateurs et des utilisateurs. Vous gérez les autorisations d’accès via un **groupe d’accès**. Pour plus d’informations sur la création de groupes d’accès, consultez <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />.
+
+* Un **niveau d’accès** définit quand les utilisateurs peuvent accéder et autorise l’accès aux portes pendant cette période. Pour plus d’informations sur la création de niveaux d’accès, consultez <DocLink docId='platform/biostar_x/settings-access-control-manage-access-level' />.
+
+* Utilisez un **niveau d’étage** pour gérer les étages auxquels les utilisateurs peuvent accéder par ascenseur. Pour plus d’informations sur la création de niveaux d’étage, consultez <DocLink docId='platform/biostar_x/settings-access-control-manage-floor-level' />.
+
+* Un **horaire** est une fonctionnalité qui définit des horaires d’accès et des horaires de jours fériés afin d’exécuter efficacement le contrôle d’accès et Time & Attendance. Pour plus d’informations sur l’enregistrement des horaires, consultez <DocLink docId='platform/biostar_x/settings-schedule' />.
+
+* Vous pouvez enregistrer des **ascenseurs** et gérer les étages auxquels les utilisateurs peuvent accéder par ascenseur. Pour plus d’informations sur l’enregistrement d’un ascenseur, consultez <DocLink docId='platform/biostar_x/settings-elevators-add' />.
+
+:::info
+
+La fonctionnalité d’enregistrement des ascenseurs est disponible en option supplémentaire avec une licence **Essential** ou supérieure. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+
+:::

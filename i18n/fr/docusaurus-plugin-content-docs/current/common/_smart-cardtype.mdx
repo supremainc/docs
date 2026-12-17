@@ -1,0 +1,77 @@
+<Include type={props.type} ref='mifare,custom-mifare'>
+
+* <Cmd sid='setting.cardFormat.securityLevel' product='2' />: Définissez le niveau de sécurité sur <Cmd>SL1</Cmd> ou <Cmd>SL3</Cmd>.
+
+</Include>
+
+<Include type={props.type} ref='desfire,custom-desfire'>
+
+* <Cmd sid='setting.card.format.desfireAvd' product='2' />: Vous pouvez utiliser des cartes DESFire émises par des tiers. Seul DESFire peut être configuré.
+
+</Include>
+
+<Include type={props.type} ref='mifare,custom-mifare,iclass,desfire,custom-desfire,iclassseos'>
+
+* <Cmd sid='setting.cardFormat.primaryKey' product='2' />: La clé qui chiffre les communications entre la carte à puce et le lecteur de cartes.
+
+* <Cmd sid='setting.cardFormat.secondaryKey' product='2' />: Utilisée pour l’authentification lorsque la clé de site principale de la carte ne correspond pas. La clé de site secondaire ne peut être saisie qu’après avoir activé l’option <Cmd sid='setting.cardFormat.secondaryKey' product='2' /> en haut de la section.
+
+</Include>
+
+<Include type={props.type} ref='mifare,iclass'>
+
+* <Cmd sid='setting.cardFormat.startBlockIndex' product='2' />: Sélectionnez le bloc de départ où chaque modèle sera enregistré. Ce bloc correspond à l’index du bloc où les informations utilisateur sont stockées ; définissez-le sur un bloc enregistrable si l’utilisateur utilise déjà la carte à puce.
+
+</Include>
+
+<Include type={props.type} ref='custom-mifare,custom-iclass'>
+
+* <Cmd sid='setting.cardFormat.blockIndex' product='2' />: Sélectionnez le bloc de départ où chaque modèle sera enregistré. Ce bloc correspond à l’index du bloc où les informations utilisateur sont stockées ; définissez-le sur un bloc enregistrable si l’utilisateur utilise déjà la carte à puce.
+
+</Include>
+
+<Include type={props.type} ref='desfire,custom-desfire'>
+
+* <Cmd sid='setting.cardFormat.appId' product='2' />: Configurez cette option pour lire une zone spécifique de la carte. Fait office de répertoire contenant le <Cmd sid='setting.cardFormat.fileId' product='2' />.
+
+* <Cmd sid='setting.cardFormat.fileId' product='2' />: Définissez l’ID de fichier.
+
+* <Cmd sid='setting.cardFormat.encryptionType' product='2' />: Définissez le type de chiffrement sur <Cmd>DES/3DES</Cmd> ou <Cmd>AES</Cmd>.
+
+  :::info
+
+  Lorsque vous modifiez une présentation de carte enregistrée avec le chiffrement <Cmd>AES</Cmd> en <Cmd>DES/3DES</Cmd>, la fenêtre contextuelle d’avertissement suivante s’affiche.
+
+  > <Cmd sid='setting.cardFormat.secureMessaging.disableWarn' product='2' />
+
+  Cliquez sur le bouton <Cmd sid='button.ok' product='2' /> pour enregistrer les modifications. L’option <Cmd sid='device.card.secureMessaging.enforce' product='2' /> se désactive automatiquement pour les appareils utilisant ce format de carte. Pour plus d’informations sur l’option <Cmd sid='device.card.secureMessaging.enforce' product='2' />, voir <DocLink docId='platform/biostar_x/settings-device-details-auth' />.
+
+  :::
+
+</Include>
+
+<Include type={props.type} ref='custom-mifare,custom-iclass,custom-desfire'>
+
+* <Cmd sid='setting.cardFormat.skipBytes' product='2' />: Définissez le point de départ pour la lecture du numéro de carte.
+
+* <Cmd sid='setting.cardFormat.dataSize' product='2' />: (Lorsque les valeurs définies pour <Cmd sid='setting.cardFormat.primaryKey' product='2' /> et <Cmd sid='setting.cardFormat.secondaryKey' product='2' /> sont identiques à la configuration de la carte) Configurez la taille des données de la carte à lire.
+
+</Include>
+
+<Include type={props.type} ref='iclassseos'>
+
+* <Cmd sid='setting.cardFormat.ADF' product='2' />: L’adresse ADF où sont stockés les identifiants numériques.
+
+</Include>
+
+<Include type={props.type} ref='felica'>
+
+* <Cmd sid='setting.cardFormat.systemCode' product='2' />: Saisissez le code système pour lire les cartes FeliCa en hexadécimal, avec un maximum de 4 caractères.
+
+* <Cmd sid='setting.cardFormat.serviceCode' product='2' />: Saisissez le code de service pour lire les cartes FeliCa en hexadécimal, avec un maximum de 4 caractères.
+
+* <Cmd sid='setting.cardFormat.idField' product='2' />: Configurez cette option pour lire une zone spécifique de la carte. Vous pouvez configurer jusqu’à 8 blocs à lire en cliquant sur <Cmd sid='button.addplus' product='2' />.
+
+  <Cmd sid='setting.cardFormat.blockNumber' product='2' />: Définissez le bloc à lire sur la carte. (0\-150)
+
+</Include>

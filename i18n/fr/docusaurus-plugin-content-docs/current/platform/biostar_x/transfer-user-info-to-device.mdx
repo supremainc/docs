@@ -1,0 +1,40 @@
+---
+id: transfer-user-info-to-device
+title: Transférer les informations utilisateur vers les appareils
+description: Découvrez comment transférer les informations utilisateur vers des appareils enregistrés.
+keywords:
+  - Utilisateur
+  - Equipement
+---
+
+Cette fonctionnalité transfère les informations utilisateur enregistrées sur le serveur **BioStar X** vers les appareils pour le contrôle d’accès. Lorsque vous transférez des informations utilisateur vers un appareil, celui-ci les utilise pour déterminer les autorisations d’accès et peut effectuer l’authentification hors ligne.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.user' />.
+
+2. Dans la liste des utilisateurs, cochez la case située tout à gauche de l’utilisateur dont vous souhaitez transférer les informations. Vous pouvez sélectionner un ou plusieurs utilisateurs.
+
+3. Sélectionnez le bouton <IcMoreW/> en haut à droite de l’écran, puis cliquez sur <Cmd sid='team.menu.transferToDevice' />.
+
+   <Image src='/img/biostarx-user-list-transfer-device.png' />
+
+4. Lorsque la fenêtre <Cmd sid='team.menu.transferToDevice' /> s’affiche, sélectionnez dans la liste des appareils l’appareil vers lequel transférer les informations utilisateur.
+
+   <Image src='/img/biostarx-user-transfer-to-devices.png' width='50%' />
+
+5. Pour écraser les informations différentes pour le même ID par celles du serveur **BioStar X**, cochez la case <Cmd sid='user.overwriteWhenTransfer' product='2' />.
+
+6. Après avoir sélectionné tous les appareils vers lesquels effectuer le transfert, cliquez sur <Cmd sid='common.apply' />.
+
+Les informations utilisateur sont transférées vers les appareils sélectionnés.
+
+:::info
+
+* Vous pouvez également rechercher des appareils en saisissant un mot-clé dans le champ de recherche.
+
+* Pour transférer les informations utilisateur, assurez-vous que l’appareil est connecté au serveur **BioStar X**.
+
+* Si vous modifiez les informations d’un utilisateur déjà enregistré sur l’appareil, vous devez renvoyer les informations utilisateur pour appliquer les modifications à l’appareil. Pour plus d’informations sur l’utilisation de l’option <Cmd sid='setting.server.automaticUserSync' product='2' /> pour synchroniser les informations utilisateur avec les appareils, consultez <DocLink docId='platform/biostar_x/settings-server-server#user-sync' />.
+
+* Chaque appareil a une limite quant au nombre d’utilisateurs pouvant être enregistrés. Vérifiez le nombre d’utilisateurs pouvant être enregistrés sur l’appareil.
+
+:::

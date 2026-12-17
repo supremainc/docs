@@ -1,0 +1,269 @@
+---
+id: configure-access-control
+title: Configurer des événements de contrôle d’accès
+description: Utilisez l’authentification faciale pour identifier les personnes qui s’approchent de la porte, vérifier les personnes qui les suivent et détecter le passage en fraude.
+---
+
+Les événements de contrôle d’accès identifient les entrants à l’aide de l’authentification faciale, vérifient les personnes à proximité et déterminent s’il faut autoriser l’accès. Détectez le passage en fraude, « tailgating », lorsqu’une personne non autorisée suit un utilisateur authentifié, et excluez de l’évaluation les personnes qui sortent par la porte.
+
+:::info
+
+La version du firmware 1.1.0 ou ultérieure prend en charge les événements de contrôle d’accès.
+
+:::
+
+## Quand l’utiliser ?
+
+* Lorsque l’authentification faciale vérifie si la personne qui s’approche de la porte est enregistrée
+
+* Lorsque vous devez empêcher le passage en fraude, c’est-à-dire lorsqu’une personne non autorisée suit un utilisateur authentifié à l’intérieur
+
+* Lorsque vous évaluez uniquement les entrants et excluez les personnes qui sortent de l’intérieur par la porte
+
+* Lorsque vous associez des actions de suivi, telles que l’ouverture de la porte ou l’émission d’un message d’avertissement, en fonction de la décision
+
+:::info
+
+Les événements de contrôle d’accès ne font que **déterminer** s’il faut autoriser l’accès et ne contrôlent pas directement le relais de porte. Pour ouvrir la porte en fonction des résultats, créez un événement, ajoutez la porte et liez l’événement. Pour des actions supplémentaires, telles que des messages vocaux ou des notifications webhook, configurez des règles de porte. 
+
+* Pour plus d’informations sur l’enregistrement et la gestion des portes, reportez-vous à <DocLink docId='device/vionyx_webserver/manage-doors' />.
+
+* Pour plus d’informations sur les règles de porte, reportez-vous à <DocLink docId='device/vionyx_webserver/configure-door-rules' />.
+
+:::
+
+## Fonctionnement des événements de contrôle d’accès
+
+Les événements de contrôle d’accès décident s’il faut autoriser l’accès en combinant les éléments suivants. Avant de commencer la configuration, passez en revue le rôle de chaque élément.
+
+| Composant | rôles | Obligatoire |
+| --- | --- | --- |
+| <Cmd sid='validation_area' product='cam' /> | Il s’agit d’une zone plus large autour de la zone de contrôle d’accès. Vérifiez le nombre de personnes et le statut d’identification dans cette zone afin de détecter le passage en fraude. | Oui |
+| <Cmd sid='door_access_area' product='cam' /> | Il s’agit de la zone située directement devant la porte. Lorsqu’une personne entre dans cette zone, le système considère cela comme une tentative d’accès et lance l’évaluation. | Oui |
+| <Cmd sid='event_entry_line' product='cam' /> | Cette ligne détermine qui franchit réellement la porte d’accès. En fonction de la direction sélectionnée, le système détermine l’entrée, la sortie ou les deux. | Oui |
+| <Cmd sid='face_area' product='cam' /> | Il s’agit de la zone qui suit d’abord les visages pour identifier les utilisateurs. | Option |
+
+La caméra classe les personnes dans la zone dans l’un des états suivants.
+
+* **Identifié** : l’authentification faciale a réussi et la personne correspond à un utilisateur enregistré.
+
+* **Non identifié** : l’authentification faciale a échoué, ou la personne ne correspond à aucun utilisateur enregistré. Le menu Live affiche les personnes non enregistrées, les personnes au visage couvert ou les personnes qui ne font pas face à la caméra comme <Cmd sid='unknown_face' product='cam' />.
+
+:::caution
+
+Pour des raisons de sécurité, le système ne considère pas une personne non reconnue comme un utilisateur authentifié. Si une personne n’est pas identifiée dans la zone de contrôle d’accès, le système refuse l’accès.
+
+:::
+
+## Créer un événement de contrôle d’accès
+
+Un événement de contrôle d’accès identifie les utilisateurs qui s’approchent de la porte dans le menu <Cmd sid='live' product='cam' /> et détecte les passages en fraude.
+
+<Steps>
+<Step>
+
+### Démarrer la création de l’événement
+
+1. Cliquez sur le menu <Cmd sid='ai_and_rule_short' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='ai_analysis' product='cam' /> dans la barre latérale gauche.
+
+   <ProdImg src='/img/cam-server/ai-analysis-events.png' />
+
+3. Cliquez sur <Cmd sid='add_button' product='cam' /> en haut à droite de l’écran.
+
+4. Dans la fenêtre <Cmd sid='select_ai_analysis_type' product='cam' />, cliquez sur <Cmd sid='ai_analysis_door_access' product='cam' />.
+
+   <ProdImg src='/img/cam-server/ai-analysis-events-access-control.png' />
+
+5. Lorsque la fenêtre contextuelle <Cmd sid='face_analytics_consent_title' product='cam' /> s’affiche, consultez les informations, cochez la case de consentement, puis cliquez sur <Cmd sid='face_analytics_consent_agree' product='cam' />.
+
+   <ProdImg src='/img/cam-server/ai-analysis-notice-face-auth.png' width='50%' />
+
+   :::note
+
+   * L’événement de contrôle d’accès utilise l’authentification faciale pour identifier les utilisateurs ; vous devez donc accepter son utilisation avant de le créer.
+
+   * Pour utiliser la fonctionnalité d’authentification faciale, respectez la réglementation locale.
+
+   * La fenêtre contextuelle <Cmd sid='face_analytics_consent_title' product='cam' /> ne s’affiche qu’une seule fois. Les créations d’événements IA ultérieures supposent le consentement.
+
+   :::
+
+6. Renseignez les paramètres requis dans le panneau <Cmd sid='ai_analysis_door_access' product='cam' /> à droite.
+
+   <ProdImg src='/img/cam-server/ai-analysis-events-access-control-settings.png' />
+
+</Step>
+<Step>
+
+### Définir le nom de l’événement
+
+Saisissez le nom de l’événement IA dans le champ de saisie <Cmd sid='name' product='cam' />. Le nom peut comporter jusqu’à 64 caractères.
+
+</Step>
+<Step>
+
+### Paramètres de la zone de contrôle d’accès
+
+Dans la section <Cmd sid='area' product='cam' />, définissez la zone de validation, la zone de contrôle d’accès et la ligne d’entrée d’événement pour l’emplacement de la porte. Définissez au moins une ligne virtuelle. Cliquez sur <Cmd sid='add_button' product='cam' /> pour en ajouter jusqu’à 10. Chaque ajout affiche les trois éléments sous forme d’ensemble dans la vue en direct. Faites glisser les coins ou les points pour ajuster la forme, puis faites glisser la zone centrale pour la déplacer.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-access-control-settings-ac-area.png' />
+
+* <Cmd sid='name' product='cam' />: Modifiez le nom de la zone de contrôle d’accès. Utilisez un nom explicite, par exemple l’emplacement de la porte.
+
+* <Cmd sid='validation_area' product='cam' />(Jaune): Zone de validation autour de la zone de contrôle d’accès. Définissez-la plus large que la zone de contrôle d’accès afin de détecter les approches rapides et les passages en fraude.
+
+* <Cmd sid='door_access_area' product='cam' />(Orange): Placez-la directement devant la porte, à l’endroit où la personne doit passer pour entrer. Lorsqu’une personne entre dans cette zone, le système détermine l’accès.
+
+* <Cmd sid='event_entry_line' product='cam' /> : Cette ligne détermine qui franchit réellement la porte d’accès. Faites glisser les points aux deux extrémités pour placer la ligne à travers la zone de contrôle d’accès. Ensuite, sélectionnez le sens de franchissement.
+
+  * <Cmd>A → B</Cmd> : Détectez uniquement les personnes qui franchissent de A vers B.
+
+  * <Cmd>B → A</Cmd> : Détectez uniquement les personnes qui franchissent de B vers A.
+
+  * <Cmd>A ↔ B</Cmd> : Détectez les deux sens. Le système distingue les personnes qui entrent de celles qui sortent.
+
+   Pour ne détecter qu’un seul sens, vérifiez la position de A et de B dans Live View, puis sélectionnez <Cmd>A → B</Cmd> ou <Cmd>B → A</Cmd>.
+
+:::info
+
+* La zone de validation doit inclure intégralement la zone de contrôle d’accès. L’enregistrement échoue si la zone de contrôle d’accès s’étend en dehors de la zone de validation.
+
+* Prolongez la ligne d’entrée d’événement au-delà de la zone de contrôle d’accès, tout en la maintenant dans la zone de validation.
+
+* Pour réinitialiser la forme et la taille de la zone configurée, cliquez sur <IcCamReset title='reset' />.
+
+* Pour supprimer la zone de contrôle d’accès ajoutée, cliquez sur <IcCamTrash title='delete' />.
+
+:::
+
+</Step>
+<Step>
+
+### Paramètres de la zone du visage (facultatifs)
+
+Définissez la zone de détection des visages. Lorsqu’elle est activée, le système priorise le suivi des visages dans cette zone afin d’identifier les utilisateurs. Définissez la zone du visage dans laquelle une personne s’approchant de la porte est clairement visible de face. Les zones du visage et les zones de contrôle d’accès peuvent se chevaucher. Cliquez sur <Cmd sid='add_button' product='cam' /> pour ajouter jusqu’à 10 zones du visage. Un cadre bleu apparaît dans Live View ; faites glisser les coins ou les points pour ajuster la forme. Faites glisser le centre pour déplacer la ligne.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-access-control-settings-face-area.png' />
+
+* <Cmd sid='name' product='cam' /> : Modifiez le nom de la zone du visage. Attribuez un nom clair et descriptif. Le nom de la zone faciale s’affiche au survol dans la Vue en direct.
+
+:::info
+
+* Les utilisateurs enrôlés sont automatiquement identifiés dans le menu <Cmd sid='live' product='cam' /> et leurs noms sont affichés. Les utilisateurs non enrôlés apparaissent comme <Cmd sid='unknown_face' product='cam' />.
+
+* Cliquez sur <IcCamReset title='reset' /> pour réinitialiser la forme et la taille de la zone faciale configurée.
+
+* Cliquez sur <IcCamTrash title='delete' /> pour supprimer une zone faciale ajoutée.
+
+* Dans les paramètres de la caméra, si vous utilisez l’option <Cmd sid='adaptive_ae_mode' product='cam' />, configurez-la de sorte que la zone du visage inclue l’emplacement où une personne se tiendrait ou passerait réellement et que son visage soit clairement visible.
+
+:::
+
+</Step>
+<Step>
+
+import DetectPeople from './_ai-event-detect-people.mdx';
+
+<DetectPeople />
+
+</Step>
+<Step>
+
+### Paramètres de l’option de tailgating
+
+Dans la section <Cmd sid='tailgating_option' product='cam' />, sélectionnez la manière dont le système détermine l’accès lorsque 2 personnes ou plus se trouvent dans la zone de vérification. Les options sont classées du niveau de sécurité le plus élevé au plus faible.
+
+* <Cmd sid='door_access_tailgating_no_success_on_multiple' product='cam' /> : Si 2 personnes ou plus se trouvent dans la zone de vérification, le système refuse l’accès, quels que soient les résultats d’identification. Cette option convient aux zones où une seule personne doit passer à la fois.
+
+* <Cmd sid='door_access_tailgating_all_must_be_valid' product='cam' /> : Le système autorise l’accès uniquement lorsqu’il identifie toutes les personnes dans la zone de vérification comme des utilisateurs enregistrés. Le système refuse l’accès si quelqu’un reste non identifié.
+
+* <Cmd sid='door_access_tailgating_any_valid_succeeds' product='cam' /> : Le système autorise l’accès si au moins un utilisateur enregistré se trouve dans la zone de vérification. Cette option autorise l’accès en présence de personnes non identifiées ; elle convient donc aux zones où les visiteurs accompagnés sont fréquents.
+
+* <Cmd sid='door_access_tailgating_no_effect' product='cam' /> : Le système ignore le nombre de personnes dans la zone de vérification. L’accès est fondé uniquement sur le résultat d’identification de l’entrant.
+
+Ce qui suit montre la décision pour chaque option lorsqu’un utilisateur enregistré entre avec d’autres personnes dans la zone de vérification.
+
+| Option | Lorsque seuls des utilisateurs disposant de droits d’accès valides sont présents | Lorsque la liste inclut des utilisateurs disposant de droits d’accès non valides |
+| --- | :-: | :-: |
+| <Cmd sid='door_access_tailgating_no_success_on_multiple' product='cam' /> | Accès refusé | Accès refusé |
+| <Cmd sid='door_access_tailgating_all_must_be_valid' product='cam' /> | Accès Autorisé | Accès refusé |
+| <Cmd sid='door_access_tailgating_any_valid_succeeds' product='cam' /> | Accès Autorisé | Accès Autorisé |
+| <Cmd sid='door_access_tailgating_no_effect' product='cam' /> | Accès Autorisé | Accès Autorisé |
+
+:::tip
+
+Pour les portes critiques pour la sécurité, utilisez <Cmd sid='door_access_tailgating_all_must_be_valid' product='cam' /> ou une option plus stricte.
+
+:::
+
+</Step>
+<Step>
+
+### Définir les conditions de déclenchement des événements {/* #eventTrigger */}
+
+Dans la section <Cmd sid='option' product='cam' />, définissez les conditions de déclenchement des événements.
+
+* <Cmd sid='event_delay' product='cam' /> : Définissez la durée minimale à considérer comme un événement. Un événement se produit uniquement lorsque l’état de détection dure plus longtemps que le temps défini. La durée peut être définie jusqu’à 60 secondes maximum.
+
+   :::note
+
+   Si les événements se produisent trop souvent parce que des personnes passent brièvement devant la porte, augmentez la valeur <Cmd sid='event_delay' product='cam' />. Un mouvement détecté pendant une durée inférieure au temps défini n’est pas considéré comme un événement, ce qui réduit les événements inutiles.
+
+   :::
+
+* <Cmd sid='condition' product='cam' /> : Sélectionnez la durée pendant laquelle l’événement doit être maintenu après l’autorisation d’accès. Tant que l’événement reste actif, les actions associées (par exemple, l’ouverture de la porte) restent également actives.
+
+  * <Cmd sid='door_access_hold_keep_until_area_clear' product='cam' /> : Maintenez l’événement jusqu’à ce que plus personne ne se trouve dans la zone soumise au contrôle d’accès. La porte reste ouverte tant que l’utilisateur authentifié reste devant la porte, sans nouvelle authentification.
+
+  * <Cmd sid='door_access_hold_keep_until_clear_or_violation' product='cam' /> : Mettez fin à l’événement lorsque la zone est vide. Mettez-y fin immédiatement lorsqu’une personne non autorisée entre dans la zone de vérification et enfreint le paramètre de tailgating. Cela empêche des personnes non autorisées de suivre quelqu’un pendant que la porte est ouverte.
+
+  * <Cmd sid='door_access_hold_one_shot' product='cam' /> : Ne pas conserver l’événement. Le déclencher une seule fois à chaque entrée dans la zone à accès contrôlé.
+
+:::info
+
+Si un utilisateur enregistré hésite devant la porte et ne peut pas entrer, la porte ne s’ouvre qu’après être sorti de la zone à accès contrôlé puis y être entré à nouveau. Pour réduire ce désagrément tout en maintenant la sécurité, sélectionnez <Cmd sid='door_access_hold_keep_until_clear_or_violation' product='cam' />.
+
+:::
+
+</Step>
+<Step>
+
+### Enregistrer les paramètres
+
+Après avoir terminé tous les réglages, cliquez sur <Cmd sid='create' product='cam' /> en haut à droite. L’interface revient à l’écran précédent et le nouvel événement IA est ajouté à la liste.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-access-control-settings-complete.png' />
+
+</Step>
+</Steps>
+
+## Vérifier dans la Vue en direct
+
+Cliquez sur le menu <Cmd sid='live' product='cam' /> en haut à gauche de l’écran. Vérifiez que l’icône <Image src='/img/cam-server/ico-content-ai-show.svg' alt='AI On' alone ico /> en haut à droite du flux de la caméra est activée. La zone de vérification configurée, la zone à accès contrôlé, la ligne d’entrée de l’événement et la zone du visage apparaissent en surimpression sur la vidéo. Lorsqu’une personne entre dans la zone à accès contrôlé, le système déclenche Accès accordé ou Accès refusé en fonction des options d’identification et de détection du tailgating.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-access-control-result.png' />
+
+:::info
+
+* Les utilisateurs non enrôlés apparaissent comme <Cmd sid='unknown_face' product='cam' />. Les utilisateurs enrôlés s’affichent avec leur nom.
+
+* Un éclairage insuffisant ou un contre-jour peut empêcher la caméra de détecter les visages. Améliorez l’éclairage de la zone ou ajustez la position et l’angle de la caméra afin que les visages soient clairement visibles.
+
+* Les visages doivent être face à la caméra pour être détectés. Les visages de profil ou de dos peuvent ne pas être détectés. Si le système ne peut pas identifier un visage, il considère la personne comme non identifiée et refuse l’accès.
+
+:::
+
+<NextStep>
+<NextItem to='configure-door-rules' >
+
+L’événement de contrôle d’accès détermine uniquement s’il faut accorder l’accès. Configurez des règles de porte pour exécuter des actions supplémentaires, comme des invites vocales, des notifications webhook ou des voyants d’avertissement.
+
+</NextItem>
+<NextItem to='manage-doors' >
+
+Après avoir créé un événement de contrôle d’accès, ajoutez la porte et liez l’événement. Lorsque l’accès est accordé, le relais connecté à la porte s’active et ouvre la porte.
+
+</NextItem>
+</NextStep>

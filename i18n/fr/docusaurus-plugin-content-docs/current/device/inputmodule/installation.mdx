@@ -1,0 +1,99 @@
+---
+id: installation
+title: Installation
+description: Fournit l’ensemble du processus ainsi que des exemples de connexion nécessaires à l’installation du produit.
+keywords:
+  - Installation
+  - Alimentation
+  - RS-485
+  - Relai
+  - Entrée supervisée
+  - Anti effraction
+  - Coffret
+  - AUX
+---
+
+Fournit les procédures d’installation complètes et des exemples de raccordement requis pour l’appareil.
+
+## Fixation du produit
+
+1. Fixez l’entretoise à l’aide des vis de fixation à l’emplacement où le produit sera monté.
+
+2. Serrez le produit sur l’entretoise fixée à l’aide des vis de fixation.
+
+   <Image src='/img/device/installation-device-im120.svg' className='none' width={300} alone />
+
+<PageBreak />
+
+{/* ## 전원 연결 */}
+import PowerConnection from "../../common/_device-power-connection.mdx";
+
+<PowerConnection />
+
+<PageBreak />
+
+## Connexion RS-485
+
+Vous pouvez connecter le produit à l’appareil maître.
+
+<Image src='/img/device/installation-rs485-connection-im120.png' width='75%' className='none' />
+
+:::info
+
+* Utilisez des câbles RS-485 AWG26 ou d’une section supérieure, et tout le câblage doit être conforme aux normes ANSI/NFPA 70.
+
+* Utilisez une paire torsadée AWG24 d’une longueur maximale de 1,2 km pour le câble RS-485.
+
+* Il est recommandé d’utiliser des câbles RS-485 avec une impédance caractéristique de 120 Ω.
+
+* Connectez des résistances de terminaison (120 Ω) aux deux extrémités de la connexion RS-485 en chaîne. Si la connexion est effectuée au milieu de la ligne, le niveau du signal diminue et les performances de communication se dégradent. Veillez à la raccorder aux deux extrémités du chaînage. Réglez l’interrupteur de la résistance de terminaison de ce produit sur ON.
+
+:::
+
+<PageBreak />
+
+{/* ## 릴레이 연결 */}
+import RelayConnectioin from "../../common/_device-indoor-module-relay-connection.mdx";
+
+<RelayConnectioin />
+
+<PageBreak />
+
+## Connexion de l’entrée supervisée
+
+Vous pouvez connecter des capteurs de détection d’incendie, des capteurs de détection de chaleur, des capteurs anti-intrusion, des capteurs de porte, des boutons de sortie, etc. Les bornes **SUPERVISED INPUT** 0~11 peuvent détecter la tension circulant dans le circuit afin de surveiller les états de court-circuit, de circuit ouvert, activé et désactivé de l’appareil, et peuvent également être utilisées comme entrée générale.
+
+Définissez les actions en fonction de l’état du produit dans BioStar X et surveillez l’état des entrées.
+
+<Image src='/img/device/installation-supervised-input-connection-im120.png' width='75%' className='none' />
+
+:::info
+
+* Ne connectez pas en double les entrées du produit aux appareils connectés aux ports d’entrée de l’appareil maître.
+
+* Ce produit peut prendre en charge des résistances de 1kΩ, 2.2kΩ, 4.7kΩ et 10kΩ. Après avoir raccordé la résistance appropriée au dispositif d’entrée, définissez la même valeur de résistance dans BioStar X.
+
+:::
+
+## Connexion du contact antisabotage
+
+Il peut déclencher une alarme ou enregistrer un événement dans le journal si le produit est détaché de son installation en raison de facteurs externes.
+
+<Image src='/img/device/installation-tamper-connection-im120.png' width='80%' className='none' />
+
+<PageBreak />
+
+## Installation du boîtier {/* #install-enclosure */}
+
+Pour une protection physique et électrique, le produit peut être installé à l’intérieur du boîtier (ENCR-10). Le boîtier comprend une carte LED d’état d’alimentation, une carte de distribution d’alimentation, une alimentation et un contact d’autoprotection. Le boîtier est vendu séparément.
+
+{/* ## IM120 함체 설치 */}
+import Installenclosureim120 from "../../common/_device-install-enclosure-im120.mdx";
+
+<Installenclosureim120 />
+
+:::info
+
+Pour plus d’informations sur l’installation du produit, contactez <Support />.
+
+:::

@@ -1,0 +1,213 @@
+---
+id: getting-started
+title: Premiers pas
+description: Présente les procédures initiales pour commencer à utiliser l’appareil.
+keywords:
+  - Composants
+  - Nom
+  - Fonctionnalité
+  - Câble
+  - Connecteur
+---
+
+Présente les procédures initiales pour commencer à utiliser l’appareil.
+
+## Composants
+
+<Table className='component'>
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-device-xpq2.svg' className='none' width={110} alone /></Td>
+
+<Td><Image src='/img/device/component-wall-bracket-xpq2.svg' className='none' width={100} alone /></Td>
+
+<Td><Image src='/img/device/component-quick-guide.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-oss-guide.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>XPass Q2</Td>
+
+<Td>Support mural</Td>
+
+<Td>Guide de démarrage rapide</Td>
+
+<Td>Guide des logiciels open source</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+<Table className='component'>
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-connection-cables-xpq2.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-fixing-screws2.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-bracket-fixing-screw.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-diode1.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-resistor.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Câbles de connexion</Td>
+
+<Td>Vis de fixation x2</Td>
+
+<Td>Vis de fixation du support (empreinte étoile)</Td>
+
+<Td>Diode</Td>
+
+<Td>Résistance de 120 Ω</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+{/* 구성품 노트 */}
+import Componentsnote from '../../common/_getting-started-components-note.mdx'
+
+<Componentsnote />
+
+## Nom et fonction de chaque élément
+
+<Image src='/img/device/name-function-each-part-xpq2.svg' className='none' width='70%' />
+
+* **Voyant LED** : indique l'état de fonctionnement de l'appareil via la couleur de la LED.
+
+  * Vert : authentification réussie.
+
+  * Rouge : authentification échouée.
+
+  * Clignotement bleu/cyan : fonctionnement normal.
+
+  * Clignotement bleu/vert :
+
+    * Lors de la configuration de <Cmd sid='ui_012' product='dev' />, impossible de récupérer l’adresse IP.
+
+    * En mode <Cmd sid='ui_205' product='dev' />, la connexion à l’appareil maître est interrompue.
+
+  * Clignotement rouge/violet : l’appareil est verrouillé.
+
+  * Clignotement vert : en attente de saisie.
+
+* **Voyant LED** : La LED s’allume automatiquement lorsqu’un mouvement est détecté à proximité du scanner de code QR/code-barres.
+
+* **Scanner de code QR/code-barres** : Lit les identifiants de code QR/code-barres pour l’accès.
+
+* **Unité d’authentification par carte RF et carte d’accès mobile**: Élément permettant de lire une carte RFID ou une carte d’accès mobile pour l’accès.
+
+* **Emplacement mémoire USB (Type-C)** : connecte la mémoire USB.
+
+* **Bouton de réinitialisation**
+
+  * Initialise les paramètres réseau. Pour plus d’informations sur l’initialisation des paramètres réseau, reportez-vous à [Initialiser les paramètres réseau](installation#reset-network-settings).
+
+  * Supprime toutes les informations et tous les certificats stockés sur l’appareil et initialise les paramètres. Pour plus d’informations sur l’initialisation d’usine, reportez-vous à [Réinitialisation d’usine](installation#factory-reset).
+
+* **Ethernet** : Connectez le câble Ethernet.
+
+* **RS-485 (4 broches)** : Connectez le câble RS-485.
+
+* **Entrée (5 broches)** : Connectez le câble d’entrée.
+
+* **Relais (3 broches)** : Connectez le câble de relais.
+
+* **Alimentation (2 broches)** : Connecte le câble d’alimentation.
+
+* **Port d’extension USB (5 broches)** : connectez d’autres produits accessoires.
+
+* **Entrée/sortie Wiegand (4 broches)** : Connectez le câble d’entrée/sortie Wiegand.
+
+* **Sortie d’alimentation du lecteur (3 broches)** : Connectez le câble de sortie d’alimentation du lecteur.
+
+* **Sortie d’alimentation de la serrure (3 broches)** : Connectez le câble de sortie d’alimentation de la serrure.
+
+<PageBreak />
+
+{/* 케이블 및 커넥터 */}
+import CablesandConnectors from '../../common/_getting-started-cables-and-connectors.mdx'
+
+<CablesandConnectors />
+
+<PageBreak />
+
+## Remarques sur le QR/code-barres et la licence de l’appareil
+
+### Méthode correcte d’authentification par QR/code-barres {/* #how-to-scan-qrbarcode */}
+
+Vous pouvez délivrer un QR/code-barres à l’utilisateur comme moyen d’authentification. Scannez le code QR/code-barres comme indiqué afin d’améliorer la reconnaissance.
+
+<Image src='/img/device/qr-scanning-xpq2.svg' className='none' width={300} alone />
+
+* Lors de la numérisation, maintenez la distance de reconnaissance recommandée entre le scanner de l’appareil et le QR/code-barres.
+
+  * Code QR : 5\~15 cm
+
+  * Code-barres : 5\~9 cm
+
+* Positionnez le code QR/code-barres au centre du scanner.
+
+* Si vous vous authentifiez avec un QR/code-barres téléchargé sur un appareil mobile, ajustez la luminosité de l’appareil mobile afin que l’écran soit clairement visible.
+
+* La lecture du code QR/code-barres peut prendre plus de temps ou échouer si la position, la distance ou l’éclairage sont insuffisants.
+
+### Types de codes-barres et taille minimale lisible
+
+Voici des exemples de tailles minimales de codes-barres lisibles pour chaque type de code-barres.
+
+:::info
+
+Les taux de lecture réels peuvent varier en fonction de la qualité d’impression, de l’encodage, de l’éclairage, de la résolution de la caméra, de la distance de prise de vue et d’autres conditions.
+
+:::
+
+#### Prise en charge de base
+
+Ce produit prend en charge nativement le code QR.
+
+<div className='overflow-x cols3--20-20-60'>
+
+| Type de code-barres | Taille minimale lisible | Valeur d’exemple (nombre de caractères) |
+| :-: | :-: | :-- |
+| Code QR | 1 cm | 32 caractères alphanumériques |
+
+</div>
+
+#### Lorsque la licence Camera QR est appliquée
+
+<div className='overflow-x cols3--20-20-60'>
+
+| Type de code-barres | Taille minimale lisible | Valeur d’exemple (nombre de caractères) |
+| :-: | :-: | :-- |
+| Code QR | 1 cm | 32 caractères alphanumériques |
+| Micro QR Code | 1 cm | 32 caractères alphanumériques |
+| Aztec | 1 cm | 32 caractères alphanumériques |
+| PDF417 | 3 cm | 32 caractères alphanumériques |
+| Data Matrix | 1 cm | 32 caractères alphanumériques |
+| Code 39 | 5 cm | 16 caractères alphanumériques |
+| Code 128 | 3 cm | 16 caractères alphanumériques |
+| EAN-8 | 1,5 cm | 8 chiffres (7 données + 1 chiffre de contrôle) |
+| EAN-13 | 2 cm | 13 chiffres (12 données + 1 chiffre de contrôle) |
+| UPC-A | 2 cm | 12 chiffres (11 données + 1 chiffre de contrôle) |
+| UPC-E | 1,5 cm | 8 chiffres (7 données + 1 chiffre de contrôle) |
+
+</div>
+
+### Notes relatives à la licence de l’appareil
+
+* L’utilisation de méthodes d’authentification supplémentaires par QR/code-barres nécessite une licence d’appareil distincte. Contactez le point de vente afin d’obtenir une licence d’appareil.
+
+* Le fichier de licence de l’appareil est un fichier chiffré et ne peut pas être modifié arbitrairement.
+
+* Les licences de l’appareil sont délivrées sur la base de l’identifiant de l’appareil. Si l’identifiant de l’appareil est modifié de manière inhabituelle, aucun service de garantie n’est fourni pour la licence.
+
+* Pour des informations détaillées sur les licences des appareils, veuillez consulter le <Linkto to='platform/biostar_x/settings-license-device-license'>Guide de l’administrateur BioStar X</Linkto>.

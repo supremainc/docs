@@ -1,0 +1,231 @@
+---
+id: configure-door-rules
+title: Définir les règles de porte
+description: Définissez des règles de porte pour automatiser la lecture audio, l’envoi de webhooks et les actions de relais. Déclenchez des actions lorsque l’accès est accordé, refusé ou en cas de passage.
+---
+
+Les règles de porte diffusent automatiquement de l’audio, envoient des webhooks ou exécutent des actions de relais en fonction des décisions d’accès à la porte. Lorsque l’accès est accordé, la porte s’ouvre automatiquement selon les paramètres de la porte ; définissez donc des actions supplémentaires dans les règles de porte.
+
+Définissez des règles de porte dans les situations suivantes.
+
+* Lorsqu’un message de bienvenue est diffusé si l’accès est accordé et qu’un message d’instruction est diffusé si l’accès est refusé
+
+* Lorsqu’une personne non autorisée suit quelqu’un à l’intérieur et qu’une balise lumineuse ou une alarme doit s’activer
+
+* Lorsque les journaux d’accès doivent être envoyés à un système de contrôle d’accès externe ou à un serveur de supervision
+
+## Avant de commencer
+
+Avant de définir des règles de porte, vérifiez les éléments suivants.
+
+* Ajoutez des portes avant d’appliquer des règles. Pour plus d’informations, voir <DocLink docId='device/vionyx_webserver/manage-doors' />.
+
+* Chargez des clips audio avant d’utiliser la lecture audio. Pour plus d’informations, consultez <DocLink docId='device/vionyx_webserver/upload-audio-clips' />.
+
+* Préparez l’URL du récepteur de webhook avant d’utiliser des webhooks.
+
+* Connectez les balises lumineuses et les alarmes au port relais pour utiliser les relais. Pour plus d’informations sur la connexion de dispositifs externes, consultez le <Linkto to='device/vionyx/installation'>Guide d’installation ViOnyx</Linkto>.
+
+## Résultats des décisions d’accès
+
+Dans les règles de porte, définissez les actions à exécuter pour chaque résultat de décision d’accès.
+
+| Résultats des décisions d’accès | Condition de déclenchement |
+| --- | --- |
+| <Cmd sid='door_rule_outcome_granted' product='cam' /> | Le système a identifié un utilisateur disposant d’un niveau d’accès pendant les heures d’accès et a accordé l’accès. |
+| <Cmd sid='door_rule_outcome_denied_unidentified' product='cam' /> | L’authentification faciale n’a pas réussi à authentifier la personne, ou la personne n’est pas enregistrée. |
+| <Cmd sid='door_rule_outcome_denied_access_level' product='cam' /> | Le système a identifié un utilisateur enregistré, mais l’utilisateur ne dispose pas du niveau d’accès à la porte ou se trouve en dehors des heures d’accès. |
+| <Cmd sid='door_rule_outcome_denied_door_mode' product='cam' /> | Le système a refusé l’accès parce que la porte est verrouillée manuellement ou verrouillée selon un planning. |
+| <Cmd sid='door_rule_outcome_denied_anti_tailgating' product='cam' /> | Le système a refusé l’accès parce que la zone de vérification ne satisfaisait pas à la condition de tailgating, intrusion par suivi. |
+| <Cmd sid='door_rule_outcome_passed' product='cam' /> | Un utilisateur à qui l’accès a été accordé a franchi la ligne d’entrée de l’événement et est entré. |
+| <Cmd sid='door_rule_outcome_passed_after_denied' product='cam' /> | Une personne à qui l’accès a été refusé a franchi la ligne d’entrée d’événement et est entrée. Cet événement de sécurité indique une effraction présumée. |
+
+## Ajouter une règle de porte
+
+<Steps>
+<Step>
+
+### Commencer à créer une règle
+
+1. Cliquez sur le menu <Cmd sid='access' product='cam' /> dans l’angle supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='door_rule_settings' product='cam' /> dans la barre latérale gauche.
+
+   <ProdImg src='/img/cam-server/cam-acs-door-rule.png' />
+
+3. Cliquez sur <Cmd sid='add_button' product='cam' /> en haut à droite de l’écran.
+
+4. Lorsque l’écran <Cmd sid='add_door_rule' product='cam' /> apparaît, saisissez le nom de la règle et définissez les conditions et les actions.
+
+   <ProdImg src='/img/cam-server/cam-acs-door-add-rule.png' />
+
+</Step>
+<Step>
+
+### Saisir le nom de la règle
+
+Saisissez le nom de la règle dans le champ de saisie <Cmd sid='name' product='cam' />. Obligatoire.
+
+</Step>
+<Step>
+
+### Définir des conditions
+
+Dans la section <Cmd sid='condition' product='cam' />, sélectionnez les portes auxquelles appliquer la règle.
+
+* <Cmd sid='channel' product='cam' /> : le canal est fixé sur CH 1. Prise en charge de la vue fisheye uniquement.
+
+* <Cmd sid='door' product='cam' /> : Sélectionnez la porte à laquelle appliquer la règle. Obligatoire.
+
+</Step>
+<Step>
+
+### Définir les actions
+
+La section <Cmd sid='action' product='cam' /> affiche les actions <Cmd sid='audio' product='cam' />, <Cmd sid='webhook' product='cam' /> et <Cmd sid='relay' product='cam' /> pour chaque résultat de décision d’accès. Pour le résultat de décision d’accès qui déclenche l’action, activez l’interrupteur de l’action, puis cliquez sur <IcCamEdit title='Edit' />. La fenêtre contextuelle des paramètres d’action apparaît.
+
+Vous devez activer au moins 1 action pour enregistrer la règle. Voir ci-dessous les paramètres spécifiques à chaque action.
+
+:::info
+
+En dehors de l’horaire de l’action, l’action ne s’exécute pas si un résultat de décision d’accès se produit. Gérez les horaires dans <Cmd sid='ai_and_rule_short' product='cam' /> → <Cmd sid='schedule' product='cam' />. Pour plus d’informations, consultez <DocLink docId='device/vionyx_webserver/manage-schedule' />.
+
+:::
+
+#### Paramètres de l’action audio
+
+Lorsqu’un résultat de décision d’accès se produit, la caméra lit un clip audio.
+
+<ProdImg src='/img/cam-server/cam-acs-door-add-rule-audio.png' />
+
+* <Cmd sid='audio_clip' product='cam' />: Sélectionnez le clip audio à lire. Obligatoire.
+
+* <Cmd sid='repeat' product='cam' /> : Sélectionnez le nombre de répétitions de la lecture audio.
+
+* <Cmd sid='schedule' product='cam' /> : Sélectionnez l’horaire de la lecture audio. Obligatoire. La valeur par défaut est <Cmd sid='always' product='cam' />.
+
+Cliquez sur <Cmd sid='apply' product='cam' /> pour enregistrer les paramètres de l’action audio.
+
+:::info
+
+Préparez les clips audio avant de configurer les actions audio. Téléversez les clips audio dans <Cmd sid='system' product='cam' /> → <Cmd sid='audio' product='cam' />. Pour plus d’informations, consultez <DocLink docId='device/vionyx_webserver/upload-audio-clips' />.
+
+:::
+
+#### Paramètres de l’action webhook
+
+Lorsqu’un résultat de décision d’accès se produit, le système envoie un webhook vers un serveur externe.
+
+<ProdImg src='/img/cam-server/cam-acs-door-add-rule-webhook.png' />
+
+* <Cmd sid='method' product='cam' /> : la méthode de transmission du webhook. Seule la méthode `POST` est prise en charge.
+
+* <Cmd sid='url' product='cam' /> : Saisissez l’URL qui recevra le webhook. Obligatoire.
+
+* <Cmd sid='header' product='cam' /> : définissez les en-têtes HTTP à inclure dans le webhook. Le système ajoute l’en-tête `Content-Type: application/json` par défaut. Cliquez sur <Cmd sid='add_button' product='cam' /> pour ajouter des en-têtes. N’utilisez pas de noms d’en-tête en double. N’utilisez pas de noms d’en-tête réservés par le système.
+
+* <Cmd sid='body' product='cam' /> : Sélectionnez les champs à inclure dans le corps du webhook. Obligatoire. Dans chaque ligne, sélectionnez à gauche les données à envoyer, puis saisissez la clé JSON dans le champ central. Le champ de droite affiche des variables qui prennent des valeurs réelles lorsqu’un événement se produit. Cliquez sur <Cmd sid='add_button' product='cam' /> pour ajouter un champ personnalisé, ou cliquez sur <IcCamTrash title='delete' /> pour le supprimer. La taille maximale du corps est de 64 Ko.
+
+* <Cmd sid='schedule' product='cam' /> : Sélectionnez une planification d’envoi des webhooks. Obligatoire. La valeur par défaut est <Cmd sid='always' product='cam' />.
+
+Pour enregistrer les paramètres, cliquez sur <Cmd sid='apply' product='cam' />.
+
+:::info
+
+* Pour des raisons de sécurité, les valeurs saisies dans l’en-tête et le corps ne s’affichent plus après l’enregistrement. Lors de la modification d’une règle, les valeurs enregistrées sont conservées. Les nouvelles entrées remplacent les valeurs existantes.
+
+* Vérifiez les résultats de livraison des webhooks dans le journal système. Pour plus d’informations, consultez <DocLink docId='device/vionyx_webserver/view-system-logs' />.
+
+:::
+
+#### Paramètres d’action du relais
+
+Lorsqu’une décision d’accès se produit, le système active le relais sélectionné. Utilisez ceci pour intégrer un gyrophare, une sirène ou une serrure auxiliaire.
+
+<ProdImg src='/img/cam-server/cam-acs-door-add-rule-relay.png' />
+
+* <Cmd sid='port' product='cam' /> : Sélectionnez le port de relais à activer. Obligatoire. Les ports de relais utilisés pour les serrures de porte ne peuvent pas être sélectionnés.
+
+* <Cmd sid='open_time' product='cam' /> : Définissez la durée pendant laquelle le relais reste actif. Déplacez le curseur ou saisissez une valeur dans le champ de saisie. Définissez une valeur comprise entre 1 et 120 secondes. Par défaut : 3 secondes.
+
+  * <Cmd sid='keep_until_event_off' product='cam' /> : Sélectionnez cette option pour maintenir le relais actif jusqu’à la fin de l’événement de contrôle d’accès, quelle que soit la durée d’ouverture.
+
+* <Cmd sid='contact_type' product='cam' /> : Sélectionnez le type de contact du relais. Obligatoire. Définissez ce paramètre après avoir sélectionné un port.
+
+  * <Cmd sid='normal_open' product='cam' />: Normalement ouvert, et se ferme lorsque le relais s’active.
+
+  * <Cmd sid='normal_close' product='cam' />: Normalement fermé, et s’ouvre lorsque le relais s’active.
+
+* <Cmd sid='schedule' product='cam' />: Sélectionnez une planification pour déclencher le relais. Obligatoire. La valeur par défaut est <Cmd sid='always' product='cam' />.
+
+Pour enregistrer les paramètres, cliquez sur <Cmd sid='apply' product='cam' />.
+
+:::caution
+
+<Cmd sid='contact_type' product='cam' /> est un paramètre appliqué au port de relais, pas une règle. La modification de <Cmd sid='contact_type' product='cam' /> affiche un message de confirmation. Cliquez sur <Cmd sid='ok' product='cam' /> pour l’appliquer immédiatement à toutes les règles et à toutes les portes qui utilisent le port. La modification de ce paramètre alors que le port est verrouillé ou déverrouillé manuellement inverse la sortie. Une porte verrouillée peut s’ouvrir.
+
+:::
+
+</Step>
+<Step>
+
+### Enregistrer la règle
+
+Après avoir terminé tous les réglages, cliquez sur <Cmd sid='save' product='cam' /> en haut à droite. Le système ajoute les règles enregistrées à la liste des règles de porte et les applique immédiatement.
+
+<ProdImg src='/img/cam-server/cam-acs-door-rule-added-list.png' />
+
+:::info
+
+Créez jusqu’à 20 règles de porte.
+
+:::
+
+</Step>
+</Steps>
+
+## Afficher la liste des règles de porte
+
+La liste des règles de porte affiche les règles enregistrées et la cible de chaque règle.
+
+<ProdImg src='/img/cam-server/cam-acs-door-rule-list-check.png' />
+
+* Saisissez le nom de la règle de porte dans le champ de recherche (<Num num='1' />) pour trouver une règle spécifique.
+
+* Sélectionnez une valeur dans Rows (<Num num='2' />) pour modifier le nombre de règles par page.
+
+* Pour modifier le critère de tri, sélectionnez-en un dans <Cmd sid='sort_by_id' product='cam' />(<Num num='3' />).
+
+Les éléments suivants sont affichés dans la liste des règles de porte.
+
+| Objet | Description |
+| --- | --- |
+| <Cmd sid='column_no' product='cam' /> | Le numéro de la règle. |
+| <Cmd sid='name' product='cam' /> | Le nom de la règle. |
+| <Cmd sid='door' product='cam' /> | La porte à laquelle la règle s’applique. |
+| <Cmd sid='event' product='cam' /> | Le résultat de la décision d’accès avec une ou plusieurs actions activées. S’il existe plusieurs résultats, la liste n’en affiche qu’une partie. |
+| <Cmd sid='schedule' product='cam' /> | La planification appliquée à la règle. |
+| <Cmd sid='on_off' product='cam' /> | Active ou désactive la règle. |
+| <Cmd sid='actions' product='cam' /> | Fournit des commandes pour modifier (<IcCamEdit />) ou supprimer (<IcCamTrash />) la règle. |
+
+{/* TODO(개발자 확인): 목록의 '일정' 열이 동작별 일정 중 무엇을 표시하는지 확인 */}
+
+## Activer/désactiver les règles de porte
+
+Dans la liste des règles de porte, cliquez sur le commutateur dans la colonne <Cmd sid='on_off' product='cam' /> pour activer ou désactiver la règle. Les règles désactivées n’exécutent aucune action lorsqu’un résultat de décision d’accès survient. Utilisez cette option pour mettre une règle en pause sans la supprimer.
+
+<ProdImg src='/img/cam-server/cam-acs-door-rule-list-enable-disable.png' />
+
+## Modifier une règle de porte
+
+1. Dans la liste des règles de porte, cliquez sur le bouton <IcCamEdit title='Edit' /> à l’extrême droite de la règle pour la modifier.
+
+2. Lorsque l’écran <Cmd sid='edit_door_rule' product='cam' /> s’affiche, modifiez les conditions et les actions.
+
+   <ProdImg src='/img/cam-server/cam-acs-door-rule-edit.png' />
+
+3. Pour enregistrer vos modifications, cliquez sur <Cmd sid='save' product='cam' /> dans le coin supérieur droit de l’écran.
+
+## Supprimer une règle de porte
+
+Dans la liste des règles de porte, cliquez sur le bouton <IcCamTrash title='delete' /> à l’extrême droite de la règle pour la supprimer. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='ok' product='cam' />. Les règles supprimées ne peuvent pas être récupérées.

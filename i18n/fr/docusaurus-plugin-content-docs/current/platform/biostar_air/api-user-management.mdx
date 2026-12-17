@@ -1,0 +1,189 @@
+---
+id: api-user-management
+title: Utilisation de l’API de gestion des utilisateurs
+description: Découvrez comment créer, mettre à jour et suspendre des utilisateurs avec l’API BioStar Air, ainsi que le périmètre d’intégration recommandé, et comment utiliser un exemple de code Python qui s’appuie sur l’authentification par clé API.
+---
+
+Après avoir obtenu un jeton d’accès, vous pouvez gérer le cycle de vie des utilisateurs via l’API. Utilisez les points de terminaison pour obtenir, créer, mettre à jour et suspendre des utilisateurs afin d’automatiser la gestion des utilisateurs sur votre site BioStar Air.
+
+:::info
+
+Pour plus d’informations sur l’obtention d’un jeton d’accès, consultez <DocLink docId='platform/biostar_air/api-authentication' />. L’authentification par clé API est recommandée pour les intégrations qui s’exécutent sans intervention humaine.
+
+:::
+
+## Périmètre d’intégration API recommandé {/* #recommended-integration-scope */}
+
+Limitez votre intégration de l’API au périmètre ci-dessous dans la mesure du possible.
+
+* Gestion du cycle de vie des utilisateurs (création/mise à jour/suspension)
+
+* Gestion des identifiants (mobile, carte RF, biométrie)
+
+Permettez aux administrateurs de continuer à utiliser les applications de gestion web et mobiles existantes de BioStar Air pour les éléments suivants :
+
+* Niveaux d'accès
+
+* Plannings
+
+* Paramètres des portes et des périphériques
+
+* Paramètres du site
+
+## Appels de l’API de gestion des utilisateurs {/* #user-management-api-calls */}
+
+Après avoir obtenu un jeton d’accès, utilisez les points de terminaison suivants pour gérer les utilisateurs.
+
+* `getUsers`
+
+* `createUser`
+
+* `updateUser`
+
+* `suspendUsers`
+
+Incluez toujours un jeton Bearer dans l’en-tête `Authorization`.
+
+:::note
+
+* Pour activer un utilisateur, attribuez au moins un type d’identifiant.
+
+  > p. ex., carte RF, mobile, LinkPass
+
+* Un jeton émis avec une clé API utilise la portée d’autorisations (rôle) définie pour cette clé API. Pour créer, mettre à jour ou suspendre des utilisateurs, utilisez une clé API avec le rôle Operator ou supérieur.
+
+:::
+
+## Exemple d’application {/* #sample-application */}
+
+Voici un exemple de code pour une application Python qui suspend en masse des utilisateurs dans un fichier CSV après obtention d’un jeton d’accès au moyen d’une clé API.
+
+**Prérequis**
+
+1. Demandez une clé API à l’administrateur du site. Pour plus d’informations, consultez <DocLink docId='platform/biostar_air/site-api-credentials' />.
+
+2. Définissez la clé d’accès à l’API et la clé secrète en tant que variables d’environnement. Si vous utilisez un hôte autre que l’hôte d’API par défaut (`https://sp-api.airfob.com/v1`), définissez également `BSA_API_HOST`.
+
+   ```bash
+   export BSA_CLIENT_ID="bsa_ac_…"
+   export BSA_CLIENT_SECRET="…"
+   # export BSA_API_HOST="https://sp-e-api.airfob.com/v1"
+   ```
+
+3. Préparez un fichier CSV dont les adresses e-mail des utilisateurs à suspendre se trouvent dans la colonne `email`.
+
+:::caution
+
+Utilisez un hôte dans la même région pour l’émission des jetons et les appels d’API. Un jeton émis dans une région (Global ou EU) est refusé par les API de l’autre région.
+
+:::
+
+```python title='Python'
+import csv
+import os
+import time
+from pathlib import Path
+
+import requests
+
+API_HOST = os.environ.get("BSA_API_HOST", "https://sp-api.airfob.com/v1")
+CLIENT_ID = os.environ["BSA_CLIENT_ID"]          # API Access Key
+CLIENT_SECRET = os.environ["BSA_CLIENT_SECRET"]  # Secret Key
+
+_token = None
+_expires_at = 0
+
+
+def get_access_token():
+    """Return the cached token, or request a new one 60 seconds before it expires."""
+    global _token, _expires_at
+    if _token and time.time() < _expires_at - 60:
+        return _token
+
+    response = requests.post(
+        f"{API_HOST}/oauth/token",
+        json={"client_id": CLIENT_ID, "client_secret": CLIENT_SECRET},
+        timeout=10,
+    )
+    response.raise_for_status()
+    data = response.json()
+
+    _token = data["access_token"]
+    _expires_at = time.time() + data["expires_in"]
+    print(f"✅ Access token issued (role: {data.get('role')}).")
+    return _token
+
+
+def auth_headers():
+    return {"Authorization": f"Bearer {get_access_token()}"}
+
+
+def suspend_users_from_csv(csv_path):
+    if not Path(csv_path).exists():
+        print(f"❌ File not found: {csv_path}")
+        return
+
+    with open(csv_path, newline='', encoding='utf-8-sig') as f:
+        reader = csv.DictReader(f)
+
+        # Normalize headers
+        reader.fieldnames = [field.strip().lower() for field in reader.fieldnames]
+        if 'email' not in reader.fieldnames:
+            print("❌ Missing required 'email' column in CSV.")
+            return
+
+        for row in reader:
+            email = row.get("email")
+            if not email:
+                print("⚠️ Skipping row with missing email.")
+                continue
+
+            # Search user
+            search_resp = requests.post(
+                f"{API_HOST}/users/search",
+                headers=auth_headers(),
+                json={"filters": [{"field": "email", "equals": email}]},
+                timeout=10,
+            )
+            if search_resp.status_code != 200:
+                print(f"❌ Failed to search user {email}: {search_resp.text}")
+                continue
+
+            users = search_resp.json().get("users", [])
+            if not users:
+                print(f"❌ No user found with email: {email}")
+                continue
+
+            user_id = users[0]["id"]
+
+            # Suspend user
+            suspend_resp = requests.post(
+                f"{API_HOST}/users/suspend",
+                headers=auth_headers(),
+                json={
+                    "ids": [user_id],
+                    "certify_by": "none",
+                    "use_site_template": True,
+                },
+                timeout=10,
+            )
+            if suspend_resp.status_code == 200:
+                print(f"✅ Suspended user: {email}")
+            else:
+                print(f"❌ Failed to suspend user {email}: {suspend_resp.text}")
+
+
+def main():
+    csv_path = input("Enter path to CSV file with user emails: ").strip()
+    suspend_users_from_csv(csv_path)
+
+
+if __name__ == "__main__":
+    main()
+```
+
+:::tip
+
+Pour plus d’informations sur la migration d’une intégration existante qui utilise la connexion via un compte administrateur (`login`) vers l’authentification par clé API, consultez <DocLink docId='platform/biostar_air/api-authentication#migrate-from-login' />.
+
+:::

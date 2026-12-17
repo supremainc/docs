@@ -1,0 +1,60 @@
+---
+id: product-specifications
+title: Spécifications du produit
+description: Fournit les principales spécifications du produit, notamment ses dimensions, ses fonctionnalités et ses performances.
+keywords:
+  - Identifiants
+  - Général
+  - Capacité
+  - Interface
+  - Électrique
+  - Dimensions
+---
+
+Fournit les principales spécifications du produit, notamment ses dimensions, ses fonctionnalités et ses performances.
+
+import specs from '@site/static/specs/xpd2_specs.json';
+
+{/* 크리덴셜 */}
+
+<SpecSection data={specs.xpassd2.credentials} />
+
+{/* 일반 */}
+
+<SpecSection data={specs.xpassd2.general} />
+
+{/* 인터페이스 */}
+
+<SpecSection data={specs.xpassd2.interface} />
+
+{/* 전기 규격 */}
+
+<SpecSection data={specs.xpassd2.power} />
+
+<PageBreak />
+
+## Dimensions et poids
+
+<Badge only>XPD2-MDB</Badge>
+
+<Image src='/img/device/xpd2-mdb-dimension.svg' className='none' />
+
+<PageBreak />
+
+<Badge only>XPD2-GDB, XPD2-GKDB</Badge>
+
+<Image src='/img/device/xpd2-gkdb-dimension.svg' className='none' />
+
+---
+
+:::note
+
+<Anno id='anno1'>1)</Anno> La portée de détection RF peut varier en fonction de l’environnement d’installation.
+
+:::
+
+:::info
+
+Les spécifications du produit sont susceptibles d’être modifiées sans préavis afin d’améliorer les performances.
+
+:::

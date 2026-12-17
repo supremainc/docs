@@ -1,0 +1,131 @@
+---
+id: set-ai-advanced
+title: Paramètres avancés
+description: Vous pouvez configurer des options supplémentaires dans les paramètres avancés.
+---
+
+<Include lang='ja'>
+
+Dans les paramètres avancés, vous pouvez définir le type de capture de visage et gérer l’enrôlement automatique des utilisateurs ainsi que les politiques de conservation des utilisateurs enrôlés lors de la reconnaissance faciale.
+
+</Include>
+
+<Xclude lang='ja'>
+
+Dans les paramètres avancés, choisissez de ne capturer que le haut du corps ou le corps entier lors de la capture du visage d’un utilisateur.
+
+</Xclude>
+
+## Paramètre du type de capture de visage
+
+Définissez le type de capture de visage afin de capturer uniquement le haut du corps ou le corps entier. 
+
+1. Cliquez sur le menu <Cmd sid='ai_and_rule_short' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='advanced' product='cam' /> dans la barre latérale gauche.
+
+3. Sélectionnez le type de capture souhaité dans l’option <Cmd sid='shoot_type' product='cam' />, puis cliquez sur <Cmd sid='save' product='cam' />.
+
+<ProdImg src='/img/cam-server/ai-advanced-face-shot-type.png' />
+
+<Include lang='ja'>
+
+## Paramètre d’enrôlement automatique des utilisateurs
+
+Les visages détectés lors d’événements IA peuvent être automatiquement enrôlés en tant qu’utilisateurs. Cette fonctionnalité est réglée par défaut sur le mode d’enrôlement manuel, et vous pouvez passer au mode d’enrôlement automatique selon vos besoins.
+
+:::info
+
+Pour les utilisateurs enrôlés automatiquement, modifiez manuellement des informations telles que le nom d’utilisateur et la description. Pour plus d’informations sur la modification des informations des utilisateurs, consultez <DocLink docId='device/vionyx_webserver/modify-delete-users' />.
+
+:::
+
+### Activer le mode d’enrôlement automatique
+
+1. Cliquez sur le menu <Cmd sid='ai_and_rule_short' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='advanced' product='cam' /> dans la barre latérale gauche.
+
+3. Dans la section <Cmd sid='auto_user_enroll' product='cam' />, cliquez sur le bouton de bascule pour activer le mode d’enrôlement automatique.
+
+<ProdImg src='/img/cam-server/ai-advanced-register-user-auto.png' />
+
+Définissez chaque option comme suit, puis cliquez sur <Cmd sid='save' product='cam' /> pour enregistrer.
+
+:::info
+
+Lorsque vous utilisez le mode <Cmd sid='auto_user_enroll' product='cam' />, les utilisateurs enrôlés avec des photos de faible qualité, comme des images floues, des visages masqués ou des profils de côté, peuvent faire l’objet d’une authentification erronée.
+
+:::
+
+### Paramètre du nombre d’utilisateurs enrôlés automatiquement
+
+Dans l’option <Cmd sid='num_of_auto_enroll_user' product='cam' />, définissez le nombre d’utilisateurs pouvant être enrôlés automatiquement. Faites glisser le curseur ou saisissez directement un nombre dans le champ de saisie.
+
+* La valeur par défaut est de 50 000 utilisateurs, et vous pouvez définir une valeur allant jusqu’à 100 000 utilisateurs.
+
+* Lorsque vous définissez le nombre d’utilisateurs pour l’enrôlement automatique, les utilisateurs enrôlés manuellement ne peuvent être ajoutés que dans la limite du nombre configuré. Par exemple, si le nombre d’utilisateurs configuré est de 50 000, le total des enrôlements automatiques et manuels ne peut atteindre que 50 000 utilisateurs.
+
+:::info
+
+* Si des utilisateurs enrôlés manuellement existent déjà, vous ne pouvez pas augmenter le nombre d’utilisateurs enrôlés automatiquement.
+
+* Lorsque vous diminuez le nombre d’utilisateurs enrôlés automatiquement, les utilisateurs en trop sont automatiquement supprimés en commençant par les plus anciens.
+
+:::
+
+### Paramètre de politique de conservation
+
+Dans l’option <Cmd sid='retention_period' product='cam' />, définissez la politique de conservation pour les utilisateurs inscrits automatiquement. Choisissez comment supprimer les utilisateurs inscrits automatiquement lorsque la limite d’utilisateurs est atteinte.
+
+* <Cmd sid='delete_oldest_when_full' product='cam' /> : Lorsque le nombre d’utilisateurs attribué est dépassé, les utilisateurs inscrits les plus anciens sont automatiquement supprimés en priorité.
+
+### Paramètre de période de conservation
+
+Dans l’option <Cmd sid='retention_period_days' product='cam' />, définissez en jours la période de conservation des utilisateurs inscrits automatiquement. Lorsque la période de conservation expire, les utilisateurs inscrits les plus anciens sont automatiquement supprimés en premier.
+
+* <Cmd sid='disabled' product='cam' /> (par défaut) : Lorsque le nombre d’utilisateurs attribué est dépassé, les utilisateurs inscrits les plus anciens sont automatiquement supprimés en priorité.
+
+* <Cmd>1 day</Cmd>, <Cmd>3 days</Cmd>, <Cmd>7 days</Cmd>, <Cmd>14 days</Cmd>, <Cmd>30 days</Cmd>, <Cmd>90 days</Cmd>, <Cmd>365 days</Cmd> : Supprime automatiquement les utilisateurs inscrits automatiquement à la fin de la période sélectionnée.
+
+:::info
+
+Lorsque vous définissez une période de conservation, dès que la limite d’utilisateurs est atteinte, les utilisateurs les plus anciens sont supprimés immédiatement au lieu d’attendre la fin de la période.
+
+:::
+
+## Afficher et gérer les utilisateurs inscrits automatiquement
+
+### Afficher dans le menu <Cmd sid='people' product='cam' className='normal' />
+
+Les utilisateurs inscrits automatiquement apparaissent dans la liste des utilisateurs du menu <Cmd sid='people' product='cam' />.
+
+* Les identifiants utilisateur sont attribués automatiquement et de manière séquentielle selon l’ordre de reconnaissance faciale.
+
+* La colonne <Cmd sid='description' product='cam' /> affiche <Cmd sid='auto_enroll' product='cam' />, ce qui vous permet de distinguer ces utilisateurs des utilisateurs inscrits manuellement.
+
+* La colonne <Cmd sid='last_updated' product='cam' /> affiche la date et l’heure d’inscription de l’utilisateur.
+
+### Modifier les informations de l’utilisateur
+
+1. Cliquez sur le menu <Cmd sid='people' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur l’utilisateur inscrit automatiquement dans la liste des utilisateurs.
+
+3. Lorsque la fenêtre contextuelle des détails utilisateur s’affiche, modifiez les informations requises.
+
+4. Après avoir modifié les informations de l’utilisateur, cliquez sur <Cmd sid='apply' product='cam' />.
+
+### Consulter les journaux d’authentification faciale et les captures de visage
+
+1. Cliquez sur le menu <Cmd sid='people' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur l’utilisateur inscrit automatiquement dans la liste des utilisateurs.
+
+3. Lorsque la fenêtre contextuelle des détails utilisateur s’affiche, consultez les journaux d’authentification faciale dans la section <Cmd sid='event_logs' product='cam' />.
+
+* Sélectionnez une date pour consulter les journaux d’authentification faciale sur une période donnée.
+
+* Cliquez sur <Cmd sid='face_shot' product='cam' /> dans le journal pour afficher la photo du visage prise au moment de cette authentification.
+
+</Include>

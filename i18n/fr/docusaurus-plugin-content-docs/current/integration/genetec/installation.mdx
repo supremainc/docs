@@ -1,0 +1,216 @@
+---
+id: installation
+title: Installation
+description: Fournit les exigences système minimales et des instructions étape par étape pour installer le plug-in Suprema et ajouter les plug-ins Extractor et Device dans le Genetec Config Tool.
+keywords:
+  - Installation
+  - Plug-in Suprema
+  - Genetec Config Tool
+---
+
+## Architecture système recommandée {/* #recommended-system-architecture */}
+
+<Image src='/img/integration/genetec/recommended-system-architecture.png' alone />
+
+:::info
+
+- Il est recommandé d’utiliser un serveur dédié pour le plugin par tranche de 100 appareils biométriques.
+
+- Un seul **Extractor Plugin** par répertoire principal.
+
+:::
+
+## Recommandations serveur et exigences système
+
+### Appareils autonomes
+
+| Categorie                         | Objet             | 0 à 20 appareils                                                                     | Jusqu’à 100 appareils               | 100+ périphériques                                                                                                                                                                                                                                                                                                                           |
+| --------------------------------- | ----------------- | ------------------------------------------------------------------------------------ | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Recommandation**                |                   | Le serveur existant peut être utilisé (sous réserve d’une évaluation des ressources) | Serveur de plug-in dédié recommandé | Serveur de plug-in supplémentaire requis                                                                                                                                                                                                                                                                                                     |
+| **Configuration système requise** | **OS**            | \>                                                                                   | \>                                  | Microsoft Windows 10 ou version ultérieure (64 bits)                                                                                                                                                                                                                                                                                         |
+| ^                                 | **CPU**           | -                                                                                    | 8 cœurs ou plus                     | Consultation requise                                                                                                                                                                                                                                                                                                                         |
+| ^                                 | **RAM**           | -                                                                                    | 32 Go ou plus                       | Consultation requise                                                                                                                                                                                                                                                                                                                         |
+| ^                                 | **Communication** | \>                                                                                   | \>                                  | Prend en charge le protocole TCP/IP entre les serveurs, les clients et les périphériques.<br/>Prend en charge DHCP ou une adresse IP statique.<br/>Prend en charge la configuration réseau.<br/>Prend en charge le protocole NTP (Network Time Protocol).<br/>Prend en charge HTTPS (SSL) entre le client (navigateur Web) et la plateforme. |
+
+### CS40
+
+| Categorie                         | Objet                               | Maximum    | Remarques                                                                                                                                                                                                                                                                                                                                    |
+| --------------------------------- | ----------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Capacité des périphériques**    | **CS40 par serveur**                | Jusqu’à 60 | Selon une configuration serveur de 8 cœurs CPU et 32 Go de RAM                                                                                                                                                                                                                                                                               |
+| ^                                 | **CS40 par Cloud Link**             | Jusqu’à 30 | -                                                                                                                                                                                                                                                                                                                                            |
+| ^                                 | **Périphériques esclaves par CS40** | Jusqu’à 8  | Lors de l’utilisation de DM20 ou DI24: **Jusqu’à 4**                                                                                                                                                                                                                                                                                         |
+| **Configuration système requise** | **OS**                              | \>         | Microsoft Windows 10 ou version ultérieure (64 bits)                                                                                                                                                                                                                                                                                         |
+| ^                                 | **CPU**                             | \>         | 8 cœurs ou plus                                                                                                                                                                                                                                                                                                                              |
+| ^                                 | **RAM**                             | \>         | 32 Go ou plus                                                                                                                                                                                                                                                                                                                                |
+| ^                                 | **Communication**                   | \>         | Prend en charge le protocole TCP/IP entre les serveurs, les clients et les périphériques.<br/>Prend en charge DHCP ou une adresse IP statique.<br/>Prend en charge la configuration réseau.<br/>Prend en charge le protocole NTP (Network Time Protocol).<br/>Prend en charge HTTPS (SSL) entre le client (navigateur Web) et la plateforme. |
+
+:::caution
+
+Pour un fonctionnement stable, Suprema recommande d’utiliser un serveur dédié pour les plugins Suprema.
+
+Veuillez vous référer aux spécifications du serveur ci-dessous.
+
+:::
+
+## Prérequis
+
+### Spécifications du serveur
+
+Suprema recommande d’utiliser un serveur dédié pour le plugin Suprema afin d’assurer un fonctionnement stable.
+
+- Spécifications recommandées : CPU 8 cœurs / RAM 32 Go ou plus
+
+  <div className='overflow-x col2--20-80'>
+
+  | Échelle de déploiement | Recommandation                                                                                                                         |
+  | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+  | 0 à 20 appareils       | L’installation sur un serveur existant peut être possible, mais une revue des spécifications et des ressources du serveur est requise. |
+  | Jusqu’à 100 appareils  | Serveur de plugins dédié recommandé.                                                                                                   |
+  | Plus de 100 appareils  | Serveur de plugins supplémentaire recommandé.                                                                                          |
+
+  </div>
+
+### Synergis Cloud Link
+
+1. Activation du protocole RIO.
+
+   > `https://[IP Address of Cloud link]/Features/DuiRIO/Enabled/Set?value=true`
+
+2. Recommandé et max. Connexion des appareils.
+
+   <div className='overflow-x table-fixed'>
+
+   | Non. d’utilisateurs | Appareils recommandés par un Cloud Link | Max. Appareils possibles |
+   | ------------------- | --------------------------------------- | ------------------------ |
+   | 20 000 +            | Jusqu’à 40                              | Non recommandé           |
+   | Moins de 10 000     | Jusqu’à 50                              | Jusqu’à 64               |
+
+   </div>
+
+   :::caution
+
+   - Des Cloud Links dédiés aux appareils Suprema sont requis.
+
+   - Il n’est pas recommandé de connecter au Cloud Link des appareils autres que des produits Suprema.
+
+   :::
+
+### Base de données
+
+- La base de données du plug-in (Device et Extractor) est créée automatiquement sur le même serveur SQL que celui du Directory.
+
+  - L’administrateur peut modifier l’emplacement d’installation de la base de données.
+
+  - Prend en charge la sauvegarde/la restauration.
+
+- Le compte SQL doit disposer des autorisations suivantes.
+
+  - Rôles de serveur : db_creator, processadmin, public
+
+  - Rôles de base de données : db_backupoperator, db_datareader, db_datawriter, public
+
+## Dispositif d’enrôlement des empreintes digitales
+
+Pour utiliser un dispositif d’enrôlement d’empreintes digitales de type USB, une installation de pilote distincte est requise.
+
+Veuillez contacter l’équipe Suprema Partner Business Team pour obtenir de l’aide.
+
+## Installation du plugin
+
+1. Exécutez le fichier d’installation (setup.exe) en tant qu’administrateur.
+
+   <Image src='/img/integration/genetec/plugin-installation-setup.png' alone />
+
+2. Cliquez sur **Next**.
+
+   <Image src='/img/integration/genetec/plugin-installation1.png' alone />
+
+3. Définissez le chemin d’installation du plugin Suprema, puis cliquez sur **Next**.
+
+   <Image src='/img/integration/genetec/plugin-installation2.png' alone />
+
+4. Si l’installation est prête, cliquez sur **Next**.
+
+   <Image src='/img/integration/genetec/plugin-installation3.png' alone />
+
+5. L’installation démarrera. Veuillez patienter jusqu’à ce qu’elle se termine correctement.
+
+   <Image src='/img/integration/genetec/plugin-installation4.png' alone />
+
+6. Une fois l’installation terminée, une fenêtre d’invite de commandes s’affichera. Appuyez sur une touche pour fermer la fenêtre.
+
+   <Image src='/img/integration/genetec/plugin-installation-cmd.png' alone />
+
+7. Cliquez sur le bouton **Close**.
+
+   <Image src='/img/integration/genetec/plugin-installation7.png' alone />
+
+8. Appuyez sur une touche pour terminer.
+
+   <Image src='/img/integration/genetec/plugin-installation-cmd.png' alone />
+
+## Ajout du plugin Suprema dans Genetec Config Tool
+
+1. Exécutez Genetec **Config Tool**.
+
+   <Image src='/img/integration/genetec/config-tool.png' alone />
+
+2. Cliquez sur **Plugins** sous **Tasks**.
+
+   <Image src='/img/integration/genetec/config-tool-tasks-plugins.png' width={800} alone />
+
+3. Cliquez sur **Add an entity** sous l’écran **Plugins**, puis sélectionnez **Plugin** dans la liste.
+
+   <Image src='/img/integration/genetec/config-tool-plugin.png' alone />
+
+4. Dans **Select plugin type**, sélectionnez **Suprema Extractor Plugin** et cliquez sur **Next**.
+
+   <Image src='/img/integration/genetec/config-tool-extractor-plugin1.png' width={600} alone />
+
+5. Saisissez le champ **Entity name** et le champ **Entity description**, puis cliquez sur **Next**.
+
+   <Image src='/img/integration/genetec/config-tool-extractor-plugin2.png' width={600} alone />
+
+   :::info
+
+   Le champ **Entity description** est facultatif.
+
+   :::
+
+6. Vérifiez les informations, puis cliquez sur **Create**.
+
+   <Image src='/img/integration/genetec/config-tool-extractor-plugin3.png' width={600} alone />
+
+7. Le **Suprema Extractor Plugin** sera créé. Cliquez sur **Fermer**.
+
+   <Image src='/img/integration/genetec/config-tool-successful.png' width={600} alone />
+
+8. Cliquez sur **Ajouter une entité** dans l’écran **Plugins**, puis sélectionnez **Plugin** dans la liste.
+
+   <Image src='/img/integration/genetec/config-tool-plugin.png' alone />
+
+9. Dans **Sélectionner le type de plugin**, sélectionnez **Suprema Device Plugin** et cliquez sur **Suivant**.
+
+   <Image src='/img/integration/genetec/config-tool-device-plugin1.png' width={600} alone />
+
+10. Saisissez le champ **Entity name** et le champ **Entity description**, puis cliquez sur **Next**.
+
+    <Image src='/img/integration/genetec/config-tool-device-plugin2.png' width={600} alone />
+
+    :::info
+
+    Le champ **Entity description** est facultatif.
+
+    :::
+
+11. Vérifiez les informations, puis cliquez sur **Create**.
+
+    <Image src='/img/integration/genetec/config-tool-device-plugin3.png' width={600} alone />
+
+12. Le **Suprema Device Plugin** sera créé. Cliquez sur **Fermer**.
+
+    <Image src='/img/integration/genetec/config-tool-successful.png' width={600} alone />
+
+13. L’ajout du **Suprema Plugin** est terminé.
+
+    <Image src='/img/integration/genetec/config-tool-add-plugin.png' alone />

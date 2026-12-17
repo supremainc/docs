@@ -1,0 +1,139 @@
+---
+id: getting-started
+title: Premiers pas
+description: Présente les procédures initiales pour commencer à utiliser l’appareil.
+keywords:
+  - Composants
+  - Nom
+  - Fonctionnalité
+  - Câble
+  - Connecteur
+---
+
+Présente les procédures initiales pour commencer à utiliser l’appareil.
+
+## Composants
+
+<Table className='component'>
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-device-im120.svg' className='none' height={300} alone /></Td>
+
+<Td><Image src='/img/device/component-drilling-template-im120.svg' className='none' height={300} alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Module d’entrée</Td>
+
+<Td>Gabarit de perçage</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+<Table className='component'>
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-screws12.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-spacer6.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-diode2.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-quick-guide.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-oss-guide.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Vis de fixation x12</Td>
+
+<Td>Entretoise x6</Td>
+
+<Td>Diode x2</Td>
+
+<Td>Guide de démarrage rapide</Td>
+
+<Td>Guide des logiciels open source</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+{/* 구성품 노트 */}
+import Componentsnote from '../../common/_getting-started-components-note.mdx'
+
+<Componentsnote />
+
+<PageBreak />
+
+{/* 액세서리_함체(ENCR-10) */}
+import Accessoryencr10 from '../../common/_device-encr10-accessory.mdx'
+
+<Accessoryencr10 />
+
+<PageBreak />
+
+## Nom et fonction de chaque élément
+
+<Magnify src='/img/device/name-function-each-part-im120.svg' width='45%' zoomFactor={.4} mgWidth={500} mgHeight={500} alone />
+
+| Non. | Nom |
+| :-: | --- |
+| 1 | Bouton **RESET** |
+| 2 | Bouton **INIT** |
+| 3 | Raccordement **SUPERVISED INPUT (9:11)** |
+| 4 | Raccordement **SUPERVISED INPUT (6:8)** |
+| 5 | Connexion **RELAY 1** |
+| 6 | Raccordement **TAMPER** ou **AUX IN (0:1)** |
+| 7 | Commutateur de résistance de terminaison **RS-485** |
+| 8 | Connexion **RS-485** |
+| 9 | Raccordement **POWER** (12 ou 24 V CC) |
+| 10 | Connexion **RELAY 0** |
+| 11 | Raccordement **SUPERVISED INPUT (3:5)** |
+| 12 | Raccordement **SUPERVISED INPUT (0:2)** |
+
+:::info
+
+* Appuyez sur le bouton **INIT** pendant plus de 2 secondes après avoir initialisé le produit relié à l’appareil, afin de le connecter à un autre appareil.
+
+* Appuyez sur le bouton **RESET** pour redémarrer le produit.
+
+:::
+
+<PageBreak />
+
+### Voyant d’état LED
+
+Vous pouvez vérifier l’état de fonctionnement du produit grâce à la couleur du voyant d’état LED.
+
+| Objet | DEL | Statut |
+| --- | --- | --- |
+| **POWER** | Rouge allumée | Alimentation activée |
+| **STATUS** | Verte allumée | Connecté via une session sécurisée |
+| ^ | Bleue allumée | Non connecté au dispositif maître |
+| ^ | Rose allumée | Mise à jour du micrologiciel en cours |
+| ^ | Jaune allumée | Erreur de communication due à une clé différente ou à une perte de paquets dans OSDP, entraînant une erreur RS-485 |
+| ^ | Bleu ciel allumée | Connecté sans session sécurisée |
+| ^ | Vert clignotant | État d’attente de l’entrée finale pendant l’initialisation de la configuration |
+| ^ | Verte allumée | Initialisation de la configuration terminée |
+| **SUPERVISED INPUT (0~11)** | Rouge allumée | État de réception du signal d’entrée |
+| **RELAY (0, 1)** | Rouge allumée | Fonctionnement du relais |
+| **RS-485 TX** | Orange clignotante | Transmission des données RS-485 en cours |
+| **RS-485 RX** | Vert clignotant | Réception de données RS-485 en cours |
+| **AUX IN (0, 1)** | Orange allumé | Réception du signal AUX en cours |
+| **TAMPER** | Orange allumé | Action anti-sabotage |
+
+<PageBreak />
+
+### Exemple d’installation
+
+Ce produit prend en charge des actions de relais immédiates pour les entrées détectées en temps réel en association avec BioStar X, et peut également effectuer des actions de relais ou enregistrer des données pour les entrées détectées lorsqu’il est déconnecté de l’appareil maître.
+
+Prend en charge 1 canal RS-485 pour la connexion réseau avec l’appareil maître, 12 canaux d’entrée supervisée pour détecter les courts-circuits, les états activé et désactivé, ainsi qu’un relais à 2 canaux, une entrée AUX à 2 canaux et une entrée anti-sabotage à 1 canal.
+
+<Image src='/img/device/installation-example-im120.png' width="80%" className='none' />

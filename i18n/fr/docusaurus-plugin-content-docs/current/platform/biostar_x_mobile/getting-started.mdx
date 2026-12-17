@@ -1,0 +1,135 @@
+---
+id: getting-started
+title: Premiers pas
+description: Ce guide fournit des instructions étape par étape pour télécharger l’application mobile BioStar X sur iOS et Android, puis la connecter au serveur.
+keywords:
+  - BioStar
+  - Téléphone Mobile
+  - Installation
+  - Connecter
+  - Téléchargement
+  - iOS
+  - Android
+---
+
+L’application mobile BioStar X est disponible sur iOS et Android. 
+Installez l’application en suivant les instructions, puis connectez-la au serveur BioStar X.
+
+## Télécharger l’application mobile BioStar X
+
+Téléchargez l’application à l’aide des liens ou des codes QR ci-dessous.
+
+<div className='table--fixed'>
+
+| Plateformes | Lien de téléchargement | QR code |
+| :-: | :-: | :-: |
+| **iOS** | [App Store](https://apps.apple.com/app/biostar-x-mobile/id6741415253) | ![iOS QR Code](/img/mobile/bsx-appstore-qr-code.png) |
+| **Android** | [Google Play](https://play.google.com/store/apps/details?id=com.suprema.biostarmobile) | ![Android QR Code](/img/mobile/bsx-playstore-qr-code.png) |
+
+</div>
+
+## Autorisations de l’application
+
+L’application mobile BioStar X demande les autorisations suivantes lorsque certaines fonctionnalités sont utilisées. Elle ne demande pas d’autorisations lors de l’installation initiale.
+
+| Autorisation | Obligatoire | Objectif |
+| --- | --- | --- |
+| Stockage | Facultatif | Nécessaire pour gérer et charger les images des utilisateurs, telles que celles de la galerie ou du stockage de l’appareil. |
+| Caméra | Facultatif | Utilisé pour capturer des images lors de l’enrôlement des identifiants faciaux et pour l’enregistrement vidéo. |
+| Biométrique | Facultatif | Nécessaire pour une connexion sécurisée à l’aide de l’empreinte digitale ou de l’authentification faciale sur un appareil mobile. |
+
+:::info
+
+Toutes les autorisations sont facultatives, et les utilisateurs peuvent les refuser sans affecter les fonctionnalités de base de l’application.
+
+:::
+
+## Démarrage de l’application et configuration initiale
+
+Au démarrage de l’application, un écran s’affiche pour saisir les informations permettant de se connecter au serveur BioStar X.
+
+<Columns>
+
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-init-setting.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+* <Cmd>BioStar X Server Address</Cmd> : Saisissez l’adresse IP ou le nom de domaine du serveur BioStar X.
+
+* <Cmd>Port</Cmd> : Saisissez le numéro de port du serveur BioStar X. La valeur par défaut est `443`.
+
+* <Cmd>ID</Cmd> / <Cmd>Password</Cmd>: Saisissez votre identifiant et votre mot de passe pour vous connecter au serveur BioStar X.
+
+Après avoir saisi toutes les informations requises, appuyez sur <Cmd>Login</Cmd> pour vous connecter.
+
+:::info
+
+* Pour enregistrer l’identifiant du compte et le mot de passe dans les champs de saisie, cochez la case <Cmd>Remember username and password</Cmd>. L’identifiant et le mot de passe saisis sont automatiquement renseignés lors de la prochaine connexion.
+
+* Pour plus d’informations sur l’adresse IP et le numéro de port du serveur BioStar X, voir <DocLink docId='platform/biostar_x/settings-server-server' />.
+
+:::
+
+</Column>
+</Columns>
+
+## Dépannage de la connexion
+
+Si la connexion échoue, vérifiez les points suivants :
+
+* Vérifiez que l’adresse du serveur BioStar X et le numéro de port sont corrects.
+
+* Vérifiez que l’identifiant du compte et le mot de passe sont corrects.
+
+* Vérifiez si l’appareil mobile et BioStar X sont connectés au réseau.
+
+:::info
+
+L’accès depuis un réseau externe nécessite une adresse IP publique. Sinon, achetez une licence **Remote Access** supplémentaire. Pour plus d’informations, voir <DocLink docId='platform/biostar_x_mobile/before-you-start' />.
+
+:::
+
+## Utiliser l’application
+
+Une fois la connexion réussie, l’écran d’accueil de l’application mobile BioStar X s’affiche. Sur l’écran d’accueil, consultez les utilisateurs enregistrés, les portes, les journaux en temps réel, les journaux d’événements et les alertes. Vous pouvez également accéder au menu latéral et au menu des paramètres.
+
+<Columns>
+
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-home-screen.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+* <IcHamberg title='Hamburger icon' width={20} height={20} />: Ouvre le menu latéral. Dans le menu latéral, modifiez le mot de passe ou déconnectez-vous, et accédez aux menus principaux.
+
+* <IcSet title='Setting icon' width={20} height={20} />: Ouvre le menu des paramètres. Pour plus d’informations sur les paramètres de l’application, voir <DocLink docId='platform/biostar_x_mobile/app-settings' />.
+
+* <Cmd>USER</Cmd>: Consultez la liste des utilisateurs enregistrés et gérez les utilisateurs. Pour plus d’informations sur la gestion des utilisateurs, voir <DocLink docId='platform/biostar_x_mobile/manage-users' />.
+
+* <Cmd>DOOR</Cmd>: Consultez la liste des portes enregistrées et contrôlez-les à distance. Pour plus d’informations sur la gestion des portes, voir <DocLink docId='platform/biostar_x_mobile/manage-doors' />.
+
+* <Cmd>DEVICE</Cmd>: Vérifier l’état des périphériques dans la liste des périphériques enregistrés et déverrouiller à distance les périphériques verrouillés. Pour plus d’informations sur la gestion des périphériques, voir <DocLink docId='platform/biostar_x_mobile/manage-devices' />.
+
+* <Cmd>REAL-TIME LOG</Cmd>: Consultez les journaux d’événements d’accès en temps réel. Pour plus d’informations sur la surveillance des journaux en temps réel, voir <DocLink docId='platform/biostar_x_mobile/view-realtime-log' />.
+
+* <Cmd>EVENT LOG</Cmd>: Afficher tous les journaux d’événements enregistrés sur le serveur BioStar X. Pour plus d’informations sur la recherche de journaux, voir <DocLink docId='platform/biostar_x_mobile/view-past-events' />.
+
+* <Cmd>ROLL CALL</Cmd>: En cas d’urgence, l’utilisateur peut confirmer qu’il est arrivé au point de rassemblement en s’authentifiant sur des périphériques d’entrée ou de sortie à un emplacement prédéfini. La fonctionnalité Roll Call est disponible via une option complémentaire avec une licence **Essential** ou supérieure. Pour plus d’informations sur la fonctionnalité Roll Call, voir <DocLink docId='platform/biostar_x_mobile/start-rollcall' />.
+
+* <Cmd>ALERT</Cmd>: Afficher les alertes relatives aux portes, aux périphériques et au contrôle d’accès avancé. Pour plus d’informations sur les alertes, voir <DocLink docId='platform/biostar_x/settings-alert' />.
+
+* <Cmd>QUICK ACTION</Cmd>: Automatise des procédures de contrôle complexes en cas d’urgence. Exécutez instantanément les actions de plusieurs appareils prédéfinis à l’aide d’un seul bouton afin de réagir rapidement. Vous devez créer les Quick Actions dans l’interface web BioStar X avant de pouvoir les utiliser dans l’application mobile. Pour plus d’informations sur la fonctionnalité **Quick Action**, voir <DocLink docId='platform/biostar_x_mobile/use-quickaction' />.
+
+:::info
+
+Toutes les fonctionnalités sont également accessibles via le menu latéral (<IcHamberg title='Hamburger icon' width={20} height={20} />).
+
+:::
+
+</Column>
+</Columns>

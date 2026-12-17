@@ -1,0 +1,140 @@
+---
+id: view-past-events
+title: Afficher les journaux d’événements passés
+description: Affichez et filtrez les journaux passés pour vérifier l’historique d’accès sur la période et le site souhaités.
+keywords:
+  - Journaux passés
+  - Voir
+  - Filtrage
+---
+
+Affichez les journaux passés pour consulter l’historique d’accès survenu au cours d’une période donnée et à un emplacement spécifique. Filtrez les journaux pour trouver facilement les événements correspondant aux conditions souhaitées.
+
+<Image src='/img/mobile/bsx-mobile-app-past-log.png' width='500px' className='none' alone />
+
+Utilisez la fonction <Cmd>EVENT LOG</Cmd> dans les situations suivantes.
+
+* Consulter l’historique d’accès passé d’un utilisateur spécifique
+
+* Suivre l’historique des événements de sécurité sur une période spécifique
+
+* Auditer et générer des rapports sur le contrôle d’accès
+
+:::note
+
+**Différences par rapport aux journaux en temps réel**
+
+* **Journaux en temps réel** : Surveillez immédiatement les événements en cours. Les journaux en temps réel sont utiles lorsque vous devez comprendre la situation actuelle et réagir immédiatement.
+
+* **Journaux passés** : Recherchez et affichez l’historique des événements sur une période spécifique.
+
+:::
+
+## Afficher les journaux d’événements passés
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-past-log-list.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+Depuis l’écran d’accueil de l’application, appuyez sur <Cmd>EVENT LOG</Cmd>.
+
+* Chaque journal affiche le type d’événement, l’heure, la porte/l’appareil et les informations utilisateur.
+
+* Faites glisser la liste des journaux vers le bas pour l’actualiser et afficher les journaux les plus récents.
+
+  <Image src='/img/mobile/bsx-mobile-app-past-log-refresh.png' width='252px' alone />
+
+:::info
+
+* La date et l’heure affichées dans les journaux suivent les paramètres régionaux du serveur BioStar X. Pour plus d’informations sur les paramètres du format d’affichage de la date et de l’heure dans BioStar X, consultez <DocLink docId='platform/biostar_x/settings-preferences' />.
+
+* Vous pouvez également ouvrir l’écran Event Log en appuyant sur le menu latéral (<IcHamberg title='Hamburger icon' width={20} height={20} />) → <Cmd>Monitoring</Cmd> → <Cmd>Event Log</Cmd>.
+
+:::
+
+</Column>
+</Columns>
+
+## Afficher uniquement des journaux spécifiques
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-past-log-filter.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+Filtrez la liste des journaux pour n’afficher que les journaux liés à un événement, un utilisateur, une porte ou un appareil spécifique. 
+
+1. Appuyez sur <IcAppFilter title='Filter' width='20px' height='20px' /> en haut à droite de l’écran. 
+
+2. Définissez les conditions de filtre suivantes pour n’afficher que les journaux souhaités.
+
+   * <Cmd>Period</Cmd> : Définir la période des événements
+
+   * <Cmd>Time</Cmd>: Définissez l’heure de l’événement
+
+   * <Cmd>Event</Cmd>: Sélectionnez un type d’événement spécifique (par exemple, échec de l’authentification faciale, alarme d’intrusion, et plus encore)
+
+   * <Cmd>User</Cmd>: Sélectionnez un utilisateur spécifique (par exemple, l’historique d’accès d’un utilisateur VIP)
+
+   * <Cmd>Device</Cmd>: Sélectionnez un appareil spécifique (par exemple, un événement provenant d’un appareil de contrôle d’accès spécifique)
+
+   * <Cmd>Door</Cmd>: Sélectionnez une porte spécifique (par exemple, l’entrée principale du premier étage)
+
+3. Pour filtrer la liste des journaux selon les conditions définies, appuyez sur <Cmd>Apply</Cmd>.
+
+:::info
+
+Pour réinitialiser les conditions de filtre, appuyez sur <IcAppFilter title='Filter' width='20px' height='20px' /> → <IcAppReset title='Reset' width='20px' height='20px' /> dans le coin supérieur droit de l’écran.
+
+:::
+
+</Column>
+</Columns>
+
+## Afficher les détails du journal
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-past-log-detail.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+Appuyez sur le journal souhaité dans la liste des journaux pour afficher ses détails.
+
+* <Cmd>Event</Cmd>: Le type d’événement survenu. (p. ex., réussite de l’authentification d’accès, échec de l’authentification d’accès, alarme déclenchée, etc.)
+
+* <Cmd>Description</Cmd>: Une description de l’événement.
+
+* <Cmd>Date et heure</Cmd> : La date et l’heure auxquelles l’événement s’est produit.
+
+* <Cmd>Porte</Cmd> : La porte où l’événement s’est produit.
+
+* <Cmd>Device ID</Cmd>/<Cmd>Device Name</Cmd>: L’ID et le nom de l’appareil où l’événement s’est produit.
+
+* <Cmd>User Group</Cmd>: Le nom du groupe d’utilisateurs qui a déclenché l’événement.
+
+* <Cmd>Utilisateur</Cmd> : L’utilisateur qui a déclenché l’événement.
+
+Appuyez sur les boutons en bas de la fenêtre contextuelle des détails pour effectuer les actions suivantes.
+
+* Appuyez sur <Cmd>COPY LOG</Cmd> pour copier les détails de l’événement dans le presse-papiers.
+
+* Pour fermer la fenêtre contextuelle des détails, appuyez sur <Cmd>OK</Cmd>.
+
+:::info
+
+Si le journal d’événements est lié à une porte, des informations supplémentaires concernant le contrôle de la porte s’affichent dans les détails du journal.
+
+:::
+
+</Column>
+</Columns>

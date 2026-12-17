@@ -1,0 +1,201 @@
+---
+id: wiring-alarm-panel-to-cs20
+title: Câbler la centrale d’alarme au CS-20
+description: Découvrez comment câbler une centrale d’alarme à CoreStation 20 (CS-20) pour l’utiliser dans les zones d’intrusion BioStar Air, et comment choisir un mode de commande adapté à la centrale d’alarme.
+---
+
+Pour armer ou désarmer une centrale d’alarme dans BioStar Air, vous devez d’abord câbler la centrale d’alarme à CoreStation 20 (CS-20). CS-20 envoie des commandes à la centrale d’alarme via un relais d’alarme et lit l’état de la centrale d’alarme via une **entrée supervisée**. CS-20 continue de fonctionner comme contrôleur de porte tout en étant connecté à la centrale d’alarme.
+
+Découvrez comment choisir un mode de commande pour la centrale d’alarme et câbler la centrale en fonction du mode sélectionné. Pour plus d’informations sur la configuration des zones d’intrusion dans BioStar Air après le câblage, consultez <DocLink docId='platform/biostar_air/manage-intrusion-zone' />.
+
+:::caution
+
+* Veillez à consulter le manuel et les spécifications de la centrale d’alarme avant de procéder au câblage. Les noms des borniers d’entrée, les exigences de durée d’impulsion et la manière de configurer les sorties d’état varient selon la centrale d’alarme.
+
+* Coupez l’alimentation de la centrale d’alarme et du CS-20 avant le câblage.
+
+* Comme les méthodes de câblage peuvent varier selon l’environnement d’installation, demandez l’assistance technique auprès d’un distributeur Suprema si nécessaire.
+
+:::
+
+## Avant de commencer {/* #beforeStart */}
+
+Vérifiez les points suivants.
+
+* **Exigences de la centrale d’alarme**
+
+  * Elle doit disposer d’une entrée permettant d’armer et de désarmer la centrale au moyen d’une impulsion de relais à contact sec.
+
+  * Elle doit disposer d’une sortie relais (sortie d’état) indiquant si elle est armée. Configurez la sortie d’état sur la centrale d’alarme. Vous ne pouvez pas configurer la sortie d’état dans BioStar Air.
+
+* **CoreStation 20 (CS-20)** : le CS-20 doit être enregistré sur le site BioStar Air. Pour savoir comment l’enregistrer, consultez <DocLink docId='platform/biostar_air/register-panels' />.
+
+* **Ports à utiliser** : vérifiez quels relais d’alarme et ports d’entrée ne sont pas utilisés sur le CS-20. Les ports déjà utilisés à une autre fin ne peuvent pas être affectés à une zone d’intrusion. Pour l’agencement des borniers du CS-20, consultez le [guide d’installation de CoreStation 20](/device/corestation_20/installation).
+
+## Sélectionnez un mode de commande {/* #selectControlMode */}
+
+CoreStation 20 (CS-20) prend en charge deux modes de commande. Sélectionnez le mode qui correspond à la configuration des entrées de la centrale d’alarme. Les deux modes envoient des commandes via une impulsion de relais à contact sec et vérifient l’état de la centrale d’alarme via une **entrée supervisée** distincte.
+
+<div className='table-fixed'>
+
+| Mode de commande | Quand l’utiliser | Ports CS-20 requis | Panneaux d’alarme pris en charge |
+| --- | --- | --- | --- |
+| <Cmd sid='keyswitch_toggle_relay' product='air' className='normal' /> | Lorsque le panneau d’alarme ne dispose que d’une entrée keyswitch et qu’il bascule entre armé et désarmé à chaque impulsion reçue | 1 relais d’alarme<br />1 **Entrée supervisée** | Bosch Solution 2000<br />Bosch Solution 3000<br />Bosch Solution 4000<br />DSC PowerSeries Neo<br />Texecom Premier Elite 24<br />Ness D8x Deluxe<br />Ness D16x Deluxe |
+| <Cmd sid='dual_relay_arm_disarm' product='air' className='normal' /> | Lorsque le panneau d’alarme dispose d’entrées distinctes pour l’armement et le désarmement | 2 relais d’alarme<br />1 **Entrée supervisée** | Bosch Solution 2000<br />Bosch Solution 3000<br />Bosch Solution 4000 |
+
+</div>
+
+:::info
+
+Certains panneaux d’alarme prennent en charge les deux modes. Vérifiez la configuration d’entrée prise en charge dans le manuel du panneau d’alarme.
+
+:::
+
+## Câblage du relais de basculement par interrupteur à clé {/* #keyswitchToggleRelay */}
+
+Un relais d’alarme sur le CS-20 gère à la fois l’armement et le désarmement. BioStar Air envoie des impulsions via le même relais pour les commandes d’armement et de désarmement, puis vérifie l’état modifié via l’**Entrée supervisée**.
+
+<Image src='/img/air/bsair-cs-20-alarm-panel-wired-keyswitch.png' alone />
+
+<Steps>
+<Step>
+
+### Connecter le relais de commande {/* #keyswitchConnectRelay */}
+
+Connectez un relais d’alarme sur le CS-20 à l’entrée d’armement/désarmement du panneau d’alarme. Le relais fonctionne pendant la durée d’impulsion configurée (de 0,1 à 10 secondes) et envoie un signal d’armement/désarmement.
+
+</Step>
+<Step>
+
+### Connecter la sortie d’état {/* #keyswitchConnectStatus */}
+
+Connectez la sortie du relais d’état du panneau d’alarme à l’**Entrée supervisée** du CS-20. Le relais reste ouvert ou fermé pour indiquer si le panneau d’alarme est armé ou désarmé.
+
+</Step>
+<Step>
+
+### Configurer dans BioStar Air {/* #keyswitchConfigure */}
+
+1. Cliquez sur <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_intrusion_alarm_menu' product='air' /> dans la barre latérale gauche.
+
+2. Cliquez sur <Cmd sid='add_intrusion_zone' product='air' /> dans l’angle supérieur droit de l’écran.
+
+3. Lorsque la fenêtre <Cmd sid='add_intrusion_zone' product='air' /> s’affiche, définissez les paramètres suivants dans la section <Cmd sid='alarm_panel_control' product='air' />.
+
+<Image src='/img/air/bsair-zone-intrusion-alarm-panel-key-switch.png' />
+
+* <Cmd sid='control_mode' product='air' /> : sélectionnez <Cmd sid='keyswitch_toggle_relay' product='air' />.
+
+* <Cmd sid='toggle_relay' product='air' /> : sélectionnez le relais d’alarme connecté à l’étape <Num num='1' />.
+
+* <Cmd sid='pulse_duration' product='air' /> : saisissez la durée d’impulsion requise par la centrale d’alarme, de 0,1 à 10 secondes.
+
+* <Cmd sid='alarm_status_input' product='air' /> : sélectionnez l’**Entrée supervisée** connectée à l’étape <Num num='2' />.
+
+* <Cmd sid='input_state_mapping' product='air' /> : si le relais d’état se ferme lorsque la centrale d’alarme est armée, sélectionnez <Cmd sid='closed_means_armed_no' product='air' />, ou s’il s’ouvre, sélectionnez <Cmd sid='open_means_armed_nc' product='air' />.
+
+:::info
+
+Pour plus d’informations sur l’ajout d’une zone d’intrusion, voir <DocLink docId='platform/biostar_air/manage-intrusion-zone#alarmPanelControl' />.
+
+:::
+
+</Step>
+</Steps>
+
+:::caution
+
+En mode relais à bascule via interrupteur à clé, la centrale d’alarme change d’état à chaque impulsion reçue. Si vous envoyez une commande lorsque l’état de la centrale d’alarme est inconnu, la centrale d’alarme peut faire l’inverse de ce que vous souhaitez. BioStar Air bloque donc l’armement dans ce cas. Si vous ne parvenez pas à déterminer l’état, actionnez la centrale d’alarme manuellement afin que l’**Entrée supervisée** puisse vérifier l’état actuel.
+
+:::
+
+## Câblage à double relais {/* #dualRelay */}
+
+Utilisez deux relais d’alarme sur la CS-20 afin d’envoyer séparément les commandes d’armement et de désarmement. BioStar Air envoie une impulsion au relais correspondant à la commande, puis vérifie le changement d’état via l’**Entrée supervisée**.
+
+<Image src='/img/air/bsair-cs-20-alarm-panel-wired-dual-relay.png' alone />
+
+<Steps>
+<Step>
+
+### Connectez le relais d’armement {/* #dualConnectArmRelay */}
+
+Connectez un relais d’alarme sur la CS-20 à l’entrée d’armement de la centrale d’alarme. Le relais s’active pendant la durée d’impulsion configurée (de 0,1 à 10 secondes) et envoie un signal d’armement.
+
+</Step>
+<Step>
+
+### Connectez le relais de désarmement {/* #dualConnectDisarmRelay */}
+
+Connectez un autre relais d’alarme sur la CS-20 à l’entrée de désarmement de la centrale d’alarme. Le relais s’active pendant la durée d’impulsion configurée (de 0,1 à 10 secondes) et envoie un signal de désarmement.
+
+</Step>
+<Step>
+
+### Connectez la sortie d’état {/* #dualConnectStatus */}
+
+Connectez la sortie du relais d’état du panneau d’alarme à l’**Entrée supervisée** du CS-20. Le relais reste ouvert ou fermé pour indiquer si le panneau d’alarme est armé ou désarmé.
+
+</Step>
+<Step>
+
+### Configurez dans BioStar Air {/* #dualConfigure */}
+
+1. Cliquez sur <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_intrusion_alarm_menu' product='air' /> dans la barre latérale gauche.
+
+2. Cliquez sur <Cmd sid='add_intrusion_zone' product='air' /> dans l’angle supérieur droit de l’écran.
+
+3. Lorsque la fenêtre <Cmd sid='add_intrusion_zone' product='air' /> s’affiche, définissez les paramètres suivants dans la section <Cmd sid='alarm_panel_control' product='air' />.
+
+<Image src='/img/air/bsair-zone-intrusion-alarm-panel-dual-relay.png' />
+
+* <Cmd sid='control_mode' product='air' /> : sélectionnez <Cmd sid='dual_relay_arm_disarm' product='air' />. Cette option est disponible uniquement lorsque le CS-20 dispose de deux relais d’alarme inutilisés.
+
+* <Cmd sid='arm_relay' product='air' /> : Sélectionnez le relais d’alarme que vous avez connecté à l’étape <Num num='1' />.
+
+* <Cmd sid='disarm_relay' product='air' /> : Sélectionnez le relais d’alarme que vous avez connecté à l’étape <Num num='2' />.
+
+* <Cmd sid='pulse_duration' product='air' /> : Saisissez la durée d’impulsion requise par la centrale d’alarme pour chaque relais, de 0,1 à 10 secondes.
+
+* <Cmd sid='alarm_status_input' product='air' /> : Sélectionnez l’**Supervised Input** que vous avez connecté à l’étape <Num num='3' />.
+
+* <Cmd sid='input_state_mapping' product='air' /> : si le relais d’état se ferme lorsque la centrale d’alarme est armée, sélectionnez <Cmd sid='closed_means_armed_no' product='air' />, ou s’il s’ouvre, sélectionnez <Cmd sid='open_means_armed_nc' product='air' />.
+
+:::info
+
+Pour plus d’informations sur l’ajout d’une zone d’intrusion, voir <DocLink docId='platform/biostar_air/manage-intrusion-zone#alarmPanelControl' />.
+
+:::
+
+</Step>
+</Steps>
+
+## Vérifiez le câblage {/* #verifyWiring */}
+
+Après avoir terminé le câblage et la configuration, vérifiez le fonctionnement comme suit.
+
+1. Assurez-vous que la zone d’intrusion <Cmd sid='current_state' product='air' /> dans la liste des zones d’intrusion BioStar Air correspond à l’état réel de la centrale d’alarme.
+
+   <Image src='/img/air/bsair-zone-intrusion-list-alarm-status.png' />
+
+2. Armez la zone d’intrusion et assurez-vous que la centrale d’alarme passe à l’état armé. L’état de la zone d’intrusion doit également passer à <Cmd sid='zone_status_armed' product='air' />.
+
+3. Désarmez la zone d’intrusion et assurez-vous que la centrale d’alarme et l’état de la zone d’intrusion passent tous deux à <Cmd sid='zone_status_disarmed' product='air' />.
+
+:::info
+
+Pour savoir comment armer ou désarmer dans le portail d’administration BioStar Air, voir <DocLink docId='platform/biostar_air/manage-intrusion-zone#armDisarmFromWeb' />.
+
+:::
+
+:::note
+
+**Lorsque l’état ne change pas ou est inversé**
+
+* Si l’état de la zone d’intrusion apparaît à l’opposé de l’état de la centrale d’alarme, inversez le paramètre <Cmd sid='input_state_mapping' product='air' />.
+
+* Si vous envoyez une commande et que la centrale d’alarme ne répond pas, assurez-vous que le câblage des relais et <Cmd sid='pulse_duration' product='air' /> répondent aux exigences de la centrale d’alarme.
+
+* Si la centrale d’alarme répond mais que l’état de la zone d’intrusion ne change pas, vérifiez le câblage de la sortie d’état et les paramètres de sortie d’état de la centrale d’alarme. Si la confirmation d’état ne s’effectue pas dans <Cmd sid='confirmation_timeout' product='air' />, le système considère la demande comme échouée.
+
+:::

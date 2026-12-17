@@ -1,0 +1,348 @@
+---
+id: check-door-status
+title: Vérifier l’état
+description: Surveillez en temps réel l’état des portes, des ascenseurs et du contrôle d’accès avancé. Examinez uniquement les entrées nécessitant une action et intervenez immédiatement.
+---
+
+Surveillez en temps réel l’état des portes, des ascenseurs et du contrôle d’accès avancé afin d’exploiter le système de sécurité de manière fiable. Utilisez les icônes d’état dans <Cmd sid='shell.header.arena' /> pour vérifier d’un coup d’œil les alarmes et les statuts anormaux, et réagir immédiatement aux éléments nécessitant une action.
+
+Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.arena' />, ou sélectionnez <Cmd sid='shell.header.arena' /> dans la liste des raccourcis située dans le coin supérieur gauche de l’écran. Vérifiez l’état de chaque élément dans l’onglet <Cmd sid='arena.tree.door.title' /> de la barre latérale gauche.
+
+## Avant de commencer
+
+Assurez-vous que les appareils connectés à la porte sont correctement configurés. Assurez-vous que l’appareil est connecté au réseau et mis à jour avec la dernière version du micrologiciel. En cas de problème, vérifiez d’abord l’état de l’alimentation de l’appareil et l’état de la connexion réseau.
+
+:::info
+
+* Pour plus d’informations sur l’ajout et la configuration des appareils, voir <DocLink docId='platform/biostar_x/settings-manage-devices' />.
+
+* Pour plus d’informations sur l’ajout et la configuration des portes, voir <DocLink docId='platform/biostar_x/settings-manage-door' />.
+
+* La fonctionnalité <Cmd sid='setting.server.logUploadType' product='2' /> doit être activée pour surveiller ou contrôler l’état des portes. Activez cette fonctionnalité dans la section <Cmd sid='common.general' product='2' /> sous <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.server.server' />.
+
+* La fonctionnalité permettant de connecter des caméras aux portes via le serveur VMS est disponible en option complémentaire avec une licence **Essential** ou supérieure. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+
+:::
+
+## Découvrir la structure arborescente {/* #door-tree-structure */}
+
+La structure arborescente dans l’onglet <Cmd sid='arena.tree.door.title' /> de la barre latérale gauche est organisée comme suit.
+
+import Doortree from './door-tree.json';
+
+<Treeview data={Doortree} />
+
+:::info
+
+* Pour plus d’informations sur l’ajout et la configuration des appareils, voir <DocLink docId='platform/biostar_x/settings-manage-devices' />.
+
+* Pour plus d’informations sur l’ajout et la configuration des portes, voir <DocLink docId='platform/biostar_x/settings-manage-door' />.
+
+* Pour plus d’informations sur l’ajout et la configuration des ascenseurs, consultez <DocLink docId='platform/biostar_x/settings-manage-elevators' />.
+
+* Pour plus d’informations sur les paramètres de contrôle d’accès avancé, consultez <DocLink docId='platform/biostar_x/settings-advanced-ac' />.
+
+* Pour plus d’informations sur l’association des portes et des caméras, consultez <DocLink docId='platform/biostar_x/settings-videos-rule' />.
+
+:::
+
+## Vérifier l’état
+
+### Vérifier les erreurs de connexion et les alarmes {/* #check-the-error-status */}
+
+Vérifiez l’état de la porte ou de l’ascenseur afin de confirmer qu’il fonctionne normalement. Pour connaître l’état de chaque icône, reportez-vous à la section ci-dessous.
+
+<div className='col2--20-80 overflow-x'>
+
+| Icône d’état | Description |
+| :-: | --- |
+| <IcErr width='35px' height='35px' /> | Affiche des états anormaux des appareils, tels que la déconnexion, des erreurs du Multi Communication Server et des erreurs de synchronisation. |
+| <IcAlert width='40px' height='40px' /> | Affiche l’état des alarmes pour les portes, les ascenseurs, le contrôle d’accès avancé et l’analyse vidéo par IA. |
+
+</div>
+
+:::tip
+
+Cliquez sur une icône d’état pour afficher des informations détaillées dans une infobulle. Cliquez sur le lien dans le message d’erreur de l’infobulle pour accéder à la liste des appareils connectés à la porte ou à l’ascenseur.
+
+<Image src='/img/monitoring-door-status-tooltip.png' className='none' />
+
+Cliquez avec le bouton droit sur l’appareil et sélectionnez <Cmd sid='arena.tree.contextMenu.reconnect' /> ou <Cmd sid='arena.tree.contextMenu.reboot' />.
+
+<Image src='/img/monitoring-door-status-tooltip-device.png' />
+
+:::
+
+:::info
+
+* Vous pouvez configurer des alarmes de porte ou d’ascenseur dans les paramètres suivants.
+
+  * [Paramètres d’alarme de porte](settings-door-add#alarm)
+
+  * [Paramètres d’alarme d’ascenseur](settings-elevators-add#alarm)
+
+  * [Paramètres du contrôle d’accès avancé](settings-advanced-ac)
+
+* Dans les règles vidéo, vous pouvez configurer des alarmes en associant une porte et une caméra. Pour plus d’informations sur la configuration des règles vidéo, consultez <DocLink docId='platform/biostar_x/settings-videos-rule' />.
+
+* Lorsqu’il est intégré à un serveur VMS, vous pouvez également envoyer à **BioStar X** des alarmes d’événements IA pour la vidéo. Pour plus d’informations, consultez le manuel du serveur VMS.
+
+* Pour plus d’informations sur l’acquittement des alarmes, consultez <DocLink docId='platform/biostar_x/monitoring-event#acknowledge-alarm-and-record-action' />.
+
+:::
+
+### Vérifier les alarmes dans le panneau d’aperçu {/* #check-alarm-in-preview */}
+
+Dans l’onglet <Cmd sid='arena.eventTable.door' />, sélectionnez une entrée de porte, d’ascenseur ou de contrôle d’accès avancé comportant une icône d’alarme (<IcAlert width='20px' height='20px' />). Consultez les détails de l’alarme en haut du panneau d’aperçu dans le volet droit. Pour les portes et les ascenseurs, le haut du panneau affiche également un état anormal (<IcErr width='20px' height='20px' />).
+
+<Image src='/img/biostarx-monitoring-door-alarm-banner.png' />
+
+Une bannière en haut du panneau affiche les détails de l’état actuel, tels que le nom de l’alarme et l’heure de survenue, et propose des boutons pour exécuter les actions appropriées.
+
+:::info
+
+* Même si plusieurs alarmes surviennent en même temps, la bannière n’affiche que l’alarme la plus récente.
+
+* Pour les portes ou les ascenseurs, les alarmes qui surviennent lorsque l’appareil est déconnecté affichent uniquement le type d’alarme, sans horodatage.
+
+* Les boutons de la bannière varient selon le type d’alarme, et en cliquant sur un bouton, vous pouvez effectuer l’action appropriée pour l’alarme.
+
+* Les fonctionnalités de contrôle des portes, telles que le verrouillage et le déverrouillage, restent disponibles pendant l’affichage d’une alarme. Pour plus d’informations sur le contrôle des portes, voir <DocLink docId='platform/biostar_x/control-door' />.
+
+:::
+
+### Afficher les entrées nécessitant une intervention {/* #checkAttentionFilter */}
+
+Vous pouvez afficher, en un seul endroit, uniquement les portes et les ascenseurs qui nécessitent une action. Cliquez sur <Cmd sid='arena.tree.door.entitiesNeedAttention' /> dans la barre latérale gauche. Vous pouvez vérifier l’état des portes et des ascenseurs et intervenir immédiatement sur les appareils présentant des problèmes.
+
+<Image src='/img/biostarx-monitoring-door-attention-filter.png' />
+
+:::info
+
+Pour plus d’informations sur les situations dans lesquelles les portes et les ascenseurs sont signalés comme nécessitant une attention, voir <DocLink inner='#check-the-attention-criteria' />.
+
+:::
+
+### Critères nécessitant une intervention {/* #check-the-attention-criteria */}
+
+#### Porte
+
+Une porte requiert une intervention si l’une des conditions ci-dessous s’applique.
+
+##### Changement de mode de la porte
+
+Cela inclut les portes verrouillées ou déverrouillées par un administrateur, un horaire ou une situation d’urgence.
+
+<div className='overflow-x'>
+
+| Motif | Indicateur d’état |
+| --- | --- |
+| Opération manuelle par un administrateur | <Cmd sid='arena.preview.door.operatorLocked' /> / <Cmd sid='arena.preview.door.operatorUnlocked' /> |
+| Planning | <Cmd sid='arena.preview.door.scheduleLocked' /> / <Cmd sid='arena.preview.door.scheduleUnlocked' /> |
+| Urgence | <Cmd sid='arena.preview.door.emergencyLocked' /> / <Cmd sid='arena.preview.door.emergencyUnlocked' /> |
+
+</div>
+
+##### Alarme
+
+Si une alarme reste non acquittée, le système la signale comme nécessitant une attention. Les alarmes d’ouverture forcée, de porte maintenue ouverte et d’anti-passback sont classées comme des alarmes, et non comme des statuts anormaux.
+
+<div className='overflow-x'>
+
+| Type d’alarme | Description |
+| --- | --- |
+| Ouverture forcée de porte | Porte forcée sans déverrouillage |
+| Porte maintenue ouverte trop longtemps | La porte reste ouverte plus longtemps que la durée définie |
+| Alarme anti-passback (APB) | Règle anti-passback violée |
+| Alarme anti-passback temporisée | Règle anti-passback temporelle violée |
+| Alarme de contournement du verrouillage | Déverrouillée par authentification par carte de contournement du verrouillage alors qu’elle était verrouillée (verrouillée par un administrateur ou par verrouillage programmé) |
+| Alarme d’analyse vidéo par IA | Alarmes basées sur l’analyse vidéo, telles que le passage en fraude, le stationnement prolongé, l’intrusion, les chutes et les objets abandonnés |
+
+</div>
+
+##### Statut anormal
+
+Le système le détermine en fonction de l’état de connexion des appareils connectés à la porte.
+
+<div className='overflow-x'>
+
+| Type de statut anormal | Description |
+| --- | --- |
+| Déconnecté | L’appareil est déconnecté du réseau |
+| Erreur de synchronisation | Connecté, mais les données ne sont pas synchronisées |
+| Erreur du Multi Communications Server | Une erreur s’est produite sur le Multi Communications Server de l’appareil |
+
+</div>
+
+:::info
+
+* Le filtre <Cmd sid='arena.tree.door.entitiesNeedAttention' /> inclut le verrouillage de l’appareil et le blocage dû à des échecs d’authentification consécutifs (Auth Fail Lockout), en plus des statuts anormaux ci-dessus.
+
+* Si une alarme et un état anormal se produisent en même temps, les deux icônes apparaissent sur la même ligne, sans que l’une recouvre l’autre. 
+
+* Les états anormaux des appareils enfants sont remontés au nœud de porte parent ; la hiérarchie indique donc où se produit le problème, même lorsque le filtre est activé.
+
+:::
+
+#### Ascenseur
+
+Les ascenseurs sont évalués dans les mêmes conditions que les portes. Cependant, les conditions de statut anormal et d’alarme diffèrent comme suit.
+
+* **Changement de mode** : identique aux portes. Le système signale l’ascenseur comme nécessitant une attention lorsqu’un administrateur, une programmation ou une situation d’urgence le verrouille ou le déverrouille.
+
+* **État anormal** : utilise les mêmes critères que les portes. Toutefois, les ascenseurs ne disposent pas des états « forcé ouvert » ou « ouvert trop longtemps » ; ils sont donc exclus de l’évaluation.
+
+* **Alarme** : les ascenseurs disposent d’alarmes dédiées qui diffèrent des alarmes de porte. Voir ci-dessous.
+
+  <div className='overflow-x'>
+
+  | Type d’alarme | Description |
+  | --- | --- |
+  | Alarme d’ascenseur déclenchée | Alarme d’ascenseur active |
+  | Alarme d’entrée d’ascenseur | Alarme déclenchée par un signal d’entrée externe |
+  | Alarme de déverrouillage de tous les étages de l’ascenseur | Tous les étages déverrouillés de force |
+
+  </div>
+
+:::info
+
+* Les étages apparaissent comme des nœuds indépendants sous le nœud de l’ascenseur, et chaque étage n’a qu’un statut verrouillé (<IcElevClose />) ou déverrouillé (<IcElevOpen />). 
+
+* Les alarmes et les statuts anormaux s’affichent sur le nœud parent de l’ascenseur, pas sur les étages. Lorsque vous développez l’ascenseur, seuls les étages qui nécessitent une action s’affichent et les étages normaux sont masqués.
+
+:::
+
+#### Contrôle d’accès avancé
+
+Les entrées du groupe de contrôle d’accès avancé (anti-passback, alarme incendie, intrusion, rassemblement, limite d’occupation et interverrouillage) sont également prises en compte pour déterminer si une action est requise. Toutefois, contrairement aux portes ou aux ascenseurs, les changements de mode et les critères d’état anormal ne s’appliquent pas, et l’élément s’affiche comme nécessitant une action si une alarme reste non acquittée.
+
+<div className='overflow-x'>
+
+| Type d’alarme | Description |
+| --- | --- |
+| Alarme anti-passback (APB) | Règle anti-passback violée |
+| Alarme Incendie | Alarme déclenchée par la détection d’un incendie |
+| Alarme de verrouillage programmé | Alarme déclenchée alors que le verrouillage programmé est activé |
+| Alarme d’intrusion | Alarme déclenchée par la détection d’intrusion |
+| Alarme d’interverrouillage | Violation de la règle d’interverrouillage |
+| Alarme de muster | Alarme déclenchée pendant un événement de muster |
+
+</div>
+
+:::info
+
+* Les statuts « Armé » et « Désactivé » ne sont pas affichés comme nécessitant une action. En effet, « Armé » signifie que le système de sécurité fonctionne normalement, et « Désactivé » signifie qu’il est intentionnellement désactivé.
+
+* Chaque entrée apparaît directement sous le groupe de contrôle d’accès avancé, et les portes ne s’affichent pas en dessous. Seules les entrées nécessitant une action restent dans l’arborescence et, s’il n’y en a aucune, le groupe de contrôle d’accès avancé est supprimé de l’arborescence.
+
+:::
+
+### Vérifier l’état de la porte {/* #check-the-door-status */}
+
+Vérifiez si la porte est fermée, ouverte ou dans un état anormal. Pour l’état de la porte, voir ce qui suit.
+
+<div className='col2--20-80 overflow-x'>
+
+| Icône d’état | Description |
+| :-: | --- |
+| <IcDoorClose width='auto' height='35px' /> | La porte est fermée. |
+| <IcDoorOpen width='auto' height='35px' /> | La porte est déverrouillée. |
+| <IcDoorAlarm width='auto' height='35px' /> | Le capteur de porte n’est pas configuré. |
+
+</div>
+
+### Vérifier l’état du verrouillage de la porte {/* #check-the-door-lock */}
+
+Vérifiez l’état du verrouillage de la porte en consultant l’état du relais de porte. Pour l’état du relais de porte, voir ce qui suit.
+
+<div className='col2--20-80 overflow-x'>
+
+| Icône d’état | Description |
+| :-: | --- |
+| <IcRelayLock width='auto' height='35px' /> | La porte est verrouillée. |
+| <IcFixedLock width='auto' height='35px' /> | La porte est verrouillée avec l’option <Cmd sid='arena.tree.contextMenu.lockTimed' /> ou <Cmd sid='arena.tree.contextMenu.lockPermanent' />. |
+| <IcRelayUnlock width='auto' height='40px' /> | La porte est déverrouillée. |
+| <IcFixedUnlock width='auto' height='40px' /> | La porte est déverrouillée avec l’option <Cmd sid='arena.tree.contextMenu.lockTimed' /> ou <Cmd sid='arena.tree.contextMenu.lockPermanent' />. |
+
+</div>
+
+:::info
+
+Pour plus d’informations sur les options de contrôle des portes, voir <DocLink docId='platform/biostar_x/control-door#door-open' />.
+
+:::
+
+### Vérifier l’état de la caméra {/* #check-the-camera-status */}
+
+Vérifiez l’état de la caméra afin de vous assurer qu’elle fonctionne normalement. Pour l’état de la caméra, voir ce qui suit.
+
+<div className='col2--20-80 overflow-x'>
+
+| Icône d’état | Description |
+| :-: | --- |
+| <IcCamOk width='auto' height='35px'/> | La caméra est connectée. |
+| <IcCamFail width='auto' height='35px'/> | La caméra est éteinte ou déconnectée. |
+
+</div>
+
+:::info
+
+* Si la caméra associée à la porte n’est pas visible, vérifiez les autorisations du groupe de caméras. Si un administrateur disposant d’autorisations personnalisées n’a pas défini les autorisations de groupe de caméras, il est possible que les caméras n’apparaissent pas. Pour plus d’informations sur la définition des autorisations de groupe de caméras, consultez <DocLink docId='platform/biostar_x/settings-videos-camera#addCameraPermission' />.
+
+* Pour lier une porte et une caméra, ajoutez une règle vidéo. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-videos-rule' />.
+
+:::
+
+### Vérifier l’état d’armement {/* #check-the-security-status */}
+
+Vous pouvez vérifier l’état d’armement de la porte ou des paramètres de contrôle d’accès avancé. 
+
+<div className='col2--20-80 overflow-x'>
+
+| Icône d’état | Description |
+| :-: | --- |
+| <IcArm width='auto' height='35px'/> | La porte est armée. |
+| <IcDisarm width='auto' height='35px'/> | La porte est désarmée. |
+
+</div>
+
+:::info
+
+L’état d’armement s’affiche uniquement lorsque la porte est configurée sur **Armed**. Pour plus d’informations sur les paramètres d’alarme d’intrusion, consultez <DocLink docId='platform/biostar_x/settings-advanced-ac-intrusion-alarm' />.
+
+:::
+
+### Vérifier l’état de l’ascenseur
+
+Vérifiez l’état du contrôle d’accès aux étages via l’ascenseur.
+
+<div className='col2--20-80 overflow-x'>
+
+| Icône d’état | Description |
+| :-: | --- |
+| <IcElevClose width='auto' height='35px'/> | L’étage correspondant est verrouillé via l’ascenseur. |
+| <IcElevOpen width='auto' height='35px'/> | L’étage correspondant est déverrouillé via l’ascenseur. |
+
+</div>
+
+## Développer ou réduire la liste des groupes
+
+Un groupe de niveau supérieur ou un sous-groupe permet de développer ou de réduire la liste. 
+
+<Image src='/img/biostarx-monitoring-group-expand-collapse.png' />
+
+### Groupe de niveau supérieur
+
+1. Dans l’onglet <Cmd sid='arena.tree.door.title' />, sélectionnez <Cmd sid='arena.tree.door.allDoorGroups' />, <Cmd sid='arena.tree.door.allElevatorGroups' /> ou <Cmd sid='arena.tree.door.allZones' />, puis cliquez avec le bouton droit.
+
+2. Choisissez <Cmd sid='arena.tree.expandAll' /> ou <Cmd sid='arena.tree.collapseAll' /> dans le menu contextuel. 
+
+Toutes les sous-listes se développent ou se réduisent en fonction du groupe de niveau supérieur sélectionné.
+
+### Sous-groupe
+
+1. Pour développer ou réduire la liste des sous-groupes dans chaque groupe de niveau supérieur, sélectionnez le sous-groupe et cliquez avec le bouton droit. 
+
+2. Sélectionnez l’option <Cmd sid='arena.tree.contextMenu.expandBelow' /> ou <Cmd sid='arena.tree.contextMenu.collapseBelow' /> dans le menu contextuel. 
+
+La liste du sous-groupe sélectionné se déploie ou se replie.

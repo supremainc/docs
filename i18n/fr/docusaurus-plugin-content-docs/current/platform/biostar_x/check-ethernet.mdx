@@ -1,0 +1,174 @@
+---
+id: check-ethernet
+title: Vérifier la priorité réseau
+description: Découvrez comment vérifier et définir la priorité réseau du serveur avant d’installer BioStar X.
+keywords:
+  - Réseau
+  - BioStar
+---
+
+Découvrez comment vérifier et définir la priorité réseau du serveur avant d’installer **BioStar X**.
+
+## Quand est-ce nécessaire ?
+
+Vous devez vérifier et définir la priorité réseau dans les situations suivantes.
+
+* Lorsque deux adaptateurs réseau (cartes LAN) ou plus sont installés sur le serveur
+
+* Lorsqu’un adaptateur réseau spécifique doit être utilisé pour le service **BioStar X**
+
+* Lorsque vous devez éviter des problèmes de connexion réseau après l’installation de **BioStar X**
+
+:::info
+
+Si aucune des situations ci-dessus ne s’applique, vous n’avez pas besoin de modifier la priorité réseau. Ignorez cette étape et poursuivez l’installation de **BioStar X**. Pour plus d’informations sur l’installation de **BioStar X**, consultez <DocLink docId='platform/biostar_x/express-install' />.
+
+:::
+
+:::warning
+
+Lors de l’installation de **BioStar X**, l’adaptateur réseau dont la valeur de métrique réseau est la plus faible (priorité la plus élevée) est automatiquement sélectionné. Comme il peut être difficile de modifier ce paramètre après l’installation, **assurez-vous de vérifier et d’ajuster la priorité réseau avant l’installation**.
+
+:::
+
+## Vérifier la priorité réseau
+
+### Vérifier dans l’invite de commandes
+
+1. Pour ouvrir **l’invite de commandes**, recherchez `cmd` dans le menu **Démarrer**.
+
+2. Saisissez la commande suivante.
+
+   ```cmd
+   route print
+   ```
+
+3. Dans la sortie, recherchez les entrées de la section **IPv4 Route Table** où **Network Destination** est `0.0.0.0`.
+
+4. Vérifiez la valeur dans la colonne **Metric**. **Plus la valeur est faible, plus la priorité est élevée**.
+
+<PageBreak />
+
+**Exemple de sortie :**
+
+<Image src='/img/common/biostarx-install-check-network-cmd.png' alone />
+
+Dans l’exemple ci-dessus, l’interface `192.168.40.123` a une valeur de métrique de **20** ; elle a donc une priorité plus élevée.
+
+### Vérifier les informations de l’adaptateur réseau
+
+Vérifiez à quel adaptateur réseau correspond chaque interface.
+
+1. Dans la fenêtre **Invite de commandes**, saisissez la commande ci-dessous.
+
+   ```cmd
+   ipconfig /all
+   ```
+
+2. Faites correspondre l’**adresse IPv4** de chaque adaptateur réseau avec l’adresse **Gateway** vérifiée précédemment afin d’identifier l’adaptateur.
+
+<PageBreak />
+
+## Modifier la priorité réseau
+
+Pour augmenter la priorité de l’adaptateur réseau sélectionné, suivez ces étapes.
+
+:::info
+
+Ces étapes sont basées sur Windows 11. L’emplacement des menus peut varier selon votre version de Windows.
+
+:::
+
+<Steps>
+<Step>
+
+### Ouvrir les paramètres réseau
+
+1. Dans le menu **Démarrer**, saisissez **Afficher les connexions réseau**.
+
+   <Image src='/img/biostarx-install-check-start-network-search.png' />
+
+2. Cliquez sur **Afficher les connexions réseau** dans les résultats de recherche.
+
+3. Double-cliquez sur l’adaptateur connecté à Internet dans la liste.
+
+   <Image src='/img/biostarx-install-check-control-network-connections.png' />
+
+</Step>
+<Step>
+
+### Ouvrir les options de l’adaptateur
+
+1. Lorsque la fenêtre **État Ethernet** s’affiche, cliquez sur **Propriétés**.
+
+   <Image src='/img/biostarx-install-check-ethernet-status.png' />
+
+2. Lorsque la fenêtre Propriétés Ethernet s’affiche, sélectionnez <b>Protocole Internet version 4 (TCP/IPv4)</b> dans la liste.
+
+   <Image src='/img/biostarx-install-check-ethernet-properties.png' />
+
+3. Cliquez sur **Propriétés**.
+
+4. Lorsque la fenêtre **Propriétés de Protocole Internet version 4 (TCP/IPv4)** s’affiche, cliquez sur **Avancé**.
+
+   <Image src='/img/biostarx-install-check-protocol-properties.png' />
+
+</Step>
+<Step>
+
+### Paramètres de la métrique
+
+1. Décochez la case **Métrique automatique**.
+
+   <Image src='/img/biostarx-install-check-set-metrics.png' />
+
+2. Saisissez la valeur à utiliser dans le champ **Métrique de l’interface**.
+
+   * Pour obtenir la priorité la plus élevée, saisissez `1`.
+
+   * Pour avoir une priorité plus élevée que les autres adaptateurs, saisissez un nombre inférieur aux valeurs de métrique des autres adaptateurs.
+
+3. Pour enregistrer les paramètres et fermer toutes les fenêtres, cliquez sur **OK**.
+
+:::info
+
+Le champ **Métrique de l’interface** accepte des valeurs de `1` à `9999`. Les valeurs les plus faibles ont la priorité la plus élevée.
+
+:::
+
+</Step>
+<Step>
+
+### Vérifier les paramètres
+
+1. Rouvrez **l’invite de commandes** et exécutez la commande `route print`.
+
+2. Vérifiez si la valeur de la métrique a changé.
+
+</Step>
+</Steps>
+
+## Dépannage
+
+* Si le paramètre ne s’applique pas, redémarrez l’ordinateur ou désactivez puis réactivez l’adaptateur réseau.
+
+* Si la connexion réseau est perdue, rétablissez les paramètres d’origine et cochez à nouveau la case **Métrique automatique**. Contactez l’administrateur réseau pour vérifier les paramètres corrects.
+
+:::info
+
+Si vous devez modifier les paramètres réseau après l’installation de **BioStar X**, vous devez désinstaller complètement le programme, puis le réinstaller.
+
+:::
+
+<NextStep>
+<NextItem to='express-install'>
+
+Découvrez comment utiliser **Express Installation** pour les nouveaux utilisateurs.
+
+</NextItem>
+<NextItem to='custom-install'>
+
+Apprenez comment effectuer une installation personnalisée qui utilise une base de données que vous avez déjà installée.
+
+</NextItem>
+</NextStep>

@@ -1,0 +1,262 @@
+---
+id: master-admin
+title: Introduction à la fonctionnalité Master Admin et guide de configuration
+description: Fournit un guide de configuration du Master Admin, qui renforce la sécurité de l’appareil en consolidant les autorisations administrateur.
+heading_className: ce--only
+keywords:
+  - Administrateur Principal
+  - CE RED
+  - Administrateur Principal
+  - CE
+  - EU
+---
+
+:::caution
+
+La fonctionnalité <Cmd sid="ui_128" product='dev' /> est disponible uniquement sur les **produits CE** prenant en charge une interface utilisateur via l’écran LCD.
+
+:::
+
+La fonctionnalité <Cmd sid="ui_128" product='dev' /> est conçue pour **renforcer les privilèges globaux des administrateurs**, **améliorer la sécurité de l’appareil** et **empêcher les accès non autorisés ainsi que les modifications des paramètres**.<br/>Cette fonctionnalité s’applique uniquement aux **produits CE** destinés à la région UE, et **l’enrôlement du Master Admin est requis** sur les **produits CE**. Seul le Master Admin enrôlé peut accéder au menu d’administration et modifier les paramètres de l’appareil.
+
+:::info
+
+* Cette fonctionnalité est une politique obligatoire introduite pour renforcer la sécurité des **produits CE** dans la région UE ; elle n’est pas prise en charge sur les **produits Global (Non-CE)**.
+
+* Le Master Admin ne peut pas être supprimé directement et n’est **supprimé que via une réinitialisation d’usine**.
+
+:::
+
+## Politique de prise en charge du Master Admin <Badge only>Produits CE vs Produits Global (non-CE)</Badge> {#master-admin-support-policy}
+
+La fonctionnalité <Cmd sid="ui_128" product='dev' /> est activée uniquement sur les <Cmd>produits CE avec une étiquette portant le marquage CE</Cmd>.
+
+:::note
+
+Utilisez l’autocollant sur l’étiquette arrière pour identifier les **produits CE** et les **produits Global (non-CE)**. Le fonctionnement de la fonctionnalité diffère comme suit.
+
+* **Produits CE** : marquage CE présent
+
+* **Produits Global (non-CE)** : marquage CE absent
+
+:::
+
+<Table>
+<Tbody>
+<Row>
+<Th>Catégorie</Th>
+<Th>Produits CE</Th>
+<Th>Produits Global (non-CE)</Th>
+</Row>
+<Row>
+<Td><Cmd sid="ui_128" product='dev' /></Td>
+<Td>Activé (ne peut pas être désactivé)</Td>
+<Td>Non pris en charge</Td>
+</Row>
+<Row>
+<Td><Cmd sid="ui_073" product='dev' /></Td>
+<Td>Requis</Td>
+<Td>Non pris en charge</Td>
+</Row>
+<Row>
+<Td>**Longueur minimale du code PIN**</Td>
+<Td>Au moins 8 chiffres</Td>
+<Td>Au moins 4 chiffres</Td>
+</Row>
+</Tbody>
+</Table>
+
+:::note
+
+Lorsqu’il est connecté à BioStar X (ou BioStar 2), le paramètre Master Admin change selon la prise en charge de l’appareil, et l’activation du menu Admin 2-step Authentication se synchronise automatiquement.
+
+:::
+
+## Produits pris en charge pour le Master Admin
+
+<Table className='component'>
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/how-to/BioStation 3 Max-Front.png' className='none' alone width='180px'/></Td>
+
+<Td><Image src='/img/how-to/BioStation 3-Front.png' className='none' alone width='90px'/></Td>
+
+<Td><Image src='/img/how-to/BioStation 2a-front.png' className='none' alone width='170px' /></Td>
+
+<Td><Image src='/img/how-to/BioLite N2-Front.png' className='none' alone width='90px' /></Td>
+
+<Td><Image src='/img/how-to/X-Station 2-Front.png' className='none' alone width='270px' /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>**BioStation 3 Max** <Badge only>Produits CE</Badge><br/>Firmware v1.0.0 ou ultérieure</Td>
+
+<Td>**BioStation 3** <Badge only>Produits CE</Badge><br/>Firmware v1.4.0 ou ultérieure</Td>
+
+<Td>**BioStation 2a** <Badge only>Produits CE</Badge><br/>Firmware v1.2.0 ou ultérieure</Td>
+
+<Td>**BioLite N2** <Badge only>Produits CE</Badge><br/>Firmware v1.7.0 ou ultérieure</Td>
+
+<Td>**X-Station 2** <Badge only>Produits CE</Badge><br/>Firmware v1.4.0 ou ultérieure</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+## Logique de fonctionnement lors de la mise à niveau du firmware {#firmware-upgrade-logic}
+
+Lorsque vous mettez à niveau le firmware d’un appareil existant, la prise en charge de <Cmd sid="ui_128" product='dev' /> et <Cmd sid="ui_073" product='dev' /> peut varier selon la combinaison entre la **version avant mise à niveau** et la **version cible**.
+
+:::note
+
+Pour les détails de prise en charge par version, contactez le support technique de Suprema à l’adresse CS@suprema.co.kr.
+
+:::
+
+## Nouvel appareil <Badge only>Produits CE</Badge>
+
+Sur un nouvel appareil pour les produits CE, vous devez enrôler <Cmd sid="ui_128" product='dev' /> dès le départ. Si vous ne l’enrôlez pas, l’utilisation de l’appareil est restreinte.
+
+:::info
+
+* Lors du premier démarrage, l’écran d’enrôlement <Cmd sid="ui_128" product='dev' /> apparaît. Si vous ne terminez pas l’enrôlement, vous ne pouvez pas passer à l’écran suivant.
+
+* Même si vous vous connectez à BioStar X et assignez un administrateur général pour l’appareil, vous devez enrôler <Cmd sid="ui_128" product='dev' /> directement sur l’appareil pour utiliser toutes les fonctionnalités.
+
+* Les nouveaux appareils ne peuvent pas rétrograder le firmware.
+
+:::
+
+### Enregistrer l’administrateur principal
+
+1. Au premier démarrage d’un nouvel appareil, l’écran d’enrôlement <Cmd sid="ui_128" product='dev' /> s’affiche.
+
+   <Image src='/img/how-to/setting-master-admin-1.png' caption width='300px' />
+
+2. Conformément à la politique de sécurité de l’UE, l’administrateur principal doit enrôler au moins deux types d’identifiants. Sélectionnez et enrôlez deux identifiants de votre choix.
+
+   <Image src='/img/how-to/setting-master-admin-2.png' caption width='300px' />
+
+   Les identifiants pouvant être enrôlés en tant que <Cmd sid="ui_128" product='dev' /> sont les suivants :
+
+   <Table>
+   <Tbody>
+   <Row>
+   <Th>Type d’identifiant</Th>
+   <Th>Nombre maximal d’enrôlements</Th>
+   <Th>Détails</Th>
+   </Row>
+   <Row>
+   <Td>Carte</Td>
+   <Td>Jusqu’à 4</Td>
+   <Td>Prend en charge uniquement les types CSN et Wiegand<br/>Aucun enrôlement en double au sein du même type</Td>
+   </Row>
+   <Row>
+   <Td>Visage</Td>
+   <Td>Jusqu’à 2</Td>
+   <Td>Disponible uniquement sur les appareils utilisant le même algorithme</Td>
+   </Row>
+   <Row>
+   <Td>Empreinte digitale</Td>
+   <Td>Jusqu’à 2</Td>
+   <Td>-</Td>
+   </Row>
+   <Row>
+   <Td>PIN</Td>
+   <Td>1</Td>
+   <Td>Au moins 8 chiffres (réglementation CE applicable)</Td>
+   </Row>
+   </Tbody>
+   </Table>
+
+   :::note
+
+   **Conditions d’enrôlement**
+
+   * Vous devez enrôler au moins deux types d’identifiants.
+
+   * Tous les identifiants pris en charge par l’appareil peuvent être utilisés comme moyens d’authentification.
+
+   :::
+
+3. Après avoir enrôlé au moins deux types d’identifiants, appuyez sur le bouton <Cmd>Complete</Cmd> pour terminer l’enrôlement <Cmd sid="ui_128" product='dev' />.
+
+   <Image src='/img/how-to/setting-master-admin-3.png' caption width='300px' />
+
+### Modifier et gérer l’administrateur principal
+
+Vous pouvez modifier les informations enrôlées ou gérer les identifiants dans <Cmd>Settings</Cmd> → <Cmd>Device</Cmd> → <Cmd sid="ui_128" product='dev' />.
+
+<div className='grid-container'>
+
+<Image src='/img/how-to/edit-master-admin-1.png' caption width='300px' />
+
+<Image src='/img/how-to/setting-master-admin-4.png' caption width='300px' />
+
+</div>
+
+## Appareil dont le firmware a été mis à niveau <Badge only>Produits CE</Badge>
+
+Un produit CE dont le firmware a été mis à niveau ne fournit pas les paramètres <Cmd sid="ui_128" product='dev' />, mais vous pouvez utiliser l’option <Cmd sid="ui_073" product='dev' /> pour renforcer les privilèges de l’administrateur général et améliorer la sécurité de l’appareil.
+
+### Configurer l’authentification administrateur en 2 étapes {#admin-two-step-authentication}
+
+:::info
+
+* <Cmd sid="ui_073" product='dev' /> ne peut être activé que si tous les administrateurs enrôlés disposent d’au moins deux types d’identifiants.
+
+  * Le PIN ne peut pas être utilisé comme identifiant autonome ; la combinaison ID + PIN n’est donc pas prise en charge.
+
+* Après la mise à niveau du firmware, l’appareil ne peut pas être rétrogradé vers une version inférieure.
+
+:::
+
+* Vous pouvez activer l’authentification administrateur en 2 étapes dans le menu **Paramètres** → **Appareil** → <Cmd sid="ui_073" product='dev' />.
+
+* L’option <Cmd sid="ui_073" product='dev' /> apparaît uniquement lorsque vous mettez à niveau le firmware vers la dernière version sur un appareil existant.
+
+<Image src='/img/how-to/setting-two-step-authentication.png' caption width='300px' />
+
+:::info
+
+* Si tous les administrateurs ne disposent pas d’au moins deux types d’identifiants, l’activation échouera et un message d’erreur s’affichera.<br/>Enrôlez deux types d’identifiants pour tous les administrateurs, puis réessayez.
+
+  * Le PIN ne peut pas être utilisé comme identifiant autonome ; la combinaison ID + PIN n’est donc pas prise en charge.
+
+<Image src='/img/how-to/error-two-step-authentication.png' caption width='300px' />
+
+:::
+
+:::warning
+
+* Si vous activez <Cmd sid="ui_073" product='dev' /> et supprimez les identifiants des administrateurs de sorte qu’il reste moins de deux types, vous ne pourrez pas accéder au menu administrateur lorsque vous ne pouvez pas vous connecter à BioStar X (ou BioStar 2). Par conséquent, faites preuve de prudence lors de la suppression des identifiants des administrateurs.
+
+:::
+
+## Informations supplémentaires
+
+* **Lors de l’enrôlement d’un PIN via le logiciel BioStar**
+
+  * Les produits Global (non CE) qui ne prennent pas en charge l’administrateur principal peuvent enrôler un PIN d’au moins 4 chiffres directement sur l’appareil. Cependant, lors de l’enrôlement des utilisateurs via BioStar X (ou BioStar 2), les versions suivantes exigent un PIN d’au moins 8 chiffres.
+
+    * BioStar 2 v2.9.11 ou ultérieure
+
+    * BioStar X v1.0.0 à v1.0.2
+
+  * Les utilisateurs enrôlés avec un PIN à 4 chiffres dans les versions ci-dessus ne peuvent pas être désignés comme administrateurs de l’appareil.
+
+* **Changement manuel de la clé de hachage de l’appareil**
+
+  * Lors du changement manuel de la clé de hachage de l’appareil, un message d’avertissement indiquera que les codes PIN du Master Admin seront supprimés. Veuillez confirmer le message avant de poursuivre.
+
+* **Restriction de transmission d’images biométriques via RS-485**
+
+  * Les images des identifiants biométriques ne sont pas transmises via la communication RS-485 ; par conséquent, des images de substitution s’affichent lors de la consultation du visage du Master Admin enregistré sur les appareils esclaves.
+
+## Foire aux questions
+
+import FaqData from './faqs.json';
+
+<FaqsItems data={FaqData} />

@@ -1,0 +1,123 @@
+---
+id: settings-adding-custom-account
+title: Ajouter une autorisation personnalisée
+description: Découvrez comment ajouter un niveau d’autorisation.
+keywords:
+  - Compte
+  - Autorisations d’opérateur
+  - Autorisation personnalisée
+---
+
+Découvrez comment ajouter un niveau d’autorisation. Les autorisations personnalisées sont une fonctionnalité personnalisable par l’utilisateur qui vous permet de définir des autorisations supplémentaires au-delà des autorisations d’opérateur par défaut.
+
+## Ajouter une autorisation personnalisée
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.account' /> dans la barre latérale gauche.
+
+3. Cliquez sur <Cmd sid='setting.account.addCustomOperator' product='2' />.
+
+   <Image src='/img/biostarx-settings-account-add-custom-permission.png' />
+
+4. Saisissez un nom et une description pour la nouvelle autorisation.
+
+   <Image src='/img/biostarx-settings-account-add-custom-permission-details.png' />
+
+5. Saisissez ou sélectionnez les champs restants.
+
+6. Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+:::info
+
+* Les options <Cmd sid='settings.account.menu.setting' product='2' /> disponibles peuvent varier en fonction du type de licence actif.
+
+* Pour plus d’informations sur <Cmd sid='settings.account.menu.detailSetting' product='2' />, consultez <DocLink inner='#detailSetting' />.
+
+* Pour plus d’informations sur <Cmd sid='settings.account.menu.setting' product='2' />, consultez <DocLink inner='#menuSetting' />.
+
+* Pour plus d’informations sur <Cmd sid='settings.account.addUser' product='2' />, consultez <DocLink inner='#addUser' />.
+
+:::
+
+### <Cmd sid='settings.account.menu.detailSetting' product='2' className='normal' /> {/* #detailSetting */}
+
+Définissez des autorisations détaillées pour les entrées. Sélectionnez les groupes auxquels accorder des autorisations de modification et d’affichage pour chaque menu. Définissez des autorisations détaillées pour les entrées de <Cmd sid='common.permission.module.userGroup' product='2' />, <Cmd sid='common.permission.module.deviceGroup' product='2' />, <Cmd sid='common.permission.module.doorGroup' product='2' /> et <Cmd sid='common.permission.module.accessGroup' product='2' /> en fonction des groupes déjà créés dans chaque menu.
+
+<Image src='/img/biostarx-settings-account-add-custom-permission-details-item.png' />
+
+:::info
+
+* Si le groupe n’est pas disponible, accédez à ce menu et ajoutez un nouveau groupe. Pour plus d’informations sur l’ajout de groupes, consultez ce qui suit :
+
+  * <DocLink docId='platform/biostar_x/user-group-manage' />
+
+  * <DocLink docId='platform/biostar_x/settings-manage-device-group' />
+
+  * <DocLink docId='platform/biostar_x/settings-manage-door-group' />
+
+  * <DocLink docId='platform/biostar_x/settings-manage-elevators-group' />
+
+  * <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />
+
+* L’autorisation <Cmd sid='setting.account.item.map' product='2' /> est disponible avec une licence **Essential** ou supérieure. Pour plus d'informations sur la politique de licence, consultez <DocLink docId='platform/biostar_x/licensing' />.
+
+* Les autorisations <Cmd sid='common.permission.module.elevatorGroup' product='2' />, <Cmd sid='setting.account.item.advAC' product='2' />, <Cmd sid='common.permission.module.cameraGroup' product='2' /> sont disponibles en option complémentaire avec une licence **Essential** ou supérieure. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+
+:::
+
+### <Cmd sid='settings.account.menu.setting' product='2' className='normal' /> {/* #menuSetting */}
+
+Sélectionnez <Cmd sid='settings.account.menu.readOnly' product='2' /> ou <Cmd sid='settings.account.menu.fullAccess' product='2' /> pour chaque menu. Attribuez des autorisations différentes à chaque menu. Cochez la case <Cmd sid='settings.account.menu.permission' product='2' /> pour le menu, puis sélectionnez <Cmd sid='settings.account.menu.readOnly' product='2' /> ou <Cmd sid='settings.account.menu.fullAccess' product='2' />.
+
+<Image src='/img/biostarx-settings-account-add-custom-permission-details-menus.png' />
+
+* <Cmd sid='settings.account.menu.readOnly' product='2' />: Accorde l’autorisation d’accéder au menu et de consulter uniquement les paramètres.
+
+* <Cmd sid='settings.account.menu.fullAccess' product='2' />: Accorde l’autorisation d’ajouter, de modifier et de supprimer des entrées dans le menu.
+
+:::info
+
+* Dans le menu <Cmd sid='shell.header.arena' />, <Cmd sid='settings.account.menu.fullAccess' product='2' className='bold' /> vous permet d’ajouter des onglets ou de contrôler les entrées de l’arborescence d’état.
+
+* Dans le menu <Cmd sid='shell.header.data' />, <Cmd sid='settings.account.menu.fullAccess' product='2' className='bold' /> vous permet d’enregistrer des rapports, d’ajouter des planifications automatiques de rapports et d’accéder aux paramètres.
+
+* Dans le menu <Cmd sid='shell.header.dashboard' />, vous pouvez créer de nouveaux tableaux de bord et des widgets avec uniquement l’autorisation <Cmd sid='settings.account.menu.readOnly' product='2' className='bold' />.
+
+* Les menus qui ne sont pas répertoriés dans <Cmd sid='settings.account.menu.item' product='2' /> sont accessibles quelles que soient les autorisations.
+
+:::
+
+:::tip
+
+Lorsque vous cliquez sur l’autorisation d’un menu parent, les autorisations de tous les sous-menus sont activées.
+
+<Image src='/img/biostarx-settings-account-add-custom-permission-example.png' />
+
+:::
+
+### Plugin
+
+Si vous ajoutez un plugin, vous pouvez définir des autorisations pour ce plugin. Les utilisateurs sans autorisations pour le plugin ne peuvent pas y accéder, et le plugin n’apparaît pas sur l’écran d’accueil ni dans le lanceur.
+
+<Image src='/img/biostarx-settings-account-add-custom-permission-plugin.png' />
+
+:::info
+
+* Une licence de plug-in est requise pour utiliser les fonctionnalités des plug-ins. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+
+* Pour le plugin <Cmd sid='common.permission.module.time_attendance' product='2' /> uniquement, vous pouvez appliquer <Cmd sid='settings.account.menu.readOnly' product='2' /> ou <Cmd sid='settings.account.menu.fullAccess' product='2' />.
+
+:::
+
+### <Cmd sid='settings.account.addUser' product='2' className='normal' /> {/* #addUser */}
+
+Ajoutez ou consultez les informations utilisateur afin d’accorder des autorisations. Pour ajouter un utilisateur, cliquez sur <Cmd sid='button.plusAdd' product='2' />. Dans la liste des utilisateurs, sélectionnez l’utilisateur auquel accorder des autorisations.
+
+<Image src='/img/biostarx-settings-account-add-custom-permission-details-users.png' />
+
+:::info
+
+Lorsque vous cliquez sur <IcTrash2 /> pour un utilisateur dans la liste des utilisateurs, l’utilisateur est retiré de l’autorisation.
+
+:::
