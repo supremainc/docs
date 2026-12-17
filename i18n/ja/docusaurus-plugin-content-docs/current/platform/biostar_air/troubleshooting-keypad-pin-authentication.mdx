@@ -1,0 +1,154 @@
+---
+id: troubleshooting-keypad-pin-authentication
+title: キーパッドのPIN認証が動作しません
+description: XPass 2 キーパッド（XP2-GKDPB）および XPass D2 キーパッド（XPD2-GKDB）デバイスで、カードなしでPINのみで入退室できるように設定する方法と、PIN認証が失敗する場合の確認項目を案内します。
+---
+
+キーパッド付きデバイス（XP2-GKDPB、XPD2-GKDB）では、ユーザーはカードをかざさずにPINのみを入力してドアを開けることができます。 PINを入力してもドアが開かない場合は、このドキュメントの案内に従ってデバイスとユーザー設定を確認してください。
+
+## キーパッドのPIN認証の動作の仕組み {/* #howItWorks */}
+
+BioStar Airは、キーパッドで入力した数字をRFカードのカード番号（CSN）として処理します。つまり、キーパッドでPINを入力することは、その番号のRFカードをかざすことと同じです。そのため、PINのみで入退室するには、次の条件をすべて満たす必要があります。
+
+* デバイスで <Cmd sid='keypad_use_rf_card_number' product='air' /> オプションがオンになっている必要があります。
+
+* デバイスの <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' /> で、<Cmd sid='card_type_rf' product='air' /> 認証が許可されている必要があります。
+
+* ユーザーに、PINとして使用する <Cmd sid='card_type_rf' product='air' /> クレデンシャルが登録されている必要があります。
+
+:::info
+
+認証方式およびユーザーのクレデンシャルにある <Cmd sid='device_authentication_2fa_pin' product='air' /> は、この機能とは異なります。 <Cmd sid='device_authentication_2fa_pin' product='air' /> は、カードで認証した後に第二の認証手段として入力するPINです。カードなしでPINのみで入退室するには、このドキュメントの案内を参照してください。
+
+:::
+
+## PIN認証の設定 {/* #configurePinAuthentication */}
+
+### デバイス設定 {/* #configureDevice */}
+
+1. 画面左のサイドバーで <Cmd sid='device_menu' product='air' /> → <Cmd sid='device_submenu' product='air' /> をクリックします。
+
+2. 一覧でキーパッドデバイスをクリックしてください。 <Cmd sid='device_edit_title' product='air' /> ウィンドウが表示されます。
+
+3. <Cmd sid='new_layout_nav_title_detail' product='air' /> セクションで <Cmd sid='keypad_use_rf_card_number' product='air' /> オプションをオンにしてください。
+
+   <Image src='/img/air/bsair-troubleshooting-device-edit-rfid-pin.png' />
+
+4. <Cmd sid='new_layout_nav_title_authentication' product='air' /> セクションの <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' /> で、ユーザーがキーパッドで入退室するスケジュールに <Cmd sid='card_type_rf' product='air' /> 認証が許可されているか確認してください。
+
+   <Image src='/img/air/bsair-troubleshooting-device-edit-authentication.png' />
+
+   認証方式を新しく追加するには、<Cmd sid='add_btn' product='air' /> ボタンをクリックし、<Cmd sid='new_layout_device_auth_popup_credential_add' product='air' /> ウィンドウで <Cmd sid='card_type_rf' product='air' /> と適用するスケジュールを選択してください。
+
+   :::note
+
+   <Cmd sid='device_authentication_2fa_pin' product='air' /> は選択しないでください。 <Cmd sid='card_type_rf' product='air' /> と <Cmd sid='device_authentication_2fa_pin' product='air' /> を一緒に選択すると、ユーザーはカードをかざした後にPINを追加で入力する必要があるため、PINだけでは入退室できません。
+
+   :::
+
+5. 変更を保存するには、下部の <Cmd sid='save_btn' product='air' /> をクリックします。
+
+:::info
+
+デバイス設定項目の詳細は、<DocLink docId='platform/biostar_air/device-info-settings' /> のXPass 2、XPass D2の項目を参照してください。
+
+:::
+
+### ユーザークレデンシャルの登録 {/* #registerCredential */}
+
+1. 画面左のサイドバーで <Cmd sid='user_menu' product='air' /> → <Cmd sid='user_submenu' product='air' /> をクリックします。
+
+2. 一覧でPINを付与するユーザーをクリックしてください。
+
+3. ユーザー情報画面の右上にある <IcAirEdit title='Edit' /> ボタンをクリックしてください。
+
+4. <Cmd sid='user_edit_header' product='air' /> ウィンドウが表示されたら、<Cmd sid='credential_detail' product='air' /> セクションの <Cmd sid='card_type_rf' product='air' /> オプションをオンにしてください。
+
+   <Image src='/img/air/bsair-troubleshooting-user-edit-credential-rfcard.png' />
+
+5. <Cmd sid='add_btn' product='air' /> をクリックしてください。
+
+6. <Cmd sid='rf_card_type' product='air' /> で <Cmd sid='rf_card_type_csn' product='air' /> を選択し、ユーザーに付与する PIN を <Cmd sid='user_form_card_id_label' product='air' /> に入力してください。
+
+   <Image src='/img/air/bsair-troubleshooting-user-edit-credential-csn-input-pin.png' />
+
+7. <Cmd sid='add_rf_card' product='air' /> ウィンドウで、<Cmd sid='save_btn' product='air' /> ボタンをクリックしてください。
+
+8. <Cmd sid='user_edit_header' product='air' /> ウィンドウ下部の <Cmd sid='save_btn' product='air' /> ボタンをクリックしてください。
+
+9. デバイスのキーパッドで登録した PIN を入力し、ドアが解錠されるか確認してください。
+
+:::info
+
+RFカードクレデンシャルの詳細については、<DocLink docId='platform/biostar_air/user-card-types#rfCard' />を参照してください。
+
+:::
+
+## ステップ別トラブルシューティング {/* #troubleshootingSteps */}
+
+設定を完了しても PIN 認証に失敗する場合は、次の項目を順に確認してください。
+
+<Steps>
+<Step>
+
+### 対応しているキーパッドデバイスですか？
+
+キーパッドで PIN を入力する機能は、XPass 2 キーパッド（XP2-GKDPB）と XPass D2 キーパッド（XPD2-GKDB）でのみ使用できます。キーパッドのないモデルでは、この機能を使用できません。
+
+</Step>
+<Step>
+
+### <Cmd sid='keypad_use_rf_card_number' product='air' /> オプションはオンになっていますか？
+
+<Cmd sid='keypad_use_rf_card_number' product='air' /> オプションがオフの場合、デバイスはキーパッド入力をカード番号として処理しません。 <DocLink inner='#configureDevice' /> に従い、デバイスの <Cmd sid='new_layout_nav_title_detail' product='air' /> セクションでオプションをオンにしてください。
+
+</Step>
+<Step>
+
+### 現在の時間帯で <Cmd sid='card_type_rf' product='air' /> 認証は許可されていますか？
+
+<Cmd sid='keypad_use_rf_card_number' product='air' /> オプションがオンになっているにもかかわらずデバイスが PIN を拒否する場合は、<Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />を確認してください。
+
+* <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' /> に <Cmd sid='card_type_rf' product='air' /> 認証が追加されていることを確認してください。
+
+* <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' /> に適用したスケジュールが、PIN を入力する時間帯に有効になっていることを確認してください。スケジュールに含まれていない時間帯では、同じ PIN を入力しても認証に失敗します。
+
+</Step>
+<Step>
+
+### <Cmd sid='device_authentication_2fa_pin' product='air' /> を選択していませんか？
+
+<Cmd sid='new_layout_device_auth_popup_credential_add' product='air' /> ウィンドウで <Cmd sid='card_type_rf' product='air' /> と一緒に <Cmd sid='device_authentication_2fa_pin' product='air' /> を選択した場合、デバイスは先にカードの提示を要求します。 PIN のみで入退室するには、<Cmd sid='card_type_rf' product='air' /> のみを選択した認証方式を使用してください。
+
+<Image src='/img/air/bsair-troubleshooting-auth-no-rf-2fa.png' />
+
+ユーザークレデンシャルの <Cmd sid='device_authentication_2fa_pin' product='air' /> は、カードで認証した後に入力する第二の認証手段です。 PIN のみで入退室する場合は不要です。
+
+</Step>
+<Step>
+
+### ユーザーに、PIN と同じ番号のカードが登録されていますか？
+
+ユーザーの <Cmd sid='card_type_rf' product='air' /> クレデンシャルを確認してください。
+
+* <Cmd sid='rf_card_type' product='air' />が<Cmd sid='rf_card_type_csn' product='air' />であることを確認してください。
+
+* <Cmd sid='user_form_card_id_label' product='air' />がユーザーが入力するPINと一致しているかを確認してください。
+
+* <Cmd sid='card_type_rf' product='air' /> クレデンシャルが有効になっていることを確認してください。
+
+</Step>
+<Step>
+
+### ユーザーは該当する出入口へのアクセス権限を持っていますか？
+
+PIN認証は、RFカード認証と同じアクセス権限に従います。ユーザーのアクセスレベルに該当する出入口が含まれているか、ユーザーの有効期間が切れていないかを確認してください。詳細については、<DocLink docId='platform/biostar_air/manage-access-level' />をご参照ください。
+
+</Step>
+</Steps>
+
+:::info
+
+上記の項目をすべて確認しても問題が続く場合は、<Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='event_logs_submenu' product='air' />で認証失敗イベントを確認し、<Support />にお問い合わせください。<Cmd sid='event_logs_submenu' product='air' />について詳しくは、<DocLink docId='platform/biostar_air/monitoring-event-logs' />を参照してください。
+
+:::
