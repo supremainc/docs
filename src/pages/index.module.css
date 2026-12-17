@@ -713,23 +713,35 @@
   flex-direction: column;
   gap: 8px;
   padding: 18px 20px;
+  /* 흰 카드 + 위쪽 색 띠(AI 기능 표시) */
+  border: 1px solid var(--sd-border-strong);
+  border-top: 3px solid transparent;
   border-radius: 12px;
-  background: var(--sd-inverse-bg);
-  color: var(--sd-inverse-text);
+  background:
+    linear-gradient(var(--sd-bg), var(--sd-bg)) padding-box,
+    linear-gradient(90deg, #4f6bed, #9b5de5, #e0457b) border-box;
+  color: var(--sd-text);
 }
 
 .aiTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0;
   font-size: 16px;
   font-weight: 700;
-  color: var(--sd-inverse-text);
+  color: var(--sd-text);
+}
+
+.aiTitle svg {
+  flex: none;
 }
 
 .aiDesc {
   margin: 0;
   font-size: 13px;
   line-height: 1.55;
-  color: var(--sd-inverse-text-2);
+  color: var(--sd-text-3);
 }
 
 .aiButtons {
@@ -745,19 +757,20 @@
   justify-content: center;
   gap: 8px;
   padding: 8px 10px;
-  border: 1px solid var(--sd-inverse-border);
+  border: 1px solid var(--sd-border);
   border-radius: 8px;
-  background: var(--sd-inverse-surface);
-  color: var(--sd-inverse-text);
+  background: var(--sd-bg-subtle);
+  color: var(--sd-text);
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
   text-decoration: none;
+  transition: border-color 0.15s;
 }
 
 .aiBtn:hover {
-  border-color: var(--sd-inverse-text-2);
-  color: #ffffff;
+  border-color: var(--sd-border-hover);
+  color: var(--sd-text);
   text-decoration: none;
 }
 
@@ -775,18 +788,18 @@
   border: 0;
   background: none;
   font: inherit;
-  color: var(--sd-inverse-text-2);
+  color: var(--sd-text-3);
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .aiLinkBtn:hover {
-  color: var(--sd-inverse-text);
+  color: var(--sd-text);
 }
 
 .aiStatus {
-  color: #9be3b5;
+  color: var(--sd-success, #12805c);
 }
 
 /* ---------- 반응형 ---------- */

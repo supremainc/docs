@@ -415,6 +415,17 @@ function AiCard() {
   return (
     <aside className={styles.aiCard} aria-labelledby='home-ai-title'>
       <Heading as='h2' id='home-ai-title' className={styles.aiTitle}>
+        <svg width='18' height='18' viewBox='0 0 24 24' aria-hidden='true'>
+          <defs>
+            <linearGradient id='home-ai-spark' x1='0' y1='0' x2='1' y2='1'>
+              <stop offset='0' stopColor='#4f6bed' />
+              <stop offset='0.55' stopColor='#9b5de5' />
+              <stop offset='1' stopColor='#e0457b' />
+            </linearGradient>
+          </defs>
+          <path fill='url(#home-ai-spark)' d='M12 2l2.2 6.3 6.3 2.2-6.3 2.2L12 19l-2.2-6.3-6.3-2.2 6.3-2.2z' />
+          <path fill='url(#home-ai-spark)' d='M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z' />
+        </svg>
         {t('home.ai.title', 'AI 어시스턴트와 함께 보기')}
       </Heading>
       <p className={styles.aiDesc}>
