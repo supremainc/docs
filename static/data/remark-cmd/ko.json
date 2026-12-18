@@ -7282,5 +7282,14 @@
   "eventType.4789": "1:1 협박 PIN 인증 성공 (Suprema Card + 지문 + PIN)",
   "eventType.4791": "1:1 협박 PIN 인증 성공 (Suprema Card + 얼굴 + PIN)",
   "eventType.4146": "1:1 인증 성공 (Suprema Card)",
-  "eventType.4147": "1:1 인증 성공 (Suprema Card + PIN)"
+  "eventType.4147": "1:1 인증 성공 (Suprema Card + PIN)",
+  "ACB_ERROR_CODE.346": "PIN을 변경하기 전에 이 사용자를 모든 장치 관리자 지정에서 제외하세요.",
+  "ACB_ERROR_CODE.131141": "인원 점검 상태가 변경되어 목록을 새로고침합니다.",
+  "user.info.id.disallowed.char.error.msg": "최대 32개의 영숫자와 특수 기호 \\\"-\\\", \\\"_\\\" 및 \\\".\\\"만 사용할 수 있습니다.",
+  "user.info.id.max.length.error.msg": "최대 32자까지 입력할 수 있습니다.",
+  "user.info.id.path.notation.error.msg": "파일 경로 특수 표기 . 과 .. 는 사용자 ID로 사용할 수 없습니다.",
+  "user.info.name.error.msg": "사용자 이름에 허용되지 않는 문자가 포함되어 있습니다.",
+  "user.info.name.max.length.error.msg": "최대 48자까지 입력할 수 있습니다.",
+  "user.info.reserved.prefix.error.msg": "예약된 접두사로 시작할 수 없습니다.",
+  "validate.pinmaxlength": "PIN은 16자리 이하로 입력하세요."
 }
