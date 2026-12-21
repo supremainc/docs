@@ -1,0 +1,67 @@
+# デバイスを一括編集する
+
+入退室管理や勤怠管理に使用するデバイスを管理しなければならない状況は、常にあります。ネットワーク環境が変わった場合や、特定のユーザーにデバイス自体を制御する権限を付与する必要がある場合もあります。 BioStar 2 では、管理者の作業を最小限に抑えるために、デバイスの一部機能を一括編集する機能を提供しています。
+
+## 一括編集メニューへ移動する
+
+1. 編集するデバイスを選択してください。
+
+   <Image src='/img/how-to/batch_edit1.png' width='800' alone />
+
+2. <Cmd sid='button.batchEdit' product='2' /> ボタンをクリックします。
+
+   <Image src='/img/how-to/batch_edit2.png' width='800' alone />
+
+3. 編集可能なすべてのオプションが表示される画面が開きます。
+
+   <Image src='/img/how-to/batch_edit3.png' width='700' alone />
+
+4. オプションを修正するには、鉛筆アイコンをクリックして値を変更してください。
+
+   <Image src='/img/how-to/batch_edit4.png' width='700' alone />
+
+5. 設定を変更した後、<Cmd sid='button.apply' product='2' /> ボタンをクリックしてください。
+
+   <Image src='/img/how-to/batch_edit5.png' width='700' alone />
+
+## 一括で変更できるオプション
+
+* <Cmd sid='device.info.useDhcp' product='2' />：デバイスが DHCP サーバーからアドレスを取得するか、固定 IP アドレスを手動で割り当てるかを設定します。
+
+* <Cmd sid='device.info.useServerMatching' product='2' />：ユーザーデータをサーバーに保存した後、サーバーで認証照合を行うように設定します。
+
+* <Cmd sid='settings.account.menu.fullAccess' product='2' />：デバイスがすべての認証を許可するか、入退室グループ設定に従って動作するかを設定します。
+
+* <Cmd sid='device.info.timeZone' product='2' />：デバイスのタイムゾーンを設定します。
+
+* <Cmd sid='common.dst' product='2' />：デバイス時刻に夏時間を適用するように設定します。
+
+* <Cmd sid='common.smartCardLayout' product='2' />：BioStar 2 で発行したスマートカードを読み取る際に使用する、デバイスのスマートカードレイアウトを設定します。
+
+* <Cmd sid='device.info.subnetMask' product='2' />：デバイスのサブネットマスクを設定します。
+
+* <Cmd sid='device.info.gateway' product='2' />：デバイスのゲートウェイアドレスを設定します。
+
+* <Cmd sid='device.info.matchingTimeout' product='2' />：デバイスがスキャンした指紋テンプレートを保存済みテンプレートと照合する最大時間を設定します。
+
+* <Cmd sid='device.info.devicePort' product='2' />：<Cmd sid='common.server' product='2' /> → <Cmd sid='common.device' product='2' /> 接続を使用する際に、通信に使用するポートを設定します。
+
+* <Cmd sid='device.info.connectionMode' product='2' />：接続方向を <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' /> または <Cmd sid='common.server' product='2' /> → <Cmd sid='common.device' product='2' /> に設定します。
+
+* <Cmd sid='device.info.serverIP' product='2' />：<Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' /> モードに設定した場合に、デバイスが接続を試行するサーバーアドレスを設定します。
+
+* <Cmd sid='device.info.rs485' product='2' />：デバイスの RS-485 モードを、マスター、デフォルト、スレーブのいずれかに設定します。
+
+* <Cmd sid='device.info.baudRate' product='2' />：RS-485 で通信する際に使用する転送速度を設定します。
+
+* <Cmd sid='device.info.administrator' product='2' />：デバイスで管理者権限を持つユーザーを設定します。
+
+* <Cmd sid='device.info.useScreenSaver' product='2' />: デバイスでスクリーンセーバーを使用するように設定します。
+
+* <Cmd sid='device.thermal.useThermalCamera' product='2' />: デバイスでサーマルカメラを使用するかどうかを設定します。
+
+* <Cmd sid='device.thermal.temp' product='2' />: ユーザーから測定した温度の基準値を設定します。
+
+* <Cmd sid='device.thermal.compensationtemp' product='2' />: ユーザーから測定した温度の補正値を設定します。
+
+* <Cmd sid='device.thermal.mode' product='2' />: 認証時にサーマルの状態とマスク確認オプションをチェックするように設定します。

@@ -1,0 +1,77 @@
+# カスタムスマートカードレイアウトでエンコードされたFeliCa Standardカードを読み取る
+
+* **影響を受けるバージョン**：BioStar 2 v2.9.6以降
+
+* **影響を受ける製品およびバージョン**：BioStation 3 v1.3.0以降
+
+Supremaは、BioStar 2 v2.9.4で初めて導入したカスタムスマートカード機能に、v2.9.6からFeliCa Standardを追加しました。そのため、v2.9.6以降では、他社システムで発行されたFeliCa StandardカードをBioStar 2および一部のSupremaデバイスに登録して使用できます。
+
+カスタムスマートカード機能に関する内容は、次のドキュメントを参照してください：[カスタムスマートカードレイアウトを設定する](custom-smart-card-layout)
+
+## 背景
+
+従来のカスタムスマートカード機能は、MIFAREとDESFireのみをサポートしていました。お客様の要望に応えるため、Supremaはv2.9.6でFeliCa Standardを追加し、この機能をアップグレードしました。
+
+## 基本概念
+
+カスタムスマートカード機能を使用すると、他社システムで発行されたスマートカードをBioStar 2および一部のSupremaデバイスで読み取れます。つまり、他社システムで発行されたスマートカードをBioStar 2に登録して使用できるという意味です。
+
+v2.9.6でカスタムスマートカード機能がアップグレードされ、BioStar 2ではMIFARE/DESFireタイプだけでなく、FeliCa Standardスマートカードも一部のSupremaデバイスと組み合わせて使用できます。
+
+<Image src='/img/how-to/1f.png' width='1000' alone />
+
+:::info
+
+ただし、この新機能によってBioStar 2でFeliCa Standardスマートカードを発行して使用できるようになるわけではない点に注意してください。 
+
+:::
+
+## 実行手順
+
+### 使用するFeliCa Standardスマートカードレイアウトを追加する
+
+1. <Cmd sid='common.permission.module.setting' product='2' />に移動し、<Cmd sid='setting.cardFormat' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/2f.png' width='900' alone />
+
+2. <Cmd sid='common.smartCard' product='2' />と<Cmd sid='button.func.addSmartCard' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/3f.png' width='900' alone />
+
+3. <Cmd sid='setting.cardFormat.smartCardType' product='2' />で<Cmd sid='common.customSmartCard' product='2' />オプションを選択した後、3つのカードタイプの中からFeliCaを選択してください。次に、<Cmd sid='setting.cardFormat.systemCode' product='2' />、<Cmd sid='setting.cardFormat.serviceCode' product='2' />、<Cmd sid='setting.cardFormat.idField' product='2' />などのカード情報を入力してください。その後、<Cmd sid='button.apply' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/4f.png' width='1000' alone />
+
+### 手順1のレイアウトをデバイスに適用する
+
+1. <Cmd sid='common.gnb.device' product='2' />に移動し、使用するデバイスを選択してください。
+
+   <Image src='/img/how-to/5f.png' width='700' alone />
+
+2. <Cmd sid='user.cardType' product='2' />に移動し、<Cmd sid='common.customSmartCard' product='2' />オプションを有効にしてください。次に、FeliCaのFeliCa Standardチェックボックスを選択し、<Cmd sid='device.batch.customSmartCardLayout' product='2' />で作成したレイアウトのいずれかを選択してください。
+
+   以下の図の手順を順に行ってください。
+
+   <Image src='/img/how-to/6f.png' width='1000' alone />
+
+### デバイスにFeliCa Standardスマートカードを登録する
+
+1. <Cmd sid='common.gnb.user' product='2' />に移動し、ユーザーを選択してください。
+
+   <Image src='/img/how-to/7f.png' width='700' alone />
+
+2. クレデンシャルで <Cmd sid='common.card' product='2' /> オプションを選択してください。
+
+   <Image src='/img/how-to/8f.png' width='900' alone />
+
+3. 表示されるポップアップで、<Cmd sid='user.cardType' product='2' />は <Cmd sid='common.smartCard' product='2' />を、<Cmd sid='common.device' product='2' />は使用するデバイスを選択してください。次に <Cmd sid='setting.cardFormat.smartCardType' product='2' />で <Cmd sid='common.customSmartCard' product='2' />を選択してください。さらに <Cmd sid='common.registrationOption' product='2' /> の3つのオプションのいずれかを選択して、使用するFeliCa Standardカードを登録してください。
+
+   :::info
+
+   スマートカード型のFeliCa Standardカードを初めて登録する場合は、<Cmd sid='common.registerByCardReader' product='2' /> または <Cmd sid='common.enterManually' product='2' /> のいずれかを選択する必要があります。
+
+   :::
+
+   以下の図の手順を順に行ってください。
+
+   <Image src='/img/how-to/9f.png' width='1000' alone />

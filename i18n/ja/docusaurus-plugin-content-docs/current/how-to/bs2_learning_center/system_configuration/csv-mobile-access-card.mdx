@@ -1,0 +1,49 @@
+# BioStar 2のユーザーCSVインポートでSuprema Mobile Accessカードを発行する
+
+1人のユーザーに複数のカードを一度に登録する必要がある場合があります。この場合は、**BioStar 2** → <Cmd sid='common.user' product='2' /> メニューのCSVインポート機能を使用できます。一般的なRFカードを登録するのと同様の方法で、BioStar 2のCSVインポート機能を使用してSuprema Mobile Accessカードを登録できます。
+
+以下は、CSVインポートでSuprema Mobile Accessカードを複数枚まとめて発行する方法の例です。
+
+1. **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → モバイルアクセスに移動し、Airfob Portalで作成したサイトと連携してください。
+
+   * 詳細な手順は、リンク先のドキュメントで説明しています。
+
+   * [Suprema Mobile Accessを使用する](suprema-mobile-access)
+
+   <Image src='/img/how-to/2.8.4_1_1_.png' width='1000' alone />
+
+2. ユーザー情報を含むCSVファイルを作成してください。
+
+   * 一般のCSNカード（RFカード）とSuprema Mobile Accessカードを併用する場合は、必ず両方のカード種別を別々の列で区別してください。
+
+   * この例では、以下の画像のようにSuprema Mobile Accessカードを持つ「Test User 6」を追加します。
+
+   <Image src='/img/how-to/2.8.4_1_2_.png' width='800' alone />
+
+3. 次の手順に従って、BioStar 2 → ユーザーでユーザーCSVファイルをインポートしてください。
+
+   * Suprema Mobile Accessカードの列を **csn_mobile** 列にマッピングする必要があります。
+
+   * 既存のユーザー情報を含むCSVファイルをインポートしても、以前に発行されたSuprema Mobile Accessカードは再発行されません。
+
+   <Image src='/img/how-to/2.8.4_1_3_.png' width='1000' alone />
+
+   :::caution
+
+   * **BioStar 2** → <Cmd sid='common.user' product='2' /> → <Cmd sid='menu.csvUpload' product='2' />で列をマッピングする際は注意してください。
+
+   * **csn_mobile** 列を誤ったRFカード列にマッピングすると、合計クレジット数が自動的に差し引かれ、誤って発行されたSuprema Mobile Accessカードは取り消せません。
+
+   :::
+
+4. Airfob Portalで合計クレジット数が差し引かれたことを確認してください。
+
+   Airfob Portalのクレジットは、新たに発行されたSuprema Mobile Accessカードの枚数分だけ差し引かれます。
+
+   * CSVファイルのインポート前
+
+     <Image src='/img/how-to/2.8.4_1_4_.png' width='1000' alone />
+
+   * CSVファイルのインポート後
+
+     <Image src='/img/how-to/pmqpoq2cevw-rrxclb-w_aafxu--j15jwa.png' width='1000' alone />

@@ -1,0 +1,85 @@
+# Suprema Device Managerアプリでカスタムスマートカードレイアウトを使用する
+
+* Suprema Device Manager: v1.1.8以上（Android OS）
+
+* XPass D2: v1.7.1以上
+
+## Suprema Device Managerとは何ですか？
+
+* XPass 2およびXPass D2の設定を確認・変更し、ファームウェアをアップグレードできるアプリケーションです。ユーザーのモバイル端末にインストールして使用できます。
+
+* [Suprema Device Managerアプリの使用方法](device-manager-app)
+
+## カスタムスマートカードとは何ですか？また、この機能が必要な理由は何ですか？
+
+* サードパーティシステムをBioStar 2およびSupremaデバイスと連携する際、SupremaデバイスがBioStar 2ではなくサードパーティシステムで発行されたスマートカードを読み取る必要がある場合があります。このようなケースの一部をサポートするため、BioStar 2とSuprema Device Managerにカスタムスマートカードレイアウト機能を追加しました。
+
+* 本書では、Suprema Device ManagerアプリとXPass D2を使用する場合について説明します。
+
+:::info
+
+* BioStar 2のカスタムスマートカードレイアウト機能の概要については、次の文書を参照してください。
+
+* 関連文書: [How to Setup Custom Smart Card Layout](https://support.supremainc.com/en/support/solutions/articles/24000087955)
+
+:::
+
+## Suprema Device Managerでカスタムスマートカードレイアウトを設定する必要がある場合
+
+1. XPass D2をサードパーティ機器のダミーリーダーとして使用する場合。
+
+2. BioStar 2でXPass D2の設定を変更するのが難しい場合。
+
+## 準備事項
+
+* Suprema Device Managerアプリ（Android OSでサポート）
+
+* ファームウェアv1.7.1がインストールされたXPass D2
+
+:::info
+
+* デバイスのファームウェアがv1.7.1でない場合は、Suprema Device Managerアプリでファームウェアをアップグレードすることもできます（ただし、ファームウェアファイルをモバイル端末に保存しておく必要があります）。
+
+* Suprema Device ManagerアプリでXPass D2のファームウェアをアップグレードする方法については、リンク先の文書を参照してください。 [Suprema Device Managerアプリの使用方法](device-manager-app)
+
+:::
+
+## 注意事項
+
+* カスタムスマートカード機能は、MIFAREとDESFireの二種類のみをサポートします。
+
+* 上記以外のカードタイプについては、Supremaチームにお問い合わせのうえご相談ください。
+
+   :::info
+
+  * [Contact Suprema Sales](https://www.supremainc.com/en/about/contact-us.asp)
+
+  * [Contact Suprema Tech team](https://www.supremainc.com/en/support/main.asp)
+
+   :::
+
+* バイナリデータ型のみサポートしています。
+
+* 上記のデータ型以外については、Supremaチームにお問い合わせのうえ、ご相談ください。上記の連絡先情報を参照してください。
+
+* バイト順序（MSBまたはLSB）を設定できます。
+
+   :::caution
+
+  * このカードは生体情報を含むカードではありません。
+
+  * 既存のスマートカードレイアウト機能の名称が<Cmd sid='device.batch.supremaSmartCardLayout' product='2' />に変更されました。
+
+   :::
+
+### 手順1～4はMIFAREとDESFireで共通です
+
+<Image src='/img/how-to/devicemanagercustomsmart1.png' className='none' width='1000' alone />
+
+1. MIFARE
+
+   <Image src='/img/how-to/devicemanagercustomsmart2.png' className='none' width='1000' alone />
+
+2. DESFireおよびDESFire Advanced
+
+   <Image src='/img/how-to/devicemanagercustomsmart3.png' className='none' width='1000' alone />

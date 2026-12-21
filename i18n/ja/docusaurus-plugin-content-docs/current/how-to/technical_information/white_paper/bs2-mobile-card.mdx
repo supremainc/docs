@@ -1,0 +1,137 @@
+# BioStar 2 モバイルカード
+
+世界のスマートフォン普及率はすでに50%を超えており、先進市場では65%に達しています。急速に普及するスマートフォンを、さまざまな分野で積極的に活用しようとする試みはこれまでにも数多く行われており、入退室管理の分野も例外ではありません。
+
+紛失しやすいプラスチックカードの代わりに、普段持ち歩くスマートフォンにユーザー情報とクレデンシャル情報を保存できれば、セキュリティと利便性の両方を実現できます。スマートフォンをユーザー認証用のクレデンシャルとして使用するシステムは、すでに複数の企業によって開発されており、近距離無線通信（Near Field Communication、NFC）技術だけでなく、低消費電力Bluetooth（Bluetooth Low Energy）を利用したシステムも開発されています。
+
+しかし、モバイルカードを利用するには、依然として別のポータルサービスを通じて有料でカードを発行する必要があったり、専用のリーダー機器が必要だったりと、従来のシステムと大きな違いはありませんでした。
+
+SupremaのBioStar 2 モバイルカードは、他システムのようにポータルサービスを利用せず、BioStar 2から直接発行できます。また、BioStar 2の機能を直接制御したり、システムログを監視したりできるBioStar 2 Mobileアプリを併用するため、ユーザーに一元化されたユーザー体験（UX）を提供します。
+
+## 単一のシステムで一度にすべて
+
+BioStar 2 モバイルカードには、別途ポータルサービスは不要です。すでに運用中のBioStar 2またはBioStar 2 Mobileアプリから、管理者がモバイルカードをすぐに発行できます。ユーザーは送信されたモバイルカードをBioStar 2 Mobileアプリに登録するだけで、すぐに利用できます。発行済みカードの回収も難しくありません。
+
+数百人、数千人の従業員に入退室カードを発行し、さらに来訪者用の入退室カードも別途管理しなければならないと想像してみてください。カード購入費、入退室証の印刷費、管理費を総合すると、相当な時間と費用がかかるはずです。しかし、BioStar 2とBioStar 2 Mobileアプリを使用して、従業員にはバイオメトリクス情報と入退室権限が保存されたモバイルカードを発行し、来訪者には一定期間のみ利用できるモバイルカードを発行できると想像してみてください。より便利に、しかもコストを抑えてシステムを運用できるでしょう。
+
+<Image src='/img/how-to/mobile_card_topology_ko.png' className='none' width='500' alone />
+
+## 徹底して守られる個人情報
+
+BioStar 2 モバイルカードは、ユーザーの一般情報や入退室権限に加え、バイオメトリクス情報もスマートフォンに保存できます。入退室管理装置にユーザー情報を保存せず、すべての情報をスマートフォンに保存するため、安全です。また、スマートフォン上のいかなる情報もBioStar 2や入退室管理装置には保存しません。
+
+ユーザーは、BioStar 2 モバイルカードで<Cmd sid='user.accessOnCard' product='2' />[^1]と<Cmd sid='user.secureCredentialCard' product='2' />[^2]の両方を利用できます。
+
+<Image src='/img/how-to/biostar2mobilecard_ko.png' className='none' width='500' alone />
+
+## NFCとBLE。最先端のモバイル通信技術
+
+BioStar 2 モバイルカードは、NFCとBLEの両方をサポートしています。 Android端末はNFCとBLEの両方を利用でき、iOS端末はBLEのみ利用できます。 
+
+<Image src='/img/how-to/os_nfc_ble.png' className='none' width='500' alone />
+
+:::info
+
+NFCは、ホストカードエミュレーション（HCE）をサポートするデバイスでのみ使用できます。
+
+:::
+
+## FAQ
+
+<details className='faqs'>
+<summary>**BioStar 2モバイルカードを使用するには何が必要ですか？**</summary>
+
+まず、NFCまたはBLEに対応したスマートフォンかどうかを確認してください。すでにBioStar 2とシュープリマのデバイスをご利用のお客様は、いくつかのアップデートを行った後、すぐに使用できるはずです。
+
+* Androidスマートフォンの場合：Android 5.0 Lollipop以降のOS
+
+* iPhoneの場合：iOS 9.0以降のOS
+
+* BioStar 2.6.2（アドバンストライセンス以上）
+
+* BioStar 2 Mobileアプリ 2.4.1以降（無料）
+
+* NFCカードまたはBLEカードを認識できるシュープリマのデバイス
+
+</details>
+
+<details className='faqs'>
+<summary>**以前使用していたプラスチック製の入退室カードも引き続き使用できますか？**</summary>
+
+もちろんです。 NFCカードを使用する場合、MIFARE、DESFire、FeliCa、iCLASS系のカードを併用できます。また、Multi-RFクラスに対応したデバイスを使用すれば、EMカードやHID Proxカードも併用できます。 BLEカードは現在FaceStation 2のAWBモデルのみ対応していますが、このモデルはBLEカードだけでなく、Multi-RFクラスとNFCカードにも対応しているため、ほぼすべてのカードを認識できます。
+
+</details>
+
+<details className='faqs'>
+<summary>**モバイルカードとデバイス間の通信はどのように保護されますか？**</summary>
+
+BioStar 2 Mobileアプリは、AES暗号化アルゴリズムを使用してユーザーのすべての情報を保護します。 BLEとNFCの通信はいずれも128ビットAES暗号化アルゴリズムで保護され、スマートフォンに保存されたデータも保護されます。また、他のユーザーによる不正使用を防ぐために、スマートフォンのロック画面やアプリのログインなどによっても保護します。
+
+</details>
+
+<details className='faqs'>
+<summary>**BioStar 2またはBioStar 2 Mobileアプリを購入する必要がありますか？**</summary>
+
+いいえ。 BioStar 2モバイルカードは、BioStar 2.4.1の無料版で直接発行でき、別途サービスポータルは不要です。また、BioStar 2 Mobileアプリも無料で、Google PlayとApp Storeからダウンロードできます。
+
+</details>
+
+<details className='faqs'>
+<summary>**現在使用中のシステムでも利用できますか？**</summary>
+
+NFCまたはBLEを認識できるデバイスを使用している場合、システム統合の開発により利用できます。シュープリマは、BioStar 2の一部機能を他システムで実装できるようWeb APIを提供しており、SDKを用いたハードウェア統合もサポートしています。
+
+</details>
+
+<details className='faqs'>
+<summary>**モバイルカードを使用できるSupremaの機器にはどのようなものがありますか？**</summary>
+
+Supremaの最新の顔認証入退室・勤怠管理機器から屋外型指紋認証入退室管理機器まで、すべてモバイルカードに対応しています。
+
+* BioStation 3 Max: NFC, BLE
+
+* BioEntry W3: NFC, BLE
+
+* BioStation 2a: NFC, BLE
+
+* BioStation 3: NFC, BLE
+
+* FaceStation F2: NFC, BLE
+
+* FaceStation 2: NFC, BLE
+
+* BioLite N2: NFC, BLE
+
+* BioEntry W2: NFC, BLE
+
+* BioEntry P2: NFC
+
+* BioEntry R2: NFC
+
+* X-Station 2: NFC, BLE
+
+* XPass Q2: NFC, BLE
+
+* XPass 2: NFC, BLE
+
+* XPass D2: NFC, BLE
+
+* FaceLite: NFC, BLE
+
+* BioStation A2: NFC
+
+* BioStation 2: NFC
+
+* BioStation L2: NFC
+
+:::info
+
+各機器の詳細については、[SupremaのWebサイト](https://www.supremainc.com/)を参照してください。
+
+:::
+
+</details>
+
+[^1]: <Cmd sid='user.accessOnCard' product='2' />: 入退室カードには、ユーザーID、アクセスグループ、有効期間、指紋テンプレート、PINを保存できます。
+
+[^2]: <Cmd sid='user.secureCredentialCard' product='2' />: 入退室カードには、管理者が任意に設定したユーザーID、指紋テンプレート、PINを保存できます。

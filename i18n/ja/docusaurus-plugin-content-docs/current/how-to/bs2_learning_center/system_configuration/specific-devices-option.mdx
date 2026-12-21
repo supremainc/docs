@@ -1,0 +1,53 @@
+# 「特定のデバイス（該当するアクセスグループに属するデバイスのみ同期）」オプション
+
+BioStar 2 バージョン 2.7.11 から、新しいユーザー同期オプション <Cmd sid='setting.server.syncOption.smartSync' product='2' /> が追加されました。
+
+ユーザー同期オプション <Cmd sid='setting.server.syncOption.smartSync' product='2' /> は、部分的な自動同期モードです。
+
+つまり、アクセスグループの構成に応じて、ユーザーデータが特定のデバイスに自動的に同期されます。
+
+<Image src='/img/how-to/v11_1.png' width='800' alone />
+
+<Image src='/img/how-to/v11_2.png' className='none' width='1000' alone />
+
+## 「特定のデバイス（該当するアクセスグループに属するデバイスのみ同期）」とは何ですか？
+
+アクセスグループデータを、該当するアクセスグループに属するデバイスへ送信します。
+
+ユーザーデータを、各ドアリレー（アクセスレベル）およびフロアリレー（フロアレベル）のマスターデバイスへ送信します。
+
+デバイスが含まれるすべてのアクセスグループのうち、いずれのアクセスグループにも属していないユーザーは、デバイスから削除されます。
+
+デバイスが含まれるすべてのアクセスグループのうち、一つ以上のアクセスグループに属するユーザーは、デバイスに保存され、更新されます。
+
+デバイスが含まれていない一部の特殊なアクセスグループも、ユーザーデータを受信する必要があります。
+
+* 例：バイパスグループなど
+
+デバイス管理者として登録されているユーザーは、アクセスグループへの登録有無に関係なくデバイスへ送信されます。
+
+## 「特定のデバイス（該当するアクセスグループに属するデバイスのみ同期）」はどのように設定しますか？
+
+1. **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.server' product='2' /> → **ユーザー/デバイス管理** → <Cmd sid='audit.setting.server.user_sync_method' product='2' /> でモードを選択してください。
+
+   <Image src='/img/how-to/v11_3.png' width='800' alone />
+
+2. 警告ポップアップメッセージが表示されます。このメッセージでは、新しいユーザー同期モードを使用するには、デバイスごとに <Cmd sid='device.sync_all' product='2' /> をクリックする必要があることを案内します。<Cmd sid='button.ok' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/v11_4.png' width='400' alone />
+
+   :::caution
+
+   * <Cmd sid='device.sync_all' product='2' /> を実行しない場合、各デバイスには同期前に使用していた誤ったユーザー情報がそのまま残ります。
+
+   * デバイスに誤ったユーザーデータが保存されていると、BioStar 2 の運用中に新たな問題が発生する可能性があります。
+
+   :::
+
+3. ACデータベースに、新しいデータベーステーブル2つ（**t_acsgrsent**、**t_usersent**）が生成されます。
+
+   <Image src='/img/how-to/v11_5.png' width='200' alone />
+
+4. デバイスごとに <Cmd sid='device.sync_all' product='2' /> を実行してください。この手順は、BioStar 2 サーバーのすべてのデバイスに対して手動で行う必要があります。
+
+   <Image src='/img/how-to/v11_6.png' width='300' alone />

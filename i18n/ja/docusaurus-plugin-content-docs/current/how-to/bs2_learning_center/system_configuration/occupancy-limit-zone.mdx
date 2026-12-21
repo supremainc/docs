@@ -1,0 +1,71 @@
+# 在室人数制限ゾーンの設定方法
+
+**影響を受ける製品およびバージョン**
+
+* <Cmd sid='common.device' product='2' />:
+
+  * FaceStation 2 v1.5.0 以上
+
+  * FaceStation F2 v1.1.0 以上
+
+* **BioStar 2**: BioStar v2.8.11 以降
+
+在室人数制限ゾーンを使用すると、管理者は特定の場所の人数密度を管理・制御して過密を防止し、ゾーンの状態を監視できます。この機能を使用して、COVID-19の防疫方針に従い屋内空間の過密を防止できます。 Supremaの在室人数制限ゾーンは、入室/退室デバイスの認証記録に基づいて、制限人数内でのみ入室できるようにし、上限を超えた場合は入室を制限します。また、ゾーン内の在室人数を監視できるようにします。
+
+:::caution
+
+* 在室人数制限ゾーン機能を使用するには、BioStar 2 ACライセンスが必要です。
+
+* ライセンスの詳細については、[Server License Specification](https://support.supremainc.com/en/support/solutions/articles/24000017584) を参照してください。
+
+:::
+
+## 在室人数制限ゾーンの設定方法
+
+以下の手順に従って、在室人数制限ゾーンを設定できます。
+
+1. **ゾーン**に移動し、**ゾーン追加**をクリックしてください。
+
+2. 新しいゾーンを作成するには、<Cmd sid='zone.occupancy.title' product='2' />を選択してください。
+
+   <Image src='/img/how-to/olzone_1.png' width='1000' alone />
+
+3. ゾーン名を入力し、ゾーンを構成するデバイスを選択してください。
+
+   * 在室人数制限ゾーンは、FaceStation 2とFaceStation F2のみをサポートします。
+
+     <Image src='/img/how-to/olzone_2.png' width='1000' alone />
+
+   * 在室人数制限ゾーンは、グローバルモードのみをサポートします。
+
+     <Image src='/img/how-to/olzone_3.png' width='1000' alone />
+
+4. 制限項目に、このゾーンに同時に入室できる人数を入力してください。
+
+   0～10,000まで入力できます。
+
+   * **制限 0**: 人数制限なしでゾーンに入室できます。
+
+     <Image src='/img/how-to/olzone_4.png' width='1000' alone />
+
+   * <Cmd sid='zone.occupancy.almostFull' product='2' />: 在室人数が制限人数に到達する前に、管理者へアラームを送信する、またはイベントログを保存するように設定します。
+
+     * アラームは最大2件まで設定でき、制限値より小さい数字を入力する必要があります。各アラームの値は互いに異なる必要があります。
+
+     <Image src='/img/how-to/olzone_5.png' width='1000' alone />
+
+   * <Cmd sid='zone.occupancy.autoCountReset' product='2' />: 在室人数を自動で初期化する時刻を設定します。毎日設定した時刻に在室人数が初期化されます。
+
+     <Image src='/img/how-to/olzone_6.png' width='1000' alone />
+
+   * <Cmd sid='zone.occupancy.networkFailureAction' product='2' />: ゾーンに設定されたデバイスでネットワーク障害が発生した際に、ユーザーの入室または退室を許可するかどうかを設定します。入室および退室を許可に設定すると、デバイスのネットワーク接続が切断された際に入室制限が停止します。そのため、ゾーンの在室人数が制限人数を超えても、ゾーンに入室できます。
+
+     <Image src='/img/how-to/olzone_7.png' width='1000' alone />
+
+5. ルールに関係なくこのゾーンに出入りできる必要があるユーザーがいる場合は、例外グループを設定してください。
+
+   <Image src='/img/how-to/olzone_8.png' width='1000' alone />
+
+## 動画デモ
+
+<YouTube className='fit--content' videoId="wwkZZ2L53a4" />

@@ -1,0 +1,39 @@
+# BioStar 2 サーバーポートの設定方法
+
+BioStar 2 サービスは、複数の機能のために多くのポートを使用します。
+
+BioStar 2 で使用するポートを簡単に変更できるよう、BioStar 2.6 から BioStar クライアントでポートの使用を設定する機能を提供しています。
+
+## BioStar 2 ポート設定
+
+1. <Cmd sid='setting.setting' product='2' /> 構成権限を持つ管理者アカウントで BioStar 2 にログインしてください。
+
+2. BioStar 2 のメインページ左上にある <Cmd sid='setting.mobileCredential.mobileCredentialPort' product='2' /> をクリックしてください。
+
+3. ポートの使用を編集するには <IcEdit/> アイコンをクリックしてください。
+
+   :::info
+
+   BioStar v2.7.5 以降のバージョンでは、9000 ポートを変更できます。
+
+   :::
+
+   <Image src='/img/how-to/2x_sc_port_collision_01.png' width='1000' alone />
+
+4. 他のサービスが該当ポートを使用中の場合、使用可否がリアルタイムで表示されます。
+
+   <Image src='/img/how-to/2x_sc_port_collision_02.png' width='400' alone />
+
+5. 使用されていない別のポートを選択してください。
+
+6. 設定を適用するには、<IcEdit/> アイコンをもう一度クリックしてください。
+
+7. <Cmd sid='button.apply' product='2' />をクリックしてください。
+
+:::info
+
+BioStar クライアントに接続する際に使用しているプロトコルの HTTP ポートまたは HTTPS ポートを変更すると、Web クライアントとの接続が切断されます。
+
+接続方式を HTTP から HTTPS に、または HTTPS から HTTP に変更するには、[HTTP または HTTPS プロトコルの設定方法](http-https-protocol) を参照してください。
+
+:::

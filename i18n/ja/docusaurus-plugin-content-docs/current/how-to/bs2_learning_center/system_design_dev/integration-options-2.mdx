@@ -1,0 +1,57 @@
+# 可能な連携オプション 2
+
+SVP Android SDK が登場する前は、Suprema 製品を次の二つの方法で使用する必要がありました
+
+* BioStar 1/2 SW + Suprema デバイス + 公式 FW
+
+* BioStar 2 Device SDK + Suprema デバイス + 公式 FW
+
+Suprema デバイスで希望する方式のシステムを運用するには、サーバー側で BioStar Device SDK と連携し、カスタムファームウェアを依頼する必要がありました。しかし現在は、独自ファームウェアを開発し、サーバー側を修正せずにデバイスがシステムと連携して動作するようにできます。
+
+## SVP Android SDK とは
+
+SVP（Suprema Versatile Platform）Android SDK は、Suprema デバイスの中核機能を他のソフトウェアで活用できるように設計されたプログラミングインターフェースです。この SDK は、Android で勤怠ソリューションアプリケーションを開発する際に、Suprema デバイスの機能を簡単に利用できるようにする API 群で構成されています。
+
+<Image src='/img/how-to/android.png' width='600' className='none' alone />
+
+## Omnis と Novus とは
+
+Omnis は BioStation A2 をベースハードウェアとする、SVP Android SDK を適用できる Suprema の最初のデバイスです。 Novus は SVP Android SDK を適用できる Suprema の別のデバイスで、まったく新しい製品です。二つのデバイスを使用して、カスタムの勤怠／人員管理およびマルチメディア・ワークステーションを構築できます。
+
+<Image src='/img/how-to/omnisnovustb1.png' width='700' className='none' alone />
+
+*図 1。 Omnis、Novus の仕様*
+
+:::caution
+
+* BioStation A2 デバイスを直接 Omnis に交換したり、その逆に戻したりすることはできません。
+
+* Omnis と Novus の詳細については、地域の営業担当者までお問い合わせください。
+
+* [Regional Sales Representative Contact Info](https://www.supremainc.com/en/about/contact-us.asp)
+
+:::
+
+## SVP Android SDK によるシステム連携方法
+
+SVP Android SDK は、すでに完全な勤怠システムを備えている現場を対象としています。 SVP Android SDK がリリースされる前は、Suprema の生体認証デバイスと連携するシステムを構築するには、サーバーの一部を BioStar Device SDK と連携させる必要がありました。しかし、SVP Android SDK を使用すれば、Suprema の生体認証ソリューションを活用する独自アプリケーションを作成できます。
+
+BioStar Device SDK と異なり、SVP Android SDK は従来より少ない API しかサポートしていません。前述のとおり、SVP Android SDK はカスタムファームウェアを Android アプリケーションとして作成するためのものなので、Suprema はデバイスと生体認証ソリューションを動作させるための基本 API を提供します。最新バージョンは 32 個の API と 9 個のコールバック関数をサポートしており、連携の制約が軽減されました。例えば、従来の Suprema デバイスではログ保存が必須で、BioStar SDK はログ管理のための Log API をサポートしていますが、SVP Android SDK には Log API がありません。デバイスにログを保存し、システムで収集および管理するには、基本的なAndroid APIを使用してその機能を開発できます。
+
+次の表は、BioStar 2 Device SDKとSVP Android SDKを比較したものです。
+
+<Image src='/img/how-to/biostar2devicesdkvssvpandroidsdk.png' width='700' className='none' alone />
+
+*図 2。 BioStar 2 Device SDKとSVP Android SDKの比較*
+
+BioStar Device SDKと同様に、SVP Android SDKもインストールからAPIの説明までを扱うオンラインガイドを提供します。以下のリンクからSVP Android SDKのオンラインガイドを確認できます。
+
+* [Suprema Knowledge Base for SVP Android SDK](http://kb.supremainc.com/svpsdk/doku.php?id=en:start)
+
+* [Download Link for SVP Android SDK](https://github.com/Suprema-SVP/SVP_Android_SDK)
+
+## SVP Android SDKを使用した動作例のダイアグラム
+
+<Image src='/img/how-to/sampleoperation1.png' width='900' className='none' alone />
+
+<Image src='/img/how-to/sampleoperation2.png' width='900' className='none' alone />

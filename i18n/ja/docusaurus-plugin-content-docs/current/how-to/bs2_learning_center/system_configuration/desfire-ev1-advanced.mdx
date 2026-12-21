@@ -1,0 +1,53 @@
+# DESFire EV1の高度なオプションを有効にする
+
+他社のプログラムで発行されたDESFireカードをSupremaのデバイスで読み取ろうとするユーザーがいます。カードの各キーをデフォルト値とは異なる値に設定して発行した場合、Supremaデバイス側でもすべてのキーを同じ値に設定する必要があります。
+
+<Image src='/img/how-to/how_to_enable_desfire_ev1_advanced_option_01.png' className='none' width='1000' alone />
+
+BioStar 2.7.0より前はPICCマスターキーのみ設定できましたが、BioStar 2.7.0以降ではアプリマスターキー、ファイル読み取りアクセスキー、ファイル書き込みアクセスキーおよびインデックスを設定できます。また、暗号化タイプにAESが追加されました。
+
+**互換ファームウェア**
+
+* BioStation 2：1.7.0以降
+
+* BioStation A2：1.6.0以降
+
+* BioStation L2：1.4.0以降
+
+* BioEntry W2：1.3.0以降
+
+* FaceStation 2：1.2.0以降
+
+* CoreStation：1.2.0以降
+
+* BioEntry P2：1.2.0以降
+
+* BioLite N2：1.1.0以降
+
+:::info
+
+ファームウェアバージョンがV2.xのエントリーデバイスはサポートされません。
+
+:::
+
+BioStar 2.7.0以降、DESFireの高度なオプションを有効にすると、キーを詳細に設定できます。
+
+:::caution
+
+高度なオプションを有効にすると、モバイルカードはサポートされません。暗号化タイプにAESも追加されました。
+
+:::
+
+<Image src='/img/how-to/how_to_enable_desfire_ev1_advanced_option_02.png' width='1000' alone />
+
+:::info
+
+すべてのキーには一種類の暗号化タイプしか適用できません。
+
+:::
+
+ただし、このオプションを有効にするとPICCキーのオプションは表示されません。 PICCキーを設定するには、まずDESFireの高度なオプションを無効にし、基本/補助設定でデバイスにPICCキーを設定してください。
+
+<Image src='/img/how-to/how_to_enable_desfire_ev1_advanced_option_03.png' width='1000' alone />
+
+つまり、デフォルト値ではないPICCキーでDESFireの高度なオプションを設定するには、オプションを無効にした状態で一度、オプションを再度有効にした状態でもう一度、合計二度設定する必要があります。

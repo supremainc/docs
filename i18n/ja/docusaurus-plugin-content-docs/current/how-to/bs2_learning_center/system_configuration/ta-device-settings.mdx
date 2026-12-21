@@ -1,0 +1,109 @@
+# 勤怠デバイスの設定方法
+
+デバイスのログを勤怠レポートに反映するには、勤怠デバイスとデバイスの勤怠モードを設定する必要があります。
+
+## 勤怠デバイスを設定する
+
+1. <Cmd sid='setting.server.license.ta' product='2' />メニューに移動してください。
+
+2. 設定（歯車）アイコンをクリックしてください。
+
+   <Image src='/img/how-to/2x_sc_configure_t&a_device001.jpg' width='300' alone />
+
+3. 勤怠デバイスとして使用するデバイスを選択してください。
+
+4. **+ 登録**をクリックしてください。
+
+   <Image src='/img/how-to/2x_sc_configure_t&a_device002.png' width='1000' alone />
+
+これで<Cmd sid='setting.registerDevices' product='2' />リストにデバイスが表示されます。
+
+## 勤怠モードを設定する
+
+タッチスクリーン／キーパッドがあるデバイスとないデバイスでは、勤怠モードのオプションが異なります。
+
+:::note
+
+* **デバイスタイプ別に利用可能な勤怠モード**
+
+  * タッチスクリーン／キーパッドがあるデバイス：使用しない、手動変更、自動変更、手動固定、固定
+
+  * タッチスクリーン／キーパッドがないデバイス：使用しない、自動変更、固定
+
+* **デバイスタイプに関する注意事項**
+
+   以下の設定は **タッチスクリーン／キーパッドがある** デバイス（例：BioStation 3、BioStation 2a、X-Station 2、FaceStation F2、BioLite N2、FaceStation 2）に適用されます。
+
+   次は **タッチスクリーン／キーパッドがない** デバイス（例：XPass 2、BioEntry W2、BioEntry W3）に関する内容です：
+
+  * 同一のデバイス設定に複数のコードを割り当てないでください。
+
+  * 各勤怠機能（出勤、退勤、休憩開始など）は固定モードを使用して、それぞれ異なる物理デバイスに割り当てる必要があります。
+
+  * 参考：[勤怠キーがないデバイスで正確な勤務時間／休憩時間を計算するには？](ta-worktime-without-ta-key)
+
+:::
+
+以下は、ユーザーが認証後に勤怠イベントを選択するように設定する例です。
+
+1. <Cmd sid='device.info.mode' product='2' />で<Cmd sid='device.tna.mode.byUser' product='2' />を選択してください。
+
+2. <Cmd sid='device.info.tnaRequired' product='2' />を**Yes**に変更してください。
+
+3. <Cmd sid='device.tna.eventKey.f1' product='2' />の<Cmd sid='device.tna.label' product='2' />を出勤登録に設定してください。
+
+4. <Cmd sid='device.tna.eventKey.f1' product='2' />の<Cmd sid='setting.typeCode' product='2' />を出勤に設定してください。
+
+5. <Cmd sid='device.tna.eventKey.f2' product='2' />の<Cmd sid='device.tna.label' product='2' />を退勤登録に設定してください。
+
+6. <Cmd sid='device.tna.eventKey.f2' product='2' />の<Cmd sid='setting.typeCode' product='2' />を退勤に設定してください。
+
+7. <Cmd sid='tna.settings.apply' product='2' /> をクリックしてください。
+
+   <Image src='/img/how-to/2x_sc_configure_t&a_device003.png' width='1000' alone />
+
+ユーザー認証に成功すると、デバイス画面にオプション（出勤または退勤）が表示され、ユーザーがいずれかを選択して勤怠イベントを記録します。
+
+:::note
+
+**勤怠記録タイプ**
+
+* 勤怠記録タイプは、出勤、退勤、休憩開始、休憩終了、食事時間開始、食事時間終了の6種類です。
+
+* BioStar 2はデバイスあたり最大16個の勤怠コードをサポートします。タッチスクリーン／キーパッドがあるデバイスでは、複数のコードをそれぞれ異なる勤怠タイプに割り当てることができ、ユーザーがデバイスで適切なタイプを選択します。 
+
+:::
+
+## 勤怠モードオプション
+
+使用可能な勤怠モードの意味は次のとおりです：
+
+* <Cmd sid='device.tna.mode.byUser' product='2' />：ユーザーが勤怠イベントタイプを選択する必要があります。<Cmd sid='device.info.tnaRequired' product='2' />を選択すると、ユーザーが勤怠イベントタイプを選択するまで認証は完了しません。
+
+* <Cmd sid='device.tna.mode.bySchedule' product='2' />：設定したスケジュールに従って勤怠タイプが自動で切り替わります。 <Cmd sid='setting.setting' product='2' /> → <Cmd sid='schedule.schedule' product='2' /> → <Cmd sid='button.addSchedule' product='2' />で新しいスケジュールを作成できます。
+
+  <Image src='/img/how-to/2x_sc_configure_t_a_device005.png' width='1000' alone />
+
+  <Image src='/img/how-to/2x_sc_configure_t&a_device004.png' width='1000' alone />
+
+* <Cmd sid='device.tna.mode.lastChoice' product='2' />：ユーザーが最後に選択した勤怠タイプが保持されます。例えば、ユーザーが出勤の勤怠タイプで認証すると、別のユーザーが変更するまでデバイスの勤怠タイプは出勤のまま維持されます。
+
+* <Cmd sid='device.tna.mode.fixed' product='2' />：勤怠タイプが常に一つの固定されたタイプのまま維持されます。ユーザーは勤怠キーを押す必要はありません。
+
+* <Cmd sid='device.tna.mode.unused' product='2' />：勤怠タイプを記録しません。休憩時間を計算せず、日次勤務ルールで最初の認証による出勤&最後の認証による退勤オプションのみを使用する場合に選択できます。
+
+## よくある質問
+
+<details className='faqs'>
+<summary>**コード1は必ず"出勤"、コード2は"退勤"でなければなりませんか？**</summary>
+
+機能キーを備えたデバイスでは、コード番号は重要ではありません。システムはラベル（キャプション）フィールドを使用して勤怠タイプを判断します。ただし一貫性のため、<Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' />にはコード1、<Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' />にはコード2を使用することを推奨します。
+
+</details>
+
+<details className='faqs'>
+<summary>**システムはキャプションとコード番号のどちらを参照しますか？**</summary>
+
+システムは主にコード番号ではなくキャプション（ラベル）フィールドを参照します。コード番号は識別子であり、ログの勤怠機能はキャプションによって決まります。
+
+</details>

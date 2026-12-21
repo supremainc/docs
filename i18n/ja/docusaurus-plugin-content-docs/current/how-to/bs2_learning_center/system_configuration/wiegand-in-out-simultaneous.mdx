@@ -1,0 +1,27 @@
+# Wiegand入力と出力の同時使用
+
+Supremaリーダーを他社製コントローラーに接続した環境で、Supremaが製造していない特殊カードリーダーを使用する場合は、Wiegand入力と出力を同時に設定する必要があります。このとき、特殊カードリーダーで特殊カードをスキャンすると、Wiegand入力信号がSupremaリーダーに送信されます。 Supremaリーダーは、特殊リーダーからWiegand入力信号を受信すると、追加の認証手段として本人認証を要求します。
+
+たとえば、認証モードに <Cmd sid='common.card' product='2' /> + <Cmd sid='common.fingerPrint' product='2' />を使用する場合は、まずSupremaが製造していない特殊カードリーダーで特殊カードをスキャンする必要があります。すると、Wiegand入力信号がSupremaリーダーに送信され、Supremaリーダーで指紋をスキャンする必要があります。その後、Wiegand出力信号が他社製コントローラーに送信されます。
+
+<Image src='/img/how-to/biostar2_wiegand_input_output_1.png' className='none' width='1000' alone />
+
+:::note
+
+**対応デバイス**
+
+* Wiegandポートが2つあるデバイス。
+
+* BioStation 2, BioStation A2, FaceStation 2, BioStation 3, BioStation 2a
+
+:::
+
+## どのように設定しますか？
+
+1. デバイス設定に移動してください。
+
+2. デバイスの高度な設定を展開してください。
+
+3. <Cmd sid='common.wiegand' product='2' />で<Cmd sid='device.info.wiegandInOut' product='2' />オプションを選択してください。
+
+   <Image src='/img/how-to/biostar2_wiegand_input_output_2.png' width='1000' alone />

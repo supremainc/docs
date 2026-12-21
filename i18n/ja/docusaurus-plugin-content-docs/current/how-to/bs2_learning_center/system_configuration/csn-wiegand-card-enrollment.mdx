@@ -1,0 +1,115 @@
+# CSNカードとWiegandカードを登録する
+
+BioStar 2では、SupremaデバイスまたはUSBリーダー（DE-620）を使用して、ユーザーにカードを簡単に登録できます。
+
+デバイスのモデルによって、WiegandカードまたはCSNカードに対応している場合があります。
+
+デバイスモデル別の対応カード種類については、次のドキュメントを参照してください: [Supported Card and Card Formats based on Model Type](http://support.supremainc.com/solution/articles/24000006349--biostar-2-supported-card-and-card-formats-based-on-model-type)
+
+:::info
+
+DE-620はBioStar 2 v2.4.0以降でサポートされています。 
+
+:::
+
+## CSNカードを登録する
+
+1. BioStar 2の<Cmd sid='common.gnb.device' product='2' />メニューをクリックしてください。
+
+2. デバイスを選択してください。
+
+3. <Cmd sid='common.authentication' product='2' />タブの<Cmd sid='device.cardFormat.csn' product='2' />で、<Cmd sid='device.info.formatType' product='2' />を<Cmd sid='device.card.wiegand.out.normal' product='2' />に設定してください。
+
+   <Image src='/img/how-to/2x_sc_csn_wiegand_card_enroll_001.png' width='800' alone />
+
+4. <Cmd sid='button.apply' product='2' />をクリックしてください。
+
+5. BioStar 2の<Cmd sid='common.gnb.user' product='2' />メニューをクリックしてください。
+
+6. <Cmd sid='button.func.addUser' product='2' />をクリックしてください。
+
+7. 基本的なユーザー情報を入力してください。（例: <Cmd sid='common.name' product='2' />、<Cmd sid='user.authMode.id' product='2' /> など）
+
+8. <Cmd sid='button.addCard' product='2' />をクリックしてください。
+
+9. <Cmd sid='user.cardType' product='2' />を<Cmd sid='user.cardEnrol.cardTypeCSN' product='2' />に設定してください。
+
+   <Image src='/img/how-to/2x_sc_csn_wiegand_card_enroll_002.png' width='600' alone />
+
+10. <Cmd sid='common.registrationOption' product='2' />で<Cmd sid='common.registerByCardReader' product='2' />を選択してください。
+
+    :::note
+
+    **その他の登録オプション:**
+
+    * <Cmd sid='common.assignCard' product='2' />: 以前に登録してユーザーから削除されたカードを再利用できます。
+
+       未割り当てカードの一覧は、<Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.card' product='2' /> → <Cmd sid='setting.card.unassignedCard' product='2' />のリストで確認できます。
+
+    * <Cmd sid='common.enterManually' product='2' />: カードIDを手動で入力できます。
+
+    :::
+
+11. <Cmd sid='common.readCard' product='2' />をクリックしてください。
+
+12. 希望するデバイスでカードを読み取ってください。
+
+13. カードが正常に読み取られたら、<Cmd sid='button.enroll' product='2' />をクリックしてください。 
+
+    :::info
+
+    以前に別のユーザーに登録して削除したカードの場合、エラーメッセージが表示されます。
+
+    <Image src='/img/how-to/2x_sc_csn_wiegand_card_enroll_003.png' width='300' alone />
+
+    この場合は、<Cmd sid='common.registrationOption' product='2' />で<Cmd sid='common.assignCard' product='2' />を使用してCSNカードを検索し、登録する必要があります。
+
+    :::
+
+14. <Cmd sid='button.apply' product='2' />をクリックしてください。
+
+## Wiegandカードを登録する
+
+1. <Cmd sid='common.gnb.device' product='2' /> メニューをクリックしてください。
+
+2. デバイスを選択してください。
+
+3. <Cmd sid='common.authentication' product='2' /> タブの <Cmd sid='device.cardFormat.wiegand' product='2' /> で、目的の <Cmd sid='device.cardFormat.wiegand' product='2' /> を設定してください。
+
+   <Image src='/img/how-to/2x_sc_csn_wiegand_card_enroll_004.png' width='700' alone />
+
+   :::info
+
+   * 複数の形式を選択して、複数の Wiegand 形式を読み取るように設定できます。 
+
+   * 既定の形式一覧にないカスタム Wiegand 形式を使用する場合は、<Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.cardFormat' product='2' /> → <Cmd sid='common.wiegand' product='2' /> で形式を設定できます。
+
+   :::
+
+4. <Cmd sid='button.apply' product='2' />をクリックしてください。
+
+5. BioStar 2の<Cmd sid='common.gnb.user' product='2' />メニューをクリックしてください。
+
+6. <Cmd sid='button.func.addUser' product='2' />をクリックしてください。
+
+7. <Cmd sid='common.name' product='2' />、<Cmd sid='user.authMode.id' product='2' /> などの基本ユーザー情報を入力してください
+
+8. <Cmd sid='button.addCard' product='2' />をクリックしてください。
+
+9. <Cmd sid='user.cardType' product='2' /> を <Cmd sid='common.wiegand' product='2' /> に設定してください。
+
+   <Image src='/img/how-to/2x_sc_csn_wiegand_card_enroll_005.png' width='600' alone />
+
+10. <Cmd sid='user.cardEnrol.cardFormat' product='2' /> を選択してください。
+
+11. <Cmd sid='common.registrationOption' product='2' /> を <Cmd sid='common.registerByCardReader' product='2' /> に選択します。
+
+12. <Cmd sid='common.device' product='2' /> を選択してください。
+
+13. <Cmd sid='common.readCard' product='2' />をクリックしてください。
+
+14. デバイスにカードをかざしてください。
+
+15. <Cmd sid='button.enroll' product='2' />をクリックしてください。
+
+16. <Cmd sid='button.apply' product='2' />をクリックしてください。

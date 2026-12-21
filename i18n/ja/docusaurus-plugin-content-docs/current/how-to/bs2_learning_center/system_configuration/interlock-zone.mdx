@@ -1,0 +1,71 @@
+# インターロックゾーンを設定する
+
+安全なインターロックゾーンを作成するには、ドア状態センサーなどの外部入力が別のドアが開いていることを通知した場合、一方のドアが施錠されている必要があります。この機能は、粉じんの遮断が非常に重要な実験室や手術室で主に重視されます。
+
+<Image src='/img/how-to/interlock.png' className='none' width='400' alone />
+
+* **適用バージョン**: BioStar 2 v2.6
+
+:::note
+
+**互換性のあるケース:**
+
+インターロックゾーンではローカルゾーンのみをサポートします。
+
+CoreStation はローカルゾーンの RS485 マスターである必要があります。
+
+* ファームウェア: v1.1.0 以上のバージョン
+
+インターロックゾーンは CoreStation のファームウェアでサポートされています。そのため、CoreStation のスレーブデバイスであれば、どのデバイスでもインターロックゾーンの構成に使用できます。
+
+CoreStation は FaceStation F2 と BioStation 3 をスレーブデバイスとしてサポートしていない点に注意してください。
+
+:::
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/interlock_zone.mp4" type="video/mp4" />
+</video>
+
+1. BioStar 2 AC ライセンスを Standard 以上のグレードとして有効化してください。ライセンスに関するお問い合わせは、Suprema の営業担当者に連絡してください。
+
+2. **ゾーン** メニューを確認してください。
+
+3. <Cmd sid='common.device' product='2' /> メニューに移動してください。
+
+4. CoreStation とスレーブデバイスを追加してください。
+
+   <Image src='/img/how-to/interlock_device.png' width='500' alone />
+
+5. CoreStation のファームウェアバージョンが 1.1.0 以上であることを確認してください。
+
+6. <Cmd sid='common.door' product='2' /> メニューに移動して、ドアを 2 つ作成してください。
+
+7. 各ドアに <Cmd sid='door.doorSensor' product='2' /> が設定されていることを確認してください。
+
+   <Image src='/img/how-to/interlock_door.png' width='1000' alone />
+
+8. **ゾーン** をクリックしてください。
+
+9. インターロックゾーンを追加してください。
+
+10. インターロックゾーンのドアを設定してください。
+
+    :::info
+
+    ドアは最大 4 つまで選択できます。 
+
+    :::
+
+    <Image src='/img/how-to/interlock_door2.png' width='1000' alone />
+
+11. 警告音や出力信号を出すには、インターロックゾーンのアラームを設定してください。
+
+    <Image src='/img/how-to/interlock_alert.png' width='900' alone />
+
+12. インターロック設定が正しく構成されているか確認するには、<Cmd sid='common.monitoring' product='2' /> に移動してください。
+
+13. ドアを一つ開け、開いたままにしてから、同じドアで認証を試みてください。
+
+14. 次のように<Cmd sid='eventType.41472' product='2' />を確認してください。
+
+    <Image src='/img/how-to/interlock_log.png' width='1000' alone />

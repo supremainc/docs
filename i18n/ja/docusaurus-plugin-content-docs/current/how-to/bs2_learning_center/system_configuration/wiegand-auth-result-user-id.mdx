@@ -1,0 +1,51 @@
+# Wiegand認証結果をユーザーIDとして設定する
+
+BioStar 2.7.8から、Wiegand出力結果としてユーザーIDを送信するオプションが追加されました。
+
+:::note
+
+**対応ファームウェア一覧**
+
+* BioStation 2: 1.8.0 以降
+
+* BioStation A2: 1.7.0 以降
+
+* BioStation L2: 1.5.1 以降
+
+* BioEntry W2: 1.4.1 以降
+
+* FaceStation 2: 1.3.0 以降
+
+* BioEntry P2: 1.3.0 以降
+
+* BioLite N2: 1.2.0 以降
+
+* XPass 2: 1.1.0 以降
+
+* FaceLite 1.1.0 以降
+
+* FaceStation F2 1.0.0 以降
+
+* X-Station 2 1.0.0 以降
+
+:::
+
+<Image src='/img/how-to/wiegand_card_id.png' width='1000' alone />
+
+* スマートカードがBypassまたはAoCの場合、カードIDが表示されます。
+
+* セキュアクレデンシャルカードはユーザーID出力に対応しています。
+
+* スレーブ装置ではこのオプションを設定できません。
+
+* ユーザーID出力は、数値IDモードと英数字IDモードの両方に対応しています。
+
+* ユーザーID出力とBypassを両方有効にすると、カードのWiegand出力はカードIDとして動作します。
+
+Wiegand出力をユーザーIDに設定すると、1バイト単位でまとめたASCIIコードの16進数値として出力が送信されます。
+
+例えば、
+
+* **数値ID**：ユーザーIDが1234の場合、0x04が送信されます。
+
+* **英数字ID**：ユーザーIDが1234の場合、0x31 32 33 34が送信されます。

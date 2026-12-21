@@ -1,0 +1,91 @@
+# アンチパスバック（APB）ゾーンはどのように設定しますか？
+
+## ローカルアンチパスバックゾーンの設定
+
+ローカルアンチパスバックにはACライセンスは不要です。以下の手順に従ってローカルAPBを設定してください。
+
+1. <Cmd sid='common.gnb.device' product='2' /> メニューで、BioStar 2にマスターデバイスを追加してください。
+
+2. <Cmd sid='common.gnb.device' product='2' /> メニューで、RS-485接続でマスターデバイスにスレーブデバイスを追加してください。
+
+   :::info
+
+   マスターデバイスとスレーブデバイスの追加方法については、[デバイスの追加方法](add-devices)を参照してください。 
+
+   :::
+
+3. <Cmd sid='common.gnb.door' product='2' /> メニューをクリックしてください。
+
+4. <Cmd sid='button.func.addDoor' product='2' /> をクリックしてください。
+
+5. <Cmd sid='door.entryDevice' product='2' />を選択してください。
+
+6. <Cmd sid='door.exitDevice' product='2' />を選択してください。
+
+   :::info
+
+   退出デバイスを追加すると、アンチパスバックタブが表示されます。
+
+   :::
+
+7. 必要に応じて <Cmd sid='common.doorRelay' product='2' />, <Cmd sid='door.exitButton' product='2' />, <Cmd sid='door.doorSensor' product='2' />を設定してください。
+
+8. <Cmd sid='door.antiPassBack' product='2' /> タブで、タイプを **ハード** に選択してください。
+
+   :::info
+
+   ソフトアンチパスバックでは、アンチパスバック違反時にログは記録されますが、ユーザーの入退室は許可されます。
+
+   ハードアンチパスバックでは、アンチパスバック違反時にログを記録し、ユーザーの入退室を許可しません。
+
+   :::
+
+9. <Cmd sid='door.resetTime' product='2' />で、アンチパスバック違反が初期化される時間（分）を設定してください。
+
+10. <Cmd sid='button.apply' product='2' />をクリックして設定を適用してください。
+
+    <Image src='/img/how-to/2xsc_local_anti_passback_zone_001.png' width='1000' alone />
+
+## アンチパスバックゾーンの設定
+
+開始する前に、ライセンスが有効化されていることを確認してください。 Standardエディションが有効な場合、以下のように左側のメニューボタンで **ゾーン** タブを確認できます。
+
+<Image src='/img/how-to/65.png' width='800' alone />
+
+1. **ゾーン追加**をクリックし、<Cmd sid='zone.antiPassback' product='2' />を選択してから、<Cmd sid='button.apply' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/66.png' width='700' alone />
+
+2. APBゾーンの名前を入力し、必要に応じて設定してください。 APBルールに違反したユーザーをブロックするには、タイプを <Cmd sid='door.apbType.hard' product='2' /> に設定し、<Cmd sid='door.resetTime' product='2' />が想定ブロック時間より短くないことを確認してください。そして、<Cmd sid='zone.entryDevices' product='2' /> と <Cmd sid='zone.exitDevices' product='2' />を設定してください。
+
+   <Image src='/img/how-to/sc_zone_apb.png' width='900' alone />
+
+   :::info
+
+   * イーサネットベースのゾーンでは、<Cmd sid='zone.globalZone' product='2' />で <Cmd sid='zone.globalZone.global' product='2' />を選択してください。サーバーがマスターデバイスとなり、アンチパスバックを判定します。 
+
+   * <Cmd sid='zone.globalZone.global' product='2' /> モードを選択すると、ネットワーク障害時の動作を選択できます。
+
+     * デバイスがサーバーと通信できない場合、設定した動作に従って動作します。
+
+     * 詳細については管理者マニュアル（ヘルプメニュー）を参照してください。
+
+   :::
+
+3. 必要に応じて、デバイスのリレーを使用してアラーム音を鳴らすように動作を設定してください。
+
+   <Image src='/img/how-to/68.png' width='500' alone />
+
+4. APBルールに関係なく、APBゾーンのドアを通過できるAPB常時通過グループを設定してください。現場で容易に修正・調整できるよう、管理者ユーザーで使用することを推奨します。
+
+   <Image src='/img/how-to/69.png' width='600' alone />
+
+5. 設定を完了したらAPBをテストし、モニタリングでアラームとゾーン状態を確認してください。
+
+   <Image src='/img/how-to/70.png' width='800' alone />
+
+## 動画デモ
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/apb.mp4" type="video/mp4" />
+</video>

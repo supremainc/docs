@@ -1,0 +1,107 @@
+# 2.7.14におけるSuprema Mobile Accessのユーザビリティ改善
+
+## 概要
+
+従来のBioStar 2では、Mobile Credentialアプリケーションを通じてデバイスを登録して使用する際に、いくつかの制約がありました。
+
+例えば、運用中のBioStar 2サーバーに既にデバイスがある状態でSupremaモバイル入退室を使用するには、デバイスを初期化してBioStar 2サーバーから削除した後、Mobile Credentialを設定し、すべての設定を再構成する必要がありました。そのためSupremaは、BioStar 2.7.14でユーザーの利便性向上のためMobile Credential機能を改善し、名称をMobile Accessに変更しました。
+
+:::info
+
+Suprema Mobile Credentialの名称がSuprema Mobile Accessに変更されました。 Suprema Mobile CredentialとSuprema Mobile Accessはいずれもサービス名です。 2020年4月27日より、Supremaはモバイルアプリの名称を**Airfob Pass**に、ポータルの名称をMobile Credential Portalから**Airfob Portal**に変更しました。
+
+:::
+
+本ドキュメントでは、BioStar v2.7.14でアップデートされたSuprema Mobile Credential機能について説明します。
+
+Suprema Mobile Access(Credential)の概念および動作方式については、以下のドキュメントを参照してください。 [Overview of Suprema Mobile Access's Features](https://support.supremainc.com/en/support/solutions/articles/24000055757-overview-of-suprema-mobile-access-s-features)
+
+BioStar v2.7.14でアップデートされたSuprema Mobile Access(Credential)の新機能は以下のとおりです。
+
+## Mobile Credentialの詳細項目を一般項目に統合し、メニュー名をMobile Accessに変更
+
+更新箇所: **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.mobileCredential' product='2' />
+
+BioStar 2.7.14では、ドメイン、ポート、サイトIDを<Cmd sid='common.backup.general' product='2' />項目に統合しました。
+
+<Image src='/img/how-to/mobile_access_setting_has_changed.jpg' width='1000' alone />
+
+## モバイルアクセスの使用方法の変更
+
+1. モバイルアクセスを**使用**に設定すると、<Cmd sid='setting.mobileCredential.siteId' product='2' />、<Cmd sid='common.password' product='2' />、<Cmd sid='common.email' product='2' />を必ず入力する必要があります。
+
+   <Image src='/img/how-to/mobile_access_main_page.jpg' width='1000' alone />
+
+   * <Cmd sid='common.email' product='2' />、<Cmd sid='common.password' product='2' />: ポータルに登録したユーザー情報です。 https://mc.suprema.io
+
+     <Image src='/img/how-to/mobile_access_site_id_info.jpg' width='1000' alone />
+
+   * <Cmd sid='setting.mobileCredential.siteId' product='2' />: ユーザーがポータルで作成したサイトIDです。 https://mc.suprema.io
+
+     <Image src='/img/how-to/how_to_find_site_id_in_portal.airfob.png' width='1000' alone />
+
+2. すべての値を入力すると、<Cmd sid='setting.mobileCredential.connect' product='2' />ボタンが有効になります。
+
+   <Image src='/img/how-to/mobile_access_site_id_info.jpg' width='1000' alone />
+
+3. <Cmd sid='setting.mobileCredential.connect' product='2' />ボタンをクリックすると、BioStar 2が**Airfob Portal**と情報を同期し、その情報が有効かどうかを確認します。
+
+   :::info
+
+   Airfob PortalはSuprema Mobile Credential Portalの新しい名称です。
+
+   :::
+
+   **Airfob Portal**の情報と一致すると、以下のようなポップアップが表示されます。
+
+   * 接続されました。モバイルアクセスを使用する前にデバイスを登録してください。
+
+     <Image src='/img/how-to/mobile_access_connect_succeed_alert.png' width='1000' alone />
+
+   * **Airfob Portal**の情報と一致しない場合は、エラーポップアップが表示され、接続設定が拒否されます。
+
+   :::info
+
+   <Cmd sid='setting.mobileCredential.siteId' product='2' />だけが誤っている場合、接続は設定されますが、<Cmd sid='setting.mobileCredential.siteId' product='2' />を修正するよう求めるエラーポップアップが表示されます。
+
+   :::
+
+4. 右側の <Cmd sid='button.addplus' product='2' /> ボタンを使用して、**サイト**に新しいデバイスを追加できます。
+
+   <Image src='/img/how-to/add_device_to_mobile_access.png' width='1000' alone />
+
+   デバイス登録で <Cmd sid='button.addplus' product='2' /> をクリックすると、BioStar 2 のデバイスメニューにあるデバイスが表示されます。 BioStar v2.7.14 から、ハードウェアがアップグレードされた XPass D2 を Suprema Mobile Access で使用できます。対応デバイスは次の文書を参照してください → [Supported Devices List of Mobile Access](https://support.supremainc.com/en/support/solutions/articles/24000058364--suprema-mobile-access-supported-devices-list-of-mobile-access)。
+
+5. Airfob Portal にすでに登録されているデバイスがある場合、下部に青いボックスで表示されます。
+
+   <Image src='/img/how-to/device_registration_for_mobile_access_done.jpg' width='1000' alone />
+
+   デバイス右側の <Cmd sid='user.credential.sync' product='2' /> ボタンをクリックすると、接続設定用キーがデバイスに上書きされます。
+
+   デバイスの一番右にある <Cmd sid='button.delete' product='2' /> ボタンをクリックすると、Airfob Portal からデバイスが自動的に削除され、同時にデバイスからキーが削除されます。
+
+6. <Cmd sid='common.deviceId' product='2' /> と <Cmd sid='common.deviceName' product='2' /> でデバイスを並べ替えることができます。
+
+7. 一覧に登録されたデバイスがある状態でモバイルアクセス設定を <Cmd sid='common.notUse' product='2' /> に変更しようとすると、ポップアップメッセージが表示されます。 
+
+   <Image src='/img/how-to/2.7.14-mobile_7.png' width='300' alone />
+
+   * すべてのデバイスの同期キーが正常に削除された場合にのみ、モバイルアクセス設定が <Cmd sid='common.notUse' product='2' /> に変更されます。
+
+   * そうでない場合、**使用**状態が維持され、削除に失敗したデバイスが一覧に残ります。
+
+8. 監査証跡でモバイルアクセス設定の変更履歴を確認できます。
+
+   <Image src='/img/how-to/2.7.14-mobile_9.png' width='1000' alone />
+
+:::note
+
+**付録**
+
+モバイルソリューション関連の用語です。
+
+2020年4月27日、Suprema Mobile Access Credential は新機能とともに Airfob ブランドの UI に変更されました。
+
+<Image src='/img/how-to/2.7.14-mobile_10.png' className='none' width='1000' alone />
+
+:::

@@ -1,0 +1,37 @@
+# スマートカードレイアウト設定の改善
+
+* **影響を受けるバージョン**: BioStar 2.9.4 以降
+
+BioStar 2 バージョン 2.9.4で <Cmd sid='common.customSmartCard' product='2' /> レイアウト機能が新たに追加されたことに伴い、<Cmd sid='common.smartCard' product='2' /> レイアウト全般にもいくつかの変更点と改善点が適用されました。
+
+BioStar 2 バージョン 2.9.3 以下のスマートカードレイアウト設定では、スマートカードレイアウトの必須フィールドが別途表示されていませんでした。
+
+BioStar 2 バージョン 2.9.4では、スマートカード設定レイアウトに必須フィールドの値が表示されます。
+
+**\[以前\] BioStar 2 バージョン 2.9.3 以下**
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_1.png' width='1000' alone />
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_2.png' width='1000' alone />
+
+**\[現在\] BioStar 2 バージョン 2.9.4**
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_3.png' width='1000' alone />
+
+上の画像のように、MIFARE および iCLASS カードタイプのスマートカードレイアウトでは、必須フィールドの前に赤いマークが表示されます。必須フィールドは、スマートカード名、開始ブロックインデックス、テンプレート数、テンプレートサイズです。
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_4.png' width='1000' alone />
+
+DESFire Advanced カードを有効にすると、ファイル読み取りアクセスキー、ファイル読み取りアクセスキーインデックス、アプリID、ファイルID、暗号化タイプ、テンプレート数、テンプレートサイズが必須フィールドになります。
+
+:::info
+
+ファイル読み取りアクセスキーインデックス値とファイル書き込みアクセスキーインデックスが同じ場合、ファイル書き込みアクセスキーデータフィールドがグレー表示で無効化され、<Cmd sid='validate.sameAsFileReadIndex' product='2' /> メッセージが表示されます。
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_5.png' width='1000' alone />
+
+:::
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_6.png' width='1000' alone />
+
+iCLASS Seos スマートカードレイアウトでは、ADFアドレス値、テンプレート数、テンプレートサイズが必須値です。

@@ -1,0 +1,17 @@
+# 「setting.conf」ファイル自動バックアップ機能のサポート
+
+setting.confファイルが破損すると、BioStar 2管理者はBioStar 2ログインページにアクセスできません。
+
+setting.confファイルは、アップグレードの過程や予期しないサーバーコンピューターの電源遮断により破損する可能性があります。 BioStar 2.7.10から、**setting.conf**ファイルの破損に備えて、setting.confファイルの自動バックアップ機能が追加されました。
+
+**setting.conf** ファイルのバックアップファイルは `C:\Program Files\BioStar 2(x64)\logs` に保存されます。
+
+<Image src='/img/how-to/v9_6.png' width='900' alone />
+
+**setting.conf** ファイルのバックアップファイルには二種類があります。
+
+* バックアップが正常に実行された場合 → この場合は `setting.conf.[timestamp].c` または `setting.conf.[timestamp].s` 形式でバックアップされます。
+
+* バックアップが正常に実行されなかった場合 → この場合は `setting.conf.[timestamp].err` 形式でバックアップされます。(破損した**setting.conf**)
+
+BioStar 2サーバーの実行中に**setting.conf**ファイルが破損した場合、BioStar 2サーバーは**setting.conf**ファイルをタイムスタンプが最新のファイルに自動的に復元します。

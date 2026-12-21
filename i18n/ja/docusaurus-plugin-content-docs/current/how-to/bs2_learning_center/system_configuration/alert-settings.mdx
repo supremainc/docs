@@ -1,0 +1,101 @@
+# アラームの設定方法
+
+アラーム機能は、特定のデバイス、ドア、エリア、認証イベントが発生した際にBioStarの管理者へ通知するために使用します。
+
+アラーム履歴は、**BioStar 2** → <Cmd sid='common.monitoring' product='2' /> → <Cmd sid='monitoring.alertHistory' product='2' />で確認できます。
+
+または、BioStar Webクライアントの右下にあるアラームの件数をクリックしても確認できます。
+
+<Image src='/img/how-to/2xtraining_alert001.png' width='1000' alone />
+
+BioStar 2のアラームメッセージは、管理者権限のユーザーに対して次の三つの方法で表示されます。
+
+1. **BioStar 2** → <Cmd sid='common.monitoring' product='2' /> → <Cmd sid='monitoring.realTimeEvent' product='2' />
+
+   指定したイベントがリアルタイムログに赤色で表示されます。
+
+   :::info
+
+   アラームメッセージの色は変更できません。
+
+   :::
+
+   <Image src='/img/how-to/2xtraining_alert002.png' width='1000' alone />
+
+2. BioStar 2画面に表示されるポップアップメッセージです。
+
+   アラームのポップアップメッセージが表示されると、管理者は［確認］または［無視］をクリックできます。
+
+   :::info
+
+   アラームメッセージはカスタマイズできます。方法は、この文書下部の**ポップアップメッセージ設定**を参照してください。
+
+   :::
+
+   <Image src='/img/how-to/2xtraining_alert003.png' width='400' alone />
+
+3. アラーム音：イベントが発生すると、指定したアラーム音が再生されます。
+
+   :::info
+
+   サウンド機能は、BioStar 2 バージョン 2.3以上でのみ使用できます。
+
+   :::
+
+## リアルタイムログのイベントメッセージ設定
+
+1. <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.preference.sound.alert' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/2xtraining_alert004.png' width='700' alone />
+
+2. アラームを受け取るイベントのチェックボックスを選択し、<Cmd sid='button.apply' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/2xtraining_alert005.png' width='1000' alone />
+
+3. これで、選択したイベントが発生すると<Cmd sid='monitoring.realTimeEvent' product='2' />に赤色で表示されます。
+
+   <Image src='/img/how-to/2xtraining_alert006.png' width='1000' alone />
+
+## ポップアップメッセージ設定
+
+1. <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.preference.sound.alert' product='2' />をクリックし、<Cmd sid='setting.preference.sound.alert' product='2' />メニューに移動してください。
+
+2. カスタマイズする警報メッセージの右側にあるドキュメントアイコンをクリックしてください。
+
+   <Image src='/img/how-to/2xtraining_alert007.png' width='350' alone />
+
+3. メッセージを入力し、<Cmd sid='button.apply' product='2' />をクリックして設定を保存してください。
+
+   <Image src='/img/how-to/2xtraining_alert008.png' width='500' alone />
+
+## アラーム音設定
+
+1. <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.preference' product='2' />をクリックしてください。
+
+2. <Cmd sid='device.info.sound' product='2' />タブで <Cmd sid='button.addplus' product='2' /> ボタンをクリックしてください。
+
+   <Image src='/img/how-to/2xtraining_alert009.png' width='1000' alone />
+
+3. PCでサウンドファイルを探して追加してください。
+
+   <Image src='/img/how-to/2xtraining_alert010.png' width='600' alone />
+
+4. <Cmd sid='common.add' product='2' />をクリックしてから<Cmd sid='button.apply' product='2' />をクリックしてください。
+
+5. <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.preference.sound.alert' product='2' />をクリックしてください。
+
+6. 希望するイベントのドキュメントアイコンをクリックしてください。
+
+7. ［サウンド名］ドロップダウンリストで、基本設定メニューにアップロードしたサウンドを選択してください。
+
+8. 再生オプションを選択してください。
+
+:::info
+
+再生オプション <Cmd sid='setting.alert.config.playOption.once' product='2' />は、サウンドファイルを一度再生します。
+
+再生オプション <Cmd sid='setting.alert.config.playOption.loop' product='2' />は、イベント発生時に表示されるポップアップメニューでユーザーが［確認］をクリックするまで音を再生します。
+
+:::
+
+<Image src='/img/how-to/2xtraining_alert011.png' width='500' alone />
