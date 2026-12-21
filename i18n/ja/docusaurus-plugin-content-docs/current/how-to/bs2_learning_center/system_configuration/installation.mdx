@@ -1,0 +1,77 @@
+# BioStar 2のインストール
+
+開始する前にシステム要件を確認してください。
+
+[FAQ page](http://support.supremainc.com/solution/articles/24000012962--biostar-2-system-requirements-supported-operating-system) を参照してください。
+
+:::info
+
+BioStar 2.8.0以降、個人情報の暗号化はデフォルトで**有効**になっています。
+
+[BioStar 2.8.0 New Features and Configuration Guide](https://support.supremainc.com/en/support/solutions/articles/24000055635) を参照してください。
+
+<Image src='/img/how-to/encryptionon.png' width='1000' alone />
+
+:::
+
+1. サーバーOSのバージョンに合ったインストールファイルを実行してください。 64ビットOSの場合は `BioStar 2 Setup(x64).xxxx.exe` インストールファイルを実行してください。
+
+   <Image src='/img/how-to/64bit.png' width='300' alone />
+
+2. 言語を選択し、使用許諾契約に同意する項目を選択してください。
+
+   <Image src='/img/how-to/install1.jpg' width='500' alone />
+
+3. データベースのインストールタイプを決定してください。
+
+   :::info
+
+   * **Express installation**は、BioStar 2の既定データベースであるMariaDBを自動的にインストールします。
+
+   * **Custom Installation**は、MSSQL、MariaDBなど既存のデータベースにBioStar 2 DBインスタンスをインストールする際に必要です。
+
+   :::
+
+   <Image src='/img/how-to/install3.jpg' width='500' alone />
+
+4. Express Installationを選択した場合は、条件に従ってデータベースのrootパスワードを入力してください。 Custom Installationを選択した場合は、既存データベースのIP、ポート、アカウント情報を入力してください。
+
+   :::caution
+
+   サーバーバージョンをアップグレードする際にこのパスワードの入力が必要になるため、紛失しないよう必ず安全に保管してください。 
+
+   :::
+
+   <Image src='/img/how-to/install2.jpg' width='500' alone />
+
+   <Image src='/img/how-to/install4.jpg' width='500' alone />
+
+   <Image src='/img/how-to/install5.jpg' width='500' alone />
+
+5. BioStar 2をインストールする場所を選択してください。既定の場所にインストールすることを推奨します。
+
+   <Image src='/img/how-to/install6.jpg' width='500' alone />
+
+6. ポートが使用可能かを確認し、他のアプリケーションが既定のポートを使用している場合はポートを変更してください。
+
+   <Image src='/img/how-to/install8.jpg' width='500' alone />
+
+7. インストールするコンポーネントを選択してください。人事担当部署でBioMiniまたはUSBカード登録デバイスを使用するには、USB Device Agentをインストールする必要があります。
+
+   <Image src='/img/how-to/install9.jpg' width='500' alone />
+
+8. 詳細を確認し、**Install**ボタンをクリックしてインストールを開始してください。
+
+   <Image src='/img/how-to/install10.jpg' width='500' alone />
+
+   <Image src='/img/how-to/install11.jpg' width='500' alone />
+
+9. インストールが完了するまでお待ちください。インストール中は中断しないでください。
+
+10. また、BioStar Settingが起動し、USBカード登録デバイスドライバーをインストールするかどうかを確認するポップアップが表示されます。インストールしたサーバーPCでUSBカード登録デバイスを使用する場合は、ドライバーのインストールを続行してください。
+
+    <Image src='/img/how-to/install12.jpg' width='500' alone />
+
+11. インストールが完了したら、BioStar Settingでシステム状態を確認してください。
+
+    <Image src='/img/how-to/install13.jpg' width='500' alone />

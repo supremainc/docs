@@ -1,0 +1,47 @@
+# 勤怠管理のカスタムロールの改善
+
+BioStar 2.7.10以前は、勤怠カスタム管理者にはいくつかの制約がありました。例えば、勤怠カスタム管理者は、管理者が作成した勤怠ルールとスケジュールを閲覧できませんでした。そのため、勤怠カスタム管理者はすべての勤怠ルールとスケジュールを確認できず、現在の運用状況を正確に把握するのが困難でした。また、勤怠カスタムオペレーターは、管理者や勤怠オペレーターなどの上位権限ユーザーが作成したルールとスケジュールを閲覧または編集できませんでした。
+
+BioStar 2.7.10から、勤怠カスタム管理者は権限に関係なく <Cmd sid='tab.payCode' product='2' />、<Cmd sid='tab.shift' product='2' />、<Cmd sid='tab.scheduleTemplate' product='2' />、<Cmd sid='rule.rule' product='2' />、<Cmd sid='ta.schedule' product='2' />を確認できます。また、ユーザー権限に応じて、該当項目を編集または閲覧できます。
+
+<Image src='/img/how-to/v9_7.png' className='none' width='600' alone />
+
+## 勤怠閲覧権限を持つ勤怠カスタム管理者の変更点
+
+* カスタム管理者は、権限に関係なく <Cmd sid='tab.payCode' product='2' />、<Cmd sid='tab.shift' product='2' />、<Cmd sid='tab.scheduleTemplate' product='2' />、<Cmd sid='rule.rule' product='2' />、<Cmd sid='ta.schedule' product='2' />を確認できます。
+
+  <Image src='/img/how-to/v9_8.png' width='800' alone />
+
+   :::caution
+
+  * カスタム管理者に特定のユーザーグループ（またはデバイスグループなど）のみが割り当てられている場合、そのグループのデータのみを確認できます。
+
+  * 下の画像のように、カスタム管理者はスケジュールで 'User Group A' に属するユーザーを確認できます。
+
+   :::
+
+  <Image src='/img/how-to/v9_9.png' width='1000' alone />
+
+  <Image src='/img/how-to/v9_10.png' width='1000' alone />
+
+  <Image src='/img/how-to/v9_11.png' width='1000' alone />
+
+* カスタム管理者は、基本レポートの検索条件で <Cmd sid='ta.report.condition.reportType' product='2' />、<Cmd sid='common.permission.module.userGroup' product='2' />、<Cmd sid='common.users' product='2' />を管理できます。
+
+  <Image src='/img/how-to/v9_12.png' width='1000' alone />
+
+* カスタム管理者はフィルターを保存したり、列を編集したりすることはできません。
+
+  <Image src='/img/how-to/v9_13.png' width='1000' alone />
+
+* カスタム管理者は、自分が設定した期間で勤怠レポートを更新できます。
+
+* カスタム管理者は、閲覧権限のある勤怠デバイスの一覧を表示できます。
+
+* カスタム管理者が登録済み一覧で勤怠デバイスをクリックすると、当該デバイスの勤怠設定を確認できます。
+
+  <Image src='/img/how-to/v9_14.png' width='1000' alone />
+
+* カスタム管理者は勤怠設定ページで <Cmd sid='setting.triggerAction.senderInfor' product='2' />を確認できますが、編集はできません。
+
+  <Image src='/img/how-to/v9_15.png' width='1000' alone />

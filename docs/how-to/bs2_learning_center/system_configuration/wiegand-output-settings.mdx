@@ -1,0 +1,49 @@
+# Wiegand 출력 설정하기
+
+BioStar 2에서는 Wiegand 포맷을 미리 정의하고 간단한 설정으로 각 장치에 할당할 수 있습니다. 같은 포맷을 여러 장치에 하나씩 반복해서 적용하지 않아도 됩니다.
+
+1. BioStar 2의 설정에서 <Cmd sid='setting.cardFormat' product='2' />으로 이동하세요.
+
+   <Image src='/img/how-to/w1.png' width='900' alone />
+
+1. 기본 Wiegand 포맷 중 하나를 선택하거나 표의 행을 클릭해 새 Wiegand 포맷을 추가하세요.
+
+   <Image src='/img/how-to/w2.png' width='1000' alone />
+
+1. Wiegand 포맷은 전체 비트, ID 필드, 패리티 비트를 지정해 설정할 수 있습니다. 예를 들어 짝수 패리티 검사와 홀수 패리티 검사를 절반씩 적용하는 34비트 카드 포맷을 설정하려면 각 부분의 <Cmd sid='setting.cardFormat.startBit' product='2' />와 <Cmd sid='setting.cardFormat.endBit' product='2' />를 설정해야 합니다.
+
+   <Image src='/img/how-to/w8.png' width='1000' alone />
+
+1. <Cmd sid='common.device' product='2' />로 이동한 후 <Cmd sid='device.info.advanced' product='2' /> 설정 탭을 펼치고 아래로 스크롤해 **출력**을 사용하도록 설정한 다음 미리 정의된 포맷 중 하나를 선택하세요.
+
+   <Image src='/img/how-to/wiegand-w3.png' width='1000' alone />
+
+1. **펄스 폭**과 **펄스 간격**을 확인하고 타사 시스템의 값과 일치하지 않으면 조정하세요.
+
+   <Image src='/img/how-to/w4.png' width='600' alone />
+
+1. 시스템 사용 환경에 따라 <Cmd sid='device.info.enableFailCode' product='2' /> 또는 <Cmd sid='device.info.wiegandEnableBypassMode' product='2' />를 설정하세요. 
+
+   :::info
+
+   * <Cmd sid='device.info.enableFailCode' product='2' />: 인증에 실패하면 오류 코드를 내보내도록 설정합니다. 타사 시스템은 지정된 오류 코드 번호를 확인해 인증 실패 이벤트를 감지할 수 있습니다.
+
+   * <Cmd sid='device.info.wiegandEnableBypassMode' product='2' />: 장치가 인증 없이 카드 데이터를 타사 장치로 내보냅니다. 이 모드에서 장치는 더미 장치로 동작하며 카드 데이터는 Wiegand를 통해서만 전송할 수 있습니다. 
+
+   :::
+
+1. <Cmd sid='button.apply' product='2' />을 클릭하고 장치 간 배선을 확인한 후 카드를 대거나 센서에 지문을 올려 놓으세요.
+
+   <Image src='/img/how-to/w5.jpg' width='600' alone />
+
+1. 타사 시스템의 모니터링과 입력값을 확인하세요. 이벤트나 응답이 없으면 배선, 펄스, Wiegand 포맷을 확인하세요. 오류 메시지가 나타나면 카드 ID 포맷과 <Cmd sid='settings.usbAgent.byteOrder' product='2' /> 같은 읽기 방식을 변경해 보세요.
+
+   * **Lenel OnGuard에서**
+
+      <Image src='/img/how-to/w6.png' width='900' alone />
+
+## 동영상 데모
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/wiegand_out.mp4" type="video/mp4" />
+</video>

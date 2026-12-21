@@ -1,0 +1,71 @@
+# デバイスの追加方法
+
+BioStar 2は、下図のように二つの接続モードをサポートしています。詳細については、基礎コースの内容を参照してください。
+
+<Image src='/img/how-to/direction.png' className='none' width='1000' alone />
+
+## BioStar 2サーバーにデバイスを追加する
+
+1. <Cmd sid='common.device' product='2' />に移動し、<Cmd sid='device.searchDevice' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/12.png' width='1000' alone />
+
+2. サーバーに追加するデバイスを選択してください。
+
+   BioStar 2には、<Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' />と、<Cmd sid='common.server' product='2' /> → <Cmd sid='common.device' product='2' />の二つの通信モードがあります。
+
+   二つのモード間で機能の差はありません。ただし、<Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' />方向を使用すると、デバイスの接続が変更されたり、指定したサーバーとの接続が切断されたりすることを防ぐことができます。
+
+   <Image src='/img/how-to/14.png' width='1000' alone />
+
+   デバイスのIPアドレスを変更するか、通信モードを <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' /> に変更する場合は、<Cmd sid='common.add' product='2' />ボタンではなく <Cmd sid='button.setIp' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/15.png' width='1000' alone />
+
+3. サーバーのIPアドレスを設定し、<Cmd sid='button.apply' product='2' />をクリックしてください。すると、デバイスが自動的に接続を試みます。
+
+   <Image src='/img/how-to/16.png' width='600' alone />
+
+4. <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' />方向では、デバイスが<Cmd sid='menu.device.waitingDevice' product='2' />リストに表示されます。ブラウザを更新して接続を確認してください。デバイスが表示されたら、デバイスツリーで右クリックし、<Cmd sid='device.menu.addWaitingDevice' product='2' />ボタンをクリックして確認した後、サーバーに追加できます。
+
+   <Image src='/img/how-to/17.png' width='700' alone />
+
+   <Image src='/img/how-to/18.png' width='1000' alone />
+
+## RS-485インターフェースで接続されたスレーブデバイスを追加する
+
+1. デバイスの物理的な接続を確認し、デバイス設定でデバイスをマスターデバイスに変更してください。
+
+   <Image src='/img/how-to/19.png' width='600' alone />
+
+   :::info
+
+   * <Cmd sid='device.rs485.master' product='2' />: 論理的判断を行い、ローカルゾーンを制御します。
+
+   * <Cmd sid='device.rs485.slave' product='2' />: ダミーリーダーとして動作し、クレデンシャルの入力をマスターデバイスに送信します。
+
+   * **論理的判断**: マスターデバイスは、スレーブデバイスから受信したユーザーの生体情報とユーザー情報を照合し、その結果に応じてドアを解錠し、結果をスレーブデバイスに送信します。また、ローカルゾーンを制御します。
+
+   :::
+
+2. マスターデバイスで検索できるように、デバイスを**スレーブモード**に変更してください。 RS-485ケーブルでマスターデバイスに接続し、物理的な配線接続を確認した後、BioStar 2の<Cmd sid='common.gnb.device' product='2' />タブでデバイスツリーを右クリックし、<Cmd sid='device.menu.searchSlaveDevice' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/20.png' width='1000' alone />
+
+   <Image src='/img/how-to/22.png' width='1000' alone />
+
+3. 検索結果を確認し、<Cmd sid='common.add' product='2' />ボタンをクリックしてください。
+
+   デイジーチェーンでスレーブデバイスを最大31台まで接続でき、そのうち指紋デバイスは最大8台まで接続できます。
+
+   ただし、複数のデバイスで同時に多数の指紋照合を行う必要がある場合は、最適な照合性能を確保するため、スレーブ指紋デバイスの台数を制限して使用することを推奨します。
+
+   <Image src='/img/how-to/23.png' width='500' alone />
+
+   <Image src='/img/how-to/25.png' width='1000' alone />
+
+## 動画デモ
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/devices.mp4" type="video/mp4" />
+</video>

@@ -1,0 +1,41 @@
+# BioStar 2 APIでBioMiniに指紋を登録する
+
+BioStar 2 APIを呼び出してBioMiniに指紋を登録できます。
+
+BioMiniは登録専用デバイスのため、指紋認証はできません。そのため、GET/devicesには表示されません。
+
+BioStar 2 APIでBioMiniを利用するには、BioMini SDKをダウンロードしてインストールする必要があります。 BioMini SDKが必要な場合は、営業チーム（`sales_id@supremainc.com`）にお問い合わせください。
+
+1. BioMini SDKをインストールし、パス（`C:\Program Files (x86)\Suprema\BioMini\bin`）にあるDLLファイルを二つコピーしてください。
+
+   * UFScanner.dll
+
+   * Suprema.UFScanner.dll
+
+   <Image src='/img/how-to/biomini_api_1.jpg' width='800' alone />
+
+   コピーしたファイルをプロジェクトに貼り付けてください。
+
+   <Image src='/img/how-to/biomini_api_2.jpg' width='800' alone />
+
+2. プロジェクトで **Suprema.UFScanner** DLLを参照に追加し、**Suprema** 名前空間を追加してください。
+
+   <Image src='/img/how-to/biomini_api_3.png' width='800' alone />
+
+3. 変数と定数を宣言してください。その後、BioMiniを初期化して設定してください。
+
+   <Image src='/img/how-to/biomini_api_4.png' width='800' alone />
+
+   * 18行目、44行目：指紋テンプレートのサイズは384バイトです。
+
+4. BioMiniに指紋を登録する新しい関数を作成してください。
+
+   <Image src='/img/how-to/biomini_api_5_new.jpg' width='800' alone />
+
+   <Image src='/img/how-to/biomini_api_6.jpg' width='800' alone />
+
+   * 233～236行目：指紋1つにはテンプレートが2つずつ必要なため、各テンプレートを保存する変数を二つ宣言する必要があります。
+
+   * 247～267行目：BioMiniで指紋をスキャンします。（指紋1つにつきテンプレートが2つ）
+
+C#の完全なサンプルコードが必要な場合はお問い合わせください（`tech@supremainc.com`）。

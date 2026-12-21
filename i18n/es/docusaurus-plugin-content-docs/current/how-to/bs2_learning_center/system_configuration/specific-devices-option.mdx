@@ -1,0 +1,53 @@
+# Opción "Dispositivos específicos (Solo dispositivos pertenecientes al grupo de acceso)"
+
+A partir de BioStar 2 versión 2.7.11, se agregó una nueva opción de sincronización de usuarios <Cmd sid='setting.server.syncOption.smartSync' product='2' />.
+
+La opción de sincronización de usuarios <Cmd sid='setting.server.syncOption.smartSync' product='2' /> es, en parte, un modo de sincronización automática.
+
+Esto significa que, según la configuración del grupo de acceso, los datos de usuario se sincronizarán automáticamente con dispositivos específicos.
+
+<Image src='/img/how-to/v11_1.png' width='800' alone />
+
+<Image src='/img/how-to/v11_2.png' className='none' width='1000' alone />
+
+## ¿Cuál es el concepto de "Dispositivos específicos (Solo dispositivos pertenecientes al grupo de acceso)"?
+
+Transferir los datos del grupo de acceso al dispositivo al que pertenece.
+
+Transferir los datos de usuario al dispositivo maestro de cada relé de puerta (nivel de acceso) y relé de piso (nivel de piso).
+
+Si un usuario no está incluido en uno o más grupos de acceso entre todos los grupos de acceso a los que el dispositivo está incluido, entonces se debe eliminar el usuario.
+
+Si un usuario está incluido en uno o más grupos de acceso entre todos los grupos de acceso a los que el dispositivo está incluido, entonces el usuario debe almacenarse en el dispositivo y actualizarse.
+
+Algunos grupos de acceso especiales en los que el dispositivo no está incluido deben recibir datos de usuario.
+
+* p. ej., grupo de bypass, etc.
+
+Los usuarios registrados como administradores de dispositivo deben transferirse a los dispositivos, independientemente de si el usuario está registrado en el grupo de acceso o no.
+
+## ¿Cómo configurar "Dispositivos específicos (Solo dispositivos pertenecientes al grupo de acceso)"?
+
+1. Seleccione el modo en **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.server' product='2' /> → **User/Device Management** → <Cmd sid='audit.setting.server.user_sync_method' product='2' />.
+
+   <Image src='/img/how-to/v11_3.png' width='800' alone />
+
+2. Se mostrará el mensaje de advertencia emergente. Este mensaje de advertencia le indica que debe hacer clic en <Cmd sid='device.sync_all' product='2' /> en cada dispositivo para usar el nuevo modo de sincronización de usuarios. Haga clic en <Cmd sid='button.ok' product='2' />.
+
+   <Image src='/img/how-to/v11_4.png' width='400' alone />
+
+   :::caution
+
+   * Si no ejecuta <Cmd sid='device.sync_all' product='2' />, entonces cada dispositivo conservará información de usuario no válida que se haya utilizado antes de la sincronización.
+
+   * Cuando se almacenan datos de usuario no válidos en el dispositivo, esto puede provocar nuevos problemas durante la operación de BioStar 2.
+
+   :::
+
+3. Se crearán dos nuevas tablas de base de datos en AC DataBase (**t_acsgrsent**, **t_usersent**).
+
+   <Image src='/img/how-to/v11_5.png' width='200' alone />
+
+4. Ejecute <Cmd sid='device.sync_all' product='2' /> en cada dispositivo. Estos procedimientos deben realizarse manualmente para todos los dispositivos en su servidor BioStar 2.
+
+   <Image src='/img/how-to/v11_6.png' width='300' alone />

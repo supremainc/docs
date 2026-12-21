@@ -1,0 +1,47 @@
+# Mejora del nivel personalizado para la gestión de T&A
+
+Antes de BioStar 2.7.10, existían algunas limitaciones para el usuario administrador personalizado de T&A. Por ejemplo, el usuario administrador personalizado de T&A no podía ver las reglas y las programaciones de T&A que creó el usuario administrador. Por lo tanto, el usuario administrador personalizado de T&A no podía verificar todas las reglas y programaciones de T&A y no podía comprender correctamente la operación actual. Además, el operador personalizado de T&A no podía ver ni editar las reglas y programaciones que crearon usuarios con mayor nivel de autorización, como el administrador y el operador de T&A.
+
+A partir de BioStar 2.7.10, el usuario administrador personalizado de T&A puede consultar <Cmd sid='tab.payCode' product='2' />, <Cmd sid='tab.shift' product='2' />, <Cmd sid='tab.scheduleTemplate' product='2' />, <Cmd sid='rule.rule' product='2' /> y <Cmd sid='ta.schedule' product='2' /> independientemente de la autoridad que tenga el usuario. Además, según la autoridad del usuario, este puede editar o leer los elementos.
+
+<Image src='/img/how-to/v9_7.png' className='none' width='600' alone />
+
+## Cambio del usuario administrador personalizado de T&A que tiene permiso de lectura de T&A
+
+* El usuario administrador personalizado puede consultar <Cmd sid='tab.payCode' product='2' />, <Cmd sid='tab.shift' product='2' />, <Cmd sid='tab.scheduleTemplate' product='2' />, <Cmd sid='rule.rule' product='2' /> y <Cmd sid='ta.schedule' product='2' /> independientemente de la autoridad que tenga el usuario.
+
+  <Image src='/img/how-to/v9_8.png' width='800' alone />
+
+   :::caution
+
+  * Si el usuario administrador personalizado tiene asignado solo un grupo de usuarios específico (o un grupo de dispositivos, etc.), puede consultar los datos del grupo asignado.
+
+  * Como se muestra en las imágenes a continuación, el usuario administrador personalizado puede consultar los usuarios del 'User Group A' en la programación.
+
+   :::
+
+  <Image src='/img/how-to/v9_9.png' width='1000' alone />
+
+  <Image src='/img/how-to/v9_10.png' width='1000' alone />
+
+  <Image src='/img/how-to/v9_11.png' width='1000' alone />
+
+* El usuario administrador personalizado puede administrar <Cmd sid='ta.report.condition.reportType' product='2' />, <Cmd sid='common.permission.module.userGroup' product='2' /> y <Cmd sid='common.users' product='2' /> en la condición principal de búsqueda de informes.
+
+  <Image src='/img/how-to/v9_12.png' width='1000' alone />
+
+* El usuario administrador personalizado no puede guardar el filtro ni modificar las columnas.
+
+  <Image src='/img/how-to/v9_13.png' width='1000' alone />
+
+* El usuario administrador personalizado puede actualizar el informe de T&A con el período configurado por el mismo usuario.
+
+* El usuario administrador personalizado puede ver las listas de dispositivos de T&A a los que tiene permiso de acceso.
+
+* Cuando el usuario administrador personalizado hace clic en el dispositivo de T&A de la lista registrada, puede consultar la configuración de T&A en el dispositivo.
+
+  <Image src='/img/how-to/v9_14.png' width='1000' alone />
+
+* El usuario administrador personalizado puede consultar <Cmd sid='setting.triggerAction.senderInfor' product='2' /> desde la página de configuración de T&A, pero no puede editarla.
+
+  <Image src='/img/how-to/v9_15.png' width='1000' alone />

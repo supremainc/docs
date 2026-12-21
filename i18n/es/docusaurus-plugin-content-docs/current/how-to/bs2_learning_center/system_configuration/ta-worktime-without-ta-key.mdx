@@ -1,0 +1,123 @@
+# ¿Cómo calcular el tiempo de trabajo/tiempo de descanso exactos para dispositivos sin tecla de T&A?
+
+:::note
+
+**Esta guía es solo para dispositivos SIN teclas de función**
+
+Este método de configuración aplica a dispositivos como **XPass 2**, **BioEntry W2**, **BioEntry W3** que NO tienen pantalla táctil ni teclado para seleccionar teclas de T&A.
+
+Para dispositivos CON teclas de función (BioStation 3, BioStation 2a, X-Station 2, FaceStation F2, BioLite N2, FaceStation 2), consulte: [Cómo configurar un dispositivo de T&A](ta-device-settings)
+
+:::
+
+## Resúmen
+
+Para dispositivos **CON teclas de función** (pantalla táctil/teclado como BioStation 3, BioStation 2a, X-Station 2, FaceStation F2, BioLite N2, FaceStation 2), puede configurar varios códigos de T&A (Código 1 y Código 2) en un solo dispositivo, como se muestra en [Cómo configurar un dispositivo de T&A](ta-device-settings). Los usuarios seleccionan Check In/Out en el dispositivo durante la autenticación, y BioStar calcula el tiempo de trabajo y el tiempo de descanso según su selección.
+
+Sin embargo, para dispositivos **SIN teclas de función** (p. ej., XPass 2, BioEntry W2, BioEntry W3), este método no funciona. Estos dispositivos no pueden mostrar opciones de T&A para que los usuarios seleccionen, por lo que no puede asignar varios códigos a un solo dispositivo. En su lugar, cada función de T&A (Check In, Check Out, Break Start, Break End) debe asignarse a un dispositivo físico separado o a una ubicación de puerta separada.
+
+:::note
+
+**Error común**
+
+Asignar tanto <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' /> (Código 1) como <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' /> (Código 2) a un solo dispositivo XPass 2 o BioEntry W2 causará resultados incorrectos de T&A y registros de marcación faltantes. 
+
+:::
+
+La siguiente guía muestra cómo configurar las funciones de Check In y Check Out para dispositivos sin teclas de función de T&A.
+
+## Pasos de configuración
+
+:::note
+
+**Principio clave**
+
+Cada función de T&A (Check In, Check Out, Break Start, Break End) debe asignarse a un **dispositivo físico SEPARADO** o a una **ubicación de puerta separada** cuando se usan dispositivos sin teclas de función.
+
+:::
+
+1. Prepare dos dispositivos. Un dispositivo para IN y otro dispositivo para OUT.
+
+2. Vaya a <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='setting.setting' product='2' /> y registre dos dispositivos como dispositivos de T&A.
+
+3. Seleccione el dispositivo <Cmd sid='timeCard.in' product='2' /> y establezca su modo en la opción <Cmd sid='device.tna.mode.fixed' product='2' /> con <Cmd sid='PUNCH_TYPE_BREAK_END' product='2' />.
+
+   <Image src='/img/how-to/fixed_1.png' width='900' alone />
+
+4. Seleccione el dispositivo <Cmd sid='timeCard.out' product='2' /> y establezca su modo en la opción <Cmd sid='device.tna.mode.fixed' product='2' /> con <Cmd sid='PUNCH_TYPE_BREAK_START' product='2' />.
+
+   <Image src='/img/how-to/fixed_2.png' width='900' alone />
+
+## Resultados del cálculo de T&A
+
+BioStar calculará el tiempo de trabajo y el tiempo de descanso en función de la marcación, sin presionar ninguna tecla de T&A. Sin embargo, en las versiones de BioStar anteriores a la 2.4, el resultado siempre es **Missing Break Start, Missing Break End**.
+
+<Image src='/img/how-to/fixed_3.png' width='700' alone />
+
+A partir de la versión 2.4, si usa <Cmd sid='rule.firstInLastOut' product='2' /> con <Cmd sid='shift.breakByPunch' product='2' />, marque <Cmd sid='ta.shift.options.exceptionhandle' product='2' />. Esto debería hacer que el resultado del informe sea normal.
+
+<Image src='/img/how-to/2x_ta_work_time_calculation_001.png' width='900' alone />
+
+## Referencia rápida por tipo de dispositivo
+
+<div className='overflow-x col4--25-20-30'>
+
+| Tipo de dispositivo | Ejemplo | Método de configuración de T&A | Referencias |
+| --- | --- | --- | --- |
+| **CON teclas de función** (pantalla táctil / teclado) | BioStation 3<br/>BioStation 2a<br/>X-Station 2<br/>FaceStation F2<br/>BioLite N2<br/>FaceStation 2 | **Varios códigos en UN solo dispositivo** (hasta 16 códigos)<br/>Los usuarios seleccionan el tipo de T&A en el dispositivo | Puede asignar varios tipos de marcaje de T&A (Check In, Check Out, Break Start, Break End, Meal Time Start, Meal Time End) |
+| **SIN teclas de función** | XPass 2<br/>BioEntry W2<br/>BioEntry W3 | **Un tipo de T&A por dispositivo**<br/>Use el modo Fixed o el modo By Schedule | No se pueden asignar varios códigos<br/>Cada dispositivo realiza solo una función de T&A |
+
+</div>
+
+:::info
+
+BioStar 2 admite hasta 16 códigos de T&A por dispositivo. Sin embargo, hay 6 tipos diferentes de registro de marcaje de T&A: Check In, Check Out, Break Start, Break End, Meal Time Start y Meal Time End.
+
+:::
+
+Para dispositivos **CON teclas de función**, puede configurar varios códigos y asignarlos a diferentes tipos de T&A. Los usuarios seleccionarán el tipo correspondiente en el dispositivo durante la autenticación.
+
+Para dispositivos **SIN teclas de función**, solo puede asignar un tipo de T&A por dispositivo usando el modo Fixed (p. ej., este dispositivo siempre es <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' />) o el modo By Schedule (p. ej., cambia automáticamente entre <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' /> durante las horas de la mañana y <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' /> durante las horas de la tarde).
+
+## Preguntas frecuentes
+
+<details className='faqs'>
+<summary>**¿Puedo asignar tanto Check In como Check Out a un solo dispositivo XPass 2?**</summary>
+
+**No**. XPass 2 no tiene teclas de función, por lo que los usuarios no pueden seleccionar entre Check In/Out. Debe usar **dispositivos físicos separados** o configurar cada dispositivo con **el modo Fixed** para una sola función de T&A.
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Qué sucede si configuro Code 1 y Code 2 en el mismo dispositivo XPass 2, como en el ejemplo de "How to Configure a T&A Device"?**</summary>
+
+Los registros de T&A se guardarán incorrectamente, lo que provocará:
+
+* Cálculos incorrectos del tiempo de trabajo
+
+* Eventos de marcaje faltantes
+
+* Entradas duplicadas
+
+* Tiempo dedicado a investigar y corregir los resultados de T&A
+
+</details>
+
+<details className='faqs'>
+<summary>**Solo tengo un dispositivo XPass 2 o BioEntry W2. Qué debo hacer?**</summary>
+
+Tiene dos opciones:
+
+* Use el modo <Cmd sid='device.tna.mode.bySchedule' product='2' />: el dispositivo cambia automáticamente el tipo de T&A según la hora (adecuado para trabajadores con turnos fijos).
+
+* Instale un segundo dispositivo en la ubicación de salida para Check Out.
+
+</details>
+
+## Solución de Problemas
+
+| Problema | Causa | Solución |
+| --- | --- | --- |
+| Los resultados de T&A muestran horas de Check In/Out incorrectas | Tanto el Código 1 como el Código 2 se asignaron a un dispositivo sin teclas de función | Vuelva a configurar: use dispositivos separados con el modo Fixed |
+| Mensajes de **Missing Break Start/End** | Dispositivos de descanso sin configurar | Configure dispositivos adicionales para el inicio/fin de descanso si es necesario |
+| Los usuarios no pueden seleccionar el tipo de T&A en el dispositivo | El dispositivo no tiene teclas de función (comportamiento esperado) | Use el modo Fixed o el modo By Schedule |

@@ -1,0 +1,33 @@
+# X-Station 2のCoreStationスレーブ接続をサポート
+
+**影響を受ける製品およびバージョン**
+
+* **BioStar 2**: BioStar v2.8.16以降
+
+* **デバイスおよびファームウェア**: CoreStation v1.5.2以降
+
+BioStar 2.8.16から、X-Station 2をCoreStationのスレーブデバイスとして使用できます。この機能を使用するには、BioStar 2とCoreStationのファームウェアバージョンを合わせる必要があります。
+
+<Image src='/img/how-to/2.8.16-4-1.png' width='500' alone />
+
+## 対応するX-Station 2モデル
+
+全モデル: カード専用、カード + QR、カード + 指紋 [(X-Station 2の仕様を確認する)](https://www.supremainc.com/en/hardware/versatile-intelligent-terminal-xstation2.asp)
+
+<Image src='/img/how-to/2.8.16-4-2.png' width='250' alone />
+
+## 機能案内
+
+1. X-Station 2がスレーブモードのときは、ファームウェアをアップグレードできません。
+
+   X-Station 2スレーブデバイスのファームウェアをアップグレードするには、デバイスをイーサネットでBioStar 2に直接接続する必要があります。
+
+   <Image src='/img/how-to/2.8.16-4-3.png' width='300' alone />
+
+2. X-Station 2スレーブデバイスで <Cmd sid='device.info.tamperOn' product='2' /> を使用できます。
+
+   <Image src='/img/how-to/2.8.16-4-4.png' width='800' alone />
+
+3. X-Station 2がスレーブモードのときは、画像ログ設定を使用できません。
+
+   * Supremaは今後のリリースでこの点を改善する予定です。

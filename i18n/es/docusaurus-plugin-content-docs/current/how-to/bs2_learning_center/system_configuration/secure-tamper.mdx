@@ -1,0 +1,83 @@
+# Cómo configurar Secure Tamper
+
+Cuando la opción <Cmd sid='device.displaySound.event.tamperOn' product='2' /> está ACTIVADA: Si el dispositivo se separa del soporte (se produce el evento <Cmd sid='device.displaySound.event.tamperOn' product='2' />), se eliminarán de inmediato la información de todos los usuarios, los registros, la clave de cifrado y los certificados SSL configurados en el dispositivo.
+
+:::note
+
+**Dispositivo compatible**:
+
+* BioStation 2 V1.6.0 o superior
+
+* BioStation A2 V1.5.0 o superior
+
+* BioStation L2 V1.4.0 o superior
+
+* CoreStation V1.1.0 o superior
+
+* BioEntry P2 V1.1.0 o superior
+
+* BioLite N2 V1.0.0 o superior
+
+* BioEntry W2 V1.2.0 o superior
+
+* BioEntry R2 V1.0.0 o superior
+
+* XPass D2 V1.0.0 o superior
+
+* FaceStation 2 V1.1.0 o superior
+
+* FaceStation F2 V1.0.0 o superior
+
+* FaceLite V1.0.0 o superior
+
+* X-Station 2 V1.0.0 o superior
+
+* BioStation 3 V1.0.0 o superior
+
+* BioStation 2a V1.0.0 o superior
+
+:::
+
+:::info
+
+* Una vez que se genera el evento <Cmd sid='device.displaySound.event.tamperOn' product='2' />, los usuarios guardados en BioStar 2 ya no se pueden sincronizar con el dispositivo. En este caso, debe transferir los usuarios al dispositivo manualmente.
+
+* No se admiten dispositivos esclavos.
+
+:::
+
+## Cómo configurar
+
+Hay dos casos de configuración.
+
+### Caso 1
+
+Si configura <Cmd sid='setting.sever.secure.comm.menu' product='2' /> como <Cmd sid='common.notUse' product='2' /> en <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />, debe seguir las instrucciones a continuación para configurar Secure Tamper.
+
+<Image src='/img/how-to/biostar2_secure_tamper_1.png' width='600' alone />
+
+1. Vaya a Dispositivo <Cmd sid='setting.setting' product='2' /> → <Cmd sid='device.info.advanced' product='2' />.
+
+2. Cambie <Cmd sid='device.info.tamperOn' product='2' /> a **On**.
+
+   <Image src='/img/how-to/biostar2_secure_tamper_2.png' width='800' alone />
+
+3. Cuando ocurre el evento Tamper On, puede ver el siguiente mensaje en BioStar 2.
+
+   <Image src='/img/how-to/biostar2_secure_tamper_3.png' width='400' alone />
+
+   Luego, puede ver los siguientes registros de eventos en la sección de Monitoreo. En especial, si revisa directamente los usuarios y los registros en el dispositivo, se eliminarán por completo.
+
+   <Image src='/img/how-to/biostar2_secure_tamper_4.png' width='1000' alone />
+
+### Caso 2
+
+Si configura <Cmd sid='setting.sever.secure.comm.menu' product='2' /> en <Cmd sid='common.use' product='2' /> en <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />, podrá ver opciones adicionales a continuación. Consulte **Server & device encryption key manual management**.
+
+<Image src='/img/how-to/biostar2_secure_tamper_5.png' width='1000' alone />
+
+Si cambia **Server & device encryption key manual management** a **Use**, puede ver el siguiente mensaje de advertencia.
+
+Tenga en cuenta que, si configura este ajuste, la función <Cmd sid='device.info.tamperOn' product='2' /> se aplicará automáticamente. Antes de aplicar este ajuste, proceda con cautela.
+
+<Image src='/img/how-to/biostar2_secure_tamper_7.png' width='400' alone />

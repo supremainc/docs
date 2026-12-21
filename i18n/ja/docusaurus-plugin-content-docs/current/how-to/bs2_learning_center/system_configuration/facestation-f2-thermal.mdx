@@ -1,0 +1,39 @@
+# FaceStation F2でサーマルカメラ機能を使用する
+
+BioStar 2.8.6以降では、BioStar 2でFaceStation F2をサポートします。 FaceStation F2は初期ファームウェア（1.0.0）から、Supremaのサーマルカメラ製品であるTCM10-FSF2をサポートします。 FaceStation 2でTCM10-FS2を使用したことがある場合、より簡単に使用できます。
+
+1. TCM10-FSF2製品をFaceStation F2に接続してください。ブラケットサンプルおよびサーマルカメラ製品については、以下の写真を参照してください。
+
+   <Image src='/img/how-to/2.8.6_thermalf2_1.png' className='none' width='400' alone />
+
+   :::caution
+
+   * FaceStation F2とFaceStation 2ではUSBポートの種類が異なります。 （FaceStation F2：USB Type C、FaceStation 2：USB Type A）
+
+   * TCM10-FS2ケーブルはTCM10-FSF2ケーブルと種類が異なります。
+
+   * 対応するFaceStation F2製品は、FSF2-DB、FSF2-AB、FSF2-ODBです。
+
+   :::
+
+2. BioStar 2にFaceStation F2製品を追加してください。 BioStar 2のバージョンが2.8.6以上であることを再確認してください。
+
+3. FaceStation F2デバイスでサーマルカメラ機能を有効にしてください。
+
+   1. FaceStation F2のデバイスメニューで確認する方法です。
+
+      * <Cmd sid='common.device' product='2' /> メニュー → <Cmd sid='common.authentication' product='2' /> → <Cmd sid='user.credential.visualface' product='2' /> → **詳細設定**
+
+      * 以下のリンクからデバイスのユーザーガイドをダウンロードし、詳細を確認してください。[ダウンロードリンク](https://www.supremainc.com/en/hardware/fusion-multimodal-terminal-facestation-f2.asp)
+
+   2. BioStar 2で確認する方法です。
+
+      * **BioStar 2** → <Cmd sid='common.device' product='2' /> → （デバイスを選択） → <Cmd sid='device.info.temperMask' product='2' />
+
+        <Image src='/img/how-to/2.8.6_thermalf2_2.png' width='1000' alone />
+
+4. FaceStation F2とTCM10-FSF2が正しく接続されている場合、以下の例のようにユーザー認証時に画面に体温が表示されます。
+
+   <Image src='/img/how-to/2.8.6_thermalf2_3.png' className='none' width='150' alone />
+
+   <Image src='/img/how-to/2.8.6_thermalf2_4.png' width='1000' alone />

@@ -1,0 +1,75 @@
+# Admite actualización parcial de la información del usuario: BioStation 3 v1.0.0
+
+* **Versión afectada**: BioStar 2.9.0 o superior
+
+* **Productos y versiones afectados**: BioStation 3 versión 1.0.0 o superior
+
+Esta nueva función permite dividir el proceso de configuración de usuarios en partes. Cuando cambia la información del usuario, solo se enviarán al dispositivo los detalles modificados, en lugar de actualizar toda la información del usuario.
+
+## Proceso de actualización de la información del usuario en versiones anteriores de BioStar 2
+
+<Image src='/img/how-to/supports_user_information_1.png' className='none'  width='1000' alone />
+
+Cuando se actualizaba o editaba solo un factor de la información del usuario, incluso los elementos no modificados (guardados inicialmente) debían sincronizarse, lo que generaba tráfico de red innecesario.
+
+## Proceso de actualización parcial de la información del usuario en BioStar 2 versión 2.9.0
+
+:::info
+
+SOLO es efectiva la siguiente información del usuario.
+
+:::
+
+Excepción: Cuando usa <Cmd sid='button.batchEdit' product='2' />, se sincronizan todos los factores, incluidos los que no se editaron.
+
+* Nombre
+
+* Foto
+
+* Estado
+
+* Periodo
+
+* Credenciales
+
+* Modo de autenticación
+
+* Estado
+
+* Grupo de acceso
+
+<Image src='/img/how-to/supports_user_information_2.png' className='none' width='1000' alone />
+
+<br/>
+
+1. **BioStar 2** versión 2.9.0 → <Cmd sid='common.user' product='2' />.
+
+   La información del usuario incluye: nombre de usuario, foto de perfil del usuario, Visual Face y tarjeta para la credencial
+
+   <Image src='/img/how-to/supports_user_information_3.png' width='500' alone />
+
+2. Agregar nueva información del usuario. En este caso, la huella dactilar se agregará como una nueva credencial.
+
+   <Image src='/img/how-to/supports_user_information_4.jpg' width='500' alone />
+
+3. En BioStar 2 versión 2.9.0, ahora SOLO se sincronizará la credencial de huella dactilar recién agregada.
+
+   <Image src='/img/how-to/supports_user_information_5.png' width='400' alone />
+
+   Esta nueva función puede reducir el tráfico de red innecesario, ya que BioStar 2 ahora solo sincronizará la información del usuario modificada.
+
+   Además, la plantilla biométrica ya no se sobrescribirá a menos que el usuario tenga la intención de sincronizarla con el dispositivo, lo que mejora la experiencia del usuario para la autenticación biométrica.
+
+## Nuevos registros agregados para la actualización parcial de la información del usuario
+
+* Actualización parcial del usuario fallida
+
+* La actualización parcial del usuario falló (el usuario no existe)
+
+* La actualización parcial del usuario falló (se superó el número máximo de credenciales)
+
+* La actualización parcial del usuario falló (formato de plantilla de huella digital diferente)
+
+* La actualización parcial del usuario falló (falló la extracción de Visual face)
+
+Los registros anteriores se pueden encontrar y buscar en **BioStar 2** → <Cmd sid='common.monitoring' product='2' /> tanto en el registro de eventos como en el registro en tiempo real.

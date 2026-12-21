@@ -1,0 +1,97 @@
+# Cómo configurar la comunicación segura entre el dispositivo y el servidor (TLS/SSL)
+
+## Concepto
+
+En BioStar 2.4 se implementó una función de seguridad de la capa de transporte (TLS/SSL) para la comunicación entre el servidor y el dispositivo.
+
+Esta función impediría que usuarios maliciosos se conecten al dispositivo fingiendo ser el servidor con la misma IP del servidor.
+
+<Image src='/img/how-to/2x_sc_secure_communication_ssl_tls_01.png' className='none' width='400' alone />
+
+Esta opción de seguridad se logra almacenando un certificado digital en el dispositivo.
+
+Cuando el dispositivo se conecta al servidor, intercambiará una clave de cifrado (clave de sesión) mediante el certificado digital para proporcionar verificación de identidad del servidor.
+
+<Image src='/img/how-to/2x_sc_secure_communication_ssl_tls_02.png' className='none' width='600' alone />
+
+:::info
+
+BioStar 2 es compatible con TLS versión 1.1 y 1.2. Para obtener información de seguridad más general, consulte [Información personal y seguridad de las comunicaciones / Cifrado / TLS](http://support.supremainc.com/solution/articles/24000013983--biostar-2-personal-information-and-communication-security-encryption-tls).
+
+:::
+
+## Ajustes
+
+:::warning
+
+El acceso a los dispositivos puede limitarse cuando esta función está activada.
+
+Los dispositivos tardarán varios minutos en volver a conectarse al servidor.
+
+**El puerto 51213 debe estar habilitado si se usa TLS/SSL.**
+
+:::
+
+:::note
+
+**Dispositivos compatibles / Versiones de firmware**
+
+* BioEntry W2 FW 1.1.0 o posterior
+
+* BioStation L2 FW 1.2.0 o posterior
+
+* BioStation A2 FW 1.3.0 o posterior
+
+* BioStation 2 FW 1.4.0 o posterior
+
+* FaceStation 2 FW 1.1.0 o posterior
+
+* CS-40 FW 1.0.0 o posterior
+
+* BioEntry P2 FW 1.0.0 o posterior
+
+* BioLite N2 FW 1.0.0 o posterior
+
+* FaceLite FW 1.0.0 o posterior
+
+* XPass 2 FW 1.0.0 o posterior
+
+* FaceStation F2 FW 1.0.0 o posterior
+
+* X-Station 2 FW 1.0.0 o posterior
+
+* BioStation 3 FW 1.0.0 o posterior
+
+* BioEntry W3 FW 1.0.0 o posterior
+
+* CS-20 FW 1.0.0 o posterior
+
+:::
+
+Siga los pasos a continuación para configurar la comunicación segura. No está activada de forma predeterminada.
+
+1. Inicie sesión en BioStar 2.
+
+2. Haga clic en <Cmd sid='setting.setting' product='2' />.
+
+3. Haz clic en <Cmd sid='setting.server' product='2' />.
+
+4. En la pestaña <Cmd sid='setting.sever.secure.comm.menu' product='2' />, configure <Cmd sid='setting.sever.secure.comm.menu' product='2' /> como <Cmd sid='common.use' product='2' />.
+
+   Si desea usar un certificado externo de una CA (autoridad certificadora), como VeriSign, Comodo, GoDaddy, etc., marque Use external certificates y <Cmd sid='common.upload' product='2' /> el archivo.
+
+   <Image src='/img/how-to/2x_sc_secure_communication_ssl_tls_03.png' width='1000' alone />
+
+   :::caution
+
+   * No desactive la opción de comunicación segura si el dispositivo se desconecta físicamente de la red mientras usa la función de comunicación segura.
+
+   * Si se desactiva la función, se eliminará el certificado de su BioStar 2 y el dispositivo no podrá volver a conectarse al servidor.
+
+   * Para volver a conectar el dispositivo al servidor, debe eliminarse el certificado guardado en el dispositivo o se debe restablecer el dispositivo a los valores predeterminados de fábrica.
+
+   * Para los dispositivos sin LCD, como W2 o P2, puede restablecer el dispositivo a los valores predeterminados de fábrica con los botones de reinicio, como se muestra en el manual del dispositivo.
+
+   * Consulte [Restablecimiento de red y restablecimiento a valores de fábrica para dispositivos sin pantalla LCD](http://support.supremainc.com/solution/articles/24000014900--both-biostar-network-and-factory-default-w2).
+
+   :::

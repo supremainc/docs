@@ -1,0 +1,143 @@
+# 新機能「時間制限アンチパスバック」の使用方法
+
+* **影響を受けるバージョン**: BioStar v2.9.5以上
+
+BioStar 2 v2.9.5から、**時間制限アンチパスバック（Timed APB）**機能が新たに導入されました。この機能を使用すると、特定のドアにアンチパスバックのリセット時間を設定し、当該ドアへの頻繁な入退室試行を制限できます。この機能を使用すると、ユーザーが入室デバイスで認証した後、設定した <Cmd sid='door.resetTime' product='2' /> が経過するまで、同じ入室デバイス、または入室デバイスに接続された退室デバイスで再認証できません。
+
+:::info
+
+このオプションは、BioStar 2の**ゾーン**にあるアンチパスバックゾーンではなく、ドアに直接設定できるため、この機能の利用にBioStar 2の有償ライセンスは不要です。 
+
+:::
+
+## 期待される効果
+
+この機能により、権限のない人が権限のある人の認証手段を使用して無断でドアを通過することを防止できます。詳しく理解するには、以下の例を参照してください。
+
+* 例: 新機能 <Cmd sid='timedAPB.title' product='2' /> を使用するケース。
+
+AとBの二人がいて、Aは認証カードを持っていますがBはカードを忘れてしまいました。Aが自分のカードでドアを通過した後、そのカードをBに投げて（渡して）しまうと、新機能 <Cmd sid='timedAPB.title' product='2' />を適用していない場合は、Bもドアを通過できていました。しかし今は、<Cmd sid='door.resetTime' product='2' /> を設定できるため、使用したカードの <Cmd sid='door.resetTime' product='2' /> が経過するまで、権限のない人はAのカードでドアを通過できません。
+
+## 主な機能
+
+1. BioStar 2 v2.9.7以下のバージョンでは、この機能を <Cmd sid='door.dualAuthentication.device.entryDeviceOnly' product='2' /> または <Cmd sid='door.entryDevice' product='2' /> + <Cmd sid='door.exitDevice' product='2' /> で構成されたドアに適用できます。
+
+   <Image src='/img/how-to/1_t.png' width='1000' alone />
+
+   しかしBioStar 2 v2.9.8以上のバージョンからは、ドアではなく <Cmd sid='door.entryDevice' product='2' />、<Cmd sid='door.exitDevice' product='2' />、または <Cmd sid='door.entryDevice' product='2' /> + <Cmd sid='door.exitDevice' product='2' /> のように、デバイス自体にこの機能を適用できます。
+
+   <Image src='/img/how-to/2t.png' width='1000' alone />
+
+2. BioStar 2モニタリングのイベントログで、<Cmd sid='timedAPB.title' product='2' /> イベントコードをサポートします。
+
+   <Image src='/img/how-to/3t.png' width='1000' alone />
+
+3. BioStar 2 v2.9.7以下のバージョンでは、**ゾーン**メニューのアンチパスバックとは異なり、<Cmd sid='timedAPB.title' product='2' /> は <Cmd sid='zone.apb.bypassGroup' product='2' /> 機能をサポートしません。
+
+   :::info
+
+   例: ゾーンのアンチパスバックの常時通過グループ機能。
+
+   <Image src='/img/how-to/4t.png' width='800' alone />
+
+   :::
+
+   しかしBioStar 2 v2.9.8以上のバージョンからは、<Cmd sid='timedAPB.title' product='2' /> 機能でも <Cmd sid='zone.apb.bypassGroup' product='2' /> 機能をサポートします。
+
+   <Image src='/img/how-to/5t.png' width='1000' alone />
+
+4. 入力単位は分（min.）で、デフォルトは10分です。 0〜60分の時間を入力できます。
+
+## 注意事項
+
+1. この機能は既存の <Cmd sid='zone.antiPassback' product='2' /> 機能と同時に使用できません。したがって、<Cmd sid='timedAPB.title' product='2' /> 機能を使用する際は、以下の二つの例外ケースに注意してください。
+
+   * **ケース 1。ゾーンで既に「アンチパスバック」を使用している場合**
+
+      アンチパスバックゾーンを設定した後、<Cmd sid='timedAPB.title' product='2' /> を設定しようとすると、以下のようなエラーポップアップが表示されます。逆に <Cmd sid='timedAPB.title' product='2' /> を先に設定してからアンチパスバックゾーンを設定しようとすると、以下のようなエラーポップアップが表示されます。
+
+     <Image src='/img/how-to/6t.png' width='1000' alone />
+
+   * **ケース 2。ドアで「アンチパスバック」を設定しようとするとき**
+
+      アンチパスバックで Soft APB または Hard APB を選択すると、<Cmd sid='timedAPB.field' product='2' /> オプションは自動的に無効になります。時間制限アンチパスバックは、アンチパスバックの Soft APB または Hard APB と併用できません。
+
+     <Image src='/img/how-to/7t.png' width='1000' alone />
+
+2. アラーム機能に対応しています。
+
+   * **BioStar 2 v2.9.7以下のバージョンを使用する場合:**
+
+      アラーム機能はまだ <Cmd sid='timedAPB.title' product='2' /> に対応しておらず、設定したドアの <Cmd sid='door.antiPassBack' product='2' /> のみに対応しています。
+
+     <Image src='/img/how-to/8t.png' width='700' alone />
+
+   * **BioStar 2 v2.9.8以上のバージョンを使用する場合:**
+
+      アラーム機能は、設定したドアの <Cmd sid='timedAPB.title' product='2' /> と <Cmd sid='door.antiPassBack' product='2' /> の両方に対応しています。
+
+     <Image src='/img/how-to/9t.png' width='700' alone />
+
+3. ドアにワイヤレスドアロックを設定すると、<Cmd sid='timedAPB.title' product='2' /> を使用できません。
+
+4. <Cmd sid='timedAPB.title' product='2' /> と **入退室ベースのAPB使用時にセンサーを使用**機能は同時に使用できません。
+
+   <Image src='/img/how-to/10t.png' width='1000' alone />
+
+## 設定手順
+
+1. BioStar 2で <Cmd sid='common.gnb.door' product='2' /> をクリックしてください。
+
+   <Image src='/img/how-to/11t.png' width='400' alone />
+
+2. <Cmd sid='button.func.addDoor' product='2' /> をクリックしてください。
+
+   <Image src='/img/how-to/12t.png' width='300' alone />
+
+3. 使用する設定を指定してください。
+
+   <Image src='/img/how-to/13t.png' width='1000' alone />
+
+   :::info
+
+   使用環境に応じて <Cmd sid='door.dualAuthentication.device.entryDeviceOnly' product='2' /> または <Cmd sid='door.entryDevice' product='2' /> + <Cmd sid='door.exitDevice' product='2' /> を選択できます。
+
+   <Image src='/img/how-to/14t.png' width='1000' alone />
+
+   :::
+
+4. BioStar 2 v2.9.7以下のバージョンを使用する場合。
+
+   <Cmd sid='timedAPB.field' product='2' /> を有効にし、時間制限アンチパスバックで適用する <Cmd sid='door.resetTime' product='2' /> を設定してください。設定が完了したら <Cmd sid='button.apply' product='2' /> をクリックしてください。
+
+   <Image src='/img/how-to/15t.png' width='1000' alone />
+
+   次に <Cmd sid='zone.apb.bypassGroup' product='2' /> を設定するには、<Cmd sid='zone.apb.bypassGroup' product='2' /> で特定のアクセスグループを選択してください。
+
+   <Image src='/img/how-to/16t.png' width='900' alone />
+
+   続けて <Cmd sid='timedAPB.title' product='2' /> に対するアラームを設定するには、<Cmd sid='common.add' product='2' /> ボタンをクリックしてアラームを設定してください。すべての設定が完了したら <Cmd sid='button.apply' product='2' /> をクリックしてください。
+
+   <Image src='/img/how-to/17t.png' width='1000' alone />
+
+5. 手順4を完了すると、設定した <Cmd sid='door.resetTime' product='2' /> が経過した後にのみ、設定したドア（BioStar 2 v2.9.7以下のバージョンを使用する場合）または設定したデバイス（BioStar 2 v2.9.8以上のバージョンを使用する場合）を通過できます。
+
+   たとえば <Cmd sid='door.resetTime' product='2' /> を1分に設定すると、ドアを通過してから1分が経過した後にのみ、設定したドアを再度通過できます。
+
+   :::info
+
+   設定した <Cmd sid='timedAPB.title' product='2' />を無効化するには、ご利用のBioStar 2のバージョンに応じて以下の案内に従ってください。
+
+   1. BioStar 2 v2.9.7以下を使用する場合:
+
+      <Cmd sid='timedAPB.field' product='2' />を無効化し、<Cmd sid='button.apply' product='2' />をクリックしてください。
+
+      <Image src='/img/how-to/18t.png' width='1000' alone />
+
+   2. BioStar 2 v2.9.8以上を使用する場合:
+
+      <Cmd sid='door.dualAuthentication.device.noDevice' product='2' />を選択し、<Cmd sid='button.apply' product='2' />をクリックしてください。
+
+      <Image src='/img/how-to/19t.png' width='1000' alone />
+
+   :::

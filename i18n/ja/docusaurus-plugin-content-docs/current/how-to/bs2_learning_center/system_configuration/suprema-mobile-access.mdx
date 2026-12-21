@@ -1,0 +1,271 @@
+# Suprema Mobile Access の使用方法
+
+## 概要
+
+Suprema Mobile Access サービスは、BioStar 2 バージョン 2.7.12 から提供開始されました。ただし、以前のバージョンではいくつかの不便な点が確認されました。そのため、Supremaは BioStar 2 バージョン 2.7.14 で機能をより使いやすく改善しました。また、サービス名を Suprema Mobile Credential から Suprema Mobile Access に、Suprema Mobile Credential アプリとポータルを Airfob Pass と Airfob Portal に変更し、従来よりも優れたサービスを提供します。
+
+本書は、モバイル入退室に関心のある新規のお客様、および BioStar 2 バージョン 2.7.12 で Suprema Mobile Credential を使用していた既存ユーザーを対象としています。
+
+BioStar 2 バージョン 2.7.14 を基準とした変更点および改善点を紹介し、使用方法を案内します。
+
+**BioStar 2 ソフトウェアからデバイスへ送信される Suprema Mobile Access のデータフロー**
+
+<Image src='/img/how-to/01.png' className='none' width='600' alone />
+
+:::caution
+
+* **Suprema Mobile Access** と **Suprema Mobile Credential** は **同一** の製品です。 2020年4月27日よりブランドが変更されました。
+
+  * [関連ドキュメント](https://support.supremainc.com/en/support/solutions/articles/24000054376)
+
+* **Suprema Mobile Access** と **BioStar 2 Mobile Card** は **別** の製品です。詳細情報を確認できるリンクは、このページ下部にあります。以下の内容を読む前に、該当ドキュメントを先に読んでも構いません。 [Difference Between BioStar 2 Mobile Card and Suprema Mobile Access](https://support.supremainc.com/en/support/solutions/articles/24000050105) / [What is the difference between BioStar 2 Mobile Card and Suprema Mobile Access](https://support.supremainc.com/en/support/solutions/articles/24000050338)
+
+* Suprema デバイスで新しい Suprema Mobile Access を直接登録することは **できません**。 BioStar 2 で割り当てるか、カード番号を直接入力してください。
+
+* **BioStar 2 バージョン 2.7.12** と **バージョン 2.7.14** では **デバイス登録方式が異なります**。 **BioStar 2 バージョン 2.7.12** を使用している場合、Suprema Mobile Credential を開始する前にデバイスのユーザーデータをすべて削除し、BioStar 2 からデバイスを削除したうえで、デバイスを工場出荷時設定に初期化する必要があります。一方、**BioStar 2 バージョン 2.7.14** を使用している場合は、BioStar 2 ですでに使用中のデバイスでも Airfob Portal に登録できます。
+
+:::
+
+## BioStar 2 ソフトウェアで Suprema Mobile Access を使用する
+
+<YouTube className='fit--content' videoId="oRLgoyVX9i0" />
+
+### BioStar 2 でデバイスを登録する全体手順
+
+設定手順を簡単に説明します。
+
+詳細については、このセクションをスキップして、下の **BioStar 2 バージョン 2.7.14 詳細手順** に移動してください。
+
+<Image src='/img/how-to/3kk16gqwiqvfor_yw72nsfibhfdopva7ma.png' className='none' width='1000' alone />
+
+### Airfob Pass アプリでデバイスを登録する全体手順
+
+BioStar 2 バージョン 2.7.12 を使用している場合、または Airfob Pass アプリでデバイスを登録する場合は、以下の全体手順を参照してください。
+
+* 設定手順を簡単に説明します。
+
+<Image src='/img/how-to/j1k71bqxceq4scvoa29mjk_qexwpkjaopw.png' className='none' width='1000' alone />
+
+### BioStar 2 でデバイスを登録する詳細手順
+
+:::info
+
+BioStar 2 バージョン 2.7.14からは、デバイスを工場出荷状態に戻す必要はありません。
+
+:::
+
+1. Airfob Portalに登録してください。
+
+   * ポータルアドレス: https://www.airfob.com/en/home
+
+   * **Get Started** をクリックして登録し、サイトを作成してください。クレジットの購入が必要になる場合があります。
+
+   * BioStar 2 バージョン 2.7.14以降では、BioStar 2で **Regular** カードのみがサポートされます。
+
+     * [関連ドキュメント](https://support.supremainc.com/en/support/solutions/articles/24000054376)
+
+   * デモおよびテスト用途で新しい **Regular** サイトを作成すると、無料クレジットが50付与されます。保守クレジットは提供されません。
+
+     <Image src='/img/how-to/airfob_portal_main_page_done.jpg' width='1000' alone />
+
+2. Airfob Portalの情報をBioStar 2の設定に入力してください。
+
+   * **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.mobileCredential' product='2' />に移動してください。
+
+   * BioStar 2のMobile Credential設定は、ポータルサイトのデータに基づいて行う必要があります。
+
+   * <Cmd sid='common.email' product='2' /> & <Cmd sid='setting.mobileCredential.password' product='2' />: ポータルに登録したユーザーの情報です。
+
+   * <Cmd sid='setting.mobileCredential.siteId' product='2' />: ユーザーがポータルで作成したサイトIDです。
+
+     <Image src='/img/how-to/how_to_find_site_id_in_portal.airfob.png' width='1000' alone />
+
+   * 以下のドメインとポートはデフォルト値です。変更しないでください。
+
+   * <Cmd sid='setting.mobileCredential.mobileCredentialServerAddress' product='2' />: https://api.mc.suprema.io（デフォルト値）
+
+   * <Cmd sid='setting.mobileCredential.mobileCredentialPort' product='2' />: ポータルサイトのプロトコルポート番号（デフォルト値）です。
+
+     <Image src='/img/how-to/mobile_access_site_id_info.jpg' width='1000' alone />
+
+   * Mobile Credential設定の詳細は、[2.7.14のSuprema Mobile Accessの使用性改善](mobile-access-v2714)を参照してください。
+
+   :::info
+
+   XPass 2、XPass D2（Rev 2）、BLN2でSuprema Mobile Accessを使用できます。 Supremaは他のデバイスにも本機能を順次提供しています。モバイル入退室対応デバイスの詳細は、[Supported Devices List of Mobile Access](https://support.supremainc.com/en/support/solutions/articles/24000058364)ドキュメントを参照してください。
+
+   :::
+
+3. BioStar 2ソフトウェアとAirfob Portalにデバイスを追加してください。
+
+   * **BioStar 2** → <Cmd sid='common.device' product='2' /> → <Cmd sid='device.searchDevice' product='2' /> または <Cmd sid='button.advancedSearch' product='2' />に移動し、接続されたデバイスを検索してください。
+
+     <Image src='/img/how-to/device_search.png' width='310' alone />
+
+     <Image src='/img/how-to/added_devcie.png' width='600' alone />
+
+   * **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='audit.menu.setting.mobileCredential' product='2' />に移動した後、デバイス登録で<Cmd sid='button.addplus' product='2' />ボタンをクリックしてください。
+
+   * デバイスがAirfob Portalと通信し、証明書を取得します。
+
+     <Image src='/img/how-to/add_red_device_to_mobile_access.png' width='1000' alone />
+
+4. BioStar 2に新しいユーザーを追加してください。
+
+   * **BioStar 2** → <Cmd sid='common.user' product='2' /> → <Cmd sid='button.func.addUser' product='2' />に移動してください。
+
+   * ユーザー名とメールアドレス（必須）を入力してください。
+
+   * <Cmd sid='common.credential' product='2' /> → <Cmd sid='user.card.mobileCard' product='2' />をクリックし、カードIDを入力してSuprema Mobile Accessカードを登録してください。
+
+   <Image src='/img/how-to/add_new_user_in_biostar_2_for_mobile_access.jpg' width='800' alone />
+
+   <Image src='/img/how-to/tt-bkjgpejnl_h_e1dzinintqzimqmmszq.png' width='1000' alone />
+
+5. メールを確認し、携帯電話で生成されたモバイルクレデンシャルを認証してください。
+
+   1. BioStar 2の新規ユーザーの携帯電話でメールを確認し、メール本文のダウンロードリンクをクリックしてください。
+
+   2. 必要なフィールドが正しく入力されていることを確認してください。
+
+      <Image src='/img/how-to/neruf0uffdgpdtzsnjj3zp1xq1arihmlmg.png' width='300' alone />
+
+   3. 携帯電話の設定でBLEまたはNFCをオンにしてください。
+
+   4. モバイル入退室カードをデバイスにかざしてください。
+
+      <Image src='/img/how-to/qxcpdredq0mmoyyefqcd8iljzcujq-dvvq.png' width='300' alone />
+
+### Suprema Mobile Accessの追加情報
+
+1. Mobile Credentialカードを発行する際、ユーザー名には文字、'` `'(スペース)、数字、'`_`'(アンダースコア)を使用できます。
+
+2. カードがブロックされると、カード番号が<Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.card' product='2' /> → **ブラックリストカード**に更新されます。
+
+3. ユーザーを削除すると（選択したユーザーを削除／すべてのユーザーを削除）、発行済みのカードはAirfob Portalから自動的に削除されます。
+
+4. すべてのユーザーを削除しても、管理者ユーザーは残り、管理者のモバイル入退室カードも維持されます。
+
+### Suprema Mobile Access Q&A
+
+<details className='faqs'>
+<summary>**モバイル入退室ライセンスのポリシーはどこで確認できますか？また、モバイルクレデンシャルクレジットはどのように購入しますか？**</summary>
+
+担当地域のSuprema営業担当者にお問い合わせください。営業担当者が不明な場合は、Suprema公式の [web site](https://www.supremainc.com/en/about/contact-us.asp) ページからお問い合わせください。
+
+</details>
+
+<details className='faqs'>
+<summary>**従来使用していたBioStar 2 Mobile Cardを引き続き使用できますか？ BioStar 2 Mobile Cardのポリシーはどうなっていますか？**</summary>
+
+アプリケーションを削除しない限り、以前のバージョンを引き続き使用できます。ただし、性能が向上しユーザーインターフェースも大幅に改善された新しいモバイル入退室カードの使用を推奨します。 BioStar 2 Mobile Cardは2020年9月より販売終了となりました。デバイスを新しいファームウェアにアップグレードすると、従来のBioStar 2 Mobile Cardは使用できません。詳細は [site](https://support.supremainc.com/) ページをご確認ください。
+
+</details>
+
+<details className='faqs'>
+<summary>**XPass 2やBioStation A2など他のSupremaデバイスを併用しながらSuprema Mobile Accessを使用するにはどうすればよいですか？**</summary>
+
+BioStation A2では、別のクレデンシャル（モバイルカード、指紋、RFカードなど）を使用する必要があります（2020年4月時点）。
+
+</details>
+
+<details className='faqs'>
+<summary>**リーダーはMIFAREデバイスタイプであれば十分ですか？それともFOBリーダーを追加してマルチテクノロジーとして使用できますか？**</summary>
+
+リーダーは13.56 MHzで動作する必要があります。マルチテクノロジーリーダーは13.56 MHzに対応しているため、Airfob Patchと併用して動作します。
+
+</details>
+
+<details className='faqs'>
+<summary>**モバイル入退室を使用するには、BioStarソフトウェアがインストールされたシステムは常にインターネットに接続されている必要がありますか？それともオフラインでも動作しますか？**</summary>
+
+BioStar 2ですべてを管理するには、BioStar 2サーバーがインターネットに接続されている必要があります。ただしBioStar 2がローカルネットワーク上にある場合は、Airfob Portalで全ユーザー情報を直接登録する必要があります。
+
+</details>
+
+<details className='faqs'>
+<summary>**すべてのモデルはファームウェアアップグレードによってXPass D2 (Rev 2)のマスターデバイスとなり、モバイル入退室機能を提供できますか？それとも現時点ではXPass 2のみ可能ですか？**</summary>
+
+現在、XPass 2、XPass D2 (Rev 2)、BioLite N2がSuprema Mobile Accessをサポートしています。 Suprema Mobile Accessを利用できる対応デバイスは今後拡大する予定です。
+
+**関連ドキュメント**
+
+* [Upgraded Hardware Introduction : XPass D2 (Rev 2)](https://support.supremainc.com/en/support/solutions/articles/24000054221)
+
+* [Supported Devices List of Mobile Access](https://support.supremainc.com/en/support/solutions/articles/24000058364)
+
+RS485マスターと互換性のあるファームウェアバージョン情報は次のとおりです。
+
+* XPass 2: v1_2_0_20200409
+
+* BioLite N2: 2020年第2四半期にリリースされました。
+
+* CoreStation: 2020年第3四半期にリリースされました。
+
+* BioStation L2: 2020年第3四半期にリリースされました。
+
+* BioStation A2: 2020年第3四半期にリリースされました。
+
+* BioStation 2: 2020年第3四半期にリリースされました。
+
+* FaceStation 2 / FaceLite: 2020年第3四半期にリリースされました。
+
+* BioEntry W2: 2020年第3四半期にリリースされました。
+
+* BioEntry P2: 2020年第3四半期にリリースされました
+
+</details>
+
+<details className='faqs'>
+<summary>**Airfob Portal変更後のURLは何ですか？**</summary>
+
+従来のhttps://mc.suprema.ioは、次の新しいポータルアドレスにリダイレクトされます: https://www.airfob.com/en/home。
+
+</details>
+
+<details className='faqs'>
+<summary>**一般カードでもマルチカードは動作しますか？**</summary>
+
+はい。マルチカードは、一般カード／ダイナミックカードの別に関係なくサポートされています。
+
+</details>
+
+<details className='faqs'>
+<summary>**Suprema Mobile Accessの正確な用語は何ですか？**</summary>
+
+以下の表をご確認ください。
+
+* **サービス名**: Suprema Mobile Access
+
+* **カード名**: Mobile Access Card
+
+* **ポータル名**: Airfob Portal
+
+* **アプリ名**: Airfob Pass
+
+* **パッチ名**: Airfob Patch
+
+</details>
+
+<details className='faqs'>
+<summary>**BioStar 2は一般サイトとダイナミックサイトの両方をサポートしていますか？**</summary>
+
+いいえ、現在（BioStar 2.8.2）では一般サイトのみをサポートしています。将来的にBioStar 2でダイナミックサイトをサポートする予定ですが、現時点ではバージョンの予定はありません。
+
+</details>
+
+### Suprema Mobile Access関連の有用なリンク
+
+* [\[Suprema Mobile Credential\] 3 Important Update Notice](https://support.supremainc.com/en/support/solutions/articles/24000054376)
+
+* [Airfob Support Page](https://mocasystemen.crunch.help/)
+
+* 関連ウェビナー:
+
+  * [Overview of BioStar 2’s Latest Release and How To Use Suprema Mobile Access](https://support.supremainc.com/en/support/solutions/articles/24000054883)
+
+  * [Overview of Suprema Mobile Access's Features](https://support.supremainc.com/en/support/solutions/articles/24000055757)
+
+* YouTube チャンネル: [MOCA SYSTEM Inc](https://www.youtube.com/channel/UCCO6H0SkkzwfiEDM7NvFOaA/videos)
+
+* Suprema公式Webサイト: [Suprema Mobile Access](https://www.supremainc.com/en/platform/suprema-mobile-access.asp)

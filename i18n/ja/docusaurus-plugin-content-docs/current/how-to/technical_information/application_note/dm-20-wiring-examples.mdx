@@ -1,0 +1,135 @@
+# DM-20 配線例
+
+## ドア制御モジュール DM-20
+
+### 概要
+
+<Image src='/img/how-to/dm-20_appnote_1.jpg' width='500' alone />
+
+DM-20は、Wiegandリーダーと各種I/O機器を制御するドア制御モジュールです。
+
+DM-20にはスーパーバイズド入力ポートが4つあり、さまざまなI/Oインターフェースを備えています。 DM-20をBioStar 2と連携すると、WiegandリーダーのLED、ブザー、タンパーなどを制御できます。
+
+### 機能
+
+* DM-20をBioStar 2と連携して、WiegandリーダーのLED、ブザー、タンパーなどを制御できます。
+
+* DM-20はスーパーバイズド入力ポートを使用して、ON、OFF、断線（Open）、短絡（Short Circuit）の4つの状態を検知できます。 BioStar 2の<Cmd sid='common.triggerAndAction' product='2' />機能を使用すると、DM-20が断線または短絡状態を検知した際に実行する動作をあらかじめ設定できます。
+
+* DM-20 1台に、Wiegandリーダーを最大2台まで接続できます。 RS-485経由でDM-20をデイジーチェーン方式で接続すると、Wiegandリーダーを最大62台まで接続できます。
+
+* DM-20には、Wiegandリーダー用の電源出力ポート（12V、最大1.5A）があります。
+
+* さまざまな接続に対応しています。
+
+  * RS-485 x1
+
+  * TTL入力 x4
+
+  * TTL出力 x6
+
+  * Wiegand x2
+
+  * リレー x4
+
+  * スーパーバイズド入力 x4
+
+:::info
+
+* ケーブルの接続については、DM-20設置ガイドを参照してください。
+
+* WiegandリーダーおよびDM-20のスーパーバイズド入力設定については、BioStar 2管理者ガイドを参照してください。
+
+:::
+
+## スーパーバイズド入力
+
+### 原理と接続
+
+スーパーバイズド入力は、回路の電圧の流れを検知し、4つの状態（断線、短絡、ON、OFF）を基準に入力機器を監視します。抵抗は以下のとおりに接続する必要があります。
+
+**スーパーバイズド入力の接続ダイアグラム例**
+
+<Image src='/img/how-to/dm-20_appnote_2.png' width='600' alone />
+
+上記のように抵抗を接続すると、回路の抵抗は以下のとおりです。
+
+* スイッチが閉じると（ON）、電流はR1からR2へは流れず、スイッチからR2へ流れます。したがって、回路の抵抗は2.2 ㏀（R2）です。
+
+* スイッチが開くと（OFF）、電流はR1からR2へ流れます。したがって、回路の抵抗は4.4 ㏀（R1 + R2）です。
+
+* 回路が断線すると抵抗が無限大となり、電流は流れません。
+
+* 接地または入力ポートに接続されたケーブルが短絡すると、回路の抵抗は0になります。
+
+**装置状態に応じたDM-20のLED状態および回路抵抗** 
+
+| 状態 | DM-20のLED状態 | 回路抵抗 |
+| --- | --- | --- |
+| ON | 緑色 | 2.2 ㏀ |
+| OFF | オフ | 4.4 ㏀ |
+| 断線 | オレンジ | 無限大 ㏀ |
+| 短絡 | 赤 | 0 |
+
+**基準電圧** 
+
+| 状態 | 1K | 2.2K | 4.7K | 10K |
+| --- | --- | --- | --- | --- |
+| ON | 0.4\~0.7 V | 0.8\~1.3 V | 1.4\~1.8 V | 2\~2.4 V |
+| OFF | 0.8\~1.2 V | 1.4\~1.9 V | 1.9\~2.5 V | 2.5\~2.9 V |
+| 断線 | 3.1\~3.3 V | 3.1\~3.3 V | 3.1\~3.3 V | 3.1\~3.3 V |
+| 短絡 | 0\~0.2 V | 0\~0.2 V | 0\~0.2 V | 0\~0.2 V |
+
+:::info
+
+* DM-20では次の抵抗を使用できます。 1 ㏀, 2.2 ㏀, 4.7 ㏀, 10 ㏀。
+
+* DM-20はSupervised Inputポートを4ポート（IN0(SP)、IN1(SP)、IN4(SP)、IN5(SP)）サポートします。
+
+  <Image src='/img/how-to/dm-20_appnote_3.png' width='400' alone />
+
+:::
+
+### BioStar 2とDM-20
+
+BioStar 2に追加したDM-20は、装置やスイッチの断線および短絡状態を監視できます。<Cmd sid='device.info.triggerNAction' product='2' />を設定すると、DM-20が特定の状態を検知した際に、事前に設定した信号を出力するか、管理者にメールを送信できます。
+
+## 接続図
+
+### Wiegandリーダー x 2
+
+<Image src='/img/how-to/dm-20_appnote_4.png' className='none' width='600' alone />
+
+### Wiegandリーダー x 1、スレーブ装置 x 1
+
+<Image src='/img/how-to/dm-20_appnote_5.png' className='none' width='600' alone />
+
+## システム構成図
+
+DM-20でさまざまな方式のドアを構成できます。 DM-20 1台にWiegandリーダー2台を接続し、RS-485を介してスレーブ装置とDM-20をデイジーチェーン方式で接続すると、多数のドアを容易に制御できます。
+
+### 2ドア制御
+
+**構成品: マスター装置 x 1、DM-20 x 1、Wiegandリーダー x 2**
+
+<Image src='/img/how-to/dm-20_appnote_6.png' className='none' width='600' alone />
+
+**構成品: マスター装置 x 1、DM-20 x 1、Suprema装置（スレーブ） x 1、Wiegand x 2**
+
+<Image src='/img/how-to/dm-20_appnote_7.png' className='none' width='600' alone />
+
+### 4ドア制御
+
+**構成品: マスター装置 x 1、DM-20 x 1、Wiegandリーダー x 2。 Suprema装置（スレーブ） x 2**
+
+<Image src='/img/how-to/dm-20_appnote_8.png' className='none' width='600' alone />
+
+**構成品: マスター装置 x 1、DM-20 x 2、Wiegandリーダー x 4**
+
+<Image src='/img/how-to/dm-20_appnote_9.png' className='none' width='600' alone />
+
+### アンチパスバック
+
+**構成品: マスター装置 x 1、DM-20 x 1、スレーブ装置 x 2、Wiegandリーダー x 2**
+
+<Image src='/img/how-to/dm-20_appnote_10.png' className='none' width='600' alone />

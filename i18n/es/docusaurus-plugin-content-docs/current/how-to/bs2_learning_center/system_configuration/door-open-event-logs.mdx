@@ -1,0 +1,55 @@
+# Mejoras en los registros de eventos relacionados con la apertura de puertas
+
+:::info
+
+En versiones anteriores de BioStar 2, los registros de apertura de puertas se limitaban a <Cmd sid='eventType.20480' product='2' /> en el menú de Supervisión, tanto en <Cmd sid='audit.menu.event_log' product='2' /> como en <Cmd sid='monitoring.realTimeEvent' product='2' />.
+
+:::
+
+<Image src='/img/how-to/improved_door_open_logs_1.png' width='1000' alone />
+
+BioStar 2 versión 2.9.0: registros de apertura de puertas añadidos recientemente.
+
+:::info
+
+* Solicitud de apertura de puerta mediante el botón de salida
+
+* Solicitud de apertura de puerta por el operador
+
+* Solicitud de apertura de puerta mediante el botón de salida (el relé no se activa)
+
+:::
+
+Ahora, BioStar 2 versión 2.9.0 incluye registros detallados de apertura de puerta. Los registros detallados de apertura de puerta se pueden encontrar en el menú Supervisión, tanto en el Registro de eventos como en el Registro en tiempo real. Además, estas funciones detalladas de desbloqueo de puerta se pueden agregar a Trigger & Action y al Image Log.
+
+* <Cmd sid='common.device' product='2' /> → <Cmd sid='device.info.triggerNAction' product='2' />
+
+  <Image src='/img/how-to/improved_door_open_logs_2.png' width='1000' alone />
+
+* **Registro de imágenes del dispositivo**
+
+  <Image src='/img/how-to/improved_door_open_logs_3.png' width='1000' alone />
+
+Los nuevos registros añadidos se pueden encontrar en el menú de Supervisión, tanto en <Cmd sid='audit.menu.event_log' product='2' /> como en <Cmd sid='monitoring.realTimeEvent' product='2' />.
+
+* Solicitud de apertura de puerta mediante el botón de salida
+
+* Solicitud de apertura de puerta por el operador
+
+  * Cuando el operador hace clic en el botón Abrir desde el menú Estado de la puerta de BioStar 2, el tiempo de apertura de la puerta utilizará la misma configuración que el Tiempo de apertura de puerta.
+
+:::info
+
+Caso de ejemplo: el operador usa el menú de Supervisión → Menú de estado de la puerta para desbloquear la puerta
+
+:::
+
+<Image src='/img/how-to/apbdoorsensor_04.png' width='1000' alone />
+
+BioStar 2 versión 2.9.0 (se muestra el nuevo registro: **Solicitud de desbloqueo de puerta por el operador**)
+
+<Image src='/img/how-to/door_open_log_image_5.png' width='1000' alone />
+
+* <Cmd sid='eventType.18945' product='2' />
+
+  * Caso para el botón de salida que NO activa el relé.

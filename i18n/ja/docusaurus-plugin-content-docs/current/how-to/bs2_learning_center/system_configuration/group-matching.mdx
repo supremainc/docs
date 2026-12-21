@@ -1,0 +1,61 @@
+# グループマッチングを設定する
+
+グループマッチングは、BioStar 2.4.1で導入された機能です。
+
+FaceStation 2で最大5000人のユーザーを1:Nマッチングできるようにするために使用します。
+
+:::info
+
+1:Nまたは1:1マッチングに馴染みがない場合は、[FAQリンク](http://support.supremainc.com/solution/articles/24000006373--general-about-1-1-and-1-n-authentication) を参照してください。
+
+:::
+
+FaceStation 2で最大3000人までしかマッチングできないのは、デバイスの保存容量が不足しているためではなく、そのレベルまで満足のいく性能を保証できるようアルゴリズムが設計されているためです。
+
+グループマッチングでは、指定したグループ内のユーザーのみをマッチングします。マッチンググループ一つには引き続き最大3000人まで含められますが、複数のグループを組み合わせることで、1:Nモードで最大5000人まで使用できます。
+
+:::info
+
+* マッチンググループは最大10個まで作成できます。
+
+* 各グループには、顔テンプレートを最大3000個まで保存できます（ユーザーごとに顔テンプレートを1個登録）。
+
+* グループマッチングに使用する顔テンプレートの合計（すべてのグループの合計）は、5000個を超えることはできません。
+
+:::
+
+## 設定方法
+
+1. BioStar 2にログインしてください。
+
+2. <Cmd sid='setting.setting' product='2' />をクリックしてください。
+
+3. 顔の**グループマッチング**をクリックしてください。
+
+   <Image src='/img/how-to/2x_sc_group_matching_001.jpg' width='600' alone />
+
+4. <Cmd sid='globalSetting.facegroup.detail.useOption' product='2' />を**使用**に設定してください。
+
+5. <Cmd sid='globalSetting.facegroup.detail.deviceTap.title' product='2' />で<Cmd sid='button.addplus' product='2' />をクリックしてください。
+
+6. FaceStation 2デバイスを選択してください。
+
+7. <Cmd sid='common.add' product='2' />をクリックしてください。
+
+8. <Cmd sid='globalSetting.facegroup.detail.groupSettings' product='2' />で<Cmd sid='button.addplus' product='2' />をクリックしてください。
+
+9. <Cmd sid='globalSetting.facegroup.detail.groupName' product='2' />項目に任意のグループ名を入力してください。
+
+   <Image src='/img/how-to/2x_sc_group_matching_002.jpg' width='700' alone />
+
+10. <Cmd sid='common.permission.module.userGroup' product='2' /> のドロップダウンリストで、グループに含めるユーザーグループを一つ以上選択してください。
+
+11. <Cmd sid='button.apply' product='2' />をクリックしてください。
+
+12. <Cmd sid='common.gnb.device' product='2' />メニューでデバイスを同期してください。
+
+これで、FaceStation 2が顔を検出すると、顔グループマッチングオプションが表示されます。
+
+<Image src='/img/how-to/2x_sc_group_matching_003.jpg' width='300' alone />
+
+ユーザーが自分のグループをタップすると、デバイスが認証のためにユーザーの顔をスキャンします。

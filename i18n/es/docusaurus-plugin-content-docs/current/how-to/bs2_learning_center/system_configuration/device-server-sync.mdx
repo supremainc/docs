@@ -1,0 +1,37 @@
+# Cómo sincronizar dispositivos con el servidor
+
+Es posible que haya visto su dispositivo con un símbolo amarillo en el menú de dispositivos una vez que conectó el dispositivo al servidor.
+
+<Image src='/img/how-to/2x_sysconfig_device_synchronization_001.png' className='none' width='500' alone />
+
+Esto significa que el dispositivo tiene diferentes grupos de acceso, puertas, zonas e información de usuarios que el servidor.
+
+En BioStar 2.5, la sincronización de dispositivos es automática al reconectar el dispositivo si activó la sincronización automática de usuarios.
+
+Esto significa que, cuando un dispositivo se desconectaba del servidor, en versiones anteriores tenía que hacer clic en sincronizar nuevamente para sincronizar los dispositivos con el servidor, pero ahora esto se realiza automáticamente.
+
+A partir de BioStar 2.7.1, se admite una nueva sincronización de dispositivos.
+
+Si elige 'All Devices (including user update from the device)', puede actualizar parte de la información de los usuarios cuando la modifica directamente desde el dispositivo.
+
+A partir de BioStar 2.7.11, se ha incluido 'Specific Devices (Only devices belonging to the access group)'.
+
+Este es un modo parcial de sincronización automática de usuarios que depende de la configuración del grupo de acceso.
+
+Para obtener información más detallada, consulte el documento enlazado. [Opción 'Specific Devices (Only Devices Belonging to the Access Group)'](specific-devices-option)
+
+## Configurar la sincronización automática de usuarios
+
+1. Inicie sesión en BioStar 2 con la cuenta de administrador.
+
+2. Haga clic en <Cmd sid='setting.setting' product='2' />.
+
+3. Haz clic en <Cmd sid='setting.server' product='2' />.
+
+   <Image src='/img/how-to/2x_sysconfig_device_synchronization_002.png' width='1000' alone />
+
+4. En **User/Device Management** → <Cmd sid='audit.setting.server.user_sync_method' product='2' />.
+
+   <Image src='/img/how-to/usersync_2.7.12.png' width='800' alone />
+
+5. Seleccione el modo de sincronización que desea y haga clic en <Cmd sid='button.apply' product='2' />.

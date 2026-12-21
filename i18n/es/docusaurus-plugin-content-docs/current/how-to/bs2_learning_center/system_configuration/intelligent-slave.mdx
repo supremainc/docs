@@ -1,0 +1,78 @@
+# Compatibilidad con Esclavo inteligente
+
+Anteriormente, el FW de Suprema BioStar 2 admitía el siguiente uso de esclavo OSDP.
+
+1. El ACU de terceros almacena la tarjeta con la información biométrica y el lector de Suprema es un lector esclavo OSDP.
+
+2. El dispositivo de Suprema gestiona Access On Card (Template On Card) y envía el resultado al ACU de terceros.
+
+Los clientes que querían gestionar la información de los usuarios en el dispositivo Suprema y enviar los datos de la tarjeta de los usuarios verificados desde el dispositivo Suprema no podían usar el dispositivo Suprema sin un cambio de FW.
+
+A partir de la v2.8.10, con el próximo FW, Suprema admite la función de Esclavo inteligente.
+
+## Esclavo inteligente
+
+El Esclavo inteligente es una función que permite realizar comparaciones 1:1 o 1:N de múltiples usuarios, transmitiendo el resultado de la autenticación a los datos de la tarjeta OSDP cuando se realiza la autenticación biométrica en un entorno en el que el dispositivo biométrico de Suprema y un controlador de terceros están conectados.
+
+<Image src='/img/how-to/2.8.10-1-1.png' className='none' width='600' alone />
+
+**Configuración del sistema para Esclavo inteligente**
+
+Anteriormente, se requería una personalización para conectar el dispositivo Suprema a un ACU de terceros como un dispositivo esclavo OSDP. Sin embargo, a partir de BioStar 2.8.10, si la versión del firmware es adecuada para algunos dispositivos, puede usar la función de Esclavo inteligente sin personalización.
+
+## Información de dispositivos y firmware compatibles
+
+Se requiere BioStar 2.8.10 o superior.
+
+* Consulte el siguiente artículo: [Supported Device and Firmware of Intelligent Slave](https://support.supremainc.com/en/support/solutions/articles/24000068102--biostar-2-firmware-list-of-supporting-intelligent-slave)
+
+| Dispositivo         | Firmware        |
+| --- | --- |
+| BioEntry W2    | v1.6.3 o posterior |
+| BioStation L2  | v1.6.1 o posterior |
+| BioEntry P2    | v1.4.1 o posterior |
+| XPass 2        | v1.2.3 o posterior |
+| FaceStation F2 | v1.1.2 o posterior |
+| BioLite N2     | v1.4.1 o posterior |
+| X-Station 2    | v1.1.0 o posterior |
+| BioStation 3   | v1.0.0 o posterior |
+| BioEntry W3    | v1.0.0 o posterior |
+| BioStation 2a  | v1.0.0 o posterior |
+
+## Cómo configurar Esclavo inteligente
+
+<Image src='/img/how-to/2.8.10-1-3.png' width='800' alone />
+
+1. Confirme si BioStar 2 y el firmware del dispositivo son versiones compatibles con <Cmd sid='device.info.intelligentPD' product='2' />.
+
+2. Confirme que su dispositivo esté en el modo predeterminado de RS-485.
+
+   <Image src='/img/how-to/2.8.10-1-4.png' width='300' alone />
+
+   Confirme si la velocidad en baudios de RS485 es la misma que la velocidad en baudios del ACU de terceros. Por lo general, el valor predeterminado del ACU de terceros es 9600. Configure el dispositivo Suprema con el mismo valor de velocidad en baudios que el ACU de terceros.
+
+   <Image src='/img/how-to/2.8.10-1-5.png' width='700' alone />
+
+   :::info
+
+   Una vez que el dispositivo Suprema se conecta como dispositivo esclavo al ACU de terceros a través de RS485 (OSDP), el dispositivo Suprema pasa a ser automáticamente un dispositivo periférico OSDP.
+
+   :::
+
+3. Marque Intelligent Slave al final de la red en la página de detalles del dispositivo.
+
+   * <Cmd sid='device.info.ipdUseFailCode' product='2' />: El valor predeterminado es **Deshabilitado**. El dispositivo Suprema puede enviar un código de excepción para recopilar registros precisos en situaciones excepcionales, como fallas de autenticación o ausencia de tarjeta en la información del usuario verificado. Según los requisitos del sistema del ACU de terceros, puede habilitar esta opción y configurarla en decimal o hexadecimal. Puede ingresar números decimales de 0 a 18446744073709551615, y puede ingresar números hexadecimales de 0 a FFFFFFFFFFFFFFFF o caracteres hexadecimales. (Hasta 8 bytes)
+
+     <Image src='/img/how-to/2.8.10-1-6.png' width='1000' alone />
+
+   * <Cmd sid='device.info.ipdCardFormat' product='2' />: Puede emitir el ID de la tarjeta o el ID de usuario cuando la autenticación se complete correctamente.
+
+     <Image src='/img/how-to/2.8.10-1-7.png' width='300' alone />
+
+   * <Cmd sid='device.info.osdpOsdpID' product='2' />: Puede ingresar la dirección OSDP del dispositivo. Debe ingresar un valor entre 0 y 126.
+
+     <Image src='/img/how-to/2.8.10-1-8.png' width='300' alone />
+
+4. Cree un nuevo usuario en BioStar 2 para sincronizar los datos del usuario con el dispositivo Suprema conectado. Además, verifique si existe un registro de éxito de verificación del usuario.
+
+5. Conecte su dispositivo al ACU de terceros a través de RS485 (OSDP) y verifique el funcionamiento.

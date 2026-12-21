@@ -1,0 +1,327 @@
+# Compatibilidad con cerradura inalámbrica mediante integración con OSDP
+
+* **Versión afectada**: BioStar v2.9.4 o superior
+
+* **Productos y versiones afectadas**: CoreStation v1.7.1 o superior
+
+Suprema integró una **cerradura inalámbrica** del fabricante Uhlmann & Zacher (U&Z) en CoreStation. Con CoreStation v1.7.1 y BioStar 2 v2.9.4, puede usar la función de cerradura inalámbrica.
+
+Con esta nueva función, los usuarios pueden usar comunicación inalámbrica para autenticarse incluso en una cerradura inalámbrica ubicada en un lugar remoto respecto de CoreStation.
+
+<Image src='/img/how-to/p1.jpg' width='1000' alone />
+
+:::info
+
+Lo que necesita saber antes de iniciar la **integración de la cerradura inalámbrica** en CoreStation:
+
+1. Para esta función, solo se admiten <Cmd sid='device.card.CSN' product='2' /> de tipo <Cmd sid='setting.cardFormat.mifare' product='2' /> o <Cmd sid='setting.cardFormat.desfire' product='2' />.
+
+2. Esta función opera en función de la <Cmd sid='setting.xlicense.activation' product='2' /> relacionada.
+
+3. Por el momento, la versión OSDP compatible es la **v2.2**.
+
+:::
+
+## Fondo
+
+En BioStar 2 v2.9.3 o versiones anteriores, la configuración de la cerradura solo era posible mediante **cableado físico**. En consecuencia, por motivos estéticos o de seguridad, surgió la necesidad de incorporar una cerradura capaz de conectarse de forma inalámbrica. Para satisfacer esta necesidad del mercado, Suprema lanzó la **cerradura inalámbrica** integrada con **U&Z**.
+
+## Conceptos básicos
+
+* Configuración
+
+  <Image src='/img/how-to/p2.jpg' width='1000' alone />
+
+* Orden de procesamiento de datos
+
+  1. Acerque la tarjeta registrada a la cerradura inalámbrica.
+
+  2. Envíe los datos de la tarjeta a la antena OSDP mediante **comunicación inalámbrica (BLE)**.
+
+  3. Envíe los datos de la tarjeta a CoreStation mediante **OSDP**.
+
+  4. CoreStation compara los datos de la tarjeta recibidos con los datos de tarjeta almacenados y envía los resultados a la antena OSDP mediante OSDP.
+
+  5. La antena OSDP envía el resultado a la cerradura inalámbrica mediante **comunicación inalámbrica (BLE)**.
+
+  6. La cerradura inalámbrica muestra <Cmd sid='device.triggeraction.action.function.greenled' product='2' /> o <Cmd sid='device.triggeraction.action.function.redled' product='2' />, según el resultado recibido desde CoreStation.
+
+   :::info
+
+   Al agregar el <Cmd sid='device.info.osdpModule' product='2' /> y la **cerradura inalámbrica** en BioStar 2, puede ver el ícono en cada producto como se muestra a continuación.
+
+   :::
+
+* Módulo OSDP
+
+  <Image src='/img/how-to/p3.png' className='none' width='98' alone />
+
+* Cerradura inalámbrica
+
+  1. Tipo de perilla
+
+     <Image src='/img/how-to/p4.png' className='none' width='100' alone />
+
+  2. Tipo de manija
+
+     <Image src='/img/how-to/p5.png' className='none' width='100' alone />
+
+## Funciones clave
+
+A continuación se presentan las principales funciones de la **cerradura inalámbrica**.
+
+1. Puede agregar hasta **DOS antenas OSDP** y **DOCE Wireless Door Locks** por UNA CoreStation.
+
+   :::info
+
+   * Se puede conectar **SOLO UNA** antena OSDP por **UN** puerto RS-485 de CoreStation vía OSDP.
+
+   * Se pueden agregar hasta **SEIS** Wireless Door Locks por **UN** módulo de antena OSDP.
+
+   :::
+
+2. Debe contar con una **licencia específica** para usar esta nueva función **Wireless Door Lock**. **Por lo tanto, DEBE comprar PRIMERO la licencia específica para esta función** y activar en BioStar 2 el archivo de licencia que reciba después de la compra. Solo después de eso podrá agregar la antena OSDP a la CoreStation en BioStar 2.
+
+   :::info
+
+   Para obtener más detalles sobre cómo activar el archivo de licencia en BioStar 2, consulte la parte inicial del Procedimiento de ejecución en este artículo.
+
+   :::
+
+3. Para usar esta nueva función, debe comprar y usar por separado los **DOS tipos de productos** (**antena OSDP y Wireless Door Lock**) fabricados por U&Z. Para verificar qué modelos están disponibles en cada producto, consulte lo siguiente.
+
+   * <Cmd sid='device.info.osdpModule' product='2' />: **Solo un** modelo es compatible.
+
+     * CX8936 BLE
+
+   * **Wireless Door Lock**: Se admiten **dos tipos** de modelo (**tipo perilla o tipo manija**).
+
+     * **Tipo perilla**: CX212x
+
+       <Image src='/img/how-to/p6.jpg' width='500' alone />
+
+     * **Tipo manija**: CX217x
+
+       <Image src='/img/how-to/p7.jpg' width='500' alone />
+
+4. Al usar esta nueva función, puede utilizar las siguientes funciones configurándolas en BioStar 2.
+
+   1. Use el Wireless Door Lock como dispositivo de entrada o dispositivo de salida al configurar la puerta.
+
+      :::info
+
+      * Si selecciona el Wireless Door Lock como dispositivo de entrada, DEBERÍA seleccionar el Wireless Door Lock como dispositivo de salida.
+
+      * Si selecciona el Wireless Door Lock como dispositivo de entrada o dispositivo de salida, NO aparece ninguna ventana emergente para la configuración del relé.
+
+      <Image src='/img/how-to/p7.jpg' width='500' alone />
+
+      :::
+
+   2. Configure y use Trigger & Action (Cómo configurar Trigger & Action en Setting).
+
+   3. Configure y use la función APB en Zone (Cómo configurar un Anti-Passback).
+
+   4. Se puede utilizar para el control de acceso.
+
+      :::info
+
+      * Para esta función, solo se admiten tarjetas CSN de tipo MIFARE o DESFire.
+
+      * Puede configurar el horario del grupo de acceso configurado.
+
+      :::
+
+5. Al usar el Wireless Door Lock, los datos de tarjeta del usuario se cifran con <Cmd sid='device.info.scbKey' product='2' /> y luego los datos cifrados se envían a la antena OSDP. La clave se genera automáticamente al agregar la CoreStation en BioStar 2.
+
+   :::info
+
+   Si agrega la antena OSDP en la CoreStation de forma normal, la ventana emergente para configurar la SCB KEY en la CoreStation se desactiva.
+
+   :::
+
+   <Image src='/img/how-to/p8.jpg' width='700' alone />
+
+6. Al intentar autenticarse en la cerradura de puerta inalámbrica con el <Cmd sid='device.card.CSN' product='2' />, puede obtener los siguientes resultados.
+
+   * Si la autenticación **TIENE ÉXITO**, se enciende el <Cmd sid='device.triggeraction.action.function.greenled' product='2' /> en la cerradura de puerta inalámbrica.
+
+   * Si la autenticación **FALLA**, se enciende el <Cmd sid='device.triggeraction.action.function.redled' product='2' /> en la cerradura de puerta inalámbrica.
+
+## Alerta
+
+1. Debe seleccionar la tasa de baudios de CoreStation en **115200** para el puerto conectado a la antena OSDP, si el paquete de productos que incluye la antena OSDP y la cerradura de puerta inalámbrica se **compra a través de Suprema**.
+
+   :::info
+
+   Sin embargo, si el paquete de productos anterior se compró por otras vías y no a través de Suprema, debe configurar la tasa de baudios de CoreStation en 9600 para el puerto conectado a la antena OSDP.
+
+   :::
+
+2. Puede configurar el ID OSDP **de 0 a 119** por cada módulo de antena OSDP.
+
+   :::info
+
+   NO PUEDE cambiar el ID OSDP en la antena OSDP después de agregar la antena OSDP a CoreStation.
+
+   :::
+
+3. **NO PUEDE registrar directamente** la tarjeta que se utilizará leyendo la tarjeta en la cerradura de puerta inalámbrica. Por lo tanto, debe registrar con anticipación la tarjeta que se utilizará en el otro dispositivo agregado en BioStar 2 y, luego, sincronizar la tarjeta registrada con CoreStation.
+
+4. Puede consultar el <Cmd sid='device.info.batteryStatus' product='2' /> de la cerradura de puerta inalámbrica en <Cmd sid='monitoring.doorLockStatus' product='2' /> de <Cmd sid='common.gnb.monitoring' product='2' /> en BioStar 2.
+
+   <Image src='/img/how-to/p9.jpg' width='1000' alone />
+
+   :::info
+
+   Puede recibir el estado de batería actualizado de la cerradura de puerta inalámbrica cada vez que cambie el estado de la batería, seleccionando opciones entre los 3 tipos de estado de batería (<Cmd sid='device.info.BatteryGoodStatus' product='2' />, <Cmd sid='device.info.BatteryHalfStatus' product='2' /> y <Cmd sid='device.info.BatteryLowStatus' product='2' />) y configurando la alerta en <Cmd sid='setting.preference.sound.alert' product='2' /> en <Cmd sid='common.permission.module.setting' product='2' /> de BioStar 2.
+
+   <Image src='/img/how-to/p10.jpg' width='500' alone />
+
+   :::
+
+5. La unidad de compra de la licencia se basa en una cerradura de puerta inalámbrica.
+
+## Procedimiento de ejecución
+
+:::info
+
+Primero **DEBE** comprar la <Cmd sid='common.license' product='2' /> antes de seguir estos procedimientos. Por lo tanto, primero póngase en contacto con nuestro representante de ventas de su región y, luego, compre el archivo de licencia según el número de cerraduras de puerta inalámbricas que desee utilizar.
+
+:::
+
+### Configurar CoreStation y registrar la tarjeta
+
+1. Una vez que haya comprado la licencia, inicie sesión en BioStar 2 y vaya a <Cmd sid='common.license' product='2' /> en <Cmd sid='common.permission.module.setting' product='2' />.
+
+   <Image src='/img/how-to/p11.png' width='100' alone />
+
+   Luego, vaya a <Cmd sid='setting.server.license.device' product='2' /> y haga clic en <Cmd sid='button.browse' product='2' />.
+
+   <Image src='/img/how-to/p12.png' width='700' alone />
+
+   Después de eso, seleccione y abra su archivo de licencia. Luego, podrá encontrar la información de la licencia. En este momento, haga clic en <Cmd sid='setting.server.license.button.activate' product='2' /> si no hay ningún problema.
+
+   <Image src='/img/how-to/p13.png' width='1000' alone />
+
+2. Agregue su **CoreStation** en <Cmd sid='common.gnb.device' product='2' />.
+
+   <Image src='/img/how-to/p14.png' width='700' alone />
+
+   Y actualice el FW a la **v.1.7.1 o superior**.
+
+   <Image src='/img/how-to/p15.png' width='900' alone />
+
+3. Primero registre la tarjeta que se utilizará a través de otros dispositivos de Suprema y, luego, sincronice los datos del usuario con CoreStation. Para la sincronización, existen un método automático y métodos manuales, como se indica a continuación.
+
+   :::info
+
+   Solo se admiten tarjetas CSN de los tipos <Cmd sid='setting.cardFormat.mifare' product='2' /> o <Cmd sid='setting.cardFormat.desfire' product='2' /> para esta función.
+
+   :::
+
+   * **Método automático**: Vaya a Server en Settings en BioStar 2 y acceda a User/Device Management. Y luego, seleccione la opción adecuada en Automatic User Synchronization. Para obtener más información, consulta los siguientes documentos. Cómo sincronizar dispositivos con el servidor.
+
+     <Image src='/img/how-to/p16.png' width='600' alone />
+
+   * **Método manual**:
+
+      **Opción 1.**
+
+     Vaya a <Cmd sid='common.users' product='2' /> y seleccione el usuario en el que se registró la tarjeta. Luego, haga clic en <Cmd sid='user.header.transferToDevice' product='2' /> y seleccione su **CoreStation**. Y luego, haga clic en <Cmd sid='button.transfer' product='2' />.
+
+     <Image src='/img/how-to/p17.png' width='1000' alone />
+
+      **Opción 2.**
+
+      Haga clic con el botón derecho en la CoreStation agregada en BioStar 2. Y luego, haga clic en <Cmd sid='button.syncDevice' product='2' /> o <Cmd sid='device.sync_all' product='2' />.
+
+     <Image src='/img/how-to/p18.png' width='400' alone />
+
+### Conecte la antena OSDP y la CoreStation mediante RS-485
+
+1. Conecte cada puerto RS-485 de la antena OSDP y de la CoreStation con un cable.
+
+   <Image src='/img/how-to/p19.png' className='none' width='500' alone />
+
+   :::info
+
+   Consulte el cableado de la antena OSDP.
+
+   * **RS485A1 y RS485B1**: Para la comunicación RS485.
+
+   * **Vin y GND**: Para suministrar energía.
+
+   <Image src='/img/how-to/p20.png' width='1000' alone />
+
+   :::
+
+2. Después de eso, vaya a DEVICE en BioStar 2 y luego haga clic con el botón derecho en la CoreStation 40 agregada. Luego, seleccione <Cmd sid='device.menu.addOsdpDevice' product='2' /> y haga clic en <Cmd sid='button.ok' product='2' />.
+
+   <Image src='/img/how-to/p21.png' width='1000' alone />
+
+3. Luego, podrá ver el puerto RS485 disponible ahora. En este momento, seleccione <Cmd sid='setting.mobileCredential.mobileCredentialPort' product='2' /> de la CoreStation que está **conectada a la antena OSDP**.
+
+   <Image src='/img/how-to/p22.png' width='600' alone />
+
+4. Luego, podrá ver la información de la **antena OSDP conectada** en el puerto seleccionado. Si la información es correcta, haga clic en <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/p23.png' width='1000' alone />
+
+   Después de eso, podrá ver el <Cmd sid='device.info.osdpModule' product='2' /> agregado en su CoreStation.
+
+   <Image src='/img/how-to/p24.png' width='300' alone />
+
+### Agregue la cerradura inalámbrica a la antena OSDP agregada
+
+:::info
+
+Es posible agregar automáticamente una cerradura de puerta inalámbrica a la antena OSDP solo cuando la cerradura de puerta inalámbrica está primero en **modo de servicio**. Para poner la cerradura de puerta inalámbrica en modo de servicio, se escanea la **tarjeta 'SERVICEKEY'** en la cerradura de puerta inalámbrica.
+
+<Image src='/img/how-to/p25.png' width='300' alone />
+
+:::
+
+1. Escanee la **tarjeta SERVICEKEY** en la cerradura de puerta inalámbrica que se utilizará. Luego, si la **tarjeta SERVICEKEY** se reconoce correctamente, el LED de la cerradura de puerta inalámbrica se encenderá en color <Cmd sid='device.info.ledBuzzer.color.blue' product='2' />.
+
+   :::info
+
+   Dado que el LED se apaga automáticamente después de unos segundos, debe continuar con el siguiente paso antes de que eso ocurra.
+
+   <Image src='/img/how-to/p26.png' width='300' alone />
+
+   :::
+
+2. Antes de que se apague el **LED azul** de la cerradura de puerta inalámbrica, haga clic con el botón derecho en la antena OSDP agregada y seleccione <Cmd sid='device.menu.autoAddWirelessDoorLock' product='2' />.
+
+   <Image src='/img/how-to/p27.png' width='500' alone />
+
+3. Luego, la antena OSDP buscará la **cerradura de puerta inalámbrica en modo de servicio** y la agregará automáticamente si existe una **cerradura de puerta inalámbrica en modo de servicio** dentro del alcance de comunicación Bluetooth. Si se agrega automáticamente, puede ver la siguiente ventana emergente en BioStar 2.
+
+   <Image src='/img/how-to/p28.png' width='700' alone />
+
+4. Luego, para completar la adición de la cerradura de puerta inalámbrica, debe hacer clic con el botón derecho en la cerradura de puerta inalámbrica agregada y seleccionar <Cmd sid='device.menu.activeWirelessDoorLock' product='2' />.
+
+   <Image src='/img/how-to/p29.png' width='500' alone />
+
+5. Luego, finalmente, podrá ver que la cerradura de puerta inalámbrica se agregó correctamente, como se muestra a continuación.
+
+   <Image src='/img/how-to/p30.png' width='900' alone />
+
+6. Para verificar esta función, escanee la tarjeta registrada en la cerradura de puerta inalámbrica.
+
+   * Si la autenticación **TIENE ÉXITO**, se enciende el <Cmd sid='device.triggeraction.action.function.greenled' product='2' /> en la cerradura de puerta inalámbrica.
+
+   * Si la autenticación **FALLA**, se enciende el <Cmd sid='device.triggeraction.action.function.redled' product='2' /> en la cerradura de puerta inalámbrica.
+
+   Ejemplo: autenticación exitosa
+
+   <Image src='/img/how-to/p31.png' width='500' alone />
+
+   También puede encontrar los resultados de autenticación en el <Cmd sid='audit.menu.event_log' product='2' /> de <Cmd sid='common.gnb.monitoring' product='2' /> en BioStar 2.
+
+   <Image src='/img/how-to/p32.png' width='1000' alone />
+
+## Demo
+
+<YouTube className='fit--content' videoId="47xiEgLcg_Q" />

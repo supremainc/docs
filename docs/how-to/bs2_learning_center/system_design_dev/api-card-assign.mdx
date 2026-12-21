@@ -1,0 +1,43 @@
+# 새 카드를 만든 후 카드 할당하기
+
+## 1단계: 새 카드 만들기
+
+BioStar 2 API로 새 카드를 만들려면 아래 목록의 API 중 하나를 사용해야 합니다.
+
+<Image src='/img/how-to/new_card_1.png' width='1000' alone />
+
+### 예 1 - 새 CSN 카드 만들기
+
+[POST] /cards/csn_card
+
+:::info
+
+**card_id**는 BioStar 2 화면에 표시되는 카드 번호를 의미합니다.
+
+:::
+
+### 예 2 - 새 Wiegand 카드 만들기
+
+[POST] /cards/wiegand_card
+
+:::info
+
+* **card_id**는 BioStar 2 화면에 표시되는 카드 번호를 의미합니다.
+
+* **wiegand_format_id**는 Wiegand 포맷의 고유 ID를 의미합니다. [GET] /cards/wiegand_cards/formats API를 호출해 Wiegand 포맷 옵션을 확인할 수 있습니다.
+
+:::
+
+## 2단계: 특정 사용자에게 카드 할당하기
+
+특정 사용자에게 카드를 할당하려면 아래 API를 호출해야 합니다.
+
+<Image src='/img/how-to/new_card_2.png' width='1000' alone />
+
+:::info
+
+* **card_id**는 BioStar 2 화면에 표시되는 카드 번호를 의미합니다.
+
+* **id**는 카드가 BioStar 2 DB에 저장될 때 할당되는 고유 번호를 의미합니다. 화면에는 표시되지 않으므로 [GET] /cards/unassigned API를 호출해 확인할 수 있습니다.
+
+:::

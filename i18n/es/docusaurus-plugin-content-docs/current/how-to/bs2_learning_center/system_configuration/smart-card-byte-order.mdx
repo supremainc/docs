@@ -1,0 +1,49 @@
+# Admite configurar el orden de bytes para tarjetas inteligentes
+
+**Productos y versiones afectados**
+
+* **BioStar 2**: BioStar v2.8.16 o superior
+
+* **Modelos de dispositivos y firmware**: Por confirmar (Suprema actualizará la información cuando se publique el firmware.)
+
+En la versión actual de BioStar 2, incluso si el controlador de 3ros. utilizaba la tarjeta inteligente en formato LSB, el dispositivo Suprema solo podía transmitir datos en formato MSB. A partir de BioStar 2.8.16, Suprema admite la opción de enviar la tarjeta inteligente en formato LSB desde el dispositivo Suprema para mayor conveniencia de los clientes.
+
+:::caution
+
+Esta función está disponible solo cuando coinciden la versión de BioStar 2 y la versión de firmware de cada dispositivo.
+
+:::
+
+<Cmd sid='common.device' product='2' /> → Página de detalles del dispositivo → <Cmd sid='common.authentication' product='2' /> → <Cmd sid='user.cardType' product='2' /> → <Cmd sid='common.smartCard' product='2' /> → **Orden de bytes de salida de tarjeta inteligente**
+
+<Image src='/img/how-to/2.8.16-3-1.png' width='800' alone />
+
+1. Esta función se admite solo cuando el dispositivo Suprema está conectado directamente a BioStar 2 mediante Ethernet.
+
+   * Modo RS-485: Predeterminado, maestro, esclavo (pero conectado mediante Ethernet)
+
+   * NO se puede configurar cuando el dispositivo Suprema está conectado como dispositivo esclavo de otro dispositivo Suprema.
+
+2. Las opciones solo se aplican para la salida Wiegand y la salida OSDP.
+
+   * Las funciones Write Smart Card y Read Card no se ven afectadas.
+
+3. Operación según el modo RS-485.
+
+   * Predeterminado, maestro, esclavo (pero conectado mediante Ethernet): Opera según la configuración de **Orden de bytes de salida de tarjeta inteligente** del dispositivo.
+
+   * Cuando se conecta al dispositivo esclavo del dispositivo Suprema: el esclavo transmite el ID de tarjeta al dispositivo maestro y opera según la configuración de **Orden de bytes de salida de tarjeta inteligente** en el dispositivo maestro.
+
+4. Operación según la salida Wiegand.
+
+   * Cuando la información de salida es el ID de tarjeta: Opera según la configuración.
+
+   * Cuando la información de salida es el ID de usuario: No se ve afectada.
+
+5. Acciones según el tipo de tarjeta.
+
+   * MIFARE, DESFire: Opera según la configuración de **Orden de bytes de salida de tarjeta inteligente**.
+
+   * iCLASS: No se ve afectado. Emite los datos PAC tal como están.
+
+   * BioStar 2 QR: No se ve afectado.

@@ -1,0 +1,67 @@
+# MS SQLデータベースサーバー接続時のWindows認証サポート
+
+BioStar 2.7.14から、MS SQLデータベース接続でWindows認証モードをサポートします。 BioStar 2サーバーでWindows認証モードを使用するには、以下の内容に従ってMSSQLデータベースサーバーのログインアカウントを設定する必要があります。
+
+:::info
+
+* 以前のバージョンでMS SQL Server認証モードを使用していた状態でBioStar 2.7.14以降のバージョンへアップグレードすると、**SQL Server Authentication** モードのみ選択できます。
+
+* BioStar 2.7.14以降のバージョンでは、**SQL Server Authentication** モードを **Windows Authentication** モードへ、またはその逆へ切り替えできます。
+
+:::
+
+サーバーコンピューターのWindowsアカウントポリシーによって、MSSQLのWindows認証を設定する方法は二つあります。
+
+## Active Directoryを使用しないPC環境の基本設定
+
+* MS SQL Server Management Studioを起動してください。
+
+* **Security** → **Logins** → **NT AUTHORITY\SYSTEMS** に移動してダブルクリックしてください。
+
+* **Server Roles** に移動し、publicおよびsysadminのロールを割り当ててください。
+
+* **User Mapping** ページに移動し、masterと、直接作成したAC DB、TA DB、VE DBを選択してください。
+
+<Image src='/img/how-to/2.7.14-sql_1.png' width='1000' alone />
+
+## Active Directoryを使用するPC環境の基本設定
+
+* 管理者アカウントでMS SQL Server Management Studioにログインしてください。
+
+* **Security** → **Logins** を右クリックし、**New Login...** を選択してください。
+
+* **Windows authentication** モードを選択し、**Search** ボタンをクリックしてください。
+
+  <Image src='/img/how-to/2.7.14-sql_2.png' width='1000' alone />
+
+* **Locations** ボタンをクリックし、使用しているActive Directoryを選択してください。
+
+  <Image src='/img/how-to/2.7.14-sql_3.png' width='900' alone />
+
+* 名前を確認し、**OK** をクリックしてください。
+
+  <Image src='/img/how-to/2.7.14-sql_4.png' width='900' alone />
+
+* **Server Roles** タブに移動し、**sysadmin** 権限を割り当ててください。
+
+  <Image src='/img/how-to/2.7.14-sql_5.png' width='800' alone />
+
+* **User Mapping** タブに移動し、master、AC DB、TA DB、VE DBの既定スキーマを **dbo** に指定してください。
+
+* **OK** をクリックしてください。
+
+  <Image src='/img/how-to/2.7.14-sql_6.png' width='800' alone />
+
+## インストール手順の変更点
+
+* インストール中に **mssql windows auth** 項目を確認できます。 **Custom Installation** → **MS-SQL** を選択した場合は、このチェックボックスを選択してください。
+
+* Windows認証モードを有効にすると、IDおよびパスワードの入力欄は無効化されます。
+
+<Image src='/img/how-to/2.7.14-sql_7.png' width='500' alone />
+
+:::caution
+
+DB接続の確認中に問題が発生すると、次の手順へ進めません。 
+
+:::

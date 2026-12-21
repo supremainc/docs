@@ -1,0 +1,377 @@
+# 연동 솔루션
+
+## Milestone과 연동해 BioStar 2 활용하기
+
+### 절차 요약
+
+1. BioStar 2를 설치하세요.
+
+1. Milestone XProtect VMS 중 하나를 설치하세요(Professional 라이선스 이상).
+
+1. BioStar 2 Integration for Milestone XProtect를 설치하세요.
+
+   <Image src='/img/how-to/milestone_1.png' width='250' alone />
+
+1. Milestone XProtect VMS에 IP 카메라를 추가하세요.
+
+1. Milestone을 BioStar 2에 연결할 새 Access Control을 만드세요.
+
+1. XProtect Smart Client를 활용하세요.
+
+Milestone을 BioStar 2와 연동하기 전에 아래 사전 요구 사항을 확인하세요.
+
+:::note
+
+**사전 요구 사항**
+
+* 다음 Milestone XProtect VMS 중 하나를 설치해야 합니다.
+
+   * XProtect Professional 2017 R2
+
+   * XProtect Professional+ 2017 R2
+
+   * XProtect Expert 2017 R2
+
+   * XProtect Corporate 2017 R2
+
+* BioStar 2.4.1 이상 버전을 설치해야 합니다.
+
+* XProtect Professional 이상 버전의 Milestone 라이선스가 있어야 합니다.
+
+* XProtect VMS와 BioStar 2를 먼저 설치해야 합니다.
+
+* BioStar 2의 모든 출입 통제 설정을 완료해야 합니다.
+
+* 시스템 요구 사항
+
+   * CPU: 4 GHz Quad Core
+
+   * RAM: 최소 10 GB
+
+   * 하드 디스크 공간: 최소 1 TB의 여유 공간
+
+   * 운영 체제:
+
+      * Microsoft® Windows® 10 Pro (64 bit)\*
+
+      * Microsoft Windows 10 Enterprise (64 bit)\*
+
+      * Microsoft Windows 8.1 Pro (64-bit)
+
+      * Microsoft Windows 8 Enterprise (64-bit)
+
+      * Microsoft Windows 8 Pro (64-bit)
+
+      * Microsoft Windows 7 Ultimate (64-bit)
+
+      * Microsoft Windows 7 Enterprise (64-bit)
+
+      * Microsoft Windows 7 Professional (64-bit)
+
+      * Microsoft Windows 2008 R2 (64-bit): Standard
+
+   * 기타: Microsoft .NET 4.5.1 Framework
+
+:::
+
+### BioStar 2 설치
+
+BioStar 2 설치 방법은 아래 링크를 참고하세요.
+
+* [BioStar 2 설치](installation)
+
+:::info
+
+BioStar 2에서 443번과 9000번 포트를 사용하고 있다면 다른 번호로 변경해야 합니다. XProtect Management Client 2017 R3를 설치할 때 사용하는 포트 번호와 BioStar 2의 포트 번호가 충돌하기 때문입니다. BioStar 2의 포트 번호를 443과 9000으로 설정한 상태에서 XProtect Management Client 2017 R3를 설치하면 아래와 같은 오류가 발생합니다.
+
+BioStar 2의 포트 번호를 443으로 설정한 상태에서 XProtect Management Client 2017 R3를 설치하면 아래와 같은 오류가 발생합니다.
+
+<Image src='/img/how-to/milestone_3.png' width='600' alone />
+
+따라서 포트 충돌 문제를 피하려면 BioStar 2의 HTTPS 포트 번호와 9000번 포트를 변경하는 것을 권장합니다. 또한 BioStar 2의 HTTPS 포트를 변경해도 아이콘과 설정 파일은 자동으로 변경되지 않습니다. 따라서 아이콘과 'server_url.conf' 파일을 BioStar 2의 HTTPS 포트 번호에 맞게 직접 수정하세요.
+
+<Image src='/img/how-to/milestone_50.png' width='900' alone />
+
+:::
+
+### Milestone XProtect VMS 중 하나 설치(Professional 라이선스 이상)
+
+Milestone XProtect VMS 설치 파일은 [following link](https://www.milestonesys.com/support/resources/download-software/) 페이지에서 다운로드할 수 있습니다.
+
+애플리케이션을 설치하는 동안 Milestone 라이선스를 활성화해야 합니다.
+
+### BioStar 2 Integration for Milestone XProtect 설치
+
+아래 설치 파일 2개를 설치해야 합니다.
+
+설치 파일을 다운로드하려면 [Link](https://www.supremainc.com/en/solutions/suprema-integration-milestone.asp?sKIND_TYPE=GD01501) 페이지를 클릭하세요.
+
+<Image src='/img/how-to/milestone_1.png' width='250' alone />
+
+* AC Plugin for BioStar 2.exe는 출입 통제 시스템과 XProtect VMS를 연결하는 데 사용합니다.
+
+* WorkspacePluginforBioStar 2.exe는 XProtect Smart Client에서 BioStar 2를 사용할 수 있는 기능을 제공합니다.
+
+설치 방법은 BioStar 2 Integration for Milestone XProtect Setup Guide를 참고하세요.
+
+두 애플리케이션을 설치한 다음 Milestone XProtect Event Server를 직접 시작하세요. 시스템 트레이에서 아래 아이콘을 찾아 마우스 오른쪽 버튼으로 클릭하세요.
+
+<Image src='/img/how-to/milestone_4.png' width='250' alone />
+
+### Milestone XProtect VMS에 IP 카메라 추가
+
+1. XProtect Management Client 2017 R3를 실행하고 PC에 연결하면 아래와 같은 화면이 나타납니다.
+
+   <Image src='/img/how-to/milestone_5.png' width='1000' alone />
+
+1. IP 카메라를 준비하세요.
+
+1. **Servers** → **Recording Servers**로 이동하세요.
+
+1. **Recording Servers** 중 하나를 마우스 오른쪽 버튼으로 클릭하고 **Add Hardware**를 선택하세요.
+
+   <Image src='/img/how-to/milestone_6.png' width='700' alone />
+
+1. **Express (recommended)**를 선택한 다음 **Next** 버튼을 클릭하세요.
+
+   <Image src='/img/how-to/milestone_7.png' width='1000' alone />
+
+1. 새 사용자를 추가하고 IP 카메라의 **User Name**과 **Password**를 입력하세요. 그런 다음 **Next** 버튼을 클릭하세요.
+
+   <Image src='/img/how-to/milestone_45.png' width='1000' alone />
+
+1. 정보를 올바르게 입력하면 사용할 수 있는 카메라가 검색됩니다. IP 카메라를 추가하려면 **Next** 버튼을 클릭하세요.
+
+   <Image src='/img/how-to/milestone_8.png' width='1000' alone />
+
+1. **Next** 버튼을 클릭하세요.
+
+   <Image src='/img/how-to/milestone_9.png' width='1000' alone />
+
+1. 폴더 아이콘을 클릭하고 기본 카메라 그룹 하나를 선택하세요. 그런 다음 **Finish** 버튼을 클릭하세요.
+
+   <Image src='/img/how-to/milestone_10.png' width='1000' alone />
+
+1. IP 카메라를 추가하면 Recording Servers 트리에서 카메라를 확인할 수 있습니다.
+
+   <Image src='/img/how-to/milestone_11.png' width='700' alone />
+
+### Milestone을 BioStar 2에 연결할 새 Access Control 만들기
+
+1. **Access Control**을 마우스 오른쪽 버튼으로 클릭하고 **Create new**를 선택하세요.
+
+   <Image src='/img/how-to/milestone_12.png' width='300' alone />
+
+1. 모든 항목을 입력하세요.
+
+   * **Name**: 사용할 Access Control의 이름을 입력하세요.
+
+   * **Integration plug-in**: **BioStar 2 서버**를 선택하세요.
+
+   * **Address**: BioStar 2에 접속할 URL(포트 번호 포함)을 입력하세요.
+
+   * **User**: BioStar 2 로그인 ID입니다.
+
+   * **Password**: BioStar 2 비밀번호입니다.
+
+   <Image src='/img/how-to/milestone_13.png' width='500' alone />
+
+   <Image src='/img/how-to/milestone_14.png' width='500' alone />
+
+   :::info
+
+   출입 통제 시스템(BioStar 2 AC)에 연결하지 못하면 아래와 같은 오류가 나타납니다.
+
+   모든 설정이 올바른지 확인하세요.
+
+   <Image src='/img/how-to/milestone_15.png' width='500' alone /> 
+
+   :::
+
+1. 출입 통제 시스템(BioStar 2 AC)에 연결하면 아래와 같은 화면이 나타납니다.
+
+   <Image src='/img/how-to/milestone_16.png' width='500' alone />
+
+1. BioStar 2가 Milestone에 연결되면 아래와 같은 화면이 나타납니다.
+
+   오른쪽 패널에서 사용할 IP 카메라를 선택한 다음 왼쪽 목록의 각 출입문에 대해 **카메라를 출입 지점으로 드래그**하세요.
+
+   <Image src='/img/how-to/milestone_17.png' width='500' alone />
+
+1. IP 카메라와 함께 Milestone과 BioStar 2를 연동하면 아래와 같은 화면이 나타납니다.
+
+   <Image src='/img/how-to/milestone_18.png' width='500' alone />
+
+1. BioStar 2와 Milestone을 연동한 다음에는 언제든지 출입 통제 속성을 추가하거나 수정할 수 있습니다.
+
+   속성을 관리하려면 Access Control 중 하나를 선택해야 합니다.
+
+   화면 아래쪽에 설정할 수 있는 탭 5개가 있습니다.
+
+   <Image src='/img/how-to/milestone_19.png' width='1000' alone />
+
+   * **General Settings**: 출입 통제 시스템 이름, 네트워크 설정, 로그인 정보를 변경할 수 있습니다.
+
+   * **Doors and Associated Cameras**: 카메라를 출입 지점에 연결할 수 있습니다.
+
+   * **Access Control Events**: BioStar 2의 출입 통제 이벤트를 활성화하거나 비활성화할 수 있으며, 사용자 정의 카테고리를 만들어 지정할 수도 있습니다.
+
+   * **Access Request Notifications**: 연결된 출입 지점에서 운영자가 수행하는 출입 통제 동작이나 명령을 만들 수 있습니다. 예를 들어 카드 소지자가 출입문 열림을 요청하면 XProtect에 알림이 표시되고 운영자가 출입문 열림 명령을 보냅니다.
+
+   * **Cardholders**: 카드 소지자 정보를 보거나 검색할 수 있습니다. 카드 소지자 정보는 BioStar 2의 사용자 정보와 동기화됩니다. BioStar 2에서 사용자 정보에는 사용자 이름, 출입 그룹, RFID 카드 번호, 지문 템플릿, 얼굴 템플릿, PIN이 포함됩니다.
+
+### 주요 기능
+
+#### Access Control Events
+
+이 기능은 Access Control Events를 특정 이벤트 카테고리로 분류하는 데 사용합니다. 일반적으로 출입 통제 시스템마다 다양한 이벤트가 있습니다. Milestone에서 이벤트를 효율적으로 관리하려면 모든 출입 통제 이벤트를 특정 이벤트 카테고리에 매핑해야 합니다.
+
+<Image src='/img/how-to/milestone_20.png' width='1000' alone />
+
+사용자 정의 이벤트 카테고리를 만들려면 **User-defined Categories** 버튼을 클릭하세요.
+
+<Image src='/img/how-to/milestone_21.png' width='1000' alone />
+
+#### Cardholders
+
+BioStar 2에 등록된 사용자는 Milestone의 카드 소지자와 동기화됩니다.
+
+**전체 사용자 목록**
+
+* BioStar 2
+
+   <Image src='/img/how-to/milestone_22.png' width='1000' alone />
+
+* Milestone
+
+   <Image src='/img/how-to/milestone_23.png' width='1000' alone />
+
+**사용자 세부 정보**
+
+* BioStar 2
+
+   <Image src='/img/how-to/milestone_24.png' width='1000' alone />
+
+* Milestone
+
+   <Image src='/img/how-to/milestone_25.png' width='1000' alone />
+
+:::info
+
+BioStar 2에서 실시간 이벤트를 제외한 사용자, 출입문, 장치 정보가 변경되어도 Milestone에는 자동으로 업데이트되지 않습니다. 이때는 Milestone에서 **Refresh Configuration** 버튼(**Access Control** → **General Settings**)을 클릭해야 합니다. 그렇지 않으면 BioStar 2와 Milestone의 사용자 정보가 서로 달라집니다.
+
+<Image src='/img/how-to/milestone_26.png' width='1000' alone />
+
+:::
+
+### XProtect Smart Client 활용
+
+Milestone과 BioStar 2를 연동하면 XProtect Smart Client를 활용해 실시간 영상을 모니터링하고, 출입문에서 감지된 알람을 확인하고, BioStar 2에 접속하고, BioStar 2에 표시되는 이벤트 로그를 확인할 수 있습니다.
+
+<Image src='/img/how-to/milestone_27.png' width='1000' alone />
+
+* Live
+
+* Alarm Manager
+
+* BioStar 2
+
+* Access Control
+
+### 주요 기능
+
+#### Live
+
+Milestone XProtect Smart Client에서 IP 카메라로 녹화되는 실시간 영상을 모니터링할 수 있습니다. Milestone XProtect Management에서 연결한 카메라를 선택한 다음 오른쪽 패널로 드래그하세요.
+
+<Image src='/img/how-to/milestone_28.png' width='1000' alone />
+
+그러면 IP 카메라로 녹화되는 실시간 영상을 볼 수 있습니다.
+
+<Image src='/img/how-to/milestone_29.png' width='1000' alone />
+
+또한 왼쪽 아래에 있는 아이콘을 클릭해 방향을 조정하거나 확대/축소할 수 있습니다.
+
+<Image src='/img/how-to/milestone_30.png' width='1000' alone />
+
+:::info
+
+Live 탭에서 View를 원하는 대로 구성할 수 있습니다.
+
+예를 들어 영상을 모니터링하면서 동시에 PIN이나 지문 템플릿으로 인증한 사용자의 정보를 확인하려면 **Setup** 버튼을 클릭하세요.
+
+<Image src='/img/how-to/milestone_31.png' width='1000' alone />
+
+그러면 설정할 수 있는 다양한 옵션이 나타납니다. 먼저 **Create New View** 아이콘을 클릭하세요.
+
+<Image src='/img/how-to/milestone_32.png' width='450' alone />
+
+그런 다음 View에서 구성할 옵션 하나를 선택하세요. 연필 모양 아이콘을 클릭하면 이름을 수정할 수 있습니다. 그런 다음 **Set** 버튼을 클릭하세요.
+
+<Image src='/img/how-to/milestone_33.png' width='500' alone />
+
+다음으로 **System Overview**에서 **Access Monitor**를 드래그하세요. Access Monitor Settings에서 Access Monitor 설정을 지정하고 **OK** 버튼을 클릭하세요.
+
+<Image src='/img/how-to/milestone_34.png' width='1000' alone />
+
+**OK** 버튼을 클릭하면 구성한 View가 나타납니다. View 설정을 빠져나가려면 Setup 버튼을 다시 클릭해야 합니다. 아래 화면처럼 나타나면 영상과 출입문에 들어가기 위해 인증한 사용자의 정보를 동시에 모니터링할 수 있습니다.
+
+<Image src='/img/how-to/milestone_35.png' width='1000' alone />
+
+<Image src='/img/how-to/milestone_36.png' width='1000' alone />
+
+누군가 인증에 실패하면 오른쪽 아래에 알림이 표시되고 실시간 영상이 나타납니다.
+
+<Image src='/img/how-to/milestone_37.png' width='1000' alone />
+
+:::
+
+#### Alarm Manager
+
+BioStar 2에서 알람이 발생하면 Milestone에 알람 메시지가 생성됩니다.
+
+* BioStar 2
+
+   <Image src='/img/how-to/milestone_38.png' width='1000' alone />
+
+* Milestone
+
+   <Image src='/img/how-to/milestone_39.png' width='1000' alone />
+
+Milestone에서는 Alarm Manager가 Access Control Events 탭과 Alarm Definitions를 바탕으로 발생한 이벤트를 알람으로 처리할지 판단합니다.
+
+**알람 설정 방법**
+
+XProtect Smart Client에서 BioStar 2의 출입 통제 이벤트 알람을 보거나 확인하려면 이 설정이 필요합니다. 알람은 BioStar 2의 설정 메뉴에서 설정할 수 있으며, 이벤트 알람이 발생하면 XProtect Smart Client의 Alarm Manager에 알람이 표시됩니다.
+
+Site Navigation의 Alarms로 이동해 **Alarm Definitions**를 선택하세요. 그런 다음 **Alarm Definitions**를 마우스 오른쪽 버튼으로 클릭하고 **Add New**를 클릭하세요.
+
+<Image src='/img/how-to/milestone_40.png' width='700' alone />
+
+**Alarm definition** 섹션에 **Name**을 입력하세요.
+
+**Trigger** 섹션에서 **Access Control Event Categories**와 설정할 이벤트 중 하나를 선택하세요. 아래 그림에서는 **Alarm**을 선택했습니다.
+
+**Trigger** 섹션에서 **Sources** 옵션 하나를 선택하세요. 아래 그림에서는 **All doors**를 선택했습니다.
+
+<Image src='/img/how-to/milestone_41.png' width='1000' alone />
+
+이때 **Alarm** 이벤트가 할당된 Access Control Events를 확인하세요. Alarm 이벤트를 특정 Access Control Events에 매핑할 수 있습니다. 아래 그림에서는 **Access denied (Blacklist)** 출입 통제 이벤트에 Alarm 이벤트를 설정했습니다.
+
+<Image src='/img/how-to/milestone_42.png' width='1000' alone />
+
+#### BioStar 2
+
+Milestone XProtect Smart Client에서 BioStar 2에 접속해 BioStar 2의 데이터(예: <Cmd sid='common.user' product='2' />, <Cmd sid='common.device' product='2' />, <Cmd sid='common.door' product='2' />)를 추가하거나 수정할 수 있습니다.
+
+<Image src='/img/how-to/milestone_43.png' width='1000' alone />
+
+#### Access Control
+
+Milestone에서 BioStar 2의 Events, Doors, Cardholders를 확인할 수 있습니다.
+
+<Image src='/img/how-to/milestone_44.png' width='1000' alone />
+
+또한 **Access report** 버튼을 클릭해 이벤트 기록의 PDF 보고서를 만들 수 있습니다.
+
+<Image src='/img/how-to/milestone_46.png' width='1000' alone />

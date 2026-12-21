@@ -1,0 +1,79 @@
+# 監査履歴の使用方法
+
+監査履歴はBioStar 2 バージョン2.5.0の新機能の一つです。この機能を使用すると、システム管理者はBioStar 2で実行されたすべての操作を確認できます。管理者レベルのユーザーは、この機能を通じて、BioStar 2にログインしたシステム管理者が作成、編集、削除した特定のデータを確認できます。
+
+:::note
+
+**編集前に保存されていた情報は表示されません：**
+
+監査履歴は、どの項目が編集されたかを表示しますが、変更前の元の値は表示しません。
+
+例えばユーザーのメールアドレスを変更すると、ログの修正項目の列に「Email」が記録されます。しかし、元の `ethan@gmail.com` が `james@gmail.com` に変更された、といったメールアドレスの情報は表示し**ません**。
+
+:::
+
+## 監査履歴はどこで確認できますか？
+
+<Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.auditTrail' product='2' />へ移動すると、監査履歴メニューを確認できます。
+
+<Image src='/img/how-to/2x_sc_audit_1.png' width='1000' alone />
+
+## 主要フィルターの詳細情報
+
+* <Cmd sid='common.datetime' product='2' />
+
+   最近1か月または3か月をクリックすると、監査履歴の記録を簡単に確認できます。
+
+  <Image src='/img/how-to/2x_sc_audit_2.png' width='1000' alone />
+
+  <Cmd sid='common.datetime' product='2' /> フィルターで、確認したい特定の期間を設定することもできます。
+
+  <Image src='/img/how-to/2x_sc_audit_3.png' width='1000' alone />
+
+* <Cmd sid='common.user' product='2' />
+
+   ユーザー名またはユーザーIDでユーザーを検索できます。ユーザー情報を入力した後、**Enter** キーを押してください。すると、項目の一覧を確認できます。
+
+* **オペレーターレベル**
+
+   監査履歴に表示されたオペレーターレベルを検索できます。オペレーターレベル情報を入力した後、**Enter** キーを押してください。すると、項目の一覧を確認できます。
+
+* <Cmd sid='common.ip' product='2' />
+
+   IPを検索できます。 IP情報を入力した後、**Enter** キーを押してください。すると、項目の一覧を確認できます。
+
+* <Cmd sid='auditTrail.menu' product='2' />
+
+   複数の分類を選択できます。
+
+* <Cmd sid='auditTrail.target' product='2' />
+
+   デバイスやユーザーなどの特定の対象を選択できます。
+
+* <Cmd sid='common.action' product='2' />
+
+   複数の分類を選択できます。
+
+* <Cmd sid='monitoring.saveFilter' product='2' />
+
+   複数のフィルターを組み合わせて、ユーザー定義フィルターとして保存できます。
+
+  <Image src='/img/how-to/2x_sc_audit_4.png' width='1000' alone />
+
+   :::info
+
+   BioStar 2.5.0では、ユーザー定義フィルターは一つしか作成できません。つまり、カスタムフィルターを複数保存することはできません。この点は今後のBioStarのバージョンで改善される予定です。 
+
+   :::
+
+* <Cmd sid='button.downloadToCsv' product='2' />
+
+   `*.csv` ファイルとしてエクスポートできます。
+
+  <Image src='/img/how-to/2x_sc_audit_5.png' width='1000' alone />
+
+* <Cmd sid='menu.columnSetting' product='2' />
+
+   列リストで表示する列を選択できます。
+
+  <Image src='/img/how-to/2x_sc_audit_6.png' width='1000' alone />

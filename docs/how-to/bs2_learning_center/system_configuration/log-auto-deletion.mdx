@@ -1,0 +1,41 @@
+# 주기적으로 로그 삭제하기(시스템 로그 수준 설정)
+
+:::info
+
+이 기능은 AC 시스템 로그에만 적용됩니다.
+
+:::
+
+로그 데이터는 문제가 발생했을 때 기술 지원팀에 중요한 단서가 됩니다. 로그 데이터의 내용이 자세할수록 문제를 더 쉽고 빠르게 해결할 수 있습니다.
+
+BioStar 2.6.0에서는 이 로그의 수준을 조정할 수 있어 중요한 문제가 발생했을 때 수준을 변경해 더 자세한 오류 메시지를 로그에 남길 수 있습니다. 또한 BioStar 2.6.0은 드라이브 공간이 부족해지지 않도록 로그를 주기적으로 삭제할 수 있습니다.
+
+<Image src='/img/how-to/how_to_automatically_delete_logs_periodically.jpg' width='1000' alone />
+
+* **시스템 로그 저장 기간**: 저장 기간은 0~120일이며, 기본값은 60일입니다.
+
+* 로그 카테고리는 <Cmd sid='common.system' product='2' />, <Cmd sid='setting.server.logCategory.debug' product='2' />, <Cmd sid='device.info.network' product='2' />, <Cmd sid='setting.server.logCategory.web' product='2' />, <Cmd sid='setting.server.logCategory.sql' product='2' />, <Cmd sid='setting.server.logCategory.websocket' product='2' />의 6가지로 나뉩니다.
+
+* 로그 수준은 0~5로 설정할 수 있으며, 5로 설정하면 시스템 로그가 남지 않습니다.
+
+   :::note
+   
+   **로그 수준:**
+
+   0 = Trace(로그가 매우 많이 남음)
+
+   1 = Debug
+
+   2 = Info
+
+   3 = Warning
+
+   4 = Error
+
+   5 = No message(로그를 남기지 않음)
+
+   :::
+
+BioStar 2.6.0 이전 버전에서는 log.conf 파일에서 로그 카테고리가 6가지(SYS, DBG, NET, WEB, SQL, WSS)로 나뉩니다.
+
+log.conf 파일에서 로그 수준을 직접 수정하면 서버를 껐다 켤 때 적용되며, UI에서 설정을 확인할 수 있습니다.

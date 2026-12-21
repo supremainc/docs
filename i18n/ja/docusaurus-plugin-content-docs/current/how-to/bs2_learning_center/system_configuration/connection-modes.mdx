@@ -1,0 +1,79 @@
+# BioStar 2の接続モード
+
+BioStar 2のデバイス接続の概念は、BioStar 1のサーバーモード、ダイレクトモードとは異なります。
+
+1. <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />で<Cmd sid='setting.server.logUploadType' product='2' />を自動に設定すると、接続タイプに関係なくログが自動的にアップロードされます。
+
+   <Image src='/img/how-to/2x_connection_mode_001.png' width='1000' alone />
+
+2. デバイス接続が切断されると、接続タイプに関係なく自動的に再接続されます。
+
+3. 接続タイプをダイレクトモードやサーバーモードとは呼びません。
+
+   * 接続タイプは、<Cmd sid='common.server' product='2' /> → デバイス接続（既定）または デバイス → <Cmd sid='common.server' product='2' /> 接続のいずれかです。
+
+   * 既定の接続モードでデバイス接続が頻繁に切断される場合は、<Cmd sid='common.device' product='2' /> → サーバーモードを使用してください。
+
+## デバイス → サーバー接続を設定する
+
+1. <Cmd sid='common.gnb.device' product='2' />メニューのデバイスツリーでデバイスを選択してください。
+
+   <Image src='/img/how-to/2x_connection_mode_003.png' width='300' alone />
+
+2. <Cmd sid='device.info.network' product='2' /> → <Cmd sid='settings.deviceConnectionManager.followerSelectLabel' product='2' />タブで、<Cmd sid='common.device' product='2' /> → **サーバー接続**を選択してください。
+
+3. **IPアドレスを入力**した後、<Cmd sid='device.info.serverPort' product='2' />を入力してください。
+
+   <Image src='/img/how-to/2x_connection_mode_004.png' width='1000' alone />
+
+4. <Cmd sid='button.apply' product='2' />をクリックしてください。
+
+5. デバイスツリーからデバイスを削除してください。
+
+6. デバイスが<Cmd sid='menu.device.waitingDevice' product='2' />に表示されます。
+
+7. マウスの右ボタンをクリックし、<Cmd sid='device.menu.addWaitingDevice' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/2x_connection_mode_005.png' width='400' alone />
+
+## 接続変更のトラブルシューティング
+
+サーバーモードに変更した後、デバイスがデバイスツリーまたは待機デバイスに表示されない場合は、以下を試してください：
+
+1. デバイスがダイレクトモードで切断状態として表示される場合は、デバイスを削除してください。
+
+2. <Kbd>F5</Kbd>キーを押してブラウザを更新してください。
+
+3. 更新してもデバイスが表示されない場合は、デバイスにpingを送信できるか確認してください。
+
+   <Image src='/img/how-to/2x_connection_mode_006.jpg' width='500' alone />
+
+4. pingが失敗する場合、デバイスがネットワークに接続されていません。ネットワーク接続を確認してください。
+
+5. サーバーポートが正しく設定されているか確認してください。サーバーポートは<Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />で確認できます。
+
+   :::info
+
+   既定のサーバーポートは51212です。
+
+   :::
+
+   <Image src='/img/how-to/2x_connection_mode_007.png' width='700' alone />
+
+6. デバイスに青/黄色のLEDが点灯している場合、デバイスがIPアドレスを取得できていません。 DHCP サーバーを確認してください。
+
+   <Image src='/img/how-to/1x_connection_mode_008..png' width='300' alone />
+
+7. デバイスに ping を送信できるのにデバイスが表示されない場合は、デバイスを工場出荷時設定にリセットするか、ネットワーク設定を初期化してみてください。
+
+   デバイスごとの手順はデバイスのマニュアルに記載されています。
+
+   * [BioStar 2 デバイスマニュアルをダウンロード](https://download.supremainc.com/) 
+
+   :::info
+
+   * BioStar 1.91\~ サーバーと BioStar 2 サーバーが同時に実行されている場合、デバイスはサーバーモードで BioStar 1 に接続されます。
+
+   * BioStar 1.91\~ サーバーを停止してください。
+
+   :::

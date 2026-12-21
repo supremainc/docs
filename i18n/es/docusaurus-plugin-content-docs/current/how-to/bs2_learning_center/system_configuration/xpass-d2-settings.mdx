@@ -1,0 +1,45 @@
+# Configurar XPass D2
+
+XPass D2 es un nuevo dispositivo introducido con BioStar 2.6.
+
+Es un lector simulado para leer tarjetas, lo que significa que no realiza la comparación de datos por sí mismo.
+
+El dispositivo se puede utilizar como dispositivo esclavo o como lector Wiegand para enviar salida Wiegand.
+
+El dispositivo envía una señal Wiegand con el formato predeterminado de 26 bits y la configuración de Wiegand se realizará con una herramienta aparte: Device Manager.
+
+Consulte el artículo: [How to use Suprema Device Manager App](device-manager-app)
+
+## Agregar como dispositivo esclavo
+
+Necesitará un dispositivo maestro para agregar el dispositivo D2 esclavo.
+
+Consulte el artículo a continuación para saber cómo buscar un dispositivo esclavo.
+
+[Modo RS485 (Maestro, Predeterminado, Esclavo)](rs485-mode)
+
+<Image src='/img/how-to/2x_sc_xpass_d2_01.png' width='300' alone />
+
+## Uso del dispositivo como lector Wiegand
+
+Si ya ha usado el dispositivo como dispositivo esclavo anteriormente, debe restablecerlo para usarlo como un lector Wiegand (enviando salida Wiegand).
+
+1. Elimine el dispositivo (dispositivo esclavo) del cliente BioStar 2.
+
+   <Image src='/img/how-to/2x_sc_xpass_d2_02.png' width='300' alone />
+
+2. Desmonte el soporte metálico del dispositivo.
+
+3. Presione el botón de reinicio.
+
+   <Image src='/img/how-to/2x_sc_xpass_d2_03.png' className='none' width='400' alone />
+
+4. Use el dispositivo como lector Wiegand agregándolo como **Wiegand Device** en un dispositivo maestro.
+
+   <Image src='/img/how-to/2x_sc_xpass_d2_04.png' width='300' alone />
+
+:::info
+
+No puede usar el dispositivo como dispositivo esclavo y emitir salida Wiegand al mismo tiempo.
+
+:::

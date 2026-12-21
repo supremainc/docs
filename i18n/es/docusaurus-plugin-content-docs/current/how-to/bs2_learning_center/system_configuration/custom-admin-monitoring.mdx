@@ -1,0 +1,29 @@
+# Cómo configurar Custom Admin en la sección Monitoring
+
+Si desea saber qué ha cambiado desde BioStar 2.6 en adelante con respecto a Custom Level, consulte el artículo.
+
+[Cómo configurar un Custom Level](custom-level)
+
+En BioStar 2.5 o versiones anteriores, todos los usuarios que tienen el privilegio de Monitoring pueden ver todos los registros de eventos que se generan en la sección Monitoring. A partir de BioStar 2.6, puede configurar los elementos personalizados accesibles, como User, Device, Door, Elevator y Zone, para limitar los elementos que se pueden monitorear.
+
+1. Vaya a <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.account' product='2' />.
+
+   <Image src='/img/how-to/biostar2_custom_level_1.png' width='900' alone />
+
+2. Cree un nuevo nivel personalizado. En este punto, puede configurar los elementos personalizados de Monitoring.
+
+   <Image src='/img/how-to/biostar2_custom_level_2.png' width='1000' alone />
+
+* Los Real-time Logs y los registros de eventos se filtran según la condición indicada a continuación.
+
+   :::info
+
+   User Group seleccionado **AND** Device Group (excluyendo door status, floor status y zone status).
+
+   :::
+
+* Door Status se muestra en función del Door Group seleccionado.
+
+* Floor Status se muestra en función del Elevator Group seleccionado.
+
+* Zone Status se muestra en función del Zone Group seleccionado.

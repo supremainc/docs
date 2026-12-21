@@ -1,0 +1,59 @@
+# Zona APB basada en el estado de la puerta (sensor de puerta)
+
+A veces, el estado de Anti-Passback no muestra el estado real cuando un usuario en realidad no ingresa por el acceso después de una autenticación exitosa.
+
+BioStar 2 cuenta con una opción adicional que utiliza el estado de la puerta (sensor de puerta) para mostrar el estado real de Anti-Passback.
+
+Con la opción habilitada, su zona Anti-Passback considera **dos factores**; 1. Autenticación, 2. Sensor de puerta.
+
+:::info
+
+* Para usar esta función, debe asegurarse de que coincidan tanto la versión del servidor de BioStar 2 como la versión del firmware del dispositivo.
+
+* Versión de BioStar 2: V2.8.3 o posterior
+
+* Las **versiones marcadas con asterisco(\*)** se publicaron en el 3T de 2020. (*29 de julio de 2020*)
+
+:::
+
+<Image src='/img/how-to/2.8.3_1_.png' width='700' alone />
+
+:::note
+
+**Los nuevos dispositivos admiten esta función:**
+
+* FaceStation F2 FW 1.0.0 o superior con BioStar V2.8.6 o superior.
+
+* X-Station 2 FW 1.0.0 o superior con BioStar V2.8.11 o superior.
+
+:::
+
+## ¿Cómo habilitar el APB basado en el estado de la puerta?
+
+1. Configuración de puertas
+
+   * Se requiere un sensor de puerta.
+
+   * Habilite la opción <Cmd>Use sensor when Entry Confirmed APB enabled</Cmd> (de forma predeterminada está desactivada).
+
+   <Image src='/img/how-to/apbdoorsensor_01.png' width='1000' alone />
+
+2. Configuración de la zona APB
+
+   El estado de Anti-Passback puede seguir la regla de cada puerta según la opción <Cmd sid='zone.apbUseDoorSensor' product='2' />.
+
+   <Image src='/img/how-to/apbdoorsensor_02.png' width='1000' alone />
+
+## ¿En qué se diferencia el funcionamiento cuando la opción está habilitada y deshabilitada?
+
+**Dispositivo 1 con <Cmd>Use Sensor when Entry Confirmed APB enabled</Cmd> ACTIVADO**
+
+La alerta de APB no se activa, incluso si se autentica sin autenticación en la puerta de salida, hasta que la puerta se abra/cierre.
+
+<Image src='/img/how-to/apbdoorsensor_03.png' width='1000' alone />
+
+**Dispositivo 2 con <Cmd>Use Sensor when Entry Confirmed APB enabled</Cmd> DESACTIVADO**
+
+La alerta APB se activa incluso si la puerta no se abrió.
+
+<Image src='/img/how-to/apbdoorsensor_04.png' width='1000' alone />

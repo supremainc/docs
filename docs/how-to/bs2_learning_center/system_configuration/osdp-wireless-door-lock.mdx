@@ -1,0 +1,327 @@
+# OSDP 연동을 통한 무선 도어락 지원
+
+* **영향받는 버전**: BioStar v2.9.4 이상
+
+* **영향받는 제품 및 버전**: CoreStation v1.7.1 이상
+
+슈프리마는 Uhlmann & Zacher(U&Z)라는 제조사의 **무선 도어락**을 CoreStation에 연동했습니다. CoreStation v1.7.1과 BioStar 2 v2.9.4에서 무선 도어락 기능을 사용할 수 있습니다.
+
+이 새로운 기능을 사용하면 CoreStation과 멀리 떨어진 곳에 있는 무선 도어락에서도 무선 통신으로 인증할 수 있습니다.
+
+<Image src='/img/how-to/p1.jpg' width='1000' alone />
+
+:::info
+
+CoreStation의 **무선 도어락 연동**을 시작하기 전에 알아야 할 사항:
+
+1. 이 기능은 <Cmd sid='setting.cardFormat.mifare' product='2' /> 또는 <Cmd sid='setting.cardFormat.desfire' product='2' /> 유형의 <Cmd sid='device.card.CSN' product='2' />만 지원합니다.
+
+1. 이 기능은 관련 <Cmd sid='setting.xlicense.activation' product='2' />를 기반으로 작동합니다.
+
+1. 현재 지원하는 OSDP 버전은 **v2.2**입니다.
+
+:::
+
+## 배경
+
+BioStar 2 v.2.9.3 이하 버전에서는 **물리적 배선**으로만 도어락을 구성할 수 있었습니다. 이에 따라 미관상 또는 보안상의 이유로 무선 연결이 가능한 도어락을 도입해야 할 필요성이 제기되었습니다. 이러한 시장의 요구를 충족하기 위해 슈프리마는 **U&Z**와 연동한 **무선 도어락**을 출시했습니다.
+
+## 기본 개념
+
+* 구성
+
+   <Image src='/img/how-to/p2.jpg' width='1000' alone />
+
+* 데이터 처리 순서
+
+   1. 무선 도어락에 등록된 카드를 스캔합니다.
+
+   1. **무선 통신(BLE)**으로 카드 데이터를 OSDP 안테나에 전송합니다.
+
+   1. **OSDP**로 카드 데이터를 CoreStation에 전송합니다.
+
+   1. CoreStation은 수신한 카드 데이터와 저장된 카드 데이터를 비교하고 OSDP로 결과를 OSDP 안테나에 전송합니다.
+
+   1. OSDP 안테나는 **무선 통신(BLE)**으로 결과를 무선 도어락에 전송합니다.
+
+   1. 무선 도어락은 CoreStation에서 받은 결과에 따라 <Cmd sid='device.triggeraction.action.function.greenled' product='2' /> 또는 <Cmd sid='device.triggeraction.action.function.redled' product='2' />로 결과를 표시합니다.
+
+   :::info
+
+   BioStar 2에 <Cmd sid='device.info.osdpModule' product='2' />와 **무선 도어락**을 추가하면 아래와 같이 각 제품의 아이콘을 볼 수 있습니다.
+
+   :::
+
+* OSDP 안테나
+
+   <Image src='/img/how-to/p3.png' className='none' width='98' alone />
+
+* 무선 도어락
+
+   1. 노브형
+
+      <Image src='/img/how-to/p4.png' className='none' width='100' alone />
+
+   1. 핸들형
+
+      <Image src='/img/how-to/p5.png' className='none' width='100' alone />
+
+## 주요 기능
+
+**무선 도어락**의 주요 기능은 다음과 같습니다.
+
+1. CoreStation 1대당 **OSDP 안테나 2개**와 **무선 도어락 12개**까지 추가할 수 있습니다.
+
+   :::info
+
+   * OSDP를 통해 CoreStation의 RS-485 포트 **하나의** 포트당 OSDP 안테나 모듈을 **하나만** 연결할 수 있습니다.
+
+   * OSDP 안테나 모듈 **하나의** 모듈당 무선 도어락을 **6개**까지 추가할 수 있습니다.
+
+   :::
+
+1. 새 기능인 **무선 도어락**을 사용하려면 **전용 라이선스**가 필요합니다. **따라서 이 기능을 사용하려면 전용 라이선스를 반드시 먼저 구매해야 하며**, 구매 후 받은 라이선스 파일을 BioStar 2에서 활성화해야 합니다. 그 후에야 BioStar 2에서 CoreStation에 OSDP 안테나를 추가할 수 있습니다.
+
+   :::info
+
+   BioStar 2에서 라이선스 파일을 활성화하는 방법에 대한 자세한 내용은 이 문서의 실행 절차 앞부분을 참고하세요.
+
+   :::
+
+1. 이 새로운 기능을 사용하려면 U&Z에서 제조한 **두 가지 제품**(**OSDP 안테나와 무선 도어락**)을 별도로 구매해 사용해야 합니다. 각 제품에서 사용할 수 있는 모델은 아래를 참고하세요.
+
+   * <Cmd sid='device.info.osdpModule' product='2' />: **하나만** 모델을 지원합니다.
+
+      * CX8936 BLE
+
+   * **무선 도어락**: **두 가지 유형**의 모델을 지원합니다(**노브형 또는 핸들형**).
+
+      * **노브형**: CX212x
+
+         <Image src='/img/how-to/p6.jpg' width='500' alone />
+
+      * **핸들형**: CX217x
+
+         <Image src='/img/how-to/p7.jpg' width='500' alone />
+
+1. 이 새로운 기능을 사용할 때 BioStar 2에서 설정해 아래 기능을 사용할 수 있습니다.
+
+   1. 출입문을 설정할 때 무선 도어락을 입실 장치 또는 퇴실 장치로 사용합니다.
+
+      :::info
+
+      * 무선 도어락을 입실 장치로 선택하면 무선 도어락을 퇴실 장치로도 반드시 선택해야 합니다.
+
+      * 무선 도어락을 입실 장치 또는 퇴실 장치로 선택하면 릴레이 설정 팝업이 나타나지 **않습니다**.
+
+      <Image src='/img/how-to/p7.jpg' width='500' alone />
+
+      :::
+
+   1. 작업 조건 및 동작을 설정해 사용합니다(설정에서 작업 조건 및 동작 설정 방법 참고).
+
+   1. 구역에서 안티패스백 기능을 설정해 사용합니다(안티패스백 설정 방법 참고).
+
+   1. 출입 통제에 사용할 수 있습니다.
+
+      :::info
+
+      * 이 기능은 MIFARE 또는 DESFire 유형의 CSN 카드만 지원합니다.
+
+      * 설정한 출입 그룹에 대한 스케줄을 설정할 수 있습니다.
+
+      :::
+
+1. 무선 도어락을 사용하면 사용자의 카드 데이터가 <Cmd sid='device.info.scbKey' product='2' />로 암호화된 후 암호화된 데이터가 OSDP 안테나로 전송됩니다. 키는 BioStar 2에 CoreStation을 추가할 때 자동으로 생성됩니다.
+
+   :::info
+
+   CoreStation에 OSDP 안테나를 정상적으로 추가하면 CoreStation의 SCB 키 설정 팝업이 비활성화됩니다.
+
+   :::
+
+   <Image src='/img/how-to/p8.jpg' width='700' alone />
+
+1. 무선 도어락에서 <Cmd sid='device.card.CSN' product='2' />로 인증하면 아래와 같은 결과를 얻을 수 있습니다.
+
+   * 인증에 **성공하면** 무선 도어락에 <Cmd sid='device.triggeraction.action.function.greenled' product='2' />가 켜집니다.
+
+   * 인증에 **실패하면** 무선 도어락에 <Cmd sid='device.triggeraction.action.function.redled' product='2' />가 켜집니다.
+
+## 주의 사항
+
+1. OSDP 안테나와 무선 도어락을 포함한 제품 세트를 **슈프리마를 통해 구매한** 경우에는 OSDP 안테나와 연결된 CoreStation 포트의 Baud Rate를 **115200**으로 선택해야 합니다.
+
+   :::info
+
+   단, 위 제품 세트를 슈프리마가 아닌 다른 경로로 구매했다면 OSDP 안테나와 연결된 CoreStation 포트의 Baud Rate를 9600으로 설정해야 합니다.
+
+   :::
+
+1. OSDP 안테나 모듈 하나당 OSDP ID를 **0~119** 범위에서 설정할 수 있습니다.
+
+   :::info
+
+   OSDP 안테나를 CoreStation에 정상적으로 추가한 후에는 OSDP 안테나의 OSDP ID를 변경할 수 없습니다.
+
+   :::
+
+1. 무선 도어락에서 카드를 읽어 사용할 카드를 **직접 등록할 수 없습니다**. 따라서 BioStar 2에 추가된 다른 장치에서 사용할 카드를 미리 등록한 후, 등록한 카드를 CoreStation에 동기화해야 합니다.
+
+1. BioStar 2의 <Cmd sid='common.gnb.monitoring' product='2' />에 있는 <Cmd sid='monitoring.doorLockStatus' product='2' />에서 무선 도어락의 <Cmd sid='device.info.batteryStatus' product='2' />를 확인할 수 있습니다.
+
+   <Image src='/img/how-to/p9.jpg' width='1000' alone />
+
+   :::info
+
+   BioStar 2의 <Cmd sid='common.permission.module.setting' product='2' />에 있는 <Cmd sid='setting.preference.sound.alert' product='2' />에서 3가지 배터리 상태(<Cmd sid='device.info.BatteryGoodStatus' product='2' />, <Cmd sid='device.info.BatteryHalfStatus' product='2' />, <Cmd sid='device.info.BatteryLowStatus' product='2' />) 중 원하는 옵션을 선택하고 경보를 설정하면, 무선 도어락의 배터리 상태가 바뀔 때마다 변경된 배터리 상태를 받을 수 있습니다.
+
+   <Image src='/img/how-to/p10.jpg' width='500' alone /> 
+
+   :::
+
+1. 라이선스 구매 단위는 무선 도어락 1대입니다.
+
+## 실행 절차
+
+:::info
+
+이 절차를 따르기 전에 <Cmd sid='common.license' product='2' />를 **반드시** 먼저 구매해야 합니다. 따라서 먼저 해당 지역의 영업 담당자에게 문의한 후, 사용하려는 무선 도어락 수에 따라 라이선스 파일을 구매하세요.
+
+:::
+
+### CoreStation 설정 및 카드 등록
+
+1. 라이선스를 구매했으면 BioStar 2에 로그인한 후 <Cmd sid='common.permission.module.setting' product='2' />의 <Cmd sid='common.license' product='2' />로 이동하세요.
+
+   <Image src='/img/how-to/p11.png' width='100' alone />
+
+   그런 다음 <Cmd sid='setting.server.license.device' product='2' />로 이동해 <Cmd sid='button.browse' product='2' />를 클릭하세요.
+
+   <Image src='/img/how-to/p12.png' width='700' alone />
+
+   그 후 라이선스 파일을 선택해 여세요. 그러면 라이선스 정보를 확인할 수 있습니다. 이때 문제가 없으면 <Cmd sid='setting.server.license.button.activate' product='2' />를 클릭하세요.
+
+   <Image src='/img/how-to/p13.png' width='1000' alone />
+
+1. <Cmd sid='common.gnb.device' product='2' />에서 **CoreStation**을 추가하세요.
+
+   <Image src='/img/how-to/p14.png' width='700' alone />
+
+   그리고 펌웨어를 **v.1.7.1 이상**으로 업데이트하세요.
+
+   <Image src='/img/how-to/p15.png' width='900' alone />
+
+1. 먼저 다른 슈프리마 장치로 사용할 카드를 등록한 후 사용자 데이터를 CoreStation에 동기화하세요. 동기화 방법에는 아래와 같이 자동 방법과 수동 방법이 있습니다.
+
+   :::info
+
+   이 기능은 <Cmd sid='setting.cardFormat.mifare' product='2' /> 또는 <Cmd sid='setting.cardFormat.desfire' product='2' /> 유형의 CSN 카드만 지원합니다.
+
+   :::
+
+   * **자동 방법**: BioStar 2의 설정에서 서버로 이동한 후 사용자/장치 관리로 이동하세요. 그런 다음 사용자 자동 동기화에서 알맞은 옵션을 선택하세요. 자세한 내용은 다음 문서를 참고하세요. 서버와 장치를 동기화하는 방법.
+
+      <Image src='/img/how-to/p16.png' width='600' alone />
+
+   * **수동 방법**:
+
+      **옵션 1.**
+
+      <Cmd sid='common.users' product='2' />로 이동해 카드가 등록된 사용자를 선택하세요. 그런 다음 <Cmd sid='user.header.transferToDevice' product='2' />을 클릭하고 **CoreStation**을 선택하세요. 그리고 <Cmd sid='button.transfer' product='2' />을 클릭하세요.
+
+      <Image src='/img/how-to/p17.png' width='1000' alone />
+
+      **옵션 2.**
+
+      BioStar 2에 추가된 CoreStation을 **마우스 오른쪽 버튼 클릭**하세요. 그런 다음 <Cmd sid='button.syncDevice' product='2' /> 또는 <Cmd sid='device.sync_all' product='2' />를 클릭하세요.
+
+      <Image src='/img/how-to/p18.png' width='400' alone />
+
+### RS-485로 OSDP 안테나와 CoreStation 연결
+
+1. 케이블로 OSDP 안테나와 CoreStation의 RS-485 포트를 각각 연결하세요.
+
+   <Image src='/img/how-to/p19.png' className='none' width='500' alone />
+
+   :::info
+
+   OSDP 안테나의 배선은 다음을 참고하세요.
+
+   * **RS485A1 and RS485B1**: RS485 통신에 사용합니다.
+
+   * **Vin 및 GND**: 전원 공급에 사용합니다.
+
+   <Image src='/img/how-to/p20.png' width='1000' alone />
+
+   :::
+
+1. 그 후 BioStar 2에서 장치로 이동한 후 추가된 CoreStation 40을 **마우스 오른쪽 버튼 클릭**하세요. 그런 다음 <Cmd sid='device.menu.addOsdpDevice' product='2' />를 선택하고 <Cmd sid='button.ok' product='2' />을 클릭하세요.
+
+   <Image src='/img/how-to/p21.png' width='1000' alone />
+
+1. 그러면 현재 사용할 수 있는 RS485 포트를 확인할 수 있습니다. 이때 **OSDP 안테나에 연결된** CoreStation의 <Cmd sid='setting.mobileCredential.mobileCredentialPort' product='2' />를 선택하세요.
+
+   <Image src='/img/how-to/p22.png' width='600' alone />
+
+1. 그러면 선택한 포트에 **연결된 OSDP 안테나** 정보를 확인할 수 있습니다. 정보가 올바르면 <Cmd sid='button.apply' product='2' />을 클릭하세요.
+
+   <Image src='/img/how-to/p23.png' width='1000' alone />
+
+   그 후 CoreStation에 추가된 <Cmd sid='device.info.osdpModule' product='2' />를 확인할 수 있습니다.
+
+   <Image src='/img/how-to/p24.png' width='300' alone />
+
+### 추가한 OSDP 안테나에 무선 도어락 추가
+
+:::info
+
+무선 도어락이 먼저 **서비스 모드** 상태일 때만 OSDP 안테나에 무선 도어락을 자동으로 추가할 수 있습니다. 무선 도어락을 서비스 모드로 만들려면 무선 도어락에 **'SERVICEKEY' 카드**를 스캔합니다.
+
+<Image src='/img/how-to/p25.png' width='300' alone /> 
+
+:::
+
+1. 사용할 무선 도어락에 **SERVICEKEY 카드**를 스캔하세요. 그러면 **SERVICEKEY 카드**가 정상적으로 인식될 때 무선 도어락의 LED가 <Cmd sid='device.info.ledBuzzer.color.blue' product='2' />으로 바뀝니다.
+
+   :::info
+
+   LED는 몇 초 후 자동으로 꺼지므로 그 전에 다음 단계를 진행해야 합니다.
+
+   <Image src='/img/how-to/p26.png' width='300' alone /> 
+
+   :::
+
+1. 무선 도어락의 **파란색 LED**가 꺼지기 전에 추가한 OSDP 안테나를 마우스 오른쪽 버튼으로 클릭하고 <Cmd sid='device.menu.autoAddWirelessDoorLock' product='2' />를 선택하세요.
+
+   <Image src='/img/how-to/p27.png' width='500' alone />
+
+1. 그러면 OSDP 안테나가 **서비스 모드의 무선 도어락**을 검색하고, 블루투스 통신 반경 안에 **서비스 모드의 무선 도어락**이 있으면 무선 도어락을 자동으로 추가합니다. 자동으로 추가되면 BioStar 2에 아래와 같은 팝업이 나타납니다.
+
+   <Image src='/img/how-to/p28.png' width='700' alone />
+
+1. 그런 다음 무선 도어락 추가를 완료하려면 추가된 무선 도어락을 마우스 오른쪽 버튼으로 클릭하고 <Cmd sid='device.menu.activeWirelessDoorLock' product='2' />를 선택해야 합니다.
+
+   <Image src='/img/how-to/p29.png' width='500' alone />
+
+1. 마지막으로 아래와 같이 무선 도어락이 정상적으로 추가된 것을 확인할 수 있습니다.
+
+   <Image src='/img/how-to/p30.png' width='900' alone />
+
+1. 이 기능을 확인하려면 무선 도어락에 등록된 카드를 스캔하세요.
+
+   * 인증에 **성공하면** 무선 도어락에 <Cmd sid='device.triggeraction.action.function.greenled' product='2' />가 켜집니다.
+
+   * 인증에 **실패하면** 무선 도어락에 <Cmd sid='device.triggeraction.action.function.redled' product='2' />가 켜집니다.
+
+   예: 인증 성공
+
+   <Image src='/img/how-to/p31.png' width='500' alone />
+
+   BioStar 2의 <Cmd sid='common.gnb.monitoring' product='2' />에 있는 <Cmd sid='audit.menu.event_log' product='2' />에서도 인증 결과를 확인할 수 있습니다.
+
+   <Image src='/img/how-to/p32.png' width='1000' alone />
+
+## 데모
+
+<YouTube className='fit--content' videoId="47xiEgLcg_Q" />

@@ -1,0 +1,41 @@
+# BioStar 2 API로 BioMini에 지문 등록하기
+
+BioStar 2 API를 호출해 BioMini에 지문을 등록할 수 있습니다.
+
+BioMini는 등록 전용 장치로, 지문 인증은 할 수 없습니다. 따라서 GET/devices에는 나타나지 않습니다.
+
+BioStar 2 API로 BioMini를 활용하려면 BioMini SDK를 다운로드해 설치해야 합니다. BioMini SDK가 필요하면 영업팀(`sales_id@supremainc.com`)에 문의하세요.
+
+1. BioMini SDK를 설치하고 경로(`C:\Program Files (x86)\Suprema\BioMini\bin`)에 있는 DLL 파일 두 개를 복사하세요.
+
+   * UFScanner.dll
+
+   * Suprema.UFScanner.dll
+
+   <Image src='/img/how-to/biomini_api_1.jpg' width='800' alone />
+
+   복사한 파일을 프로젝트에 붙여 넣으세요.
+
+   <Image src='/img/how-to/biomini_api_2.jpg' width='800' alone />
+
+1. 프로젝트에서 **Suprema.UFScanner** DLL을 참조로 추가하고 **Suprema** 네임스페이스를 추가하세요.
+
+   <Image src='/img/how-to/biomini_api_3.png' width='800' alone />
+
+1. 변수와 상수를 선언하세요. 그런 다음 BioMini를 초기화하고 설정하세요.
+
+   <Image src='/img/how-to/biomini_api_4.png' width='800' alone />
+
+   * 18, 44번째 줄: 지문 템플릿의 크기는 384바이트입니다.
+
+1. BioMini에 지문을 등록하는 새 함수를 만드세요.
+
+   <Image src='/img/how-to/biomini_api_5_new.jpg' width='800' alone />
+   
+   <Image src='/img/how-to/biomini_api_6.jpg' width='800' alone />
+
+   * 233-236번째 줄: 지문 1개에는 템플릿이 2개씩 있어야 하므로 각 템플릿을 저장할 변수 두 개를 선언해야 합니다.
+
+   * 247-267번째 줄: BioMini로 지문을 스캔합니다. (지문 1개에 템플릿 2개)
+
+C# 전체 샘플 코드가 필요하면 문의하세요(`tech@supremainc.com`).

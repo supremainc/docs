@@ -1,0 +1,29 @@
+# カスタム入力イベント名を使用する
+
+**BioStar 2 v2.7.1から** 入力イベントにカスタム名を設定でき、設定した名前で入力イベントをより簡単に検索・検出できます。
+
+この機能は主に非常用ブレークグラス（break-glass）イベントを表示し、通知を受け取り、設定したイベント名でイベントを検索する際に使用します。
+
+<Image src='/img/how-to/break_glass_event.jpg' className='none' width='800' alone />
+
+## どのように設定しますか？
+
+1. デバイスの詳細設定ページに移動し、<Cmd sid='device.info.triggerNAction' product='2' />を設定してください。
+
+2. <Cmd sid='triggerAction.break_glass' product='2' />を選択した後、動作条件を設定し、イベント名を追加してください。
+
+   <Image src='/img/how-to/event_name1.jpg' width='1000' alone />
+
+3. リレー信号を出力する必要がない場合は、動作として <Cmd sid='common.none' product='2' />を選択してください。
+
+   <Image src='/img/how-to/none_action.jpg' width='1000' alone />
+
+4. モニタリングタブで、カスタムイベント名で表示されるイベントと通知を確認してください。
+
+   <div className='grid-container'>
+
+   <Image src='/img/how-to/device_event_12f.jpg' width='400' alone />
+
+   <Image src='/img/how-to/12f.jpg' width='400' alone />
+
+   </div>

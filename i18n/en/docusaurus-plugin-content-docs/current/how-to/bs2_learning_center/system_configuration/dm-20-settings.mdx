@@ -1,0 +1,95 @@
+# How to Configure DM-20
+
+1. Go to the <Cmd sid='common.gnb.device' product='2' /> menu and click on the device that will be the master device.
+
+2. Set <Cmd sid='device.info.rs485' product='2' /> to <Cmd sid='device.rs485.master' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_001.png' width='600' alone />
+
+3. Click <Cmd sid='button.apply' product='2' />.
+
+4. Right-click on your device and select <Cmd sid='device.menu.searchSlaveDevice' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_002.png' width='400' alone />
+
+5. If it is wired correctly via RS-485 the DM-20 should appear on the device list.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_003.png' width='500' alone />
+
+6. Click <Cmd sid='common.add' product='2' />.
+
+:::info
+
+* If you click on the DM-20 on the device menu, you can upgrade the firmware and also change the supervised input resistor values.
+
+* You can learn more about supervised input in the following link: [DM-20 Wiring Examples](../../technical_information/application_note/dm-20-wiring-examples)
+
+:::
+
+**DM-20 device menu**
+
+<Image src='/img/how-to/2x_sc_dm_20_configuration_004.png' width='1000' alone />
+
+## Configuring DM-20 for Device Trigger and Action
+
+1. Click on the master device in the <Cmd sid='common.gnb.device' product='2' /> menu.
+
+2. Go to <Cmd sid='device.info.advanced' product='2' /> → <Cmd sid='device.info.triggerNAction' product='2' />.
+
+3. Click <Cmd sid='button.addplus' product='2' />.
+
+4. On the <Cmd sid='common.device' product='2' /> dropdown list select DM-20.
+
+5. Configure other items as required.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_005.png' width='1000' alone />
+
+## Configuring DM-20 for Door Relay
+
+In this example, we will use a Wiegand reader for the exit device.
+
+For other door configuration possibilities, refer to the following article: [DM-20 Wiring Examples](../../technical_information/application_note/dm-20-wiring-examples)
+
+1. On the <Cmd sid='common.gnb.device' product='2' /> menu, right-click on the master device and click <Cmd sid='device.menu.addWiegandDevice' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_006.png' width='300' alone />
+
+2. Click <Cmd sid='common.add' product='2' />.
+
+3. Click on the <Cmd sid='common.gnb.door' product='2' /> menu.
+
+4. Click <Cmd sid='button.func.addDoor' product='2' />.
+
+5. Set the <Cmd sid='door.entryDevice' product='2' /> as the master device.
+
+6. Set the <Cmd sid='door.exitDevice' product='2' /> as the **Wiegand Reader**.
+
+7. Configure the <Cmd sid='common.doorRelay' product='2' />, <Cmd sid='door.exitButton' product='2' />, and <Cmd sid='door.doorSensor' product='2' /> with DM-20's input and relay as required.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_007.png' width='1000' alone />
+
+8. Click <Cmd sid='button.apply' product='2' />.
+
+## Configuring DM-20 to Trigger Relay Based on Event
+
+1. Click on the <Cmd sid='setting.setting' product='2' /> menu on the top bar of the web client.
+
+2. Select <Cmd sid='settings.customInterface.quickAction.triggerAction' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_008.png' width='400' alone />
+
+3. Click <Cmd sid='button.func.addTriggerAndAction' product='2' />.
+
+4. Select a <Cmd sid='schedule.schedule' product='2' /> when this trigger will be active.
+
+5. Choose which type of event will trigger the output (<Cmd sid='common.device' product='2' /> / <Cmd sid='common.door' product='2' /> / **Zone**).
+
+6. Select your <Cmd sid='common.device' product='2' /> / <Cmd sid='common.door' product='2' /> / **Zone** that will be the basis of this event.
+
+7. Select your DM-20 on the <Cmd sid='common.device' product='2' /> tab.
+
+8. Configure your <Cmd sid='triggerAction.output' product='2' /> relay and <Cmd sid='door.signal' product='2' /> interval.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_009.png' width='1000' alone />
+
+9. Click <Cmd sid='button.apply' product='2' />.

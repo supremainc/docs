@@ -1,0 +1,153 @@
+# 서버 및 장치 해시키 수동 관리하기
+
+## 개념
+
+BioStar 2.6에서 도입된 새로운 보안 기능입니다. 이 기능을 사용하면 데이터베이스와 장치를 암호화할 해시키를 직접 선택할 수 있습니다.
+
+:::warning
+
+암호화 기능이 미치는 영향을 충분히 이해하기 전에는 이 기능을 사용하지 마세요.
+
+기존 사이트에 이 기능을 적용하면 데이터가 손실되며 모든 PIN과 비밀번호를 다시 설정해야 합니다.
+
+마이그레이션 중에는 서버와 장치를 사용할 수 없으며, 이 기능을 사용하면 Secure Tamper가 항상 켜져 있습니다.
+
+:::
+
+이 기능을 사용하려면 <Cmd sid='setting.sever.secure.comm.menu' product='2' /> 기능을 켜야 합니다.
+
+이 기능을 사용하기 전에 다음 주의 사항을 확인하세요:
+
+<Cmd sid='common.device' product='2' />
+
+* 이 기능을 켜면 장치의 모든 사용자가 삭제된 후 장치로 다시 전송됩니다.
+
+* 암호화된 서버에 새 장치를 추가하면 모든 데이터가 삭제된 후 서버와 다시 동기화됩니다.
+
+* 이 기능을 사용하면 Secure Tamper가 기본으로 켜집니다. Secure Tamper는 끌 수 없습니다. 즉, 장치를 브래킷에서 분리하면 장치의 모든 데이터가 삭제됩니다.
+
+<Cmd sid='common.user' product='2' />
+
+* 암호화 후에는 PIN이나 비밀번호를 사용할 수 없으므로 PIN이나 비밀번호가 있는 사용자는 비밀번호를 다시 설정해야 합니다.
+
+* PIN이나 비밀번호가 있는 사용자가 있으면 이 기능을 적용할 수 없습니다. 진행하기 전에 모두 삭제해야 합니다.
+
+* 암호화 전에 발급한 스마트 카드는 카드 + 지문 인증은 동작하지만 카드 + PIN 인증은 동작하지 않습니다. 새 PIN으로 스마트 카드를 다시 발급해야 합니다.
+
+:::info
+
+암호화 후 PIN과 ID 비밀번호를 사용할 수 없는 이유는 해당 항목이 복호화할 수 없는 방식으로 암호화되기 때문입니다.
+
+:::
+
+**데이터베이스**
+
+* 기능을 적용하면 데이터베이스를 암호화하기 위한 마이그레이션 단계를 거칩니다. 이 상태에서는 BioStar 클라이언트를 사용할 수 없습니다.
+
+* 마이그레이션은 데이터베이스의 개인 정보(비밀번호, PIN, 얼굴 및 지문 템플릿)를 암호화합니다.
+
+**해시키**
+
+* 수동으로 설정한 보안 키는 데이터베이스가 아닌 별도의 비밀 위치에 저장됩니다.
+
+* P2와 N2 장치에서는 보안 키가 플래시 메모리와 분리된 하드웨어인 보안 요소(Secure Element)에 저장됩니다.
+
+* 설정한 수동 보안 키는 반드시 따로 기록해 두세요.
+
+## 설정 방법
+
+1. **사용자 ID 1**의 관리자 계정으로 BioStar 2에 로그인하세요. 다른 관리자 사용자는 <Cmd sid='setting.server.secure.comm.title' product='2' />에 접근할 수 없습니다.
+
+1. <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.systemSecurity' product='2' /> → <Cmd sid='setting.server.secure.comm.title' product='2' />으로 이동하세요.
+
+1. <Cmd sid='setting.sever.secure.comm.menu' product='2' />을 켜세요.
+
+   <Image src='/img/how-to/2x_sc_encryption_key_management_001.png' width='1000' alone />
+
+1. 경고 팝업이 나타나면 <Cmd sid='button.continue' product='2' />을 클릭하세요.
+
+1. **장치 해시키 수동 관리**를 켜세요.
+
+   :::warning
+
+   위에서 설명한 주의 사항의 영향을 충분히 이해하기 전에는 이 기능을 사용하지 마세요.
+
+   :::
+
+1. 경고 팝업이 나타나면 <Cmd sid='button.continue' product='2' />을 클릭하세요.
+
+   :::info
+
+   기본 관리자(ID 1) 외에 비밀번호나 PIN이 있는 사용자가 남아 있다면 진행하기 전에 비밀번호와 PIN을 모두 삭제해야 합니다.
+
+   그렇지 않으면 기능을 켤 수 없습니다.
+
+   :::
+
+1. **해시키** 항목에서 <Cmd sid='setting.server.secure.comm.key_change' product='2' />을 클릭하세요.
+
+   <Image src='/img/how-to/2x_sc_encryption_key_management_002.png' width='1000' alone />
+
+1. 새 암호화 값을 입력하세요.
+
+   :::info
+
+   해시키는 32자여야 합니다.
+
+   :::
+
+1. 기본 관리자 비밀번호를 입력하세요. 이 비밀번호가 기본 ID 1 관리자의 비밀번호가 됩니다.
+
+1. <Cmd sid='button.ok' product='2' />을 클릭하세요.
+
+   <Image src='/img/how-to/2x_sc_encryption_key_management_003.png' width='500' alone />
+
+1. <Cmd sid='button.apply' product='2' />을 클릭하세요.
+
+1. 마이그레이션 페이지가 나타나면 <Cmd sid='button.start' product='2' />을 클릭하세요.
+
+1. 데이터 마이그레이션이 완료될 때까지 기다리세요.
+
+   <Image src='/img/how-to/2x_sc_encryption_key_management_004.png' width='400' alone />
+
+1. 새 관리자 비밀번호로 BioStar 2에 로그인하세요. ID는 **admin**입니다.
+
+   <Image src='/img/how-to/2x_sc_encryption_key_management_005.png' width='400' alone />
+
+## 기능 끄기
+
+기능을 다시 끌 때도 같은 PIN 및 비밀번호 제한이 적용됩니다.
+
+진행하려면 모든 사용자의 PIN과 비밀번호를 삭제해야 합니다.
+
+1. 관리자 계정으로 BioStar 2에 로그인하세요.
+
+1. <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.systemSecurity' product='2' /> → <Cmd sid='setting.server.secure.comm.title' product='2' />으로 이동하세요.
+
+1. **장치 해시키 수동 관리**를 끄세요.
+
+   :::info
+
+   기본 관리자(ID 1) 외에 비밀번호나 PIN이 있는 사용자가 남아 있다면 진행하기 전에 비밀번호와 PIN을 모두 삭제해야 합니다.
+
+   그렇지 않으면 기능을 끌 수 없습니다.
+
+   :::
+
+1. 기본 관리자 비밀번호를 변경하라는 팝업이 나타납니다.
+
+   <Image src='/img/how-to/2x_sc_encryption_key_management_006.png' width='500' alone />
+
+1. 비밀번호를 입력하고 <Cmd sid='button.ok' product='2' />을 클릭하세요.
+
+1. <Cmd sid='button.apply' product='2' />을 클릭하세요.
+
+1. 마이그레이션 페이지가 나타나면 <Cmd sid='button.start' product='2' />을 클릭하세요.
+
+1. 데이터 마이그레이션이 완료될 때까지 기다리세요.
+
+   <Image src='/img/how-to/2x_sc_encryption_key_management_004.png' width='400' alone />
+
+1. 새 관리자 비밀번호로 BioStar 2에 로그인하세요. ID는 **admin**입니다.
+
+   <Image src='/img/how-to/2x_sc_encryption_key_management_005.png' width='400' alone />

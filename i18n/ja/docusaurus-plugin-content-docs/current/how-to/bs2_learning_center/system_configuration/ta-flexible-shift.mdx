@@ -1,0 +1,148 @@
+# フレックスタイム組織の勤怠設定方法
+
+フレックスタイムは、従業員が一日の勤務開始時刻と終了時刻を自分で選択する勤務形態です。
+
+:::note
+
+**従業員の勤務スケジュール例：B社**
+
+* <Cmd sid='shift.dayStartTime' product='2' />：05:00
+
+* <Cmd sid='reportHeader.punchType' product='2' />：勤務時間は最初の認証と最後の認証を基準に計算されます。
+
+* <Cmd sid='timeCard.workTime' product='2' />：一日の総勤務時間を基準にします。従業員は6:00〜10:00の間であれば、いつでも勤務を開始できます。
+
+* <Cmd sid='rule.overtime' product='2' />：週40時間未満は通常勤務の時給の1倍、40時間〜45時間は1.5倍、週45時間超は2倍を適用し、最大時間外労働は60時間です。
+
+* **昼休み**：勤務時間から1時間を自動的に控除します。
+
+* <Cmd sid='shift.breakTime' product='2' />：従業員は休憩時間を記録するためにIN/OUTで認証する必要があります。
+
+* <Cmd sid='shift.rounding' product='2' />：すべての勤務時間を1分単位で四捨五入
+
+:::
+
+## 従業員の勤務スケジュール例：B社
+
+1. <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.payCode' product='2' />に移動し、時間ルールを作成してください。
+
+   :::info
+
+   最新バージョンのBioStar 2では、**Pay Code**という用語は <Cmd sid='tab.payCode' product='2' /> に変更されました。
+
+   :::
+
+   この勤務スケジュールに合ったスケジュールを設計する前に、どの種類の時間ルールを作成する必要があるかを確認する必要があります。時間ルールは、通常勤務管理および残業管理において、勤務時間カテゴリごとに従業員の勤務時間をどの倍率で計算するかを指定するために使用します。時間当たりの重みを2に設定すると、BioStarは勤務時間を2倍として計算し、3に設定すると通常勤務時間の3倍として計算します。
+
+   B社の管理者は、次の時間ルールを作成して割り当てる必要があります：
+
+   | 時間ルール名 | 時間ルールの種類 | 時間当たりの重み | 色 | オプション |
+   | --- | --- | --- | --- | --- |
+   | Regular | 通常勤務 | 1 | 赤 | \- |
+   | Overtime 1.5x | 残業 | 1.5 | 緑 | \- |
+   | Overtime Double | 残業 | 2 | 黄 | \- |
+   | Sick Leave | 不在 | 1 | \- | 勤務 |
+
+   <Image src='/img/how-to/flex_shift_1.png' width='1000' alone />
+
+   :::info
+
+   不在管理には、「勤務扱い」と「非勤務扱い」の二つのオプションがあります。
+
+   * 勤務扱いの不在は、従業員が勤務時間を失うことなく利用できる休暇です。
+
+   * 非勤務扱いの不在は、従業員が利用すると勤務時間を失う休暇です。 
+
+   :::
+
+2. <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.shift' product='2' />に移動して、日次勤務ルールを作成してください。
+
+   :::info
+
+   日次勤務ルールのタイプは、勤務時間が固定かどうか、または従業員が勤務開始時刻と終了時刻を変更できるかどうかを区別するために使用します。
+
+   :::
+
+3. タイプを<Cmd sid='shift.type.flexible' product='2' />に設定し、一日の開始時刻を**05:00**に設定したうえで、<Cmd sid='rule.firstInLastOut' product='2' />オプションを許可してください。
+
+   <Image src='/img/how-to/flex_shift_2.png' width='400' alone />
+
+   :::info
+
+   * B社では、従業員が実際の出勤時刻と退勤時刻をより柔軟に選択できるように許可しています。
+
+   * 24時間のスケジュールは、この一日の開始時刻から繰り返されます。
+
+   * 一日の最初のイベントと最後のイベントが、<Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' />と<Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' />と見なされます。このオプションは、勤怠キーのないデバイスで有効です。
+
+   * 従業員は通常、午前6:00〜10:00の間に開始し、午後3:00〜6:00の間に終了する8時間勤務を行います。
+
+   :::
+
+4. <Cmd sid='shift.options' product='2' />に移動し、ドロップダウンリストから<Cmd sid='report.regular' product='2' />時間ルールを選択してください。
+
+5. <Cmd sid='shift.punchInTimeLimit' product='2' />を午前10:00に設定してください。<Cmd sid='shift.punchInTimeLimit' product='2' />は、従業員が予定された勤務開始時刻より遅い出勤打刻を登録できないようにします。
+
+   <Image src='/img/how-to/flex_shift_3.png' width='900' alone />
+
+   :::info
+
+   * 食事の最小時間は1時間（60分）で、実際に1時間（60分）すべてを使用したかどうかに関係なく、合計勤務時間から自動的に控除されます。
+
+   * 従業員は休憩時間を記録するために、IN/OUTを認証できます。
+
+   :::
+
+6. <Cmd sid='shift.rounding' product='2' />に移動し、単位（分）を**1**に設定してください。
+
+   * 時間の丸めとは、勤務時間を特定の分単位で丸めることを指します。 ½時間（30分）や¼時間（15分）のように、1時間を均等に分割する単位を使用することを強く推奨します。
+
+   * 基準は、切り上げと切り下げを決定するしきい値を指定します。
+
+7. <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.scheduleTemplate' product='2' />に移動し、タイプを<Cmd sid='scheduleTemplate.type.weekly' product='2' />に設定してください。
+
+   * 週次勤務ルールを使用すると、繰り返しの固定スケジュールサイクルを割り当てることができます。
+
+   * <Cmd sid='scheduleTemplate.type.daily' product='2' />: 特定の日数（最大31日）にわたるスケジュールを割り当てる際に使用します。
+
+8. スケジュールを月曜日にドラッグ＆ドロップし、<Cmd sid='scheduleTemplate.copyAll' product='2' />ボタンをクリックしてスケジュールをコピーしてください。土曜日と日曜日のスケジュールは削除してください。
+
+   <Image src='/img/how-to/flex_shift_4.png' width='1000' alone />
+
+9. <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='rule.rule' product='2' />に移動し、新しいルールを作成してください。
+
+10. <Cmd sid='rule.weeklyOvertime' product='2' />を選択し、次のとおりルールを適用してください：
+
+    * **40**時間以降は**Overtime 1.5x**を適用します。
+
+    * **Overtime 1.5x**を**5**時間適用した後は、**Overtime Double**を適用します。
+
+    * 最大時間外労働は**60**時間です。
+
+    * <Cmd sid='rule.overtime' product='2' />：週40時間未満は通常勤務の時給の1倍、40時間〜45時間は1.5倍、週45時間超は2倍を適用し、最大時間外労働は60時間です。
+
+    <Image src='/img/how-to/flex_shift_5.png' width='700' alone />
+
+11. <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='ta.schedule' product='2' />に移動し、新しいスケジュールを作成してください。
+
+12. ドロップダウンリストから<Cmd sid='tab.scheduleTemplate' product='2' />を選択し、カレンダーでスケジュール変更の開始日と終了日をクリックしてください。スケジュールは選択した日付から適用されます。
+
+13. スケジュールに従業員を割り当ててください。ユーザーを個別に、またはユーザーグループ単位で割り当ててください。
+
+    <Image src='/img/how-to/flex_shift_6.png' width='1000' alone />
+
+    :::info
+
+    * 休日は<Cmd sid='setting.setting' product='2' /> → <Cmd sid='schedule.schedule' product='2' /> → <Cmd sid='schedule.holiday' product='2' />で作成する必要があります。ここで作成したすべての休日は、勤怠管理に自動的に同期されます。
+
+    * スケジュールを変更または削除するまで、従業員は該当するスケジュールサイクルを維持します。
+
+    :::
+
+14. **勤怠設定**に移動して勤怠デバイスを設定してください。
+
+    * BioStar 2は、選択したデバイスのイベントログのみを同期します。
+
+    * デバイスの勤怠キーを設定するには、[勤怠デバイス設定方法](ta-device-settings)を参照してください。
+
+    <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_7.png' width='1000' alone />

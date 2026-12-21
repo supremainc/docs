@@ -1,0 +1,49 @@
+# ¿Cómo configurar una zona de alarma de incendio?
+
+Antes de comenzar, verifica el estado de activación de tu licencia. Si está activada una edición estándar, la pestaña **ZONE** se puede ver en los botones del menú izquierdo como se muestra a continuación. Además, revise el curso básico para comprender la diferencia entre **Global Zone** y **Local Zone**.
+
+1. Vaya a **ZONE** y haga clic en el botón **ADD ZONE**.
+
+   <Image src='/img/how-to/71.png' width='800' alone />
+
+2. Ingrese el nombre de la zona y elija entre <Cmd sid='zone.globalZone.local' product='2' /> y <Cmd sid='zone.globalZone.global' product='2' />. 
+
+   :::info
+
+   * **Local Zone**: Está compuesta por dispositivos maestro y esclavo conectados por RS-485, con el dispositivo maestro como **Zone Master**.
+
+   * **Global Zone**: Está compuesta por dispositivos conectados por TCP/IP y RS485, con el servidor BioStar 2 como **Zone Master**.
+
+   :::
+
+   <Image src='/img/how-to/73.png' width='900' alone />
+
+3. Seleccione las puertas que estarán en la zona de alarma de incendio y seleccione una entrada del dispositivo para recibir señales de alarma de incendio.
+
+   <Image src='/img/how-to/72.png' width='1000' alone />
+
+4. Agregue una acción para generar una señal de salida si es necesario.
+
+   <Image src='/img/how-to/74.png' width='500' alone />
+
+5. Cuando se configura para usar **Global Zone**, aparece un mensaje de advertencia para recordar la importancia de mantener el servidor en un estado estable.
+
+   <Image src='/img/how-to/75.png' width='300' alone />
+
+6. Una vez finalizado, vaya a <Cmd sid='common.gnb.monitoring' product='2' /> y **Zone Status**, y realice una entrada de prueba para verificar la alerta y la respuesta del relé de la puerta.
+
+   <Image src='/img/how-to/76.png' width='350' alone />
+
+   <Image src='/img/how-to/77.png' width='1000' alone />
+
+7. Seleccione la zona y haga clic en el botón <Cmd sid='button.clearAlarm' product='2' />. Luego, las puertas volverán a su estado original.
+
+   <Image src='/img/how-to/79.png' width='1000' alone />
+
+   <Image src='/img/how-to/80.png' width='1000' alone />
+
+## Demostración en video
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/fire.mp4" type="video/mp4" />
+</video>

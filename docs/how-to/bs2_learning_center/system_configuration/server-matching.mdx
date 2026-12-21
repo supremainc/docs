@@ -1,0 +1,53 @@
+# 서버 매칭 사용 방법
+
+BioStar 2에서는 10대가 넘는 장치가 각각 다른 설정과 사양을 가질 수 있습니다.
+
+사용자는 각 장치의 전체 사용자 수를 계산하는 데 어려움과 혼란을 겪을 수 있으며, 각 장치에 허용되는 최대 템플릿 수를 초과할 수도 있습니다. 또한 일부 사용자는 지문 템플릿을 장치에 저장하는 것을 보안 문제로 여길 수 있습니다.
+
+서버 매칭 모드를 사용하면 위와 같은 문제를 해결할 수 있습니다.
+
+서버 매칭 방식은 장치에서 스캔한 지문을 서버 데이터베이스에 저장된 지문 템플릿과 비교합니다.
+
+서버 매칭 방식을 사용하려면 BioStar 2 AC Advanced 이상의 라이선스를 활성화해야 합니다.
+
+[BioStar 2 라이선스 활성화 방법](license-activation)
+
+먼저 서버(BioStar 2 서버)에서 서버 매칭을 활성화하고, 사용할 장치에서도 서버 매칭을 활성화해야 합니다.
+
+## 서버에서 서버 매칭 활성화
+
+1. <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' /> → <Cmd sid='common.serverMatching' product='2' />으로 이동하세요.
+
+   <Image src='/img/how-to/server_matching_001.png' width='1000' alone />
+
+1. <Cmd sid='device.info.useServerMatching' product='2' /> 옵션을 활성화하세요.
+
+   <Image src='/img/how-to/activate_server_matching.jpg' width='1000' alone />
+
+1. <Cmd sid='button.apply' product='2' /> 버튼을 클릭하세요.
+
+## 장치에서 서버 매칭 활성화
+
+1. <Cmd sid='common.device' product='2' /> → 서버 매칭 모드로 사용할 장치 클릭 → <Cmd sid='common.authentication' product='2' />으로 이동하세요.
+
+   <Image src='/img/how-to/server_matching_003.png' width='600' alone />
+
+1. <Cmd sid='common.serverMatching' product='2' /> 옵션을 활성화하세요.
+
+   <Image src='/img/how-to/server_matching_004.png' width='500' alone />
+
+이제 장치에 사용자 정보가 없어도 지문을 매칭할 수 있습니다.
+
+**BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.server' product='2' /> → **사용자/장치 관리** → <Cmd sid='audit.setting.server.user_sync_method' product='2' />에서 자동 동기화를 활성화했는지 확인하세요. 활성화했다면 이 모드를 비활성화하세요. 이 모드가 켜져 있으면 새로 등록한 사용자 정보가 장치로 자동 전송되어 서버 매칭 모드가 해제되기 때문입니다.
+
+<Image src='/img/how-to/server_matching_005.png' width='400' alone />
+
+## 장치의 사용자 삭제 방법
+
+1. <Cmd sid='common.device' product='2' /> → 사용자 정보를 삭제할 장치의 확인란 선택 → <Cmd sid='button.manageUsersInDevice' product='2' />로 이동하세요.
+
+   <Image src='/img/how-to/server_matching_006.png' width='500' alone />
+
+1. 삭제할 사용자를 선택하고 <Cmd sid='button.delete' product='2' /> 버튼을 클릭하세요.
+
+   <Image src='/img/how-to/server_matching_007.png' width='700' alone />

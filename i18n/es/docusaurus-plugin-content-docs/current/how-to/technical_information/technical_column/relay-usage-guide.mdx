@@ -1,0 +1,19 @@
+# Uso correcto de los relés
+
+Este artículo tiene como objetivo presentar una guía básica de aplicación para relés en dispositivos de control de acceso. Además, se propone un método para evitar el arqueo no deseado en los contactos del relé, a fin de suprimir la radiación no intencionada y prolongar la vida útil del relé.
+
+Un relé es un interruptor accionado por medios eléctricos, como los electroimanes. Se utiliza ampliamente para controlar cargas eléctricas mediante señales de baja potencia. En sistemas de control de acceso, se utiliza principalmente para controlar cerraduras eléctricas o señales de alarma.
+
+## Diagrama típico
+
+A continuación se muestra un diagrama típico de una aplicación con relé. Ante un evento, si se activa la señal de accionamiento del relé, se cierra el circuito controlador del relé para energizar el electroimán del relé, lo que produce un cambio en el estado del interruptor. En este escenario, la carga se alimenta mediante una fuente de alimentación de CC externa.
+
+<Image src='/img/how-to/relay_connection_typical.png' className='none' width='500' alone />
+
+## Evitar el flujo de corriente inversa
+
+Se debe tener especial cuidado al utilizar cargas inductivas, como cerraduras eléctricas. Si el circuito se apaga, el flujo de corriente de la carga inductiva no puede reducirse a cero de inmediato; podría formarse un arco transitorio entre los contactos del relé. Estos arcos degradan los contactos internos del relé, lo que limita la vida útil del dispositivo. Otro efecto perjudicial de los arcos es la radiación electromagnética no intencionada, que no solo podría infringir las normativas de EMI, sino también comprometer la estabilidad del sistema.
+
+Para suprimir esos arcos no deseados, es fundamental instalar los circuitos de protección correspondientes. En nuestra aplicación anterior, debería ser suficiente colocar un diodo en paralelo con los terminales de la carga inductiva, como se ilustra a continuación.
+
+<Image src='/img/how-to/relay_connection_suppress.png' className='none' width='500' alone />

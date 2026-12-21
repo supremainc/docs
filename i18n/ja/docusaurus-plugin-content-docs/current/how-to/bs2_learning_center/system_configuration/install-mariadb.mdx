@@ -1,0 +1,91 @@
+# MariaDBでBioStar 2をインストールする
+
+BioStar 2は、入退室管理と勤怠管理のための包括的な機能を提供する、Webベースのオープン統合セキュリティプラットフォームです。 BioStar 2で使用できるデータベースは、MariaDBとMSSQLの二種類です。データベースごとに、BioStar 2のインストール方法が異なります。ここでは、MariaDBでBioStar 2をインストールする方法を手順に沿って説明します。
+
+BioStar 2をインストールする前に、[BioStar 2 Package](https://www.supremainc.com/en/support/biostar-2-package.asp)ページでBioStar 2インストールガイドを参照し、コンピューターのシステム要件を確認してください。
+
+**最小システム要件**
+
+| \> | 項目 | 小規模 | 中規模 | エンタープライズ |
+| --- | --- | --- | --- | --- |
+| 環境 | 総デバイス数 | 1～50台 | 51～100台 | 101～1,000台 |
+| システム要件（サーバー） | OS | \> | \> | Windows 10、Windows 11、Windows Server 2016、Windows Server 2019、Windows Server 2022<br/>- Mac Boot CampのWindows仮想環境はサポートしていません。 |
+| ^ | データベース | \> | \> | MariaDB 11.4.4、MS SQL Server 2012 SP3、MS SQL Server 2014 SP2、MS SQL Server 2016 SP1、MS SQL Server 2017、MS SQL Server 2019、MS SQL Server 2022。<br/>- MS SQLのセキュア通信ではTLS 1.2をサポートします。<br/>- エンタープライズ環境ではMS SQLデータベースの導入を推奨します。<br/>- Windows Server 2012オペレーティングシステムではMariaDB 11.4.4をサポートしていないため、BioStar 2をバージョン2.9.10以降にアップグレードできません。 |
+| ^ | CPU | 2 GHz Dual Core | 4 GHz Quad Core | 4 GHz 16 Core |
+| ^ | RAM | 8 GB | 16 GB | 32 GB |
+| ^ | SSD | 512 GB | 1 TB | 1 TB |
+| システム要件（クライアント） | CPU | 1 GHz | 1 GHz | 1 GHz |
+| ^ | RAM | 4 GB | 4 GB | 4 GB |
+| ^ | ウェブブラウザー | \> | \> | Google Chrome バージョン 100 以上 |
+
+## BioStar 2のインストール
+
+1. BioStar 2 Package から最新の BioStar 2 インストールファイルをダウンロードしてください。コンピューターのシステム要件に応じて、(x64) または (x86) のインストールファイルを選択できます。
+
+2. BioStar 2 インストールファイルをダウンロードしたら、右クリックして **Extract All...** をクリックしてください。
+
+3. BioStar 2 インストールファイルを右クリックし、管理者権限で実行してください。
+
+4. インストール言語を選択してください。
+
+5. ライセンス契約を注意深く読んだうえで **I accept the agreement** を選択し、**Next** をクリックして続行してください。
+
+   <Image src='/img/how-to/mariadb_installation_2.png' width='500' alone />
+
+6. BioStar 2 にログインする際に使用する最初のアカウントは admin です。インストール画面に表示されるパスワード要件に合わせて、admin のパスワードを設定してください。 admin のパスワードは復旧が困難なため、設定後は忘れないよう注意してください。 **Next** をクリックして続行してください。
+
+   <Image src='/img/how-to/mariadb_installation_3.png' width='500' alone />
+
+7. データベースのインストールタイプとして **Express installation** を選択してください。
+
+   <Image src='/img/how-to/mariadb_installation_4.png' width='500' alone />
+
+8. MariaDB の root アカウントのパスワードを設定してください。手順は admin のパスワード設定と非常によく似ています。
+
+9. インストール先を選択してください。
+
+10. 暗号化キーの保存ディレクトリとして使用するフォルダーを選択してください。暗号化キーは BioStar 2 の運用において非常に重要なため、場所を設定した後はファイルの場所やファイル自体を変更しないでください。 **Next** をクリックして続行してください。
+
+    <Image src='/img/how-to/mariadb_installation_5.png' width='500' alone />
+
+11. 個人情報保護責任に関する内容を読んでください。
+
+    <Image src='/img/how-to/mariadb_installation_6.png' width='500' alone />
+
+12. ここでポート設定を変更できます。既定のポートが使用中の場合は、既定のポート設定を変更してください。
+
+    <Image src='/img/how-to/mariadb_installation_7.png' width='500' alone />
+
+13. BioStar 2 にインストールするコンポーネントを選択してください。 USB 指紋スキャナー（BioMini Plus 2）や USB カードリーダー（DE620）をインストールする必要がある場合は、USB Device Agent を選択してください。 USB Device Agent をインストールすると、インストール手順を完了するためにコンピューターを再起動する必要があります。
+
+    <Image src='/img/how-to/mariadb_installation_8.png' width='500' alone />
+
+    1. BioMini Plus 2 が PC に接続されている場合は、インストールする前に USB ポートから取り外してください。
+
+    2. Thumbprint 用の証明書をインストールしてください。
+
+    3. Suprema Fingerprint Scanner Driver と、USB カードリーダー（DE620）用の InstallDriver をインストールしてください。
+
+14. インストールが完了したら、BioStar 2 Settings を開いてシステム状態を確認してください。 Service Status と HTTPS Port を確認してください。
+
+    <Image src='/img/how-to/mariadb_installation_9.png' width='500' alone />
+
+## BioStar 2 の証明書をインストールする
+
+インストール直後に BioStar 2 を開くと、次のようなプライバシーエラーメッセージが表示されます。現在、BioStar 2 に証明書がインストールされていません。そのため、Web プロトコルは **Not secure** と表示されます。 BioStar 2 の証明書のインストール手順については、[HTTP または HTTPS プロトコルを設定する](http-https-protocol) を参照してください。すると **Connection is secure** と表示されます。
+
+<Image src='/img/how-to/mariadb_installation_10.png' width='300' alone />
+
+<Image src='/img/how-to/mariadb_installation_11.png' width='300' alone />
+
+:::info
+
+BioStar 2 を最適な環境で使用するには、Google Chrome ブラウザで BioStar 2 にアクセスしてください。
+
+:::
+
+## 動画デモ
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/how_to_install_biostar_2_with_maria_db.mp4" type="video/mp4" />
+</video>

@@ -1,0 +1,167 @@
+# Introducción al sistema de tiempo y asistencia de BioStar 2
+
+## ¿Qué es un sistema de tiempo y asistencia?
+
+El sistema de tiempo y asistencia (T&A) es un proceso que registra y gestiona las horas de entrada y salida de los empleados, los tiempos de comida, las vacaciones y las ausencias. Los sistemas tradicionales de tiempo y asistencia se basaban en un proceso de registro manual, en el que los empleados registraban su información de horario y tiempo en diversos dispositivos de registro manual, como papel, tarjetas de marcaje o computadoras. Luego, los gerentes procesaban los datos recopilados a partir de esos registros, y los salarios se calculaban en función de esa información. Este proceso se considera muy ineficiente debido a la gran cantidad de tiempo que le toma a un gerente procesar estos datos. Además, estos procesos presentan imprecisiones y falta de confiabilidad debido a errores de captura de datos, errores de cálculo o actividades fraudulentas por parte del personal.
+
+La implementación de un sistema automatizado de tiempo y asistencia resolverá los problemas mencionados anteriormente al reducir en gran medida los errores que pueden ocurrir durante las etapas de recopilación y cálculo. El sistema automatizado de tiempo y asistencia permitirá una gestión de personal más sencilla, ya que los empleados se pueden agrupar fácilmente y se pueden aplicar reglas de asistencia como horas de trabajo, descansos, ausencias, tiempo de comida, etc., según corresponda. Además, se pueden generar reportes bajo demanda, ya que estos datos se procesan y calculan automáticamente.
+
+<Image src='/img/how-to/ta_system.png' className='none' width='1000' alone />
+
+### Voy 8 minutos tarde. ¿Puedes marcar mi entrada por mí?
+
+La mayor amenaza para un sistema T&A es el 'buddy punching', que significa que otra persona registra el tiempo en lugar del trabajador real. El desperdicio de fuerza laboral, las nóminas pagadas de más y el fraude de marcajes aumentan cada año en todo el mundo debido al buddy punching. El buddy punching significa que un compañero registra el tiempo en lugar del empleado real, y un sistema de tiempo y asistencia común que utiliza credenciales como tarjetas, PIN o contraseñas no puede evitarlo, porque las credenciales se pueden compartir. Por ejemplo, supongamos que Tom y John son buenos amigos en el trabajo. John puede registrar la hora de entrada de Tom, que llega tarde al trabajo, o John puede registrar la hora de salida de Tom, que se fue temprano sin cumplir las horas laborales reguladas.
+
+Si se utiliza un sistema T&A combinado con tecnología biométrica, es posible una gestión eficiente, ya que se evita el buddy punching y, además, se reducen los costos. Además, ofrece mayor seguridad que las tarjetas, FoB, PIN y contraseñas. BioStar 2, vinculado con los dispositivos más recientes de reconocimiento de huellas dactilares de Suprema, le permite administrar los recursos humanos de una organización de manera eficiente y profesional. También puede evitar la autenticación con huellas dactilares falsificadas si utiliza la función Live Finger Detection (LFD) incorporada en los dispositivos más recientes de reconocimiento de huellas dactilares de Suprema.
+
+## El sistema de tiempo y asistencia rediseñado de BioStar 2
+
+El sistema de gestión de tiempo y asistencia de BioStar 2 consta de elementos como Código de tiempo (anteriormente llamado Código de pago), Turno, Horario, Plantilla de horario y Regla de horas extra. Las funciones de Tarjeta de tiempo e Informe se pueden usar para editar o imprimir registros individuales de tiempo y asistencia como reportes.
+
+En cuanto a estructura, el sistema T&A de BioStar 2 y el T&A de BioStar 1 pueden verse similares. Sin embargo, BioStar 2 T&A simplificó la compleja configuración de BioStar 1 T&A y aumentó la flexibilidad de las funciones para permitir diversas configuraciones.
+
+<Image src='/img/how-to/bs2_strucrue-1.png' className='none' width='1000' alone />
+
+*Estructura del sistema BioStar 2 T&A*
+
+### Conceptos de BioStar 2 T&A
+
+#### Tipo Hora
+
+El código de tiempo (antes llamado código de pago) es la configuración del tipo y del factor de tiempo. 
+
+Los tipos de código de tiempo disponibles son Gestión de asistencia, Gestión de horas extra y Gestión de ausencias. El factor de tiempo se puede configurar entre 0 y 10. Los ejemplos de aplicaciones del tipo y del factor de tiempo son los siguientes:
+
+* **Configurar el tipo como Gestión de asistencia y el factor de tiempo como 1**: este código de tiempo se usará para calcular el tiempo de trabajo regular. Dado que el factor de tiempo se estableció en 1, el tiempo de trabajo se calculará como una hora si un empleado trabaja una hora.
+
+* **Configurar el tipo como Gestión de horas extra y el factor de tiempo como 2**: este código de tiempo se usará para calcular la hora de trabajo extra. Dado que el factor de tiempo se estableció en 2, el tiempo de trabajo se calculará como dos horas si un empleado trabaja una hora.
+
+* **Configurar el tipo como Gestión de ausencias, la opción como Trabajado y el factor de tiempo como 0.5**: este código de tiempo se usará para calcular la gestión de ausencias en casos de vacaciones, trabajo fuera de la oficina, días de enfermedad, etc. Dado que el factor de tiempo se estableció en 0.5, el tiempo de trabajo se calculará como 0.5 horas si un empleado trabaja una hora.
+
+Además, puede seleccionar colores para distinguir fácilmente los códigos de tiempo. 
+
+:::info
+
+**Beneficios y comparación con BioStar 1**
+
+El código de tiempo es similar a la categoría de tiempo de BioStar 1. Los códigos de tiempo de BioStar 2 se categorizan en tres tipos (Gestión de asistencia, Gestión de horas extra y Gestión de ausencias) y no tienen reglas de redondeo individuales. El sistema BioStar 2 T&A administra las reglas de redondeo en el menú Turno y, gracias a esta estructura, las reglas de redondeo se pueden aplicar fácilmente al crear turnos con diversos códigos de tiempo. 
+
+:::
+
+#### Jornadas
+
+Un turno consiste en configurar las reglas de trabajo de un día (24 horas). Puede configurar los detalles específicos de las reglas, como el tipo de trabajo (Fijo / Flexible), la hora de inicio de trabajo, el segmento de tiempo del código de tiempo, el redondeo (Turno, Marcación de entrada, Marcación de salida), la tolerancia y la deducción de comida. El código de tiempo debe configurarse antes de configurar el turno.
+
+* **Tipo de trabajo (Fijo, Flexible)**: BioStar 2 admite dos tipos de trabajo. Si el tipo de trabajo se configura como Fijo, los empleados deben marcar entrada y salida en los horarios establecidos. Si el tipo de trabajo se configura como Flexible, los empleados pueden elegir libremente sus propios horarios de marcación de entrada y salida cada día, y este tipo de trabajo se puede cambiar con un solo clic.
+
+* <Cmd sid='shift.automaticMealDeduction' product='2' />: Gracias a esta función, no es necesario un diseño complejo de un código de tiempo o un segmento de tiempo diferente para la hora de comida. Si la deducción automática de comida está activada, la configuración del tiempo de comida se puede completar con unos pocos clics.
+
+* <Cmd sid='shift.breakByPunch' product='2' />: Puede hacer un seguimiento de cómo los empleados usan a diario todo su tiempo de descanso. Los empleados deben registrar el evento de inicio/fin del descanso con un dispositivo de T&A para su descanso, y el administrador puede ver este registro en la tarjeta de tiempo o en el informe de un solo vistazo.
+
+:::info
+
+**Beneficios y comparación con BioStar 1**
+
+El turno es similar al horario diario de BioStar 1. Además, el turno de BioStar 2 admite el tipo de trabajo (fijo/flexible), la deducción automática de comida y el descanso por marcaje. 
+
+:::
+
+#### Plantilla programa
+
+La plantilla de horario es la configuración de ciclos repetidos de turnos. Los ciclos se pueden configurar de forma diaria o semanal. Para configurar la plantilla de horario, el turno debe configurarse previamente. 
+
+:::info
+
+**Beneficios y comparación con BioStar 1**
+
+La plantilla de horario es similar al turno de BioStar 1. BioStar 1 requería que los usuarios compraran la licencia BioStar SE para crear turnos diarios, pero la plantilla de horario de BioStar 2 no requiere la compra de una licencia adicional para esta función. Además, el turno ya configurado se puede ajustar fácilmente mediante arrastrar y soltar. 
+
+:::
+
+#### Regla
+
+La regla puede ser útil para configurar turnos cuando no se aplican horas extra. Normalmente, primero se debe configurar el código de tiempo de horas extra y luego se deben configurar de forma individual los segmentos de tiempo para cada código de tiempo de horas extra, a fin de configurar las horas extra. Sin embargo, este método no permite una configuración compleja de horas extra. Las reglas permiten configurar las horas extra con visibilidad contextual mediante la configuración de reglas de tiempo, lo que facilita la implementación de turnos complejos. Por ejemplo, si deben implementarse dos códigos de tiempo de horas extra A y B, puede configurar un flujo como **Después de 8 horas, aplicar → horas extra A por 3 horas y luego aplicar horas extra B → limitar a un máximo de 5 horas extra**.
+
+:::info
+
+**Beneficios y comparación con BioStar 1**
+
+Regla es una nueva función añadida en BioStar 2. Regla permite implementar fácilmente reglas de horas extra y también facilita la gestión de horas extra de fines de semana y días festivos. 
+
+:::
+
+#### Horario de trabajo
+
+El horario permite estructurar un calendario de trabajo al designar la plantilla de horario, el período, los días festivos y los usuarios. Para configurar un horario, se deben configurar previamente el código de tiempo, el turno y la plantilla de horario, y también se requiere la información de usuarios y días festivos configurada en el módulo AC de BioStar 2. 
+
+:::info
+
+**Beneficios y comparación con BioStar 1**
+
+El horario es similar a la gestión de turnos individuales y de días festivos de BioStar 1. El horario de BioStar 2 incluye la función de vista de calendario, que permite ver el turno de un solo vistazo, y también permite registrar un horario temporal y permisos. Un horario temporal es especialmente útil al asignar temporalmente un turno a los usuarios, porque reemplaza el horario normal durante un período determinado. Por ejemplo, sería necesario reconfigurar la plantilla de horario si un usuario con una regla de trabajo fija debe usar el turno flexible durante un período específico; pero si se registra un horario temporal, se puede configurar con unos pocos clics. El horario temporal es similar a la gestión de anulación de turnos de BioStar 1, pero la función en BioStar 1 requiere una actualización a la versión SE. 
+
+:::
+
+#### Informes de T&A
+
+Esta función permite una vista general detallada y la edición de registros individuales de control de tiempo y asistencia. 
+
+:::info
+
+**Beneficios y comparación con BioStar 1**
+
+La Tarjeta de tiempo es similar a algunas de las funciones de Reportes de BioStar 1. La Tarjeta de tiempo de BioStar 2 permite ver de un vistazo los registros de tiempo y asistencia de los usuarios con la Vista de calendario o la Vista de lista. También permite editar estos registros y registrar licencias. A diferencia de BioStar 1, el tiempo puede mostrarse con la tarifa de tiempo aplicada, y el reporte se genera en la función Reportes. 
+
+:::
+
+#### Informe
+
+Esta función puede generar reportes sobre los eventos de tiempo y asistencia de los usuarios capturados a través del sistema de gestión de tiempo y asistencia. 
+
+:::info
+
+**Beneficios y comparación con BioStar 1**
+
+La función Reportes es similar a la de BioStar 1. Sin embargo, Reportes de BioStar 2 ofrece una mayor variedad de tipos de reportes que la función Reportes de BioStar 1. Se pueden generar como reportes Diario, Resumen diario, Individual, Resumen individual, Licencias, Excepciones e Historial de registros de marcaciones modificadas, y cada reporte se puede exportar como un archivo CSV. 
+
+:::
+
+## Funciones clave
+
+### Seguimiento de todas las incidencias de T&A
+
+El sistema T&A de BioStar 2 no es solo un sistema de seguimiento de entradas y salidas de empleados. También se pueden rastrear el trabajo, los descansos, las comidas, los tipos de licencia y los tiempos relacionados con la nómina del empleado. Además, los registros de tiempo y asistencia editados por el administrador se pueden ver de un solo vistazo.
+
+### Código de tiempo personalizable
+
+El código de tiempo (antes llamado código de pago), que es el elemento central del turno, se puede crear de forma ilimitada en el sistema T&A de BioStar 2. Todas las políticas de la empresa pueden admitirse combinando el tipo de código de tiempo, la tarifa de tiempo y la opción (Trabajado, No trabajado).
+
+<Image src='/img/how-to/bs2_paycode_001.png' width='800' alone />
+
+<Image src='/img/how-to/bs2_rule_001.png' width='500' alone />
+
+### Regla de horas extra intuitiva
+
+Las políticas de horas extra difieren en cada empresa; por lo tanto, el administrador puede tener dificultades para configurar el turno. Una regla de horas extra se aplica a un turno, no a un código de tiempo, lo que permite flexibilidad para aplicar diversas reglas de horas extra de la empresa. La regla de horas extra puede generarse según el transcurso del tiempo mediante el código de pago de horas extra, y las reglas diarias, semanales, mensuales, de fin de semana y de días festivos se pueden configurar y gestionar sin esfuerzo.
+
+<Image src='/img/how-to/bs2_shift_flexible_001.png' width='400' alone />
+
+### Compatibilidad con turnos de trabajo flexibles
+
+El sistema T&A de BioStar 2 admite una configuración sencilla de trabajo flexible. Los turnos de trabajo flexible se pueden aplicar a usuarios o grupos de usuarios con unos pocos clics después de configurar los códigos de tiempo con tipo de asistencia.
+
+### Todo de un solo vistazo: Vista de calendario de la Tarjeta de tiempo
+
+Con la Tarjeta de tiempo del sistema T&A de BioStar 2, se pueden ver de un vistazo las horas de trabajo diarias, los nombres de los turnos utilizados, las horas normales de trabajo, las excepciones, las ausencias y los estados de días festivos que afectan el horario y el salario del empleado. Esto ayuda al administrador a gestionar a los empleados de manera eficiente. Además, se pueden editar los registros de marcación de cada usuario y registrar ausencias para permitir un procesamiento sencillo de las excepciones.
+
+<Image src='/img/how-to/bs2_timecard_001.png' width='800' alone />
+
+<Image src='/img/how-to/bs2_module_001.png' width='200' alone />
+
+### Dos módulos comparten la misma información principal
+
+Las funciones de BioStar 2 se pueden dividir en control de acceso y gestión de tiempo y asistencia, que son administradas por los módulos AC y TA, respectivamente. Estos dos módulos tienen su propia información de configuración, pero la información de usuario, grupo de usuarios y dispositivo se puede compartir con los módulos AC y TA. Además, la configuración de grupo de usuarios y horario se puede verificar en la tarjeta de tiempo, y se muestra en la misma estructura jerárquica que se configuró en el módulo AC, lo que proporciona información coherente al administrador.
+
+### Funcionalidad del dispositivo según el módulo
+
+La información del dispositivo que se registra en BioStar 2 se comparte y puede ser utilizada por los módulos AC y T&A. Esto puede influir en la funcionalidad del dispositivo más allá de simplemente compartir la información del dispositivo. El módulo T&A puede designar el dispositivo de tiempo y asistencia del módulo AC y, por lo tanto, el dispositivo puede ejecutar distintas funciones según el módulo registrado. Por ejemplo, si un dispositivo se registra solo en el módulo AC, se puede utilizar como dispositivo de control de acceso; y si se configura como dispositivo de registro de tiempo y asistencia en el módulo T&A, se puede utilizar como dispositivo de control de acceso + tiempo y asistencia. Esta función basada en módulos permite al administrador gestionar el dispositivo con mayor facilidad.

@@ -1,0 +1,37 @@
+# Configuración mejorada del diseño de tarjeta inteligente
+
+* **Versión afectada**: BioStar 2.9.4 o superior
+
+Con la nueva función de diseño <Cmd sid='common.customSmartCard' product='2' /> agregada en BioStar 2 versión 2.9.4, también se realizaron algunos cambios y mejoras en el diseño de <Cmd sid='common.smartCard' product='2' />.
+
+La configuración del diseño de tarjeta inteligente para BioStar 2 versión 2.9.3 y anteriores no mostraba (marcaba) por separado el campo obligatorio para el diseño de tarjeta inteligente.
+
+Con BioStar 2 versión 2.9.4, el diseño de configuración de tarjeta inteligente muestra el valor del campo requerido (obligatorio).
+
+**\[Antes\] BioStar 2 versión 2.9.3 y anteriores**
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_1.png' width='1000' alone />
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_2.png' width='1000' alone />
+
+**\[Actual\] BioStar 2 versión 2.9.4**
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_3.png' width='1000' alone />
+
+Muestra los campos obligatorios (requeridos) con marcas rojas al frente, como se muestra en la imagen anterior para el diseño de tarjeta inteligente con tarjetas tipo MIFARE e iCLASS; se requieren: Name of the smart card, Start Block Index, Template Count y Template size.
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_4.png' width='1000' alone />
+
+Cuando la tarjeta DESFire Advanced está habilitada, File Read Access Key, File Read Access Key Index, App ID, File ID, Encryption Type, Template Count y Template Size son los campos obligatorios (requeridos).
+
+:::info
+
+Cuando los valores de File Read Access Key Index y File Write Access Key Index son iguales, el campo de datos File Write Access Key se mostrará atenuado en gris y mostrará un mensaje que indica: <Cmd sid='validate.sameAsFileReadIndex' product='2' />.
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_5.png' width='1000' alone />
+
+:::
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_6.png' width='1000' alone />
+
+Para el diseño de tarjeta inteligente iCLASS Seos, ADF Address Value, Template Count y Template Size son valores obligatorios (requeridos).

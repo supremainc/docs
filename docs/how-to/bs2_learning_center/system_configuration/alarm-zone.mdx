@@ -1,0 +1,141 @@
+# 경보 구역 설정 방법
+
+경보 구역은 BioStar 2.5부터 도입되었습니다. 경비 기간 동안 발생하는 모든 침입 시도를 감지하는 데 사용합니다.
+
+침입이 발생하면 장치에서 소리를 내거나 릴레이 신호를 보내도록 할 수 있습니다.
+
+기본적으로 하루 일과가 끝나 사무실을 닫은 뒤 경비를 설정하고, 다음 날 업무를 시작할 때 장치의 경비를 해제하는 방식으로 사용합니다.
+
+<Image src='/img/how-to/2x_sysconfig_alarm_zone_001.png' className='none' width='500' alone />
+
+이 구역을 지원하는 장치는 이 문서 하단에서 확인하세요.
+
+현재는 RS-485로 연결된 로컬 구역만 지원합니다. 구역 정보를 서버에서 매칭하는 글로벌 구역은 현재 사용할 수 없습니다.
+
+경보 구역은 설정한 입력을 기준으로 침입을 감지할 수 있습니다. 출입문 센서도 침입 감지에 사용됩니다.
+
+경보 상태에 대해 다양한 출력과 소리를 설정할 수 있습니다. 작업 조건 및 동작 메뉴에서 특정 이벤트가 발생하면 관리자에게 이메일을 보내도록 구역 설정을 구성할 수 있습니다.
+
+경비 상태에서는 사용자가 출입할 수 없으며, 인증을 시도하면 침입 경보 출입 거부로 기록됩니다. 이벤트 로그 유형에 대한 자세한 내용은 경보 구역에 대한 기술 자료 설정 가이드를 참고하세요.
+
+## 설정
+
+1. BioStar 2에 장치를 추가하세요.
+
+1. 장치를 출입문에 추가하세요.
+
+   :::info
+
+   출입문 설정은 [출입문 추가 및 설정 방법](door-settings)을 참고하세요.
+
+   :::
+
+1. **구역** 메뉴를 클릭하세요.
+
+1. **구역 추가**를 클릭하세요.
+
+   <Image src='/img/how-to/2x_sysconfig_alarm_zone_002.png' width='300' alone />
+
+   :::info
+
+   구역 메뉴를 사용하려면 BioStar 2 AC Standard 라이선스가 필요합니다. 
+
+   :::
+
+1. 침입 경보를 선택하고 <Cmd sid='button.apply' product='2' />을 클릭하세요.
+
+   <Image src='/img/how-to/2x_sysconfig_alarm_zone_003.png' width='1000' alone />
+
+1. 경보 구역의 <Cmd sid='zone.occupancy.list.name' product='2' />을 선택하세요.
+
+   :::info
+
+   현재 BioStar 2.5에서는 로컬 모드(RS-485 연결)만 사용할 수 있습니다. 
+
+   :::
+
+1. 침입을 감지할 <Cmd sid='common.door' product='2' />을 선택하세요.
+
+1. 구역을 **활성**으로 설정하세요.
+
+1. 필요에 따라 <Cmd sid='zone.intrusion.delayTime' product='2' />을 설정하세요.
+
+   :::info
+
+   * **개시 지연시간**: 장치가 경비를 시작하기 전에 설정한 시간(초) 동안 대기하며 비프음을 냅니다.
+
+   * **해제 지연시간**: 침입이 감지되면 설정한 시간(초) 동안 <Cmd sid='eventType.38912' product='2' /> 이벤트에 대한 알람 동작을 하지 않습니다. 
+
+   :::
+
+1. <Cmd sid='button.addplus' product='2' />를 클릭해 장치의 경비 설정/해제 방법을 선택하세요.
+
+   :::note
+
+   **장치를 경비/해제하는 방법은 3가지입니다.**
+
+   1. **출입 카드**: 경비용 CSN/Wiegand 카드를 등록하고 사용자 인증을 거쳐 장치를 경비 설정/해제합니다. 출입 카드는 최대 128개까지 만들 수 있습니다.
+
+   1. <Cmd sid='common.device' product='2' />: 키패드가 있는 장치에서 사용할 수 있는 옵션입니다.
+
+      * A2: LCD 화면의 메뉴 버튼 옆에 표시되는 빨간색 경비 버튼을 누르세요. 경비를 해제하려면 같은 버튼을 누르세요.
+
+      * BioStation 2, BioStation L2: 경비를 설정하려면 F1을 1초간 누르고, 해제하려면 F2를 1초간 누르세요.
+
+   1. <Cmd sid='zone.intrusion.inputType.input' product='2' />: 외부 입력 신호로 장치를 경비 설정/해제할 때 사용하는 옵션입니다. 
+
+   :::
+
+1. 구역을 경비 설정/해제할 수 있는 <Cmd sid='zone.forcedUnlock.firstManInGroups' product='2' />을 선택하세요. 출입 그룹은 최대 128개까지 설정할 수 있습니다.
+
+   <Image src='/img/how-to/2x_sysconfig_alarm_zone_004.png' width='1000' alone />
+
+1. <Cmd sid='button.addplus' product='2' />를 클릭해 침입을 감지할 입력을 설정하세요. 출입문 센서도 침입 감지에 사용됩니다.
+
+   <Image src='/img/how-to/2x_sysconfig_alarm_zone_005.png' width='1000' alone />
+
+1. + 추가를 클릭하고 옵션을 선택해 특정 이벤트에서 알람이 동작하도록 설정하세요. 장치에서 소리를 내거나 출력 릴레이 신호를 보내도록 설정할 수 있습니다.
+
+   아래 그림에 표시된 이벤트가 경보 구역에서 사용할 수 있는 이벤트입니다.
+
+   <Image src='/img/how-to/2x_sysconfig_alarm_zone_006.png' width='1000' alone />
+
+   :::info
+
+   알람 이벤트가 발생한 뒤 <Cmd sid='zone.intrusion.outputType.alertSound' product='2' />를 끄려면 <Cmd sid='common.monitoring' product='2' /> → <Cmd sid='common.deviceStatus' product='2' /> 메뉴에서 <Cmd sid='reportApp.doorControl.actions.clearAlarm' product='2' />를 해야 합니다.
+
+   :::
+
+## 동영상 데모
+
+아래는 A2에서 장치 경비 설정/해제 설정으로 경비를 설정하는 예시 동영상입니다. 경비 상태에서 인증을 시도합니다. 그런 다음 구역의 경비를 해제합니다.
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/2x_sysconfig_a2_alarm_final.mp4" type="video/mp4" />
+</video>
+
+:::caution
+
+<Cmd sid='common.monitoring' product='2' /> 페이지의 **구역 상태** 탭에서 알람을 해제할 수 있지만, BioStar 2 메뉴에서 경비 상태를 해제할 수는 없습니다. 
+
+:::
+
+## 지원 장치
+
+:::caution
+
+그 밖의 Entry 장치는 이 구역을 지원하지 않습니다.
+
+:::
+
+* 아래 장치는 BioStar 2.5부터 경보 구역을 지원합니다: 
+
+   <Image src='/img/how-to/alarmzone1.png' width='700' alone />
+
+* 아래 장치는 BioStar 2.6.0부터 경보 구역을 지원합니다: 
+
+   <Image src='/img/how-to/alarmzone2.png' width='700' alone />
+
+* 아래 장치는 BioStar 2.9부터 경보 구역을 지원합니다: 
+
+   <Image src='/img/how-to/intrusion_alarm_zone_supported_devices.png' width='700' alone />

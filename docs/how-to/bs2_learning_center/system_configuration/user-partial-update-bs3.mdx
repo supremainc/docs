@@ -1,0 +1,75 @@
+# 사용자 정보 부분 업데이트 지원: BioStation 3 v1.0.0
+
+* **영향받는 버전**: BioStar 2.9.0 이상
+
+* **영향받는 제품 및 버전**: BioStation 3 버전 1.0.0 이상
+
+이 새로운 기능을 사용하면 사용자 설정 과정을 여러 부분으로 나누어 처리할 수 있습니다. 사용자 정보가 변경되면 사용자의 모든 정보를 업데이트하는 대신 변경된 내용만 장치로 전송합니다.
+
+## 이전 버전 BioStar 2의 사용자 정보 업데이트 과정
+
+<Image src='/img/how-to/supports_user_information_1.png' className='none'  width='1000' alone />
+
+사용자 정보 중 한 가지 항목만 업데이트하거나 편집해도 변경되지 않은(처음 저장된) 항목까지 모두 동기화해야 했기 때문에 불필요한 네트워크 트래픽이 발생했습니다.
+
+## BioStar 2 버전 2.9.0의 사용자 정보 부분 업데이트 과정
+
+:::info
+
+아래 사용자 정보에만 적용됩니다.
+
+:::
+
+예외: <Cmd sid='button.batchEdit' product='2' />을 사용하면 편집하지 않은 항목까지 모두 동기화됩니다.
+
+* 이름
+
+* 사진
+
+* 상태
+
+* 기간
+
+* 크리덴셜
+
+* 인증 모드
+
+* 상태
+
+* 출입 그룹
+
+<Image src='/img/how-to/supports_user_information_2.png' className='none' width='1000' alone />
+
+<br/>
+
+1. **BioStar 2** 버전 2.9.0 → <Cmd sid='common.user' product='2' />.
+
+   사용자 정보에는 사용자 이름, 사용자 프로필 사진, 비주얼 페이스, 크리덴셜용 카드가 포함됩니다
+
+   <Image src='/img/how-to/supports_user_information_3.png' width='500' alone />
+
+1. 새 사용자 정보를 추가하세요. 이 예에서는 지문을 새 크리덴셜로 추가합니다.
+
+   <Image src='/img/how-to/supports_user_information_4.jpg' width='500' alone />
+
+1. 이제 BioStar 2 버전 2.9.0에서는 새로 추가한 지문 크리덴셜만 동기화됩니다.
+
+   <Image src='/img/how-to/supports_user_information_5.png' width='400' alone />
+
+   BioStar 2가 변경된 사용자 정보만 동기화하므로 이 새로운 기능으로 불필요한 네트워크 트래픽을 줄일 수 있습니다.
+
+   또한 사용자가 장치와 동기화하려고 할 때가 아니면 생체 인식 템플릿을 더 이상 덮어쓰지 않으므로 생체 인증의 사용자 경험이 향상됩니다.
+
+## 사용자 정보 부분 업데이트에 새로 추가된 로그
+
+* 사용자 부분 업데이트 실패
+
+* 사용자 부분 업데이트 실패 (사용자 없음)
+
+* 사용자 부분 업데이트 실패 (최대 크리덴셜 수 초과)
+
+* 사용자 부분 업데이트 실패 (지문 템플릿 형식 불일치)
+
+* 사용자 부분 업데이트 실패 (얼굴 추출 실패)
+
+위 로그는 **BioStar 2** → <Cmd sid='common.monitoring' product='2' />의 이벤트 로그와 실시간 로그에서 모두 찾고 검색할 수 있습니다.

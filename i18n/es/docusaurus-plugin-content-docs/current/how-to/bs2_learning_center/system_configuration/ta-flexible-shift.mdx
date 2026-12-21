@@ -1,0 +1,148 @@
+# Cómo crear la configuración de T&A para organizaciones con turnos flexibles
+
+Un turno flexible es un turno en el que el empleado elige la hora en la que inicia y finaliza su jornada laboral.
+
+:::note
+
+**Ejemplo de programación de empleados: Empresa B**
+
+* <Cmd sid='shift.dayStartTime' product='2' />: 05:00
+
+* <Cmd sid='reportHeader.punchType' product='2' />: El tiempo de trabajo se calculará en función de la primera y la última marcación.
+
+* <Cmd sid='timeCard.workTime' product='2' />: Total de horas por día. El empleado puede comenzar a trabajar en cualquier momento entre las 6.00 y las 10.00.
+
+* <Cmd sid='rule.overtime' product='2' />: 1x de su tarifa regular para horas menores a 40 en una semana, 1.5x de su tarifa regular para horas entre 40 y 45, 2x de su tarifa regular para horas superiores a 45 horas en una semana, y el máximo de horas extra es 60.
+
+* **Hora de almuerzo**: Deduce automáticamente una (1) hora del tiempo de trabajo.
+
+* <Cmd sid='shift.breakTime' product='2' />: Los empleados deben marcar entrada/salida para registrar su tiempo de descanso.
+
+* <Cmd sid='shift.rounding' product='2' />: Todos los tiempos de trabajo se redondean a 1 min.
+
+:::
+
+## Ejemplo de programación de empleados: Empresa B
+
+1. Vaya a <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.payCode' product='2' /> y cree un código de tiempo.
+
+   :::info
+
+   El término **Pay Code** se ha cambiado a <Cmd sid='tab.payCode' product='2' /> en las versiones recientes de BioStar 2.
+
+   :::
+
+   Antes de empezar a diseñar un plan de horarios para este horario de trabajo, debemos verificar qué tipos de códigos de pago necesitamos crear. Los códigos de pago se utilizan en la gestión de asistencia y la gestión de horas extra para especificar a qué tarifa debe calcularse el tiempo de trabajo de los empleados para diferentes categorías de tiempo trabajado. Si configura la tarifa de tiempo en 2, BioStar duplicará el tiempo de trabajo; si configura la tarifa de tiempo en 3, el tiempo de trabajo será el tiempo de trabajo normal multiplicado por 3.
+
+   Para la empresa B, el administrador debe crear y asignar los siguientes códigos de tiempo;
+
+   | Nombre del código de tiempo | Tipo de código de tiempo | Factor Tiempo | Color | Opción |
+   | --- | --- | --- | --- | --- |
+   | Normal | Gestión de asistencia | 1 | Rojo | \- |
+   | Horas extra 1.5x | Horas Extra | 1.5 | Verde | \- |
+   | Horas extra doble | Horas Extra | 2 | Amarillo | \- |
+   | Licencia por enfermedad | Gestión de ausencias | 1 | \- | Trabajado |
+
+   <Image src='/img/how-to/flex_shift_1.png' width='1000' alone />
+
+   :::info
+
+   Hay dos opciones para la gestión de ausencias: trabajada y no trabajada.
+
+   * La ausencia trabajada es tiempo libre que los empleados pueden usar sin que se reduzca el tiempo de trabajo.
+
+   * No trabajado es tiempo libre del trabajo que los empleados pueden usar sin perder tiempo de trabajo. 
+
+   :::
+
+2. Vaya a <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.shift' product='2' /> y cree un turno.
+
+   :::info
+
+   Los tipos de turno se usan para distinguir si el tiempo de trabajo es fijo o si permite que los empleados modifiquen la hora de inicio y fin de la jornada laboral.
+
+   :::
+
+3. Configure Tipo como <Cmd sid='shift.type.flexible' product='2' />, la hora de inicio del día como **05:00** y permita la opción <Cmd sid='rule.firstInLastOut' product='2' />.
+
+   <Image src='/img/how-to/flex_shift_2.png' width='400' alone />
+
+   :::info
+
+   * La empresa B permite mayor flexibilidad para elegir las horas reales en las que el empleado llega y sale del lugar de trabajo.
+
+   * El ciclo diario de 24 horas del horario parte de esta hora de inicio del día.
+
+   * El primer y el último evento del día se considerarán como <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' /> y <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' />. Esta opción es beneficiosa para dispositivos sin teclas de T&A.
+
+   * Los empleados trabajan un turno de ocho horas que, por lo general, comienza entre las 6:00 y las 10:00 a. m. y termina entre las 3:00 y las 6:00 p. m.
+
+   :::
+
+4. Vaya a <Cmd sid='shift.options' product='2' /> y seleccione un código de tiempo <Cmd sid='report.regular' product='2' /> de una lista desplegable.
+
+5. Configure <Cmd sid='shift.punchInTimeLimit' product='2' /> en 10:00 a. m. <Cmd sid='shift.punchInTimeLimit' product='2' /> evita que los empleados registren la entrada después de su turno programado.
+
+   <Image src='/img/how-to/flex_shift_3.png' width='900' alone />
+
+   :::info
+
+   * El período mínimo para la comida será de 1 hora (60 minutos), que se deducirá automáticamente del tiempo total de trabajo, independientemente de si se toma o no la hora completa de 1 hora (60 minutos).
+
+   * Los empleados pueden registrar entrada/salida para registrar su tiempo de descanso.
+
+   :::
+
+6. Vaya a <Cmd sid='shift.rounding' product='2' /> y configure la unidad de turno (min) como **1**.
+
+   * El redondeo significa que las horas trabajadas se redondean a intervalos específicos de minutos. Recomendamos ampliamente usar una unidad que sea una fracción exacta de una hora, como ½ hora (30 minutos) o ¼ de hora (15 minutos).
+
+   * El punto especifica el umbral para redondear hacia arriba o hacia abajo.
+
+7. Vaya a <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.scheduleTemplate' product='2' /> y configure el tipo como <Cmd sid='scheduleTemplate.type.weekly' product='2' />.
+
+   * La plantilla de horario le permite asignar un ciclo de horario permanente.
+
+   * <Cmd sid='scheduleTemplate.type.daily' product='2' />: Úselo para asignar un horario para un número específico de días (máximo 31 días).
+
+8. Arrastre el horario hasta el lunes y haga clic en el botón <Cmd sid='scheduleTemplate.copyAll' product='2' /> para copiar los horarios. Elimine el horario del sábado y del domingo.
+
+   <Image src='/img/how-to/flex_shift_4.png' width='1000' alone />
+
+9. Vaya a <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='rule.rule' product='2' /> y cree una regla nueva.
+
+10. Seleccione <Cmd sid='rule.weeklyOvertime' product='2' /> y aplique la regla de la siguiente manera;
+
+    * Después de **40** hora(s), aplique **Horas extra 1.5x**.
+
+    * Después de **5** hora(s) de **Horas extra 1.5x**, aplique **Horas extra dobles**.
+
+    * Máximo de horas extra: **60** horas.
+
+    * <Cmd sid='rule.overtime' product='2' />: 1x de su tarifa regular para horas menores a 40 en una semana, 1.5x de su tarifa regular para horas entre 40 y 45, 2x de su tarifa regular para horas superiores a 45 horas en una semana, y el máximo de horas extra es 60.
+
+    <Image src='/img/how-to/flex_shift_5.png' width='700' alone />
+
+11. Vaya a <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='ta.schedule' product='2' /> y cree un nuevo horario.
+
+12. Seleccione <Cmd sid='tab.scheduleTemplate' product='2' /> en una lista desplegable y haga clic en la fecha del calendario en la que desea que el cambio de horario comience y termine. El horario entrará en vigor a partir de la fecha seleccionada.
+
+13. Asigne a los empleados al horario. Asigne usuarios individualmente o por grupo de usuarios.
+
+    <Image src='/img/how-to/flex_shift_6.png' width='1000' alone />
+
+    :::info
+
+    * El feriado debe crearse desde <Cmd sid='setting.setting' product='2' /> → <Cmd sid='schedule.schedule' product='2' /> → <Cmd sid='schedule.holiday' product='2' />. Todos los feriados creados aquí se sincronizarán automáticamente con Time Attendance.
+
+    * El empleado permanecerá en el ciclo del horario hasta que cambie o elimine el horario.
+
+    :::
+
+14. Vaya a **Time Attendance setting** y configure los dispositivos de T&A.
+
+    * BioStar 2 sincronizará los registros de eventos solo de los dispositivos seleccionados.
+
+    * Consulta [Cómo configurar un dispositivo de T&A](ta-device-settings) para configurar las teclas de T&A del dispositivo.
+
+    <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_7.png' width='1000' alone />

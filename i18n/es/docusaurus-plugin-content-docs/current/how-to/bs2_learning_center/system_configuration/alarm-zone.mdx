@@ -1,0 +1,141 @@
+# Cómo configurar una zona de alarma
+
+La zona de alarma se introdujo con BioStar 2.5. Se utiliza para detectar cualquier intento de intrusión durante un período armado.
+
+Puede activar el dispositivo para que emita sonidos o active un relé cuando ocurra una intrusión.
+
+Básicamente, esto es algo que activaría al final del día, después de cerrar sus oficinas, y desarmaría el dispositivo al comenzar a trabajar al día siguiente.
+
+<Image src='/img/how-to/2x_sysconfig_alarm_zone_001.png' className='none' width='500' alone />
+
+Consulte la parte inferior del artículo para ver qué dispositivos admiten esta zona.
+
+Tenga en cuenta que, por el momento, solo se admite la zona local con conexión RS485. La zona global, que sería la coincidencia en el servidor de la información de la zona, actualmente no está disponible.
+
+La zona de alarma puede detectar una intrusión según la entrada configurada. Los sensores de la puerta también se utilizan para detectar intrusiones.
+
+Puede configurar varias salidas y sonidos para el estado de alarma. En el menú Trigger & Action, puede configurar los ajustes de la zona para que se envíe un correo electrónico al administrador ante un evento específico.
+
+Mientras esté en estado armado, los usuarios no podrán acceder y un intento de autenticación se registrará como acceso denegado por alarma de intrusión. Para obtener más información sobre los tipos de registros de eventos, consulte la guía de configuración de la base de conocimientos sobre la zona de alarma.
+
+## Ajustes
+
+1. Agregue un dispositivo a BioStar 2.
+
+2. Agregue el dispositivo a una puerta.
+
+   :::info
+
+   Consulte el enlace de configuración de puertas [Cómo agregar y configurar puertas](door-settings).
+
+   :::
+
+3. Haga clic en el menú **ZONE**.
+
+4. Haga clic en **ADD ZONE**.
+
+   <Image src='/img/how-to/2x_sysconfig_alarm_zone_002.png' width='300' alone />
+
+   :::info
+
+   Necesita una licencia BioStar 2 AC Standard para usar el menú Zona. 
+
+   :::
+
+5. Seleccione Alarma de intrusión y haga clic en <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/2x_sysconfig_alarm_zone_003.png' width='1000' alone />
+
+6. Seleccione un <Cmd sid='zone.occupancy.list.name' product='2' /> para su zona de alarma.
+
+   :::info
+
+   Actualmente, con BioStar 2.5 solo está disponible el modo local (conexión RS-485). 
+
+   :::
+
+7. Seleccione la <Cmd sid='common.door' product='2' /> que detectará la intrusión.
+
+8. Configure la zona como **Activa**.
+
+9. Configure el <Cmd sid='zone.intrusion.delayTime' product='2' /> según sea necesario.
+
+   :::info
+
+   * **Tiempo de retardo de armado**: El dispositivo esperará y emitirá un pitido durante la cantidad de segundos configurada antes de armarse.
+
+   * **Tiempo de retardo de desarmado**: El dispositivo no ejecutará una acción de alarma ante el evento <Cmd sid='eventType.38912' product='2' /> durante el número de segundos configurado cuando se detecte una intrusión. 
+
+   :::
+
+10. Haga clic en <Cmd sid='button.addplus' product='2' /> para elegir el método de armado/desarmado del dispositivo.
+
+    :::note
+
+    **Hay 3 métodos para armar/desarmar el dispositivo.**
+
+    1. **Tarjeta de acceso**: Esto requerirá registrar una tarjeta CSN/Wiegand para el armado y la autenticación del usuario, a fin de armar/desarmar el dispositivo. Puede crear hasta 128 tarjetas de acceso.
+
+    2. <Cmd sid='common.device' product='2' />: Esta opción está disponible para dispositivos que tienen un teclado.
+
+       * A2: Presione el botón rojo de armado que aparece en la pantalla LCD junto al botón de menú. Presione el mismo botón para desarmar.
+
+       * BioStation 2, BioStation L2: Presione F1 durante 1 segundo para armar y presione F2 durante 1 segundo para desarmar.
+
+    3. <Cmd sid='zone.intrusion.inputType.input' product='2' />: Use esta opción para armar/desarmar un dispositivo con señales de entrada externas.
+
+    :::
+
+11. Elija el <Cmd sid='zone.forcedUnlock.firstManInGroups' product='2' /> que podrá armar/desarmar la zona. Se pueden configurar hasta 128 grupos de acceso.
+
+    <Image src='/img/how-to/2x_sysconfig_alarm_zone_004.png' width='1000' alone />
+
+12. Configure la entrada para detectar una intrusión haciendo clic en <Cmd sid='button.addplus' product='2' />. Los sensores de la puerta también se utilizan para detectar intrusiones.
+
+    <Image src='/img/how-to/2x_sysconfig_alarm_zone_005.png' width='1000' alone />
+
+13. * Configure la alarma para que se active con un evento específico haciendo clic en + Add y eligiendo su opción. Puede configurar que el dispositivo emita un sonido o envíe una salida de relé.
+
+    Los eventos que se muestran en la imagen de abajo son los eventos disponibles para la zona de alarma.
+
+    <Image src='/img/how-to/2x_sysconfig_alarm_zone_006.png' width='1000' alone />
+
+    :::info
+
+    Si desea apagar el <Cmd sid='zone.intrusion.outputType.alertSound' product='2' /> después de un evento de alarma, debe <Cmd sid='reportApp.doorControl.actions.clearAlarm' product='2' /> en el menú <Cmd sid='common.monitoring' product='2' /> → <Cmd sid='common.deviceStatus' product='2' />.
+
+    :::
+
+## Demostración en video
+
+A continuación se muestra un video de ejemplo del armado de un A2 con la configuración de armado/desarmado del dispositivo. Se realiza un intento de autenticación durante el estado armado. Luego se desarma la zona.
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/2x_sysconfig_a2_alarm_final.mp4" type="video/mp4" />
+</video>
+
+:::caution
+
+Puede borrar la alarma en la pestaña **Zone Status** de la página <Cmd sid='common.monitoring' product='2' />, pero no puede deshabilitar el estado armado dentro del menú de BioStar 2.
+
+:::
+
+## Dispositivos Compatibles
+
+:::caution
+
+Otros dispositivos de entrada no admiten esta zona.
+
+:::
+
+* Los siguientes dispositivos admiten la zona de alarma a partir de BioStar 2.5: 
+
+  <Image src='/img/how-to/alarmzone1.png' width='700' alone />
+
+* Los siguientes dispositivos admiten la zona de alarma a partir de BioStar 2.6.0: 
+
+  <Image src='/img/how-to/alarmzone2.png' width='700' alone />
+
+* Los siguientes dispositivos admiten la zona de alarma a partir de BioStar 2.9: 
+
+  <Image src='/img/how-to/intrusion_alarm_zone_supported_devices.png' width='700' alone />

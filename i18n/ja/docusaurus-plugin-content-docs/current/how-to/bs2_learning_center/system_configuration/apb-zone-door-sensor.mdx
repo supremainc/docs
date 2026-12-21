@@ -1,0 +1,59 @@
+# ドア状態（ドアセンサー）に基づくAPBゾーン
+
+ユーザーが認証に成功した後、実際にゲートを通過しない場合、アンチパスバック状態が実際の状態を反映できないことがあります。
+
+BioStar 2には、実際のアンチパスバック状態を反映するためにドア状態（ドアセンサー）を使用する追加オプションがあります。
+
+このオプションを有効にすると、アンチパスバックゾーンは **二つの要素**(1。認証、2。ドアセンサー)を考慮します。
+
+:::info
+
+* この機能を使用するには、BioStar 2サーバーのバージョンとデバイスのファームウェアバージョンの両方を合わせる必要があります。
+
+* BioStar 2 バージョン: V2.8.3 以上
+
+* **アスタリスク(\*)表示のバージョン**は2020年第3四半期にリリースされました。 (*2020年7月29日*)
+
+:::
+
+<Image src='/img/how-to/2.8.3_1_.png' width='700' alone />
+
+:::note
+
+**この機能をサポートする新規デバイス:**
+
+* FaceStation F2 FW 1.0.0以上、およびBioStar V2.8.6以上でサポートされます。
+
+* X-Station 2 FW 1.0.0以上、およびBioStar V2.8.11以上でサポートされます。
+
+:::
+
+## ドア状態に基づくAPBはどのように有効化しますか？
+
+1. ドア設定
+
+   * ドアセンサーが必要です。
+
+   * <Cmd>Use Sensor when Entry Confirmed APB enabled</Cmd> オプションを有効にしてください(デフォルトはオフ)。
+
+   <Image src='/img/how-to/apbdoorsensor_01.png' width='1000' alone />
+
+2. APBゾーン設定
+
+   アンチパスバック状態は<Cmd sid='zone.apbUseDoorSensor' product='2' />オプションに応じて、ドアごとのルールに従うことができます。
+
+   <Image src='/img/how-to/apbdoorsensor_02.png' width='1000' alone />
+
+## オプションを有効にする場合と無効にする場合では、動作はどのように異なりますか？
+
+**<Cmd>Use Sensor when Entry Confirmed APB enabled</Cmd> をオンにしたデバイス 1**
+
+ドアが開いて閉まるまでは、退室認証なしで再度認証してもAPBアラームは発生しません。
+
+<Image src='/img/how-to/apbdoorsensor_03.png' width='1000' alone />
+
+**<Cmd>Use Sensor when Entry Confirmed APB enabled</Cmd> をオフにしたデバイス 2**
+
+ドアが開いていなくてもAPBアラームが発生します。
+
+<Image src='/img/how-to/apbdoorsensor_04.png' width='1000' alone />

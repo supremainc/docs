@@ -1,0 +1,41 @@
+# Cómo habilitar la sincronización de grupos de usuarios en Active Directory
+
+La función de Active Directory es compatible a partir de la versión 2.7.5 de BioStar 2.
+
+Además, con BioStar 2 versión 2.7.8, a diferencia de las versiones anteriores de BioStar 2 versión 2.7.8, ahora los usuarios pueden sincronizar de forma selectiva la información de los usuarios a través de la sección <Cmd sid='common.permission.module.userGroup' product='2' />.
+
+Vaya a <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.activeDirectory' product='2' />. Puede configurar <Cmd sid='common.activeDirectory' product='2' /> con la siguiente pantalla.
+
+El área marcada con un recuadro rojo <Cmd sid='common.permission.module.userGroup' product='2' /> se agregó a partir de la versión 2.7.8 de BioStar 2.
+
+<Image src='/img/how-to/active_directory_01.png' width='1000' alone />
+
+El valor inicial es **Inactivo**, lo que sincroniza a todos los usuarios.
+
+Una vez que mueva la barra a **Activo**, BioStar 2 sincronizará a los usuarios según la configuración de <Cmd sid='settings.activeDirectory.userGroupBaseDN' product='2' /> y <Cmd sid='common.permission.module.userGroup' product='2' />.
+
+<Image src='/img/how-to/active_directory_02.png' width='1000' alone />
+
+## DN Base Grupo Usuarios
+
+Cuando haga clic en el botón <Cmd sid='settings.activeDirectory.pullUserGroup' product='2' /> después de ingresar el valor, se importará la información del grupo de usuarios del servidor de AD.
+
+:::info
+
+Valor inicial <Cmd sid='common.none' product='2' /> antes de hacer clic en el botón.
+
+:::
+
+## Grupo usuario
+
+* Si se selecciona <Cmd sid='common.permission.module.userGroup' product='2' />, se habilita el botón <Cmd sid='button.update' product='2' />.
+
+* La información se guarda una vez que haga clic en <Cmd sid='button.update' product='2' />. Si la información del grupo de usuarios no se actualiza al menos una vez, aparecerá un error cuando el usuario intente sincronizar.
+
+* Si se selecciona <Cmd sid='settings.activeDirectory.pullUserGroup' product='2' /> nuevamente, se restablece la configuración existente de grupo de usuarios.
+
+:::info
+
+La información de grupo de usuarios en AD no se muestra en BioStar.
+
+:::

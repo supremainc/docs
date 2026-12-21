@@ -1,0 +1,33 @@
+# Active DirectoryアカウントによるBioStar 2ログインのサポート
+
+単一のディレクトリでユーザーと管理者権限を管理したいという市場のニーズに合わせ、SupremaはBioStar 2.8.16から、Active DirectoryアカウントでBioStar 2にログインできるよう機能を強化しました。
+
+:::info
+
+BioStar 2のActive Directory連携を初めて利用する場合は、以下のドキュメントを参照してください。
+
+* [How To Configure Active Directory in BioStar 2](https://support.supremainc.com/en/support/solutions/articles/24000044140)
+
+* [How To Confirm Active Directory Information](https://support.supremainc.com/en/support/solutions/articles/24000041940) 
+
+:::
+
+## "BioStar 2ログインに使用" を有効にする方法
+
+<Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.activeDirectory' product='2' /> → **Active Directory サーバー**へ移動してください。
+
+<Image src='/img/how-to/2.8.16-7-1.png' width='350' alone />
+
+## 注意事項
+
+1. BioStar 2に同期されたActive Directoryユーザーのみログインでき、該当ユーザーにはオペレーターレベルを設定する必要があります。
+
+2. Active Directoryと同期する際、BioStar 2で使用中のログインIDと同じログインIDを持つActive Directoryユーザー、またはIDが**1**のユーザーは除外されます。
+
+3. ユーザーID 1（管理者）を除き、オペレーターレベルに関係なく、ユーザー詳細ページにログインID/パスワードの入力欄が表示されません。
+
+   例:
+
+   <Image src='/img/how-to/active_directory_account_use_for_biostar_2.jpg' width='800' alone />
+
+4. Active Directoryサーバーでシステム障害などの問題が発生した場合は、ユーザーID **1（管理者）**でログインしてBioStar 2を使用できます。

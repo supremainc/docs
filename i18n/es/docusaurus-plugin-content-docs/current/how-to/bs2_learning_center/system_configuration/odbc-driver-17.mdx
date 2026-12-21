@@ -1,0 +1,77 @@
+# Compatibilidad con Microsoft ODBC Driver 17 for SQL Server (a partir de BioStar 2 v2.9.9)
+
+## Resúmen
+
+A partir de BioStar 2 v2.9.9, BioStar 2 es compatible con el **Microsoft ODBC Driver 17 for SQL Server** para conectarse a MS SQL mediante autenticación de Windows.
+
+Para saber cómo configurar la autenticación de Windows para MS SQL, consulte el siguiente artículo.
+
+* [Supports Windows Authentication for MS SQL Database Server Connections](https://support.supremainc.com/en/support/solutions/articles/24000053794--biostar-2-supports-windows-authentication-for-ms-sql-database-server-connections)
+
+:::info
+
+Por lo tanto, si instaló MS SQL con autenticación de Windows, pero no instaló también **Microsoft ODBC Driver 17 for SQL Server**, al intentar instalar BioStar 2 con MS SQL verá la **ventana emergente de advertencia específica** en la ventana emergente de instalación de BioStar 2.
+
+BioStar 2 v2.9.9 o superior solo es compatible con la versión **17** de Microsoft ODBC Driver, como 17.10.6 o 17.10.4.1.
+
+:::
+
+Para revisar los escenarios detallados, consulte el siguiente contenido.
+
+### Cómo verificar
+
+Puede verificar si **Microsoft ODBC Driver 17 for SQL Server** está instalado o no; para ello, vaya a **Configuración** → **Aplicaciones y características** en Windows del equipo en el que instalará el servidor de BioStar 2.
+
+<Image src='/img/how-to/odbc1.png' width='800' alone />
+
+### Cómo instalar
+
+Si **Microsoft ODBC Driver 17 for SQL Server** aún no se ha instalado, puede descargarlo e instalarlo desde el [siguiente enlace](https://learn.microsoft.com/en-us/sql/connect/odbc/windows/release-notes-odbc-sql-server-windows?view=sql-server-ver16#previous-releases).
+
+## Escenarios de instalación
+
+### Instalación normal
+
+Si **Microsoft ODBC Driver 17 for SQL Server** se instaló previamente, no aparecerá ninguna ventana emergente de advertencia adicional, incluso si selecciona la opción **MSSQL Windows auth** en la ventana emergente de instalación de BioStar 2. Por lo tanto, puede instalar BioStar 2 sin problemas.
+
+<Image src='/img/how-to/odbc2.png' width='500' alone />
+
+Puede verificar si **Microsoft ODBC Driver 17 for SQL Server** está instalado o no; para ello, vaya a **Configuración** → **Aplicaciones y características** en Windows del equipo en el que instalará el servidor de BioStar 2.
+
+<Image src='/img/how-to/odbc3.png' width='800' alone />
+
+### Advertencia de instalación
+
+Dos situaciones pueden activar una advertencia durante la instalación:
+
+1. Controlador no instalado:
+
+   Si Microsoft ODBC Driver 17 for SQL Server no se instaló previamente, verá la siguiente ventana emergente de advertencia al marcar la casilla **MSSQL Windows auth** en la ventana emergente de instalación de BioStar 2.
+
+   * Aparece una ventana emergente de advertencia en la ventana emergente de instalación de BioStar 2
+
+     <Image src='/img/how-to/odbc4.png' width='500' alone />
+
+   * **Microsoft ODBC Driver 17 for SQL Server** no instalado
+
+     <Image src='/img/how-to/odbc5.png' width='900' alone />
+
+2. Versión incorrecta instalada:
+
+   Si Microsoft ODBC Driver for SQL Server se instaló previamente, pero no es la versión 17, verá la siguiente ventana emergente de advertencia al marcar la casilla **MSSQL Windows auth** en la ventana emergente de instalación de BioStar 2.
+
+   * Aparece una ventana emergente de advertencia en la ventana emergente de instalación de BioStar 2
+
+     <Image src='/img/how-to/odbc6.png' width='500' alone />
+
+   * Se instaló **Microsoft ODBC Driver for SQL Server**, pero no es la versión 17
+
+     <Image src='/img/how-to/odbc7.png' width='1000' alone />
+
+## Resúmen
+
+**Antes de instalar BioStar 2:**
+
+* Confirme que **Microsoft ODBC Driver 17 for SQL Server** esté instalado en su servidor.
+
+* De lo contrario, descargue e instale la versión correcta de Microsoft.

@@ -1,0 +1,67 @@
+# 장치 일괄 편집하기
+
+출입 통제와 근태에 사용하는 장치를 관리해야 하는 상황은 늘 발생합니다. 네트워크 환경이 바뀌었거나, 특정 사용자에게 장치 자체를 제어할 권한을 부여해야 할 수도 있습니다. BioStar 2는 관리자의 작업을 최소화하기 위해 장치의 일부 기능을 일괄 편집하는 기능을 제공합니다.
+
+## 일괄 편집 메뉴로 이동하기
+
+1. 편집할 장치를 선택하세요.
+
+   <Image src='/img/how-to/batch_edit1.png' width='800' alone />
+
+1. <Cmd sid='button.batchEdit' product='2' /> 버튼을 클릭하세요.
+
+   <Image src='/img/how-to/batch_edit2.png' width='800' alone />
+
+1. 편집할 수 있는 모든 옵션이 표시된 화면이 나타납니다.
+
+   <Image src='/img/how-to/batch_edit3.png' width='700' alone />
+
+1. 옵션을 수정하려면 연필 모양 아이콘을 클릭하고 값을 변경하세요.
+
+   <Image src='/img/how-to/batch_edit4.png' width='700' alone />
+
+1. 설정을 변경한 후 <Cmd sid='button.apply' product='2' /> 버튼을 클릭하세요.
+
+   <Image src='/img/how-to/batch_edit5.png' width='700' alone />
+
+## 일괄 수정할 수 있는 옵션
+
+* <Cmd sid='device.info.useDhcp' product='2' />: 장치가 DHCP 서버에서 주소를 받을지, 고정 IP를 수동으로 할당할지 설정합니다.
+
+* <Cmd sid='device.info.useServerMatching' product='2' />: 사용자 데이터를 서버에 저장한 후 서버에서 인증 매칭을 수행하도록 설정합니다.
+
+* <Cmd sid='settings.account.menu.fullAccess' product='2' />: 장치가 모든 인증을 허용할지, 출입 그룹 설정에 따라 작동할지 설정합니다.
+
+* <Cmd sid='device.info.timeZone' product='2' />: 장치의 시간대를 설정합니다.
+
+* <Cmd sid='common.dst' product='2' />: 장치 시간에 일광 절약 시간을 적용하도록 설정합니다.
+
+* <Cmd sid='common.smartCardLayout' product='2' />: BioStar 2에서 발급한 스마트 카드를 읽을 때 사용할 장치의 스마트 카드 레이아웃을 설정합니다.
+
+* <Cmd sid='device.info.subnetMask' product='2' />: 장치의 서브넷 마스크를 설정합니다.
+
+* <Cmd sid='device.info.gateway' product='2' />: 장치의 게이트웨이 주소를 설정합니다.
+
+* <Cmd sid='device.info.matchingTimeout' product='2' />: 장치가 스캔한 지문 템플릿을 저장된 템플릿과 매칭하는 최대 시간을 설정합니다.
+
+* <Cmd sid='device.info.devicePort' product='2' />: <Cmd sid='common.server' product='2' /> → <Cmd sid='common.device' product='2' /> 연결을 사용할 때 통신에 사용할 포트를 설정합니다.
+
+* <Cmd sid='device.info.connectionMode' product='2' />: 연결 방향을 <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' /> 또는 <Cmd sid='common.server' product='2' /> → <Cmd sid='common.device' product='2' />로 설정합니다.
+
+* <Cmd sid='device.info.serverIP' product='2' />: <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' /> 모드로 설정했을 때 장치가 연결을 시도할 서버 주소를 설정합니다.
+
+* <Cmd sid='device.info.rs485' product='2' />: 장치의 RS-485 모드를 마스터, 기본, 슬레이브 중 하나로 설정합니다.
+
+* <Cmd sid='device.info.baudRate' product='2' />: RS-485로 통신할 때 사용할 전송 속도를 설정합니다.
+
+* <Cmd sid='device.info.administrator' product='2' />: 장치에서 관리자 권한을 가질 사용자를 설정합니다.
+
+* <Cmd sid='device.info.useScreenSaver' product='2' />: 장치에서 화면보호기를 사용하도록 설정합니다.
+
+* <Cmd sid='device.thermal.useThermalCamera' product='2' />: 장치에서 열화상 카메라를 사용할지 설정합니다.
+
+* <Cmd sid='device.thermal.temp' product='2' />: 사용자에게서 측정한 온도의 기준값을 설정합니다.
+
+* <Cmd sid='device.thermal.compensationtemp' product='2' />: 사용자에게서 측정한 온도의 보정값을 설정합니다.
+
+* <Cmd sid='device.thermal.mode' product='2' />: 인증 시 열화상 상태와 마스크 확인 옵션을 확인하도록 설정합니다.

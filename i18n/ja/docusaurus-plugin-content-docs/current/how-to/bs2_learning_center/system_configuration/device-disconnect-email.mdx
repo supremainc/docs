@@ -1,0 +1,31 @@
+# デバイスの接続が切断された場合にメールを送信
+
+BioStar 2.5.0以降では、デバイスの接続解除が検知された場合にメールを送信するように設定できます。デバイスの接続が切断されると、設定した受信者にメールが送信されます。
+
+<Cmd sid='setting.setting' product='2' /> → <Cmd sid='device.info.triggerNAction' product='2' />に移動してください。
+
+<Image src='/img/how-to/2x_sc_email_1.png' width='900' alone />
+
+該当するデバイスを選択してください。次に、<Cmd sid='eventType.4095' product='2' />と**BioStar**のチェックボックスを選択してください。
+
+<Image src='/img/how-to/2x_sc_email_2.png' width='1000' alone />
+
+<IcSet2/>アイコンをクリックして、メールサーバー情報を設定してください。次に、メールサーバー情報を入力してください。
+
+<Image src='/img/how-to/2x_sc_email_3.png' width='1000' alone />
+
+SMTPオプションの設定は、以下のスクリーンショットを参照してください。
+
+SMTP を設定します。設定方法が分からない場合は、次のドキュメントを参照してください。
+
+[How to Configure SMTP and Test the Recipient Address](https://support.supremainc.com/en/support/solutions/articles/24000081661--biostar-2-how-to-configure-smtp-and-test-the-recipient-address) ドキュメント
+
+<Image src='/img/how-to/device_disconnection_alert_smtp_setting.jpg' width='500' alone />
+
+受信者を追加し、<Cmd sid='button.apply' product='2' />ボタンをクリックしてください。
+
+<Image src='/img/how-to/device_disconnection_email_setting.jpg' width='400' alone />
+
+デバイスの接続が切断されると、追加した受信者に件名が**\[BioStar Alert\] Device Disconnection Detected**のメールが送信されます。
+
+<Image src='/img/how-to/device_disconnection_alert.jpg' width='400' alone />

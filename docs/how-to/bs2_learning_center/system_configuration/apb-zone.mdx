@@ -1,0 +1,91 @@
+# 안티패스백(APB) 구역은 어떻게 설정하나요?
+
+## 로컬 안티패스백 구역 설정
+
+로컬 안티패스백에는 AC 라이선스가 필요하지 않습니다. 아래 단계에 따라 로컬 APB를 설정하세요.
+
+1. <Cmd sid='common.gnb.device' product='2' /> 메뉴에서 BioStar 2에 마스터 장치를 추가하세요.
+
+1. <Cmd sid='common.gnb.device' product='2' /> 메뉴에서 RS-485 연결로 마스터 장치에 슬레이브 장치를 추가하세요.
+
+   :::info
+
+   마스터 장치와 슬레이브 장치를 추가하는 방법은 [장치 추가 방법](add-devices)을 참고하세요. 
+
+   :::
+
+1. <Cmd sid='common.gnb.door' product='2' /> 메뉴를 클릭하세요.
+
+1. <Cmd sid='button.func.addDoor' product='2' />를 클릭하세요.
+
+1. <Cmd sid='door.entryDevice' product='2' />를 선택하세요.
+
+1. <Cmd sid='door.exitDevice' product='2' />를 선택하세요.
+
+   :::info
+
+   퇴실 장치를 추가하면 안티패스백 탭이 나타납니다.
+
+   :::
+
+1. 필요에 따라 <Cmd sid='common.doorRelay' product='2' />, <Cmd sid='door.exitButton' product='2' />, <Cmd sid='door.doorSensor' product='2' />를 설정하세요.
+
+1. <Cmd sid='door.antiPassBack' product='2' /> 탭에서 유형을 **하드**로 선택하세요.
+
+   :::info
+
+   소프트 안티패스백은 안티패스백 위반 시 로그를 기록하지만 사용자의 출입은 허용합니다.
+
+   하드 안티패스백은 안티패스백 위반 시 로그를 기록하고 사용자의 출입을 허용하지 않습니다.
+
+   :::
+
+1. <Cmd sid='door.resetTime' product='2' />에서 안티패스백 위반이 초기화될 시간(분 단위)을 설정하세요.
+
+1. <Cmd sid='button.apply' product='2' />을 클릭해 설정을 적용하세요.
+
+   <Image src='/img/how-to/2xsc_local_anti_passback_zone_001.png' width='1000' alone />
+
+## 안티패스백 구역 설정
+
+시작하기 전에 라이선스 활성화 상태를 확인하세요. Standard 에디션이 활성화되어 있으면 아래와 같이 왼쪽 메뉴 버튼에서 **구역** 탭을 볼 수 있습니다.
+
+<Image src='/img/how-to/65.png' width='800' alone />
+
+1. **구역 추가**를 클릭하고 <Cmd sid='zone.antiPassback' product='2' />을 선택한 뒤 <Cmd sid='button.apply' product='2' />을 클릭하세요.
+
+   <Image src='/img/how-to/66.png' width='700' alone />
+
+1. APB 구역의 이름을 입력하고 원하는 대로 설정하세요. APB 규칙을 위반한 사용자를 차단하려면 유형을 <Cmd sid='door.apbType.hard' product='2' />으로 설정하고 <Cmd sid='door.resetTime' product='2' />이 예상 차단 시간보다 짧지 않은지 확인하세요. 그리고 <Cmd sid='zone.entryDevices' product='2' />와 <Cmd sid='zone.exitDevices' product='2' />를 설정하세요.
+
+   <Image src='/img/how-to/sc_zone_apb.png' width='900' alone />
+
+   :::info
+
+   * 이더넷 기반 구역에서는 <Cmd sid='zone.globalZone' product='2' />에서 <Cmd sid='zone.globalZone.global' product='2' />을 선택하세요. 서버가 마스터 장치가 되어 안티패스백을 판단합니다. 
+
+   * <Cmd sid='zone.globalZone.global' product='2' /> 모드를 선택하면 네트워크 장애 시 동작을 선택할 수 있습니다.
+
+      * 장치가 서버와 통신할 수 없으면 설정한 동작에 따라 작동합니다.
+
+      * 자세한 내용은 관리자 매뉴얼(도움말 메뉴)을 참고하세요.
+
+   :::
+
+1. 필요하면 장치 릴레이를 사용해 알람 소리를 내도록 동작을 설정하세요.
+
+   <Image src='/img/how-to/68.png' width='500' alone />
+
+1. APB 규칙과 관계없이 APB 구역의 출입문을 출입할 수 있는 APB 항시 통과 그룹을 설정하세요. 현장에서 편리하게 수정하고 조정할 수 있도록 관리자 사용자에게 사용하는 것이 좋습니다.
+
+   <Image src='/img/how-to/69.png' width='600' alone />
+
+1. 설정을 마친 뒤 APB를 테스트하고 모니터링에서 경보와 구역 상태를 확인하세요.
+
+   <Image src='/img/how-to/70.png' width='800' alone />
+
+## 동영상 데모
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/apb.mp4" type="video/mp4" />
+</video>

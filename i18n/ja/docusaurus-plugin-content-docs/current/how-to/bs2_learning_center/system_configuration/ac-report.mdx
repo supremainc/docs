@@ -1,0 +1,274 @@
+# レポート
+
+## アクセス制御（AC）レポートの作成方法
+
+BioStar 2のバージョン2.9.3から、アクセス制御（AC）レポートを作成できます。
+
+アクセス制御（AC）レポートには、BioStar 2ソフトウェアに登録されたユーザー情報とイベントログが含まれます。これにより、BioStar 2ソフトウェアに表示される現場情報を提供し、参照用レポートを作成できます。
+
+<Cmd sid='reportApp.report' product='2' /> メニューは、メニューバーの左下にあります。 <Cmd sid='reportApp.report' product='2' /> メニューは、<Cmd sid='reportApp.savedReports' product='2' /> → <Cmd sid='reportApp.user' product='2' /> → <Cmd sid='reportApp.event' product='2' />で構成されます。
+
+<Image src='/img/how-to/generate_access_control_ac_report_1.png' width='1000' alone />
+
+* 保存済みレポート
+
+  * 毎週または毎月作成する必要があるレポートがあり、テンプレートを毎回新しく作成したくない場合は、保存済みレポート機能を使用してください。
+
+  * 保存済みレポートでは、作成済みのレポート自体は保存されません。テンプレート形式のみが保存されます。たとえば、デバイス別ユーザーの月次/週次レポートを作成するには、テンプレートを設定した後、保存済みレポート機能で再利用できます。月曜日にレポートテンプレートを設定し、月曜日時点ではデバイスにユーザーが50人しかいなかったとしても、木曜日に同じテンプレートを使用すれば最新情報が表示されます。月曜日以降に一部のユーザーが削除または追加された場合でも、保存済みテンプレートを基に最新の結果が表示されます。
+
+* ユーザー：ユーザー情報
+
+  * 特定のユーザーまたはユーザーグループを選択して、一覧できるレポートを作成します。
+
+  * 列設定には、リスト番号、ユーザーID、ユーザー名、メール、ユーザーグループ、アクセスグループ、状態、期間、オペレーターレベル、部署、役職、電話番号が含まれます。
+
+* ユーザー：デバイス別ユーザー
+
+  * 現場に複数のデバイスがあり、デバイスごとに割り当てられたユーザーが異なる場合に便利な機能です。
+
+  * デバイスごとに割り当てられたユーザーを確認できます。
+
+* ユーザー：ユーザー詳細情報
+
+  * 特定のユーザーまたはユーザーグループを選択して、情報をまとめて確認します。
+
+  * ユーザーのプロフィール画像を含めるかどうかを選択できます。
+
+  * ユーザー詳細情報には、ユーザーグループ、役職、部署、メール、電話番号、状態、期間、オペレーターレベル、ログインID、ユーザーIP、アクセスグループが含まれます。
+
+  * ユーザー詳細情報レポートは、PDFまたはCSVファイル形式でエクスポートして印刷できます。
+
+* ユーザー：ユーザー写真ギャラリー
+
+  * ユーザーまたはユーザーグループを選択して、選択したユーザーおよびユーザーグループの写真一覧を作成します。
+
+* ユーザー: クレデンシャル未登録ユーザー
+
+  * 特定のクレデンシャルを追加する必要があるユーザーを探すには、カード、指紋、PIN、顔から選択して、そのクレデンシャルがないユーザーを確認できます。クレデンシャルは複数を同時に選択できます。
+
+* ユーザー: ユーザー別プライベート認証モード
+
+  * 通常、すべてのユーザーに <Cmd sid='user.authMode.privateMode' product='2' /> が設定されているわけではありません。このレポートメニューで <Cmd sid='user.authMode.privateMode' product='2' /> が有効になっているユーザーを確認できます。
+
+* ユーザー: ユーザー別クレデンシャル数
+
+  * ユーザーのクレデンシャル情報全体に関するレポートが必要な場合は、この機能を使用してください。
+
+  * レポートには、ユーザーのPINデータの有無、登録済みカード数、指紋数、顔数が表示されます。
+
+* ユーザー: 全カード
+
+  * BioStar 2 に登録されているすべてのユーザーのカード情報を確認するには、このメニューを使用してください。カードタイプは、CSN、Wiegand、Secure Credential、Access on Card、CSN Mobile、Wiegand Mobile、QR、BioStar 2 QR から検索できます。
+
+  * 割り当て済みのカードのみを表示するか、BioStar 2ソフトウェアのユーザーのすべてのカードを表示するように検索を設定できます。
+
+* ユーザー: 未割り当てカード
+
+  * BioStar 2ソフトウェアに登録されているものの、特定のユーザーに割り当てられていないカードです。
+
+* ユーザー: 使用停止されたカード
+
+  * BioStar 2の使用停止されたカード一覧です。
+
+* ユーザー: 期限切れのユーザー
+
+  * BioStar 2ソフトウェアではユーザーごとに特定期間を設定でき、ユーザーに設定した期間が満了すると、そのユーザーがレポートのこの項目に表示されます。
+
+* ユーザー: X日以内に期限切れ予定のユーザー
+
+  * ユーザーごとに設定された期間を一つひとつ確認するのは、容易ではありません。この作業を容易にするため、X日以内に期限切れ予定のユーザー機能を使用すると、期間設定を変更する必要があるユーザーをすばやく確認できます。
+
+  * X日の値を設定できます。 Xの値は0未満、または365を超える値にはできません。
+
+* ユーザー: 直近Xか月間の長期未入退室ユーザー 
+
+  * 長期未入退室ユーザーとは、デバイスメニューにあるBioStar 2ソフトウェアに接続されたデバイスで認証していないユーザーを指します。 Xか月間、入退室管理装置での認証履歴がないユーザーは、長期未入室ユーザーになります。
+
+  * 最近の認証履歴がないユーザーを確認するには、この機能を使用して最新の状態を把握してください。 
+
+  * X の値は 1 未満または 60 を超えることはできません。
+
+* ユーザー：非アクティブユーザー
+
+  * 以前はこの BioStar 2 ソフトウェアへのアクセス権限がありましたが、現在は失われたユーザーを追跡できます。 
+
+* イベント：カスタムレポート
+
+  * カスタムレポートを使用すると、選択したイベントを基準にレポートをカスタマイズできます。たとえば、エリア状態を重視し、それに特化したレポートが必要な場合は、エリア分類に移動して APB、スケジュール施錠/解錠、侵入警報、インターロック、召集、在室人数制限を選択してください。
+
+  * カスタムレポートで選択できるイベントは次のとおりです。
+
+1. 入退室
+
+   * 許可
+
+   * 拒否
+
+   * 脅迫
+
+   * ドア
+
+   * エレベーター
+
+2. デバイス
+
+   * ユーザー同期成功
+
+   * ユーザー同期失敗
+
+   * 状態
+
+   * 通信
+
+3. アラーム
+
+   * アラーム
+
+   * アラーム解除
+
+   * 入力
+
+   * リレー
+
+   * タンパー
+
+   * 動作
+
+4. エリア
+
+   * APB
+
+   * スケジュールロック/開放
+
+   * 侵入警報
+
+   * インターロック、召集
+
+   * 在室人数制限
+
+5. ビデオ
+
+   * ビデオ
+
+:::caution
+
+各レポートページには <Cmd sid='reportApp.saveReport' product='2' /> → <Cmd sid='reportApp.export' product='2' /> → <Cmd sid='reportApp.print' product='2' /> → <Cmd sid='reportApp.columnSetting' product='2' />があります。
+
+:::
+
+<Image src='/img/how-to/generate_access_control_ac_report_2.png' width='1000' alone />
+
+* <Cmd sid='menu.columnSetting' product='2' />: リスト番号、ユーザーID、ユーザー名、メール、ユーザーグループ、アクセスグループ、ステータス、期間、オペレーターレベル、部署、役職、電話番号が含まれます。
+
+* <Cmd sid='reportApp.saveReport' product='2' />: 選択したユーザーまたはユーザーグループのテンプレートを、列設定データとともに保存します。
+
+* <Cmd sid='reportApp.export' product='2' />: レポートを PDF または CSV 形式でエクスポートできます。
+
+<Image src='/img/how-to/generate_access_control_ac_report_3.png' width='600' alone />
+
+<Cmd sid='reportApp.dynamic' product='2' />期間を設定して作成したカスタムレポートを自動的に生成するようにスケジュールを構成できます。<Cmd sid='reportApp.schedulePageTitle' product='2' />を使用するには **BioStar 2 管理者ログイン**が必要です。
+
+レポートを自動生成するには、<Cmd sid='reportApp.dynamic' product='2' /> タイプのレポートを作成して保存する必要があります。
+
+### 動的レポートを作成する
+
+1. <Cmd sid='common.gnb.report' product='2' /> → <Cmd sid='common.event' product='2' /> → <Cmd sid='reportApp.customReport' product='2' />に移動してください。
+
+   <Image src='/img/how-to/generate_access_control_ac_report_4.png' width='250' alone />
+
+2. イベントを確認して選択してください。
+
+   <Image src='/img/how-to/generate_access_control_ac_report_5.png' width='900' alone />
+
+3. <Cmd sid='reportApp.dynamic' product='2' />を選択し、期間を指定してください。
+
+   <Image src='/img/how-to/generate_access_control_ac_report_6.png' width='450' alone />
+
+4. フィルターと列を適切に設定してください。
+
+   <Image src='/img/how-to/generate_access_control_ac_report_7.png' width='800' alone />
+
+5. レポート内容を確認した後、<Cmd sid='reportApp.saveReport' product='2' />をクリックして、フィルターを適用した動的レポートを保存してください。そうすることで、**自動生成スケジュール**でレポート情報を読み込めます。また、**次の手順に進むにはこの作業が必要です**。
+
+   <Image src='/img/how-to/generate_access_control_ac_report_8.png' width='1000' alone />
+
+6. 保存済みレポートで、保存したレポートを次のように確認できます。
+
+   <Image src='/img/how-to/generate_access_control_ac_report_9.png' width='250' alone />
+
+7. 自動生成されるレポートのタイトルを変更するには、保存済みレポートの名前を変更してください。
+
+   <Image src='/img/how-to/generate_access_control_ac_report_10.png' width='300' alone />
+
+### ファイル保存場所とBioStar 2ログイン情報の設定
+
+1. <Cmd sid='common.permission.module.setting' product='2' />をクリックしてください。
+
+2. 自動生成レポートの保存パスを直接入力してください。
+
+3. 管理者ログインIDとパスワードの項目に、BioStar 2管理者のログイン情報を入力してください。
+
+   :::info
+
+   入力しない場合は、ユーザーPCの **Documents\BioStar 2** に生成されます。
+
+   :::
+
+   <Image src='/img/how-to/generate_access_control_ac_report_11.png' width='1000' alone />
+
+### 自動生成スケジュールと形式の設定
+
+1. <Cmd sid='common.gnb.report' product='2' />の上部メニューバーで <Cmd sid='reportApp.mainMenu.schedule' product='2' />をクリックしてください。
+
+2. <Cmd sid='button.addSchedule' product='2' />をクリックして、自動生成レポートの設定を入力してください。
+
+   <Image src='/img/how-to/generate_access_control_ac_report_12.png' width='1000' alone />
+
+3. 手順1～6で保存したカスタムレポートを選択し、<Cmd sid='reportApp.frequency' product='2' /> → **毎日（生成時間を指定）**に設定してください。
+
+   :::info
+
+   毎週または毎月はサポートされていません。
+
+   :::
+
+   <Image src='/img/how-to/generate_access_control_ac_report_13.png' width='1000' alone />
+
+4. 一覧を確認してください。
+
+   <Image src='/img/how-to/generate_access_control_ac_report_14.png' width='1000' alone />
+
+:::info
+
+BioStar 2レポートの設定メニューは、以下のとおり主に自動生成レポート機能の設定に使用します。
+
+<Image src='/img/how-to/generate_access_control_ac_report_15.png' width='1000' alone />
+
+メニュー経路 **BioStar 2** → <Cmd sid='reportApp.report' product='2' /> → <Cmd sid='setting.setting' product='2' />でカスタム自動生成レポートを作成するには、<Cmd sid='reportApp.exportReportPath' product='2' />と**BioStar 2管理者ログイン**を設定する必要があります。カスタム自動生成レポートを使用しない予定であれば、これらの情報を入力して設定する必要はありません。
+
+<Image src='/img/how-to/2xtraining_custom_user_field_005.png' width='1000' alone />
+
+:::
+
+## よくある質問
+
+<details className='faqs'>
+<summary>**レポート機能で、BioStar 2ユーザー情報のユーザー定義フィールドはサポートされていますか？**</summary>
+
+残念ながら、レポートではユーザー定義フィールドはサポートされていません。
+
+</details>
+
+<details className='faqs'>
+<summary>**レポート機能で設定できる最大期間はどれくらいですか？**</summary>
+
+開始日時から終了日時まで、最大1年間の期間を設定できます。
+
+</details>
+
+<details className='faqs'>
+<summary>**自動生成スケジュールで定期レポートタイプはいつサポートされますか？**</summary>
+
+これに関する計画はまだありません。詳細については、Supremaの営業チームまたは現地代理店にお問い合わせください。
+
+</details>

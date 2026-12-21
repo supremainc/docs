@@ -1,0 +1,53 @@
+# RS485 모드(마스터, 장치 기본값, 슬레이브)
+
+이 문서에서는 BioStar 2에서 변경된 RS485 모드의 개념을 설명합니다.
+
+## RS-485 모드
+
+다음과 같이 세 가지 RS485 모드를 지원합니다.
+
+* **장치 기본값**: 장치 구성의 공장 출하 기본 상태입니다.
+
+* <Cmd sid='device.rs485.master' product='2' />: RS485로 슬레이브 장치를 검색하고 추가할 수 있습니다.
+
+* <Cmd sid='device.rs485.slave' product='2' />: RS485로 <Cmd sid='device.rs485.master' product='2' /> 장치에서 검색되고 추가될 수 있습니다.
+
+<div className='overflow-x'>
+
+| 모드 | TCP/IP 연결 | RS485 슬레이브 장치 검색 | 장치 매칭 |
+| :---: | :---: | :---: | :---: |
+| **장치 기본값** | O | X | O |
+| <Cmd sid='device.rs485.master' product='2' /> | O | O | O |
+| <Cmd sid='device.rs485.slave' product='2' /> | O | X | X |
+
+</div>
+
+:::info
+
+슬레이브 장치는 장치 매칭을 하지 않고, 입력받은 크리덴셜을 마스터 장치로 보낸 후 결과를 받아 표시등이나 LCD 화면에 보여 주기만 합니다.
+
+:::
+
+## 슬레이브 장치 추가
+
+1. RS485 모드를 <Cmd sid='device.rs485.master' product='2' />로 변경하세요.
+
+   <Image src='/img/how-to/102_01.png' width='800' alone />
+
+1. 장치 모드를 확인하세요. 장치 IP 주소 앞에 **M** 표시가 나타납니다.
+
+   <Image src='/img/how-to/102_02.png' width='200' alone />
+
+1. 마우스 커서를 마스터 장치로 옮긴 후 마우스 오른쪽 버튼을 클릭하세요.
+
+   <Image src='/img/how-to/102_04.png' width='300' alone />
+
+1. 검색된 슬레이브 장치가 목록에 나타나면 확인란을 선택하고 <Cmd sid='common.add' product='2' /> 버튼을 클릭하세요.
+
+   <Image src='/img/how-to/102_05.png' width='500' alone />
+
+:::info
+
+마스터 장치 1대에 최대 31대의 장치를 연결할 수 있지만, RS485로 연결할 수 있는 지문 장치는 최대 8대입니다. 사용자 수와 연결된 장치 수를 고려해 RS485로 연결하는 지문 장치 수를 최소화하는 것이 좋습니다. <Cmd sid='device.rs485.master' product='2' /> 장치로 사용하는 장치에 따라 매칭 속도가 느려질 수 있기 때문입니다.
+
+:::

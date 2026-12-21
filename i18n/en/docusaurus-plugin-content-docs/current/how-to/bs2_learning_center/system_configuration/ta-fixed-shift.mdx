@@ -1,0 +1,143 @@
+# How to create T&A settings for organizations with fixed shift
+
+A fixed shift is a shift when the employee works a defined number of hours for a particular time schedule.
+
+:::note
+
+**Employee Scheduling Example: Company A**
+
+* <Cmd sid='shift.dayStartTime' product='2' />: 05:00
+
+* <Cmd sid='timeCard.workTime' product='2' />: Monday to Friday 08:00 to 17:00.
+
+* <Cmd sid='rule.overtime' product='2' />: 17:00 to 23:59 (worktime will be normal worktime multiply by 2).
+
+* **Lunchtime**: 12:00 to 13:00 (Automatically deducts one (1) hour from worktime).
+
+* <Cmd sid='shift.breakTime' product='2' />: Employees are to punch IN/OUT to record their break time.
+
+* <Cmd sid='shift.grace' product='2' />: Employees have 15 minutes grace when checking IN and checking OUT.
+
+* <Cmd sid='shift.rounding' product='2' />: All worktimes are rounded to 1 min.
+
+* <Cmd sid='reportHeader.punchType' product='2' />: Worktime will be calculated based on the first and last punch.
+
+:::
+
+## Employee Scheduling Example: Company A
+
+1. Go to <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → **Pay code** and create pay code.
+
+   :::info
+
+   The term **Pay Code** has been changed to <Cmd sid='tab.payCode' product='2' /> in recent versions of BioStar 2. 
+
+   :::
+
+   Before we start designing a schedule plan for this work schedule, we need to check what types of pay code we need to create. Pay codes are used in attendance management and overtime management to specify at what rate employees' worktime should be calculated for different categories of time worked. If you set time rate as 2, BioStar will double the worktime, if you set time rate as 3, the worktime will be normal worktime multiply by 3.
+
+   For company A, administrator need to create and assign the following pay codes;
+
+   | Time Code Name | Time Code Type | Time Rate | Color | Option |
+   | --- | --- | --- | --- | --- |
+   | Regular | Attendance Management | 1 | Red | \- |
+   | Overtime Double | Overtime | 2 | Yellow | \- |
+   | Sick Leave | Leave Management | 1 | \- | Worked |
+
+   <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_1.png' width='1000' alone />
+
+   :::info
+
+   There are two options for Leave Management; Worked and Not Worked.
+
+   * Worked Leave is time off from work that employees can use without losing worktime. 
+
+   * Not Worked is time off from work that employees can use while losing worktime. 
+
+   :::
+
+2. Go to <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.shift' product='2' /> and create shift.
+
+   :::info
+
+   Shift types are used to distinguish whether the worktime is fixed or allow employees to alter workday start and finish times.
+
+   :::
+
+3. Set Type as <Cmd sid='shift.type.fixed' product='2' />, Day start time as **05:00** and allow <Cmd sid='rule.firstInLastOut' product='2' /> option.
+
+   <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_2.jpg' width='800' alone />
+
+   :::info
+
+   * Company A have traditional work arrangements which is fixed from 8am to 5pm.
+
+   * The daily 24 hour schedules cycles from this day start time.
+
+   * The first and last event of the day will be considered as <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' /> and <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' />. This option is beneficial for devices without T&A keys.
+
+   :::
+
+4. Go to <Cmd sid='shift.timeSegment' product='2' /> and click <Cmd sid='common.add' product='2' /> to add work schedule.
+
+5. Select a <Cmd sid='report.regular' product='2' /> pay code from a drop down list and set <Cmd sid='shift.startTime' product='2' /> to 08:00 and <Cmd sid='shift.endTime' product='2' /> to 17:00. Set **Min Duration** to 04:00 and <Cmd sid='shift.mealDeduction' product='2' /> to 01:00.
+
+   <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_3.jpg' width='1000' alone />
+
+   :::info
+
+   * Click **Select** button to display list of pay code that is assignable to work schedule. BioStar 2 only allows you to select one <Cmd sid='payCode.countAsAttendance' product='2' /> type of pay code per shift. 
+
+   * Grace allows employee can be late for 15 minutes while still getting credit from working the full shift.
+
+   * When employees do not meet minimum duration, their attendance result will be <Cmd sid='TA_EXCEPTION_2' product='2' />.
+
+   * The minimum period for meal will be 1 hour (60 minutes) which will be automatically deducted from total worktime, regardless of whether the full 1 hour (60 minutes) is taken or not.
+
+   :::
+
+6. Go to <Cmd sid='shift.timeSegment' product='2' /> and click <Cmd sid='common.add' product='2' /> to add work schedule.
+
+7. Select a **Overtime double** pay code from a drop down list and set <Cmd sid='shift.startTime' product='2' /> to 17:00 and <Cmd sid='shift.endTime' product='2' /> to 23:59.
+
+   <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_4.jpg' width='1000' alone />
+
+8. Go to <Cmd sid='shift.rounding' product='2' /> and set shift unit (min) as **1**.
+
+   * Rounding means that worktime are rounded to a specific minutes intervals. We highly recommend using a unit that is even fraction of an hour such as ½ hour (30 minutes) or ¼ hour (15 minutes).
+
+   * The point specifies the threshold for rounding up versus rounding down.
+
+9. Go to <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.scheduleTemplate' product='2' /> and set type as <Cmd sid='scheduleTemplate.type.weekly' product='2' />.
+
+   * Schedule template allows you to assign a permanent schedule cycle.
+
+   * <Cmd sid='scheduleTemplate.type.daily' product='2' />: Use to assign a schedule for specific number of days (Maximum 31 days).
+
+10. Drag down the schedule into Monday and click <Cmd sid='scheduleTemplate.copyAll' product='2' /> button to copy the schedules. Delete schedule from Saturday and Sunday.
+
+    <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_5.png' width='1000' alone />
+
+11. Go to <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='ta.schedule' product='2' /> and create new schedule.
+
+12. Select a <Cmd sid='tab.scheduleTemplate' product='2' /> from a drop down list and click the date on the calendar on which you want the schedule change to start and end. The schedule will take effect from the selected date forward.
+
+13. Assign employees into the schedule. Assign users individually or by user group.
+
+    <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_6.png' width='1000' alone />
+
+    :::info
+
+    * Holiday should be created from <Cmd sid='setting.setting' product='2' /> → <Cmd sid='schedule.schedule' product='2' /> → <Cmd sid='schedule.holiday' product='2' />. All holiday created from here will be automatically synchronized to Time Attendance.
+
+    * The employee will remain on the schedule cycle until you change or remove the schedule.
+
+    :::
+
+14. Go to **Time Attendance setting** and configure T&A devices.
+
+    * BioStar 2 will sync events logs of selected devices only.
+
+    * Refer to [How to Configure a T&A Device](ta-device-settings) to configure T&A keys for the device.
+
+    <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_7.png' width='1000' alone />

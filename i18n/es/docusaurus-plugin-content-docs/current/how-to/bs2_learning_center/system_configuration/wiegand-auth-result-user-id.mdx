@@ -1,0 +1,51 @@
+# Cómo configurar el resultado de autenticación Wiegand como ID de usuario
+
+A partir de BioStar 2.7.8, se agregó una opción para enviar el ID de usuario como resultado de la salida Wiegand.
+
+:::note
+
+**Lista de firmware compatible**
+
+* BioStation 2: 1.8.0 o posterior
+
+* BioStation A2: 1.7.0 o posterior
+
+* BioStation L2: 1.5.1 o posterior
+
+* BioEntry W2: 1.4.1 o posterior
+
+* FaceStation 2: 1.3.0 o posterior
+
+* BioEntry P2: 1.3.0 o posterior
+
+* BioLite N2: 1.2.0 o posterior
+
+* XPass 2: 1.1.0 o posterior
+
+* FaceLite 1.1.0 o posterior
+
+* FaceStation F2 1.0.0 o posterior
+
+* X-Station 2 1.0.0 o posterior
+
+:::
+
+<Image src='/img/how-to/wiegand_card_id.png' width='1000' alone />
+
+* En caso de Bypass o AoC con Smart Card, se muestra el ID de la tarjeta.
+
+* Secure Credential Card admite la salida del ID de usuario.
+
+* El dispositivo esclavo no puede configurar la opción.
+
+* La salida de ID de usuario es compatible tanto con el modo de ID numérico como con el modo de ID alfanumérico.
+
+* Cuando están habilitados tanto la salida del ID de usuario como Bypass, la salida Wiegand de la tarjeta funciona como ID de la tarjeta.
+
+Cuando la salida Wiegand se configura como ID de usuario, la salida se envía en valores hexadecimales del código ASCII, agrupados por 1 byte.
+
+Por ejemplo,
+
+* **ID numérico**: Cuando el ID de usuario es 1234, se envía 0x04.
+
+* **ID alfanumérico**: Cuando el ID de usuario es 1234, se envía 0x31 32 33 34.

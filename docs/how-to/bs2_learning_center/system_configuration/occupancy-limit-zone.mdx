@@ -1,0 +1,71 @@
+# 재실 인원 제한 구역 설정 방법
+
+**영향받는 제품 및 버전**
+
+* <Cmd sid='common.device' product='2' />:
+
+   * FaceStation 2 v1.5.0 이상
+
+   * FaceStation F2 v1.1.0 이상
+
+* **BioStar 2**: BioStar v2.8.11 이상
+
+재실 인원 제한 구역을 사용하면 관리자가 특정 장소의 인원 밀도를 관리하고 통제해 과밀을 방지하고 구역 상태를 모니터링할 수 있습니다. 이 기능을 사용해 COVID-19 방역 정책에 따라 실내 공간의 과밀을 막을 수 있습니다. 슈프리마의 재실 인원 제한 구역은 입실/퇴실 장치의 인증 기록을 바탕으로 제한된 인원만 입실할 수 있게 하고 그 이상은 입실을 제한하며, 구역 안의 재실 인원을 모니터링할 수 있게 합니다.
+
+:::caution
+
+* 재실 인원 제한 구역 기능을 사용하려면 BioStar 2 AC 라이선스가 필요합니다.
+
+* 라이선스에 대한 자세한 정보는 [Server License Specification](https://support.supremainc.com/en/support/solutions/articles/24000017584) 문서를 참고하세요.
+
+:::
+
+## 재실 인원 제한 구역 설정 방법
+
+아래 단계에 따라 재실 인원 제한 구역을 설정할 수 있습니다.
+
+1. **구역**으로 이동한 후 **구역 추가**를 클릭하세요.
+
+1. 새 구역을 만들려면 <Cmd sid='zone.occupancy.title' product='2' />을 선택하세요.
+
+   <Image src='/img/how-to/olzone_1.png' width='1000' alone />
+
+1. 구역 이름을 입력하고 구역을 구성할 장치를 선택하세요.
+
+   * 재실 인원 제한 구역은 FaceStation 2와 FaceStation F2만 지원합니다.
+
+      <Image src='/img/how-to/olzone_2.png' width='1000' alone />
+
+   * 재실 인원 제한 구역은 글로벌 모드만 지원합니다.
+
+      <Image src='/img/how-to/olzone_3.png' width='1000' alone />
+
+1. 제한 항목에 이 구역에 동시에 입실할 수 있는 인원 수를 입력하세요.
+
+   0부터 10,000까지 입력할 수 있습니다.
+
+   * **제한 0**: 인원 제한 없이 구역에 입실할 수 있습니다.
+
+      <Image src='/img/how-to/olzone_4.png' width='1000' alone />
+
+   * <Cmd sid='zone.occupancy.almostFull' product='2' />: 재실 인원이 제한 인원에 도달하기 전에 관리자에게 경보를 보내거나 이벤트 로그를 저장하도록 설정합니다.
+
+      * 경보는 2개까지 설정할 수 있으며 제한 값보다 작은 숫자를 입력해야 합니다. 각 경보의 값은 서로 달라야 합니다.
+
+      <Image src='/img/how-to/olzone_5.png' width='1000' alone />
+
+   * <Cmd sid='zone.occupancy.autoCountReset' product='2' />: 재실 인원을 자동으로 초기화할 시간을 설정합니다. 매일 설정한 시간에 재실 인원이 초기화됩니다.
+
+      <Image src='/img/how-to/olzone_6.png' width='1000' alone />
+
+   * <Cmd sid='zone.occupancy.networkFailureAction' product='2' />: 구역에 설정된 장치에 네트워크 오류가 발생했을 때 사용자의 입실 또는 퇴실을 허용할지 설정합니다. 입실 및 퇴실 허용으로 설정하면 장치의 네트워크 연결이 끊겼을 때 입실 제한이 중지되므로, 구역의 재실 인원이 제한 인원을 넘어도 구역에 입실할 수 있습니다.
+
+      <Image src='/img/how-to/olzone_7.png' width='1000' alone />
+
+1. 규칙과 관계없이 이 구역에 출입할 수 있어야 하는 사용자가 있다면 예외 그룹을 설정하세요.
+
+   <Image src='/img/how-to/olzone_8.png' width='1000' alone />
+
+## 동영상 시연
+
+<YouTube className='fit--content' videoId="wwkZZ2L53a4" />
