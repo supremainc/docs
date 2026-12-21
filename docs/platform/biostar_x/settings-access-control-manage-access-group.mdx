@@ -6,6 +6,8 @@ description: 출입 등급과 사용자 그룹 정보를 사용해 출입 그룹
 
 출입 등급과 사용자 그룹 정보를 사용해 출입 그룹을 설정하는 방법을 안내합니다. 출입 그룹은 출입문에 출입할 수 있는 권한을 설정하는 중요한 요소입니다. 출입 그룹을 설정하면 사용자가 출입문에 출입할 수 있는 권한을 관리할 수 있습니다.
 
+출입 그룹마다 인증에 성공했을 때 출입문을 열지 여부를 정할 수 있습니다. 같은 장치에서 출입하는 사용자와 근태 기록만 남기는 사용자를 함께 운영하려면 <DocLink inner='#access-group-type' />을 참고하세요.
+
 
 ## 시작하기 전에 {/* #beforeStart */}
 
@@ -16,6 +18,32 @@ description: 출입 등급과 사용자 그룹 정보를 사용해 출입 그룹
 * 층 등급을 설정하세요. 층 등급 등록에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-access-control-manage-floor-level' />를 참고하세요.
 
 * 사용자 그룹을 설정하세요. 사용자 그룹 등록에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/user-group-manage' />를 참고하세요.
+
+
+## 출입 그룹 유형 {/* #access-group-type */}
+
+출입 그룹 유형은 출입 그룹에 속한 사용자가 인증에 성공했을 때 출입문을 열지 여부를 정합니다. 출입 권한은 없지만 같은 장치에서 근태를 기록해야 하는 사용자가 있을 때 사용하세요. 별도의 근태 전용 장치는 필요하지 않습니다.
+
+예를 들어 연구동 출입문은 연구원만 출입할 수 있는 보안 구역이지만, 같은 건물에서 근무하는 지원 인력도 이 출입문의 장치에서 출퇴근을 기록해야 한다고 가정해 보겠습니다. 지원 인력 사용자 그룹을 <Cmd sid='accessGroup.authenticateOnly' /> 출입 그룹에 추가하면, 지원 인력이 인증할 때 출입문은 열리지 않고 근태 기록만 남습니다. 연구원은 같은 장치에서 이전처럼 인증 후 출입합니다. 새로 입사한 지원 인력은 지원 인력 사용자 그룹에 추가하기만 하면 같은 설정을 적용할 수 있습니다.
+
+<div className='col2-2-8'>
+
+| 유형 | 인증에 성공했을 때 |
+|---|---|
+| <Cmd sid='accessGroup.authenticateAndOpen' /> | 출입문을 열거나 엘리베이터 층 버튼을 활성화합니다. **BioStar X** 1.0.3 버전 이하와 같은 동작이며, 1.0.4 버전으로 업그레이드하면 기존에 등록한 출입 그룹은 모두 이 유형으로 설정됩니다. |
+| <Cmd sid='accessGroup.authenticateOnly' /> | 출입문을 열지 않고 엘리베이터 층 버튼도 활성화하지 않습니다. 인증 성공 이벤트는 기록되므로 근태 기록으로 사용할 수 있습니다. |
+
+</div>
+
+:::info
+
+* <Cmd sid='accessGroup.authenticateOnly' /> 유형의 출입 그룹에 속한 사용자의 인증은 출입 거부나 인증 실패로 처리되지 않습니다. 이벤트 목록에는 인증 성공 이벤트만 기록되고, <Cmd sid='eventType.20480' product='2' /> 이벤트는 기록되지 않습니다. 실제로 출입문이 열렸는지 확인하려면 인증 성공 이벤트 다음에 <Cmd sid='eventType.20480' product='2' /> 이벤트가 있는지 확인하세요.
+
+* 출입 등급의 스케줄은 두 유형에 똑같이 적용됩니다. 스케줄에서 벗어난 시간에 인증하면 <Cmd sid='accessGroup.authenticateOnly' /> 유형의 출입 그룹에 속한 사용자도 인증에 실패합니다.
+
+* 여러 출입 그룹이 적용될 때의 동작, 사용 제한, 지원 장치와 펌웨어 버전은 <DocLink inner='#access-group-type-details' />를 참고하세요.
+
+:::
 
 
 ## 출입 그룹 등록 {/* #addAccessGroup */}
@@ -31,6 +59,18 @@ description: 출입 등급과 사용자 그룹 정보를 사용해 출입 그룹
 1. <Cmd sid='accessGroup.addNewAccessGroup' product='2' /> 화면에서 <Cmd sid='common.name' product='2' />과 <Cmd sid='common.description' product='2' />을 입력하세요.
 
    <Image src='/img/biostarx-settings-add-access-group.png' />
+
+1. <Cmd sid='accessGroup.authenticationAction' /> 항목에서 출입 그룹의 유형을 선택하세요. 기본값은 <Cmd sid='accessGroup.authenticateAndOpen' />입니다.
+
+   * <Cmd sid='accessGroup.authenticateAndOpen' />: 인증에 성공하면 출입문을 열거나 엘리베이터 층 버튼을 활성화합니다.
+
+   * <Cmd sid='accessGroup.authenticateOnly' />: 인증에 성공해도 출입문을 열지 않고 근태 기록만 남깁니다.
+
+   :::caution
+
+   <Cmd sid='accessGroup.authenticateOnly' /> 유형을 지원하지 않는 장치는 이 유형의 출입 그룹 사용자가 인증해도 출입문을 엽니다. 지원 장치와 펌웨어 버전은 <DocLink inner='#supported-devices' />을 참고하세요.
+
+   :::
 
 1. <Cmd sid='common.accessLevel' product='2' /> 항목에서 <Cmd sid='button.addplus' product='2' /> 버튼을 클릭해 출입 그룹에 적용할 출입 등급을 선택하세요.
 
@@ -75,6 +115,14 @@ description: 출입 등급과 사용자 그룹 정보를 사용해 출입 그룹
 
 1. 수정을 완료하면 화면 가장 아래에 있는 <Cmd sid='button.apply' product='2' /> 버튼을 클릭하세요.
 
+:::note
+
+* <Cmd sid='accessGroup.authenticationAction' />을 바꾸면 변경된 출입 그룹 정보가 관련 장치에 다시 동기화됩니다.
+
+* 다른 기능에서 사용 중인 출입 그룹은 <Cmd sid='accessGroup.authenticationAction' />을 <Cmd sid='accessGroup.authenticateOnly' />으로 바꿀 수 없습니다. 저장하면 <Cmd sid='accessGroup.cannotChangeToAuthenticateOnlyTitle' /> 팝업이 나타나고 변경 내용이 저장되지 않습니다. 해당 기능에서 출입 그룹을 제거한 후 다시 시도하세요. 변경이 제한되는 기능은 <DocLink inner='#restrictions' />을 참고하세요.
+
+:::
+
 
 ## 출입 그룹 삭제 {/* #deleteAccessGroup */}
 
@@ -89,3 +137,138 @@ description: 출입 등급과 사용자 그룹 정보를 사용해 출입 그룹
 1. 화면 오른쪽 상단에 있는 <Cmd sid='button.deleteAccessGroup' product='2' /> 버튼을 클릭하세요.
 
 <Image src='/img/biostarx-settings-delete-access-group.png' />
+
+
+## 출입 그룹 유형 상세 정보 {/* #access-group-type-details */}
+
+출입 그룹 유형을 운영할 때 알아야 할 동작 기준과 사용 제한, 지원 장치를 안내합니다.
+
+### 여러 출입 그룹이 적용될 때 {/* #multiple-access-groups */}
+
+한 사용자가 같은 출입문에 대해 여러 출입 그룹의 권한을 가질 수 있습니다. 이때 **BioStar X**는 해당 출입문에 적용되는 출입 그룹을 모두 확인하고, 아래 기준에 따라 동작을 결정합니다. <Cmd sid='accessGroup.authenticateAndOpen' /> 권한이 하나라도 있으면 출입문이 열립니다.
+
+<div className='table-fixed'>
+
+| 해당 출입문에서 사용자에게 적용되는 출입 그룹 | 인증 결과 |
+|---|---|
+| 적용되는 출입 그룹이 없을 때 | 출입할 수 없습니다. |
+| <Cmd sid='accessGroup.authenticateOnly' />으로 지정된 출입 그룹만 적용될 때 | 인증에 성공하고 출입문은 열리지 않습니다. |
+| <Cmd sid='accessGroup.authenticateAndOpen' />로 지정된 출입 그룹만 적용될 때 | 인증에 성공하고 출입문이 열립니다. |
+| 두 유형의 출입 그룹이 함께 적용될 때 | 인증에 성공하고 출입문이 열립니다. |
+
+</div>
+
+### 출입문마다 다르게 동작하도록 설정 {/* #per-door-action */}
+
+출입 그룹 유형은 출입문이 아니라 출입 그룹에 지정하는 속성입니다. 출입 그룹에 연결된 출입 등급과 층 등급의 모든 출입문과 층에 같은 유형이 적용되며, 출입 그룹 안에서 출입문마다 유형을 다르게 지정할 수는 없습니다.
+
+같은 사용자가 출입문에 따라 다르게 동작해야 한다면 출입문별로 출입 그룹을 나눠서 구성하세요. 사용자가 출입문마다 서로 다른 유형의 출입 그룹을 적용받게 되므로, 출입문에 따라 출입하거나 근태 기록만 남기도록 설정할 수 있습니다.
+
+예를 들어 학교에서 다음과 같이 운영한다고 가정해 보겠습니다.
+
+* 교직원과 시설 관리자는 정문과 강의실에 모두 출입할 수 있습니다.
+
+* 학생은 정문으로 출입할 수 있지만, 강의실 출입문을 직접 열 수는 없습니다. 강의실 출입문은 시설 관리자가 열어 주며, 학생은 강의실 출입문의 장치에서 인증해 출석 기록만 남깁니다.
+
+이렇게 운영하려면 다음과 같이 출입 그룹을 구성하세요.
+
+1. 정문과 강의실 출입 등급을 연결한 <Cmd sid='accessGroup.authenticateAndOpen' /> 출입 그룹을 만들고 교직원과 시설 관리자 사용자 그룹을 추가하세요.
+
+1. 정문 출입 등급을 연결한 <Cmd sid='accessGroup.authenticateAndOpen' /> 출입 그룹을 만들고 학생 사용자 그룹을 추가하세요.
+
+1. 강의실 출입 등급을 연결한 <Cmd sid='accessGroup.authenticateOnly' /> 출입 그룹을 만들고 같은 학생 사용자 그룹을 추가하세요.
+
+신입생은 학생 사용자 그룹에 추가하기만 하면 정문 출입과 강의실 출석 기록이 함께 적용됩니다.
+
+:::info
+
+강의실 출입 등급이 연결된 다른 <Cmd sid='accessGroup.authenticateAndOpen' /> 출입 그룹에도 학생이 속해 있으면 강의실 출입문이 열립니다. 학생 사용자 그룹이 1번 출입 그룹처럼 강의실 출입 권한이 있는 출입 그룹에 포함되지 않았는지 확인하세요.
+
+:::
+
+### 근태 기록만 출입 그룹의 사용 제한 {/* #restrictions */}
+
+<Cmd sid='accessGroup.authenticateOnly' />으로 지정된 출입 그룹은 출입문을 열지 않으므로 출입 권한이 필요한 기능에서는 사용할 수 없습니다. 다음 기능의 출입 그룹 선택 목록에는 <Cmd sid='accessGroup.authenticateOnly' />으로 지정된 출입 그룹이 표시되지 않습니다.
+
+* <Cmd sid='setting.menu.door.root' />
+
+  * <Cmd sid='door.dualAuthentication' product='2' /> → <Cmd sid='door.approvalGroup' product='2' />
+
+  * <Cmd sid='timedAPB.field' product='2' /> → <Cmd sid='zone.apb.bypassGroup' product='2' />
+
+* <Cmd sid='setting.menu.elevator.root' />
+
+  * <Cmd sid='door.dualAuthentication' product='2' /> → <Cmd sid='door.approvalGroup' product='2' />
+
+* <Cmd sid='setting.menu.advancedAc.root' />
+
+  * <Cmd sid='zone.antiPassback' product='2' />, <Cmd sid='zone.occupancy.title' product='2' />, <Cmd sid='zone.scheduledLock' product='2' /> → <Cmd sid='zone.apb.bypassGroup' product='2' />
+
+  * <Cmd sid='zone.scheduledUnlock' product='2' /> → <Cmd sid='zone.forcedUnlock.firstManInTitle' product='2' /> → <Cmd sid='zone.forcedUnlock.firstManInGroups' product='2' />
+
+  * <Cmd sid='zone.intrusion' product='2' /> → <Cmd sid='zone.intrusion.accessGroup' product='2' />
+
+* <Cmd sid='setting.menu.visitor.root' />
+
+  * <Cmd sid='visitor.site' product='2' /> <Cmd sid='common.setting' product='2' /> → <Cmd sid='visitor.accessGroup' product='2' />
+
+  * 방문 신청 시 방문자의 출입 그룹
+
+같은 이유로 위 기능에서 사용 중인 출입 그룹은 <Cmd sid='accessGroup.authenticateAndOpen' />에서 <Cmd sid='accessGroup.authenticateOnly' />으로 변경할 수 없습니다. 체크아웃하지 않은 방문자에게 할당된 출입 그룹도 변경할 수 없습니다. 출입 그룹 유형을 변경하려면 먼저 해당 기능에서 출입 그룹을 제거하세요.
+
+:::info
+
+* **BioStar X**는 위 기능의 설정을 저장할 때 선택한 출입 그룹의 유형을 다시 확인합니다. 설정 화면을 열어 둔 사이에 다른 운영자가 선택한 출입 그룹의 유형을 <Cmd sid='accessGroup.authenticateOnly' />으로 변경하면 설정이 저장되지 않습니다.
+
+* <Cmd sid='zone.muster' product='2' /> 설정의 출입 그룹에는 <Cmd sid='accessGroup.authenticateOnly' /> 출입 그룹도 선택할 수 있습니다. <Cmd sid='accessGroup.authenticateOnly' /> 사용자의 인증 성공 이벤트도 소집과 인원 점검에 반영됩니다.
+
+* <Cmd sid='door.authDoorControl.title' product='2' />의 사용자 목록에는 해당 출입문에 대한 <Cmd sid='accessGroup.authenticateAndOpen' /> 권한이 있는 사용자만 표시됩니다. 자세한 내용은 <DocLink docId='platform/biostar_x/settings-door-auth-control' />를 참고하세요.
+
+:::
+
+### 출입 그룹 유형 확인 {/* #view-access-group-type */}
+
+* 출입 그룹 목록의 <Cmd sid='accessGroup.authenticationAction' /> 열에서 각 출입 그룹의 유형을 확인할 수 있습니다. 열 제목을 클릭하면 유형별로 정렬할 수 있습니다.
+
+  <Image src='/img/biostarx-settings-access-group-list-types.png' />
+
+* 출입 그룹 상세 화면에서도 유형을 확인할 수 있습니다.
+
+* <Cmd sid='shell.header.user' />의 <Cmd sid='team.tree.accessExplorer' />에서는 <Cmd sid='accessGroup.authenticateOnly' /> 출입 그룹에 <Cmd sid='accessGroup.authenticateOnlyShort' /> 배지가 표시됩니다. 자세한 내용은 <DocLink docId='platform/biostar_x/view-user-by-access' />를 참고하세요.
+
+  <Image src='/img/biostarx-user-access-explorer-badge.png' />
+
+* 사용자 상세 정보의 출입 그룹 목록에는 유형과 관계없이 출입 그룹이 모두 표시되며, 배지는 표시되지 않습니다.
+
+* 출입 그룹 유형을 바꾸면 <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.acAuditLog' />에 변경 전 값과 변경 후 값, 변경한 운영자, 변경 시간이 기록됩니다.
+
+  <Image src='/img/biostarx-settings-ac-log-access-group-change.png' />
+
+### 지원 장치와 펌웨어 버전 {/* #supported-devices */}
+
+<Cmd sid='accessGroup.authenticateOnly' /> 유형은 다음 장치와 펌웨어 버전에서 지원합니다.
+
+<div className='table-fixed'>
+
+| 장치 | 펌웨어 버전 |
+| :--: | :--: |
+| BioStation 3 | 1.6.0 이상 |
+| BioStation 3 Max | 1.2.0 이상 |
+| XPass 2 | 1.6.1 이상 |
+| XPass 2a | 1.0.0 이상 |
+
+</div>
+
+:::caution
+
+* 위 표에 없는 장치와 지원 버전보다 낮은 펌웨어를 사용하는 장치는 <Cmd sid='accessGroup.authenticateOnly' /> 사용자가 인증해도 출입문을 엽니다. 이 기능을 사용하기 전에 출입 그룹에 연결된 출입문과 엘리베이터의 장치 모델과 펌웨어 버전을 확인하세요.
+
+* 지원하지 않는 장치가 출입 그룹에 포함되어 있어도 출입 그룹은 저장되고 장치에 동기화됩니다. 출입 그룹 등록 또는 수정 화면에는 이 내용을 알리는 안내 문구가 항상 표시됩니다.
+
+:::
+
+:::info
+
+<Cmd sid='accessGroup.authenticateOnly' /> 유형을 지원하지 않는 펌웨어에서 지원하는 버전으로 장치를 업그레이드하면, **BioStar X**가 해당 장치의 출입 그룹 정보를 자동으로 다시 전송합니다. 이 재전송은 장치에 <Cmd sid='accessGroup.authenticateOnly' /> 유형의 출입 그룹이 연결되어 있을 때만 수행되며, 사용자 정보는 다시 전송하지 않습니다. 장치에 연결된 출입 그룹이 많으면 업그레이드 후 동기화가 끝날 때까지 시간이 걸릴 수 있습니다. 펌웨어 업그레이드에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-device-upgrade-firmware' />를 참고하세요.
+
+:::

@@ -58,7 +58,7 @@ description: 권한이 있는 사용자가 카드로 더블 배지(Double Badge)
 
    :::note
 
-   * <Cmd sid='common.user' product='2' /> 목록에는 해당 출입문에 대한 출입 권한이 있는 사용자만 표시됩니다. <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.accessControl.root' />에서 출입 그룹과 출입 등급을 확인하세요.
+   * <Cmd sid='common.user' product='2' /> 목록에는 해당 출입문에 대한 <Cmd sid='accessGroup.authenticateAndOpen' /> 유형의 출입 그룹 권한이 있는 사용자만 표시됩니다. <Cmd sid='accessGroup.authenticateOnly' /> 유형의 출입 그룹에만 속한 사용자는 표시되지 않습니다. 두 유형의 출입 그룹에 모두 속한 사용자는 표시됩니다. <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.accessControl.root' />에서 출입 그룹과 출입 등급을 확인하세요.
 
    * 사용자는 최대 12명까지 지정할 수 있습니다.
 
@@ -76,6 +76,8 @@ description: 권한이 있는 사용자가 카드로 더블 배지(Double Badge)
 
 * 출입 그룹과 출입 등급 설정에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-access-control' />를 참고하세요.
 
+* 출입 그룹 유형에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group#access-group-type' />를 참고하세요.
+
 :::
 
 ## 유의 사항 {/* #note */}
@@ -91,6 +93,8 @@ description: 권한이 있는 사용자가 카드로 더블 배지(Double Badge)
 * 제어 권한 사용자로 지정된 사용자가 출입 그룹 변경 등으로 해당 출입문의 출입 권한을 잃으면 목록에 <Cmd sid='door.authDoorControl.noAccessBadge' product='2' /> 상태로 구분되어 표시됩니다. 이 상태에서는 저장할 수 없으므로 출입 권한을 다시 부여하거나 목록에서 제거하세요.
 
   <Image src='/img/biostarx-setting-door-auth-control-not-allow-users.png' />
+
+* 사용자가 속한 출입 그룹의 유형을 <Cmd sid='accessGroup.authenticateOnly' />으로 변경해 해당 출입문에 대한 <Cmd sid='accessGroup.authenticateAndOpen' /> 권한이 없어졌을 때도 <Cmd sid='door.authDoorControl.noAccessBadge' product='2' /> 상태로 표시됩니다. 출입 그룹 유형은 이 기능의 사용 여부와 관계없이 변경할 수 있으므로, 유형을 변경한 후에는 이 출입문의 설정을 확인하세요.
 
 * 제어 권한 사용자를 한 명도 지정하지 않은 상태에서는 저장할 수 없습니다.
 

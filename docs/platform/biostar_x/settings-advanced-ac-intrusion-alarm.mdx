@@ -2,7 +2,6 @@
 id: settings-advanced-ac-intrusion-alarm
 title: 경비
 description: 경비 설정 방법을 안내합니다. 경비 기능은 침입 감지 시 출입문을 잠그거나 알람을 발생시키는 기능을 제공합니다.
-keywords: [고급 출입 통제, 경비]
 ---
 
 경비 설정 방법을 안내합니다. 경비 설정은 침입 감지 시 출입문을 잠그거나 알람을 발생시키는 기능을 제공합니다.
@@ -75,9 +74,15 @@ keywords: [고급 출입 통제, 경비]
 
 * <Cmd sid='zone.intrusion.accessCard' product='2' />: 경비 시작이나 해제 권한을 부여한 카드를 추가할 수 있습니다. 경비/해제 카드는 최대 128개까지 등록할 수 있습니다.
 
-* <Cmd sid='zone.intrusion.accessGroup' product='2' />: 경비 시작이나 해제 권한을 부여한 그룹을 선택할 수 있습니다. 경비/해제 그룹은 최대 128개까지 등록할 수 있습니다.
+* <Cmd sid='zone.intrusion.accessGroup' product='2' />: 경비 시작이나 해제 권한을 부여한 그룹을 선택할 수 있습니다. 경비/해제 그룹은 최대 128개까지 등록할 수 있습니다. <Cmd sid='accessGroup.authenticateOnly' /> 유형의 출입 그룹은 선택 목록에 표시되지 않습니다.
 
 * <Cmd sid='zone.intrusion.armInput' product='2' />: 장치에 의한 경비 시작/해제 또는 입력 신호에 의한 경비 시작/해제를 설정할 수 있습니다. <Cmd sid='button.plusAdd' product='2' /> 버튼을 클릭하고 각 항목을 설정하세요.
+
+:::info
+
+출입 그룹 유형에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />를 참고하세요.
+
+:::
 
 ### 장치에 의한 경비 시작/해제 추가 {/* #addArmInput */}
 
