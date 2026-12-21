@@ -1,0 +1,95 @@
+# Comment configurer le DM-20
+
+1. Accédez au menu <Cmd sid='common.gnb.device' product='2' /> et cliquez sur l’appareil qui servira d’appareil maître.
+
+2. Définissez <Cmd sid='device.info.rs485' product='2' /> sur <Cmd sid='device.rs485.master' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_001.png' width='600' alone />
+
+3. Cliquez sur <Cmd sid='button.apply' product='2' />.
+
+4. Cliquez avec le bouton droit sur votre appareil et sélectionnez <Cmd sid='device.menu.searchSlaveDevice' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_002.png' width='400' alone />
+
+5. S’il est correctement câblé via RS-485, le DM-20 doit apparaître dans la liste des appareils.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_003.png' width='500' alone />
+
+6. Cliquez sur <Cmd sid='common.add' product='2' />.
+
+:::info
+
+* Si vous cliquez sur le DM-20 dans le menu des appareils, vous pouvez mettre à niveau le micrologiciel et également modifier les valeurs des résistances d’entrée supervisée.
+
+* Pour en savoir plus sur l’entrée supervisée, consultez le lien suivant : [DM-20 Wiring Examples](../../technical_information/application_note/dm-20-wiring-examples)
+
+:::
+
+**Menu de l’appareil DM-20**
+
+<Image src='/img/how-to/2x_sc_dm_20_configuration_004.png' width='1000' alone />
+
+## Configuration du DM-20 pour les déclencheurs et actions de l’appareil
+
+1. Cliquez sur l’appareil maître dans le menu <Cmd sid='common.gnb.device' product='2' />.
+
+2. Accédez à <Cmd sid='device.info.advanced' product='2' /> → <Cmd sid='device.info.triggerNAction' product='2' />.
+
+3. Cliquez sur <Cmd sid='button.addplus' product='2' />.
+
+4. Dans la liste déroulante <Cmd sid='common.device' product='2' />, sélectionnez DM-20.
+
+5. Configurez les autres éléments selon vos besoins.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_005.png' width='1000' alone />
+
+## Configuration du DM-20 pour le relais de porte
+
+Dans cet exemple, nous utiliserons un lecteur Wiegand comme dispositif de sortie.
+
+Pour d’autres possibilités de configuration de porte, reportez-vous à l’article suivant : [DM-20 Wiring Examples](../../technical_information/application_note/dm-20-wiring-examples)
+
+1. Dans le menu <Cmd sid='common.gnb.device' product='2' />, cliquez avec le bouton droit sur l’appareil maître, puis cliquez sur <Cmd sid='device.menu.addWiegandDevice' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_006.png' width='300' alone />
+
+2. Cliquez sur <Cmd sid='common.add' product='2' />.
+
+3. Cliquez sur le menu <Cmd sid='common.gnb.door' product='2' />.
+
+4. Cliquez sur <Cmd sid='button.func.addDoor' product='2' />.
+
+5. Définissez <Cmd sid='door.entryDevice' product='2' /> sur l’appareil maître.
+
+6. Définissez <Cmd sid='door.exitDevice' product='2' /> sur le **lecteur Wiegand**.
+
+7. Configurez <Cmd sid='common.doorRelay' product='2' />, <Cmd sid='door.exitButton' product='2' /> et <Cmd sid='door.doorSensor' product='2' /> avec l’entrée et le relais du DM-20 selon vos besoins.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_007.png' width='1000' alone />
+
+8. Cliquez sur <Cmd sid='button.apply' product='2' />.
+
+## Configuration du DM-20 pour déclencher un relais en fonction d’un événement
+
+1. Cliquez sur le menu <Cmd sid='setting.setting' product='2' /> dans la barre supérieure du client web.
+
+2. Sélectionnez <Cmd sid='settings.customInterface.quickAction.triggerAction' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_008.png' width='400' alone />
+
+3. Cliquez sur <Cmd sid='button.func.addTriggerAndAction' product='2' />.
+
+4. Sélectionnez un <Cmd sid='schedule.schedule' product='2' /> pendant lequel ce déclencheur sera actif.
+
+5. Choisissez le type d’événement qui déclenchera la sortie (<Cmd sid='common.device' product='2' /> / <Cmd sid='common.door' product='2' /> / **Zone**).
+
+6. Sélectionnez votre <Cmd sid='common.device' product='2' /> / <Cmd sid='common.door' product='2' /> / **Zone** qui servira de base à cet événement.
+
+7. Sélectionnez votre DM-20 dans l’onglet <Cmd sid='common.device' product='2' />.
+
+8. Configurez le relais <Cmd sid='triggerAction.output' product='2' /> et l’intervalle <Cmd sid='door.signal' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_009.png' width='1000' alone />
+
+9. Cliquez sur <Cmd sid='button.apply' product='2' />.

@@ -1,0 +1,377 @@
+# Solución de integración
+
+## Cómo utilizar BioStar 2 al integrarlo con Milestone
+
+### Resumen del procedimiento
+
+1. Instale BioStar 2.
+
+2. Instale una de las ediciones de Milestone XProtect VMS (con licencia Professional o superior).
+
+3. Instale BioStar 2 Integration para Milestone XProtect.
+
+   <Image src='/img/how-to/milestone_1.png' width='250' alone />
+
+4. Agregue una cámara IP en Milestone XProtect VMS.
+
+5. Cree un nuevo control de acceso para conectar Milestone con BioStar 2.
+
+6. Utilice XProtect Smart Client.
+
+Antes de integrar Milestone con BioStar 2, verifique los requisitos previos a continuación.
+
+:::note
+
+**Requisitos previos**
+
+* Debe instalar una de las ediciones de Milestone XProtect VMS.
+
+  * XProtect Professional 2017 R2
+
+  * XProtect Professional+ 2017 R2
+
+  * XProtect Expert 2017 R2
+
+  * XProtect Corporate 2017 R2
+
+* Debe instalar BioStar 2.4.1 o una versión posterior.
+
+* Debe contar con una licencia de Milestone para XProtect Professional o una versión superior.
+
+* Primero deben instalarse XProtect VMS y BioStar 2.
+
+* Deben completarse todos los ajustes de configuración de control de acceso de BioStar 2.
+
+* Requisitos del sistema
+
+  * CPU: Quad Core de 4 GHz
+
+  * RAM: Mínimo 10 GB
+
+  * Espacio en disco duro: Mínimo 1 TB de espacio libre
+
+  * Sistema operativo:
+
+    * Microsoft® Windows® 10 Pro (64 bit)\*
+
+    * Microsoft Windows 10 Enterprise (64 bit)\*
+
+    * Microsoft Windows 8.1 Pro (64-bit)
+
+    * Microsoft Windows 8 Enterprise (64-bit)
+
+    * Microsoft Windows 8 Pro (64-bit)
+
+    * Microsoft Windows 7 Ultimate (64-bit)
+
+    * Microsoft Windows 7 Enterprise (64-bit)
+
+    * Microsoft Windows 7 Professional (64-bit)
+
+    * Microsoft Windows 2008 R2 (64-bit): Standard
+
+  * Otros: Microsoft .NET Framework 4.5.1
+
+:::
+
+### Instalación de BioStar 2
+
+Consulte el enlace a continuación si no sabe cómo instalar BioStar 2.
+
+* [Instalación de BioStar 2](installation)
+
+:::info
+
+Si utiliza los números de puerto 443 y 9000 para BioStar 2, debe cambiarlos por otros números. Esto se debe a que el número de puerto de BioStar 2 entrará en conflicto con el número de puerto que se usa cuando se instala XProtect Management Client 2017 R3. Si configura los números de puerto 443 y 9000 para BioStar 2 y luego intenta instalar XProtect Management Client 2017 R3, verá el siguiente error.
+
+Si configura el número de puerto 443 para BioStar 2 y luego intenta instalar XProtect Management Client 2017 R3, verá el siguiente error.
+
+<Image src='/img/how-to/milestone_3.png' width='600' alone />
+
+Por lo tanto, recomendamos cambiar el número de puerto de HTTPS en BioStar 2 y el puerto 9000 para evitar problemas de conflicto de puertos. Además, aunque cambie el puerto HTTPS de BioStar 2, el ícono y el archivo de configuración no se actualizan automáticamente. Por lo tanto, actualice manualmente el ícono y el archivo 'server_url.conf' al número de puerto del HTTPS de BioStar 2.
+
+<Image src='/img/how-to/milestone_50.png' width='900' alone />
+
+:::
+
+### Instale una de las ediciones de Milestone XProtect VMS (con licencia Professional o superior)
+
+Puede descargar el archivo de instalación de Milestone XProtect VMS en el [siguiente enlace](https://www.milestonesys.com/support/resources/download-software/).
+
+Durante la instalación de la aplicación, es necesario activar la licencia de Milestone.
+
+### Instalar BioStar 2 Integration for Milestone XProtect
+
+Debe instalar los dos archivos de instalación a continuación.
+
+Haga clic en el [enlace](https://www.supremainc.com/en/solutions/suprema-integration-milestone.asp?sKIND_TYPE=GD01501) para descargar los archivos de instalación.
+
+<Image src='/img/how-to/milestone_1.png' width='250' alone />
+
+* AC Plugin for BioStar 2.exe se usa para conectar el sistema de control de acceso y XProtect VMS.
+
+* WorkspacePluginforBioStar 2.exe proporciona la funcionalidad para usar BioStar 2 en XProtect Smart Client.
+
+Para instalarlos, puede consultar la guía BioStar 2 Integration for Milestone XProtect Setup Guide.
+
+Después de instalar correctamente las dos aplicaciones, inicie manualmente Milestone XProtect Event Server. Puede encontrarlo en el área de notificación. Haga clic con el botón derecho en el siguiente ícono.
+
+<Image src='/img/how-to/milestone_4.png' width='250' alone />
+
+### Agregar una cámara IP en Milestone XProtect VMS
+
+1. Cuando ejecuta XProtect Management Client 2017 R3 y se conecta a su PC, puede ver la siguiente pantalla.
+
+   <Image src='/img/how-to/milestone_5.png' width='1000' alone />
+
+2. Prepare la cámara IP.
+
+3. Vaya a **Servers** → **Recording Servers**.
+
+4. Haga clic con el botón derecho en uno de los **Recording Servers** y seleccione **Add Hardware**.
+
+   <Image src='/img/how-to/milestone_6.png' width='700' alone />
+
+5. Seleccione **Express (recommended)** y luego haga clic en el botón **Next**.
+
+   <Image src='/img/how-to/milestone_7.png' width='1000' alone />
+
+6. Agregue un usuario nuevo e ingrese **User Name** y **Password** para la cámara IP. Luego, haga clic en el botón **Next**.
+
+   <Image src='/img/how-to/milestone_45.png' width='1000' alone />
+
+7. Si ingresa la información correctamente, se detectará la cámara disponible. Para agregar la cámara IP, haga clic en el botón **Next**.
+
+   <Image src='/img/how-to/milestone_8.png' width='1000' alone />
+
+8. Haga clic en **Next**.
+
+   <Image src='/img/how-to/milestone_9.png' width='1000' alone />
+
+9. Haga clic en el ícono de carpeta y seleccione un grupo de cámaras predeterminado. Luego, haga clic en el botón **Finish**.
+
+   <Image src='/img/how-to/milestone_10.png' width='1000' alone />
+
+10. Si logra agregar la cámara IP, podrá ver la cámara en el árbol de **Recording Servers**.
+
+    <Image src='/img/how-to/milestone_11.png' width='700' alone />
+
+### Crear un nuevo Access Control para conectar Milestone con BioStar 2
+
+1. Haga clic con el botón derecho en **Access Control** y seleccione **Create new**.
+
+   <Image src='/img/how-to/milestone_12.png' width='300' alone />
+
+2. Ingrese todos los elementos.
+
+   * **Nombre**: Ingrese el nombre del control de acceso que desea usar.
+
+   * **Complemento de integración**: Seleccione **BioStar 2 Server**.
+
+   * **Dirección**: Ingrese la URL para acceder a BioStar 2 (incluido el número de puerto).
+
+   * **Usuario**: ID de inicio de sesión de BioStar 2.
+
+   * **Contraseña**: Contraseña de BioStar 2.
+
+   <Image src='/img/how-to/milestone_13.png' width='500' alone />
+
+   <Image src='/img/how-to/milestone_14.png' width='500' alone />
+
+   :::info
+
+   Si no logra conectarse al sistema de control de acceso (BioStar 2 AC), aparecerá el siguiente error.
+
+   Verifique que toda la configuración sea correcta.
+
+   <Image src='/img/how-to/milestone_15.png' width='500' alone />
+
+   :::
+
+3. Si se conecta correctamente al sistema de control de acceso (BioStar 2 AC), verá la siguiente imagen.
+
+   <Image src='/img/how-to/milestone_16.png' width='500' alone />
+
+4. Si BioStar 2 se conecta correctamente a Milestone, aparecerá la siguiente pantalla.
+
+   Después de seleccionar la cámara IP que utilizará en el panel derecho, **arrastre las cámaras a los puntos de acceso** de cada puerta en la lista de la izquierda.
+
+   <Image src='/img/how-to/milestone_17.png' width='500' alone />
+
+5. Si se integró correctamente Milestone con BioStar 2 con una cámara IP, verá la siguiente imagen.
+
+   <Image src='/img/how-to/milestone_18.png' width='500' alone />
+
+6. Una vez que se complete correctamente la integración entre BioStar 2 y Milestone, puede agregar o editar las propiedades del control de acceso en cualquier momento.
+
+   Para administrarlas, debe seleccionar uno de los controles de acceso.
+
+   En la parte inferior, hay 5 pestañas que puede configurar.
+
+   <Image src='/img/how-to/milestone_19.png' width='1000' alone />
+
+   * **Configuración general**: Puede actualizar el nombre del sistema de control de acceso, la configuración de red y la información de inicio de sesión.
+
+   * **Puertas y cámaras asociadas**: Puede asociar las cámaras con puntos de acceso.
+
+   * **Eventos de control de acceso**: Puede activar o desactivar los eventos de control de acceso de BioStar 2, así como crear y asignar las categorías definidas por el usuario.
+
+   * **Notificaciones de solicitud de acceso**: Puede crear una acción o un comando de control de acceso que el operador ejecuta en los puntos de acceso asociados. Por ejemplo, cuando un titular de la tarjeta solicita abrir la puerta, XProtect muestra una notificación y luego el operador envía un comando para abrir la puerta.
+
+   * **Cardholders**: Vea o busque la información del titular de la tarjeta. La información del titular de la tarjeta se sincroniza con la información de usuario de BioStar 2. En BioStar 2, la información de usuario incluye nombre de usuario, grupo de acceso, número de tarjeta RFID, plantilla de huella digital, plantilla facial y PIN.
+
+### Funciones clave
+
+#### Eventos de control de acceso
+
+Esta función se utiliza para clasificar los eventos de control de acceso en una categoría de eventos determinada. En general, existe una variedad de eventos diferentes en cada sistema de control de acceso. Para administrarlos de manera eficiente en Milestone, debe asignar todos los eventos de control de acceso a una determinada categoría de eventos.
+
+<Image src='/img/how-to/milestone_20.png' width='1000' alone />
+
+Si desea crear una categoría de eventos personalizada, puede hacerlo haciendo clic en el botón **User-defined Categories**.
+
+<Image src='/img/how-to/milestone_21.png' width='1000' alone />
+
+#### Cardholders
+
+El usuario registrado en BioStar 2 se sincroniza con el titular de la tarjeta en Milestone.
+
+**Lista de todos los usuarios**
+
+* BioStar 2
+
+  <Image src='/img/how-to/milestone_22.png' width='1000' alone />
+
+* Milestone
+
+  <Image src='/img/how-to/milestone_23.png' width='1000' alone />
+
+**Detalles del usuario**
+
+* BioStar 2
+
+  <Image src='/img/how-to/milestone_24.png' width='1000' alone />
+
+* Milestone
+
+  <Image src='/img/how-to/milestone_25.png' width='1000' alone />
+
+:::info
+
+Aunque en BioStar 2 se modifique la información de usuario/puerta/dispositivo, excepto los eventos en tiempo real, no se actualizará automáticamente en Milestone. En estos casos, debe hacer clic en el botón **Refresh Configuration** en Milestone (**Access Control** → **General Settings**). De lo contrario, la información de los usuarios entre BioStar 2 y Milestone es diferente.
+
+<Image src='/img/how-to/milestone_26.png' width='1000' alone />
+
+:::
+
+### Utilice XProtect Smart Client
+
+Si la integración de BioStar 2 con Milestone se realiza correctamente, puede supervisar video en tiempo real, identificar la alarma detectada desde la puerta, acceder a BioStar 2 y consultar los registros de eventos que se muestran en BioStar 2 mediante XProtect Smart Client.
+
+<Image src='/img/how-to/milestone_27.png' width='1000' alone />
+
+* En vivo
+
+* Alarm Manager
+
+* BioStar 2
+
+* Control de Acceso
+
+### Funciones clave
+
+#### En vivo
+
+En Milestone XProtect Smart Client, puede supervisar video en tiempo real grabado por una cámara IP. Después de seleccionar la cámara que asoció en Milestone XProtect Management, arrástrela al panel derecho.
+
+<Image src='/img/how-to/milestone_28.png' width='1000' alone />
+
+Luego, podrá ver el video en tiempo real grabado por la cámara IP.
+
+<Image src='/img/how-to/milestone_29.png' width='1000' alone />
+
+Además, puede ajustar la dirección o acercar/alejar haciendo clic en el icono ubicado en la parte inferior izquierda.
+
+<Image src='/img/how-to/milestone_30.png' width='1000' alone />
+
+:::info
+
+Puede personalizar la View en la pestaña Live.
+
+Por ejemplo, si desea supervisar video y consultar al mismo tiempo la información de los usuarios que autentican su identidad con PIN/plantilla de huella dactilar, haga clic en el botón **Setup**.
+
+<Image src='/img/how-to/milestone_31.png' width='1000' alone />
+
+Luego, podrá ver varias opciones que puede configurar. En primer lugar, haga clic en el icono **Create New View**.
+
+<Image src='/img/how-to/milestone_32.png' width='450' alone />
+
+Después de eso, puede seleccionar la opción que desea personalizar en la View. Al hacer clic en el icono con forma de lápiz, puede modificar el nombre. Luego, haga clic en el botón **Set**.
+
+<Image src='/img/how-to/milestone_33.png' width='500' alone />
+
+A continuación, arrastre **Access Monitor** a **System Overview**. En **Access Monitor Settings**, debe especificar los ajustes de **Access Monitor** y hacer clic en el botón **OK**.
+
+<Image src='/img/how-to/milestone_34.png' width='1000' alone />
+
+Una vez que haga clic en el botón **OK**, podrá ver la View personalizada. Tenga en cuenta que debe hacer clic en el botón Setup nuevamente para salir de la configuración de View. Si ve la siguiente captura de pantalla, puede supervisar el video y la información de los usuarios que autentican su identidad para ingresar por la puerta simultáneamente.
+
+<Image src='/img/how-to/milestone_35.png' width='1000' alone />
+
+<Image src='/img/how-to/milestone_36.png' width='1000' alone />
+
+Si alguien no logra autenticar su identidad, la notificación se mostrará en la parte inferior derecha y se visualizará el video en tiempo real.
+
+<Image src='/img/how-to/milestone_37.png' width='1000' alone />
+
+:::
+
+#### Alarm Manager
+
+Si se produce una alarma en BioStar 2, se generará el mensaje de alarma en Milestone.
+
+* BioStar 2
+
+  <Image src='/img/how-to/milestone_38.png' width='1000' alone />
+
+* Milestone
+
+  <Image src='/img/how-to/milestone_39.png' width='1000' alone />
+
+En Milestone, Alarm Manager determinará si el evento generado debe tratarse como alarma, en función de la pestaña Access Control Events y Alarm Definitions.
+
+**Cómo configurar la alarma**
+
+Esta configuración es necesaria para ver o reconocer las alarmas de eventos de control de acceso de BioStar 2 en XProtect Smart Client. La alarma se puede configurar en el menú Setting de BioStar 2 y, si se produce una alarma de evento, XProtect Smart Client muestra la alarma en Alarm Manager.
+
+Vaya a Alarms en Site Navigation y seleccione **Alarm Definitions**. Luego, haga clic con el botón derecho en **Alarm Definitions** y haga clic en **Add New**.
+
+<Image src='/img/how-to/milestone_40.png' width='700' alone />
+
+Ingrese **Name** en la sección **Alarm definition**.
+
+Seleccione **Access Control Event Categories** y uno de los eventos que desea configurar en la sección **Trigger**. En la siguiente imagen, se seleccionó **Alarm**.
+
+Seleccione una opción para **Sources** en la sección **Trigger**. En la siguiente imagen, se seleccionó **All doors**.
+
+<Image src='/img/how-to/milestone_41.png' width='1000' alone />
+
+En este punto, verifique a qué Access Control Events se asignó el evento **Alarm**. Puede asignar el evento Alarm a determinados Access Control Events. En la siguiente imagen, se configuró el evento Alarm para el Access Control Event **Access denied (Blacklist)**.
+
+<Image src='/img/how-to/milestone_42.png' width='1000' alone />
+
+#### BioStar 2
+
+En Milestone XProtect Smart Client, puede acceder a BioStar 2 y agregar/modificar los datos (p. ej., <Cmd sid='common.user' product='2' />, <Cmd sid='common.device' product='2' />, <Cmd sid='common.door' product='2' />) en BioStar 2.
+
+<Image src='/img/how-to/milestone_43.png' width='1000' alone />
+
+#### Control de Acceso
+
+Puede consultar Events, Doors y Cardholders de BioStar 2 en Milestone.
+
+<Image src='/img/how-to/milestone_44.png' width='1000' alone />
+
+También puede crear el informe PDF de los registros de eventos haciendo clic en el botón **Access report**.
+
+<Image src='/img/how-to/milestone_46.png' width='1000' alone />

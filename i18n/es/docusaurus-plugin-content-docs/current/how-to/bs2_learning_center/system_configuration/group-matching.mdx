@@ -1,0 +1,61 @@
+# Cómo configurar la coincidencia por grupos
+
+La coincidencia por grupos es una función que se introdujo en BioStar 2.4.1.
+
+Se utiliza en FaceStation 2 para permitir la coincidencia 1:n con hasta 5000 usuarios.
+
+:::info
+
+Si no está familiarizado con la coincidencia 1:n o 1:1, consulte el [enlace de preguntas frecuentes](http://support.supremainc.com/solution/articles/24000006373--general-about-1-1-and-1-n-authentication).
+
+:::
+
+El motivo por el cual FaceStation 2 permite la coincidencia con hasta 3000 usuarios no se debe a la falta de espacio de almacenamiento en el dispositivo, sino a que nuestro algoritmo está diseñado para garantizar un rendimiento satisfactorio hasta ese nivel.
+
+La coincidencia por grupos compara a los usuarios solo dentro del grupo especificado. Un grupo de coincidencia sigue teniendo un máximo de 3000 usuarios, pero al combinar varios grupos, puede tener hasta 5000 usuarios en modo 1:n.
+
+:::info
+
+* Puede crear un máximo de 10 grupos de coincidencia.
+
+* Cada grupo puede contener hasta 3000 plantillas faciales (se registra 1 plantilla facial por usuario).
+
+* La suma total de plantillas faciales con coincidencia por grupos (todos los grupos combinados) no puede superar 5000.
+
+:::
+
+## Cómo configurar
+
+1. Inicie sesión en BioStar 2.
+
+2. Haga clic en <Cmd sid='setting.setting' product='2' />.
+
+3. Haga clic en Face **Group Matching**.
+
+   <Image src='/img/how-to/2x_sc_group_matching_001.jpg' width='600' alone />
+
+4. Establezca <Cmd sid='globalSetting.facegroup.detail.useOption' product='2' /> en **Use**.
+
+5. En <Cmd sid='globalSetting.facegroup.detail.deviceTap.title' product='2' /> haga clic en <Cmd sid='button.addplus' product='2' />.
+
+6. Seleccione su dispositivo FaceStation 2.
+
+7. Haga clic en <Cmd sid='common.add' product='2' />.
+
+8. En <Cmd sid='globalSetting.facegroup.detail.groupSettings' product='2' /> haga clic en <Cmd sid='button.addplus' product='2' />.
+
+9. En la etiqueta <Cmd sid='globalSetting.facegroup.detail.groupName' product='2' /> ingrese el nombre del grupo deseado.
+
+   <Image src='/img/how-to/2x_sc_group_matching_002.jpg' width='700' alone />
+
+10. En la lista desplegable <Cmd sid='common.permission.module.userGroup' product='2' />, seleccione uno o varios grupos de usuarios que se incluirán en el grupo.
+
+11. Haz clic en <Cmd sid='button.apply' product='2' />.
+
+12. Sincronice el dispositivo en el menú <Cmd sid='common.gnb.device' product='2' />.
+
+Ahora, cuando FaceStation 2 detecte un rostro, aparecerá la opción de coincidencia facial por grupos.
+
+<Image src='/img/how-to/2x_sc_group_matching_003.jpg' width='300' alone />
+
+El usuario deberá tocar su grupo y luego el dispositivo escaneará el rostro del usuario para la autenticación.

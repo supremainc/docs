@@ -1,0 +1,49 @@
+# Émission de cartes Suprema Mobile Access via l’importation d’un CSV d’utilisateurs dans BioStar 2
+
+Il peut arriver que vous deviez enregistrer plusieurs cartes pour un utilisateur en une seule fois. Dans ce cas, vous pouvez utiliser la fonctionnalité d’importation CSV dans **BioStar 2** → menu <Cmd sid='common.user' product='2' />. De la même manière que vous enregistrez des cartes RF normales, vous pouvez enregistrer des cartes Mobile Access via la fonctionnalité d’importation CSV de BioStar 2.
+
+Les étapes suivantes montrent un exemple de procédure pour émettre plusieurs cartes Suprema Mobile Access en une seule fois via l’importation CSV.
+
+1. Accédez à **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → Mobile Access, puis connectez-le à votre site que vous avez créé dans Airfob Portal.
+
+   * Les étapes détaillées sont décrites dans l’article lié.
+
+   * [Comment utiliser Suprema Mobile Access](suprema-mobile-access)
+
+   <Image src='/img/how-to/2.8.4_1_1_.png' width='1000' alone />
+
+2. Créez un fichier CSV contenant les informations utilisateur.
+
+   * Si vous utilisez simultanément une carte CSN normale (carte RF) et une carte Mobile Access, veillez à séparer les deux types de cartes dans deux colonnes distinctes.
+
+   * Nous allons ajouter « Test User 6 » avec des cartes Mobile Access, comme dans l’image ci-dessous.
+
+   <Image src='/img/how-to/2.8.4_1_2_.png' width='800' alone />
+
+3. Importez le fichier CSV des utilisateurs dans BioStar 2 → Utilisateurs en suivant les étapes ci-dessous.
+
+   * Vous devez associer la colonne des cartes Mobile Access à la colonne **csn_mobile**.
+
+   * Même si vous importez un fichier CSV contenant des informations utilisateur déjà existantes, les cartes Mobile Access précédemment émises ne seront pas réémises.
+
+   <Image src='/img/how-to/2.8.4_1_3_.png' width='1000' alone />
+
+   :::caution
+
+   * Veuillez faire attention à l’association des colonnes dans **BioStar 2** → <Cmd sid='common.user' product='2' /> → <Cmd sid='menu.csvUpload' product='2' />.
+
+   * Si vous associez la colonne **csn_mobile** à une colonne de carte RF incorrecte, le nombre total de crédits diminuera automatiquement et vous NE POUVEZ PAS annuler les cartes Mobile Access émises par erreur.
+
+   :::
+
+4. Vérifiez dans Airfob Portal ; vous constaterez alors que le nombre total de crédits a diminué.
+
+   Le crédit dans Airfob Portal est déduit en fonction du nombre de cartes Mobile Access nouvellement émises.
+
+   * Avant l’importation du fichier CSV
+
+     <Image src='/img/how-to/2.8.4_1_4_.png' width='1000' alone />
+
+   * Après l’importation du fichier CSV
+
+     <Image src='/img/how-to/pmqpoq2cevw-rrxclb-w_aafxu--j15jwa.png' width='1000' alone />

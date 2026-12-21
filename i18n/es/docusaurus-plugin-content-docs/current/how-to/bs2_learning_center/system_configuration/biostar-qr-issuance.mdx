@@ -1,0 +1,109 @@
+# Cómo emitir el código QR de BioStar 2
+
+**Productos y versiones afectados**
+
+* <Cmd sid='common.device' product='2' />: X-Station 2 v1.0.1_20210329 o superior
+
+* **BioStar 2**: BioStar v2.8.11 o superior
+
+A partir de BioStar 2.8.11, los códigos QR y de barras se pueden usar como credenciales de usuario de BioStar 2.
+
+Los modelos X-Station 2 QR (XS2-QDPB y XS2-QAPB) pueden leer códigos QR o de barras y autenticar al usuario. El servidor puede enviar un correo electrónico con información del QR a los usuarios, y los usuarios pueden descargar los códigos QR en su móvil o PC.
+
+Los usuarios pueden tener un código QR de BioStar 2 o incluso datos de códigos QR/códigos de barras de terceros y utilizarlos como su credencial de usuario.
+
+:::caution
+
+* Este documento explica cómo emitir el código QR de BioStar 2.
+
+* El código QR de BioStar 2 solo está disponible con los productos X-Station 2 QR.
+
+:::
+
+:::info
+
+Para obtener más detalles sobre X-Station 2, visite [New Product Introduction: X-Station 2](https://support.supremainc.com/en/support/solutions/articles/24000068113).
+
+:::
+
+## Cómo emitir el código QR de BioStar 2
+
+Puede generar códigos QR en el sistema BioStar 2 y usarlos como credenciales de usuario. Los pasos para emitir un código QR son los siguientes.
+
+* Paso 1: Configure los ajustes de correo electrónico en BioStar 2 y habilite la opción <Cmd sid='common.emailContent.qrInformation' product='2' /> para enviar los códigos QR a los correos electrónicos de los usuarios.
+
+* Paso 2: Agregue el dispositivo X-Station 2 QR a BioStar 2.
+
+* Paso 3: Vaya al menú USER y agregue un nuevo usuario; actualice la información del QR de BioStar 2 con el correo electrónico del usuario.
+
+* Paso 4: Confirme el correo electrónico, descargue el código QR adjunto en el correo electrónico o imprímalo.
+
+### Paso 1: Configure los ajustes de correo electrónico en BioStar 2 y habilite la opción "QR" para enviar el código QR a los correos electrónicos de los usuarios
+
+1. Ruta: <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.emailContent' product='2' /> → <Cmd sid='common.emailContent.information' product='2' />
+
+   * La configuración del contenido del correo electrónico es solo para el registro facial visual y el registro por QR.
+
+2. Haga clic en <Cmd sid='common.emailContent.smtp' product='2' />.
+
+   <Image src='/img/how-to/biostar2qr_1.png' width='800' alone />
+
+3. Consulte la configuración SMTP utilizada por su sistema de correo electrónico y actualice la información correctamente.
+
+   * Verifique el tipo de seguridad y actualice la información del puerto de acuerdo con el tipo de seguridad.
+
+   * El nombre de usuario y la contraseña deben coincidir.
+
+   <Image src='/img/how-to/biostar2qr_2.png' width='500' alone />
+
+4. Habilite QR y complete el resto del contenido.
+
+   <Image src='/img/how-to/biostar2qr_3.png' width='1000' alone />
+
+### Paso 2: Agregue un dispositivo X-Station 2 QR a BioStar 2
+
+XS2-QDPB y XS2-QAPB pueden escanear códigos QR o de barras. Compruebe el nombre del producto y agregue el dispositivo a BioStar 2.8.11 o superior.
+
+<Image src='/img/how-to/biostar2qr_4.png' width='500' alone />
+
+### Paso 3: Vaya al menú USER y agregue un código QR
+
+1. Para generar el código QR de BioStar 2, vaya a USER. Agregue un nuevo usuario y añada una dirección de correo electrónico al usuario.
+
+   <Image src='/img/how-to/biostar2qr_5.png' width='1000' alone />
+
+2. Haga clic en <Cmd sid='user.credential.barcode' product='2' /> en Credential.
+
+   <Image src='/img/how-to/biostar2qr_6.png' width='1000' alone />
+
+3. Seleccione BioStar 2 QR y haga clic en <Cmd sid='button.enroll' product='2' />.
+
+   * Puede seleccionar Input Type como random card ID o manual ID input.
+
+   <Image src='/img/how-to/biostar2qr_7.png' width='500' alone />
+
+4. Haga clic en <Cmd sid='button.apply' product='2' /> para guardar los datos del usuario.
+
+   * Ahora el usuario recibe el correo electrónico de BioStar 2 y BioStar 2 sincroniza los datos del usuario con los dispositivos conectados.
+
+5. Verifique el mensaje de éxito.
+
+   <Image src='/img/how-to/biostar2qr_8.png' width='400' alone />
+
+### Paso 4: Revise su bandeja de entrada. Descargue el QR adjunto en el contenido del correo electrónico o imprima el QR
+
+El usuario puede revisar su correo electrónico en un dispositivo móvil o en una PC.
+
+El QR adjunto ya está disponible para usarse.
+
+<Image src='/img/how-to/biostar2qr_9.png' width='800' alone />
+
+:::info
+
+* Para BioStar 2 QR, el Operation mode del dispositivo es el mismo que el Card Authentication mode. 
+
+* Si el usuario no puede encontrar el QR en su bandeja de entrada de correo electrónico, puede hacer clic en <Cmd sid='user.qrCard' product='2' /> para reenviar el correo electrónico.
+
+  <Image src='/img/how-to/biostar2qr_10.png' width='1000' alone />
+
+:::

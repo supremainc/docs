@@ -1,0 +1,25 @@
+# Se agregó la columna Error_Description al archivo de lista de usuarios (User_Import_Error) de una importación CSV fallida
+
+**Productos y versiones afectados**
+
+* **BioStar 2**: BioStar v2.8.16 o superior
+
+Muchos clientes usan la función <Cmd sid='menu.csvUpload' product='2' /> para registrar o editar una gran cantidad de usuarios en BioStar 2. Sin embargo, cuando fallaba el registro o la edición de usuarios mediante CSV, los clientes solo podían revisar la lista de usuarios con error, y era difícil identificar la causa de la falla.
+
+Suprema mejoró la función para que, si la función <Cmd sid='menu.csvUpload' product='2' /> falla en BioStar 2.8.16 o posterior, se pueda verificar la causa de la falla para cada usuario, de modo que los clientes puedan usar la función <Cmd sid='menu.csvUpload' product='2' /> de forma más conveniente.
+
+## Caso de ejemplo: la fecha de vencimiento del usuario excede la especificación de BioStar 2
+
+1. El usuario 3 se registra por primera vez mediante la importación de CSV. En este archivo, la fecha de vencimiento de este usuario está configurada en 2050.
+
+   * Especificación de la fecha máxima de vencimiento de usuario en BioStar 2.8.16: 31 de diciembre de 2030, 23:59:59.
+
+     <Image src='/img/how-to/2.8.16-2-1.png' width='1000' alone />
+
+2. Se muestra una ventana emergente de error cuando se ejecuta <Cmd sid='menu.csvUpload' product='2' />. En este momento, haga clic en el ícono <Cmd sid='button.download' product='2' />.
+
+   <Image src='/img/how-to/2.8.16-2-2.png' width='300' alone />
+
+3. Cuando abre el archivo CSV descargado, puede encontrar el nombre del usuario con error y el motivo de la falla en la columna **Error_Description**.
+
+   <Image src='/img/how-to/2.8.16-2-3.png' width='1000' alone />

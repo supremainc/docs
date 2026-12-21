@@ -1,0 +1,99 @@
+# Cómo importar y exportar usuarios y registros entre BioStar 2 y un lector Suprema mediante memoria USB
+
+En general, en un sitio del proyecto donde es difícil conectar la red o el lector funciona de forma autónoma, la información de usuarios y registros se puede importar o exportar mediante una memoria USB para fines de control de asistencia T&A. Por ejemplo, puede registrar un usuario nuevo a través del servidor BioStar 2 en la oficina central. Luego, después de exportar los datos de usuario a la memoria USB, la información de usuario almacenada en la memoria USB se puede importar al lector ubicado en un sitio remoto, lejos de la oficina principal. En este escenario, los registros también se exportan desde el dispositivo que funciona de forma autónoma y luego se importan al servidor BioStar 2 para aplicarlos al reporte de control de asistencia T&A del empleado.
+
+A partir de BioStar v2.6.2, se incorporan las siguientes funciones.
+
+* Exportar usuario de BioStar 2 a la memoria USB
+
+* Importar usuario de la memoria USB a BioStar 2
+
+* Importar registro de la memoria USB a BioStar 2
+
+:::info
+
+Si desea importar usuarios o registros del dispositivo al servidor BioStar 2 mediante USB, debe exportar la información de usuarios o de registros desde el dispositivo, respectivamente, sin usar la opción <Cmd sid='setting.eventLogImport.UpdateLog.dropdown.All' product='2' />. 
+
+:::
+
+## Exportar usuario de BioStar 2 a la memoria USB
+
+1. Vaya a la pestaña User en BioStar 2.
+
+2. Seleccione los usuarios que desea exportar.
+
+3. Haga clic en el botón <IcMoreW/> ubicado en el lado derecho.
+
+4. Si hace clic en <Cmd sid='menu.dataExport' product='2' />, puede guardar los archivos de usuarios en la memoria USB o en la ruta asignada de la PC.
+
+   <Image src='/img/how-to/usb_2.png' width='1000' alone />
+
+5. Luego, podrá ver los archivos de usuario.
+
+   <Image src='/img/how-to/usb_3.png' width='600' alone />
+
+6. En este punto, se transferirá la siguiente información desde el servidor BioStar 2.
+
+   * Imagen de perfil
+
+   * ID Usuario
+
+   * Nombre de usuario
+
+   * Grupo usuario
+
+   * Periodo
+
+   * Grupo de acceso
+
+   * PIN
+
+   * Modo de autenticación privada (incluido el modo de autenticación del dispositivo)
+
+   * Credencial (Rostro, Huella digital, Tarjeta)
+
+   * Nivel Seguridad 1:1
+
+7. Los datos de usuario exportados desde el servidor BioStar 2 se pueden importar al lector Suprema mediante la memoria USB.
+
+:::caution
+
+Al importar usuarios al dispositivo, se eliminarán todos los usuarios del dispositivo y se sobrescribirán con los usuarios exportados desde el servidor. 
+
+:::
+
+## Importar usuario de la memoria USB a BioStar 2
+
+1. Vaya a la pestaña User en BioStar 2.
+
+2. Seleccione los usuarios que desea importar.
+
+3. Haga clic en el botón <IcMoreW/> ubicado en el lado derecho.
+
+4. Si hace clic en <Cmd sid='menu.dataImport' product='2' />, puede importar los archivos de usuarios guardados en la memoria USB o en la ruta asignada de la PC.
+
+   <Image src='/img/how-to/usb_4.png' width='1000' alone />
+
+5. Puede seleccionar un archivo de información de usuario que esté guardado en la memoria USB.
+
+## Importar registro de la memoria USB a BioStar 2
+
+1. Vaya a la pestaña Monitoring en BioStar 2.
+
+2. Vaya a la sección Event Log.
+
+3. Haga clic en el botón <IcMoreW/> ubicado en el lado derecho.
+
+4. Si hace clic en <Cmd sid='menu.dataImport' product='2' />, puede importar los archivos de usuarios guardados en la memoria USB o en la ruta asignada de la PC.
+
+   <Image src='/img/how-to/usb_5.png' width='1000' alone />
+
+5. Seleccione el archivo de registro guardado en la memoria USB en formato de archivo TGZ.
+
+6. Luego, podrá ver en BioStar 2 Server los registros de eventos exportados desde el dispositivo con un mensaje de confirmación.
+
+   <Image src='/img/how-to/usb_6.png' width='1000' alone />
+
+### Modelos de dispositivo y versiones de firmware compatibles
+
+<Image src='/img/how-to/usb_7.png' className='none' width='500' alone />

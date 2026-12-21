@@ -1,0 +1,19 @@
+# No se puede conservar el archivo de recursos de idioma personalizado durante la actualización de BioStar 2
+
+El archivo de recursos de BioStar 2 se encuentra en `BioStar 2 installed folder\nginx\html\resources`, como se muestra en la siguiente imagen. Este artículo está dirigido al usuario que tuvo un problema después de actualizar el servidor de BioStar 2 cuando el usuario tiene un archivo de recursos de idioma “personalizado” o “modificado” para BioStar 2. La siguiente imagen de ejemplo muestra la lista de archivos de recursos de idioma que BioStar 2 admite de forma predeterminada.
+
+<Image src='/img/how-to/v9_5.png' width='600' alone />
+
+Si tiene alguna consulta sobre los archivos de recursos de idioma de BioStar 2, póngase en contacto con su representante regional de ventas O deje un mensaje a través del sitio web oficial de Suprema.
+
+* [Enlace a la información de contacto directo de los representantes regionales de ventas](https://www.supremainc.com/en/about/contact-us.asp)
+
+Si creó y utilizó un archivo de recursos personalizado para el servidor BioStar 2, antes de BioStar 2.7.10 se eliminaban todos los archivos de recursos, incluido el archivo de recursos personalizado, y no se conservaban después de la actualización de BioStar 2. Por lo tanto, después de la actualización, no podía iniciar sesión en BioStar 2 porque la configuración del software seguía establecida en su idioma personalizado, pero no existía el archivo de recursos que el servidor de BioStar 2 estaba buscando.
+
+A partir de BioStar 2.7.10, durante el proceso de actualización se comprobará la existencia del archivo de recursos personalizado. Si el archivo de recursos personalizado existe, se conservará aunque otros archivos de recursos predeterminados se eliminen y se instalen nuevamente. Además, si el archivo de recursos se elimina por accidente o intencionalmente, podrá iniciar sesión en el servidor de BioStar 2 con la configuración en inglés en lugar de bloquear el inicio de sesión del usuario.
+
+:::caution
+
+Si ejecuta <Cmd sid='button.delete' product='2' /> en el servidor BioStar 2 con todos los datos, entonces se eliminarán todos los archivos de recursos, incluidos los archivos de recursos personalizados, según lo previsto.
+
+:::

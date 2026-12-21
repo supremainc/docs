@@ -1,0 +1,105 @@
+# Cómo emitir tarjetas inteligentes
+
+El sistema BioStar 2 está diseñado para autenticar a los usuarios comparando las plantillas de autenticación almacenadas dentro del dispositivo con sus plantillas de huellas dactilares. Sin embargo, existe la necesidad de proteger la información personal, como las plantillas de huellas dactilares. En BioStar 2, el administrador puede usar un concepto llamado tarjeta inteligente, que permite emitir tarjetas para almacenar las plantillas de huellas dactilares de los usuarios dentro de la tarjeta, y que estos la lleven consigo para autenticarse. Esto generará un entorno más seguro, ya que los dispositivos no necesitan conservar la información del usuario dentro de ellos.
+
+Para emitir una tarjeta inteligente, como Access on Card o Secure Credential Card, primero deberás configurar el formato de la tarjeta inteligente y aplicarlo al dispositivo.
+
+:::info
+
+* Mientras que Access on Card no necesita que se transfiera ninguna información del usuario al dispositivo, Secure Credential Card requiere que la información básica del usuario se almacene dentro del dispositivo.
+
+   Secure Credential Card se usa cuando solo se necesita almacenar la plantilla de huella dactilar dentro de la tarjeta. 
+
+* Para eliminar de la BD de BioStar 2 la información de la plantilla de huella dactilar del usuario después de grabar Access on Card, habilita **Delete personal & credential data when issuing an AoC**.
+
+  * Ruta: <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.server' product='2' /> → **Delete personal & credential data when issuing an AoC**
+
+* Además, deshabilita <Cmd sid='audit.setting.server.user_sync_method' product='2' />. De lo contrario, el servidor de BioStar 2 sincronizará automáticamente la información del usuario con los dispositivos conectados.
+
+* Para comprender los beneficios y las diferencias entre las dos tarjetas inteligentes, consulta el siguiente enlace [FAQ](http://support.supremainc.com/solution/articles/24000015986--biostar-2-difference-between-secure-credential-and-access-on-card-smart-card-).
+
+:::
+
+## Configuración de un formato de tarjeta inteligente
+
+1. Vaya a <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.cardFormat' product='2' /> → <Cmd sid='setting.cardFormat.addSmartCard' product='2' />.
+
+   <Image src='/img/how-to/sc001.png' width='600' alone />
+
+2. Ingresa el nombre del formato de tarjeta inteligente. Hay 4 tipos de tarjetas compatibles con la tarjeta AoC y la tarjeta SC: MIFARE, iCLASS, DESFire e iCLASS Seos (agregado en BioStar 2.6). Selecciona la tarjeta que se usará para la tarjeta inteligente.
+
+   <Image src='/img/how-to/2x_sc_seos_support_01.png' width='1000' alone />
+
+   :::info
+
+   * Puedes usar claves hexadecimales a partir de BioStar 2.6. Consulta [Cómo configurar la clave hexadecimal de la tarjeta](hexadecimal-card-key).
+
+   * La tarjeta DESFire admite uno de dos tipos de métodos de cifrado.
+
+     * DES/3DES(Default)
+
+     * AES(Opcional)
+
+   * Consulta [Do Suprema Devices Support Elite Key / SEOS Cards?](http://support.supremainc.com/solution/articles/24000016523--biostar-2-do-suprema-devices-support-elite-key-seos-cards-) para verificar qué dispositivos/firmware admiten tarjetas SEOS. 
+
+   :::
+
+3. Puedes seleccionar usar hasta 2 claves de tarjeta. Para usar la clave secundaria, primero tendrás que activarla. Marca la casilla si necesitas usar la clave.
+
+   :::info
+
+   Si intenta escribir una clave en una tarjeta en blanco sin una clave, configure la clave primaria y active la clave secundaria, pero deje la clave secundaria en blanco.
+
+   <Image src='/img/how-to/2x_sc_smart_card_blank.png' width='1000' alone />
+
+   :::
+
+4. Puede configurar cuántas plantillas desea almacenar dentro de la tarjeta y en qué bloque desea empezar a almacenar la información. También puede configurar el tamaño de la plantilla si no tiene suficiente espacio en la tarjeta para que quepa la plantilla.
+
+   <Image src='/img/how-to/sc004.png' width='1000' alone />
+
+## Aplicación del formato de tarjeta inteligente configurado a los dispositivos
+
+Para que el dispositivo lea las tarjetas inteligentes, deberá configurar el dispositivo con el formato de tarjeta inteligente.
+
+1. Vaya a <Cmd sid='common.device' product='2' /> → **Seleccione el dispositivo** → **Authentication Tab** → <Cmd sid='device.info.cardIdFormat' product='2' />.
+
+2. Encontrará el menú de diseño del formato de tarjeta inteligente. Seleccione el diseño que desea aplicar.
+
+<Image src='/img/how-to/sc005.png' width='500' alone />
+
+## Formatear una tarjeta
+
+La tarjeta debe formatearse antes de usarse como tarjeta inteligente. Se eliminará la información de la tarjeta almacenada en los bloques.
+
+1. Vaya a <Cmd sid='common.user' product='2' /> → **Seleccione un usuario** → <Cmd sid='button.addCard' product='2' />.
+
+   <Image src='/img/how-to/sc006.png' width='500' alone />
+
+2. Seleccione <Cmd sid='common.readCard' product='2' /> en el menú <Cmd sid='user.cardType' product='2' />.
+
+   <Image src='/img/how-to/sc007.png' width='700' alone />
+
+3. Seleccione el dispositivo para formatear la tarjeta.
+
+4. Haga clic en <Cmd sid='button.formatCard' product='2' /> y coloque la tarjeta en el dispositivo. Si el formateo se realiza correctamente, escuchará un sonido desde el dispositivo.
+
+## Emitir una tarjeta inteligente
+
+1. En la misma pantalla, cambie <Cmd sid='user.cardType' product='2' /> a <Cmd sid='user.enrollSmartCard' product='2' />.
+
+   <Image src='/img/how-to/sc009.png' width='700' alone />
+
+2. Seleccione el dispositivo para registrar la tarjeta inteligente.
+
+3. Seleccione el tipo de tarjeta inteligente. Se admiten Access on Card y Secure Credential Card.
+
+   1. Access on Card usará el ID de usuario como ID seguro.
+
+   2. El ID seguro de la Secure Credential Card se puede modificar.
+
+4. Seleccione la plantilla de huella digital que se escribirá en la tarjeta. Por ejemplo, haga clic en el botón **1st** para seleccionar la 1ª plantilla que se escribirá en la tarjeta. La plantilla se resaltará. Primero debe agregarse una huella digital para usar la plantilla.
+
+   <Image src='/img/how-to/sc010.png' width='700' alone />
+
+5. Haga clic en <Cmd sid='button.writeCard' product='2' />.

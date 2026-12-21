@@ -1,0 +1,59 @@
+# Cómo configurar el Modo de un dispositivo (legado)
+
+En BioStar 2.5.0 o versiones anteriores, puede procesar la señal de entrada Wiegand cuando agrega un dispositivo de 3ros. como dispositivo Wiegand. Esto significa que no puede considerar el dispositivo de 3ros. como un solo dispositivo combinado con un lector Suprema.
+
+Por ejemplo, si debe usar una tarjeta especial que no es compatible con los lectores Suprema con el modo de autenticación <Cmd sid='common.card' product='2' /> + <Cmd sid='device.info.fingerprint' product='2' />, puede conectar un lector de 3ros. con un lector Suprema mediante Wiegand. En este punto, muchos clientes quieren gestionar el evento de autenticación de tarjeta como si se generara en un solo dispositivo.
+
+A partir de BioStar 2.6.0, introdujimos una nueva función: **Modo de un dispositivo**. En esta función, si se configura una entrada Wiegand en la configuración del dispositivo y luego se genera la señal Wiegand sin agregar un lector de 3ros. como lector Wiegand al dispositivo maestro, la señal Wiegand se recibirá en el dispositivo maestro (lector Suprema).
+
+<Image src='/img/how-to/biostar2_one_device_mode_1.png' className='none' width='1000' alone />
+
+## ¿Cómo configurarlo?
+
+Puede configurar el Modo de un dispositivo sin tareas adicionales. Solo tiene que conectar el dispositivo de 3ros. con un lector Suprema usando un cable Wiegand.
+
+1. Conecte un dispositivo de 3ros. con un lector Suprema usando un cable Wiegand. En este punto, el puerto de entrada Wiegand debe estar conectado al lector Suprema.
+
+2. Configure el modo de conexión en <Cmd sid='device.rs485.master' product='2' /> o **Default**.
+
+   :::info
+
+   El Modo de un dispositivo (legado) admite todo tipo de dispositivos si se configura el ajuste de entrada Wiegand. El dispositivo <Cmd sid='device.rs485.slave' product='2' /> no admite el Modo de un dispositivo. Solo se admiten Master o Default (Standalone).
+
+   :::
+
+3. Cambie <Cmd sid='device.info.formatType' product='2' /> a <Cmd sid='common.wiegand' product='2' /> y seleccione el formato Wiegand adecuado. Además, seleccione <Cmd sid='device.cardFormat.wiegand' product='2' />.
+
+   <Image src='/img/how-to/biostar2_one_device_mode_2.png' width='800' alone />
+
+4. En Configuración avanzada, configure **Wiegand Input/Output** en <Cmd sid='device.info.wiegandIn' product='2' /> y luego seleccione el <Cmd sid='device.card.wiegand.format' product='2' /> adecuado.
+
+   <Image src='/img/how-to/biostar2_one_device_mode_3.png' width='800' alone />
+
+5. Probaremos la autenticación <Cmd sid='common.card' product='2' /> + <Cmd sid='device.info.fingerprint' product='2' /> con estos ajustes.
+
+   1. En el lector Suprema, configuramos el modo de autenticación en <Cmd sid='common.card' product='2' /> + <Cmd sid='device.info.fingerprint' product='2' />.
+
+      <Image src='/img/how-to/biostar2_one_device_mode_4.png' width='700' alone />
+
+   2. Una vez que la autenticación de tarjeta se realice correctamente en un dispositivo de 3ros., la señal de entrada Wiegand se enviará al lector Suprema. Después de eso, el lector Suprema le solicita que escanee huellas digitales en el lector. Si escaneó correctamente las huellas digitales en el lector Suprema, ocurrirá el siguiente evento como si la autenticación <Cmd sid='common.card' product='2' /> + <Cmd sid='device.info.fingerprint' product='2' /> se generara en un solo dispositivo.
+
+      <Image src='/img/how-to/biostar2_one_device_mode_5.png' width='1000' alone />
+
+### Dispositivos y versiones de firmware compatibles:
+
+<Image src='/img/how-to/biostar2_one_device_mode_6.png' className='none' width='500' alone />
+
+:::note
+
+**Nuevos dispositivos compatibles con esta función**:
+
+* FaceLite 2 V1.0.0 o superior
+
+* XPass 2 V1.0.0 o superior
+
+* FaceStation F2 V1.0.0 o superior
+
+* X-Station 2 V1.0.0 o superior
+
+:::

@@ -1,0 +1,67 @@
+# Cómo editar dispositivos por lotes
+
+Se presentarán constantemente situaciones en las que deba administrar los dispositivos que se usan para el control de acceso y tiempo y asistencia. Puede que el entorno de red haya cambiado, o que necesite agregar a un usuario específico para que tenga privilegios para controlar el propio dispositivo. Para minimizar el trabajo del administrador, BioStar 2 ofrece una función que permite editar por lotes algunas funciones del dispositivo.
+
+## Cómo ingresar al menú de edición por lotes
+
+1. Seleccione los dispositivos que se editarán.
+
+   <Image src='/img/how-to/batch_edit1.png' width='800' alone />
+
+2. Haz clic en <Cmd sid='button.batchEdit' product='2' />.
+
+   <Image src='/img/how-to/batch_edit2.png' width='800' alone />
+
+3. Aparecerá una pantalla que mostrará todas las opciones editables.
+
+   <Image src='/img/how-to/batch_edit3.png' width='700' alone />
+
+4. Para modificar una opción, haga clic en el ícono con forma de lápiz y cambie los valores.
+
+   <Image src='/img/how-to/batch_edit4.png' width='700' alone />
+
+5. Después de cambiar la configuración, haga clic en el botón <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/batch_edit5.png' width='700' alone />
+
+## Opciones que se pueden modificar por lotes
+
+* <Cmd sid='device.info.useDhcp' product='2' />: Configure el dispositivo para obtener la dirección del servidor DHCP o asignar manualmente una IP estática.
+
+* <Cmd sid='device.info.useServerMatching' product='2' />: Configure el dispositivo para realizar la coincidencia de autenticación después de que los datos del usuario se guarden en el servidor.
+
+* <Cmd sid='settings.account.menu.fullAccess' product='2' />: Configure el dispositivo para permitir todas las autenticaciones o para funcionar según la configuración de los grupos de acceso.
+
+* <Cmd sid='device.info.timeZone' product='2' />: Configure la zona horaria del dispositivo.
+
+* <Cmd sid='common.dst' product='2' />: Configure el dispositivo para aplicar el horario de verano a su hora.
+
+* <Cmd sid='common.smartCardLayout' product='2' />: Configure el diseño de la tarjeta inteligente del dispositivo, que se utilizará para leer la tarjeta inteligente emitida por BioStar 2.
+
+* <Cmd sid='device.info.subnetMask' product='2' />: Configure la máscara de subred del dispositivo.
+
+* <Cmd sid='device.info.gateway' product='2' />: Configure la dirección de puerta de enlace del dispositivo.
+
+* <Cmd sid='device.info.matchingTimeout' product='2' />: Configure el tiempo máximo para que el dispositivo compare la plantilla de huella digital escaneada con las plantillas almacenadas.
+
+* <Cmd sid='device.info.devicePort' product='2' />: Configure el puerto que se utilizará para comunicarse al usar la conexión <Cmd sid='common.server' product='2' /> → <Cmd sid='common.device' product='2' />.
+
+* <Cmd sid='device.info.connectionMode' product='2' />: Configure el modo de conexión como <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' /> o como <Cmd sid='common.server' product='2' /> → <Cmd sid='common.device' product='2' />.
+
+* <Cmd sid='device.info.serverIP' product='2' />: Configure la dirección del servidor al que el dispositivo intentará conectarse cuando esté configurado en el modo <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' />.
+
+* <Cmd sid='device.info.rs485' product='2' />: Configure el modo RS-485 del dispositivo como maestro, predeterminado o esclavo.
+
+* <Cmd sid='device.info.baudRate' product='2' />: Configure la velocidad en baudios que se usará para la comunicación vía RS-485.
+
+* <Cmd sid='device.info.administrator' product='2' />: Configure un usuario que tendrá privilegios de administrador en el dispositivo.
+
+* <Cmd sid='device.info.useScreenSaver' product='2' />: Configure el dispositivo para usar el protector de pantalla.
+
+* <Cmd sid='device.thermal.useThermalCamera' product='2' />: Configure el dispositivo para usar o no la cámara térmica.
+
+* <Cmd sid='device.thermal.temp' product='2' />: Configure el dispositivo para establecer el umbral de temperatura medida del usuario.
+
+* <Cmd sid='device.thermal.compensationtemp' product='2' />: Configure el dispositivo para establecer la corrección de temperatura para la temperatura medida del usuario.
+
+* <Cmd sid='device.thermal.mode' product='2' />: Configure el dispositivo para comprobar el estado térmico y la opción de Mask Check para la autenticación.

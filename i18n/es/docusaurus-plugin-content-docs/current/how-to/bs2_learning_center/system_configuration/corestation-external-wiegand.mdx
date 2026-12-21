@@ -1,0 +1,117 @@
+# Cómo configurar CoreStation con un dispositivo Wiegand externo
+
+:::info
+
+Si desea obtener información básica sobre la configuración de CoreStation, consulte [Cómo configurar CoreStation](corestation-settings).
+
+:::
+
+En este artículo, aprenderá cómo conectar un dispositivo Wiegand externo a los CoreStation. Y usarlo para ciertas operaciones, como la autenticación y la gestión de entradas con una puerta.
+
+:::note
+
+**Materiales usados en este ejemplo**:
+
+* HID Proximity Reader 5355
+
+* CoreStation
+
+* HID Prox Card 125 kHz
+
+:::
+
+1. Al consultar el [manual de CoreStation (CS-40)](/device/corestation_40), podrá ver un diagrama de cableado del producto.
+
+   <Image src='/img/how-to/wiegand_in.png' width='900' alone />
+
+2. En este ejemplo, utilizaremos la entrada **Wiegand 2** y también una fuente de alimentación de este lado.
+
+3. Cuando encuentre el manual correcto del lector Wiegand que usa, también podrá encontrar en él su diagrama de cableado. Conecte correctamente el lector Wiegand a CoreStation.
+
+4. Cuando lo haya cableado correctamente, la conexión debería quedar como se muestra a continuación.
+
+   :::info
+
+   Los puertos de salida TTL 4 y 5 se usarán para LED y zumbador.
+
+   :::
+
+   <Image src='/img/how-to/final_picture.png' width='800' alone />
+
+5. Ahora vaya a BioStar 2, vaya al menú Device, haga clic en Search Device y agregue el dispositivo CoreStation.
+
+   <Image src='/img/how-to/corestation_device.png' width='900' alone />
+
+6. Haga clic derecho en el CoreStation 40 agregado y haga clic en <Cmd sid='device.menu.addWiegandDevice' product='2' />; en la nueva ventana emergente <Cmd sid='device.menu.addWiegandDevice' product='2' />, agregue **Wiegand Reader 2**.
+
+   <Image src='/img/how-to/add_wiegand_device.png' width='1000' alone />
+
+7. Haga clic en el Wiegand Reader 2 agregado y configure los ajustes como desee. Si desea controlar el LED/zumbador, puede configurarlo en una salida específica.
+
+   :::info
+
+   En este ejemplo, como Output 4 y Output 5 están cerca de la entrada Wiegand 2, los asignaremos a esos puertos de salida.
+
+   :::
+
+   <Image src='/img/how-to/led_buzzer.png' width='1000' alone />
+
+8. Ahora vaya a la pestaña User y seleccione un usuario; en este ejemplo, está seleccionado el administrador predeterminado. Haga clic en el botón <Cmd sid='button.addCard' product='2' /> en la sección Credential para asignar una tarjeta a este usuario.
+
+   <Image src='/img/how-to/credential.png' width='900' alone />
+
+9. En la ventana emergente <Cmd sid='user.header.card' product='2' />, configure los ajustes de Wiegand adecuados según el tipo de tarjeta que usará. El dispositivo escaneará la tarjeta para obtener automáticamente la información del ID de la tarjeta. En nuestro caso, se usará SIA Standard de 26 bits como formato de tarjeta.
+
+   1. Configure Registration Option como <Cmd sid='common.registerByCardReader' product='2' />.
+
+   2. Configure Device como **Wiegand Reader 2**.
+
+   3. Haga clic en <Cmd sid='common.readCard' product='2' /> y escanee la tarjeta con el dispositivo.
+
+   4. Haz clic en <Cmd sid='button.enroll' product='2' />.
+
+      <Image src='/img/how-to/wiegand_card.png' width='500' alone />
+
+      :::info
+
+      No olvide hacer clic en el botón <Cmd sid='button.apply' product='2' /> en todos los menús principales para que los cambios surtan efecto.
+
+      <Image src='/img/how-to/apply.png' width='1000' alone />
+
+      :::
+
+10. Ve al menú Monitoring y haz clic en Real-time log. Cuando escanees tarjetas en el lector Wiegand, podrás ver que el lector Wiegand envía la información de la tarjeta a CoreStation para la autenticación y que la autenticación es correcta con el ID de la tarjeta que registramos para el usuario. También podrás escuchar el sonido del zumbador y ver cómo los LED cambian a verde al escanear la tarjeta.
+
+    <Image src='/img/how-to/real_time_wiegand.png' width='1000' alone />
+
+11. Ahora vamos a llevar esto un poco más allá. Ve al menú Door y haz clic en el botón <Cmd sid='button.func.addDoor' product='2' />. Asigna un nombre adecuado (en este ejemplo lo llamaremos <Cmd sid='setting.server.fingerprintTemplateOption.suprema' product='2' />).
+
+    1. Configura el dispositivo de entrada como Wiegand Reader.
+
+    2. Configura Door Relay como Relay 2.
+
+    3. Configura el botón <Cmd sid='zone.intrusion.exit' product='2' /> y el Door Sensor en Supervised Inputs 4&5.
+
+    4. Configura el Open Time, que determinará cuánto tiempo habrá entre el bloqueo y el desbloqueo cuando el relé pase a ON y OFF.
+
+       <Image src='/img/how-to/door_config.png' width='1000' alone />
+
+12. Vuelve a Devices y haz clic en CoreStation. Desplázate hacia abajo, expande la pestaña Advanced y activa Supervised Inputs 4&5, tal como los configuramos para Exit button y Door Sensor. La resistencia puede mantenerse en 2.2K Ohms, ya que es el valor predeterminado. Cuando hagas clic en Apply, podrás ver que Supervised Inputs 4&5 encenderán sus LED verdes.
+
+    :::info
+
+    Consulta el documento [DM-20 Wiring Examples](../../technical_information/application_note/dm-20-wiring-examples) para saber por qué <Cmd sid='device.info.supervisedInput' product='2' /> requiere una **resistencia de circuito** de 2.2k Ohms.
+
+    :::
+
+    <Image src='/img/how-to/supervised_inputs.png' width='1000' alone />
+
+13. Ahora vuelve al menú Monitoring → Real-Time log. Escanea la tarjeta en el lector Wiegand. Ahora verás que no solo la autenticación es correcta, sino que también Door Relay pasará a ON y OFF, lo que indica que la puerta se está desbloqueando y bloqueando. También puedes notarlo al ver que el LED rojo de Relay 2 pasa a ON y OFF, así como por el sonido de clic que proviene de este relé. El retardo entre el desbloqueo y el bloqueo dependerá del Open Time que configuraste en el paso 11.
+
+    <Image src='/img/how-to/door_lock.png' width='1000' alone />
+
+## Video de funcionamiento del relé
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/lxio6068.mp4" type="video/mp4" />
+</video>

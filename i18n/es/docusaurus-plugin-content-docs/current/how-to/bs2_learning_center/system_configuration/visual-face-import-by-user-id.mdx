@@ -1,0 +1,77 @@
+# Admite la importación de Visual Face: Inscribir Visual Face cuando el nombre del archivo de la imagen coincida con el ID de usuario
+
+* **Versión afectada**: BioStar 2.9.0 o superior
+
+En versiones anteriores de BioStar 2, para agregar una plantilla de Visual Face a los usuarios mediante la función de importación de CSV, era necesario completar la tabla de columnas del archivo CSV con el nombre del archivo de imagen.
+
+Sin embargo, con BioStar 2 versión 2.9.0, el proceso se simplificó al ofrecer el menú **Visual Face Import**; ahora se puede inscribir una plantilla de Visual Face simplemente haciendo que el nombre del archivo de imagen coincida con un ID de usuario.
+
+:::info
+
+* Solo se puede cargar UN archivo de imagen de Visual Face para cada usuario mediante **Visual Face Import**.
+
+* El ID de usuario DEBE coincidir con el nombre del archivo de imagen de Visual Face.
+
+  * Asegúrese de verificar la configuración del ID de usuario: Número o Alfanumérico. [Cómo usar IDs alfanuméricos](alphanumeric-user-id)
+
+* Se recomienda usar archivos de imagen con un mínimo de 250 x 250, y el tamaño máximo de la imagen es de hasta 10 MB.
+
+* Los formatos de archivo de imagen admitidos son JPG, JPEG y PNG.
+
+* **Visual Face Import** no funciona cuando se accede a través del dominio en la nube.
+
+:::
+
+Ahora, con BioStar 2 versión 2.9.0, puede inscribir el Visual Face del usuario cuando el nombre del archivo de la imagen coincida con el ID de usuario.
+
+1. Cree una carpeta separada y coloque todos los archivos de imagen que se usarán como plantillas de Visual Face.
+
+   :::info
+
+   Si planea crear un usuario nuevo usando el archivo de imagen, tenga en cuenta que el ID de usuario se creará usando el nombre del archivo de imagen.
+
+   <Image src='/img/how-to/supports_visual_face_1.png' width='700' alone />
+
+   :::
+
+2. **BioStar 2** → <Cmd sid='common.user' product='2' /> → <IcMoreW/> → **Visual Face Import**
+
+   <Image src='/img/how-to/supports_visual_face_2.png' width='200' alone />
+
+3. **Visual Face Import** → <Cmd sid='user.list.csvImport.visualFaceImageFolder' product='2' /> → Browse: Haga clic en la carpeta que se creó por separado para las plantillas de Visual Face en el Paso 1
+
+   <Image src='/img/how-to/supports_visual_face_3.png' width='400' alone />
+
+## Nueva importación de Visual Face
+
+Cuando un usuario ya tiene Visual Face.
+
+* Importar archivos de imagen cuyo nombre coincida con el ID de usuario.
+
+* Importar archivos de imagen cuyo nombre coincida con el ID de usuario + Agregar usuario nuevo usando el nombre del archivo como ID de usuario.
+
+  * Si no existe un ID de usuario que coincida con el nombre del archivo de la plantilla de Visual Face, BioStar 2 creará automáticamente un ID de usuario nuevo usando el nombre del archivo de la plantilla de Visual Face.
+
+* <Cmd sid='user.list.visualFaceImport.preserve' product='2' />: Si el usuario ya está agregado en BioStar 2, el archivo de plantilla de Visual Face se agregará al ID de usuario existente. Sin embargo, si el ID de usuario ya tiene una plantilla de Visual Face, simplemente pasará al siguiente usuario.
+
+* <Cmd sid='user.list.csvImport.duplicateUser.overwrite' product='2' />: Esta opción eliminará la plantilla de Visual Face agregada previamente en todos los usuarios existentes y luego agregará la nueva plantilla de Visual Face.
+
+* <Cmd sid='userCredential.enroll.useProfile' product='2' />: cuando estén marcadas tanto Add new user by using file name as user ID como Use as profile Image.
+
+  * La nueva cuenta de usuario tendrá la misma imagen para la foto de perfil y la plantilla de Visual Face.
+
+  * Cuando <Cmd sid='user.imageRegistration.useProfile' product='2' /> está marcado para los usuarios originales, la plantilla de Visual Face recién agregada también se usará como la foto de perfil del usuario.
+
+:::info
+
+Cuando falla la detección de la plantilla de Visual Face desde los archivos, el sistema BioStar 2 lo considerará como una actualización no válida y no creará un usuario nuevo, ni agregará ni eliminará la plantilla de Visual Face.
+
+El mensaje de advertencia se mostrará como se indica a continuación; al descargarlo, se puede ver el motivo de cada error.
+
+<Image src='/img/how-to/supports_visual_face_4.png' width='300' alone />
+
+Haga clic en <Cmd sid='button.download' product='2' /> para ver el motivo del fallo en las plantillas faciales visuales.
+
+<Image src='/img/how-to/supports_visual_face_5.png' width='600' alone />
+
+:::

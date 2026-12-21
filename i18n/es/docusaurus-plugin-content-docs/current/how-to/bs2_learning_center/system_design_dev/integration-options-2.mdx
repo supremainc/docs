@@ -1,0 +1,57 @@
+# Opciones posibles de integración 2
+
+Antes de contar con el SVP Android SDK, tenía que usar los productos de Suprema de dos maneras;
+
+* Software BioStar 1/2 + dispositivo de Suprema + firmware oficial
+
+* BioStar 2 Device SDK + dispositivo de Suprema + firmware oficial
+
+Si necesitaba operar su sistema con dispositivos de Suprema, tenía que integrar BioStar Device SDK del lado del servidor y solicitar el firmware personalizado. Sin embargo, a partir de ahora, puede desarrollar su propio firmware y hacer que el dispositivo funcione con su sistema sin modificaciones del lado del servidor.
+
+## Qué es el SVP Android SDK
+
+El SDK de Android Suprema Versatile Platform (SVP) es una interfaz de programación diseñada para aprovechar las funciones principales de los dispositivos Suprema en otros sistemas de software. El SDK está compuesto por un conjunto de APIs que facilitan el uso de la funcionalidad del dispositivo de Suprema para desarrollar aplicaciones de soluciones de tiempo y asistencia en Android.
+
+<Image src='/img/how-to/android.png' width='600' className='none' alone />
+
+## Qué son Omnis y Novus
+
+Omnis es el primer dispositivo de Suprema compatible con el SVP Android SDK, cuyo hardware se basa en BioStation A2. Novus es otro dispositivo de Suprema compatible con el SVP Android SDK, un producto completamente nuevo. Con ambos dispositivos, puede crear una solución a la medida de Tiempo y Asistencia / Gestión de Fuerza Laboral y una estación de trabajo multimedia.
+
+<Image src='/img/how-to/omnisnovustb1.png' width='700' className='none' alone />
+
+*Figura 1. Especificaciones de Omnis y Novus*
+
+:::caution
+
+* No es posible cambiar el dispositivo BioStation A2 a Omnis ni al revés por cuenta propia.
+
+* Póngase en contacto con su representante regional de ventas para obtener más información sobre Omnis y Novus.
+
+* [Información de contacto del representante de ventas regional](https://www.supremainc.com/en/about/contact-us.asp)
+
+:::
+
+## Cómo integrar su sistema con SVP Android SDK
+
+SVP Android SDK está dirigido a sitios donde ya existe un sistema completo de Tiempo y Asistencia. Antes de que se lanzara el SVP Android SDK, tenía que integrar una parte de su servidor con BioStar Device SDK para obtener un sistema interoperable con dispositivos biométricos de Suprema. Pero con SVP Android SDK, puede crear su propia aplicación para usar la solución biométrica de Suprema.
+
+A diferencia de BioStar Device SDK, SVP Android SDK admite menos APIs que antes. Como mencionamos, SVP Android SDK es para crear su firmware personalizado como una aplicación de Android; Suprema proporciona las APIs básicas para operar el dispositivo y la solución biométrica. La versión más reciente admite 32 APIs y 9 funciones de callback, por lo que se reducen las limitaciones de integración. Por ejemplo, guardar registros era obligatorio en los dispositivos originales de Suprema y BioStar SDK admite APIs de registros para gestionarlos; sin embargo, no hay APIs de registros en SVP Android SDK. Si desea guardar los registros en el dispositivo, recopilarlos y administrarlos con su sistema, puede desarrollar las funciones mediante las APIs básicas de Android.
+
+La siguiente tabla muestra una comparación entre BioStar 2 Device SDK y SVP Android SDK.
+
+<Image src='/img/how-to/biostar2devicesdkvssvpandroidsdk.png' width='700' className='none' alone />
+
+*Figura 2. BioStar 2 Device SDK vs. SVP Android SDK*
+
+De la misma manera que BioStar Device SDK, SVP Android SDK admite una guía en línea desde la instalación hasta la descripción de las APIs. Puede consultar la guía en línea del SVP Android SDK en el siguiente enlace.
+
+* [Suprema Knowledge Base for SVP Android SDK](http://kb.supremainc.com/svpsdk/doku.php?id=en:start)
+
+* [Enlace de descarga de SVP Android SDK](https://github.com/Suprema-SVP/SVP_Android_SDK)
+
+## Diagrama de operación de ejemplo con SVP Android SDK
+
+<Image src='/img/how-to/sampleoperation1.png' width='900' className='none' alone />
+
+<Image src='/img/how-to/sampleoperation2.png' width='900' className='none' alone />

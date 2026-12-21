@@ -1,0 +1,43 @@
+# Cómo asignar la tarjeta después de crear una nueva tarjeta
+
+## Paso 1: Crear una nueva tarjeta
+
+Si desea crear una nueva tarjeta mediante la API de BioStar 2, debe usar una de las API de la lista a continuación.
+
+<Image src='/img/how-to/new_card_1.png' width='1000' alone />
+
+### Ejemplo 1: Crear una nueva tarjeta CSN
+
+[POST] /cards/csn_card
+
+:::info
+
+**card_id** se refiere al número de tarjeta que se muestra en la pantalla de BioStar 2.
+
+:::
+
+### Ejemplo 2: Crear una nueva tarjeta Wiegand
+
+[POST] /cards/wiegand_card
+
+:::info
+
+* **card_id** se refiere al número de tarjeta que se muestra en la pantalla de BioStar 2.
+
+* **wiegand_format_id** se refiere al id único del formato Wiegand. Puede consultar las opciones de formato Wiegand llamando a la API [GET] /cards/wiegand_cards/formats.
+
+:::
+
+## Paso 2: Asignar la tarjeta a un usuario específico
+
+Para asignar la tarjeta a un usuario específico, debe llamar a la siguiente API.
+
+<Image src='/img/how-to/new_card_2.png' width='1000' alone />
+
+:::info
+
+* **card_id** se refiere al número de tarjeta que se muestra en la pantalla de BioStar 2.
+
+* **id** se refiere al número único asignado cuando la tarjeta se almacena en la DB de BioStar 2. No se muestra en pantalla, por lo que puede consultarlo llamando a la API [GET] /cards/unassigned.
+
+:::

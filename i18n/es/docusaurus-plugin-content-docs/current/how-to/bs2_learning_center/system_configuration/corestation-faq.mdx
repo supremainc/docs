@@ -1,0 +1,381 @@
+# 14 temas de las preguntas frecuentes de CoreStation
+
+## 1. Restablecimiento de red y valores de fábrica de CoreStation
+
+<details className='faqs'>
+<summary>**¿Cómo restablecer la red de CoreStation?**</summary>
+
+Mantenga presionado el botón init de CoreStation durante más de 3 segundos.
+
+:::info
+
+Para más detalles, consulte el siguiente enlace.
+
+[Network Reset and Factory Reset for Devices without an LCD Screen](https://support.supremainc.com/en/support/solutions/articles/24000014900)
+
+:::
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Cómo restablecer CoreStation a los valores de fábrica?**</summary>
+
+1. Restablecimiento a valores de fábrica con BioStar 2
+
+   * Conecte CoreStation a BioStar 2
+
+   * Vaya a <Cmd sid='setting.server' product='2' /> y establezca <Cmd sid='setting.sever.secure.comm.menu' product='2' /> como <Cmd sid='common.use' product='2' /> y haga clic en <Cmd sid='button.apply' product='2' />
+
+   * Espere hasta que CoreStation se conecte al servidor
+
+   * Presione el botón init de CoreStation 4 veces seguidas
+
+2. Restablecimiento a valores de fábrica con CoreStation SETUP Manager
+
+   * Conecte CoreStation a una PC
+
+   * Acceda desde un navegador web a `https://169.254.0.1:3001`
+
+   * Inicie sesión en CoreStation SETUP Manager
+
+   * Haga clic en el botón <Cmd sid='audit.device.factory_reset' product='2' /> en la página de configuración 
+
+   :::info
+
+   Para más detalles, consulte el siguiente enlace.
+
+   [How to configure CS-40 IP configuration via SETUP Manager](https://support.supremainc.com/en/support/solutions/articles/24000051368--corestation-how-to-configure-corestation-ip-configuration-via-setup-manager) 
+
+   :::
+
+</details>
+
+## 2. Configuración de red de CoreStation
+
+<details className='faqs'>
+<summary>**¿Cómo configurar la IP de CoreStation?**</summary>
+
+1. Conecte CoreStation a una PC en una conexión 1:1, acceda desde un navegador web a `https://169.254.0.1:3001` e inicie sesión en CoreStation SETUP Manager. Puede configurar la IP de CoreStation.
+
+2. Conecte CoreStation a BioStar 2 y configure la IP de CoreStation en la configuración del dispositivo. 
+
+   :::info
+
+   Para más detalles, consulte el siguiente enlace.
+
+   [Suprema CS-40 SETUP Manager](https://support.supremainc.com/en/support/solutions/articles/24000052471-suprema-corestation-setup-manager)
+
+   [CS-40 Setup Manager Release](https://support.supremainc.com/en/support/solutions/articles/24000048983--biostar-2-corestation-setup-manager-release) 
+
+   :::
+
+</details>
+
+## 3. Cantidad de puertas controladas por CoreStation
+
+<details className='faqs'>
+<summary>**¿Cuántas puertas admite CoreStation?**</summary>
+
+CoreStation tiene 4 relés integrados para controlar 4 puertas. Al agregar un dispositivo esclavo por RS485, puede controlar hasta 52 puertas y, por Wiegand, hasta 132 puertas.
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Cuántos dispositivos RS485 (OSDP) se pueden conectar a CoreStation?**</summary>
+
+64 canales. Cada puerto admite hasta 31 dispositivos esclavos en cadena tipo daisy chain.
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Cuántos dispositivos Wiegand se pueden conectar a CoreStation?**</summary>
+
+132 canales. CoreStation tiene 4 puertos Wiegand, y hasta 64 unidades de DM-20, que tienen 2 puertos Wiegand, pueden conectarse a CoreStation por RS485.
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Cuántas puertas puede admitir DM-20?**</summary>
+
+DM-20 tiene 4 relés que admiten 4 puertas con dispositivos RS485.
+
+:::info
+
+Para más detalles, consulte el siguiente enlace.
+
+[Maximum Slave Devices with CS-40](https://support.supremainc.com/en/support/solutions/articles/24000024806)
+
+[CS-40 2 Sample Door Configuration](https://support.supremainc.com/en/support/solutions/articles/24000020224--biostar-2-corestation-2-sample-door-configuration) 
+
+:::
+
+</details>
+
+## 4. Cómo usar un lector de 3ros. con CoreStation
+
+<details className='faqs'>
+<summary>**¿Podemos usar un lector de tarjetas de 3ros. con CoreStation?**</summary>
+
+Sí. Todos los lectores de tarjetas estándar que admiten salida Wiegand pueden funcionar con CoreStation.
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Podemos usar un lector con teclado de 3ros. con CoreStation?**</summary>
+
+NO. CoreStation no admite la salida de teclas individuales de la señal Wiegand, por lo que no se puede usar con un lector con teclado de 3ros.
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Podemos usar un lector de huella digital de 3ros. con CoreStation?**</summary>
+
+Sí. Un lector de huella digital de 3ros. puede conectarse con CoreStation por Wiegand. CoreStation tiene un motor de comparación compatible con la plantilla de Suprema. Puede usar el lector esclavo de huella digital de Suprema BER2 o el lector inteligente de huella digital de Suprema mediante conexión RS485 (OSDP).
+
+:::info
+
+Para más detalles, consulte el siguiente enlace.
+
+[OSDP Protocol Support](https://support.supremainc.com/en/support/solutions/articles/24000016700--biostar-2-osdp-protocol-support) 
+
+:::
+
+</details>
+
+## 5. Cómo usar XPD2 o BER2 con un controlador de 3ros
+
+<details className='faqs'>
+<summary>**¿Podemos usar XPD2 con un controlador de 3ros.?**</summary>
+
+Sí. XPD2 puede conectarse con un controlador de 3ros. por Wiegand o RS485. Puede configurar fácilmente los ajustes de XPD2 mediante la aplicación Suprema Device Manager desde un teléfono móvil.
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Podemos usar BER2 con un controlador de 3ros.?**</summary>
+
+Sí. Si el controlador de 3ros. puede almacenar la plantilla de huella digital, BER2 puede usarse con la ACU.
+
+:::info
+
+Para más detalles, consulte el siguiente enlace.
+
+[Suprema Device Manager Mobile App New Features and Configuration Guide](https://support.supremainc.com/en/support/solutions/articles/24000037496--biostar-2-suprema-device-manager-mobile-app-new-features-and-configuration-guide)
+
+[OSDP Protocol Support](https://support.supremainc.com/en/support/solutions/articles/24000016700--biostar-2-osdp-protocol-support) 
+
+:::
+
+</details>
+
+## 6. Cómo reemplazar un controlador de 3ros. y un lector Wiegand por CoreStation, XPD2 y/o BER2
+
+<details className='faqs'>
+<summary>**¿Podemos conectar el cable Wiegand con el cable RS485 de XPD2 y BER2?**</summary>
+
+Sí. Verifique que el cable Wiegand en el sitio sea un cable apantallado de 2 pares trenzados. Si es así, puede conectar el cable Wiegand de 3 hilos con el cable RS485 (TRX+,TRX-,GND) de XPD2 y/o BER2.
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Cuántos XPD2 y BER2 se pueden conectar a CoreStation cuando se cablean con RS485 y Wiegand a la vez?**</summary>
+
+Máx. 10 unidades.
+
+:::info
+
+Para más detalles, consulte el siguiente enlace.
+
+[How to replace a 3rd party controller and Wiegand RFID readers with Suprema CS-40 controller, BER2 and/or XPD2](https://support.supremainc.com/en/support/solutions/articles/24000051367--corestation-how-to-replace-a-3rd-party-controller-and-wiegand-rfid-readers-with-suprema-corestation) 
+
+:::
+
+</details>
+
+## 7. Compatibilidad de la plataforma Suprema con CoreStation
+
+<details className='faqs'>
+<summary>**¿Qué dispositivo de Suprema se puede usar con CoreStation?**</summary>
+
+1. Lector RFID esclavo: XPD2
+
+2. Lector biométrico esclavo: BER2
+
+3. Todos los lectores biométricos inteligentes
+
+4. Todos los periféricos
+
+</details>
+
+<details className='faqs'>
+<summary>**¿XPD2 es compatible con Airfob Pass?**</summary>
+
+Sí. XPD2 es compatible con Airfob Pass (Suprema Mobile Access)
+
+:::info
+
+Para más detalles, consulte el siguiente enlace.
+
+[Upgraded Hardware Introduction : XPass D2 (Rev 2)](https://support.supremainc.com/en/support/solutions/articles/24000054221--biostar-2-upgraded-hardware-introduction-xpass-d2-rev-2-) 
+
+:::
+
+</details>
+
+## 8. Cantidad máxima de dispositivos biométricos con CoreStation
+
+<details className='faqs'>
+<summary>**¿Cuántos lectores de huellas se pueden conectar a CoreStation?**</summary>
+
+64 canales. El rendimiento variará según la cantidad de usuarios en el sitio. La velocidad de comparación de CoreStation es de 400,000/1 s para Genuine Matching, que es una comparación 1:N en la que la plantilla de huella del usuario está en el dispositivo.
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Cuántos lectores de autenticación facial se pueden conectar a CoreStation?**</summary>
+
+5 canales. Los lectores faciales se pueden conectar a cada puerto RS-485 de CoreStation, uno por uno.
+
+:::info
+
+Para más detalles, consulte el siguiente enlace.
+
+[Maximum Slave Devices with CS-40](https://support.supremainc.com/en/support/solutions/articles/24000024806) 
+
+:::
+
+</details>
+
+## 9. Integración
+
+<details className='faqs'>
+<summary>**¿Qué sistema VMS se puede usar con CoreStation?**</summary>
+
+Milestone. El software Suprema BioStar 2 está integrado con Milestone XProtect. Puede monitorear video y controlar desde una sola interfaz.
+
+:::info
+
+Para más detalles, consulte el siguiente enlace.
+
+[Milestone VMS Integration](https://support.supremainc.com/en/support/solutions/articles/24000018675--biostar-2-milestone-vms-integration)
+
+:::
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Cómo podemos integrar CoreStation con software de terceros?**</summary>
+
+Puede usar el SDK de dispositivos de BioStar 2. Descárguelo desde el enlace. 
+
+:::info
+
+Para más detalles, consulte el siguiente enlace.
+
+[Manual del SDK de dispositivos de BioStar 2](/developer/biostar_sdk/start)
+
+[Enlace de descarga del SDK de dispositivos de BioStar 2](https://download.supremainc.com/) 
+
+:::
+
+</details>
+
+## 10. Alimentación
+
+<details className='faqs'>
+<summary>**¿Cuál es la especificación de Power AUX IN de CoreStation?**</summary>
+
+12V DC, 3A
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Cuál es la salida de alimentación de CoreStation?**</summary>
+
+12V, hasta 1.5A. Se pueden alimentar dispositivos esclavos, dispositivos Wiegand, cerraduras, etc., siempre que el consumo total no supere 1.5A. Si se exceden los 1.5A, se necesita una fuente de alimentación independiente.
+
+</details>
+
+## 11. Instalar
+
+<details className='faqs'>
+<summary>**¿Cómo conectar un dispositivo esclavo a CoreStation por RS485?**</summary>
+
+Use un par trenzado AWG24 con una longitud máxima de 1.2 km para el cable RS485, con una impedancia de 120 ohmios. Es obligatorio cablear en paralelo.
+
+:::info
+
+Para más detalles, consulte el siguiente enlace.
+
+[Daisy Chain and RS485 Connection](https://support.supremainc.com/en/support/solutions/articles/24000017277--both-biostar-daisy-chain-and-rs485-connection) 
+
+:::
+
+</details>
+
+## 12. Ajustes
+
+<details className='faqs'>
+<summary>**¿Podemos usar el modo solo PIN con el lector de teclado XPass D2?**</summary>
+
+Sí. Puede crear un número de tarjeta virtual en User Configuration en BioStar 2 y habilitar el modo de autenticación XPD2 para que esté disponible <Cmd>Input card ID from keypad</Cmd>.
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Podemos configurar una entrada supervisada?**</summary>
+
+Sí. Las entradas de CoreStation son No. 0\~7. Se pueden usar como entrada TTL normal o como entrada supervisada.
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Podemos usar un panel de alarma contra incendios con CoreStation?**</summary>
+
+Sí. puede conectar una entrada de CoreStation al panel de alarma contra incendios. Se requiere la licencia Standard de BioStar 2.
+
+:::info
+
+Para más detalles, consulte el siguiente enlace.
+
+[Using Card Only or PIN Only Mode with XPass D2](https://support.supremainc.com/en/support/solutions/articles/24000030386--biostar-2-using-card-only-or-pin-only-mode-with-xpass-d2)
+
+[CoreStation 2 Sample Door Configuration](https://support.supremainc.com/en/support/solutions/articles/24000020224--biostar-2-corestation-2-sample-door-configuration)
+
+[¿Cómo configurar la zona de alarma contra incendios?](fire-alarm-zone) 
+
+:::
+
+</details>
+
+## 13. Función fuera de línea
+
+<details className='faqs'>
+<summary>**Cuando la computadora host queda fuera de línea, ¿CoreStation puede funcionar?**</summary>
+
+Sí. Funciona en modo de zona local. CoreStation tiene capacidad para almacenar 5,000,000 registros. Cuando se restablezca la red, subirá todos los registros al host. Sin embargo, no se admite en el modo de zona global.
+
+</details>
+
+<details className='faqs'>
+<summary>**Cuando el dispositivo esclavo se desconecta de CoreStation, ¿puede funcionar el dispositivo esclavo?**</summary>
+
+NO. No se admite.
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Podemos conectar un CoreStation a otro CoreStation por RS485 como respaldo?**</summary>
+
+NO. No se admite.
+
+</details>
+
+## 14. Función de reemplazo
+
+<details className='faqs'>
+<summary>**Cuando CoreStation falla y debe reemplazarse, ¿tenemos que volver a configurar los ajustes?**</summary>
+
+Sí. Actualmente, debe volver a configurar todos los ajustes. pero estamos trabajando en desarrollar un firmware para restaurar la configuración del CoreStation.
+
+</details>

@@ -1,0 +1,33 @@
+# Guide de câblage RS-485
+
+La signalisation RS-485 repose sur un schéma de signalisation symétrique et différentiel, et présente de nombreux avantages par rapport à une signalisation asymétrique comme le RS-232, notamment une forte immunité au bruit et la possibilité d’une configuration multidrop. Voici les questions les plus fréquemment posées sur l’utilisation des systèmes de signalisation RS-485, qu’il est utile de lire avant de concevoir un réseau RS-485 BioStar.
+
+## Câble
+
+Le système de transmission RS-485 nécessite des câbles à paires torsadées pour obtenir les meilleurs résultats, afin de maximiser ses caractéristiques de rejet du bruit. Il est recommandé que l’impédance caractéristique du câble soit de 120 ohms.
+
+## Terminaison
+
+À mesure que le câble s’allonge, il se comporte comme une ligne de transmission et les signaux ont tendance à se réfléchir à l’extrémité de la ligne. Pour supprimer cette réflexion, il est recommandé d’ajouter des résistances de terminaison entre les paires de signaux aux deux extrémités du câble. Les dispositifs BioStar disposent de résistances de terminaison intégrées sur la carte, pouvant être activées via des interrupteurs à glissière ou par configuration logicielle ; vous pouvez donc les activer si un dispositif est placé à l’une des extrémités du câble.
+
+* Utilisez une résistance adaptée pour la terminaison. La résistance doit correspondre à l’impédance caractéristique du câble. Le système RS-485 recommandant des câbles de 120 ohms, les dispositifs BioStar intègrent des résistances de 120 ohms. Les dispositifs BioStar sont conçus pour être utilisés avec des câbles RS-485 dont l’impédance caractéristique est de 120 ohms.
+
+* Placez-les au bon endroit. Les résistances doivent être placées aux deux extrémités du câble afin de supprimer les réflexions de ligne. NE PLACEZ PAS plus de deux résistances de terminaison sur un même câble.
+
+## Topologie
+
+Utilisez le [chaînage en guirlande](daisy-chain).
+
+<Image src='/img/how-to/ns29_img02.png' width='500' alone />
+
+Évitez d’utiliser de longues dérivations pour chaque nœud. Les longues dérivations se comportent comme des lignes de transmission et doivent être aussi courtes que possible si elles sont inévitables.
+
+<Image src='/img/how-to/ns29_img03.png' width='500' alone />
+
+N’utilisez pas de câblage en étoile. Cela complique le système de lignes de transmission et rend la suppression des réflexions de ligne difficile, voire impossible.
+
+<Image src='/img/how-to/ns29_img04.png' width='500' alone />
+
+Masse. Un malentendu courant dans un réseau RS-485 est de penser qu’il ne nécessite que des câbles à deux fils. C’est faux : il faut un fil de masse pour égaliser les différences de tension entre les nœuds. Les différences de potentiel de masse nuisent à la qualité du signal et à la fiabilité des émetteurs-récepteurs de signal ; il convient donc de les maintenir aussi faibles que possible au sein d’un réseau. Une approche simple consiste à utiliser un conducteur de terre, au prix d’un courant de boucle de masse.
+
+<Image src='/img/how-to/ns29_img05.gif' width='500' alone />

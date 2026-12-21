@@ -1,0 +1,81 @@
+# Cómo configurar un horario de T&A para calcular o ignorar el tiempo de descanso
+
+Si desea llevar un seguimiento o ignorar el tiempo de descanso de los usuarios durante el día, consulte la configuración a continuación.
+
+Para obtener una guía básica paso a paso sobre la configuración de turnos fijos y flexibles, consulte los artículos sobre turnos fijos y flexibles:
+
+* [Cómo crear configuraciones de T&A para organizaciones con turnos fijos](ta-fixed-shift)
+
+* [Cómo crear configuraciones de T&A para organizaciones con turnos flexibles](ta-flexible-shift)
+
+## Configurar el tiempo de descanso
+
+1. En la página <Cmd sid='tab.shift' product='2' />, desactive <Cmd sid='rule.firstInLastOut' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_01.png' width='600' alone />
+
+2. Active <Cmd sid='shift.breakByPunch' product='2' />.
+
+3. Configure **Máx. tiempo de descanso permitido** según sea necesario.
+
+   :::info
+
+   Si el usuario supera el tiempo máximo de descanso permitido, aparecerá en el reporte como <Cmd sid='reportHeader.overBreak' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_02.png' width='900' alone />
+
+   :::
+
+4. Continúe con <Cmd sid='scheduleTemplate.addScheduleTemplate' product='2' />, <Cmd sid='button.addSchedule' product='2' /> según sea necesario.
+
+5. Vaya al menú de configuración del dispositivo presionando el ícono <IcSet2/>.
+
+6. Seleccione su dispositivo registrado y haga clic en <Cmd sid='setting.setting' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_04.png' width='800' alone />
+
+7. Seleccione el <Cmd sid='device.info.mode' product='2' /> que desee.
+
+   :::info
+
+   Consulte [Cómo configurar un dispositivo de T&A](ta-device-settings) para ver los modos de T&A. 
+
+   :::
+
+8. Configure los tipos de T&A de <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' />, <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' />, <Cmd sid='PUNCH_TYPE_BREAK_START' product='2' />, <Cmd sid='PUNCH_TYPE_BREAK_END' product='2' />, <Cmd sid='PUNCH_TYPE_MEAL_START' product='2' />, <Cmd sid='PUNCH_TYPE_MEAL_END' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_05.png' width='1000' alone />
+
+   El usuario debe ingresar la tecla de T&A siguiendo el siguiente procedimiento durante el día: <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' /> → <Cmd sid='PUNCH_TYPE_BREAK_START' product='2' /> → <Cmd sid='PUNCH_TYPE_BREAK_END' product='2' /> → <Cmd sid='PUNCH_TYPE_BREAK_START' product='2' /> → <Cmd sid='PUNCH_TYPE_BREAK_END' product='2' /> → <Cmd sid='visitor.status.checkOut' product='2' />.
+
+9. Haga clic en <Cmd sid='tna.settings.apply' product='2' />.
+
+   :::info
+
+   Para dispositivos sin teclas de T&A, consulte [¿Cómo calcular el tiempo exacto de trabajo/tiempo de descanso para dispositivos sin tecla de T&A?](ta-worktime-without-ta-key)
+
+   :::
+
+## Configurar para ignorar el tiempo de descanso
+
+Esta configuración calculará el tiempo de trabajo en función del primer y último marcaje del día.
+
+1. En la página <Cmd sid='tab.shift' product='2' />, active <Cmd sid='rule.firstInLastOut' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_06.png' width='600' alone />
+
+2. Desactive <Cmd sid='shift.breakByPunch' product='2' />.
+
+3. Continúe con <Cmd sid='scheduleTemplate.addScheduleTemplate' product='2' />, <Cmd sid='button.addSchedule' product='2' /> según sea necesario.
+
+4. Vaya al menú de configuración del dispositivo presionando el ícono <IcSet2/>.
+
+5. Seleccione su dispositivo registrado y haga clic en <Cmd sid='setting.setting' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_04.png' width='800' alone />
+
+6. En Modo de T&A, seleccione <Cmd sid='device.tna.mode.unused' product='2' /> y haga clic en <Cmd sid='tna.settings.apply' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_07.png' width='300' alone />
+
+   Los usuarios no tendrán que presionar un botón de T&A durante la autenticación, ya que el tiempo de trabajo se calcula en función del primer y último marcaje del día laboral configurado.

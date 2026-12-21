@@ -1,0 +1,89 @@
+# Configuración de la conexión al usar la función "Secure Communication With Device"
+
+Este artículo presenta la configuración de la conexión al usar la función <Cmd sid='setting.sever.secure.comm.menu' product='2' /> tanto en el modo **Server to Device** como en el modo **Device to Server**.
+
+Puede consultar el concepto de <Cmd sid='setting.sever.secure.comm.menu' product='2' />, así como la configuración de la conexión al usar <Cmd sid='setting.sever.secure.comm.menu' product='2' />.
+
+:::info
+
+Para comprender la definición de cada modo de conexión, como el modo **Server to Device** o el modo **Device to Server**, consulte el siguiente artículo.
+
+* [Uso de puertos del servidor y del dispositivo en BioStar 2](server-device-port-usage)
+
+:::
+
+### Modo de servidor a dispositivo
+
+<Image src='/img/how-to/std_mode.png' className='none' width='600' alone />
+
+### Modo de dispositivo a servidor
+
+<Image src='/img/how-to/dts_mode.png' className='none' width='600' alone />
+
+## Concepto
+
+¿Qué es el <Cmd sid='setting.sever.secure.comm.menu' product='2' />?
+
+Para proteger los datos que se transferirán entre el servidor BioStar 2 y el dispositivo Suprema, los usuarios pueden usar la función específica <Cmd sid='setting.sever.secure.comm.menu' product='2' /> en BioStar 2. Si la función está habilitada, el certificado se transferirá desde el servidor BioStar 2 al dispositivo Suprema. Para saber cómo puede habilitar la función, consulte los siguientes procedimientos.
+
+* Agregue el dispositivo al **servidor BioStar 2** → Vaya a <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.systemSecurity' product='2' /> → <Cmd sid='setting.server.secure.comm.title' product='2' /> → Habilite la función <Cmd sid='setting.sever.secure.comm.menu' product='2' /> y haga clic en <Cmd sid='button.apply' product='2' />.
+
+  <Image src='/img/how-to/concept.png' width='700' alone />
+
+* Para obtener más información, consulta los siguientes documentos.
+
+   [Cómo configurar la comunicación segura entre el dispositivo y el servidor (TLS/SSL)](secure-communication-tls)
+
+## Configuración de la conexión
+
+¿Cómo se conectará el dispositivo de Suprema a BioStar 2 cuando se haya habilitado la función <Cmd sid='setting.sever.secure.comm.menu' product='2' />?
+
+Una vez que se haya habilitado la función <Cmd sid='setting.sever.secure.comm.menu' product='2' />, el servidor BioStar 2 transferirá el certificado al dispositivo Suprema para configurar la comunicación segura entre ambos. Y, para entender qué proceso se aplica al usar el modo **Device to Server** o el modo **Server to Device**, consulte los siguientes dos casos.
+
+### Si se usa el modo "Server to Device"
+
+<Image src='/img/how-to/4.std_mode.png' className='none' width='700' alone />
+
+1. El dispositivo Suprema debe conectarse primero a BioStar 2, de acuerdo con las siguientes secuencias.
+
+   1. El servidor BioStar 2 envía una solicitud de conexión usando un puerto aleatorio al puerto 51211 del dispositivo Suprema.
+
+   2. Cuando el dispositivo recibe una solicitud de conexión, envía una respuesta usando el puerto 51211 al puerto aleatorio del servidor BioStar 2.
+
+   3. El dispositivo Suprema está conectado al servidor BioStar 2.
+
+2. Si habilita la función <Cmd sid='setting.sever.secure.comm.menu' product='2' /> en BioStar 2, el servidor BioStar 2 envía el certificado para la comunicación segura usando su puerto aleatorio al puerto 51211 del dispositivo Suprema a través de la conexión existente.
+
+3. Después de completar la transferencia del certificado, la conexión existente entre el dispositivo Suprema y el servidor BioStar 2 se desconecta temporalmente.
+
+4. El servidor BioStar 2 vuelve a conectarse con el dispositivo Suprema siguiendo la misma secuencia del Paso 1.
+
+:::info
+
+El puerto aleatorio de BioStar 2 que se usará en ese momento podría no ser el mismo que se usó en el Paso 1.
+
+:::
+
+### Si se usa el modo "Device to Server"
+
+<Image src='/img/how-to/5._dts_mode.png' className='none' width='700' alone />
+
+1. El dispositivo Suprema debe conectarse primero a BioStar 2, de acuerdo con las siguientes secuencias.
+
+   1. El dispositivo Suprema envía una solicitud de conexión mediante un puerto aleatorio al puerto 51212 del servidor BioStar 2.
+
+   2. Cuando el servidor BioStar 2 recibe una solicitud de conexión, envía una respuesta mediante el puerto 51212 al puerto aleatorio del dispositivo Suprema.
+
+   3. El dispositivo Suprema está conectado al servidor BioStar 2.
+
+2. Si habilita la función <Cmd sid='setting.sever.secure.comm.menu' product='2' /> en BioStar 2, el servidor BioStar 2 envía el certificado para la comunicación segura mediante su puerto 51212 al puerto aleatorio del dispositivo Suprema a través de la conexión existente.
+
+3. Después de completar la transferencia del certificado, la conexión existente entre el dispositivo Suprema y el servidor BioStar 2 se desconecta temporalmente.
+
+4. El servidor BioStar 2 vuelve a conectarse con el dispositivo Suprema siguiendo la misma secuencia del Paso 1. Sin embargo, en este momento de reconexión, el puerto de BioStar 2 que se utilizará no es el 51212, sino el 51213.
+
+:::info
+
+El puerto aleatorio del dispositivo Suprema que se usa en este momento puede no ser el mismo que el que se usó en el Paso 1.
+
+:::

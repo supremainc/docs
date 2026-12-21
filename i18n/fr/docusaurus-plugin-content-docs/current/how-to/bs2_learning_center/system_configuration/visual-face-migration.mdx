@@ -1,0 +1,41 @@
+# Prend en charge Visual Face Migration
+
+* **Version concernée** : BioStar 2.9.0 ou version ultérieure
+
+Afin d’améliorer l’expérience des clients, les critères de l’algorithme d’extraction des modèles Visual Face à partir de photos ont été mis à jour, tout en améliorant les performances de Visual Face. Par conséquent, même pour les identifiants Visual Face qui ne posaient aucun problème lors de l’enregistrement et qui étaient utilisés dans BioStar 2 v2.8.6 – v2.8.17 et FaceStation F2 v1.x.x, la dernière version de BioStar 2, v2.9.0 et ultérieures, ainsi que FaceStation F2 v2.x.x et BioStation 3 peuvent ne pas être disponibles.
+
+Dans BioStar 2.9.0, Suprema propose Visual Face Migration, qui indique pour quel utilisateur la photo doit être remplacée afin que les clients qui utilisent Visual Face depuis FaceStation F2 v1.x.x ne rencontrent aucun désagrément, même après une mise à niveau ou l’ajout de nouveaux appareils.
+
+Pour comprendre les améliorations de l’extraction Visual Face, reportez-vous à l’article ci-dessous : [Amélioration de l’extraction d’images pour les identifiants Visual Face](visual-face-image-extraction)
+
+:::info
+
+* L’utilisateur doit exécuter cette fonction manuellement.
+
+* La mise à niveau de BioStar 2 vers la version v2.9.0 ou ultérieure NE vérifie PAS automatiquement la compatibilité de Visual Face.
+
+:::
+
+## Comment utiliser Visual Face Migration
+
+1. Accédez à **BioStar 2** → <Cmd sid='common.user' product='2' />.
+
+2. Cliquez sur <IcMoreW /> en haut à droite, puis sélectionnez **Visual Face Migration**.
+
+   <Image src='/img/how-to/2.9.0_l2-1.png' width='1000' alone />
+
+3. Cliquez sur <Cmd sid='button.continue' product='2' /> après avoir lu le message d’avertissement de la fenêtre pop-up ; le processus de Visual Face Migration se poursuit.
+
+   :::info
+
+   Veuillez noter que le processus de migration prendra un certain temps et que, selon le nombre de vos identifiants Visual Face, le temps nécessaire variera.
+
+   :::
+
+   <Image src='/img/how-to/2.9.0_l2-2.png' width='400' alone />
+
+4. Lorsque Visual Face Migration est terminée, une fenêtre pop-up de résultat s’affiche. Vous pouvez vérifier le nombre total d’identifiants Visual Face enregistrés dans BioStar 2, le nombre d’identifiants Visual Face migrés avec succès et le nombre d’identifiants Visual Face dont la migration a échoué.
+
+   <Image src='/img/how-to/2.9.0_l2-3.png' width='500' alone />
+
+5. En cas d’erreur de migration, la liste des utilisateurs dont la migration a échoué sera fournie sous forme de fichier CSV. Vous pouvez supprimer en une seule fois les identifiants Visual Face dont la migration a échoué en cliquant sur <Cmd sid='button.delete' product='2' />.

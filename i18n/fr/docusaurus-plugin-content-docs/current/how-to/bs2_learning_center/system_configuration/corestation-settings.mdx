@@ -1,0 +1,131 @@
+# Comment configurer CoreStation
+
+Trois nouveaux appareils ont été introduits avec la sortie de BioStar 2.5 :
+
+CoreStation, le premier contrôleur de Suprema pour un système de contrôle d’accès centralisé ; P2, le modèle de nouvelle génération de BioEntry Plus ; R2, le lecteur factice conçu pour être utilisé avec CoreStation.
+
+<Image src='/img/how-to/2x_sysconfig_corestation_001.png' className='none' width='800' alone />
+
+Étant donné qu’il s’agit d’un contrôleur centralisé, CoreStation n’a pas de capacité de lecture contrairement aux autres appareils en périphérie, et son rôle est de piloter les appareils esclaves et les appareils Wiegand connectés au dispositif.
+
+Il dispose de 4 relais, de 4 entrées Wiegand et de 5 canaux RS485 sur lesquels vous pouvez connecter des appareils esclaves.
+
+<Image src='/img/how-to/2x_sysconfig_corestation_002.png' className='none' width='800' alone />
+
+L’entrée de l’appareil est une entrée supervisée. Cela signifie que l’appareil peut détecter si l’entrée a été sabotée, comme le DM-20.
+
+Une entrée de journal distinguant une entrée normale d’une entrée en court-circuit sera enregistrée dans le journal des événements, et une action de l’appareil peut également être configurée en conséquence.
+
+L’appareil offre des performances de comparaison impressionnantes : 400 000 correspondances par seconde.
+
+Cela signifie que vous pouvez avoir 8 appareils envoyant des informations biométriques en même temps et obtenir malgré tout un résultat de correspondance en une seconde.
+
+L’appareil peut stocker jusqu’à 500 000 utilisateurs et 1 million d’empreintes digitales pour la comparaison 1:1.
+
+L’avantage d’un contrôleur centralisé est que vos lecteurs factices, situés sur la porte, ne stockent aucune information utilisateur.
+
+De plus, si votre site dispose d’un câblage RS485 sans Ethernet, vous pouvez réutiliser le câblage tel quel.
+
+En créant une chaîne en guirlande de 64 DM-20 avec 2 lecteurs Wiegand par appareil et 4 lecteurs Wiegand sur l’interface de CoreStation, vous pouvez contrôler jusqu’à 132 portes avec un seul CoreStation.
+
+:::info
+
+FaceStation 2 et FaceLite sont également des appareils esclaves pouvant être utilisés avec CoreStation. Cependant, pour l’enrôlement du visage, FaceStation 2 ou FaceLite doivent être configurés séparément à des fins d’enrôlement.
+
+* Détails : [Comment utiliser un terminal de reconnaissance faciale (FaceStation 2, FaceLite) avec CS-40](https://support.supremainc.com/en/support/solutions/articles/24000056987--corestation-how-to-use-face-recognition-terminal-facestation-2-facelite-with-corestation)
+
+FaceStation F2 ne peut pas être utilisé comme appareil esclave pour CoreStation. 
+
+:::
+
+**Schéma du système**
+
+<Image src='/img/device/system-configuration-cs40.png' />
+
+Il peut contrôler plusieurs DM-20 en chaîne en guirlande et piloter simultanément plusieurs appareils biométriques et lecteurs de cartes. Les appareils esclaves seront connectés via une connexion RS-485, et les lecteurs RF de 3e partie seront connectés via un câblage Wiegand.
+
+CoreStation doit être câblé en Ethernet pour être connecté au serveur BioStar 2.
+
+<Image src='/img/how-to/2x_sysconfig_corestation_004.png' className='none' width='900' alone />
+
+CoreStation est également disponible avec un boîtier optionnel, qui inclut le bloc d’alimentation et la carte de distribution d’alimentation.
+
+Vous devrez acheter la batterie dans votre pays, conformément aux spécifications indiquées.
+
+En cas de coupure de courant, la batterie maintiendra CoreStation opérationnel pendant environ 30 minutes à l’état de veille.
+
+Cette durée varie selon le nombre d’appareils connectés et l’intensité d’utilisation des appareils esclaves pendant cette période.
+
+Le boîtier est équipé d’un contact d’autoprotection qui envoie un événement d’autoprotection chaque fois que le boîtier est ouvert. Un journal d’événements sera également créé lorsque CoreStation perd l’alimentation.
+
+:::info
+
+Si vous souhaitez savoir quelles combinaisons vous pouvez utiliser pour installer un système de contrôle d’accès avec CoreStation, consultez le fichier PDF suivant : [CoreStation Configuration Options](https://supremadocs.blob.core.windows.net/img/how-to/corestation_configuration_options.pdf).
+
+:::
+
+<Image src='/img/how-to/2x_sysconfig_corestation_005.png' className='none' width='800' alone />
+
+**BioEntry R2 / BioEntry P2**
+
+Les appareils BioEntry R2 et BioEntry P2 sont deux appareils supplémentaires introduits avec BioStar 2.5. Ils ont tous deux le même aspect extérieur. Cependant, les appareils BioEntry R2 disposent uniquement d’une connexion d’alimentation et RS-485, car ils servent à lire la carte/empreinte digitale et à l’envoyer à l’appareil maître.
+
+:::info
+
+Pour plus de détails sur la manière de connecter et d’installer chaque appareil, reportez-vous au guide du produit correspondant.
+
+* [BioEntry R2](/device/bioentry_r2/)
+
+* [BioEntry P2](/device/bioentry_p2/)
+
+:::
+
+## Configuration de CoreStation
+
+CoreStation doit être câblé en Ethernet pour se connecter au serveur, et les appareils esclaves doivent être câblés en RS485.
+
+1. Connectez-vous à BioStar 2.
+
+2. Cliquez sur <Cmd sid='common.device' product='2' />.
+
+3. Cliquez sur <Cmd sid='device.searchDevice' product='2' />.
+
+4. Sélectionnez CoreStation, puis cliquez sur <Cmd sid='common.add' product='2' />.
+
+   <Image src='/img/how-to/2x_sysconfig_corestation_006.png' width='1000' alone />
+
+5. Faites un clic droit sur CoreStation, puis cliquez sur <Cmd sid='device.menu.searchSlaveDevice' product='2' />.
+
+6. Cliquez sur <Cmd sid='button.search' product='2' />, puis ajoutez vos appareils esclaves.
+
+   <Image src='/img/how-to/2x_sysconfig_corestation_007.png' width='800' alone />
+
+7. Cliquez sur CoreStation.
+
+   <Image src='/img/how-to/2x_sysconfig_corestation_008.png' width='300' alone />
+
+8. Dans <Cmd sid='device.info.advanced' product='2' />, configurez <Cmd sid='device.info.wiegandTamper' product='2' /> et <Cmd sid='device.info.acfail' product='2' /> en fonction de votre câblage sur l’Aux Input afin de recevoir les journaux d’autoprotection et de panne d’alimentation.
+
+   <Image src='/img/how-to/2x_sysconfig_corestation_009.png' width='1000' alone />
+
+   <Image src='/img/how-to/2x_sysconfig_corestation_010.png' width='600' alone />
+
+   <Image src='/img/how-to/2x_sysconfig_corestation_011.png' className='none' width='600' alone />
+
+9. Si vous utilisez une entrée supervisée, configurez la valeur de la résistance selon les besoins dans <Cmd sid='device.info.supervisedInput' product='2' />.
+
+   <Image src='/img/how-to/2x_sysconfig_corestation_013.png' width='900' alone />
+
+   :::info
+
+   * Pour des instructions de câblage détaillées, reportez-vous au manuel de l’appareil et au guide figurant sur le boîtier.
+
+   * Consultez le lien ci-dessous pour comprendre le concept d’entrée supervisée : [DM-20 Wiring Examples](../../technical_information/application_note/dm-20-wiring-examples)
+
+   :::
+
+## Vidéo d’exemple de câblage
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/2x_sysconfig_corestation_video.mp4" type="video/mp4" />
+</video>

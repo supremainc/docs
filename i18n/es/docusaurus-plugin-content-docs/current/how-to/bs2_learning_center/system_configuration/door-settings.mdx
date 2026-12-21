@@ -1,0 +1,69 @@
+# Cómo agregar y configurar puertas
+
+:::info
+
+Con la configuración de la puerta, puede establecer la configuración básica del relé y de las alarmas a nivel de puerta. 'Relay' es el elemento mínimo de una puerta. Si configura un relé, puede configurarlo como puerta. Esto es muy útil para los usuarios que desean abrir/cerrar puertas durante un evento específico, como una alarma de incendio o un bloqueo de emergencia. 
+
+:::
+
+1. Vaya a la pestaña <Cmd sid='common.gnb.door' product='2' /> y haga clic en el botón <Cmd sid='button.func.addDoor' product='2' />. Si tiene varias puertas en distintos pisos, le recomendamos que primero cree un grupo de puertas haciendo clic con el botón derecho en <Cmd sid='menu.door.allDoorGroups' product='2' />.
+
+   <Image src='/img/how-to/26.png' width='1000' alone />
+
+   Luego, haga clic en uno de los grupos de puertas creados y haga clic en el botón <Cmd sid='button.func.addDoor' product='2' />. El grupo de puertas ya está asignado y el nombre del grupo se mostrará en la sección de información. A continuación, ingrese el nombre de la puerta y su descripción (si es necesario).
+
+   <Image src='/img/how-to/27.png' width='1000' alone />
+
+2. Configure <Cmd sid='door.entryDevice' product='2' /> y seleccione <Cmd sid='door.exitDevice' product='2' /> si la puerta usa dos dispositivos diferentes para entrada y salida. Y configure <Cmd sid='common.doorRelay' product='2' />, <Cmd sid='door.exitButton' product='2' /> y <Cmd sid='door.doorSensor' product='2' /> según lo desee para la puerta.
+
+   :::info
+
+   * El dispositivo de entrada se refiere al dispositivo ubicado en el exterior para la entrada.
+
+   * El dispositivo de salida se refiere al dispositivo ubicado en el interior para la salida.
+
+   * Por lo tanto, es necesario configurar el uso de un relé de puerta desde un dispositivo de salida o un dispositivo de E/S de puerta, como Secure IO 2 y DM-20, para evitar el riesgo de seguridad de exponer el cableado del relé al exterior.
+
+   * <Cmd sid='door.doorSensor' product='2' /> se puede utilizar para monitorear el estado de la puerta. El administrador del sistema de BioStar 2 o los usuarios pueden conocer el estado físico de la puerta mediante la detección del sensor, es decir, si la puerta está abierta o cerrada. Además, se puede utilizar para generar una alarma ante cualquier estado inesperado de la puerta.
+
+   * Se recomienda encarecidamente configurar el sensor de puerta en la configuración de puertas de BioStar 2 y conectar el sensor de estado de la puerta a la puerta. Si se detecta el registro <Cmd sid='eventType.20992' product='2' /> sin que ocurra el registro <Cmd sid='eventType.20480' product='2' />, el software de BioStar 2 o los productos de BioStar 2 generarán un registro <Cmd sid='eventType.21504' product='2' /> y pueden generar además un <Cmd sid='eventType.22016' product='2' /> para notificar al usuario.
+
+   * Una vez que se agrega un dispositivo a la puerta, el modo de autenticación del dispositivo cambia a <Cmd sid='door.authDoorControl.noAccessBadge' product='2' />.
+
+   * Para permitir el acceso de los usuarios, configure [Cómo crear grupos de acceso](access-group-creation). 
+
+   :::
+
+   <Image src='/img/how-to/28.png' width='1000' alone />
+
+3. Si se aplica el sensor de puerta, se pueden configurar las alarmas de puerta mantenida abierta y de puerta forzada. Haga clic en el botón <Cmd sid='button.addplus' product='2' /> de la izquierda, configure el uso de 'Output' y seleccione el dispositivo para crear un 'Output' y el relé para enviar una señal de salida. Pero, si desea generar solo una alerta, debe configurar en 'Device' un dispositivo que no se use para el relé de puerta u otra salida importante, y su relé en 'Output'. Esto se debe a que puede mezclarse y crear una salida de relé no planificada.
+
+   <Image src='/img/how-to/29.png' width='1000' alone />
+
+   <Image src='/img/how-to/35.png' width='900' alone />
+
+   es decir. Configuración de la alarma de puerta mantenida abierta. Esta configuración ayudará a generar el registro de alarma de puerta mantenida abierta una vez que el registro de puerta abierta permanezca por más tiempo que el Held Open Time.
+
+   <Image src='/img/how-to/heldopen_alarm_01.png' width='1000' alone />
+
+   Configuración de la alarma de apertura forzada para la puerta. Esta configuración ayudará a generar el registro de alarma de apertura forzada de puerta cuando se detecte el registro de puerta abierta sin el registro de puerta desbloqueada, que normalmente se genera mediante la autenticación del usuario, al presionar un botón de salida configurado o al hacer clic en el botón Open en BioStar 2.
+
+   <Image src='/img/how-to/forcedopen_alarm_02.png' width='1000' alone />
+
+4. Configure el tiempo de puerta abierta en un rango de 1 s a 15 min. Si la puerta permanece abierta por más tiempo que esta configuración de tiempo de puerta abierta, se produce el evento de alerta para llamar la atención sobre la situación.
+
+5. De la misma manera, se puede configurar la alarma <Cmd sid='door.forcedOpen' product='2' /> para generar una alerta.
+
+6. Cuando termine la configuración, asegúrese de hacer clic en <Cmd sid='button.apply' product='2' /> y verifique el resultado de la configuración en la lista de puertas.
+
+   <Image src='/img/how-to/34.png' width='1000' alone />
+
+7. Luego, pruebe la puerta para generar una alarma de evento de alerta.
+
+   <Image src='/img/how-to/36.png' width='400' alone />
+
+## Demostración en video
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/add_devices2.mp4" type="video/mp4" />
+</video>

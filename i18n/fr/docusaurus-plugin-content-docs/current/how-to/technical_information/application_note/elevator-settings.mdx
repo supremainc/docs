@@ -1,0 +1,85 @@
+# Configuration de l’ascenseur
+
+BioStar 2.4.0 intègre une fonctionnalité permettant d’autoriser et de contrôler un ascenseur intégré afin qu’il s’arrête à différents étages. Ce document explique la méthode d’intégration physique et les composants requis pour la configuration de l’ascenseur.
+
+## Module multi-sorties, OM-120
+
+<Image src='/img/how-to/om-120_no_back.png' className='none' width='200' alone />
+
+L’OM-120 est un module de commande de sorties à 12 relais. Utilisé avec BioStar 2, il permet de contrôler l’accès à certains étages depuis l’ascenseur.
+
+Pour un contrôleur, jusqu’à 16 appareils OM-120 peuvent être connectés selon une topologie en chaînage RS-485, et le module prend également en charge l’entrée AUX. En outre, il peut être utilisé avec d’autres fonctionnalités telles que les zones anti-passback et les zones incendie.
+
+### Fonctionnalité
+
+* Chaque module prend en charge 12 relais.
+
+* Chaque configuration d’ascenseur dans BioStar 2 peut contrôler jusqu’à 192 étages (12 relais x 16 OM-120).
+
+* Lorsqu’une alarme anti-passback est déclenchée, il est possible de configurer l’envoi d’un signal spécifique.
+
+* Des groupes d’ascenseurs sélectionnés peuvent être ajoutés et gérés dans des zones d’alarme incendie.
+
+* Il est équipé en interne de résistances de terminaison afin de permettre les connexions RS-485.
+
+### Configuration de la connexion de l’ascenseur
+
+<Image src='/img/how-to/om120_topology_en.png' className='none' width='1000' alone />
+
+## Configuration physique et paramètres
+
+Lors de la configuration d’un ascenseur avec BioStar 2, les trois éléments obligatoires sont <Cmd sid='elevator.list.column.controller' product='2' />, <Cmd sid='elevator.list.column.reader' product='2' />, <Cmd sid='elevator.list.column.module' product='2' />.
+
+* <Cmd sid='elevator.list.column.controller' product='2' /> est utilisé pour vérifier et faire correspondre les identifiants lus sur le lecteur avec les groupes d’accès, et pour commander le relais du périphérique esclave. Il ne peut sélectionner qu’un seul appareil maître.
+
+* <Cmd sid='elevator.list.column.reader' product='2' /> est installé à l’intérieur de l’ascenseur et sert à lire les identifiants. Il est possible de sélectionner plusieurs appareils parmi un appareil maître, un appareil esclave et/ou un appareil Wiegand.
+
+* <Cmd sid='elevator.list.column.module' product='2' /> est utilisé pour envoyer un signal de commande aux boutons de l’ascenseur en fonction du résultat d’authentification sur le contrôleur. Il ne peut être configuré qu’avec l’OM-120, et plusieurs modules peuvent être sélectionnés.
+
+<Image src='/img/how-to/om120_option_en_01.png' width='1000' alone />
+
+*Écran de paramétrage de l’ascenseur BioStar 2*
+
+Les connexions physiques et les fonctionnalités de chaque appareil dans la configuration de contrôle d’ascenseur sont les suivantes.
+
+<Image src='/img/how-to/om120_physical_diagram_en.png' className='none' width='800' alone />
+
+:::info
+
+* Pour configurer le contrôle d’ascenseur, la licence **AC Advanced** doit être activée.
+
+* Jusqu’à 4 lecteurs peuvent être sélectionnés sous <Cmd sid='elevator.list.column.reader' product='2' /> dans la configuration par étage.
+
+* BioEntry Plus, BioLite Net et BioEntry W ne prennent pas en charge l’OM-120.
+
+:::
+
+### Contrôler 4 ascenseurs dans un immeuble de 36 étages
+
+Avec BioStar 2.4.0, un contrôleur est nécessaire par ascenseur. Par conséquent, pour quatre ascenseurs, 4 contrôleurs sont requis. La configuration physique peut être raccordée comme indiqué sur l’image ci-dessous.
+
+<Image src='/img/how-to/case_36f_4elevators_en.png' className='none' width='1000' alone />
+
+## Paramétrage des droits d’accès aux étages
+
+Une fois la connexion physique terminée, dans BioStar 2, vous devez définir les droits d’accès à chaque étage et configurer les groupes d’accès afin que les boutons de l’ascenseur soient correctement activés.
+
+Cliquez sur <Cmd sid='ac.al.main.addFloorlevel.button' product='2' /> dans le menu <Cmd sid='setting.server.license.ac' product='2' />. Sélectionnez l’ascenseur enregistré, puis sélectionnez le nom de chaque étage pour lequel vous souhaitez configurer des droits d’accès. Cette action permet de configurer les niveaux d’étage sur lesquels chaque ascenseur fonctionnera.
+
+:::info
+
+Un maximum de 128 niveaux d’étage peut être créé dans BioStar 2. 
+
+:::
+
+Le paramétrage d’ascenseur ci-dessous est un exemple de l’ascenseur 1, qui dessert jusqu’au 6e étage.
+
+<Image src='/img/how-to/om120_fl_setting_en.png' width='1000' alone />
+
+*Écran de paramétrage des niveaux d’étage*
+
+Une fois le niveau d’étage correctement configuré, cliquez sur <Cmd sid='button.func.addAccessGroup' product='2' /> dans le menu <Cmd sid='setting.server.license.ac' product='2' />, puis sélectionnez les utilisateurs auxquels attribuer des niveaux d’étage.
+
+<Image src='/img/how-to/om120_agforfl_en.png' width='700' alone />
+
+S’il est configuré comme dans l’image ci-dessus, les boutons d’accès du 1er au 6e étage seront activés pour *User 000*, *User 001* et *User 002* lors de l’utilisation de *l’ascenseur 1*.

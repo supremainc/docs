@@ -1,0 +1,41 @@
+# Cómo conectarse al cliente web
+
+Dado que BioStar 2 tiene un cliente basado en la web. ¡No es necesario instalar el cliente en la PC desde la que está accediendo!
+
+A continuación se indica cómo acceder al cliente web.
+
+## Acceso desde la misma red
+
+Si está accediendo al cliente desde la misma red, es importante conocer el puerto HTTPS del servidor web.
+
+Esta configuración se puede encontrar en BioStar Setting.
+
+<Image src='/img/how-to/2xtraining_how_to_connect_to_the_web_client_001.png' width='500' alone />
+
+Ahora que conoce el puerto, puede usar lo siguiente para conectarse al cliente si está en la PC del servidor:
+
+* localhost:\[Port #\]
+
+   Ejemplo - `localhost:443`
+
+* 127.0.0.1:\[Port #\]
+
+   Ejemplo - `127.0.0.1:443`
+
+* Haga clic en el ícono de BioStar 2.
+
+  <Image src='/img/how-to/2xtraining_how_to_connect_to_the_web_client_002.png' width='83' alone />
+
+:::caution
+
+No use 'localhost' con HTTPS para acceder a BioStar 2. (Debido a cuestiones de seguridad)
+
+La opción localhost no funciona para HTTP en BioStar 2.6 y versiones posteriores. Debe ingresar la IP completa como se muestra a continuación.
+
+:::
+
+Si está accediendo al cliente desde otra PC en la red, deberá ingresar la IP de la PC del servidor y el número de puerto:
+
+* \[Server PC IP\]:\[HTTP Port#\]
+
+   Ejemplo - `192.168.0.14:443`

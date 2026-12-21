@@ -1,0 +1,33 @@
+# Soporte para iniciar sesión en BioStar 2 con una cuenta de Active Directory
+
+Para cumplir con el requisito del mercado de gestionar los privilegios de usuarios y administradores mediante un único directorio, Suprema ha mejorado la función para iniciar sesión en BioStar 2 mediante una cuenta de Active Directory a partir de BioStar 2.8.16.
+
+:::info
+
+Si es nuevo en la integración de Active Directory de BioStar 2, consulte el siguiente documento.
+
+* [How To Configure Active Directory in BioStar 2](https://support.supremainc.com/en/support/solutions/articles/24000044140)
+
+* [How To Confirm Active Directory Information](https://support.supremainc.com/en/support/solutions/articles/24000041940) 
+
+:::
+
+## Cómo habilitar "Use for BioStar 2 Login"
+
+Vaya a <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.activeDirectory' product='2' /> → **Active Directory Server**.
+
+<Image src='/img/how-to/2.8.16-7-1.png' width='350' alone />
+
+## Alerta
+
+1. Solo los usuarios de Active Directory sincronizados con BioStar 2 pueden iniciar sesión, y debe configurar el Operator Level para este usuario.
+
+2. Al sincronizar con Active Directory, se excluirán los usuarios de Active Directory que tengan el mismo Login ID que el utilizado en BioStar 2 o cuyo ID sea **1**.
+
+3. Excepto para el usuario con User ID 1 (Administrator), la ventana para ingresar Login ID/Password no se muestra en la página de detalles del usuario, independientemente del Operator Level.
+
+   Ejemplo:
+
+   <Image src='/img/how-to/active_directory_account_use_for_biostar_2.jpg' width='800' alone />
+
+4. El usuario con User ID **1 (Administrator)** puede iniciar sesión en BioStar 2 si hay algún problema, como una falla del sistema en el servidor de Active Directory.

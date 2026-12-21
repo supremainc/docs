@@ -1,0 +1,39 @@
+# Comment utiliser la fonction thermique avec FaceStation F2
+
+À partir de BioStar 2.8.6, BioStar 2 prend en charge FaceStation F2. FaceStation F2 prend en charge le produit de caméra thermique TCM10-FSF2 de Suprema dès la première version du micrologiciel (1.0.0). Ce sera plus facile pour les clients qui ont déjà utilisé le TCM10-FS2 sur FaceStation 2.
+
+1. Connectez le produit TCM10-FSF2 au FaceStation F2. Reportez-vous à la photo ci-dessous pour voir un exemple de support et le produit de caméra thermique.
+
+   <Image src='/img/how-to/2.8.6_thermalf2_1.png' className='none' width='400' alone />
+
+   :::caution
+
+   * Les types de ports USB de FaceStation F2 et de FaceStation 2 sont différents. (FaceStation F2 : USB Type C, FaceStation 2 : USB Type A)
+
+   * Le câble TCM10-FS2 est d’un type différent du câble TCM10-FSF2.
+
+   * Les produits FaceStation F2 pris en charge sont FSF2-DB, FSF2-AB ou FSF2-ODB.
+
+   :::
+
+2. Ajoutez le produit FaceStation F2 à votre BioStar 2. Veuillez vérifier qu’il s’agit de BioStar 2.8.6 ou ultérieur.
+
+3. Activez la fonction de caméra thermique sur le produit FaceStation F2.
+
+   1. Comment vérifier dans le menu de l’appareil FaceStation F2.
+
+      * <Cmd sid='common.device' product='2' /> menu → <Cmd sid='common.authentication' product='2' /> → <Cmd sid='user.credential.visualface' product='2' /> → **Advanced Settings**
+
+      * Téléchargez le guide d’utilisation de l’appareil à partir du lien ci-dessous et consultez les détails. [Lien de téléchargement](https://www.supremainc.com/en/hardware/fusion-multimodal-terminal-facestation-f2.asp)
+
+   2. Comment vérifier dans BioStar 2.
+
+      * **BioStar 2** → <Cmd sid='common.device' product='2' /> → (Sélectionnez votre appareil) → <Cmd sid='device.info.temperMask' product='2' />
+
+        <Image src='/img/how-to/2.8.6_thermalf2_2.png' width='1000' alone />
+
+4. Si FaceStation F2 et le TCM10-FSF2 sont correctement connectés, la température s’affichera à l’écran lors de l’authentification de l’utilisateur, comme indiqué dans l’exemple ci-dessous.
+
+   <Image src='/img/how-to/2.8.6_thermalf2_3.png' className='none' width='150' alone />
+
+   <Image src='/img/how-to/2.8.6_thermalf2_4.png' width='1000' alone />

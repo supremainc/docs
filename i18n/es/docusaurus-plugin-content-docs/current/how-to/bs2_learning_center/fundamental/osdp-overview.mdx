@@ -1,0 +1,26 @@
+# ¿Qué es OSDP?
+
+## ¿Qué es OSDP (Open Supervised Device Protocol)?
+
+La industria del control de acceso ha estado usando la interfaz Wiegand para comunicarse entre lectores y paneles de control de dos fabricantes diferentes desde hace años. Sin embargo, debido a su limitación en el tamaño máximo de datos y a su comunicación unidireccional, solo se pueden usar números de serie de tarjeta simples, y es necesario operar dos sistemas diferentes al mismo tiempo. Con este contexto, se creó OSDP para que la industria de los sistemas de control de acceso utilice el protocolo estándar RS485, capaz de manejar un mayor tamaño de datos con comunicación bidireccional. En particular, como OSDP permite transmitir datos biométricos, es posible conectar dispositivos Suprema a paneles controladores de 3ros. que admitan OSDP y la gestión de datos biométricos, y crear un único sistema.
+
+| Categoría | Wiegand | OSDP |
+| --- | :-: | :-: |
+| Del lector al controlador | O | O |
+| Del controlador al lector | X | O |
+| Control del pitido | X | O |
+| Control del LED | X | O |
+| Tamaño máximo de datos | Hasta 32 bytes | Hasta 1024 bytes |
+| Transferencia de datos biométricos | X | O |
+| Cifrado de la comunicación | X | O |
+| Cableado en cadena Daisy Chain | X | O |
+
+* El tamaño de una plantilla de huella dactilar es de aproximadamente 384 bytes
+
+## ¿Cómo maneja OSDP las huellas dactilares?
+
+A través de OSDP, es posible transmitir plantillas de huellas dactilares desde un controlador de 3ros. a un dispositivo Suprema (solo dispositivos compatibles con BioStar 2). Normalmente, el sistema de 3ros. no cuenta con la función de comparación de huellas dactilares en el controlador, y se puede configurar para usar comparación 1:1. Por lo tanto, si el controlador puede almacenar datos y admite OSDP, puede enviar una plantilla de huella dactilar para un usuario específico, verificada mediante la lectura de una tarjeta, y hacer que un dispositivo Suprema realice una comparación 1:1 de huella dactilar y envíe el resultado de la comparación al controlador.
+
+<Image src='/img/how-to/osdp4.png' width='600' className='none' alone />
+
+Dado que la especificación OSDP se ha actualizado varias veces y puede interpretarse de distintas maneras según cada fabricante de sistemas, se recomienda encarecidamente verificar la compatibilidad con el equipo de TS de Suprema antes de implementar el sistema. (Suprema adoptó OSDP 2.1.5v.) Además, es necesario configurar el dispositivo en modo esclavo para enviar los datos de la tarjeta HID sin comprobar ni verificar, como bypass. Con una tarjeta MIFARE, es necesario configurar la configuración Wiegand para enviar correctamente los datos de la tarjeta a través del protocolo OSDP por RS485. Esto se debe a que las tarjetas HID contienen los datos de su formato de tarjeta, pero las tarjetas MIFARE no almacenan esa información.

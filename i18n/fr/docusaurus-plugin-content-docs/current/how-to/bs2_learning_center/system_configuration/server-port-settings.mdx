@@ -1,0 +1,39 @@
+# Comment configurer les ports du serveur BioStar 2
+
+Le service BioStar 2 utilise de nombreux ports pour ses fonctionnalités.
+
+Afin de fournir une méthode simple pour modifier les ports utilisés par BioStar 2, BioStar 2.6 introduit la fonctionnalité permettant de configurer l’utilisation des ports dans le BioStar Client.
+
+## Configuration des ports BioStar 2
+
+1. Connectez-vous à BioStar 2 avec un compte administrateur disposant des droits de configuration <Cmd sid='setting.setting' product='2' />.
+
+2. Cliquez sur <Cmd sid='setting.mobileCredential.mobileCredentialPort' product='2' /> (situé en haut à gauche de la page principale de BioStar 2).
+
+3. Cliquez sur l’icône <IcEdit/> pour modifier l’utilisation des ports.
+
+   :::info
+
+   BioStar v2.7.5 ou une version ultérieure permet de modifier le port 9000.
+
+   :::
+
+   <Image src='/img/how-to/2x_sc_port_collision_01.png' width='1000' alone />
+
+4. Si le port est utilisé par un autre service, sa disponibilité s’affiche en temps réel.
+
+   <Image src='/img/how-to/2x_sc_port_collision_02.png' width='400' alone />
+
+5. Sélectionnez un autre port qui n’est pas utilisé.
+
+6. Cliquez à nouveau sur l’icône <IcEdit/> pour appliquer le paramètre.
+
+7. Cliquez sur <Cmd sid='button.apply' product='2' />.
+
+:::info
+
+Si vous modifiez le port HTTP ou le port HTTPS tout en utilisant ce protocole pour vous connecter au BioStar Client, vous perdrez la connexion au client web.
+
+Si vous souhaitez passer du mode de connexion HTTP à HTTPS, ou inversement, reportez-vous à [Comment configurer le protocole HTTP ou HTTPS](http-https-protocol).
+
+:::

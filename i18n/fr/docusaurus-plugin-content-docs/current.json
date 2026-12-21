@@ -1,0 +1,810 @@
+{
+  "version.label": {
+    "message": "Suivant",
+    "description": "The label for version current"
+  },
+  "sidebar.biostarx.category.개요": {
+    "message": "Vue d'ensemble",
+    "description": "The label for category '개요' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.BioStar X": {
+    "message": "BioStar",
+    "description": "The label for category 'BioStar X' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.튜토리얼": {
+    "message": "Tutoriel",
+    "description": "The label for category 튜토리얼 in sidebar biostarx"
+  },
+  "sidebar.biostarx.category.사용자": {
+    "message": "Utilisateur",
+    "description": "The label for category '사용자' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.사용자 등록하기": {
+    "message": "Enregistrer des utilisateurs",
+    "description": "The label for category 사용자 등록하기 in sidebar biostarx"
+  },
+  "sidebar.biostarx.category.사용자 관리하기": {
+    "message": "Manager les utilisateurs",
+    "description": "The label for category '사용자 관리하기' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.모니터링": {
+    "message": "Surveillance",
+    "description": "The label for category '모니터링' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.출입문 모니터링하기": {
+    "message": "Surveiller les portes",
+    "description": "The label for category '출입문 모니터링하기' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.UI 알아보기": {
+    "message": "Explorer l’interface utilisateur",
+    "description": "The label for category 'UI 알아보기' in sidebar 'biostarx'"
+  },
+  "sidebar.legal.category.Legal": {
+    "message": "Juridique",
+    "description": "The label for category 'Legal' in sidebar 'legal'"
+  },
+  "sidebar.reference.category.참조 문서": {
+    "message": "Référence",
+    "description": "The label for category '참조 문서' in sidebar 'reference'"
+  },
+  "sidebar.bioStation3.category.BioStation 3": {
+    "message": "BioStation 3",
+    "description": "The label for category BioStation 3 in sidebar bioStation3"
+  },
+  "sidebar.bioStation3.category.사용하기": {
+    "message": "Mode d’emploi",
+    "description": "The label for category 사용하기 in sidebar bioStation3"
+  },
+  "sidebar.biostarx.category.설정": {
+    "message": "Paramétrage",
+    "description": "The label for category '설정' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.장치 관리하기": {
+    "message": "Gérer les appareils",
+    "description": "The label for category '장치 관리하기' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.장치 설정하기": {
+    "message": "Paramètres de l’appareil",
+    "description": "The label for category '장치 설정하기' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.출입문 관리하기": {
+    "message": "Gérer les portes",
+    "description": "The label for category '출입문 관리하기' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.엘리베이터 관리하기": {
+    "message": "Gérer les ascenseurs",
+    "description": "The label for category '엘리베이터 관리하기' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.운영 권한 관리하기": {
+    "message": "Gérer les autorisations d’opération",
+    "description": "The label for category '운영 권한 관리하기' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.출입 통제 설정하기": {
+    "message": "Paramètres de contrôle d’accès",
+    "description": "The label for category '출입 통제 설정하기' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.데이터": {
+    "message": "Date",
+    "description": "The label for category '데이터' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.대시보드": {
+    "message": "Tableau de bord",
+    "description": "The label for category 대시보드 in sidebar biostarx"
+  },
+  "sidebar.biostarx.category.고급 출입 통제 설정하기": {
+    "message": "Paramètres avancés de contrôle d’accès",
+    "description": "The label for category '고급 출입 통제 설정하기' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.크리덴셜 관리하기": {
+    "message": "Gérer les identifiants",
+    "description": "The label for category '크리덴셜 관리하기' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.서버 설정하기": {
+    "message": "Paramètres du serveur",
+    "description": "The label for category '서버 설정하기' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.라이선스 활성화하기": {
+    "message": "Activer les licences",
+    "description": "The label for category '라이선스 활성화하기' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.시스템 설정하기": {
+    "message": "Paramètres système",
+    "description": "The label for category '시스템 설정하기' in sidebar 'biostarx'"
+  },
+  "sidebar.biostation3.category.BioStation 3": {
+    "message": "BioStation 3",
+    "description": "The label for category 'BioStation 3' in sidebar 'biostation3'"
+  },
+  "sidebar.biostation3.category.사용하기": {
+    "message": "Mode d’emploi",
+    "description": "The label for category '사용하기' in sidebar 'biostation3'"
+  },
+  "sidebar.biostation2a.category.BioStation 2a": {
+    "message": "BioStation 2a",
+    "description": "The label for category 'BioStation 2a' in sidebar 'biostation2a'"
+  },
+  "sidebar.biostation2a.category.사용하기": {
+    "message": "Mode d’emploi",
+    "description": "The label for category '사용하기' in sidebar 'biostation2a'"
+  },
+  "sidebar.biostarx.category.사용자 크리덴셜 등록하기": {
+    "message": "Enrôler les identifiants d’un utilisateur",
+    "description": "The label for category '사용자 크리덴셜 등록하기' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.맵 관리하기": {
+    "message": "Gérer les plans",
+    "description": "The label for category '맵 관리하기' in sidebar 'biostarx'"
+  },
+  "sidebar.biostar_air.category.BioStar Air": {
+    "message": "BioStar Air",
+    "description": "The label for category 'BioStar Air' in sidebar 'biostar_air'"
+  },
+  "sidebar.biostar_air.category.Monitoring": {
+    "message": "Surveillance",
+    "description": "The label for category 'Monitoring' in sidebar 'biostar_air'"
+  },
+  "sidebar.biostarx.category.시작하기": {
+    "message": "Premiers pas",
+    "description": "The label for category '시작하기' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.서버 관리": {
+    "message": "Gestion du serveur",
+    "description": "The label for category '서버 관리' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.고급 설정": {
+    "message": "Paramètres avancés",
+    "description": "The label for category '고급 설정' in sidebar 'biostarx'"
+  },
+  "sidebar.reference.category.제품 기능 및 사양 비교": {
+    "message": "Comparer les fonctionnalités et les spécifications des produits",
+    "description": "The label for category '제품 기능 및 사양 비교' in sidebar 'reference'"
+  },
+  "sidebar.reference.category.지문 인증 장치": {
+    "message": "Dispositifs d’authentification par empreinte digitale",
+    "description": "The label for category '지문 인증 장치' in sidebar 'reference'"
+  },
+  "sidebar.reference.category.얼굴 인증 장치": {
+    "message": "Dispositifs d’authentification faciale",
+    "description": "The label for category '얼굴 인증 장치' in sidebar 'reference'"
+  },
+  "sidebar.reference.category.RFID 장치": {
+    "message": "Dispositifs RFID",
+    "description": "The label for category 'RFID 장치' in sidebar 'reference'"
+  },
+  "sidebar.reference.category.지문 및 RFID 리더": {
+    "message": "Lecteurs d’empreintes digitales et RFID",
+    "description": "The label for category '지문 및 RFID 리더' in sidebar 'reference'"
+  },
+  "sidebar.reference.category.지능형 컨트롤러 및 주변 장치": {
+    "message": "Contrôleurs intelligents et périphériques",
+    "description": "The label for category '지능형 컨트롤러 및 주변 장치' in sidebar 'reference'"
+  },
+  "sidebar.howto.category.How-to Articles": {
+    "message": "Articles pratiques",
+    "description": "The label for category 'How-to Articles' in sidebar 'howto'"
+  },
+  "sidebar.biostar_air.category.Release Notes": {
+    "message": "Notes de version",
+    "description": "The label for category 'Release Notes' in sidebar 'biostar_air'"
+  },
+  "sidebar.bsxplugins.category.BioStar X Plugins": {
+    "message": "Plugins BioStar X",
+    "description": "The label for category 'BioStar X Plugins' in sidebar 'bsxplugins'"
+  },
+  "sidebar.biostarx.category.비디오 설정하기": {
+    "message": "Paramètres vidéo",
+    "description": "The label for category '비디오 설정하기' in sidebar 'biostarx'"
+  },
+  "sidebar.corestation40.category.CoreStation": {
+    "message": "CoreStation",
+    "description": "The label for category CoreStation in sidebar corestation40"
+  },
+  "sidebar.corestation20.category.CoreStation 20": {
+    "message": "CoreStation 20",
+    "description": "The label for category 'CoreStation 20' in sidebar 'corestation20'"
+  },
+  "sidebar.doorinterface24.category.Door Interface": {
+    "message": "Interface de porte",
+    "description": "The label for category Door Interface in sidebar doorinterface24"
+  },
+  "sidebar.facestationf2.category.FaceStation F2": {
+    "message": "FaceStation F2",
+    "description": "The label for category 'FaceStation F2' in sidebar 'facestationf2'"
+  },
+  "sidebar.facestationf2.category.사용하기": {
+    "message": "Mode d’emploi",
+    "description": "The label for category '사용하기' in sidebar 'facestationf2'"
+  },
+  "sidebar.bioentryw3.category.BioEntry W3": {
+    "message": "BioEntry W3",
+    "description": "The label for category 'BioEntry W3' in sidebar 'bioentryw3'"
+  },
+  "sidebar.bioliten2.category.BioLite N2": {
+    "message": "BioLite N2",
+    "description": "The label for category 'BioLite N2' in sidebar 'bioliten2'"
+  },
+  "sidebar.bioliten2.category.사용하기": {
+    "message": "Mode d’emploi",
+    "description": "The label for category '사용하기' in sidebar 'bioliten2'"
+  },
+  "sidebar.xstation2.category.X-Station 2": {
+    "message": "X-Station 2",
+    "description": "The label for category 'X-Station 2' in sidebar 'xstation2'"
+  },
+  "sidebar.xstation2.category.사용하기": {
+    "message": "Mode d’emploi",
+    "description": "The label for category '사용하기' in sidebar 'xstation2'"
+  },
+  "sidebar.biostarx.category.bsxDashboard": {
+    "message": "Tableau de bord",
+    "description": "The label for category '대시보드' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.플러그인": {
+    "message": "Plugins",
+    "description": "The label for category '플러그인' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.근태 관리 사용하기": {
+    "message": "Utiliser la gestion des temps de présence",
+    "description": "The label for category '근태 관리 사용하기' in sidebar 'biostarx'"
+  },
+  "sidebar.biostarx.category.방문자 신청 및 관리하기": {
+    "message": "Demander et gérer des visites",
+    "description": "Libellé de la catégorie « 방문자 신청 및 관리하기 » dans la barre latérale « biostarx »"
+  },
+  "sidebar.biostation3.category.Release Notes": {
+    "message": "Notes de version",
+    "description": "The label for category 릴리스 노트 in sidebar biostation3"
+  },
+  "sidebar.biostarx.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'biostarx'"
+  },
+  "sidebar.corestation.category.CoreStation": {
+    "message": "CoreStation",
+    "description": "The label for category 'CoreStation' in sidebar 'corestation'"
+  },
+  "sidebar.corestation.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'corestation'"
+  },
+  "sidebar.corestation20.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'corestation20'"
+  },
+  "sidebar.enclosure.category.Enclosure": {
+    "message": "Coffret",
+    "description": "The label for category 'Enclosure' in sidebar 'enclosure'"
+  },
+  "sidebar.doorinterface.category.Door Interface": {
+    "message": "Interface de porte",
+    "description": "The label for category 'Door Interface' in sidebar 'doorinterface'"
+  },
+  "sidebar.doorinterface.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'doorinterface'"
+  },
+  "sidebar.doormodule.category.Door Module": {
+    "message": "Module de porte",
+    "description": "The label for category 'Door Module' in sidebar 'doormodule'"
+  },
+  "sidebar.doormodule.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'doormodule'"
+  },
+  "sidebar.inputmodule.category.Input Module": {
+    "message": "Module d’entrée",
+    "description": "The label for category 'Input Module' in sidebar 'inputmodule'"
+  },
+  "sidebar.inputmodule.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'inputmodule'"
+  },
+  "sidebar.outputmodule.category.Output Module": {
+    "message": "Module de sortie",
+    "description": "The label for category 'Output Module' in sidebar 'outputmodule'"
+  },
+  "sidebar.outputmodule.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'outputmodule'"
+  },
+  "sidebar.securemodule.category.Secure I/O 2": {
+    "message": "Secure I/O 2",
+    "description": "Libellé de la catégorie « Secure I/O 2 » dans la barre latérale « securemodule »"
+  },
+  "sidebar.securemodule.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'securemodule'"
+  },
+  "sidebar.extendedmodule.category.Extended Module": {
+    "message": "Module d’extension",
+    "description": "The label for category 'Extended Module' in sidebar 'extendedmodule'"
+  },
+  "sidebar.extendedmodule_sc.category.Extended Module-SC": {
+    "message": "Extended Module-SC",
+    "description": "The label for category 'Extended Module-SC' in sidebar 'extendedmodule_sc'"
+  },
+  "sidebar.facestationf2.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'facestationf2'"
+  },
+  "sidebar.facestation2.category.FaceStation 2": {
+    "message": "FaceStation 2",
+    "description": "The label for category 'FaceStation 2' in sidebar 'facestation2'"
+  },
+  "sidebar.facestation2.category.사용하기": {
+    "message": "Mode d’emploi",
+    "description": "The label for category '사용하기' in sidebar 'facestation2'"
+  },
+  "sidebar.facestation2.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'facestation2'"
+  },
+  "sidebar.bioentryp2.category.BioEntry P2": {
+    "message": "BioEntry P2",
+    "description": "The label for category 'BioEntry P2' in sidebar 'bioentryp2'"
+  },
+  "sidebar.bioentryp2.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'bioentryp2'"
+  },
+  "sidebar.bioentryr2.category.BioEntry R2": {
+    "message": "BioEntry R2",
+    "description": "The label for category 'BioEntry R2' in sidebar 'bioentryr2'"
+  },
+  "sidebar.bioentryr2.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'bioentryr2'"
+  },
+  "sidebar.bioentryw2.category.BioEntry W2": {
+    "message": "BioEntry W2",
+    "description": "The label for category 'BioEntry W2' in sidebar 'bioentryw2'"
+  },
+  "sidebar.bioentryw2.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'bioentryw2'"
+  },
+  "sidebar.device_manager.category.Device Manager": {
+    "message": "Device Manager",
+    "description": "The label for category 'Device Manager' in sidebar 'device_manager'"
+  },
+  "sidebar.bioentryw3.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'bioentryw3'"
+  },
+  "sidebar.biostation3.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'biostation3'"
+  },
+  "sidebar.biostation2a.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'biostation2a'"
+  },
+  "sidebar.bioliten2.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'bioliten2'"
+  },
+  "sidebar.xpass2.category.XPass 2": {
+    "message": "XPass 2",
+    "description": "The label for category 'XPass 2' in sidebar 'xpass2'"
+  },
+  "sidebar.xpass2.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'xpass2'"
+  },
+  "sidebar.xpassd2.category.XPass D2": {
+    "message": "XPass D2",
+    "description": "The label for category 'XPass D2' in sidebar 'xpassd2'"
+  },
+  "sidebar.xpassd2.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'xpassd2'"
+  },
+  "sidebar.xpasss2.category.XPass S2": {
+    "message": "XPass S2",
+    "description": "The label for category 'XPass S2' in sidebar 'xpasss2'"
+  },
+  "sidebar.xpasss2.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'xpasss2'"
+  },
+  "sidebar.xstation2.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'xstation2'"
+  },
+  "sidebar.corestation_setup_manager.category.CoreStation Setup Manager": {
+    "message": "CoreStation Setup Manager",
+    "description": "The label for category 'CoreStation Setup Manager' in sidebar 'corestation_setup_manager'"
+  },
+  "sidebar.xpassq2.category.XPass Q2": {
+    "message": "XPass Q2",
+    "description": "The label for category 'XPass Q2' in sidebar 'xpassq2'"
+  },
+  "sidebar.biostar_air.category.BioStar Air란?": {
+    "message": "Qu’est-ce que BioStar Air ?",
+    "description": "The label for category 'BioStar Air란?' in sidebar 'biostar_air'"
+  },
+  "sidebar.biostar_air.category.문제 해결": {
+    "message": "Dépannage",
+    "description": "The label for category '문제 해결' in sidebar 'biostar_air'"
+  },
+  "sidebar.biostation3max.category.BioStation 3 Max": {
+    "message": "BioStation 3 Max",
+    "description": "The label for category 'BioStation 3 Max' in sidebar 'biostation3max'"
+  },
+  "sidebar.biostation3max.category.사용하기": {
+    "message": "Mode d’emploi",
+    "description": "The label for category '사용하기' in sidebar 'biostation3max'"
+  },
+  "sidebar.device_manager.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "The label for category '릴리스 노트' in sidebar 'device_manager'"
+  },
+  "sidebar.biostar_air.category.사이트 관리자": {
+    "message": "Administrateur de site",
+    "description": "The label for category '사이트 관리자' in sidebar 'biostar_air'"
+  },
+  "sidebar.biostar_air.category.사이트 관리하기": {
+    "message": "Gérer les sites",
+    "description": "The label for category '사이트 관리하기' in sidebar 'biostar_air'"
+  },
+  "sidebar.biostar_air.category.사용자": {
+    "message": "Utilisateur",
+    "description": "The label for category '사용자' in sidebar 'biostar_air'"
+  },
+  "sidebar.biostar_air.category.장치": {
+    "message": "Dispositifs",
+    "description": "The label for category '장치' in sidebar 'biostar_air'"
+  },
+  "sidebar.biostar_air.category.출입문": {
+    "message": "Portes",
+    "description": "The label for category '출입문' in sidebar 'biostar_air'"
+  },
+  "sidebar.biostar_air.category.엘리베이터": {
+    "message": "Ascenseurs",
+    "description": "The label for category '엘리베이터' in sidebar 'biostar_air'"
+  },
+  "sidebar.biostar_air.category.출입 권한": {
+    "message": "Autorisations d’accès",
+    "description": "The label for category '출입 권한' in sidebar 'biostar_air'"
+  },
+  "sidebar.biostar_air.category.사이트 설정하기": {
+    "message": "Configurer les paramètres du site",
+    "description": "The label for category '사이트 설정하기' in sidebar 'biostar_air'"
+  },
+  "sidebar.biostar_air.category.서비스 구성하기": {
+    "message": "Configurer le service",
+    "description": "The label for category '서비스 구성하기' in sidebar 'biostar_air'"
+  },
+  "sidebar.biostar_air.category.파트너 및 설치 관리자": {
+    "message": "Partenaires et installateurs",
+    "description": "The label for category '파트너 및 설치 관리자' in sidebar 'biostar_air'"
+  },
+  "sidebar.biostar_air.category.하드웨어 설치하기": {
+    "message": "Installation du matériel",
+    "description": "The label for category '하드웨어 설치하기' in sidebar 'biostar_air'"
+  },
+  "sidebar.biostar_air.category.인증된 사용자": {
+    "message": "Utilisateur d’identifiants",
+    "description": "The label for category '인증된 사용자' in sidebar 'biostar_air'"
+  },
+  "sidebar.biostar_air.category.개발자": {
+    "message": "Développeur",
+    "description": "The label for category '개발자' in sidebar 'biostar_air'"
+  },
+  "sidebar.biostar_air.category.추가 사이트 구성하기": {
+    "message": "Configuration supplémentaire du site",
+    "description": "The label for category '추가 사이트 구성하기' in sidebar 'biostar_air'"
+  },
+  "sidebar.vionyx.category.ViOnyx": {
+    "message": "ViOnyx",
+    "description": "Libellé de la catégorie « ViOnyx » dans la barre latérale « vionyx »"
+  },
+  "sidebar.biostar_air.category.bsairReleaseNotes": {
+    "message": "Logiciel",
+    "description": "Libellé de la catégorie « 소프트웨어 » dans la barre latérale « biostar_air »"
+  },
+  "sidebar.biostar_air.category.펌웨어": {
+    "message": "Micrologiciel",
+    "description": "Libellé de la catégorie « 펌웨어 » dans la barre latérale « biostar_air »"
+  },
+  "sidebar.biostar_air.category.파트너 기술자 관리하기": {
+    "message": "Gérer les techniciens partenaires",
+    "description": "Libellé de la catégorie « 파트너 기술자 관리하기 » dans la barre latérale « biostar_air »"
+  },
+  "sidebar.aicamwebserver.category.ViOnyx Web Server": {
+    "message": "ViOnyx Web Server",
+    "description": "Libellé de la catégorie « ViOnyx Web Server » dans la barre latérale « aicamwebserver »"
+  },
+  "sidebar.aicamwebserver.category.AI 이벤트 관리하기": {
+    "message": "Gérer les événements IA",
+    "description": "Libellé de la catégorie « AI 이벤트 관리하기 » dans la barre latérale « aicamwebserver »"
+  },
+  "sidebar.aicamwebserver.category.카메라 설정하기": {
+    "message": "Configurer la caméra",
+    "description": "Libellé de la catégorie « 카메라 설정하기 » dans la barre latérale « aicamwebserver »"
+  },
+  "sidebar.aicamwebserver.category.사용자 관리하기": {
+    "message": "Manager les utilisateurs",
+    "description": "Libellé de la catégorie « 사용자 관리하기 » dans la barre latérale « aicamwebserver »"
+  },
+  "sidebar.aicamwebserver.category.시스템 구성하기": {
+    "message": "Configurer le système",
+    "description": "Libellé de la catégorie « 시스템 구성하기 » dans la barre latérale « aicamwebserver »"
+  },
+  "sidebar.genetec.category.Genetec": {
+    "message": "Genetec",
+    "description": "Libellé de la catégorie « Genetec » dans la barre latérale « genetec »"
+  },
+  "sidebar.gallagher.category.Gallagher": {
+    "message": "Gallagher",
+    "description": "Libellé de la catégorie 'Gallagher' dans la barre latérale 'gallagher'"
+  },
+  "sidebar.ccure.category.C•CURE 9000": {
+    "message": "C•CURE 9000",
+    "description": "Libellé de la catégorie 'C•CURE 9000' dans la barre latérale 'ccure'"
+  },
+  "sidebar.biostarx_mobile.category.BioStar X 모바일": {
+    "message": "BioStar X Mobile",
+    "description": "The label for category 'BioStar X 모바일' in sidebar 'biostarx_mobile'"
+  },
+  "sidebar.biostarx_mobile.category.사용자 관리하기": {
+    "message": "Manager les utilisateurs",
+    "description": "The label for category '사용자 관리하기' in sidebar 'biostarx_mobile'"
+  },
+  "sidebar.biostarx_mobile.category.출입문 관리하기": {
+    "message": "Gérer les portes",
+    "description": "The label for category '출입문 관리하기' in sidebar 'biostarx_mobile'"
+  },
+  "sidebar.bsx_hardening.category.BioStar X 보안 강화": {
+    "message": "Guide de durcissement BioStar X",
+    "description": "Libellé de la catégorie 'BioStar X 보안 강화' dans la barre latérale 'bsx_hardening'"
+  },
+  "sidebar.bsx_hardening.category.서버 보안 강화": {
+    "message": "Guide de durcissement des serveurs",
+    "description": "Libellé de la catégorie '서버 보안 강화' dans la barre latérale 'bsx_hardening'"
+  },
+  "sidebar.bsx_hardening.category.BioStar X 강화": {
+    "message": "Durcissement de BioStar X",
+    "description": "Libellé de la catégorie 'BioStar X 강화' dans la barre latérale 'bsx_hardening'"
+  },
+  "sidebar.howto.link.BioStar X 보안 강화": {
+    "message": "Guide de durcissement BioStar X",
+    "description": "Libellé du lien 'BioStar X 보안 강화' dans la barre latérale 'howto', pointant vers '/how-to/bsx_hardening/'"
+  },
+  "sidebar.vionyx.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "Libellé de la catégorie '릴리스 노트' dans la barre latérale 'vionyx'"
+  },
+  "sidebar.corestation_ul.category.CoreStation UL": {
+    "message": "CoreStation UL",
+    "description": "Libellé de la catégorie 'CoreStation UL' dans la barre latérale 'corestation_ul'"
+  },
+  "sidebar.corestation20_ul.category.CoreStation 20 UL": {
+    "message": "CoreStation 20 UL",
+    "description": "Libellé de la catégorie 'CoreStation 20 UL' dans la barre latérale 'corestation20_ul'"
+  },
+  "sidebar.doorinterface_ul.category.Door Interface UL": {
+    "message": "Door Interface UL",
+    "description": "Libellé de la catégorie 'Door Interface UL' dans la barre latérale 'doorinterface_ul'"
+  },
+  "sidebar.securemodule_ul.category.Secure I/O 2 UL": {
+    "message": "Secure I/O 2 UL",
+    "description": "Libellé de la catégorie « Secure I/O 2 UL » dans la barre latérale « securemodule_ul »"
+  },
+  "sidebar.bioentryw2_ul.category.BioEntry W2 UL": {
+    "message": "BioEntry W2 UL",
+    "description": "Libellé de la catégorie 'BioEntry W2 UL' dans la barre latérale 'bioentryw2_ul'"
+  },
+  "sidebar.biostation3_clue.category.BioStation 3 CLUe": {
+    "message": "BioStation 3 CLUe",
+    "description": "Libellé de la catégorie 'BioStation 3 CLUe' dans la barre latérale 'biostation3_clue'"
+  },
+  "sidebar.biostation3_clue.category.사용하기": {
+    "message": "Mode d’emploi",
+    "description": "Libellé de la catégorie '사용하기' dans la barre latérale 'biostation3_clue'"
+  },
+  "sidebar.biostation3_clue.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "Libellé de la catégorie '릴리스 노트' dans la barre latérale 'biostation3_clue'"
+  },
+  "sidebar.biostation3_ul.category.BioStation 3 UL": {
+    "message": "BioStation 3 UL",
+    "description": "Libellé de la catégorie 'BioStation 3 UL' dans la barre latérale 'biostation3_ul'"
+  },
+  "sidebar.bioliten2_clue.category.BioLite N2 CLUe": {
+    "message": "BioLite N2 CLUe",
+    "description": "Libellé de la catégorie 'BioLite N2 CLUe' dans la barre latérale 'bioliten2_clue'"
+  },
+  "sidebar.bioliten2_clue.category.사용하기": {
+    "message": "Mode d’emploi",
+    "description": "Libellé de la catégorie '사용하기' dans la barre latérale 'bioliten2_clue'"
+  },
+  "sidebar.bioliten2_clue.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "Libellé de la catégorie '릴리스 노트' dans la barre latérale 'bioliten2_clue'"
+  },
+  "sidebar.bioliten2_ul.category.BioLite N2 UL": {
+    "message": "BioLite N2 UL",
+    "description": "Libellé de la catégorie 'BioLite N2 UL' dans la barre latérale 'bioliten2_ul'"
+  },
+  "sidebar.xpass2.category.CLUe 릴리스 노트": {
+    "message": "Notes de version CLUe",
+    "description": "Libellé de la catégorie 'CLUe 릴리스 노트' dans la barre latérale 'xpass2'"
+  },
+  "sidebar.xpass2_ul.category.XPass 2 UL": {
+    "message": "XPass 2 UL",
+    "description": "Libellé de la catégorie 'XPass 2 UL' dans la barre latérale 'xpass2_ul'"
+  },
+  "sidebar.xpassd2_ul.category.XPass D2 UL": {
+    "message": "XPass D2 UL",
+    "description": "Libellé de la catégorie 'XPass D2 UL' dans la barre latérale 'xpassd2_ul'"
+  },
+  "sidebar.xstation2_clue.category.X-Station 2 CLUe": {
+    "message": "X-Station 2 CLUe",
+    "description": "Libellé de la catégorie 'X-Station 2 CLUe' dans la barre latérale 'xstation2_clue'"
+  },
+  "sidebar.xstation2_clue.category.사용하기": {
+    "message": "Mode d’emploi",
+    "description": "Libellé de la catégorie '사용하기' dans la barre latérale 'xstation2_clue'"
+  },
+  "sidebar.xstation2_clue.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "Libellé de la catégorie « 릴리스 노트 » dans la barre latérale « xstation2_clue »"
+  },
+  "sidebar.biostation3max.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "Libellé de la catégorie « 릴리스 노트 » dans la barre latérale « biostation3max »"
+  },
+  "sidebar.clueportal.category.CLUe": {
+    "message": "CLUe",
+    "description": "Libellé de la catégorie « CLUe » dans la barre latérale « clueportal »"
+  },
+  "sidebar.clueportal.category.CLUe 웹 포털 가이드": {
+    "message": "Guide du portail web CLUe",
+    "description": "Libellé de la catégorie « CLUe 웹 포털 가이드 » dans la barre latérale « clueportal »"
+  },
+  "sidebar.clueportal.category.개발자": {
+    "message": "Développeur",
+    "description": "Libellé de la catégorie « 개발자 » dans la barre latérale « clueportal »"
+  },
+  "sidebar.clueportal.link.CLUe API": {
+    "message": "CLUe API",
+    "description": "Libellé du lien « CLUe API » dans la barre latérale « clueportal », menant à « pathname:///developer/clue »"
+  },
+  "sidebar.xpass2_v2.category.XPass 2 V2": {
+    "message": "XPass 2 V2",
+    "description": "Le libellé de la catégorie « XPass 2 V2 » dans la barre latérale « xpass2_v2 »"
+  },
+  "sidebar.xpassq2.category.릴리스 노트": {
+    "message": "Notes de version",
+    "description": "Libellé de la catégorie « 릴리스 노트 » dans la barre latérale « xpassq2 »"
+  },
+  "sidebar.biostar_air.category.구역 관리": {
+    "message": "Gestion des zones",
+    "description": "Libellé de la catégorie « 구역 관리 » dans la barre latérale « biostar_air »"
+  },
+  "sidebar.biostar_air.category.안전": {
+    "message": "Sécurité",
+    "description": "Libellé de la catégorie « 안전 » dans la barre latérale « biostar_air »"
+  },
+  "sidebar.biostar_air.category.SSO & SCIM 설정하기": {
+    "message": "Configurer SSO et SCIM",
+    "description": "Libellé de la catégorie « SSO & SCIM 설정하기 » dans la barre latérale « biostar_air »"
+  },
+  "sidebar.biostarx.category.감사 추적 관리하기": {
+    "message": "Gérer le journal d’audit",
+    "description": "Libellé de la catégorie « 감사 추적 관리하기 » dans la barre latérale « biostarx »"
+  },
+  "sidebar.aicamwebserver.category.출입 통제 관리하기": {
+    "message": "Gérer le contrôle d’accès",
+    "description": "Libellé de la catégorie « 출입 통제 관리하기 » dans la barre latérale « aicamwebserver »"
+  },
+  "sidebar.bs2_learning_center.category.BioStar 2 학습 센터": {
+    "message": "Centre de formation BioStar 2",
+    "description": "Le libellé de la catégorie « BioStar 2 학습 센터 » dans la barre latérale « bs2_learning_center »"
+  },
+  "sidebar.bs2_learning_center.category.BioStar 2 기초 과정": {
+    "message": "Cours de base BioStar 2",
+    "description": "Le libellé de la catégorie « BioStar 2 기초 과정 » dans la barre latérale « bs2_learning_center »"
+  },
+  "sidebar.bs2_learning_center.category.BioStar 2 시스템 구성": {
+    "message": "Configuration du système BioStar 2",
+    "description": "Le libellé de la catégorie « BioStar 2 시스템 구성 » dans la barre latérale « bs2_learning_center »"
+  },
+  "sidebar.bs2_learning_center.category.일반": {
+    "message": "Général",
+    "description": "Le libellé de la catégorie « 일반 » dans la barre latérale « bs2_learning_center »"
+  },
+  "sidebar.bs2_learning_center.category.사용자": {
+    "message": "Utilisateur",
+    "description": "Le libellé de la catégorie « 사용자 » dans la barre latérale « bs2_learning_center »"
+  },
+  "sidebar.bs2_learning_center.category.장치": {
+    "message": "Equipement",
+    "description": "Le libellé de la catégorie « 장치 » dans la barre latérale « bs2_learning_center »"
+  },
+  "sidebar.bs2_learning_center.category.출입문": {
+    "message": "Porte",
+    "description": "Le libellé de la catégorie « 출입문 » dans la barre latérale « bs2_learning_center »"
+  },
+  "sidebar.bs2_learning_center.category.출입통제": {
+    "message": "Contrôle d’accès",
+    "description": "Le libellé de la catégorie « 출입통제 » dans la barre latérale « bs2_learning_center »"
+  },
+  "sidebar.bs2_learning_center.category.구역": {
+    "message": "Zones",
+    "description": "Le libellé de la catégorie « 구역 » dans la barre latérale « bs2_learning_center »"
+  },
+  "sidebar.bs2_learning_center.category.보고서": {
+    "message": "Rapports",
+    "description": "Le libellé de la catégorie « 보고서 » dans la barre latérale « bs2_learning_center »"
+  },
+  "sidebar.bs2_learning_center.category.근태관리": {
+    "message": "Gestion des temps de présence",
+    "description": "Le libellé de la catégorie « 근태관리 » dans la barre latérale « bs2_learning_center »"
+  },
+  "sidebar.bs2_learning_center.category.모니터링": {
+    "message": "Surveillance",
+    "description": "Le libellé de la catégorie « 모니터링 » dans la barre latérale « bs2_learning_center »"
+  },
+  "sidebar.bs2_learning_center.category.모바일": {
+    "message": "Téléphone Mobile",
+    "description": "Le libellé de la catégorie « 모바일 » dans la barre latérale « bs2_learning_center »"
+  },
+  "sidebar.bs2_learning_center.category.설정": {
+    "message": "Paramétrage",
+    "description": "Le libellé de la catégorie « 설정 » dans la barre latérale « bs2_learning_center »"
+  },
+  "sidebar.bs2_learning_center.category.인테그레이션": {
+    "message": "Intégration",
+    "description": "Le libellé de la catégorie « 인테그레이션 » dans la barre latérale « bs2_learning_center »"
+  },
+  "sidebar.bs2_learning_center.category.방문자": {
+    "message": "Visiteur",
+    "description": "Le libellé de la catégorie « 방문자 » dans la barre latérale « bs2_learning_center »"
+  },
+  "sidebar.bs2_learning_center.category.BioStar 2 시스템 설계 및 개발": {
+    "message": "Conception et développement du système BioStar 2",
+    "description": "Le libellé de la catégorie « BioStar 2 시스템 설계 및 개발 » dans la barre latérale « bs2_learning_center »"
+  },
+  "sidebar.howto.link.BioStar 2 학습 센터": {
+    "message": "Centre de formation BioStar 2",
+    "description": "Le libellé du lien « BioStar 2 학습 센터 » dans la barre latérale « howto », pointant vers « /how-to/bs2_learning_center/ »"
+  },
+  "sidebar.milestone.category.Milestone": {
+    "message": "Milestone",
+    "description": "Libellé de la catégorie « Milestone » dans la barre latérale « milestone »"
+  },
+  "sidebar.bs2_learning_center.category.기초 과정": {
+    "message": "Cours de base",
+    "description": "Le libellé de la catégorie « 기초 과정 » dans la barre latérale « bs2_learning_center »"
+  },
+  "sidebar.bs2_learning_center.category.시스템 구성": {
+    "message": "Configuration du système",
+    "description": "Le libellé de la catégorie « 시스템 구성 » dans la barre latérale « bs2_learning_center »"
+  },
+  "sidebar.bs2_learning_center.category.시스템 설계 및 개발": {
+    "message": "Conception et développement du système",
+    "description": "Libellé de la catégorie « 시스템 설계 및 개발 » dans la barre latérale « bs2_learning_center »"
+  },
+  "sidebar.technical_information.category.기술 정보": {
+    "message": "Informations techniques",
+    "description": "Libellé de la catégorie « 기술 정보 » dans la barre latérale « technical_information »"
+  },
+  "sidebar.technical_information.category.기술 소개": {
+    "message": "Chronique technique",
+    "description": "Libellé de la catégorie « 기술 소개 » dans la barre latérale « technical_information »"
+  },
+  "sidebar.technical_information.category.기술 백서": {
+    "message": "Livre blanc",
+    "description": "Libellé de la catégorie « 기술 백서 » dans la barre latérale « technical_information »"
+  },
+  "sidebar.technical_information.category.응용 노트": {
+    "message": "Note d’application",
+    "description": "Libellé de la catégorie « 응용 노트 » dans la barre latérale « technical_information »"
+  },
+  "sidebar.howto.link.기술 정보": {
+    "message": "Informations techniques",
+    "description": "Libellé du lien « 기술 정보 » dans la barre latérale « howto », pointant vers « /how-to/technical_information/ »"
+  }
+}

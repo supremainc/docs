@@ -1,0 +1,43 @@
+# API y ecosistema de BioStar 2
+
+Ha aumentado la demanda de soluciones multiplataforma a medida que los dispositivos inteligentes ganan popularidad en el mercado actual de tecnologías de la información. Al mismo tiempo, las aplicaciones y las API que son compatibles con estos dispositivos inteligentes se están volviendo más importantes que nunca.
+
+BioStar 2, un software de gestión de control de acceso, es una aplicación basada en la web que va más allá de su anterior aplicación de escritorio para Windows. Esta aplicación basada en la web elimina la necesidad de instalar una aplicación cliente independiente para conectarse al servidor y permite que los usuarios se conecten al servidor mediante un navegador web. Esto significa que puede conectarse al servidor desde cualquier sistema operativo que admita un navegador web estándar.
+
+La API de BioStar 2 es una API abierta y permite que clientes y socios creen un mejor modelo de negocio, ya que les facilita el desarrollo de aplicaciones y servicios. La combinación de BioStar Cloud y BioStar 2 permite a los usuarios aprovechar mejor las capacidades multiplataforma de BioStar 2. Este soporte multiplataforma, junto con una arquitectura modular, facilita la integración con sistemas de 3ros.
+
+## BioStar 2 API
+
+La API de BioStar 2 es lo que se conoce como API de servicios web o API web, y es una API abierta que cualquiera puede usar. Una API abierta significa que se abre un conjunto de API para permitir que otros usen sus propios datos y aplicaciones a través de la red. Muchos portales de internet (p. ej., Google, Amazon) y servicios de SNS (p. ej., Instagram, Facebook) ya ofrecen una API abierta para que socios y desarrolladores creen nuevas oportunidades de negocio.
+
+La API de BioStar 2 usa API REST[^1] y JSON[^2], por lo que cualquiera puede integrar fácilmente BioStar 2 con sistemas de 3ros.
+
+## Uso de la API de BioStar 2
+
+Usar la API de BioStar 2 significa que se usan API REST y JSON como formato de datos para comunicarse con el servidor de BioStar 2.
+
+<Image src='/img/how-to/biostar_structure_en_1.png' className='none' width='400' alone />
+
+*Arquitectura general de BioStar 2*
+
+Esta arquitectura permite que los desarrolladores no dependan de los sistemas operativos ni de los lenguajes de programación, por lo que les resulta fácil crear una nueva aplicación e integrarla con sistemas de 3ros. Suprema ofrece a los usuarios BioStar 2 Mobile, que Suprema ha desarrollado usando la API de BioStar 2. Suprema Mobile es compatible con Android y iOS, y ofrece funciones de gestión de control de acceso físico, como gestión de usuarios, gestión de puertas, monitoreo y notificaciones de eventos. En el pasado, los usuarios tenían que usar una PC para realizar tareas relacionadas con el control de acceso, como el registro de usuarios y la modificación de privilegios de control de acceso para un usuario determinado. Sin embargo, puede realizar estas tareas en cualquier lugar y en cualquier momento con BioStar 2 Mobile.
+
+<Image src='/img/how-to/mobile_app.png' width='1000' alone />
+
+*BioStar 2 Mobile*
+
+<Image src='/img/how-to/cloud.png' width='700' alone />
+
+*Arquitectura general de BioStar 2 Mobile*
+
+## Ecosistema de BioStar 2
+
+Suprema ofrece a sus socios y clientes la funcionalidad principal de BioStar 2 a través de la API de BioStar 2, y los ayuda a crear mejores modelos de negocio. Puede integrar fácilmente la funcionalidad de BioStar 2 con su solución de seguridad existente o crear nuevas soluciones de seguridad mediante la API de BioStar 2. La API de BioStar 2 ofrece todo lo que necesita para la integración y el desarrollo de aplicaciones. BioStar 2 tiene una arquitectura modular. por lo que cada función de BioStar 2 es un módulo independiente. Esta arquitectura modular facilita la integración con sistemas de 3ros. y la ampliación de su propia funcionalidad.
+
+<Image src='/img/how-to/ecosystem.png' className='none' width='400' alone />
+
+*Ecosistema de BioStar 2*
+
+[^1]: En el año 2000, Roy Fielding propuso REST (Representational State Transfer) como estilo de arquitectura de software en su tesis doctoral. A partir de entonces, REST ha sido adoptado por cada vez más desarrolladores en todo el mundo. SOAP tiene una arquitectura orientada a servicios, mientras que REST tiene una arquitectura orientada a recursos (ROA), donde el contenido (texto, imagen, video) y los datos del sitio web se identifican como un recurso y se les asigna un URI para ese recurso. Y se utilizan métodos HTTP básicos (POST, GET, PUT y DELETE) para realizar las tareas CRUD (Create, Read, Update, Delete).
+
+[^2]: JSON es el acrónimo de JavaScript Object Notation y es un formato de intercambio de datos liviano, basado en texto e independiente del lenguaje. Es posible representar relaciones complejas de objetos con solo caracteres, paréntesis y símbolos. JSON se utiliza con muchos lenguajes, incluidos PHP, C# y Python.

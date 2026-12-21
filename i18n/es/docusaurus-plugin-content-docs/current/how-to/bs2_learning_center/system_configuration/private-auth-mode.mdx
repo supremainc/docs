@@ -1,0 +1,79 @@
+# Cómo configurar un modo de autenticación privada
+
+Los dispositivos Suprema pueden tener un modo de operación específico que se requiere para la autenticación. Sin embargo, habrá situaciones en las que se deban usar distintos tipos de modos de autenticación para diferentes usuarios, ya sea para ofrecer una forma sencilla de autenticarse o para mayor seguridad, obligando a los usuarios a usar más credenciales de las que el dispositivo requiere.
+
+## Cómo funciona
+
+Cada usuario puede tener configurado un modo de autenticación específico que proporcionará una opción adicional de autenticación o sobrescribirá la configuración predeterminada del dispositivo.
+
+## Cómo configurar un modo de autenticación privada para un usuario
+
+1. Seleccione un usuario desde el menú de usuarios y desplácese hacia abajo hasta el menú <Cmd sid='common.credential' product='2' />.
+
+   <Image src='/img/how-to/private1.png' width='1000' alone />
+
+2. Haga clic en el botón de alternancia del <Cmd sid='common.authMode' product='2' /> para habilitar el **Modo de autenticación privada**.
+
+   <Image src='/img/how-to/private2.png' width='500' alone />
+
+3. Haz clic en <Cmd sid='button.addplus' product='2' />.
+
+   <Image src='/img/how-to/private3.png' width='500' alone />
+
+4. Configure un modo de autenticación determinado y haga clic en el botón <Cmd sid='button.ok' product='2' />.
+
+   <Image src='/img/how-to/private4.png' width='800' alone />
+
+   * Modo de autenticación extendido con FaceStation F2.
+
+      Este modo le permite combinar métodos de autenticación del usuario, incluida la autenticación facial. De lo contrario, puede usar el modo de autenticación básico del dispositivo.
+
+     <Image src='/img/how-to/private4-1.png' width='800' alone />
+
+5. Guarde los cambios.
+
+## Incluir/excluir el modo de autenticación predeterminado del dispositivo
+
+En BioStar 2, hay una opción adicional para elegir si se incluye o se excluye el modo de autenticación del dispositivo. Si esto se configura como **Incluir**, significa que el usuario puede usar los otros modos de autenticación configurados en el dispositivo. Si esto se configura como <Cmd sid='predefinedReport.column.exclude' product='2' />, entonces significa que el usuario solo puede usar el modo de autenticación configurado como modo de autenticación privada.
+
+<Image src='/img/how-to/private10.png' width='500' alone />
+
+<Image src='/img/how-to/private11.png' width='500' alone />
+
+## Escenarios para incluir el modo de autenticación predeterminado del dispositivo
+
+1. Cuando el dispositivo tiene un modo de autenticación similar al modo de autenticación privada.
+
+   <Cmd sid='common.device' product='2' />
+
+   <Image src='/img/how-to/private5.png' width='500' alone />
+
+   <Cmd sid='common.user' product='2' />
+
+   <Image src='/img/how-to/private6.png' width='500' alone />
+
+   En este caso, cuando el usuario usa una tarjeta para autenticarse, deberá presentar la tarjeta, luego escanear la huella digital y después ingresar el PIN. Se ignorará el modo de autenticación del dispositivo, ya que el modo de autenticación privada define un modo específico al autenticarse con la tarjeta. El usuario aún podrá usar la autenticación solo con huella digital, la autenticación de ID + huella digital y la autenticación de ID + PIN. El resto de los usuarios podrán usar todos los modos de autenticación configurados en el dispositivo.
+
+2. Cuando el dispositivo no tiene un modo de autenticación configurado como modo de autenticación privada.
+
+   <Cmd sid='common.device' product='2' />
+
+   <Image src='/img/how-to/private7.png' width='500' alone />
+
+   <Cmd sid='common.user' product='2' />
+
+   <Image src='/img/how-to/private6.png' width='500' alone />
+
+   En este caso, todos los usuarios que no tengan un modo de autenticación privada relacionado con la tarjeta no podrán autenticarse usando una tarjeta. Sin embargo, el usuario con el modo de autenticación privada podrá usar una tarjeta para autenticarse. Además, el usuario aún podrá usar solo huella digital, ID + huella digital o ID + PIN.
+
+## Escenario de Exclude Device Default Authentication Mode
+
+<Cmd sid='common.device' product='2' />
+
+<Image src='/img/how-to/private8.png' width='500' alone />
+
+<Cmd sid='common.user' product='2' />
+
+<Image src='/img/how-to/private9.png' width='500' alone />
+
+En este caso, el usuario con el modo de autenticación privada debe presentar la tarjeta, luego escanear un dedo y después ingresar un PIN para autenticarse. Sin embargo, el usuario no podrá usar la autenticación solo con huella digital.

@@ -1,0 +1,95 @@
+# Cambio del mensaje de texto del dispositivo (inglés)
+
+**Antes de actualizar el archivo de recursos / Después de actualizar el archivo de recursos**
+
+<Image src='/img/how-to/changing_text_english_20.png' width='900' alone />
+
+Es posible personalizar los idiomas o cambiar el mensaje que se muestra en el dispositivo configurando el archivo de recursos del dispositivo. Siga los pasos a continuación para cambiar los textos que se muestran en el dispositivo (FaceStation F2).
+
+## ¿Cómo se configura?
+
+1. Descargue la carpeta zip del archivo de recursos que coincida con el dispositivo en [Changing the Device Language (Translation)](https://support.supremainc.com/en/support/solutions/articles/24000015061--biostar-2-changing-the-device-language-translation-) y descomprímala.
+
+   <Image src='/img/how-to/changing_text_english_1.png' width='400' alone />
+
+   <Image src='/img/how-to/changing_text_english_2.png' width='600' alone />
+
+2. Descargue la herramienta Resource Tool. Se encuentra dentro del archivo de recursos más reciente.
+
+3. Abra ResourceTool_IncludeFSF2.exe y ejecútelo como administrador.
+
+   <Image src='/img/how-to/changing_text_english_3.png' width='700' alone />
+
+4. Presione **Open** y elija el recurso correspondiente dentro del archivo de recursos que se ajuste al dispositivo. Seleccione **All file** para buscar el archivo de recursos. Asegúrese de que el firmware del dispositivo y el del archivo de recursos coincidan.
+
+   <Image src='/img/how-to/changing_text_english_4.png' width='500' alone />
+
+   <Image src='/img/how-to/changing_text_english_5.png' width='900' alone />
+
+5. Complete la información en **TagWrite** (Firmware Version, Device Type, Card Type).
+
+   :::info
+
+   Tenga en cuenta que **DeviceType** debe coincidir para leer los recursos en BioStar 2.
+
+   :::
+
+   <Image src='/img/how-to/changing_text_english_6.png' width='500' alone />
+
+6. Cambie el texto en **Resource Table** para personalizar el texto que se muestra en el dispositivo, editándolo directamente aquí.
+
+   <Image src='/img/how-to/changing_text_english_7.png' width='500' alone />
+
+7. La información editada puede guardarse presionando **Save**. Asegúrese de guardar los archivos en el formato de archivo de recursos (.rc).
+
+   <Image src='/img/how-to/changing_text_english_8.png' width='500' alone />
+
+   <Image src='/img/how-to/changing_text_english_9.png' width='900' alone />
+
+## Cambio de la visualización del idioma con la configuración en inglés
+
+Mientras el idioma del dispositivo esté configurado en inglés, personalizaré la ventana <Cmd sid='device.triggeraction.action.function.accessGranted' product='2' /> para que muestre **WELCOME** en su lugar. A continuación se muestra una demostración de cómo cambiar el recurso para que muestre un valor diferente al predeterminado.
+
+1. Busque la sección **English** en **Resource Table**.
+
+   <Image src='/img/how-to/changing_text_english_10.png' width='500' alone />
+
+2. Busque **Access Granted** y haga doble clic para editarlo. Cambie a **WELCOME**.
+
+   <Image src='/img/how-to/changing_text_english_11.png' width='500' alone />
+
+   <Image src='/img/how-to/changing_text_english_12.png' width='500' alone />
+
+3. Presione **Build**. Se creará un archivo `.bin` en la ubicación de la herramienta Resource Tool. Renombraré el archivo a `FSF2_RES_WELCOME`.
+
+   <Image src='/img/how-to/changing_text_english_13.png' width='500' alone />
+
+   <Image src='/img/how-to/changing_text_english_14.png' width='900' alone />
+
+4. Copie el archivo `.bin` a **Program Files** → **BioStar 2(x64)** → **resource**. Continúe con permisos de administrador.
+
+   <Image src='/img/how-to/changing_text_english_15.png' width='600' alone />
+
+   <Image src='/img/how-to/changing_text_english_16.png' width='600' alone />
+
+5. Inicie sesión en BioStar 2.
+
+6. Vaya a Device y seleccione el dispositivo que desea personalizar.
+
+   <Image src='/img/how-to/changing_text_english_17.png' width='1000' alone />
+
+7. Vaya a <Cmd sid='device.info.advanced' product='2' /> → <Cmd sid='device.info.displaySound' product='2' />. Presione <Cmd sid='device.updateResource' product='2' />.
+
+   <Image src='/img/how-to/changing_text_english_18.png' width='1000' alone />
+
+   Si la operación se realiza correctamente, aparecerá este mensaje.
+
+   <Image src='/img/how-to/changing_text_english_19.png' width='200' alone />
+
+8. El dispositivo se reiniciará después de aplicar el archivo de recursos. Verifique si la personalización se aplicó en el dispositivo mediante la autenticación.
+
+## Demostración en video
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/changing_the_device_language_or_device_text_message_english_.mp4" type="video/mp4" />
+</video>

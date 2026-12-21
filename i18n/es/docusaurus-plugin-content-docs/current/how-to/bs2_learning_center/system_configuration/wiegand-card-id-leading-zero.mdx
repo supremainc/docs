@@ -1,0 +1,23 @@
+# Se corrigió la restricción por la cual el ID de tarjeta Wiegand no podía comenzar con 0
+
+**Productos y versiones afectados**
+
+* **BioStar 2**: BioStar v2.8.16 o superior
+
+En BioStar 1, los clientes podían registrar tarjetas Wiegand con Facility Code 0. Sin embargo, estas tarjetas Wiegand no podían registrarse en las versiones anteriores de BioStar 2. Suprema ha mejorado la función para registrar tarjetas Wiegand con Facility Code 0 a partir de BioStar 2.8.16 para la comodidad de los clientes.
+
+<Image src='/img/how-to/2.8.16-1-1.png' width='600' alone />
+
+:::caution
+
+Tenga en cuenta que esta mejora NO se refiere a los siguientes casos.
+
+:::
+
+* El Facility Code es 0XXXX
+
+  <Image src='/img/how-to/2.8.16-1-2.png' width='600' alone />
+
+* El ID de la tarjeta es 0XXXX
+
+  <Image src='/img/how-to/2.8.16-1-3.png' width='600' alone />
