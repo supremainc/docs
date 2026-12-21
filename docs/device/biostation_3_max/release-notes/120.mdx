@@ -1,0 +1,181 @@
+---
+id: 120
+title: 펌웨어 버전 1.2.0
+---
+
+# 펌웨어 버전 1.2.0 (빌드 번호 1.2.0_261217)
+
+릴리즈<Separator/>2026-12-22
+
+## 신규 기능 및 개선
+
+---
+
+(BS3MFW-625) [BSX-205] Proximity Check
+1. 카드가 장치에 실제로 가까이 있는지 확인해 릴레이 공격을 차단하는 **근접 검사** 기능 지원
+    - **근접 검사**를 사용하는 장치에서는 DESFire EV1 카드와 DES/3DES 방식 카드로 인증할 수 없습니다.
+1. Added support for the **Proximity Check** feature, which blocks relay attacks by checking whether the card is physically close to the device
+    - On a device with **Proximity Check** enabled, DESFire EV1 cards and cards using DES/3DES cannot be used for authentication.
+
+(BS3MFW-624) [BSX-205] Key Diversification for DESFire EV3
+1. 카드마다 고유한 키를 적용해 DESFire 카드를 발급하고 인증하는 **키 다변화** 기능 지원
+1. Added support for the **Key Diversification** feature, which issues and authenticates DESFire cards with a unique key for each card
+
+(BS3MFW-623) [BSX-233] Per-User AC/TA Authentication Action
+1. **출입 그룹** 유형(기본/근태)에 따라 출입문을 개방하거나 근태만 기록하는 기능 지원
+    :::caution
+    하위 버전은 출입 그룹 유형을 지원하지 않으므로, 펌웨어를 하위 버전으로 다운그레이드하면 근태 유형 출입 그룹도 출입문을 개방하는 기본 유형으로 동작합니다.
+    :::
+1. Added support for opening the door or recording T&A only, depending on the **Access Group** type (Default/T&A)
+    :::caution
+    Earlier versions do not support Access Group types, so when you downgrade the firmware to an earlier version, T&A-type Access Groups also operate as the Default type and open the door.
+    :::
+
+(BS3MFW-622) [BSX-288] Max Schedules (128 -> expand)
+1. 장치에 저장할 수 있는 **스케줄** 수를 최대 128개에서 2048개로 확장
+    :::caution
+    하위 버전에서는 스케줄을 최대 128개까지만 지원하므로, 펌웨어를 하위 버전으로 다운그레이드하면 장치에 저장된 스케줄이 모두 삭제됩니다. 다운그레이드한 뒤에는 BioStar X에서 스케줄을 다시 동기화해야 복구됩니다.
+    :::
+1. Expanded the maximum number of **Schedules** that can be stored on a device from 128 to 2048
+    :::caution
+    Earlier versions support up to 128 schedules, so all schedules stored on the device are deleted when you downgrade the firmware to an earlier version. After downgrading, synchronize the schedules again from BioStar X to restore them.
+    :::
+
+(BS3MFW-620) [BSX-267] Duress PIN
+1. **협박 PIN** 기능 지원
+    - 위협 상황에서 PIN의 마지막 자리에 1을 더해 입력하면 출입문은 평소와 같이 열리고, BioStar X에 협박 이벤트가 전달됩니다.
+1. Added support for the **Duress PIN** feature
+    - In a threatening situation, entering the PIN with 1 added to the last digit unlocks the door as usual and sends a duress event to BioStar X.
+
+(BS3MFW-619) [BSX-273] Pre-Alarm
+1. 출입문 장시간 열림 알람이 발생하기 전에 장치에서 미리 알리는 **사전 경고** 기능 지원
+1. Added support for the **Pre-Alarm** feature, which notifies users on the device before a Door Held Open alarm occurs
+
+(BS3MFW-618) [BSX-370] Removal of Per-User Access Group Limit
+1. 사용자당 할당할 수 있는 **출입 그룹** 수를 최대 16개에서 2048개로 확장
+    - 장치 전체에서 할당할 수 있는 출입 그룹 수에 한도가 있어 모든 사용자에게 2048개를 할당할 수는 없습니다.
+1. Expanded the maximum number of **Access Groups** that can be assigned per user from 16 to 2048
+    - Because the total number of Access Group assignments on a device is limited, not all users can be assigned 2048 Access Groups.
+
+(BS3MFW-471) [BDP-1480] Auth Fail Lockout(EN-60839)
+1. PIN 인증 반복 실패 시 장치를 잠그는 **인증 실패 잠금** 기능 추가
+1. Added **Auth Fail Lockout** feature, which locks the device after repeated PIN authentication failures.
+
+(BS3MFW-470) [BDP-1479] Multi Face Authentication
+1. 얼굴 인증 관련 기능 추가 및 개선
+    - 얼굴 인증 성능 개선
+    - **다중 얼굴 인증** 지원(장치 라이선스 필요)
+    - 무단 동행 출입 방지(**안티테일게이팅**) 지원
+    - **중복 인증 방지** 지원
+1. Added and improved face authentication features
+    - Improved face authentication performance
+    - Added support for sequential **Multi Face Authentication** (device license required)
+    - Added support for **Anti-Tailgating**
+    - Added support **Duplicate Authentication Prevention**
+
+(BS3MFW-469) [BDP-1592] Door Lock/Unlock Control Improvement
+1. 모니터링에서 출입문 제어 상태와 변경 정보를 정확하게 확인하도록 개선
+1. Improved door control status to accurately display control results and change details in monitoring.
+
+(BS3MFW-468) [BDP-1593] 출입문 Toggle
+1. 사용자 인증을 통해 출입문을 수동 개방하거나 해제 상태로 전환하는 **인증을 통한 출입문 제어** 기능 추가
+1. Added the **Door Control through Authentication** feature, which unlocks or normalizes a door through user authentication
+
+(BS3MFW-654) CVE-2026-98432 보안 취약점 개선
+1. 보안 취약점 개선
+1. Improved security vulnerabilities
+
+(BS3MFW-653) [BSF-3294] SDK, 잘못된 변수 사용으로 인한 Bootloop 발생 보고
+1. SDK로 인증 메시지 표시 설정에 지원하지 않는 값을 설정하면 오류를 반환하도록 개선
+1. Improved the device to return an error when an unsupported value is set for the authentication message display settings via the SDK
+
+(BS3MFW-652) [USB] default hash key 인 경우 -> export/import 안되게 수정
+1. 보안 강화를 위해 **해시키**가 기본값인 장치에서는 USB 메모리로 데이터를 가져오거나 내보낼 수 없도록 변경
+1. Changed USB memory import and export to be unavailable on devices with the default **Hash Key** to enhance security
+
+(BS3MFW-640) [BSF-3262] BS3M의 Arabic User Name 표시 시 문자 간 공백 발생하는 문제
+1. 장치 화면에서 아랍어 글자가 서로 이어지지 않고 띄어진 것처럼 표시되는 문제 <Badge>1.0.0</Badge>
+1. Arabic characters appearing separated instead of connected on the device screen. <Badge>1.0.0</Badge>
+
+(BS3MFW-639) Slave 장치를 바이오스타에서 Master Admin 초기 등록 후 장치 상세 페이지 재진입하게 되면 크리덴셜이 비어있는 현상
+1. BioStar에서 슬레이브 장치에 **마스터 관리자**용 크리덴셜을 등록한 후, 장치 상세 페이지에 재진입하면 등록된 정보가 표시되지 않는 문제 <Badge>1.0.0</Badge>
+1. After enrolling credentials for the **Master Admin** to the slave device in BioStar 2, the enrolled information is not displayed when re-entering the device details page. <Badge>1.0.0</Badge>
+
+(BS3MFW-638) [launcher] upgrade_untargz() 가 tar exit 1 을 성공 처리하여 부분 설치 발생
+1. 펌웨어 업그레이드 안정성 개선
+1. Improved firmware upgrade stability
+
+(BS3MFW-636) [OSDP] 사용자 키가 설정된 상태에서 기본 키로 연결을 요청하는 CHLNG 수신 시 NAK 대신 CCRYPT로 응답하는 문제
+1. OSDP 보안 통신에서 사용자 키가 설정된 상태로 기본 키 연결 요청을 받으면 OSDP 표준과 다르게 응답하는 문제 <Badge>1.0.0</Badge>
+1. Device responding differently from the OSDP standard when receiving a default key connection request with an SCBK set in OSDP secure communication. <Badge>1.0.0</Badge>
+
+(BS3MFW-635) [FISF-2491] Broadcast 주소(0x7F)로 수신한 KEYSET 명령을 복호화하지 않아 NAK로 응답하는 문제 - 1.0.0
+1. OSDP 보안 통신 중 Broadcast 주소로 KEYSET 명령을 수신하면 키 설정에 실패하여 연결되지 않는 문제 <Badge>1.0.0</Badge>
+1. Key setting failing and connection lost when a KEYSET command is received at the broadcast address during OSDP secure communication. <Badge>1.0.0</Badge>
+
+(BS3MFW-634) [FISF-2491] Broadcast 주소(0x7F)로 수신한 명령에 대한 응답 주소 0xFF가 아닌 자기 자신의 osdp id로 전송하는 문제 - 1.0.0
+1. OSDP 통신 중 Broadcast 주소로 명령을 수신하면 OSDP 표준과 다른 주소로 응답하는 문제 <Badge>1.0.0</Badge>
+1. Device responding with an address that differs from the OSDP standard when receiving a command at the broadcast address during OSDP communication. <Badge>1.0.0</Badge>
+
+(BS3MFW-633) [FISF-2491] osdp_KETSET에 대해서 Security Block에 대한 길이 문제 - 1.0.0
+1. OSDP 보안 통신 중 KEYSET 명령에 대한 응답이 OSDP 표준과 달라 컨트롤러와의 연결이 끊기는 문제 <Badge>1.0.0</Badge>
+1. Connection to the controller lost because the response to a KEYSET command differed from the OSDP standard during OSDP secure communication. <Badge>1.0.0</Badge>
+
+(BS3MFW-631) TrustZone 적용
+1. 
+1. 
+
+(BS3MFW-630) 보안 강화
+1. 
+1. 
+
+(BS3MFW-626) FIPS140-3 OpenSSL 적용
+1. OpenSSL 3.5.7 적용
+1. Applied OpenSSL 3.5.7
+
+(BS3MFW-616) DUOX 카드 지원
+1. 
+1. 
+
+(BS3MFW-613) 신규 Camera 적용
+1. 
+1. 
+
+(BS3MFW-612) iBeta Level 2 적용
+1. 
+1. 
+
+(BS3MFW-598) [OSDP] Key Set시 처음에는 Receive Timeout 발생하는 문제 - 1.0.0
+1. 
+1. 
+
+(BS3MFW-597) 사용자에 Lock Override 카드가 설정되어 있으면 Trigger&Action으로 하위 Wiegand Reader가 Disable Device 동작 안되는 문제 - 1.0.0
+1. 
+1. 
+
+(BS3MFW-595) BS3M SLT 이후 간헐적으로 SFM slim LED 켜짐상태로 설정되는 이슈
+1. 
+1. 
+
+(BS3MFW-450) 인증 적용(일본 인증 이미지 적용 - UX)
+1. 
+1. 
+
+(BS3MFW-291) Slave 모드로 Master Admin에 의해 Menu 진입 시 모든 메뉴 접근이 가능한 현상 - 1.0.0
+1. 
+1. 
+
+(BS3MFW-8) [BSF-2722] ATQ, SAK, ATS 값으로 구분할 수 없는 Elite Config Card 관련 코드 적용
+1. 
+1. 
+
+
+## 버그 수정
+
+---
+
+<BugLists>
+
+
+
+</BugLists>
