@@ -57,17 +57,17 @@ Vous pouvez configurer les informations détaillées de CoreStation.
 
 | Nom | Description de la fonctionnalité |
 | --- | --- |
-| **Nom** | Vous pouvez vérifier le nom de l’appareil. |
-| **ID de l’appareil** | Vous pouvez vérifier l’ID de l’appareil. |
-| **Type d’appareil** | Vous pouvez vérifier le type d’appareil. |
-| **Version logiciel** | Vous pouvez installer une nouvelle version du firmware en cliquant sur **Firmware Upgrade** et en sélectionnant le fichier du firmware à mettre à jour. |
-| **Version Kernel** | Vous pouvez vérifier la version du noyau. |
-| **Version du Hardware** | Vous pouvez vérifier la version matérielle. |
-| **Paramétrage Usine** | Vous pouvez supprimer toutes les informations stockées sur l’appareil et réinitialiser les paramètres. |
-| **Restaurer les paramètres par défaut** | Vous pouvez initialiser les paramètres de l’appareil.<br/>- **ALL**: initialise tous les paramètres.<br/>- **without Network** : Initialise tous les paramètres sauf les paramètres réseau. |
-| **Verrouillé** | Lorsque le périphérique est verrouillé en raison des conditions de fonctionnement, vous pouvez utiliser le bouton **Déverrouiller**. |
-| **Fuseau horaire** | Vous pouvez définir le fuseau horaire du périphérique. |
-| **Affichage des données** | Vous pouvez définir manuellement la date et l’heure.<br/>- **Obtenir l’heure** : cliquez pour récupérer l’heure définie sur le périphérique.<br/>- **Définir l’heure** : cliquez pour appliquer au périphérique l’heure définie dans CoreStation Setup Manager. |
+| **Name** | Vous pouvez vérifier le nom de l’appareil. |
+| **Device ID** | Vous pouvez vérifier l’ID de l’appareil. |
+| **Device Type** | Vous pouvez vérifier le type d’appareil. |
+| **Firmware Version** | Vous pouvez installer une nouvelle version du firmware en cliquant sur **Firmware Upgrade** et en sélectionnant le fichier du firmware à mettre à jour. |
+| **Kernel Version** | Vous pouvez vérifier la version du noyau. |
+| **Hardware Version** | Vous pouvez vérifier la version matérielle. |
+| **Factory Default** | Vous pouvez supprimer toutes les informations stockées sur l’appareil et réinitialiser les paramètres. |
+| **Restore to Default** | Vous pouvez initialiser les paramètres de l’appareil.<br/>- **ALL**: initialise tous les paramètres.<br/>- **without Network** : Initialise tous les paramètres sauf les paramètres réseau. |
+| **Locked** | Lorsque le périphérique est verrouillé en raison des conditions de fonctionnement, vous pouvez utiliser le bouton **Unlock**. |
+| **Time Zone** | Vous pouvez définir le fuseau horaire du périphérique. |
+| **Display Date** | Vous pouvez définir manuellement la date et l’heure.<br/>- **Get Time** : cliquez pour récupérer l’heure définie sur le périphérique.<br/>- **Set Time** : cliquez pour appliquer au périphérique l’heure définie dans CoreStation Setup Manager. |
 
 </div>
 
@@ -108,18 +108,18 @@ Le menu **Factory Default** peut être utilisé lorsqu’un certificat racine es
 
 | Nom | Description de la fonctionnalité |
 | --- | --- |
-| **Utiliser DHCP** | Sélectionnez cette option pour que le périphérique utilise une adresse IP dynamique. Si vous sélectionnez cet élément, une adresse IP fixe ne peut pas être attribuée. |
-| **Adresse IP** | Vous pouvez vérifier l’adresse IP du périphérique. |
-| **Passerelle** | Vous pouvez vérifier la passerelle du périphérique. |
-| **Adresse du Serveur DNS** | Vous pouvez vérifier l’adresse du serveur DNS du périphérique. |
-| **Masque de sous-réseau** | Vous pouvez vérifier le masque de sous-réseau du périphérique. |
-| **Port du périphérique** | Saisissez le port que le périphérique utilisera. |
-| **Connection de type Device to Server** | La sélection de cette option vous permet de saisir les informations du serveur BioStar X afin de connecter le périphérique au serveur. |
-| **Adresse du serveur** | Saisissez l’adresse IP ou l’adresse de domaine du serveur BioStar X. |
-| **Port du serveur** | Saisissez le port du serveur BioStar X. |
+| **Use DHCP** | Sélectionnez cette option pour que le périphérique utilise une adresse IP dynamique. Si vous sélectionnez cet élément, une adresse IP fixe ne peut pas être attribuée. |
+| **IP Address** | Vous pouvez vérifier l’adresse IP du périphérique. |
+| **Gateway** | Vous pouvez vérifier la passerelle du périphérique. |
+| **DNS Server Address** | Vous pouvez vérifier l’adresse du serveur DNS du périphérique. |
+| **Subnet Mask** | Vous pouvez vérifier le masque de sous-réseau du périphérique. |
+| **Device Port** | Saisissez le port que le périphérique utilisera. |
+| **Device to Server Connection** | La sélection de cette option vous permet de saisir les informations du serveur BioStar X afin de connecter le périphérique au serveur. |
+| **Server Address** | Saisissez l’adresse IP ou l’adresse de domaine du serveur BioStar X. |
+| **Server Port** | Saisissez le port du serveur BioStar X. |
 | **RS485** | Seul le mode maître est disponible. |
 | **SCB Key** | Saisissez la clé de sécurité à appliquer directement à CoreStation. |
-| **Taux de transmission** | Vous pouvez définir la vitesse de transmission pour chaque port RS-485. |
+| **Baud Rate** | Vous pouvez définir la vitesse de transmission pour chaque port RS-485. |
 
 </div>
 
@@ -137,9 +137,9 @@ Si des périphériques esclaves sont connectés à CoreStation, vous ne pouvez p
 
 | Nom | Description de la fonctionnalité |
 | --- | --- |
-| **Niveau Sécurité 1:N** | Vous pouvez définir le niveau de sécurité utilisé pour authentifier les empreintes digitales. Plus le niveau de sécurité augmente, plus le taux de faux rejet (FRR) augmente, tandis que le taux de fausse acceptation (FAR) diminue. |
-| **Mode rapide 1:N** | Vous pouvez définir la vitesse d’authentification des empreintes digitales. La sélection de **Auto** définit la vitesse d’authentification en fonction du nombre total de modèles d’empreintes digitales enregistrés sur l’appareil. |
-| **Format du Template** | Vous pouvez vérifier le format configuré des modèles d’empreintes digitales. |
+| **1:N Security Level** | Vous pouvez définir le niveau de sécurité utilisé pour authentifier les empreintes digitales. Plus le niveau de sécurité augmente, plus le taux de faux rejet (FRR) augmente, tandis que le taux de fausse acceptation (FAR) diminue. |
+| **1:N Fast Mode** | Vous pouvez définir la vitesse d’authentification des empreintes digitales. La sélection de **Auto** définit la vitesse d’authentification en fonction du nombre total de modèles d’empreintes digitales enregistrés sur l’appareil. |
+| **Template Format** | Vous pouvez vérifier le format configuré des modèles d’empreintes digitales. |
 
 </div>
 
@@ -157,10 +157,10 @@ L’authentification biométrique est prise en charge uniquement sur CoreStation
 
 | Nom | Description de la fonctionnalité |
 | --- | --- |
-| **Défaillance AC** | Vous pouvez configurer un port AUX pour surveiller les signaux d’entrée d’alimentation. |
-| **Anti-effraction** | Vous pouvez configurer un port AUX pour les notifications de sabotage. |
-| **Incendie** | Vous pouvez configurer un port AUX pour surveiller les signaux de détection d’incendie. |
-| **Paramètres** | Vous pouvez définir le port d’entrée supervisée de CoreStation comme port d’entrée et configurer la valeur de la résistance à utiliser pour l’entrée supervisée. Les valeurs de résistance peuvent être définies sur 1 kΩ, 2,2 kΩ, 4,7 kΩ ou 10 kΩ. |
-| **Tamper Sécurisé** | En cas de sabotage de l’appareil, vous pouvez le configurer pour supprimer toutes les informations utilisateur, les journaux et les clés de sécurité stockés sur l’appareil. |
+| **AC Fail** | Vous pouvez configurer un port AUX pour surveiller les signaux d’entrée d’alimentation. |
+| **Tamper** | Vous pouvez configurer un port AUX pour les notifications de sabotage. |
+| **Fire** | Vous pouvez configurer un port AUX pour surveiller les signaux de détection d’incendie. |
+| **Configuration** | Vous pouvez définir le port d’entrée supervisée de CoreStation comme port d’entrée et configurer la valeur de la résistance à utiliser pour l’entrée supervisée. Les valeurs de résistance peuvent être définies sur 1 kΩ, 2,2 kΩ, 4,7 kΩ ou 10 kΩ. |
+| **Secure Tamper** | En cas de sabotage de l’appareil, vous pouvez le configurer pour supprimer toutes les informations utilisateur, les journaux et les clés de sécurité stockés sur l’appareil. |
 
 </div>
