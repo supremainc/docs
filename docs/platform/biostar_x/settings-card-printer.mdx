@@ -2,7 +2,6 @@
 id: settings-card-printer
 title: 카드 인쇄하기
 description: BioStar X와 cardPresso를 연동하여 사용자가 원하는 디자인의 카드를 인쇄할 수 있습니다.
-keywords: [cardPresso, 카드 프린터]
 ---
 
 **BioStar X**와 cardPresso를 연동하여 사용자가 원하는 디자인의 카드를 인쇄할 수 있습니다. cardPresso는 카드 디자인 및 인쇄를 위한 전문 소프트웨어입니다. cardPresso를 사용하면 다양한 카드 템플릿을 생성하고 사용자 정보를 카드에 맞게 배치할 수 있습니다.
@@ -19,7 +18,7 @@ keywords: [cardPresso, 카드 프린터]
 
 :::
 
-### cardPresso 설치 및 설정하기 {/* #installing-configuring-cardPresso */}
+### cardPresso 설치 및 설정 {/* #installing-configuring-cardPresso */}
 
 cardPresso 프로그램을 설치하고 웹 인쇄 서버를 설정하려면 아래 단계를 따르세요. 
 
@@ -81,7 +80,36 @@ cardPresso 프로그램을 설치하고 웹 인쇄 서버를 설정하려면 아
 
     :::
 
-## cardPresso를 BioStar X에 연결하기
+### 카드에 인쇄되는 사진 {/* #printed-photo */}
+
+카드 인쇄와 테스트 인쇄에는 프로필 사진을 등록할 때 올린 원본 사진을 사용합니다. 장치로 전송하는 사진은 작게 줄여 저장하지만, 카드에는 원본의 해상도와 가로세로 비율 그대로 인쇄됩니다.
+
+:::info
+
+* **BioStar X** 1.0.4 버전 이전에 등록한 프로필 사진은 원본이 저장되어 있지 않아 작게 줄인 사진으로 인쇄됩니다. 선명한 사진으로 인쇄하려면 프로필 사진을 다시 등록하세요.
+
+* 장치에서 사용자 정보를 가져오면서 프로필 사진이 다시 저장되면 원본 사진이 삭제될 수 있습니다. 인쇄한 사진이 흐리면 프로필 사진을 다시 등록하세요.
+
+* 프로필 사진의 등록 조건은 <DocLink docId='platform/biostar_x/add-user-basic-info' />를 참고하세요.
+
+:::
+
+### 카드 인쇄 권한 {/* #print-permission */}
+
+카드 인쇄와 테스트 인쇄에 필요한 권한은 서로 다릅니다.
+
+| 작업 | 필요한 권한 |
+| --- | --- |
+| 사용자 상세 화면의 카드 인쇄 | <Cmd sid='shell.header.user' /> 메뉴에 대한 <Cmd sid='settings.account.menu.readOnly' product='2' /> 또는 <Cmd sid='settings.account.menu.fullAccess' product='2' /> |
+| 카드 템플릿 테스트 인쇄 | <Cmd sid='setting.menu.credential.root' /> → <Cmd sid='setting.menu.cardPrinter.root' /> 메뉴에 대한 <Cmd sid='settings.account.menu.fullAccess' product='2' /> |
+
+* 사용자 상세 화면에서는 <Cmd sid='settings.account.menu.detailSetting' product='2' />에서 지정한 사용자 그룹에 속한 사용자의 카드만 인쇄할 수 있습니다.
+
+* <Cmd sid='shell.header.user' /> 메뉴에 대한 권한이 없는 운영자는 자신의 카드도 인쇄할 수 없습니다.
+
+권한 설정 방법은 <DocLink docId='platform/biostar_x/settings-adding-custom-account' />를 참고하세요.
+
+## cardPresso를 BioStar X에 연결
 
 cardPresso를 **BioStar X**에 연결하려면 아래와 같이 설정하세요.
 
@@ -115,9 +143,9 @@ cardPresso를 **BioStar X**에 연결하려면 아래와 같이 설정하세요.
 
 1. 설정을 완료하면 <Cmd sid="button.apply" product='2' />을 클릭하세요.
 
-## 카드 템플릿 테스트 인쇄하기
+## 카드 템플릿 테스트 인쇄
 
-Administrator 정보를 가진 카드 템플릿을 테스트 인쇄할 수 있습니다.
+로그인한 계정의 사용자 정보로 카드 템플릿을 테스트 인쇄할 수 있습니다. 테스트 인쇄를 하려면 <Cmd sid='setting.menu.credential.root' /> → <Cmd sid='setting.menu.cardPrinter.root' /> 메뉴에 대한 <Cmd sid='settings.account.menu.fullAccess' product='2' />이 있어야 합니다. 자세한 내용은 <DocLink inner='#print-permission' />을 참고하세요.
 
 1. <Cmd sid='shell.header.launcher' /> 페이지에서 <Cmd sid='shell.header.setting' />을 클릭하세요.
 
@@ -127,18 +155,18 @@ Administrator 정보를 가진 카드 템플릿을 테스트 인쇄할 수 있�
 
     <Image src='/img/biostarx-settings-card-printer1.png' className='none' />
 
-1. Administrator 정보를 가진 카드 템플릿이 인쇄됩니다.
+1. 로그인한 계정의 사용자 정보로 카드 템플릿이 인쇄됩니다.
 
 
-## 사용자별 카드 템플릿 인쇄하기 {/* #printing-card-template-per-user */}
+## 사용자별 카드 템플릿 인쇄 {/* #printing-card-template-per-user */}
 
 사용자별 정보를 가진 카드 템플릿으로 카드를 인쇄할 수 있습니다.
 
 1. <Cmd sid='shell.header.launcher' /> 페이지에서 <Cmd sid='shell.header.user' />를 클릭하세요.
 
-1. 화면 오른쪽 상단의 <Cmd sid='team.user.dialog.newUser' /> 버튼을 클릭하세요. <Cmd sid='team.user.dialog.newUser' /> 창이 나타납니다.
+1. 사용자 목록에서 카드를 인쇄할 사용자를 선택하세요. 새로운 사용자를 등록하면서 카드를 인쇄하려면 화면 오른쪽 상단의 <Cmd sid='team.user.dialog.newUser' /> 버튼을 클릭하세요.
 
-1. 양식을 입력하고 <Cmd sid="button.printCard" product='2' /> 버튼을 클릭하세요.
+1. 사용자 정보를 확인하고 <Cmd sid="button.printCard" product='2' /> 버튼을 클릭하세요. 새로운 사용자라면 양식을 입력한 후 버튼을 클릭하세요.
 
     * 사용자 정보는 영문, 숫자, 특수 기호로 입력할 수 있습니다.
 
@@ -152,9 +180,9 @@ Administrator 정보를 가진 카드 템플릿을 테스트 인쇄할 수 있�
 
     <Image src='/img/biostarx-settings-card-printer-user2.png' className='none' />
 
-새 사용자가 생성되고 사용자 정보를 가진 카드 템플릿으로 카드가 인쇄됩니다.
+사용자 정보를 가진 카드 템플릿으로 카드가 인쇄됩니다. 새로운 사용자를 등록하거나 수정한 사용자 정보를 저장하려면 화면 오른쪽 상단의 <Cmd sid='user.save' product='2' /> 버튼을 클릭하세요.
 
-## 커스텀 사용자 필드 추가하기 {/* #adding-custom-user-fields */}
+## 커스텀 사용자 필드 추가 {/* #adding-custom-user-fields */}
 
 커스텀 사용자 필드를 추가한 카드 템플릿으로 카드를 인쇄할 수 있습니다.
 
@@ -190,7 +218,7 @@ Administrator 정보를 가진 카드 템플릿을 테스트 인쇄할 수 있�
 
     <Image src='/img/biostarx-settings-card-printer-user2.png' className='none' />
 
-사용자 정보가 저장되고 커스텀 사용자 필드를 추가한 카드 템플릿으로 카드가 인쇄됩니다.
+커스텀 사용자 필드를 추가한 카드 템플릿으로 카드가 인쇄됩니다. 입력한 커스텀 사용자 필드 정보를 저장하려면 화면 오른쪽 상단의 <Cmd sid='user.save' product='2' /> 버튼을 클릭하세요.
 
 
 ## 카드 템플릿 속성 ID {/* #card-template-attribute-ids */}
