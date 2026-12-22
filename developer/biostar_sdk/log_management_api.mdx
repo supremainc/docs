@@ -981,13 +981,13 @@ typedef struct {
 
    현재 장치는 `BS2_NUM_OF_LOCKOUT_TYPE`(2)개의 항목을 반환하며, 0번 항목은 `BS2_LOCKOUT_TYPE_AUTH`, 1번 항목은 `BS2_LOCKOUT_TYPE_OTHERS`입니다.
 
-   향후 펌웨어에서는 lockout 종류가 늘어날 수 있으므로, 항목의 위치를 가정하지 말고 `numOfDetails`만큼 반복하면서 각 항목의 `lockoutType`을 확인하십시오.
+   향후 펌웨어에서는 lockout 종류가 늘어날 수 있으므로, 항목의 위치를 가정하지 말고 `numOfDetails`만큼 반복하면서 각 항목의 `lockoutType`을 확인하세요.
 
 1. `details`
 
    lockout 종류별 상세 상태 정보이며, 최대 `MAX_AUTH_FAIL_STATUS_DETAIL_COUNT`(5)개까지 저장됩니다. ([BS2AuthFailStatusDetail](#bs2authfailstatusdetail) 구조체 참고)
 
-   `numOfDetails` 이후의 항목은 값이 정의되어 있지 않으므로 사용하지 마십시오.
+   `numOfDetails` 이후의 항목은 값이 정의되어 있지 않으므로 사용하지 마세요.
 
 1. `reserved`
 
@@ -1038,7 +1038,7 @@ typedef struct {
    | 0x01 | BS2_LOCKOUT_TYPE_AUTH | 출입 인증 |
    | 0x02 | BS2_LOCKOUT_TYPE_OTHERS | 관리자 및 경비 / 경비해제 인증 |
 
-   향후 펌웨어에서 새로운 종류가 추가될 수 있으므로, 알 수 없는 값을 가진 항목은 무시하십시오.
+   향후 펌웨어에서 새로운 종류가 추가될 수 있으므로, 알 수 없는 값을 가진 항목은 무시하세요.
 
 1. `remaining_count`
 
@@ -1059,7 +1059,7 @@ typedef struct {
 
 1. `lockoutTimeType`
 
-   아래 시간 필드들의 표현 방식입니다. 항목마다 이 값을 확인한 뒤 해당하는 이름의 필드를 읽으십시오.
+   아래 시간 필드들의 표현 방식입니다. 항목마다 이 값을 확인한 뒤 해당하는 이름의 필드를 읽으세요.
 
    | 값 | 코드 | 설명 |
    | :--: | --- | --- |

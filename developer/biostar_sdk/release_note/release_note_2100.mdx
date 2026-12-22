@@ -176,15 +176,15 @@
 
    SDK는 ECDHE 키 교환과 AES-GCM 조합만 허용합니다. TLS 1.2에서는 ECDHE-RSA / ECDHE-ECDSA와 AES128-GCM-SHA256 또는 AES256-GCM-SHA384, TLS 1.3에서는 TLS_AES_256_GCM_SHA384와 TLS_AES_128_GCM_SHA256입니다. 이 조합을 지원하지 않는 장치는 `BS_SDK_ERROR_SSL_CANNOT_CONNECT` (-3002)로 연결에 실패합니다.
 
-   TLS 1.3의 키 교환에서는 ML-KEM(양자내성, FIPS 203)을 포함한 그룹도 허용하며 타원곡선보다 우선합니다. 펌웨어가 이 그룹을 제안하는 장치와의 TLS 세션은 별도의 설정 없이 `X25519MLKEM768`을 사용하고, 그렇지 않은 장치는 이전처럼 타원곡선 키 교환(ECDHE)을 사용합니다. 장치 모델과 펌웨어 버전은 [SSL API](../ssl_api#device-compatibility)를 참고하세요.
+   TLS 1.3의 키 교환에서는 ML-KEM(양자내성, FIPS 203)을 포함한 그룹도 허용하며, 타원곡선보다 우선하여 사용합니다. 펌웨어가 이 그룹을 제안하는 장치와의 TLS 세션은 별도의 설정 없이 `X25519MLKEM768`을 사용하고, 그렇지 않은 장치는 이전처럼 타원곡선 키 교환(ECDHE)을 사용합니다. 장치 모델과 펌웨어 버전은 [SSL API](../ssl_api#device-compatibility)를 참고하세요.
 
-   서버 인증서는 2048비트 이상의 RSA 키(또는 224비트 이상의 ECC 키)와 SHA-2 서명을 사용해야 합니다. 조건에 맞지 않는 인증서는 `BS_SDK_ERROR_SSL_INVALID_CERT` (-3004)로 거절됩니다. 업그레이드 전에 서버 인증서를 확인하세요.
+   서버 인증서는 2048비트 이상의 RSA 키(또는 224비트 이상의 ECC 키)와 SHA-2 서명을 사용해야 합니다. 조건에 맞지 않는 인증서는 `BS_SDK_ERROR_SSL_INVALID_CERT` (-3004)로 거부됩니다. 업그레이드 전에 서버 인증서를 확인하세요.
 
    - 함수 [BS2_SetSSLHandler](../bs2_setsslhandler) 참조
 
 1. 장치로 보내는 Root CA에는 인증서만 포함됩니다.
 
-   [BS2_SetSSLHandler](../bs2_setsslhandler)의 `GetRootCaFilePath` 콜백이 알려 주는 파일은 장치의 Root CA로 전송됩니다. 이 파일에는 CA 인증서만 있으면 됩니다. SDK는 파일의 인증서 블록만 전송하며, 인증서 블록이 하나도 없는 파일은 `BS_SDK_ERROR_SSL_INVALID_CERT` (-3004)로 거절합니다.
+   [BS2_SetSSLHandler](../bs2_setsslhandler)의 `GetRootCaFilePath` 콜백이 알려 주는 파일은 장치의 Root CA로 전송됩니다. 이 파일에는 CA 인증서만 있으면 됩니다. SDK는 파일의 인증서 블록만 전송하며, 인증서 블록이 하나도 없는 파일은 `BS_SDK_ERROR_SSL_INVALID_CERT` (-3004)로 거부합니다.
 
    인증서만 들어 있는 파일은 이전과 똑같이 전송되므로 기존에 연결한 장치에는 영향이 없습니다.
 
@@ -212,7 +212,7 @@
 
 1. SSL 연결에 실패한 뒤 [BS2_ReleaseContext](../bs2_releasecontext)를 호출하면 비정상 종료하던 문제와, 그 연결의 에러 코드가 잘못 반환되던 문제를 수정했습니다.
 
-   장치가 TLS 핸드셰이크를 거절하면 [BS2_ConnectDevice](../bs2_connectdevice)는 SSL 핸드셰이크 제한 시간 내내 재시도한 뒤 `BS_SDK_ERROR_EXIST` (-10004)를 반환했습니다. 이제 첫 거절에서 멈추고 `BS_SDK_ERROR_SSL_CANNOT_CONNECT` (-3002)를 반환합니다.
+   장치가 TLS 핸드셰이크를 거부하면 [BS2_ConnectDevice](../bs2_connectdevice)는 SSL 핸드셰이크 제한 시간 내내 재시도한 뒤 `BS_SDK_ERROR_EXIST` (-10004)를 반환했습니다. 이제 첫 거부에서 멈추고 `BS_SDK_ERROR_SSL_CANNOT_CONNECT` (-3002)를 반환합니다.
 
    장치는 처음 받은 Root CA를 유지합니다. 장치를 새 인증서로 옮기려면 장치가 현재 신뢰하는 인증서로 연결한 뒤 [BS2_DisableSSL](../bs2_disablessl)로 저장된 Root CA를 지우고, 새 인증서로 다시 연결하세요.
 

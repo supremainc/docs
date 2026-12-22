@@ -4,7 +4,7 @@
 
 :::caution
 
-이 함수는 [BS2_RemoveAllDeviceZone](bs2_removealldevicezone)과 [BS2_SetDeviceZone](bs2_setdevicezone)을 차례로 수행합니다. 삭제에 성공한 뒤 설정이 실패하면 장치에는 Ethernet 구역이 남아 있지 않으므로, 반환 값을 반드시 확인하십시오.
+이 함수는 [BS2_RemoveAllDeviceZone](bs2_removealldevicezone)과 [BS2_SetDeviceZone](bs2_setdevicezone)을 차례로 수행합니다. 삭제에 성공한 뒤 설정이 실패하면 장치에는 Ethernet 구역이 남아 있지 않으므로, 반환 값을 반드시 확인하세요.
 
 :::
 
@@ -44,7 +44,7 @@ int BS2_SetDeviceZoneConfig(void* context, BS2_DEVICE_ID deviceId, const BS2Devi
 
 `context` 또는 `config`가 `NULL`이면 `BS_SDK_ERROR_NULL_POINTER`를 반환합니다.
 
-그 밖에는 [BS2_RemoveAllDeviceZone](bs2_removealldevicezone) 또는 [BS2_SetDeviceZone](bs2_setdevicezone)이 반환하는 에러 코드와 같습니다.
+그 밖의 에러 코드는 [BS2_RemoveAllDeviceZone](bs2_removealldevicezone) 또는 [BS2_SetDeviceZone](bs2_setdevicezone)이 반환하는 에러 코드와 같습니다.
 
 ## 샘플 코드
 
