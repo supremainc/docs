@@ -4,7 +4,7 @@ title: 인증을 통한 출입문 제어 설정하기
 description: 권한이 있는 사용자가 카드로 더블 배지(Double Badge)하면 출입문을 상시 개방 상태로 전환하는 인증을 통한 출입문 제어 기능을 설정하는 방법을 안내합니다.
 ---
 
-인증을 통한 출입문 제어는 지정된 사용자가 지원 장치에 동일한 카드로 연속 두 번 인증(더블 배지, Double Badge)하면 해당 출입문을 상시 개방 상태로 전환하는 기능입니다. 상시 개방 상태에서 다시 더블 배지하거나 허용된 스케줄이 종료되면 출입문은 원래의 모드로 자동 복귀합니다.
+인증을 통한 출입문 제어는 지정된 사용자가 출입문의 입실 장치 또는 퇴실 장치에 동일한 카드로 연속 두 번 인증(더블 배지, Double Badge)하면 해당 출입문을 상시 개방 상태로 전환하는 기능입니다. 상시 개방 상태에서 다시 더블 배지하거나 허용된 스케줄이 종료되면 출입문은 원래의 모드로 자동 복귀합니다.
 
 ## 시작하기 전에 {/* #before-start */}
 
@@ -18,7 +18,7 @@ description: 권한이 있는 사용자가 카드로 더블 배지(Double Badge)
 
 :::info
 
-* 인증을 통한 출입문 제어는 다음 장치와 펌웨어 버전부터 지원합니다. 이 기능은 지원하는 장치로 구성된 출입문에서 사용할 수 있습니다.
+* 인증을 통한 출입문 제어는 다음 장치와 펌웨어 버전부터 지원합니다. 출입문의 장치 구성 조건은 <DocLink inner='#device-configuration' />을 참고하세요.
 
   * XPass 2a 펌웨어 1.0.0 이상
 
@@ -31,6 +31,43 @@ description: 권한이 있는 사용자가 카드로 더블 배지(Double Badge)
 * 인증을 통한 출입문 제어는 장치의 인증 모드가 카드 인증 모드일 때만 동작합니다. **BioStar X**는 장치의 인증 모드를 확인하지 않으므로 기능을 사용하기 전에 장치의 인증 모드를 직접 확인하세요.
 
 * 장치는 첫 번째 인증과 두 번째 인증의 간격이 3초 이내일 때만 더블 배지로 인식됩니다. 간격이 3초를 초과하면 장치는 두 인증을 각각 개별 출입 인증으로 처리합니다.
+
+:::
+
+### 사용할 수 있는 장치 구성 {/* #device-configuration */}
+
+<Cmd sid='door.authDoorControl.title' product='2' /> 옵션은 출입문에 선택한 입실 장치와 퇴실 장치의 최상위 장치가 모두 이 기능을 지원할 때 표시됩니다. 입실 장치나 퇴실 장치 중 하나만 선택해도 이 기능을 설정할 수 있습니다.
+
+최상위 장치는 장치 연결 구조에서 가장 위에 있는 장치입니다. 어떤 장치가 최상위 장치인지는 선택한 장치에 따라 다릅니다.
+
+* 마스터 장치처럼 **BioStar X** 서버에 직접 연결된 장치를 선택하면 그 장치가 최상위 장치입니다.
+
+* 슬레이브 장치나 Wiegand 장치를 선택하면 상위에 있는 마스터 장치가 최상위 장치입니다. 슬레이브 장치에 연결된 Wiegand 장치를 선택해도 마스터 장치가 최상위 장치입니다.
+
+다음 그림은 장치 연결 구조의 예입니다. 파란색으로 표시된 장치가 최상위 장치입니다.
+
+```mermaid
+flowchart TB
+    accTitle: Top-level devices for Door Control through Authentication
+    accDescr: The master device connected directly to the BioStar X server is the top-level device. Slave and Wiegand devices are connected below it.
+    S["BioStar X server"]
+    M["Master device<br/>(top-level device)"]
+    MS["Slave device"]
+    MW["Wiegand device"]
+    SW["Wiegand device"]
+    S --- M
+    M --- MS
+    M --- MW
+    MS --- SW
+    classDef top fill:#1f6feb,stroke:#0b3d91,color:#ffffff
+    class M top
+```
+
+최상위 장치가 이 기능을 지원하면 슬레이브 장치나 Wiegand 장치만 입실 장치 또는 퇴실 장치로 선택해도 이 기능을 설정할 수 있습니다. 이때 선택한 장치 자체의 지원 여부는 상관없습니다. 반대로 최상위 장치가 지원하지 않으면 슬레이브 장치가 지원하는 모델이라도 옵션이 표시되지 않습니다.
+
+:::note
+
+**BioStar X v1.0.3**에서는 이 기능을 지원하는 마스터 장치 또는 서버에 직접 연결된 장치를 입실 장치나 퇴실 장치로 선택해야 <Cmd sid='door.authDoorControl.title' product='2' /> 옵션을 사용할 수 있습니다. 슬레이브 장치나 Wiegand 장치만 선택한 출입문에서는 이 기능을 설정할 수 없습니다.
 
 :::
 
@@ -82,11 +119,11 @@ description: 권한이 있는 사용자가 카드로 더블 배지(Double Badge)
 
 ## 유의 사항 {/* #note */}
 
-* 인증을 통한 출입문 제어를 사용 중인 출입문은 입실 장치 또는 퇴실 장치를 미지원 모델로 변경할 수 없습니다. 장치를 변경하려면 먼저 <Cmd sid='door.authDoorControl.title' product='2' /> 옵션을 <Cmd sid='common.off' product='2' />으로 설정하세요.
+* <Cmd sid='door.authDoorControl.title' product='2' />를 사용하는 동안 입실 장치나 퇴실 장치를 변경하려면, 새로 선택하는 장치의 최상위 장치가 이 기능을 지원해야 합니다. 최상위 장치가 이 기능을 지원하지 않는다면 먼저 <Cmd sid='door.authDoorControl.title' product='2' /> 옵션을 <Cmd sid='common.off' product='2' />으로 설정한 후 장치를 변경하세요. 최상위 장치에 대한 자세한 내용은 <DocLink inner='#device-configuration' />을 참고하세요.
 
   :::note
 
-  이 제한은 사전 알람보다 먼저 적용됩니다. 장치가 변경되지 않으므로 사전 알람의 장치 변경 확인 창도 나타나지 않습니다. 사전 알람에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-door-pre-alarm' />를 참고하세요.
+  이 제한은 사전 알람보다 먼저 적용됩니다. 장치 변경이 제한되면 사전 알람의 장치 변경 확인 창도 나타나지 않습니다. 사전 알람에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-door-pre-alarm' />를 참고하세요.
 
   :::
 
