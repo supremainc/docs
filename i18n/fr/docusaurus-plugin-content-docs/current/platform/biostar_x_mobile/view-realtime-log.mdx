@@ -8,11 +8,11 @@ keywords:
   - Evènement
 ---
 
-Affichez en temps réel les événements qui se produisent sur le serveur BioStar X. Sur l’écran d’accueil de l’application, appuyez sur <Cmd>Journal en temps réel</Cmd>.
+Affichez en temps réel les événements qui se produisent sur le serveur BioStar X. Sur l’écran d’accueil de l’application, appuyez sur <Cmd>REAL-TIME LOG</Cmd>.
 
 <Image src='/img/mobile/bsx-mobile-app-realtime-log.png' width='500px' className='none' alone />
 
-Utilisez la fonctionnalité <Cmd>Journal en temps réel</Cmd> dans les situations suivantes.
+Utilisez la fonctionnalité <Cmd>REAL-TIME LOG</Cmd> dans les situations suivantes.
 
 * Surveiller les tentatives d’accès pendant les heures de pointe
 
@@ -28,7 +28,7 @@ Utilisez la fonctionnalité <Cmd>Journal en temps réel</Cmd> dans les situation
 </Column>
 <Column className='padding--l40'>
 
-Sur l’écran d’accueil de l’application, appuyez sur <Cmd>Journal en temps réel</Cmd>. Lorsque vous ouvrez pour la première fois l’écran Journal en temps réel (<Cmd>Real-time Log</Cmd>), la liste est vide.
+Sur l’écran d’accueil de l’application, appuyez sur <Cmd>REAL-TIME LOG</Cmd>. Lorsque vous ouvrez pour la première fois l’écran Journal en temps réel (<Cmd>Real-time Log</Cmd>), la liste est vide.
 
 * Lorsqu’un nouvel événement se produit, il est automatiquement ajouté à la liste en temps réel. Le nombre de lignes dans la liste n’est pas limité, et les nouveaux événements sont ajoutés en haut.
 
@@ -40,11 +40,11 @@ Sur l’écran d’accueil de l’application, appuyez sur <Cmd>Journal en temps
 
 :::info
 
-* Si vous accédez à un autre menu puis revenez à <Cmd>Journal en temps réel</Cmd>, la liste du journal en temps réel est effacée et de nouveaux journaux sont ajoutés en temps réel au fur et à mesure qu’ils se produisent.
+* Si vous accédez à un autre menu puis revenez à <Cmd>Real-time Log</Cmd>, la liste du journal en temps réel est effacée et de nouveaux journaux sont ajoutés en temps réel au fur et à mesure qu’ils se produisent.
 
 * La date et l’heure affichées dans les journaux suivent les paramètres régionaux du serveur BioStar X. Pour plus d’informations sur les paramètres du format d’affichage de la date et de l’heure dans BioStar X, consultez <DocLink docId='platform/biostar_x/settings-preferences' />.
 
-* Vous pouvez également ouvrir l’écran Journal en temps réel en appuyant sur Menu latéral (<IcHamberg title='Hamburger icon' width={20} height={20} />) → <Cmd>Surveillance</Cmd> → <Cmd>Journal en temps réel</Cmd>.
+* Vous pouvez également ouvrir l’écran Journal en temps réel en appuyant sur Menu latéral (<IcHamberg title='Hamburger icon' width={20} height={20} />) → <Cmd>Monitoring</Cmd> → <Cmd>Real-time Log</Cmd>.
 
 :::
 
@@ -67,15 +67,15 @@ Filtrez la liste du journal en temps réel pour n’afficher que les journaux as
 
 2. Définissez les conditions de filtre suivantes pour n’afficher que les journaux souhaités.
 
-   * <Cmd>Porte</Cmd> : Une porte spécifique (par exemple, l’entrée principale du premier étage)
+   * <Cmd>Door</Cmd> : Une porte spécifique (par exemple, l’entrée principale du premier étage)
 
-   * <Cmd>Périphérique</Cmd> : Un périphérique spécifique (par exemple, un événement généré par un périphérique de contrôle d’accès spécifique)
+   * <Cmd>Device</Cmd> : Un périphérique spécifique (par exemple, un événement généré par un périphérique de contrôle d’accès spécifique)
 
-   * <Cmd>Utilisateur</Cmd> : Un utilisateur spécifique (par exemple, les enregistrements d’accès d’un utilisateur VIP)
+   * <Cmd>User</Cmd> : Un utilisateur spécifique (par exemple, les enregistrements d’accès d’un utilisateur VIP)
 
-   * <Cmd>Événement</Cmd> : Un certain type d’événement (par exemple, échec d’authentification faciale, alarme d’intrusion, etc.)
+   * <Cmd>Event</Cmd> : Un certain type d’événement (par exemple, échec d’authentification faciale, alarme d’intrusion, etc.)
 
-   * <Cmd>Ascenseur</Cmd> : Un certain ascenseur (par exemple, un ascenseur à un certain étage)
+   * <Cmd>Elevator</Cmd> : Un certain ascenseur (par exemple, un ascenseur à un certain étage)
 
    * <Cmd>Advanced AC</Cmd> : Certains événements avancés de contrôle d’accès (par exemple, anti-passback, alarme incendie, ouverture/verrouillage planifiés, etc.)
 
@@ -104,15 +104,15 @@ Filtrez la liste du journal en temps réel pour n’afficher que les journaux as
 
 Appuyez sur une entrée de journal pour afficher les informations détaillées de ce journal.
 
-* <Cmd>Journal des événements</Cmd> : Le type d’événement. Indique quel type d’événement s’est produit.
+* <Cmd>Event Log</Cmd> : Le type d’événement. Indique quel type d’événement s’est produit.
 
-* <Cmd>Date et heure</Cmd> : La date et l’heure auxquelles l’événement s’est produit.
+* <Cmd>Datetime</Cmd> : La date et l’heure auxquelles l’événement s’est produit.
 
-* <Cmd>Porte</Cmd> : La porte où l’événement s’est produit.
+* <Cmd>Door</Cmd> : La porte où l’événement s’est produit.
 
-* <Cmd>ID de l’appareil</Cmd>/<Cmd>Appareil</Cmd> : L’ID et le nom de l’appareil où l’événement s’est produit.
+* <Cmd>Device ID</Cmd>/<Cmd>Device</Cmd> : L’ID et le nom de l’appareil où l’événement s’est produit.
 
-* <Cmd>Utilisateur</Cmd> : L’utilisateur qui a déclenché l’événement. Par exemple, pour un événement d’authentification d’accès, l’utilisateur qui a tenté d’accéder s’affiche.
+* <Cmd>User</Cmd> : L’utilisateur qui a déclenché l’événement. Par exemple, pour un événement d’authentification d’accès, l’utilisateur qui a tenté d’accéder s’affiche.
 
 Appuyez sur les boutons en bas de la fenêtre contextuelle des détails pour effectuer les actions suivantes.
 
