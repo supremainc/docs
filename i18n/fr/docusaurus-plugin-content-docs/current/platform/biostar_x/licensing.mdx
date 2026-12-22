@@ -24,7 +24,7 @@ Utilisez le **BioStar X License Calculator** pour répondre à des exigences de 
 
 <div className='table--licensing overflow-x'>
 
-| &nbsp; | Device Manager | Débutant | Essential | Avancée | Entreprise | Elite |
+| &nbsp; | Device Manager | Starter | Essential | Advanced | Enterprise | Elite |
 | --- | :-: | :-: | :-: | :-: | :-: | :-: |
 | **Nombre maximal de portes** | 0 | 5 | 32 | 128 | 500 | 2000 |
 | **Nombre maximal d'utilisateurs** | 200 | 100 | 1,000 | 50,000 | 100,000 | 500,000 |
@@ -67,12 +67,12 @@ Les options suivantes sont disponibles à l’achat à l’unité et peuvent êt
 | --- | --- | --- |
 | **Multi Communications Server Init** | Licence de base | Inclut 1 Multi Communications Server. Prend en charge jusqu’à 1 000 appareils IP. |
 | **Multi Communications Server Add-on** | Serveur supplémentaire | Requis pour ajouter 1 Multi Communications Server supplémentaire. Augmente la capacité d’appareils IP de 1 000 par module complémentaire. |
-| **Carte GIS** | Système | Vous pouvez utiliser la carte GIS pour configurer des zones, des installations et des étages. |
-| **Vidéo** | Caméra | Requis lors de l’intégration d’un VMS tiers. Prend en charge jusqu’à 1 000 caméras intégrées par système. |
-| **Matching au niveau <br/> du Serveur Centralisé** | ID, carte, empreinte digitale, visage IR | La méthode de correspondance côté serveur compare l’ID, la carte, l’empreinte digitale et le visage IR stockés sur l’appareil avec les identifiants stockés dans la base de données du serveur. |
-| **Visiteur** | Système | Les administrateurs et les opérateurs peuvent suivre ou contrôler l’accès des visiteurs. |
-| **Intégration de répertoire** | Système | Prend en charge l’intégration avec des services d’annuaire pour une gestion centralisée des utilisateurs. |
-| **Appel nominal** | Système | - |
+| **GIS Map** | Système | Vous pouvez utiliser la carte GIS pour configurer des zones, des installations et des étages. |
+| **Video** | Caméra | Requis lors de l’intégration d’un VMS tiers. Prend en charge jusqu’à 1 000 caméras intégrées par système. |
+| **Server Matching** | ID, carte, empreinte digitale, visage IR | La méthode de correspondance côté serveur compare l’ID, la carte, l’empreinte digitale et le visage IR stockés sur l’appareil avec les identifiants stockés dans la base de données du serveur. |
+| **Visitor** | Système | Les administrateurs et les opérateurs peuvent suivre ou contrôler l’accès des visiteurs. |
+| **Directory Integration** | Système | Prend en charge l’intégration avec des services d’annuaire pour une gestion centralisée des utilisateurs. |
+| **Roll Call** | Système | - |
 
 </div>
 
@@ -87,10 +87,10 @@ Les éléments suivants peuvent être achetés individuellement et peuvent être
 | Fonctionnalité | Type de Licence | Remarques |
 | --- | --- | --- |
 | **Application mobile** | Système | - |
-| **API de journal des événements** | Système | Le système peut recevoir et enregistrer des journaux d’événements via une API externe. Cela permet à des applications ou services tiers d’insérer des données d’événements directement dans le système de contrôle d’accès pour une journalisation et des rapports centralisés. |
-| **Accès à distance** | Système (facturé annuellement) | Fournit une fonctionnalité de tunnel sécurisé permettant d’accéder au serveur **BioStar X** depuis un réseau externe. **BioStar X** sert également de passerelle pour l’accès depuis un réseau externe aux fonctionnalités mobiles et à l’API.<br/>Requis pour utiliser la fonctionnalité <Cmd sid='team.menu.sendFaceMobileEnrollLink' />. |
-| **Plugin BioStar X** | Système | Prend en charge l’intégration de plugins externes. Un maximum de 10 plugins personnalisés peuvent être utilisés par système. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/plugins' />. |
-| **Gestion des présences** (T&amp;A) | Standard | Prend en charge jusqu’à 500 utilisateurs. |
+| **Event log API** | Système | Le système peut recevoir et enregistrer des journaux d’événements via une API externe. Cela permet à des applications ou services tiers d’insérer des données d’événements directement dans le système de contrôle d’accès pour une journalisation et des rapports centralisés. |
+| **Remote Access** | Système (facturé annuellement) | Fournit une fonctionnalité de tunnel sécurisé permettant d’accéder au serveur **BioStar X** depuis un réseau externe. **BioStar X** sert également de passerelle pour l’accès depuis un réseau externe aux fonctionnalités mobiles et à l’API.<br/>Requis pour utiliser la fonctionnalité <Cmd sid='team.menu.sendFaceMobileEnrollLink' />. |
+| **BioStar X Plugin** | Système | Prend en charge l’intégration de plugins externes. Un maximum de 10 plugins personnalisés peuvent être utilisés par système. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/plugins' />. |
+| **Attendance Management** (T&amp;A) | Standard | Prend en charge jusqu’à 500 utilisateurs. |
 | ^ | Entreprise | Il n’y a aucune limite au nombre d’utilisateurs. |
 
 :::info
@@ -110,12 +110,12 @@ Le **contrôle d’accès avancé** se compose des 7 fonctionnalités individuel
 | Fonctionnalité | Type de Licence | Remarques |
 | --- | :-: | --- |
 | **APB**(Anti-passback) | Système | - |
-| **Alarme incendie** | Système | - |
-| **Alarme Anti-Intrusion** | Système | - |
-| **Rassemblement** | Système | - |
-| **Limite d'occupation** | Système | - |
-| **Ascenseur** | Système | - |
-| **Interverrouillage** | Système | - |
+| **Fire Alarm** | Système | - |
+| **Intrusion Alarm** | Système | - |
+| **Muster** | Système | - |
+| **Occupancy Limit** | Système | - |
+| **Elevator** | Système | - |
+| **Interlock** | Système | - |
 
 </div>
 
@@ -133,8 +133,8 @@ Les licences d’appareils peuvent être achetées individuellement et peuvent �
 
 | Fonctionnalité | Type de Licence | Modèles pris en charge | Remarques |
 | --- | --- | --- | --- |
-| **Caméra QR** | Equipement | BioStation 3 Max, XPass Q2, BioStation 3, X-Station 2 | - |
+| **Camera QR** | Equipement | BioStation 3 Max, XPass Q2, BioStation 3, X-Station 2 | - |
 | <Cmd sid='device.info.multiFaceAuth.label' product='2' className='bold' /> | Equipement | BioStation 3 | - |
-| **Serrure de porte sans fil** | Equipement | CoreStation 40 | - |
+| **Wireless Door Lock** | Equipement | CoreStation 40 | - |
 
 {/* | **얼굴 서버 매칭** | 장치 | - | 고급 지원을 위해 유지보수 계약이 필요합니다. | */}

@@ -35,7 +35,7 @@ Lors de l’installation de **BioStar X**, l’adaptateur réseau dont la valeur
 
 ### Vérifier dans l’invite de commandes
 
-1. Pour ouvrir **l’invite de commandes**, recherchez `cmd` dans le menu **Démarrer**.
+1. Pour ouvrir **Command Prompt**, recherchez `cmd` dans le menu **Start**.
 
 2. Saisissez la commande suivante.
 
@@ -59,13 +59,13 @@ Dans l’exemple ci-dessus, l’interface `192.168.40.123` a une valeur de métr
 
 Vérifiez à quel adaptateur réseau correspond chaque interface.
 
-1. Dans la fenêtre **Invite de commandes**, saisissez la commande ci-dessous.
+1. Dans la fenêtre **Command Prompt**, saisissez la commande ci-dessous.
 
    ```cmd
    ipconfig /all
    ```
 
-2. Faites correspondre l’**adresse IPv4** de chaque adaptateur réseau avec l’adresse **Gateway** vérifiée précédemment afin d’identifier l’adaptateur.
+2. Faites correspondre **IPv4 address** de chaque adaptateur réseau avec l’adresse **Gateway** vérifiée précédemment afin d’identifier l’adaptateur.
 
 <PageBreak />
 
@@ -84,11 +84,11 @@ Ces étapes sont basées sur Windows 11. L’emplacement des menus peut varier s
 
 ### Ouvrir les paramètres réseau
 
-1. Dans le menu **Démarrer**, saisissez **Afficher les connexions réseau**.
+1. Dans le menu **Start**, saisissez **View Network Connections**.
 
    <Image src='/img/biostarx-install-check-start-network-search.png' />
 
-2. Cliquez sur **Afficher les connexions réseau** dans les résultats de recherche.
+2. Cliquez sur **View Network Connections** dans les résultats de recherche.
 
 3. Double-cliquez sur l’adaptateur connecté à Internet dans la liste.
 
@@ -99,17 +99,17 @@ Ces étapes sont basées sur Windows 11. L’emplacement des menus peut varier s
 
 ### Ouvrir les options de l’adaptateur
 
-1. Lorsque la fenêtre **État Ethernet** s’affiche, cliquez sur **Propriétés**.
+1. Lorsque la fenêtre **Ethernet Status** s’affiche, cliquez sur **Properties**.
 
    <Image src='/img/biostarx-install-check-ethernet-status.png' />
 
-2. Lorsque la fenêtre Propriétés Ethernet s’affiche, sélectionnez <b>Protocole Internet version 4 (TCP/IPv4)</b> dans la liste.
+2. Lorsque la fenêtre Propriétés Ethernet s’affiche, sélectionnez <b>Internet Protocol Version 4 (TCP/IPv4)</b> dans la liste.
 
    <Image src='/img/biostarx-install-check-ethernet-properties.png' />
 
-3. Cliquez sur **Propriétés**.
+3. Cliquez sur **Properties**.
 
-4. Lorsque la fenêtre **Propriétés de Protocole Internet version 4 (TCP/IPv4)** s’affiche, cliquez sur **Avancé**.
+4. Lorsque la fenêtre **Internet Protocol Version 4 (TCP/IPv4) Properties** s’affiche, cliquez sur **Advanced**.
 
    <Image src='/img/biostarx-install-check-protocol-properties.png' />
 
@@ -118,11 +118,11 @@ Ces étapes sont basées sur Windows 11. L’emplacement des menus peut varier s
 
 ### Paramètres de la métrique
 
-1. Décochez la case **Métrique automatique**.
+1. Décochez la case **Automatic Metric**.
 
    <Image src='/img/biostarx-install-check-set-metrics.png' />
 
-2. Saisissez la valeur à utiliser dans le champ **Métrique de l’interface**.
+2. Saisissez la valeur à utiliser dans le champ **Interface Metric**.
 
    * Pour obtenir la priorité la plus élevée, saisissez `1`.
 
@@ -132,7 +132,7 @@ Ces étapes sont basées sur Windows 11. L’emplacement des menus peut varier s
 
 :::info
 
-Le champ **Métrique de l’interface** accepte des valeurs de `1` à `9999`. Les valeurs les plus faibles ont la priorité la plus élevée.
+Le champ **Interface Metric** accepte des valeurs de `1` à `9999`. Les valeurs les plus faibles ont la priorité la plus élevée.
 
 :::
 
@@ -141,7 +141,7 @@ Le champ **Métrique de l’interface** accepte des valeurs de `1` à `9999`. Le
 
 ### Vérifier les paramètres
 
-1. Rouvrez **l’invite de commandes** et exécutez la commande `route print`.
+1. Rouvrez **Command Prompt** et exécutez la commande `route print`.
 
 2. Vérifiez si la valeur de la métrique a changé.
 
@@ -152,7 +152,7 @@ Le champ **Métrique de l’interface** accepte des valeurs de `1` à `9999`. Le
 
 * Si le paramètre ne s’applique pas, redémarrez l’ordinateur ou désactivez puis réactivez l’adaptateur réseau.
 
-* Si la connexion réseau est perdue, rétablissez les paramètres d’origine et cochez à nouveau la case **Métrique automatique**. Contactez l’administrateur réseau pour vérifier les paramètres corrects.
+* Si la connexion réseau est perdue, rétablissez les paramètres d’origine et cochez à nouveau la case **Automatic Metric**. Contactez l’administrateur réseau pour vérifier les paramètres corrects.
 
 :::info
 

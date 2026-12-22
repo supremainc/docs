@@ -25,11 +25,11 @@ Le serveur Web ViOnyx utilise une connexion HTTPS sécurisée. Un avertissement 
 
 1. Connectez-vous à la caméra dans votre navigateur Web à l’aide de l’adresse IP attribuée (`https://{IP_address}`).
 
-2. Si le message d’avertissement « **Votre connexion n’est pas privée** » s’affiche, cliquez sur **Paramètres avancés** en bas.
+2. Si le message d’avertissement « **Your connection is not private** » s’affiche, cliquez sur **Advanced** en bas.
 
    <ProdImg src='/img/cam-server/vionyx-web-unsafe-01.png' />
 
-3. Développez la section **Paramètres avancés**, puis cliquez sur **Continuer vers `https://{IP_address}` (dangereux)** ou sur un lien similaire pour continuer.
+3. Développez la section **Advanced**, puis cliquez sur **Proceed to `https://{IP_address}` (unsafe)** ou sur un lien similaire pour continuer.
 
    <ProdImg src='/img/cam-server/vionyx-web-unsafe-02.png' />
 
@@ -46,7 +46,7 @@ Le serveur Web ViOnyx utilise une connexion HTTPS sécurisée. Un avertissement 
 
 1. Appuyez sur <Start /> + <Kbd>R</Kbd> pour ouvrir la boîte de dialogue Exécuter.
 
-2. Saisissez `certmgr.msc`, puis appuyez sur <Kbd>Entrée</Kbd> pour ouvrir la **Console de gestion**.
+2. Saisissez `certmgr.msc`, puis appuyez sur <Kbd>Enter</Kbd> pour ouvrir la **Management Console**.
 
    <ProdImg src='/img/cam-server/yionyx-win-run.png' />
 
@@ -55,35 +55,35 @@ Le serveur Web ViOnyx utilise une connexion HTTPS sécurisée. Un avertissement 
 
 ### Exécuter l’assistant d’importation de certificats
 
-1. Dans le panneau de gauche de la **Console de gestion**, développez **Autorités de certification racines de confiance**.
+1. Dans le panneau de gauche de la **Management Console**, développez **Trusted Root Certification Authorities**.
 
-2. Cliquez avec le bouton droit sur **Certificats** dessous, puis sélectionnez **Toutes les tâches** → **Importer**.
+2. Cliquez avec le bouton droit sur **Certificates** dessous, puis sélectionnez **All Tasks** → **Import**.
 
    <ProdImg src='/img/cam-server/yionyx-mng-console-import.png' />
 
-3. Dans l’Assistant d’importation de certificats, cliquez sur **Suivant**.
+3. Dans l’Assistant d’importation de certificats, cliquez sur **Next**.
 
    <ProdImg src='/img/cam-server/yionyx-cert-import-wizard-01.png' />
 
-4. Cliquez sur **Parcourir** et sélectionnez le fichier de certificat enregistré `Suprema_ViOnyx_Device_547849187_Root_CA.crt`.
+4. Cliquez sur **Browse** et sélectionnez le fichier de certificat enregistré `Suprema_ViOnyx_Device_547849187_Root_CA.crt`.
 
    <ProdImg src='/img/cam-server/yionyx-cert-import-wizard-02.png' />
 
-5. Cliquez sur **Suivant**.
+5. Cliquez sur **Next**.
 
-6. Sélectionnez **Placer tous les certificats dans le magasin suivant**.
+6. Sélectionnez **Place all certificates in the following store**.
 
-7. Assurez-vous que **Magasin de certificats** est défini sur **Autorités de certification racines de confiance**.
+7. Assurez-vous que **Certificate store** est défini sur **Trusted Root Certification Authorities**.
 
    <ProdImg src='/img/cam-server/yionyx-cert-import-wizard-03.png' />
 
-8. Cliquez sur **Suivant**.
+8. Cliquez sur **Next**.
 
-9. Cliquez sur **Terminer** pour finaliser l’importation du certificat.
+9. Cliquez sur **Finish** pour finaliser l’importation du certificat.
 
    <ProdImg src='/img/cam-server/yionyx-cert-import-wizard-04.png' />
 
-10. Si un avertissement de sécurité s’affiche, cliquez sur **Oui**.
+10. Si un avertissement de sécurité s’affiche, cliquez sur **Yes**.
 
 11. Lorsque le message de réussite de l’importation du certificat s’affiche, cliquez sur **OK**.
 
@@ -94,7 +94,7 @@ Le serveur Web ViOnyx utilise une connexion HTTPS sécurisée. Un avertissement 
 
 ### Vérifier l’installation du certificat
 
-Dans la console de gestion, sélectionnez **Autorités de certification racines de confiance** → **Certificats** pour confirmer que le certificat importé apparaît dans la liste.
+Dans la console de gestion, sélectionnez **Trusted Root Certification Authorities** → **Certificates** pour confirmer que le certificat importé apparaît dans la liste.
 
 <ProdImg src='/img/cam-server/yionyx-cert-mng-imported-check.png' />
 
