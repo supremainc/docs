@@ -1,0 +1,56 @@
+---
+id: 106
+title: Firmware Version 1.0.6
+---
+
+# Firmware Version 1.0.6 (Build No. 1.0.6_261218)
+
+Release<Separator/>2026-12-22
+
+:::caution
+
+- After upgrading the firmware to v1.0.6, it is not able to downgrade to an earlier version of the firmware.
+
+- For more information, check the serial number of the device and contact the [Suprema](https://supremainc.com).
+
+:::
+
+## New Features and Improvements
+
+---
+
+    {/* (BEW3FW-458) CVE-2026-98432 보안 취약점 개선 */}
+1. Improved security vulnerabilities
+
+    {/* (BEW3FW-451) iBeta Level 2 적용 */}
+1. Improved face anti-spoofing performance
+    - Passed the iBeta Level 2 ISO/IEC 30107-3 Presentation Attack Detection (PAD) test with improved face anti-spoofing performance.
+
+    {/* (BEW3FW-307) VFMCore 3.2.0 적용 */}
+1. Improved facial authentication performance in low-light and strong external light environments
+
+## Bug Fixes
+
+---
+
+<BugLists>
+
+    {/* (BEW3FW-450) [OSDP] 사용자 키가 설정된 상태에서 기본 키로 연결을 요청하는 CHLNG 수신 시 NAK 대신 CCRYPT로 응답하는 문제 - 1.0.0 */}
+1. Device responding differently from the OSDP standard when receiving a default key connection request with an SCBK set in OSDP secure communication. <Badge>1.0.0</Badge>
+
+    {/* (BEW3FW-449) [FISF-2491] Broadcast 주소(0x7F)로 수신한 KEYSET 명령을 복호화하지 않아 NAK로 응답하는 문제 - 1.0.0 */}
+1. Key setting failing and connection lost when a KEYSET command is received at the broadcast address during OSDP secure communication. <Badge>1.0.0</Badge>
+
+    {/* (BEW3FW-448) [FISF-2491] Broadcast 주소(0x7F)로 수신한 명령에 대한 응답 주소 0xFF가 아닌 자기 자신의 osdp id로 전송하는 문제 - 1.0.0 */}
+1. Device responding with an address that differs from the OSDP standard when receiving a command at the broadcast address during OSDP communication. <Badge>1.0.0</Badge>
+
+    {/* (BEW3FW-447) [FISF-2491] osdp_KETSET에 대해서 Security Block에 대한 길이 문제 - 1.0.0 */}
+1. Connection to the controller lost because the response to a KEYSET command differed from the OSDP standard during OSDP secure communication. <Badge>1.0.0</Badge>
+
+    {/* (BEW3FW-418) [FISF-2475] 사용자 동기화 중에, 등록 완료가 수초 걸리는 증상 - 1.0.0 */}
+1. Device freezing or rebooting and delayed user enrollment during user synchronization. <Badge>1.0.0</Badge>
+
+    {/* (BEW3FW-407) 프로토콜로 사용자 enroll 하는 동안 사용자가 Face 인증했을 때 face score가 좋은 template으로 Update 하려고 할 때 lock or Reboot되는 현상 - 1.0.0 */}
+1. Device freezing or rebooting when face authentication occurs while adding or deleting users. <Badge>1.0.0</Badge>
+
+</BugLists>
