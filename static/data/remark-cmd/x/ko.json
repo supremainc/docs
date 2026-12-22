@@ -1904,7 +1904,7 @@
   "setting.cardFormat.duoxKdOldFwNotice": "구 펌웨어 장치에서는 키 다변화를 사용할 수 없습니다.",
   "setting.cardFormat.keySyncDesNotice": "암호화 종류가 DES/3DES이면 <highlight>PICC 키와 앱 키가 동기화</highlight>되며 키 다변화를 사용할 수 없습니다.",
   "setting.cardFormat.keySyncDesLocked": "암호화 종류가 DES/3DES이면 키 동기화를 해제할 수 없습니다.",
-  "setting.cardFormat.kdMigrationMessageDuox": "마이그레이션 모드에서는 기존 카드와 다변화 키 카드를 모두 인증합니다. 기존 DUOX 카드는 다변화 키로 바뀌지 않으니 다시 발급하세요. 재발급이 끝나면 마이그레이션 모드를 끄세요.",
+  "setting.cardFormat.kdMigrationMessageDuox": "마이그레이션 모드에서는 기존 카드와 다변화 카드를 모두 인증하고, 기존 카드는 인증할 때 다변화 키로 바뀝니다. 전환이 끝나면 마이그레이션 모드를 끄세요.",
   "setting.server.faceCheckSecurityLevel": "얼굴 검사 보안 수준",
   "common.go": "찾기",
   "common.apply": "적용",
@@ -3586,6 +3586,7 @@
   "wallet.delete.result.notConfigured": "모바일 월렛이 연결되어 있지 않아 카드를 삭제할 수 없습니다. '설정 > 크리덴셜 > 모바일 월렛'에서 다시 연결한 후 카드를 삭제하세요.",
   "wallet.delete.result.notIssued": "삭제할 모바일 월렛 카드가 없습니다. 카드가 발급되지 않았거나 이미 삭제되었습니다.",
   "wallet.delete.result.userNotFound": "사용자가 없거나 이미 삭제되어 카드를 삭제할 수 없습니다. 사용자 목록을 확인하세요.",
+  "wallet.delete.result.cardNotBlocked": "차단되지 않은 카드여서 삭제할 수 없습니다. 카드를 차단한 후 다시 시도하세요.",
   "wallet.deleteConfirm": "모바일 월렛 카드를 차단하고 삭제합니다. 오프라인 상태인 사용자의 기기와 등록된 장치에는 다시 연결될 때 삭제가 반영됩니다. 삭제한 카드는 복구할 수 없습니다. 계속하시겠습니까?",
   "wallet.deleteTitle": "모바일 월렛 카드 삭제",
   "wallet.disconnectFailed": "다음 장치에서 모바일 월렛 인증 키를 삭제하지 못했습니다.",
@@ -3636,6 +3637,8 @@
   "wallet.mapping.addField": "항목 추가",
   "wallet.mapping.selectWalletField": "모바일 월렛 카드 항목 선택",
   "wallet.mapping.selectUserField": "사용자 정보 선택",
+  "wallet.mapping.applyConfirmTitle": "모바일 월렛 카드 표시 정보 변경",
+  "wallet.mapping.applyConfirm": "현재 사용자 필드 매핑을 기존 모바일 월렛 카드에 적용합니다. 매핑에서 제외된 항목은 카드에 더 이상 표시되지 않습니다. 계속하시겠습니까?",
   "wallet.mobileWallet": "모바일 월렛",
   "wallet.mobileWalletCard": "모바일 월렛 카드",
   "wallet.quota.licenseNotice.grace": "계약이 만료되어 새 카드를 발급할 수 없습니다. 기존 카드는 {{date}}까지 출입할 수 있습니다. 계약을 갱신하세요.",
@@ -3778,5 +3781,6 @@
   "wallet.nameRequiredWhileLinked": "모바일 월렛 카드가 할당되어 있습니다. 사용자 이름을 입력하세요.",
   "wallet.nameEmailRequiredOnSave": "모바일 월렛 카드를 발급하려면 사용자 이름과 이메일 주소가 모두 필요합니다. 누락된 정보를 입력한 후 다시 저장하세요.",
   "wallet.enrollFieldValueMissingWithSource": "{{fieldName}}에 표시할 값이 없습니다. 사용자 정보에서 {{sourceFieldName}} 값을 입력한 후 다시 시도하세요.",
+  "wallet.discardConfirm": "모바일 월렛 카드를 폐기합니다. 사용자 할당이 해제되고 카드 삭제가 진행됩니다. 폐기한 카드는 복구할 수 없습니다. 계속하시겠습니까?",
   "predefinedReport.column.walletStatus": "모바일 월렛 상태"
 }

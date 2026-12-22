@@ -1916,7 +1916,7 @@
   "setting.cardFormat.duoxKdOldFwNotice": "Key Diversification is not available on devices with old firmware versions.",
   "setting.cardFormat.keySyncDesNotice": "When the Security Level is DES/3DES, <highlight>PICC keys and App keys are synced</highlight> and Key Diversification is not available.",
   "setting.cardFormat.keySyncDesLocked": "Key sync cannot be turned off when the Security Level is DES/3DES.",
-  "setting.cardFormat.kdMigrationMessageDuox": "In Migration Mode, both existing cards and cards with a diversified key are authenticated. Existing DUOX cards are not updated to a diversified key, so reissue them. Turn off Migration Mode when reissuing is complete.",
+  "setting.cardFormat.kdMigrationMessageDuox": "In Migration Mode, both existing and diversified cards are authenticated, and existing cards are updated to a diversified key when authenticated. Turn off Migration Mode when the migration is complete.",
   "setting.server.faceCheckSecurityLevel": "Face Check Security Level",
   "common.go": "Go",
   "common.apply": "Apply",
@@ -3691,6 +3691,7 @@
   "wallet.delete.result.notConfigured": "Cannot delete the card because Mobile Wallet is not connected. Reconnect it in Settings > Credential > Mobile Wallet, and then delete the card.",
   "wallet.delete.result.notIssued": "There is no Mobile Wallet Card to delete. The card was not issued or has already been deleted.",
   "wallet.delete.result.userNotFound": "Cannot delete the card because the user does not exist or has already been deleted. Check the user list.",
+  "wallet.delete.result.cardNotBlocked": "Cannot delete the card because it is not blocked. Block the card, and then try again.",
   "wallet.deleteConfirm": "The Mobile Wallet Card will be blocked and deleted. For offline user devices and registered devices, the deletion will be applied when they reconnect. Deleted cards cannot be restored. Continue?",
   "wallet.deleteTitle": "Delete Mobile Wallet Card",
   "wallet.disconnectFailed": "Failed to delete the Mobile Wallet authentication key from the following devices.",
@@ -3741,6 +3742,8 @@
   "wallet.mapping.addField": "Add Field",
   "wallet.mapping.selectWalletField": "Select Mobile Wallet Card Field",
   "wallet.mapping.selectUserField": "Select User Information",
+  "wallet.mapping.applyConfirmTitle": "Change Mobile Wallet Card Display Information",
+  "wallet.mapping.applyConfirm": "The current User Field Mapping will be applied to existing Mobile Wallet Cards. Fields excluded from the mapping will no longer appear on those cards. Do you want to continue?",
   "wallet.mobileWallet": "Mobile Wallet",
   "wallet.mobileWalletCard": "Mobile Wallet Card",
   "wallet.quota.licenseNotice.grace": "The contract has expired, so new cards cannot be issued. Existing cards can be used for access until {{date}}. Please renew the contract.",
@@ -3883,5 +3886,6 @@
   "wallet.nameRequiredWhileLinked": "A Mobile Wallet Card is assigned to this user. Enter the user's name.",
   "wallet.nameEmailRequiredOnSave": "A name and email address are required to issue a Mobile Wallet Card. Please enter the missing information and save again.",
   "wallet.enrollFieldValueMissingWithSource": "There is no value to display for {{fieldName}}. Enter a value for {{sourceFieldName}} in the user's profile and try again.",
+  "wallet.discardConfirm": "The Mobile Wallet Card will be discarded. The card will be unassigned from the user and deleted. Discarded cards cannot be restored. Continue?",
   "predefinedReport.column.walletStatus": "Mobile Wallet Status"
 }
