@@ -1,0 +1,131 @@
+# CoreStation の設定
+
+BioStar 2.5 のリリースに合わせて、新しいデバイス3種類が紹介されました:
+
+Suprema 初の中央集約型入退室管理システム向けコントローラである CoreStation、BioEntry Plus の次世代モデルである P2、そして CoreStation と併用するよう設計されたダミーリーダー R2 です。
+
+<Image src='/img/how-to/2x_sysconfig_corestation_001.png' className='none' width='800' alone />
+
+CoreStation は中央集約型コントローラのため、他のエッジデバイスとは異なり読み取り機能を持たず、デバイスに接続されたスレーブデバイスおよび Wiegand デバイスを制御する役割を担います。
+
+CoreStation にはリレー4個、Wiegand 入力4個、スレーブデバイスを接続できる RS485 チャネル5個があります。
+
+<Image src='/img/how-to/2x_sysconfig_corestation_002.png' className='none' width='800' alone />
+
+デバイスの入力は監視入力であり、Supervised Inputです。つまり、DM-20 と同様に入力に対するタンパーを検知できます。
+
+正常入力と短絡入力を区別するログがイベントログに記録され、それに応じてデバイス動作を設定することもできます。
+
+このデバイスは、毎秒400,000件という優れた照合性能を提供します。
+
+つまり、8台のデバイスが同時に生体情報を送信しても、1秒以内に照合結果を受け取れます。
+
+このデバイスは、1:1 照合用としてユーザーを最大500,000人、指紋を最大100 万個まで保存できます。
+
+中央集約型コントローラを使用すると、扉に設置されたダミーリーダーにユーザー情報が保存されないという利点があります。
+
+また、現場に Ethernet がなく RS485 配線のみがある場合でも、既存配線をそのまま再利用できます。
+
+各デバイスに Wiegand リーダー2台を接続した DM-20を64台デイジーチェーンで構成し、CoreStation のインターフェースに Wiegand リーダー4台を接続すると、CoreStation 1台で扉を最大132か所まで制御できます。
+
+:::info
+
+FaceStation 2 と FaceLite も、CoreStation と併用できるスレーブデバイスです。ただし、顔を登録するには、登録用の FaceStation 2 または FaceLite を別途構成する必要があります。
+
+* 詳細: [How to use Face Recognition Terminal (FaceStation 2, FaceLite) with CS-40](https://support.supremainc.com/en/support/solutions/articles/24000056987--corestation-how-to-use-face-recognition-terminal-facestation-2-facelite-with-corestation)
+
+FaceStation F2 は CoreStation のスレーブデバイスとして使用できません。 
+
+:::
+
+**システム構成図**
+
+<Image src='/img/device/system-configuration-cs40.png' />
+
+CoreStation はデイジーチェーンで複数の DM-20 を制御でき、複数の生体認証デバイスおよびカードリーダーも一括で制御できます。スレーブデバイスは RS-485 で接続し、サードパーティ製 RF リーダーは Wiegand 配線で接続します。
+
+CoreStation 自体は BioStar 2 サーバーに接続するため、Ethernet で配線する必要があります。
+
+<Image src='/img/how-to/2x_sysconfig_corestation_004.png' className='none' width='900' alone />
+
+CoreStation には、電源供給装置と電源分配ボードを含むエンクロージャをオプションとして提供しています。
+
+バッテリーは、仕様ガイドラインに従って各国で別途購入する必要があります。
+
+停電が発生した場合、バッテリーにより CoreStation をスタンバイ状態で約30分間動作させることができます。
+
+この時間は、接続されているデバイス数と、その時間内にスレーブデバイスをどの程度使用するかによって異なります。
+
+エンクロージャにはタンパースイッチがあり、エンクロージャが開くたびにタンパーイベントを送信します。 CoreStation の電源が遮断された場合も、イベントログが生成されます。
+
+:::info
+
+CoreStation を使用して入退室管理システムを構築する際に利用できる構成の組み合わせについては、次の PDF ファイルを参照してください: [CoreStation Configuration Options](https://supremadocs.blob.core.windows.net/img/how-to/corestation_configuration_options.pdf)。
+
+:::
+
+<Image src='/img/how-to/2x_sysconfig_corestation_005.png' className='none' width='800' alone />
+
+**BioEntry R2 / BioEntry P2**
+
+BioEntry R2 と BioEntry P2 は、BioStar 2.5 とともに紹介された追加デバイス 2 機種です。両デバイスの外観は同じです。ただし、BioEntry R2 はカードまたは指紋をスキャンしてマスターデバイスに送信する用途のため、電源と RS-485 接続のみがあります。
+
+:::info
+
+各デバイスの接続および設置方法の詳細については、該当製品のガイドを参照してください。
+
+* [BioEntry R2](/device/bioentry_r2/)
+
+* [BioEntry P2](/device/bioentry_p2/)
+
+:::
+
+## CoreStation の設定
+
+CoreStation はサーバーに接続するためにイーサネットで配線し、スレーブデバイスは RS485 で配線する必要があります。
+
+1. BioStar 2にログインしてください。
+
+2. <Cmd sid='common.device' product='2' /> をクリックします。
+
+3. <Cmd sid='device.searchDevice' product='2' /> をクリックします。
+
+4. CoreStation を選択し、<Cmd sid='common.add' product='2' /> をクリックします。
+
+   <Image src='/img/how-to/2x_sysconfig_corestation_006.png' width='1000' alone />
+
+5. CoreStation を右クリックし、<Cmd sid='device.menu.searchSlaveDevice' product='2' /> をクリックします。
+
+6. <Cmd sid='button.search' product='2' /> をクリックしてから、スレーブデバイスを追加します。
+
+   <Image src='/img/how-to/2x_sysconfig_corestation_007.png' width='800' alone />
+
+7. CoreStation をクリックします。
+
+   <Image src='/img/how-to/2x_sysconfig_corestation_008.png' width='300' alone />
+
+8. タンパーおよび電源障害ログを受信するには、<Cmd sid='device.info.advanced' product='2' /> で Aux Input の配線に合わせて <Cmd sid='device.info.wiegandTamper' product='2' /> と <Cmd sid='device.info.acfail' product='2' /> を設定します。
+
+   <Image src='/img/how-to/2x_sysconfig_corestation_009.png' width='1000' alone />
+
+   <Image src='/img/how-to/2x_sysconfig_corestation_010.png' width='600' alone />
+
+   <Image src='/img/how-to/2x_sysconfig_corestation_011.png' className='none' width='600' alone />
+
+9. Supervised Input を使用する場合は、必要に応じて <Cmd sid='device.info.supervisedInput' product='2' /> で抵抗値を設定します。
+
+   <Image src='/img/how-to/2x_sysconfig_corestation_013.png' width='900' alone />
+
+   :::info
+
+   * 詳細な配線ガイドラインについては、デバイスマニュアルとエンクロージャガイドを参照してください。
+
+   * Supervised Input の概念については、以下のリンクを参照してください: [DM-20 配線例](../../application_note/dm-20-wiring-examples)
+
+   :::
+
+## 配線例動画
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/2x_sysconfig_corestation_video.mp4" type="video/mp4" />
+</video>

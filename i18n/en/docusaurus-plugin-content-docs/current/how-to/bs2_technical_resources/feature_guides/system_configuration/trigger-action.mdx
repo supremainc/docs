@@ -1,0 +1,289 @@
+# How to configure Trigger and Action on Setting
+
+The trigger & action feature is used when you would like to send a custom output signal from a device or send an email to the administrator based on the occurrence of an alarm event.
+
+For instance, you can use this feature to trigger your alarm lamp to go on simultaneously when a forced door open alarm goes on. The system can also simultaneously send an email to the administrator as well.
+
+<Image src='/img/how-to/2xtraining_trigger_action001.png' className='none' width='600' alone />
+
+## Available Triggers
+
+Below is the full list of events that are available for triggers on the setting menu. **Available on BioStar 2 Version 2.9.0**
+
+Available events for Device:
+
+* <Cmd sid='eventType.18432' product='2' />
+
+* <Cmd sid='eventType.18176' product='2' />
+
+* <Cmd sid='eventType.17920' product='2' />
+
+* <Cmd sid='eventType.16384' product='2' />
+
+* <Cmd sid='eventType.15872' product='2' />
+
+* <Cmd sid='eventType.15376' product='2' />
+
+* <Cmd sid='eventType.15120' product='2' />
+
+* <Cmd sid='eventType.12288' product='2' />
+
+* <Cmd sid='eventType.4095' product='2' />
+
+* <Cmd sid='eventType.4097' product='2' />
+
+* <Cmd sid='eventType.4098' product='2' />
+
+* <Cmd sid='eventType.4099' product='2' />
+
+* <Cmd sid='eventType.4100' product='2' />
+
+* <Cmd sid='eventType.4101' product='2' />
+
+* <Cmd sid='eventType.4102' product='2' />
+
+* <Cmd sid='eventType.4103' product='2' />
+
+* <Cmd sid='eventType.4104' product='2' />
+
+* <Cmd sid='eventType.4105' product='2' />
+
+* <Cmd sid='eventType.4106' product='2' />
+
+* <Cmd sid='eventType.4107' product='2' />
+
+* <Cmd sid='eventType.4112' product='2' />
+
+* <Cmd sid='eventType.4113' product='2' />
+
+* <Cmd sid='eventType.4114' product='2' />
+
+* <Cmd sid='eventType.4115' product='2' />
+
+* <Cmd sid='eventType.4118' product='2' />
+
+* <Cmd sid='eventType.4119' product='2' />
+
+* <Cmd sid='eventType.4120' product='2' />
+
+* <Cmd sid='eventType.4121' product='2' />
+
+* <Cmd sid='eventType.4122' product='2' />
+
+* <Cmd sid='eventType.4123' product='2' />
+
+* <Cmd sid='eventType.4128' product='2' />
+
+* <Cmd sid='eventType.4129' product='2' />
+
+* <Cmd sid='eventType.4360' product='2' />
+
+* <Cmd sid='eventType.4616' product='2' />
+
+* <Cmd sid='eventType.4617' product='2' />
+
+* <Cmd sid='eventType.4624' product='2' />
+
+* <Cmd sid='eventType.4625' product='2' />
+
+* <Cmd sid='eventType.4626' product='2' />
+
+* <Cmd sid='eventType.4627' product='2' />
+
+* <Cmd sid='eventType.4632' product='2' />
+
+* <Cmd sid='eventType.4633' product='2' />
+
+* <Cmd sid='eventType.4640' product='2' />
+
+* <Cmd sid='eventType.4129' product='2' />
+
+* <Cmd sid='eventType.4865' product='2' />
+
+* <Cmd sid='eventType.4866' product='2' />
+
+* <Cmd sid='eventType.4867' product='2' />
+
+* <Cmd sid='eventType.4868' product='2' />
+
+* <Cmd sid='eventType.4869' product='2' />
+
+* <Cmd sid='eventType.4870' product='2' />
+
+* <Cmd sid='eventType.4871' product='2' />
+
+* <Cmd sid='eventType.4872' product='2' />
+
+* <Cmd sid='eventType.5377' product='2' />
+
+* <Cmd sid='eventType.5378' product='2' />
+
+* <Cmd sid='eventType.5381' product='2' />
+
+* <Cmd sid='eventType.5382' product='2' />
+
+* <Cmd sid='eventType.5383' product='2' />
+
+* <Cmd sid='eventType.5384' product='2' />
+
+* <Cmd sid='eventType.5632' product='2' />
+
+* <Cmd sid='eventType.6401' product='2' />
+
+* <Cmd sid='eventType.6402' product='2' />
+
+* <Cmd sid='eventType.6403' product='2' />
+
+* <Cmd sid='eventType.6404' product='2' />
+
+* <Cmd sid='eventType.6412' product='2' />
+
+* <Cmd sid='eventType.6418' product='2' />
+
+* <Cmd sid='eventType.6419' product='2' />
+
+* <Cmd sid='eventType.6420' product='2' />
+
+* <Cmd sid='eventType.6421' product='2' />
+
+* <Cmd sid='eventType.6912' product='2' />
+
+* <Cmd sid='eventType.6913' product='2' />
+
+* <Cmd sid='eventType.6914' product='2' />
+
+* <Cmd sid='eventType.6915' product='2' />
+
+* <Cmd sid='eventType.7168' product='2' />
+
+* <Cmd sid='eventType.6420' product='2' />
+
+* <Cmd sid='eventType.7170' product='2' />
+
+* <Cmd sid='eventType.7424' product='2' />
+
+* <Cmd sid='eventType.7680' product='2' />
+
+:::info
+
+Supervised Input is used with a DM20. Please refer to [DM-20 Wiring Examples](../../application_note/dm-20-wiring-examples) for more information.
+
+:::
+
+Available events for Door:
+
+* <Cmd sid='eventType.22528' product='2' />: can be used after setting <Cmd sid='common.door' product='2' /> → <Cmd sid='common.alarm' product='2' /> → <Cmd sid='common.heldOpen' product='2' />.
+
+* <Cmd sid='eventType.22016' product='2' />: can be used after setting <Cmd sid='common.door' product='2' /> → <Cmd sid='common.alarm' product='2' /> → <Cmd sid='door.forcedOpen' product='2' />.
+
+* <Cmd sid='eventType.21760' product='2' />: can be used after setting <Cmd sid='common.door' product='2' /> → <Cmd sid='door.doorSensor' product='2' />.
+
+* <Cmd sid='eventType.21504' product='2' />: can be used after setting <Cmd sid='common.door' product='2' /> → <Cmd sid='door.doorSensor' product='2' />.
+
+Available events for Zone:
+
+* Muster zone alarm detected
+
+* <Cmd sid='eventType.42753' product='2' />
+
+* <Cmd sid='eventType.41728' product='2' />
+
+* <Cmd sid='eventType.41472' product='2' />
+
+* <Cmd sid='eventType.38912' product='2' />
+
+* <Cmd sid='eventType.28421' product='2' />
+
+* <Cmd sid='eventType.28420' product='2' />
+
+<Cmd sid='eventType.28419' product='2' />:
+
+* <Cmd sid='eventType.28418' product='2' />
+
+* <Cmd sid='eventType.28417' product='2' />
+
+Scheduled lock zone alarm detected:
+
+* Fire alarm zone alarm detected
+
+* Anti-passback zone alarm detected
+
+## Setting Up a Custom Signal Output
+
+In the scenario below, we will send a custom signal from BioStation A2 Device when there is a forced opened trigger event.
+
+1. Click <Cmd sid='setting.setting' product='2' /> → <Cmd sid='device.info.triggerNAction' product='2' />.
+
+   <Image src='/img/how-to/2xtraining_trigger_action003.png' width='400' alone />
+
+2. Click <Cmd sid='button.func.addTriggerAndAction' product='2' />.
+
+   <Image src='/img/how-to/2xtraining_trigger_action005.png' width='200' alone />
+
+3. Enter a name for this trigger on the <Cmd sid='setting.alert.config.name' product='2' /> textbox.
+
+4. Click on the schedule drop box. Click <Cmd sid='button.plusAddSchedule' product='2' />. If you have a pre-configured schedule, you can use that one by selecting it.
+
+   <Image src='/img/how-to/2xtraining_trigger_action006.png' width='1000' alone />
+
+5. Configure the schedule as necessary and click <Cmd sid='button.ok' product='2' />. In this case, I would like the trigger to be on all day except for Sunday.
+
+   <Image src='/img/how-to/2xtraining_trigger_action008.png' width='1000' alone />
+
+6. Now select the newly created schedule on the <Cmd sid='triggerAction.schedule' product='2' /> drop box.
+
+7. Select the <Cmd sid='common.door' product='2' /> radio button.
+
+8. Select the door this will affect. The BioStation A2 Device is installed on Door 3 in this example.
+
+9. Check <Cmd sid='eventType.21504' product='2' />.
+
+10. Select your device (BioStation A2).
+
+11. Relay 0 is already used for the door lock so relay 1 will be used for the output.
+
+    <Image src='/img/how-to/2xtraining_trigger_action010.png' width='1000' alone />
+
+12. Click on the <Cmd sid='door.signal' product='2' /> drop down box.
+
+13. Click **Add Signal**.
+
+14. Fill in the details as desired and click <Cmd sid='button.apply' product='2' />.
+
+    <Image src='/img/how-to/2xtraining_trigger_action012.png' width='600' alone />
+
+15. Click on the <Cmd sid='door.signal' product='2' /> drop box and select the signal you just created and click <Cmd sid='button.apply' product='2' />.
+
+16. Now when there is a forced door open event, the custom signal is sent to relay 1.
+
+    <Image src='/img/how-to/2xtraining_trigger_action014.png' width='1000' alone />
+
+## Setting Up an Email Alert on BioStar
+
+1. Click <Cmd sid='setting.setting' product='2' /> → <Cmd sid='settings.customInterface.quickAction.triggerAction' product='2' />.
+
+2. Click on your desired trigger.
+
+3. On Device / BioStar tab, click **BioStar** and check **BioStar**.
+
+   <Image src='/img/how-to/2xtraining_trigger_action016.png' width='1000' alone />
+
+4. Click on the <IcSet2/> icon on the action tab to setup your email.
+
+5. Set up your SMTP. If you are unsure what the settings are, please follow this article.
+
+   [How to Configure SMTP and Test the Recipient Address](https://support.supremainc.com/en/support/solutions/articles/24000081661--biostar-2-how-to-configure-smtp-and-test-the-recipient-address)
+
+   <Image src='/img/how-to/how_to_configure_trigger_action_smtp_section.jpg' width='400' alone />
+
+6. Add a <Cmd sid='setting.triggerAction.recipient' product='2' /> and click <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/how_to_configure_trigger_action_received_email_section.jpg' width='400' alone />
+
+7. Now create a forced door open event.
+
+   <Image src='/img/how-to/2xtraining_trigger_action024.png' width='1000' alone />
+
+8. The administrator will receive an alert email.
+
+   <Image src='/img/how-to/how_to_configure_trigger_action_image.jpg' width='400' alone />
