@@ -5,7 +5,7 @@ title: Firmware Version 1.6.0
 
 # Firmware Version 1.6.0 (Build No. 1.6.0_261125)
 
-Release<Separator/>2026-12-21
+Release<Separator/>2026-12-23
 
 :::caution
 
@@ -29,14 +29,14 @@ Release<Separator/>2026-12-21
 1. Applied OpenSSL 3.5.7
 
     {/* (BS3FW-2516) iBeta Level 2 적용 */}
-1. Improved fake face detection performance
-    - Passed the iBeta Level 2 ISO/IEC 30107-3 Presentation Attack Detection (PAD) test with improved fake face detection performance.
+1. Improved face anti-spoofing performance
+    - Enhanced to meet iBeta Level 2 (ISO/IEC 30107-3)
 
     {/* (BS3FW-2544) [BSF-3294] SDK, 잘못된 변수 사용으로 인한 Bootloop 발생 보고 */}
 1. Improved the device to return an error when an unsupported value is set for the authentication message display settings via the SDK
 
     {/* (BS3FW-2543) [USB] default hash key 인 경우 -> export/import 안되게 수정 */}
-1. Changed USB memory import and export to be unavailable on devices with the default **Hash Key** to enhance security
+1. Changed USB memory export to be unavailable on devices with the default **Hash Key** to enhance security
 
     {/* (BS3FW-2526) [BSX-205] Proximity Check */}
 1. Added support for the **Proximity Check** feature, which blocks relay attacks by checking whether the card is physically close to the device
