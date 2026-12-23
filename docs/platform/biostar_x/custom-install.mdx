@@ -29,10 +29,13 @@ keywords: [ 사용자 정의 설치 ]
 
 * MS SQL Server를 데이터베이스로 설정하고, 데이터베이스 테이블 생성에 실패했다면 *C:\Program Files\BioStar X\dbscript\mssql* 경로의 스크립트를 실행하여 테이블을 생성할 수 있습니다.
 
-* 설치 옵션으로 <Cmd code='biostar2.install.customInstall' className='bold'/>를 선택할 때 **AC DB name**, **TA DB name**, **VE DB name**은 동일하게 설정할 수 없습니다.
+* 설치 옵션으로 <Cmd code='biostar2.install.customInstall' className='bold'/>를 선택할 때 **AC DB name**과 **VE DB name**은 동일하게 설정할 수 없습니다.
 
-* Windows 인증을 사용하려면 [Microsoft ODBC Driver 17 for SQL Server](https://learn.microsoft.com/ko-kr/sql/connect/odbc/download-odbc-driver-for-sql-server?view=sql-server-ver16#version-17)가 필요합니다.
-먼저 해당 드라이버를 설치하세요.
+* Windows 인증을 사용하려면 다음 사항을 준비하세요.
+
+  * [Microsoft ODBC Driver 17 for SQL Server](https://learn.microsoft.com/ko-kr/sql/connect/odbc/download-odbc-driver-for-sql-server?view=sql-server-ver16#version-17)를 먼저 설치하세요.
+
+  * 설치 프로그램을 실행하는 Windows 계정과 **BioStar X** 서비스를 실행하는 계정에 데이터베이스 로그인 및 접근 권한을 부여하세요. 자세한 내용은 [Windows Authentication 데이터베이스 설정](before-start#windows-authentication-database-settings)을 참고하세요.
 
 import InstallStep from '../../common/_biostar-install-steps.mdx';
 

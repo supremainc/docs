@@ -36,7 +36,13 @@
 
 7. 이미 구성된 데이터베이스의 세부 정보를 입력하고 <Cmd code='biostar2.install.next' className='bold'/> 버튼을 클릭하세요.
 
-    <Image src='/img/biostarx-install-input-db-details.png' />
+    <Image src='/img/biostarx-install-input-db-details.png' className='none' />
+
+    :::note
+
+    MS SQL Server에 Windows 인증으로 접속하려면 <Cmd code='biostar2.install.dbType' className='bold' />를 **MS-SQL**로 설정한 뒤 <Cmd code='biostar2.install.winAuth' className='bold' />을 선택하세요. 선택하면 AC와 VE의 사용자 이름 및 암호 입력란이 비워지며, 이전에 입력한 값과 관계없이 Windows 인증으로 데이터베이스에 접속합니다.
+
+    :::
 
 </Include>
 
