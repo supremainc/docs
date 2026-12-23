@@ -2668,7 +2668,7 @@ typedef struct {
 
    :::caution
 
-   The device does not reject a value that is not allowed. It corrects the value and stores the result, and [BS2_SetFaceConfig](bs2_setfaceconfig) still returns `BS_SDK_SUCCESS`. An undefined value, 2 on a device without the license and 2 on a slave device are stored as 0.
+   The device does not reject a value that is not allowed. It corrects the value and stores the result, and [BS2_SetFaceConfig](bs2_setfaceconfig) still returns `BS_SDK_SUCCESS`. An undefined value, a value of 2 set on a device without the license, and a value of 2 set on a slave device are stored as 0.
 
    After storing the settings, read them back with [BS2_GetFaceConfig](bs2_getfaceconfig) to see the values that were actually applied. The same applies to `reAuthPreventionSec` and `mfdMaxFaceCount`.
 
@@ -2678,7 +2678,7 @@ typedef struct {
 
    <Badge only>+ v2.10.0</Badge> **BioStation 3**, **BioStation 3 Max** Re-authentication prevention time in seconds.
 
-   A user who has just been authenticated is skipped for this time even while still in view. It can be set from 3 to 60, and 2 means not used.
+   A user who has just been authenticated is excluded from authentication for this time even while still in view. It can be set from 3 to 60, and 2 means not used.
 
    | Definition | Value | Description |
    | --- | :--: | --- |
