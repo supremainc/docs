@@ -1,0 +1,147 @@
+# BS2_GetAllFloorControlStatus
+
+<Badge only>+ v2.10.0</Badge> 모든 Lift에 속한 floor의 제어 상태 정보를 가져옵니다.
+
+제어 상태 정보는 floor 상태([BS2FloorStatus](lift_control_api#bs2floorstatus))에 마지막 activate/deactivate/release 제어의 정보를 더한 것입니다. floor가 현재 어떤 상태인지와 함께, 무엇이 그 상태를 만들었는지(`origin`), 어디에서 제어했는지(`byServer`), 누가 제어했는지(`operatorID`), 언제 제어했는지(`actionTime`), 얼마 동안 유지되는지(`timeLimitSS`)를 알 수 있습니다. [BS2_GetAllLiftStatus](bs2_getallliftstatus)가 Lift 하나당 하나의 레코드를 반환하는 것과 달리, 각 Lift의 floor 하나당 하나의 레코드를 반환합니다.
+
+:::info
+
+[BS2DeviceCapabilities](device_api#bs2devicecapabilities)의 `doorUnlockLockImproveSupported`가 1인 장치에서 지원됩니다. 호출하기 전에 [BS2_GetDeviceCapabilities](bs2_getdevicecapabilities)로 지원 여부를 확인하세요. 지원하지 않는 장치는 `BS_SDK_ERROR_NOT_SUPPORTED`를 반환합니다.
+
+:::
+
+:::caution
+
+운영자 정보(`operatorID`, `actionTime`, `timeLimitSS`)는 운영자 ID가 포함된 제어에 대해서만 기록됩니다. [BS2_ActivateFloor](bs2_activatefloor), [BS2_DeActivateFloor](bs2_deactivatefloor), [BS2_ReleaseFloor](bs2_releasefloor)는 운영자 ID를 전달하지 않으므로, 이 함수들로 제어하면 floor는 동작하지만 제어 정보는 기록되지 않습니다. 이때 `origin`은 `BS2_DOOR_CONTROL_ORIGIN_NONE`으로 조회됩니다.
+
+제어 정보를 남기려면 [BS2_ActivateFloorByOperator](bs2_activatefloorbyoperator), [BS2_DeActivateFloorByOperator](bs2_deactivatefloorbyoperator), [BS2_ReleaseFloorByOperator](bs2_releasefloorbyoperator)를 사용해야 합니다.
+
+:::
+
+## 함수
+
+```cpp
+#include "BS_API.h"
+
+int BS2_GetAllFloorControlStatus(void* context, BS2_DEVICE_ID deviceId, BS2FloorControlStatus** statusObj, uint32_t* numStatus);
+```
+
+:::info
+
+[BS2FloorControlStatus 구조체 보기](lift_control_api#bs2floorcontrolstatus) 
+
+:::
+
+## 파라미터
+
+- [In] `context` : Context
+
+- [In] `deviceId` : Lift가 설정된 마스터 장치의 식별자
+
+- [Out] `statusObj` : floor control status 리스트를 저장할 포인터
+
+- [Out] `numStatus` : floor control status 리스트의 개수. 각 Lift의 floor 하나당 하나입니다.
+
+:::info
+
+`statusObj` 변수는 사용한 뒤 [BS2_ReleaseObject](bs2_releaseobject) 함수를 이용해 시스템에 메모리를 반환해야 합니다.  
+
+:::
+
+## 반환 값
+
+성공적으로 수행될 경우 `BS_SDK_SUCCESS`를 반환하고, 에러가 발생할 경우 상응하는 에러 코드를 반환합니다.
+
+- `BS_SDK_ERROR_NULL_POINTER` : `context`, `statusObj`, `numStatus` 중 하나가 NULL인 경우
+
+- `BS_SDK_ERROR_CANNOT_FIND_DEVICE` : `deviceId`의 장치가 연결되어 있지 않은 경우
+
+- `BS_SDK_ERROR_NOT_SUPPORTED` : 장치가 이 기능을 지원하지 않는 경우
+
+조회된 레코드가 없으면 `BS_SDK_SUCCESS`와 함께 `numStatus`는 0, `statusObj`는 NULL이 될 수 있습니다.
+
+## 샘플 코드
+
+```cpp title='C++'
+int getAllFloorControlStatus(void* context, BS2_DEVICE_ID deviceId)
+{
+    BS2FloorControlStatus* statusObj = NULL;
+    uint32_t numStatus = 0;
+
+    // Every floor of every lift configured on the device.
+    int sdkResult = BS2_GetAllFloorControlStatus(context, deviceId, &statusObj, &numStatus);
+    if (BS_SDK_SUCCESS != sdkResult)
+    {
+        printf("BS2_GetAllFloorControlStatus call failed: %d\n", sdkResult);
+        return sdkResult;
+    }
+
+    // List the floors that an operator is holding activated or deactivated now.
+    for (uint32_t idx = 0; idx < numStatus; idx++)
+    {
+        const BS2FloorControlStatus& item = statusObj[idx];
+        if (item.origin & BS2_DOOR_CONTROL_ORIGIN_OPERATOR)
+            printf("lift : %u, floorIndex : %u, operatorID : %.*s, actionTime : %u, timeLimitSS : %u\n",
+                item.liftID, item.floorIndex, BS2_USER_ID_SIZE, item.operatorID, item.actionTime, item.timeLimitSS);
+    }
+
+    // The SDK allocated statusObj: release it after use.
+    if (statusObj)
+        BS2_ReleaseObject(statusObj);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+void getAllFloorControlStatus(IntPtr sdkContext, UInt32 deviceID)
+{
+    IntPtr statusObj = IntPtr.Zero;
+    UInt32 numStatus = 0;
+
+    // Every floor of every lift configured on the device.
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_GetAllFloorControlStatus(sdkContext, deviceID, out statusObj, out numStatus);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    {
+        Console.WriteLine("Got error({0}).", result);
+        return;
+    }
+
+    // List the floors that an operator is holding activated or deactivated now.
+    int structSize = Marshal.SizeOf(typeof(BS2FloorControlStatus));
+    IntPtr curStatusObj = statusObj;
+    for (int idx = 0; idx < numStatus; idx++)
+    {
+        BS2FloorControlStatus item = (BS2FloorControlStatus)Marshal.PtrToStructure(curStatusObj, typeof(BS2FloorControlStatus));
+        if ((item.origin & (byte)BS2DoorControlOrigin.OPERATOR) != 0)
+            Console.WriteLine("lift : {0}, floorIndex : {1}, operatorID : {2}, actionTime : {3}, timeLimitSS : {4}",
+                item.liftID, item.floorIndex, Encoding.UTF8.GetString(item.operatorID).TrimEnd('\0'), item.actionTime, item.timeLimitSS);
+
+        curStatusObj = IntPtr.Add(curStatusObj, structSize);
+    }
+
+    // The SDK allocated statusObj: release it after use.
+    if (statusObj != IntPtr.Zero)
+        API.BS2_ReleaseObject(statusObj);
+}
+```
+
+## 함께 보기
+
+[BS2_GetFloorControlStatus](bs2_getfloorcontrolstatus)
+
+[BS2_SetFloorControlStatusListener](bs2_setfloorcontrolstatuslistener)
+
+[BS2_ActivateFloorByOperator](bs2_activatefloorbyoperator)
+
+[BS2_DeActivateFloorByOperator](bs2_deactivatefloorbyoperator)
+
+[BS2_ReleaseFloorByOperator](bs2_releasefloorbyoperator)
+
+[BS2_GetLiftStatus](bs2_getliftstatus)
+
+[BS2_GetAllLiftStatus](bs2_getallliftstatus)
+
+[BS2_GetDeviceCapabilities](bs2_getdevicecapabilities)
+
+[BS2_ReleaseObject](bs2_releaseobject)

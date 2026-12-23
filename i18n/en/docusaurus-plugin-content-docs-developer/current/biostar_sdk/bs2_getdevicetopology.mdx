@@ -1,0 +1,131 @@
+# BS2_GetDeviceTopology
+
+Gets the topology of the child devices that the SDK manages. The slave devices and Wiegand devices registered under the given device are returned as a list of nodes.
+
+:::info
+
+This function does not communicate with the device. It returns the topology that the context holds. The topology is built when a function that searches or registers child devices, such as [BS2_GetSlaveDevice](bs2_getslavedevice) or [BS2_SetSlaveDevice](bs2_setslavedevice), is called, or when it is set with [BS2_SetDeviceTopology](bs2_setdevicetopology).
+
+:::
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_GetDeviceTopology(void* context, BS2_DEVICE_ID deviceId, BS2DeviceNode** networkNodeObj, uint32_t* numNetworkNode);
+```
+
+## Structure
+
+### BS2DeviceNode
+
+```cpp
+typedef struct
+{
+    BS2_DEVICE_ID parentDeviceID;
+    BS2_DEVICE_ID deviceID;
+    BS2_DEVICE_TYPE deviceType;
+} BS2DeviceNode;
+```
+
+1. `parentDeviceID`
+
+   Identifier of the parent device.
+
+1. `deviceID`
+
+   Device identifier.
+
+1. `deviceType`
+
+   Device type. The values are the same as `type` of [BS2SimpleDeviceInfo](device_api#bs2simpledeviceinfo).
+
+## Parameter
+
+- [In] `context` : Context
+
+- [In] `deviceId` : Identifier of the device whose child devices are requested
+
+- [Out] `networkNodeObj` : Pointer to store the address of the node list. `NULL` when the device has no child device.
+
+- [Out] `numNetworkNode` : Number of nodes
+
+:::info
+
+The `networkNodeObj` variable needs to return the memory to the system by the [BS2_ReleaseObject](bs2_releaseobject) function after being used.
+
+:::
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned. If there is an error, the corresponding error code will be returned.
+
+- `BS_SDK_ERROR_NULL_POINTER` : `context`, `networkNodeObj` or `numNetworkNode` is `NULL`
+
+- `BS_SDK_ERROR_CANNOT_FIND_DEVICE` : `deviceId` is an unknown device
+
+## Sample Code
+
+```cpp title='C++'
+int getDeviceTopology(void* context, BS2_DEVICE_ID deviceId)
+{
+    BS2DeviceNode* networkNodeObj = NULL;
+    uint32_t numNetworkNode = 0;
+
+    int sdkResult = BS2_GetDeviceTopology(context, deviceId, &networkNodeObj, &numNetworkNode);
+    if (BS_SDK_SUCCESS != sdkResult)
+    {
+        printf("BS2_GetDeviceTopology call failed: %d\n", sdkResult);
+        return sdkResult;
+    }
+
+    for (uint32_t idx = 0; idx < numNetworkNode; idx++)
+        printf("parentDeviceID : %u, deviceID : %u, deviceType : %u\n",
+            networkNodeObj[idx].parentDeviceID, networkNodeObj[idx].deviceID, networkNodeObj[idx].deviceType);
+
+    // The SDK allocated networkNodeObj: release it after use.
+    if (networkNodeObj)
+        BS2_ReleaseObject(networkNodeObj);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+void getDeviceTopology(IntPtr sdkContext, UInt32 deviceID)
+{
+    IntPtr networkNodeObj = IntPtr.Zero;
+    UInt32 numNetworkNode = 0;
+
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_GetDeviceTopology(sdkContext, deviceID, out networkNodeObj, out numNetworkNode);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    {
+        Console.WriteLine("Got error({0}).", result);
+        return;
+    }
+
+    int structSize = Marshal.SizeOf(typeof(BS2DeviceNode));
+    IntPtr curNodeObj = networkNodeObj;
+    for (int idx = 0; idx < numNetworkNode; idx++)
+    {
+        BS2DeviceNode node = (BS2DeviceNode)Marshal.PtrToStructure(curNodeObj, typeof(BS2DeviceNode));
+        Console.WriteLine("parentDeviceID : {0}, deviceID : {1}, deviceType : {2}", node.parentDeviceID, node.deviceID, (BS2DeviceTypeEnum)node.deviceType);
+        curNodeObj = IntPtr.Add(curNodeObj, structSize);
+    }
+
+    // The SDK allocated networkNodeObj: release it after use.
+    if (networkNodeObj != IntPtr.Zero)
+        API.BS2_ReleaseObject(networkNodeObj);
+}
+```
+
+## See Also
+
+[BS2_SetDeviceTopology](bs2_setdevicetopology)
+
+[BS2_GetSlaveDevice](bs2_getslavedevice)
+
+[BS2_SetSlaveDevice](bs2_setslavedevice)
+
+[BS2_ReleaseObject](bs2_releaseobject)

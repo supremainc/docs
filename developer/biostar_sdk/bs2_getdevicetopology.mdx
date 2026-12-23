@@ -1,0 +1,131 @@
+# BS2_GetDeviceTopology
+
+SDK가 관리하고 있는 하위 장치 구성(topology)을 가져옵니다. 지정한 장치 아래에 등록된 슬레이브 장치와 Wiegand 장치가 노드 목록으로 반환됩니다.
+
+:::info
+
+이 함수는 장치와 통신하지 않습니다. Context가 보관하고 있는 구성을 그대로 반환합니다. 이 구성은 [BS2_GetSlaveDevice](bs2_getslavedevice), [BS2_SetSlaveDevice](bs2_setslavedevice)와 같이 하위 장치를 검색하거나 등록하는 함수를 호출했을 때, 또는 [BS2_SetDeviceTopology](bs2_setdevicetopology)로 지정했을 때 만들어집니다.
+
+:::
+
+## 함수
+
+```cpp
+#include "BS_API.h"
+
+int BS2_GetDeviceTopology(void* context, BS2_DEVICE_ID deviceId, BS2DeviceNode** networkNodeObj, uint32_t* numNetworkNode);
+```
+
+## 구조체
+
+### BS2DeviceNode
+
+```cpp
+typedef struct
+{
+    BS2_DEVICE_ID parentDeviceID;
+    BS2_DEVICE_ID deviceID;
+    BS2_DEVICE_TYPE deviceType;
+} BS2DeviceNode;
+```
+
+1. `parentDeviceID`
+
+   상위 장치의 식별자입니다.
+
+1. `deviceID`
+
+   장치 식별자입니다.
+
+1. `deviceType`
+
+   장치 타입입니다. 값은 [BS2SimpleDeviceInfo](device_api#bs2simpledeviceinfo)의 `type`과 같습니다.
+
+## 파라미터
+
+- [In] `context` : Context
+
+- [In] `deviceId` : 하위 장치 구성을 가져올 장치의 식별자
+
+- [Out] `networkNodeObj` : 노드 리스트의 주소를 저장할 포인터. 하위 장치가 없으면 `NULL`입니다.
+
+- [Out] `numNetworkNode` : 노드의 개수
+
+:::info
+
+`networkNodeObj` 변수는 사용 후 [BS2_ReleaseObject](bs2_releaseobject) 함수를 통해 시스템에 메모리를 반환해야 합니다.
+
+:::
+
+## 반환 값
+
+성공적으로 수행될 경우 `BS_SDK_SUCCESS`를 반환하고, 에러가 발생할 경우 상응하는 에러 코드를 반환합니다.
+
+- `BS_SDK_ERROR_NULL_POINTER` : `context`, `networkNodeObj` 또는 `numNetworkNode`가 `NULL`인 경우
+
+- `BS_SDK_ERROR_CANNOT_FIND_DEVICE` : `deviceId`가 알 수 없는 장치인 경우
+
+## 샘플 코드
+
+```cpp title='C++'
+int getDeviceTopology(void* context, BS2_DEVICE_ID deviceId)
+{
+    BS2DeviceNode* networkNodeObj = NULL;
+    uint32_t numNetworkNode = 0;
+
+    int sdkResult = BS2_GetDeviceTopology(context, deviceId, &networkNodeObj, &numNetworkNode);
+    if (BS_SDK_SUCCESS != sdkResult)
+    {
+        printf("BS2_GetDeviceTopology call failed: %d\n", sdkResult);
+        return sdkResult;
+    }
+
+    for (uint32_t idx = 0; idx < numNetworkNode; idx++)
+        printf("parentDeviceID : %u, deviceID : %u, deviceType : %u\n",
+            networkNodeObj[idx].parentDeviceID, networkNodeObj[idx].deviceID, networkNodeObj[idx].deviceType);
+
+    // The SDK allocated networkNodeObj: release it after use.
+    if (networkNodeObj)
+        BS2_ReleaseObject(networkNodeObj);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+void getDeviceTopology(IntPtr sdkContext, UInt32 deviceID)
+{
+    IntPtr networkNodeObj = IntPtr.Zero;
+    UInt32 numNetworkNode = 0;
+
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_GetDeviceTopology(sdkContext, deviceID, out networkNodeObj, out numNetworkNode);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    {
+        Console.WriteLine("Got error({0}).", result);
+        return;
+    }
+
+    int structSize = Marshal.SizeOf(typeof(BS2DeviceNode));
+    IntPtr curNodeObj = networkNodeObj;
+    for (int idx = 0; idx < numNetworkNode; idx++)
+    {
+        BS2DeviceNode node = (BS2DeviceNode)Marshal.PtrToStructure(curNodeObj, typeof(BS2DeviceNode));
+        Console.WriteLine("parentDeviceID : {0}, deviceID : {1}, deviceType : {2}", node.parentDeviceID, node.deviceID, (BS2DeviceTypeEnum)node.deviceType);
+        curNodeObj = IntPtr.Add(curNodeObj, structSize);
+    }
+
+    // The SDK allocated networkNodeObj: release it after use.
+    if (networkNodeObj != IntPtr.Zero)
+        API.BS2_ReleaseObject(networkNodeObj);
+}
+```
+
+## 함께 보기
+
+[BS2_SetDeviceTopology](bs2_setdevicetopology)
+
+[BS2_GetSlaveDevice](bs2_getslavedevice)
+
+[BS2_SetSlaveDevice](bs2_setslavedevice)
+
+[BS2_ReleaseObject](bs2_releaseobject)

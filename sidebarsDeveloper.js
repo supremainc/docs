@@ -58,6 +58,7 @@ export default {
                 'biostar_sdk/bs2_makepincode',
                 'biostar_sdk/bs2_makepincodewithkey',
                 'biostar_sdk/bs2_setmaxthreadcount',
+                'biostar_sdk/bs2_setmaxconnectthreadcount',
                 'biostar_sdk/bs2_computecrc16ccitt',
                 'biostar_sdk/bs2_getcardmodel',
                 'biostar_sdk/bs2_getdataencryptkey',
@@ -70,7 +71,8 @@ export default {
                 'biostar_sdk/bs2_disabledevicelicense',
                 'biostar_sdk/bs2_querydevicelicense',
                 'biostar_sdk/bs2_initializeex',
-                'biostar_sdk/bs2_setdebugexcallback'
+                'biostar_sdk/bs2_setdebugexcallback',
+                'biostar_sdk/bs2_setdebuglevel'
               ]
             },
             {
@@ -91,6 +93,8 @@ export default {
                 'biostar_sdk/bs2_connectdeviceipv6',
                 'biostar_sdk/bs2_connectdeviceviaip',
                 'biostar_sdk/bs2_disconnectdevice',
+                'biostar_sdk/bs2_getdevicetopology',
+                'biostar_sdk/bs2_setdevicetopology',
                 'biostar_sdk/bs2_setkeepalivetimeout',
                 'biostar_sdk/bs2_setnotificationlistener',
                 'biostar_sdk/bs2_setserverport',
@@ -172,7 +176,11 @@ export default {
                 'biostar_sdk/bs2_getlogsmallblob',
                 'biostar_sdk/bs2_getlogsmallblobex',
                 'biostar_sdk/bs2_getdeviceiostatus',
-                'biostar_sdk/bs2_getalldeviceiostatus'
+                'biostar_sdk/bs2_getalldeviceiostatus',
+                'biostar_sdk/bs2_getauthfailstatus',
+                'biostar_sdk/bs2_getallauthfailstatus',
+                'biostar_sdk/bs2_releaseauthfaillockout',
+                'biostar_sdk/bs2_releaseallauthfaillockout'
               ]
             },
             {
@@ -227,7 +235,13 @@ export default {
                 'biostar_sdk/bs2_lockdoor',
                 'biostar_sdk/bs2_unlockdoor',
                 'biostar_sdk/bs2_timedlockdoor',
-                'biostar_sdk/bs2_timedunlockdoor'
+                'biostar_sdk/bs2_timedunlockdoor',
+                'biostar_sdk/bs2_lockdoorbyoperator',
+                'biostar_sdk/bs2_unlockdoorbyoperator',
+                'biostar_sdk/bs2_releasedoorbyoperator',
+                'biostar_sdk/bs2_getdoorcontrolstatus',
+                'biostar_sdk/bs2_getalldoorcontrolstatus',
+                'biostar_sdk/bs2_setdoorcontrolstatuslistener'
               ]
             },
             {
@@ -280,6 +294,13 @@ export default {
               },
               items: [
                 'biostar_sdk/bs2_setsslhandler',
+                'biostar_sdk/bs2_setdevicessleventlistener',
+                'biostar_sdk/bs2_getsslhandshaketimeout',
+                'biostar_sdk/bs2_setsslhandshaketimeout',
+                'biostar_sdk/bs2_getsslprotocolversion',
+                'biostar_sdk/bs2_setsslprotocolversion',
+                'biostar_sdk/bs2_getsslfipsmode',
+                'biostar_sdk/bs2_setsslfipsmode',
                 'biostar_sdk/bs2_disablessl'
               ]
             },
@@ -293,6 +314,7 @@ export default {
               },
               items: [
                 'biostar_sdk/bs2_getuserlist',
+                'biostar_sdk/bs2_getuserdatabaseinfo',
                 'biostar_sdk/bs2_removeuser',
                 'biostar_sdk/bs2_removealluser',
                 'biostar_sdk/bs2_getuserinfos',
@@ -348,6 +370,8 @@ export default {
                 'biostar_sdk/bs2_setstatusconfig',
                 'biostar_sdk/bs2_getdisplayconfig',
                 'biostar_sdk/bs2_setdisplayconfig',
+                'biostar_sdk/bs2_getdisplayconfighomescreen',
+                'biostar_sdk/bs2_setdisplayconfighomescreen',
                 'biostar_sdk/bs2_getipconfig',
                 'biostar_sdk/bs2_getipconfigviaudp',
                 'biostar_sdk/bs2_setipconfig',
@@ -423,6 +447,8 @@ export default {
                 'biostar_sdk/bs2_setosdpstandardactionconfig',
                 'biostar_sdk/bs2_getcustomcardconfig',
                 'biostar_sdk/bs2_setcustomcardconfig',
+                'biostar_sdk/bs2_getcustomfelicacardconfig',
+                'biostar_sdk/bs2_setcustomfelicacardconfig',
                 'biostar_sdk/bs2_getmifarecardconfigex',
                 'biostar_sdk/bs2_setmifarecardconfigex',
                 'biostar_sdk/bs2_getfacilitycodeconfig',
@@ -531,6 +557,7 @@ export default {
               items: [
                 'biostar_sdk/bs2_getslavedevice',
                 'biostar_sdk/bs2_setslavedevice',
+                'biostar_sdk/bs2_removeslavedevice',
                 'biostar_sdk/bs2_getslaveexdevice',
                 'biostar_sdk/bs2_setslaveexdevice',
                 'biostar_sdk/bs2_searchdevicescorestation',
@@ -689,6 +716,8 @@ export default {
                     'biostar_sdk/bs2_setdevicezone',
                     'biostar_sdk/bs2_removedevicezone',
                     'biostar_sdk/bs2_removealldevicezone',
+                    'biostar_sdk/bs2_getdevicezoneconfig',
+                    'biostar_sdk/bs2_setdevicezoneconfig',
                     'biostar_sdk/bs2_setdevicezonealarm',
                     'biostar_sdk/bs2_cleardevicezoneaccessrecord',
                     'biostar_sdk/bs2_clearalldevicezoneaccessrecord',
@@ -743,6 +772,12 @@ export default {
                 'biostar_sdk/bs2_releasefloor',
                 'biostar_sdk/bs2_activatefloor',
                 'biostar_sdk/bs2_deactivatefloor',
+                'biostar_sdk/bs2_activatefloorbyoperator',
+                'biostar_sdk/bs2_deactivatefloorbyoperator',
+                'biostar_sdk/bs2_releasefloorbyoperator',
+                'biostar_sdk/bs2_getfloorcontrolstatus',
+                'biostar_sdk/bs2_getallfloorcontrolstatus',
+                'biostar_sdk/bs2_setfloorcontrolstatuslistener',
                 'biostar_sdk/bs2_getfloorlevel',
                 'biostar_sdk/bs2_getallfloorlevel',
                 'biostar_sdk/bs2_setfloorlevel',
@@ -811,6 +846,7 @@ export default {
             id: 'biostar_sdk/release_note'
           },
           items: [
+            'biostar_sdk/release_note/release_note_2100',
             'biostar_sdk/release_note/release_note_2913',
             'biostar_sdk/release_note/release_note_2912',
             'biostar_sdk/release_note/release_note_299',

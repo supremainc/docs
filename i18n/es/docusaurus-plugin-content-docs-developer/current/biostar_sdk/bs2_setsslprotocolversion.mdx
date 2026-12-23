@@ -1,0 +1,121 @@
+# BS2_SetSSLProtocolVersion
+
+<Badge only>+ v2.10.0</Badge> Sets the range of TLS versions the SDK accepts in the SSL communication with a device.
+
+From v2.10.0 the SDK connects with the highest version, TLS 1.2 or TLS 1.3, that both the SDK and the device support. Use this function to narrow the range, for example to accept TLS 1.3 only when the policy of a site requires it. Without a call the range is TLS 1.2 \~ TLS 1.3.
+
+| `minVersion` | `maxVersion` | Description |
+| --- | --- | --- |
+| `BS2_SSL_PROTOCOL_VERSION_TLS1_2` | `BS2_SSL_PROTOCOL_VERSION_TLS1_3` | Default. TLS 1.3 is used with a device that supports it, TLS 1.2 otherwise. |
+| `BS2_SSL_PROTOCOL_VERSION_TLS1_2` | `BS2_SSL_PROTOCOL_VERSION_TLS1_2` | TLS 1.2 only. |
+| `BS2_SSL_PROTOCOL_VERSION_TLS1_3` | `BS2_SSL_PROTOCOL_VERSION_TLS1_3` | TLS 1.3 only. A device whose firmware does not support TLS 1.3 cannot connect. |
+
+The TLS version range belongs to the context, not to one device, and applies to every TLS session between the context and a device.
+
+:::info
+
+Call this function before the first device is connected. The recommended order is [BS2_AllocateContext](bs2_allocatecontext), [BS2_SetSSLHandler](bs2_setsslhandler), `BS2_SetSSLProtocolVersion`, [BS2_SetSSLFipsMode](bs2_setsslfipsmode), [BS2_Initialize](bs2_initialize), then the device connection. The call itself is valid before or after [BS2_Initialize](bs2_initialize).
+
+:::
+
+:::caution
+
+The setting applies to the TLS sessions started after the call. A call made while devices are connected also returns success, but a device that is already connected keeps its TLS session until it connects again.
+
+To apply the new setting to a connected device, disconnect it with [BS2_DisconnectDevice](bs2_disconnectdevice) and connect it again.
+
+:::
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_SetSSLProtocolVersion(void* context, BS2_SSL_PROTOCOL_VERSION minVersion, BS2_SSL_PROTOCOL_VERSION maxVersion);
+```
+
+:::info
+
+[See BS2_SSL_PROTOCOL_VERSION](ssl_api#bs2_ssl_protocol_version)
+
+:::
+
+## Parameter
+
+- \[In\] `context` : Context
+
+- \[In\] `minVersion` : Lowest TLS version to accept. `BS2_SSL_PROTOCOL_VERSION_TLS1_2` or `BS2_SSL_PROTOCOL_VERSION_TLS1_3`
+
+- \[In\] `maxVersion` : Highest TLS version to accept. `BS2_SSL_PROTOCOL_VERSION_TLS1_2` or `BS2_SSL_PROTOCOL_VERSION_TLS1_3`, not lower than `minVersion`
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned.
+
+If there is an error, the corresponding error code will be returned.
+
+If `context` is NULL, `BS_SDK_ERROR_NULL_POINTER` will be returned.
+
+If a value other than the two constants is given, or `minVersion` is higher than `maxVersion`, `BS_SDK_ERROR_INVALID_PARAM` will be returned and the range that was set is left as it was.
+
+## Sample Code
+
+```cpp title='C++'
+void* context = BS2_AllocateContext();
+BS2_SetSSLHandler(context, preferMethod, getRootCaFilePath, getServerCaFilePath, getServerPrivateKeyFilePath, getPassword, onErrorOccured);
+
+// Set the TLS session options here: before BS2_Initialize and before any device is connected.
+
+// Read the range: TLS 1.2 ~ TLS 1.3 unless it was changed.
+BS2_SSL_PROTOCOL_VERSION minVersion = 0, maxVersion = 0;
+int result = BS2_GetSSLProtocolVersion(context, &minVersion, &maxVersion);
+
+// Allow TLS 1.3 only.
+result = BS2_SetSSLProtocolVersion(context, BS2_SSL_PROTOCOL_VERSION_TLS1_3, BS2_SSL_PROTOCOL_VERSION_TLS1_3);
+if (result != BS_SDK_SUCCESS)
+    printf("BS2_SetSSLProtocolVersion failed: %d\n", result);
+
+BS2_Initialize(context);
+
+// Every TLS session of this context uses the range.
+BS2_DEVICE_ID deviceId = 0;
+result = BS2_ConnectDeviceViaIP(context, "192.168.0.10", 51211, &deviceId);
+```
+
+```csharp title='C#'
+IntPtr sdkContext = API.BS2_AllocateContext();
+
+// Certificate callbacks as for any SSL connection. Keep the delegates in fields so that they are not garbage collected.
+BS2ErrorCode result = (BS2ErrorCode)API.BS2_SetSSLHandler(sdkContext, cbPreferMethod, cbGetRootCaFilePath, cbGetServerCaFilePath, cbGetServerPrivateKeyFilePath, cbGetPassword, null);
+
+// Set the TLS session options here: before BS2_Initialize and before any device is connected.
+
+// Read the range: TLS 1.2 ~ TLS 1.3 unless it was changed.
+UInt16 minVersion = 0, maxVersion = 0;
+result = (BS2ErrorCode)API.BS2_GetSSLProtocolVersion(sdkContext, out minVersion, out maxVersion);
+
+// Allow TLS 1.3 only.
+result = (BS2ErrorCode)API.BS2_SetSSLProtocolVersion(sdkContext, (UInt16)BS2SslProtocolVersionEnum.TLS1_3, (UInt16)BS2SslProtocolVersionEnum.TLS1_3);
+if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    Console.WriteLine("BS2_SetSSLProtocolVersion failed with : {0}", result);
+
+result = (BS2ErrorCode)API.BS2_Initialize(sdkContext);
+
+// Every TLS session of this context uses the range.
+UInt32 deviceID = 0;
+IntPtr deviceAddress = Marshal.StringToHGlobalAnsi("192.168.0.10");
+result = (BS2ErrorCode)API.BS2_ConnectDeviceViaIP(sdkContext, deviceAddress, 51211, out deviceID);
+Marshal.FreeHGlobal(deviceAddress);
+```
+
+## See Also
+
+[BS2_GetSSLProtocolVersion](bs2_getsslprotocolversion)
+
+[BS2_SetSSLHandler](bs2_setsslhandler)
+
+[BS2_GetSSLFipsMode](bs2_getsslfipsmode)
+
+[BS2_SetSSLFipsMode](bs2_setsslfipsmode)
+
+[BS2_DisconnectDevice](bs2_disconnectdevice)

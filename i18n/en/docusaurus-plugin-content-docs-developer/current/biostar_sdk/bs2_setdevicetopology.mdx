@@ -1,0 +1,107 @@
+# BS2_SetDeviceTopology
+
+Sets the topology of the child devices that the SDK manages. All child devices registered under the given device are removed and replaced with the given list of nodes. Use it to register the topology in the SDK without searching for the child devices.
+
+:::info
+
+This function does not communicate with the device and does not change the configuration stored on the device. Only the topology that the context holds is changed.
+
+:::
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_SetDeviceTopology(void* context, BS2_DEVICE_ID deviceId, BS2DeviceNode* networkNode, uint32_t numNetworkNode);
+```
+
+:::info
+
+[See BS2DeviceNode Structure](bs2_getdevicetopology#bs2devicenode)
+
+:::
+
+## Parameter
+
+- [In] `context` : Context
+
+- [In] `deviceId` : Identifier of the device whose child devices are set
+
+- [In] `networkNode` : List of nodes
+
+- [In] `numNetworkNode` : Number of nodes
+
+The list of nodes must meet all of the following conditions.
+
+- `parentDeviceID` and `deviceID` of every node must not be 0 and must differ from each other.
+
+- `deviceType` of every node must not be `BS2_DEVICE_TYPE_UNKNOWN`.
+
+- The node of a Wiegand device must have `BS2_DEVICE_TYPE_IO_DEVICE` as its `deviceType`, and no other node may have `BS2_DEVICE_TYPE_IO_DEVICE`.
+
+- Every node must belong to one tree that starts at the device of `deviceId` and is linked by `parentDeviceID`.
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned. If there is an error, the corresponding error code will be returned.
+
+- `BS_SDK_ERROR_NULL_POINTER` : `context` or `networkNode` is `NULL`
+
+- `BS_SDK_ERROR_INVALID_PARAM` : `numNetworkNode` is 0, or the list of nodes does not meet the conditions above
+
+- `BS_SDK_ERROR_CANNOT_FIND_DEVICE` : `deviceId` is an unknown device
+
+## Sample Code
+
+```cpp title='C++'
+int setDeviceTopology(void* context, BS2_DEVICE_ID deviceId)
+{
+    // Two slave devices under the master device. Use the IDs and types your application stored.
+    BS2DeviceNode nodes[2];
+    nodes[0].parentDeviceID = deviceId;
+    nodes[0].deviceID = 541531029;
+    nodes[0].deviceType = BS2_DEVICE_TYPE_XPASS_D2;
+    nodes[1].parentDeviceID = deviceId;
+    nodes[1].deviceID = 541531030;
+    nodes[1].deviceType = BS2_DEVICE_TYPE_XPASS_D2;
+
+    int sdkResult = BS2_SetDeviceTopology(context, deviceId, nodes, 2);
+    if (BS_SDK_SUCCESS != sdkResult)
+        printf("BS2_SetDeviceTopology call failed: %d\n", sdkResult);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+void setDeviceTopology(IntPtr sdkContext, UInt32 deviceID)
+{
+    // Two slave devices under the master device. Use the IDs and types your application stored.
+    BS2DeviceNode[] nodes = new BS2DeviceNode[2];
+    nodes[0].parentDeviceID = deviceID;
+    nodes[0].deviceID = 541531029;
+    nodes[0].deviceType = (UInt16)BS2DeviceTypeEnum.XPASS_D2;
+    nodes[1].parentDeviceID = deviceID;
+    nodes[1].deviceID = 541531030;
+    nodes[1].deviceType = (UInt16)BS2DeviceTypeEnum.XPASS_D2;
+
+    int structSize = Marshal.SizeOf(typeof(BS2DeviceNode));
+    IntPtr networkNodeObj = Marshal.AllocHGlobal(structSize * nodes.Length);
+    for (int idx = 0; idx < nodes.Length; idx++)
+        Marshal.StructureToPtr(nodes[idx], IntPtr.Add(networkNodeObj, idx * structSize), false);
+
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_SetDeviceTopology(sdkContext, deviceID, networkNodeObj, (UInt32)nodes.Length);
+    Marshal.FreeHGlobal(networkNodeObj);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+        Console.WriteLine("Got error({0}).", result);
+}
+```
+
+## See Also
+
+[BS2_GetDeviceTopology](bs2_getdevicetopology)
+
+[BS2_GetSlaveDevice](bs2_getslavedevice)
+
+[BS2_SetSlaveDevice](bs2_setslavedevice)

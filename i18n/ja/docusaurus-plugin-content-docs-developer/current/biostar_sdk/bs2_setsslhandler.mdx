@@ -2,6 +2,42 @@
 
 Configures the SSL communication.
 
+:::info
+
+<Badge only>+ v2.10.0</Badge> The root CA file returned by the `ptrGetRootCaFilePath` callback function is sent to a device as its root CA. From v2.10.0 the SDK sends and loads only the certificate blocks of this file (from `-----BEGIN CERTIFICATE-----` to `-----END CERTIFICATE-----`).
+
+- Only the CA certificate belongs in the root CA file. When the file holds several certificate blocks, they are sent in the order of the file.
+
+- Content that is not a certificate, such as a private key, a CRL or text outside the certificate blocks, is not sent. When a private key block was left out, a warning is written to the SDK log.
+
+- A file without any certificate block is not sent, and [BS2_ConnectDevice](bs2_connectdevice) or [BS2_ConnectDeviceViaIP](bs2_connectdeviceviaip) returns `BS_SDK_ERROR_SSL_INVALID_CERT`. Only the PEM format is supported for the root CA file, so a file in DER (binary) format is refused with the same error.
+
+- A file that holds certificates only is sent exactly as in the earlier versions, so devices that already use the SSL communication are not affected.
+
+- The `ptrGetServerCaFilePath`, `ptrGetServerPrivateKeyFilePath` and `ptrGetPassword` callback functions are unchanged. The server private key is used on the host only and is not sent to a device.
+
+If the CA certificate and the CA private key are kept together in one PEM file, it is recommended to extract the certificate as shown below and to give the resulting file as the root CA file.
+
+```bash
+openssl x509 -in ca_bundle.pem -out ca_only.crt
+```
+
+:::
+
+:::caution
+
+<Badge only>+ v2.10.0</Badge> In a context for which FIPS mode is set with [BS2_SetSSLFipsMode](bs2_setsslfipsmode), the server private key file returned by the `ptrGetServerPrivateKeyFilePath` callback function must be in PKCS#8 form (`-----BEGIN PRIVATE KEY-----` or `-----BEGIN ENCRYPTED PRIVATE KEY-----`).
+
+A key in the older encrypted form (`-----BEGIN RSA PRIVATE KEY-----` followed by `Proc-Type: 4,ENCRYPTED`) is refused and the device connection fails with `BS_SDK_ERROR_SSL_INVALID_KEY`. In that case, convert the key to PKCS#8 form as shown below. The normal mode accepts both forms.
+
+```bash
+openssl pkcs8 -topk8 -v2 aes-256-cbc -in ssl_server.pem -out ssl_server_pkcs8.pem
+```
+
+:::
+
+For the TLS versions, the cipher suites and the server certificate requirements that apply from v2.10.0, and for when to set the TLS version range and the FIPS mode, refer to [SSL API](ssl_api#tls-policy).
+
 ## Declaration
 
 ```cpp
@@ -31,3 +67,15 @@ int BS2_SetSSLHandler(void* context, PreferMethod ptrPreferMethod, GetRootCaFile
 If successfully done, `BS_SDK_SUCCESS` will be returned.
 
 If there is an error, the corresponding error code will be returned.
+
+## See Also
+
+[BS2_GetSSLProtocolVersion](bs2_getsslprotocolversion)
+
+[BS2_SetSSLProtocolVersion](bs2_setsslprotocolversion)
+
+[BS2_GetSSLFipsMode](bs2_getsslfipsmode)
+
+[BS2_SetSSLFipsMode](bs2_setsslfipsmode)
+
+[BS2_DisableSSL](bs2_disablessl)

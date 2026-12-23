@@ -1,0 +1,149 @@
+# BS2_GetAllFloorControlStatus
+
+<Badge only>+ v2.10.0</Badge> Retrieves the control status of the floors of all lifts.
+
+The control status is the floor status ([BS2FloorStatus](lift_control_api#bs2floorstatus)) together with the information of the last activate/deactivate/release control of that floor. In addition to the current state of the floor, it tells what changed the state (`origin`), where the control came from (`byServer`), who issued it (`operatorID`), when it was issued (`actionTime`), and for how long it applies (`timeLimitSS`). While [BS2_GetAllLiftStatus](bs2_getallliftstatus) returns one record per lift, this function returns one record per floor of each lift.
+
+:::info
+
+Supported by devices whose `doorUnlockLockImproveSupported` in [BS2DeviceCapabilities](device_api#bs2devicecapabilities) is 1. Check it with [BS2_GetDeviceCapabilities](bs2_getdevicecapabilities) before calling this function. A device that does not support it returns `BS_SDK_ERROR_NOT_SUPPORTED`.
+
+:::
+
+:::caution
+
+The operator information (`operatorID`, `actionTime`, `timeLimitSS`) is recorded only for a control that carries an operator ID. [BS2_ActivateFloor](bs2_activatefloor), [BS2_DeActivateFloor](bs2_deactivatefloor) and [BS2_ReleaseFloor](bs2_releasefloor) do not send an operator ID, so a floor controlled with them operates but no control information is recorded. In that case `origin` is read as `BS2_DOOR_CONTROL_ORIGIN_NONE`.
+
+To have the control information recorded, use [BS2_ActivateFloorByOperator](bs2_activatefloorbyoperator), [BS2_DeActivateFloorByOperator](bs2_deactivatefloorbyoperator) and [BS2_ReleaseFloorByOperator](bs2_releasefloorbyoperator).
+
+:::
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_GetAllFloorControlStatus(void* context, BS2_DEVICE_ID deviceId, BS2FloorControlStatus** statusObj, uint32_t* numStatus);
+```
+
+:::info
+
+[See BS2FloorControlStatus Structure](lift_control_api#bs2floorcontrolstatus) 
+
+:::
+
+## Parameter
+
+- \[In\] `context` : Context
+
+- \[In\] `deviceId` : ID of the master device on which the lifts are configured
+
+- \[Out\] `statusObj` : Floor control status list pointer
+
+- \[Out\] `numStatus` : Number of floor control status records. One per floor of each lift.
+
+:::info
+
+The `statusObj` variable needs to return the memory to the system by the [BS2_ReleaseObject](bs2_releaseobject) function after being used.
+
+:::
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned.
+
+If there is an error, the corresponding error code will be returned.
+
+- `BS_SDK_ERROR_NULL_POINTER` : `context`, `statusObj` or `numStatus` is NULL
+
+- `BS_SDK_ERROR_CANNOT_FIND_DEVICE` : The device of `deviceId` is not connected
+
+- `BS_SDK_ERROR_NOT_SUPPORTED` : The device does not support this function
+
+When there is no record to return, the function can succeed with `numStatus` 0 and `statusObj` NULL.
+
+## Sample Code
+
+```cpp title='C++'
+int getAllFloorControlStatus(void* context, BS2_DEVICE_ID deviceId)
+{
+    BS2FloorControlStatus* statusObj = NULL;
+    uint32_t numStatus = 0;
+
+    // Every floor of every lift configured on the device.
+    int sdkResult = BS2_GetAllFloorControlStatus(context, deviceId, &statusObj, &numStatus);
+    if (BS_SDK_SUCCESS != sdkResult)
+    {
+        printf("BS2_GetAllFloorControlStatus call failed: %d\n", sdkResult);
+        return sdkResult;
+    }
+
+    // List the floors that an operator is holding activated or deactivated now.
+    for (uint32_t idx = 0; idx < numStatus; idx++)
+    {
+        const BS2FloorControlStatus& item = statusObj[idx];
+        if (item.origin & BS2_DOOR_CONTROL_ORIGIN_OPERATOR)
+            printf("lift : %u, floorIndex : %u, operatorID : %.*s, actionTime : %u, timeLimitSS : %u\n",
+                item.liftID, item.floorIndex, BS2_USER_ID_SIZE, item.operatorID, item.actionTime, item.timeLimitSS);
+    }
+
+    // The SDK allocated statusObj: release it after use.
+    if (statusObj)
+        BS2_ReleaseObject(statusObj);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+void getAllFloorControlStatus(IntPtr sdkContext, UInt32 deviceID)
+{
+    IntPtr statusObj = IntPtr.Zero;
+    UInt32 numStatus = 0;
+
+    // Every floor of every lift configured on the device.
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_GetAllFloorControlStatus(sdkContext, deviceID, out statusObj, out numStatus);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    {
+        Console.WriteLine("Got error({0}).", result);
+        return;
+    }
+
+    // List the floors that an operator is holding activated or deactivated now.
+    int structSize = Marshal.SizeOf(typeof(BS2FloorControlStatus));
+    IntPtr curStatusObj = statusObj;
+    for (int idx = 0; idx < numStatus; idx++)
+    {
+        BS2FloorControlStatus item = (BS2FloorControlStatus)Marshal.PtrToStructure(curStatusObj, typeof(BS2FloorControlStatus));
+        if ((item.origin & (byte)BS2DoorControlOrigin.OPERATOR) != 0)
+            Console.WriteLine("lift : {0}, floorIndex : {1}, operatorID : {2}, actionTime : {3}, timeLimitSS : {4}",
+                item.liftID, item.floorIndex, Encoding.UTF8.GetString(item.operatorID).TrimEnd('\0'), item.actionTime, item.timeLimitSS);
+
+        curStatusObj = IntPtr.Add(curStatusObj, structSize);
+    }
+
+    // The SDK allocated statusObj: release it after use.
+    if (statusObj != IntPtr.Zero)
+        API.BS2_ReleaseObject(statusObj);
+}
+```
+
+## See Also
+
+[BS2_GetFloorControlStatus](bs2_getfloorcontrolstatus)
+
+[BS2_SetFloorControlStatusListener](bs2_setfloorcontrolstatuslistener)
+
+[BS2_ActivateFloorByOperator](bs2_activatefloorbyoperator)
+
+[BS2_DeActivateFloorByOperator](bs2_deactivatefloorbyoperator)
+
+[BS2_ReleaseFloorByOperator](bs2_releasefloorbyoperator)
+
+[BS2_GetLiftStatus](bs2_getliftstatus)
+
+[BS2_GetAllLiftStatus](bs2_getallliftstatus)
+
+[BS2_GetDeviceCapabilities](bs2_getdevicecapabilities)
+
+[BS2_ReleaseObject](bs2_releaseobject)

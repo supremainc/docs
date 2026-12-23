@@ -1,0 +1,165 @@
+# BS2_GetDoorControlStatus
+
+<Badge only>+ v2.10.0</Badge> Retrieves the control status of selected doors.
+
+The control status is the door status returned by [BS2_GetDoorStatus](bs2_getdoorstatus) together with the information of the last lock/unlock/release control of that door. In addition to the current state of the door, it tells what changed the state (`origin`), where the control came from (`byServer`), who issued it (`operatorID`), when it was issued (`actionTime`), and for how long it applies (`timeLimitSS`). One record is returned per door.
+
+:::info
+
+Supported by devices whose `doorUnlockLockImproveSupported` in [BS2DeviceCapabilities](device_api#bs2devicecapabilities) is 1. Check it with [BS2_GetDeviceCapabilities](bs2_getdevicecapabilities) before calling this function. A device that does not support it returns `BS_SDK_ERROR_NOT_SUPPORTED`.
+
+:::
+
+:::caution
+
+The operator information (`operatorID`, `actionTime`, `timeLimitSS`) is recorded only for a control that carries an operator ID. [BS2_LockDoor](bs2_lockdoor), [BS2_UnlockDoor](bs2_unlockdoor), [BS2_TimedUnlockDoor](bs2_timedunlockdoor) and [BS2_ReleaseDoor](bs2_releasedoor) do not send an operator ID, so a door controlled with them operates but no control information is recorded. In that case `origin` is read as `BS2_DOOR_CONTROL_ORIGIN_NONE`.
+
+To have the control information recorded, use [BS2_LockDoorByOperator](bs2_lockdoorbyoperator), [BS2_UnlockDoorByOperator](bs2_unlockdoorbyoperator) and [BS2_ReleaseDoorByOperator](bs2_releasedoorbyoperator).
+
+:::
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_GetDoorControlStatus(void* context, BS2_DEVICE_ID deviceId, BS2_DOOR_ID* doorIds, uint32_t doorIdCount, BS2DoorControlStatus** statusObj, uint32_t* numStatus);
+```
+
+:::info
+
+[See BS2DoorControlStatus Structure](door_control_api#bs2doorcontrolstatus) 
+
+:::
+
+## Parameter
+
+- \[In\] `context` : Context
+
+- \[In\] `deviceId` : ID of the master device on which the doors are configured
+
+- \[In\] `doorIds` : List of the door IDs to retrieve
+
+- \[In\] `doorIdCount` : Size of the door ID list
+
+- \[Out\] `statusObj` : Door control status list pointer
+
+- \[Out\] `numStatus` : Number of door control status records
+
+:::info
+
+The `statusObj` variable needs to return the memory to the system by the [BS2_ReleaseObject](bs2_releaseobject) function after being used.
+
+:::
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned.
+
+If there is an error, the corresponding error code will be returned.
+
+- `BS_SDK_ERROR_NULL_POINTER` : `context`, `doorIds`, `statusObj` or `numStatus` is NULL
+
+- `BS_SDK_ERROR_INVALID_PARAM` : `doorIdCount` is 0, or a door ID is 0. To retrieve every door, use [BS2_GetAllDoorControlStatus](bs2_getalldoorcontrolstatus).
+
+- `BS_SDK_ERROR_CANNOT_FIND_DEVICE` : The device of `deviceId` is not connected
+
+- `BS_SDK_ERROR_NOT_SUPPORTED` : The device does not support this function
+
+When there is no record to return, the function can succeed with `numStatus` 0 and `statusObj` NULL.
+
+## Sample Code
+
+```cpp title='C++'
+int getDoorControlStatus(void* context, BS2_DEVICE_ID deviceId)
+{
+    std::vector<BS2_DOOR_ID> doorIDs;
+    doorIDs.push_back(1);
+    doorIDs.push_back(2);
+
+    BS2DoorControlStatus* statusObj = NULL;
+    uint32_t numStatus = 0;
+    int sdkResult = BS2_GetDoorControlStatus(context, deviceId, doorIDs.data(), (uint32_t)doorIDs.size(), &statusObj, &numStatus);
+    if (BS_SDK_SUCCESS != sdkResult)
+    {
+        printf("BS2_GetDoorControlStatus call failed: %d\n", sdkResult);
+        return sdkResult;
+    }
+
+    for (uint32_t idx = 0; idx < numStatus; idx++)
+    {
+        const BS2DoorControlStatus& item = statusObj[idx];
+        printf("door : %u, unlocked : %u, lockFlags : 0x%02X, unlockFlags : 0x%02X\n",
+            item.status.id, item.status.unlocked, item.status.lockFlags, item.status.unlockFlags);
+
+        // Who controlled the door, when and for how long. operatorID may fill all 32 bytes without a terminating null.
+        printf("  origin : 0x%02X, byServer : %u, operatorID : %.*s, actionTime : %u, timeLimitSS : %u\n",
+            item.origin, item.byServer, BS2_USER_ID_SIZE, item.operatorID, item.actionTime, item.timeLimitSS);
+    }
+
+    // The SDK allocated statusObj: release it after use.
+    if (statusObj)
+        BS2_ReleaseObject(statusObj);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+void getDoorControlStatus(IntPtr sdkContext, UInt32 deviceID)
+{
+    UInt32[] doorIDs = { 1, 2 };
+    IntPtr doorIDObj = Marshal.AllocHGlobal(sizeof(UInt32) * doorIDs.Length);
+    for (int idx = 0; idx < doorIDs.Length; idx++)
+        Marshal.WriteInt32(doorIDObj, idx * sizeof(UInt32), (Int32)doorIDs[idx]);
+
+    IntPtr statusObj = IntPtr.Zero;
+    UInt32 numStatus = 0;
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_GetDoorControlStatus(sdkContext, deviceID, doorIDObj, (UInt32)doorIDs.Length, out statusObj, out numStatus);
+    Marshal.FreeHGlobal(doorIDObj);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    {
+        Console.WriteLine("Got error({0}).", result);
+        return;
+    }
+
+    int structSize = Marshal.SizeOf(typeof(BS2DoorControlStatus));
+    IntPtr curStatusObj = statusObj;
+    for (int idx = 0; idx < numStatus; idx++)
+    {
+        BS2DoorControlStatus item = (BS2DoorControlStatus)Marshal.PtrToStructure(curStatusObj, typeof(BS2DoorControlStatus));
+        Console.WriteLine("door : {0}, unlocked : {1}, lockFlags : {2}, unlockFlags : {3}",
+            item.status.id, item.status.unlocked, (BS2DoorFlagEnum)item.status.lockFlags, (BS2DoorFlagEnum)item.status.unlockFlags);
+
+        // Who controlled the door, when and for how long.
+        Console.WriteLine("  origin : {0}, byServer : {1}, operatorID : {2}, actionTime : {3}, timeLimitSS : {4}",
+            (BS2DoorControlOrigin)item.origin, item.byServer, Encoding.UTF8.GetString(item.operatorID).TrimEnd('\0'), item.actionTime, item.timeLimitSS);
+
+        curStatusObj = IntPtr.Add(curStatusObj, structSize);
+    }
+
+    // The SDK allocated statusObj: release it after use.
+    if (statusObj != IntPtr.Zero)
+        API.BS2_ReleaseObject(statusObj);
+}
+```
+
+## See Also
+
+[BS2_GetAllDoorControlStatus](bs2_getalldoorcontrolstatus)
+
+[BS2_SetDoorControlStatusListener](bs2_setdoorcontrolstatuslistener)
+
+[BS2_LockDoorByOperator](bs2_lockdoorbyoperator)
+
+[BS2_UnlockDoorByOperator](bs2_unlockdoorbyoperator)
+
+[BS2_ReleaseDoorByOperator](bs2_releasedoorbyoperator)
+
+[BS2_GetDoorStatus](bs2_getdoorstatus)
+
+[BS2_GetAllDoorStatus](bs2_getalldoorstatus)
+
+[BS2_GetDeviceCapabilities](bs2_getdevicecapabilities)
+
+[BS2_ReleaseObject](bs2_releaseobject)

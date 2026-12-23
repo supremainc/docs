@@ -1,0 +1,119 @@
+# BS2_SetSSLProtocolVersion
+
+<Badge only>+ v2.10.0</Badge> SDK가 장치와의 SSL 통신에서 허용하는 TLS 버전 범위를 설정합니다.
+
+v2.10.0부터 SDK는 TLS 1.2와 TLS 1.3 중에서 SDK와 장치가 모두 지원하는 가장 높은 버전으로 연결합니다. 이 함수는 그 범위를 좁힐 때 사용합니다. 예를 들어 현장의 정책에 따라 TLS 1.3만 허용하도록 설정할 수 있습니다. 이 함수를 호출하지 않으면 범위는 TLS 1.2 \~ TLS 1.3입니다.
+
+| `minVersion` | `maxVersion` | 설명 |
+| --- | --- | --- |
+| `BS2_SSL_PROTOCOL_VERSION_TLS1_2` | `BS2_SSL_PROTOCOL_VERSION_TLS1_3` | 기본값입니다. TLS 1.3을 지원하는 장치와는 TLS 1.3으로, 그렇지 않은 장치와는 TLS 1.2로 연결합니다. |
+| `BS2_SSL_PROTOCOL_VERSION_TLS1_2` | `BS2_SSL_PROTOCOL_VERSION_TLS1_2` | TLS 1.2만 허용합니다. |
+| `BS2_SSL_PROTOCOL_VERSION_TLS1_3` | `BS2_SSL_PROTOCOL_VERSION_TLS1_3` | TLS 1.3만 허용합니다. 펌웨어가 TLS 1.3을 지원하지 않는 장치는 연결할 수 없습니다. |
+
+TLS 버전 범위는 장치별 설정이 아니라 Context에 속하는 설정이며, 해당 Context와 장치 사이의 모든 TLS 세션에 적용됩니다.
+
+:::info
+
+첫 번째 장치를 연결하기 전에 호출하세요. 권장 호출 순서는 [BS2_AllocateContext](bs2_allocatecontext), [BS2_SetSSLHandler](bs2_setsslhandler), `BS2_SetSSLProtocolVersion`, [BS2_SetSSLFipsMode](bs2_setsslfipsmode), [BS2_Initialize](bs2_initialize), 장치 연결 순입니다. 함수 호출 자체는 [BS2_Initialize](bs2_initialize) 이전과 이후 모두 가능합니다.
+
+:::
+
+:::caution
+
+설정은 호출 이후에 시작되는 TLS 세션부터 적용됩니다. 장치가 연결된 상태에서 호출해도 성공이 반환되지만, 이미 연결된 장치는 다시 연결할 때까지 기존 TLS 세션을 유지합니다.
+
+연결된 장치에 새 설정을 적용하려면 [BS2_DisconnectDevice](bs2_disconnectdevice)로 연결을 끊은 뒤 다시 연결해야 합니다.
+
+:::
+
+## 함수
+
+```cpp
+#include "BS_API.h"
+
+int BS2_SetSSLProtocolVersion(void* context, BS2_SSL_PROTOCOL_VERSION minVersion, BS2_SSL_PROTOCOL_VERSION maxVersion);
+```
+
+:::info
+
+[BS2_SSL_PROTOCOL_VERSION 보기](ssl_api#bs2_ssl_protocol_version)
+
+:::
+
+## 파라미터
+
+- [In] `context` : Context
+
+- [In] `minVersion` : 허용할 가장 낮은 TLS 버전. `BS2_SSL_PROTOCOL_VERSION_TLS1_2` 또는 `BS2_SSL_PROTOCOL_VERSION_TLS1_3`
+
+- [In] `maxVersion` : 허용할 가장 높은 TLS 버전. `BS2_SSL_PROTOCOL_VERSION_TLS1_2` 또는 `BS2_SSL_PROTOCOL_VERSION_TLS1_3`이며, `minVersion`보다 낮을 수 없습니다.
+
+## 반환 값
+
+성공적으로 수행될 경우 `BS_SDK_SUCCESS`를 반환하고, 에러가 발생할 경우 상응하는 에러 코드를 반환합니다.
+
+`context`가 NULL이면 `BS_SDK_ERROR_NULL_POINTER`를 반환합니다.
+
+두 상수 이외의 값을 전달하거나 `minVersion`이 `maxVersion`보다 높으면 `BS_SDK_ERROR_INVALID_PARAM`을 반환하며, 설정되어 있던 범위는 바뀌지 않습니다.
+
+## 샘플 코드
+
+```cpp title='C++'
+void* context = BS2_AllocateContext();
+BS2_SetSSLHandler(context, preferMethod, getRootCaFilePath, getServerCaFilePath, getServerPrivateKeyFilePath, getPassword, onErrorOccured);
+
+// Set the TLS session options here: before BS2_Initialize and before any device is connected.
+
+// Read the range: TLS 1.2 ~ TLS 1.3 unless it was changed.
+BS2_SSL_PROTOCOL_VERSION minVersion = 0, maxVersion = 0;
+int result = BS2_GetSSLProtocolVersion(context, &minVersion, &maxVersion);
+
+// Allow TLS 1.3 only.
+result = BS2_SetSSLProtocolVersion(context, BS2_SSL_PROTOCOL_VERSION_TLS1_3, BS2_SSL_PROTOCOL_VERSION_TLS1_3);
+if (result != BS_SDK_SUCCESS)
+    printf("BS2_SetSSLProtocolVersion failed: %d\n", result);
+
+BS2_Initialize(context);
+
+// Every TLS session of this context uses the range.
+BS2_DEVICE_ID deviceId = 0;
+result = BS2_ConnectDeviceViaIP(context, "192.168.0.10", 51211, &deviceId);
+```
+
+```csharp title='C#'
+IntPtr sdkContext = API.BS2_AllocateContext();
+
+// Certificate callbacks as for any SSL connection. Keep the delegates in fields so that they are not garbage collected.
+BS2ErrorCode result = (BS2ErrorCode)API.BS2_SetSSLHandler(sdkContext, cbPreferMethod, cbGetRootCaFilePath, cbGetServerCaFilePath, cbGetServerPrivateKeyFilePath, cbGetPassword, null);
+
+// Set the TLS session options here: before BS2_Initialize and before any device is connected.
+
+// Read the range: TLS 1.2 ~ TLS 1.3 unless it was changed.
+UInt16 minVersion = 0, maxVersion = 0;
+result = (BS2ErrorCode)API.BS2_GetSSLProtocolVersion(sdkContext, out minVersion, out maxVersion);
+
+// Allow TLS 1.3 only.
+result = (BS2ErrorCode)API.BS2_SetSSLProtocolVersion(sdkContext, (UInt16)BS2SslProtocolVersionEnum.TLS1_3, (UInt16)BS2SslProtocolVersionEnum.TLS1_3);
+if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    Console.WriteLine("BS2_SetSSLProtocolVersion failed with : {0}", result);
+
+result = (BS2ErrorCode)API.BS2_Initialize(sdkContext);
+
+// Every TLS session of this context uses the range.
+UInt32 deviceID = 0;
+IntPtr deviceAddress = Marshal.StringToHGlobalAnsi("192.168.0.10");
+result = (BS2ErrorCode)API.BS2_ConnectDeviceViaIP(sdkContext, deviceAddress, 51211, out deviceID);
+Marshal.FreeHGlobal(deviceAddress);
+```
+
+## 함께 보기
+
+[BS2_GetSSLProtocolVersion](bs2_getsslprotocolversion)
+
+[BS2_SetSSLHandler](bs2_setsslhandler)
+
+[BS2_GetSSLFipsMode](bs2_getsslfipsmode)
+
+[BS2_SetSSLFipsMode](bs2_setsslfipsmode)
+
+[BS2_DisconnectDevice](bs2_disconnectdevice)

@@ -1,0 +1,91 @@
+# BS2_GetSSLProtocolVersion
+
+<Badge only>+ v2.10.0</Badge> SDK가 장치와의 SSL 통신에서 허용하는 TLS 버전 범위를 가져옵니다.
+
+TLS 버전 범위는 장치별 설정이 아니라 Context에 속하는 설정입니다. [BS2_SetSSLProtocolVersion](bs2_setsslprotocolversion)으로 변경하지 않았다면 TLS 1.2 \~ TLS 1.3이 반환됩니다.
+
+:::info
+
+이 함수는 Context에 설정된 범위를 반환합니다. 이미 연결된 장치가 사용 중인 TLS 세션의 버전을 반환하는 것은 아닙니다.
+
+:::
+
+## 함수
+
+```cpp
+#include "BS_API.h"
+
+int BS2_GetSSLProtocolVersion(void* context, BS2_SSL_PROTOCOL_VERSION* minVersion, BS2_SSL_PROTOCOL_VERSION* maxVersion);
+```
+
+:::info
+
+[BS2_SSL_PROTOCOL_VERSION 보기](ssl_api#bs2_ssl_protocol_version)
+
+:::
+
+## 파라미터
+
+- [In] `context` : Context
+
+- [Out] `minVersion` : SDK가 허용하는 가장 낮은 TLS 버전
+
+- [Out] `maxVersion` : SDK가 허용하는 가장 높은 TLS 버전
+
+## 반환 값
+
+성공적으로 수행될 경우 `BS_SDK_SUCCESS`를 반환하고, 에러가 발생할 경우 상응하는 에러 코드를 반환합니다.
+
+`context`, `minVersion`, `maxVersion` 중 하나라도 NULL이면 `BS_SDK_ERROR_NULL_POINTER`를 반환합니다.
+
+## 샘플 코드
+
+```cpp title='C++'
+int getSSLProtocolVersion(void* context)
+{
+    BS2_SSL_PROTOCOL_VERSION minVersion = 0;
+    BS2_SSL_PROTOCOL_VERSION maxVersion = 0;
+
+    int sdkResult = BS2_GetSSLProtocolVersion(context, &minVersion, &maxVersion);
+    if (BS_SDK_SUCCESS != sdkResult)
+    {
+        printf("BS2_GetSSLProtocolVersion call failed: %d\n", sdkResult);
+        return sdkResult;
+    }
+
+    // TLS 1.2 ~ TLS 1.3 unless the range was changed with BS2_SetSSLProtocolVersion.
+    printf("TLS versions allowed : %s ~ %s\n",
+        (BS2_SSL_PROTOCOL_VERSION_TLS1_3 == minVersion) ? "TLS 1.3" : "TLS 1.2",
+        (BS2_SSL_PROTOCOL_VERSION_TLS1_3 == maxVersion) ? "TLS 1.3" : "TLS 1.2");
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+void getSSLProtocolVersion(IntPtr sdkContext)
+{
+    UInt16 minVersion = 0;
+    UInt16 maxVersion = 0;
+
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_GetSSLProtocolVersion(sdkContext, out minVersion, out maxVersion);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    {
+        Console.WriteLine("Got error({0}).", result);
+        return;
+    }
+
+    // TLS1_2 ~ TLS1_3 unless the range was changed with BS2_SetSSLProtocolVersion.
+    Console.WriteLine("TLS versions allowed : {0} ~ {1}", (BS2SslProtocolVersionEnum)minVersion, (BS2SslProtocolVersionEnum)maxVersion);
+}
+```
+
+## 함께 보기
+
+[BS2_SetSSLProtocolVersion](bs2_setsslprotocolversion)
+
+[BS2_SetSSLHandler](bs2_setsslhandler)
+
+[BS2_GetSSLFipsMode](bs2_getsslfipsmode)
+
+[BS2_SetSSLFipsMode](bs2_setsslfipsmode)

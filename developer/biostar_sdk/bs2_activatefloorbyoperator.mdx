@@ -1,0 +1,163 @@
+# BS2_ActivateFloorByOperator
+
+<Badge only>+ v2.10.0</Badge> 운영자 ID를 지정하여 floor를 activate합니다. floor의 우선 순위를 설정하는 동작은 [BS2_ActivateFloor](bs2_activatefloor)와 동일하며, 제어를 수행한 운영자 ID를 장치에 함께 전달합니다.
+
+운영자 ID가 전달되면 장치는 다음과 같이 동작합니다.
+
+- floor 제어 상태 정보에 운영자 ID(`operatorID`), 제어 시각(`actionTime`), 제한 시간(`timeLimitSS`)을 기록합니다. 이때 `origin`에는 `BS2_DOOR_CONTROL_ORIGIN_OPERATOR`가 설정되고 `byServer`는 1이 됩니다. 기록된 정보는 [BS2_GetFloorControlStatus](bs2_getfloorcontrolstatus)로 조회할 수 있습니다.
+
+- 운영자 ID가 담긴 `BS2_EVENT_DOOR_OPERATOR_ID`(0x5D10) 이벤트를 기록합니다.
+
+- [BS2_SetFloorControlStatusListener](bs2_setfloorcontrolstatuslistener)로 등록한 listener에 변경된 제어 상태를 통지합니다.
+
+[BS2_ActivateFloor](bs2_activatefloor)는 운영자 ID를 전달하지 않으므로 floor는 동작하지만 위의 제어 정보는 기록되지 않습니다.
+
+:::info
+
+제어 정보의 기록과 통지는 [BS2DeviceCapabilities](device_api#bs2devicecapabilities)의 `doorUnlockLockImproveSupported`가 1인 장치에서 지원됩니다. 호출하기 전에 [BS2_GetDeviceCapabilities](bs2_getdevicecapabilities)로 지원 여부를 확인하세요.
+
+:::
+
+## 함수
+
+```cpp
+#include "BS_API.h"
+
+int BS2_ActivateFloorByOperator(void* context, BS2_DEVICE_ID deviceId, BS2_FLOOR_FLAG flag, BS2_LIFT_ID liftID, uint16_t* floorIndexs, uint8_t floorIndexCount, uint32_t timeout, const char* operatorID);
+```
+
+## 파라미터
+
+- [In] `context` : Context
+
+- [In] `deviceId` : Lift가 설정된 마스터 장치의 식별자
+
+- [In] `flag` : 추가하고자 하는 floor 우선 순위. [BS2_ActivateFloor](bs2_activatefloor)의 `flag`와 동일하며, 관리자가 내리는 제어에는 일반적으로 `BS2_FLOOR_FLAG_OPERATOR`를 사용합니다.
+
+- [In] `liftID` : lift ID
+
+- [In] `floorIndexs` : floor Index 리스트
+
+- [In] `floorIndexCount` : floor Index의 개수
+
+- [In] `timeout` : 제어를 유지할 시간 (초). 0이면 시간 제한이 없습니다. 최댓값은 16777215이며, 지정한 값은 제어 상태 정보의 `timeLimitSS`로 조회됩니다.
+
+- [In] `operatorID` : 제어를 수행하는 운영자의 사용자 ID. null로 끝나는 1 ~ 32자(`BS2_USER_ID_SIZE`)의 문자열입니다.
+
+:::info
+
+`flag`와 `operatorID`는 서로 독립적입니다. `flag`는 제어의 우선 순위를 정하고, `operatorID`는 장치가 제어 정보를 기록하게 합니다. 운영자 ID가 있으면 어떤 `flag`를 지정하더라도 `origin`이 `BS2_DOOR_CONTROL_ORIGIN_OPERATOR`인 제어 정보가 기록됩니다.
+
+장치는 `operatorID`를 전달받은 그대로 저장하며, 장치에 등록된 사용자가 아니어도 됩니다. 이벤트와 제어 상태 정보로 제어한 사람을 식별할 수 있도록 애플리케이션의 운영자 ID를 지정하세요.
+
+:::
+
+## 반환 값
+
+성공적으로 수행될 경우 `BS_SDK_SUCCESS`를 반환하고, 에러가 발생할 경우 상응하는 에러 코드를 반환합니다.
+
+- `BS_SDK_ERROR_NULL_POINTER` : `context`, `floorIndexs`, `operatorID` 중 하나가 NULL인 경우
+
+- `BS_SDK_ERROR_INVALID_PARAM` : `liftID`가 0이거나 `floorIndexCount`가 0인 경우, `timeout`이 16777215보다 큰 경우, `operatorID`가 빈 문자열이거나 32자보다 긴 경우
+
+- `BS_SDK_ERROR_CANNOT_FIND_DEVICE` : `deviceId`의 장치가 연결되어 있지 않은 경우
+
+## 샘플 코드
+
+```cpp title='C++'
+int activateFloorByOperator(void* context, BS2_DEVICE_ID deviceId)
+{
+    BS2_LIFT_ID liftID = 1;
+    std::vector<uint16_t> floorIndexs;
+    floorIndexs.push_back(0);
+    floorIndexs.push_back(1);
+
+    uint32_t timeout = 600;                 // seconds. 0: no time limit
+    const char* operatorID = "admin01";     // user ID of the operator, 1 ~ 32 characters
+
+    int sdkResult = BS2_ActivateFloorByOperator(context, deviceId, BS2_FLOOR_FLAG_OPERATOR, liftID, floorIndexs.data(), (uint8_t)floorIndexs.size(), timeout, operatorID);
+    if (BS_SDK_SUCCESS != sdkResult)
+    {
+        printf("BS2_ActivateFloorByOperator call failed: %d\n", sdkResult);
+        return sdkResult;
+    }
+
+    // The device recorded who activated the floors and for how long.
+    BS2FloorControlStatus* statusObj = NULL;
+    uint32_t numStatus = 0;
+    sdkResult = BS2_GetFloorControlStatus(context, deviceId, &liftID, 1, &statusObj, &numStatus);
+    if (BS_SDK_SUCCESS != sdkResult)
+        return sdkResult;
+
+    for (uint32_t idx = 0; idx < numStatus; idx++)
+        printf("lift : %u, floorIndex : %u, activated : %u, operatorID : %.*s, timeLimitSS : %u\n",
+            statusObj[idx].liftID, statusObj[idx].floorIndex, statusObj[idx].status.activated, BS2_USER_ID_SIZE, statusObj[idx].operatorID, statusObj[idx].timeLimitSS);
+
+    if (statusObj)
+        BS2_ReleaseObject(statusObj);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+void activateFloorByOperator(IntPtr sdkContext, UInt32 deviceID)
+{
+    UInt32 liftID = 1;
+    UInt16[] floorIndexs = { 0, 1 };
+    IntPtr floorIndexObj = Marshal.AllocHGlobal(sizeof(UInt16) * floorIndexs.Length);
+    for (int idx = 0; idx < floorIndexs.Length; idx++)
+        Marshal.WriteInt16(floorIndexObj, idx * sizeof(UInt16), (Int16)floorIndexs[idx]);
+
+    UInt32 timeout = 600;               // seconds. 0: no time limit
+    string operatorID = "admin01";      // user ID of the operator, 1 ~ 32 characters
+
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_ActivateFloorByOperator(sdkContext, deviceID, (byte)BS2FloorFlagEnum.OPERATOR, liftID, floorIndexObj, (byte)floorIndexs.Length, timeout, operatorID);
+    Marshal.FreeHGlobal(floorIndexObj);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    {
+        Console.WriteLine("Got error({0}).", result);
+        return;
+    }
+
+    // The device recorded who activated the floors and for how long.
+    IntPtr liftIDObj = Marshal.AllocHGlobal(sizeof(UInt32));
+    Marshal.WriteInt32(liftIDObj, (Int32)liftID);
+
+    IntPtr statusObj = IntPtr.Zero;
+    UInt32 numStatus = 0;
+    result = (BS2ErrorCode)API.BS2_GetFloorControlStatus(sdkContext, deviceID, liftIDObj, 1, out statusObj, out numStatus);
+    Marshal.FreeHGlobal(liftIDObj);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+        return;
+
+    int structSize = Marshal.SizeOf(typeof(BS2FloorControlStatus));
+    IntPtr curStatusObj = statusObj;
+    for (int idx = 0; idx < numStatus; idx++)
+    {
+        BS2FloorControlStatus item = (BS2FloorControlStatus)Marshal.PtrToStructure(curStatusObj, typeof(BS2FloorControlStatus));
+        Console.WriteLine("lift : {0}, floorIndex : {1}, activated : {2}, operatorID : {3}, timeLimitSS : {4}",
+            item.liftID, item.floorIndex, item.status.activated, Encoding.UTF8.GetString(item.operatorID).TrimEnd('\0'), item.timeLimitSS);
+        curStatusObj = IntPtr.Add(curStatusObj, structSize);
+    }
+
+    if (statusObj != IntPtr.Zero)
+        API.BS2_ReleaseObject(statusObj);
+}
+```
+
+## 함께 보기
+
+[BS2_DeActivateFloorByOperator](bs2_deactivatefloorbyoperator)
+
+[BS2_ReleaseFloorByOperator](bs2_releasefloorbyoperator)
+
+[BS2_GetFloorControlStatus](bs2_getfloorcontrolstatus)
+
+[BS2_GetAllFloorControlStatus](bs2_getallfloorcontrolstatus)
+
+[BS2_SetFloorControlStatusListener](bs2_setfloorcontrolstatuslistener)
+
+[BS2_ActivateFloor](bs2_activatefloor)
+
+[BS2_GetDeviceCapabilities](bs2_getdevicecapabilities)

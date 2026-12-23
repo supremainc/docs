@@ -1,0 +1,101 @@
+# BS2_GetUserDatabaseInfo
+
+장치에 등록된 전체 사용자 정보(사용자 개수, 카드 개수, 지문 개수, 얼굴 개수)를 가져옵니다.
+
+## 함수
+
+```cpp
+#include "BS_API.h"
+
+int BS2_GetUserDatabaseInfo(void* context, BS2_DEVICE_ID deviceId, uint32_t* numUsers, uint32_t* numCards, uint32_t* numFingers, uint32_t* numFaces, IsAcceptableUserID ptrIsAcceptableUserID);
+```
+
+## 파라미터
+
+- [In] `context` : Context
+
+- [In] `deviceId` : 장치 식별자. 슬레이브 장치의 식별자는 사용할 수 없습니다.
+
+- [Out] `numUsers` : 총 사용자 수. 필요하지 않으면 `NULL`을 지정할 수 있습니다.
+
+- [Out] `numCards` : 총 카드 수. 필요하지 않으면 `NULL`을 지정할 수 있습니다.
+
+- [Out] `numFingers` : 총 지문 수. 필요하지 않으면 `NULL`을 지정할 수 있습니다.
+
+- [Out] `numFaces` : 총 얼굴 수. 필요하지 않으면 `NULL`을 지정할 수 있습니다.
+
+- [In] `ptrIsAcceptableUserID` : 집계에 포함할 사용자를 고르는 콜백 함수. `NULL`을 지정하면 모든 사용자를 집계합니다.
+
+## 콜백 함수
+
+```cpp
+typedef int (*IsAcceptableUserID)(const char* uid);
+```
+
+사용자마다 한 번씩 호출됩니다. `uid`는 사용자 식별자이며, 0이 아닌 값을 반환한 사용자만 집계에 포함됩니다.
+
+## 반환 값
+
+성공적으로 수행될 경우 `BS_SDK_SUCCESS`를 반환하고, 에러가 발생할 경우 상응하는 에러 코드를 반환합니다.
+
+- `BS_SDK_ERROR_NULL_POINTER` : `context`가 `NULL`인 경우
+
+- `BS_SDK_ERROR_CANNOT_FIND_DEVICE` : `deviceId`가 알 수 없는 장치인 경우
+
+- `BS_SDK_ERROR_SOCKET_IS_NOT_CONNECTED` : `deviceId`의 장치가 연결되어 있지 않은 경우
+
+- `BS_SDK_ERROR_NOT_SUPPORTED` : `deviceId`에 슬레이브 장치를 지정한 경우
+
+## 샘플 코드
+
+```cpp title='C++'
+int getUserDatabaseInfo(void* context, BS2_DEVICE_ID deviceId)
+{
+    uint32_t numUsers = 0;
+    uint32_t numCards = 0;
+    uint32_t numFingers = 0;
+    uint32_t numFaces = 0;
+
+    // NULL as the last argument: count every user.
+    int sdkResult = BS2_GetUserDatabaseInfo(context, deviceId, &numUsers, &numCards, &numFingers, &numFaces, NULL);
+    if (BS_SDK_SUCCESS != sdkResult)
+    {
+        printf("BS2_GetUserDatabaseInfo call failed: %d\n", sdkResult);
+        return sdkResult;
+    }
+
+    printf("numUsers : %u, numCards : %u, numFingers : %u, numFaces : %u\n", numUsers, numCards, numFingers, numFaces);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+void getUserDatabaseInfo(IntPtr sdkContext, UInt32 deviceID)
+{
+    UInt32 numUsers = 0;
+    UInt32 numCards = 0;
+    UInt32 numFingers = 0;
+    UInt32 numFaces = 0;
+
+    // null as the last argument: count every user.
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_GetUserDatabaseInfo(sdkContext, deviceID, out numUsers, out numCards, out numFingers, out numFaces, null);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    {
+        Console.WriteLine("Got error({0}).", result);
+        return;
+    }
+
+    Console.WriteLine("numUsers : {0}, numCards : {1}, numFingers : {2}, numFaces : {3}", numUsers, numCards, numFingers, numFaces);
+}
+```
+
+## 함께 보기
+
+[BS2_GetUserList](bs2_getuserlist)
+
+[BS2_GetUserInfos](bs2_getuserinfos)
+
+[BS2_GetUserDatas](bs2_getuserdatas)
+
+[BS2_GetUserDatabaseInfoFromDir](bs2_getuserdatabaseinfofromdir)

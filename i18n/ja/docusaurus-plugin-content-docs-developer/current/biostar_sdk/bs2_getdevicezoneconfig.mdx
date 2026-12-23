@@ -1,0 +1,106 @@
+# BS2_GetDeviceZoneConfig
+
+Gets all Ethernet zones configured on the device as one structure. It returns the same information as [BS2_GetAllDeviceZone](bs2_getalldevicezone) in the fixed-size `BS2DeviceZoneConfig`, so [BS2_ReleaseObject](bs2_releaseobject) does not have to be called for the result.
+
+## Supported devices
+
+* BioStation 2 (1.5.0 only)
+
+* BioStation A2 (1.4.0 only)
+
+* BioEntry P2 (1.0.0 only)
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_GetDeviceZoneConfig(void* context, BS2_DEVICE_ID deviceId, BS2DeviceZoneConfig* config);
+```
+
+## Structure
+
+### BS2DeviceZoneConfig
+
+```cpp
+typedef struct {
+    int numOfZones;
+    BS2DeviceZone zone[BS2_MAX_DEVICE_ZONE];
+} BS2DeviceZoneConfig;
+```
+
+1. `numOfZones`
+
+   Number of valid zones in `zone`.
+
+1. `zone`
+
+   List of zones. It holds up to 8 zones (`BS2_MAX_DEVICE_ZONE`). Refer to [BS2DeviceZone](zone_control_api#bs2devicezone) for each item.
+
+## Parameter
+
+- [In] `context` : Context
+
+- [In] `deviceId` : Device identifier
+
+- [Out] `config` : Pointer to the `BS2DeviceZoneConfig` that stores the zones. The caller allocates it.
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned. If there is an error, the corresponding error code will be returned.
+
+`BS_SDK_ERROR_NULL_POINTER` is returned when `context` or `config` is `NULL`.
+
+The other error codes are the same as those of [BS2_GetAllDeviceZone](bs2_getalldevicezone). When an error occurs, the content of `config` is not changed.
+
+## Sample Code
+
+```cpp title='C++'
+int getDeviceZoneConfig(void* context, BS2_DEVICE_ID deviceId)
+{
+    BS2DeviceZoneConfig config;
+    memset(&config, 0x0, sizeof(config));
+
+    int sdkResult = BS2_GetDeviceZoneConfig(context, deviceId, &config);
+    if (BS_SDK_SUCCESS != sdkResult)
+    {
+        printf("BS2_GetDeviceZoneConfig call failed: %d\n", sdkResult);
+        return sdkResult;
+    }
+
+    for (int idx = 0; idx < config.numOfZones && idx < BS2_MAX_DEVICE_ZONE; idx++)
+        printf("zoneID : %u, zoneType : %u, nodeType : %u, enable : %u\n",
+            config.zone[idx].zoneID, config.zone[idx].zoneType, config.zone[idx].nodeType, config.zone[idx].enable);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+void getDeviceZoneConfig(IntPtr sdkContext, UInt32 deviceID)
+{
+    BS2DeviceZoneConfig config;
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_GetDeviceZoneConfig(sdkContext, deviceID, out config);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    {
+        Console.WriteLine("Got error({0}).", result);
+        return;
+    }
+
+    for (int idx = 0; idx < config.numOfZones && idx < config.zone.Length; idx++)
+        Console.WriteLine("zoneID : {0}, zoneType : {1}, nodeType : {2}, enable : {3}",
+            config.zone[idx].zoneID, config.zone[idx].zoneType, config.zone[idx].nodeType, config.zone[idx].enable);
+}
+```
+
+## See Also
+
+[BS2_SetDeviceZoneConfig](bs2_setdevicezoneconfig)
+
+[BS2_GetAllDeviceZone](bs2_getalldevicezone)
+
+[BS2_GetDeviceZone](bs2_getdevicezone)
+
+[BS2_SetDeviceZone](bs2_setdevicezone)
+
+[BS2_RemoveAllDeviceZone](bs2_removealldevicezone)

@@ -2,6 +2,42 @@
 
 SSL통신을 설정합니다
 
+:::info
+
+<Badge only>+ v2.10.0</Badge> `ptrGetRootCaFilePath` 콜백 함수가 반환하는 Root CA 파일은 장치에 Root CA로 전송됩니다. v2.10.0부터 SDK는 이 파일에서 인증서 블록(`-----BEGIN CERTIFICATE-----`부터 `-----END CERTIFICATE-----`까지)만 전송하고 불러옵니다.
+
+- Root CA 파일에는 CA 인증서만 있으면 됩니다. 인증서 블록이 여러 개이면 파일에 있는 순서대로 전송합니다.
+
+- 개인 키, CRL, 인증서 블록 밖의 텍스트 등 인증서가 아닌 내용은 전송하지 않습니다. 개인 키 블록을 제외한 경우에는 SDK 로그에 경고가 기록됩니다.
+
+- 인증서 블록이 하나도 없는 파일은 전송하지 않으며, [BS2_ConnectDevice](bs2_connectdevice)나 [BS2_ConnectDeviceViaIP](bs2_connectdeviceviaip)가 `BS_SDK_ERROR_SSL_INVALID_CERT`를 반환합니다. Root CA 파일은 PEM 형식만 지원하므로 DER(바이너리) 형식의 파일도 같은 에러로 거부됩니다.
+
+- 인증서만 들어 있는 파일은 이전 버전과 동일하게 전송되므로 이미 SSL 통신을 사용 중인 장치에는 영향이 없습니다.
+
+- `ptrGetServerCaFilePath`, `ptrGetServerPrivateKeyFilePath`, `ptrGetPassword` 콜백 함수의 동작은 변경되지 않았습니다. 서버 개인 키는 호스트에서만 사용하며 장치로 전송하지 않습니다.
+
+CA 인증서와 CA 개인 키가 하나의 PEM 파일에 함께 들어 있다면, 아래와 같이 인증서만 추출한 파일을 Root CA 파일로 지정하는 것을 권장합니다.
+
+```bash
+openssl x509 -in ca_bundle.pem -out ca_only.crt
+```
+
+:::
+
+:::caution
+
+<Badge only>+ v2.10.0</Badge> [BS2_SetSSLFipsMode](bs2_setsslfipsmode)로 FIPS 모드를 설정한 Context에서는 `ptrGetServerPrivateKeyFilePath` 콜백 함수가 반환하는 서버 개인 키 파일이 PKCS#8 형식(`-----BEGIN PRIVATE KEY-----` 또는 `-----BEGIN ENCRYPTED PRIVATE KEY-----`)이어야 합니다.
+
+이전 방식으로 암호화된 형식(`-----BEGIN RSA PRIVATE KEY-----` 다음 줄이 `Proc-Type: 4,ENCRYPTED`)은 거부되며 장치 연결이 `BS_SDK_ERROR_SSL_INVALID_KEY`로 실패합니다. 이 경우 아래와 같이 PKCS#8 형식으로 변환하세요. 일반 모드에서는 두 형식을 모두 사용할 수 있습니다.
+
+```bash
+openssl pkcs8 -topk8 -v2 aes-256-cbc -in ssl_server.pem -out ssl_server_pkcs8.pem
+```
+
+:::
+
+v2.10.0부터 적용되는 TLS 버전, cipher suite, 서버 인증서 요건과 TLS 버전 범위 및 FIPS 모드의 설정 시점은 [SSL API](ssl_api#tls-policy)를 참고하세요.
+
 ## 함수
 
 ```cpp
@@ -85,4 +121,16 @@ if (Util.IsYes())
 
 }
 ```
+
+## 함께 보기
+
+[BS2_GetSSLProtocolVersion](bs2_getsslprotocolversion)
+
+[BS2_SetSSLProtocolVersion](bs2_setsslprotocolversion)
+
+[BS2_GetSSLFipsMode](bs2_getsslfipsmode)
+
+[BS2_SetSSLFipsMode](bs2_setsslfipsmode)
+
+[BS2_DisableSSL](bs2_disablessl)
 

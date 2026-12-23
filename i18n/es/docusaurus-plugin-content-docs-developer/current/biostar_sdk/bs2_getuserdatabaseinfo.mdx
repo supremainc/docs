@@ -1,0 +1,101 @@
+# BS2_GetUserDatabaseInfo
+
+Gets the overall user information registered on the device (number of users, cards, fingerprints and faces).
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_GetUserDatabaseInfo(void* context, BS2_DEVICE_ID deviceId, uint32_t* numUsers, uint32_t* numCards, uint32_t* numFingers, uint32_t* numFaces, IsAcceptableUserID ptrIsAcceptableUserID);
+```
+
+## Parameter
+
+- [In] `context` : Context
+
+- [In] `deviceId` : Device identifier. The identifier of a slave device cannot be used.
+
+- [Out] `numUsers` : Total number of users. `NULL` can be specified when it is not needed.
+
+- [Out] `numCards` : Total number of cards. `NULL` can be specified when it is not needed.
+
+- [Out] `numFingers` : Total number of fingerprints. `NULL` can be specified when it is not needed.
+
+- [Out] `numFaces` : Total number of faces. `NULL` can be specified when it is not needed.
+
+- [In] `ptrIsAcceptableUserID` : Callback function that selects the users to count. `NULL` counts every user.
+
+## Callback Function
+
+```cpp
+typedef int (*IsAcceptableUserID)(const char* uid);
+```
+
+It is called once for each user. `uid` is the user identifier, and only the users for which a non-zero value is returned are counted.
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned. If there is an error, the corresponding error code will be returned.
+
+- `BS_SDK_ERROR_NULL_POINTER` : `context` is `NULL`
+
+- `BS_SDK_ERROR_CANNOT_FIND_DEVICE` : `deviceId` is an unknown device
+
+- `BS_SDK_ERROR_SOCKET_IS_NOT_CONNECTED` : the device of `deviceId` is not connected
+
+- `BS_SDK_ERROR_NOT_SUPPORTED` : a slave device is specified as `deviceId`
+
+## Sample Code
+
+```cpp title='C++'
+int getUserDatabaseInfo(void* context, BS2_DEVICE_ID deviceId)
+{
+    uint32_t numUsers = 0;
+    uint32_t numCards = 0;
+    uint32_t numFingers = 0;
+    uint32_t numFaces = 0;
+
+    // NULL as the last argument: count every user.
+    int sdkResult = BS2_GetUserDatabaseInfo(context, deviceId, &numUsers, &numCards, &numFingers, &numFaces, NULL);
+    if (BS_SDK_SUCCESS != sdkResult)
+    {
+        printf("BS2_GetUserDatabaseInfo call failed: %d\n", sdkResult);
+        return sdkResult;
+    }
+
+    printf("numUsers : %u, numCards : %u, numFingers : %u, numFaces : %u\n", numUsers, numCards, numFingers, numFaces);
+
+    return sdkResult;
+}
+```
+
+```csharp title='C#'
+void getUserDatabaseInfo(IntPtr sdkContext, UInt32 deviceID)
+{
+    UInt32 numUsers = 0;
+    UInt32 numCards = 0;
+    UInt32 numFingers = 0;
+    UInt32 numFaces = 0;
+
+    // null as the last argument: count every user.
+    BS2ErrorCode result = (BS2ErrorCode)API.BS2_GetUserDatabaseInfo(sdkContext, deviceID, out numUsers, out numCards, out numFingers, out numFaces, null);
+    if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    {
+        Console.WriteLine("Got error({0}).", result);
+        return;
+    }
+
+    Console.WriteLine("numUsers : {0}, numCards : {1}, numFingers : {2}, numFaces : {3}", numUsers, numCards, numFingers, numFaces);
+}
+```
+
+## See Also
+
+[BS2_GetUserList](bs2_getuserlist)
+
+[BS2_GetUserInfos](bs2_getuserinfos)
+
+[BS2_GetUserDatas](bs2_getuserdatas)
+
+[BS2_GetUserDatabaseInfoFromDir](bs2_getuserdatabaseinfofromdir)
