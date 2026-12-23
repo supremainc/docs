@@ -93,7 +93,7 @@ SDK는 ECDHE 키 교환과 AES-GCM을 사용하는 cipher suite만 허용합니�
 
 ML-KEM을 포함한 그룹은 TLS 1.3의 양자내성 키 교환(ML-KEM, FIPS 203)입니다. SDK는 이 그룹을 타원곡선보다 우선하여 사용하므로, 펌웨어가 이 그룹을 제안하는 장치와의 TLS 세션은 별도의 설정 없이 ML-KEM 키 교환을 사용합니다. 그렇지 않은 장치와의 TLS 세션은 이전과 같이 타원곡선 키 교환(ECDHE)을 사용합니다. 해당하는 장치 모델과 펌웨어 버전은 [장치 호환성](#device-compatibility)을 참고하세요.
 
-이 정책은 SDK가 직접 설정하므로 호스트의 OpenSSL 설정 파일에 영향을 받지 않으며, 정책의 범위를 넓히는 API는 없습니다.
+이 정책은 SDK가 직접 설정하므로 호스트의 OpenSSL 설정 파일의 영향을 받지 않으며, 정책의 범위를 넓히는 API는 없습니다.
 
 장치의 펌웨어가 TLS 1.2 이상과 위 cipher suite 중 하나를 지원하면 이전과 같이 연결됩니다. 그렇지 않은 장치는 연결할 수 없으며, [BS2_ConnectDevice](bs2_connectdevice)나 [BS2_ConnectDeviceViaIP](bs2_connectdeviceviaip)가 `BS_SDK_ERROR_SSL_CANNOT_CONNECT`를 반환합니다.
 

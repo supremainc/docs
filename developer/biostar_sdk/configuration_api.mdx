@@ -2663,7 +2663,7 @@ typedef struct {
 
    :::caution
 
-   장치는 허용되지 않는 값을 거부하지 않고 보정하여 저장하며, 이때도 [BS2_SetFaceConfig](bs2_setfaceconfig)는 `BS_SDK_SUCCESS`를 반환합니다. 정의되지 않은 값, 라이선스가 없는 장치의 2, 슬레이브 장치의 2는 0으로 저장됩니다.
+   장치는 허용되지 않는 값을 거부하지 않고 보정하여 저장하며, 이때도 [BS2_SetFaceConfig](bs2_setfaceconfig)는 `BS_SDK_SUCCESS`를 반환합니다. 정의되지 않은 값, 라이선스가 없는 장치에 설정한 2, 슬레이브 장치에 설정한 2는 0으로 저장됩니다.
 
    설정을 저장한 뒤 [BS2_GetFaceConfig](bs2_getfaceconfig)로 다시 읽어 실제로 적용된 값을 확인하세요. `reAuthPreventionSec`, `mfdMaxFaceCount`도 같습니다.
 
@@ -2673,7 +2673,7 @@ typedef struct {
 
    <Badge only>+ v2.10.0</Badge> **BioStation 3, BioStation 3 Max** 재인증 방지 시간이며 단위는 초(sec)를 사용합니다.
 
-   방금 인증된 사용자는 이 시간 동안 화면에 계속 보이더라도 인증 대상에서 건너뜁니다. 3\~60으로 설정할 수 있으며, 2는 사용 안 함을 의미합니다.
+   방금 인증된 사용자는 이 시간 동안 화면에 계속 보이더라도 인증 대상에서 제외됩니다. 3\~60으로 설정할 수 있으며, 2는 사용 안 함을 의미합니다.
 
    | 정의 | 값 | 설명 |
    | -- | :--: | -- |
