@@ -3,7 +3,7 @@ id: 160
 title: Firmware Version 1.6.0
 ---
 
-# Firmware Version 1.6.0 (Build No. 1.6.0_261125)
+# Firmware Version 1.6.0 (Build No. 1.6.0_261223)
 
 Release<Separator/>2026-12-23
 
@@ -73,10 +73,6 @@ Release<Separator/>2026-12-23
 1. Expanded the maximum number of **Access Groups** that can be assigned per user from 16 to 2048
     - Because the total number of Access Group assignments on a device is limited, not all users can be assigned 2048 Access Groups.
 
-    {/* (BS3FW-2519) DUOX 카드 지원 */}
-1. Added support for **Suprema Card** based on the MIFARE DUOX® chip
-    - For devices already installed, upgrade the firmware and then apply the device certificate in BioStar X v1.0.4 or later to use Suprema Card.
-
     {/* (BS3FW-2358) [BDP-1592] Door Lock/Unlock Control Improvement */}
 1. Improved door control status to accurately display control results and change details in monitoring.
 
@@ -85,9 +81,6 @@ Release<Separator/>2026-12-23
 
     {/* (BS3FW-2235) [BDP-805 관련] osdp_LED 커맨드로 정의되지 않은 값이 내려올 경우 무시하도록 수정필요 - 1.3.0 */}
 1. Improved the device to ignore undefined LED control commands received from a controller.
-
-    {/* (BS3FW-2197) [BSF-2722] ATQ, SAK, ATS 값으로 구분할 수 없는 Elite Config Card 관련 개선 - 1.3.1 */}
-1. Improved recognition of HID Elite Key configuration cards
 
 1. Improved security vulnerabilities
 
@@ -112,8 +105,8 @@ Release<Separator/>2026-12-23
     {/* (BS3FW-2227) Slave로 연결된 장치에 라이선스 적용한 다음 라이선스 적용 장치 reboot시 라이선스 삭제되는 문제 - 1.4.1 */}
 1. Camera QR not working after applying license to a slave device. <Badge>1.4.1</Badge>
 
+    {/* (BS3FW-2600) Slave 장치에서 인증 후 스크린 세이버에 진입할 경우 20초간 모션 감지가 되지 않는 현상 - 1.5.0 */}
+1. 슬레이브 장치에서 인증한 뒤 화면 보호기가 실행되면 약 20초간 모션이 감지되지 않는 문제 <Badge>1.5.0</Badge>
+1. Motion not detected for about 20 seconds when the screen saver starts after authentication on a slave device. <Badge>1.5.0</Badge>
+
 </BugLists>
-
----
-
-MIFARE and MIFARE DUOX are trademarks owned by NXP B.V.
