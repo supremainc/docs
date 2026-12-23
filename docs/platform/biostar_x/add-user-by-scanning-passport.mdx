@@ -44,7 +44,9 @@ description: 신분증을 스캔해 사용자 정보를 자동으로 가져와 �
 
    :::note
 
-   이 메시지는 <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.passportScan' />에서 <Cmd sid='setting.passportScan.face' /> 옵션의 <Cmd sid='setting.passportScan.faceAlwaysConfirm' />을 <Cmd sid='setting.passportScan.faceAsk' />로 설정했을 때 나타납니다. <Cmd sid='setting.passportScan.faceDoNotAsk' />으로 설정하면 이 메시지가 나타나지 않고 바로 얼굴 크리덴셜로 등록됩니다. 단, 신분증 사진이 얼굴 중복 검사를 통과하지 못하면 설정과 관계없이 얼굴 등록 창이 나타납니다. 자세한 내용은 <DocLink inner='#duplicate-check' />를 참고하세요.
+   * 이 메시지는 <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.passportScan' />에서 <Cmd sid='setting.passportScan.face' /> 옵션의 <Cmd sid='setting.passportScan.faceAlwaysConfirm' />을 <Cmd sid='setting.passportScan.faceAsk' />로 설정했을 때 나타납니다. <Cmd sid='setting.passportScan.faceDoNotAsk' />으로 설정하면 이 메시지가 나타나지 않고 바로 얼굴 크리덴셜로 등록됩니다. 단, 신분증 사진이 얼굴 중복 검사를 통과하지 못하면 설정과 관계없이 얼굴 등록 창이 나타납니다. 자세한 내용은 <DocLink inner='#duplicate-check' />를 참고하세요.
+
+   * 신분증 사진의 품질이 낮으면 얼굴 크리덴셜이 등록되지 않습니다. 자세한 내용은 <DocLink inner='#face-quality' />를 참고하세요.
 
    :::
 
@@ -72,7 +74,9 @@ description: 신분증을 스캔해 사용자 정보를 자동으로 가져와 �
 
    :::note
 
-   이 메시지는 <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.passportScan' />에서 <Cmd sid='setting.passportScan.face' /> 옵션의 <Cmd sid='setting.passportScan.faceAlwaysConfirm' />을 <Cmd sid='setting.passportScan.faceAsk' />로 설정했을 때 나타납니다. <Cmd sid='setting.passportScan.faceDoNotAsk' />으로 설정하면 이 메시지가 나타나지 않고 바로 얼굴 크리덴셜로 등록됩니다. 단, 신분증 사진이 얼굴 중복 검사를 통과하지 못하면 설정과 관계없이 얼굴 등록 창이 나타납니다. 자세한 내용은 <DocLink inner='#duplicate-check' />를 참고하세요.
+   * 이 메시지는 <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.passportScan' />에서 <Cmd sid='setting.passportScan.face' /> 옵션의 <Cmd sid='setting.passportScan.faceAlwaysConfirm' />을 <Cmd sid='setting.passportScan.faceAsk' />로 설정했을 때 나타납니다. <Cmd sid='setting.passportScan.faceDoNotAsk' />으로 설정하면 이 메시지가 나타나지 않고 바로 얼굴 크리덴셜로 등록됩니다. 단, 신분증 사진이 얼굴 중복 검사를 통과하지 못하면 설정과 관계없이 얼굴 등록 창이 나타납니다. 자세한 내용은 <DocLink inner='#duplicate-check' />를 참고하세요.
+
+   * 신분증 사진의 품질이 낮으면 얼굴 크리덴셜이 등록되지 않습니다. 자세한 내용은 <DocLink inner='#face-quality' />를 참고하세요.
 
    :::
 
@@ -125,6 +129,14 @@ description: 신분증을 스캔해 사용자 정보를 자동으로 가져와 �
 <Cmd sid='button.recognizePassport' product='2' /> 버튼을 클릭하면 <Cmd sid='user.passportScan.scanning.title' product='2' /> 안내부터 자동 인식을 다시 시작합니다.
 
 :::
+
+### 얼굴 등록 실패 {/* #face-quality */}
+
+신분증 사진의 품질이 기준보다 낮으면 <Cmd sid='user.passportScanFaceQualityTitle' /> 창이 나타나고 얼굴 크리덴셜은 등록되지 않습니다. 이름과 프로필 이미지 등 나머지 정보는 입력된 상태로 유지됩니다. 다음 방법 중 하나로 얼굴을 등록하세요.
+
+* **다른 방법으로 등록(권장)**: 장치로 얼굴을 스캔하거나 다른 사진을 업로드하세요. 자세한 내용은 <DocLink docId='platform/biostar_x/enroll-credential-face' />를 참고하세요.
+
+* **품질 기준을 낮춰 다시 스캔**: <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.passportScan' />에서 <Cmd sid='setting.passportScan.faceQuality' />을 <Cmd sid='setting.passportScan.faceQualityLow' />으로 설정한 후 신분증을 다시 스캔하세요. 단, 인증 성공률이 낮아질 수 있습니다.
 
 ### 스캐너 연결 오류
 
