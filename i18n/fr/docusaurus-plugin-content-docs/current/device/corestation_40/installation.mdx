@@ -1,0 +1,121 @@
+---
+id: installation
+title: Installation
+description: Fournit l’ensemble du processus ainsi que des exemples de connexion nécessaires à l’installation du produit.
+keywords:
+  - Installation
+  - CoreStation
+  - Equipement
+---
+
+import InstallationBracketNotes from '../../common/_installation-bracket-notes.mdx';
+
+Fournit les procédures d’installation complètes et des exemples de raccordement requis pour l’appareil.
+
+## Fixation du produit
+
+1. Fixez l’entretoise à l’aide des vis de fixation à l’emplacement où le produit sera monté.
+
+2. Serrez le produit sur l’entretoise fixée à l’aide des vis de fixation.
+
+   <Image src='/img/device/device-fix-cs40.png' className='none' width={400} alone />
+
+3. Retirez le film de prévention des décharges fixé à la batterie RTC.
+
+   <Image src='/img/device/device-remove-film-cs40.png' className='none' width={300} alone />
+
+:::info
+
+* La batterie RTC (Real Time Clock) sert à maintenir l’heure exacte même lorsque l’alimentation du produit est coupée.
+
+* La capacité de la batterie RTC est de 226 mAh, et la durée de vie prévue peut varier en fonction de l’environnement d’installation et du mode d’utilisation. Lors du remplacement de la batterie RTC, veuillez utiliser une CR2032.
+
+:::
+
+{/* ## 전원 연결 */}
+import PowerConnection from "../../common/_device-power-connection.mdx";
+
+<PowerConnection />
+
+<PageBreak />
+
+{/* ## 네트워크 연결 */}
+import NetworkConnection from "../../common/_device-network-connection.mdx";
+
+<NetworkConnection />
+
+<PageBreak />
+
+## Connexion RS-485
+
+Ce produit prend en charge cinq ports RS-485, et un seul port RS-485 peut connecter jusqu’à 31 appareils.
+
+<Image src='/img/device/installation-rs485-connection-cs40.png' width='70%' className='none' />
+
+:::info
+
+* Le nombre total d’appareils RS-485 connectés au produit ne doit pas dépasser 64.
+
+* Utilisez des câbles RS-485 AWG26 ou d’une section supérieure, et tout le câblage doit être conforme aux normes ANSI/NFPA 70.
+
+* Utilisez une paire torsadée AWG24 d’une longueur maximale de 1,2 km pour le câble RS-485.
+
+* Il est recommandé d’utiliser des câbles RS-485 avec une impédance caractéristique de 120 Ω.
+
+* Connectez des résistances de terminaison (120 Ω) aux deux extrémités de la connexion RS-485 en chaîne. Si la connexion est effectuée au milieu de la ligne, le niveau du signal diminue et les performances de communication se dégradent. Veillez à la raccorder aux deux extrémités du chaînage. Réglez l’interrupteur de la résistance de terminaison de ce produit sur ON.
+
+:::
+
+<PageBreak />
+
+{/* ## 릴레이 연결 */}
+import RelayConnectioin from "../../common/_device-indoor-module-relay-connection.mdx";
+
+<RelayConnectioin />
+
+<PageBreak />
+
+{/* ## Wiegand 연결 */}
+import WiegandConnection from "../../common/_device-wiegand-connection.mdx";
+
+<WiegandConnection />
+
+<PageBreak />
+
+## Contact de porte et bouton de sortie
+
+Les bornes SUPERVISED INPUT 0 ~ 7 peuvent être configurées pour être utilisées comme entrées générales ou comme entrées supervisées.
+
+<Image src='/img/device/installation-door-senser-rte-connection-cs40.png' width='50%' className='none' />
+
+<PageBreak />
+
+{/* ## AUX 입력 연결 */}
+import AuxConnection from "../../common/_device-aux-connection.mdx";
+
+<AuxConnection />
+
+<PageBreak />
+
+## Installation du boîtier {/* #install-enclosure */}
+
+Pour une protection physique et électrique, le produit peut être installé à l’intérieur du boîtier (ENCR-10). Le boîtier comprend une carte LED d’état d’alimentation, une carte de distribution d’alimentation, une alimentation et un contact d’autoprotection. Le boîtier est vendu séparément.
+
+{/* ## cs40 함체 설치 */}
+import Installenclosurecs40 from "../../common/_device-install-enclosure-cs40.mdx";
+
+<Installenclosurecs40 />
+
+<PageBreak />
+
+{/* ## 네트워크 설정 초기화 */}
+import Resetnetwork from "../../common/_cs-device-reset-network-settings.mdx";
+
+<Resetnetwork />
+
+<PageBreak />
+
+{/* ## 공장 초기화 {/* #factory-reset} \*/}
+import FactoryReset from "../../common/_cs-fatory-reset.mdx";
+
+<FactoryReset />

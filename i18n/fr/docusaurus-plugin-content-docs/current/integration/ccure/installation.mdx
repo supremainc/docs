@@ -1,0 +1,572 @@
+---
+id: installation
+title: Installation de l’intégration Suprema - C•CURE
+description: Fournit des instructions complètes pour installer et configurer l’intégration Suprema - C•CURE, y compris la configuration du serveur et du client, les exigences de ports et la synchronisation des utilisateurs.
+keywords:
+  - Installation
+  - Paramètres
+  - Intégration C•CURE
+---
+
+## Prérequis
+
+- Software House C•CURE 9000 (version 2.90, 3.0, 3.10)
+
+- Suprema BioStar 2 (version 2.9.0 ou ultérieure)
+
+:::info
+
+Vous devez installer le serveur BioStar 2 et le serveur C•CURE 9000 sur la MÊME machine.
+
+:::
+
+## Considérations
+
+- Pour obtenir des instructions spécifiques sur l’installation et la configuration de C•CURE 9000 ou de BioStar 2, veuillez vous reporter au manuel d’installation de chacune de ces plateformes.
+
+- Si vous utilisez MS SQL 2014 Express (une version plus récente est préférable), installez le Service Pack 2 en vous reportant à la page web suivante.
+
+  > https://www.microsoft.com/en-us/download/details.aspx?id=53168
+
+- Veuillez garder à l’esprit qu’en raison de considérations de sécurité, cette intégration ne prend pas en charge HTTP, uniquement HTTPS (via TLS 1.2) ; assurez-vous donc que votre BioStar 2 est configuré pour n’utiliser que HTTPS.
+
+- Les valeurs par défaut des ports utilisés sont les suivantes. Si un autre programme utilise le même port, les prérequis ou cette intégration peuvent ne pas fonctionner correctement.
+
+  - Intégration Suprema - C•CURE
+
+    <div className='overflow-x cols3--20-20-60'>
+     | Type | Port | Description |
+     | :--: | :--: | -- |
+     | Port | 7733 | HTTPS via TLS 1.2 |
+     | Port | 51211 | Appareils Suprema |
+     </div>
+
+  - Service back-end de Suprema BioStar 2
+
+    <div className='overflow-x cols3--20-20-60'>
+     | Type | Port | Description |
+     | :--: | :--: | -- |
+     | Port | 443 | HTTPS sur TLS 1.2 |
+     | Port | 3312 | Lorsque le schéma MariaDB est utilisé. |
+     | Port | 9002 | WebSocket |
+     </div>
+
+  - C•CURE 9000 v2.9 ou v3.0
+
+    <div className='overflow-x cols3--20-20-60'>
+     | Type | Port | Description |
+     | :--: | :--: | -- |
+     | Port | 161 | Pour collecter et organiser des informations sur les appareils. |
+     | Port | 2901/2 | Port d’écoute GCM iSTAR Ultra G2 pour une connexion chiffrée SSL IP-ACM2 avec certificat/clé par défaut. |
+     | Port | 28014 | Port de livraison des certificats signés TLS 1.3. iSTAR Ultra G2 ouvre le port. L’hôte fournit les certificats signés. |
+     </div>
+
+  - Microsoft SQL Server
+    <div className='overflow-x cols3--20-20-60'>
+     | Type | Port | Description |
+     | :--: | :--: | -- |
+     | Port | 1433 | Ou selon la configuration. |
+     </div>
+
+- Les données sont transférées sous TLS 1.2 avec des certificats privés. Les données sensibles (utilisateurs, mots de passe, configurations), en plus du chiffrement au niveau de la couche de transport, sont stockées chiffrées.
+
+- Avant le démarrage de l’installation, veuillez vous ASSURER que MS SQL est configuré pour :
+
+  - Autoriser les connexions IP sur le port souhaité (1433 par défaut), depuis l’adresse IP souhaitée (es), comme illustré dans les images suivantes.
+
+    <Image src='/img/integration/ccure/tcp-ip-properties1.png' alone />
+
+    <Image src='/img/integration/ccure/tcp-ip-properties2.png' alone />
+
+   :::info
+
+   Un redémarrage du PC peut être nécessaire pour que les nouveaux paramètres prennent effet dans MS SQL.
+
+   :::
+
+- Autoriser l’authentification SQL :
+
+  - Dans SQL Server Management Studio : Object Explorer, faites un clic droit sur **Server** → **Properties** → **Security** → sélectionnez **SQL Server and Windows Authentication mode** → **Apply**.
+
+    <div className='grid-container'>
+     <Image src='/img/integration/ccure/allow-sql-authentication1.png' alone />
+     <Image src='/img/integration/ccure/allow-sql-authentication2.png' alone />
+     </div>
+
+  - L’authentification Windows et l’authentification SQL (locale et basée sur un domaine) sont prises en charge pour cette intégration.
+
+  - Pour l’authentification Windows, veuillez noter que le compte utilisateur Windows actuel (sur lequel l’intégration a été installée) doit disposer des droits d’accès aux bases de données C•CURE, que l’utilisateur soit local ou de domaine. Sinon, le CT d’intégration ne pourra pas se connecter.
+
+  - Veuillez tenir compte des configurations spécifiques de la base de données lors d’une intégration avec Active Directory. En cas de problème de connexion à la base de données, veuillez ouvrir un ticket afin de demander l’assistance technique.
+
+## Procédure d’installation
+
+La précédente version BASIC de cette intégration n’est plus prise en charge. Actuellement, seule la version ADVANCED est prise en charge ; un programme d’installation spécifique vous sera fourni selon la version d’intégration avec laquelle vous souhaitez travailler.
+
+Ce guide concerne la version ADVANCED.
+
+### Installer l’intégration serveur
+
+:::info
+
+Les services CrossFire peuvent être complètement arrêtés avant de commencer cette installation, puis redémarrés une fois celle-ci terminée.
+
+:::
+
+1. Double-cliquez sur le programme d’installation (Suprema-CCURE_Integration-v2.x.exe).
+
+   <Image src='/img/integration/ccure/install-server1.png' width={400} alone />
+
+2. Tout d’abord, choisissez la version que vous allez installer :
+
+   <Image src='/img/integration/ccure/install-server2.png' width={400} alone />
+
+3. Cochez l’option **Server**, puis cliquez sur **Install** ; cela vous permettra de lancer le processus d’installation de l’intégration serveur.
+
+   <Image src='/img/integration/ccure/install-server3.png' width={400} alone />
+
+   :::info
+
+   Comme il s’agit d’un installateur stub, vous devez savoir qu’une connexion Internet permanente DOIT être disponible.
+
+   :::
+
+4. Une fois le téléchargement terminé, l’écran suivant s’affiche. Sélectionnez une langue, puis cliquez sur **OK**.
+
+   <Image src='/img/integration/ccure/install-server4.png' width={350} alone />
+
+5. L’assistant vous guidera tout au long du processus d’installation.
+
+   <Image src='/img/integration/ccure/install-server5.png' alone />
+
+6. Pour poursuivre l’installation, acceptez le contrat de licence, puis cliquez sur **Next**.
+
+7. Vous verrez le programme d’installation exécuter le processus d’installation.
+
+   <Image src='/img/integration/ccure/install-server6.png' alone />
+
+8. L’installateur de l’intégration peut afficher quelques fenêtres CMD tout en affichant le message d’installation :
+
+   <Image src='/img/integration/ccure/install-server7.png' alone />
+
+9. Une fois l’installation terminée, l’écran de configuration s’affiche.
+
+   <Image src='/img/integration/ccure/install-server8.png' alone />
+
+10. Un redémarrage du système peut être nécessaire après l’installation.
+
+### Installer l’intégration client
+
+:::info
+
+Toutes les instances d’Administrator Workstation et de Monitoring Station doivent être fermées avant de commencer cette installation.
+
+:::
+
+1. Double-cliquez sur le programme d’installation (Suprema-CCURE_Integration-v2.x.exe).
+
+   <Image src='/img/integration/ccure/install-server1.png' width={400} alone />
+
+2. Tout d’abord, choisissez la version que vous allez installer :
+
+   <Image src='/img/integration/ccure/install-server2.png' width={400} alone />
+
+3. Cochez l’option **Client**, puis cliquez sur Install ; vous pourrez ainsi démarrer le processus d’installation de l’intégration client.
+
+   <Image src='/img/integration/ccure/install-client3.png' width={400} alone />
+
+   :::info
+
+   Comme il s’agit d’un installateur stub, vous devez savoir qu’une connexion Internet permanente DOIT être disponible.
+
+   :::
+
+4. Une fois le téléchargement terminé, l’écran suivant s’affiche. Sélectionnez une langue, puis cliquez sur **OK**.
+
+   <Image src='/img/integration/ccure/install-server4.png' width={350} alone />
+
+5. L’assistant vous guidera tout au long du processus d’installation.
+
+   <Image src='/img/integration/ccure/install-client5.png' alone />
+
+6. Pour poursuivre l’installation, acceptez le contrat de licence, puis cliquez sur **Next**.
+
+7. L’installateur de l’intégration peut afficher quelques fenêtres CMD tout en affichant le message d’installation :
+
+   <Image src='/img/integration/ccure/install-server7.png' alone />
+
+8. Fermez la fenêtre une fois l’installation terminée.
+
+:::info
+
+- Vous DEVEZ vous assurer que le PC dispose d’un accès Internet tout au long de l’installation.
+
+- Assurez-vous de désactiver l’antivirus pendant l’installation, car il bloque parfois le processus d’installation.
+
+- Le programme d’installation du serveur d’intégration Suprema - C•CURE doit être installé sur le même PC que le serveur C•CURE et le serveur BioStar 2.
+
+:::
+
+## Connexion
+
+Le Suprema - C•CURE Integration Configuration Tool est un outil web auquel vous pouvez accéder depuis n’importe où sur votre réseau, tant que vous avez accès à la machine sur laquelle il a été installé.
+
+Via cet outil de configuration, vous pouvez ajuster de nombreux paramètres de l’intégration.
+
+## Premier démarrage
+
+1. Lancez votre navigateur web.
+
+   Nous recommandons les navigateurs Brave Browser, Microsoft Edge ou Google Chrome.
+
+2. Le Suprema - C•CURE Integration Configuration Tool est accessible via :
+
+   > https:\//BioStar 2_server_IP_or_Domain_Name:PORT/modules/SupremaCCURE/index.html
+
+   Le PORT doit être identique à celui de la configuration du serveur BioStar 2. Vous pouvez trouver le port approprié en vérifiant l’application **BioStar 2 Settings** dans le menu Démarrer du PC sur lequel vous avez installé à la fois le serveur C•CURE 9000 et le serveur BioStar 2.
+
+   > https://127.0.0.1:443/modules/SupremaCCURE/index.html
+
+   :::info
+
+   Vous avez des difficultés à trouver l’adresse IP ou le nom de domaine ? Veuillez vous reporter à la section Dépannage.
+
+   :::
+
+3. Vous devez vous connecter avec les identifiants de l’administrateur Suprema ; l’ID du compte administrateur est _admin_ et le mot de passe est celui que vous avez configuré lors de l’installation du serveur BioStar 2.
+
+4. Lors de votre première connexion, vous pouvez voir l’avertissement « _Not secure_ » à l’écran ; cela est dû à l’utilisation de certificats privés (auto-signés). Veuillez cliquer sur **OK** et vous verrez l’écran de connexion suivant.
+
+   <Image src='/img/integration/ccure/first-run1.png' width={400} alone />
+
+   Si, juste après l’affichage de l’écran précédent, l’avis suivant apparaît :
+
+   <Image src='/img/integration/ccure/first-run2.png' width={400} alone />
+
+   Veuillez consulter la section de dépannage : que faire lorsque l’avis **Service Not running** s’affiche dans l’Integration CT.
+
+5. Lors du premier démarrage, ou lorsque vous ne disposez pas d’une licence valide dans le système, vous verrez l’avis suivant s’afficher à l’écran :
+
+   <Image src='/img/integration/ccure/first-run3.png' width={400} alone />
+
+6. L’outil de configuration de l’intégration affichera un message d’avertissement indiquant que vous devez aller dans **System Settings**.
+
+7. Une fois dans **System Settings**, vous pourrez activer vos licence(s).
+
+## Menu principal
+
+Le menu suivant s’affichera :
+
+<Image src='/img/integration/ccure/main-menu.png' width={600} alone />
+
+### Ajout d’appareils
+
+Après avoir effectué les connexions physiques entre votre contrôleur iStar et les appareils Suprema, vous pouvez ajouter les appareils à la plateforme à l’aide du menu ADD DEVICES de l’outil de configuration de l’intégration Suprema - C•CURE.
+
+<Image src='/img/integration/ccure/main-ico-devices.png' width={140} alone />
+
+Permet d’ajouter ou de supprimer de nouveaux appareils dans le système. Une fois sélectionné, cliquez sur le bouton **Add/Update**. Les appareils actuellement ajoutés apparaîtront dans la colonne de gauche (le cas échéant).
+
+<Image src='/img/integration/ccure/adding-devices1.png' width={400} alone />
+
+Juste à côté de l’icône de l’appareil, vous verrez l’état de l’appareil : en vert, l’appareil est en ligne et fonctionne correctement ; en rouge, l’appareil n’est pas en ligne.
+
+Vous verrez également le Device ID, le modèle spécifique et le nom sous lequel il a été enregistré.
+
+Si vous souhaitez ajouter d’autres appareils, vous pouvez vous référer à la colonne à droite de votre écran :
+
+<Image src='/img/integration/ccure/adding-devices2.png' width={400} alone />
+
+Après avoir cliqué sur le bouton **Search**.
+
+<Image src='/img/integration/ccure/adding-devices3.png' width={400} alone />
+
+Les résultats peuvent s’afficher comme illustré dans l’image suivante.
+
+<Image src='/img/integration/ccure/adding-devices4.png' width={500} alone />
+
+Veuillez sélectionner les appareils que vous souhaitez ajouter à la plateforme, puis cliquez sur le bouton **Add Devices** pour effectuer l’action.
+
+Désormais, le Normal Search effectuera une recherche UDP des appareils Suprema sur votre réseau, tandis que l’Advanced Search :
+
+<Image src='/img/integration/ccure/adding-devices5.png' width={400} alone />
+
+Effectuera une recherche TCP vers une paire spécifique d’adresse IP et de port, afin de localiser un appareil à la fois.
+
+<Image src='/img/integration/ccure/adding-devices3.png' width={400} alone />
+
+Les résultats s’afficheront à l’écran.
+
+<Image src='/img/integration/ccure/adding-devices6.png' width={400} alone />
+
+De la même manière que dans le cas précédent avec le Normal Search, une fois que vous avez sélectionné au moins un appareil, le bouton **Add Devices** s’activera et vous permettra d’effectuer l’action.
+
+Après avoir ajouté au moins un appareil, et à condition que les appareils ajoutés soient correctement configurés avec le panneau iStar, vous pourrez ajouter des données biométriques aux utilisateurs depuis C•CURE 9000 v2.90, v3.0, v3.10.
+
+:::info
+
+- Veuillez noter que vos appareils Suprema doivent être correctement licenciés avant de les ajouter à l’intégration. S’ils ne sont pas sous licence, vous ne pourrez pas les ajouter ni travailler avec eux.
+
+- Si vous avez des questions concernant les licences d’appareils, veuillez vous reporter à la section QnA à la fin de ce document.
+
+:::
+
+## Opérations en masse avec l’intégration Suprema - C•CURE
+
+Ces opérations sont disponibles pour vous simplifier la tâche et vous permettre de démarrer avec l’intégration si vous disposez d’un système comportant déjà un certain nombre d’utilisateurs et d’identifiants dans C•CURE.
+
+### Synchronisation des utilisateurs
+
+Le menu _Users_ est disponible dans le menu principal de l’outil de configuration de l’intégration :
+
+<Image src='/img/integration/ccure/main-ico-users.png' width={140} alone />
+
+Vous pouvez utiliser cette fonctionnalité pour synchroniser en lot tous les utilisateurs de CCURE 9000 vers les appareils Suprema ; une fois que vous cliquez sur le menu, vous verrez ce qui suit :
+
+<Image src='/img/integration/ccure/users-sync1.png' width={800} alone />
+
+Les options disponibles :
+
+<Image src='/img/integration/ccure/users-sync-select-all.png' className='none' alone />
+
+Cela vous permettra de sélectionner TOUS les utilisateurs ou, si vous cliquez sur le bouton bascule **All**, il passera à :
+
+<Image src='/img/integration/ccure/users-sync-select-page.png' className='none' alone />
+
+Autrement dit, pour sélectionner tous les utilisateurs de la page _actuelle_ ; cela dépendra du fait que vous avez configuré l’interface pour afficher 10, 25, 50 ou 100 entrées à la fois, comme indiqué dans l’image suivante :
+
+<Image src='/img/integration/ccure/users-sync2.png' alone />
+
+Quelle que soit l’option sélectionnée, une fois que vous cliquez sur le bouton **Select**, les enregistrements d’utilisateurs seront automatiquement sélectionnés, et **Selected User records** indiquera automatiquement combien d’utilisateurs ont déjà été sélectionnés :
+
+<Image src='/img/integration/ccure/users-sync3.png' alone />
+
+Après avoir sélectionné le nombre d’utilisateurs que vous souhaitez synchroniser en masse, cliquez sur le bouton <Image src='/img/menus/ico-sync.png' ico alone /> ; l’avis suivant s’affichera.
+
+<Image src='/img/integration/ccure/users-sync4.png' width={400} alone />
+
+Une fois le processus terminé, vous verrez un avis du type :
+
+<Image src='/img/integration/ccure/users-sync5.png' width={400} alone />
+
+Il vous communiquera les résultats de l’opération, en affichant également le nombre d’utilisateurs traités avec succès ; et, en cas d’erreur pour certains utilisateurs, le rapport vous permettra aussi de télécharger une liste des utilisateurs en erreur afin de faciliter le dépannage.
+
+Les options suivantes :
+
+<Image src='/img/integration/ccure/users-sync6.png' className='none' alone />
+
+La première option, comme son nom l’indique, vous permet d’effectuer une segmentation automatique des utilisateurs en fonction des autorisations C•CURE ; lorsque vous cliquez pour activer l’option, l’avis suivant s’affichera :
+
+<Image src='/img/integration/ccure/users-sync7.png' width={400} alone />
+
+Un guide est inclus via le lien <Cmd>ce GUIDE de configuration</Cmd> fourni. Par conséquent, veillez à lire attentivement ce guide avant d’appliquer cette modification au processus de synchronisation des utilisateurs vers les appareils.
+
+La deuxième option, comme partiellement abordée dans la section précédente, vous permettra d’utiliser les images du personnel C•CURE pour le pré-enrôlement d’identifiants faciaux.
+
+Dans ce menu, l’option s’activera et vous permettra d’exécuter cette fonctionnalité à la demande.
+
+Ensuite, suivez la même procédure expliquée précédemment pour sélectionner les utilisateurs que vous souhaitez inclure dans le processus, puis cliquez sur le bouton <Image src='/img/menus/ico-facial-pre-enrollment.png' ico alone /> ; veuillez noter que seuls les utilisateurs ayant une image de profil dans C•CURE seront traités.
+
+L’avis suivant s’affichera en vous demandant de confirmer avant de continuer :
+
+<Image src='/img/integration/ccure/users-sync8.png' width={400} alone />
+
+Comme pour la fonctionnalité précédente, ce processus se terminera par un rapport :
+
+<Image src='/img/integration/ccure/users-sync9.png' width={400} alone />
+
+:::info
+
+Veuillez garder à l’esprit qu’avant de lancer cette option, vous devez synchroniser les utilisateurs. Sauf si vous êtes certain que les utilisateurs sélectionnés ont déjà été synchronisés vers les appareils Suprema.
+
+:::
+
+L’interface graphique vous indiquera combien d’utilisateurs ont été récupérés depuis CCURE, par exemple :
+
+<Image src='/img/integration/ccure/users-sync10.png' alone />
+
+Veuillez garder à l’esprit que le nombre affiché ici peut différer du nombre d’utilisateurs affiché dans C•CURE, car l’intégration ne récupérera que les utilisateurs qui sont :
+
+- Non désactivé.
+
+- Avoir au moins **UN** identifiant actif, c.-à-d. un identifiant dont le statut n’est pas défini sur perdu, expiré, désactivé, révoqué, etc.
+
+### Pré-enrôlement
+
+Le menu _Pre-Enrollment_ est disponible dans l’Integration Configuration Tool :
+
+<Image src='/img/integration/ccure/main-ico-pre-enrollment.png' width={140} alone />
+
+Les données affichées dans cette boîte de dialogue vous permettent de sélectionner des utilisateurs et de leur envoyer un e-mail, individuellement ou en masse, afin d’activer le pré-enrôlement de la biométrie faciale depuis leurs appareils mobiles.
+
+<Image src='/img/integration/ccure/user-available-pre-enrollment1.png' width={800} alone />
+
+Veuillez noter que, même si vous sélectionnez un utilisateur, si le ou les utilisateur(s) sélectionnés n’ont pas d’adresse e-mail déjà définie dans leur profil, ils ne seront pas inclus dans le processus.
+
+Cette fonctionnalité vérifie également que tous les paramètres prérequis nécessaires ont déjà été configurés ; si ce n’est pas le cas, elle affiche une fenêtre de retour d’information indiquant ce qu’il reste à configurer avant d’envoyer les liens de pré-enrôlement, par exemple :
+
+<Image src='/img/integration/ccure/user-available-pre-enrollment2.png' width={400} alone />
+
+Grâce à ce retour, vous pouvez vous rendre au paramètre concerné et corriger votre configuration. Une fois cela fait, vous pouvez sélectionner de nouveau le bouton <Image src='/img/menus/ico-send-pre-enrollment-link.png' ico alone /> et le processus se déroulera correctement.
+
+Une fois le processus terminé, vous pourrez recevoir un e-mail similaire à celui présenté ci-dessous :
+
+<Image src='/img/integration/ccure/user-available-pre-enrollment3.png' alone />
+
+Vous devez suivre les instructions fournies à l’URL indiquée dans le message e-mail ; une fois l’opération terminée, votre identifiant facial pré-enrôlé sera prêt dès la première fois que vous vous présenterez devant un appareil Suprema pris en charge.
+
+## Autres paramètres disponibles pour la configuration
+
+Après avoir cliqué sur le menu Configuration :
+
+<Image src='/img/integration/ccure/main-ico-configuration.png' width={140} alone />
+
+Les paramètres suivants s’affichent :
+
+<Image src='/img/integration/ccure/configuration-main.png' width={600} alone />
+
+### Formats des cartes
+
+<Image src='/img/integration/ccure/card-format.png' width={500} alone />
+
+- Permet de configurer un Facility Code global.
+
+- Sélectionnez et définissez les formats Wiegand afin de configurer l’interface entre le panneau iStar et les appareils Suprema.
+
+- Veuillez noter que si votre site possède plus d’un Facility Code, chacune des cartes sous l’onglet Credentials dans la Personnel View DOIT avoir son propre Facility Code. Dans le cas contraire, la synchronisation peut se comporter de manière inattendue.
+
+### Cloud
+
+<Image src='/img/integration/ccure/cloud1.png' width={600} alone />
+
+Permet de valider une licence Suprema AC afin de pouvoir utiliser les fonctionnalités de Suprema Cloud.
+
+<Image src='/img/integration/ccure/cloud2.png' width={600} alone />
+
+Une fois la licence validée, vous pourrez configurer un nom de sous-domaine pour votre serveur.
+
+### SMTP
+
+Vous permet de configurer l’accès SMTP pour votre serveur afin d’utiliser la fonctionnalité de pré-enrôlement (individuelle et en masse).
+
+<Image src='/img/integration/ccure/smtp1.png' width={600} alone />
+
+Elle vous permet également de personnaliser l’e-mail qui sera envoyé à vos clients ou utilisateurs.
+
+<Image src='/img/integration/ccure/smtp2.png' width={600} alone />
+
+### Enrôlement et privilèges
+
+Ce menu vous permet de créer des filtres pour les appareils d’enrôlement disponibles pour des opérateurs spécifiques, selon les privilèges qui leur sont attribués.
+
+Par conséquent, si l’opérateur connecté à C•CURE ne dispose d’aucun privilège requis pour l’enrôlement biométrique, aucun appareil ne s’affichera comme disponible pour enrôler les données biométriques des utilisateurs.
+
+<Image src='/img/integration/ccure/enrollment-privileges.png' width={800} alone />
+
+### QR visiteur
+
+Ce menu vous permet d’utiliser le QR visiteur C•CURE comme identifiant de contrôle d’accès. Autrement dit, lorsque vous créez un utilisateur visiteur dans C•CURE Portal et envoyez le QR visiteur pour chaque visite que vous prévoyez d’accueillir sur votre site, cette intégration se chargera de générer les identifiants appropriés avec la durée de validité exacte que vous avez sélectionnée pour la période de visite.
+
+:::info
+
+Les appareils Suprema nécessitent une validation de licence pour activer cette fonctionnalité.
+
+:::
+
+<Image src='/img/integration/ccure/visitor-qr.png' width={800} alone />
+
+### Paramètres système
+
+Vous disposez de deux options pour accéder aux paramètres système. La première, et la plus directe, consiste à aller dans le menu de la barre de navigation supérieure <Image src='/img/menus/ico-system-settings.png' ico alone />. La seconde consiste à accéder d’abord à Configuration depuis le menu principal :
+
+<Image src='/img/integration/ccure/system-settings1.png' className='none' width={500} alone />
+
+Une fois dans les paramètres système, vous pouvez configurer ce qui suit :
+
+- Une licence valide.
+
+- Les identifiants Suprema (nom d’utilisateur et mot de passe).
+
+- Les identifiants de connexion C•CURE 9000.
+
+- Autres paramètres.
+
+Avant d’appliquer la licence, tous les paramètres seront désactivés jusqu’à ce que vous validiez la licence.
+
+<Image src='/img/integration/ccure/system-settings2.png' width={800} alone />
+
+Avec la licence _Advanced_, vous aurez la possibilité d’activer votre licence hors ligne. Si vous disposez d’une licence Basic, l’activation sera effectuée uniquement en ligne.
+
+Comme vous pouvez le voir sur l’image précédente, avec une licence Advanced vous disposerez également de la fonctionnalité de validation hors ligne des licences des appareils.
+
+Dans ce menu, vous verrez également :
+
+<Image src='/img/integration/ccure/system-settings3.png' width={600} alone />
+
+Ce menu vous permet de valider ou d’activer d’autres types de licences serveur, comme dans le cas du **Autoenrollment Kiosk**, par exemple.
+
+Si vous effectuez une validation hors ligne de la licence serveur :
+
+- Vous devez d’abord saisir votre clé et le nom de la licence, puis cliquer sur le bouton **Activate Offline**.
+
+  <Image src='/img/integration/ccure/system-settings4.png' width={400} alone />
+
+- Suivez la première étape pour obtenir le fichier `*.req` et envoyez-le à votre représentant commercial.
+
+- Une fois le fichier de licence reçu, vous pouvez passer à l’étape n° 2.
+
+#### Après l’application de la licence
+
+<Image src='/img/integration/ccure/applying-license.png' width={400} alone />
+
+Après l’application de la licence, les autres paramètres seront activés.
+
+- Paramètres BioStar 2
+
+  <Image src='/img/integration/ccure/applying-license-biostar2-settings.png' width={400} alone />
+
+  - Vous devez utiliser un compte de type administrateur pour que l’intégration fonctionne correctement.
+
+  - Après avoir saisi le compte administrateur et son mot de passe, cliquez sur **Test Connection**.
+
+  - Si la connexion réussit, le bouton **Save Credentials** se déverrouillera.
+
+  - Le bouton **Edit** vous permettra de modifier les identifiants si nécessaire.
+
+- Paramètres de C•CURE 9000
+
+  <Image src='/img/integration/ccure/applying-license-ccure9000-settings.png' width={400} alone />
+
+  - Dans le champ d’hôte, vous devez saisir l’adresse IP ou le nom de domaine où la base de données est installée.
+
+    > Exemple : LOCALHOST\SQLSERVER
+
+  - Port de SQL Server.
+
+  - Authentification SQL ou authentification Windows.
+
+  - Utilisateur SQL et mot de passe pour l’authentification SQL utilisée.
+
+- GUI
+
+  <Image src='/img/integration/ccure/applying-license-gui.png' width={400} alone />
+
+  - L’outil de configuration d’intégration est disponible en anglais et en espagnol.
+
+  - Le délai d’expiration de session correspond au temps avant la déconnexion automatique de la GUI (pour éviter tout accès non autorisé).
+
+### Kiosque d’auto-enrôlement
+
+Une fois que vous avez activé une licence serveur pour cette fonctionnalité, le menu suivant apparaîtra dans le menu principal de l’intégration.
+
+<Image src='/img/integration/ccure/autoenrollment-kiosk-main.png' width={600} alone />
+
+<Image src='/img/integration/ccure/autoenrollment-kiosk.png' alone />
+
+:::info
+
+Les informations précédentes ne sont valables que pour une version Advanced de cette intégration.
+
+:::
+
+Pour plus d’informations sur l’utilisation du **Autoenrollment Kiosk**, veuillez vous référer au guide d’utilisation spécifique et au manuel d’installation qui s’y rapportent.

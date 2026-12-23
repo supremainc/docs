@@ -1,0 +1,136 @@
+---
+id: add-manage-device-to-panel
+title: Ajouter et gérer des appareils sur le panneau
+description: Ce guide explique comment configurer et gérer les appareils secondaires connectés au panneau.
+keywords:
+  - Appareils secondaires
+  - CS-20
+  - OSDP
+  - Wiegand
+---
+
+BioStar Air connecte plusieurs types d’appareils secondaires au panneau principal CS-20. La prise en charge de RS-485, OSDP et Wiegand permet une intégration facile avec les systèmes de sécurité existants. Cet article explique comment configurer, gérer et supprimer les appareils secondaires.
+
+## Configurer les appareils secondaires
+
+Après avoir enregistré le CS-20, configurez les appareils secondaires à l’aide de l’une des méthodes suivantes :
+
+| Appareils secondaires | Description |
+| --- | --- |
+| Appareils Suprema RS-485 | Connectez XPass D2 et OM-120 à l’aide du câblage RS-485 existant et des protocoles de communication standard. |
+| Appareil OSDP | Utilise un protocole de communication renforcé en matière de sécurité |
+| Appareil Wiegand | Appareils compatibles Wiegand existants, tels que des lecteurs de cartes |
+
+### Configurer les appareils secondaires
+
+Connectez au CS-20 les appareils prenant en charge la communication RS-485 afin de les configurer en tant qu’appareils secondaires. Les appareils secondaires apparaissent imbriqués sous le CS-20 dans la liste des panneaux.
+
+1. Dans la liste des panneaux, cliquez sur <IcAirMore title='More' /> tout à droite du panneau CS-20 enregistré.
+
+   <Image src='/img/air/bsair-device-panel-list-cs-20-more.png' />
+
+2. Cliquez sur <Cmd sid='add_slave_devices' product='air' /> pour ouvrir la fenêtre <Cmd sid='add_slave_devices' product='air' />.
+
+   <Image src='/img/air/bsair-device-panel-list-cs-20-add-slave-device.png' />
+
+   :::note
+
+   Si aucun appareil secondaire n’est trouvé, cliquez sur <Cmd sid='find_devices' product='air' /> pour relancer la recherche des appareils connectés au CS-20.
+
+   :::
+
+3. Lorsque les appareils secondaires connectés apparaissent dans la liste, cliquez sur la case à cocher à côté de chaque appareil pour sélectionner ceux à ajouter.
+
+4. Une fois vos sélections terminées, cliquez sur <Cmd sid='add_btn' product='air' />.
+
+Les appareils secondaires connectés apparaissent imbriqués sous le CS-20. Dans la liste des panneaux, visualisez en un coup d’œil tous les appareils connectés au CS-20.
+
+<Image src='/img/air/bsair-device-panel-list-master-slave.png' />
+
+:::tip
+
+Pour des performances optimales, une fiabilité accrue et l’accès aux dernières fonctionnalités, veillez à vérifier les mises à jour du micrologiciel dès que les périphériques sont enregistrés. Il est possible qu’un nouveau micrologiciel soit devenu disponible entre le moment où le périphérique a été emballé et celui où il a été installé. Pour plus d’informations sur les mises à niveau du micrologiciel, consultez <DocLink docId='platform/biostar_air/how-to-upgrade-firmware' />.
+
+:::
+
+:::info
+
+* Pour plus d’informations sur la modification et la gestion des appareils secondaires, voir <DocLink docId='platform/biostar_air/managing-registered-devices' />.
+
+* Pour plus d’informations sur les champs et les paramètres des appareils secondaires, voir <DocLink docId='platform/biostar_air/device-info-settings' />.
+
+* Pour plus d’informations sur la mise à jour des appareils XPass D2, consultez <DocLink docId='platform/biostar_air/how-to-upgrade-firmware#upgradeFirmwareForXPassD2' />.
+
+:::
+
+### Configurer des appareils OSDP
+
+[OSDP (Open Supervised Device Protocol)](../../reference/glossary#osdp) est un protocole de communication renforcé en matière de sécurité. Dans les environnements nécessitant une sécurité élevée, connectez des appareils compatibles OSDP au CS-20.
+
+1. Dans la liste des panneaux, cliquez sur <IcAirMore title='More' /> tout à droite du panneau CS-20 enregistré.
+
+   <Image src='/img/air/bsair-device-panel-list-cs-20-more.png' />
+
+2. Dans le menu contextuel, cliquez sur <Cmd sid='add_osdp_devices' product='air' />.
+
+3. Lorsque la fenêtre <Cmd sid='add_osdp_devices' product='air' /> s’affiche, sélectionnez le port auquel ajouter l’appareil.
+
+   <Image src='/img/air/bsair-device-panel-list-cs-20-add-osdp-device.png' />
+
+4. Après avoir sélectionné un port, cliquez sur <Cmd sid='add_btn' product='air' />.
+
+5. Après avoir effectué les paramètres requis dans la fenêtre <Cmd sid='device_cs20_add_osdp_devices' product='air' />, cliquez sur <Cmd sid='save_btn' product='air' />.
+
+   <Image src='/img/air/bsair-device-panel-list-cs-20-add-osdp-device-popup.png' />
+
+### Configurer les périphériques Wiegand
+
+Wiegand est un protocole de communication largement utilisé dans les systèmes de contrôle d’accès. Connectez un périphérique Wiegand au CS-20 pour le configurer comme périphérique secondaire Wiegand.
+
+1. Dans la liste des panneaux, cliquez sur <IcAirMore title='More' /> tout à droite du panneau CS-20 enregistré.
+
+   <Image src='/img/air/bsair-device-panel-list-cs-20-more.png' />
+
+2. Dans le menu contextuel, cliquez sur <Cmd sid='add_wiegand_devices' product='air' />.
+
+3. Lorsque la fenêtre <Cmd sid='add_wiegand_devices' product='air' /> s’affiche, sélectionnez un port pour ajouter un périphérique.
+
+   <Image src='/img/air/bsair-device-panel-list-cs-20-add-wiegand-device.png' />
+
+4. Après avoir sélectionné un port, cliquez sur <Cmd sid='add_btn' product='air' />.
+
+## Modifier les informations du périphérique OSDP/Wiegand
+
+1. Cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur l’onglet <Cmd sid='device_slaves_panels' product='air' />.
+
+3. Cliquez sur l’icône + du périphérique principal dans la liste pour déployer la liste des périphériques secondaires connectés.
+
+4. Cliquez sur le périphérique secondaire OSDP ou Wiegand pour modifier ses informations. 
+
+5. Lorsque la fenêtre Edit device information s’affiche, modifiez les détails ou les paramètres.
+
+   <Image src='/img/air/bsair-device-panel-legacy-device-edit.png' className='none' />
+
+   * Périphérique OSDP : définissez le nom du périphérique, les paramètres réseau, les paramètres d’authentification (carte RF, carte RF + PIN) et le délai d’expiration de l’authentification.
+
+   * Périphérique Wiegand : modifiez le nom du périphérique.
+
+6. Cliquez sur <Cmd sid="save_btn" product="air" /> en bas pour enregistrer les modifications.
+
+## Supprimer les périphériques secondaires
+
+1. Cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur l’onglet <Cmd sid='device_slaves_panels' product='air' />.
+
+3. Cliquez sur l’icône + du périphérique principal dans la liste pour déployer la liste des périphériques secondaires connectés.
+
+4. Cochez la case du périphérique secondaire à supprimer.
+
+5. Cliquez sur le bouton <IcAirRemove title='Remove' /> en haut de la liste.
+
+   <Image src='/img/air/bsair-device-panel-remove-secondary.png' />
+
+6. Lorsque la fenêtre contextuelle apparaît, cliquez sur <Cmd sid='device_btn_confirm' product='air' />.

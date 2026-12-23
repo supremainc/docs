@@ -1,0 +1,44 @@
+---
+id: manage-device
+title: Dispositifs
+description: Fournit des conseils pour sélectionner et configurer l’architecture des équipements optimale afin de répondre aux exigences de chaque site. Présente un aperçu des fonctionnalités et du fonctionnement des architectures distribuée et centralisée de BioStar Air, et propose des critères de sélection pour des scénarios tels que les nouvelles installations, les remises à neuf et les déploiements biométriques.
+keywords:
+  - Gestion d'équipements
+  - BioStar Air
+---
+
+Les paramètres flexibles de gestion des équipements de BioStar Air garantissent que les sites peuvent être configurés exactement selon les besoins. Dans ce document, la gestion des équipements désigne l’ensemble du cycle de vie d’un équipement, notamment l’enregistrement, la configuration, la gestion des firmwares, la surveillance et l’exploitation continue.
+
+BioStar Air prend en charge deux architectures d’équipements différentes. Les deux architectures peuvent être utilisées sur un même site, ce qui permet aux organisations de choisir l’approche la plus adaptée pour chaque porte ou zone.
+
+## Architecture distribuée
+
+Dans une architecture distribuée, chaque équipement en périphérie intègre son propre contrôleur et se connecte directement au cloud via Ethernet. Les équipements continuent à fonctionner de manière autonome pendant les coupures réseau et se synchronisent automatiquement lorsque la connectivité est rétablie.
+
+Les équipements en périphérie peuvent également servir de contrôleurs pour des lecteurs secondaires connectés via RS-485.
+
+Cette architecture est couramment utilisée pour :
+
+* Nouvelles installations
+
+* Périphériques biométriques
+
+* Déploiements où il est important de minimiser l’infrastructure
+
+## Architecture centralisée
+
+Dans une architecture centralisée, les lecteurs se connectent à un panneau de contrôle via RS-485 ou Wiegand. Le panneau de contrôle se connecte au cloud via Ethernet et agit comme contrôleur pour les périphériques en aval.
+
+Le panneau de contrôle gère la redondance et les décisions d’accès pour les lecteurs connectés pendant les coupures réseau.
+
+Cette architecture est couramment utilisée pour :
+
+* Projets de modernisation avec câblage basse tension existant
+
+* Sites remplaçant des systèmes de contrôle d’accès hérités
+
+* Déploiements avec des salles de sécurité ou des panneaux centralisés
+
+---
+
+<DocCardList />

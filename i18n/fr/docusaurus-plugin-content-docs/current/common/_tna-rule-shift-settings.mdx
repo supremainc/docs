@@ -1,0 +1,129 @@
+<Include type={props.type} ref='fixed'>
+
+* <Cmd sid='shift.dayStartTime' product='2' /> : Définissez l’heure de début de la journée de travail.
+
+  <Cmd sid='shift.dayStartTimeExcessTime' product='2' /> permet de définir des règles de travail pour les heures travaillées au-delà de 24 heures, en fonction de l’heure de début de journée définie. Il peut être défini sur un maximum de 6 heures.
+
+  <Image src='/img/biostarx-tna-shift-day-adding-fixed-before-after-time.png' />
+
+</Include>
+
+<Include type={props.type} ref='flexible,floating'>
+
+* <Cmd sid='shift.dayStartTime' product='2' /> : Définissez l’heure de début de la journée de travail.
+
+</Include>
+
+* <Cmd sid='shift.firstInLastOut' product='2' /> : Lorsque cette option est activée, la première heure d’authentification est enregistrée comme heure de début, et la dernière heure d’authentification est enregistrée comme heure de fin.
+
+  :::info
+
+  Lorsque cette option est activée, vous devez définir <Cmd sid='shift.breakByPunch' product='2' /> pour enregistrer les heures de pause des utilisateurs.
+
+  :::
+
+<Include type={props.type} ref='flexible'>
+
+* <Cmd sid='shift.flexible.hours' product='2' /> : Définissez le nombre total d’heures de travail pour la journée.
+
+</Include>
+
+<Include type={props.type} ref='fixed,floating'>
+
+* <Cmd sid='shift.timeSegment' product='2' /> : Après avoir sélectionné, dans la colonne <Cmd sid='shift.payCode' product='2' />, les éléments des enregistrements de présence, définissez <Cmd sid='shift.startTime' product='2' />, <Cmd sid='shift.endTime' product='2' />, <Cmd sid='shift.minDuration' product='2' />.
+
+  <Include type={props.type} ref='floating'>
+
+  * <Cmd sid='shift.punchInTimeRange' product='2' /> : Définissez la plage horaire qui sera considérée comme du travail normal en cas d’arrivée en avance ou de départ tardif par rapport à l’heure de début ou de fin définie.
+
+  </Include>
+
+  * <Cmd sid='shift.grace' product='2' /> : Définissez un temps de tolérance pour considérer comme du travail normal une arrivée en retard ou un départ anticipé par rapport à l’heure définie.
+
+    <Image src='/img/biostarx-tna-shift-day-adding-fixed-allow-time.png' />
+
+* <Cmd sid='shift.rounding' product='2' /> : Arrondissez automatiquement les heures de début et de fin. Définissez les unités et les critères pour les heures de début et de fin.
+
+  <Image src='/img/biostarx-tna-shift-day-adding-fixed-roundup.png' />
+
+  * <Cmd sid='shift.unitMin' product='2' /> : Définissez les règles d’arrondi de l’heure enregistrée lorsque les pointages d’entrée sont effectués avant ou après l’heure de début définie.
+
+  * <Cmd sid='shift.pointMin' product='2' /> : Définissez les règles d’arrondi de l’heure enregistrée lorsque les pointages de sortie sont effectués avant ou après l’heure de fin définie.
+
+  :::tip
+
+  Par exemple, si l’heure de pointage d’entrée est définie sur 09:00, et que <Cmd sid='shift.unitMin' product='2' /> est défini sur 15 minutes et <Cmd sid='shift.pointMin' product='2' /> sur 8 minutes, l’arrondi s’effectuera comme suit.
+
+  * Pointage d’entrée à 09:07 → arrondi à 09:00 (moins de 8 minutes)
+
+  * Pointage d’entrée à 09:08 → arrondi à 09:15 (8 minutes ou plus)
+
+  :::
+
+  :::info
+
+  La règle <Cmd sid='shift.rounding' product='2' /> prévaut sur <Cmd sid='shift.grace' product='2' />.
+
+  :::
+
+</Include>
+
+<Include type={props.type} ref='flexible'>
+
+* <Cmd sid='shift.payCode' product='2' /> : Sélectionnez les éléments pour les enregistrements de présence.
+
+* <Cmd sid='shift.punchInTimeLimit' product='2' /> / <Cmd sid='shift.punchOutTimeLimit' product='2' /> : Définissez la plage horaire pendant laquelle les utilisateurs peuvent s’authentifier pour leurs pointages d’entrée et de sortie.
+
+  <Image src='/img/biostarx-tna-shift-day-adding-flexible-inout-time-limit.png' />
+
+</Include>
+
+* <Cmd sid='shift.mealDeduction1' product='2' /> / <Cmd sid='shift.mealDeduction2' product='2' /> : Définissez les déductions des temps de repas à effectuer sur les heures de travail quotidiennes.
+
+  * <Cmd sid='shift.mealDeduction.type.byPunch' product='2' /> : Définissez pour effectuer une déduction sur la base des enregistrements horaires enregistrés sur le terminal de pointage, sans définir d’horaires fixes de déduction de repas.
+
+  * <Cmd sid='shift.mealDeduction.type.auto' product='2' /> : Définissez pour déduire automatiquement les temps de repas en définissant <Cmd sid='shift.deductionTime' product='2' /> et <Cmd sid='shift.minimalHoursBeforeDeduction' product='2' />.
+
+  * <Cmd sid='shift.mealDeduction.type.fixed' product='2' /> : Définissez pour déduire des horaires fixes en définissant <Cmd sid='shift.startTime' product='2' /> et <Cmd sid='shift.endTime' product='2' />.
+
+  :::info
+
+  * L’utilisation de <Cmd sid='shift.mealDeduction2' product='2' /> permet de déduire deux temps de repas des heures de travail quotidiennes.
+
+  * Si les types de déduction de repas sont <Cmd sid='shift.mealDeduction.type.auto' product='2' /> ou <Cmd sid='shift.mealDeduction.type.fixed' product='2' />, alors <Cmd sid='shift.mealDeduction1' product='2' /> et <Cmd sid='shift.mealDeduction2' product='2' /> ne peuvent être définis que sur le même type.
+
+  :::
+
+<Include type={props.type} ref='flexible'>
+
+* <Cmd sid='shift.rounding' product='2' /> : Arrondissez automatiquement les heures de début et de fin. Définissez les unités et les critères pour les heures de début et de fin.
+
+  <Image src='/img/biostarx-tna-shift-day-adding-fixed-roundup.png' />
+
+  * <Cmd sid='shift.unitMin' product='2' /> : Définissez les règles d’arrondi de l’heure enregistrée lorsque les pointages d’entrée sont effectués avant ou après l’heure de début définie.
+
+  * <Cmd sid='shift.pointMin' product='2' /> : Définissez les règles d’arrondi de l’heure enregistrée lorsque les pointages de sortie sont effectués avant ou après l’heure de fin définie.
+
+  :::tip
+
+  Par exemple, si l’heure de pointage d’entrée est définie sur 09:00, et que <Cmd sid='shift.unitMin' product='2' /> est défini sur 15 minutes et <Cmd sid='shift.pointMin' product='2' /> sur 8 minutes, l’arrondi s’effectuera comme suit.
+
+  * Pointage d’entrée à 09:07 → arrondi à 09:00 (moins de 8 minutes)
+
+  * Pointage d’entrée à 09:08 → arrondi à 09:15 (8 minutes ou plus)
+
+  :::
+
+  :::info
+
+  La règle <Cmd sid='shift.rounding' product='2' /> prévaut sur <Cmd sid='shift.grace' product='2' />.
+
+  :::
+
+</Include>
+
+* <Cmd sid='shift.breakTime' product='2' />: Définissez les temps de pause.
+
+  * <Cmd sid='shift.breakTime.type.byPunch' product='2' />: Définissez cette option pour suivre les enregistrements de temps saisis sur le terminal de pointage, sans définir de temps de pause fixes. Lorsque cette option est activée, vous pouvez définir <Cmd sid='shift.maxAllowedBreakTime' product='2' />.
+
+  * <Cmd sid='shift.breakTime.type.fixed' product='2' />: Définissez <Cmd sid='shift.startTime' product='2' /> et <Cmd sid='shift.endTime' product='2' /> comme heures de pause fixes pour l'utilisateur.

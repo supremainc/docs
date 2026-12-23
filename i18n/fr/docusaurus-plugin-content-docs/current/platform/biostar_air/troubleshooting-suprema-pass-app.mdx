@@ -1,0 +1,108 @@
+---
+id: troubleshooting-suprema-pass-app
+title: La carte mobile ne fonctionne pas
+description: Résoudre les problèmes d’authentification par carte mobile, de Bluetooth, d’autorisations de localisation et d’échecs de connexion dans l’application Suprema Pass.
+keywords:
+  - Dépannage
+  - Carte mobile
+  - Airfob
+---
+
+Si la carte mobile s’authentifie auprès de l’appareil mais que la porte ne s’ouvre pas, suivez ces étapes pour résoudre le problème.
+
+## Contactez votre administrateur BioStar Air {/* #contactbsairAdmin */}
+
+L’administrateur du site peut vous aider pour la réémission de la carte mobile, les problèmes temporaires de l’appareil mobile et les problèmes de configuration.
+
+<Image src='/img/air/bsair-sp-app-contact-admin.png' width='78%' className='none' />
+
+1. Dans l’application Suprema Pass sur votre appareil mobile, appuyez sur l’icône <IcFunc /> sous la carte mobile.
+
+2. Lorsque le panneau inférieur s’affiche, appuyez sur <Cmd>Contact Admin</Cmd>.
+
+3. Lorsque la fenêtre contextuelle s’affiche, saisissez un titre et un message.
+
+4. Appuyez sur <Cmd>Send</Cmd> pour envoyer un message à l’administrateur.
+
+## La carte mobile a-t-elle été supprimée ? {/* #mobileCardDeleted */}
+
+Si vous avez changé d’appareil mobile ou réinstallé l’application Suprema Pass, toutes les cartes mobiles ont été supprimées pour des raisons de sécurité. Contactez les personnes suivantes pour la réémission de la carte mobile.
+
+* **Espaces d’entreprise** : équipe RH, informatique, sécurité ou exploitation
+
+* **Espaces partagés** : administrateur régional ou service client
+
+:::info
+
+Lorsqu’un administrateur réémet les identifiants d’un utilisateur dans BioStar Air, les identifiants mobiles, codes QR et LinkPass déjà émis sont révoqués et remplacés. L’utilisateur recevra un e-mail ou un SMS, selon les paramètres du site, contenant un lien vers les identifiants mis à jour. L’utilisateur doit suivre ce lien pour télécharger le nouvel identifiant mobile dans l’application Suprema Pass ou accéder au nouveau code QR ou LinkPass. Les tentatives d’accès avec des identifiants mobiles, des codes QR ou des LinkPass révoqués échoueront.
+
+:::
+
+## Guide de dépannage étape par étape {/* #troubleshootingSteps */}
+
+<Steps>
+<Step>
+
+### Un message d’erreur s’est-il affiché dans l’application Suprema Pass ?
+
+* Si la porte ne s’ouvre pas, essayez de vous authentifier à nouveau dans l’application Suprema Pass.
+
+* Si un message d’erreur s’affiche, faites une capture d’écran et partagez-la avec l’administrateur de votre site.
+
+</Step>
+<Step>
+
+### Le Bluetooth est-il activé sur votre appareil mobile ?
+
+La carte mobile repose sur une communication Bluetooth entre l’appareil mobile et le contrôleur d’accès.
+
+* Assurez-vous que le Bluetooth est activé.
+
+* Désactivez le Bluetooth, puis réactivez-le.
+
+* Redémarrez l’appareil mobile si nécessaire.
+
+</Step>
+<Step>
+
+### Autoriser l’accès à la localisation pour l’application Suprema Pass
+
+L’authentification par Bluetooth et NFC nécessite une autorisation d’accès à la localisation.
+
+1. Accédez à **Paramètres** → **Applications** sur l’appareil mobile.
+
+2. Sélectionnez l’application **Suprema Pass**.
+
+3. Sous **Autorisations** → **Localisation**, définissez l’accès à la localisation sur **Autoriser tout le temps** ou **Autoriser uniquement lorsque l’application est utilisée**.
+
+</Step>
+<Step>
+
+### Vérifier les connexions au réseau cellulaire et au Wi‑Fi
+
+Une connexion stable au réseau cellulaire ou au Wi-Fi est requise pour l’authentification par carte mobile.
+
+</Step>
+<Step>
+
+### Utilisez-vous la méthode de connexion sélectionnée ?
+
+Vérifiez la méthode de connexion dans l’application Suprema Pass.
+
+* Sur l’écran d’accueil de l’application Suprema Pass, appuyez sur <IcHamberg /> dans le coin supérieur droit.
+
+* Vérifiez le mode d’authentification dans <Cmd>Connection Method</Cmd>.
+
+* Laissez l’application ouverte en arrière-plan lorsque vous utilisez <Cmd>Background Mode</Cmd>.
+
+</Step>
+<Step>
+
+### L’appareil mobile a-t-il vibré pendant l’authentification ?
+
+* Si l’appareil mobile a vibré mais que la porte ne s’est pas ouverte, ouvrez l’application Suprema Pass et essayez de vous authentifier à nouveau.
+
+* Si un message d’erreur s’affiche, faites une capture d’écran et partagez-la avec l’administrateur de votre site.
+
+</Step>
+</Steps>

@@ -1,0 +1,85 @@
+---
+id: settings-device-connection-manager
+title: Configurer le gestionnaire de connexion des périphériques
+description: Découvrez comment connecter et gérer un grand nombre de périphériques via des serveurs de communication dans BioStar X. Vous pouvez gérer jusqu'à 3 000 périphériques réseau en les répartissant sur plusieurs serveurs.
+keywords:
+  - Gestionnaire de Connexion des Dispositifs
+  - Serveur de communication
+  - Paramétrage
+---
+
+Le <Cmd sid='settings.deviceConnectionManager.settingMenuTitle' product='2' /> de **BioStar X** est une fonctionnalité conçue pour gérer efficacement un grand nombre de périphériques dans des entreprises ou de grands bâtiments. Auparavant, un serveur pouvait connecter jusqu'à 1 000 périphériques, mais vous pouvez désormais installer des serveurs de **communication** sur plusieurs ordinateurs afin de gérer jusqu'à 3 000 périphériques réseau.
+
+:::info
+
+* Cette fonctionnalité est disponible lorsque la licence **Device Manager** est activée. Pour plus d'informations sur la politique de licence, consultez <DocLink docId='platform/biostar_x/licensing' />.
+
+* Pour plus d'informations sur les spécifications et l'installation de Multi Communications Server, consultez ce qui suit :
+
+  * <DocLink docId='platform/biostar_x/system-requirements#communication-server' />
+
+  * <DocLink docId='platform/biostar_x/install-communication-server' />
+
+:::
+
+## Fonctionnalités clés
+
+* **Extension du serveur** : installez des serveurs de communication sur des ordinateurs supplémentaires, en plus de l'ordinateur principal, afin de connecter davantage de périphériques.
+
+* **Fonctionnement multi-serveur** : utilisez jusqu'à trois serveurs ensemble pour prendre en charge un total de 3 000 périphériques.
+
+* **Gestion pratique des périphériques** : lors de l'ajout de nouveaux périphériques, vous pouvez choisir à quel serveur les connecter, et vous pouvez également déplacer des périphériques existants vers un autre serveur.
+
+* **Prise en charge des environnements de grande envergure** : exploitez de manière fiable un grand nombre de périphériques dans de grands sites d'entreprise ou des bâtiments.
+
+Le Multi Communications Server est un service dédié qui sépare uniquement la fonctionnalité de connexion des périphériques du serveur intégré de BioStar X. Il se concentre sur une communication fiable avec les périphériques afin d'améliorer les performances globales du système.
+
+## Déplacer des périphériques vers un autre serveur
+
+Vous pouvez déplacer des périphériques enregistrés sur le serveur principal ou sur un autre Multi Communications Server vers un autre Multi Communications Server. Cette fonctionnalité vous aide à déplacer des périphériques entre des serveurs tout en conservant l'état de connexion des périphériques.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.deviceConnectionManager' />.
+
+3. Dans le champ <Cmd sid='settings.deviceConnectionManager.followerSelectLabel' product='2' />, à gauche, sélectionnez le serveur sur lequel le périphérique à déplacer est enregistré.
+
+   <Image src='/img/biostarx-setting-device-connection-manager-01.png' />
+
+4. Dans le champ <Cmd sid='settings.deviceConnectionManager.selectedSelectLabel' product='2' />, à droite, sélectionnez le serveur de destination vers lequel déplacer les périphériques.
+
+   <Image src='/img/biostarx-setting-device-connection-manager-02.png' />
+
+5. Sélectionnez les appareils à déplacer dans la liste des appareils. Vous pouvez sélectionner plusieurs périphériques.
+
+   <Image src='/img/biostarx-setting-device-connection-manager-03.png' />
+
+   :::note
+
+   Pour rechercher un appareil, saisissez un mot-clé dans le champ de saisie en haut. Vous pouvez effectuer une recherche par nom de périphérique ou par numéro de série.
+
+   :::
+
+6. Pour déplacer les appareils vers le serveur de destination, cliquez sur <Cmd sid='settings.deviceConnectionManager.moveButtonTitle' product='2' />.
+
+   <Image src='/img/biostarx-setting-device-connection-manager-04.png' />
+
+7. Dans la fenêtre de message, vérifiez le nombre total d’appareils à déplacer, le nombre d’appareils connectés via TCP/IP, le nom du serveur de destination et l’adresse IP.
+
+8. Cliquez sur <Cmd sid='button.yes' product='2' />.
+
+Après le déplacement, la fenêtre de message affiche le nombre total d’appareils déplacés, le nombre d’appareils connectés via TCP/IP, ainsi que le nom et l’adresse IP du serveur de destination. 
+
+Si le déplacement d’un ou de plusieurs appareils échoue, la fenêtre de message affiche le nombre d’appareils dont le déplacement a échoué et le nombre d’appareils connectés via TCP/IP. Pour afficher, dans un fichier CSV, la liste des périphériques dont le déplacement a échoué et les raisons de l'échec, cliquez sur <Cmd sid='button.download' product='2' />.
+
+:::info
+
+* S’il n’y a aucun serveur d’extension connecté, <Cmd sid='settings.deviceConnectionManager.selectedSelectLabel' product='2' /> n’apparaît pas dans le volet de droite.
+
+* Lorsque vous sélectionnez un serveur, la liste affiche tous les appareils enregistrés sur ce serveur, y compris les appareils connectés via Wiegand et RS-485.
+
+* Lorsque vous sélectionnez un appareil ou un groupe d’appareils, les appareils subordonnés connectés à l’appareil et les appareils inclus dans le groupe sont également déplacés.
+
+* Les appareils non connectés via TCP/IP ne peuvent pas être déplacés.
+
+:::

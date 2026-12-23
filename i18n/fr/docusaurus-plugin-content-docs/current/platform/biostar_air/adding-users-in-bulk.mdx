@@ -1,0 +1,197 @@
+---
+id: adding-users-in-bulk
+title: Ajouter des utilisateurs en masse
+description: Découvrez comment ajouter efficacement plusieurs utilisateurs à la fois en téléversant un fichier CSV dans BioStar Air Portal, en configurant des niveaux d’accès en masse et en gérant les images de profil.
+keywords:
+  - Gestion d'utilisateurs
+  - BioStar Air
+  - utilisateurs en masse
+---
+
+Si vous devez ajouter plusieurs utilisateurs à la fois, utilisez la fonctionnalité d’importation d’utilisateurs en masse de BioStar Air. Téléversez un fichier CSV pour enregistrer des dizaines ou des centaines d’employés en quelques minutes seulement. Vous pouvez également téléverser en masse des images de profil lors de la saisie des informations utilisateur. Ce document fournit des instructions étape par étape pour télécharger le modèle CSV, préparer le fichier, le téléverser, gérer les images de profil et vérifier les informations utilisateur après le téléversement.
+
+:::tip
+
+Reportez-vous à la vidéo suivante pour un guide étape par étape sur l’ajout en masse de plusieurs utilisateurs.
+
+<YouTube className='fit--content' videoId="gOi2nP0Ag5o" />
+
+:::
+
+## Télécharger le modèle CSV {/* #downloadCSVTemplate */}
+
+Suivez ces étapes pour télécharger le fichier modèle CSV.
+
+1. Cliquez sur <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur <Cmd sid="add_user_btn" product="air" /> → <Cmd sid="user_actions_import_title" product="air" /> en haut à droite de l’écran.
+
+   <Image src='/img/air/bsair-add-bulk-import-user.png' />
+
+3. Lorsque le panneau <Cmd sid="user_actions_import_title" product="air" /> apparaît, cliquez sur <Cmd sid="user_actions_import_download_btn_text" product="air" />.
+
+   <Image src='/img/air/bsair-add-bulk-import-user-download-csv-template.png' />
+
+4. Enregistrez localement le fichier modèle CSV (*biostar-import-user-csv-example.csv*).
+
+## Préparer le fichier CSV {/* #preparing-the-csv-file */}
+
+Téléchargez le modèle CSV et saisissez les informations requises pour chaque utilisateur. 
+
+### Champs de saisie clés {/* #keyInputFields */}
+
+Les champs clés à renseigner sont les suivants.
+
+* <Cmd sid="user_csv_example_header11" product="air" className="bold" />: Vérifiez l’ID du groupe dans <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_groups_submenu" product="air" />.
+
+  <Image src='/img/air/bsair-user-group-list-check-ids.png' />
+
+* <Cmd sid="user_csv_example_header12" product="air" className="bold" />: Vérifiez l’ID du niveau d’accès dans <Cmd sid="access_menu" product="air" /> → <Cmd sid="access_levels_submenu" product="air" />. <Cmd sid="full_access" product="air" className="bold" /> est toujours défini sur **1**. Utilisez des virgules (`,`) comme séparateurs pour spécifier plusieurs niveaux d’accès.
+
+  <Image src='/img/air/bsair-ac-level-list-check-ids.png' />
+
+* <Cmd sid="user_csv_example_header7" product="air" className="bold" />: Saisissez cette information si vous prévoyez d’envoyer des invitations par e-mail.
+
+* <Cmd sid="user_csv_example_header8" product="air" className="bold" />: Saisissez cette information si vous prévoyez d’envoyer des invitations par SMS sur mobile.
+
+:::caution
+
+<Cmd sid="user_csv_example_header7" product="air" className="bold" /> et <Cmd sid="user_csv_example_header8" product="air" className="bold" /> ne doivent pas être en double. Le téléversement d’un fichier CSV contenant des valeurs en double peut entraîner des erreurs.
+
+:::
+
+### Prise en charge des formats Wiegand personnalisés
+
+Vous pouvez configurer librement n’importe quel format Wiegand, y compris les codes d’établissement, les segments, les bits de parité, et plus encore.
+
+* Les formats HID Corporate 1000, iCLASS SE et Seos sont pris en charge.
+
+* **Modèle CSV**
+
+  * Chaque format défini (personnalisé ou par défaut) apparaît comme une colonne distincte dans le fichier CSV.
+
+    > <Cmd sid="rf_card_data_format_option_1" product="air" className="bold" />, <Cmd sid="rf_card_data_format_option_2" product="air" className="bold" />, <Cmd sid="rf_card_data_format_option_3" product="air" className="bold" />, <Cmd sid="rf_card_data_format_option_4" product="air" className="bold" />, <Cmd sid="rf_card_data_format_option_5" product="air" className="bold" />
+
+  * Séparez plusieurs entrées dans un même champ avec une barre oblique (`/`).
+
+  * Utilisez des apostrophes simples (`'`) autour du nom de la carte. Évitez d’utiliser des guillemets doubles (`"`) ; ils peuvent provoquer des erreurs.
+
+    > ✅ 'CardName' | ❌ "CardName"
+
+   :::note
+
+   **Exemple**
+
+  * Avec un code d’établissement : *1234567-100-'Main Office Card'* (`CardID`-`FacilityCode`-`'CardName'`)
+
+  * Avec plusieurs segments : *12-3456-78-'Lab Entry Card'*
+
+   :::
+
+### Prise en charge de plusieurs cartes
+
+* Attribuez jusqu’à huit formats de carte CSN ou Wiegand par utilisateur.
+
+* **Modèle CSV**
+
+  * Pour une seule carte, saisissez le numéro de carte CSN.
+
+  * Séparez les numéros de carte CSN par une barre oblique (`/`) lors de l’enrôlement de plusieurs cartes.
+
+:::note
+
+**Format de nommage de la carte** : `CSN`-`'Card Name'`
+
+Exemple : *1234567-'Main Entry'* / *7654321-'Back Door'*
+
+:::
+
+## Téléverser le fichier CSV {/* #uploading-the-csv-file */}
+
+Après avoir préparé le fichier CSV, chargez-le.
+
+1. Cliquez sur <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur <Cmd sid="add_user_btn" product="air" /> → <Cmd sid="user_actions_import_title" product="air" /> en haut à droite de l’écran.
+
+   <Image src='/img/air/bsair-add-bulk-import-user.png' />
+
+3. Lorsque le panneau <Cmd sid="user_actions_import_title" product="air" /> apparaît, cliquez sur <Cmd sid="face_register_upload_csv_text_select_file" product="air" />.
+
+   <Image src='/img/air/bsair-add-bulk-import-user-select-csv.png' />
+
+4. Sélectionnez le fichier CSV que vous avez préparé.
+
+   :::note
+
+   Si les images de profil des utilisateurs sont prêtes, activez l’option <Cmd sid="face_register_upload_face_photo" product="air" />. Pour plus d’informations, consultez <DocLink inner='#uploadProfileImages' />.
+
+   :::
+
+5. Cliquez sur <Cmd sid='new_popup_import_users_btn_next' product='air' /> en bas à droite de l’écran.
+
+6. Dans la section <Cmd sid="user_actions_import_data_preview" product="air" />, vérifiez l’exactitude des données dans la première colonne.
+
+   <Image src='/img/air/bsair-add-bulk-import-user-csv-data-preview.png' />
+
+7. S’il n’y a aucun problème, cliquez sur <Cmd sid="user_actions_import_btn" product="air" /> en bas à droite.
+
+Une fois le chargement terminé, vous pouvez importer des images utilisateur ou émettre des cartes mobiles en masse sur l’écran suivant. Sélectionnez l’action souhaitée.
+
+<Image src='/img/air/bsair-add-bulk-import-user-csv-complete.png' />
+
+:::info
+
+* N’utilisez pas de caractères spéciaux autres que des virgules (`,`) dans le nom du fichier CSV.
+
+* La taille maximale du fichier CSV est de **5 Mo**.
+
+* Vous pouvez également glisser-déposer le fichier CSV dans le champ <Cmd sid="user_actions_import_upload_text" product="air" /> du panneau <Cmd sid="user_actions_import_title" product="air" />.
+
+:::
+
+### Validation du fichier CSV
+
+Le processus de chargement CSV fournit désormais un **retour d’erreur au niveau des lignes**, ce qui facilite le dépannage. Si des erreurs surviennent lors du chargement, un rapport détaillé est fourni pour examen. Cliquez sur <Cmd sid="user_actions_import_download_btn_text" product="air" /> pour télécharger le rapport.
+
+<Image src='/img/air/bsair-add-bulk-import-user-csv-error.png' />
+
+## Téléverser les images de profil des utilisateurs {/* #uploadProfileImages */}
+
+Les images de profil peuvent être chargées automatiquement avec le fichier CSV ou manuellement en masse ultérieurement.
+
+<Image src='/img/air/bsair-add-bulk-import-user-with-face-photo.png' />
+
+1. Préparez des fichiers d’image de profil qui correspondent à la colonne <Cmd sid="user_csv_example_header1" product="air" className="bold" /> du fichier CSV.
+
+   Par exemple, le fichier *601.jpg* correspond à l’identifiant utilisateur **601**.
+
+2. Après avoir téléversé le fichier CSV dans le panneau <Cmd sid="user_actions_import_title" product="air" />, activez l’option <Cmd sid="face_register_upload_face_photo" product="air" />.
+
+3. Cliquez sur <Cmd sid="face_register_upload_face_photo_select_folder" product="air" />, puis sélectionnez le dossier qui contient les images de profil.
+
+:::note
+
+**Exigences relatives au format de fichier**
+
+* Formats pris en charge : *.jpg*, *.jpeg*, *.png*
+
+* Limite de taille de fichier : **1 Mo** par image
+
+:::
+
+:::tip
+
+Si les images de profil n’étaient pas prêtes au moment du téléversement du fichier CSV, utilisez <Cmd sid="image_upload_action" product="air" />(<IcAirUpface />) dans la liste des utilisateurs pour les ajouter ultérieurement.
+
+<Image src='/img/air/bsair-add-bulk-import-user-profile-images.png' />
+
+:::
+
+## Finaliser le téléversement en masse {/* #finalizing-the-bulk-upload */}
+
+Après le téléversement de toutes les données utilisateur et des images, le système traite les entrées et les nouveaux utilisateurs apparaissent dans la liste avec leurs identifiants attribués.
+
+## Dépannage
+
+Si vous rencontrez des problèmes lors du téléversement du fichier CSV, consultez <DocLink docId='platform/biostar_air/troubleshooting-adding-users-in-bulk' /> pour obtenir de l’aide afin de résoudre les problèmes courants. Le document inclut également des formules Excel qui aident à valider les données et à supprimer les doublons.

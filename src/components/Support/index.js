@@ -19,5 +19,9 @@ export default function Support() {
         return (
             <Link to='https://support.supremainc.com' target='_blank'>Equipo de Soporte Técnico global de Suprema</Link>
         )
-    }
+    } else if (currentLocale === 'fr') {
+        return (
+            <Link to='https://support.supremainc.com' target='_blank'>Équipe d'assistance technique mondiale de Suprema</Link>
+        )
+    } 
 }

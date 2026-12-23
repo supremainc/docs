@@ -1,0 +1,176 @@
+---
+id: export-import-user-info
+title: Exportation/Importation des informations utilisateur
+description: Vous pouvez utiliser les informations utilisateur d’une version précédente ou d’un autre serveur en les exportant ou en les important.
+keywords:
+  - Informations sur l’utilisateur
+  - Exporter
+  - Importer
+---
+
+Vous pouvez utiliser les informations utilisateur d’une version précédente ou d’un autre serveur en les exportant ou en les important.
+
+## Exporter ou importer un fichier CSV {/* #csvexportimport */}
+
+Vous pouvez enregistrer les informations utilisateur sélectionnées dans un fichier CSV ou importer un fichier CSV enregistré. Vous pouvez transférer facilement les informations utilisateur à l’aide d’un fichier CSV.
+
+:::info
+
+* Si vous disposez de données de champs utilisateur personnalisés que vous n’avez pas ajoutées à **BioStar X**, vous ne pouvez pas importer correctement le fichier CSV. Pour plus d’informations sur l’ajout de champs utilisateur personnalisés, voir <DocLink docId='platform/biostar_x/settings-server-server#custom-field' />.
+
+* Si des informations utilisateur sont saisies dans une langue autre que l’anglais ou le coréen, enregistrez le fichier CSV en UTF-8.
+
+:::
+
+### Exporter un fichier CSV {/* #csvexport */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.user' />.
+
+2. Cochez la case située à côté des utilisateurs à enregistrer en tant que fichier CSV dans la liste des utilisateurs. Vous pouvez sélectionner un ou plusieurs utilisateurs.
+
+3. Cliquez sur <IcMoreW /> dans l’angle supérieur droit de l’écran et sélectionnez <Cmd sid='team.menu.export.title' /> → <Cmd sid='team.menu.export.csv' />.
+
+   <Image src='/img/biostarx-user-export-csv.png' />
+
+4. Lorsque la fenêtre <Cmd sid='team.menu.export.csv' /> <Cmd sid='team.menu.export.title' /> s’affiche, saisissez <Cmd sid='team.menu.export.exportReason' /> (facultatif) et cliquez sur <Cmd sid='common.button.download' />.
+
+   <Image src='/img/biostarx-user-export-csv-popup.png' />
+
+5. Enregistrez le fichier CSV dans un emplacement sur votre ordinateur.
+
+:::info
+
+<Cmd sid='team.menu.export.exportReason' /> est facultatif. Les raisons d’exportation sont enregistrées dans <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.acAuditLog' />.
+
+:::
+
+### Importer un fichier CSV {/* #csvimport */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.user' />.
+
+2. Cliquez sur <IcMoreW /> dans l’angle supérieur droit de l’écran et sélectionnez <Cmd sid='team.menu.import.title' /> → <Cmd sid='team.menu.import.csv' />.
+
+3. Sélectionnez le fichier CSV enregistré localement.
+
+4. Définissez <Cmd sid='user.list.csvImport.importStartRow' /> dans la fenêtre <Cmd sid='team.menu.export.csv' /> <Cmd sid='team.menu.import.title' /> et cliquez sur <Cmd sid='common.button.next' />.
+
+   <Image src='/img/biostarx-user-import-01.png' />
+
+5. Les champs de données utilisateur dans le fichier CSV sont automatiquement mappés aux champs de données utilisateur dans **BioStar X**. Pour remapper des champs portant le même nom, cliquez sur <Cmd sid='user.list.csvImport.reMapping' product='2' />.
+
+   <Image src='/img/biostarx-user-import-02.png' width='50%' />
+
+6. Choisissez de conserver les données des utilisateurs dont les ID existent déjà dans **BioStar X** ou de les écraser avec les données du CSV, puis cliquez sur <Cmd sid='common.apply' />.
+
+   <Image src='/img/biostarx-user-import-03.png' />
+
+Si une erreur se produit lors de l’importation des informations du fichier CSV, vous pouvez revérifier et téléverser uniquement les données CSV ayant provoqué l’erreur.
+
+:::info
+
+* L’importation CSV vous permet d’émettre des cartes d’accès mobiles. Lors de l’utilisation du site standard, un crédit est déduit de l’Airfob Portal pour chaque carte d’accès mobile une fois l’importation terminée. Pour éviter d’émettre des cartes d’accès mobiles, supprimez le mappage.
+
+* Si le fichier CSV contient les **mêmes** données qu’une carte d’accès mobile émise pour un utilisateur enregistré dans **BioStar X**, vous pouvez conserver ou écraser les données, et la carte d’accès mobile existante est conservée.
+
+* Si le fichier CSV contient des données **différentes** de celles d’une carte d’accès mobile émise pour un utilisateur enregistré dans **BioStar X**, la conservation des données maintient la carte d’accès mobile existante, et l’écrasement émet une nouvelle carte d’accès mobile pour cet utilisateur.
+
+* Lorsque vous émettez des cartes d’accès mobiles via l’importation CSV sur un site dynamique, assurez-vous de saisir des valeurs pour les champs `mobile_start_datetime` et `mobile_expiry_datetime`.
+
+* Le code QR **BioStar X** ne peut pas être émis via l’importation CSV.
+
+* L’importation CSV vous permet d’enrôler le visage d’un utilisateur. Pour plus d’informations, voir <DocLink docId='platform/biostar_x/batch-import-face#import-csv' />.
+
+* L’importation CSV vous permet d’enrôler le code PIN d’un utilisateur. Pour plus d’informations, voir <DocLink docId='platform/biostar_x/enroll-credential-pin' />.
+
+* Si vous ajoutez des colonnes qui ne correspondent pas au fichier CSV enregistré, **BioStar X** ne peut pas l’importer.
+
+* Si un nom d’utilisateur commence par `&@~`, l’importation de cette entrée CSV échoue.
+
+* Définissez la période de validité (date et heure d’expiration) jusqu’au 2037-12-31 23:59:59. L’importation échoue pour les entrées dont les valeurs sont postérieures à cette date.
+
+* Évitez d’ouvrir directement le fichier CSV exporté dans des tableurs tels qu’Excel. Si un nom d’utilisateur commence par le caractère `=`, le programme peut le traiter comme une formule et afficher une valeur différente de la valeur réelle.
+
+:::
+
+## Exporter ou importer des fichiers de données {/* #exportimportdatafile */}
+
+Vous pouvez stocker les informations utilisateur sur un stockage externe (USB) et les importer dans **BioStar X** ou dans un appareil. Jusqu’à 500 000 enregistrements utilisateur peuvent être transférés du serveur vers un appareil ou d’un appareil à un autre.
+
+:::info
+
+* Les données exportées depuis des appareils exécutant un firmware obsolète ne peuvent pas être importées dans **BioStar X**. Utilisez toujours la dernière version du firmware.
+
+* Les données ne peuvent pas être importées lorsque différents formats de modèle d’empreinte digitale sont utilisés. Par exemple, les données exportées depuis des appareils utilisant le format de modèle d’empreinte digitale Suprema ne peuvent pas être importées dans des appareils utilisant le format de modèle d’empreinte digitale ISO.
+
+* Lors de l’importation des données utilisateur, si des identifiants d’empreinte digitale et de visage existent déjà sur le serveur **BioStar X**, les données existantes sont écrasées.
+
+* Les données ne peuvent pas être importées depuis des appareils dont le firmware est obsolète. Mettez à niveau le firmware de l’appareil vers une version compatible. 
+
+  <details>
+  <summary>Afficher les appareils compatibles et les versions de firmware</summary>
+
+  * Firmware BioStation 2 v1.9.0 ou version ultérieure
+
+  * Firmware BioStation A2 v1.8.0 ou version ultérieure
+
+  * Micrologiciel FaceStation 2 v1.4.0 ou ultérieur
+
+  * FaceStation F2 firmware v2.2.0 ou version ultérieure
+
+  * Micrologiciel X-Station 2 v1.0.0 ou ultérieur
+
+  * Firmware BioStation 3 v1.3.1 ou version ultérieure
+
+  * Firmware BioStation 2a v1.0.0 ou version ultérieure
+
+  </details>
+
+:::
+
+### Exporter des données {/* #exportdata */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.user' />.
+
+2. Dans la liste des utilisateurs, sélectionnez la case à cocher correspondant aux utilisateurs à exporter. Vous pouvez sélectionner un ou plusieurs utilisateurs.
+
+3. Cliquez sur <IcMoreW /> dans l’angle supérieur droit de l’écran, puis sélectionnez <Cmd sid='team.menu.export.title' /> → <Cmd sid='team.menu.export.dataFile' />.
+
+   <Image src='/img/biostarx-user-export-data.png' />
+
+4. Dans la fenêtre <Cmd sid='team.menu.dialog.exprotDataFile.title' />, sélectionnez l’appareil auquel appliquer le fichier de données.
+
+   <Image src='/img/biostarx-user-export-data-select-device.png' />
+
+5. Saisissez <Cmd sid='team.menu.export.exportReason' /> (facultatif) et cliquez sur <Cmd sid='common.apply' />.
+
+6. Enregistrez le fichier de données à un emplacement local.
+
+:::info
+
+* L’exportation du fichier de données enregistre les informations utilisateur suivantes sous forme de fichier : photo de profil, ID, nom, période de validité, groupe d’accès, PIN, mode d’authentification privé, identifiants (visage, empreinte digitale, carte, carte mobile, visage, QR/code-barres) et niveau de sécurité 1:1.
+
+* Si vous ne sélectionnez pas le bon appareil auquel appliquer le fichier de données, l’appareil ne pourra pas reconnaître le fichier de données.
+
+* <Cmd sid='team.menu.export.exportReason' /> est facultatif. Les raisons d’exportation sont enregistrées dans <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.acAuditLog' />.
+
+:::
+
+:::caution
+
+Pour importer sur un appareil un fichier exporté depuis **BioStar X**, renommez le fichier comme suit afin que l’appareil puisse le reconnaître. Le format du nom de fichier devrait être ajusté lors d’une prochaine mise à jour du firmware de l’appareil afin que l’appareil le reconnaisse automatiquement.
+
+*<b>BioStarX</b>_YYYYMMDD_HHMMSS.tgz* → *<b>BioStar2</b>_YYYYMMDD_HHMMSS.tgz*
+
+:::
+
+### Importer des données {/* #importdata */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.user' />.
+
+2. Cliquez sur <IcMoreW /> dans l’angle supérieur droit de l’écran, puis sélectionnez <Cmd sid='team.menu.import.title' /> → <Cmd sid='team.menu.import.dataFile' />.
+
+   <Image src='/img/biostarx-user-import-data.png' />
+
+3. Sélectionnez le fichier de données (*.tgz*) enregistré localement.
+
+Si le fichier de données est importé avec succès, un message s’affiche à l’écran.

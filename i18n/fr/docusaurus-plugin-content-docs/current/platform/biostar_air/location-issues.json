@@ -1,0 +1,26 @@
+[
+  {
+    "question": "Pourquoi me demande-t-on d’activer les services de localisation ?",
+    "answer": "L’application Suprema Pass communique avec les appareils de contrôle d’accès via Bluetooth. Sur les appareils Android, l’activation des services de localisation est requise par le système d’exploitation pour le bon fonctionnement du Bluetooth. Sur iOS, les autorisations de localisation sont nécessaires pour utiliser l’application en mode arrière-plan."
+  },
+  {
+    "question": "L’application Airfob stocke-t-elle mes données de localisation ?",
+    "answer": "<b>Non</b>. L’application Suprema Pass ne suit ni ne stocke de données de localisation basées sur le GPS, et ne partage pas non plus ces données avec des tiers. Bien que l’application utilise les services de localisation Bluetooth pour l’authentification, les journaux d’accès ne sont enregistrés que dans le portail d’administration du site. L’application Suprema Pass, Suprema et MOCA System ne stockent ni n’utilisent aucune donnée de localisation personnelle."
+  },
+  {
+    "question": "L’activation des services de localisation va-t-elle vider la batterie de mon téléphone ?",
+    "answer": "<b>Non</b>. Contrairement à d’autres applications qui utilisent le GPS, l’application Suprema Pass ne s’appuie pas sur les services de localisation GPS et n’augmente donc pas la consommation de la batterie."
+  },
+  {
+    "question": "Dois-je obligatoirement activer les services de localisation pour utiliser Suprema Pass ?",
+    "answer": "<ul><li><b>Utilisateurs Android</b> : Oui, les services de localisation doivent être activés en raison de la politique Bluetooth d’Android.</li><li><b>Utilisateurs iOS</b> : Uniquement requis pour le mode arrière-plan. Si vous utilisez le mode « Only while app on screen », les autorisations de localisation ne sont pas nécessaires.</li></ul>"
+  },
+  {
+    "question": "Exigences d’autorisation de localisation selon la méthode de connexion :",
+    "answer": "<ul><li><b>Only while app on screen</b>: L’autorisation de localisation peut être définie sur « Allow only while using the app. » (Non requis sur iOS.)</li><li><b>Background mode (Always)</b>: L’autorisation de localisation doit être définie sur « Always allow. »</li><li><b>NFC Mode</b>: Les utilisateurs Android doivent accepter les autorisations de localisation.</li></ul>"
+  },
+  {
+    "question": "Pourquoi mon téléphone me demande-t-il aléatoirement d’accepter les services de localisation ?",
+    "answer": "<ol><li>Si vous sélectionnez « Don't Allow » ou « Allow Once, » votre téléphone peut continuer à vous inviter à activer les services de localisation. Ceci est contrôlé par iOS ou Android, et non par l’application Suprema Pass.</li><li>Pour les utilisateurs iOS, même si « Always Allow » est sélectionné, Apple peut tout de même afficher périodiquement des messages de confirmation dans le cadre de ses politiques de sécurité. Veuillez continuer à cliquer sur « Always Allow », sinon les identifiants mobiles risquent de ne pas fonctionner de manière fiable. Des fonctionnalités comme Background Mode et Long Press peuvent être désactivées de manière aléatoire.</li></ol>"
+  }
+]

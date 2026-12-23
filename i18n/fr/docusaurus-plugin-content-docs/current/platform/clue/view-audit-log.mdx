@@ -1,0 +1,77 @@
+---
+id: view-audit-log
+title: Afficher les journaux d’audit
+description: Découvrez comment afficher les journaux d’audit d’une Place sur le portail CLUe et trouver les enregistrements d’activité dont vous avez besoin en définissant une période de recherche ou en effectuant une recherche.
+---
+
+La fonctionnalité <Cmd sid='audit_log' product='clue' className='normal' /> enregistre et suit toutes les activités qui se produisent dans une Place sur le portail CLUe. Les administrateurs peuvent utiliser <Cmd sid='audit_log' product='clue' className='normal' /> pour vérifier qui a effectué quelle activité et quand, et pour répondre aux exigences de sécurité et de conformité.
+
+## Afficher les journaux d’audit
+
+1. Connectez-vous au [portail web CLUe](https://clue.moon.supremainc.com).
+
+2. Sélectionnez la Place pour laquelle vous souhaitez afficher les journaux d’audit.
+
+3. Dans la barre latérale gauche, cliquez sur <Cmd sid='settings' product='clue' /> → <Cmd sid='audit_log' product='clue' />.
+
+<ProdImg src='/img/clue/clue-place-setting-audit-log.png' />
+
+Les journaux d’audit les plus récents apparaissent en premier dans la liste. Chaque entrée de journal vous permet de vérifier, pour l’activité, <Cmd sid='date_and_time' product='clue' />, <Cmd sid='source' product='clue' />, <Cmd sid='administrator' product='clue' />, <Cmd sid='ip_address_2' product='clue' />, <Cmd sid='type_2' product='clue' />, <Cmd sid='target' product='clue' /> et <Cmd sid='event_2' product='clue' />.
+
+## Afficher les détails
+
+Pour afficher des informations détaillées pour une entrée de journal d’audit, cliquez sur <IcCLDetail title='Detail' /> dans la colonne <Cmd sid='detail' product='clue' /> à l’extrémité droite de la liste. Le panneau <Cmd sid='detail' product='clue' /> s’affiche sur le côté droit de l’écran.
+
+<ProdImg src='/img/clue/clue-place-setting-audit-log-details.png' />
+
+Le panneau <Cmd sid='detail' product='clue' /> affiche la date et l’heure, le compte administrateur, <Cmd sid='source' product='clue' />, <Cmd sid='type_2' product='clue' /> et les API associées, ainsi que les informations suivantes :
+
+* <Cmd sid='item' product='clue' /> : Affiche la catégorie dans laquelle l’activité s’est produite.
+
+* <Cmd sid='target' product='clue' /> : Affiche l’ID et le nom de la cible à laquelle l’activité s’appliquait.
+
+* <Cmd sid='content' product='clue' /> : Affiche les données du corps de la requête API. S’il n’existe aucun corps de requête, il apparaît sous forme de valeur vide (`{}`).
+
+## Définir la période de recherche
+
+Pour décaler la période de recherche d’une unité correspondant à la période actuelle, cliquez sur <IcFw title='Previous' /> ou <IcBw title='Next' /> dans l’angle supérieur gauche de la liste des journaux d’audit. 
+
+Pour afficher les journaux d’audit d’une période spécifique, cliquez sur la zone de date et d’heure (<IcCLCal />). Lorsque la fenêtre <Cmd sid='setting_date_and_time' product='clue' /> s’affiche, définissez la date et l’heure de début, ainsi que la date et l’heure de fin. Les journaux d’audit de la période définie s’affichent.
+
+<ProdImg src='/img/clue/clue-place-setting-audit-log-set-period.png' />
+
+:::info
+
+Pour réinitialiser la période de recherche, cliquez sur <Cmd sid='recent' product='clue' />.
+
+:::
+
+## Chercher
+
+Recherchez ou filtrez les données dont vous avez besoin en fonction de la valeur de chaque colonne dans la liste des journaux d’audit. Utilisez les outils de recherche dans l’angle supérieur droit de la liste des journaux d’audit.
+
+<ProdImg src='/img/clue/clue-place-setting-audit-log-search.png' />
+
+* <Cmd sid='administrator' product='clue' /> : Saisissez un nom d’administrateur à rechercher. Les recherches tiennent compte de la casse.
+
+* <Cmd sid='ip_address_2' product='clue' /> : Recherchez par adresse IP. Saisissez l’adresse IP exacte.
+
+  > Exemple : 192.168.1.1
+
+* <Cmd sid='source' product='clue' /> : Sélectionnez la plateforme utilisée par l’utilisateur pour l’activité.
+
+  > Web (<Cmd>WEB</Cmd>), Mobile (<Cmd>MOBILE</Cmd>), API (<Cmd>API_TOKEN</Cmd>)
+
+* <Cmd sid='type_2' product='clue' /> : Sélectionnez la catégorie d’activité de l’utilisateur.
+
+  > <Cmd sid='device_4' product='clue' />, <Cmd sid='door_4' product='clue' />, <Cmd sid='place_2' product='clue' />, <Cmd sid='user_2' product='clue' />, <Cmd sid='place_strategy' product='clue' />, <Cmd sid='admin_2' product='clue' />, <Cmd sid='access_to_personal_information' product='clue' />
+
+* <Cmd sid='event_2' product='clue' /> : Sélectionnez l’une des conditions d’événement suivantes.
+
+  > <Cmd sid='detail_2' product='clue' />, <Cmd sid='list_2' product='clue' />, <Cmd sid='create' product='clue' />, <Cmd sid='update_2' product='clue' />, <Cmd sid='delete' product='clue' />, <Cmd sid='command_2' product='clue' />
+
+Vous pouvez filtrer sur plusieurs champs de filtrage à la fois. La sélection de champs différents applique la condition `AND`, et la sélection de plusieurs valeurs pour le même champ applique la condition `OR`. Pour effacer les filtres, cliquez sur <IcClose title='Disable' />.
+
+<ProdImg src='/img/clue/clue-place-setting-audit-log-search-filter.png' />
+
+<ProdImg src='/img/clue/clue-place-setting-audit-log-search-filter-or.png' />

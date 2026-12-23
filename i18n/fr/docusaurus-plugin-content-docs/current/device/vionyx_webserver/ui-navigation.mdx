@@ -1,0 +1,48 @@
+---
+id: ui-navigation
+title: Comprendre l’interface utilisateur
+description: Ce guide explique la structure de l’interface Web de ViOnyx Web Server, le menu principal à gauche et la zone d’informations et d’outils à droite.
+---
+
+Après vous être connecté à ViOnyx Web Server, le menu principal apparaît en haut. Les menus offrent un accès rapide aux fonctionnalités. Cette page explique la structure de l’interface du serveur Web et le rôle de chaque menu.
+
+<ProdImg src='/img/cam-server/vionyx-home-screen.png' />
+
+## Accès rapide au menu principal
+
+En haut à gauche, le logo de ViOnyx Web Server et les icônes du menu principal s’affichent. Les fonctionnalités proposées par chaque menu sont listées ci-dessous.
+
+<div className='menu-icon-table'>
+
+| Icône du menu | Nom du menu | Description |
+| :-: | :-: | --- |
+| <IcCamLive width='26px' height='26px' title='Live' /> | <Cmd sid='live' product='cam' /> | Afficher la vidéo en direct de la caméra. |
+| <IcCamSet width='26px' height='26px' title='Settings' /> | <Cmd sid='settings' product='cam' /> | Modifier les paramètres de la caméra et du serveur Web. |
+| <IcCamheadAi width='26px' height='26px' title='AI & Rule' /> | <Cmd sid='ai_and_rule_short' product='cam' /> | Définissez les événements et les règles d’IA. |
+| <IcCamPeople width='26px' height='26px' title='People' /> | <Cmd sid='people' product='cam' /> | Ajouter et gérer les utilisateurs du système de caméras. |
+| <IcCamAcs width='26px' height='26px' title='Access' /> | <Cmd sid='access' product='cam' /> | Associez les portes, les niveaux d’accès et les autorisations des utilisateurs pour gérer le contrôle d’accès. Ce menu est en version bêta. |
+| <IcCamSys width='26px' height='26px' title='System' /> | <Cmd sid='system' product='cam' /> | Gérer les informations de l’appareil, les comptes, l’audio, les journaux et d’autres paramètres système. |
+
+</div>
+
+:::info
+
+La prise en charge du menu <Cmd sid='access' product='cam' /> est incluse à partir de la version 1.1.0 du firmware.
+
+:::
+
+## Informations et outils
+
+En haut à droite s’affichent les informations de la caméra, la sélection de la langue, un raccourci vers le guide de l’utilisateur et un bouton de déconnexion.
+
+<div className='menu-icon-table'>
+
+| Icône du menu | Nom du menu | Description |
+| :-: | :-: | --- |
+| <ProdImg src='/img/cam-server/ico-header-camera.svg' width='30px' alone className='none' /> | Informations sur la caméra | Afficher le nom, l’état et l’adresse IP de la caméra connectée. Cliquez sur **IP Address** pour afficher les informations de l’appareil. |
+| **10:00** | Durée de session | Afficher la durée de session de l’administrateur actuellement connecté. Vous êtes automatiquement déconnecté lorsque la durée de session est dépassée. |
+| <span style={{fontSize: '18px'}}>🌐</span> | Sélection de la langue | Modifier la langue de l’interface Web. |
+| <ProdImg src='/img/cam-server/ico-header-guide.svg' width='30px' alone className='none' /> | Raccourci vers le guide de l’utilisateur | Consultez le guide de l’utilisateur. |
+| <ProdImg src='/img/cam-server/ico-header-logout.svg' width='30px' alone className='none' /> | Déconnexion | Déconnectez-vous. |
+
+</div>

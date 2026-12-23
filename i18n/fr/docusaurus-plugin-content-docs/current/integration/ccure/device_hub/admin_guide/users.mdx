@@ -1,0 +1,161 @@
+---
+id: users
+title: Utilisateur
+description: Décrit comment trouver des utilisateurs, modifier leurs informations et enrôler des identifiants PIN, empreinte digitale, visage, carte et QR, y compris l’enrôlement depuis les pages du personnel du plugin ACM.
+keywords:
+  - Utilisateur
+  - Cartes
+  - PIN
+  - Empreinte digitale
+  - Visage visuel
+  - Cartes
+  - QR
+  - Plugin ACM
+---
+
+Utilisez **Users** pour accéder aux personnes déjà présentes dans le système, mettre à jour leurs informations et enrôler des identifiants (PIN, carte, empreinte digitale, visage, QR).
+
+Sur la plupart des sites, les personnes sont créées par le connecteur ACM. Device Hub est utilisé pour les mettre à jour et enrôler des identifiants.
+
+Certaines versions permettent également de créer et de supprimer des utilisateurs depuis l’application (**+ Add user** dans la liste, **Delete selected**, et **Delete user** sur la page de la personne). Les versions par défaut masquent ces actions, car l’ACM crée les personnes.
+
+La page utilisateur affiche actuellement les sections **Information** et **Credential**. **Permission** (groupes d’accès) est masqué dans la version par défaut.
+
+La liste des utilisateurs comporte l’ID, le nom, la validité et les identifiants. Elle n’affiche pas de colonne « Access Group ».
+
+<Image src='/img/integration/ccure/admin-guide/users-list.png' className='none' width={800} alone />
+
+_Figure 5 — Liste des utilisateurs_
+
+## Liste des utilisateurs
+
+1. Ouvrez **Users**.
+
+2. Recherchez par ID ou par nom si vous devez affiner la liste.
+
+3. Si besoin, activez le filtre **Photo error** pour afficher uniquement les personnes dont la photo de profil n’a pas permis l’extraction du gabarit facial (`photo_error` défini).
+
+4. Cliquez sur une ligne pour ouvrir cette personne.
+
+## Détails de l’utilisateur
+
+<Image src='/img/integration/ccure/admin-guide/user-detail.png' className='none' width={800} alone />
+
+_Figure 6 — Détail de l’utilisateur_
+
+Ouvrez une personne depuis la liste. Utilisez **Jump to** pour naviguer entre **Information** et **Credential**.
+
+### Informations
+
+<Table>
+<Thead>
+<Row>
+<Th>Élément</Th>
+<Th>Description</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Photo**</Td>
+<Td>Téléchargez une photo de profil (JPG / PNG / WEBP). Après le téléchargement, le service peut générer un gabarit facial lorsqu’un appareil compatible avec la reconnaissance faciale est disponible. Si le processus se bloque ou échoue, cliquez sur **Retry face extraction**. Vous pouvez également cliquer sur **Replace photo** ou **Remove**.</Td>
+</Row>
+<Row>
+<Td>**User ID**</Td>
+<Td>Défini lors de la création de la personne — ne peut pas être modifié par la suite.</Td>
+</Row>
+<Row>
+<Td>**Name**</Td>
+<Td>Lorsqu’un connecteur est enregistré, le nom ne peut pas être modifié. Lorsqu’aucun connecteur n’est enregistré, modifiez le nom puis enregistrez.</Td>
+</Row>
+<Row>
+<Td>**Period start / end**</Td>
+<Td>Fenêtre de validité facultative. Laissez un côté vide pour ne définir aucune limite ; le lecteur affiche le côté vide comme 1970-01-01. Une fois une date définie, vous pouvez la remplacer par un autre jour, mais vous ne pouvez pas l’effacer. En dehors de cette fenêtre, la personne ne peut pas s’authentifier.</Td>
+</Row>
+</Tbody>
+</Table>
+
+### Cartes
+
+Enrôlez les facteurs d’authentification dans **Credential**.
+
+#### PIN
+
+1. Ouvrez **Credential** → **PIN**.
+
+2. Saisissez un PIN (au moins quatre chiffres) et confirmez-le.
+
+3. Cliquez sur **Save PIN**.
+
+#### Mode d'authentification
+
+Choisissez comment cette personne s’authentifie (carte uniquement, carte + empreinte digitale, et les autres modes affichés à l’écran).
+
+#### Empreinte digitale
+
+1. Ouvrez **Fingerprint** et cliquez sur **+ Fingerprint** (ou ouvrez un emplacement existant).
+
+2. Sélectionnez un appareil en ligne compatible avec les empreintes digitales.
+
+3. Définissez **Quality** (plage **20–90**, valeur par défaut **60**). Les modèles dont le score est inférieur à ce seuil sont rejetés lors de l’enrôlement. La valeur par défaut du site est définie dans **Settings** → **Fingerprint** → **Minimum quality**.
+
+4. Choisissez un emplacement de doigt. Cliquez sur **Scan**, posez le même doigt deux fois sur l’appareil, puis cliquez sur **Enroll**.
+
+5. Si cette personne n’a pas de carte, **Create a virtual card** se trouve en bas à droite, avant **Cancel** et **Enroll**, et l’option est cochée. Laissez-la cochée pour ajouter un numéro de carte avec l’empreinte digitale. Décochez-la pour n’enrôler que l’empreinte digitale. La case à cocher est masquée lorsque la personne a déjà une carte. Survolez l’icône **i** à côté : lors de l’authentification, l’appareil peut devoir envoyer un numéro de carte au contrôleur. Vous pouvez aussi ajouter une carte à cet utilisateur plus tard.
+
+6. Utilisez **Delete** pour vider un emplacement, ou **+ Add** pour ajouter un autre doigt (dans la limite des emplacements autorisés).
+
+7. Cliquez sur **Cancel** pour fermer sans enregistrer un scan qui n’a pas encore été enrôlé.
+
+#### Visage visuel
+
+1. Ouvrez **Face**.
+
+2. Sélectionnez un appareil en ligne compatible avec la reconnaissance faciale.
+
+3. Démarrez le scan et suivez les instructions à l’écran.
+
+4. Si cette personne n’a pas de carte, l’option **Create a virtual card** se trouve en bas à droite, avant **Cancel** et **Scan**, et elle est cochée. Laissez-la cochée pour ajouter un numéro de carte lors de l’enrôlement du visage. Décochez-la pour n’enrôler que le visage. La case à cocher est masquée lorsque la personne a déjà une carte. Survolez l’icône **i** à côté : lors de l’authentification, l’appareil peut devoir envoyer un numéro de carte au contrôleur. Vous pouvez aussi ajouter une carte à cet utilisateur plus tard.
+
+5. Vous pouvez également enrôler le visage à partir d’une photo de profil, sous **Information**, sur BioStation 3 et BioEntry W3. Cette méthode via photo ne crée pas de gabarit FaceStation F2.
+
+**FaceStation F2** utilise des gabarits faciaux version 2. Un visage enrôlé sur un FSF2 fonctionne sur BioStation 3, mais un visage enrôlé sur BioStation 3 n’est pas authentifié sur un FSF2. La FSF2 peut indiquer une identification réussie de l’utilisateur, mais sans authentification. Sélectionnez **FaceStation F2** comme scanner, puis enrôlez à nouveau le visage sur cet appareil. La boîte de dialogue d’enrôlement affiche ce rappel lorsqu’un FSF2 est sélectionné.
+
+#### Cartes
+
+1. Ouvrez **Card** et cliquez sur **+ Card**.
+
+2. Choisissez **Card Type** : **CSN**, **Wiegand** ou **Smart Card**. **Smart Card** permet d’enrôler une **Secure Credential Card**. Choisissez ensuite **Register by Device**, **Enter Manually** ou **Assign Card**. Secure Credential utilise uniquement **Register by Device**. Device Hub ne propose pas de lecture séparée des données déjà encodées dans la puce.
+
+3. Pour **Register by Device**, sélectionnez un appareil en ligne et scannez lorsque vous y êtes invité. Pour **Wiegand**, sélectionnez l’appareil connecté au port Wiegand (par exemple un N2 sur un BS3 **Wiegand In**), et non l’appareil parent. Le scan utilise cet ID Wiegand ; sélectionner l’appareil parent ouvre le panneau d’enrôlement de l’appareil parent. Ne choisissez pas de **Card Data Format** — l’appareil signale le format lors du passage de la carte.
+
+4. Pour **Enter Manually** sur une carte Wiegand, choisissez **Card Data Format**, puis saisissez Facility Code et Card ID conformément au format.
+
+5. Pour les cartes à puce Secure, définissez d’abord la mise en page de la carte à puce dans **Settings** → **Smart Card**, puis effacez et écrivez comme indiqué à l’écran. Certaines mises en page nécessitent aussi des empreintes digitales. La carte est enregistrée sur la fiche de la personne.
+
+6. Pour retirer une carte de la personne, cliquez sur **Delete** dans la ligne de cette carte.
+
+Le format de carte de l’appareil se configure dans **Settings** → **Card** (ordre des octets CSN, type de données, Use Wiegand format), **Settings** → **Smart Card** (ordre des octets de la carte à puce, Format ID, clés et mise en page) et **Settings** → **Wiegand**, puis **Apply to devices**. Ensuite, Biosync Service enregistre `device.card_config` et `device.wiegand_config`. **+ Card** utilise les formats Wiegand de l’appareil sélectionné et l’ordre des octets CSN lorsque ces champs sont présents ; sinon, il utilise Settings. Le format de sortie Wiegand par appareil se trouve dans **Devices** → cet appareil → **Wiegand**. Ce flux attribue un identifiant à la personne.
+
+Si une numérisation ne renvoie pas de données exploitables, numérisez à nouveau. Effacez les entrées de carte incomplètes ou incorrectes avant de réessayer un emplacement.
+
+#### QR / Code-barres
+
+1. Ouvrez **QR / Code-barres**.
+
+2. Créez un identifiant QR de type BioStar ou générique, comme indiqué à l’écran.
+
+3. Cliquez sur **Issue QR**.
+
+#### Niveau de sécurité
+
+Modifiez le niveau de sécurité de la correspondance 1:1 si votre site a besoin de quelque chose de plus élevé ou de plus faible que la valeur par défaut de l’appareil.
+
+## Enrôlement dans une fenêtre séparée
+
+Sur le Desktop Client, l’enrôlement d’empreintes, de visage, de carte ou de QR peut s’ouvrir dans sa propre fenêtre. Dans un navigateur, le même flux s’ouvre généralement sous forme de boîte de dialogue. Suivez les invites, puis fermez la fenêtre ou la boîte de dialogue. La page utilisateur se met à jour lorsque l’enrôlement réussit.
+
+## Plugin ACM (page du personnel) {/* #acm-plugin */}
+
+C-CURE, Genetec et d’autres plugins ACM peuvent ouvrir Device Hub dans une webview de la fiche du personnel pour une seule personne (sans en-tête d’application ni barre latérale). Cette page correspond à la même section **Credential** que dans **Users**.
+
+Vous pouvez y enrôler un code PIN, une empreinte digitale, un visage et des cartes. Pour les cartes, utilisez **+ Card** pour enrôler et **Delete** pour retirer une carte de la personne — les mêmes actions que sur la page utilisateur du Desktop Client.

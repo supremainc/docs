@@ -1,0 +1,46 @@
+---
+id: settings-adding-slave-device
+title: Enregistrer un appareil esclave
+description: Découvrez comment ajouter un appareil esclave à un appareil maître.
+keywords:
+  - Equipement
+  - équipement esclave
+---
+
+Étendez facilement le réseau du système de contrôle d’accès en ajoutant un [appareil esclave](../../reference/glossary#slave_device) à l’[appareil maître](../../reference/glossary#master_device) enregistré. Vous pouvez connecter l’appareil maître et l’appareil esclave via RS-485. Vous pouvez également connecter et utiliser des appareils d’extension tels que Secure I/O 2.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+3. Cliquez avec le bouton droit sur le périphérique maître ou esclave dans la liste <Cmd sid='menu.device.allDeviceGroups' product='2' />.
+
+   <Image src='/img/biostarx-setting-device-adding-slave-device.png' />
+
+4. Dans le menu contextuel, cliquez sur <Cmd sid='device.menu.searchSlaveDevice' product='2' />.
+
+5. Lorsque la liste des appareils esclaves connectés à l’appareil maître s’affiche, sélectionnez l’appareil à enregistrer. Si l’appareil ne figure pas dans la liste, cliquez sur <Cmd sid='button.search' product='2' /> dans l’angle supérieur droit.
+
+   <Image src='/img/biostarx-setting-device-adding-slave-list.png' />
+
+6. Cliquez sur <Cmd sid='button.add' product='2' />.
+
+7. Lorsque le message de confirmation d’enregistrement de l’appareil s’affiche, cliquez sur <Cmd sid='button.ok' product='2' />.
+
+L’appareil esclave enregistré apparaît sous l’appareil sélectionné. Dans la liste des appareils, les appareils maîtres affichent l’icône <Mastermark /> et les appareils esclaves affichent l’icône <Slavemark />.
+
+<Image src='/img/biostarx-setting-device-list-with-slace.png' />
+
+:::info
+
+* Vous ne pouvez pas ajouter un appareil d’authentification faciale en tant qu’appareil esclave lorsque l’appareil maître est un appareil d’authentification par empreinte digitale.
+
+* Vous ne pouvez pas ajouter un appareil d’authentification faciale en tant qu’appareil esclave si un autre appareil esclave a déjà été ajouté à un appareil maître d’authentification faciale.
+
+* Lorsque l’appareil maître est un appareil d’authentification faciale, vous ne pouvez ajouter qu’un seul appareil d’authentification faciale en tant qu’appareil esclave.
+
+* Lorsque l’appareil maître est un appareil d’authentification faciale et que vous connectez un appareil d’authentification faciale en tant qu’appareil esclave, vous pouvez en outre connecter un Secure I/O 2 et un DM-20.
+
+* Le nombre maximal d’appareils esclaves pouvant être connectés varie selon la méthode d’authentification, le nombre d’utilisateurs et le nombre d’appareils. Notez également que le nombre d’appareils esclaves affecte les performances d’authentification.
+
+:::

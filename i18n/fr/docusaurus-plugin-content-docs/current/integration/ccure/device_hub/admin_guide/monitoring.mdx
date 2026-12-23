@@ -1,0 +1,63 @@
+---
+id: monitoring
+title: Surveillance
+description: Décrit comment consulter les événements des appareils et les opérations de Device Hub dans Monitoring, ainsi que la signification des libellés d’état des opérations.
+keywords:
+  - Surveillance
+  - Événements
+  - Opérations
+  - Statut
+---
+
+**Monitoring** affiche les **événements des appareils** récents et l’activité de **Device Hub** dans une seule liste. Utilisez-le pour consulter l’activité d’accès et confirmer le résultat des actions que vous avez lancées dans Device Hub.
+
+<Image src='/img/integration/ccure/admin-guide/monitoring.png' className='none' width={800} alone />
+
+_Figure 9 — Monitoring_
+
+## Utiliser Monitoring
+
+1. Ouvrez **Monitoring**.
+
+2. Sélectionnez un filtre de source :
+
+   - **All** : événements des appareils et opérations de Device Hub.
+
+   - **Devices** : événements d’accès et événements des appareils.
+
+   - **Device Hub** : opérations que vous avez lancées depuis Device Hub (search devices, accept, reboot, reset, firmware, enroll, apply settings, license, etc.).
+
+3. Utilisez la recherche pour affiner la liste. Lorsque la source est **All** ou **Devices**, vous pouvez également utiliser les pastilles de catégorie d’événement (y compris **All events**).
+
+4. Cliquez sur **Refresh** pour actualiser l’affichage.
+
+## Libellés d’état des opérations de Device Hub
+
+<Table>
+<Thead>
+<Row>
+<Th>État</Th>
+<Th>Signification</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**En file d’attente**</Td>
+<Td>En attente de démarrage</Td>
+</Row>
+<Row>
+<Td>**En cours**</Td>
+<Td>En cours d’exécution</Td>
+</Row>
+<Row>
+<Td>**Terminé**</Td>
+<Td>Terminé avec succès</Td>
+</Row>
+<Row>
+<Td>**Échec**</Td>
+<Td>Terminé avec une erreur. Le détail est un motif succinct. Lorsque le service renvoie un journal interne, Device Hub indique que l’action n’a pas pu être effectuée et qu’il faut réessayer.</Td>
+</Row>
+</Tbody>
+</Table>
+
+Après les actions Search devices, Accept, reboot, reset, firmware, Network Apply, enrollment, **Apply to devices** ou license, ouvrez Monitoring et confirmez le résultat.

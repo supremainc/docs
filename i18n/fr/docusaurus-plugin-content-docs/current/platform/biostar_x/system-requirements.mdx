@@ -1,0 +1,127 @@
+---
+id: system-requirements
+title: Configuration système minimale
+description: Vérifiez la configuration système requise pour installer BioStar X et mettez en place l’environnement optimal en fonction de la taille de votre organisation.
+keywords:
+  - Configuration système minimale
+  - Système d’exploitation
+  - Base de données
+  - CPU
+  - RAM
+---
+
+**BioStar X** fournit une solution de gestion de sécurité intégrée, fiable et évolutive, destinée aux grands environnements d’entreprise. Le système peut gérer efficacement plus d’un millier de périphériques grâce à une architecture distribuée composée d’un serveur principal et d’un Multi Communications Server.
+
+Le serveur principal gère les fonctionnalités de gestion essentielles du système, et le Multi Communications Server gère la communication avec les appareils afin de répartir la charge et d’optimiser les performances. De plus, vous pouvez accéder au système via un navigateur web sur un PC client et effectuer toutes les tâches de gestion. Vérifiez la configuration système requise ci-dessous et mettez en place l’environnement optimal en fonction de la taille de votre organisation.
+
+:::info
+
+Pour plus d’informations sur la configuration et l’optimisation des licences, contactez le <Support />.
+
+:::
+
+## Serveur principal {/* #main-server */}
+
+Le serveur principal est l’emplacement où est installé le système de gestion central de **BioStar X**. Vous accédez au système via un navigateur web pour le gérer et effectuer toutes les tâches, comme définir les informations utilisateur ou les autorisations d’accès. Il est également responsable de la surveillance de l’état global du système et de la gestion des journaux d’événements et des alarmes.
+
+<div className='overflow-x col5--15-10-25'>
+
+| \> | Objet | Petite | Moyen | Entreprise |
+| --- | --- | --- | --- | --- |
+| Environnement d’utilisation | Nombre d’appareils | 1 à 50 | 51 à 100 | 101 à 1 000 |
+| Environnement système | Système d’exploitation | \> | \> | Windows 10, Windows 11, Windows Server 2016, Windows Server 2019, Windows Server 2022, Windows Server 2025 |
+| ^ | Base de données | \> | \> | MariaDB 11.4.4, MS SQL Server 2012 SP3/2014 SP2/2016 SP1/2017/2019/2022 |
+| ^ | CPU | 2.3 GHz 6 cœurs | 2.3 GHz 8 cœurs | Minimum 2.3 GHz<br/>Recommandé 4.0 GHz 16 cœurs |
+| ^ | RAM | 16 GB | 32 GB | Minimum 64 GB<br/>Recommandé 128 GB |
+| ^ | SSD | 512 GB | 512 GB | 1 TB |
+| ^ | HDD | \> | \> | Lors de l’utilisation de la fonctionnalité <Cmd sid='common.imageLog' product='2' />, 200 GB sont requis pour 10 millions de journaux d’images. |
+
+</div>
+
+:::info
+
+* **BioStar X** ne peut être installé que sur des systèmes d’exploitation 64 bits.
+
+* La communication sécurisée de MS SQL Server prend en charge TLS 1.2.
+
+* Si MS SQL Server et **BioStar X** sont installés sur des PC différents, installez le [Microsoft OLE DB Driver for SQL Server](https://learn.microsoft.com/sql/connect/oledb/download-oledb-driver-for-sql-server) sur le PC où **BioStar X** est installé.
+
+* Pour les grandes organisations, nous recommandons d’installer une base de données MS SQL Server.
+
+* Si vous utilisez une base de données MS SQL Server et **BioStar X T&A**, installez le [Microsoft ODBC Driver 17 for SQL Server](https://learn.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server?view=sql-server-ver16#version-17) adapté à votre environnement.
+
+* L’environnement virtuel Windows fourni par Boot Camp sur macOS n’est pas pris en charge.
+
+* Jusqu’à 1 000 appareils peuvent se connecter via Ethernet (TCP/IP). Ajoutez un Multi Communications Server pour connecter davantage de périphériques.
+
+:::
+
+### Exigences de licence SQL Server {/* #sqlserver-requriements */}
+
+Si vous utilisez SQL Server comme base de données, vous avez besoin d’une licence SQL Server adaptée au nombre d’appareils connectés pour exécuter **BioStar X** de manière fiable. Consultez les paramètres de licence recommandés pour chaque environnement, puis sélectionnez une licence adaptée à la taille et aux besoins de votre organisation.
+
+:::info
+
+Pour plus d’informations sur les licences SQL Server, consultez [Microsoft SQL Server Licensing](https://www.microsoft.com/sql-server/sql-server-2022-pricing).
+
+:::
+
+#### Utilisation générale {/* #general */}
+
+| Organisation | Nombre d’appareils | Nombre de cœurs |
+| --- | --- | --- |
+| Petite | 1 à 50 | 4 - 6 |
+| Moyen | 50 - 300 périphériques | 8 - 12 |
+| Entreprise | 300 - 1000 périphériques | 16 - 24 |
+
+#### Utilisation de l’API BioStar X {/* #useapi */}
+
+| Organisation | Nombre d’appareils | Nombre de cœurs |
+| --- | --- | --- |
+| Petite | 1 à 50 | 4 - 6 |
+| Moyen | 50 - 300 périphériques | 8 - 12 |
+| Entreprise | 300 - 1000 périphériques | 16 - 24 |
+
+## Multi Communications Server {/* #communication-server */}
+
+Le serveur de communications multi gère la communication avec les périphériques de contrôle d'accès. Le fait de l’installer séparément du serveur principal vous aide à gérer un grand nombre d’appareils de manière fiable. Un seul serveur de communications multi peut connecter jusqu'à 1 000 appareils. Ajoutez autant de serveurs de communications multi que nécessaire.
+
+<div className='overflow-x'>
+
+| \> | Objet | Spécifications |
+| --- | --- | --- |
+| Environnement système | Système d’exploitation | Windows 10, Windows 11, Windows Server 2016, Windows Server 2019, Windows Server 2022, Windows Server 2025 |
+| ^ | CPU | Minimum 2,3 GHz, recommandé : 16 cœurs à 4,0 GHz |
+| ^ | RAM | Minimum 64 GB, recommandé : 128 GB |
+| ^ | SSD | 1 TB |
+
+</div>
+
+:::info
+
+Jusqu’à 1 000 appareils peuvent se connecter via Ethernet (TCP/IP).
+
+:::
+
+## Client {/* #client */}
+
+Un client est un PC à partir duquel les administrateurs accèdent à **BioStar X** via un navigateur web pour exploiter le système.
+
+<div className='overflow-x'>
+
+| \> | Objet | Petite | Moyen | Entreprise |
+| --- | --- | --- | --- | --- |
+| Environnement système | CPU | 2,5 GHz | 2,5 GHz | Minimum 2,5 GHz |
+| ^ | RAM | 16 GB | 32 GB | Minimum 32 GB |
+| ^ | GPU | \> | \> | NVIDIA GeForce RTX 4060 minimum lors de l’utilisation de VMS |
+| ^ | Navigateur web | \> | \> | Google Chrome version 100 ou ultérieure |
+
+</div>
+
+:::info
+
+* **BioStar X** est optimisé pour Google Chrome.
+
+* L’interface web de **BioStar X** ne prend pas en charge les navigateurs mobiles.
+
+:::

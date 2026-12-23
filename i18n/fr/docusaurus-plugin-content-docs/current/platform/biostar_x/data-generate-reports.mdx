@@ -1,0 +1,324 @@
+---
+id: data-generate-reports
+title: Générer un rapport
+description: Vous pouvez générer des rapports au format dont vous avez besoin.
+---
+
+import ReportSaveNotes from '../../common/_bsx-save-report-notes.mdx';
+import SetPeriod from '../../common/_bsx-report-set-period.mdx';
+
+Vous pouvez afficher tous les événements survenus dans **BioStar X** ou uniquement l’historique des alarmes. Vous pouvez filtrer et générer des rapports personnalisés en fonction de conditions définies par l’utilisateur.
+
+Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.data' />, ou sélectionnez <Cmd sid='shell.header.data' /> dans la liste de raccourcis située en haut à gauche de l’écran.
+
+## Afficher tous les événements
+
+Vous pouvez afficher tous les événements survenus dans **BioStar X**. Cliquez sur <Cmd sid='data.sidebar.events' /> → <Cmd sid='data.sidebar.allEvents' /> dans la barre latérale gauche.
+
+<Image src='/img/biostarx-data-generate-report.png' />
+
+* Pour accéder à la page précédente ou suivante de la liste, cliquez sur <IcFw title='Previous' /> ou <IcBw title='Next' /> dans le coin supérieur droit de l’écran.
+
+* Pour modifier le nombre de lignes dans la liste, cliquez sur le menu déroulant dans le coin supérieur droit de l’écran, puis sélectionnez une valeur. La liste peut afficher de 25 à 200 lignes.
+
+  <Image src='/img/biostarx-data-all-events-set-rows.png' />
+
+{/* 기간 설정 */}
+
+<SetPeriod />
+
+### Définir les conditions de requête
+
+Vous pouvez filtrer la liste en définissant des conditions dans l’en-tête de la liste de requêtes. Vous pouvez définir des conditions pour toutes les colonnes, à l’exception de la date. 
+
+1. Dans la section d’en-tête de la liste des événements, cliquez sur <IcFilter title='Filter' /> pour la colonne.
+
+2. Lorsque la fenêtre des conditions de filtre apparaît, sélectionnez les valeurs à utiliser pour le filtrage.
+
+   <Image src='/img/biostarx-data-report-add-filter.png' />
+
+3. Une fois la sélection terminée, cliquez sur <Cmd sid='button.addCondition' product='2' />.
+
+Seuls les événements correspondant aux conditions sélectionnées apparaissent dans la liste.
+
+<Image src='/img/biostarx-data-all-events-filtered.png' />
+
+### Effacer les conditions de requête
+
+Pour effacer les conditions de requête, cliquez sur <IcClose /> dans les conditions situées sous la section d’en-tête. Les conditions définies sont effacées et tous les événements s’affichent à nouveau dans la liste.
+
+<Image src='/img/biostarx-data-all-events-disable-filter.png' />
+
+### Sauvegarder un rapport
+
+Vous pouvez sauvegarder les événements sous forme de rapport, avec la période de requête et les conditions que vous avez définies. 
+
+1. Cliquez sur <Cmd sid='data.button.saveReport' /> dans le coin supérieur gauche de la liste des événements.
+
+   <Image src='/img/biostarx-data-all-events-filtered-save-report.png' />
+
+2. Lorsque le message indiquant que le modèle de rapport a été enregistré s’affiche, cliquez sur <Cmd sid='button.ok' product='2' />.
+
+3. Les rapports enregistrés apparaissent sous <Cmd sid='reportApp.savedReports' product='2' /> dans la barre latérale gauche.
+
+<Image src='/img/biostarx-data-all-events-filtered-save-report-result.png' />
+
+<ReportSaveNotes />
+
+### Voir les vidéos des événements
+
+Si une caméra est connectée à l’appareil sur lequel un événement spécifique s’est produit, la colonne <Cmd sid='data.column.customReport.view' /> affiche l’icône <IcReportVid /> pour cet événement dans la liste des événements. Pour afficher la vidéo correspondant à l’heure de l’événement dans une fenêtre contextuelle, cliquez sur l’icône.
+
+<Image src='/img/biostarx-data-all-events-video-log.png' />
+
+:::info
+
+* Si vous connectez une ou plusieurs caméras dans les paramètres des règles de caméra, le système lit la vidéo de la première caméra. Pour plus d’informations sur la configuration des règles de caméra, consultez <DocLink docId='platform/biostar_x/settings-videos-rule' />.
+
+* Pour plus d’informations sur l’association des caméras et des portes, consultez <DocLink docId='platform/biostar_x/settings-videos-rule' />.
+
+* Cette fonctionnalité est disponible si vous achetez des options complémentaires avec une licence **Essential** ou supérieure. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+
+:::
+
+### Exporter au format CSV
+
+Vous pouvez exporter la liste des événements sous forme de fichier CSV. 
+
+1. Cliquez sur <Cmd sid='reportApp.export' product='2' /> dans le coin supérieur droit de l’écran.
+
+2. Lorsque la fenêtre <Cmd sid='reportApp.exportReport' product='2' /> s’affiche, dans <Cmd sid='reportApp.fileFormat' product='2' />, sélectionnez <Cmd>CSV</Cmd>.
+
+   <Image src='/img/biostarx-data-export-all-report-csv.png' />
+
+3. Dans <Cmd sid='reportApp.fileName' product='2' />, vous pouvez modifier le nom du fichier à enregistrer.
+
+4. Saisissez <Cmd sid='auditTrail.export.reason' product='2' /> (facultatif) et cliquez sur <Cmd sid='reportApp.export' product='2' />.
+
+5. Enregistrez le fichier CSV dans un emplacement sur votre ordinateur.
+
+:::info
+
+<Cmd sid='auditTrail.export.reason' product='2' /> est facultatif. Les raisons d’exportation sont enregistrées dans <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.acAuditLog' />.
+
+:::
+
+## Afficher l’historique des alarmes
+
+Afficher uniquement l’historique des alarmes. Cliquez sur <Cmd sid='data.sidebar.events' /> → <Cmd sid='data.sidebar.alertHistory' /> dans la barre latérale gauche.
+
+<Image src='/img/biostarx-data-alert-lists.png' />
+
+* Pour accéder à la page précédente ou suivante de la liste, cliquez sur <IcFw title='Previous' /> ou <IcBw title='Next' /> dans le coin supérieur droit de l’écran.
+
+* Pour accéder à la première ou à la dernière page de la liste issue de la requête, cliquez sur <IcFirst title='First' /> ou <IcLast title='Last' /> dans le coin supérieur droit de l’écran.
+
+* Pour modifier le nombre de lignes dans la liste, cliquez sur le menu déroulant dans le coin supérieur droit de l’écran, puis sélectionnez une valeur. La liste peut afficher de 25 à 200 lignes.
+
+  <Image src='/img/biostarx-data-all-events-set-rows.png' />
+
+:::info
+
+Pour plus d’informations sur l’affichage des événements d’alarme dans la surveillance des événements, consultez <DocLink docId='platform/biostar_x/monitoring-event' />.
+
+:::
+
+{/* 기간 설정 */}
+
+<SetPeriod />
+
+### Définir les conditions de requête
+
+Vous pouvez filtrer la liste en définissant des conditions dans l’en-tête de la liste de requêtes. Vous pouvez définir des conditions pour toutes les colonnes, à l’exception de la date. 
+
+1. Dans la section d’en-tête de la liste des événements, cliquez sur <IcFilter title='Filter' /> pour la colonne.
+
+2. Lorsque la fenêtre des conditions de filtre apparaît, sélectionnez les valeurs à utiliser pour le filtrage.
+
+   <Image src='/img/biostarx-data-report-add-filter.png' />
+
+3. Une fois la sélection terminée, cliquez sur <Cmd sid='button.addCondition' product='2' />.
+
+Seuls les événements correspondant aux conditions sélectionnées apparaissent dans la liste.
+
+<Image src='/img/biostarx-data-alert-events-filtered.png' />
+
+### Effacer les conditions de requête
+
+Pour effacer les conditions de requête, cliquez sur <IcClose /> dans les conditions situées sous la section d’en-tête. Les conditions définies sont effacées et tous les événements s’affichent à nouveau dans la liste.
+
+<Image src='/img/biostarx-data-alert-events-disable-filter.png' />
+
+### Sauvegarder un rapport
+
+Vous pouvez sauvegarder l’historique des alarmes sous forme de rapport, avec la période de requête et les conditions que vous avez définies. 
+
+1. Cliquez sur <Cmd sid='data.button.saveReport' /> dans le coin supérieur gauche de la liste de l’historique des alarmes.
+
+   <Image src='/img/biostarx-data-alert-lists-save-report.png' />
+
+2. Lorsque le message indiquant que le modèle de rapport a été enregistré s’affiche, cliquez sur <Cmd sid='button.ok' product='2' />.
+
+3. Les rapports enregistrés apparaissent sous <Cmd sid='reportApp.savedReports' product='2' /> dans la barre latérale gauche.
+
+<Image src='/img/biostarx-data-alert-history-filtered-save-report-result.png' />
+
+<ReportSaveNotes />
+
+## Afficher un rapport utilisateur {/* #viewUserReport */}
+
+Vous pouvez générer des rapports en sélectionnant des modèles liés aux utilisateurs. Cliquez sur le modèle sous <Cmd sid='data.sidebar.user' /> dans la barre latérale gauche.
+
+<Columns>
+<Column className='width--30'>
+
+<Image src='/img/biostarx-data-user-report.png' />
+
+</Column>
+<Column className='padding--l10'>
+
+* <Cmd sid='data.sidebar.usersInformation' />: Affiche des informations utilisateur détaillées sous forme de liste.
+
+* <Cmd sid='data.sidebar.usersInDevice' />: Affiche les informations des utilisateurs enregistrés sur les appareils.
+
+* <Cmd sid='data.sidebar.userDetail' />: Affiche des informations utilisateur détaillées sous forme de cartes.
+
+* <Cmd sid='data.sidebar.userPhotoGallery' />: Affiche les photos de profil des utilisateurs dans une galerie.
+
+* <Cmd sid='data.sidebar.usersWithoutCredential' /> : Affiche les utilisateurs sans identifiants enrôlés.
+
+* <Cmd sid='data.sidebar.privateAuthModeByUser' /> : Affiche les paramètres du mode d’authentification privé de chaque utilisateur.
+
+* <Cmd sid='data.sidebar.numberOfCredentialsByUser' /> : Affiche le nombre d’identifiants définis pour chaque utilisateur.
+
+* <Cmd sid='data.sidebar.allCards' /> : Affiche les utilisateurs en fonction des cartes enrôlées.
+
+* <Cmd sid='data.sidebar.unassignedCards' /> : Affiche les cartes qui ne sont pas attribuées à des utilisateurs.
+
+* <Cmd sid='data.sidebar.blacklistCards' /> : Affiche les cartes désactivées.
+
+* <Cmd sid='data.sidebar.expiredUsers' /> : Affiche les utilisateurs dont la date d’expiration est dépassée.
+
+* <Cmd sid='data.sidebar.usersToBeExpiredInNDays' /> : Affiche les utilisateurs dont la date d’expiration est prévue dans les N prochains jours. Saisissez le nombre de jours avant de générer le rapport.
+
+* <Cmd sid='data.report.idleUsersWithValue' /> : Affiche les utilisateurs sans enregistrements d’accès au cours des N derniers mois. Saisissez le nombre de mois avant de générer le rapport.
+
+* <Cmd sid='data.sidebar.inactiveUsers' /> : Affiche les utilisateurs inactifs.
+
+</Column>
+
+</Columns>
+
+:::info
+
+* Vous pouvez enregistrer le rapport généré sous <Cmd sid='data.sidebar.savedReports' />. Cliquez sur <Cmd sid='data.button.saveReport' /> dans le coin supérieur gauche du rapport.
+
+* Pour plus d’informations sur la gestion des rapports, consultez <DocLink inner='#report-management' />.
+
+:::
+
+## Générer un rapport personnalisé {/* #custom-report */}
+
+Vous pouvez filtrer et générer des rapports personnalisés selon les conditions que vous spécifiez. Vous pouvez enregistrer le rapport généré comme modèle et le réutiliser ultérieurement pour générer des rapports avec les mêmes conditions.
+
+1. Cliquez sur <Cmd sid='data.sidebar.events' /> → <Cmd sid='data.sidebar.customReport' /> dans la barre latérale gauche.
+
+2. Dans la fenêtre <Cmd sid='data.dialog.customReport.events' />, sélectionnez des événements.
+
+   <Image src='/img/biostarx-data-custom-report-set-filter.png' />
+
+3. Après avoir terminé la sélection des événements, cliquez sur <Cmd sid='common.button.next' />.
+
+   <Image src='/img/biostarx-data-custom-report-select-items.png' />
+
+   * Dans le champ de saisie de recherche (<IcSearch />), vous pouvez rechercher des entrées.
+
+   * Pour supprimer un événement sélectionné, cliquez sur <IcRepTrash /> dans la liste située tout à droite.
+
+4. Définissez la période de requête et cliquez sur <Cmd sid='common.button.next' />.
+
+   <Image src='/img/biostarx-data-custom-report-set-period.png' className='none' />
+
+   * <Cmd sid='data.static' /> : Définissez une date et une heure spécifiques pour la période de requête.
+
+   * <Cmd sid='data.dynamic' /> : Définissez la date de début, la date de fin et l’heure en fonction d’aujourd’hui. Cette option est utile lorsque vous générez des rapports pour une période spécifique de manière répétée.
+
+5. Définissez des conditions par utilisateur, porte et appareil, soit par groupe, soit individuellement.
+
+   <Image src='/img/biostarx-data-custom-report-select-filters.png' className='none' />
+
+   * Pour supprimer une entrée sélectionnée, cliquez sur <IcRepTrash /> dans la liste à droite.
+
+6. Sélectionnez les conditions, puis cliquez sur <Cmd sid='common.button.next' />.
+
+7. Dans la fenêtre des paramètres des colonnes, sélectionnez les colonnes à afficher dans le rapport.
+
+   <Image src='/img/biostarx-data-custom-report-set-columns.png' />
+
+8. Une fois la sélection des colonnes terminée, cliquez sur <Cmd sid='data.button.generate' />.
+
+9. Un rapport est généré avec les conditions que vous avez définies.
+
+   <Image src='/img/biostarx-data-custom-report-complete.png' />
+
+10. Pour enregistrer le rapport généré en tant que modèle, cliquez sur <Cmd sid='data.button.saveReport' /> dans le coin supérieur gauche de la liste. Les rapports enregistrés apparaissent sous <Cmd sid='data.sidebar.savedReports' /> dans la barre latérale gauche.
+
+    <Image src='/img/biostarx-data-custom-report-saved.png' />
+
+<ReportSaveNotes />
+
+## Gérer les rapports {/* #report-management */}
+
+### Enregistrer un fichier de rapport
+
+Pour exporter le rapport au format PDF ou CSV, cliquez sur <Cmd sid='data.button.export' />. Lorsque la fenêtre <Cmd sid='data.exportReport' /> s’affiche, définissez chaque option, puis cliquez sur <Cmd sid='data.button.export' />.
+
+<Image src='/img/biostarx-data-custom-report-export.png' />
+
+:::info
+
+<Cmd sid='auditTrail.export.reason' product='2' /> est facultatif. Les raisons d’exportation sont enregistrées dans <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.acAuditLog' />.
+
+:::
+
+### Imprimer un rapport
+
+Pour imprimer le rapport à l’aide d’une imprimante connectée à votre PC, cliquez sur <Cmd sid='data.button.print' />. Lorsque la fenêtre <Cmd sid='data.printReport' /> s’affiche, définissez chaque option, puis cliquez sur <Cmd sid='data.button.print' />.
+
+<Image src='/img/biostarx-data-custom-report-print.png' />
+
+L’écran d’aperçu avant impression s’affiche dans un nouvel onglet de votre navigateur web. Pour lancer l’impression, cliquez sur **Print** dans le coin supérieur droit de l’écran.
+
+:::info
+
+<Cmd sid='printOption.printReason' product='2' /> est facultatif. Vous pouvez consulter les motifs d’impression dans <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.acAuditLog' />.
+
+:::
+
+### Supprimer un rapport
+
+Pour supprimer un rapport enregistré, cliquez avec le bouton droit sur le rapport sous <Cmd sid='data.sidebar.savedReports' /> dans la barre latérale gauche. Cliquez sur <Cmd sid='data.sidebar.deleteSavedReport' /> dans le menu contextuel.
+
+<Image src='/img/biostarx-data-custom-report-remove.png' />
+
+### Définir les colonnes
+
+Vous pouvez modifier les paramètres des colonnes du rapport. Sélectionnez les colonnes à afficher ou modifiez leur ordre.
+
+1. Cliquez sur <Cmd sid='data.dialog.customReport.columns' /> dans le coin supérieur droit du rapport.
+
+2. Lorsque la fenêtre <Cmd sid='common.dialog.columnSetting.title' /> s’affiche, sélectionnez ou désélectionnez les colonnes à afficher.
+
+   <Image src='/img/biostarx-data-column-setting.png' />
+
+3. Pour modifier l’ordre des colonnes, faites-les glisser.
+
+4. Pour enregistrer les paramètres, cliquez sur <Cmd sid='common.apply' />.
+
+:::info
+
+* Pour restaurer la disposition des colonnes par défaut, cliquez sur <Cmd sid='columnSetting.button.defaultColumn' product='2' />.
+
+* Les colonnes que vous pouvez sélectionner varient selon le rapport.
+
+:::

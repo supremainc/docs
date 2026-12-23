@@ -1,0 +1,132 @@
+---
+id: device-web-hook-settings
+title: Configurer les webhooks de l’appareil
+description: Apprenez à configurer un webhook dans le portail CLUe afin que l’appareil envoie des notifications en temps réel à un point de terminaison externe lorsqu’un événement spécifié se produit.
+---
+
+Lorsque vous configurez un webhook dans le portail CLUe, l’appareil envoie des événements en temps réel au point de terminaison que vous spécifiez (un serveur externe) lorsqu’un événement défini se produit. Utilisez cette fonctionnalité pour les cas d’utilisation suivants.
+
+* Intégration avec un **système de gestion des temps et des présences**
+
+* Réception d’événements de **détection de visage dupliquée**
+
+Vous pouvez également l’utiliser pour diverses intégrations en temps réel, basées sur des événements, avec des systèmes.
+
+## Appareils pris en charge {/* #supportedDevice */}
+
+| Equipement | Modèle | Version du micrologiciel prise en charge |
+| --- | --- | --- |
+| **BioStation 3** | BS3-DB, BS3-APWB | `bs3-all_v1.1.0_20250626` ou version ultérieure |
+
+:::info
+
+Les appareils suivants, pris en charge par CLUe, seront également compatibles avec les webhooks.
+
+* BioEntry W3, BioLite N2, X-Station 2, XPass 2
+
+:::
+
+## Principaux avantages
+
+* Envoie les notifications d’événements en temps réel de l’appareil à des systèmes externes.
+
+* S’intègre facilement à des systèmes externes via des webhooks.
+
+* Prend en charge des cas d’utilisation tels que l’intégration de gestion des temps et des présences et la surveillance des événements de sécurité.
+
+## Configurer un webhook
+
+1. Connectez-vous au [portail web CLUe](https://clue.moon.supremainc.com).
+
+2. Accédez à la Place à laquelle est affecté l’appareil pour le webhook.
+
+3. Cliquez sur <Cmd sid='device_2' product='clue' /> dans la barre latérale gauche.
+
+4. Dans la liste des appareils, sélectionnez l’appareil pour lequel configurer le webhook.
+
+   <ProdImg src='/img/clue/clue-fw-device-list.png' />
+
+5. Cliquez sur l’onglet <Cmd sid='webhook' product='clue' /> en haut de l’écran.
+
+   <ProdImg src='/img/clue/clue-place-device-webhook.png' />
+
+:::info
+
+Si l’onglet <Cmd sid='webhook' product='clue' /> n’apparaît pas, vérifiez la **version du micrologiciel CLUe** de l’appareil et mettez-la à jour vers [la version du micrologiciel prise en charge ou ultérieure](#supportedDevice).
+
+:::
+
+<Steps>
+<Step>
+
+### Méthode
+
+Les webhooks utilisent la méthode **POST** par défaut.
+
+</Step>
+<Step>
+
+### Définir l’URL du point de terminaison
+
+* <Cmd>Online Event</Cmd> : Saisissez le point de terminaison qui reçoit des appels webhook en temps réel lorsqu’un événement spécifié se produit pendant que l’appareil est en ligne.
+
+* <Cmd>Offline Event</Cmd> : Saisissez le point de terminaison qui reçoit la liste des événements survenus pendant que l’appareil était hors ligne, une fois que l’appareil est de nouveau en ligne.
+
+</Step>
+<Step>
+
+### Définir les en-têtes
+
+Définissez les clés requises ou les valeurs d’authentification pour le serveur de webhook dans les en-têtes de la requête. Pour ajouter un en-tête, cliquez sur <IcAdd />.
+
+<ProdImg src='/img/clue/clue-place-device-webhook-header.png' />
+
+</Step>
+<Step>
+
+### Sélectionner les événements déclencheurs
+
+Sélectionnez les événements qui déclenchent les appels de webhook. En plus des événements sélectionnés par défaut, vous pouvez également sélectionner des événements tels que <Cmd sid='duplicated_face_fail_from_the_device' product='clue' />.
+
+<ProdImg src='/img/clue/clue-place-device-webhook-event-type.png' />
+
+</Step>
+<Step>
+
+### Configurer les champs du webhook
+
+Pour définir les données envoyées par l’appareil, configurez les **champs de webhook**.
+
+<ProdImg src='/img/clue/clue-place-device-webhook-config-field.png' />
+
+* <Cmd sid='auto_fields' product='clue' /> : indique le type d’ensemble de données que l’appareil peut envoyer.
+
+* <Cmd>nonString</Cmd> : Désigne les types de données qui ne sont pas placés entre guillemets (`""`), tels que Boolean et int.
+
+Après avoir sélectionné les champs de données requis, vous pouvez prévisualiser la charge utile du webhook dans le panneau <Cmd sid='preview' product='clue' />.
+
+Si vous devez également inclure des valeurs fixes, ajoutez-les avec <Cmd sid='manual_fields' product='clue' />. Ces valeurs sont envoyées comme des valeurs fixes avec la charge utile du webhook.
+
+</Step>
+<Step>
+
+### Exécuter un appel de test
+
+Une fois les paramètres configurés, vous pouvez lancer <Cmd sid='test_call' product='clue' />.
+
+<ProdImg src='/img/clue/clue-place-device-webhook-test-call.png' />
+
+:::info
+
+Un appel de test vous permet de vérifier la structure et le format des données que le point de terminaison configuré reçoit directement depuis le navigateur, et non depuis l’appareil réel.
+
+:::
+
+</Step>
+</Steps>
+
+## Remarques
+
+Même si le serveur n’est pas encore prêt, vous pouvez tester les webhooks avec un service de test de webhooks accessible publiquement sur Internet. Par exemple, utilisez [Webhook.site](https://webhook.site) pour vérifier facilement les appels de webhook.
+
+<Image src='/img/clue/webhook-tester.png' alone />

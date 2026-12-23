@@ -1,0 +1,115 @@
+---
+id: change-ip
+title: Modifier l’adresse IP du serveur principal
+description: Découvrez comment modifier l’adresse IP après l’installation du serveur principal BioStar X. La procédure couvre la modification de l’adresse IP du serveur Windows, son application dans BioStar X Service Manager et la configuration du Multi Communications Server.
+---
+
+Utilisez ce document lorsque l’environnement réseau du serveur change ou lorsque vous devez modifier l’adresse IP après la configuration initiale. Découvrez comment modifier en toute sécurité l’adresse IP du serveur principal BioStar X et reconfigurer le Multi Communications Server connecté.
+
+:::info
+
+La fonctionnalité de modification de l’adresse IP du serveur principal est prise en charge dans **BioStar X v1.0.2** ou version ultérieure.
+
+:::
+
+## Modifier l’adresse IP
+
+Commencez par modifier l’adresse IP sur le serveur sur lequel **BioStar X** est installé. Modifiez l’adresse IP de la carte réseau connectée au réseau externe.
+
+:::info
+
+Pour plus d’informations sur la modification de l’adresse IP sous Windows, consultez [Microsoft Customer Support](https://support.microsoft.com/en-us/windows/essential-network-settings-and-tasks-in-windows-f21a9bbc-c582-55cd-35e0-73431160a1b9).
+
+:::
+
+## Appliquer la nouvelle adresse IP
+
+Suivez les étapes ci-dessous pour modifier l’adresse IP sur le serveur sur lequel **BioStar X** est installé.
+
+### BioStar X IP Setting
+
+Utilisez l’outil **BioStar X IP Setting** pour modifier l’adresse IP.
+
+1. Sous Windows, cliquez sur <Start/> → **BioStar X** → **BioStar X IP Setting**.
+
+2. Lorsque la fenêtre <Cmd>BioStar X IP Setting</Cmd> s’affiche, sélectionnez l’adresse IP dans <Cmd>Server Address</Cmd>.
+
+   <Image src='/img/common/biostarx-sm-change-ip.png' alone />
+
+3. Cliquez sur <Cmd>Apply</Cmd>.
+
+4. Si un message concernant le changement d’adresse IP s’affiche, vérifiez-le puis cliquez sur <Cmd>Yes</Cmd>.
+
+   <Image src='/img/common/biostarx-sm-change-ip-warning-message.png' alone />
+
+5. Attendez que le processus de changement d’adresse IP se termine. Une fois le processus terminé, un message de réussite s’affiche.
+
+   <Image src='/img/common/biostarx-sm-change-ip-progress-status.png' alone />
+
+6. Si le message **IP change applied successfully** s’affiche, cliquez sur <Cmd>OK</Cmd>.
+
+   <Image src='/img/common/biostarx-sm-change-ip-success.png' alone />
+
+Une fois le changement d’adresse IP terminé, tous les services redémarrent.
+
+:::info
+
+* L’adresse IP ne peut pas être saisie manuellement ; sélectionnez-en une dans la liste des adresses IP affichée dans <Cmd>Server Address</Cmd>.
+
+* La nouvelle adresse IP apparaît dans **BioStar X Service Manager** → <Cmd>SERVICE SETTINGS</Cmd> → <Cmd>BioStar X Server (Main)</Cmd> sous <Cmd>Server Address</Cmd>.
+
+   ![BioStar X Service Manager Server Address](/img/common/biostarx-sm-change-ip-check.png)
+
+* Si un périphérique est enregistré dans BioStar X avec l’option <Cmd sid='device.info.deviceToServerConnection' product='2' />, l’administrateur doit mettre à jour manuellement l’adresse IP du serveur de ce périphérique pour la remplacer par la nouvelle adresse IP.
+
+:::
+
+### Modifier les paramètres du serveur de base de données
+
+Si la base de données est hébergée sur le même serveur que **BioStar X**, arrêtez tous les services, puis modifiez le fichier *system.conf* de **BioStar X**. Ignorez cette étape si vous utilisez un serveur de base de données externe.
+
+1. Arrêtez tous les services liés à **BioStar X** dans Services Windows (service.msc).
+
+2. Accédez à *C:\Program Files\BioStar X Server*.
+
+3. Ouvrez le fichier *system.conf* avec un éditeur de texte tel que le Bloc-notes.
+
+4. Dans la section `database`, remplacez la valeur `server_ip` par la nouvelle adresse IP.
+
+5. Enregistrez et fermez le fichier *system.conf*.
+
+6. Redémarrez tous les services liés à **BioStar X** dans Services Windows (service.msc).
+
+Ouvrez un navigateur web et vérifiez que le serveur est accessible à l’aide de la nouvelle adresse IP.
+
+## Mettre à jour le Multi Communications Server {/* #communicationServer */}
+
+Si vous avez installé un Multi Communications Server supplémentaire, mettez à jour ses paramètres pour utiliser la nouvelle adresse IP du serveur principal. Suivez cette procédure sur le serveur sur lequel vous avez installé le Multi Communications Server.
+
+1. Accédez à *C:\\Program Files\\BioStar X Communications Server*.
+
+2. Exécutez *biostar-device-cert-enroll.exe*.
+
+3. Lorsque la fenêtre <Cmd>Certificate Enrollment</Cmd> s’affiche, saisissez la nouvelle adresse IP du serveur principal dans le champ <Cmd>Main Server IP Address</Cmd>.
+
+   <Image src='/img/common/biostarx-sm-change-ip-enroll-cert.png' alone />
+
+4. Si le numéro de port du serveur principal diffère de la valeur par défaut (21810), saisissez le nouveau numéro de port dans le champ <Cmd>BioStar X Coordinator Service Port</Cmd>.
+
+5. Cliquez sur <Cmd>Enroll</Cmd>.
+
+Une fois la mise à jour de l’adresse IP du serveur principal terminée, un message de réussite s’affiche.
+
+<Image src='/img/common/biostarx-sm-change-ip-enroll-cert-success.png' alone />
+
+:::info
+
+* Si vous n’avez pas installé de Multi Communications Server, ignorez cette étape.
+
+* Si vous avez modifié le numéro de port sur le serveur principal sur lequel BioStar X est installé, exécutez **BioStar X Service Manager** sur le serveur principal et vérifiez la valeur <Cmd>Client Port</Cmd> sous <Cmd>SERVICE SETTINGS</Cmd> → <Cmd>BioStar X Coordinator Service</Cmd>.
+
+  <Image src='/img/common/biostarx-sm-coordinator-s.png' alone />
+
+* Pour plus d’informations sur l’installation de Multi Communications Server, consultez <DocLink docId='platform/biostar_x/install-communication-server' />.
+
+:::

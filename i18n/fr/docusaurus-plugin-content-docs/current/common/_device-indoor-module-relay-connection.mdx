@@ -1,0 +1,127 @@
+## Raccordement du relais
+
+<Include product='corestation_20,doorinterface'>
+
+Le produit dispose de deux types de ports relais — Alarm et Lock —, chacun pouvant être utilisé à des fins spécifiques.
+
+* **Alarm** : Peut être connecté à des dispositifs qui génèrent des sons d’avertissement ou des alertes d’intrusion, tels que des voyants d’avertissement, des sirènes ou des buzzers.
+
+* **Lock** : Peut être connecté à des dispositifs de verrouillage et de déverrouillage de porte, tels que des gâches électriques ou des serrures magnétiques.
+
+:::caution
+
+Lors de l’utilisation d’une serrure magnétique, raccordez directement l’alimentation de la serrure.
+
+:::
+
+</Include>
+
+<Include product='inputmodule'>
+
+Vous pouvez commander le mécanisme de verrouillage de la porte d’entrée ou le système d’alarme via le relais de ce produit. Reportez-vous au guide du dispositif à raccorder et connectez le relais en NC ou en NO.
+
+<Image src='/img/device/installation-relay-im120.png' width='75%' className='none' />
+
+</Include>
+
+### Serrure à rupture de courant
+
+Pour utiliser la serrure à rupture de courant, connectez le relais **NC** comme indiqué sur la figure ci-dessous. Un courant circule normalement dans le relais pour la serrure à rupture de courant. Lorsque le relais est activé et bloque la circulation du courant, la porte s’ouvrira. Si l’alimentation du produit est coupée à la suite d’une panne de courant ou d’un facteur externe, la porte s’ouvrira.
+
+:::info
+
+<Include product='corestation_20,doorinterface'>
+
+Installez une diode près des deux extrémités du câblage de la serrure de porte, comme indiqué sur la figure, afin de protéger le relais contre le courant inverse qui se produit lorsque la serrure de porte fonctionne. Veillez à connecter la cathode (côté avec la bande) à la borne + de l’alimentation, en faisant attention au sens de la diode.
+
+</Include>
+
+<Include product='corestation_40,doormodule,inputmodule,securemodule'>
+
+Raccordez une diode aux deux extrémités de l’entrée d’alimentation comme indiqué sur la figure ci-dessous lors de l’installation d’un pêne dormant ou d’une gâche électrique. Veillez à connecter la cathode (côté avec la bande) à la borne + de l’alimentation, en faisant attention au sens de la diode.
+
+</Include>
+
+<Include product='inputmodule'>
+
+Ne raccordez pas en double le relais de ce produit au dispositif déjà connecté au port relais de l’appareil maître.
+
+</Include>
+
+:::
+
+<Include product='corestation_20,,doorinterface'><Image src='/img/device/installation-relay-fail-safe-lock-cs20.png' width='55%' className='none' /></Include>
+
+<Include product='corestation_40'><Image src='/img/device/installation-relay-fail-safe-lock-cs40.png' width='60%' className='none' /></Include>
+
+<Include product='doormodule'><Image src='/img/device/installation-relay-fail-safe-lock-dm20.png' width='70%' className='none' /></Include>
+
+<Include product='inputmodule'><Image src='/img/device/installation-relay-fail-safe-lock-im120.png' width='60%' className='none' /></Include>
+
+<Include product='securemodule'><Image src='/img/device/installation-relay-fail-safe-lock-sio2.png' width='65%' className='none' /></Include>
+
+<Include product='corestation_20,doorinterface'>
+
+Lors de l’utilisation d’une serrure magnétique, raccordez directement l’alimentation de la serrure au **GND** et au **VOUT** des ports Lock, comme indiqué sur la figure ci-dessous.
+
+<Image src='/img/device/installation-relay-fail-safe-lock-magnetic-cs20.png' width='45%' className='none' />
+
+:::caution
+
+Seules des serrures magnétiques peuvent être utilisées lorsque l’alimentation de la serrure est raccordée directement.
+
+:::
+
+</Include>
+
+<PageBreak />
+
+### Serrure à émission de courant
+
+Pour utiliser la serrure à émission de courant, connectez le relais **NO** comme indiqué sur la figure ci-dessous. Aucun courant ne circule normalement dans le relais pour la serrure à émission de courant. Lorsque la circulation du courant est activée par le relais, la porte s’ouvrira. Si l’alimentation du produit est coupée à la suite d’une panne de courant ou d’un facteur externe, la porte se verrouillera.
+
+:::info
+
+<Include product='corestation_20,doorinterface'>
+
+Installez une diode près des deux extrémités du câblage de la serrure de porte, comme indiqué sur la figure, afin de protéger le relais contre le courant inverse qui se produit lorsque la serrure de porte fonctionne. Veillez à connecter la cathode (côté avec la bande) à la borne + de l’alimentation, en faisant attention au sens de la diode.
+
+</Include>
+
+<Include product='corestation_40,doormodule,inputmodule,securemodule'>
+
+Raccordez une diode aux deux extrémités de l’entrée d’alimentation comme indiqué sur la figure ci-dessous lors de l’installation d’un pêne dormant ou d’une gâche électrique. Veillez à connecter la cathode (côté avec la bande) à la borne + de l’alimentation, en faisant attention au sens de la diode.
+
+</Include>
+
+<Include product='inputmodule'>
+
+Ne raccordez pas en double le relais de ce produit au dispositif déjà connecté au port relais de l’appareil maître.
+
+</Include>
+
+:::
+
+<Include product='corestation_20,doorinterface'><Image src='/img/device/installation-relay-fail-secure-lock-cs20.png' width='55%' className='none' /></Include>
+
+<Include product='corestation_40'><Image src='/img/device/installation-relay-fail-secure-lock-cs40.png' width='60%' className='none' /></Include>
+
+<Include product='doormodule'><Image src='/img/device/installation-relay-fail-secure-lock-dm20.png' width='70%' className='none' /></Include>
+
+<Include product='inputmodule'><Image src='/img/device/installation-relay-fail-secure-lock-im120.png' width='60%' className='none' /></Include>
+
+<Include product='securemodule'><Image src='/img/device/installation-relay-fail-secure-lock-sio2.png' width='65%' className='none' /></Include>
+
+<Include product='corestation_20,doorinterface'>
+
+Lors de l’utilisation d’une serrure magnétique, raccordez directement l’alimentation de la serrure au **GND** et au **VOUT** des ports Lock, comme indiqué sur la figure ci-dessous.
+
+<Image src='/img/device/installation-relay-fail-secure-lock-magnetic-cs20.png' width='45%' className='none' />
+
+:::caution
+
+Seules des serrures magnétiques peuvent être utilisées lorsque l’alimentation de la serrure est raccordée directement.
+
+:::
+
+</Include>

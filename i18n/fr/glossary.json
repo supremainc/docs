@@ -1,0 +1,898 @@
+{
+  "onetoone_auth": {
+    "name": "Authentification 1:1",
+    "description": "Méthode d’authentification qui vérifie l’utilisateur en comparant, en mode un-à-un, les données biométriques de la personne avec les données biométriques stockées dans la base de données."
+  },
+  "onetomany_auth": {
+    "name": "Authentification 1:N",
+    "description": "Méthode d’authentification qui récupère les informations utilisateur depuis une base de données. Elle identifie une personne en comparant ses informations biométriques avec celles de toutes les bases de données enregistrées."
+  },
+  "acid": {
+    "name": "ACID",
+    "description": "ACID représente quatre propriétés principales qu’une transaction doit posséder ; l’acronyme signifie Atomicité, Cohérence, Isolation et Durabilité. L’atomicité, unité d’opération de base, exige que chaque transaction soit « tout ou rien », autrement dit qu’elle réussisse entièrement ou échoue entièrement. La cohérence garantit que toute transaction fait passer la base de données d’un état valide à un autre. L’isolation garantit que la transaction en cours reste isolée de toute autre transaction. La durabilité garantit l’intégrité : les données validées restent stockées sur le disque même en cas de défaillance nécessitant une restructuration."
+  },
+  "ad_hoc": {
+    "name": "Réseau ad hoc",
+    "description": "Réseau configuré de manière autonome par chaque appareil, sans dépendre d’une infrastructure réseau telle qu’une station de base ou un point d’accès. Dans ce réseau, une topologie dynamique et autonome se forme bien que chaque appareil communique via une interface sans fil, car chaque appareil peut être déplacé librement grâce à une fonction de routage qui permet de dépasser les limites de distance propres aux communications sans fil."
+  },
+  "ansi378": {
+    "name": "ANSI 378",
+    "description": "Les normes de modèles d’empreintes digitales définies par l’American National Standards Institute (ANSI)."
+  },
+  "dhcp": {
+    "name": "DHCP",
+    "description": "Protocole de communication utilisé pour l’attribution et la gestion automatiques des paramètres requis pour la communication TCP/IP."
+  },
+  "dip_switch": {
+    "name": "Commutateur DIP",
+    "description": "Un commutateur DIP est un interrupteur marche/arrêt utilisé pour contrôler le comportement de la carte électronique d’un appareil, sans modification matérielle."
+  },
+  "fail_safe_lock": {
+    "name": "Serrure à rupture de courant",
+    "description": "Cela signifie que le système passe en mode de sécurité en cas de coupure de courant. Si l’alimentation électrique des portes est coupée en raison d’un incendie, etc., la serrure se déverrouille, ce qui permet d’ouvrir les portes."
+  },
+  "fail_secure_lock": {
+    "name": "Serrure à émission de courant",
+    "description": "Cela signifie que le système passe en mode de sûreté en cas de coupure de courant. Si l’alimentation électrique des portes d’un site critique, tel qu’une banque, est coupée, les portes se verrouillent."
+  },
+  "fastcgi": {
+    "name": "FastCGI",
+    "description": "FastCGI est un plugin de serveur Web qui permet à un même processus de gérer simultanément plusieurs requêtes CGI (Common Gateway Interface), plus rapidement."
+  },
+  "hf_card": {
+    "name": "Carte HF (haute fréquence)",
+    "description": "Carte électronique fonctionnant sur la bande 13,56 MHz et capable à la fois de lire et d’écrire des données. Une carte HF peut être dotée de diverses fonctions de sécurité, telles que le chiffrement des données et la restriction de lecture à un lecteur spécifique."
+  },
+  "http": {
+    "name": "HTTP",
+    "description": "Abréviation de Hypertext Transfer Protocol, ce terme désigne le protocole par lequel un client web et un serveur web échangent des données via un navigateur web."
+  },
+  "https": {
+    "name": "HTTPS",
+    "description": "Abréviation de Hypertext Transfer Protocol over Secure Sockets Layer. Ce terme désigne un protocole offrant une sécurité renforcée par rapport à HTTP. Toutes les données transmises et reçues via HTTPS sont chiffrées ; HTTPS offre donc une meilleure sécurité que HTTP."
+  },
+  "ic_card": {
+    "name": "Carte IC (carte à circuit intégré)",
+    "description": "Carte intégrant un circuit intégré à base de semi-conducteurs. Aussi appelée carte à puce. Les cartes IC peuvent lire et écrire des données, et offrent une capacité de stockage plus grande et une durabilité supérieure à celles des cartes magnétiques ; les données qui y sont stockées ne sont donc pas endommagées par le contact avec des aimants. De plus, comme les cartes IC peuvent être dotées de diverses fonctions de sécurité, telles que le chiffrement des données, et configurées pour être compatibles uniquement avec des lecteurs répondant à des spécifications particulières, elles sont également excellentes en matière de sécurité et de fonctionnalités."
+  },
+  "ik_rating": {
+    "name": "Indice IK",
+    "description": "Un système international de classification qui définit le degré de protection du produit contre les impacts physiques."
+  },
+  "io": {
+    "name": "I/O",
+    "description": "Abréviation de input/output, entrée/sortie."
+  },
+  "ip_rating": {
+    "name": "Indice IP",
+    "description": "Un système international de classification qui définit le degré de protection du produit contre les solides et les liquides."
+  },
+  "iso19749-2": {
+    "name": "ISO 19749-2",
+    "description": "Une norme internationale publiée par l’ISO qui définit les informations du format d’empreinte digitale à l’aide des minuties d’empreintes digitales."
+  },
+  "json": {
+    "name": "JSON",
+    "description": "JSON est un format de représentation de données qui utilise des caractères, des parenthèses et des symboles pour transmettre des objets de données. Il peut être utilisé dans divers langages de programmation tels que PHP, C#, Python, etc."
+  },
+  "lan": {
+    "name": "LAN (réseau local)",
+    "description": "Un système de réseau avec des lignes de communication qui connecte des ordinateurs, des imprimantes et d’autres appareils dans une zone limitée, comme dans un bâtiment, afin qu’ils puissent interagir entre eux."
+  },
+  "lf_card": {
+    "name": "Carte LF (basse fréquence)",
+    "description": "Une carte électronique fonctionnant dans une bande de basse fréquence de 120 à 140 kHz."
+  },
+  "nc": {
+    "name": "NC (normalement fermé)",
+    "description": "Une action où le relais reste fermé à l’état normal, mais s’ouvre lorsque l’appareil fonctionne. Le courant circule dans le circuit connecté, car le relais était auparavant resté fermé."
+  },
+  "no": {
+    "name": "NO (normalement ouvert)",
+    "description": "Une action où le relais reste ouvert à l’état normal, mais se ferme lorsque l’appareil fonctionne. Le courant ne circule pas dans le circuit, car le relais était auparavant resté ouvert."
+  },
+  "nvr": {
+    "name": "NVR (enregistreur vidéo sur réseau)",
+    "description": "Une fonction qui enregistre et surveille les vidéos des points d’accès à l’aide de caméras ou d’appareils vidéo installés sur le réseau, et gère les événements qui se produisent."
+  },
+  "osdp": {
+    "name": "OSDP (Open Supervised Device Protocol)",
+    "description": "Le protocole standard RS-485, développé en améliorant l’interface Wiegand, via lequel seule une communication unidirectionnelle d’un lecteur vers un contrôleur était possible. Ce protocole permet de traiter de grandes quantités de données dans un environnement de communication bidirectionnelle lecteur-contrôleur, ainsi que de transmettre des données biométriques. La prise en charge de ce protocole permet également la connectivité entre des appareils tiers, afin que vous puissiez simplement remplacer les éléments d’un système existant si nécessaire."
+  },
+  "poe": {
+    "name": "PoE (Power over Ethernet)",
+    "description": "Le système alimente l’appareil via un câble Ethernet. L’utilisation d’un seul câble pour transmettre les données et fournir l’alimentation simplifie l’installation et l’extension, et réduit les coûts de câblage."
+  },
+  "rest": {
+    "name": "REST (transfert d’état représentationnel)",
+    "description": "REST est un style architectural destiné aux systèmes distribués, tels que le Web. Les interfaces REST se connectent à des systèmes externes via des URI HTTP et communiquent à l’aide de verbes HTTP (GET, POST, PUT, DELETE, etc.)."
+  },
+  "rf": {
+    "name": "RF (radiofréquence)",
+    "description": "La radiofréquence est une onde électromagnétique utilisée pour détecter ou transmettre des informations sur de courtes ou longues distances. Elle est principalement utilisée dans les communications, la technologie RFID, les réseaux sans fil et d’autres domaines."
+  },
+  "rfid": {
+    "name": "RFID (identification par radiofréquence)",
+    "description": "Technologie qui authentifie et identifie des identifiants à l’aide de la RF (radiofréquence). Les informations sont stockées sur une étiquette RFID composée d’une antenne et d’une puce, et un lecteur RFID lit l’étiquette afin d’identifier les informations."
+  },
+  "rfid_tag": {
+    "name": "Étiquette RFID (identification par radiofréquence)",
+    "description": "Il s’agit d’une étiquette électronique fixée à une carte ou à un autre objet, qui stocke des informations d’identification uniques pour la personne ou l’objet. Un lecteur RFID lit sans fil les informations stockées sur l’étiquette à l’aide d’ondes radio. Une étiquette RFID se compose généralement d’un petit processeur, d’une mémoire, d’une petite antenne et d’une batterie, et peut être classée en plusieurs types selon qu’elle prend en charge la lecture et l’écriture, qu’elle inclut une source d’alimentation interne et sa bande RF (radiofréquence)."
+  },
+  "rte": {
+    "name": "Bouton RTE (demande de sortie)",
+    "description": "Un bouton permettant d’ouvrir la porte depuis l’intérieur. Appuyer sur ce bouton ouvre la porte. Le bouton peut être utilisé pour les portes et les zones qui ne nécessitent pas d’authentification distincte lors de la sortie."
+  },
+  "rs485": {
+    "name": "RS-485",
+    "description": "Un protocole standard de communication série prenant en charge la mise en réseau domestique. Le RS-232 a un faible débit de transfert et une courte portée de transmission, tandis que le RS485 permet à tous les appareils de transmettre/recevoir des données sur la même ligne."
+  },
+  "ssl": {
+    "name": "SSL (couche de sockets sécurisée)",
+    "description": "Il s’agit d’un protocole de chiffrement utilisé par les clients Web et les serveurs Web afin d’assurer la sécurité et l’intégrité des données lors des communications sur un réseau."
+  },
+  "tcpip": {
+    "name": "TCP/IP",
+    "description": "Abréviation de Transmission Control Protocol/Internet Protocol. Il s’agit d’un protocole de communication entre ordinateurs, combinant TCP et IP."
+  },
+  "tls": {
+    "name": "TLS (sécurité de la couche de transport)",
+    "description": "Il s’agit d’un protocole de chiffrement utilisé par les clients Web et les serveurs Web afin d’assurer la sécurité et l’intégrité des données lors des communications sur un réseau."
+  },
+  "uhf": {
+    "name": "UHF (ultra-haute fréquence)",
+    "description": "L’ultra-haute fréquence (UHF) est une onde électromagnétique dont la fréquence est comprise entre 300 et 3 000 MHz. Elle est utilisée dans divers domaines des communications, notamment la diffusion par satellite, les communications mobiles telles que les téléphones cellulaires, la TV numérique terrestre, la radio aéronautique et la technologie RFID. En raison de sa fréquence élevée, elle a une courte longueur d’onde de 1 à 10 cm et est fortement directionnelle."
+  },
+  "voip": {
+    "name": "VoIP",
+    "description": "Technologie de communication fournissant un service d’appel vocal basé sur un réseau IP (protocole Internet)."
+  },
+  "wiegand": {
+    "name": "Wiegand",
+    "description": "Une méthode qui transfère une petite quantité de données à l’aide de D0 et D1. Elle est généralement utilisée comme méthode de communication entre le lecteur et le contrôleur d’un dispositif de contrôle d’accès."
+  },
+  "import": {
+    "name": "Importer",
+    "description": "Action de transférer des données depuis un ordinateur vers son propre système."
+  },
+  "audit_trail": {
+    "name": "Journal d’audit",
+    "description": "Données enregistrées concernant les modifications du système. Le journal d’audit permet de rechercher des informations sur les activités utilisateur non autorisées, le traitement des activités utilisateur, etc."
+  },
+  "forced_open": {
+    "name": "Ouverture forcée",
+    "description": "État dans lequel l’ouverture de la porte a été détectée par le capteur de porte sans qu’un événement normal d’ouverture de porte ne se produise, tel que l’authentification de l’utilisateur ou l’utilisation du bouton de sortie."
+  },
+  "private_auth": {
+    "name": "Authentification privée",
+    "description": "Méthode d’authentification dans laquelle l’authentification de l’utilisateur est effectuée selon la combinaison d’identifiants spécifiée par l’administrateur. Cette méthode prévaut sur les autres méthodes d’authentification."
+  },
+  "pin": {
+    "name": "PIN (numéro d’identification personnel)",
+    "description": "Un numéro de série attribué à une personne pour l’identifier."
+  },
+  "alert": {
+    "name": "Alerte",
+    "description": "Action consistant à afficher ou à transmettre en temps réel un événement d’alarme survenu dans le système."
+  },
+  "arm": {
+    "name": "Armer",
+    "description": "Action de surveiller une zone spécifique afin de prévenir la criminalité et les accidents. La surveillance 24 h, les notifications d’alarme, les enregistrements, etc. sont disponibles via un système de sécurité."
+  },
+  "intrusion_alarm_zone": {
+    "name": "Zone d’alarme d’intrusion",
+    "description": "Zone configurée pour émettre un avertissement sonore ou relayer un signal si une personne non autorisée tente une intrusion après l’armement. Cette zone commence généralement à être surveillée après la journée de travail et émet une alarme ou un signal prédéfini lorsqu’une tentative d’intrusion est détectée."
+  },
+  "disarm": {
+    "name": "Désarmer",
+    "description": "Action de suspendre le fonctionnement d’un système d’alarme activé pour une zone spécifique."
+  },
+  "zone": {
+    "name": "Zones",
+    "description": "Un groupe de périphériques soumis à des règles d’accès. Il est utilisé pour surveiller les événements."
+  },
+  "aes": {
+    "name": "AES (Advanced Encryption Standard)",
+    "description": "L’Advanced Encryption Standard (AES) est une spécification de chiffrement des données électroniques, établie par le National Institute of Standards and Technology (NIST) des États-Unis."
+  },
+  "administrator": {
+    "name": "Administrateur",
+    "description": "Utilisateur disposant d’un accès complet au logiciel de configuration."
+  },
+  "optical_fp_sensor": {
+    "name": "Capteur optique d’empreintes digitales",
+    "description": "Capteur qui extrait des informations d’empreintes digitales à l’aide de la lumière."
+  },
+  "graphic_map": {
+    "name": "Carte graphique",
+    "description": "L’une des méthodes de surveillance proposées par BioStar. Cette fonction vous permet de vérifier et de contrôler en temps réel, depuis la carte, l’état des portes."
+  },
+  "nfc": {
+    "name": "NFC (Near Field Communication)",
+    "description": "Technologie RFID appliquée aux terminaux mobiles pour permettre une transmission/réception bidirectionnelle de données à courte portée. Avec l’augmentation du taux de pénétration des smartphones, cette technologie est de plus en plus utilisée dans divers domaines tels que la finance et les communications, et elle est également appliquée au contrôle d’accès sous forme de cartes d’identification mobiles."
+  },
+  "tna": {
+    "name": "T&A (gestion des temps et des présences)",
+    "description": "Fonction de contrôle qui collecte et suit des informations sur les employés et leurs horaires de travail, telles que les présences et les absences."
+  },
+  "tna_rule": {
+    "name": "Règle de T&A",
+    "description": "Règle définie par l’administrateur afin d’évaluer et de gérer les heures travaillées par les employés."
+  },
+  "tna_event": {
+    "name": "Événement de T&A",
+    "description": "Événement indiquant l’état T&A (Time and Attendance) des employés. Il enregistre les heures d’entrée et de sortie des employés et calcule le nombre d’heures travaillées sur une période donnée."
+  },
+  "global_zone": {
+    "name": "Zone globale",
+    "description": "Zone dans laquelle un serveur et un périphérique maître sont connectés via TCP/IP, et le périphérique maître et un périphérique esclave sont connectés via RS-485. Le serveur joue le rôle de maître pour la zone."
+  },
+  "payroll_sys": {
+    "name": "Système de paie",
+    "description": "Calcule le total des salaires en fonction des heures travaillées des employés, des présences et d’autres facteurs fiscaux, afin de verser des rémunérations exactes."
+  },
+  "export": {
+    "name": "Exporter",
+    "description": "Opération réalisée par un programme utilisant un format de données spécifique. Il s’agit de l’action d’enregistrer des données dans un format compatible avec d’autres programmes."
+  },
+  "noise": {
+    "name": "Bruit",
+    "description": "Les signaux électriques qui masquent ou rendent difficile l’identification d’autres signaux."
+  },
+  "direct_mode": {
+    "name": "Mode direct",
+    "description": "Mode dans lequel le client BioStar 2 recherche directement des appareils connectables et s’y connecte. Dans ce mode, le client est responsable de la communication avec les appareils et les serveurs. Dans ce mode, une liste des appareils connectables s’affiche lorsqu’une recherche d’appareils est effectuée sur le serveur, et l’administrateur peut sélectionner un appareil auquel se connecter à partir de la liste."
+  },
+  "diode": {
+    "name": "Diode",
+    "description": "Composant qui ne laisse circuler le courant que dans un seul sens. Ce composant est utilisé pour empêcher le courant inverse qui se produit momentanément lors du fonctionnement de la serrure de porte."
+  },
+  "short": {
+    "name": "Court-circuit",
+    "description": "Les fils sont en court-circuit. Cela se produit généralement en raison de fils endommagés ou d’une surintensité."
+  },
+  "open": {
+    "name": "Modification: Ouverture",
+    "description": "État dans lequel aucun courant ne circule parce qu’un fil est rompu, ce qui ouvre le circuit."
+  },
+  "bandwidth": {
+    "name": "Bande passante",
+    "description": "Plage de fréquences dans laquelle certaines fonctions peuvent être exécutées ; mesurée en hertz (Hz). Quantité d’informations pouvant être transmise par un fil ou un autre support sur une période donnée. Plus la bande passante en fréquence est élevée, plus il est possible d’envoyer d’informations sur une période donnée."
+  },
+  "dummy_reader": {
+    "name": "Lecteur déporté",
+    "description": "Appareil qui ne stocke ni n’évalue les données utilisateur, mais qui lit les données d’identifiants telles que les visages, les empreintes digitales et les cartes, puis transmet ces données au dispositif de contrôle."
+  },
+  "daisy_chain": {
+    "name": "Connexion en guirlande",
+    "description": "Une connexion en guirlande est un schéma de câblage dans lequel des appareils matériels sont connectés les uns aux autres en série."
+  },
+  "dbms": {
+    "name": "SGBD (Système de gestion de base de données)",
+    "description": "Un SGBD est un logiciel qui contrôle et gère une base de données, et qui interagit avec un utilisateur ou une application pour accéder aux données de la base."
+  },
+  "door_contact": {
+    "name": "Contact de porte",
+    "description": "Autre terme pour désigner un capteur de porte. Capteur magnétique utilisé pour vérifier l’état actuel (fermée/ouverte) d’une porte."
+  },
+  "synchronization": {
+    "name": "Synchronisé",
+    "description": "Action de synchroniser précisément l’heure, les informations, etc., entre différents systèmes ou réseaux."
+  },
+  "eer": {
+    "name": "EER (Equal Error Rate)",
+    "description": "En tant qu’indicateur des performances biométriques, l’EER (Equal Error Rate) correspond au point où le FAR (False Acceptance Rate) et le FRR (False Rejection Rate) se croisent. Un appareil avec une EER plus faible est considéré comme plus précis."
+  },
+  "enrollment": {
+    "name": "Enrôlement",
+    "description": "Série d’étapes utilisées pour enregistrer les informations biométriques des utilisateurs dans un système biométrique. Elle implique l’échantillonnage, la création de gabarits, le stockage, etc."
+  },
+  "log": {
+    "name": "Journal",
+    "description": "Les enregistrements de tous les événements survenus dans le système, le réseau, l’appareil, la porte, etc."
+  },
+  "local_zone": {
+    "name": "Zone locale",
+    "description": "Une zone configurée via une connexion RS-485 entre appareils. Le rôle de maître de la zone n’est pas assuré par le serveur, mais par l’appareil maître."
+  },
+  "relay": {
+    "name": "Relai",
+    "description": "Un dispositif de commande qui exécute automatiquement l’ouverture et la fermeture du circuit électrique en fonction des variations de courant, de tension, de fréquence, etc. d’un autre circuit électrique."
+  },
+  "mag_card": {
+    "name": "Carte à bande magnétique",
+    "description": "Une carte qui stocke des données en modifiant le magnétisme de sa bande magnétique. Pour transmettre les données, la bande magnétique fixée sur un côté d’une carte à bande magnétique doit être lue par un terminal de carte. Seuls des types limités et de petites quantités de données peuvent être stockés sur ce type de carte, et les données enregistrées sur les cartes à bande magnétique peuvent être modifiées ou endommagées au contact d’un aimant. En outre, comme les cartes à bande magnétique n’offrent pas une sécurité suffisante du fait qu’elles n’utilisent pas le chiffrement des données, elles sont de plus en plus remplacées par des cartes à puce IC dans divers domaines, notamment le contrôle d’accès."
+  },
+  "master_device": {
+    "name": "Appareil maître",
+    "description": "Parmi les appareils connectés via RS-485, l’appareil qui joue le rôle de contrôleur. Il traite les données en surveillant périodiquement l’appareil esclave. On l’appelle aussi appareil hôte."
+  },
+  "matching_timeout": {
+    "name": "Délai d’expiration de l’appariement",
+    "description": "Le délai imparti à l’appariement des appareils ou à l’appariement côté serveur. L’appariement échoue s’il n’est pas terminé dans le délai imparti."
+  },
+  "man_trap": {
+    "name": "Sas de sécurité",
+    "description": "Un système physique de contrôle d’accès permettant d’empêcher les accès non autorisés et de séparer les zones de sécurité des zones non sécurisées."
+  },
+  "multi_rfid": {
+    "name": "Technologie multi-RFID",
+    "description": "Une technologie permettant de lire, avec un seul appareil, des cartes fonctionnant sur différentes bandes de fréquence, telles que 125 kHz et 13,56 MHz."
+  },
+  "message_timeout": {
+    "name": "Délai d’expiration du message",
+    "description": "La durée pendant laquelle un message est affiché lorsqu’il n’y a aucune interaction de l’utilisateur."
+  },
+  "monitoring": {
+    "name": "Surveillance",
+    "description": "Une activité de surveillance à des fins spécifiques. La surveillance du contrôle d’accès et de la gestion du temps et de la présence consiste à vérifier les événements de contrôle d’accès et les événements de temps et de présence des utilisateurs, ainsi qu’à vérifier et contrôler en temps réel l’état des appareils, des portes et des zones."
+  },
+  "model_number": {
+    "name": "Numéro de modèle",
+    "description": "Un numéro générique attribué à un appareil par le fabricant afin d’identifier son type."
+  },
+  "mobile_card": {
+    "name": "Carte mobile",
+    "description": "Une carte qui stocke les données utilisateur et les données d’identification sur un appareil mobile et effectue l’authentification via les technologies NFC ou BLE. Les cartes mobiles offrent un niveau de sécurité et de commodité supérieur à celui des cartes en plastique, et elles permettent de réduire les coûts d’émission et de gestion des cartes, car elles utilisent des appareils mobiles que la plupart des gens utilisent au quotidien."
+  },
+  "wlan": {
+    "name": "Réseau local sans fil",
+    "description": "Un réseau local qui utilise la technologie radiofréquence (RF). Avec un terminal équipé d’une carte WLAN, il est possible d’utiliser un réseau de communication dans un certain rayon autour de l’endroit où un point d’accès (AP) est installé."
+  },
+  "access_point": {
+    "name": "AP (point d’accès)",
+    "description": "Un appareil permettant de mettre en œuvre un réseau local sans fil. Un point d’accès crée une connexion à un réseau sans fil via un LAN filaire."
+  },
+  "brute_attack": {
+    "name": "Attaque par force brute",
+    "description": "Aussi appelée attaque par force brute, cette expression désigne le fait d’essayer toutes les valeurs possibles pour trouver des mots de passe."
+  },
+  "ups": {
+    "name": "UPS (système d’alimentation sans interruption)",
+    "description": "Fournit une alimentation de secours pendant une certaine durée au moyen d’une batterie intégrée lorsque l’alimentation principale est interrompue à la suite d’une panne de courant ou pour d’autres raisons. Principalement utilisé dans les installations où une alimentation stable est essentielle, telles que les télécommunications, la radiodiffusion, les établissements médicaux, les centres de données et les infrastructures."
+  },
+  "biometric_information": {
+    "name": "Informations biométriques",
+    "description": "Informations utilisées pour identifier chaque individu. Informations relatives aux caractéristiques physiques et comportementales uniques d’un individu, notamment ses empreintes digitales, sa signature, son schéma veineux, son visage, sa voix, son iris, ses gènes, etc."
+  },
+  "biometrics": {
+    "name": "Biométrique",
+    "description": "Technologie qui extrait et analyse les caractéristiques physiques et comportementales des individus à l’aide d’un dispositif automatisé afin d’identifier chaque personne."
+  },
+  "biometric_auth": {
+    "name": "Authentification biométrique",
+    "description": "Action de déterminer si les informations biométriques fournies par un individu correspondent aux caractéristiques biométriques de cet individu préalablement enregistrées."
+  },
+  "semiconductor_fp_sensor": {
+    "name": "Capteur d’empreintes digitales à semi-conducteurs",
+    "description": "Ensemble de capteurs disposés sur un semi-conducteur, qui détectent électriquement les informations d’empreinte digitale."
+  },
+  "waterproof": {
+    "name": "Étanche",
+    "description": "Traitement qui empêche les liquides de s’infiltrer dans l’appareil à cause de la pluie ou d’une inondation et d’en perturber le fonctionnement."
+  },
+  "firewall": {
+    "name": "Pare-feu",
+    "description": "Ce système de sécurité empêche des parties externes non autorisées d’accéder au réseau utilisé par les PC des particuliers et des organisations afin de divulguer des informations ou d’endommager le système. Un pare-feu se situe à la frontière entre Internet externe et le réseau privé interne, et autorise ou bloque les tentatives d’accès entrantes selon une liste de contrôle d’accès prédéfinie."
+  },
+  "backlight": {
+    "name": "Rétroéclairage",
+    "description": "Lumière émise à l’arrière de l’écran LCD d’un appareil pour améliorer la lisibilité."
+  },
+  "backlight_timeout": {
+    "name": "Délai d’extinction du rétroéclairage",
+    "description": "Durée pendant laquelle le rétroéclairage reste allumé."
+  },
+  "parallel_port": {
+    "name": "Port parallèle",
+    "description": "Port d’entrée/sortie qui transmet des données simultanément via une interface parallèle."
+  },
+  "security_level": {
+    "name": "Niveau de sécurité",
+    "description": "Niveau de précision de correspondance des empreintes digitales requis pour identifier les utilisateurs. À un niveau de sécurité plus élevé, le taux de faux rejet (FRR) peut également être plus élevé."
+  },
+  "secure_tamper": {
+    "name": "Tamper Sécurisé",
+    "description": "Cette fonctionnalité supprime immédiatement de l’appareil toutes les informations relatives aux utilisateurs, les journaux, les clés de chiffrement et les certificats SSL lorsqu’il est séparé de son support et qu’une tentative d’altération est détectée."
+  },
+  "decryption": {
+    "name": "Déchiffrement",
+    "description": "Action de récupérer des données chiffrées à l’aide de clés de déchiffrement. Les données chiffrées ne peuvent être déchiffrées qu’avec une clé symétrique associée à la clé utilisée pour chiffrer ces données."
+  },
+  "frr": {
+    "name": "FRR (taux de faux rejet)",
+    "description": "Un critère utilisé pour comparer la précision de différents systèmes biométriques. Il représente la probabilité de reconnaître par erreur une personne enregistrée comme une personne non enregistrée."
+  },
+  "leave_manage": {
+    "name": "Gestion des congés",
+    "description": "La gestion des absences du personnel dues aux vacances, aux déplacements professionnels, aux missions externes, etc."
+  },
+  "bifurcation": {
+    "name": "Bifurcation",
+    "description": "Un point où deux crêtes d’empreinte digitale se rejoignent ou se séparent."
+  },
+  "blacklist": {
+    "name": "Liste noire",
+    "description": "Une liste de cartes refusées pour l’authentification sur l’appareil BioStar. Lorsqu’une carte est perdue ou volée, il est possible d’empêcher tout usage abusif en enregistrant l’ID de la carte dans la liste noire."
+  },
+  "bluetooth": {
+    "name": "Bluetooth",
+    "description": "Une technologie de communication qui prend en charge la transmission et la réception bidirectionnelles de données à courte distance. Chaque type de Bluetooth présente des caractéristiques différentes selon la distance de transmission, la méthode de transmission, la consommation électrique, etc."
+  },
+  "contactless_card": {
+    "name": "Carte sans contact",
+    "description": "Une carte qui communique avec un terminal de carte grâce à son antenne à bobine intégrée. Ce type de carte permet la transmission de données au moyen d’un champ magnétique sans contact avec un terminal de carte."
+  },
+  "user": {
+    "name": "Utilisateur",
+    "description": "Une personne qui utilise l’appareil Suprema."
+  },
+  "user_id": {
+    "name": "ID de l'utilisateur",
+    "description": "Un code d’identification composé de lettres, de chiffres ou d’une combinaison des deux, utilisé pour identifier un utilisateur donné."
+  },
+  "user_group": {
+    "name": "Groupe d'utilisateurs",
+    "description": "Un groupe d’utilisateurs créé pour faciliter la gestion. Un composant du groupe d’accès."
+  },
+  "user_sync": {
+    "name": "Synchronisation des utilisateurs",
+    "description": "L’envoi automatique à l’appareil des informations utilisateur modifiées sur le serveur BioStar."
+  },
+  "weatherproof": {
+    "name": "Résistant à l’eau",
+    "description": "Cela correspond à un niveau d’étanchéité légèrement inférieur à celui d’un produit étanche."
+  },
+  "server": {
+    "name": "Serveur",
+    "description": "Un programme informatique qui fournit des services à d’autres programmes, ou un ordinateur sur lequel un programme serveur s’exécute."
+  },
+  "server_matching": {
+    "name": "Appariement du serveur",
+    "description": "Une fonction qui compare les informations d’identification stockées sur le serveur et celles saisies par un utilisateur."
+  },
+  "server_mode": {
+    "name": "Mode serveur",
+    "description": "Saisissez directement l’adresse IP du serveur sur l’appareil pour connecter le serveur et l’appareil. Comme l’adresse est saisie directement, l’appareil ne risque pas de se connecter à un autre serveur ou client et, si la connexion est perdue, il se reconnecte automatiquement afin d’assurer un environnement réseau stable."
+  },
+  "sensor_sensitivity": {
+    "name": "Sensibilité du capteur",
+    "description": "Le niveau de précision dans la détection des images d’empreintes digitales. Avec une sensibilité plus élevée, il est plus facile d’obtenir des images d’empreintes, mais comme la sensibilité au bruit augmente également, il peut être plus difficile d’effectuer une détection d’image précise."
+  },
+  "muster_zone": {
+    "name": "Muster Zone",
+    "description": "Une zone désignée pour le rassemblement des membres en cas d’urgence, par exemple un incendie. Elle sert à surveiller le nombre de personnes et la liste du personnel dans une zone donnée, et à avertir les administrateurs via une alarme ou une alerte si un utilisateur est resté dans une zone particulière pendant une certaine période."
+  },
+  "sdk": {
+    "name": "SDK (Software Development Kit)",
+    "description": "Un SDK est un ensemble d’outils de développement logiciel permettant aux développeurs de créer des applications pour un certain progiciel, un framework logiciel, une plateforme matérielle, un système informatique ou un environnement de développement similaire."
+  },
+  "shrink_tube": {
+    "name": "Gaine thermorétractable",
+    "description": "Élastomère en caoutchouc en forme de tube qui se rétracte lorsqu’il est chauffé, principalement utilisé pour protéger les câbles des appareils électroniques contre la rupture, la corrosion et les infiltrations d’eau."
+  },
+  "suprema_template": {
+    "name": "Gabarit Suprema",
+    "description": "Un type de gabarit d’empreinte digitale défini par Suprema."
+  },
+  "smart_card": {
+    "name": "Carte à puce",
+    "description": "Carte électronique fonctionnant sur la bande 13,56 MHz et capable à la fois de lire et d’écrire des données. Une carte HF peut être dotée de diverses fonctions de sécurité, telles que le chiffrement des données et la restriction de lecture à un lecteur spécifique."
+  },
+  "scan": {
+    "name": "Scanner",
+    "description": "Action de poser un doigt sur la surface du capteur ou de le déplacer à vitesse régulière afin de convertir les informations d’empreinte digitale en données numériques."
+  },
+  "schedule_unlock": {
+    "name": "Ouverture Plannifiée",
+    "description": "Ouvre les portes dans certaines zones selon un horaire prédéfini."
+  },
+  "schedule_lock": {
+    "name": "Fermeture Plannifiée",
+    "description": "Verrouille les portes dans certaines zones selon un horaire prédéfini."
+  },
+  "slave_device": {
+    "name": "Appareil esclave",
+    "description": "Parmi les appareils connectés via RS-485, c’est l’appareil qui n’assure que les fonctions d’entrée et de sortie. Il ne contient pas d’informations utilisateur et est contrôlé par l’appareil maître."
+  },
+  "puch": {
+    "name": "Pointage",
+    "description": "Événement indiquant l’heure de début ou de fin du travail."
+  },
+  "time_sync": {
+    "name": "Synchronisation de l’heure",
+    "description": "Fonction qui synchronise l’heure entre différents appareils ou différents systèmes sur un réseau."
+  },
+  "overtime": {
+    "name": "Heures Supplémentaires",
+    "description": "Temps de travail dépassant la durée quotidienne fixée par la loi sur les normes du travail ou par le règlement de l’entreprise. Les heures supplémentaires peuvent inclure le travail anticipé, le travail additionnel, le travail les jours fériés, etc."
+  },
+  "serial_comm": {
+    "name": "Communication série",
+    "description": "Méthode de communication qui transmet plusieurs bits de manière séquentielle. RS-232 et RS-485 en sont des exemples courants."
+  },
+  "meal_deduct": {
+    "name": "Déduction du Repas",
+    "description": "Action d’exclure les temps de repas lors du calcul du nombre total d’heures de travail quotidiennes."
+  },
+  "real_time_log": {
+    "name": "Journal en temps réel",
+    "description": "Enregistrements des événements en temps réel à chaque point d’accès (AP)."
+  },
+  "lvv": {
+    "name": "Affichage vidéo en direct",
+    "description": "Méthode de surveillance basée sur la vidéo. BioStar fournit en temps réel les écrans des caméras IP et les journaux d’événements, et prend en charge l’ouverture/le verrouillage manuel des portes."
+  },
+  "analog_intercom": {
+    "name": "Interphone analogique",
+    "description": "Interphone composé d’un commutateur analogique et d’un réseau."
+  },
+  "apb": {
+    "name": "APB (anti-retour)",
+    "description": "Une méthode structurelle utilisée pour contrôler l’accès. Cette fonction utilise des dispositifs de contrôle d’accès installés à la fois à l’intérieur et à l’extérieur de la porte, de sorte qu’une authentification soit requise pour accéder à la zone. Dans le cas des systèmes de contrôle d’accès par carte, si une personne entre dans une zone en suivant la personne devant elle sans présenter sa carte au lecteur, la porte ne s’ouvre pas lorsque la personne tente de quitter la zone, et un événement <b>anti-passback</b> se produit alors.<br/><b>L’anti-passback</b> est classé en APB strict et APB souple. Si l’<b>anti-passback</b> est enfreint, l’événement d’<b>anti-passback</b> est créé immédiatement : l’APB strict n’autorise pas l’accès à l’utilisateur, tandis que l’APB souple l’autorise malgré tout."
+  },
+  "alarm": {
+    "name": "Alarme",
+    "description": "Parmi les événements survenus dans le système, le type d’événement qui nécessite une action sans délai."
+  },
+  "alarm_action": {
+    "name": "Action d’alarme",
+    "description": "Les actions qui exécutent automatiquement des tâches telles que le contrôle de l’appareil et l’envoi d’e-mails lorsqu’une alarme ou un certain événement se produit."
+  },
+  "password": {
+    "name": "Mot de passe",
+    "description": "Une chaîne de caractères qu’un utilisateur utilise avec son identifiant utilisateur pour s’authentifier."
+  },
+  "encryption": {
+    "name": "Chiffrement",
+    "description": "Le fait de transformer des informations de sorte qu’il soit impossible d’en reconnaître le sens d’origine. Le stockage ou le transfert d’informations sous forme chiffrée est un moyen de les protéger."
+  },
+  "encryption_key": {
+    "name": "Clé de cryptage",
+    "description": "Une chaîne de bits spécifique générée pour le chiffrement. Les clés de chiffrement sont conçues à l’aide d’algorithmes qui empêchent de les deviner. En général, des clés de chiffrement plus longues rendent le déchiffrement plus difficile."
+  },
+  "access_on_card": {
+    "name": "Accès sur carte",
+    "description": "Une carte sur laquelle sont enregistrées les informations relatives à l’identifiant utilisateur, à l’identifiant d’authentification et au groupe d’accès de l’utilisateur."
+  },
+  "face_detection": {
+    "name": "Détection de visage",
+    "description": "Fonction qui, après vérification de l’identifiant d’authentification d’un utilisateur, prend une photo de son visage avant de lui accorder l’accès, afin que l’événement et l’image de son visage soient enregistrés ensemble. L’authentification échoue si le visage de l’utilisateur n’est pas détecté. Lorsqu’une image du visage d’un utilisateur a été enregistrée, il est possible, si nécessaire, d’identifier l’utilisateur en comparant l’image du visage à l’identifiant utilisateur enregistré au moment où l’événement s’est produit."
+  },
+  "face_recognition": {
+    "name": "Authentification faciale",
+    "description": "Une technologie et un système d’authentification qui identifie les personnes en fonction de leurs caractéristiques faciales."
+  },
+  "upgrade": {
+    "name": "Améliorer",
+    "description": "Action d’améliorer les performances du matériel ou du logiciel en remplaçant le produit existant par une version plus récente ou améliorée."
+  },
+  "epoxy_potted": {
+    "name": "Encapsulé dans de l’époxy",
+    "description": "Un matériau qui protège le circuit en empêchant l’eau de pluie de pénétrer dans l’appareil si celui-ci est installé à l’extérieur."
+  },
+  "live_face_detection": {
+    "name": "Détection de visage vivant (LFD)",
+    "description": "Une technologie qui détecte les visages falsifiés, par exemple les masques et les photographies."
+  },
+  "fake_fp": {
+    "name": "Fausse empreinte digitale",
+    "description": "Une fausse empreinte digitale fabriquée à partir de papier, de silicone, de caoutchouc, etc., pour imiter l’empreinte digitale d’une autre personne."
+  },
+  "live_fp_detection": {
+    "name": "Détection d’empreinte vivante (LFD)",
+    "description": "Une technologie qui détecte les fausses empreintes digitales copiées à l’aide de caoutchouc, de silicone, d’argile, de colle, de film, etc."
+  },
+  "floating_shift": {
+    "name": "Horaire flottant",
+    "description": "L’une des règles de pointage fournies par BioStar. Cette méthode ne repose pas sur des heures d’arrivée et de départ prédéfinies ; elle applique plutôt les règles de pointage du jour en fonction de l’heure d’arrivée de l’utilisateur."
+  },
+  "ridge": {
+    "name": "Crête papillaire",
+    "description": "Une crête est une courbe qui représente une empreinte digitale. Elle se compose d’une courbe continue, d’une terminaison, point d’extrémité où la crête est interrompue, et d’une bifurcation, là où une crête se divise en deux, appelées « minuties »."
+  },
+  "voice_prompt": {
+    "name": "Invite vocale",
+    "description": "Fonction qui présente aux utilisateurs les options disponibles au moyen d’une voix enregistrée."
+  },
+  "api": {
+    "name": "API (interface de programmation d’applications)",
+    "description": "Une API est un ensemble de protocoles, d’outils et d’instructions permettant d’implémenter des applications logicielles. Dans le cas du développement d’applications web, l’API précise comment le système doit envoyer des requêtes et quels types de réponses correspondantes il est censé recevoir. L’API peut inclure des fonctions telles que la gestion de fichiers et le traitement des fenêtres/vidéos/caractères, afin de faciliter le processus de développement d’applications pour les développeurs d’applications tiers."
+  },
+  "event": {
+    "name": "Evènement",
+    "description": "Interaction entre un utilisateur, l’appareil et la porte. Les événements sont enregistrés dans un journal sur le serveur BioStar. Ils incluent les réussites et les échecs d’authentification, ainsi que les changements d’état de la porte, les alarmes, etc."
+  },
+  "dual_auth": {
+    "name": "Mode double",
+    "description": "Méthode d’authentification où les identifiants de deux personnes différentes sont saisis successivement dans un délai limité."
+  },
+  "auth": {
+    "name": "Authentification",
+    "description": "Action consistant à vérifier les identifiants saisis par un utilisateur afin de l’identifier."
+  },
+  "auth_mode": {
+    "name": "Mode d’authentification",
+    "description": "Combinaison d’identifiants requise pour l’authentification."
+  },
+  "interlock_zone": {
+    "name": "Zone d’interverrouillage",
+    "description": "Zone située entre deux portes ou plus. Dans cette zone, si une porte est ouverte ou a été déverrouillée, toutes les autres portes seront verrouillées. Cette zone s’applique généralement aux laboratoires et aux sites de fabrication où il faut contrôler les particules en suspension dans l’air, telles que la poussière, ou aux endroits où cela est requis pour des raisons de sécurité et de sûreté."
+  },
+  "intercom": {
+    "name": "Interphone",
+    "description": "Système de communication généralement installé dans un bâtiment ou une institution au moyen d’un autocommutateur privé (PBX)."
+  },
+  "batch_enrollment": {
+    "name": "Enrôlement par lots",
+    "description": "Action d’enregistrer plusieurs cartes d’accès sur le serveur BioStar. Les cartes d’accès enregistrées peuvent être attribuées à des utilisateurs individuels."
+  },
+  "dst": {
+    "name": "Heure d’été (DST)",
+    "description": "Également appelée heure d’été, la DST consiste à avancer les horloges d’une certaine durée par rapport à l’heure standard afin d’économiser de l’énergie grâce à une utilisation plus efficace de la lumière du jour en été."
+  },
+  "io_device": {
+    "name": "Périphérique E/S",
+    "description": "Périphérique qui assure une fonction d’entrée/sortie d’informations."
+  },
+  "lock": {
+    "name": "Verrouiller",
+    "description": "Dispositif électromécanique qui se connecte au système de contrôle d’accès afin de verrouiller la porte. Ce terme désigne tous les dispositifs électroniques intégrés à la porte ou installés sur la porte."
+  },
+  "held_open": {
+    "name": "Maintenu ouvert",
+    "description": "État dans lequel la porte est restée ouverte plus longtemps que la durée maximale définie. Peut déclencher une alarme."
+  },
+  "device": {
+    "name": "Equipement",
+    "description": "Dispositif de contrôle d’accès pouvant être contrôlé dans BioStar."
+  },
+  "device_id": {
+    "name": "ID de l'Equipement",
+    "description": "Numéro unique attribué pour identifier chaque dispositif matériel dans BioStar."
+  },
+  "restart": {
+    "name": "Redémarrer",
+    "description": "Action consistant à forcer l’arrêt puis le redémarrage en raison d’une erreur liée à l’exécution du programme pendant le fonctionnement de l’appareil."
+  },
+  "ble": {
+    "name": "BLE (Bluetooth Low Energy)",
+    "description": "Technologie Bluetooth capable de transmettre et de recevoir, sur une distance d’environ 10 m, des données en faible quantité avec une faible consommation d’énergie, en utilisant la bande de fréquences 2,4 GHz. La technologie Bluetooth basse consommation est principalement utilisée sur de petits appareils dont l’alimentation est limitée, grâce à sa faible consommation d’énergie. Elle est également utilisée dans le contrôle d’accès sous la forme de cartes d’identification mobiles."
+  },
+  "cde": {
+    "name": "CDE (Conformance Decision Engine)",
+    "description": "L’une des procédures de l’algorithme de comparaison d’empreintes digitales de Suprema. Il s’agit d’une étape qui détermine si l’image d’empreinte digitale obtenue est valide avant de traiter l’image et d’en extraire les minuties."
+  },
+  "contact_card": {
+    "name": "Carte à contact",
+    "description": "Carte dotée d’une puce dorée ou argentée fixée à la surface. Pour la transmission des données, une carte à contact doit être insérée dans un terminal de carte afin que la puce soit en contact direct avec le terminal."
+  },
+  "termination": {
+    "name": "Résistance de terminaison",
+    "description": "Cette résistance est connectée à l’extrémité d’une connexion en guirlande afin d’éviter les réflexions du signal et de maintenir la qualité du signal dans une communication RS-485. Elle réduit les erreurs de communication et garantit une transmission de données fiable."
+  },
+  "intelligent_reader": {
+    "name": "Lecteur de cartes intelligent",
+    "description": "Appareil qui stocke les informations utilisateur et d’accès, et authentifie les identifiants saisis pour autoriser l’accès de l’utilisateur."
+  },
+  "fp": {
+    "name": "Empreinte digitale",
+    "description": "Les motifs courbes observés sur le bout des doigts."
+  },
+  "fp_sensor": {
+    "name": "Capteur d’empreintes digitales",
+    "description": "Dans la technologie de reconnaissance d’empreintes digitales, dispositif de saisie d’images qui obtient les informations d’image des empreintes digitales, lesquelles représentent les caractéristiques uniques d’un individu, ou de la zone sur laquelle un doigt est placé, afin que le scanner d’empreintes digitales puisse lire l’empreinte."
+  },
+  "fp_scanner": {
+    "name": "Scanner d’empreintes digitales",
+    "description": "Appareil qui numérise les empreintes digitales des utilisateurs afin de les enregistrer dans la base de données."
+  },
+  "fp_recognition": {
+    "name": "Reconnaissance d’empreintes digitales",
+    "description": "Technologie et système d’authentification qui reconnaît les personnes à partir des informations d’image des empreintes digitales, uniques à chaque individu."
+  },
+  "fp_scan_timeout": {
+    "name": "Délai d’expiration du scan",
+    "description": "La limite de temps pour saisir les informations d’empreinte digitale."
+  },
+  "fp_template": {
+    "name": "Template Fingerprint",
+    "description": "Ensemble d’informations d’empreintes digitales constitué d’une série de minuties, telles que les bifurcations et les terminaisons de crêtes observées sur les images d’empreintes digitales. Les modèles d’empreintes digitales sont utilisés pour l’identification, réalisée en comparant l’emplacement et le nombre de minuties."
+  },
+  "stp": {
+    "name": "Paire torsadée blindée",
+    "description": "Câble entouré d’un blindage afin de bloquer le bruit externe et de réduire les interférences de signal électrique. Il est principalement utilisé dans les usines ou à l’extérieur, là où les interférences de signal sont importantes, ou lorsque des communications à haut débit sont requises."
+  },
+  "clean_room": {
+    "name": "Salle blanche",
+    "description": "Espace dans lequel les particules en suspension dans l’air, telles que la poussière, les virus, les poudres métalliques et les cellules, peuvent être contrôlées selon les besoins."
+  },
+  "initialize_reset": {
+    "name": "Réinitialisation",
+    "description": "Action consistant à rétablir les paramètres du matériel, du logiciel, etc. aux valeurs par défaut spécifiées."
+  },
+  "mtu": {
+    "name": "MTU (unité de transmission maximale)",
+    "description": "Le nombre maximal de paquets pouvant être transmis sur le réseau."
+  },
+  "msb": {
+    "name": "MSB (bit de poids fort)",
+    "description": "Le bit de plus haut rang des données binaires (le bit le plus à gauche) ou sa valeur. Il s’agit de l’opposé du bit de poids faible (LSB)."
+  },
+  "lsb": {
+    "name": "LSB (bit de poids faible)",
+    "description": "Le bit de plus bas rang des données binaires (le bit le plus à droite) ou sa valeur. Il s’agit de l’opposé du bit de poids fort (MSB)."
+  },
+  "punch_in": {
+    "name": "Pointage Entrée",
+    "description": "Le fait d’enregistrer l’heure d’arrivée sur le lieu de travail."
+  },
+  "output_relay": {
+    "name": "Relais de sortie",
+    "description": "Un dispositif à commande électronique qui ouvre/ferme des contacts électriques afin d’agir sur d’autres appareils."
+  },
+  "access": {
+    "name": "Accès",
+    "description": "Le fait d’accéder à une zone particulière ou à des biens spécifiques."
+  },
+  "access_rule": {
+    "name": "Règle d'accès",
+    "description": "Une règle concernant l’accès à une porte ou à un groupe de portes donné pendant une période planifiée."
+  },
+  "access_group": {
+    "name": "Groupe d'utilisateur",
+    "description": "Un groupe d’utilisateurs ayant le droit d’accéder à une porte ou à un groupe de portes donné pendant une période planifiée."
+  },
+  "access_level": {
+    "name": "Niveau d'accès",
+    "description": "Le droit d’accéder à la porte pendant une période planifiée."
+  },
+  "entrance_limit_zone": {
+    "name": "Zone de limitation des entrées",
+    "description": "Une zone qui limite l’accès à des moments précis. Cette zone peut être configurée de manière à limiter l’authentification ou le nombre d’authentifications."
+  },
+  "access_control": {
+    "name": "Contrôle d’accès",
+    "description": "Le fait d’empêcher des personnes non autorisées d’accéder à l’infrastructure et aux biens. Les accès effectués par des personnes autorisées sont consignés dans le journal."
+  },
+  "door": {
+    "name": "Porte",
+    "description": "Un emplacement où est installé un dispositif physique de contrôle d’accès. Un concept spatial qui constitue la base du contrôle d’accès."
+  },
+  "door_group": {
+    "name": "Groupe de portes",
+    "description": "Un groupe de portes créé pour faciliter la gestion. Les événements peuvent être surveillés par le groupe de portes. Un composant d’un groupe d’accès."
+  },
+  "door_sensor": {
+    "name": "Contact de porte",
+    "description": "Un capteur qui détecte l’état de la porte. Il existe différents états, comme ouvert, fermé, maintenu ouvert et forcé, qui peuvent être vérifiés."
+  },
+  "card": {
+    "name": "Cartes",
+    "description": "Un support d’information portable sous forme de carte. Il stocke des informations d’identification."
+  },
+  "card_id": {
+    "name": "ID de la carte",
+    "description": "Un numéro de série attribué à une carte selon le format défini par une entreprise, une organisation ou un service. L’ID de carte peut être soit fourni par le fabricant de la carte, soit créé selon un format défini par une entreprise ou une organisation donnée."
+  },
+  "card_layout": {
+    "name": "Mise en page de carte",
+    "description": "L’agencement et la structure des données à l’intérieur d’une carte."
+  },
+  "card_mode": {
+    "name": "Mode de carte",
+    "description": "Méthode d’authentification des titulaires de carte. Il existe deux modes de carte : le mode ID de carte et le mode Template-on-Card. Le mode ID de carte compare l’ID utilisateur stocké sur l’appareil aux informations d’empreinte digitale, en se basant sur l’ID de carte stocké sur la carte. Le mode Template-on-Card, quant à lui, identifie un utilisateur en vérifiant si l’empreinte digitale saisie par l’utilisateur correspond aux informations d’empreinte digitale présentes sur la carte."
+  },
+  "csn": {
+    "name": "CSN (numéro de série de la carte)",
+    "description": "Numéro de série attribué à une carte par le fabricant."
+  },
+  "card_reader": {
+    "name": "Lecteur de cartes",
+    "description": "Appareil qui lit les informations stockées sur les cartes et les transmet au contrôleur."
+  },
+  "kernel": {
+    "name": "Noyau",
+    "description": "Composant central d’un système d’exploitation. Il gère des ressources importantes telles que la mémoire et les processus. Il est chargé en mémoire au démarrage afin de fournir divers services de base."
+  },
+  "controller": {
+    "name": "Controlleur de Porte",
+    "description": "Appareil qui examine les droits d’accès à partir des informations d’identification obtenues depuis un lecteur et qui contrôle l’entrée et la sortie du lecteur."
+  },
+  "credential": {
+    "name": "Cartes",
+    "description": "Données utilisées pour identifier les utilisateurs. Les signatures numériques, les cartes à puce, les données biométriques, les noms d’utilisateur, les mots de passe, etc. sont des exemples courants d’identifiants."
+  },
+  "client": {
+    "name": "Client",
+    "description": "Entité qui demande un service au serveur via un réseau."
+  },
+  "far": {
+    "name": "FAR (taux de fausse acceptation)",
+    "description": "Critère utilisé pour comparer la précision de différents systèmes biométriques. Il représente la probabilité de reconnaître à tort une personne non enregistrée comme une personne enregistrée."
+  },
+  "transaction": {
+    "name": "Transaction",
+    "description": "Une transaction est une unité de travail composée de la récupération de données, de mises à jour et d’autres opérations. Afin d’éviter d’utiliser temporairement des données incohérentes lors des mises à jour, une transaction est traitée en une seule fois. Les propriétés ACID doivent être respectées lorsqu’une transaction est utilisée."
+  },
+  "tamper": {
+    "name": "Anti effraction",
+    "description": "Méthode de surveillance de l’état de l’appareil. Un dispositif anti-sabotage peut être configuré afin que, si l’appareil est déplacé du support sur lequel il est installé en raison de facteurs externes, une alarme soit déclenchée ou l’événement soit enregistré sur le serveur."
+  },
+  "tailgating": {
+    "name": "Tailgating",
+    "description": "Méthode d’accès non autorisé via une authentification frauduleuse : il s’agit de l’acte par lequel une personne ne disposant pas de droits d’accès à une zone restreinte entre en suivant la personne devant elle. Cette pratique est également appelée « entrée à deux personnes » et constitue l’une des méthodes d’accès non autorisé les plus représentatives, avec le <b>Piggybacking</b>. En général, le <b>Tailgating</b> désigne un accès non autorisé sans intention, tandis que le <b>Piggybacking</b> désigne un accès non autorisé avec intention."
+  },
+  "template": {
+    "name": "Modèle",
+    "description": "Données enregistrées créées à partir de l’extraction, puis de l’encodage, de caractéristiques biométriques. Elles sont utilisées pour identifier un utilisateur en les comparant à l’échantillon biométrique saisi par l’utilisateur dans un système biométrique ou sur un appareil biométrique."
+  },
+  "template_on_card": {
+    "name": "Template-on-Card",
+    "description": "Méthode utilisée pour stocker les informations utilisateur et le gabarit d’empreinte digitale sur une carte à puce."
+  },
+  "punch_out": {
+    "name": "Pointage Sortie",
+    "description": "Action d’enregistrer l’heure de départ du lieu de travail."
+  },
+  "exit_button": {
+    "name": "Bouton de sortie",
+    "description": "Bouton utilisé pour ouvrir la porte. L’appui sur ce bouton ouvre la porte. Le bouton peut être utilisé pour les portes et les zones qui ne nécessitent pas d’authentification distincte."
+  },
+  "trigger_action": {
+    "name": "Action déclenchée",
+    "description": "Les actions qui exécutent automatiquement des tâches telles que le contrôle de l’appareil et l’envoi d’e-mails lorsqu’une alarme ou un certain événement se produit."
+  },
+  "minutiae": {
+    "name": "Minuties",
+    "description": "Les détails spécifiques des crêtes d’une empreinte digitale utilisés pour la reconnaître."
+  },
+  "tilting_bracket": {
+    "name": "Support inclinable",
+    "description": "Support à angle réglable. Il est principalement utilisé avec les dispositifs d’authentification faciale ou de reconnaissance de l’iris."
+  },
+  "firmware": {
+    "name": "Micrologiciel",
+    "description": "Microprogramme ou fichier stocké sur une ROM pour contrôler le matériel du produit."
+  },
+  "port_number": {
+    "name": "Numéro de port",
+    "description": "Numéro de port utilisé pour la communication TCP/UDP. Sa plage va de 0 à 65535."
+  },
+  "timezone": {
+    "name": "Fuseau horaire",
+    "description": "Zone géographique utilisant la même norme horaire. Elle peut être utilisée pour régler l’heure de l’appareil ou de BioStar afin de contrôler l’accès."
+  },
+  "protocol": {
+    "name": "Protocole",
+    "description": "Règles de communication utilisées pour échanger des données entre des systèmes ou des terminaux."
+  },
+  "piggybacking": {
+    "name": "Piggybacking",
+    "description": "Méthode d’accès non autorisé reposant sur une authentification frauduleuse : une personne n’ayant pas de droits d’accès à une zone restreinte y entre en suivant la personne qui la précède. On parle aussi de « Piggybacking » ou de « Piggyback » ; c’est l’une des méthodes d’accès non autorisé les plus représentatives, avec le <b>Tailgating</b>. En général, le <b>Tailgating</b> désigne un accès non autorisé sans intention, tandis que le <b>Piggybacking</b> désigne un accès non autorisé avec intention."
+  },
+  "bypass_card": {
+    "name": "Carte de contournement",
+    "description": "Carte permettant d’accéder à une zone spécifique en contournant le processus d’authentification. Par exemple, les personnes qui possèdent cette carte peuvent franchir la porte sans devoir passer par une série de procédures de sécurité (authentification)."
+  },
+  "grace": {
+    "name": "Grâce",
+    "description": "Délai de grâce pour les règles de gestion des temps et des présences. Par exemple, si vous définissez l’heure de début du travail à 9:00 et le délai de grâce à 10 minutes, le personnel arrivé entre 9:00 et 9:10 n’est pas considéré comme étant en retard."
+  },
+  "duress": {
+    "name": "Doigt sous contrainte",
+    "description": "Empreinte digitale choisie pour déclencher un certain événement lors de l’enregistrement des empreintes. Si un utilisateur s’authentifie avec une telle empreinte, l’authentification est enregistrée dans un journal comme une authentification par empreinte sous contrainte. L’administrateur système peut configurer une alarme distincte à partir du journal."
+  },
+  "fire_alarm_zone": {
+    "name": "Zone d’alarme incendie",
+    "description": "Zone configurée pour ouvrir ou verrouiller toutes les portes ou tous les ascenseurs qui s’y trouvent en cas d’incendie."
+  },
+  "vacation": {
+    "name": "Congés",
+    "description": "Action de prendre un congé avec un motif/une autorisation définis à l’avance, ou la période de congé elle-même."
+  },
+  "break": {
+    "name": "Pause",
+    "description": "Courte pause prise pour se reposer pendant les heures de travail. Chaque pause est calculée comme la durée entre le début et la fin de la pause."
+  }
+}

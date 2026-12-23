@@ -1,0 +1,188 @@
+---
+id: settings-visitor
+title: Configurer les paramètres des visiteurs
+description: Configurez les sites visiteurs et les PC visiteurs pour la gestion des visiteurs, et définissez les conditions d’entrée et le texte de guidage pour les visiteurs. Vous pouvez également ajouter les informations que vous souhaitez obtenir des visiteurs en utilisant des champs personnalisés pour les visiteurs.
+keywords:
+  - Gestion des visiteurs
+  - Champ personnalisé
+---
+
+Configurez les sites visiteurs et les PC visiteurs pour la gestion des visiteurs, et définissez les conditions d’entrée et le texte de guidage pour les visiteurs. Vous pouvez également ajouter les informations que vous souhaitez obtenir des visiteurs en utilisant des champs personnalisés pour les visiteurs.
+
+:::info
+
+* Le paramètre <Cmd sid="setting.menu.visitor.visitor" /> est disponible en option supplémentaire avec une licence **Essential** ou supérieure. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+
+* Pour utiliser le menu <Cmd sid="setting.menu.visitor.visitor" />, activez l’option <Cmd sid="setting.server.automaticUserSync" product='2' /> ou <Cmd sid="setting.server.serverMatching.use" product='2' />. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-server-server' />.
+
+:::
+
+## Paramètres des visiteurs {/* #settings-visitor */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.visitor.root' /> → <Cmd sid="setting.menu.visitor.visitor" /> dans la barre latérale gauche.
+
+3. Suivez les instructions ci-dessous pour configurer les paramètres des visiteurs.
+
+<Steps>
+<Step>
+
+### Paramètres du site visiteur {/* #settings-visitor-site */}
+
+Définissez le groupe d’accès et indiquez s’il faut utiliser des cartes sur le PC de demande de visite ou le PC de gestion des visiteurs pour chaque site. Si vous utilisez des cartes, vous pouvez également définir le type de carte et le format des données.
+
+<Image src='/img/biostarx-settings-visitor-site-settings.png' className='none' />
+
+* <Cmd sid="setting.server.custom_field.configure.th.name" product='2' />: Saisissez le nom du site.
+
+  :::info
+
+  * Le nom du site peut comporter jusqu’à 48 caractères.
+
+  :::
+
+* <Cmd sid="visitor.accessGroup" product='2' />: Sélectionnez le groupe d’accès à attribuer au visiteur.
+
+  :::info
+
+  Si vous configurez à l’avance des groupes d’accès pour les visiteurs, la gestion est plus simple. Pour plus d’informations sur les paramètres des groupes d’accès, consultez <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />.
+
+  :::
+
+* <Cmd sid="common.card" product='2' /> <Cmd sid="common.use" product='2' />: Sélectionnez si vous souhaitez utiliser des cartes.
+
+* <Cmd sid="user.cardType" product='2' />: Sélectionnez le type de carte à utiliser sur le site. L’option de type de carte est disponible uniquement lorsque vous activez <Cmd sid="common.card" product='2' /> <Cmd sid="common.use" product='2' />.
+
+* <Cmd sid="user.cardEnrol.cardFormat" product='2' />: Définissez le format de lecture des données de la carte. L’option <Cmd sid="user.cardEnrol.cardFormat" product='2' /> est disponible uniquement lorsque vous définissez <Cmd sid="user.cardType" product='2' /> sur <Cmd sid="user.cardEnrol.cardTypeWiegand" product='2' />.
+
+Pour enregistrer les paramètres du site visiteur, cliquez sur <Cmd sid="visitor.setting.button.apply" product='2' />.
+
+</Step>
+<Step>
+
+### Paramètres du PC visiteur {/* #settings-visitor-pc */}
+
+Configurez un PC de demande de visite ou un PC de gestion des visiteurs.
+
+<Image src='/img/biostarx-settings-visitor-visit-pc-settings.png' className='none' />
+
+* <Cmd sid="common.name" product='2' />: Saisissez le nom du PC de demande de visite ou du PC de gestion des visiteurs.
+
+* <Cmd sid="common.fingerPrint" product='2' /> <Cmd sid="setting.server.enrollment_device.device_name" product='2' />: Sélectionnez l’appareil permettant d’enrôler les empreintes digitales des visiteurs lorsque ceux-ci utilisent l’authentification par empreinte digitale pour accéder au site.
+
+* <Cmd sid="common.card" product='2' /> <Cmd sid="setting.server.enrollment_device.device_name" product='2' />: Sélectionnez l’appareil permettant d’émettre des cartes lorsque les visiteurs utilisent l’authentification par carte pour accéder au site. L’option du nom de l’appareil de carte est disponible uniquement lorsque vous configurez un site qui utilise des cartes.
+
+* <Cmd sid="visitor.site" product='2' />: Sélectionnez le site pour gérer les visites sur ce PC visiteur.
+
+Pour enregistrer les paramètres du PC visiteur, cliquez sur <Cmd sid="visitor.setting.button.apply" product='2' />.
+
+:::info
+
+* Le nom du PC visiteur peut contenir jusqu’à 48 caractères.
+
+* Vous pouvez utiliser simultanément les appareils d’empreinte digitale et de carte, et vous pouvez sélectionner un appareil pour chacun.
+
+* Vous ne pouvez sélectionner qu’un seul site par PC.
+
+:::
+
+</Step>
+<Step>
+
+### Sélectionner un PC visiteur {/* #settings-visitor-assign-pc */}
+
+Sélectionnez le PC que vous avez défini dans <Cmd sid="visitor.pc.setting" product='2' /> et attribuez-le au PC que vous utilisez.
+
+<Image src='/img/biostarx-settings-visitor-visit-pc-select.png' className='none' />
+
+Pour enregistrer les paramètres, cliquez sur <Cmd sid="visitor.setting.button.apply" product='2' />. 
+
+</Step>
+<Step>
+
+### Créer un raccourci vers la page de demande de visite {/* #settings-visitor-pc-link */}
+
+Vous pouvez créer une icône de raccourci pour la page de demande de visite sur le bureau du PC de demande de visite. Faites glisser l’URL du champ <Cmd sid="visitor.link.visitPCKIOSK" product='2' /> vers le bureau.
+
+<Image src='/img/biostarx-settings-visitor-page-shortcut.png' />
+
+Lorsque vous ouvrez l’URL dans un navigateur web, la page de demande de visite s’affiche.
+
+<Image src='/img/biostarx-settings-visitor-welcome-screen.png' />
+
+</Step>
+
+</Steps>
+
+## Configurer les conditions et les paramètres des visiteurs {/* #settings-visitor-terms */}
+
+Gérez les principaux paramètres des visiteurs, tels que les conditions d’entrée, la politique de confidentialité et les messages d’orientation.
+
+<Image src='/img/biostarx-settings-visitor-terms-visitor-settings.png' className='none' />
+
+* **Conditions d’entrée**: Saisissez les conditions d’entrée et la déclaration de consentement. Cliquez sur <IcEdit /> pour activer le champ de saisie, puis saisissez les conditions d’entrée et la déclaration de consentement.
+
+  :::info
+
+  * Les conditions d’entrée peuvent contenir jusqu’à 65 535 caractères.
+
+  * La déclaration de consentement peut contenir jusqu’à 64 caractères.
+
+  :::
+
+* **Politique de confidentialité**: Saisissez la politique de traitement des données personnelles fournies par les visiteurs pendant leur visite, ainsi que la déclaration de consentement relative à cette politique. Cliquez sur <IcEdit /> pour activer le champ de saisie, puis saisissez la politique de confidentialité et la déclaration de consentement à cette politique.
+
+  :::info
+
+  * La politique de confidentialité peut compter jusqu’à 65 535 caractères.
+
+  * La déclaration de consentement à la politique de confidentialité peut compter jusqu’à 64 caractères.
+
+  :::
+
+* <Cmd sid="visitor.periodKeepSensitive" product='2' /> : définissez la durée de conservation des données personnelles fournies par les visiteurs pendant leur visite. Cliquez sur <IcEdit /> pour activer le champ de saisie, puis saisissez la durée de conservation des données personnelles en jours.
+
+  :::info
+
+  * Dans le menu <Cmd sid="common.visitor" product='2' />, vous pouvez supprimer les visiteurs dont la durée de conservation des données personnelles et sensibles a expiré.
+
+  :::
+
+* <Cmd sid="visitor.guideAfterRegister" product='2' /> : saisissez le message de guidage qui s’affiche dans une fenêtre contextuelle lorsqu’un visiteur termine une demande de visite. Cliquez sur <IcEdit /> pour activer le champ de saisie, puis saisissez le message de guidage.
+
+  :::info
+
+  * Le message de guidage affiché après la finalisation d’une demande de visite peut compter jusqu’à 65 535 caractères.
+
+  * Si vous ne saisissez pas de message de guidage, la fenêtre contextuelle ne s’affiche pas après la finalisation d’une demande de visite.
+
+  :::
+
+* <Cmd sid="visitor.defaultActivePeriod" product='2' /> : définissez la durée pendant laquelle les visiteurs sont autorisés à accéder. Cliquez sur <IcEdit /> pour activer le champ de saisie, puis saisissez la durée d’accès par défaut des visiteurs en jours.
+
+## Définir des champs personnalisés pour les visiteurs {/* #settings-visitor-custom-field */}
+
+Vous pouvez ajouter des champs pour saisir des informations supplémentaires sur les visiteurs, et les champs ajoutés s’affichent sur la page de demande de visite.
+
+<Image src='/img/biostarx-settings-visitor-custom-visitor-field.png' className='none' />
+
+* <Cmd sid="setting.server.custom_field.configure.th.order" product='2' /> : définissez l’ordre des champs de saisie personnalisés.
+
+* <Cmd sid="setting.server.custom_field.configure.th.name" product='2' /> : définissez le nom du champ de saisie personnalisé.
+
+* <Cmd sid="setting.server.custom_field.configure.th.type" product='2' /> : sélectionnez une zone de saisie de texte, une zone de saisie numérique ou une liste déroulante.
+
+* <Cmd sid="setting.server.custom_field.configure.th.data" product='2' /> : saisissez les options à afficher dans la liste déroulante. Chaque option est séparée par un point-virgule (;). Le champ Données n’est disponible que lorsque <Cmd sid="setting.server.custom_field.configure.th.type" product='2' /> est défini sur <Cmd sid="setting.server.custom_field.type.combobox" product='2' />.
+
+Pour enregistrer les paramètres, cliquez sur <Cmd sid="visitor.setting.button.apply" product='2' />.
+
+:::info
+
+* Un champ visiteur personnalisé ajouté en tant que <Cmd sid="setting.server.custom_field.type.textbox" product='2' /> accepte des chiffres et des caractères.
+
+* Un champ visiteur personnalisé ajouté en tant que <Cmd sid="setting.server.custom_field.type.numericbox" product='2' /> n’accepte que des chiffres et ne permet pas la saisie de caractères.
+
+* Dans un champ visiteur personnalisé ajouté en tant que <Cmd sid="setting.server.custom_field.type.combobox" product='2' />, les visiteurs sélectionnent une option. Pour définir un champ visiteur personnalisé, saisissez **Option 1**; **Option 2**; **Option 3**; **Option 4** dans le champ Données.
+
+:::

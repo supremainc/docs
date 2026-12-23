@@ -1,0 +1,63 @@
+:::info
+
+<Xclude product='xpass_s2'>
+
+* L’appareil peut être utilisé comme contrôleur multi-portes avec les appareils esclaves via le câble RS-485. Les appareils esclaves sont utilisés comme lecteurs fictifs et l’authentification est effectuée sur l’appareil maître.
+
+</Xclude>
+
+<Include product='biostation_3,biostation_3_clue,facestation_f2,facestation_2'>
+
+* Si un dispositif d’authentification par empreinte digitale est configuré comme appareil esclave dans {props.product}, vous ne pouvez pas ajouter un autre {props.product} comme appareil esclave.
+
+* Si le dispositif d’authentification par empreinte digitale est l’appareil maître, {props.product} ne peut pas être ajouté comme appareil esclave.
+
+* Lorsque vous connectez {props.product} comme appareil esclave alors que {props.product} est l’appareil maître, un seul {props.product} peut être ajouté comme appareil esclave.
+
+* Lorsque {props.product} est l’appareil maître et qu’un autre {props.product} y est connecté comme appareil esclave, vous pouvez connecter un Secure I/O 2 supplémentaire et un DM-20 supplémentaire.
+
+* Lorsque {props.product} est l’appareil maître et qu’un autre {props.product} y est connecté comme appareil esclave, vous ne pouvez pas connecter d’OM-120 supplémentaire.
+
+</Include>
+
+<Include product='biostation_3,biostation_3_clue,facestation_f2,biostation_3_max'>
+
+* {props.product} ne peut pas être utilisé comme appareil esclave lorsque {props.product_2} est l’appareil maître, et inversement.
+
+</Include>
+
+<Include product='bioentry_w3,biostation_2a,biolite_n2,biolite_n2_clue,bioentry_p2,bioentry_w2'>
+
+* Si un XPass ou un XPass 2 est connecté à l’appareil maître, seule l’authentification par carte peut être utilisée.
+
+</Include>
+
+<Include product='xpass_2,xpass_2_v2'>
+
+* Si vous utilisez ce produit comme appareil maître, l’appareil esclave ne peut utiliser que l’authentification par carte.
+
+</Include>
+
+<Include product='xpass_q2'>
+
+* Lorsque ce produit fonctionne comme appareil maître, seule l’authentification par carte ou par QR/code-barres est disponible sur l’appareil esclave.
+
+</Include>
+
+<Include product='xpass_2,xpass_2_v2,xpass_q2,xpass_s2'>
+
+* Connectez jusqu’à 31 appareils esclaves à un appareil maître.
+
+</Include>
+
+<Include product='facestation_f2,bioentry_p2,bioentry_r2,biolite_n2,biolite_n2_clue,bioentry_w2,xstation_2,xstation_2_clue,biostation_2a,bioentry_w3,biostation_3,biostation_3_clue,facestation_f2,facestation_2,biostation_3_max'>
+
+* Le nombre maximal d’appareils esclaves pouvant être connectés varie selon la méthode d’authentification, le nombre d’utilisateurs et le nombre d’appareils. Notez également que le nombre d’appareils esclaves affecte les performances d’authentification.
+
+* Connectez jusqu’à 31 appareils esclaves à un appareil maître. La bande passante du RS-485 permet de connecter jusqu’à 7 appareils d’authentification par empreinte digitale.
+
+</Include>
+
+* Pour plus d’informations, contactez <Support />.
+
+:::

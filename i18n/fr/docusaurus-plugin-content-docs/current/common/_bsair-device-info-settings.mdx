@@ -1,0 +1,661 @@
+### <Cmd sid='new_layout_nav_title_detail' product='air' className='normal' /> {/* #deviceInfo */}
+
+La section <Cmd sid='new_layout_nav_title_detail' product='air' /> fournit des informations de base — telles que le nom de l’appareil, le modèle, le numéro de série et la version du micrologiciel — et comprend un menu d’actions permettant de contrôler les fonctionnalités et les paramètres de base.
+
+#### Informations de base
+
+Affichez les informations de base de l’appareil. Ces informations ne peuvent pas être modifiées.
+
+* <Cmd sid='device_non_editable_fields_product' product='air' />: Le nom du produit.
+
+* <Cmd sid='device_non_editable_fields_model' product='air' />: Le nom du modèle de l’appareil.
+
+* <Cmd sid='device_non_editable_fields_serial' product='air' />: Le numéro de série de l’appareil.
+
+* <Cmd sid='device_non_editable_fields_firmware' product='air' />: La version du firmware installée sur l’appareil.
+
+#### Actions
+
+La fonctionnalité **Action** vous permet de contrôler les fonctionnalités de l’appareil.
+
+<Image src='/img/air/bsair-device-mng-edit-actions.png' />
+
+* <Cmd sid='firmware_update_btn' product='air' />: Mettez à jour le firmware de l’appareil vers la dernière version.
+
+* <Cmd sid='device_edit_actions_reboot' product='air' />: Redémarrez l’appareil à distance en cas de problème ou d’erreur.
+
+* <Cmd sid='device_edit_actions_factory_reset' product='air' />: Initialisez tous les paramètres stockés sur l’appareil. Cette action supprime tous les paramètres et toutes les données sur l’appareil.
+
+* <Cmd sid='device_edit_actions_factory_reset' product='air' /> <Cmd sid='device_edit_actions_excluding_network' product='air' />: Initialisez tous les paramètres, à l’exception des paramètres réseau. Cette action supprime tous les paramètres et toutes les données, mais conserve les paramètres réseau.
+
+#### Paramètres de base
+
+Modifiez les paramètres de base de l’appareil.
+
+* <Cmd sid='device_editable_fields_nick_name' product='air' />: L’alias affiché dans la liste des appareils et les journaux. Vous pouvez modifier ce champ directement.
+
+<Xclude type={props.type} ref='xpassd2'>
+
+* <Cmd sid='device_editable_fields_timezone' product='air' />: Définissez le fuseau horaire de l’appareil afin de conserver des journaux cohérents lorsque les horloges du site et de l’appareil diffèrent. Activez l’option <Cmd sid='device_field_dst_usage' product='air' /> pour appliquer l’heure d’été (DST).
+
+</Xclude>
+
+<Include type={props.type} ref='xpass2'>
+
+* <Cmd sid='keypad_use_rf_card_number' product='air' />: Permet aux utilisateurs de saisir un numéro de carte RF sur le clavier.
+
+  :::note
+
+  Cette fonctionnalité est prise en charge uniquement sur le modèle **XP2-GKDPB**, qui dispose d’un pavé numérique.
+
+  :::
+
+</Include>
+
+<Xclude type={props.type} ref='cs-20'>
+
+* <Cmd sid='device_editable_fields_hands_free' product='air' />: Étendez la portée BLE.
+
+</Xclude>
+
+<Include type={props.type} ref='ae-mc,xpass2,xs2'>
+
+* <Cmd sid='device_editable_fields_qr_reader' product='air' />: Confirmez qu’un lecteur QR RS-485 est connecté à l’appareil.
+
+  :::note
+
+  * Lorsqu’un lecteur QR est connecté à l’appareil, vous ne pouvez pas utiliser un autre appareil RS-485.
+
+  * Lors de l’utilisation d’un SIO2, vous ne pouvez pas utiliser un lecteur QR sur l’appareil connecté à cette porte.
+
+  :::
+
+</Include>
+
+<Include type={props.type} ref='ae-mc,xs2'>
+
+* <Cmd sid='device_editable_fields_card' product='air' />: Activez ou désactivez l’authentification par carte. Prend en charge les formats de carte DESFire et Felica.
+
+</Include>
+
+<Include type={props.type} ref='ae-mc,xpass2,xpassd2'>
+
+* <Cmd sid='device_editable_fields_beep_setting' product='air' />: Configurez le bip de réussite pour l’authentification d’accès.
+
+</Include>
+
+<Include type={props.type} ref='bs3,xpass2'>
+
+* <Cmd sid='video_gateway' product='air' />: Connectez des caméras IP à l’appareil pour visualiser la vidéo en direct et enregistrée. Pour plus d’informations sur les paramètres de connexion des caméras IP, voir <DocLink docId='platform/biostar_air/ip-camera-support-and-configuration' />.
+
+</Include>
+
+<Include type={props.type} ref='cs-20'>
+
+* <Cmd sid='video_gateway' product='air' />: Connectez des caméras IP à la centrale pour visualiser la vidéo en direct et enregistrée. Pour plus d’informations sur les paramètres de connexion des caméras IP, voir <DocLink docId='platform/biostar_air/ip-camera-support-and-configuration' />.
+
+</Include>
+
+<Include type={props.type} ref='xpass2,bew3,bs3,cs-20,xpassd2'>
+
+---
+
+### <Cmd sid='device_card_title' product='air' className='normal' /> {/* #cardSettings */}
+
+Dans la section <Cmd sid='device_card_title' product='air' />, vous pouvez modifier les paramètres d’authentification par carte.
+
+#### <Cmd sid='device_editable_fields_card' product='air' className='normal' /> {/* #nfcRfcard */}
+
+* <Cmd sid='device_editable_fields_card' product='air' />: Cliquez sur le commutateur pour activer ou désactiver l’authentification d’accès par carte. Sélectionnez les types de cartes pris en charge pour l’authentification par carte.
+
+  * <Cmd sid='device_editable_fields_card_em4100' product='air' />
+
+  * <Cmd sid='device_editable_fields_card_mifare_felica' product='air' />
+
+* <Cmd sid='device_editable_fields_card_byte_order' product='air' />
+
+  * <Cmd>MSB</Cmd> : traite les données de carte de l’octet de poids fort à l’octet de poids faible et stocke le numéro de série de la carte (CSN) séquentiellement de gauche à droite.
+
+  * <Cmd>LSB</Cmd>: Traite les données de la carte de l’octet de poids faible à l’octet de poids fort et enregistre le numéro de série de la carte (CSN).
+
+* <Cmd sid='device_card_field_data_reading_method' product='air' />: Sélectionnez CSN (par défaut) ou le format Wiegand.
+
+  :::note
+
+  Cinq formats Wiegand par défaut sont inclus. Ajoutez d’autres formats dans <Cmd sid='settings_menu' product='air' /> → <Cmd sid='card_format_submenu' product='air' />. Pour plus d’informations sur les paramètres de format de carte personnalisés, consultez <DocLink docId='platform/biostar_air/custom-wiegand-card-formats' />.
+
+  :::
+
+</Include>
+
+<Xclude type={props.type} ref='cs-20'>
+
+#### <Cmd sid='device_card_wiegand_card' product='air' className='normal' /> {/* #device_card_wiegand_card */}
+
+Pour les cartes Wiegand, vous pouvez sélectionner <Cmd sid='device_card_wiegand_card_iclass' product='air' /> et <Cmd sid='device_card_wiegand_card_hid_prox' product='air' />. Cliquez sur le commutateur pour activer la fonctionnalité, puis sélectionnez le format de carte souhaité dans <Cmd sid='device_card_wiegand_card' product='air' />.
+
+:::info
+
+* La prise en charge peut varier selon l’appareil.
+
+* Cinq formats Wiegand par défaut sont inclus. Ajoutez d’autres formats dans <Cmd sid='settings_menu' product='air' /> → <Cmd sid='card_format_submenu' product='air' />. Pour plus d’informations sur les paramètres de format de carte personnalisés, consultez <DocLink docId='platform/biostar_air/custom-wiegand-card-formats' />.
+
+:::
+
+</Xclude>
+
+<Xclude type={props.type} ref='xpassd2'>
+
+---
+
+### <Cmd sid='new_layout_nav_title_network' product='air' className='normal ' /> {/* #network */}
+
+Modifiez les paramètres réseau de l’appareil.
+
+#### <Cmd sid='device_bs3_network_tcp_ip' product='air' className='normal' />
+
+* <Cmd sid='device_editable_fields_use_dhcp' product='air' />: Configurez l’appareil pour obtenir une adresse IP automatiquement.
+
+  Pour définir le réseau manuellement, désactivez <Cmd sid='device_editable_fields_use_dhcp' product='air' /> et renseignez les champs suivants.
+
+  * <Cmd sid='device_editable_fields_ip_address' product='air' />
+
+  * <Cmd sid='device_editable_fields_gateway' product='air' />
+
+  * <Cmd sid='device_editable_fields_dns_address' product='air' />
+
+  * <Cmd sid='device_editable_fields_subnet_mask' product='air' />
+
+#### <Cmd sid='cameras_list_column_serial' product='air' className='normal' />
+
+Définissez le mode et le débit en bauds des appareils connectés via RS-485.
+
+* <Cmd sid='device_xpass2_rs485' product='air' />: Définissez le mode RS-485.
+
+* <Cmd sid='device_xpass2_rs485_baudrate' product='air' />: Définissez le débit en bauds RS-485. L’appareil principal et les appareils secondaires doivent utiliser le même débit en bauds.
+
+:::info
+
+Pour plus d’informations sur la configuration des périphériques principal et secondaire, consultez <DocLink docId='platform/biostar_air/add-secondary-device-to-reader' />.
+
+:::
+
+</Xclude>
+
+<Include type={props.type} ref='bs3'>
+
+#### <Cmd sid='device_bs3_network_wlan' product='air' className='normal' />
+
+Configurez les paramètres du LAN sans fil de l’appareil.
+
+* <Cmd sid='device_bs3_network_use_wlan' product='air' />: Activez ou désactivez le LAN sans fil.
+
+* <Cmd sid='device_bs3_network_operation' product='air' />: Sélectionnez le mode de connexion de l’appareil à un réseau sans fil.
+
+* <Cmd sid='device_bs3_network_authorization_type' product='air' />: Sélectionnez la méthode d’authentification à utiliser lors de la connexion à un réseau sans fil.
+
+* <Cmd sid='device_bs3_network_authorization_key' product='air' />: Saisissez la clé (mot de passe) requise pour vous connecter au réseau sans fil.
+
+* <Cmd sid='device_bs3_network_ssid' product='air' />: Saisissez le nom (SSID) du réseau sans fil auquel vous connecter. Vous pouvez saisir jusqu’à 32 caractères en combinant des lettres, des chiffres et des caractères spéciaux. La casse est prise en compte.
+
+* <Cmd sid='device_bs3_network_encryption_type' product='air' />: Sélectionnez le mode de chiffrement des données envoyées et reçues sur le réseau sans fil. Les méthodes de chiffrement disponibles varient selon le <Cmd sid='device_bs3_network_authorization_type' product='air' /> sélectionné.
+
+:::info
+
+Le WLAN est disponible uniquement sur le modèle BS3-APWB.
+
+:::
+
+</Include>
+
+<Include type={props.type} ref='cs-20'>
+
+* <Cmd sid='device_cs20_scb_key' product='air' />: Saisissez la clé de sécurité du bloc de communication série (SCB). Saisissez jusqu’à 32 caractères. La clé sécurise la communication série.
+
+* <Cmd sid='device_cs20_scb_key_confirm' product='air' />: Ressaisissez la même valeur pour éviter les erreurs de clé de sécurité.
+
+* <Cmd sid='device_cs20_baud_rate' product='air' />: Définissez le débit en bauds de communication série entre le panneau et les périphériques secondaires.
+
+  * <Cmd>Host</Cmd>: Débit en bauds de communication du panneau
+
+  * <Cmd>0</Cmd> / <Cmd>1</Cmd>: Débit en bauds pour chaque port connecté à un appareil secondaire
+
+:::info
+
+* Définissez la clé SCB avant d’ajouter des appareils OSDP. Si des appareils OSDP ont déjà été ajoutés, vous ne pouvez pas modifier la clé SCB.
+
+* Si un fabricant d’appareils OSDP tiers utilise une certaine clé SCB, configurez le CS-20 pour qu’il utilise la même clé que l’appareil OSDP.
+
+* Si les clés SCB du CS-20 et de l’appareil OSDP ne correspondent pas, vous ne pouvez pas vous connecter à l’appareil via **Secure Session**.
+
+* <Cmd sid='device_cs20_baud_rate' product='air' />: Définissez un débit en bauds différent de manière indépendante ; la valeur par défaut est `115200`.
+
+:::
+
+</Include>
+
+<Include type={props.type} ref='cs-20'>
+
+---
+
+### <Cmd sid='device_cs20_advanced' product='air' className='normal' /> {/* #advancedSettings */}
+
+#### <Cmd sid='device_cs20_device_input_status' product='air' className='normal' />
+
+Si un capteur anti-sabotage, un capteur de coupure d’alimentation ou un détecteur d’incendie est connecté à la borne AUX IN, vous pouvez l’activer ou le désactiver.
+
+* <Cmd sid='device_cs20_tamper' product='air' />
+
+* <Cmd sid='device_cs20_ac_fail' product='air' />
+
+* <Cmd sid='device_cs20_fire' product='air' />
+
+:::info
+
+Pour utiliser une serrure Fail Safe, connectez un relais <Cmd>N/C</Cmd> ; pour utiliser une serrure Fail Secure, connectez un relais <Cmd>N/O</Cmd>. Pour plus d’informations sur les connexions de relais, voir le [guide d’installation de CoreStation 20](../../device/corestation_20/installation).
+
+:::
+
+#### <Cmd sid='device_cs20_wiegand_input' product='air' className='normal' />
+
+Configurez les paramètres d’entrée Wiegand détaillés.
+
+* <Cmd sid='device_cs20_wiegand_input_use' product='air' />: Activez ou désactivez la fonctionnalité d’entrée Wiegand.
+
+* <Cmd sid='device_cs20_input_format' product='air' />: Sélectionnez le format d’entrée Wiegand.
+
+* <Cmd sid="wiegand_pulse_width" product="air" />: Définissez la largeur d’impulsion du signal Wiegand.
+
+* <Cmd sid="wiegand_pulse_interval" product="air" />: Définissez l’intervalle d’impulsion du signal Wiegand.
+
+#### <Cmd sid='device_cs20_supervised_input' product='air' className='normal' />
+
+Vous pouvez configurer le port d’entrée supervisée pour qu’il fonctionne comme un port d’entrée et définir la valeur de résistance utilisée pour l’entrée supervisée. Les valeurs de résistance peuvent être réglées sur 1 kΩ, 2,2 kΩ, 4,7 kΩ ou 10 kΩ.
+
+<Image src='/img/air/bsair-device-panel-edit-info-supervised-input.png' />
+
+</Include>
+
+<Include type={props.type} ref='xpass2,bew3,bs3,xpassd2'>
+
+---
+
+### <Cmd sid='new_layout_nav_title_authentication' product='air' className='normal' /> {/* #authentication */}
+
+<Include type={props.type} ref='xpass2'>
+
+* <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' /> : Ajoutez des méthodes d’authentification. Cliquez sur <Cmd sid='add_btn' product='air' /> pour ajouter une méthode d’authentification.
+
+  * **XP2-MDPB** / **XP2-GDPB**: Vous pouvez sélectionner uniquement des cartes RF comme méthode d’authentification.
+
+  * **XP2-GKDPB** : Vous pouvez utiliser une combinaison d’une carte RF et d’un PIN comme méthode d’authentification.
+
+</Include>
+
+<Include type={props.type} ref='xpassd2'>
+
+* <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />: Ajoutez des méthodes d’authentification. Cliquez sur <Cmd sid='add_btn' product='air' /> pour ajouter une méthode d’authentification. Vous pouvez sélectionner uniquement des cartes RF comme méthode d’authentification.
+
+</Include>
+
+<Include type={props.type} ref='bew3'>
+
+* <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />: Ajoutez des méthodes d’authentification. Cliquez sur <Cmd sid='add_btn' product='air' /> pour ajouter une méthode d’authentification. Vous pouvez utiliser une combinaison d’une carte RF et de la reconnaissance faciale comme méthode d’authentification.
+
+</Include>
+
+<Include type={props.type} ref='bs3'>
+
+* <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' /> : Ajoutez des méthodes d’authentification. Cliquez sur <Cmd sid='add_btn' product='air' /> pour ajouter une méthode d’authentification. Vous pouvez choisir une combinaison de carte RF, visage, ID et PIN pour l’authentification.
+
+</Include>
+
+<Include type={props.type} ref='bs3'>
+
+* <Cmd sid='device_bs3_authen_display_user_name' product='air' /> / <Cmd sid='device_bs3_authen_display_user_id' product='air' /> : Choisissez d’afficher le nom d’utilisateur ou l’ID sur l’écran d’authentification. Sélectionnez <Cmd sid='device_bs3_authen_display_user_name_txt3' product='air' /> pour les masquer.
+
+* <Cmd sid='new_layout_nav_title_authentication_auth_timeout' product='air' /> : L’authentification échoue si l’identifiant n’est pas authentifié dans le délai défini.
+
+</Include>
+
+<Include type={props.type} ref='xpass2'>
+
+* <Cmd sid='new_layout_nav_title_authentication_auth_timeout' product='air' /> : L’authentification échoue si l’identifiant n’est pas authentifié dans le délai défini.
+
+  :::note
+
+  Cette fonctionnalité est prise en charge uniquement sur le modèle **XP2-GKDPB**.
+
+  :::
+
+</Include>
+
+:::info
+
+Vous pouvez configurer différentes méthodes d’authentification pour l’horaire sélectionné. Par exemple, vous pouvez autoriser l’authentification par carte uniquement pendant les heures de travail et autoriser l’authentification par carte et PIN en dehors des heures de travail.
+
+:::
+
+</Include>
+
+<Include type={props.type} ref='bew3,bs3'>
+
+---
+
+### <Cmd sid='new_layout_nav_title_face' product='air' className='normal' /> {/* #faceAuthentication */}
+
+#### <Cmd sid='site_setting_tab_security' product='air' className='normal' /> {/* #faceSecurity */}
+
+* <Cmd sid="new_layout_device_bew3_block_7_title" product="air" /> : Empêchez l’authentification de l’utilisateur avec des visages falsifiés, comme des photos.
+
+* <Cmd sid="new_layout_device_bew3_block_7_text2" product="air" />: Vérifiez les enregistrements en double lors de l’enrôlement des visages.
+
+#### <Cmd sid='device_face_detection' product='air' className='normal' /> {/* #faceDetection */}
+
+* <Cmd sid="new_layout_device_bew3_block_2_title" product="air" /> : Définissez la sensibilité de détection des mouvements autour de l’appareil.
+
+* <Cmd sid="new_layout_device_bew3_block_3_title" product="air" /> : Définissez l’angle de rotation maximal autorisé pour un visage.
+
+* <Cmd sid='new_layout_device_bew3_block_5_title' product='air' /> : Élargissez la zone, dans la vue de la caméra, où les visages sont reconnus.
+
+* <Cmd sid='new_layout_device_bew3_block_4_title' product='air' /> <Cmd sid='new_layout_device_bew3_block_4_title_cm' product='air' /> : Définissez la distance de reconnaissance minimale et maximale.
+
+* <Cmd sid='new_layout_device_bew3_block_8_title' product='air' /> <Cmd sid='new_layout_device_bew3_block_8_title_cm' product='air' /> : Si un visage n’est pas enrôlé dans le délai défini pendant l’enrôlement, le processus est annulé.
+
+#### <Cmd sid='new_layout_device_bew3_block_8_1_text' product='air' className='normal' /> {/* #maskDetection */}
+
+Activez l’option <Cmd sid='new_layout_device_bew3_block_8_1_text' product='air' /> pour configurer la détection du masque.
+
+* <Cmd sid="new_layout_device_bew3_block_8_2_text" product="air" /> : Sélectionnez la sensibilité de détection du masque.
+
+* <Cmd sid='new_layout_device_bew3_block_8_3_text' product='air' />
+
+  * <Cmd sid="new_layout_device_bew3_block_8_3_value1" product="air" /> : Les utilisateurs qui ne portent pas de masque se voient refuser l’authentification et un journal d’événements de non-conformité au port du masque est enregistré.
+
+  * <Cmd sid="new_layout_device_bew3_block_8_3_value2" product="air" /> : Les utilisateurs qui ne portent pas de masque peuvent tout de même s’authentifier, mais un journal d’événements de non-conformité au port du masque est enregistré.
+
+* <Cmd sid="new_layout_device_bew3_block_8_4_text" product="air" />
+
+  * <Cmd sid="new_layout_device_bew3_block_8_4_value1" product="air" /> : Après l’authentification, vérifiez le port du masque ou mesurez la température.
+
+  * <Cmd sid="new_layout_device_bew3_block_8_4_value2" product="air" />: Vérifiez le port du masque ou mesurez la température avant l’authentification. Dans ce cas, les utilisateurs qui ne portent pas de masque ou dont la température dépasse le seuil ne peuvent pas s’authentifier.
+
+  * <Cmd sid="new_layout_device_bew3_block_8_4_value3" product="air" />: Utilisez l’appareil uniquement pour vérifier le port du masque ou mesurer la température. Dans ce cas, tous les utilisateurs qui portent un masque ou dont la température est inférieure ou égale au seuil peuvent entrer, indépendamment de l’authentification.
+
+:::info
+
+Lors de l’utilisation d’identifiants non faciaux, le choix entre « avant » et « après » est généralement important.
+
+:::
+
+</Include>
+
+<Include type={props.type} ref='bs3,xs2'>
+
+---
+
+### <Cmd sid='qr_barcode' product='air' className='normal' />
+
+Modifiez les paramètres d’authentification QR/code-barres de l’appareil.
+
+* <Cmd sid='bs3_qr_barcode_toogle1' product='air' /> : Définissez si vous souhaitez autoriser l’authentification par QR/code-barres via la caméra de l’appareil.
+
+* <Cmd sid='bs3_qr_barcode_toogle2' product='air' /> : Configurez l’authentification pour accepter un code QR contenant les mêmes données que la carte CSN ou la carte Wiegand attribuée à l’utilisateur. Cette fonctionnalité est disponible lorsque l’option <Cmd sid='bs3_qr_barcode_toogle1' product='air' /> est activée.
+
+</Include>
+
+<Include type={props.type} ref='xs2'>
+
+* <Cmd sid='device_qr_barcode_label_scan_timeout' product='air' />: Lorsque l’appareil exécute l’authentification QR/code-barres, l’authentification échoue si l’utilisateur ne s’authentifie pas dans le délai défini.
+
+</Include>
+
+<Xclude type={props.type} ref='cs-20'>
+
+---
+
+### <Cmd sid='new_layout_nav_title_tna' product='air' className='normal' /> {/* #tna */}
+
+Lorsque cette fonctionnalité est activée, <Cmd sid='device_edit_tna_event_label' product='air' className='bold' /> est consigné dans **Event Log** et utilisé dans <Cmd sid='tna_report' product='air' className='bold' />.
+
+* <Cmd sid='new_device_edit_tna_toogle' product='air' />: Cliquez sur le commutateur pour activer ou désactiver la gestion des temps et des présences (T&A).
+
+* <Cmd sid='device_edit_tna_mode_label' product='air' />: Sélectionnez le mode T&A.
+
+  <Include type={props.type} ref='bs3'>
+
+  * <Cmd sid='device_edit_tna_mode_option2' product='air' />: Lorsque la touche de présence apparaît à l’écran, l’utilisateur sélectionne l’événement de présence pendant l’authentification.
+
+    :::note
+
+    <Cmd sid='device_edit_tna_mobile_required_label' product='air' />: Activez cette option pour exiger des utilisateurs qu’ils enregistrent un événement de pointage lors de l’authentification.
+
+    :::
+
+  </Include>
+
+  <Include type={props.type} ref='ae-mc,xpass2,bew3,bs3,xs2,xpassd2'>
+
+  * <Cmd sid="device_edit_tna_mode_option3" product="air" /> : Les événements de pointage changent automatiquement selon l’horaire défini. Vous pouvez sélectionner un horaire à appliquer aux événements de pointage.
+
+  </Include>
+
+  <Include type={props.type} ref='bs3'>
+
+  * <Cmd sid="device_edit_tna_mode_option4" product="air" /> : L’utilisateur continue d’utiliser le dernier événement de présence sélectionné.
+
+  </Include>
+
+  <Include type={props.type} ref='ae-mc,xpass2,bew3,bs3,xs2,xpassd2'>
+
+  * <Cmd sid="device_edit_tna_mode_option5" product="air" /> : Seul l’événement de pointage sélectionné est disponible.
+
+  </Include>
+
+  <Include type={props.type} ref='ae-mc,xpass2,xs2'>
+
+  * <Cmd sid='device_edit_tna_mode_option6' product='air' />: Lorsque l’utilisateur présente un identifiant mobile, l’application Suprema Pass lui permet de sélectionner l’événement de présence.
+
+  </Include>
+
+:::info
+
+Pour plus d’informations sur la configuration du temps et de la présence, consultez <DocLink docId='platform/biostar_air/configuring-ta' />.
+
+:::
+
+</Xclude>
+
+<Include type={props.type} ref='bs3'>
+
+---
+
+### <Cmd sid='device_bs3_sound_label' product='air' className='normal' /> {/* #device_bs3_sound_label */}
+
+#### <Cmd sid='device_bs3_sound_label2' product='air' className='normal' /> {/* #device_bs3_sound_label2 */}
+
+* <Cmd sid='device_bs3_sound_label3' product='air' />: Réduisez la luminosité de l’écran LCD lorsque l’appareil n’est pas utilisé afin de limiter une consommation d’énergie inutile.
+
+* <Cmd sid='device_bs3_sound_label4' product='air' />: Maintenez le rétroéclairage toujours activé ou atténuez-le après une période d’inactivité.
+
+* <Cmd sid='device_bs3_sound_backlight' product='air' />: Définissez le délai avant l’extinction automatique du rétroéclairage.
+
+* <Cmd sid='user_form_input3' product='air' />: Définissez la langue affichée sur l’écran de l’appareil.
+
+* <Cmd sid="device_bs3_sound_home_screen" product="air" />: Configurez ce qui apparaît sur l’arrière-plan de l’écran d’accueil de l’appareil.
+
+  * <Cmd sid="device_bs3_sound_home_screen_txt1" product="air" />: Affichez l’image par défaut sur l’écran d’accueil.
+
+  * <Cmd sid="device_bs3_sound_home_screen_txt2" product="air" />: Affichez sur l’écran d’accueil une image téléchargée par l’utilisateur.
+
+  * <Cmd sid="device_bs3_sound_home_screen_txt3" product="air" />: Affichez sur l’écran d’accueil un texte saisi par un administrateur.
+
+  :::note
+
+  Après avoir cliqué sur <Cmd sid='audit_action_update' product='air' /> et enregistré, l’image ou la notification ne s’affiche plus dans l’écran de modification, mais reste sur l’appareil.
+
+  :::
+
+#### <Cmd sid='device_bs3_sound_home_screen_sound' product='air' className='normal' /> {/* #device_bs3_sound_home_screen_sound */}
+
+* <Cmd sid="device_bs3_sound_home_screen_soung_use_voice" product="air" />: Utilisez le guidage vocal à la place des tonalités de notification.
+
+* <Cmd sid='device_bs3_sound_home_screen_soung_device' product='air' />: Ajustez le volume des sons générés par l’appareil.
+
+* <Cmd sid='device_bs3_sound_home_screen_soung_speaker' product='air' /> / <Cmd sid='device_bs3_sound_home_screen_microphone' product='air' />: Ajustez le volume de sortie ou d’entrée lors de l’utilisation de la fonction d’interphone IP.
+
+</Include>
+
+<Include type={props.type} ref='ae-mc,xpass2,bew3,bs3'>
+
+---
+
+### <Cmd sid='new_layout_nav_title_wiegandout' product='air' className='normal' /> {/* #wiegandoutput */}
+
+Cette fonction s’intègre à des systèmes externes (p. ex., des centrales d’alarme). Activez l’option <Cmd sid='use_wiegand_out_label' product='air' /> pour utiliser cette fonction.
+
+* <Cmd sid="wiegand_output_mode" product="air" />: Configurez le mode de sortie du signal Wiegand.
+
+  * <Cmd sid="user_regular_card_type" product="air" />: Scannez les cartes à l’aide du format Wiegand configuré.
+
+    * <Cmd sid='device_wiegand_output_use_fail_code' product='air' />: Vous pouvez définir des codes d’erreur et choisir la valeur à envoyer en cas d’échec de l’authentification de la carte Wiegand.
+
+  * <Cmd sid="device_wiegand_output_mode_bypass" product="air" />: Envoyer le CSN, quelle que soit l’authentification Wiegand. Définissez cette option si vous utilisez le périphérique sans fonctionnalités de contrôle de porte.
+
+* <Cmd sid="wiegand_output_info" product="air" />: Sélectionnez les informations envoyées en sortie pendant l’authentification.
+
+* <Cmd sid="wiegand_pulse_width" product="air" />: Définissez la largeur d’impulsion du signal Wiegand.
+
+* <Cmd sid="wiegand_pulse_interval" product="air" />: Définissez l’intervalle d’impulsion du signal Wiegand.
+
+* <Cmd sid='mobile_consecutive_tag' product='air' />: Badgez les cartes mobiles de manière consécutive, sans temps d’attente.
+
+* <Cmd sid='devices_weigand_out_consecutive_lable' product='air' />: Définissez le nombre maximal de badgeages consécutifs de cartes mobiles.
+
+:::info
+
+La fonction <Cmd sid='mobile_consecutive_tag' product='air' /> est prise en charge dans l’application Suprema Pass 2.9.0 ou version ultérieure.
+
+:::
+
+</Include>
+
+<Include type={props.type} ref='bs3'>
+
+---
+
+### <Cmd sid='device_intercom_title' product='air' className='normal' /> {/* #intercom */}
+
+* <Cmd sid='device_intercom_txt_use_intercom' product='air' />: Activez ou désactivez la fonction d’interphone IP.
+
+* <Cmd sid="device_intercom_txt_sip_server_transport" product="air" />: Choisissez la méthode de transport SIP lors de la configuration du serveur SIP de l’interphone.
+
+* <Cmd sid="device_intercom_txt_sip_server_address" product="air" />: Saisissez l’adresse du serveur SIP.
+
+* <Cmd sid="device_intercom_txt_sip_server_port" product="air" />: Saisissez le port du serveur SIP.
+
+* <Cmd sid='device_intercom_txt_registration_duration' product='air' />: Saisissez la durée d’enregistrement. Le périphérique tente de s’enregistrer auprès du serveur SIP à chaque expiration de la durée d’enregistrement.
+
+* <Cmd sid="device_intercom_txt_sip_username" product="air" />: Saisissez le nom d’utilisateur du compte SIP.
+
+* <Cmd sid="login_password" product="air" />: Saisissez le mot de passe du compte SIP.
+
+* <Cmd sid="device_intercom_txt_sip_authorization_id" product="air" />: Saisissez l’ID d’autorisation du compte SIP.
+
+* <Cmd sid='device_intercom_txt_outbound_proxy_server' product='air' />: Utilisez un serveur proxy sortant distinct pour les services SIP si nécessaire.
+
+* <Cmd sid='device_intercom_extension_number' product='air' />: Ajoutez ou modifiez des numéros d’extension.
+
+* <Cmd sid="device_intercom_video_resolution" product="air" />: Sélectionnez la résolution vidéo lors de l’utilisation de l’interphone.
+
+* <Cmd sid="device_intercom_open_door_button" product="air" />: Spécifiez un bouton pour déverrouiller la porte pendant un appel.
+
+</Include>
+
+<Include type={props.type} ref='bs3,xpass2'>
+
+---
+
+### <Cmd sid='device_bs3_secure_tamper' product='air' className='normal' /> {/* #secureTamper */}
+
+Si un événement d’effraction se produit, configurez l’appareil pour supprimer **toutes les informations utilisateur**, **tous les journaux** et **les clés de sécurité** stockées sur l’appareil.
+
+</Include>
+
+<Include type={props.type} ref='cs-20'>
+
+---
+
+### <Cmd sid='device_bs3_secure_tamper' product='air' className='normal' /> {/* #secureTamper */}
+
+Si un événement de sabotage se produit, configurez le panneau pour supprimer **toutes les informations utilisateur**, **tous les journaux** et les **clés de sécurité** stockés sur le panneau.
+
+</Include>
+
+<Include type={props.type} ref='bs3'>
+
+---
+
+### <Cmd sid='device_bs3_rtsp' product='air' className='normal' /> {/* #rtspStreaming */}
+
+Configurez les détails de la diffusion en continu via le **Real Time Streaming Protocol** (RTSP). Vous pouvez diffuser la vidéo en direct via la caméra du périphérique.
+
+* <Cmd sid='device_bs3_rtsp_toogle' product='air' />: Activez ou désactivez la diffusion RTSP.
+
+* <Cmd sid='device_bs3_rtsp_address' product='air' />: Adresse du serveur RTSP.
+
+* <Cmd sid='device_bs3_rtsp_port' product='air' />: Saisissez le port du serveur RTSP.
+
+* <Cmd sid='user_info_id' product='air' /> / <Cmd sid='login_password' product='air' />: Saisissez l’ID et le mot de passe du serveur RTSP.
+
+* <Cmd sid="device_bs3_rtsp_video" product="air" />: Sélectionnez la résolution vidéo lors de l’utilisation de RTSP.
+
+:::info
+
+La fonctionnalité de diffusion RTSP est prise en charge uniquement sur BioStation 3.
+
+:::
+
+</Include>
+
+<Xclude type={props.type} ref='cs-20'>
+
+---
+
+### <Cmd sid='new_layout_nav_title_sensitivity' product='air' className='normal' /> {/* #rssiSensitivity */}
+
+Ajustez la valeur RSSI pour définir à quelle distance l’appareil mobile doit se trouver pour déverrouiller la porte.
+
+<Image src='/img/air/bsair-device-mng-edit-sensitivity.png' />
+
+* Des valeurs plus faibles aident à bloquer les activations involontaires.
+
+* Des valeurs plus élevées améliorent la détection dans les environnements à fortes interférences.
+
+:::info
+
+Pour initialiser les paramètres, cliquez sur <Cmd sid='device_btn_reset' product='air' />.
+
+:::
+
+</Xclude>
+
+<Include type={props.type} ref='ae-mc,xpass2,xs2'>
+
+---
+
+### <Cmd sid='module_found_slots_title' product='air' className='normal' /> {/* #moduleFoundSlots */}
+
+Option permettant de détecter un module OM-120 connecté à l’appareil. Cliquez sur <Cmd sid='add_btn' product='air' /> pour détecter le module.
+
+</Include>
+
+<Include type={props.type} ref='cs-20'>
+
+---
+
+### <Cmd sid='module_found_slots_title' product='air' className='normal' /> {/* #moduleFoundSlots */}
+
+Option permettant de détecter un module OM-120 connecté au panneau. Cliquez sur <Cmd sid='add_btn' product='air' /> pour détecter le module.
+
+</Include>

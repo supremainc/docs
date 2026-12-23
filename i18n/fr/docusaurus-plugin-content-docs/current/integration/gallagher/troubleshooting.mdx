@@ -1,0 +1,726 @@
+---
+id: troubleshooting
+title: Guide de dépannage et FAQ
+description: Guide de dépannage et FAQ pour Suprema Integration with Gallagher, couvrant les mises à niveau du middleware, les erreurs réseau, les certificats SSL et la gestion de la base de données PostgreSQL.
+keywords:
+  - Dépannage
+  - Certificat SSL
+  - PostgreSQL
+---
+
+## Configuration
+
+<details className='faqs'>
+<summary>**Mettre à niveau uniquement le middleware vers la nouvelle version (processus manuel).**</summary>
+
+Si vous souhaitez mettre à niveau uniquement le middleware, il vous suffit de suivre les étapes ci-dessous.
+
+:::info
+
+Si vous mettez à niveau le middleware vers la V1.8.3, veuillez consulter : [Create Migration Manually](#create-migration-manually).
+
+:::
+
+<Image src='/img/integration/gallagher/setup1-1.png' alone />
+
+Supprimez la version précédente `setup.vbs - Shortcut`.
+
+<Image src='/img/integration/gallagher/setup1-2.png' alone />
+
+Coupez les fichiers de certificat et de clé de la version que vous utilisez actuellement, comme indiqué dans l’image ci-dessous.
+
+Le chemin par défaut est : `C:\Program Files\Suprema Integration with Gallagher\Suprema Integration with Gallagher v(Current working version)\files`
+
+<Image src='/img/integration/gallagher/setup1-3.png' alone />
+
+:::info
+
+- Si vous mettez à niveau depuis la version 1.8.0 ou ultérieure, vous devrez couper un total de quatre fichiers : `key.pem`, `cert.pem`, `cronjob_status.txt` et `number_range.txt`.
+
+- Dans la version 1.7.0, seul number_range n’est pas disponible ; coupez donc les trois autres fichiers.
+
+  <Image src='/img/integration/gallagher/setup1-4.png' alone />
+
+:::
+
+Maintenant, **collez** les fichiers dans la nouvelle version de l’intégration Suprema, dans `Gallagher V(new version)\\files`. Comme indiqué ci-dessus, si vous mettez à niveau depuis la version 1.8.0 ou ultérieure, vous devrez couper 4 fichiers, et l’image ci-dessous montre les 4 fichiers collés dans la nouvelle version. Donc, si vous n’avez pas 4 fichiers, collez simplement 2 fichiers de l’ancienne version vers la nouvelle version.
+
+<Image src='/img/integration/gallagher/setup1-5.png' alone />
+
+Créez un raccourci du setup.vbs de la dernière version de Suprema Integration with Gallagher, puis coupez le fichier de raccourci.
+
+<Image src='/img/integration/gallagher/setup1-6.png' alone />
+
+Ouvrez Exécuter <Kbd>Win + R</Kbd> et collez `shell:startup`, puis redémarrez votre poste.
+
+</details>
+
+<details className='faqs'>
+<summary>**Si le middleware ne démarre pas automatiquement.**</summary>
+
+Tout d’abord, assurez-vous que le raccourci du fichier setup.vbs est présent dans `shell:startup`. Si setup.vbs n’est pas présent, collez-le dans `shell:startup` et redémarrez votre système.
+
+Si le middleware ne démarre toujours pas automatiquement, vérifiez la variable d’environnement. Vous pouvez y accéder en appuyant sur <Start/> → Modifier les variables d’environnement système → cliquez sur l’onglet **Avancé** → bouton **Variables d’environnement** en bas de cet onglet.
+
+Dans la fenêtre _Variables d’environnement_ (illustrée ci-dessous), sélectionnez la variable **Path** dans la section _Variables système_ et cliquez sur le bouton **Modifier**.
+
+<Image src='/img/integration/gallagher/setup2-1.png' alone />
+
+La fenêtre de modification des variables d’environnement s’ouvre (illustrée ci-dessous). Cliquez sur le bouton **Nouveau**, ajoutez le chemin `C:\\Program Files\\nodejs\\`, puis appuyez sur le bouton **OK**.
+
+<Image src='/img/integration/gallagher/setup2-2.png' alone />
+
+Appuyez sur le bouton **OK** dans la fenêtre _Variables d’environnement_, puis appuyez sur le bouton **OK** dans les propriétés système.
+
+:::info
+
+Après avoir créé ou modifié les variables d’environnement, redémarrez l’ordinateur afin que ces modifications prennent effet sous Windows.
+
+:::
+
+</details>
+
+<details className='faqs'>
+<summary>**Pour désinstaller la liste des prérequis du middleware.**</summary>
+
+Voici donc les étapes pour désinstaller les prérequis du middleware,
+
+1. **Ouvrez** le Panneau de configuration et accédez à la section Programmes et fonctionnalités.
+
+2. Faites défiler vers le bas et **recherchez** Node.js, faites un clic droit dessus et **sélectionnez** Désinstaller.
+
+3. Lorsque cela vous demande de désinstaller Node.js, **cliquez** sur Oui et la désinstallation démarre.
+
+4. Après un certain temps, lorsqu’il vous demande l’application Runtime, suivez les instructions ci-dessous et **cliquez** sur OK. Ignorez cette étape si elle ne vous concerne pas.
+
+   <Image src='/img/integration/gallagher/setup3-1.png' alone />
+
+5. Recherchez maintenant **OpenSSL**, faites un clic droit dessus et **cliquez** sur Désinstaller.
+
+6. Lorsque cela vous demande de désinstaller OpenSSL, cliquez sur **Oui** et la désinstallation démarre.
+
+7. Recherchez maintenant **PgAdmin 4**, faites un clic droit dessus et **cliquez** sur Désinstaller.
+
+   :::info
+
+   Si vous ne parvenez pas à voir/désinstaller PgAdmin 4, ignorez simplement cette étape et suivez les étapes suivantes.
+
+   :::
+
+8. Lorsque cela vous demande de désinstaller PgAdmin 4, cliquez sur **Oui** et la désinstallation démarre.
+
+9. Recherchez maintenant PostgreSQL 14, faites un clic droit dessus et **cliquez** sur Désinstaller.
+
+10. Lorsque cela vous demande de désinstaller PostgreSQL 14, cliquez sur **Oui** et la désinstallation démarre.
+
+11. Lorsque le mode de désinstallation s’ouvre, **sélectionnez** le bouton radio Application entière et cliquez sur **Suivant**.
+
+    <Image src='/img/integration/gallagher/setup3-2.png' alone />
+
+12. Ensuite, **allez dans** `C:\Users\<YourUser>\AppData\Roaming\pgadmin\sessions` et supprimez tous les fichiers contenus dans ce dossier.
+
+    :::info
+
+    Si vous ne parvenez pas à voir le dossier AppData : [Ouvrir le dossier AppData sous Windows](#open-appdata-folder-windows).
+
+    :::
+
+    <Image src='/img/integration/gallagher/setup3-3.png' alone />
+
+13. Ensuite, **allez dans** `C:\Users\<Your User>\AppData\Local` et sélectionnez les dossiers PgAdmin et PgAdmin4, puis **supprimez** les dossiers.
+
+14. Ensuite, **allez dans** `C:\Program Files` et supprimez le dossier PostgreSQL.
+
+</details>
+
+<details className='faqs'>
+<summary id="open-appdata-folder-windows">**Comment ouvrir le dossier AppData sous Windows.**</summary>
+
+<AnchorCollect anchor="open-appdata-folder-windows" />
+
+Si vous utilisez Windows 11, dans l’Explorateur de fichiers, cliquez sur l’onglet Affichage, puis **sélectionnez** Afficher et **cliquez** sur Éléments masqués.
+
+<Image src='/img/integration/gallagher/setup4-1.png' alone />
+
+Si vous utilisez Windows 10, ouvrez l’Explorateur de fichiers, puis **cliquez sur** Affichage et **sélectionnez Éléments masqués**.
+
+<Image src='/img/integration/gallagher/setup4-2.png' alone />
+
+</details>
+
+<details className='faqs'>
+<summary id="manual-thumbprint-certificate-generation">**Comment générer manuellement l’empreinte numérique et le certificat.**</summary>
+
+<AnchorCollect anchor="manual-thumbprint-certificate-generation" />
+
+1. Pour générer l’empreinte numérique du certificat client, ouvrez Windows PowerShell et exécutez cette commande pour obtenir l’empreinte numérique du certificat.
+
+   > New-SelfSignedCertificate -CertStoreLocation cert:\currentuser\my -dnsname GallagherRestClientCert
+
+   <Image src='/img/integration/gallagher/setup5-1.png' alone />
+
+2. **Copiez** l’empreinte et **collez la clé d’empreinte du certificat client** dans la section Empreinte du certificat client, **appuyez** sur le bouton **OK** et **fermez** également Services and Workstations.
+
+   <Image src='/img/integration/gallagher/setup5-2.png' alone />
+
+</details>
+
+### Génération du certificat SSL
+
+1. Allez dans le menu Démarrer et **ouvrez** l’application **MMC**.
+
+2. Allez dans **Fichier** → **Ajouter/Supprimer un composant logiciel enfichable…** ; vous verrez l’écran ci-dessous.
+
+   <Image src='/img/integration/gallagher/ssl-certificate-generation1.png' alone />
+
+3. **Sélectionnez Certificats** et **cliquez** sur le bouton **Ajouter** ; vous verrez ensuite l’écran ci-dessous : **sélectionnez** le bouton radio **Mon compte d’utilisateur**, puis **cliquez** sur le bouton **Terminer**.
+
+   <Image src='/img/integration/gallagher/ssl-certificate-generation2.png' width={520} alone />
+
+4. Après avoir cliqué sur Terminer, vous verrez l’écran ci-dessous ; **cliquez** maintenant sur le bouton **OK**. Le certificat sera ajouté avec succès.
+
+   <Image src='/img/integration/gallagher/ssl-certificate-generation3.png' alone />
+
+5. Allez maintenant dans **Certificats - Utilisateur actuel** → **Personnel** → **Certificats** et sélectionnez le certificat **GallagherRestClientCert**.
+
+   <Image src='/img/integration/gallagher/ssl-certificate-generation4.png' width={578} alone />
+
+   <Image src='/img/integration/gallagher/ssl-certificate-generation5.png' alone />
+
+6. Allez dans **Détails** et **cliquez** sur **Copier dans un fichier**.
+
+   <Image src='/img/integration/gallagher/ssl-certificate-generation6.png' alone />
+
+   Suivez maintenant les captures d’écran ci-dessous et **cliquez** sur **Suivant** à chaque étape.
+
+   :::info
+
+   Veuillez vérifier que l’empreinte est correcte si vous avez plus d’un certificat.
+
+   :::
+
+   <Image src='/img/integration/gallagher/ssl-certificate-generation7.png' alone />
+
+   <Image src='/img/integration/gallagher/ssl-certificate-generation8.png' alone />
+
+7. Vous verrez maintenant l’écran ci-dessous : cochez la case du mot de passe et **définissez** le mot de passe comme suit : <Cmd>G@ll@gher</Cmd>
+
+   <Image src='/img/integration/gallagher/ssl-certificate-generation9.png' alone />
+
+8. Maintenant, **parcourez** le chemin `C:\Program Files\Suprema Integration with Gallagher\Prerequisites` pour exporter le fichier et **enregistrez** ce fichier sous **GallagherRestClient.pfx**, puis **cliquez** sur **Suivant**.
+
+   <Image src='/img/integration/gallagher/ssl-certificate-generation10.png' alone />
+
+   <Image src='/img/integration/gallagher/ssl-certificate-generation11.png' alone />
+
+   **Cliquez** sur **Terminer** : votre certificat sera exporté avec succès ; **fermez le certificat** et la fenêtre MMC.
+
+9. Allez maintenant au chemin `C:\Program Files\Suprema Integration with Gallagher\Prerequisites` où nous avons exporté le fichier de certificat **GallagherRestClient.pfx**, puis **double-cliquez** sur le fichier **GallagherRestClient.pfx**, **sélectionnez** le bouton radio **Utilisateur actuel** comme indiqué dans l’image ci-dessous, puis **cliquez** sur **Suivant**.
+
+   <Image src='/img/integration/gallagher/ssl-certificate-generation12.png' alone />
+
+10. Maintenant, **parcourez** `C:\Program Files\Suprema Integration with Gallagher\Prerequisites` où nous avons enregistré **GallagherRestClient.pfx**, puis **cliquez** sur **Suivant**.
+
+    <Image src='/img/integration/gallagher/ssl-certificate-generation13.png' alone />
+
+11. Maintenant, **saisissez** le mot de passe <Cmd>G@ll@gher</Cmd> et **cochez** la case comme indiqué sous l’image, puis **cliquez** sur **Suivant**.
+
+    <Image src='/img/integration/gallagher/ssl-certificate-generation14.png' alone />
+
+12. **Sélectionnez** le bouton radio Placer tous les certificats dans le magasin suivant et **parcourez** le dossier **Autorités de certification racines de confiance**, puis **cliquez** sur **OK** et **Suivant**.
+
+    <Image src='/img/integration/gallagher/ssl-certificate-generation15.png' alone />
+
+    <Image src='/img/integration/gallagher/ssl-certificate-generation16.png' alone />
+
+13. **Cliquez** sur **Terminer** : un avertissement de sécurité s’affiche ; **cliquez** sur **Oui**.
+
+    <Image src='/img/integration/gallagher/ssl-certificate-generation17.png' alone />
+
+    <Image src='/img/integration/gallagher/ssl-certificate-generation18.png' alone />
+
+    Maintenant, **allez** au chemin `C:\Program Files\Suprema Integration with Gallagher\Prerequisites` où nous avons enregistré le fichier GallagherRestClient.pfx, **ouvrez** PowerShell ici et **saisissez** **PowerShell** dans l’URL du dossier pour ouvrir PowerShell.
+
+14. **Saisissez** la commande ci-dessous pour générer le fichier **key.pem**.
+
+    > openssl pkcs12 -in Gallagherrestclient.pfx -nocerts -out key.pem
+
+15. Ensuite, le système vous demandera le mot de passe. Donc **saisissez** le mot de passe que vous avez défini précédemment, à savoir <Cmd>G@ll@gher</Cmd>.
+
+    <Image src='/img/integration/gallagher/ssl-certificate-generation19.png' width={600} alone />
+
+    Votre fichier **key.pem** sera généré avec succès.
+
+    :::info
+
+    Vous devez saisir le mot de passe trois fois ici.
+
+    :::
+
+    1. Ensuite, **saisissez** la commande ci-dessous pour générer un fichier **cert.pem** :
+
+       > commande: openssl pkcs12 -in Gallagherrestclient.pfx -clcerts -nokeys -out cert.pem
+
+       <Image src='/img/integration/gallagher/ssl-certificate-generation20.png' width={600} alone />
+
+       Ensuite, il vous demandera un mot de passe. Saisissez donc le mot de passe défini précédemment <Cmd>G@ll@gher</Cmd>.
+
+       Votre fichier **cert.pem** sera généré avec succès.
+
+       :::info
+
+       Vous devez saisir le mot de passe une seule fois ici.
+
+       :::
+
+16. Ensuite, **copiez** les deux fichiers **key.pem et cert.pem** et collez-les dans le chemin ci-dessous `C:\Program Files\Suprema Integration with Gallagher\Suprema Integration with Gallagher v(lateast version)\files`.
+
+    <Image src='/img/integration/gallagher/ssl-certificate-generation21.png' alone />
+
+<details className='faqs'>
+<summary>**Mettre à niveau le middleware directement depuis l’application EXE.**</summary>
+
+1. Si vous mettez à niveau la version, **cliquez** sur OK dans la fenêtre contextuelle.
+
+2. Ensuite, **cliquez** sur le bouton Update.
+
+   <Image src='/img/integration/gallagher/middleware-upgrade-from-exe1.png' alone />
+
+3. La mise à niveau du middleware démarrera.
+
+4. Après l’installation du middleware, **cliquez** sur le bouton Finish.
+
+   :::info
+
+   Pour appliquer les dernières modifications, il est nécessaire de redémarrer le système !
+
+   :::
+
+   <Image src='/img/integration/gallagher/middleware-upgrade-from-exe2.png' alone />
+
+</details>
+
+<details className='faqs'>
+<summary>**Désinstaller le middleware directement depuis l’application EXE.**</summary>
+
+1. **Cliquez** sur le bouton Windows <Start/>, **Search**, puis **ouvrez** Add or Remove programs.
+
+2. Dans la liste de recherche Apps & features, **recherchez** la version de Suprema integration with the Gallagher, sélectionnez la version, puis **cliquez sur** Uninstall ; une petite fenêtre contextuelle s’affiche : **cliquez** une deuxième fois sur Uninstall.
+
+   <Image src='/img/integration/gallagher/middleware-uninstall-from-exe1.png' alone />
+
+3. **Cliquez** sur Yes dans la fenêtre contextuelle de suppression de tous les composants de l’intégration.
+
+   <Image src='/img/integration/gallagher/middleware-uninstall-from-exe2.png' alone />
+
+4. La désinstallation démarrera et vous verrez quelque chose comme les écrans ci-dessous.
+
+   <Image src='/img/integration/gallagher/middleware-uninstall-from-exe3.png' alone />
+
+5. **Cliquez** sur Yes dans la fenêtre contextuelle ci-dessous.
+
+   <Image src='/img/integration/gallagher/middleware-uninstall-from-exe4.png' alone />
+
+6. **Cliquez** sur Yes pour la fenêtre contextuelle ci-dessous.
+
+   <Image src='/img/integration/gallagher/middleware-uninstall-from-exe5.png' alone />
+
+7. **Cliquez** sur OK.
+
+   <Image src='/img/integration/gallagher/middleware-uninstall-from-exe6.png' alone />
+
+8. Cliquez maintenant dans le terminal et **appuyez** sur Entrée pour terminer le processus de désinstallation.
+
+   <Image src='/img/integration/gallagher/middleware-uninstall-from-exe7.png' alone />
+
+9. **Cliquez** sur OK dans la fenêtre contextuelle ci-dessous, et le middleware a été supprimé avec succès.
+
+   :::info
+
+   Vous devez redémarrer le système pour que les modifications soient prises en compte.
+
+   :::
+
+   <Image src='/img/integration/gallagher/middleware-uninstall-from-exe8.png' alone />
+
+</details>
+
+## Middleware
+
+<details className='faqs'>
+<summary>**Si l’analyse ou la synchronisation des données dans le middleware est extrêmement lente.**</summary>
+
+- Pour résoudre ce problème, veuillez [cliquer ici](https://support.supremainc.com/en/support/solutions/articles/24000023469--biostar-2-changing-the-server-ip-register-resolving-https-not-secure-issue-) et vous référer à l’article de blog.
+
+  - Vous ne pouvez voir aucune carte dans le middleware si la carte du titulaire n’est pas créée automatiquement.
+
+- Vous devez ajouter 3 privilèges au groupe d’opérateurs.
+
+  <Image src='/img/integration/gallagher/middleware-slow-scan-sync-issue.png' alone />
+
+   Après avoir ajouté ces trois privilèges, veuillez redémarrer votre système.
+
+</details>
+
+<details className='faqs'>
+<summary id="login-lan-disconnected-error">**Il y a une erreur sur la page de connexion indiquant que « LAN is disconnected or IP is changed for (IP Address) ».**</summary>
+
+<AnchorCollect anchor="login-lan-disconnected-error" />
+
+- Pour résoudre ce problème, veuillez vérifier les scénarios de dépannage ci-dessous :
+
+  1. Assurez-vous que le câble LAN est connecté.
+
+  2. Vérifiez que l’IP n’a pas changé et que l’adresse IP est bien la même pour le serveur BioStar 2 ; sinon, vous avez saisi une adresse IP incorrecte.
+
+- Si vous recevez l’erreur **LAN is disconnected or IP is changed for (IP Address)** sur l’écran de connexion, vous devez **appuyer** sur le **bouton** **click here to Reset** dans le middleware.
+
+  <Image src='/img/integration/gallagher/login-error-lan-disconnected-ip-changed1.png' alone />
+
+   Il vous demande l’autorisation de réinitialiser le middleware ; **appuyez** sur le **bouton** Yes.
+
+  <Image src='/img/integration/gallagher/login-error-lan-disconnected-ip-changed2.png' alone />
+
+   Une fois la réinitialisation effectuée, vous pouvez voir l’écran initial du middleware et suivre les étapes suivantes.
+
+</details>
+
+<details className='faqs'>
+<summary>**Si vous obtenez une erreur « LAN is disconnected or IP is changed for (IP Address) » pendant l’exécution du middleware, sur n’importe quelle page.**</summary>
+
+- Pour résoudre ce problème, veuillez vérifier les scénarios de dépannage ci-dessous :
+
+  1. Assurez-vous que le câble LAN est connecté.
+
+  2. Vérifiez si l’IP a changé et si l’adresse IP du serveur BioStar 2 a été modifiée.
+
+- Dans ce cas, allez simplement dans la section Settings → Admin Management → IP management dans le middleware.
+
+  <Image src='/img/integration/gallagher/middleware-lan-disconnected-ip-error1.png' alone />
+
+  <Image src='/img/integration/gallagher/middleware-lan-disconnected-ip-error2.png' alone />
+
+   Dans la zone de texte, saisissez l’adresse IP du serveur BioStar 2 et le nom HOST/SERVER du middleware, puis appuyez sur le bouton Submit pour démarrer les services BioStar 2 pour le middleware.
+
+  <Image src='/img/integration/gallagher/middleware-lan-disconnected-ip-error3.png' alone />
+
+   Après avoir **appuyé** sur le **bouton** Submit, vous obtenez le message de réussite du changement d’IP ; **appuyez** ensuite sur le **bouton** Exit setting pour quitter l’écran des paramètres.
+
+</details>
+
+<details className='faqs'>
+<summary>**Comment utiliser le middleware sur plusieurs serveurs avec les anciennes versions.**</summary>
+
+À partir de la version 1.7.0, nous avons ajouté un écran distinct pour obtenir l’adresse IP du serveur BioStar 2. Ceci est donc la solution pour une utilisation avec une version du middleware inférieure à 1.7.0.
+
+Voici les étapes pour changer l’adresse IP,
+
+1. Allez dans Pgadmin → tables, faites un clic droit sur la table puis Truncate → Truncate Restart Identity (pour les trois tables).
+
+2. Allez dans Gallagher Command Center ; si vous ne voyez pas la fenêtre de clé API et que vous ne voyez que l’écran de connexion, **cliquez sur** le lien reset middleware et réinitialisez le middleware.
+
+   <Image src='/img/integration/gallagher/middleware-multi-server-older-versions1.png' alone />
+
+3. Après avoir saisi la clé API pour le middleware, connectez-vous et ouvrez Pgadmin, faites un clic droit sur la table credential, puis view/edit data → All Rows.
+
+4. Cela chargera les données du tableau. Maintenant, modifiez l’adresse IP en fonction de l’adresse IP de votre serveur BioStar, puis appuyez sur la touche F6 pour enregistrer les modifications.
+
+   <Image src='/img/integration/gallagher/middleware-multi-server-older-versions2.png' alone />
+
+5. Après cela, vous devez tronquer la table globaluserrecord dans pgAdmin.
+
+6. Redémarrez le système pour prendre en compte les modifications.
+
+</details>
+
+<details className='faqs'>
+<summary>**Exécuter le middleware sur un port spécifique sur deux serveurs différents avec des adresses IP spécifiques / Configurer les règles de trafic entrant pour le middleware.**</summary>
+
+Vous trouverez ci-dessous les instructions pour exécuter le middleware sur un port spécifique sur deux serveurs différents avec des adresses IP spécifiques.
+
+Nous avons constaté que notre middleware utilise le port 28523 pour appeler le backend de notre application (middleware-backend). Dans le backend, nous avons appelé les API du serveur BioStar 2 ; pour cela, le seul port utilisé est le 443, car il s’agit du port HTTPS par défaut du serveur web.
+
+Ainsi, sur server2 qui est le serveur BioStar 2, nous avons défini le type de protocole sur TCP et indiqué les ports 443,8081 pour le port local. Laissez l’option de port distant sur Tous les ports.
+
+Le serveur 1 contient Gallagher et le middleware,
+
+- Adresse IP : 192.168.1.68
+
+- Masque de sous-réseau : 255.255.255.0
+
+- Passerelle par défaut : 162.168.1.1
+
+Le serveur 2 contient BioStar 2,
+
+- Adresse IP : 10.10.104.13
+
+- Masque de sous-réseau : 255.255.254.0
+
+- Passerelle par défaut : 10.10.104.1
+
+Voici les étapes pour créer des règles de trafic entrant :
+
+:::info
+
+Les étapes ci-dessous doivent être effectuées sur le serveur BioStar 2.
+
+:::
+
+1. Ouvrez les paramètres du Pare-feu Windows Defender :
+
+   - Appuyez sur <Kbd>Win + R</Kbd> pour ouvrir la boîte de dialogue Exécuter.
+
+   - Saisissez `control firewall.cpl` puis appuyez sur Entrée. Cela ouvrira les paramètres du Pare-feu Windows Defender.
+
+2. Accédez aux paramètres avancés :
+
+   - Dans la fenêtre du Pare-feu Windows Defender, vous verrez des options sur le côté gauche. Cliquez sur **Paramètres avancés**. Cela ouvre la console Pare-feu Windows Defender avec fonctions avancées de sécurité.
+
+3. Créer une nouvelle règle de trafic entrant :
+
+   - Dans la console Pare-feu Windows Defender avec fonctions avancées de sécurité, vous verrez des options sur le côté gauche, notamment **Règles de trafic entrant** et **Règles de trafic sortant**.
+
+   - Cliquez sur **Règles de trafic entrant**.
+
+   - Dans le volet de droite, cliquez sur **Nouvelle règle...**. Cela ouvre l’Assistant Nouvelle règle de trafic entrant.
+
+4. Sélectionner le type de règle :
+
+   - Dans l’Assistant Nouvelle règle de trafic entrant, sélectionnez **Personnalisée** et cliquez sur **Suivant**.
+
+5. Configurer le programme :
+
+   - Si vous souhaitez appliquer cette règle à un programme spécifique, vous pouvez le spécifier ici. Comme nous traitons du trafic ICMP, laissez ce paramètre sur **Tous les programmes** et cliquez sur **Suivant**.
+
+6. Configurer le protocole et les ports :
+
+   - Dans la fenêtre Protocole et ports, sélectionnez **TCP**, car nous allons travailler avec des ports spécifiques. Dans Port local, sélectionnez Ports spécifiques et saisissez les ports 443 et 8081. Laissez Port distant sur Tous les ports. Puis cliquez sur **Suivant**.
+
+   :::info
+
+   Ici, nous avons affecté le port 8081 à BioStar 2, qui l’utilise pour les périphériques USB.
+
+   :::
+
+   <Image src='/img/integration/gallagher/middleware-port-ip-config-inbound-rules1.png' alone />
+
+7. Configurer la portée :
+
+   - Dans la fenêtre Portée, vous pouvez spécifier quelles adresses IP sont autorisées à envoyer du trafic ICMP au serveur. Pour les adresses IP locales, laissez tel quel et, pour les adresses IP distantes, renseignez l’adresse IP du serveur Gallagher&Middleware ; choisissez ensuite Ces adresses IP : cliquez sur le bouton Ajouter, puis dans l’assistant Adresse IP, saisissez l’adresse IP du serveur Gallagher&Middleware et cliquez sur OK. Veuillez vous référer à l’image ci-dessous.
+
+   <Image src='/img/integration/gallagher/middleware-port-ip-config-inbound-rules2.png' alone />
+
+8. Configurer l’action :
+
+   - Dans la fenêtre Action, sélectionnez **Autoriser la connexion** et cliquez sur **Suivant**.
+
+9. Configurer le profil :
+
+   - Dans la fenêtre Profile, sélectionnez les profils auxquels cette règle s’appliquera. En général, vous voudrez activer cette option pour tous les profils (Domain, Private, Public). Puis cliquez sur **Suivant**.
+
+10. Nom et description :
+
+    - Donnez un nom et une description à votre règle. Par exemple, vous pouvez l’appeler **Allow ICMP Echo Request for middleware**. Cliquez ensuite sur **Finish**.
+
+11. Activer la règle :
+
+    - Après avoir créé la règle, vous devriez la voir répertoriée dans la section Inbound Rules de la console Windows Defender Firewall with Advanced Security.
+
+    - Faites un clic droit sur la règle que vous venez de créer et sélectionnez **Enable Rule** si elle n’est pas activée automatiquement. Cela garantit que la règle est active et qu’elle autorisera le trafic ICMP.
+
+</details>
+
+<details className='faqs'>
+<summary>**Si l’adresse IP du serveur BioStar change et que le middleware ralentit.**</summary>
+
+Si vous rencontrez l’erreur indiquant que votre IP a changé, consultez le lien suivant : https://support.supremainc.com/en/support/solutions/articles/24000041659--biostar-2-troubleshooting-when-the-server-ip-changed.
+
+</details>
+
+<details className='faqs'>
+<summary id="thumbprint-not-generated">**Si une empreinte n’est pas générée lors de l’exécution du fichier EXE.**</summary>
+
+<AnchorCollect anchor="thumbprint-not-generated" />
+
+Si vous avez installé le middleware et qu’une empreinte n’est pas générée, essayez à nouveau d’exécuter notre fichier EXE avec des droits administrateur. Pour cela, suivez les instructions ci-dessous.
+
+Faites un clic droit sur notre fichier Suprema integration with the gallagher.exe et **sélectionnez** l’option Run as administrator comme indiqué dans la capture d’écran ci-dessous. Une demande d’autorisation s’affiche : **cliquez** sur Yes pour exécuter notre fichier exe.
+
+<Image src='/img/integration/gallagher/exe-thumbprint-not-generated1.png' alone />
+
+Si le fichier d’empreinte n’est toujours pas généré, accédez à `C:\TMP` et partagez tous les fichiers journaux avec l’équipe de développement.
+
+<Image src='/img/integration/gallagher/exe-thumbprint-not-generated2.png' alone />
+
+En attendant, veuillez consulter l’article qui explique comment générer l’empreinte manuellement. Voir : [Comment générer l’empreinte manuellement](#manual-thumbprint-certificate-generation).
+
+</details>
+
+<details className='faqs'>
+<summary id="create-migration-manually">**Créer la migration manuellement.**</summary>
+
+<AnchorCollect anchor="create-migration-manually" />
+
+Nous effectuons les migrations parce que, depuis la version V1.8.3 du middleware, le nom d’hôte est pris en charge ; nous pouvons ainsi utiliser notre middleware via le client Gallagher Workstation.
+
+Pour créer la migration manuellement, veuillez suivre les étapes ci-dessous :
+
+1. Accédez à pgAdmin. Un mot de passe est demandé : saisissez le mot de passe **G@ll@gher**, qui est le mot de passe par défaut défini lors de l’installation.
+
+2. Ensuite, **cliquez sur** Servers. Si un mot de passe est demandé, utilisez le même mot de passe **G@ll@gher**. Puis **cliquez sur** Databases et **Expand** Suprema → Schemas → public → Tables. Maintenant, **sélectionnez** la table credentials.
+
+   <Image src='/img/integration/gallagher/create-migration-manually1.png' alone />
+
+3. Maintenant, faites un **clic droit sur** la table credentials, puis **sélectionnez** l’option Properties dans la liste.
+
+   <Image src='/img/integration/gallagher/create-migration-manually2.png' alone />
+
+4. Maintenant, dans la fenêtre, **sélectionnez** l’option Columns, puis **cliquez sur** l’icône + ; cela générera pour vous l’option de nouvelle colonne, comme indiqué dans l’image ci-dessous !
+
+   <Image src='/img/integration/gallagher/create-migration-manually3.png' alone />
+
+5. Maintenant, dans l’option Columns, **définissez** le nom sur host_name, et **définissez** le type de données sur character varying, **définissez** Length/Precision sur 255 et **cliquez sur** le bouton Save.
+
+   <Image src='/img/integration/gallagher/create-migration-manually4.png' alone />
+
+6. Maintenant, **sélectionnez** la table credentials et **cliquez sur** le bouton View Data.
+
+   <Image src='/img/integration/gallagher/create-migration-manually5.png' alone />
+
+7. Maintenant, dans la colonne host_name, **double-cliquez** sur la case, et la fenêtre pop-up s’ouvre.
+
+   <Image src='/img/integration/gallagher/create-migration-manually6.png' alone />
+
+8. Dans la fenêtre pop-up, écrivez `https://[YOUR-HOST/SYSTEM-NAME]/api` et **cliquez sur** OK.
+
+   <Image src='/img/integration/gallagher/create-migration-manually7.png' alone />
+
+9. Maintenant, **appuyez sur** <Kbd>F6</Kbd> pour enregistrer les modifications.
+
+</details>
+
+<details className='faqs'>
+<summary>**Étapes pour sauvegarder la base de données PostgreSQL 14, mettre à niveau vers la version 16 et restaurer la base de données.**</summary>
+
+##### Sauvegarder la base de données dans PostgreSQL 14
+
+1. Ouvrez pgAdmin 4 :
+
+   - Faites un clic droit sur la base de données **Suprema** sous la section **Databases** et sélectionnez **Backup**.
+
+   <Image src='/img/integration/gallagher/postgresql-backup-upgrade-14-to-16-restore1.png' alone />
+
+2. Définir le nom et le format du fichier de sauvegarde :
+
+   - Dans le champ **File name**, saisissez **Suprema-backup** comme nom, puis choisissez **Directory** comme format.
+
+   - **Cliquez** sur l’icône de fichier pour sélectionner un emplacement d’enregistrement.
+
+   <Image src='/img/integration/gallagher/postgresql-backup-upgrade-14-to-16-restore2.png' alone />
+
+3. Choisir l’emplacement d’enregistrement :
+
+   - Sélectionnez le répertoire dans lequel vous souhaitez enregistrer la sauvegarde (par ex., Desktop). Saisissez le nom du fichier et cliquez sur **Save**.
+
+   <Image src='/img/integration/gallagher/postgresql-backup-upgrade-14-to-16-restore3.png' alone />
+
+4. Démarrer la sauvegarde :
+
+   - Vous verrez le nom du fichier mis à jour avec l’emplacement que vous avez sélectionné. Cliquez sur le bouton **Backup**.
+
+   <Image src='/img/integration/gallagher/postgresql-backup-upgrade-14-to-16-restore4.png' alone />
+
+5. Confirmer la fin de la sauvegarde :
+
+   - Une notification apparaîtra une fois la sauvegarde terminée. Votre base de données est maintenant sauvegardée en toute sécurité.
+
+   <Image src='/img/integration/gallagher/postgresql-backup-upgrade-14-to-16-restore5.png' alone />
+
+##### Mettre à niveau PostgreSQL vers la version 16
+
+1. Arrêter les services middleware et PostgreSQL :
+
+   - Arrêtez le middleware en cours d’exécution et mettez fin aux services PostgreSQL en arrêtant les processus sur les ports 28523 et 5432.
+
+2. Mettre à jour le mot de passe (si nécessaire) :
+
+   - Définissez le mot de passe sur <Cmd>G@ll@gher</Cmd> pour garantir la compatibilité pendant la mise à niveau.
+
+3. Installer PostgreSQL 16 :
+
+   - Téléchargez et installez PostgreSQL 16 depuis le site officiel de PostgreSQL, en suivant les étapes d’installation pour votre système d’exploitation, ou reportez-vous au lien pour obtenir directement la version 16.4.1 : https://drive.google.com/file/d/17ehlTpedaGeWezOHZiMd6-ircQhTqBAJ/view?usp=drive_link.
+
+4. Migrer les données (facultatif) :
+
+   - Veuillez vous référer à la section [Restaurer la base de données dans PostgreSQL 16](#database-postgresql).
+
+5. Désinstaller PostgreSQL 14 (facultatif) :
+
+   - Après avoir confirmé la mise à niveau, vous pouvez désinstaller PostgreSQL 14 si vous n’en avez plus besoin. Voir : [Désinstaller postgresql14 après la mise à niveau vers la version 16](#uninstall-postgresql-after-upgrade).
+
+##### Restaurer la base de données dans PostgreSQL 16 {#database-postgresql}
+
+1. Ouvrez pgAdmin 4 (connecté à PostgreSQL 16).
+
+2. Créer une nouvelle base de données :
+
+   - Dans pgAdmin, faites un clic droit sur **Databases** et sélectionnez **Create** → **Database**.
+
+   - Nommez la base de données **Suprema** et enregistrez.
+
+3. Restaurer la sauvegarde :
+
+   - Faites un clic droit sur la base de données **Suprema** nouvellement créée, puis sélectionnez **Restore**.
+
+4. Sélectionner le fichier de sauvegarde :
+
+   - Dans le champ **Filename**, sélectionnez le fichier de sauvegarde de type Directory (Suprema-backup) que vous avez créé précédemment.
+
+5. Lancer la restauration :
+
+   - Cliquez sur **Restore**. Attendez la fin du processus.
+
+6. Vérifier la fin de la restauration :
+
+   - Une fois la restauration terminée, vous devriez voir un message de réussite. Vous pouvez maintenant accéder à vos données et les vérifier dans PostgreSQL 16.
+
+</details>
+
+<details className='faqs'>
+<summary id="uninstall-postgresql-after-upgrade">**Désinstaller PostgreSQL 14 après la mise à niveau de PostgreSQL vers la version 16.**</summary>
+
+<AnchorCollect anchor="uninstall-postgresql-after-upgrade" />
+
+Pour désinstaller PostgreSQL 14, suivez les étapes ci-dessous,
+
+1. Accédez au **Panneau de configuration** → **Programmes** → **Programmes et fonctionnalités**.
+
+2. Recherchez **PostgreSQL 14** dans la liste des programmes installés.
+
+3. Cliquez avec le bouton droit sur **PostgreSQL 14** et sélectionnez **Désinstaller**. Suivez les instructions à l’écran pour terminer la désinstallation.
+
+   <Image src='/img/integration/gallagher/uninstall-postgresql14-after-upgrade-to-16-1.png' alone />
+
+4. Vous pouvez vérifier le répertoire d’installation (généralement dans `C:\Program Files\PostgreSQL\14`) et supprimer les fichiers ou dossiers restants.
+
+:::info
+
+Si PostgreSQL 14 apparaît toujours dans pgAdmin même après sa désinstallation, c’est probablement parce que pgAdmin conserve encore la configuration du serveur correspondante.
+
+:::
+
+Vous pouvez le supprimer manuellement de pgAdmin en suivant ces étapes :
+
+1. **Cliquez avec le bouton droit** sur **PostgreSQL 14** dans le panneau Object Explorer de pgAdmin.
+
+2. **Sélectionnez** l’option Delete/Remove Server dans le menu contextuel.
+
+   <Image src='/img/integration/gallagher/uninstall-postgresql14-after-upgrade-to-16-2.png' alone />
+
+3. **Confirmez** la suppression lorsque vous y êtes invité.
+
+   <Image src='/img/integration/gallagher/uninstall-postgresql14-after-upgrade-to-16-3.png' alone />
+
+Cela supprimera la configuration du serveur PostgreSQL 14 de pgAdmin, sans affecter votre installation de PostgreSQL 16.
+
+</details>

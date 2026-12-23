@@ -1,0 +1,114 @@
+---
+id: add-user-basic-info
+title: Saisir les informations de base de l’utilisateur
+description: Découvrez en détail comment saisir les informations de base d’un utilisateur.
+keywords:
+  - Utilisateur
+  - Groupe d'utilisateurs
+---
+
+Découvrez en détail comment saisir les informations de base d’un utilisateur. Le système utilise les informations utilisateur que vous saisissez pour la recherche et la gestion. Une gestion claire des informations utilisateur vous aide à respecter les politiques de sécurité et de confidentialité de votre organisation.
+
+* Le fait de saisir systématiquement des informations de base telles que le nom, le service, l’intitulé de poste et le groupe vous permet de rechercher, de catégoriser et de gérer facilement les utilisateurs.
+
+* Vous pouvez définir des autorisations d’accès plus fines en fonction du service, de l’intitulé de poste et des informations de groupe de l’utilisateur.
+
+* Cela facilite la sécurité et les audits, car vous pouvez suivre précisément l’historique d’activité de chaque utilisateur et les journaux d’accès.
+
+Accédez à la page <Cmd sid='shell.header.launcher' /> → <Cmd sid='shell.header.user' />, puis saisissez les informations utilisateur selon l’une des deux méthodes ci-dessous.
+
+import EnterUserPage from '../../common/_enter-user-page.mdx';
+
+<EnterUserPage />
+
+Les champs que vous pouvez définir dans la section <Cmd sid='team.user.information' /> sont les suivants. Saisissez les informations utilisateur en vous basant sur la description de chaque champ.
+
+<Image src='/img/biostarx-new-user-information.png' />
+
+* **Photo**: Ajoutez une photo de l’utilisateur. Vous pouvez prendre une photo avec une webcam ou téléverser une photo depuis votre PC. Lorsque vous survolez le profil, les outils disponibles apparaissent.
+
+  <Columns>
+  <Column className='width--20'><Image src='/img/common/biostarx-new-user-photo.png' alone /></Column>
+  <Column className='padding--l10'>
+
+  * <IcCamera/>: Prend une photo avec la webcam connectée à votre PC et l’ajoute.
+
+  * <IcUpload/>: Téléverse un fichier image enregistré sur votre PC.
+
+  Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/enroll-credential-face#erollbywebcambyphoto' />.
+
+  </Column>
+  </Columns>
+
+* <Cmd sid='team.user.table.id' />: Saisissez un ID unique à attribuer à l’utilisateur.
+
+* <Cmd sid='team.user.table.name' />: Saisissez le nom de l’utilisateur.
+
+* <Cmd sid='team.user.table.email' />: Saisissez l’adresse e-mail.
+
+* <Cmd sid='team.user.table.phone' />: Saisissez le numéro de téléphone.
+
+* <Cmd sid='team.user.table.department' />: Saisissez le service de l’utilisateur.
+
+* <Cmd sid='team.user.table.title' /> : Saisissez l’intitulé de poste de l’utilisateur.
+
+* <Cmd sid='team.user.table.group' /> : Sélectionnez le groupe de l’utilisateur. Pour plus d’informations sur l’ajout et la gestion des groupes d’utilisateurs, consultez <DocLink docId='platform/biostar_x/user-group-manage' />.
+
+* <Cmd sid='team.user.table.period' /> : Définissez la période d’utilisation du compte utilisateur. Cliquez dans la zone de date et d’heure pour saisir directement les valeurs, ou cliquez sur <IcCalc /> pour sélectionner une date et une heure.
+
+* <Cmd sid='team.user.table.status' /> : Définissez cette option pour désactiver temporairement le compte utilisateur.
+
+Pour enregistrer les informations de base que vous avez saisies, cliquez sur <Cmd sid='user.save' product='2' /> dans l’angle supérieur droit de l’écran.
+
+import UserNameIDrule from '../../common/_bsx-user-id-name-rule.mdx';
+
+<UserNameIDrule />
+
+:::info
+
+* Les valeurs que vous pouvez définir pour <Cmd sid='team.user.table.id' /> dépendent de l’option <Cmd sid="setting.userDevice.useridType" product='2' /> dans le menu <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.server.server' />. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-server-server#userid-type' />.
+
+  * <Cmd sid="setting.userDevice.useridType.numeric" product='2' />: Saisissez un nombre compris entre 1 et 4294967294.
+
+  * <Cmd sid="setting.userDevice.useridType.alphanumeric" product='2' />: Saisissez une combinaison de lettres et de chiffres.
+
+* Pour afficher la photo, le service et le poste de l’utilisateur sur la carte d’accès mobile, veillez à ajouter une photo et à saisir le service et le poste.
+
+* Les noms de poste et de service prennent en charge jusqu’à 64 caractères, y compris les symboles spéciaux `space` et `_`.
+
+* Si vous utilisez une carte d’accès mobile, saisissez l’adresse e-mail de l’utilisateur lors de l’envoi de la carte par e-mail.
+
+* Pour utiliser l’enrôlement mobile facial ou BioStar X QR, saisissez l’adresse e-mail de l’utilisateur.
+
+:::
+
+:::tip
+
+Pour saisir des informations utilisateur supplémentaires au-delà des champs de saisie par défaut fournis par **BioStar X**, ajoutez des champs personnalisés à l’aide de la fonctionnalité <Cmd sid='team.userTemplate.table.customField' />. <Cmd sid='team.userTemplate.table.customField' /> est une fonctionnalité utile pour étendre les informations utilisateur afin de répondre aux exigences de votre organisation.
+
+Pour plus d’informations sur l’ajout de <Cmd sid='team.userTemplate.table.customField' />, consultez <DocLink docId='platform/biostar_x/settings-server-server#custom-field' />.
+
+:::
+
+<NextStep>
+<NextItem to='enroll-credential'>
+
+Dans la section <Cmd sid='team.user.credential.title' />, enrôlez les identifiants de l’utilisateur et définissez la méthode d’authentification d’accès.
+
+</NextItem>
+<NextItem to='set-permission'>
+
+Découvrez comment définir les autorisations d’accès de l’utilisateur dans la section <Cmd sid='team.user.permission.title' />.
+
+</NextItem>
+<NextItem to='set-user-advanced'>
+
+Dans la section <Cmd sid='common.advanced' product='2' />, vous pouvez définir le message à afficher sur l’appareil lorsque l’utilisateur demande l’accès ou exclure l’utilisateur de la synchronisation lors de la liaison avec <Cmd sid='settings.activeDirectory.title' product='2' className='normal' />.
+
+</NextItem>
+<NextItem to='edit-user'>
+
+Découvrez comment modifier les informations utilisateur.
+
+</NextItem>
+</NextStep>

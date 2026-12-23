@@ -1,0 +1,40 @@
+---
+id: change-port
+title: Modifier le port
+description: Découvrez comment modifier le port lorsque le port par défaut (443) de BioStar X n’est pas disponible.
+keywords:
+  - Paramètres de BioStar X
+  - port
+---
+
+Découvrez comment modifier le port lorsque le port par défaut (443) de **BioStar X** n’est pas disponible.
+
+1. Sous Windows, cliquez sur <Start/> → **BioStar X** → **BioStar X Service Manager**.
+
+2. Lorsque la fenêtre **BioStar X Service Manager** s’affiche dans le navigateur web, cliquez sur <Cmd>SERVICES</Cmd>.
+
+3. Pour arrêter tous les services, cliquez sur <Cmd>Stop All</Cmd> dans l’angle supérieur droit de l’écran.
+
+   <Image src='/img/common/biostarx-tutoria-service-manager-services-stop.png' alone />
+
+4. Dans la barre latérale gauche, cliquez sur <Cmd>SERVICE SETTINGS</Cmd>.
+
+5. Dans la section <Cmd>Unified Gateway Service</Cmd>, saisissez le nouveau numéro de port dans le champ <Cmd>HTTPS Port</Cmd>.
+
+   <Image src='/img/common/biostarx-tutoria-service-manager-services-change-port.png' alone />
+
+6. Dans l’angle supérieur droit de l’écran, cliquez sur <Cmd>Apply</Cmd>.
+
+7. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd>OK</Cmd>.
+
+8. Accédez à <Cmd>SERVICES</Cmd> et cliquez sur **Start** pour tous les services.
+
+9. Accédez à **BioStar X** dans un navigateur web.
+
+:::info
+
+* Si vous avez modifié le numéro de port à 450, saisissez `https://{ip_address}:450` dans la barre d’adresse.
+
+* Certains services peuvent ne pas prendre en charge la modification du port.
+
+:::

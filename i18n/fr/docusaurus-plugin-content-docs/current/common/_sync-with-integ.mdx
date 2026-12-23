@@ -1,0 +1,63 @@
+<Head level={3} hashid={props.hashid}><Cmd sid='settings.activeDirectory.SyncDataFromADServer' product='2' /></Head>
+
+Cette fonctionnalité vous permet de synchroniser les informations utilisateur modifiées dans <strong>{props.name}</strong>.
+
+* <Cmd sid='settings.activeDirectory.syncMode.label' product='2' /> : Sélectionnez le mode de synchronisation souhaité.
+
+  * <Cmd sid='settings.activeDirectory.syncMode.addEdit' product='2' /> : Lors de la synchronisation des utilisateurs depuis le service d’annuaire intégré, ajoutez les utilisateurs absents de **BioStar X** et mettez à jour ceux dont les informations ont changé. Toutefois, les utilisateurs suivants ne seront pas supprimés.
+
+    * Utilisateurs enregistrés uniquement dans **BioStar X**
+
+    * Utilisateurs supprimés de <strong>{props.name}</strong>
+
+    <Image src='/img/biostarx-setting-directory-sync-add-update-mode.png' />
+
+  * <Cmd sid='settings.activeDirectory.syncMode.addEditDelete' product='2' /> : Synchronisez les informations utilisateur de **BioStar X** pour qu’elles correspondent exactement au service d’annuaire intégré. Synchronise les utilisateurs, y compris ceux enregistrés uniquement dans **BioStar X** et ceux supprimés de <strong>{props.name}</strong>, afin de conserver des données identiques des deux côtés.
+
+    <Image src='/img/biostarx-setting-directory-sync-add-update-delete-mode.png' />
+
+* <Cmd sid='settings.activeDirectory.autoSync.label' product='2' /> : Définissez l’intervalle de synchronisation automatique. La synchronisation s’exécute automatiquement selon l’intervalle défini dans <Cmd sid='settings.activeDirectory.syncInterval.label' product='2' />. Saisissez l’intervalle en minutes. La valeur minimale est de **30** minutes et la valeur maximale est de **10 080** minutes (7 jours).
+
+  <Image src='/img/biostarx-setting-directory-sync-auto-sync-interval.png' />
+
+* <Cmd sid='settings.activeDirectory.lastSynchronized' product='2' /> : Vous pouvez consulter la date et l’heure de la synchronisation la plus récente.
+
+:::caution
+
+<Include type={props.type} ref='entraId' >
+
+* En mode <Cmd sid='settings.activeDirectory.syncMode.addEdit' product='2' />, si un groupe portant le même nom existe, il est conservé plutôt que supprimé.
+
+</Include>
+
+<Include type={props.type} ref='active_directory' >
+
+* En mode <Cmd sid='settings.activeDirectory.syncMode.addEdit' product='2' />, les groupes d’utilisateurs portant le même nom et les utilisateurs ayant le même identifiant utilisateur ne sont pas supprimés ; ils sont conservés.
+
+</Include>
+
+* Mode <Cmd sid='settings.activeDirectory.syncMode.addEditDelete' product='2' /> :
+
+  * **Si un groupe portant le même nom existe déjà** : le groupe n’est pas créé et les informations du groupe existant sont conservées. Cependant, tous les utilisateurs de ce groupe sont supprimés puis ajoutés de nouveau afin de refléter les informations les plus récentes du service d’annuaire. Cependant, les utilisateurs de ce groupe qui portent le même nom sont conservés.
+
+  * **Utilisateurs créés dans BioStar X** : Les utilisateurs créés directement dans **BioStar X** ne sont pas liés au service d’annuaire. Lors de la synchronisation, mettez à jour ces utilisateurs afin que leurs informations soient liées au service d’annuaire.
+
+  * **Limites** : Après la synchronisation, si un groupe portant le même nom existe déjà, les informations et les membres de ce groupe peuvent ne pas se synchroniser correctement.
+
+* Si vous effectuez la mise à niveau vers **BioStar X v1.0.2** avec l’intégration d’annuaire activée, le mode de synchronisation par défaut est <Cmd sid='settings.activeDirectory.syncMode.addEditDelete' product='2' />.
+
+:::
+
+:::info
+
+* Chaque fois que vous cliquez sur <Cmd sid='settings.activeDirectory.SyncNow' product='2' />, les informations des utilisateurs sont synchronisées avec le service d’annuaire en utilisant le mode de synchronisation sélectionné.
+
+* Lorsque vous sélectionnez le mode <Cmd sid='settings.activeDirectory.syncMode.addEditDelete' product='2' />, un message d’avertissement s’affiche. Pour continuer, cliquez sur <Cmd sid='button.continue' product='2' />. Pour annuler, cliquez sur <Cmd sid='button.cancel' product='2' />.
+
+  <Image src='/img/biostarx-setting-directory-sync-warn-message.png' />
+
+* Pour exclure des utilisateurs spécifiques de la synchronisation lors de l’intégration, consultez <DocLink inner='#excludeintegration' />.
+
+* Si un identifiant utilisateur ou un nom d’utilisateur synchronisé contient des caractères que **BioStar X** n’autorise pas, enregistrez-le après avoir supprimé uniquement ces caractères. Cependant, un point (`.`) dans un identifiant utilisateur, ainsi qu’un point (`.`) ou une apostrophe (`'`) dans un nom d’utilisateur, restent inchangés. Pour plus d’informations sur les caractères non autorisés, consultez [Règles de saisie de l’identifiant utilisateur et du nom d’utilisateur](add-user-basic-info#ruleUseridName).
+
+:::

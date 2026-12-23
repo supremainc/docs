@@ -1,0 +1,153 @@
+---
+id: batch-import-face
+title: Enrôler des visages en lot
+description: Découvrez comment enrôler en lot les visages des utilisateurs.
+keywords:
+  - Visage visuel
+  - Enrôlement
+  - En lot
+  - Identifiants
+  - Authentification
+---
+
+Découvrez comment enrôler en lot les visages des utilisateurs. Vous pouvez enrôler en lot les visages de plusieurs utilisateurs en utilisant la fonction d’importation CSV ou en important des photos de visage dont les noms de fichier correspondent aux ID utilisateur. Vous pouvez également envoyer par e-mail des liens d’enrôlement facial à plusieurs utilisateurs afin qu’ils puissent enrôler leur visage directement sur des appareils mobiles.
+
+## Avant de commencer
+
+Préparez les images de visage des utilisateurs avant de commencer l’enrôlement en lot des visages. 
+
+* Tous les fichiers d’images de visage doivent être enregistrés dans un seul dossier. Les noms de fichier des images de visage doivent correspondre aux ID utilisateur.
+
+* La taille maximale prise en charge pour un fichier image est de 10 MB.
+
+* Les formats d’image pris en charge sont JPG, JPEG et PNG.
+
+## Enrôler des visages en important un fichier CSV {/* #import-csv */}
+
+Vous pouvez enrôler en lot les visages des utilisateurs en utilisant la fonction d’importation CSV.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.user' />.
+
+2. Dans la liste des utilisateurs, cochez la case de l’utilisateur pour enrôler un visage. Vous pouvez sélectionner un ou plusieurs utilisateurs.
+
+3. Cliquez sur <IcMoreW /> dans l’angle supérieur droit de l’écran et sélectionnez <Cmd sid='team.menu.export.title' /> → <Cmd sid='team.menu.export.csv' />.
+
+4. Lorsque la fenêtre d’exportation CSV apparaît, cliquez sur <Cmd sid='common.button.download' />.
+
+5. Enregistrez le fichier CSV dans un emplacement sur votre ordinateur.
+
+6. Ouvrez le fichier CSV et ajoutez les colonnes `face_image_file1` et `face_image_file2`.
+
+7. Saisissez les noms de fichier des images du visage, y compris les extensions, dans les colonnes ajoutées, puis enregistrez le fichier.
+
+8. Cliquez sur <IcMoreW /> dans l’angle supérieur droit de l’écran et sélectionnez <Cmd sid='team.menu.import.title' /> → <Cmd sid='team.menu.import.csv' />.
+
+9. Sélectionnez le fichier CSV modifié.
+
+10. Lorsque la fenêtre d’importation CSV apparaît, définissez <Cmd sid='user.list.csvImport.importStartRow' /> puis cliquez sur <Cmd sid='common.button.next' />.
+
+    <Image src='/img/biostarx-user-import-01.png' />
+
+11. Sélectionnez si vous souhaitez conserver les données utilisateur déjà enregistrées dans **BioStar X** ou les écraser avec les informations du fichier CSV, puis cliquez sur <Cmd sid='common.apply' />.
+
+    <Image src='/img/biostarx-user-import-03.png' />
+
+12. Cliquez sur <Cmd sid='button.browse' product='2' /> dans <Cmd sid='user.list.csvImport.visualFaceImageFolder' product='2' />.
+
+    <Image src='/img/biostarx-new-user-credential-face-import-csv.png' />
+
+13. Sélectionnez le chemin d’accès où les images du visage sont enregistrées, puis cliquez sur <Cmd sid='button.upload' product='2' />.
+
+14. Pour terminer l’importation CSV, cliquez sur <Cmd sid='common.button.next' />.
+
+Si une erreur se produit lors de l’importation des informations du fichier CSV, vous pouvez revérifier et téléverser uniquement les données CSV ayant provoqué l’erreur.
+
+:::info
+
+Utilisez le même chemin d’accès pour le fichier CSV et les fichiers d’images du visage à importer.
+
+:::
+
+## Importer des visages {/* #import-face */}
+
+Vous pouvez importer des photos du visage dont les noms de fichier correspondent aux ID utilisateur et enrôler les visages pour l’authentification faciale. Avant de commencer, préparez les fichiers d’images du visage des utilisateurs. Les noms de fichier des images de visage doivent correspondre aux ID utilisateur.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.user' />.
+
+2. Cliquez sur <IcMoreW /> dans le coin supérieur droit de l’écran, puis sélectionnez <Cmd sid='team.menu.import.title' /> → <Cmd sid='team.menu.import.face' />.
+
+3. Lorsque la fenêtre <Cmd sid='user.list.visualFaceImport.title' /> apparaît, cliquez sur <Cmd sid='common.button.browse' />.
+
+   <Image src='/img/biostarx-new-user-credential-face-import.png' />
+
+4. Sélectionnez le chemin d’accès où sont stockées les images de visage.
+
+5. Dans l’option <Cmd sid='user.list.visualFaceImport.newImport' />, sélectionnez la méthode d’importation des images du visage.
+
+   * <Cmd sid='user.list.visualFaceImport.default' /> : Charge les images dont les noms de fichier correspondent aux ID utilisateur.
+
+   * <Cmd sid='user.list.visualFaceImport.createUser' /> : Si les ID utilisateur enregistrés correspondent aux noms de fichier des images de visage, les images sont chargées ; dans le cas contraire, un nouvel utilisateur est créé en utilisant le nom du fichier comme ID utilisateur, et celui-ci est enrôlé comme méthode d’authentification faciale.
+
+6. Dans l’option <Cmd sid='user.list.visualFileImport.duplicateUser' />, sélectionnez <Cmd sid='user.list.csvImport.duplicateUser.preserve' product='2' /> ou <Cmd sid='user.list.csvImport.duplicateUser.overwrite' product='2' />.
+
+   * <Cmd sid='user.list.csvImport.duplicateUser.preserve' /> : Conserve les images du visage des utilisateurs enregistrés.
+
+   * <Cmd sid='user.list.csvImport.duplicateUser.overwrite' /> : Remplace les images du visage des utilisateurs enregistrés par les nouvelles images du visage importées.
+
+7. Pour utiliser les images du visage importées comme images de profil, activez <Cmd sid='team.user.credential.visualFace.useAsProfileImage' />.
+
+8. Cliquez sur <Cmd sid='common.start' />.
+
+Si une erreur se produit lors de l’importation des fichiers d’images du visage, une liste des photos comportant des erreurs s’affiche. Vérifiez la liste et réessayez.
+
+:::info
+
+Vous pouvez importer jusqu’à une image du visage par ID utilisateur.
+
+:::
+
+## Enrôler des visages à l’aide d’un appareil mobile {/* #mobile-device */}
+
+Vous pouvez envoyer par e-mail aux utilisateurs des liens d’enrôlement facial. Les utilisateurs peuvent ouvrir le lien sur un appareil mobile et enrôler leur visage.
+
+### Avant de commencer
+
+* Avant d’utiliser l’enrôlement facial mobile, terminez les paramètres e-mail, y compris les paramètres SMTP. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-email-setting' />.
+
+* Pour utiliser la fonctionnalité d’enrôlement facial mobile, activez <Cmd sid='setting.menu.remoteAccess.root' />. Pour plus d’informations sur <Cmd sid='setting.menu.remoteAccess.root' />, consultez <DocLink docId='platform/biostar_x/settings-remote-access' />.
+
+### Envoyer un lien d’enrôlement facial
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.user' />.
+
+2. Dans la liste des utilisateurs, cochez la case de l’utilisateur pour enrôler un visage. Vous pouvez sélectionner un ou plusieurs utilisateurs.
+
+3. Cliquez sur <IcMoreW /> dans le coin supérieur droit de l’écran, puis sélectionnez <Cmd sid='team.menu.sendFaceMobileEnrollLink' />.
+
+   <Image src='/img/biostarx-user-face-mobile-link.png' />
+
+4. Lorsque la fenêtre de message apparaît, cliquez sur <Cmd sid='common.button.ok' />.
+
+   <Image src='/img/biostarx-user-face-mobile-link-warning.png' width='60%' />
+
+Le lien d’enrôlement facial est envoyé à l’adresse e-mail des utilisateurs sélectionnés. Lorsque l’utilisateur termine le téléversement, l’identifiant facial est ajouté aux informations de l’utilisateur.
+
+:::info
+
+* L’état d’envoi de l’e-mail s’affiche dans <Cmd sid='monitoring.auditTrail' product='2' />. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-system-audit-trail' />.
+
+* La langue affichée sur la page accessible via le lien mobile d’enrôlement facial suit les paramètres de langue du navigateur mobile.
+
+* Lorsque l’utilisateur ouvre le lien mobile d’enrôlement facial, le service d’enrôlement facial démarre comme indiqué ci-dessous. Suivez les instructions à l’écran.
+
+  <Image src='/img/biostarx-new-user-credential-face-mobile-app.png' className='none' />
+
+* La taille maximale prise en charge pour un fichier image est de 10 MB.
+
+* Les formats d’image pris en charge sont JPG, JPEG et PNG.
+
+* Le lien mobile d’enrôlement facial envoyé expire après 24 heures.
+
+* Lorsque l’utilisateur téléverse une photo de visage et que l’enrôlement facial mobile réussit, un message de réussite de l’enrôlement s’affiche à l’écran. En cas d’échec de l’enrôlement, un message d’échec et la raison s’affichent, et l’utilisateur peut réessayer l’enrôlement facial avec une autre photo.
+
+:::

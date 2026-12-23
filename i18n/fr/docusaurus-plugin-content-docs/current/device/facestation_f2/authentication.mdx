@@ -1,0 +1,373 @@
+---
+id: authentication
+title: Authentification
+description: Décrit les méthodes d’authentification prises en charge et les procédures d’authentification.
+keywords:
+  - Mode d’authentification
+  - Opération
+  - PIN
+  - Visage visuel
+  - T&A (gestion des temps et des présences)
+---
+
+Décrit les méthodes d’authentification prises en charge et les procédures d’authentification.
+
+## Mode d’authentification
+
+Définissez le mode d’authentification. Vous pouvez utiliser le visage, l’empreinte digitale, le code PIN, la carte et l’ID en combinaison comme modes d’authentification, et vous pouvez également définir l’horaire pour chaque mode d’authentification.
+
+:::info
+
+L’authentification par empreinte digitale est disponible uniquement sur le produit FSF2-ODB.
+
+:::
+
+### Enregistrement d’un mode d’authentification {/* #registering-auth-mode */}
+
+1. Appuyez sur <Image src='/img/common/ico-menu.svg' ico alone /> et authentifiez-vous avec des identifiants de niveau administrateur.
+
+2. Appuyez sur <Cmd sid='ui_256' product='dev' /> → <Cmd sid='ui_261' product='dev' /> → <Image src='/img/common/ico-add2.svg' ico alone />.
+
+3. Sélectionnez <Image src='/img/common/ico-add1.svg' ico alone /> et choisissez la méthode d’authentification que vous souhaitez utiliser. Pour définir une méthode d’authentification supplémentaire, sélectionnez-la de la même manière et combinez-la.
+
+4. Configurez <Cmd sid='ui_203' product='dev' />.
+
+   :::info
+
+   * Vous pouvez combiner les méthodes d’authentification sélectionnées afin de toutes les authentifier dans l’ordre, ou choisir de n’authentifier que certaines des méthodes sélectionnées. Par exemple, lorsqu’ils sont combinés sous la forme <Image src='/img/common/ico-authmode-card.png' ico alone /> + <Image src='/img/common/ico-authmode-face-bs3.png' ico alone /> + <Image src='/img/common/ico-authmode-pin-bs3.png' ico alone />, vous devez vous authentifier par carte, visage et code PIN ; lorsqu’ils sont combinés sous la forme <Image src='/img/common/ico-authmode-card.png' ico alone /> + <Image src='/img/common/ico-authmode-face-bs3.png' ico alone /> / <Image src='/img/common/ico-authmode-pin-bs3.png' ico alone />, vous devez vous authentifier par carte, puis par visage ou saisir le code PIN.
+
+   * <Cmd sid='ui_203' product='dev' /> peut être configuré dans BioStar X. Si aucun horaire n’est défini, seuls <Cmd sid='ui_163' product='dev' /> et <Cmd sid='ui_361' product='dev' /> peuvent être sélectionnés.
+
+   * Pour plus d’informations sur les paramètres <Cmd sid='ui_203' product='dev' />, veuillez consulter le <Linkto to='platform/biostar_x/settings-schedule'>Guide de l’administrateur BioStar X</Linkto>.
+
+   :::
+
+5. Pour enregistrer les paramètres, appuyez sur <Cmd sid='ui_037' product='dev' />.
+
+### Modification du mode d’authentification
+
+1. Appuyez sur <Image src='/img/common/ico-menu.svg' ico alone /> et authentifiez-vous avec des identifiants de niveau administrateur.
+
+2. Appuyez sur <Cmd sid='ui_256' product='dev' /> → <Cmd sid='ui_261' product='dev' />.
+
+3. Sélectionnez le mode d’authentification à modifier.
+
+4. Modifiez le mode d’authentification en vous référant à [Enregistrement d’un mode d’authentification](#registering-auth-mode), puis appuyez sur <Cmd sid='ui_037' product='dev' />.
+
+### Supprimer le mode d’authentification
+
+1. Appuyez sur <Image src='/img/common/ico-menu.svg' ico alone /> et authentifiez-vous avec des identifiants de niveau administrateur.
+
+2. Appuyez sur <Cmd sid='ui_256' product='dev' /> → <Cmd sid='ui_261' product='dev' />.
+
+3. Appuyez sur <Image src='/img/common/ico-delete.svg' ico alone /> et sélectionnez le mode d’authentification à supprimer. Vous pouvez sélectionner plusieurs options.
+
+4. Pour supprimer l’élément sélectionné, appuyez sur <Cmd sid='ui_037' product='dev' />, puis appuyez sur <Cmd sid='ui_367' product='dev' />. Appuyez sur <Cmd sid='ui_321' product='dev' /> pour revenir à l’écran précédent.
+
+## Appariement du serveur
+
+Vous pouvez configurer la correspondance côté serveur. L’utilisation de la mise en correspondance côté serveur signifie que l’authentification des utilisateurs est effectuée dans BioStar X, et non sur l’appareil. La correspondance côté serveur peut être utile lorsqu’il y a trop d’informations utilisateur sur l’appareil ou lorsque l’appareil est installé à l’extérieur de la porte d’entrée.
+
+1. Appuyez sur <Image src='/img/common/ico-menu.svg' ico alone /> et authentifiez-vous avec des identifiants de niveau administrateur.
+
+2. Appuyez sur <Cmd sid='ui_256' product='dev' /> puis activez <Cmd sid='ui_185' product='dev' />.
+
+   * <Badge only>FSF2-ODB</Badge>: <Cmd sid='ui_186' product='dev' />
+
+   * <Badge only>FSF2-DB, FSF2-AB</Badge>: <Cmd sid='ui_187' product='dev' />
+
+:::info
+
+* <Cmd sid='ui_185' product='dev' /> ne peut utiliser que l’empreinte digitale, la carte et l’ID.
+
+* Si vous utilisez <Cmd sid='ui_185' product='dev' />, vous devez activer la correspondance serveur à la fois sur l’appareil et dans BioStar X. Pour plus d’informations sur les paramètres de correspondance serveur de BioStar X, veuillez consulter le <Linkto to='platform/biostar_x/settings-server-server#servermatching'>Guide de l’administrateur BioStar X</Linkto>.
+
+:::
+
+## Visage {/* #face */}
+
+Vous pouvez modifier la configuration de l’authentification faciale.
+
+1. Appuyez sur <Image src='/img/common/ico-menu.svg' ico alone /> et authentifiez-vous avec des identifiants de niveau administrateur.
+
+2. Sélectionnez <Cmd sid='ui_256' product='dev' /> → <Cmd sid='ui_228' product='dev' />.
+
+3. Modifiez l’élément souhaité.
+
+   <Image src='/img/device/fsf2-auth.png' width={300} />
+
+   * <Cmd sid='ui_308' product='dev' /> : Vous pouvez ajuster manuellement la luminosité de l’éclairage de l’appareil. Réglez la luminosité avec <Cmd sid='ui_152' product='dev' /> ou <Cmd sid='ui_107' product='dev' /> ou sélectionnez <Cmd sid='ui_162' product='dev' /> pour éteindre l’éclairage.
+
+   * <Cmd sid='ui_140' product='dev' /> : Définissez la sensibilité de détection de mouvement autour de l’appareil. Lorsque <Cmd sid='ui_140' product='dev' /> est défini sur <Cmd sid='ui_091' product='dev' />, touchez l’écran pour vous authentifier par reconnaissance faciale.
+
+   * <Cmd sid='ui_115' product='dev' /> : Si le visage n’est pas enrôlé dans le délai défini, l’enregistrement du visage sera annulé.
+
+   * <Cmd sid='ui_260' product='dev' /> : Si l’authentification n’est pas terminée dans le délai défini, l’authentification échoue.
+
+   * <Cmd sid='ui_117' product='dev' /> : Vous pouvez vérifier la présence de visages en double lors de l’enregistrement du visage.
+
+   * <Cmd sid='ui_229' product='dev' /> : Définissez la position et la taille de la zone dans laquelle l’appareil détecte les visages lors de l’authentification faciale.
+
+      :::info
+
+      Pour des performances optimales, il est recommandé d’utiliser les paramètres par défaut pour les sous-options de <Cmd sid='ui_229' product='dev' />. Les valeurs par défaut de chaque option sont les suivantes :
+
+     * Angle maximum de rotation de la tête : 15
+
+     * Distance de détection : min. 30 cm, max. 100 cm
+
+     * Recherche étendue : désactivée
+
+      :::
+
+   * <Cmd sid='ui_060' product='dev' /> : En activant <Cmd sid='ui_060' product='dev' />, vous pouvez enrôler le <Cmd sid='ui_340' product='dev' /> émis par BioStar X. <Cmd sid='ui_340' product='dev' /> permet l’authentification biométrique sans stocker les données utilisateur sur le serveur BioStar X, Airfob Portal ou l’appareil, en stockant le modèle biométrique de l’utilisateur sur une carte d’accès mobile.
+
+      :::info
+
+      Pour plus d’informations sur <Cmd sid='ui_340' product='dev' />, veuillez consulter le <Linkto to='platform/biostar_x/enroll-credential-mobile#template-on-mobile'>Guide de l’administrateur BioStar X</Linkto>.
+
+      :::
+
+   * <Cmd sid='ui_157' product='dev' /> : Vous pouvez configurer l’enregistrement des images réelles et des modèles dans Visual Face, ou enregistrer uniquement les modèles sans sauvegarder les images réelles. Si cette option est désactivée, toutes les images stockées des visages Visual Face seront supprimées, et les visages Visual Face nouvellement enrôlés n’enregistreront que les modèles, sans images.
+
+      :::info
+
+      Après avoir désactivé ce paramètre, connectez-vous à BioStar 2 v2.9.7 ou version ultérieure, ou à BioStar X.
+
+      :::
+
+   * <Cmd sid='ui_149' product='dev' /> : Vous pouvez définir le niveau de sécurité pour l’authentification 1:N.
+
+   * <Cmd sid='ui_278' product='dev' /> : Vous pouvez définir le mode de fonctionnement de l’appareil pour l’authentification faciale.
+
+     * <Cmd sid='ui_359' product='dev' /> : La correspondance visuelle et infrarouge fonctionnent conjointement pour augmenter la précision de l’authentification faciale.
+
+     * <Cmd sid='ui_159' product='dev' /> : Les utilisateurs peuvent effectuer une authentification rapide en marchant dans la plage d’authentification de l’appareil.
+
+   * <Cmd sid='ui_247' product='dev' /> : Vous pouvez empêcher l’authentification des utilisateurs avec des visages usurpés, comme des photos. Activé lorsque <Cmd sid='ui_278' product='dev' /> est défini sur <Cmd sid='ui_359' product='dev' />.
+
+      :::info
+
+      En plein soleil, il est recommandé d’utiliser la fonction <Cmd sid='ui_247' product='dev' /> comme <Cmd sid='ui_152' product='dev' />.
+
+      :::
+
+   * <Cmd sid='ui_070' product='dev' /> : Vous pouvez modifier les paramètres avancés de l’authentification faciale, tels que la détection du masque et les fonctions de la caméra thermique.
+
+     * <Cmd sid='ui_368' product='dev' /> : Vous pouvez définir le mode de confirmation en fonction de l’objectif.
+
+        :::info
+
+        Lors de l’utilisation de <Cmd sid='ui_123' product='dev' /> ou <Cmd sid='ui_236' product='dev' />, vous pouvez définir <Cmd sid='ui_368' product='dev' /> en fonction de l’objectif de l’appareil.
+
+       * <Cmd sid='ui_267' product='dev' />: Après l’authentification, vérifiez si l’utilisateur porte un masque ou mesurez sa température.
+
+       * <Cmd sid='ui_369' product='dev' />: Après avoir vérifié si l’utilisateur porte un masque ou mesuré sa température, effectuez l’authentification. Lors de l’utilisation de ce mode, les utilisateurs sans masque ou dont la température dépasse la valeur de référence ne peuvent pas s’authentifier.
+
+       * <Cmd sid='ui_370' product='dev' />: L’appareil ne peut être utilisé que pour vérifier le port du masque ou pour mesurer la température. Lors de l’utilisation de ce mode, les utilisateurs portant un masque ou dont la température est inférieure à la valeur de référence peuvent entrer sans authentification.
+
+        :::
+
+     * <Cmd sid='ui_264' product='dev' /> : Vous pouvez définir l’état des notifications pour les échecs d’authentification dus à l’absence de masque ou au dépassement de la température standard.
+
+     * <Cmd sid='ui_123' product='dev' /> : Vous pouvez définir s’il faut utiliser la détection du masque.
+
+       * <Cmd sid='ui_165' product='dev' /> : Les utilisateurs sans masque se verront refuser l’authentification, et les événements sans masque seront enregistrés dans les journaux.
+
+       * <Cmd sid='ui_164' product='dev' /> : Les utilisateurs sans masque peuvent tout de même s’authentifier, mais un événement sans masque sera enregistré dans les journaux.
+
+<Include lang='ko'>
+
+<PageBreak />
+
+</Include>
+
+* <Cmd sid='ui_236' product='dev' /> : Vous pouvez définir s’il faut utiliser la caméra thermique.
+
+  * <Cmd sid='ui_165' product='dev' /> : Les utilisateurs dépassant la plage de température standard se verront refuser l’authentification, et l’événement sera enregistré comme dépassement de la température standard.
+
+  * <Cmd sid='ui_164' product='dev' /> : Les utilisateurs dépassant la plage de température standard peuvent tout de même s’authentifier, mais l’événement sera enregistré comme dépassement de la température standard.
+
+:::info
+
+* Lorsque <Cmd sid='ui_236' product='dev' /> est défini sur <Cmd sid='ui_161' product='dev' />, les options de paramètres avancés des caméras d’imagerie thermique sont activées.
+
+  * <Cmd sid='ui_196' product='dev' /> : Vous pouvez définir l’unité d’affichage de la température.
+
+  * <Cmd sid='ui_099' product='dev' /> : Vous pouvez définir la température de référence minimale afin de restreindre l’accès. Les utilisateurs dont la température de surface est inférieure à <Cmd sid='ui_099' product='dev' /> se verront refuser l’authentification. <Cmd sid='ui_099' product='dev' /> peut être réglé dans la plage de 1℃~45℃ et ne peut pas être réglé à une valeur supérieure à <Cmd sid='ui_106' product='dev' />.
+
+  * <Cmd sid='ui_106' product='dev' /> : Vous pouvez définir la température de référence maximale afin de restreindre l’accès. Les utilisateurs dont la température de surface est supérieure à <Cmd sid='ui_106' product='dev' /> se verront refuser l’authentification. <Cmd sid='ui_106' product='dev' /> peut être réglé dans la plage de 1℃ à 45℃ et ne peut pas être réglé en dessous de <Cmd sid='ui_099' product='dev' />.
+
+  * <Cmd sid='ui_240' product='dev' /> : Vous pouvez définir si le journal de température de l’utilisateur doit être enregistré. Avec cette option, la réussite de l’authentification et la valeur de température de l’utilisateur seront enregistrées dans le journal ; si elle n’est pas utilisée, seule la réussite de l’authentification sera consignée.
+
+  * <Cmd sid='ui_235' product='dev' /> : indique si la vidéo infrarouge doit s’afficher sur l’écran de l’appareil.
+
+  * <Cmd sid='ui_114' product='dev' /> : configure l’appareil pour détecter automatiquement la région d’intérêt (ROI) afin de mesurer la température de l’utilisateur. Par exemple, si d’autres lumières sont installées à proximité, cette option permet à la caméra thermique de détecter et de mesurer la température de l’utilisateur plutôt que cet éclairage.
+
+  * <Cmd sid='ui_331' product='dev' /> : configure des options détaillées de la caméra pour une mesure précise.
+
+<Xclude lang='ko'>
+
+<PageBreak />
+
+</Xclude>
+
+* Lorsque <Cmd sid='ui_236' product='dev' /> est défini sur <Cmd sid='ui_161' product='dev' />, vous pouvez configurer des options détaillées pour la caméra thermique afin d’obtenir une mesure précise en fonction de l’environnement d’installation.
+
+  * <Cmd sid='ui_243' product='dev' /> : Définissez la distance entre l’utilisateur et la caméra thermique.
+
+  * <Cmd sid='ui_296' product='dev' /> : Définissez l’émissivité infrarouge.
+
+  * <Cmd sid='ui_045' product='dev' />, <Cmd sid='ui_046' product='dev' />, <Cmd sid='ui_048' product='dev' />, <Cmd sid='ui_047' product='dev' /> : vous pouvez régler manuellement le ROI (région d’intérêt) lorsque <Cmd sid='ui_114' product='dev' /> est défini sur <Cmd sid='ui_162' product='dev' />. Ajustez l’emplacement et la taille du ROI afin de spécifier la zone où la caméra thermique mesurera la température. <Cmd sid='ui_045' product='dev' /> indique les positions gauche et droite de la région d’intérêt ; plus cette valeur est élevée, plus la région se déplace vers la droite de l’écran. <Cmd sid='ui_046' product='dev' /> indique les positions supérieure et inférieure de la région d’intérêt ; plus cette valeur est élevée, plus la région se déplace vers le haut. <Cmd sid='ui_048' product='dev' /> et <Cmd sid='ui_047' product='dev' /> indiquent la taille de la région d’intérêt ; à mesure que les deux valeurs augmentent, la zone de mesure de la température s’élargit. Par exemple, si les valeurs de <Cmd sid='ui_045' product='dev' />, <Cmd sid='ui_046' product='dev' />, <Cmd sid='ui_048' product='dev' />, <Cmd sid='ui_047' product='dev' /> passent des valeurs par défaut à 40, 15, 70 et 40 respectivement, la région d’intérêt change comme illustré ci-dessous.
+
+  <Columns>
+   <Column className='text--center'>
+   <Image src='/img/device/auth-roi1.png' width={200} alone />
+
+   Si le ROI est défini sur la valeur par défaut
+
+  </Column>
+   <Column className='text--center'>
+   <Image src='/img/device/auth-roi2.png' width={200} alone />
+
+   ROI X(%), ROI Y(%), largeur du ROI(%), hauteur du ROI(%)<br/>Lorsque les valeurs sont modifiées à 40, 15, 70 et 40, respectivement
+
+  </Column>
+   </Columns>
+
+  <Include lang='ko'>
+
+  <PageBreak />
+
+  </Include>
+
+  * <Cmd sid='ui_241' product='dev' /> : permet de configurer la caméra thermique pour corriger la température de manière autonome, en tenant compte de l’environnement d’utilisation de l’appareil et de la température ambiante.
+
+  * <Cmd sid='ui_242' product='dev' /> : selon l’environnement d’utilisation du produit, vous pouvez ajuster les mesures de température en les augmentant ou en les diminuant d’une valeur constante. Par exemple, si la température mesurée est toujours supérieure de 0,1℃, définissez la valeur de correction de température sur -0,1.
+
+  * <Cmd sid='ui_017' product='dev' /> : si la caméra thermique est correctement connectée, la version du micrologiciel de cette caméra s’affiche.
+
+* Pour des performances optimales, il est recommandé d’utiliser les paramètres par défaut pour les sous-options de <Cmd sid='ui_331' product='dev' />. Les valeurs par défaut de chaque option sont les suivantes :
+
+  * <Cmd sid='ui_243' product='dev' /> : 100
+
+  * <Cmd sid='ui_296' product='dev' /> : 0.98
+
+  * <Cmd sid='ui_045' product='dev' /> : 30
+
+  * <Cmd sid='ui_046' product='dev' /> : 25
+
+  * <Cmd sid='ui_048' product='dev' /> : 50
+
+  * <Cmd sid='ui_047' product='dev' /> : 55
+
+   Lorsque le ROI est utilisé avec le paramètre par défaut, un guide jaune s’affiche dans la zone du ROI sur l’écran pendant l’authentification, comme illustré ci-dessous. Lorsque le visage de l’utilisateur est aligné dans cette zone pendant l’authentification, des mesures de température précises peuvent être effectuées. Lors de la modification manuelle des paramètres ou de l’utilisation d’un ROI dynamique, le guide jaune ne s’affiche pas.
+
+  <Columns>
+   <Column className='text--center'>
+   <Image src='/img/device/auth-static-roi.png' width={200} />
+
+   Si le ROI est défini sur la valeur par défaut
+
+  </Column>
+   <Column className='text--center'>
+   <Image src='/img/device/auth-dynamic-roi.png' width={200} />
+
+   Lors de la modification des paramètres du ROI ou de l’utilisation d’un ROI dynamique
+
+  </Column>
+   </Columns>
+
+* Les fonctions d’authentification par masque et de caméra d’imagerie thermique ne sont pas disponibles sur les appareils esclaves.
+
+* La caméra d’imagerie thermique prend en charge le TCM10-FSF2.
+
+:::
+
+<Include lang='ko'>
+
+<PageBreak />
+
+</Include>
+
+## Empreinte digitale <Badge only>FSF2-ODB</Badge> {/* #fingerprint */}
+
+Vous pouvez modifier les paramètres d’authentification par empreinte digitale.
+
+1. Appuyez sur <Image src='/img/common/ico-menu.svg' ico alone /> et authentifiez-vous avec des identifiants de niveau administrateur.
+
+2. Sélectionnez <Cmd sid='ui_256' product='dev' /> → <Cmd sid='ui_312' product='dev' />.
+
+3. Modifiez l’élément souhaité.
+
+   <Image src='/img/device/auth-fingerprint.png' width={300} />
+
+   * <Cmd sid='ui_149' product='dev' /> : Vous pouvez définir le niveau de sécurité pour l’authentification 1:N.
+
+   * <Cmd sid='ui_130' product='dev' />: Définissez le temps d’attente pour la correspondance des empreintes digitales. Si l’authentification n’est pas terminée dans le délai spécifié, elle échoue.
+
+   * <Cmd sid='ui_254' product='dev' />: L’image originale de l’empreinte digitale numérisée peut être affichée.
+
+   * <Cmd sid='ui_197' product='dev' />: Définissez la sensibilité du capteur de reconnaissance d’empreintes digitales. Augmentez la sensibilité pour obtenir des informations d’empreinte digitale plus précises.
+
+   * <Cmd sid='ui_003' product='dev' />: Définissez la vitesse d’authentification par empreinte digitale. Lorsque vous sélectionnez <Cmd sid='ui_275' product='dev' />, la vitesse d’authentification est définie en fonction du nombre total de modèles d’empreinte digitale enregistrés sur l’appareil.
+
+   * <Cmd sid='ui_342' product='dev' />: Définissez le format du modèle d’empreinte digitale. <Cmd sid='ui_057' product='dev' /> est défini par défaut. La modification du format du modèle rendra toutes les empreintes digitales enregistrées auparavant inutilisables ; soyez donc prudent lors de la modification.
+
+   * <Cmd sid='ui_198' product='dev' />: Réglez sur <Cmd sid='ui_277' product='dev' /> pour allumer le capteur d’empreinte digitale lorsqu’il détecte le doigt de l’utilisateur. Lorsque le paramètre est défini sur <Cmd sid='ui_362' product='dev' />, le capteur reste allumé même lorsqu’aucune empreinte digitale n’est en cours de numérisation.
+
+   * <Cmd sid='ui_249' product='dev' />: Définissez le niveau de détection des fausses empreintes digitales. Des niveaux plus élevés de détection des fausses empreintes digitales peuvent également augmenter le taux de rejet des empreintes digitales réelles.
+
+   * <Cmd sid='ui_116' product='dev' />: Évaluez la qualité des empreintes digitales numérisées afin d’enregistrer des informations d’empreinte digitale de haute qualité. Activer pour avertir l’utilisateur lorsque la qualité de l’empreinte digitale est faible, afin de l’aider à scanner correctement ses empreintes digitales.
+
+   * <Cmd sid='ui_118' product='dev' /> : Vérifier les doublons d’empreintes digitales lors de l’enrôlement.
+
+## T&A (gestion des temps et des présences)
+
+Vous pouvez définir la méthode d’enregistrement du mode T&A.
+
+1. Appuyez sur <Image src='/img/common/ico-menu.svg' ico alone /> et authentifiez-vous avec des identifiants de niveau administrateur.
+
+2. Sélectionnez <Cmd sid='ui_256' product='dev' /> → <Cmd sid='ui_079' product='dev' />.
+
+3. Modifiez l’élément souhaité.
+
+   <Image src='/img/device/auth-tna.png' width={300} />
+
+   * <Cmd sid='ui_083_list' product='dev' /> : Définissez comment utiliser le mode de pointage.
+
+   * <Cmd sid='ui_086' product='dev' /> : Enregistrez les événements T&A. Pour enregistrer des événements de pointage, sélectionnez <Cmd sid='ui_086' product='dev' /> → <Image src='/img/common/ico-add2.svg' ico alone /> puis définissez l’icône à afficher à l’écran, le nom de l’événement T&A et l’horaire.
+
+   * <Cmd sid='ui_082' product='dev' /> : Définissez de sorte que l’utilisateur doive sélectionner un événement T&A lors de l’authentification. Disponible lorsque <Cmd sid='ui_083_list' product='dev' /> est défini sur <Cmd sid='ui_199' product='dev' />.
+
+   * <Cmd sid='ui_081' product='dev' /> : Définissez de sorte que seul un événement T&A sélectionné par l’administrateur soit utilisé. Disponible lorsque <Cmd sid='ui_083_list' product='dev' /> est défini sur <Cmd sid='ui_071' product='dev' />.
+
+   * <Cmd sid='ui_279' product='dev' /> : Définissez si vous souhaitez utiliser le code de tâche.
+
+## Option d’affichage du résultat d’authentification
+
+Vous pouvez définir l’option d’affichage du résultat d’authentification.
+
+1. Appuyez sur <Image src='/img/common/ico-menu.svg' ico alone /> et authentifiez-vous avec des identifiants de niveau administrateur.
+
+2. Sélectionnez <Cmd sid='ui_256' product='dev' />.
+
+3. Définissez les éléments souhaités dans <Cmd sid='ui_259' product='dev' />.
+
+   <Image src='/img/device/auth-result-display-option.png' width={300} />
+
+   * <Cmd sid='ui_169' product='dev' />: Vous pouvez sélectionner la manière dont l’ID utilisateur s’affiche sur l’écran de résultat d’authentification de l’appareil.
+
+     * <Cmd sid='ui_307' product='dev' />: Affiche l’intégralité de l’ID utilisateur.
+
+     * <Cmd sid='ui_316' product='dev' />: Affiche uniquement la première lettre de l’ID utilisateur.
+
+     * <Cmd sid='ui_357' product='dev' />: N’affiche pas l’ID utilisateur.
+
+   * <Cmd sid='ui_177' product='dev' />: Vous pouvez sélectionner la manière dont le nom d’utilisateur s’affiche sur l’écran de résultat d’authentification de l’appareil.
+
+     * <Cmd sid='ui_307' product='dev' /> : Affiche le nom d’utilisateur complet.
+
+     * <Cmd sid='ui_316' product='dev' /> : Affiche uniquement la première lettre du nom d’utilisateur.
+
+     * <Cmd sid='ui_357' product='dev' /> : N’affiche pas le nom d’utilisateur.

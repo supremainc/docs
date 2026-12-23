@@ -1,0 +1,37 @@
+### Paramètres de détection de personnes (facultatif)
+
+Dans la section <Cmd sid='detection' product='cam' />, sélectionnez la zone dans laquelle la caméra détecte les personnes. Réduisez la zone de détection si nécessaire afin de limiter les fausses détections dans des zones non pertinentes (extrémités de couloir, fenêtres, surfaces réfléchissantes, etc.).
+
+* <Cmd sid='all_area' product='cam' /> : Par défaut. Détecte les personnes sur l’ensemble de l’écran. Disponible, que des zones de visage soient définies ou non.
+
+* <Cmd sid='designated_area' product='cam' /> : Détecte les personnes uniquement dans la zone que vous spécifiez. Disponible uniquement lorsqu’aucune zone de visage n’est définie. Définissez au moins une ligne virtuelle. Cliquez sur <Cmd sid='add_button' product='cam' /> pour en ajouter jusqu’à 10. Un cadre violet apparaît dans la vue en direct ; faites glisser ses coins ou ses points à l’aide de la souris pour l’ajuster à la forme souhaitée. Faites glisser le centre pour déplacer la ligne.
+
+  <Include pages='configure-people-tracking'><ProdImg src='/img/cam-server/ai-analysis-events-add-people-tracking-settings-detection-area.png' /></Include>
+
+  <Include pages='configure-intrusion'><ProdImg src='/img/cam-server/ai-analysis-events-add-intrusion-settings-detect-area.png' /></Include>
+
+  <Include pages='configure-line-crossing'><ProdImg src='/img/cam-server/ai-analysis-events-add-line-crossing-settings-detect-area.png' /></Include>
+
+  <Include pages='configure-counting-people'><ProdImg src='/img/cam-server/ai-analysis-events-add-counting-people-settings-detect-area.png' /></Include>
+
+  <Include pages='configure-access-control'><ProdImg src='/img/cam-server/ai-analysis-events-access-control-settings-detect-area.png' /></Include>
+
+  * <Cmd sid='name' product='cam' /> : Modifiez le nom de la zone de détection de personnes.
+
+* <Cmd sid='face_area_only' product='cam' /> : Détecte les personnes uniquement dans la zone de visage. Disponible uniquement lorsqu’une zone de visage est définie.
+
+:::info
+
+* L’ajout d’une zone de visage alors que <Cmd sid='designated_area' product='cam' /> est sélectionné ouvre la fenêtre contextuelle <Cmd sid='notice' product='cam' />. Cliquez sur <Cmd sid='ok' product='cam' /> pour effacer la zone de détection spécifiée et passer à <Cmd sid='face_area_only' product='cam' />.
+
+* La suppression de toutes les zones de visage alors que <Cmd sid='face_area_only' product='cam' /> est sélectionné bascule automatiquement vers <Cmd sid='all_area' product='cam' />.
+
+* Dans les paramètres de la caméra, lorsque vous utilisez l’option <Cmd sid='adaptive_ae_mode' product='cam' />, limitez la plage à <Cmd sid='designated_area' product='cam' /> ou <Cmd sid='face_area_only' product='cam' />. Tenez les écrans, photos ou affiches comportant des visages à l’écart de la zone de détection.
+
+* Cliquez sur <IcCamReset title='reset' /> pour réinitialiser la forme et la taille de la zone de détection de personnes.
+
+* Cliquez sur <IcCamTrash title='delete' /> pour supprimer la zone de détection de personnes ajoutée.
+
+* La version du firmware 1.1.0 ou ultérieure prend en charge cette fonctionnalité.
+
+:::

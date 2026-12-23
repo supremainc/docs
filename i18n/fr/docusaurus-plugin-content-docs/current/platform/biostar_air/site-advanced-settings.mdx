@@ -1,0 +1,50 @@
+---
+id: site-advanced-settings
+title: Paramètres avancés
+description: Utilisez les paramètres avancés du site BioStar Air pour configurer le système afin de répondre aux besoins de votre organisation. Vous pouvez configurer diverses options, notamment le fuseau horaire, la gestion des temps et des présences, l’authentification mobile et la compatibilité des lecteurs.
+keywords:
+  - Paramètres avancés
+  - configurer
+---
+
+Configurez des options avancées pour optimiser BioStar Air en fonction de l’environnement de travail de votre organisation. Définissez le fuseau horaire et l’heure d’été, activez la gestion des temps et des présences, et ajustez les méthodes d’authentification mobile ainsi que le mode d’affichage des journaux d’événements.
+
+Cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="site_submenu" product="air" /> dans la barre latérale gauche. Utilisez l’onglet <Cmd sid='site_setting_tab_setting' product='air' /> pour configurer les paramètres du site.
+
+<Image src='/img/air/bsair-settings-site-setting.png' />
+
+* <Cmd sid='site_profile_input4' product='air' />: Modifiez le fuseau horaire à tout moment. Le système enregistre les journaux et les événements en fonction du fuseau horaire configuré. Pour plus d’informations, consultez <DocLink docId='platform/biostar_air/daylight-saving-time' />.
+
+  * <Cmd sid='device_field_dst_usage' product='air' />: Activez ou désactivez l’heure d’été pour des régions spécifiques.
+
+* <Cmd sid='site_profile_input8' product='air' />: Activez la fonctionnalité de gestion des temps et des présences (T&A). Après avoir activé la fonctionnalité T&A, cliquez sur <Cmd sid='tna_setting' product='air' /> pour configurer les paramètres détaillés. Pour plus d’informations, consultez <DocLink docId='platform/biostar_air/configuring-ta' />.
+
+* <Cmd sid='tna_report' product='air' />: Générez des rapports de gestion des temps et des présences (T&A). Après avoir activé la fonctionnalité de rapport, cliquez sur <Cmd sid='tna_setting' product='air' /> pour configurer les conditions du rapport. Pour plus d’informations, consultez <DocLink docId='platform/biostar_air/reports-time-attendance-reports' />.
+
+* <Cmd sid='site_profile_input7' product='air' />: Activez la fonctionnalité Long Touch pour ouvrir des portes à distance.
+
+* <Cmd sid='site_setting_ble_background' product='air' />: Autorisez les cartes mobiles lorsque l’application Suprema Pass s’exécute en mode arrière-plan. Une fois activée, les utilisateurs peuvent ouvrir une porte sans lancer l’application.
+
+* <Cmd sid='display_face_preview_setting' product='air' />: Affichez un aperçu du visage lors de l’émission d’identifiants faciaux.
+
+* <Cmd sid='site_profile_input5' product='air' />: Définissez le mode d’affichage des heures dans le journal d’événements.
+
+  * <Cmd sid='event_log_time_display_setting1' product='air' />: Affichez les journaux d’événements en fonction du fuseau horaire de chaque appareil.
+
+  * <Cmd sid='event_log_time_display_setting2' product='air' />: Affichez les journaux selon le fuseau horaire du site. Utile lorsque tous les appareils se trouvent au même endroit. Consultez l’option <Cmd sid='site_profile_input4' product='air' />.
+
+* <Cmd sid='new_setting_label_msb' product='air' />: Configurez la manière dont les données de carte sont transmises lors de l’utilisation d’Airfob Patch avec des lecteurs tiers.
+
+   :::note
+
+   Ce paramètre s’applique uniquement aux appareils Patch et peut être ajusté pour correspondre au type d’appareil tiers auquel le Patch est connecté.
+
+   :::
+
+* <Cmd sid='validity_period_label' product='air' />: Définissez la période de validité par défaut des identifiants mobiles.
+
+   :::note
+
+   Les administrateurs peuvent définir une date d’expiration distincte pour les identifiants de chaque utilisateur. Pour plus d’informations, consultez <DocLink docId='platform/biostar_air/adding-individual-users#setting-access-levels-and-validity' />.
+
+   :::

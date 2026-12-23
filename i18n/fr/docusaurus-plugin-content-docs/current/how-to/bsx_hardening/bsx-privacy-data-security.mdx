@@ -1,0 +1,95 @@
+---
+id: bsx-privacy-data-security
+title: Sécurité des données personnelles
+description: Explique comment protéger les données personnelles et les informations biométriques dans BioStar X grâce au chiffrement de la base de données et à une conservation minimale des données biométriques.
+---
+
+BioStar X stocke les identifiants utilisateur, les gabarits biométriques et des informations permettant d’identifier une personne. Sans chiffrement de la base de données, une violation expose ces informations en clair, entraînant un vol d’identité, une responsabilité juridique et des non-conformités réglementaires. Ce document explique comment activer le chiffrement de la base de données des informations personnelles et minimiser le stockage d’images biométriques afin de protéger les données sensibles.
+
+## Chiffrer les données personnelles dans la base de données
+
+Activez <Cmd sid='setting.sever.secure.comm.encrypt.db' product='2' /> pour vous assurer que toutes les informations sensibles sur les utilisateurs et les identifiants sont stockées sous forme chiffrée.
+
+### Périmètre des données chiffrées
+
+Lorsque <Cmd sid='setting.sever.secure.comm.encrypt.db' product='2' /> est activé, les éléments suivants sont chiffrés au repos :
+
+* Images de profil
+
+* Identifiant utilisateur, nom, numéro de téléphone, IP de l’utilisateur, adresses e-mail
+
+* Identifiant de connexion et mot de passe de connexion
+
+* Gabarits faciaux, gabarits d’empreintes digitales
+
+* ID de carte, clés de disposition de carte à puce
+
+* Informations personnalisées pour les utilisateurs et les visiteurs
+
+* Fichiers journaux d’images
+
+### Clé de chiffrement des données personnelles
+
+* La clé devient configurable une fois que <Cmd sid='setting.sever.secure.comm.encrypt.db' product='2' /> est défini sur <Cmd sid='common.use' product='2' />.
+
+* La clé doit comporter **32 caractères**, avec des lettres, des chiffres et des symboles.
+
+* La modification de la clé déclenche le rechiffrement de toutes les données existantes.
+
+:::note
+
+**Bonne pratique**
+
+Générez la clé à l’aide d’un **générateur aléatoire sécurisé**. Conservez-la dans un **coffre-fort de mots de passe**. Effectuez une rotation périodique (p. ex. une fois par an) ou immédiatement si une compromission est suspectée.
+
+:::
+
+### Étape par étape
+
+1. Connectez-vous à BioStar X avec un compte administrateur.
+
+2. Accédez à <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.systemSecurity' product='2' />.
+
+3. Définissez <Cmd sid='setting.sever.secure.comm.encrypt.db' product='2' /> sur <Cmd sid='common.use' product='2' />.
+
+4. Si nécessaire, cliquez sur <Cmd sid='setting.server.secure.comm.key_change' product='2' /> sous <Cmd sid='setting.server.secure.comm.encryption_key_db' product='2' />, puis saisissez une nouvelle clé de chiffrement de **32 caractères**.
+
+:::caution
+
+Le changement de la clé de chiffrement entraîne le **rechiffrement de toutes les données personnelles existantes**. Planifiez l’opération pendant les fenêtres de maintenance. La perte de la clé de chiffrement peut rendre les données chiffrées irrécupérables.
+
+:::
+
+## Stocker l’image du visage
+
+Désactivez  <Cmd sid="settings.expertSettings.detail.storeVisualFaceImageOptionLabel" product='2' /> sauf s’il existe une exigence opérationnelle stricte de conserver des images faciales réelles.
+
+* **Gabarits** vs **Images** : les gabarits sont des représentations mathématiques des données biométriques et sont plus difficiles à reconstituer sous la forme d’un visage reconnaissable.
+
+* De nombreuses réglementations en matière de confidentialité (RGPD, PDPA, etc.) considèrent les images biométriques comme des données hautement sensibles.
+
+* Stocker des images sans nécessité augmente le risque juridique et la surface d’attaque.
+
+### Étape par étape
+
+1. Accédez à <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.server.root' /> → <Cmd sid="common.server" product='2' />.
+
+2. Définissez <Cmd sid="settings.expertSettings.enableOptionLabel" product='2' /> sur <Cmd sid="common.use" product='2' />.
+
+3. Sous <Cmd sid="settings.expertSettings.detail.title" product='2' />, configurez <Cmd sid="settings.expertSettings.detail.storeVisualFaceImageOptionLabel" product='2' />.
+
+   * Par défaut : <Cmd sid="common.use" product='2' />
+
+   * Recommandé : <Cmd sid="common.notUse" product='2' />
+
+:::note
+
+**Bonne pratique**
+
+* Ne conservez que des **gabarits**, et non des images, pour l’authentification biométrique.
+
+* Si des images sont requises à des fins d’audit : stockez-les dans un **référentiel sécurisé distinct** avec des contrôles d’accès stricts et des **durées de conservation courtes** (30–60 jours).
+
+* Après les mises à niveau, vérifiez régulièrement les paramètres afin de vous assurer que la valeur n’est pas revenue à la valeur par défaut.
+
+:::

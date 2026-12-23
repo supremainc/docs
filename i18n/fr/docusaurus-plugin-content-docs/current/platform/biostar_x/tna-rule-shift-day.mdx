@@ -1,0 +1,96 @@
+---
+id: tna-rule-shift-day
+title: Configurer les postes
+description: Créez un poste en appliquant différents codes de temps en fonction de l'heure au sein d'une période de 24 heures.
+keywords:
+  - Heures de travail
+  - Quart (Shift)
+---
+
+Créez un poste en appliquant différents codes de temps en fonction de l'heure au sein d'une période de 24 heures. Sélectionnez des postes fixes, flexibles ou flottants, puis définissez l'heure de début de la journée et les règles d'arrondi du temps.
+
+## <Cmd sid='shift.addShift' product='2' className='bold' />
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.tna' />.
+
+2. Cliquez sur <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.shift' product='2' /> dans la barre latérale gauche.
+
+3. Cliquez sur <Cmd sid='shift.addShift' product='2' />.
+
+   <Image src='/img/biostarx-tna-shift-day.png' />
+
+4. Lorsque l'écran <Cmd sid='shift.addShift' product='2' /> s'affiche, renseignez chaque champ.
+
+:::info
+
+* Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+* Pour ajouter ensuite un modèle de planning, cliquez sur <Cmd sid='payCode.applyAndAddShift' product='2' />.
+
+* Pour ajouter un autre <Cmd sid='tab.shift' product='2' /> après avoir enregistré les paramètres, cliquez sur <Cmd sid='ta.apply_add_another' product='2' />.
+
+:::
+
+## Options du planning
+
+Selon le type de poste, vous pouvez sélectionner <Cmd sid='shift.type.fixed' product='2' />, <Cmd sid='shift.type.flexible' product='2' /> ou <Cmd sid='shift.type.floating' product='2' />. Les options de configuration peuvent varier selon le type de poste sélectionné.
+
+### <Cmd sid='shift.type.fixed' product='2' className='normal' />
+
+Un poste dans lequel l'employé pointe à l'entrée et à la sortie à des heures fixes. Saisissez le nom et la description de <Cmd sid='tab.shift' product='2' className='normal' />, puis définissez <Cmd sid='form.type' product='2' /> sur <Cmd sid='shift.type.fixed' product='2' />.
+
+<Image src='/img/biostarx-tna-shift-day-adding-fixed.png' />
+
+import Shift from '../../common/_tna-rule-shift-settings.mdx';
+
+<Shift type='fixed' />
+
+:::info
+
+* Un seul code de temps défini sur <Cmd sid='payCode.countAsAttendance' product='2' /> est autorisé dans <Cmd sid='tab.shift' product='2' className='normal' />.
+
+* Pour un code de temps défini sur <Cmd sid='payCode.accumulateTowardOvertime' product='2' />, vous pouvez définir <Cmd sid='shift.startTime' product='2' />, <Cmd sid='shift.endTime' product='2' />, <Cmd sid='shift.minDuration' product='2' /> et <Cmd sid='shift.rounding' product='2' />.
+
+:::
+
+### Poste flexible
+
+Un poste qui définit les heures de travail quotidiennes et ajuste de manière flexible les heures de pointage d'entrée et de sortie en fonction de l'heure de début de la journée. Saisissez le nom et la description de <Cmd sid='tab.shift' product='2' className='normal' />, puis définissez <Cmd sid='form.type' product='2' /> sur <Cmd sid='shift.type.flexible' product='2' />.
+
+<Image src='/img/biostarx-tna-shift-day-adding-flexible.png' />
+
+<Shift type='flexible' />
+
+:::info
+
+Vous ne pouvez pas ajouter de code de temps défini sur <Cmd sid='payCode.accumulateTowardOvertime' product='2' />.
+
+:::
+
+### Poste flottant
+
+Un poste qui vous permet de définir librement les heures de pointage d'entrée et de sortie. Saisissez le nom et la description de <Cmd sid='tab.shift' product='2' className='normal' />, puis définissez <Cmd sid='form.type' product='2' /> sur <Cmd sid='shift.type.floating' product='2' />.
+
+<Image src='/img/biostarx-tna-shift-day-adding-floating.png' />
+
+<Shift type='floating' />
+
+:::info
+
+* Un poste peut comporter jusqu'à cinq créneaux horaires. Cliquez sur <Cmd sid='button.addplus' product='2' /> pour ajouter un créneau horaire.
+
+* Lors de la configuration des absences, sélectionnez l'option <Cmd sid='shift.timeSegmentSet.default' product='2' />. Dans <Cmd sid='shift.timeSegmentSet.default' product='2' />, sélectionnez l'un des créneaux horaires qui composent le poste.
+
+  <Image src='/img/biostarx-tna-shift-day-adding-floating-timesegment.png' />
+
+* Pour un code de temps défini sur <Cmd sid='payCode.accumulateTowardOvertime' product='2' />, vous pouvez définir <Cmd sid='shift.startTime' product='2' />, <Cmd sid='shift.endTime' product='2' />, <Cmd sid='shift.minDuration' product='2' /> et <Cmd sid='shift.rounding' product='2' />.
+
+:::
+
+<NextStep>
+<NextItem to='tna-rule-shift-schedule'>
+
+Vous pouvez créer un modèle de planning basé sur le quart de travail configuré. Vous pouvez créer des modèles de planning par semaine ou par jour.
+
+</NextItem>
+</NextStep>

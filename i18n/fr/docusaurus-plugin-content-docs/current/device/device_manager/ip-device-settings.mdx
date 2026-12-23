@@ -1,0 +1,220 @@
+---
+id: ip-device-settings
+title: Configurer l’appareil IP
+description: Vous pouvez modifier les paramètres de l’appareil IP.
+keywords:
+  - Appareil IP
+  - Réseau
+  - Serveur
+  - RS-485
+  - Autres
+  - DEL/Buzzer
+  - Paramètres de l’appareil
+  - Connexion de l'appareil
+  - Mise à jour du micrologiciel
+  - Redémarrer l’appareil
+  - Initialiser les paramètres
+  - Modifier le mot de passe
+---
+
+Vous pouvez modifier les paramètres de l’appareil IP. Vous pouvez modifier les paramètres plus rapidement et plus facilement que via le programme de gestion sur un PC ou en utilisant des cartes de commande.
+
+:::info
+
+Certains paramètres peuvent ne pas être appliqués si la version du firmware de l’appareil est trop ancienne. Pour appliquer tous les paramètres, reportez-vous à [Mettre à niveau le micrologiciel de l’appareil](#device-firmware-upgrade) et mettez à niveau le micrologiciel.
+
+:::
+
+## Modifier les paramètres de l’appareil
+
+Vous pouvez modifier les paramètres réseau, serveur, RS-485, LED et buzzer, ainsi que d’autres paramètres de l’appareil.
+
+:::info
+
+Les appareils biométriques ne prennent en charge que les paramètres réseau et serveur.
+
+:::
+
+1. Activez le Bluetooth sur votre appareil mobile et lancez Suprema Device Manager.
+
+2. Sélectionnez l’appareil IP sur l’écran principal.
+
+3. Vérifiez l’ID de l’appareil pour le sélectionner dans la liste des appareils pouvant être connectés, ou rapprochez l’appareil mobile de l’appareil pour vous connecter.
+
+4. Après avoir défini le mot de passe de l’appareil, appuyez sur <Cmd sid='ui_367' product='dev' />. Appuyez sur <Image src='/img/common/ico-password.svg' ico alone /> pour afficher le mot de passe saisi.
+
+   :::info
+
+   * Le mot de passe de l’appareil peut comporter entre 6 et 32 caractères.
+
+   * Veillez à ne pas perdre le mot de passe de l’appareil. Si vous perdez le mot de passe de l’appareil, vous devez initialiser l’appareil pour vous y connecter.
+
+   :::
+
+5. Après avoir défini chaque élément, appuyez sur <Cmd sid='ui_288' product='dev' /> pour enregistrer.
+
+### Paramètres réseau
+
+<Image src='/img/device/ip-device-network.png' width={250} />
+
+* <Cmd sid='ui_355' product='dev' />: Saisissez le port que l’appareil utilisera.
+
+* <Cmd sid='ui_012' product='dev' />: Activez cette option pour permettre à l’appareil d’utiliser une IP dynamique. Si vous activez cette option, vous ne pouvez pas saisir manuellement les informations réseau.
+
+* <Cmd sid='ui_029' product='dev' />, <Cmd sid='ui_068' product='dev' />, <Cmd sid='ui_191' product='dev' />: Saisissez les informations réseau de l’appareil.
+
+* <Cmd sid='ui_013' product='dev' />: Saisissez l’adresse du serveur DNS.
+
+### Serveur
+
+<Image src='/img/device/ip-device-server.png' width={250} />
+
+* <Cmd sid='ui_188' product='dev' />: Vous pouvez définir la méthode de communication avec le serveur. Pour rechercher l’appareil et s’y connecter depuis le serveur, sélectionnez <Cmd sid='ui_181' product='dev' />. Pour définir les informations du serveur afin de connecter l’appareil, sélectionnez <Cmd sid='ui_281' product='dev' />.
+
+* <Cmd sid='ui_182' product='dev' />: Saisissez l’adresse IP du serveur.
+
+* <Cmd sid='ui_183' product='dev' />: Saisissez l’adresse de domaine du serveur.
+
+* <Cmd sid='ui_189' product='dev' />: Saisissez le port du serveur.
+
+### RS-485
+
+<Image src='/img/device/ip-device-rs485.png' width={250} />
+
+* <Cmd sid='ui_050' product='dev' />: Définissez le mode RS-485.
+
+* <Cmd sid='ui_298' product='dev' /> : Définissez la vitesse de transmission RS-485.
+
+### Autres
+
+<Image src='/img/device/ip-device-others.png' width={250} />
+
+* <Cmd sid='ui_132' product='dev' />: Vous pouvez vérifier l’état d’utilisation de la mémoire.
+
+* <Cmd sid='ui_150' product='dev' />: En cas d’événement de sabotage sur l’appareil, il peut être configuré pour supprimer toutes les informations utilisateur stockées, les journaux et les clés de sécurité. Pour utiliser la fonction anti-sabotage de sécurité, activez-la.
+
+### DEL / buzzer
+
+<Image src='/img/device/device-manager-led-buzzer.png' width={250} />
+
+* <Cmd sid='ui_272' product='dev' />: Vous pouvez définir les couleurs affichées sur la DEL de l’appareil pendant le fonctionnement normal.
+
+* <Cmd sid='ui_325' product='dev' />: Vous pouvez définir la couleur affichée sur la DEL de l’appareil et le nombre de bips du buzzer lors de la lecture d’une carte.
+
+* <Cmd sid='ui_262' product='dev' />: Vous pouvez définir la couleur affichée sur la DEL de l’appareil et le nombre de bips du buzzer en cas d’authentification réussie.
+
+* <Cmd sid='ui_263' product='dev' />: Vous pouvez définir la couleur affichée sur la DEL de l’appareil et le nombre de bips du buzzer en cas d’échec de l’authentification.
+
+:::info
+
+* La DEL peut être configurée pour afficher au maximum trois couleurs dans des motifs alternés. Appuyez sur l’emplacement pour choisir une couleur.
+
+* La sélection de <Image src='/img/common/ico-cancel2.svg' ico alone /> ignore la séquence de couleurs pour cet emplacement et affiche la couleur définie pour l’emplacement suivant.
+
+:::
+
+## Connecter l’appareil {/* #connect-device */}
+
+Vous pouvez rechercher des appareils IP installés à proximité et vous y connecter. Lorsque vous êtes connecté à Suprema Device Manager, vous pouvez mettre à niveau le micrologiciel de l’appareil, redémarrer l’appareil, initialiser les paramètres, initialiser les paramètres de l’appareil à l’exception des paramètres réseau, modifier le mot de passe administrateur et utiliser diverses fonctionnalités.
+
+1. Activez le Bluetooth sur votre appareil mobile et lancez Suprema Device Manager.
+
+2. Sélectionnez l’appareil IP sur l’écran principal. Une liste des appareils pouvant être connectés s’affiche.
+
+   <Image src='/img/device/ip-device-connect.png' width={250} />
+
+3. Sélectionnez un appareil en vérifiant l’ID de l’appareil dans la liste des appareils, ou approchez votre appareil mobile de l’appareil pour vous connecter.
+
+4. Saisissez le mot de passe de connexion. Appuyez sur <Image src='/img/common/ico-password.svg' ico alone /> pour afficher le mot de passe saisi.
+
+5. Appuyez sur <Cmd sid='ui_367' product='dev' /> pour terminer la connexion à l’appareil.
+
+:::info
+
+<Cmd sid='ui_291' product='dev' />: En haut de l’écran de la liste des appareils, appuyez sur <IcFilter/> pour n’afficher dans la liste que les appareils souhaités.
+
+:::
+
+## Mettre à niveau le firmware de l’appareil {/* #device-firmware-upgrade */}
+
+Vous pouvez facilement mettre à jour le firmware de l’appareil.
+
+:::info
+
+* Pour mettre à jour le firmware, vous devez télécharger le fichier de firmware sur votre appareil mobile. Le dernier firmware peut être téléchargé depuis le [Centre de téléchargement Suprema](https://download.supremainc.com/).
+
+* Pendant la mise à jour du firmware, maintenez une distance inférieure à 1 m entre l’appareil et l’appareil mobile.
+
+* Seuls XPass 2 et XPass 2 V2 prennent en charge la fonctionnalité de mise à niveau du firmware.
+
+:::
+
+1. Reportez-vous à [Connecter l’appareil](#connect-device) pour connecter l’appareil afin de mettre à niveau le micrologiciel.
+
+2. Appuyez sur <Image src='/img/common/ico-option.svg' ico alone /> → <Cmd sid='ui_018' product='dev' />.
+
+   <Image src='/img/device/ip-device-fwupgrade.png' width={250} />
+
+3. Sélectionnez le firmware à l’emplacement où le fichier de firmware est enregistré. La mise à jour du firmware est en cours.
+
+4. Appuyez sur <Cmd sid='ui_367' product='dev' /> pour terminer la mise à jour du firmware.
+
+## Redémarrer l’appareil
+
+Vous pouvez redémarrer l’appareil.
+
+1. Reportez-vous à [Connecter l’appareil](#connect-device) pour connecter l’appareil afin de le redémarrer.
+
+2. Appuyez sur <Image src='/img/common/ico-option.svg' ico alone /> → <Cmd sid='ui_287' product='dev' />.
+
+   <Image src='/img/device/ip-device-restart.png' width={250} />
+
+3. Lorsque vous redémarrez l’appareil, la connexion de communication BLE avec l’appareil mobile est interrompue. Pour vous reconnecter automatiquement, activez la fonction <Cmd sid='ui_276' product='dev' />. Pour obtenir des instructions de configuration détaillées, reportez-vous à [Configuration des paramètres de l’application](initial-setup#app-settings).
+
+## Initialiser les paramètres
+
+Vous pouvez initialiser les paramètres de l’appareil.
+
+1. Reportez-vous à [Connecter l’appareil](#connect-device) pour connecter l’appareil afin d’initialiser les paramètres.
+
+2. Appuyez sur <Image src='/img/common/ico-option.svg' ico alone /> → <Cmd sid='ui_195' product='dev' />.
+
+   <Image src='/img/device/ip-device-restore-default.png' width={250} />
+
+3. Si l’appareil est initialisé, tous les paramètres sont rétablis à leurs valeurs par défaut. Appuyez sur <Cmd sid='ui_367' product='dev' /> pour continuer.
+
+## Initialiser les paramètres de l’appareil à l’exception du réseau
+
+Vous pouvez initialiser les paramètres de l’appareil à l’exception des paramètres réseau.
+
+1. Reportez-vous à [Connecter l’appareil](#connect-device) pour connecter l’appareil afin d’initialiser les paramètres de l’appareil à l’exception des paramètres réseau.
+
+2. Appuyez sur <Image src='/img/common/ico-option.svg' ico alone /> → <Cmd sid='ui_105' product='dev' />.
+
+   <Image src='/img/device/ip-device-restore-default-network.png' width={250} />
+
+3. Si vous initialisez les paramètres de l’appareil à l’exception du réseau, tous les paramètres autres que le réseau seront initialisés. Appuyez sur <Cmd sid='ui_367' product='dev' /> pour continuer.
+
+## Modifier le mot de passe de l’appareil
+
+Vous pouvez modifier le mot de passe de l’appareil.
+
+1. Reportez-vous à [Connecter l’appareil](#connect-device) pour connecter l’appareil afin de modifier le mot de passe.
+
+2. Appuyez sur <Image src='/img/common/ico-option.svg' ico alone /> → <Cmd sid='ui_156' product='dev' />.
+
+   <Image src='/img/device/ip-device-change-password.png' width={250} />
+
+3. Saisissez le mot de passe actuel et le nouveau mot de passe que vous allez utiliser.
+
+   <Image src='/img/device/device-manager-change-password.png' width={250} />
+
+4. Appuyez sur <Cmd sid='ui_367' product='dev' /> pour terminer la modification du mot de passe.
+
+:::info
+
+* Le mot de passe de l’appareil peut comporter entre 6 et 32 caractères.
+
+* Veillez à ne pas perdre le mot de passe de l’appareil. Si vous perdez le mot de passe de l’appareil, vous devez initialiser l’appareil pour vous y connecter.
+
+:::

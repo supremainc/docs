@@ -1,0 +1,178 @@
+---
+id: customizing-email-templates
+title: Personnaliser les modèles d’e-mail
+description: Ce guide explique comment créer et personnaliser des modèles d’e-mail à l’image de votre marque pour les invitations, l’activation et les notifications dans BioStar Air, en utilisant des logos, du contenu personnalisé et la prise en charge multilingue.
+keywords:
+  - Modèle d'e-mail
+  - personnalisation
+---
+
+Utilisez la fonctionnalité de modèles d’e-mail pour personnaliser les e-mails envoyés aux utilisateurs du site afin qu’ils reflètent la marque et les messages de votre entreprise. Les modèles d’e-mail incluent les invitations, les e-mails d’activation et d’autres notifications.
+
+:::tip
+
+Regardez la vidéo suivante pour apprendre à configurer les modèles d’e-mail.
+
+<YouTube className='fit--content' videoId="xmgpp6xMBuE" />
+
+:::
+
+## Ajouter des modèles d’e-mail {/* #addEmailTemplate */}
+
+1. Cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="email_templates.email_template_menu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur <Cmd sid="email_templates.add_template_btn" product="air" /> en haut à droite de l’écran.
+
+   <Image src='/img/air/bsair-settings-email.png' />
+
+3. Lorsque le volet <Cmd sid="email_templates.add_email_template" product="air" /> s’affiche, renseignez chaque élément. Sélectionnez l’onglet <Cmd sid="user_text" product="air" /> ou <Cmd sid="admin_text" product="air" /> pour configurer les modèles d’e-mail pour les utilisateurs ou les administrateurs.
+
+:::info
+
+Créez des modèles d’e-mail distincts pour chaque langue. Sélectionnez la langue dans <Cmd sid="user_form_input3" product="air" />. Les langues prises en charge sont les suivantes :
+
+> English, 한국어, 日本語, Nederlands, Español, Português
+
+D’autres langues seront prises en charge.
+
+:::
+
+### <Cmd sid='user_text' product='air' className='normal' /> {/* #user */}
+
+Personnalisez les modèles d’e-mail envoyés aux utilisateurs.
+
+<Image src='/img/air/bsair-settings-email-add-user.png' />
+
+* <Cmd sid="email_templates.email_type" product="air" /> : Sélectionnez le type de modèle d’e-mail à créer. Les options disponibles sont les suivantes :
+
+  * <Cmd sid="email_templates.activate_user" product="air" /> : Généralement utilisé comme invitation à télécharger une carte mobile.
+
+  * <Cmd sid="email_templates.reactivate_user" product="air" /> : Envoie à l’utilisateur une notification indiquant que la carte mobile a été réactivée.
+
+  * <Cmd sid="email_templates.reissue_user" product="air" /> : Utilisé lors de l’émission d’une nouvelle carte mobile.
+
+  * <Cmd sid="email_templates.delete_user" product="air" /> : Envoie à l’utilisateur une notification concernant la suppression de la carte.
+
+  * <Cmd sid="email_templates.suspend_user" product="air" /> : Notifie l’utilisateur que la carte a été suspendue.
+
+  * <Cmd sid="email_templates.upload_user_face" product="air" /> : Utilisé pour demander à l’utilisateur de téléverser une photo du visage.
+
+* <Cmd sid="email_templates.card_type" product="air" /> : Peut être sélectionné pour les types d’e-mail qui autorisent le téléchargement de cartes mobiles, tels que <Cmd sid="email_templates.activate_user" product="air" /> et <Cmd sid="email_templates.reissue_user" product="air" />.
+
+  * <Cmd sid='user_card_type_mobile' product='air' />
+
+  * <Cmd sid='user_card_type_web_qr' product='air' />
+
+  * <Cmd sid='user_card_type_web_link' product='air' />
+
+   :::note
+
+   Pour plus d’informations sur les types d’identifiants, voir <DocLink docId='platform/biostar_air/user-card-types' />.
+
+   :::
+
+### <Cmd sid='admin_text' product='air' className='normal' /> {/* #admin */}
+
+Personnalisez les modèles d’e-mail envoyés aux administrateurs.
+
+<Image src='/img/air/bsair-settings-email-add-admin.png' />
+
+<Cmd sid="email_templates.email_type" product="air" /> : Sélectionnez le type de modèle d’e-mail à créer. Les options disponibles sont les suivantes :
+
+* <Cmd sid="email_templates.alert_event_log_admin" product="air" /> : Envoie aux administrateurs des notifications concernant les événements survenant sur le site.
+
+* <Cmd sid="email_templates.alert_system_admin" product="air" /> : Envoie des alertes système aux administrateurs.
+
+* <Cmd sid="email_templates.alert_report_admin" product="air" /> : Envoie aux administrateurs un lien de téléchargement après la génération d’un rapport.
+
+### <Cmd sid='email_templates.email_styles' product='air' className='normal' /> {/* #emailStyles */}
+
+Personnalisez le logo et le contenu des e-mails. Visualisez les modifications en temps réel dans <Cmd sid="email_templates.preview" product="air" />.
+
+<Image src='/img/air/bsair-settings-email-add-style.png' />
+
+* <Cmd sid="email_templates.logo_image" product="air" /> : Téléversez l’image du logo à afficher dans l’e-mail.
+
+   :::note
+
+  * Types de fichiers : JPG, JPEG, PNG
+
+  * Résolution minimale : 200 x 60
+
+  * Taille du fichier : 1 Mo maximum
+
+   :::
+
+* <Cmd sid="email_templates.title_text" product="air" /> : Saisissez l’objet de l’e-mail.
+
+* <Cmd sid="email_templates.body_text" product="air" /> : Saisissez le message à afficher dans le corps de l’e-mail.
+
+   :::note
+
+   Le corps de l’e-mail doit inclure des clés HTML. Chaque clé est remplacée par l’adresse e-mail du destinataire, le nom du site et d’autres valeurs. Les clés disponibles peuvent varier selon la valeur sélectionnée dans <Cmd sid="email_templates.email_type" product="air" />.
+
+  * Onglet **Utilisateur**
+
+    * `${email}` : Adresse e-mail
+
+    * `${siteName}` : Nom du site
+
+  * Onglet **Administrateur**
+
+    * `${email}` : Adresse e-mail
+
+    * `${siteName}` : Nom du site
+
+    * `${alertType}` : Type d’alerte
+
+    * `${alertDetails}` : Détails de l’alerte
+
+    * `${frequency}` : Fréquence de l’alerte
+
+    * `${location}` : Emplacement de l’alerte
+
+    * `${userInvolved}` : Utilisateur impliqué dans l’alerte
+
+    * `${deviceInvolved}` : Appareil impliqué dans l’alerte
+
+    * `${dateTime}` : Date et heure de l’alerte
+
+   :::
+
+* <Cmd sid="email_templates.bottom_text" product="air" /> : Saisissez des informations supplémentaires à afficher en bas de l’e-mail. Ajoutez l’adresse de l’entreprise ou des coordonnées pour la conformité ou pour fournir des informations de localisation aux utilisateurs.
+
+:::info
+
+* Vérifiez que l’image du logo est au bon format et à la bonne taille afin qu’elle s’affiche correctement dans l’e-mail.
+
+* Si la langue actuelle n’est pas prise en charge, consultez les prochaines mises à jour. D’autres langues seront ajoutées.
+
+* Le champ d’adresse est important pour la conformité réglementaire et la clarté ; saisissez-le donc avec précision.
+
+* Cliquez sur <Cmd sid="save_btn" product="air" /> en bas pour enregistrer le modèle d’e-mail.
+
+* Cliquez sur <Cmd sid="new_button_reset" product="air" /> en bas pour restaurer le contenu d’origine après avoir effectué des modifications.
+
+:::
+
+## Modifier des modèles d’e-mail {/* #editEmailTemplate */}
+
+1. Cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="email_templates.email_template_menu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur le modèle d’e-mail que vous souhaitez modifier dans la liste. Vous pouvez aussi cocher la case puis cliquer sur <IcAirEdit title='Edit' /> en haut.
+
+3. Lorsque le panneau <Cmd sid="email_templates.edit_email_template" product="air" /> s’affiche, modifiez les éléments nécessaires.
+
+   <Image src='/img/air/bsair-settings-email-edit.png' />
+
+4. Cliquez sur <Cmd sid="save_btn" product="air" /> en bas pour enregistrer les modifications.
+
+## Supprimer des modèles d’e-mail {/* #deleteEmailTemplate */}
+
+1. Cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="email_templates.email_template_menu" product="air" /> dans la barre latérale gauche.
+
+2. Cochez la case du modèle d’e-mail que vous souhaitez supprimer dans la liste. Vous pouvez sélectionner plusieurs modèles.
+
+3. Cliquez sur <IcAirRemove /> en haut de la liste.
+
+4. Cliquez sur <Cmd sid="btn_delete" product="air" /> lorsque la fenêtre de message s’affiche.

@@ -61,21 +61,21 @@ fi
 echo "[3/7] SVG 컴포넌트 맵을 생성합니다..."
 node genpdf/generateSvgMap.js
 
-# 5. 전체 로케일 빌드 (ko, en, es, ja)
+# 5. 전체 로케일 빌드 (ko, en, es, fr, ja)
 echo "[4/7] 사이트를 빌드합니다. 시간이 걸립니다..."
 export NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=8192}"
 yarn build:preview
 
 # 6. 로케일별 img 사본 삭제 (GitHub Pages 1GB 제한 대응, preview.yml과 동일)
 echo "[5/7] 로케일별 중복 img 폴더를 삭제합니다..."
-rm -rf build/en/img build/es/img build/ja/img
+rm -rf build/en/img build/es/img build/fr/img build/ja/img
 
 # 7. 결과물 검증 (gh-pages를 통째로 교체하므로 누락 시 해당 언어가 사라짐)
 echo "[6/7] 빌드 결과물을 검증합니다..."
 verify_fail=0
 test -f build/index.html || { echo "[오류] build/index.html 없음"; verify_fail=1; }
 test -d build/img || { echo "[오류] build/img 없음 (preview 공용 이미지)"; verify_fail=1; }
-for l in en es ja; do
+for l in en es fr ja; do
   test -f "build/$l/index.html" || { echo "[오류] build/$l/index.html 없음"; verify_fail=1; continue; }
   # 언어별 페이지가 자기 언어 경로(/docs/<locale>/assets)의 자산을 참조하는지 확인
   grep -q "/docs/$l/assets/" "build/$l/index.html" || { echo "[오류] $l 페이지의 자산 경로가 /docs/$l/로 시작하지 않음"; verify_fail=1; }

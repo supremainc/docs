@@ -1,0 +1,464 @@
+---
+id: enrolling-biometrics
+title: Enrôlement biométrique depuis C•CURE 9000
+description: Fournit des instructions étape par étape pour enrôler des identifiants biométriques, notamment des cartes RFID, des empreintes digitales et des visages, ainsi que pour gérer les méthodes de pré-inscription via C•CURE 9000.
+keywords:
+  - Enrôlement biométrique
+  - Cartes
+  - C•CURE 9000
+---
+
+Veuillez ouvrir l’Administration Workstation puis, dans la Personnel View, recherchez un utilisateur existant et cliquez dessus ou créez-en un nouveau.
+
+<Image src='/img/integration/ccure/enrolling-biometrics1.png' width={800} alone />
+
+Une fois dans la Personnel View, assurez-vous d’être dans la **Suprema Biometrics Enrollment View**, comme indiqué ci-dessous.
+
+<Image src='/img/integration/ccure/enrolling-biometrics2.png' width={800} alone />
+
+Vous y trouverez l’onglet Suprema, situé à la fin des onglets de la Personnel View.
+
+<Image src='/img/integration/ccure/enrolling-biometrics3.png' width={800} alone />
+
+Cliquez, et vous verrez :
+
+<Image src='/img/integration/ccure/enrolling-biometrics4.png' width={800} alone />
+
+Dans le panneau latéral à droite, vous verrez un récapitulatif pour l’utilisateur actuel.
+
+1. **Lorsque l’utilisateur est nouveau**, et qu’il n’a pas encore été enregistré dans C•CURE 9000 : vous verrez cet avis vous demandant d’enregistrer l’utilisateur au préalable afin de pouvoir enrôler des données biométriques.
+
+   <Image src='/img/integration/ccure/enrolling-biometrics5.png' width={800} alone />
+
+2. **Lorsque l’utilisateur est nouveau sur les appareils Suprema**, juste après avoir enregistré l’utilisateur et être allé sur l’onglet Suprema : vous remarquerez :
+
+   <Image src='/img/integration/ccure/enrolling-biometrics6.png' width={800} alone />
+
+   La boîte de dialogue **Please wait** s’affiche pendant que l’intégration synchronise l’utilisateur avec les appareils Suprema ; une fois le processus terminé, vous verrez quelque chose de similaire à :
+
+   <Image src='/img/integration/ccure/enrolling-biometrics7.png' width={800} alone />
+
+   Et comme l’utilisateur vient d’être créé, aucun gabarit ne s’affiche ; nous allons donc les créer.
+
+   La première étape consiste à ajouter un identifiant RFID depuis l’onglet Credentials.
+
+   <Image src='/img/integration/ccure/enrolling-biometrics8.png' width={800} alone />
+
+   Assurez-vous d’avoir configuré au moins les champs ci-dessous :
+
+   1. Numéro de carte.
+
+   2. Code d’installation.
+
+   3. Date et heure d’activation.
+
+   4. Date et heure d’expiration.
+
+   Après avoir ajouté au moins ces paramètres, assurez-vous de cliquer sur le bouton **Save** avant d’aller sur l’onglet Suprema.
+
+   Les informations nouvellement ajoutées seront transférées vers les appareils Suprema.
+
+   <Image src='/img/integration/ccure/enrolling-biometrics9.png' width={800} alone />
+
+   Le processus peut être aussi rapide qu’une fraction de seconde ou prendre plus de temps selon le nombre d’appareils avec lesquels les informations doivent être synchronisées (merci de patienter).
+
+   Une fois le processus terminé, vous verrez la boîte d’information.
+
+   <Image src='/img/integration/ccure/enrolling-biometrics10.png' alone />
+
+   À présent, dans le panneau latéral « User Details », vous verrez les informations mises à jour.
+
+   <Image src='/img/integration/ccure/enrolling-biometrics11.png' alone />
+
+   Lorsque vous avez plus d’une carte (jusqu’à cinq, selon le nombre maximum d’identifiants dans C•CURE), vous verrez :
+
+   <Image src='/img/integration/ccure/enrolling-biometrics12.png' alone />
+
+   :::info
+
+   La version _Basic_ de cette intégration ne synchronisera que la première carte disponible dans le pool de Credentials du personnel.
+
+   :::
+
+   Nous sommes maintenant prêts à enrôler des données biométriques pour l’utilisateur actuel :
+
+   <Image src='/img/integration/ccure/enrolling-biometrics13.png' alone />
+
+   Comme vous pouvez le voir sur l’image précédente, des options vous sont proposées pour enrôler des cartes RFID, des empreintes digitales ou des identifiants faciaux.
+
+   Après en avoir sélectionné un, vous verrez apparaître à l’écran un panneau dynamique pour chaque type d’identifiant, comme référence :
+
+   <Image src='/img/integration/ccure/enrolling-biometrics14.png' className='none' width={1000} alone />
+
+   Lorsque vous sélectionnez le type d’identifiant, l’intégration peut classer les appareils selon leurs capacités et n’afficher que ceux capables de gérer le type d’identifiant sélectionné. Par exemple :
+
+   <Image src='/img/integration/ccure/enrolling-biometrics15.png' className='none' width={1000} alone />
+
+   Une fois l’appareil sélectionné, les options des panneaux correspondants s’activent pour vous permettre de poursuivre.
+
+   :::info
+
+   Chaque fois que vous sélectionnez un type d’identifiant, l’intégration ne sélectionne que les appareils capables de gérer l’identifiant choisi ; si aucun n’est trouvé, le message suivant s’affiche.
+
+   <Image src='/img/integration/ccure/enrolling-biometrics16.png' alone />
+
+   :::
+
+## Scanner une carte
+
+Les appareils Suprema sont multitechnologies ; vous pourrez donc scanner des cartes présentant au moins les caractéristiques suivantes : EM (125 kHz) et, en 13,56 MHz : MIFARE, MIFARE Plus, DESFire EV1/ EV2, FeliCa.
+
+Avec l’autre gamme d’appareils, HID Prox est pris en charge en plus d’EM pour 125 kHz, ainsi que iCLASS SE/SR/SEOS.
+
+Si vous avez des questions sur les spécificités de la prise en charge RF de votre appareil Suprema, veuillez consulter le manuel de l’appareil sur https://www.supremainc.com/en/hardware/security-products-lineup.asp.
+
+Lorsque vous scannez une carte, vous verrez les détails suivants :
+
+<Image src='/img/integration/ccure/scanning-card1.png' alone />
+
+Dans **Card Format** : le format automatiquement reconnu par le lecteur.
+
+Dans le **Card-on-Screen-design** : le numéro de série de la carte au format Code site + Numéro de carte (séparés par un tiret), ce qui facilite l’enregistrement de la carte depuis l’onglet Credentials si le numéro de série n’est pas imprimé physiquement sur la carte.
+
+Le format reconnu affiché dans le _Card Format_ peut également vous aider à vérifier si la carte que vous êtes sur le point d’enregistrer est compatible avec le Card Format sélectionné dans le menu de configuration Card Formats and Keys.
+
+:::info
+
+Après avoir cliqué sur le bouton **Enroll Card**, vous devez cliquer sur le bouton **Save** dans le menu supérieur de la fenêtre Personnel afin que les modifications apportées dans l’onglet Suprema soient répercutées dans C•CURE.
+
+:::
+
+Une fois la carte enregistrée, vous pouvez afficher ou supprimer l’identifiant en double-cliquant sur les Card Templates dans User Summary :
+
+<Image src='/img/integration/ccure/scanning-card2.png' alone />
+
+Si vous double-cliquez sur la carte affichée sous Credentials, vous verrez la carte s’afficher dans le **Card-on-Screen-design**.
+
+<Image src='/img/integration/ccure/scanning-card3.png' width={800} alone />
+
+### Supprimer une carte
+
+À partir de là, si vous souhaitez supprimer la carte des appareils Suprema, cliquez sur le bouton **Delete** ; un message d’avertissement s’affiche. Cliquez sur **Yes** si vous voulez supprimer la carte du profil utilisateur dans les appareils Suprema ; sinon, cliquez sur **No**.
+
+<Image src='/img/integration/ccure/delete-credential.png' alone />
+
+:::info
+
+Veuillez noter que si vous supprimez cet identifiant du profil utilisateur et que l’utilisateur n’a pas d’autre carte dans son profil, ou si vous ne le remplacez pas par une autre carte (dans le cas d’une version _Basic_), l’intégration le remplacera par la dernière carte enregistrée dans les Personnel Credentials. Si vous supprimez les identifiants des deux côtés, cela peut entraîner des erreurs lors de l’authentification auprès du panneau iStar.
+
+:::
+
+## Scanner des empreintes digitales
+
+Afin d’améliorer le taux d’authentification par empreinte digitale, enrôlez correctement l’empreinte. Les appareils Suprema peuvent reconnaître une empreinte digitale même si l’angle et la position de l’empreinte saisie par un utilisateur changent. Si vous enrôlez l’empreinte en prêtant attention aux points suivants, le taux d’authentification peut être amélioré.
+
+Le paramètre Enrollment Minimum Quality permet de s’assurer que le doigt est de qualité suffisante pour distinguer une personne d’une autre. Une valeur de 90 ou plus est recommandée pour une meilleure authentification. Toutefois, si une personne rencontre des difficultés de reconnaissance de son empreinte, vous pouvez légèrement réduire la valeur.
+
+<Image src='/img/integration/ccure/scanning-fingerprints1.png' alone />
+
+Veuillez prêter attention aux messages affichés à la fois à l’écran et sur les appareils. À l’écran, une animation affichera les messages suivants :
+
+<div className='grid-container'>
+<Image src='/img/integration/ccure/scanning-fingerprints2.png' alone />
+<Image src='/img/integration/ccure/scanning-fingerprints3.png' alone />
+</div>
+
+Lorsque le message à l’écran vous demande de placer votre doigt sur le capteur, et une fois le premier scan effectué, le message changera et vous demandera de replacer votre doigt à nouveau.
+
+Après chaque scan terminé, le modèle s’affichera à l’écran, avec le résultat de qualité réel issu de l’événement de scan :
+
+<Image src='/img/integration/ccure/scanning-fingerprints4.png' alone />
+
+L’intégration vous demandera de scanner votre doigt deux fois, afin d’effectuer ce qui suit :
+
+**Vérifications effectuées :**
+
+1. Le résultat du scan respecte-t-il l’Enrollment Minimum Quality ? Cette vérification s’exécute à chaque scan et échoue si la qualité minimale n’est pas atteinte.
+
+   <Image src='/img/integration/ccure/verifications-made1.png' alone />
+
+   Pour des raisons de sécurité, les informations obtenues jusqu’à présent seront réinitialisées afin de disposer de données biométriques propres et conformes.
+
+2. Le même doigt a-t-il été scanné deux fois ? Sinon, la vérification échouera.
+
+   <Image src='/img/integration/ccure/verifications-made2.png' alone />
+
+3. Le doigt est-il déjà enrôlé ? La vérification échouera si le doigt est détecté comme déjà enrôlé pour le même utilisateur ou pour un autre utilisateur.
+
+   <Image src='/img/integration/ccure/verifications-made3.png' alone />
+
+4. Si les vérifications ci-dessus sont réussies, le bouton **Enrollment** sera activé afin que vous puissiez enregistrer ce doigt pour l’utilisateur actuel.
+
+   <Image src='/img/integration/ccure/verifications-made4.png' alone />
+
+Ce qui activera ensuite le bouton **Enroll Finger**.
+
+<div className='grid-container'>
+<Image src='/img/integration/ccure/verifications-made5.png' alone />
+<Image src='/img/integration/ccure/verifications-made6.png' alone />
+</div>
+
+Lorsque le message d’avertissement s’affiche et que vous cliquez sur **Yes**, les données sont envoyées immédiatement aux appareils Suprema et sont disponibles sans délai. Cliquez sur **No** pour fermer la boîte de dialogue.
+
+Un message de confirmation s’affichera une fois le processus terminé.
+
+<Image src='/img/integration/ccure/verifications-made7.png' alone />
+
+Une fois l’empreinte digitale enregistrée, vous pouvez consulter ou supprimer l’identifiant en double-cliquant sur Fingerprint Templates sous User Summary :
+
+<Image src='/img/integration/ccure/verifications-made8.png' alone />
+
+Si vous double-cliquez sur le Finger Template affiché sous Credentials, vous verrez le modèle s’afficher dans le panneau **Fingerprints**.
+
+<Image src='/img/integration/ccure/verifications-made9.png' width={800} alone />
+
+### Supprimer une empreinte digitale
+
+À partir de là, si vous souhaitez supprimer une empreinte digitale du profil de l’utilisateur sur les appareils Suprema, cliquez sur le bouton **Delete**. Un message d’avertissement s’affichera. Cliquez sur **Yes** si vous voulez supprimer l’identifiant du profil de l’utilisateur sur les appareils Suprema ; sinon, cliquez sur **No**.
+
+<Image src='/img/integration/ccure/delete-credential.png' alone />
+
+**Combien d’empreintes digitales peuvent être ajoutées à chaque utilisateur ?**
+
+Les 10 empreintes digitales des mains de l’utilisateur peuvent être ajoutées à son profil. Même si l’index, le majeur et le pouce sont ceux le plus souvent utilisés lors de la procédure d’enrôlement, vous pouvez essayer d’enrôler les dix doigts.
+
+<Image src='/img/integration/ccure/delete-fingerprint.png' alone />
+
+Après avoir double-cliqué sur chacun des gabarits à l’écran, vous pourrez les voir dans le panneau des empreintes digitales. À partir de là, vous pourrez également les modifier, comme décrit dans la section précédente.
+
+### Méthode d’enrôlement des empreintes digitales
+
+1. Lorsqu’un message indiquant « Place your finger on the sensor. » s’affiche sur l’écran LCD pour l’enrôlement de l’empreinte digitale, posez le doigt dont vous souhaitez enrôler l’empreinte sur le module d’authentification par empreinte digitale et appuyez doucement pour une meilleure authentification.
+
+   <Image src='/img/device/fingerprint-register.svg' className='none' alone />
+
+2. Lorsque l’écran de ressaisie s’affiche après un bip, numérisez à nouveau l’empreinte du doigt enrôlé (numérisez deux fois l’empreinte du doigt à enrôler).
+
+:::info
+
+Quelques recommandations et précautions à garder à l’esprit lors de la numérisation et de l’enrôlement d’une empreinte digitale.
+
+Lorsqu’une empreinte digitale est reconnue, elle est comparée à l’empreinte initialement enregistrée ; l’enrôlement initial de l’empreinte est donc le plus important. Faites attention aux points suivants lors de l’enrôlement de l’empreinte digitale.
+
+- Placez le doigt suffisamment profondément pour qu’il soit complètement en contact avec le capteur.
+
+- Placez le centre de l’empreinte digitale au centre du capteur.
+
+- Si le doigt a une coupure ou si l’empreinte est floue, choisissez un autre doigt.
+
+- Numérisez correctement l’empreinte digitale sans bouger, en suivant les instructions affichées à l’écran.
+
+- Si vous tenez le doigt trop à la verticale, ce qui réduit la zone de contact avec le capteur, ou si l’angle du doigt est incorrect, l’authentification par empreinte digitale peut échouer.
+
+<Image src='/img/device/fingerprint-authentication.svg' className='none' alone />
+
+Les appareils Suprema peuvent reconnaître une empreinte digitale indépendamment des changements de saison ou de l’état du doigt.
+
+Cependant, le taux d’authentification peut varier en fonction de l’environnement externe ou de la méthode de saisie de l’empreinte digitale. Si l’authentification par empreinte digitale ne se déroule pas correctement, il est recommandé de prendre les mesures suivantes.
+
+- Si le doigt est mouillé ou couvert de sueur, séchez-le, puis numérisez-le.
+
+- Si le doigt est trop sec, soufflez sur le bout du doigt, puis numérisez-le.
+
+- Si le doigt a une coupure, enregistrez l’empreinte d’un autre doigt.
+
+- Il est possible que l’empreinte initialement enrôlée n’ait pas été correctement numérisée ; enrôlez donc à nouveau l’empreinte digitale en suivant les recommandations ci-dessus.
+
+:::
+
+## Utilisation des identifiants faciaux
+
+### Numériser un visage
+
+Une fois que vous avez sélectionné un appareil compatible, le bouton **Scan Face** s’activera et vous permettra d’y numériser votre visage.
+
+<Image src='/img/integration/ccure/scanning-face1.png' alone />
+
+Lorsque vous cliquez sur le bouton **Scan Face**, le message suivant avec une animation s’affiche et vous demande de :
+
+<Image src='/img/integration/ccure/scanning-face2.png' alone />
+
+Si, au bout d’un certain temps, aucun visage n’est présenté devant l’appareil pour être capturé, le message suivant s’affiche.
+
+<Image src='/img/integration/ccure/scanning-face3.png' alone />
+
+À l’inverse, lorsque la personne se trouve devant l’appareil, son visage est capturé et affiché dans le panneau :
+
+<Image src='/img/integration/ccure/scanning-face4.png' alone />
+
+Vous remarquerez que le bouton **Enroll Face** s’active, ce qui vous permet de poursuivre l’enregistrement facial.
+
+Une fois le processus terminé, une boîte de dialogue de confirmation s’affiche ; cliquez sur **OK** pour continuer :
+
+<Image src='/img/integration/ccure/scanning-face5.png' alone />
+
+Vous constaterez une mise à jour dans le panneau User Details, situé dans le volet latéral à droite.
+
+<Image src='/img/integration/ccure/scanning-face6.png' alone />
+
+Veuillez garder à l’esprit les recommandations générales pour enrôler des Visual Faces :
+
+<Image src='/img/integration/genetec/face-enrollment.png' width={800} alone />
+
+:::info
+
+Ces recommandations s’appliquent aussi bien lors de la capture d’un visage directement depuis l’appareil que lors du téléversement d’une photo de visage pour le pré-enrôlement.
+
+:::
+
+### Pré-enrôlement
+
+Dans la version _Advanced_, cliquez sur le bouton **Pre-Enroll** dans le panneau des identifiants faciaux.
+
+<Image src='/img/integration/ccure/pre-enrollment-button.png' alone />
+
+Le menu suivant s’affiche.
+
+<Image src='/img/integration/ccure/pre-enrollment1.png' alone />
+
+- Téléverser une photo pour le pré-enrôlement.
+
+  <Image src='/img/integration/ccure/upload-from-file-button.png' alone />
+
+Il s’agit de l’une des options d’enrôlement non présentiel. Lorsque vous cliquez sur le bouton **Upload from File**, une boîte de dialogue de sélection de fichiers s’affiche afin de choisir la photo de la personne que vous êtes sur le point d’enrôler.
+
+<Image src='/img/integration/ccure/pre-enrollment2.png' alone />
+
+Sélectionnez la photo de la personne que vous êtes sur le point d’enrôler, puis cliquez sur **Open**.
+
+Assurez-vous que la photo sélectionnée contient un visage ; sinon, le processus ne pourra pas continuer et le message suivant s’affichera :
+
+<Image src='/img/integration/ccure/pre-enrollment3.png' alone />
+
+À titre d’exemple, veillez à ce que la photo montre une personne de face, avec une expression neutre et le visage découvert.
+
+<Image src='/img/integration/ccure/pre-enrollment4.png' alone />
+
+Pour que le processus de pré-enrôlement aboutisse, tenez compte des critères suivants.
+
+- Résolution : supérieure à 250 x 250 pixels
+
+- Taille de l’image : jusqu’à 10 Mo
+
+- Formats pris en charge : JPG, JPEG ou PNG uniquement
+
+Après le chargement d’une photo, un rectangle de recadrage apparaît et détecte automatiquement l’emplacement du visage ; aidez l’outil à sélectionner la zone du visage si elle n’est pas déjà entièrement sélectionnée.
+
+<Image src='/img/integration/ccure/pre-enrollment5.png' alone />
+
+Double-cliquez sur l’image pour terminer la procédure de recadrage.
+
+<Image src='/img/integration/ccure/pre-enrollment6.png' alone />
+
+Après avoir double-cliqué sur l’image du visage, celle-ci est automatiquement agrandie pour remplir la zone et s’affiche dans le panneau ; vous verrez également que le bouton **Enroll Face** s’est activé, ce qui vous permet de terminer le processus d’enrôlement facial.
+
+Une fois le processus terminé, vous recevez un message de confirmation.
+
+<Image src='/img/integration/ccure/scanning-face5.png' alone />
+
+Une fois le visage enregistré, vous pouvez consulter ou supprimer l’identifiant en double-cliquant sur les Facial Templates sous User Summary :
+
+<Image src='/img/integration/ccure/pre-enrollment7.png' alone />
+
+Si vous double-cliquez sur le Face Template affiché sous Credentials, le modèle s’affichera dans le panneau **Facial**.
+
+<Image src='/img/integration/ccure/pre-enrollment8.png' alone />
+
+### Envoyer par e-mail
+
+<Image src='/img/integration/ccure/send-by-email-button.png' alone />
+
+Il s’agit de la deuxième option d’enrôlement facial non présentiel. Cette option vous permet d’envoyer par e-mail un lien sécurisé de pré-enrôlement, via lequel l’utilisateur pourra prendre une photo de lui-même et, en temps réel, renvoyer ces données de pré-enrôlement vers le serveur du client afin que, lors de la première présence de l’utilisateur dans les locaux du client, il soit reconnu biométriquement (selon les politiques de contrôle d’accès préalablement configurées entre C•CURE/BioStar 2).
+
+Après avoir effectué les validations, si l’utilisateur n’a pas d’adresse e-mail enregistrée dans son profil, l’intégration affichera le panneau suivant pour enregistrer une adresse e-mail avant d’envoyer le lien de pré-enrôlement.
+
+<Image src='/img/integration/ccure/send-by-email1.png' alone />
+
+:::info
+
+L’intégration vérifiera que les données saisies correspondent à une adresse e-mail valide. Une fois la validation effectuée, l’intégration enregistrera les nouvelles données saisies dans BioStar 2 et C•CURE. Veuillez donc vous assurer de cliquer sur **Save** avant de quitter la fenêtre Personnel View.
+
+:::
+
+Une fois l’adresse e-mail saisie, l’avis suivant s’affichera. Cliquez sur **Yes** pour continuer, sur **No** pour annuler.
+
+<Image src='/img/integration/ccure/send-by-email2.png' alone />
+
+Si vous avez cliqué sur **Yes**, l’intégration effectuera une vérification supplémentaire avant d’envoyer le lien de pré-enrôlement afin de valider tous les paramètres requis pour utiliser cette fonctionnalité.
+
+Si l’un d’entre eux n’a pas encore été correctement configuré, la fenêtre suivante s’affichera :
+
+<Image src='/img/integration/ccure/send-by-email3.png' alone />
+
+Elle indique quelle fonctionnalité doit être vérifiée/configurée avant de poursuivre.
+
+Si tout est déjà configuré, une confirmation s’affichera indiquant que tout a été effectué correctement.
+
+<Image src='/img/integration/ccure/send-by-email4.png' alone />
+
+#### Use C•CURE Profile Image
+
+Si cette option est activée et que le profil utilisateur ne dispose pas d’un identifiant facial, lorsque vous ouvrez Personnel View, l’intégration tentera automatiquement d’utiliser cette image de profil pour créer un identifiant facial de pré-enrôlement.
+
+Un algorithme d’IA est utilisé par l’intégration pour analyser l’image et vérifier si elle contient un visage humain. Dans le cas contraire, l’image sera rejetée. Si un visage humain est détecté, l’intégration passera aux vérifications suivantes, au cours desquelles certains critères sont appliqués pour déterminer si l’image de la personne respecte les exigences minimales. Si c’est le cas, l’image sera utilisée comme entrée pour la création de l’identifiant facial de pré-enrôlement.
+
+Si l’option Use C•CURE Personnel Images (for Facial Pre-enrollment) n’est pas activée dans l’Integration Configuration Tool, seul le menu Pre-Enrollment s’affichera.
+
+<Image src='/img/integration/ccure/profile-image1.png' alone />
+
+Pour l’activer/la désactiver, accédez à **Integration Configuration Tool** → **Users menu** :
+
+<Image src='/img/integration/ccure/profile-image2.png' width={500} alone />
+
+L’avis suivant s’affichera :
+
+<Image src='/img/integration/ccure/profile-image3.png' alone />
+
+Cliquez sur **Accept** pour continuer, sur **Cancel** sinon.
+
+Si vous avez activé l’option, vous pouvez revenir à Personnel View, ouvrir le profil Personnel et vérifier l’option ajoutée sous le menu Pre-Enrollment :
+
+<Image src='/img/integration/ccure/pre-enrollment1.png' alone />
+
+Une fois que vous cliquez sur le bouton **Use C•CURE Profile Image**, l’intégration exécutera les procédures nécessaires pour analyser l’image de profil C•CURE et, si elle répond aux exigences décrites précédemment, le processus produira un identifiant facial de pré-enrôlement valide.
+
+### Supprimer un visage
+
+À partir de là, si vous souhaitez supprimer un visage du profil utilisateur sur les appareils Suprema, cliquez sur le bouton **Delete**. Un message d’avertissement s’affichera : cliquez sur **Yes** si vous souhaitez supprimer l’identifiant du profil utilisateur sur les appareils Suprema, sinon cliquez sur **No**.
+
+<Image src='/img/integration/ccure/delete-credential.png' alone />
+
+**Combien de visages peuvent être ajoutés à chaque utilisateur ?**
+
+Un enregistrement facial peut être enrôlé/pré-enrôlé par utilisateur (deux si l’opération est effectuée via BioStar 2). La raison en est que l’algorithme de deep learning implémenté dans les appareils FaceStation F2 et BioStation 3 est très précis, et surtout que l’algorithme auto-apprenant peut (comme son nom l’indique) apprendre par lui-même les variations qu’un visage peut subir, par exemple : avec ou sans masque, lunettes, barbe, moustache.
+
+Cependant, veuillez noter que, même si les tests comparatifs réalisés sur l’algorithme Fusion Matching de Suprema le placent parmi les meilleurs du marché, il ne peut pas accomplir l’impossible, comme reconnaître une personne portant un casque si aucun trait du visage n’est visible.
+
+<Image src='/img/integration/ccure/delete-face.png' alone />
+
+Après avoir double-cliqué sur chacun des modèles dans leurs différents types à l’écran, vous pourrez les voir dans leur panneau respectif ; à partir de là, vous pourrez également les modifier comme décrit dans la section précédente.
+
+:::info
+
+Il est très important de souligner que ces modifications sont effectuées en ligne et qu’elles seront appliquées immédiatement sur le dispositif Suprema ; assurez-vous donc d’effectuer les bonnes modifications, sinon vous risquez d’interdire l’accès à une personne par erreur.
+
+:::
+
+## Divers
+
+Une section d’aide se trouve dans le panneau inférieur de l’onglet Suprema.
+
+<Image src='/img/integration/ccure/miscellaneous1.png' alone />
+
+Ici, vous pourrez visualiser les informations de journalisation, ainsi que les modifications ou la réponse du service Suprema.
+
+Lors de la première exécution, ou lorsqu’une licence n’est pas correctement validée ou que le service d’intégration Suprema - C•CURE n’est pas en cours d’exécution, vous verrez.
+
+<div className='grid-container'>
+<Image src='/img/integration/ccure/miscellaneous2.png' width={600} alone />
+<Image src='/img/integration/ccure/miscellaneous3.png' alone />
+</div>
+
+Vous ne pourrez pas utiliser l’intégration tant que vous n’aurez pas vérifié que votre licence est bien validée et que le service est en cours d’exécution.
+
+Si vous êtes certain que la licence a été correctement validée et que vous recevez toujours cette erreur, essayez de fermer la Personnel View puis de la rouvrir ; si cela ne résout pas le problème, veuillez vous reporter à la section Dépannage, point 2.

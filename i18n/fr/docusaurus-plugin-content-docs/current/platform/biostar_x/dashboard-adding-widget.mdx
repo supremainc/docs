@@ -1,0 +1,184 @@
+---
+id: dashboard-adding-widget
+title: Ajouter des widgets
+description: Le tableau de bord est un écran de supervision personnalisable dans lequel les utilisateurs peuvent organiser librement les informations dont ils ont besoin.
+keywords:
+  - Tableau de bord
+  - Widget
+---
+
+Le tableau de bord **BioStar X** est un écran de supervision personnalisable dans lequel les utilisateurs peuvent organiser librement les informations dont ils ont besoin. Vous pouvez ajouter différents widgets pour organiser les informations clés du système de contrôle d’accès, en fonction de votre environnement de travail.
+
+Vous pouvez ajouter les types de widgets suivants.
+
+* **Graphique** : Visualise les données des événements d’accès sous forme de graphiques à barres, en courbes ou en secteurs
+
+* **Compteur** : Affiche le nombre d’événements quotidiens ou hebdomadaires
+
+* **Événements en temps réel** : Surveille en temps réel tous les événements qui se produisent dans **BioStar X**
+
+* **Surveillance des accès en temps réel** : Affiche en temps réel des informations sur les utilisateurs qui s’authentifient avec succès sur un appareil spécifique
+
+* **État d’utilisation du système** : Affiche le nombre d’inscriptions des utilisateurs, des appareils, des portes, etc
+
+* **Contrôle de porte** : Vérifie l’état de la porte sélectionnée et la contrôle à distance
+
+* **Texte** : Insère du texte personnalisé, comme des annonces ou des titres de widget
+
+Les widgets du tableau de bord offrent les avantages suivants.
+
+* **Mise en page personnalisée** : vous permet de sélectionner uniquement les informations dont vous avez besoin pour votre travail et de les placer sur un seul écran
+
+* **Surveillance en temps réel** : vous permet de vérifier immédiatement les événements d’accès et l’état du système
+
+* **Visualisation intuitive** : représente visuellement les données à l’aide de graphiques et de compteurs
+
+* **Gestion efficace** : améliore l’efficacité du travail en intégrant des fonctionnalités de surveillance et de contrôle
+
+## Ajouter des widgets {/* #add-widgets */}
+
+L’ajout de widgets à <Cmd sid='shell.header.dashboard' /> vous permet d’afficher les informations dont vous avez besoin.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.dashboard' />.
+
+2. Cliquez sur <Cmd sid='reportApp.addWidget' product='2' />.
+
+   <Image src='/img/biostarx-dashboard-add-widget.png' />
+
+3. Lorsque la fenêtre <Cmd sid='reportApp.addNewWidget' product='2' /> s’affiche, sélectionnez une option dans <Cmd sid='reportApp.widgetType' product='2' /> et saisissez ou définissez les champs requis.
+
+   <Image src='/img/biostarx-dashboard-add-widget-type.png' width={400} />
+
+4. Terminez les paramètres du widget, puis cliquez sur <Cmd sid='reportApp.apply' product='2' />.
+
+5. Une fois le widget créé dans la zone d’affichage des widgets, redimensionnez-le ou placez-le à l’emplacement souhaité.
+
+6. Une fois tous les paramètres définis, cliquez sur <Cmd sid='reportApp.apply' product='2' /> dans l’angle supérieur droit de l’écran.
+
+:::info
+
+Si un widget a déjà été ajouté, cliquez sur <IcSet2 /> dans l’angle supérieur droit de l’écran. Une fois en mode <Cmd sid='reportApp.dashboardSettings' product='2' />, cliquez sur <Cmd sid='reportApp.addWidget' product='2' />.
+
+:::
+
+## Types de widgets {/* #widget-types */}
+
+* La taille par défaut varie selon le widget, et chaque widget est optimisé pour un rendu optimal avec sa taille par défaut.
+
+* Tous les widgets peuvent être redimensionnés en faisant glisser l’angle inférieur droit.
+
+  <Image src='/img/biostarx-adjust-win-size.png' caption />
+
+### Graphique {/* #chart */}
+
+Sélectionnez des données de graphique pour afficher le nombre d’événements dans un graphique.
+
+<Image src='/img/common/biostarx-chart.png' caption alone />
+
+* <Cmd sid='reportApp.widgetTypes.chartData' product='2' /> : sélectionnez des données de graphique dans la liste des événements quotidiens ou hebdomadaires.
+
+  * <Cmd sid='reportApp.dailyAccessGranted' product='2' />, <Cmd sid='reportApp.dailyAccessDenied' product='2' />, <Cmd sid='reportApp.dailyCommunicationIssue' product='2' />, <Cmd sid='reportApp.dailyAPBViolation' product='2' />, <Cmd sid='reportApp.weeklyAccessGranted' product='2' />, <Cmd sid='reportApp.weeklyAccessDenied' product='2' />, <Cmd sid='reportApp.weeklyCommunicationIssue' product='2' />, <Cmd sid='reportApp.weeklyAPBViolation' product='2' />
+
+* <Cmd sid='reportApp.chartType' product='2' /> : sélectionnez un type dans <Cmd sid='reportApp.chartTypes.verticalBar' product='2' />, <Cmd sid='reportApp.chartTypes.horizontalBar' product='2' />, <Cmd sid='reportApp.chartTypes.line' product='2' /> ou <Cmd sid='reportApp.chartTypes.pie' product='2' />.
+
+* <Cmd sid='reportApp.chartColorSchemes' product='2' /> : sélectionnez une couleur parmi cinq palettes de couleurs.
+
+:::info
+
+Les valeurs du graphique affichées lors de la sélection de <Cmd sid='reportApp.chartColorSchemes' product='2' /> sont des valeurs aléatoires à des fins d’aperçu, et non des valeurs réelles.
+
+:::
+
+### Compteur {/* #bar */}
+
+Sélectionnez des données de compteur pour afficher le nombre d’événements survenus.
+
+<Image src='/img/common/biostarx-counter.png' caption alone />
+
+* <Cmd sid='reportApp.widgetTypes.counterData' product='2' /> : sélectionnez des données de compteur dans la liste des événements quotidiens ou hebdomadaires.
+
+  * <Cmd sid='reportApp.dailyAccessGranted' product='2' />, <Cmd sid='reportApp.dailyAccessDenied' product='2' />, <Cmd sid='reportApp.dailyCommunicationIssue' product='2' />, <Cmd sid='reportApp.dailyAPBViolation' product='2' />, <Cmd sid='reportApp.weeklyAccessGranted' product='2' />, <Cmd sid='reportApp.weeklyAccessDenied' product='2' />, <Cmd sid='reportApp.weeklyCommunicationIssue' product='2' />, <Cmd sid='reportApp.weeklyAPBViolation' product='2' />
+
+### Texte {/* #text */}
+
+Saisissez du texte et placez-le dans la zone des widgets de <Cmd sid='shell.header.dashboard' />. Après l’avoir créé, placez-le à l’endroit souhaité pour l’utiliser comme titre de widget ou comme note.
+
+<Image src='/img/common/biostarx-text.png' caption alone />
+
+:::info
+
+Lorsque vous sélectionnez l’option <Cmd sid='reportApp.widgetTypes.text.removeBackground' product='2' /> lors de la création d’un widget <Cmd sid='reportApp.widgetTypes.text' product='2' />, l’arrière-plan devient transparent.
+
+:::
+
+### Événements en temps réel {/* #realtime-events */}
+
+Affiche en temps réel les événements survenant dans **BioStar X**. Filtrez par événement, utilisateur, porte ou périphérique pour afficher les événements.
+
+<Image src='/img/biostarx-real-time-event.png' caption />
+
+* <Cmd sid='reportApp.pause' product='2' />: Met en pause les événements en temps réel.
+
+* <Cmd sid='reportApp.play' product='2' />: Reprend les événements en temps réel mis en pause.
+
+* <Cmd sid='reportApp.clear' product='2' />: Supprime tous les enregistrements d’authentification.
+
+:::info
+
+Si vous accédez à une autre page puis revenez à <Cmd sid='shell.header.dashboard' />, la liste est effacée et les événements sont de nouveau enregistrés.
+
+:::
+
+### Surveillance des accès en temps réel {/* #real-time-access-monitoring */}
+
+Sélectionnez un appareil pour afficher en temps réel la photo de profil et les informations (<Cmd sid='reportApp.user' product='2' />, <Cmd sid='reportApp.date' product='2' />, <Cmd sid='reportApp.device' product='2' />) des utilisateurs qui s’authentifient avec succès sur cet appareil.
+
+<Image src='/img/biostarx-checkpoint.png' caption />
+
+* <Cmd sid='reportApp.pause' product='2' />: Met en pause la surveillance d’accès en temps réel.
+
+* <Cmd sid='reportApp.play' product='2' />: Reprend la surveillance d’accès en temps réel mise en pause.
+
+* <Cmd sid='reportApp.clear' product='2' />: Supprime tous les enregistrements d’authentification.
+
+:::info
+
+<Cmd sid='reportApp.widgetTypes.checkpoint' product='2' /> enregistre jusqu’à cinq utilisateurs.
+
+:::
+
+### État d’utilisation du système {/* #system-usage-status */}
+
+Affiche diverses statistiques d’utilisation de BioStar X sous forme de chiffres.
+
+<Image src='/img/common/biostarx-system-usage.png' caption alone />
+
+Les éléments suivants peuvent être affichés dans <Cmd sid='reportApp.widgetTypes.systemUsage' product='2' />.
+
+* <Cmd sid='reportApp.systemUsage.users' product='2' />, <Cmd sid='reportApp.systemUsage.cards' product='2' />, <Cmd sid='reportApp.systemUsage.fingerprint' product='2' />, <Cmd sid='reportApp.systemUsage.visualFace' product='2' />, <Cmd sid='reportApp.systemUsage.face' product='2' />, <Cmd sid='reportApp.systemUsage.qrBarcode' product='2' />, <Cmd sid='reportApp.systemUsage.mobileAccessCard' product='2' />, <Cmd sid='reportApp.systemUsage.devices' product='2' />, <Cmd sid='reportApp.systemUsage.doors' product='2' />, <Cmd sid='reportApp.systemUsage.zones' product='2' />, <Cmd sid='reportApp.systemUsage.accessGroups' product='2' />, <Cmd sid='reportApp.systemUsage.userGroups' product='2' />, <Cmd sid='reportApp.systemUsage.deviceGroups' product='2' />, <Cmd sid='user.credential.IRFace' product='2' />
+
+### Contrôle de porte {/* #door-control */}
+
+Sélectionnez une porte pour vérifier son état et la contrôler.
+
+<Image src='/img/biostarx-door-control.png' caption />
+
+Les éléments suivants peuvent être contrôlés avec <Cmd sid='reportApp.doorControl.actionsBtn' product='2' />.
+
+* <Cmd sid='reportApp.doorControl.actions.open' product='2' />, <Cmd sid='reportApp.doorControl.actions.normalize' product='2' />, <Cmd sid='reportApp.doorControl.actions.lock' product='2' />, <Cmd sid='reportApp.doorControl.actions.unlock' product='2' />, <Cmd sid='reportApp.doorControl.actions.clearAlarm' product='2' />, <Cmd sid='reportApp.doorControl.actions.clearAPB' product='2' />
+
+:::info
+
+Le nom du widget <Cmd sid='reportApp.widgetTypes.doorControl' product='2' /> est automatiquement défini sur le nom de la porte et ne peut pas être modifié.
+
+:::
+
+## Définir l’intervalle d’actualisation des données du widget {/* #widget-refresh-interval */}
+
+Vous pouvez définir l’intervalle d’actualisation des données des widgets ajoutés au tableau de bord.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.dashboard' />.
+
+2. Cliquez sur <IcSet2 /> dans l’angle supérieur droit de l’écran.
+
+3. Après être entré en mode <Cmd sid='reportApp.dashboardSettings' product='2' />, définissez <Cmd sid='reportApp.autoRefreshInterval' product='2' /> dans Paramètres généraux au bas de l’écran.

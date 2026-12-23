@@ -1,0 +1,93 @@
+---
+id: arm-disarm-alarm-with-reader
+title: Armer et désarmer à l’aide d’un appareil
+description: Découvrez comment armer ou désarmer une zone d’intrusion à l’aide de l’appareil que vous utilisez pour entrer et de votre carte RFID.
+---
+
+Vous pouvez armer ou désarmer un bâtiment ou un bureau à l’aide de l’appareil et de la carte RFID que vous utilisez habituellement pour entrer. Armez lorsque vous quittez le travail et désarmez avant d’entrer lorsque vous arrivez au travail. Vous n’avez pas besoin d’utiliser un clavier d’alarme distinct.
+
+## Avant de commencer {/* #beforeStart */}
+
+Vérifiez les points suivants.
+
+* **Autorisations** : un administrateur doit vous accorder l’autorisation d’armer ou de désarmer. Demandez à votre administrateur si vous en avez l’autorisation.
+
+* **Carte RFID** : lorsque vous armez ou désarmez, vous devez toujours vous authentifier avec votre carte RFID à la fin.
+
+* **Appareil** : disponible uniquement sur les appareils désignés par un administrateur pour l’armement ou le désarmement. Chaque appareil peut être configuré uniquement pour l’armement, uniquement pour le désarmement, ou pour les deux.
+
+* **Méthodes** : les méthodes disponibles varient selon le modèle de l’appareil et les paramètres de l’administrateur.
+
+  | Méthode | Ce dont vous avez besoin | Appareils pris en charge |
+  | --- | --- | --- |
+  | [Carte](#armDisarmWithCard) | Carte d’armement/désarmement et votre carte RFID | XPass 2, XPass D2, X-Station 2, BioEntry W3, BioStation 3 |
+  | [PIN](#armDisarmWithPin) | PIN d’armement/désarmement et votre carte RFID | XPass 2 (XP2-GKDPB), XPass D2 (XPD2-GKDB) |
+  | [Boutons à l’écran](#armDisarmOnScreen) | Votre carte RFID | X-Station 2, BioStation 3 |
+
+:::info
+
+Un administrateur délivre la carte d’armement/désarmement et vous communique le PIN d’armement/désarmement. La carte d’armement/désarmement est une carte distincte de votre carte d’accès.
+
+:::
+
+## Armer et désarmer avec une carte {/* #armDisarmWithCard */}
+
+Présentez la carte d’armement/désarmement sur l’appareil, puis authentifiez-vous avec votre carte RFID.
+
+<Image src='/img/air/bsair-arm-disarm-with-card.png' alone />
+
+1. Présentez la carte d’armement/désarmement sur l’appareil.
+
+2. Présentez votre carte RFID sur l’appareil pour vous authentifier.
+
+3. Vérifiez les voyants du dispositif pour confirmer si le système est armé ou désarmé. Pour plus d’informations, consultez <DocLink inner='#checkStatus' />.
+
+## Armer et désarmer avec un code PIN {/* #armDisarmWithPin */}
+
+Sur les dispositifs dotés d’un clavier (XP2-GKDPB, XPD2-GKDB), vous pouvez saisir un code PIN au lieu d’utiliser une carte d’armement/désarmement.
+
+<Image src='/img/air/bsair-arm-disarm-with-keypad.png' alone />
+
+1. Saisissez le code PIN d’armement/désarmement sur le clavier du dispositif, puis appuyez sur la touche **#**.
+
+2. Présentez votre carte RFID sur l’appareil pour vous authentifier.
+
+3. Vérifiez les voyants du dispositif pour confirmer si le système est armé ou désarmé. Pour plus d’informations, consultez <DocLink inner='#checkStatus' />.
+
+## Armer et désarmer avec les boutons à l’écran {/* #armDisarmOnScreen */}
+
+Sur les dispositifs dotés d’un écran (X-Station 2, BioStation 3), vous pouvez armer ou désarmer à l’aide des boutons à l’écran.
+
+<Image src='/img/air/bsair-arm-disarm-with-screen-keypad.png' alone />
+
+1. Sur l’écran du dispositif, appuyez sur **Arm** ou **Disarm**.
+
+2. Présentez votre carte RFID sur l’appareil pour vous authentifier.
+
+3. Sur l’écran du dispositif, vérifiez si le système est armé ou désarmé. Pour plus d’informations, consultez <DocLink inner='#checkStatus' />.
+
+## Vérifier l’état d’armement/désarmement {/* #checkStatus */}
+
+import CheckStatus from './_bsair-zone-intrusion-armed-status.mdx';
+
+<CheckStatus />
+
+:::info
+
+Si l’administrateur a défini un délai d’armement ou de désarmement, l’armement ou le désarmement du système peut prendre un certain temps après l’authentification. Si vous armez le système, sortez du bâtiment dans le délai imparti (jusqu’à 60 secondes).
+
+:::
+
+## Entrer lorsque le système est armé {/* #enterWhileArmed */}
+
+Lorsque le système est armé, l’authentification avec votre carte d’accès à une porte protégée ne la déverrouille pas. Cela empêche le déclenchement de l’alarme si vous entrez par erreur dans une zone d’intrusion armée.
+
+* Si vous avez l’autorisation de désarmer, désarmez d’abord en utilisant l’une des méthodes suivantes, puis entrez.
+
+  * <DocLink inner='#armDisarmWithCard' />
+
+  * <DocLink inner='#armDisarmWithPin' />
+
+  * <DocLink inner='#armDisarmOnScreen' />
+
+* Si vous n’avez pas l’autorisation de désarmer, contactez l’administrateur ou un utilisateur disposant de l’autorisation de désarmer.

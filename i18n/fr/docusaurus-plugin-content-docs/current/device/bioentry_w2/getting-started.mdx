@@ -1,0 +1,165 @@
+---
+id: getting-started
+title: Premiers pas
+description: Présente les procédures initiales pour commencer à utiliser l’appareil.
+keywords:
+  - Composants
+  - Nom
+  - Fonctionnalité
+  - Câble
+  - Connecteur
+---
+
+Présente les procédures initiales pour commencer à utiliser l’appareil.
+
+## Composants
+
+<Table className='component'>
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-device-bew2.svg' className='none' width={90} alone /></Td>
+
+<Td><Image src='/img/device/component-wall-bracket-bew2.svg' className='none' width={80} alone /></Td>
+
+<Td><Image src='/img/device/component-quick-guide.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-oss-guide.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>BioEntry W2</Td>
+
+<Td>Support mural</Td>
+
+<Td>Guide de démarrage rapide</Td>
+
+<Td>Guide des logiciels open source</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+<Table className='component'>
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-shrink-tube.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-fixing-screws2.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-bracket-fixing-screw.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-diode1.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-resistor.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Gaine thermorétractable</Td>
+
+<Td>Vis de fixation x2</Td>
+
+<Td>Vis de fixation du support (empreinte étoile)</Td>
+
+<Td>Diode</Td>
+
+<Td>Résistance de 120 Ω</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+{/* 구성품 노트 */}
+import Componentsnote from '../../common/_getting-started-components-note.mdx'
+
+<Componentsnote />
+
+## Nom et fonction de chaque élément
+
+<Image src='/img/device/name-function-each-part-bew2.png' className='none' width='70%' />
+
+* **Voyant LED** : indique l'état de fonctionnement de l'appareil via la couleur de la LED.
+
+  * Vert : authentification réussie.
+
+  * Rouge : authentification échouée.
+
+  * Clignotement bleu/cyan : fonctionnement normal.
+
+  * Clignotement bleu/vert :
+
+    * Lors de la configuration de <Cmd sid='ui_012' product='dev' />, impossible de récupérer l’adresse IP.
+
+    * En mode <Cmd sid='ui_205' product='dev' />, la connexion à l’appareil maître est interrompue.
+
+    * Lors de l'initialisation des paramètres réseau.
+
+  * Clignotement vert : en attente de saisie.
+
+  * Vert/blanc clignotant : connexion à l’application Suprema Airfob Pass (BLE)
+
+* **Unité d’authentification par carte RF et carte d’accès mobile**: Élément permettant de lire une carte RFID ou une carte d’accès mobile pour l’accès.
+
+* **Module de reconnaissance des empreintes digitales** : la partie qui reconnaît l’empreinte digitale pour l’accès.
+
+* **Bouton de réinitialisation**
+
+  * Initialise les paramètres réseau. Pour plus d’informations sur l’initialisation des paramètres réseau, reportez-vous à [Initialiser les paramètres réseau](installation#reset-network-settings).
+
+  * Supprime toutes les informations et tous les certificats stockés sur l’appareil et initialise les paramètres. Pour plus d’informations sur l’initialisation d’usine, reportez-vous à [Réinitialisation d’usine](installation#factory-reset).
+
+* **LED d'état du réseau** : indique l'état de la connexion réseau.
+
+* **Câble**
+
+  Alimentation / Ethernet + PoE / RS-485 / Entrée/sortie Wiegand / Entrée / Relais
+
+### Câble
+
+<Columns>
+<Column>
+
+<Image src='/img/device/cables-layout-bew2.svg' alone width={550} className='none' />
+
+</Column>
+<Column className='padding--l10'>
+
+| Broche | Nom | Couleur |
+| :-: | :-: | :-: |
+| 1 | RLY NO | Gris (bande blanche) |
+| 2 | RLY COM | Vert (bande blanche) |
+| 3 | RLY NC | Orange (bande blanche) |
+| 4 | VB2 | Bleu/Marron |
+| 5 | VB1 | Rouge/Vert |
+| 6 | WG D0 | Vert |
+| 7 | WG D1 | Blanc |
+| 8 | WG GND | Noir |
+| 9 | INPUT1 | Marron |
+| 10 | INPUT0 | Violet |
+| 11 | PWR +VDC | Rouge |
+| 12 | Non connecté | Rose |
+| 13 | PWR GND | Noir (bande blanche) |
+| 14 | 485 TRXN | Jaune (bande noire) |
+| 15 | 485 TRXP | Bleu (bande blanche) |
+| 16 | 485 GND | Blanc (bande noire) |
+| 17 | ENET TXP | Blanc |
+| 18 | ENET TXN | Orange |
+| 19 | ENET RXP | Noir |
+| 20 | ENET RXN | Jaune |
+
+</Column>
+</Columns>
+
+:::info
+
+Il existe différents conducteurs de calibre AWG 26, qui doivent être protégés par une gaine standard ou un matériau équivalent lors du câblage. Assurez-vous également que le fil ne soit pas en contact avec des conducteurs de calibre supérieur à 18 AWG (0.82 mm2).
+
+:::
+
+{/* ## 올바른 지문 입력 방법 */}
+import Enrollfingerprint from '../../common/_enroll-fingerprint.mdx'
+
+<Enrollfingerprint />

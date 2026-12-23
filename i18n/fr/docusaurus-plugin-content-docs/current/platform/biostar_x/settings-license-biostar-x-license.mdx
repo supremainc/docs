@@ -1,0 +1,56 @@
+---
+id: settings-license-biostar-x-license
+title: Licence BioStar X
+description: Enregistrer une licence BioStar X achetée.
+keywords:
+  - Licence
+---
+
+Enregistrer une licence **BioStar X** achetée.
+
+La procédure d’enregistrement de <Cmd sid='setting.menu.license.biostarXLicense' /> varie selon votre environnement réseau. Suivez les instructions fournies pour vérifier l’état du réseau et activer la licence.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.license.root' /> → <Cmd sid='setting.menu.license.biostarXLicense' />.
+
+:::info
+
+* Pour plus d'informations sur la politique de licence, consultez <DocLink docId='platform/biostar_x/licensing' />.
+
+* Pour vérifier les codes d’erreur de licence, consultez [le lien suivant](https://reprisesoftware.com/docs/isv/appendix/appendix-b-rlm-status-values.html).
+
+:::
+
+import DocumentA from '../../common/_register-license-key.mdx'
+
+<DocumentA />
+
+## Vérifier les résultats de l’activation de la licence {/* #checkResult */}
+
+Selon les résultats d’activation de la clé de licence saisie, le message suivant s’affiche.
+
+* Si toutes les clés de licence saisies sont valides, un message de réussite s’affiche.
+
+  <Image src='/img/biostarx-license-success.png' />
+
+* Si seules certaines clés s’activent ou si toutes les clés échouent, le système affiche l’état de chaque clé et la raison de l’échec. Les champs des clés activées sont effacés, et les clés en échec restent dans leurs champs pour une nouvelle saisie.
+
+  <Columns>
+   <Column><Image src='/img/biostarx-license-fail.png' /></Column>
+   <Column><Image src='/img/biostarx-license-fail-alone.png' /></Column>
+   </Columns>
+
+* Si toutes les clés échouent en raison de l’absence de connexion Internet, un message vous invite à vérifier la connexion et à réessayer, et le bouton <Cmd sid='setting.xlicense.offlineActivation' product='2' /> apparaît. Si vous êtes sur un réseau fermé, cliquez sur ce bouton pour enregistrer hors ligne.
+
+:::info
+
+Pour copier les clés en échec, cliquez sur <Cmd sid='setting.xlicense.activation.copyFailedKeys' product='2' />.
+
+:::
+
+## Vérifier les licences activées
+
+Les informations sur la licence **BioStar X** enregistrée s’affichent dans <Cmd sid='setting.xlicense.myLicense' product='2' />.
+
+<Image src='/img/biostarx-settings-license-active-license.png' />

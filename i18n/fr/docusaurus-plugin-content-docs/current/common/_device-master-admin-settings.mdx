@@ -1,0 +1,143 @@
+## Configurer l’administrateur principal <Badge only>Produits orientés CE</Badge>
+
+La fonctionnalité <Cmd sid='ui_128' product='dev' /> étend les privilèges d’administration globaux de l’appareil afin d’améliorer la sécurité et d’empêcher les accès non autorisés ainsi que les modifications de configuration. Cette fonctionnalité s’applique uniquement aux **produits orientés CE** destinés à la région UE, et **l’enrôlement de l’administrateur principal est requis** sur les **produits CE**. Seul le Master Admin enrôlé peut accéder au menu d’administration et modifier les paramètres de l’appareil.
+
+:::info
+
+* Cette fonctionnalité est une politique obligatoire introduite afin d’améliorer la sécurité des **produits orientés CE** dans la région UE et n’est pas prise en charge sur les **produits mondiaux (non CE)**.
+
+* L’administrateur principal ne peut pas être supprimé directement et ne sera supprimé que lors de <Cmd sid='ui_072' product='dev' />.
+
+:::
+
+{/* 마스터 관리자 지원 정책 */}
+import MasterAdminSupportPolicy from './_master-admin-support-policy.mdx';
+
+<MasterAdminSupportPolicy />
+
+### Logique de comportement lors de la mise à niveau du micrologiciel {/* #firmware-upgrade-logic */}
+
+Lorsque vous mettez à niveau le firmware d’un appareil existant, la prise en charge de <Cmd sid="ui_128" product='dev' /> et <Cmd sid="ui_073" product='dev' /> peut varier selon la combinaison entre la **version avant mise à niveau** et la **version cible**.
+
+:::note
+
+Contactez <Support /> pour obtenir des informations détaillées sur la disponibilité de la prise en charge des versions.
+
+:::
+
+<Include product='biostation_3_max'>
+
+### Enregistrer l’administrateur principal
+
+</Include>
+
+<Xclude product='biostation_3_max'>
+
+### Enregistrer l’administrateur principal sur un nouvel appareil
+
+</Xclude>
+
+Sur un nouvel appareil pour les produits CE, vous devez enrôler <Cmd sid="ui_128" product='dev' /> dès le départ. Si vous ne l’enrôlez pas, l’utilisation de l’appareil est restreinte.
+
+:::info
+
+* Lors du premier démarrage, l’écran d’enrôlement <Cmd sid="ui_128" product='dev' /> apparaît. Si vous ne terminez pas l’enrôlement, vous ne pouvez pas passer à l’écran suivant.
+
+* Même si vous vous connectez à BioStar X (ou BioStar 2) et attribuez un administrateur pour l’ensemble de l’appareil, vous devez enrôler <Cmd sid="ui_128" product='dev' /> directement sur l’appareil pour utiliser toutes les fonctionnalités.
+
+* Les nouveaux appareils ne peuvent pas rétrograder le firmware.
+
+:::
+
+<Include product='biostation_3_max,biostation_3,biostation_3_clue,xstation_2,xstation_2_clue'>
+
+1. Lorsque le nouvel appareil est démarré pour la première fois, l’écran d’enregistrement de <Cmd sid='ui_128' product='dev' /> s’affiche.
+
+   <Include product='biostation_3_max'><Image src='/img/device/bs3m-setting-master-admin-start.png' /></Include>
+   <Include product='biostation_3,biostation_3_clue'><Image src='/img/how-to/setting-master-admin-1.png' width='300px' /></Include>
+   <Include product='xstation_2,xstation_2_clue'><Image src='/img/device/xs2-master-admin-setting-main.png' /></Include>
+
+</Include>
+
+<Include product='biolite_n2,biolite_n2_clue,biostation_2a'>
+
+1. Lorsque le nouvel appareil est démarré pour la première fois, l’écran d’enregistrement de <Cmd sid='ui_128' product='dev' /> s’affiche. Appuyez sur **OK** pour démarrer l’enrôlement.
+
+   <Include product='biolite_n2,biolite_n2_clue'><Image src='/img/device/bln2-master-admin-setting-main.png' /></Include>
+   <Include product='biostation_2a'><Image src='/img/device/bs2a-master-admin-setting-main.png' /></Include>
+
+</Include>
+
+2. Conformément à la politique de sécurité de l’UE, <Cmd sid="ui_128" product='dev' /> doit enrôler au moins deux types d’identifiants. Sélectionnez et enrôlez deux identifiants de votre choix.
+
+   <Include product='biostation_3_max'><Image src='/img/device/bs3m-setting-master-admin-credential1.png' /></Include>
+   <Include product='biostation_3,biostation_3_clue'><Image src='/img/how-to/setting-master-admin-2.png' width='300px' /></Include>
+   <Include product='biolite_n2,biolite_n2_clue'><Image src='/img/device/bln2-master-admin-setting-credential1.png' /></Include>
+   <Include product='biostation_2a'><Image src='/img/device/bs2a-master-admin-setting-credential1.png' /></Include>
+   <Include product='xstation_2,xstation_2_clue'><Image src='/img/device/xs2-master-admin-setting-credential1.png' /></Include>
+
+   Les identifiants pouvant être enrôlés pour <Cmd sid='ui_128' product='dev' /> sont les suivants.
+
+   <Table>
+   <Tbody>
+   <Row>
+      <Th>Type d’identifiant</Th>
+      <Th>Nombre d’enrôlements</Th>
+      <Th>Conditions</Th>
+   </Row>
+   <Row>
+      <Td>Carte</Td>
+      <Td>Jusqu’à 4</Td>
+      <Td>Prend uniquement en charge les types CSN et Wiegand<br/>L’enrôlement en double au sein d’un même type n’est pas autorisé</Td>
+   </Row>
+   <Row>
+      <Td>Visage</Td>
+      <Td>Jusqu’à 2</Td>
+      <Td>Enrôler uniquement sur des appareils utilisant le même algorithme</Td>
+   </Row>
+   <Row>
+      <Td>Empreinte digitale</Td>
+      <Td>Jusqu’à 2</Td>
+      <Td>-</Td>
+   </Row>
+   <Row>
+      <Td>PIN</Td>
+      <Td>1</Td>
+      <Td>Au moins 8 chiffres (réglementation CE applicable)</Td>
+   </Row>
+   </Tbody>
+   </Table>
+
+   :::note
+
+   **Conditions d’enrôlement**
+
+   * Vous devez enrôler au moins deux types d’identifiants.
+
+   * Tous les identifiants pris en charge par l’appareil peuvent être utilisés comme moyens d’authentification.
+
+   :::
+
+<Include product='biostation_3_max,biostation_3,biostation_3_clue,xstation_2,xstation_2_clue'>
+
+3. Après avoir enrôlé deux types d’identifiants ou plus, appuyez sur le bouton <Cmd sid='ui_373' product='dev' /> pour terminer l’enregistrement de <Cmd sid='ui_128' product='dev' />.
+
+   <Include product='biostation_3_max'><Image src='/img/device/bs3m-setting-master-admin-credential2.png' /></Include>
+   <Include product='biostation_3,biostation_3_clue'><Image src='/img/how-to/setting-master-admin-3.png' width='300px' /></Include>
+   <Include product='xstation_2,xstation_2_clue'><Image src='/img/device/xs2-master-admin-setting-credential2.png' /></Include>
+
+</Include>
+
+<Include product='biolite_n2,biolite_n2_clue,biostation_2a'>
+
+3. Après avoir enrôlé deux types d’identifiants ou plus, appuyez sur **OK** pour terminer l’enrôlement de <Cmd sid='ui_128' product='dev' />.
+
+   <Include product='biolite_n2,biolite_n2_clue'><Image src='/img/device/bln2-master-admin-setting-credential2.png' /></Include>
+   <Include product='biostation_2a'><Image src='/img/device/bs2a-master-admin-setting-credential2.png' /></Include>
+
+</Include>
+
+{/* 안내 사항 */}
+import MasterAdminAdditionalInfo from './_master-admin-additional-info.mdx';
+
+<MasterAdminAdditionalInfo />

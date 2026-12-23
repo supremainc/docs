@@ -1,0 +1,179 @@
+---
+id: configure-camera-settings
+title: Configurer les paramètres de la caméra
+description: Ce guide explique comment régler la qualité d’image, la balance des blancs, la sensibilité, la compensation du contre-jour, le WDR, l’anti-scintillement, la commutation automatique IR, le mode AE adaptatif et le chauffage en fonction de l’environnement d’installation. Il explique également comment spécifier le type d’installation.
+---
+
+Ajustez les paramètres de la caméra pour capturer des images optimales dans l’environnement d’installation. Les changements s’affichent immédiatement dans Live View ; vérifiez donc le résultat pendant que vous ajustez la qualité d’image, la balance des blancs, la sensibilité et la compensation du contre-jour. Les fonctionnalités d’IA disponibles varient selon le type de montage (plafond ou mur).
+
+Ajustez les paramètres de la caméra dans les situations suivantes.
+
+* Pour améliorer la qualité d’image afin de correspondre à la luminosité et aux couleurs de la scène.
+
+* Pour minimiser le bruit dans les environnements à faible luminosité tout en maintenant la détection de mouvement.
+
+* Lorsque le fort contre-jour provenant d’une fenêtre ou d’une porte assombrit le sujet
+
+* Pour réduire le scintillement dû à un éclairage fluorescent ou LED.
+
+* Lorsque l’éclairage d’appoint est disponible ou qu’une vidéo en couleur est requise, et que la commutation IR la nuit doit rester désactivée
+
+* Lorsque la lumière ambiante fait apparaître un visage trop sombre ou trop clair, l’authentification faciale peut être difficile
+
+* Pour optimiser la caméra et les fonctionnalités IA pour le lieu d’installation.
+
+* Lorsque de la condensation ou du givre se forme sur l’objectif à cause du froid ou de l’humidité, et que l’image paraît floue
+
+## Paramètres de la caméra
+
+1. Cliquez sur <Cmd sid='settings' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='basic' product='cam' /> → <Cmd sid='camera' product='cam' /> dans la barre latérale gauche.
+
+<ProdImg src='/img/cam-server/cam-webserver-settings-camera.png' />
+
+:::info
+
+Chaque modification d’option apparaît dans Live View en temps réel et est enregistrée automatiquement.
+
+:::
+
+## Ajuster la qualité d’image
+
+Ajustez la qualité d’image en fonction de l’environnement de prise de vue. Ajustez chaque curseur dans la section <Cmd sid='preset' product='cam' /> afin que les modifications se reflètent dans l’aperçu en temps réel. Définissez des valeurs comprises entre 1 et 100.
+
+* <Cmd sid='saturation' product='cam' /> : Ajustez la saturation des couleurs. (Par défaut : 26)
+
+* <Cmd sid='sharpness' product='cam' /> : Ajustez la netteté de l’image. (Par défaut : 55)
+
+* <Cmd sid='brightness' product='cam' /> : Ajustez la luminosité globale de l’image. (Par défaut : 50)
+
+* <Cmd sid='contrast' product='cam' /> : Ajustez le contraste entre les zones claires et sombres. (Par défaut : 50)
+
+:::info
+
+Lorsque vous déplacez un curseur, chaque paramètre met à jour l’aperçu immédiatement et est enregistré automatiquement.
+
+:::
+
+## Paramètres de balance des blancs
+
+Réglez la balance des blancs afin que la caméra reproduise fidèlement la couleur de l’éclairage de la scène. Dans la section <Cmd sid='white_balance' product='cam' />, activez ou désactivez l’option <Cmd sid='auto' product='cam' />.
+
+* <Cmd sid='on' product='cam' />(par défaut) : La caméra détecte et ajuste automatiquement la température de couleur.
+
+* <Cmd sid='off' product='cam' /> : Réglez la balance des blancs en ajustant manuellement les valeurs <Cmd sid='red' product='cam' /> et <Cmd sid='blue' product='cam' />.
+
+## Paramètres de sensibilité (filtre temporel)
+
+Ajustez le filtre temporel afin de trouver un équilibre entre la réduction du bruit du capteur et la détection des mouvements rapides. Dans la section <Cmd sid='sensitivity' product='cam' />, ajustez le curseur <Cmd sid='time_filter' product='cam' /> afin de définir l’intensité du filtrage du bruit.
+
+* Faible (1~30) : un filtrage du bruit faible aide à détecter les objets se déplaçant rapidement, mais le bruit peut augmenter en environnement faiblement éclairé.
+
+* Moyen (31~70) : filtrage équilibré adapté aux environnements de prise de vue courants.
+
+* Élevé (71~100) : un filtrage du bruit puissant réduit le bruit en conditions de faible luminosité, mais peut gêner la détection des objets se déplaçant rapidement.
+
+:::info
+
+La valeur par défaut de <Cmd sid='time_filter' product='cam' /> est 1.
+
+:::
+
+## Paramètres de contre-jour
+
+Activez le WDR (plage dynamique étendue) pour permettre à la caméra de capturer simultanément les zones lumineuses et sombres dans les scènes à contre-jour. Dans la section <Cmd sid='backlight_setting' product='cam' />, activez l’option <Cmd sid='wdr' product='cam' /> pour activer la compensation de contre-jour. (Par défaut : <Cmd sid='off' product='cam' />)
+
+:::info
+
+Le mode **WDR** (plage dynamique étendue) permet à la caméra d’ajuster automatiquement l’exposition afin que les zones lumineuses et sombres soient toutes deux correctement représentées dans les scènes à contre-jour. L’activation du WDR évite la surexposition des zones lumineuses et améliore les détails dans les zones sombres. Utile lors de prises de vue dans des environnements fortement à contre-jour.
+
+:::
+
+## Paramètres anti-scintillement
+
+Pour réduire le scintillement à l’écran dû à une incompatibilité entre l’éclairage et la fréquence, définissez l’option <Cmd sid='anti_flicker' product='cam' /> dans la section <Cmd sid='video' product='cam' />.
+
+* <Cmd sid='off' product='cam' /> (par défaut) : Désactive l’anti-scintillement.
+
+* <Cmd>50HZ</Cmd> : environnement fluorescent/LED à 50 Hz
+
+* <Cmd>60HZ</Cmd> : environnement fluorescent/LED à 60 Hz
+
+:::info
+
+Sélectionnez l’option correspondant à la fréquence d’éclairage de la scène. Des paramètres incorrects peuvent provoquer un scintillement ou des bandes sur l’image.
+
+:::
+
+## Paramètre de commutation automatique IR
+
+Définissez si la caméra bascule automatiquement en mode IR (nuit) lorsque la lumière ambiante baisse. Désactivez la commutation automatique dans les zones avec éclairage d’appoint ou lorsque la vidéo en couleur est requise. Dans la section <Cmd sid='video' product='cam' />, activez ou désactivez l’option <Cmd sid='ir_auto_switch' product='cam' />.
+
+* <Cmd sid='on' product='cam' /> (par défaut) : Bascule automatiquement en mode IR lorsque la lumière ambiante diminue, en se basant sur le capteur d’éclairement et la luminosité de l’image.
+
+* <Cmd sid='off' product='cam' /> : ne bascule pas en mode IR dans les environnements à faible luminosité.
+
+:::info
+
+Le firmware 1.1.0 ou ultérieur prend en charge l’option <Cmd sid='ir_auto_switch' product='cam' />.
+
+:::
+
+## Réglage du mode AE adaptatif
+
+Près d’une fenêtre ou là où la lumière du soleil change beaucoup, l’authentification faciale peut être difficile. Utilisez le mode AE adaptatif dans ce cas. La caméra apprend où les visages apparaissent fréquemment et ajuste l’exposition afin que les visages soient correctement éclairés. Dans la section <Cmd sid='video' product='cam' />, activez ou désactivez l’option <Cmd sid='adaptive_ae_mode' product='cam' />.
+
+* <Cmd sid='on' product='cam' /> (par défaut) : Ajuste l’exposition en fonction de la luminosité de la zone du visage.
+
+  * Maintient une luminosité constante de la zone du visage sous une forte lumière ambiante ou lorsque la lumière du soleil change.
+
+  * La luminosité de l’image reste stable quelles que soient les couleurs des vêtements, que des personnes passent ou restent.
+
+  * Lorsque l’éclairage s’allume ou s’éteint, réajuste l’exposition à la nouvelle luminosité.
+
+* <Cmd sid='off' product='cam' /> : N’utilise pas la correction du mode AE adaptatif. Lorsque l’option est réactivée, la correction s’exécute automatiquement.
+
+:::info
+
+* <Cmd sid='adaptive_ae_mode' product='cam' /> fonctionne en fonction de la zone du visage de l’événement IA et de la plage de détection des personnes. Pour définir la zone, voir <DocLink docId='device/vionyx_webserver/configure-ai-events-and-rules' />.
+
+* La version du micrologiciel 1.1.0 ou ultérieure prend en charge l’option <Cmd sid='adaptive_ae_mode' product='cam' />.
+
+:::
+
+## Paramètres du type de montage
+
+Définissez <Cmd sid='mounting_type' product='cam' /> en fonction de l’emplacement d’installation de la caméra. Les fonctionnalités IA prises en charge dépendent du type de montage.
+
+* <Cmd sid='ceiling' product='cam' /> (par défaut) : Sélectionnez pour une installation au plafond. Toutes les fonctionnalités IA sont disponibles.
+
+* <Cmd sid='wall' product='cam' /> : Sélectionnez pour une installation murale. Seule l’IA d’authentification faciale est disponible ; le suivi d’objets n’est pas pris en charge.
+
+:::info
+
+* **Lors du passage du plafond au mur**, une fenêtre contextuelle de confirmation s’affiche, indiquant que seule l’authentification faciale est disponible et que l’IA de suivi d’objets n’est pas disponible. Lisez le message avant de continuer.
+
+* **Lors du passage du mur au plafond**, la modification s’applique immédiatement et toutes les fonctionnalités IA s’activent automatiquement.
+
+:::
+
+## Paramètre du chauffage de la caméra
+
+Des températures basses ou une forte humidité peuvent embuer ou givrer l’objectif, flouter l’image et réduire la précision de la reconnaissance par IA. Activez le chauffage de la caméra pour garder l’objectif dégagé. Dans la section <Cmd sid='heater' product='cam' />, activez ou désactivez l’option <Cmd sid='heater' product='cam' />.
+
+* <Cmd sid='on' product='cam' /> : le chauffage fonctionne. Le chauffage s’éteint automatiquement après 30 minutes.
+
+* <Cmd sid='off' product='cam' /> (par défaut) : Arrête le chauffage.
+
+:::info
+
+* Pour éviter la surchauffe et une consommation d’énergie inutile, le chauffage fonctionne pendant 30 minutes puis s’éteint automatiquement, et l’option passe à <Cmd sid='off' product='cam' />. Si l’objectif est toujours embué ou givré après l’arrêt du chauffage, réactivez l’option.
+
+* La prise en charge de l’option <Cmd sid='heater' product='cam' /> est incluse dans le firmware 1.1.0 ou ultérieur.
+
+:::
+
+## Réinitialiser les paramètres de la caméra
+
+Pour restaurer tous les paramètres de la caméra aux valeurs par défaut d’usine, cliquez sur <Cmd sid='restore_to_default' product='cam' /> dans la section <Cmd sid='reset' product='cam' />.

@@ -1,0 +1,147 @@
+---
+id: managing-door-schedules
+title: Gérer les horaires des portes
+description: Définissez le verrouillage automatique des portes en fonction de l’heure de la journée, configurez les horaires de déverrouillage et gérez les options de contrôle d’accès basées sur l’authentification. Les horaires garantissent un accès sûr et contrôlé.
+keywords:
+  - horaire de porte
+  - BioStar Air
+---
+
+Vous pouvez définir des horaires pour les portes afin de verrouiller et déverrouiller automatiquement les portes selon des plages horaires. Configurez les horaires de verrouillage et de déverrouillage, et utilisez des options avancées telles que **ouverture après la première authentification** pour mettre en place un accès sécurisé et contrôlé.
+
+:::info
+
+* Les horaires s’appliquent uniquement aux portes et aux appareils connectés à Internet.
+
+* Les groupes de jours fériés ignorent les horaires de déverrouillage, sauf s’ils sont configurés séparément.
+
+* Conservez au moins un administrateur avec un accès sans restriction pour les urgences.
+
+:::
+
+## Quand avez-vous besoin de plannings
+
+**Les plannings de porte sont facultatifs**. La plupart des sites fonctionnent efficacement avec le contrôle d’accès de base uniquement. Lorsqu’un utilisateur autorisé présente un identifiant valide, la porte se déverrouille automatiquement — aucune configuration de planning supplémentaire n’est requise.
+
+Configurez des plannings uniquement dans les situations suivantes :
+
+* Lorsque vous devez autoriser un accès illimité pendant des périodes spécifiques
+
+* Lorsque vous devez empêcher tous les utilisateurs d’entrer pendant des périodes spécifiques
+
+* Lorsque vous devez appliquer des politiques d’accès différentes selon les horaires
+
+Pour éviter toute confusion entre <Cmd sid='unlock_schedule' product='air' className='bold' /> et <Cmd sid='lock_schedule' product='air' className='bold' /> dans BioStar Air, comprenez comment fonctionne chaque planning et quand l’utiliser.
+
+### <Cmd sid='unlock_schedule' product='air' className='bold' /> vs <Cmd sid='lock_schedule' product='air' className='bold' />
+
+<div className='table-fixed'>
+
+| Categorie | Planning de déverrouillage | Planning de verrouillage |
+| --- | --- | --- |
+| **État de la porte pendant le planning** | Toujours déverrouillée | Toujours verrouillée |
+| **Authentification requise** | Non requise, tout le monde peut accéder librement | Les identifiants ne permettent pas de déverrouiller la porte |
+| **Déverrouillage manuel** | Possible | Seul l’administrateur du site peut déverrouiller la porte |
+| **Fonctionnement du relais** | Déclenché en continu | Ne se déclenche pas |
+
+</div>
+
+:::info
+
+Le terme « administrateur de site » désigne les administrateurs désignés dans le portail d’administration BioStar Air ou l’application mobile.
+
+:::
+
+## Planning de déverrouillage
+
+Pendant la période planifiée, la porte reste déverrouillée et le relais reste déclenché en continu. Aucune authentification n’est requise pour que quiconque puisse entrer librement pendant cette période.
+
+### Cas d’utilisation typiques
+
+* Portes d’entrée principales dans les zones publiques
+
+* Équipements partagés dans les résidences
+
+* Portes du hall d’entrée des bureaux pendant les heures d’ouverture
+
+### Configurer les plannings de déverrouillage {/* #configuringUnlockSchedules */}
+
+Configurez un horaire de déverrouillage comme indiqué ci-dessous.
+
+1. Cliquez sur <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Dans la liste, cliquez sur la case à cocher de la porte pour configurer son horaire de déverrouillage.
+
+3. Cliquez sur <IcAirSchedule title='Schedule Settings' /> en haut de la liste des portes.
+
+4. Lorsque la fenêtre <Cmd sid="lock_unlock_title" product="air" /> apparaît, sélectionnez un horaire prédéfini ou créez-en un nouveau dans l’onglet <Cmd sid="unlock" product="air" />.
+
+   <Image src='/img/air/bsair-door-mng-schedule-setting-unlock.png' />
+
+5. Cliquez sur <Cmd sid="btn_ok" product="air" /> pour appliquer l’horaire de déverrouillage.
+
+:::info
+
+* Lorsque <Cmd sid="unlock_after_first_auth" product="air" /> est activé, la porte reste déverrouillée selon l’horaire sélectionné après la première authentification d’un utilisateur. Cette option peut être utile dans les situations suivantes.
+
+  * Magasins de détail qui n’ouvrent qu’après l’arrivée du personnel
+
+  * Bureaux où le premier employé arrivé déverrouille le bâtiment pour les autres
+
+  * Établissements réservés aux membres qui nécessitent que le personnel initie l’accès avant que les membres puissent entrer
+
+* Pour plus d’informations sur l’enregistrement des horaires, reportez-vous à <DocLink inner='#registeringNewSchedules' />.
+
+:::
+
+## Planning de verrouillage
+
+Pendant la période planifiée, la porte reste verrouillée et le relais ne se déclenche pas. Même si un identifiant valide est présenté, la porte ne peut pas être déverrouillée via l’authentification. Seul un administrateur de site peut déverrouiller manuellement la porte via le portail d’administration BioStar Air ou l’application mobile.
+
+### Cas d’utilisation typiques
+
+* Zones qui doivent être strictement fermées après certaines heures
+
+* Installations telles que des piscines, des salles de sport ou d’autres zones restreintes
+
+### Configurer les plannings de verrouillage {/* #configuring-lock-schedules */}
+
+Configurez un horaire de verrouillage comme indiqué ci-dessous.
+
+1. Cliquez sur <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Dans la liste, cliquez sur la case à cocher de la porte pour configurer son horaire de verrouillage.
+
+3. Cliquez sur <IcAirSchedule title='Schedule Settings' /> en haut de la liste des portes.
+
+4. Lorsque la fenêtre <Cmd sid="lock_unlock_title" product="air" /> apparaît, sélectionnez un horaire prédéfini ou créez-en un nouveau dans l’onglet <Cmd sid="lock" product="air" />.
+
+   <Image src='/img/air/bsair-door-mng-schedule-setting-lock.png' />
+
+5. Cliquez sur <Cmd sid="btn_ok" product="air" /> pour appliquer l’horaire de verrouillage.
+
+:::info
+
+* Comme un horaire de verrouillage remplace les droits d’accès standard, les utilisateurs ne peuvent pas laisser la porte déverrouillée pendant la période de verrouillage.
+
+* Pour plus d’informations sur l’enregistrement de nouveaux horaires, reportez-vous à <DocLink inner='#registeringNewSchedules' />.
+
+:::
+
+## Enregistrer un nouveau planning {/* #registeringNewSchedules */}
+
+Suivez les étapes ci-dessous pour enregistrer un nouvel horaire.
+
+1. Dans la fenêtre <Cmd sid="lock_unlock_title" product="air" />, cliquez sur <Cmd sid="lock_unlock_create_schedules" product="air" />.
+
+   <Image src='/img/air/bsair-door-mng-schedule-setting-add-schedule.png' />
+
+2. Sur l’écran Add Schedule, saisissez <Cmd sid="schedule_name" product="air" /> et <Cmd sid="schedule_description" product="air" /> (facultatif).
+
+   <Image src='/img/air/bsair-door-mng-schedule-add.png' />
+
+3. Dans la section <Cmd sid="schedule_section_title_time_intervals" product="air" />, sélectionnez les jours et les heures pendant lesquels la porte doit être ouverte sans authentification, puis cliquez sur <Cmd sid="add_btn" product="air" />.
+
+4. Cliquez sur <Cmd sid="save_btn" product="air" /> pour enregistrer l’horaire.
+
+Après avoir enregistré un nouvel horaire, revenez à <Cmd sid='door_menu' product='air' /> → <Cmd sid='door_submenu' product='air' /> et configurez l’horaire de la porte.

@@ -1,0 +1,99 @@
+---
+id: search-view-users
+title: Recherche et affichage des utilisateurs
+description: Explique comment trouver des utilisateurs dans la liste des utilisateurs à l’aide de la recherche et les gérer efficacement.
+---
+
+Saisissez un nom ou un ID dans la liste des utilisateurs pour trouver rapidement un utilisateur. Basculez entre les vues tableau et carte pour afficher les informations utilisateur selon vos besoins.
+
+Utilisez la fonction de recherche et d’affichage des utilisateurs dans les situations suivantes.
+
+* Lorsque vous devez trouver rapidement un utilisateur spécifique parmi de nombreux utilisateurs
+
+* Lorsque vous devez consulter d’un coup d’œil les profils utilisateur en vue carte
+
+* Lorsque vous souhaitez trier la liste des utilisateurs par nom, ID et date de dernière mise à jour
+
+## Recherche d’utilisateurs
+
+Propose une fonction de recherche pour trouver l’utilisateur dont vous avez besoin. Effectuez une recherche par nom d’utilisateur ou ID, ou trouvez des utilisateurs similaires à partir d’une image faciale.
+
+### Recherche par mot-clé
+
+Saisissez un nom ou un ID dans la liste des utilisateurs pour rechercher l’utilisateur dont vous avez besoin.
+
+1. Cliquez sur le menu <Cmd sid='people' product='cam' /> en haut à gauche de l’écran.
+
+2. Sélectionnez les critères de recherche dans le champ de recherche en haut à gauche de la liste des utilisateurs. Sélectionnez <Cmd sid='user_name' product='cam' /> ou <Cmd sid='user_id' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-people-list-search-select.png' />
+
+3. Saisissez un terme de recherche dans le champ de recherche.
+
+   <ProdImg src='/img/cam-server/cam-webserver-people-list-search.png' />
+
+4. Les utilisateurs correspondant au terme de recherche saisi s’affichent dans la liste.
+
+:::info
+
+* Prend en charge la recherche partielle. Par exemple, la saisie de « Kim » affiche tous les utilisateurs dont le nom contient « Kim ».
+
+* Les filtres actuellement sélectionnés déterminent les résultats de recherche. Modifiez les filtres pour mettre à jour les résultats de recherche en conséquence.
+
+:::
+
+### Recherche par image faciale
+
+Chargez une image faciale pour rechercher des utilisateurs ayant un visage similaire.
+
+1. Cliquez sur le menu <Cmd sid='people' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <IcCamFaceSearch title='Face Search' /> à droite du champ de recherche.
+
+3. Lorsque la fenêtre <Cmd sid='find_face_user' product='cam' /> apparaît, faites glisser-déposer une image faciale ou téléversez-en une via <Cmd sid='choose_file' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-people-search-upload-face.png' />
+
+4. Après avoir terminé le téléversement de l’image faciale, cliquez sur <Cmd sid='firmware_upload' product='cam' />.
+
+5. Lorsque la fenêtre <Cmd sid='choose_face_to_search' product='cam' /> apparaît, une liste des utilisateurs correspondant à l’image faciale téléversée s’affiche.
+
+   <ProdImg src='/img/cam-server/cam-webserver-people-search-face-result.png' />
+
+   * Sélectionnez l’utilisateur souhaité parmi les utilisateurs correspondants pour accéder à la page des détails de cet utilisateur.
+
+   * Pour effectuer une nouvelle recherche avec une autre image faciale, cliquez sur <Cmd sid='choose_file' product='cam' /> en bas à gauche, puis téléversez une nouvelle image faciale.
+
+:::info
+
+Si vous téléversez une image qui n’est pas une image faciale, un message s’affiche indiquant qu’il ne s’agit pas d’une image faciale valide. Réessayez avec une image faciale.
+
+:::
+
+## Changer le mode d’affichage
+
+Affichez la liste des utilisateurs en vue tableau ou en vue carte. Cliquez sur <Image src='/img/cam-server/ico-people-list-mode.svg' alone ico /> ou <Image src='/img/cam-server/ico-people-card-mode.svg' alone ico /> en haut à droite de la liste des utilisateurs pour sélectionner le mode d’affichage souhaité.
+
+* <Cmd sid='switch_to_list_view' product='cam' />
+
+  <ProdImg src='/img/cam-server/cam-webserver-people-list-mode.png' />
+
+* <Cmd sid='switch_to_grid_view' product='cam' />
+
+  <ProdImg src='/img/cam-server/cam-webserver-people-card-mode.png' />
+
+:::info
+
+<Cmd sid='switch_to_list_view' product='cam' /> et <Cmd sid='switch_to_grid_view' product='cam' /> offrent la même fonctionnalité. Seul l’affichage diffère ; les résultats de recherche, de filtrage et de tri sont identiques.
+
+:::
+
+## Tri de la liste des utilisateurs
+
+Vous pouvez trier la liste des utilisateurs par nom d’utilisateur, ID utilisateur et heure de la dernière mise à jour, par ordre croissant ou décroissant.
+
+1. Cliquez sur le menu déroulant de tri en haut à droite de la liste des utilisateurs. 
+
+   <ProdImg src='/img/cam-server/cam-webserver-people-list-filter.png' />
+
+2. Sélectionnez le critère de tri souhaité.

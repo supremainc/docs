@@ -1,0 +1,188 @@
+---
+id: ug-card-type-examples
+title: Exemples de types de carte
+description: Fournit des exemples d’associations entre les formats Wiegand de Device Hub et les formats de carte C-CURE.
+keywords:
+  - Formats des cartes
+  - Wiegand
+  - C-CURE
+---
+
+Voici les formats de carte configurés pour ce site. Device Hub enrôle la carte avec un format Wiegand. C-CURE enregistre l’identifiant correspondant avec un format de carte de même longueur en bits. Le connecteur sélectionne le format C-CURE en fonction de cette longueur.
+
+## Formats Wiegand de Device Hub
+
+Dans Device Hub, ouvrez **Paramètres** et consultez **Wiegand** / **Formats de carte**.
+
+<Image src='/img/integration/ccure/connector/device-hub-wiegand-formats.png' width={800} alone />
+
+_Figure 17 - Formats de carte Wiegand Device Hub_
+
+| ID Wiegand | Nom                        | Nombre total de bits | Champs | Cartes émises      |
+| ---------- | -------------------------- | -------------------- | ------ | ------------------ |
+| 1          | 26-bit SIA Standard-H10301 | 26                   | 2      | 0                  |
+| 2          | HID 37 bit-H10302          | 37                   | 1      | 0                  |
+| 3          | HID 37 bit-H10304          | 37                   | 2      | 9998               |
+| 4          | HID Corporate 1000         | 35                   | 2      | 0                  |
+| 5          | HID Corporate 1000 48bit   | 48                   | 2      | 0                  |
+| 6          | 40 bits                    | 40                   | 1      | 0                  |
+| 7          | mifare 35                  | 32                   | 1      | 0                  |
+| 8          | C 1k 48bit                 | 48                   | 1      | 0                  |
+| 9          | 32 bit                     | 32                   | 1      | 0                  |
+| 10         | 56 bit                     | 56                   | 1      | 0                  |
+| 11–13      | \>                         | \>                   | \>     | Emplacements vides |
+
+## Formats de carte C-CURE
+
+Dans C-CURE Administration, voici les formats de carte disponibles pour les identifiants.
+
+<Image src='/img/integration/ccure/connector/ccure-card-formats.png' width={800} alone />
+
+_Figure 18 - Formats de carte C-CURE_
+
+<Table>
+<Thead>
+<Row>
+<Th>Nom</Th>
+<Th>Description</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>MIFARE Serial Number</Td>
+<Td>Format de carte MIFARE 32 bits par défaut</Td>
+</Row>
+<Row>
+<Td>Smart Card Serial Number</Td>
+<Td>Numéro de carte 64 bits par défaut</Td>
+</Row>
+<Row>
+<Td>Simplex Wiegand 36</Td>
+<Td>Format propriétaire Wiegand Simplex 36 bits</Td>
+</Row>
+<Row>
+<Td>Simplex Wiegand 26</Td>
+<Td>Wiegand 26 bits (numéro de carte uniquement)</Td>
+</Row>
+<Row>
+<Td>HID Keypad</Td>
+<Td>Wiegand 18 bits (numéro de carte uniquement)</Td>
+</Row>
+<Row>
+<Td>HID Simplex Grinnell 36</Td>
+<Td>Format propriétaire Wiegand Simplex Grinnell 36 bits</Td>
+</Row>
+<Row>
+<Td>Standard Wiegand 26</Td>
+<Td>Format 26 bits avec code établissement 8 bits et numéro de carte 16 bits</Td>
+</Row>
+<Row>
+<Td>Software House 37</Td>
+<Td>Format 37 bits avec code établissement 10 bits, code site 6 bits et numéro de carte</Td>
+</Row>
+<Row>
+<Td>HID Corporate 1000</Td>
+<Td>Format 35 bits avec code établissement 12 bits</Td>
+</Row>
+<Row>
+<Td>40bit</Td>
+<Td></Td>
+</Row>
+<Row>
+<Td>26 bits</Td>
+<Td></Td>
+</Row>
+<Row>
+<Td>HID 37-bit H10302</Td>
+<Td></Td>
+</Row>
+<Row>
+<Td>HID 37-bit H10304</Td>
+<Td></Td>
+</Row>
+<Row>
+<Td>Suprema HID Corporate 1000 35</Td>
+<Td></Td>
+</Row>
+<Row>
+<Td>Suprema Card Facility 48</Td>
+<Td></Td>
+</Row>
+<Row>
+<Td>Suprema CSN 56</Td>
+<Td></Td>
+</Row>
+</Tbody>
+</Table>
+
+## Exemple d’association
+
+Utilisez la longueur totale en bits dans Device Hub pour choisir le format de carte C-CURE. **HID 37 bit-H10304** est le format correspondant aux cartes émises dans la liste Device Hub (9998).
+
+<Table>
+<Thead>
+<Row>
+<Th>Format Device Hub</Th>
+<Th>Bits</Th>
+<Th>Format de carte C-CURE</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>26-bit SIA Standard-H10301</Td>
+<Td>26</Td>
+<Td>Standard Wiegand 26</Td>
+</Row>
+<Row>
+<Td>HID 37 bit-H10302</Td>
+<Td>37</Td>
+<Td>HID 37-bit H10302</Td>
+</Row>
+<Row>
+<Td>HID 37 bit-H10304</Td>
+<Td>37</Td>
+<Td>HID 37-bit H10304</Td>
+</Row>
+<Row>
+<Td>HID Corporate 1000</Td>
+<Td>35</Td>
+<Td>Suprema HID Corporate 1000 35, ou HID Corporate 1000</Td>
+</Row>
+<Row>
+<Td>HID Corporate 1000 48bit</Td>
+<Td>48</Td>
+<Td>Suprema Card Facility 48</Td>
+</Row>
+<Row>
+<Td>40 bits</Td>
+<Td>40</Td>
+<Td>40bit</Td>
+</Row>
+<Row>
+<Td>mifare 35</Td>
+<Td>32</Td>
+<Td>MIFARE Serial Number</Td>
+</Row>
+<Row>
+<Td>C 1k 48bit</Td>
+<Td>48</Td>
+<Td>Suprema Card Facility 48</Td>
+</Row>
+<Row>
+<Td>32 bit</Td>
+<Td>32</Td>
+<Td>MIFARE Serial Number</Td>
+</Row>
+<Row>
+<Td>56 bit</Td>
+<Td>56</Td>
+<Td>Suprema CSN 56</Td>
+</Row>
+</Tbody>
+</Table>
+
+:::info
+
+Mifare 35 est stocké sur 32 bits dans Device Hub ; il est donc associé au format MIFARE Serial Number 32 bits. HID 37-bit H10302, HID 37-bit H10304 et Software House 37 sont tous des noms au format 37 bits. Pour conserver les cartes H10304 sur HID 37-bit H10304, définissez `BiosyncChuidFormat` sur `HID 37-bit H10304` dans `ccureSDKConnector.exe.config`. Ces formats C-CURE n’ont pas d’équivalent Device Hub dans la liste ci-dessus : Smart Card Serial Number (64 bits), Simplex Wiegand 36, HID Keypad, HID Simplex Grinnell 36 et Software House 37.
+
+:::

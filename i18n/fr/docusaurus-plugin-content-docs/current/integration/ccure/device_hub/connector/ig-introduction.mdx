@@ -1,0 +1,81 @@
+---
+id: ig-introduction
+title: Introduction
+description: Présente le programme d’installation de C•CURE Connector for Device Hub, y compris les prérequis et le flux de travail d’installation.
+keywords:
+  - C-CURE Connector
+  - Introduction
+  - Avant de commencer
+  - Flux de travail d’installation
+---
+
+Ce guide décrit l’assistant d’installation de C•CURE Connector for Device Hub version 0.0.3.38 ainsi que le contrôle de base du service Windows après l’installation. Il suit les captures d’écran fournies et utilise le même style concis de guide administrateur que le guide d’administration de Suprema Device Hub fourni.
+
+Le programme d’installation collecte le chemin d’installation, les tâches facultatives, les informations de connexion à Device Hub et l’opérateur C•CURE utilisé par le connecteur. Avant l’étape finale de l’installation, il affiche le dossier de destination pour vérification. Après l’installation, le service du connecteur peut être démarré ou arrêté depuis les Services Windows.
+
+## Avant de commencer
+
+Avant d’installer le connecteur, définissez le mot de passe Basic pour l’opérateur Administrator dans C•CURE Administration (Configuration → Operator). Assurez-vous d’avoir à disposition l’adresse du serveur Device Hub, les identifiants du connecteur et ce même mot de passe de l’opérateur C•CURE pour le programme d’installation. Si vous utilisez HTTPS, ayez également le certificat d’autorité de certification racine prêt à être sélectionné dans le programme d’installation.
+
+Dans C•CURE 9000 Admin Workstation, ouvrez Configuration, sélectionnez Operator, puis modifiez Administrator. Dans l’onglet General, sous Operator Authentication → Basic, saisissez le mot de passe du serveur et confirmez-le, puis cliquez sur Save and Close.
+
+<Image src='/img/integration/ccure/connector/ccure-administrator-basic-password.png' width={800} alone />
+
+_Figure - Définissez le mot de passe Administrator Basic dans C•CURE (avant l’installation)_
+
+1. Dans Admin Workstation, ouvrez Configuration.
+
+2. Sélectionnez Operator, puis ouvrez Administrator.
+
+3. Dans l’onglet General, sous Operator Authentication → Basic, saisissez Password et Confirm Password.
+
+4. Cliquez sur Save and Close.
+
+5. Utilisez ensuite ce même nom d’opérateur et le mot de passe sur la page C•CURE Operator du programme d’installation.
+
+## Flux de travail d’installation
+
+<Table>
+<Thead>
+<Row>
+<Th>Étape</Th>
+<Th>Écran / objectif</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>1</Td>
+<Td>Sélectionnez le dossier de destination.</Td>
+</Row>
+<Row>
+<Td>2</Td>
+<Td>Choisissez les tâches facultatives de raccourci sur le bureau et de démarrage du service.</Td>
+</Row>
+<Row>
+<Td>3</Td>
+<Td>Choisissez s’il faut conserver une configuration de connecteur existante.</Td>
+</Row>
+<Row>
+<Td>4</Td>
+<Td>Saisissez les paramètres de connexion à Device Hub (HTTP ou HTTPS) et testez avec le mot de passe correct avant de cliquer sur Next.</Td>
+</Row>
+<Row>
+<Td>5</Td>
+<Td>Saisissez l’opérateur C•CURE utilisé pour CrossFire ValidateCustomUser, ou laissez ce champ vide pour ignorer la validation au démarrage.</Td>
+</Row>
+<Row>
+<Td>6</Td>
+<Td>Vérifiez le dossier de destination et lancez l’installation.</Td>
+</Row>
+<Row>
+<Td>7</Td>
+<Td>Après l’installation, ouvrez services.msc et démarrez ou arrêtez le service C•CURE Connector for Device Hub selon les besoins.</Td>
+</Row>
+</Tbody>
+</Table>
+
+:::info
+
+Les noms d’hôte, ports, noms d’utilisateur, chemins et autres valeurs affichés dans les captures d’écran sont les valeurs relevées dans les écrans d’installation fournis. Utilisez les valeurs requises pour votre propre environnement.
+
+:::

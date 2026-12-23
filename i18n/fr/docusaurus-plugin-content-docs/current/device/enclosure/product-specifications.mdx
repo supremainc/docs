@@ -1,0 +1,54 @@
+---
+id: product-specifications
+title: Spécifications du produit
+description: Fournit les principales spécifications du produit, notamment ses dimensions, ses fonctionnalités et ses performances.
+keywords:
+  - Général
+  - Alimentation électrique
+  - Batterie de secours
+  - Dimensions
+---
+
+Fournit les principales spécifications du produit, notamment ses dimensions, ses fonctionnalités et ses performances.
+
+import specs from '@site/static/specs/encr_specs.json';
+
+{/* 일반 */}
+
+<SpecSection data={specs.enclosure.general} />
+
+{/* 전원 공급 장치 */}
+
+<SpecSection data={specs.enclosure.power_supply} />
+
+{/* 백업 배터리 */}
+
+<SpecSection data={specs.enclosure.backup_battery} />
+
+<PageBreak />
+
+## Dimensions et poids
+
+:::note
+
+La tolérance dimensionnelle est de ±0,3 mm.
+
+:::
+
+<Image src='/img/device/encr-dimension.svg' className='none' />
+
+---
+
+:::info
+
+* Les spécifications du produit sont susceptibles d’être modifiées sans préavis afin d’améliorer les performances.
+
+* La batterie de secours est vendue séparément.
+
+:::
+
+:::caution
+
+Utilisez une batterie de secours répondant aux spécifications 12 VDC et 7 Ah ou plus. Ce produit a été testé avec le produit « ES7-12 » de « ROCKET », et il est recommandé d’utiliser des produits équivalents à « ES7-12 ».
+
+:::

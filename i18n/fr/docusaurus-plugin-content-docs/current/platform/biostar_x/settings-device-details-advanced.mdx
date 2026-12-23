@@ -1,0 +1,565 @@
+---
+id: settings-device-details-advanced
+title: Configurer les paramètres avancés
+description: La section Paramètres avancés comprend des paramètres pour l’administrateur principal, l’administrateur de l’appareil, l’écran/le son, les déclencheurs et actions, et bien plus encore.
+keywords:
+  - Equipement
+  - avancée
+---
+
+Découvrez les paramètres disponibles dans la section <Cmd sid='device.info.advanced' product='2' />. Découvrez comment configurer l’administrateur principal, les autorisations d’administrateur, les événements de T&A, l’écran/le son, les déclencheurs et actions, les journaux d’images, Wiegand et l’anti-sabotage de sécurité, ainsi que la signification de chaque option. Appliquez les paramètres adaptés à votre environnement afin de gérer efficacement l’appareil.
+
+:::info
+
+* Les options réseau disponibles peuvent varier selon le type d'appareil.
+
+* Si vous avez effectué des modifications, cliquez sur <Cmd sid='button.apply' product='2' />. Les modifications non enregistrées ne sont pas appliquées à l’appareil.
+
+:::
+
+## Ajouter un administrateur principal <Badge only>produits CE</Badge> {/* #master-administrator */}
+
+La fonctionnalité <Cmd sid='device.masterAdmin.title' product='2' /> renforce les autorisations des administrateurs sur l’appareil afin d’améliorer la sécurité et d’empêcher tout accès non autorisé ainsi que les modifications des paramètres. Avec cette fonctionnalité, vous devez enregistrer un administrateur principal sur un nouvel appareil, et seul l’administrateur principal enregistré peut accéder au menu d’administration et modifier les paramètres.
+
+Dans <Cmd sid='device.info.advanced' product='2' /> →  <Cmd sid='device.info.administrator' product='2' />, sélectionnez et enrôlez deux types d’identifiants dans le menu <Cmd sid='device.masterAdmin.title' product='2' />.
+
+<Image src='/img/biostarx-setting-device-adv-admin-master-admin.png' />
+
+Les identifiants que vous pouvez enrôler dans <Cmd sid='device.masterAdmin.title' product='2' /> sont les suivants.
+
+| Type de titre d’accès | Nombre maximal d’enrôlements | Conditions |
+| --- | :-: | --- |
+| Cartes | Jusqu’à 4 | Prend uniquement en charge les types CSN et Wiegand, et vous ne pouvez pas enrôler de doublons au sein d’un même type. |
+| Visage visuel | Jusqu’à 2 | Disponible uniquement sur les appareils équipés du même algorithme. |
+| Empreinte digitale | Jusqu’à 2 | - |
+| PIN | 1 | Saisissez au moins huit chiffres. |
+
+* Pour modifier un identifiant enrôlé, cliquez sur <IcEdit /> à droite de l’identifiant.
+
+* Pour supprimer un identifiant enrôlé, cliquez sur <IcTrash2 /> à droite de l’identifiant.
+
+:::caution
+
+Cette fonctionnalité est disponible uniquement sur les **produits CE** parmi les **produits Suprema qui prennent en charge une interface utilisateur via un écran LCD**. Pour plus d’informations sur les appareils et les versions de micrologiciel pris en charge, consultez <DocLink docId='how-to/master-admin' />.
+
+:::
+
+:::note
+
+**Conditions d’enrôlement**
+
+* Vous devez enrôler au moins deux types d’identifiants.
+
+* Les mêmes conditions s’appliquent à tous les appareils mis à niveau via le firmware qui prennent en charge les administrateurs principaux.
+
+* Tous les identifiants pris en charge par l’appareil peuvent être utilisés comme moyens d’authentification.
+
+:::
+
+:::info
+
+* Cette fonctionnalité est disponible uniquement sur les produits Suprema qui prennent en charge une interface utilisateur via un écran LCD.
+
+* Sur les appareils existants dont le micrologiciel a été mis à niveau, le menu <Cmd sid='device.masterAdmin.title' product='2' /> n’apparaît pas dans les paramètres de l’appareil **BioStar X**.
+
+* Certains appareils ne disposant pas du paramètre <Cmd sid='device.masterAdmin.title' product='2' /> (par exemple, après une mise à niveau du micrologiciel) peuvent renforcer les autorisations des administrateurs grâce à l’option <Cmd sid='device.masterAdmin.twoStepAuth.title' product='2' />. Selon l’appareil, l’option <Cmd sid='device.masterAdmin.twoStepAuth.title' product='2' /> peut ne pas apparaître.
+
+* Les identifiants de l’administrateur principal sont stockés séparément sur l’appareil et gérés indépendamment des codes PIN des utilisateurs standard. La modification ou la suppression du code PIN d’un utilisateur n’affecte pas les identifiants de l’administrateur principal.
+
+:::
+
+## Paramètres d’authentification en deux étapes {/* #two-step-authentication */}
+
+Après la mise à niveau du micrologiciel sur un appareil global qui ne prend pas en charge <Cmd sid='device.masterAdmin.title' product='2' />, utilisez l’option <Cmd sid='device.masterAdmin.twoStepAuth.title' product='2' /> pour renforcer les autorisations des administrateurs et améliorer la sécurité de l’appareil.
+
+<Image src='/img/biostarx-setting-device-adv-two-step.png' />
+
+Si vous définissez l’option <Cmd sid='device.masterAdmin.twoStepAuth.title' product='2' /> sur <Cmd sid='common.use' product='2' />, les administrateurs doivent utiliser au moins deux types d’identifiants lors de leur authentification sur l’appareil. Par exemple, si une carte et un code PIN sont tous deux enrôlés, un administrateur doit scanner la carte et saisir le code PIN pour s’authentifier avec succès.
+
+:::info
+
+* Si un administrateur dispose de moins de deux types d’identifiants enrôlés, l’activation échoue et un message d’erreur s’affiche. Enrôlez au moins deux types d’identifiants pour tous les administrateurs, puis réessayez.
+
+  <Image src='/img/biostarx-setting-device-adv-error-admin.png' />
+
+* Selon l’appareil, <Cmd sid='device.masterAdmin.twoStepAuth.title' product='2' /> peut ne pas apparaître à l’écran, même si le paramètre précédemment activé est toujours en vigueur. Vous ne pouvez pas la désactiver dans **BioStar X** ; contactez donc <Support />.
+
+:::
+
+:::caution
+
+Si aucun administrateur n’est défini sur l’appareil, le message contextuel suivant s’affiche. Dans <Cmd sid='device.info.advanced' product='2' /> → <Cmd sid='device.info.administrator' product='2' />, ajoutez des administrateurs disposant de toutes les autorisations.
+
+<Image src='/img/biostarx-setting-device-adv-warning-admin.png' />
+
+:::
+
+:::warning
+
+Si vous activez <Cmd sid='device.masterAdmin.twoStepAuth.title' product='2' /> puis supprimez des identifiants de sorte que chaque administrateur dispose de moins de deux types d’identifiants, vous ne pouvez pas accéder au menu Administrateur sur l’appareil lorsqu’il ne peut pas se connecter à **BioStar X**. Par conséquent, vous devez être particulièrement prudent lors de la suppression des identifiants d’administrateur.
+
+:::
+
+## Ajouter un administrateur {/* #administrator */}
+
+Le groupe <Cmd sid='device.info.administrator' product='2' /> vous permet de gérer les administrateurs de l’appareil par niveau d’autorisation.
+
+<Image src='/img/biostarx-setting-device-edit-advanced-administrator.png' />
+
+Pour ajouter un administrateur par niveau d’autorisation, cliquez sur <Cmd sid='button.plusAdd' product='2' />. Lorsque la liste des utilisateurs s’affiche, sélectionnez l’utilisateur à ajouter. Dans la liste des utilisateurs, vous pouvez également cliquer sur <IcSearch /> pour rechercher un utilisateur.
+
+Pour les autorisations de chaque niveau, voir ci-dessous.
+
+<div className='table-fixed'>
+
+| Niveau | Gérer les informations des utilisateurs | Paramètres de l’appareil |
+| --- | :-: | :-: |
+| <Cmd sid='device.operatorLevel.all' product='2' /> | ✔️ | ✔️ |
+| <Cmd sid='device.operatorLevel.user' product='2' /> | ✔️ | ❌ |
+| <Cmd sid='device.operatorLevel.configuration' product='2' /> | ❌ | ✔️ |
+
+</div>
+
+:::info
+
+* Ajoutez et gérez jusqu’à 1 000 administrateurs. Le nombre d’administrateurs que vous pouvez ajouter peut varier selon la version du micrologiciel de l’appareil.
+
+* Pour rechercher un utilisateur enregistré, cliquez sur <IcSearch /> dans <Cmd sid='device.info.admin.searchTitle' product='2' />.
+
+* **Paramètres de l’appareil** vous permet de modifier les paramètres de l’écran et du son, du réseau et du RS-485.
+
+* Pour supprimer un administrateur, cliquez sur <IcTrash2 /> à droite de l’administrateur.
+
+* Les administrateurs définis sur chaque appareil n’affectent pas les autorisations de **BioStar X**.
+
+* Si un administrateur de l’appareil a un code PIN de moins de huit chiffres sur un appareil prenant en charge l’administrateur maître (<Badge only>CE products</Badge>), réenregistrez le code PIN de l’utilisateur avec au moins huit chiffres. Pour plus d’informations sur l’enrôlement des codes PIN, consultez <DocLink docId='platform/biostar_x/enroll-credential-pin' />.
+
+* Pour modifier le code PIN d’un utilisateur disposant des autorisations <Cmd sid='device.operatorLevel.configuration' product='2' /> à quatre chiffres, retirez d’abord l’utilisateur des rôles d’administrateur sur tous les appareils.
+
+:::
+
+:::caution
+
+Si l’utilisateur défini comme administrateur de l’appareil dispose de moins de deux types d’identifiants enregistrés, un message d’erreur s’affiche. Enregistrez au moins deux types d’identifiants pour tous les administrateurs de l’appareil, puis réessayez.
+
+<Image src='/img/biostarx-setting-device-adv-error-admin.png' />
+
+:::
+
+### Gérer l’enregistrement des administrateurs pour les utilisateurs supprimés
+
+Si les administrateurs de l’appareil incluent un utilisateur déjà supprimé de **BioStar X**, la fenêtre contextuelle suivante s’affiche lorsque vous cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran pour enregistrer les paramètres de l’appareil.
+
+<Image src='/img/biostarx-settings-device-deleted-operator-check.png' />
+
+* <Cmd sid='button.yes' product='2' /> : supprime l’utilisateur supprimé de la liste des administrateurs et enregistre les paramètres.
+
+* <Cmd sid='button.no' product='2' /> : annule l’enregistrement.
+
+## Gestion des présences {/* #attendance-management */}
+
+Dans le groupe <Cmd sid='device.info.tna' product='2' />, modifiez les noms des événements de présence de l’appareil ou définissez le mode de présence.
+
+<Image src='/img/biostarx-setting-device-edit-advanced-tna.png' />
+
+* <Cmd sid='device.info.tnaMode' product='2' /> : définissez la manière dont les événements de présence sont enregistrés.
+
+  * <Cmd sid='device.tna.mode.unused' product='2' /> : les événements de présence ne sont pas enregistrés.
+
+  * <Cmd sid='device.tna.mode.byUser' product='2' /> : l’utilisateur peut sélectionner un événement de présence lors de l’authentification.
+
+  * <Cmd sid='device.tna.mode.bySchedule' product='2' />: Les événements de pointage changent automatiquement selon le planning que vous avez défini. Sélectionnez un planning à appliquer aux événements de présence.
+
+  * <Cmd sid='device.tna.mode.lastChoice' product='2' />: Les utilisateurs peuvent continuer d’utiliser le dernier événement de pointage qu’ils ont utilisé.
+
+  * <Cmd sid='device.tna.mode.fixed' product='2' /> : seul l’événement de présence sélectionné peut être utilisé. Sélectionnez l’événement de présence fixe à utiliser.
+
+* <Cmd sid='device.info.tnaRequired' product='2' />: Définissez ce paramètre pour exiger de l’utilisateur qu’il enregistre un événement de présence lors de l’authentification.
+
+   :::note
+
+   Cette option est disponible lorsque l’option <Cmd sid='device.info.tnaMode' product='2' /> est définie sur <Cmd sid='device.tna.mode.byUser' product='2' />. 
+
+   :::
+
+* <Cmd sid='device.info.tnaEvent' product='2' />: Modifiez les noms des événements de présence ou ajoutez des horaires utilisés lorsque l’option <Cmd sid='device.info.tnaMode' product='2' /> est définie sur <Cmd sid='device.tna.mode.bySchedule' product='2' />.
+
+  * <Cmd sid='device.tna.eventKey' product='2' />: Affiche une liste de touches que vous pouvez utiliser pour enregistrer le pointage.
+
+  * <Cmd sid='device.tna.label' product='2' />: Modifiez le nom de l’événement de présence en fonction de <Cmd sid='device.tna.eventKey' product='2' />.
+
+  * <Cmd sid='device.tna.schedule' product='2' />: Définissez l’horaire des modifications automatiques lorsque l’option <Cmd sid='device.info.tnaMode' product='2' /> est définie sur <Cmd sid='device.tna.mode.bySchedule' product='2' />.
+
+    <Image src='/img/biostarx-setting-device-edit-advanced-tna-auto.png' />
+
+:::info
+
+* Les appareils sans écran LCD peuvent utiliser le mode <Cmd sid='device.tna.mode.fixed' product='2' /> ou <Cmd sid='device.tna.mode.bySchedule' product='2' /> et enregistrer un événement de présence fixe ou basé sur un horaire. Les appareils pris en charge sont XPass Q2, XPass 2, XPass D2, BioEntry P2 et BioEntry W2.
+
+* Pour plus d’informations sur la configuration d’un nouvel horaire, consultez <DocLink docId='platform/biostar_x/settings-schedule' />.
+
+* Si <Cmd sid='device.info.multiFaceAuth.label' product='2' /> est défini sur <Cmd sid='common.use' product='2' /> sur l’appareil, cet appareil ne peut pas être utilisé pour la gestion du temps et de la présence. Pour plus d’informations sur <Cmd sid='device.info.multiFaceAuth.label' product='2' />, consultez <DocLink docId='platform/biostar_x/settings-device-details-auth#faceDetectionSettings' />.
+
+:::
+
+## Paramètres d’écran et de son {/* #screen-and-sound-settings */}
+
+Modifiez les paramètres d’écran et de son de l’appareil. Les options disponibles peuvent varier selon l’appareil.
+
+<details>
+
+<summary>XPass 2, XPass D2, BioEntry P2, BioEntry W2</summary>
+
+* <Cmd sid='device.info.sound' product='2' />: Activez ou désactivez le son.
+
+* <Cmd sid='device.info.ledBuzzer' product='2' />: Sélectionnez et définissez les événements qui activent la LED ou le buzzer.
+
+* <Cmd sid='device.info.keypadBackLight' product='2' />: Activez ou désactivez le rétroéclairage du clavier. Lorsque vous activez cette option, l’éclairage derrière le clavier s’allume. Les touches sont faciles à identifier dans des environnements sombres.
+
+:::note
+
+L’option <Cmd sid='device.info.keypadBackLight' product='2' /> est disponible sur le matériel XPass D2 V02M et le micrologiciel v1.7.1 ou version ultérieure.
+
+:::
+
+</details>
+
+<details>
+
+<summary>FaceLite, BioLite N2, BioStation L2, BioStation 2</summary>
+
+* <Cmd sid='device.info.language' product='2' />: Définissez la langue affichée sur l’écran de l’appareil. Pour envoyer des fichiers de ressources linguistiques vers l’appareil, cliquez sur <Cmd sid='device.updateResource' product='2' />.
+
+* <Cmd sid='device.info.volume' product='2' />: Définissez le niveau de volume par défaut des sons sur l’appareil.
+
+* <Cmd sid='device.info.menuTimeout' product='2' />: Définissez le délai avant le passage de l’écran de menu à l’écran de veille.
+
+* <Cmd sid='device.info.theme' product='2' />: Modifiez le style de l’écran d’accueil de l’appareil.
+
+* <Cmd sid='device.info.backlightTimeout' product='2' />: Définissez le délai avant l’extinction automatique du rétroéclairage de l’écran.
+
+* <Cmd sid='device.info.msgTimeout' product='2' />: Définissez le délai avant la disparition automatique des messages.
+
+* <Cmd sid='device.info.useVoice' product='2' />: Utilisez le guidage vocal à la place des sons de notification.
+
+* <Cmd sid='device.info.background' product='2' />: Définissez ce qui s’affiche en arrière-plan de l’écran d’accueil de l’appareil.
+
+  * <Cmd sid='device.display.background.logo' product='2' />: Affiche une image enregistrée par l’utilisateur sur l’écran d’accueil de l’appareil. Pour enregistrer une image, cliquez sur <Cmd sid='common.add' product='2' />.
+
+  * <Cmd sid='device.display.background.notice' product='2' />: Affiche le texte saisi par l’administrateur sur l’écran d’accueil.
+
+  * <Cmd sid='device.display.background.slideShow' product='2' />: Affiche jusqu'à 10 images enregistrées par l'utilisateur sous forme de diaporama sur l'écran d'accueil. Pour enregistrer une image, cliquez sur <Cmd sid='common.add' product='2' />.
+
+   :::note
+
+  * Pour appliquer immédiatement les modifications à l’appareil, cliquez sur <Cmd sid='button.update' product='2' />.
+
+  * Si vous modifiez le type d'arrière-plan, le fait de cliquer sur <Cmd sid='button.update' product='2' /> ne l'applique pas à l'appareil. Cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+  * Le modèle BioStation 2 prend en charge les options <Cmd sid='device.display.background.notice' product='2' /> et <Cmd sid='device.display.background.slideShow' product='2' />.
+
+   :::
+
+* <Cmd sid='device.info.sound' product='2' />: Définissez les effets sonores lus lorsque l'appareil démarre, que l'authentification réussit ou qu'elle échoue. Sélectionnez un fichier *\*.wav* de 500 Ko ou moins. Cliquez sur <Cmd sid='button.browse' product='2' />.
+
+   :::note
+
+   Pour appliquer immédiatement les modifications à l’appareil, cliquez sur <Cmd sid='button.update' product='2' />.
+
+   :::
+
+</details>
+
+<details>
+
+<summary>BioStation 3 Max, BioStation 3, X-Station 2, FaceStation F2, FaceStation 2, BioStation A2</summary>
+
+* <Cmd sid='device.info.language' product='2' />: Définissez la langue affichée sur l’écran de l’appareil. Pour envoyer des fichiers de ressources linguistiques vers l’appareil, cliquez sur <Cmd sid='device.updateResource' product='2' />.
+
+* <Cmd sid='device.info.volume' product='2' />: Définissez le niveau de volume par défaut des sons sur l’appareil.
+
+* <Cmd sid='device.intercom.speakerVolume' product='2' />: Définissez le volume du son lu sur l'appareil lorsque vous utilisez la fonction Intercom.
+
+* <Cmd sid='device.intercom.micVolume' product='2' />: Définissez le niveau de volume de l'entrée audio vers l'appareil lorsque vous utilisez la fonction Intercom.
+
+* <Cmd sid='device.info.menuTimeout' product='2' />: Définissez le délai avant le passage de l’écran de menu à l’écran de veille.
+
+* <Cmd sid='device.info.backlightTimeout' product='2' />: Définissez le délai avant l’extinction automatique du rétroéclairage de l’écran.
+
+* <Cmd sid='device.info.msgTimeout' product='2' />: Définissez le délai avant la disparition automatique des messages.
+
+* <Cmd sid='device.info.serverPrivateMsg' product='2' />: Définissez s'il faut utiliser un message privé qui s'affiche à l'écran lorsque l'utilisateur s'authentifie.
+
+   :::note
+
+   Si <Cmd sid='device.info.multiFaceAuth.label' product='2' /> est défini sur <Cmd sid='common.use' product='2' /> sur l'appareil, cette option n'est pas disponible. Pour plus d’informations sur <Cmd sid='device.info.multiFaceAuth.label' product='2' />, consultez <DocLink docId='platform/biostar_x/settings-device-details-auth#faceDetectionSettings' />.
+
+   :::
+
+* <Cmd sid='device.info.useVoice' product='2' />: Utilisez le guidage vocal à la place des sons de notification.
+
+* <Cmd sid='device.info.homeScreen' product='2' />: Définissez ce qui doit s'afficher en arrière-plan de l'écran d'accueil de l'appareil.
+
+  * <Cmd sid='device.display.background.normal' product='2' />: Affiche l'image par défaut sur l'écran d'accueil.
+
+  * <Cmd sid='device.display.background.logo' product='2' />: Affiche une image enregistrée par l’utilisateur sur l’écran d’accueil de l’appareil. Pour enregistrer une image, cliquez sur <Cmd sid='common.add' product='2' />.
+
+  * <Cmd sid='device.display.background.notice' product='2' />: Affiche le texte saisi par l’administrateur sur l’écran d’accueil.
+
+   :::note
+
+  * Pour appliquer immédiatement les modifications à l’appareil, cliquez sur <Cmd sid='button.update' product='2' />.
+
+  * Si vous modifiez le type d'arrière-plan, le fait de cliquer sur <Cmd sid='button.update' product='2' /> ne l'applique pas à l'appareil. Cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+  * Si vous définissez l'écran d'accueil sur <Cmd sid='device.display.background.logo' product='2' /> et <Cmd sid='device.display.background.slideShow' product='2' />, vous pouvez afficher jusqu'à 10 images sous forme de diaporama sur l'écran d'accueil. Pour enregistrer une image, cliquez sur <Cmd sid='common.add' product='2' />.
+
+   :::
+
+* <Cmd sid='device.info.sound' product='2' />: Définissez les effets sonores lus lorsque l'appareil démarre, que l'authentification réussit ou qu'elle échoue. Sélectionnez un fichier *\*.wav* de 500 Ko ou moins. Cliquez sur <Cmd sid='button.browse' product='2' />.
+
+   :::note
+
+   Pour appliquer immédiatement les modifications à l’appareil, cliquez sur <Cmd sid='button.update' product='2' />.
+
+   :::
+
+* <Cmd sid='device.info.defaultIdleScreen' product='2' /> : sélectionnez l’écran d’inactivité qui s’affiche lorsque l’appareil n’est pas utilisé.
+
+  * <Cmd sid='device.idle.video.screenSaver' product='2' /> : affiche l’écran de veille comme écran d’inactivité.
+
+  * <Cmd sid='device.info.homeScreen' product='2' /> : affiche l’option sélectionnée sous <Cmd sid='device.info.homeScreen' product='2' />.
+
+   :::note
+
+  * Cette option est prise en charge sur les modèles BioStation 3 Max, BioStation 3, X-Station 2, FaceStation F2 et FaceStation 2.
+
+  * Pour plus d’informations sur l’option <Cmd sid='device.info.playVideo' product='2' />, consultez <DocLink inner='#playVideo' />.
+
+   :::
+
+</details>
+
+<details>
+
+<summary>XPass Q2</summary>
+
+<Cmd sid='device.info.ledBuzzer' product='2' />: Sélectionnez et définissez les événements qui activent la LED ou le buzzer.
+
+</details>
+
+### Lire une vidéo sur l’écran d’inactivité {/* #playVideo */}
+
+:::note
+
+La fonctionnalité de lecture de vidéos sur l’écran de veille est prise en charge sur **BioStation 3 Max** avec le micrologiciel v1.1.0 ou version ultérieure. Préparez la vidéo avant de l’envoyer à l’appareil.
+
+:::
+
+#### Ajouter une vidéo et la transférer vers l’appareil
+
+Configurez l'appareil pour qu'il lise du contenu sur l'écran inactif.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+3. Dans la liste des appareils, cliquez sur BioStation 3 Max.
+
+4. Accédez à la section <Cmd sid='device.info.advanced' product='2' /> → <Cmd sid='device.info.displaySound' product='2' />.
+
+5. Dans <Cmd sid='device.idle.video.playback' product='2' /> → <Cmd sid='device.info.playVideo' product='2' />, définissez l'option sur <Cmd sid='common.use' product='2' />.
+
+   <Image src='/img/biostarx-settings-device-playback-playVideo-enable.png' />
+
+6. Cliquez sur <Cmd sid='device.idle.video.add' product='2' />.
+
+7. Sélectionnez la vidéo enregistrée localement.
+
+8. Une fois la vidéo chargée, définissez <Cmd sid='device.info.videoSchedule' product='2' /> et <Cmd sid='device.info.videoVolume' product='2' />.
+
+   <Image src='/img/biostarx-settings-device-playback-playVideo-upload.png' />
+
+9. Pour transférer la vidéo chargée vers l'appareil, cliquez sur <Cmd sid='device.idle.video.transfer' product='2' />.
+
+10. Une fenêtre contextuelle de progression de la mise à jour s’affiche. Ne fermez pas la page avant la fin du chargement.
+
+    <Image src='/img/biostarx-settings-device-playback-playVideo-upload-progress.png' />
+
+11. Lorsque le message de fin de chargement s’affiche, cliquez sur <Cmd sid='button.ok' product='2' />.
+
+    <Image src='/img/biostarx-settings-device-playback-playVideo-upload-complete.png' />
+
+12. Pour enregistrer les modifications, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+:::info
+
+* Les vidéos sont lues selon la planification définie dans <Cmd sid='device.info.videoSchedule' product='2' />, uniquement lorsque <Cmd sid='device.info.playVideo' product='2' /> est défini sur <Cmd sid='common.use' product='2' /> et qu'au moins une vidéo est enregistrée. Pour les plages horaires qui ne respectent pas ces conditions, l’écran sélectionné dans <Cmd sid='device.info.defaultIdleScreen' product='2' /> s’affiche.
+
+* La taille maximale prise en charge pour un fichier vidéo est de 200 Mo et le format de fichier est MP4 (H.264). 
+
+* Les noms des fichiers vidéo peuvent contenir jusqu’à 48 caractères. Le nom de fichier ne peut pas contenir de caractères tels qu'un point (`.`), une apostrophe (`'`) ou un accent grave (`` ` ``).
+
+* Vous pouvez ajouter jusqu'à trois vidéos. Lorsque trois vidéos sont ajoutées, le bouton <Cmd sid='device.idle.video.add' product='2' /> est désactivé.
+
+* Si l’appareil est connecté en tant qu’esclave (via RS-485), vous ne pouvez pas ajouter, supprimer ni transférer de vidéos.
+
+  * Si l'appareil maître prend en charge la lecture vidéo, l'écran de l'appareil esclave affiche, en lecture seule, la liste des vidéos ajoutées à l'appareil maître. La liste est en lecture seule, et vous ne pouvez ajouter, supprimer, transférer ou réorganiser des vidéos que sur l'appareil maître.
+
+  * Si l’appareil maître ne prend pas en charge la lecture vidéo, l’écran de l’appareil esclave affiche uniquement <Cmd sid='device.info.defaultIdleScreen' product='2' />.
+
+:::
+
+:::tip
+
+Utilisez <Cmd sid='button.batchEdit' product='2' /> pour ajouter et transférer des vidéos vers plusieurs appareils à la fois. Pour plus d’informations sur la fonctionnalité <Cmd sid='button.batchEdit' product='2' />, consultez <DocLink docId='platform/biostar_x/settings-device-using-functions#batchEdit' />.
+
+<Image src='/img/biostarx-settings-device-playback-playVideo-batch-edit.png' />
+
+:::
+
+#### Modifier l’ordre de lecture des vidéos
+
+Cliquez et faites glisser la zone à droite de la miniature d'une vidéo pour modifier l'ordre de lecture. Pour enregistrer les modifications après le réordonnancement, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l'écran.
+
+<Image src='/img/biostarx-settings-device-playback-playVideo-change-order.png' alone />
+
+#### Supprimer des vidéos
+
+Pour supprimer une vidéo téléchargée, cliquez sur <IcClose /> pour la vidéo dans <Cmd sid='device.idle.video.playback' product='2' /> → <Cmd sid='device.info.playVideo' product='2' />. Cliquez ensuite sur <Cmd sid='device.idle.video.transfer' product='2' />. Pour enregistrer les modifications, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+<Image src='/img/biostarx-settings-device-playback-playVideo-delete.png' />
+
+#### Échec du transfert vidéo
+
+Si l’envoi d’une vidéo vers l’appareil échoue, une fenêtre pop-up affiche le nom de la vidéo dont l’envoi a échoué.
+
+<Image src='/img/biostarx-settings-device-playback-playVideo-fail-transfer.png' />
+
+Les principales raisons d’un échec de transfert sont les suivantes.
+
+* Lorsqu’une erreur survient lors du traitement de la réponse de l’appareil
+
+* Lorsqu’une erreur survient pour des raisons autres que celles ci-dessus
+
+:::tip
+
+Si seuls certains appareils échouent lors du transfert de vidéo par lot avec <Cmd sid='button.batchEdit' product='2' />, cliquez sur <Cmd sid='device.idle.video.download.partial.failed.copy' product='2' /> dans la fenêtre pop-up des résultats pour copier la liste des appareils en échec et les raisons dans le presse-papiers.
+
+:::
+
+## Paramètres des déclencheurs et des actions {/* #triggerAction */}
+
+Dans le groupe <Cmd sid='device.info.triggerNAction' product='2' />, configurez des déclencheurs et des actions pour chaque situation. Par exemple, configurez toutes les alarmes pour qu’elles retentissent en cas d’échec d’authentification, ou désactivez l’appareil lorsque la connexion RS-485 est perdue.
+
+Vous pouvez enregistrer des déclencheurs et des actions en sélectionnant un événement, ou définir des déclencheurs et des actions personnalisés. Cliquez sur <IcAdd /> <Cmd sid='common.add' product='2' /> à droite du groupe <Cmd sid='device.info.triggerNAction' product='2' />.
+
+<Image src='/img/biostarx-setting-device-edit-advanced-triggernaction.png' />
+
+### <Cmd sid='triggerAction.trigger' product='2' /> {/* #triggerAction */}
+
+Sélectionnez un événement prédéfini ou ajoutez une condition personnalisée.
+
+* <Cmd sid='triggerAction.event' product='2' /> : sélectionnez un événement prédéfini.
+
+* <Cmd sid='triggerAction.input' product='2' />: Définissez des conditions personnalisées en sélectionnant chaque entrée sous l’option.
+
+* <Cmd sid='triggerAction.break_glass' product='2' />: Définissez des conditions personnalisées en sélectionnant chaque entrée sous l’option. Réglez ce paramètre pour détecter uniquement l’entrée, sans action distincte associée à l’entrée.
+
+:::info
+
+* Lorsque <Cmd sid='triggerAction.trigger' product='2' /> est défini sur <Cmd sid='triggerAction.event' product='2' />, vous ne pouvez sélectionner qu’un seul événement dans la liste des événements.
+
+* Lorsque vous sélectionnez <Cmd sid='triggerAction.input' product='2' /> ou <Cmd sid='triggerAction.break_glass' product='2' /> pour définir des conditions personnalisées, si le planning dont vous avez besoin n’est pas disponible, cliquez sur <Cmd sid='button.plusAddSchedule' product='2' />. Pour plus d’informations sur les paramètres d’horaire, voir <DocLink docId='platform/biostar_x/settings-schedule' />.
+
+* Lorsque vous sélectionnez <Cmd sid='triggerAction.break_glass' product='2' /> pour définir des conditions personnalisées, si le nom d’événement dont vous avez besoin n’est pas disponible, cliquez sur <Cmd sid='triggerAction.addNewBreakGlassEvent' product='2' />. Lorsque cet événement se produit, le nom d’événement que vous avez défini apparaît dans le journal des événements et le journal en temps réel.
+
+* Le nom d’événement peut contenir jusqu’à 64 caractères.
+
+:::
+
+### <Cmd sid='triggerAction.action' product='2' /> {/* #triggeraction */}
+
+Sélectionnez une action prédéfinie ou ajoutez une action personnalisée.
+
+:::info
+
+* Lorsque vous sélectionnez <Cmd sid='triggerAction.output' product='2' /> pour définir des actions personnalisées, si le paramètre de signal dont vous avez besoin n’est pas disponible, cliquez sur <Cmd sid='common.addSignal' product='2' /> pour en configurer un.
+
+* Si vous définissez <Cmd sid='triggerAction.trigger' product='2' /> sur <Cmd sid='triggerAction.break_glass' product='2' />, vous pouvez définir <Cmd sid='triggerAction.action' product='2' /> sur <Cmd sid='triggerAction.portNone' product='2' />.
+
+:::
+
+## Paramètres du journal d’images {/* #image-log-settings */}
+
+Dans le groupe <Cmd sid='common.imageLog' product='2' />, configurez les événements et les plannings du journal d’images utilisés par l’appareil.
+
+1. Définissez l’option <Cmd sid='common.imageLog' product='2' /> sur <Cmd sid='common.use' product='2' />.
+
+2. Dans <Cmd sid='common.configuration' product='2' />, cliquez sur <Cmd sid='button.addplus' product='2' /> pour définir des événements et des plannings.
+
+<Image src='/img/biostarx-setting-device-edit-advanced-imagelog.png' />
+
+:::info
+
+* Cette fonctionnalité est prise en charge sur BioStation 3 Max, BioStation 3, X-Station 2, FaceStation F2, FaceStation 2 et BioStation A2.
+
+* Pour plus d’informations sur les paramètres par défaut du journal d’images, consultez <DocLink docId='platform/biostar_x/settings-device-image-log' />.
+
+:::
+
+## Paramètres Wiegand {/* #wiegang-settings */}
+
+Dans le groupe <Cmd>Wiegand</Cmd>, définissez les détails d’E/S pour les appareils Wiegand.
+
+<Image src='/img/biostarx-setting-device-edit-advanced-wiegand.png' />
+
+* <Cmd sid='device.info.wiegandInOut' product='2' />: Sélectionnez le mode d’E/S.
+
+* <Cmd sid='device.info.wiegandOutPulseWidth' product='2' />: Définissez la largeur d’impulsion du signal Wiegand.
+
+* <Cmd sid='device.card.wiegand.inOutFormat' product='2' />: Modifiez le format Wiegand attribué à l’appareil.
+
+* <Cmd sid='device.info.wiegandOutPulseInterval' product='2' /> : Définissez l’intervalle d’impulsion du signal Wiegand.
+
+* <Cmd sid='device.card.wiegand.out' product='2' /> : Définissez le mode de sortie du signal Wiegand.
+
+  * <Cmd sid='device.card.wiegand.out.normal' product='2' /> : Lit les cartes à l’aide du format Wiegand défini. Définissez un code d’erreur et sélectionnez la valeur à envoyer lorsque l’authentification de la carte via Wiegand échoue.
+
+  * <Cmd sid='device.card.wiegand.out.bypass' product='2' /> : Envoie le CSN quelle que soit l’authentification Wiegand. Définissez ce paramètre lorsque vous utilisez l’appareil sans les fonctions de contrôle de porte.
+
+* <Cmd sid='device.card.wiegand.outputInfo' product='2' /> : Sélectionnez les informations émises par l’appareil pendant l’authentification.
+
+:::info
+
+Pour plus d’informations sur les paramètres de format Wiegand, consultez <DocLink docId='platform/biostar_x/settings-credential-wiegand-format' />.
+
+:::
+
+## Paramètres d’anti-sabotage de sécurité {/* #tamper-settings */}
+
+En cas d’événement de sabotage sur l’appareil, vous pouvez configurer l’appareil pour qu’il supprime toutes les informations utilisateur, les journaux et les clés de sécurité stockés sur l’appareil. Pour activer la fonction <Cmd sid='device.info.tamperOn' product='2' />, réglez-la sur <Cmd sid='device.info.tamperOn.on' product='2' />.
+
+<Image src='/img/biostarx-setting-device-edit-advanced-tamper.png' />
+
+## Paramètres d’interphone analogique {/* #analog-intercom-settings */}
+
+Définissez s’il faut utiliser un interphone analogique. Pour utiliser l’interphone connecté à l’appareil, cliquez sur <Cmd sid='common.use' product='2' /> dans le groupe <Cmd sid='device.intercom.title' product='2' />.
+
+:::info
+
+Cette fonction n’est prise en charge que sur le modèle BioStation 2.
+
+:::
+
+## Paramètres de la caméra {/* #camera-settings */}
+
+Définissez la fréquence de la caméra. Si vous réglez la fréquence de manière incorrecte dans un environnement avec un éclairage fluorescent, les images peuvent scintiller. Dans le groupe <Cmd sid='device.info.camera' product='2' />, définissez la fréquence adaptée à votre région.
+
+:::info
+
+* Cette fonctionnalité est prise en charge par les modèles FaceStation F2 et BioStation A2 avec le micrologiciel v2.1.4 ou version ultérieure.
+
+* Les fréquences des caméras varient selon la zone géographique. Les États-Unis utilisent généralement 60 Hz, tandis que la plupart des autres régions utilisent 50 Hz. Pour connaître la fréquence de la caméra dans votre zone, contactez votre revendeur.
+
+:::
