@@ -1,0 +1,70 @@
+---
+id: settings-advanced-ac-scheduled-unlock
+title: Ouverture Plannifiée
+description: Découvrez comment configurer le déverrouillage programmé. Le déverrouillage programmé déverrouille les portes à des heures précises.
+keywords:
+  - Contrôle d’accès avancé
+  - Ouverture Plannifiée
+---
+
+Découvrez comment configurer le déverrouillage programmé. Le déverrouillage programmé déverrouille les portes à des heures précises. Cette fonctionnalité renforce le contrôle d’accès et est utile pour autoriser l’accès pendant des périodes spécifiques.
+
+:::info
+
+Le déverrouillage programmé prend uniquement en charge le mode <Cmd sid='zone.globalZone.local' product='2' />.
+
+:::
+
+## Enregistrer un déverrouillage programmé {/* #addScheduledUnlockZone */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.advancedAc.root' />.
+
+3. Cliquez sur <Cmd sid='button.func.addZone' product='2' />.
+
+4. Sélectionnez <Cmd sid='zone.scheduledUnlock' product='2' /> et cliquez sur <Cmd sid='button.apply' product='2' />.
+
+5. Dans la section <Cmd sid='common.information' product='2' />, saisissez le nom de la fonctionnalité de déverrouillage programmé que vous ajoutez.
+
+   <Image src='/img/biostarx-settings-adv-ac-add-schedule-unlock.png' />
+
+6. Dans la section <Cmd sid='common.setting' product='2' />, définissez les détails du déverrouillage programmé. Pour plus d’informations, voir <DocLink inner='#setting' />.
+
+7. Dans la section <Cmd sid='zone.forcedUnlock.firstManInTitle' product='2' />, sélectionnez un groupe d’accès incluant les utilisateurs pouvant démarrer le déverrouillage programmé.
+
+8. Une fois tous les paramètres configurés, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+## Options de configuration {/* #setting */}
+
+Les paramètres détaillés du déverrouillage programmé sont les suivants.
+
+* <Cmd sid='zone.pause.activatedAndDeactivated' product='2' /> : Activez le paramètre ou désactivez-le temporairement.
+
+* <Cmd sid='zone.forcedUnlock.firstManIn' product='2' /> : si ce paramètre est défini sur <Cmd sid='zone.pause.activated' product='2' />, la section <Cmd sid='zone.forcedUnlock.firstManInTitle' product='2' /> s’affiche. Les utilisateurs du groupe d’utilisateurs sélectionné dans <Cmd sid='zone.forcedUnlock.firstManInGroups' product='2' /> doivent s’authentifier selon le calendrier spécifié pour démarrer le déverrouillage programmé.
+
+* <Cmd sid='zone.selectoption' product='2' /> : sélectionnez la porte ou l’ascenseur auxquels appliquer la fonctionnalité de déverrouillage programmé.
+
+  * La sélection de <Cmd sid='common.door' product='2' /> active la liste des portes. Sélectionnez la porte à laquelle appliquer la fonctionnalité de déverrouillage programmé. Vous pouvez sélectionner plusieurs portes.
+
+  * La sélection de <Cmd sid='common.elevator' product='2' /> active la liste des ascenseurs. Sélectionnez l’ascenseur auquel appliquer la fonctionnalité de déverrouillage programmé. Vous pouvez sélectionner plusieurs ascenseurs.
+
+  :::note
+
+  L’option <Cmd sid='zone.selectoption' product='2' /> s’affiche lorsque des ascenseurs sont enregistrés. Si aucun ascenseur n’est enregistré, seule l’option <Cmd sid='common.door' product='2' /> s’affiche. Pour plus d’informations sur l’enregistrement d’un ascenseur, consultez <DocLink docId='platform/biostar_x/settings-elevators-add' />.
+
+  :::
+
+* <Cmd sid='common.schedule' product='2' /> : Sélectionnez un planning. Si l’horaire dont vous avez besoin ne figure pas dans la liste, cliquez sur <Cmd sid='button.plusAddSchedule' product='2' /> pour l’ajouter.
+
+* <Cmd sid='common.floor' product='2' /> : sélectionnez les étages pour l’ascenseur sélectionné.
+
+:::info
+
+* En mode <Cmd sid='zone.globalZone.local' product='2' />, vous pouvez sélectionner plusieurs portes pour configurer la fonctionnalité de déverrouillage programmé.
+
+* Si vous sélectionnez un ascenseur déjà inclus dans un autre paramètre de déverrouillage programmé, vous ne pouvez pas sélectionner le même étage plus d’une fois.
+
+* Pour plus d’informations sur les paramètres d’horaire, voir <DocLink docId='platform/biostar_x/settings-schedule' />.
+
+:::

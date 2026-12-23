@@ -1,0 +1,197 @@
+---
+id: manage-access-levels
+title: Gérer les niveaux d'accès
+description: Regroupez des portes, des heures d’accès et des utilisateurs dans un niveau d’accès, attribuez des autorisations d’accès aux utilisateurs, puis modifiez ou supprimez des niveaux d’accès.
+---
+
+Un niveau d’accès définit **quels utilisateurs** peuvent accéder à **quelles portes**, et **quand**. Lors des événements de contrôle d’accès, les utilisateurs identifiés par authentification faciale ne peuvent entrer que s’ils sont affectés au niveau d’accès de la porte et pendant la plage horaire d’accès.
+
+Créez un niveau d’accès dans les situations suivantes.
+
+* Lorsque vous souhaitez que seuls certains services ou membres de l’équipe aient accès à une porte
+
+* Lorsque vous souhaitez définir des heures d’accès différentes pour chaque groupe d’utilisateurs, par exemple en autorisant l’accès uniquement pendant les heures ouvrables en semaine
+
+* Lorsque vous souhaitez accorder des autorisations distinctes aux utilisateurs qui n’accèdent qu’à certaines plages horaires, par exemple les travailleurs de nuit
+
+## Avant de commencer
+
+Avant de créer un niveau d’accès, vérifiez les points suivants.
+
+* Ajoutez des portes avant de les affecter à un niveau d’accès. Pour plus d’informations, voir <DocLink docId='device/vionyx_webserver/manage-doors' />.
+
+* Enregistrez les utilisateurs avec des identifiants faciaux avant de les affecter au niveau d’accès. Pour plus d’informations, consultez <DocLink docId='device/vionyx_webserver/add-users' />.
+
+* Créez des horaires à l’avance pour restreindre les heures d’accès. Si aucun horaire n’existe, utilisez l’horaire Always par défaut. Pour plus d’informations, consultez <DocLink docId='device/vionyx_webserver/manage-schedule' />.
+
+## Ajouter un niveau d’accès
+
+<Steps>
+<Step>
+
+### Commencer à ajouter un niveau d’accès
+
+1. Cliquez sur le menu <Cmd sid='access' product='cam' /> dans l’angle supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='access_level' product='cam' /> dans la barre latérale gauche.
+
+   <ProdImg src='/img/cam-server/cam-acs-level.png' />
+
+3. Cliquez sur <Cmd sid='add_button' product='cam' /> en haut à droite de l’écran.
+
+4. Lorsque la fenêtre contextuelle <Cmd sid='add_access_level' product='cam' /> s’affiche, saisissez les informations du niveau d’accès, puis affectez des utilisateurs.
+
+   <ProdImg src='/img/cam-server/cam-acs-level-add.png' />
+
+</Step>
+<Step>
+
+### Saisir les informations de base
+
+Dans la section <Cmd sid='info' product='cam' />, saisissez des informations permettant d’identifier le niveau d’accès.
+
+* <Cmd sid='id' product='cam' /> : l’identifiant unique du niveau d’accès. Le système le saisit automatiquement. Modifiez-le si nécessaire. N’utilisez pas un identifiant identique à celui d’un autre niveau d’accès. Saisissez jusqu’à 64 caractères. Utilisez des lettres, des chiffres, des tirets(`-`) et des traits de soulignement(`_`).
+
+* <Cmd sid='name' product='cam' /> : saisissez le nom du niveau d’accès. Ce champ est obligatoire. N’utilisez pas un nom identique à celui d’un autre niveau d’accès. Utilisez un nom qui indique qui et quand, par exemple **Équipe de développement — accès permanent** ou **Employés de nuit**.
+
+* <Cmd sid='description' product='cam' />: Saisissez une description pour le niveau d’accès.
+
+</Step>
+<Step>
+
+### Sélectionner les portes
+
+Dans la section <Cmd sid='select_doors' product='cam' />, dans la liste <Cmd sid='door' product='cam' />, sélectionnez les portes auxquelles autoriser l’accès. Obligatoire. Plusieurs portes peuvent être sélectionnées.
+
+:::info
+
+Ajoutez au moins une porte avant d’en sélectionner une dans la liste. Commencez par ajouter une porte dans <Cmd sid='access' product='cam' /> → <Cmd sid='door' product='cam' />. Pour en savoir plus sur l’enregistrement des portes, consultez <DocLink docId='device/vionyx_webserver/manage-doors' />.
+
+:::
+
+</Step>
+<Step>
+
+### Sélectionner l’horaire d’accès
+
+Dans la section <Cmd sid='select_access_time' product='cam' />, sélectionnez un horaire dans la liste <Cmd sid='schedule' product='cam' /> afin d’autoriser l’accès. Ce champ est obligatoire. Par défaut, la valeur est **Toujours**. Le système autorise l’accès uniquement pendant l’horaire sélectionné. Il refuse l’accès à d’autres moments, y compris pour les utilisateurs enregistrés.
+
+:::info
+
+Pour en savoir plus sur la gestion des horaires, consultez <DocLink docId='device/vionyx_webserver/manage-schedule' />.
+
+:::
+
+</Step>
+<Step>
+
+### Attribuer des utilisateurs
+
+Dans la section <Cmd sid='assign_user' product='cam' />, ajoutez des utilisateurs pour appliquer le niveau d’accès.
+
+1. Cliquez sur <Cmd sid='add_button' product='cam' /> dans le coin supérieur droit de la section <Cmd sid='assign_user' product='cam' />.
+
+2. Lorsque la fenêtre contextuelle <Cmd sid='select_user' product='cam' /> s’affiche, cochez la case correspondant à chaque utilisateur à attribuer.
+
+   <ProdImg src='/img/cam-server/cam-acs-level-assign-users.png' />
+
+   * Cochez la case (<Num num='1' />) dans l’en-tête de la liste pour sélectionner tous les utilisateurs.
+
+   * Saisissez un nom d’utilisateur dans le champ de recherche (<Num num='2' />) pour trouver un utilisateur spécifique.
+
+   * Sélectionnez un critère dans la liste de tri (<Num num='3' />) pour modifier l’ordre de tri.
+
+3. Cliquez sur <Cmd sid='save' product='cam' />. Le système ajoute les utilisateurs sélectionnés à la liste <Cmd sid='assign_user' product='cam' />.
+
+   <Image src='/img/cam-server/cam-acs-level-add-assigned-users.png' />
+
+Pour supprimer un utilisateur attribué du niveau d’accès, dans la liste <Cmd sid='assign_user' product='cam' />, cliquez sur le bouton <IcCamTrash title='delete' /> correspondant à cet utilisateur.
+
+:::info
+
+* La liste <Cmd sid='select_user' product='cam' /> affiche uniquement les utilisateurs enregistrés avec des identifiants faciaux.
+
+* Un utilisateur peut être attribué à plusieurs niveaux d’accès. Chaque utilisateur peut être affecté à un nombre limité de niveaux d'accès.
+
+:::
+
+</Step>
+<Step>
+
+### Enregistrer le niveau d'accès
+
+Une fois tous les paramètres définis, cliquez sur <Cmd sid='save' product='cam' />. Le système ajoute le niveau d'accès enregistré à la liste des niveaux d'accès. Il l’applique immédiatement aux utilisateurs affectés.
+
+<ProdImg src='/img/cam-server/cam-acs-level-added-list.png' />
+
+</Step>
+</Steps>
+
+## Consulter la liste des niveaux d'accès
+
+La liste des niveaux d'accès affiche les niveaux d'accès, les horaires d'accès de chaque niveau et les utilisateurs affectés.
+
+<ProdImg src='/img/cam-server/cam-acs-level-list.png' />
+
+* Saisissez le nom du niveau d'accès dans le champ de recherche (<Num num='1' />) pour trouver un niveau d'accès spécifique.
+
+* Sélectionnez une valeur dans la liste Rows (<Num num='2' />), en haut à droite de l’écran, pour modifier le nombre de niveaux d'accès affichés par page.
+
+* Pour modifier le critère de tri, sélectionnez-en un dans <Cmd sid='sort_by_id' product='cam' />(<Num num='3' />).
+
+Les informations suivantes apparaissent dans la liste des niveaux d'accès.
+
+| Objet | Description |
+| --- | --- |
+| <Cmd sid='id' product='cam' /> | L'ID unique du niveau d'accès. |
+| <Cmd sid='name' product='cam' /> | Le nom du niveau d'accès. |
+| <Cmd sid='description' product='cam' /> | La description saisie lors de l’ajout ou de la modification du niveau d'accès. |
+| <Cmd sid='schedule' product='cam' /> | L’horaire qui autorise l’accès. |
+| <Cmd sid='users' product='cam' /> | Le nombre d’utilisateurs affectés au niveau d'accès. |
+| <Cmd sid='actions' product='cam' /> | Modifier (<IcCamEdit />) ou supprimer (<IcCamTrash />) des niveaux d'accès. |
+
+:::info
+
+Cliquez sur le nombre dans <Cmd sid='users' product='cam' /> pour afficher la liste des utilisateurs affectés.
+
+<ProdImg src='/img/cam-server/cam-acs-level-list-users-popup.png' />
+
+:::
+
+## Modifier le niveau d'accès
+
+1. Dans la liste des niveaux d'accès, cliquez sur le bouton <IcCamEdit title='Edit' /> à droite du niveau d'accès.
+
+2. Lorsque la fenêtre <Cmd sid='edit_access_level' product='cam' /> s’affiche, modifiez les portes, l’horaire d’accès et les utilisateurs affectés.
+
+   <ProdImg src='/img/cam-server/cam-acs-level-edit.png' />
+
+3. Cliquez sur <Cmd sid='save' product='cam' /> pour enregistrer les modifications.
+
+L’enregistrement des modifications les applique immédiatement à tous les utilisateurs affectés.
+
+## Supprimer le niveau d'accès
+
+Supprimez les niveaux d'accès un par un, ou sélectionnez plusieurs niveaux d'accès pour les supprimer en une seule fois.
+
+* **Supprimer un**: Dans la liste des niveaux d'accès, cliquez sur <IcCamTrash title='delete' /> tout à droite du niveau d'accès à supprimer.
+
+* **Supprimer plusieurs**: Dans la liste des niveaux d'accès, cochez les cases des niveaux d'accès à supprimer, puis cliquez sur <Cmd sid='delete' product='cam' /> en haut à droite de l’écran.
+
+  <ProdImg src='/img/cam-server/cam-acs-level-select-delete.png' />
+
+Si un message de confirmation s’affiche, vérifiez-le et cliquez sur <Cmd sid='ok' product='cam' />. La suppression d’un niveau d'accès le retire de tous les utilisateurs affectés. Les portes et les utilisateurs ne sont pas supprimés. Les niveaux d’accès supprimés ne peuvent pas être récupérés.
+
+:::caution
+
+La suppression d’un niveau d’accès empêche les utilisateurs affectés uniquement à ce niveau d’accéder aux portes. Vérifiez les utilisateurs affectés avant de supprimer le niveau d’accès.
+
+:::
+
+<NextStep>
+<NextItem to='configure-door-rules' >
+
+Définissez des règles de porte pour exécuter des actions supplémentaires, telles que des invites vocales, des notifications webhook et des éclairages d’urgence, en fonction des décisions d’accès.
+
+</NextItem>
+</NextStep>

@@ -1,0 +1,107 @@
+---
+id: settings-map-manage-facility
+title: Configurer les sites
+description: Configurez les sites et organisez les étages. Organisez les étages dans l’ordre pour représenter l’agencement réel du site.
+keywords:
+  - Zones
+  - Établissement
+  - Etage
+---
+
+Configurez le site et organisez les étages. Organisez les étages dans l’ordre pour représenter l’agencement réel du site. Lorsque vous configurez les sites, la page <Cmd sid='shell.header.arena' /> vous permet de sélectionner les sites placés sur la carte et d’accéder à chaque étage pour la surveillance.
+
+<Image src='/img/monitoring-map-select-floor.png' />
+
+:::info
+
+* Enregistrez les étages avant de configurer les sites. Pour plus d’informations sur l’enregistrement des étages, consultez <DocLink docId='platform/biostar_x/settings-map-manage-floor' />.
+
+* Pour plus d’informations sur la surveillance de la carte, consultez <DocLink docId='platform/biostar_x/monitoring-map' />.
+
+* L’ajout et la configuration de sites sont disponibles avec une licence **Essential** ou supérieure. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+
+:::
+
+## Ajouter un site
+
+Pour concevoir la structure en ajoutant des étages à un site, suivez ces étapes.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.map.root' /> → <Cmd sid='setting.menu.map.facility' />.
+
+3. Cliquez sur <Cmd sid='setting.facility.table.action.newFacility' /> en haut à droite de l’écran de la liste des sites.
+
+   <Image src='/img/biostarx-settings-map-add-facility.png' />
+
+4. Dans la section <Cmd sid='setting.facility.information.section.title' /> de l’écran <Cmd sid='setting.facility.page.title' />, saisissez le nom et la description du site à ajouter.
+
+5. Dans <Cmd sid='setting.facility.configuration.section.title' />, cliquez sur <Cmd sid='common.add' />.
+
+   <Image src='/img/biostarx-settings-map-add-facility-config.png' />
+
+6. Lorsque la fenêtre <Cmd sid='setting.facility.dialog.floor.titleAddFloor' /> s’affiche, sélectionnez l’étage à ajouter dans la liste des étages.
+
+   <Image src='/img/biostarx-settings-map-facility-add-floor.png' />
+
+   * Vous pouvez également saisir un mot-clé dans le champ de saisie pour rechercher des étages.
+
+   * Pour sélectionner tous les étages, sélectionnez <Cmd sid='setting.floor.table.title' />.
+
+7. Après avoir sélectionné les étages, cliquez sur <Cmd sid='common.apply' />.
+
+8. Pour vérifier les étages ajoutés à la liste et modifier leur ordre, faites glisser <IcDorder /> dans la colonne <Cmd sid='setting.facility.floorTableHeaders.order' />.
+
+9. Pour terminer la configuration du site et enregistrer, cliquez sur <Cmd sid='button.apply' product='2' /> en bas à droite de l’écran.
+
+## Modifier un site
+
+### Ajouter des étages à un site existant
+
+Vous pouvez ajouter des étages à un site existant.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.map.root' /> → <Cmd sid='setting.menu.map.facility' />.
+
+3. Dans la liste des sites, sélectionnez le site auquel ajouter des étages.
+
+4. Dans <Cmd sid='setting.facility.configuration.section.title' />, cliquez sur <Cmd sid='common.add' />.
+
+   <Image src='/img/biostarx-settings-map-add-facility-config-add.png' />
+
+5. Lorsque la fenêtre <Cmd sid='setting.facility.dialog.floor.titleAddFloor' /> s’affiche, cochez la case correspondant à chaque étage à ajouter.
+
+6. Après avoir sélectionné les étages, cliquez sur <Cmd sid='common.apply' />.
+
+7. Pour vérifier les étages ajoutés à la liste et modifier leur ordre, faites glisser <IcDorder /> dans la colonne <Cmd sid='setting.facility.floorTableHeaders.order' />.
+
+8. Pour terminer la configuration du site et enregistrer, cliquez sur <Cmd sid='button.apply' product='2' /> en bas à droite de l’écran.
+
+### Supprimer des étages d’un site
+
+Vous pouvez supprimer des étages d’un site existant.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.map.root' /> → <Cmd sid='setting.menu.map.facility' />.
+
+3. Dans la liste des sites, sélectionnez le site dont vous souhaitez supprimer des étages.
+
+4. Dans <Cmd sid='setting.facility.configuration.section.title' />, cliquez sur <IcClose /> pour l’étage à supprimer.
+
+5. Pour terminer la suppression de l’étage et enregistrer, cliquez sur <Cmd sid='button.apply' product='2' /> en bas à droite de l’écran.
+
+## Supprimer un site
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.map.root' /> → <Cmd sid='setting.menu.map.facility' />.
+
+3. Dans la liste des sites, cochez la case du site à supprimer.
+
+   <Image src='/img/biostarx-settings-map-remove-facility-list.png' />
+
+4. Cliquez sur <Cmd sid='common.delete' /> dans le coin supérieur droit de l’écran.
+
+5. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='common.dialog.yes' />.

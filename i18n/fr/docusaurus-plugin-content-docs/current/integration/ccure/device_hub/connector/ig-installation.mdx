@@ -1,0 +1,303 @@
+---
+id: ig-installation
+title: Installation
+description: Décrit chaque page de l’assistant d’installation du C•CURE Connector for Device Hub, du dossier de destination jusqu’à la page Prêt à installer.
+keywords:
+  - C-CURE Connector
+  - Installation
+  - Assistant d’installation
+  - Connexion à Device Hub
+  - TLS
+  - Opérateur C-CURE
+---
+
+## Sélectionner l’emplacement de destination
+
+Choisissez le dossier où le C•CURE Connector for Device Hub sera installé.
+
+<Image src='/img/integration/ccure/connector/select-destination-location.png' width={800} alone />
+
+_Figure 1 - Sélectionner l’emplacement de destination_
+
+<Table>
+<Thead>
+<Row>
+<Th>Élément</Th>
+<Th>Description</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Dossier de destination</Td>
+<Td>L’écran affiche `C:\Program Files\Suprema Device Hub\CcureSDKConnector`.</Td>
+</Row>
+<Row>
+<Td>Parcourir...</Td>
+<Td>Sélectionnez un autre dossier d’installation.</Td>
+</Row>
+<Row>
+<Td>Espace disque</Td>
+<Td>L’écran indique qu’au moins 15,2 Mo d’espace disque libre sont nécessaires.</Td>
+</Row>
+</Tbody>
+</Table>
+
+1. Confirmez le dossier de destination.
+
+2. Cliquez sur Parcourir... si vous devez modifier l’emplacement.
+
+3. Cliquez sur Suivant pour continuer.
+
+## Sélectionner des tâches supplémentaires
+
+Choisissez les tâches optionnelles que le programme d’installation doit effectuer pendant l’installation.
+
+<Image src='/img/integration/ccure/connector/select-additional-tasks.png' width={800} alone />
+
+_Figure 2 - Sélectionner des tâches supplémentaires_
+
+<Table>
+<Thead>
+<Row>
+<Th>Option</Th>
+<Th>Fonction</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Créer un raccourci sur le bureau pour Start/Stop helper</Td>
+<Td>Ajoute un raccourci sur le bureau pour le Start/Stop helper du connecteur.</Td>
+</Row>
+<Row>
+<Td>Démarrer le service Windows après l’installation</Td>
+<Td>Demande au programme d’installation de démarrer le service Windows après l’installation.</Td>
+</Row>
+</Tbody>
+</Table>
+
+1. Sélectionnez les tâches requises pour votre installation.
+
+2. Cliquez sur Suivant pour continuer.
+
+## Configuration existante
+
+Si le programme d’installation détecte une configuration existante du connecteur, il affiche la page Configuration existante avant de demander les paramètres de connexion.
+
+<Image src='/img/integration/ccure/connector/existing-configuration.png' width={800} alone />
+
+_Figure 3 - Configuration existante détectée_
+
+L’écran indique que le dossier de destination contient déjà ccureSDKConnector.exe.config. La case à cocher détermine si le programme d’installation conserve ces paramètres Device Hub / C•CURE ou vous permet de les mettre à jour dans les pages suivantes.
+
+<Table>
+<Thead>
+<Row>
+<Th>Choix</Th>
+<Th>Résultat</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Cochée</Td>
+<Td>Conserver la configuration existante. Le programme d’installation l’indique comme recommandé pour les mises à niveau.</Td>
+</Row>
+<Row>
+<Td>Décochée</Td>
+<Td>Poursuivez les étapes suivantes et mettez à jour les paramètres de connexion / d’opérateur.</Td>
+</Row>
+</Tbody>
+</Table>
+
+1. Sélectionnez Keep existing configuration si vous souhaitez conserver les paramètres actuels.
+
+2. Laissez l’option décochée si vous souhaitez vérifier ou mettre à jour les paramètres lors des étapes suivantes.
+
+3. Cliquez sur Next.
+
+## Device Hub Connection - HTTP
+
+Saisissez l’adresse du serveur Device Hub et les identifiants utilisés par le connecteur. L’écran non-TLS fourni a l’option Use TLS/SSL (HTTPS) décochée. Next reste indisponible tant que Test Connection ne réussit pas avec le mot de passe Device Hub correct.
+
+<Image src='/img/integration/ccure/connector/device-hub-connection-http.png' width={800} alone />
+
+_Figure 4 - Connexion au Device Hub sans TLS_
+
+<Table>
+<Thead>
+<Row>
+<Th>Champ</Th>
+<Th>Valeur affichée / objectif</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Device Hub host / IP</Td>
+<Td>127.0.0.1 est affiché dans la capture d’écran.</Td>
+</Row>
+<Row>
+<Td>Port</Td>
+<Td>5984 est affiché dans la capture d’écran.</Td>
+</Row>
+<Row>
+<Td>Use TLS/SSL (HTTPS)</Td>
+<Td>Décochée sur cet écran.</Td>
+</Row>
+<Row>
+<Td>Device Hub username</Td>
+<Td>connector est affiché comme nom d’utilisateur fixe.</Td>
+</Row>
+<Row>
+<Td>Device Hub password</Td>
+<Td>Saisissez le mot de passe correct. Test Connection doit réussir avant que Next ne soit disponible.</Td>
+</Row>
+</Tbody>
+</Table>
+
+1. Saisissez l’hôte / IP du Device Hub et le port.
+
+2. Laissez Use TLS/SSL (HTTPS) décochée pour la configuration non TLS présentée ici.
+
+3. Le nom d’utilisateur Device Hub est connector. Saisissez le mot de passe Device Hub correct.
+
+4. Cliquez sur Test Connection. Next reste indisponible tant que le programme d’installation n’indique pas Connection successful.
+
+   <Image src='/img/integration/ccure/connector/connection-successful.png' width={800} alone />
+
+   _Figure 4b - Connexion réussie (obligatoire avant de cliquer sur Next)_
+
+5. Cliquez sur OK dans la boîte de dialogue de réussite, puis cliquez sur Next.
+
+## Device Hub Connection - HTTPS
+
+Lorsque la case Use TLS/SSL (HTTPS) est cochée, le programme d’installation affiche le champ Root CA certificate et un bouton Test Connection. Next reste indisponible tant que Test Connection ne réussit pas avec le mot de passe Device Hub correct.
+
+<Image src='/img/integration/ccure/connector/device-hub-connection-https.png' width={800} alone />
+
+_Figure 5 - Connexion au Device Hub avec TLS/SSL (HTTPS)_
+
+<Table>
+<Thead>
+<Row>
+<Th>Champ</Th>
+<Th>Valeur affichée / objectif</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Device Hub host / IP</Td>
+<Td>127.0.0.1 est affiché dans la capture d’écran.</Td>
+</Row>
+<Row>
+<Td>Port</Td>
+<Td>6984 est affiché dans la capture d’écran.</Td>
+</Row>
+<Row>
+<Td>Use TLS/SSL (HTTPS)</Td>
+<Td>Sélectionné sur cet écran.</Td>
+</Row>
+<Row>
+<Td>Certificat de CA racine</Td>
+<Td>Requis pour TLS. L’écran indique que le certificat est copié dans &amp;lt;install&amp;gt;\certs\ pour Device Hub en HTTPS.</Td>
+</Row>
+<Row>
+<Td>Nom d’utilisateur Device Hub</Td>
+<Td>le connecteur s’affiche. Dans les versions actuelles, ce nom d’utilisateur est fixe.</Td>
+</Row>
+<Row>
+<Td>Device Hub password</Td>
+<Td>Saisissez le mot de passe correct. Test Connection doit réussir avant que Next ne soit disponible.</Td>
+</Row>
+</Tbody>
+</Table>
+
+1. Sélectionnez Use TLS/SSL (HTTPS).
+
+2. Cliquez sur Parcourir... et sélectionnez le Root CA certificate.
+
+3. Le nom d’utilisateur Device Hub est connector. Saisissez le mot de passe Device Hub correct.
+
+4. Cliquez sur Test Connection. Next reste indisponible tant que le test n’aboutit pas avec ce mot de passe.
+
+5. Lorsque Setup affiche Connection successful, cliquez sur OK, puis sur Next.
+
+:::info
+
+Next est indisponible tant que Test Connection ne réussit pas avec le mot de passe correct. Toute modification de l’hôte, du port, du certificat, du paramètre TLS ou du mot de passe oblige à relancer le test. La boîte de dialogue de réussite est la même que dans l’exemple HTTP : hôte/port accessibles et connexion OK. Un test HTTPS affiche une cible https://.
+
+:::
+
+## Opérateur C•CURE
+
+Saisissez l’opérateur C•CURE utilisé pour CrossFire ValidateCustomUser.
+
+<Image src='/img/integration/ccure/connector/ccure-operator.png' width={800} alone />
+
+_Figure 6 - Opérateur C•CURE_
+
+<Table>
+<Thead>
+<Row>
+<Th>Champ</Th>
+<Th>Description</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Operator name</Td>
+<Td>Administrator est affiché dans la capture d’écran.</Td>
+</Row>
+<Row>
+<Td>Operator password</Td>
+<Td>Saisissez le mot de passe de l’opérateur C•CURE configuré.</Td>
+</Row>
+</Tbody>
+</Table>
+
+Le programme d’installation indique que les informations d’identification doivent correspondre à un Operator configuré dans C•CURE Administration (y compris le mot de passe Basic défini sous Configuration → Operator avant l’installation). Il est également indiqué que vous pouvez laisser les champs vides pour ignorer la validation de l’opérateur au démarrage.
+
+1. Renseignez les champs Operator name et Operator password lorsque la validation au démarrage est requise.
+
+2. Ne laissez les informations de l’opérateur vides que si vous souhaitez intentionnellement ignorer la validation de l’opérateur au démarrage.
+
+3. Cliquez sur Suivant pour continuer.
+
+## Ready to Install
+
+La page Ready to Install s’affiche une fois les pages de configuration requises terminées. Vérifiez la destination avant de lancer l’installation.
+
+<Image src='/img/integration/ccure/connector/ready-to-install.png' width={800} alone />
+
+_Figure 7 - Prêt à installer_
+
+<Table>
+<Thead>
+<Row>
+<Th>Élément</Th>
+<Th>Valeur affichée</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>Destination location</Td>
+<Td>`C:\Program Files\Suprema Device Hub\CcureSDKConnector`</Td>
+</Row>
+<Row>
+<Td>Back</Td>
+<Td>Retourner aux pages précédentes pour vérifier ou modifier les paramètres.</Td>
+</Row>
+<Row>
+<Td>Install</Td>
+<Td>Commencez l’installation de C•CURE Connector for Device Hub.</Td>
+</Row>
+<Row>
+<Td>Cancel</Td>
+<Td>Quittez le programme d’installation sans poursuivre l’installation.</Td>
+</Row>
+</Tbody>
+</Table>
+
+1. Vérifiez l’emplacement de destination.
+
+2. Cliquez sur Back si vous devez modifier certains paramètres.
+
+3. Cliquez sur Install pour lancer l’installation.

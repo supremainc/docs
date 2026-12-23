@@ -1,0 +1,68 @@
+---
+id: product-specifications
+title: Spécifications du produit
+description: Fournit les principales spécifications du produit, notamment ses dimensions, ses fonctionnalités et ses performances.
+keywords:
+  - Général
+  - Interface
+  - Électrique
+  - Dimensions
+---
+
+Fournit les principales spécifications du produit, notamment ses dimensions, ses fonctionnalités et ses performances.
+
+import specs from '@site/static/specs/cs40_specs.json';
+
+{/* 일반 */}
+
+<SpecSection data={specs.corestation.general} />
+
+{/* 저장 용량 */}
+
+<SpecSection data={specs.corestation.storage} />
+
+{/* 인터페이스 */}
+
+<SpecSection data={specs.corestation.interface} />
+
+{/* 전기 규격 */}
+
+<SpecSection data={specs.corestation.power} />
+
+<PageBreak />
+
+## Dimensions et poids
+
+:::note
+
+La tolérance dimensionnelle est de ±0,3 mm.
+
+:::
+
+<Image src='/img/device/cs40-dimension.svg' className='none' />
+
+---
+
+:::note
+
+<Anno id='anno1'>1)</Anno> Le nombre d’utilisateurs enregistrés sans aucune donnée d’identification.
+
+<Anno id='anno2'>2)</Anno> L’authentification faciale est prise en charge uniquement par FaceStation 2 et FaceLite.
+
+<Anno id='anno3'>3)</Anno> Vous pouvez choisir entre Input ou Supervised input.
+
+:::
+
+:::info
+
+* Les spécifications du produit sont susceptibles d’être modifiées sans préavis afin d’améliorer les performances.
+
+* Lorsque ce produit est un appareil maître, la connexion d’un appareil doté d’un capteur d’empreintes digitales en tant qu’esclave permet l’authentification des empreintes digitales à l’aide de l’appareil esclave.
+
+  * Max. Identifiants d’empreintes digitales (1:N) : 100 000
+
+  * Max. Identifiants d’empreintes digitales (1:1) : 500 000
+
+* Pour obtenir des informations détaillées sur les produits ou le dépannage, consultez [le lien suivant](https://kb.supremainc.com/knowledge/doku.php?id=en:how_to_configure_corestation&s[]=corestation/).
+
+:::

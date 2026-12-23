@@ -1,0 +1,159 @@
+---
+id: settings-device-image-log
+title: Configurer les journaux d’images
+description: Découvrez comment définir des événements et des horaires pour générer des journaux d’images sur un appareil, et comment définir les options de suppression et les chemins d’enregistrement des journaux d’images.
+---
+
+<Cmd sid='common.imageLog' product='2' /> est une fonctionnalité qui vous permet d’afficher sous forme d’images les événements qui se produisent sur des appareils équipés de caméras. La caméra de l’appareil peut enregistrer l’image du visage d’un utilisateur lorsqu’il franchit une porte, ou la scène au moment où un événement se produit. Les images enregistrées s’affichent dans les événements en temps réel de la page <Cmd sid='shell.header.arena' />.
+
+<Image src='/img/biostarx-setting-device-imagelog-example.png' caption />
+
+Lorsque vous configurez les journaux d’images, un journal d’images est généré pour l’événement dans la liste <Cmd sid='arena.eventTable.title' />. Cliquez sur <IcImgLog /> à l’extrême droite de l’entrée de l’événement. L’image capturée au moment où l’événement s’est produit s’affiche dans le volet de droite.
+
+:::info
+
+* Cette fonctionnalité est prise en charge sur BioStation 3 Max, BioStation 3, X-Station 2, FaceStation F2, FaceStation 2 et BioStation A2.
+
+* Pour plus d’informations sur l’affichage des journaux d’événements sur la page <Cmd sid='shell.header.arena' />, voir <DocLink docId='platform/biostar_x/monitoring-event' />.
+
+:::
+
+:::caution
+
+Les paramètres que vous configurez dans le menu <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.imageLog' /> ne sont pas appliqués aux appareils. Activez l’option <Cmd sid='common.imageLog' product='2' /> sur chaque appareil. Pour plus d’informations, voir <DocLink docId='platform/biostar_x/settings-device-details-advanced#image-log-settings' />.
+
+:::
+
+## Ajouter des paramètres par défaut {/* #add-image-log-settings */}
+
+Définissez les paramètres par défaut qui s’appliquent lorsque vous activez l’option <Cmd sid='common.imageLog' product='2' /> de l’appareil. Définissez les événements et les horaires pour générer des journaux d’images. Un journal d’images est généré lorsque les conditions de l’événement et de l’horaire sont remplies.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.imageLog' /> dans la barre latérale gauche.
+
+3. Cliquez sur <Cmd sid='button.plusAdd' product='2' /> à droite de la section <Cmd sid='common.preset' product='2' />.
+
+   <Image src='/img/biostarx-setting-device-imagelog-add.png' />
+
+4. Lorsqu’un événement est ajouté en bas de la liste, cliquez sur <IcDown /> pour l’événement et sélectionnez une option.
+
+   <Image src='/img/biostarx-setting-device-imagelog-select-event.png' />
+
+5. Cliquez sur <IcDown /> pour l’horaire de l’événement et sélectionnez une option.
+
+   <Image src='/img/biostarx-setting-device-imagelog-select-schedule.png' />
+
+6. Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+:::info
+
+Si l’horaire dont vous avez besoin ne figure pas dans la liste, cliquez sur <Cmd sid='button.plusAddSchedule' product='2' /> pour l’ajouter. Pour plus d’informations sur les paramètres d’horaire, voir <DocLink docId='platform/biostar_x/settings-schedule' />.
+
+:::
+
+## Modifier les paramètres par défaut {/* #edit-image-log-settings */}
+
+Modifiez les événements et les horaires des journaux d’images que vous avez définis précédemment.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.imageLog' /> dans la barre latérale gauche.
+
+3. Dans la liste de la section <Cmd sid='common.preset' product='2' />, cliquez sur <IcDown /> pour l’événement à modifier et sélectionnez une option.
+
+   <Image src='/img/biostarx-setting-device-imagelog-select-event.png' />
+
+4. Cliquez sur <IcDown /> pour l’horaire de l’événement et sélectionnez une option.
+
+   <Image src='/img/biostarx-setting-device-imagelog-select-schedule.png' />
+
+5. Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+:::info
+
+* Si l’horaire dont vous avez besoin ne figure pas dans la liste, cliquez sur <Cmd sid='button.plusAddSchedule' product='2' /> pour l’ajouter. Pour plus d’informations sur les paramètres d’horaire, voir <DocLink docId='platform/biostar_x/settings-schedule' />.
+
+* Les paramètres par défaut mis à jour s’appliquent uniquement aux appareils nouvellement ajoutés. Ils ne s’appliquent pas aux appareils sur lesquels l’option <Cmd sid='common.imageLog' product='2' /> est déjà activée ; ajoutez-les donc dans les paramètres de chaque appareil.
+
+:::
+
+## Supprimer les paramètres par défaut {/* #delete-image-log-settings */}
+
+Supprimez les événements et les plannings des journaux d’images que vous avez configurés précédemment.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.imageLog' /> dans la barre latérale gauche.
+
+3. Dans la liste de la section <Cmd sid='common.preset' product='2' />, cliquez sur <IcTrash2 /> pour l’événement à supprimer.
+
+   <Image src='/img/biostarx-setting-device-imagelog-remove.png' />
+
+4. Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+## <Cmd sid='setting.imageLog.deleteOption' product='2' className='bold' /> {/* #image-log-delete-options */}
+
+Définissez les options de suppression afin que les fichiers de journaux d’images ne continuent pas à occuper de l’espace de stockage sur le serveur **BioStar X**. Les journaux d’images qui dépassent la taille de fichier ou la période de conservation définie sont supprimés automatiquement. 
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.imageLog' /> dans la barre latérale gauche.
+
+3. Dans la section <Cmd sid='setting.imageLog.deleteOption' product='2' />, définissez les conditions de suppression des journaux d’images.
+
+   <Image src='/img/biostarx-setting-device-imagelog-delete-option.png' />
+
+   * <Cmd sid='setting.imageLog.deleteOption' product='2' /> : Sélectionnez l’unité de taille de fichier (<Cmd>MB</Cmd>/<Cmd>GB</Cmd>) ou l’unité de période (<Cmd sid='setting.imageLog.deleteOption.day' product='2' />/<Cmd sid='setting.imageLog.deleteOption.week' product='2' />/<Cmd sid='setting.imageLog.deleteOption.month' product='2' />).
+
+   * <Cmd sid='setting.imageLog.deleteOption.log.amount' product='2' /> : Définissez l’unité de la condition définie dans <Cmd sid='setting.imageLog.deleteOption' product='2' />.
+
+   * <Cmd sid='setting.imageLog.deleteCheckDuration' product='2' /> : Sélectionnez l’intervalle de suppression des journaux d’images.
+
+4. Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+## <Cmd sid='setting.imageLog.storagePath' product='2' className='bold' /> {/* #image-log-save-path */}
+
+Définissez le chemin où les journaux d’images sont stockés. 
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.imageLog' /> dans la barre latérale gauche.
+
+3. Dans la section <Cmd sid='setting.imageLog.storagePath' product='2' />, saisissez le chemin de stockage des journaux d’images dans le champ <Cmd sid='setting.imageLog.imageLogFilePath' product='2' />.
+
+   <Image src='/img/biostarx-setting-device-imagelog-savepath.png' />
+
+4. Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+:::info
+
+* Le chemin d’enregistrement n’est pas créé automatiquement ; créez donc à l’avance le chemin destiné à stocker les journaux d’images.
+
+* Par exemple, la saisie de `.\imagelog\` enregistre les journaux d’images dans le répertoire où BioStar X est installé. 
+
+  > *C:\\Program Files\\BioStar X\\imagelog\\*
+
+:::
+
+## <Cmd sid='setting.image_log.title' product='2' className='bold' /> {/* #image-log-user-profile */}
+
+Configurez le système pour afficher la photo de profil de l’utilisateur lorsque vous surveillez les journaux d’événements et les journaux en temps réel sur des appareils qui ne peuvent pas capturer de journaux d’images.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.imageLog' /> dans la barre latérale gauche.
+
+3. Dans la section <Cmd sid='setting.image_log.title' product='2' />, cochez la case <Cmd sid='setting.image_log.display' product='2' />.
+
+   <Image src='/img/biostarx-setting-device-imagelog-userprofile.png' />
+
+4. Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+:::info
+
+* Lorsque cette option est activée et qu’un journal d’images est généré, le système affiche le journal d’images capturé à la place de la photo de profil de l’utilisateur.
+
+* Pour plus d’informations sur l’affichage des journaux d’événements sur la page <Cmd sid='shell.header.arena' />, voir <DocLink docId='platform/biostar_x/monitoring-event' />.
+
+:::

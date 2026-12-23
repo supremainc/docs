@@ -1,0 +1,85 @@
+---
+id: upload-audio-clips
+title: Téléverser des clips audio
+description: Guide pour téléverser et gérer les fichiers audio utilisés comme sonneries d’alarme et invites vocales.
+---
+
+Téléversez des clips audio pour la caméra et appliquez-les comme sonneries d’alarme ou invites vocales. Téléversez et gérez des fichiers audio au format WAV.
+
+Téléversez des clips audio dans les situations suivantes.
+
+* Lorsque vous devez téléverser des sonneries d’alarme à jouer lorsqu’un événement se produit
+
+* Lorsque vous devez ajouter des invites vocales multilingues
+
+* Lorsque vous devez ajouter des messages vocaux pour des situations spécifiques
+
+## Vérifier la capacité de stockage audio
+
+1. Cliquez sur le menu <Cmd sid='system' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='audio' product='cam' /> dans la barre latérale gauche.
+
+3. Vous pouvez vérifier la capacité restante du stockage audio dans la section <Cmd sid='audio_clip' product='cam' />.
+
+<ProdImg src='/img/cam-server/cam-webserver-system-audio-check-size.png' />
+
+## Préparer les fichiers audio
+
+Avant de téléverser des clips audio, vérifiez les éléments suivants.
+
+* **Format de fichier** : seule l’extension `.wav` est prise en charge.
+
+* **Fréquence d’échantillonnage**: Utilisez une fréquence d’échantillonnage de 24kHz ou 48 kHz.
+
+* **Nom de fichier** : utilisez uniquement des lettres anglaises, des chiffres et des tirets de soulignement (`_`), jusqu’à 64 caractères. Les espaces et les caractères spéciaux ne sont pas autorisés.
+
+* **Taille du fichier** : vous pouvez téléverser des fichiers dans la limite de la capacité restante.
+
+## Téléverser des clips audio
+
+1. Cliquez sur le menu <Cmd sid='system' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='audio' product='cam' /> dans la barre latérale gauche.
+
+3. Cliquez sur <Cmd sid='add_button' product='cam' /> en haut à droite de l’écran.
+
+   <ProdImg src='/img/cam-server/cam-webserver-system-audio-add-btn.png' />
+
+4. La fenêtre contextuelle <Cmd sid='add_clip_file' product='cam' /> s’affiche.
+
+   <ProdImg src='/img/cam-server/cam-webserver-system-audio-add-popup.png' />
+
+5. Glissez-déposez un fichier WAV dans la zone de téléversement, ou cliquez sur <Cmd sid='choose_file' product='cam' /> et sélectionnez un fichier WAV stocké localement.
+
+6. Une fois le téléversement terminé, ajustez le volume et les options de répétition.
+
+   <ProdImg src='/img/cam-server/cam-webserver-system-audio-add-set-option.png' />
+
+7. Cliquez sur <Cmd sid='firmware_upload' product='cam' /> pour téléverser le clip audio.
+
+Affichez les clips audio téléversés dans la liste.
+
+<ProdImg src='/img/cam-server/cam-webserver-system-audio-complete.png' />
+
+:::info
+
+* Ajustez le curseur de volume pour régler le volume de lecture du clip audio.
+
+* Pour lire le clip audio, cliquez sur <IcPlay title='Play' />.
+
+:::
+
+## Supprimer un clip audio
+
+Cliquez sur <IcCamTrash title='Delete' /> à droite du clip audio que vous souhaitez supprimer.
+
+<ProdImg src='/img/cam-server/cam-webserver-system-audio-delete.png' />
+
+:::info
+
+* Si le clip audio que vous souhaitez supprimer est appliqué à une règle d’IA, il est automatiquement retiré des paramètres de la règle d’IA.
+
+* Pour plus d’informations sur les paramètres de la règle d’IA, consultez <DocLink docId='device/vionyx_webserver/set-ai-rule' />.
+
+:::

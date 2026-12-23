@@ -1,0 +1,149 @@
+---
+id: settings-map-manage-floor
+title: Configurer les étages
+description: Configurez les étages avant de configurer les zones et les installations. Placez les portes et les caméras sur l’image de l’étage afin de les vérifier visuellement.
+keywords:
+  - Carte
+  - Etage
+  - Établissement
+  - Porte
+  - Caméra
+  - Layout
+  - Image
+---
+
+Configurez les étages avant de configurer les zones et les installations. Importez le plan de l’étage sous forme d’image, puis placez des portes et des caméras afin de les gérer visuellement. Après avoir configuré un étage, la page <Cmd sid='shell.header.arena' /> affiche les portes et les caméras de cet étage.
+
+<Image src='/img/common/biostarx-settings-map-add-floor-example.png' alone caption />
+
+:::info
+
+* Enregistrez les portes avant de configurer les étages. Pour plus d’informations sur l’enregistrement des portes, consultez <DocLink docId='platform/biostar_x/settings-door-add' />.
+
+* Pour plus d’informations sur la surveillance de la carte, consultez <DocLink docId='platform/biostar_x/monitoring-map' />.
+
+* L’ajout et la configuration des étages sont disponibles avec une licence **Essential** ou supérieure. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+
+:::
+
+## Ajouter un étage {/* #add-floor */}
+
+Importez un plan d’étage ou une image 3D en vue aérienne pour ajouter un étage et y placer des portes et des caméras.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.map.root' /> → <Cmd sid='setting.menu.map.floor' /> dans la barre latérale gauche.
+
+3. Cliquez sur <Cmd sid='setting.floor.table.actions.newFloor' /> dans l’angle supérieur droit de l’écran de la liste des étages.
+
+   <Image src='/img/biostarx-settings-map-add-floor.png' />
+
+4. Dans la section <Cmd sid='setting.floor.information.section.title' /> de l’écran <Cmd sid='setting.floor.page.title' />, saisissez le nom et la description de l’étage à ajouter.
+
+5. Dans la section <Cmd sid='setting.floor.configuration.section.title' />, cliquez sur <Cmd sid='setting.floor.configuration.button.floorPlan' /> ou faites glisser l’image pour la téléverser.
+
+   :::note
+
+   Les formats d’image pris en charge sont PNG, JPEG et JPG.
+
+   :::
+
+6. Dans la fenêtre <Cmd sid='setting.floor.configuration.dialog.title.addFloorPlan' />, confirmez l’image téléversée et définissez les options.
+
+   <Image src='/img/biostarx-settings-map-add-floor-01.png' alone />
+
+   * Pour faire pivoter l’image, cliquez sur <IcLrot /> ou <IcRrot />.
+
+   * Pour rogner l’image, cliquez sur <IcCrop />.
+
+7. Une fois la configuration de l’image terminée, cliquez sur <Cmd sid='common.apply' />.
+
+8. Pour ajouter une porte à l’image téléversée dans la section <Cmd sid='setting.floor.configuration.section.title' />, cliquez avec le bouton droit à l’emplacement où placer la porte sur l’image, puis sélectionnez <Cmd sid='setting.floor.configuration.dialog.title.addDoor' />.
+
+9. Lorsque la fenêtre <Cmd sid='setting.floor.configuration.dialog.title.addDoor' /> s’affiche, sélectionnez l’une des portes enregistrées.
+
+   <Image src='/img/biostarx-settings-map-add-floor-03.png' />
+
+10. Pour placer la porte sur l’image, cliquez sur <Cmd sid='common.apply' />.
+
+    <Image src='/img/biostarx-settings-map-add-floor-04.png' alone />
+
+11. Pour ajouter une caméra à l’image téléversée, cliquez avec le bouton droit à l’emplacement où placer la caméra sur l’image, puis sélectionnez <Cmd sid='setting.floor.configuration.dialog.title.addCamera' />.
+
+12. Lorsque la fenêtre <Cmd sid='setting.floor.configuration.dialog.title.addCamera' /> s’affiche, sélectionnez l’une des caméras enregistrées.
+
+    <Image src='/img/biostarx-settings-map-add-floor-05.png' />
+
+13. Pour placer la caméra sur l’image, cliquez sur <Cmd sid='common.apply' />.
+
+    <Image src='/img/biostarx-settings-map-add-floor-06.png' alone />
+
+14. Placez des portes et des caméras supplémentaires à l’étage.
+
+15. Pour enregistrer l’étage configuré une fois tous les paramètres définis, cliquez sur <Cmd sid='button.apply' product='2' />.
+
+:::info
+
+* Pour déplacer une porte ou une caméra placée sur l’étage, cliquez dessus et faites glisser l’élément vers un nouvel emplacement.
+
+* Pour plus d’informations sur les icônes et l’état des portes et des caméras à l’étage, consultez <DocLink docId='platform/biostar_x/monitoring-map#component-and-options' />.
+
+:::
+
+## Modifier un étage
+
+Vous pouvez modifier le plan d’un étage sur lequel des portes et des caméras sont placées. La modification du plan d’étage vous permet de déplacer ou de supprimer des portes et des caméras.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.map.root' /> → <Cmd sid='setting.menu.map.floor' /> dans la barre latérale gauche.
+
+3. Dans la liste des étages, cliquez sur l’étage à modifier.
+
+Pour enregistrer l’étage configuré une fois tous les paramètres définis, cliquez sur <Cmd sid='common.apply' />.
+
+### Supprimer une porte ou une caméra
+
+Cliquez sur <IcFremove /> pour la porte ou la caméra que vous souhaitez supprimer de l’image de l’étage. Vous pouvez supprimer une porte ou une caméra.
+
+### Définir la couverture de la caméra
+
+Dans l’image de l’étage, cliquez avec le bouton droit sur la caméra pour définir sa zone de couverture. Cliquez sur <Cmd sid='setting.area.button.addCoverage' /> dans le menu contextuel.
+
+<Image src='/img/biostarx-settings-map-floor-add-camera-coverage.png' />
+
+* Pour modifier la zone de couverture, placez le pointeur de la souris sur la zone verte. Lorsque le pointeur de la souris se transforme en réticule, cliquez et maintenez le bouton de la souris enfoncé, puis faites glisser jusqu’à l’emplacement cible.
+
+  <Image src='/img/common/biostarx-settings-floor-camera-rotation.png' alone />
+
+* Pour ajuster la zone de couverture, cliquez et faites glisser un coin d’extrémité de la zone afin de la redimensionner.
+
+  <Image src='/img/common/biostarx-settings-floor-camera-adjust.png' alone />
+
+* Pour supprimer la zone de couverture, cliquez sur <IcFremove />.
+
+:::caution
+
+La zone de couverture que vous définissez sert uniquement à faciliter la gestion de la sécurité et ne reflète pas la couverture réelle de la caméra.
+
+:::
+
+### Supprimer l’image de l’étage
+
+Pour supprimer l’image de l’étage, faites un clic droit sur l’image de l’étage et sélectionnez <Cmd sid='setting.floor.contextMenu.deleteFloor' /> dans le menu contextuel.
+
+<Image src='/img/biostarx-settings-map-remove-floor.png' />
+
+## Supprimer un étage {/* #delete-floor */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.map.root' /> → <Cmd sid='setting.menu.map.floor' /> dans la barre latérale gauche.
+
+3. Dans la liste des étages, cochez la case de l’étage à supprimer. Vous pouvez sélectionner un ou plusieurs étages.
+
+   <Image src='/img/biostarx-settings-map-remove-floor-item.png' />
+
+4. Cliquez sur <Cmd sid='common.delete' /> dans le coin supérieur droit de l’écran.
+
+Les étages sélectionnés sont supprimés de la liste des étages. Les étages supprimés ne peuvent pas être récupérés.

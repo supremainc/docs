@@ -1,0 +1,123 @@
+---
+id: user-group-manage
+title: Gérer les groupes d’utilisateurs
+description: Utilisez les groupes d’utilisateurs pour améliorer l’efficacité et l’évolutivité de la gestion, et optimiser les opérations de contrôle d’accès.
+keywords:
+  - Utilisateur
+  - Groupe
+  - Contrôle d’accès
+---
+
+Les groupes d’utilisateurs peuvent partager des propriétés et des autorisations communes. Lorsqu’un utilisateur devient membre d’un groupe, il hérite automatiquement de toutes les propriétés de ce groupe. Un utilisateur ne peut appartenir qu’à un seul groupe d’utilisateurs.
+
+* Au lieu de définir les autorisations d’accès pour chaque utilisateur, créez des groupes d’utilisateurs par service ou par rôle afin d’appliquer les mêmes autorisations en une seule fois.
+
+* Lorsque vous modifiez les autorisations d’accès d’un groupe, les changements s’appliquent automatiquement à tous les utilisateurs du groupe, ce qui réduit votre charge de travail. Ajustez rapidement les autorisations lorsque l’organisation change ou qu’un nouveau projet démarre.
+
+* Définissez les autorisations par groupe afin d’éviter les accès inutiles et d’améliorer la sécurité.
+
+* Analysez séparément les journaux d’accès d’un groupe spécifique, ce qui facilite les audits de sécurité et la gestion des journaux.
+
+* Les groupes d’utilisateurs s’intègrent aux niveaux d’accès afin d’appliquer des politiques détaillées, telles que des limites de temps d’accès et des zones restreintes.
+
+## Ajouter un groupe {/* #group-additional */}
+
+Créez des groupes afin de gérer efficacement plusieurs utilisateurs. Enregistrez le nom du groupe en fonction de l’organisation de l’utilisateur afin de faciliter la gestion des groupes.
+
+:::info
+
+* Enregistrez le nom du groupe en tant que nom de l’organisation ou du service afin de faciliter la gestion.
+
+* Vous pouvez créer des sous-groupes sous un groupe, un niveau à la fois, jusqu’à 8 niveaux de profondeur.
+
+* Vous pouvez saisir jusqu’à 48 caractères pour le nom d’un groupe d’utilisateurs.
+
+* Lorsque vous sélectionnez un groupe dans la liste des groupes d’utilisateurs, seuls les utilisateurs de ce groupe apparaissent dans la liste des utilisateurs.
+
+:::
+
+### Créer un groupe de premier niveau {/* #creating-a-higher-group */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.user' />.
+
+2. Dans la barre latérale gauche, sélectionnez <Cmd sid='team.user.tree.userGroupRootName' /> dans l’onglet <Cmd sid='team.tree.userGroup' />, puis cliquez avec le bouton droit.
+
+   <Image src='/img/biostarx-user-group-add.png' />
+
+3. Cliquez sur <Cmd sid='arena.tree.contextMenu.addNewGroup' /> dans le menu contextuel.
+
+4. Une fois le groupe créé, saisissez le nom du groupe.
+
+   <Image src='/img/biostarx-user-group-add-input.png' />
+
+### Créer un sous-groupe {/* #creating-a-lower-group */}
+
+1. Sélectionnez le groupe parent dans l’onglet <Cmd sid='team.tree.userGroup' /> de la barre latérale gauche, puis cliquez avec le bouton droit.
+
+   <Image src='/img/biostarx-user-sub-group-add.png' />
+
+2. Cliquez sur <Cmd sid='arena.tree.contextMenu.addNewGroup' /> dans le menu contextuel.
+
+3. Une fois le groupe créé, saisissez le nom du groupe.
+
+:::info
+
+* Vous devez sélectionner un groupe parent pour créer un sous-groupe, et vous pouvez créer jusqu’à 8 niveaux de profondeur.
+
+* Faites glisser un groupe vers un autre groupe pour le définir comme sous-groupe du groupe cible. Déplacez un groupe vers <Cmd sid='team.user.tree.userGroupRootName' /> pour le définir comme groupe de premier niveau.
+
+:::
+
+## Renommer un groupe {/* #group-name-change */}
+
+Modifiez le nom du groupe auquel l’utilisateur appartient. Nous recommandons de modifier le nom du groupe lorsque le nom de l’organisation ou du service change.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.user' />.
+
+2. Sélectionnez le groupe à renommer dans la liste <Cmd sid='team.tree.userGroup' /> de la barre latérale gauche, puis cliquez avec le bouton droit.
+
+   <Image src='/img/biostarx-user-group-rename.png' />
+
+3. Cliquez sur <Cmd sid='arena.tree.contextMenu.renameGroup' /> dans le menu contextuel.
+
+4. Saisissez le nouveau nom du groupe.
+
+Vérifiez les modifications dans la liste <Cmd sid='team.tree.userGroup' />.
+
+:::info
+
+Vous pouvez saisir jusqu’à 48 caractères pour le nom d’un groupe d’utilisateurs.
+
+:::
+
+## Supprimer un groupe {/* #group-deletion */}
+
+Supprimez un groupe auquel l’utilisateur appartient.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.user' />.
+
+2. Sélectionnez le groupe à supprimer dans la liste <Cmd sid='team.tree.userGroup' /> de la barre latérale gauche, puis cliquez avec le bouton droit.
+
+3. Cliquez sur <Cmd sid='arena.tree.contextMenu.deleteGroup' /> dans le menu contextuel.
+
+   <Image src='/img/biostarx-user-group-remove.png' />
+
+4. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='team.user.tree.dialog.delete.yes' />.
+
+Dans la liste <Cmd sid='team.tree.userGroup' />, confirmez que le groupe sélectionné est supprimé.
+
+## Afficher les utilisateurs par groupe {/* #viewgroupuser */}
+
+Affichez les utilisateurs du groupe d’utilisateurs. Sur la page <Cmd sid='shell.header.user' />, sélectionnez un groupe d’utilisateurs dans la barre latérale gauche. Les utilisateurs du groupe d’utilisateurs sélectionné apparaissent dans la liste.
+
+<Image src='/img/biostarx-user-group-select-group-user.png' />
+
+## Développer ou réduire la liste des groupes
+
+Développer ou réduire la liste des groupes d’utilisateurs. Dans l’onglet <Cmd sid='team.tree.userGroup' />, sélectionnez <Cmd sid='team.user.tree.userGroupRootName' /> puis cliquez avec le bouton droit. Cliquez sur <Cmd sid='team.expandAll' /> ou <Cmd sid='team.collapseAll' /> dans le menu contextuel.
+
+<Image src='/img/biostarx-user-group-expand-collapse.png' />
+
+Si le groupe comporte des sous-groupes, vous pouvez les développer ou les réduire. Sélectionnez le groupe parent, puis cliquez avec le bouton droit. Cliquez sur <Cmd sid='common.tree.contextMenu.expandBelow' /> ou <Cmd sid='common.tree.contextMenu.collapseBelow' /> dans le menu contextuel.
+
+<Image src='/img/biostarx-user-sub-group-expand-collapse.png' />

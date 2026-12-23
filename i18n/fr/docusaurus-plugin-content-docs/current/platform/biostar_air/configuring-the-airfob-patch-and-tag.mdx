@@ -1,0 +1,132 @@
+---
+id: configuring-the-airfob-patch-and-tag
+title: Configurer Airfob Patch et Tag
+description: Ce guide explique comment configurer Airfob Patch et Tag, définir le mode BLE et personnaliser la sortie d’ID de carte afin de mettre à niveau un système de contrôle d’accès existant vers BioStar Air.
+keywords:
+  - Airfob
+  - Patch
+  - Tag
+  - paramètres
+---
+
+## Enregistrer l’Airfob Patch dans l’application BioStar Air {/* #registerApp */}
+
+### Avant de commencer
+
+* Installez l’application BioStar Air sur votre appareil mobile. Téléchargez l’application mobile via le lien suivant.
+
+  * [iOS](https://apps.apple.com/us/app/airfob-pro/id1659959609)
+
+  * [Android](https://play.google.com/store/apps/details?id=com.mocainc.afs2pro)
+
+* Connectez-vous avec le même identifiant et le même mot de passe que ceux que vous utilisez pour le portail d’administration BioStar Air.
+
+* Assurez-vous que le BLE est activé sur votre appareil mobile.
+
+* Fixez l’Airfob Patch au lecteur de façon permanente ou temporaire. Pour plus d’informations, consultez <DocLink docId='platform/biostar_air/install-airfob-patch' />.
+
+:::info
+
+Pour plus d’informations sur l’utilisation de l’application mobile BioStar Air, consultez <DocLink docId='platform/biostar_air/managing-sites-with-app' />.
+
+:::
+
+### Enregistrer l’Airfob Patch
+
+1. Ouvrez l’application BioStar Air sur votre appareil mobile et connectez-vous.
+
+2. Sur l’écran d’accueil de BioStar Air, appuyez sur <Cmd sid='site_setting_tab_management' product='air' /> en bas.
+
+3. Approchez votre appareil mobile à moins de 10 cm de l’Airfob Patch, puis appuyez sur le bouton <IcAdd /> dans le coin supérieur droit de l’écran.
+
+4. Dans l’écran de recherche d’appareils, appuyez sur <Cmd sid="button.register" product="2" /> pour l’Airfob Patch afin de l’enregistrer.
+
+5. Lorsque la fenêtre d’enregistrement de l’appareil apparaît, appuyez sur <Cmd sid="device_btn_ok" product="air" />.
+
+Retournez à la liste des appareils et vérifiez que l’Airfob Patch a bien été ajouté.
+
+## Étapes de configuration {/* #configurationSteps */}
+
+Installez l’Airfob Patch ou Tag et enregistrez-le dans l’application BioStar Air. Suivez ces étapes pour configurer l’appareil.
+
+<Steps>
+<Step>
+
+### Lancer l’application {/* #accessApp */}
+
+<Columns>
+<Column className='width--20'>
+<Image src='/img/air/bsair-device-aifob-login-app.png' />
+</Column>
+
+<Column className='padding--l10'>
+
+1. Lancez **BioStar Air** sur votre appareil mobile.
+
+2. Connectez-vous au site où l’Airfob Patch ou Tag est enregistré.
+
+</Column>
+</Columns>
+</Step>
+<Step>
+
+### Accéder aux paramètres de l’appareil {/* #navigateToDeviceSettings */}
+
+<Columns>
+<Column className='width--20'>
+<Image src='/img/air/bsair-device-aifob-app-device.png' />
+</Column>
+
+<Column className='padding--l10'>
+
+1. Sur l’écran d’accueil de **BioStar Air**, appuyez sur <Cmd sid='site_setting_tab_management' product='air' /> en bas.
+
+2. Pour afficher les appareils enregistrés, appuyez sur <Cmd sid="devices_card" product="air" />.
+
+3. Sélectionnez l’Airfob Patch ou Tag dans la liste des appareils.
+
+</Column>
+</Columns>
+
+</Step>
+<Step>
+
+### Activer le mode BLE {/* #enable-ble-mode */}
+
+* Maintenez l’appareil mobile près de l’unité.
+
+* Activez le <Cmd>BLE Mode</Cmd> dans l’application.
+
+</Step>
+<Step>
+
+### Définir la méthode de sortie de l’ID de carte {/* #set-card-id-output-method */}
+
+* Faites défiler jusqu’à **Card ID Output Method** et appuyez sur **Edit**.
+
+* Appuyez sur **Select** à côté de **User Card ID**.
+
+</Step>
+<Step>
+
+### Choisir la méthode de sortie {/* #choose-the-output-method */}
+
+* **None** : sélectionnez cette option lorsque vous ne souhaitez pas envoyer d’ID de carte. Utile pour la gestion des temps et des présences afin de prolonger l’autonomie de la batterie.
+
+* **Fixed Device** : envoie l’ID de carte fixe préprogrammé. Utile pour les serrures de porte ou les interphones qui exigent que chaque carte RFID soit programmée individuellement. Seul cet ID de carte fixe apparaît dans les journaux de l’appareil.
+
+* **User Card ID** : envoie un ID de carte unique pour chaque utilisateur, correspondant au numéro de carte RFID existant dans le système de contrôle d’accès. Cela permet une intégration transparente sans émettre de nouvelles cartes physiques.
+
+* **Direct Input** : spécifiez manuellement l’ID de carte à envoyer. Utile pour des configurations personnalisées où un même ID doit être utilisé sur plusieurs unités.
+
+</Step>
+<Step>
+
+### Enregistrer vos paramètres {/* #save-your-settings */}
+
+* Gardez l’appareil mobile près de l’unité, appuyez sur <Cmd sid="save_btn" product="air" />, puis confirmez les sélections.
+
+* Le message indiquant que la mise à jour est terminée s’affiche.
+
+</Step>
+</Steps>

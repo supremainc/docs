@@ -1,0 +1,44 @@
+---
+id: product-specifications
+title: Spécifications du produit
+description: Fournit les principales spécifications du produit, notamment ses dimensions, ses fonctionnalités et ses performances.
+keywords:
+  - Général
+  - Interface
+  - Électrique
+  - Dimensions
+---
+
+Fournit les principales spécifications du produit, notamment ses dimensions, ses fonctionnalités et ses performances.
+
+import specs from '@site/static/specs/sio2_specs.json';
+
+{/* 일반 */}
+
+<SpecSection data={specs.securemodule.general} />
+
+{/* 인터페이스 */}
+
+<SpecSection data={specs.securemodule.interface} />
+
+{/* 전기 규격 */}
+
+<SpecSection data={specs.securemodule.power} />
+
+## Dimensions et poids
+
+:::note
+
+La tolérance dimensionnelle est de ±0,3 mm.
+
+:::
+
+<Image src='/img/device/sio2-dimension.svg' className='none' />
+
+---
+
+:::info
+
+Les spécifications du produit sont susceptibles d’être modifiées sans préavis afin d’améliorer les performances.
+
+:::

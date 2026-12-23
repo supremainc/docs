@@ -1,0 +1,114 @@
+---
+id: login-with-mfa
+title: Se connecter avec l’authentification multifacteur
+description: L’utilisation de la fonctionnalité d’authentification multifacteur lors de votre connexion à BioStar X renforce la sécurité de votre compte.
+keywords:
+  - Connexion
+  - MFA
+  - Authentification multifacteur
+  - Authentification multifacteur
+---
+
+Utilisez la fonctionnalité **d’authentification multifacteur** pour renforcer la sécurité lorsque vous vous connectez à **BioStar X**. L’activation de <Cmd sid='team.user.permission.multiFactorAuth' /> ajoute une étape d’authentification par empreinte digitale, à l’aide d’un lecteur d’empreintes digitales, à la combinaison de l’identifiant utilisateur et du mot de passe.
+
+:::info
+
+* Pour utiliser la fonctionnalité <Cmd sid='team.user.permission.multiFactorAuth' />, un utilisateur doit avoir une empreinte digitale enregistrée et doit disposer d’un identifiant, d’un mot de passe et d’un niveau d’opérateur définis.
+
+* Pour utiliser <Cmd sid='team.user.permission.multiFactorAuth' />, connectez un lecteur d’empreintes digitales prenant en charge la connexion avec authentification multifacteur au PC client **BioStar X**. Pour les lecteurs d’empreintes digitales pris en charge, consultez la liste ci-dessous.
+
+  * BioMini
+
+  * BioMini Plus 2
+
+  * BioMini Slim 2
+
+* Si vous utilisez le compte <Cmd sid='settings.activeDirectory.title' product='2' className='normal' /> avec l’option <Cmd sid='biostar.login' product='2' />, vous ne pouvez pas utiliser <Cmd sid='team.user.permission.multiFactorAuth' />.
+
+* Les administrateurs qui activent <Cmd sid='team.user.permission.multiFactorAuth' /> ne peuvent pas se connecter, lors de la première utilisation, aux services **BioStar X** autres que le contrôle d’accès (gestion des présences et vidéo). Pour utiliser ces services, connectez-vous après avoir désactivé le paramètre <Cmd sid='team.user.permission.multiFactorAuth' />. Vous pouvez ensuite réactiver le paramètre <Cmd sid='team.user.permission.multiFactorAuth' />.
+
+:::
+
+:::caution
+
+* Assurez-vous que l’authentification par empreinte digitale est disponible après avoir configuré l’authentification multifacteur pour le compte administrateur (ID 1) ; sinon, vous ne pourrez pas vous connecter.
+
+* Si vous ne parvenez pas à vous connecter avec l’authentification par empreinte digitale, contactez <Support />.
+
+:::
+
+## Paramètres de l’authentification multifacteur {/* #multifactorauthenticationsetting */}
+
+Pour définir <Cmd sid='team.user.permission.multiFactorAuth' />, suivez ces étapes.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.user' />.
+
+2. Dans la liste des utilisateurs, double-cliquez sur l’utilisateur pour définir <Cmd sid='team.user.permission.multiFactorAuth' />.
+
+   Sinon, sélectionnez un utilisateur et cliquez sur <Cmd sid='team.user.preview.button.seeMore' /> dans le profil affiché à droite de l’écran.
+
+3. Lorsque l’écran d’aperçu de l’utilisateur apparaît, dans la section <Cmd sid='team.user.permission.title' />, définissez <Cmd sid='common.fingerprintLogin' product='2' /> sur <Cmd sid='common.use' />.
+
+   <Image src='/img/biostarx-edit-user-mfa-use.png' />
+
+4. Cliquez sur <Cmd sid='common.save' /> dans l’angle supérieur droit de l’écran.
+
+La configuration de l’authentification multifacteur est terminée.
+
+## Paramètres de configuration par lot de l’authentification multifacteur {/* #multifactorauthenticationbatchset */}
+
+:::note
+
+**Avant de commencer**
+
+Pour utiliser l’authentification multifacteur lors de la connexion, vous devez remplir les conditions suivantes.
+
+* L’utilisateur doit avoir une empreinte digitale enregistrée.
+
+* <Cmd sid='team.userTemplate.table.operator' />, <Cmd sid='user.loginId' product='2' />, et <Cmd sid='common.password' product='2' /> doivent être définis. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/set-permission' />.
+
+:::
+
+Vous pouvez utiliser la fonction de modification par lots pour appliquer <Cmd sid='team.user.permission.multiFactorAuth' /> à plusieurs utilisateurs.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.user' />.
+
+2. Pour configurer l’authentification multifacteur, cochez la case située à gauche de l’utilisateur dans la liste des utilisateurs.
+
+3. Cliquez sur <Cmd sid='common.batchEdit' /> dans le coin supérieur droit de l’écran.
+
+4. Lorsque la fenêtre de modification par lots apparaît, dans la section <Cmd sid='team.user.permission.title' />, cochez la case de l’option <Cmd sid='common.fingerprintLogin' product='2' /> et définissez-la sur <Cmd sid='common.use' />.
+
+   <Image src='/img/biostarx-batch-edit-user-mfa-use.png' />
+
+5. Cliquez sur <Cmd sid='common.save' /> dans l’angle supérieur droit de l’écran.
+
+L’authentification multifacteur est configurée pour les utilisateurs sélectionnés.
+
+:::info
+
+Les utilisateurs parmi ceux sélectionnés qui ne remplissent pas les conditions requises pour activer la fonctionnalité <Cmd sid='common.fingerprintLogin' product='2' /> peuvent être vérifiés dans le message pop-up <Cmd sid='user.batchedit.popup.notavailableuser' product='2' />. Vérifiez les prérequis du paramètre et réessayez.
+
+:::
+
+## Se connecter avec l’authentification multifacteur {/* #loginwithmultifactorauthentication */}
+
+1. Dans un navigateur web, accédez à l’écran de connexion de **BioStar X**.
+
+2. Saisissez votre identifiant utilisateur et votre mot de passe, puis cliquez sur <Cmd sid='auth.login' />.
+
+3. Lorsque l’écran de saisie d’empreinte digitale s’affiche, scannez votre empreinte digitale à l’aide du lecteur d’empreintes digitales.
+
+   <Image src='/img/biostarx-mfa-login-scan-fingerprint.png' />
+
+La connexion est effectuée.
+
+:::info
+
+* Le délai de scan d’empreinte digitale est fixé à 18 secondes et ne peut pas être modifié.
+
+* Vous pouvez scanner votre empreinte digitale jusqu’à trois fois de suite, et l’authentification échoue si la lecture de l’empreinte digitale n’aboutit pas dans les trois tentatives.
+
+* Si l’authentification échoue, cliquez sur <Cmd sid='button.retry' product='2' /> pour réessayer l’authentification par empreinte digitale. Vous pouvez réessayer jusqu’à deux fois. Si l’authentification échoue à chaque tentative, l’écran de connexion initial s’affiche.
+
+:::

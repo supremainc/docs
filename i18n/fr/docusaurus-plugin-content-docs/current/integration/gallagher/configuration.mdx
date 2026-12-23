@@ -1,0 +1,585 @@
+---
+id: configuration
+title: Paramètres
+description: Guide de configuration pour Gallagher Command Centre, le câblage matériel, les formats de cartes BioStar 2 et la configuration des groupes d’accès pour l’intégration Suprema.
+keywords:
+  - Paramètres
+  - Clé API
+  - Configuration matérielle
+---
+
+## Configuration de Gallagher Command Centre
+
+### Connexion au Gallagher Configuration Client
+
+1. **Cliquez** sur le menu Démarrer et ouvrez Configuration Client.
+
+   <Image src='/img/integration/gallagher/configuration-client-logon1.png' alone />
+
+2. Définissez Logon Name sur **system** ; le mot de passe sera **none** ; puis **appuyez** sur le bouton **Logon**.
+
+   <Image src='/img/integration/gallagher/configuration-client-logon2.png' alone />
+
+### Gallagher Command Centre
+
+:::info
+
+Procédure de génération d’une clé API Gallagher.
+
+:::
+
+1. Ouvrez Gallagher Command Centre, définissez Logon name sur system, puis appuyez sur le bouton **OK**.
+
+   <Image src='/img/integration/gallagher/command-centre1.png' alone />
+
+2. **Définissez** Logon Name sur **system**, définissez le mot de passe pour Gallagher Command Centre, puis appuyez sur **OK**.
+
+   <Image src='/img/integration/gallagher/command-centre2.png' alone />
+
+3. À présent, allez dans Administration en haut à gauche et **sélectionnez** Configuration Client ; la fenêtre s’ouvrira.
+
+   <Image src='/img/integration/gallagher/command-centre3.png' width={800} alone />
+
+4. L’onglet ci-dessous s’ouvrira.
+
+   <Image src='/img/integration/gallagher/command-centre4.png' width={600} alone />
+
+5. Pour configurer les propriétés du serveur, **sélectionnez File** → **Server Properties**.
+
+   <Image src='/img/integration/gallagher/command-centre5.png' width={600} alone />
+
+6. Une nouvelle fenêtre s’ouvrira. Allez ensuite dans **Web Services**. Dans la section **REST API**, activez la connexion au réseau local, **définissez** le port du serveur sur **8904**, **décochez** Enable REST client with no client certificate, puis **appuyez** sur le bouton **OK**.
+
+   <Image src='/img/integration/gallagher/command-centre6.png' width={600} alone />
+
+7. **Cliquez** sur **Gallagher Client**.
+
+   **Cliquez** sur **Manage**. Dans le menu déroulant, **sélectionnez Operator Groups**.
+
+   <Image src='/img/integration/gallagher/command-centre7.png' width={600} alone />
+
+8. La fenêtre Operator Group s’ouvrira ; **cliquez avec le bouton droit**, puis sélectionnez **New** → **Operator Group**.
+
+   <Image src='/img/integration/gallagher/command-centre8.png' alone />
+
+9. Dans les paramètres généraux, le nom doit être **défini** sur **REST Client Operator Group**. Ensuite, cliquez sur **Apply**.
+
+   <Image src='/img/integration/gallagher/command-centre9.png' alone />
+
+10. À présent, **sélectionnez** le paramètre **Operator Privileges** dans **Operator group**, puis, dans la fenêtre Gallagher Configuration Client, allez à Manage → Operator Privileges. À présent, **effectuez un glisser-déposer**.
+
+    Vous devez ajouter 3 privilèges à **Operator Group** (Add Card or Credential, Edit Cardholders, View Cardholders) depuis **Operator Privileges** vers **Operator Group**, puis **appuyez** sur le bouton **OK** et **fermez** Operator Privileges.
+
+    <Image src='/img/integration/gallagher/command-centre10.png' width={600} alone />
+
+    <Image src='/img/integration/gallagher/command-centre11.png' width={800} alone />
+
+11. Accédez à Configuration Client et **sélectionnez Cardholders**.
+
+    <Image src='/img/integration/gallagher/command-centre12.png' width={600} alone />
+
+12. **Cliquez avec le bouton droit** sur New → Cardholder.
+
+    <Image src='/img/integration/gallagher/command-centre13.png' alone />
+
+13. Dans le paramétrage général, définissez First Name sur **REST Client**, puis **cliquez sur Apply**.
+
+    <Image src='/img/integration/gallagher/command-centre14.png' alone />
+
+14. **Cliquez** sur l’onglet **Operator Configuration** à gauche, dans les propriétés de REST Client. **Faites un glisser-déposer** du groupe d’opérateurs REST Client que nous avons créé depuis Operator Group vers Operator Group Membership.
+
+15. **Faites glisser** le groupe d’opérateurs REST Client vers Operator Group Membership, comme sur l’image ci-dessous :
+
+    <Image src='/img/integration/gallagher/command-centre15.png' width={800} alone />
+
+16. **Définissez** Logon name sur **REST** et **définissez** le mot de passe identique à celui que nous avons défini pour Gallagher Command Centre. **Cliquez sur OK**, puis **cliquez sur Close** pour fermer la fenêtre Operator Group.
+
+    <Image src='/img/integration/gallagher/command-centre16.png' width={600} alone />
+
+17. Dans le client **Configuration**, allez dans Configure → Services & Workstations.
+
+    <Image src='/img/integration/gallagher/command-centre17.png' width={600} alone />
+
+18. Maintenant, **cliquez avec le bouton droit** sur New → REST Client.
+
+    <Image src='/img/integration/gallagher/command-centre18.png' alone />
+
+19. Dans la section API key, **faites un glisser-déposer** du REST Client depuis Cardholder vers REST Client Operator. **Cliquez sur Apply**. **Cliquez sur Close** dans la fenêtre Cardholder.
+
+    <Image src='/img/integration/gallagher/command-centre19.png' width={800} alone />
+
+20. La clé API Gallagher se trouve dans la section API key.
+
+    :::info
+
+    Conservez la clé API Gallagher en lieu sûr.
+
+    :::
+
+    <Image src='/img/integration/gallagher/command-centre20.png' width={500} alone />
+
+21. Pour récupérer le thumbprint, allez dans `C:\Program Files\Suprema Integration with Gallagher\Prerequisites`, ouvrez le fichier thumbprint et copiez la valeur du thumbprint qu’il contient.
+
+    :::info
+
+    Si le fichier thumbprint est manquant. [Si le thumbprint n’est pas généré lors de l’exécution du fichier EXE.](troubleshooting#thumbprint-not-generated)
+
+    :::
+
+    <Image src='/img/integration/gallagher/command-centre21.png' width={600} alone />
+
+    <Image src='/img/integration/gallagher/command-centre22.png' width={600} alone />
+
+22. **Copiez** l’empreinte et **collez la clé d’empreinte du certificat client** dans la section Empreinte du certificat client, **appuyez** sur le bouton **OK** et **fermez** également Services and Workstations.
+
+    <Image src='/img/integration/gallagher/command-centre23.png' alone />
+
+### Vérifier la clé API Gallagher
+
+1. Accédez à Command Centre iso → utilities → REST API → RestClient_v8.60.072 → win-x64 → RestClientDemo, **déplacez-le** sur le Bureau, puis **ouvrez** `RESTClientDemo.exe`.
+
+2. **Saisissez** la clé API Gallagher comme indiqué sur l’image.
+
+   <Image src='/img/integration/gallagher/check-api-key1.png' alone />
+
+3. **Cochez** Command Centre Requirement Client Certificate et renseignez Certificate Thumbprint, puis **cochez** également Remember credentials (Optional).
+
+   <Image src='/img/integration/gallagher/check-api-key2.png' alone />
+
+:::info
+
+S’il y a une erreur, elle s’affichera dans le terminal ; sinon, un nouvel écran s’ouvrira comme sur l’image ci-dessous. Et après le test, vous pouvez fermer cette fenêtre.
+
+<Image src='/img/integration/gallagher/check-api-key3.png' width={800} alone />
+
+:::
+
+## Configuration du matériel
+
+:::info
+
+- Passez à la section [BioStar 2 Setup](#biostar2-setup) si le matériel a déjà été configuré.
+
+- Nous utilisons le contrôleur 6000 comme référence ; si vous avez un autre contrôleur, adaptez les étapes en conséquence.
+
+:::
+
+1. Tout d’abord, nous devons créer le contrôleur 6000 (ou tout autre contrôleur dont vous disposez) pour **connecter** ce contrôleur au contrôleur Gallagher.
+
+   Ouvrez la fenêtre Gallagher Configuration Client et accédez à Configure → Hardware.
+
+2. Dans la fenêtre Hardware, faites un **clic droit**, puis **New** → **Controllers** → **Controller 6000** (si vous avez un autre contrôleur, il s’affichera ici), puis **cliquez sur Apply**. Cela créera un contrôleur dans Hardware.
+
+   <Image src='/img/integration/gallagher/configuration-hw1.png' alone />
+
+3. Ensuite, **revenez** dans Gallagher Configuration Client, puis allez dans Configure → Alarm Zones et faites un **clic droit** pour créer une nouvelle Alarm Zone.
+
+   <Image src='/img/integration/gallagher/configuration-hw2.png' alone />
+
+4. Pour configurer l’Alarm Zone, dans General settings, remplacez le nom par **System Alarm Zone** et **cliquez** sur le bouton **OK**.
+
+   <Image src='/img/integration/gallagher/configuration-hw3.png' alone />
+
+5. Configurons le Controller 6000. Dans General setting, **définissez** le nom sur **Controller 6000** (utilisez le même nom que votre contrôleur).
+
+   <Image src='/img/integration/gallagher/configuration-hw4.png' width={600} alone />
+
+6. Maintenant, **allez dans** Event Response, sélectionnez Alarm Zone pour tous les événements, puis sélectionnez **System Alarm Zone**. Puis **cliquez** sur le bouton **Apply**.
+
+   <Image src='/img/integration/gallagher/configuration-hw5.png' width={600} alone />
+
+   Allez ensuite dans System Alarm Zone Properties, **sélectionnez** Connections et, dans la liste déroulante du contrôleur, **choisissez Controller 6000**. **Cliquez** sur le bouton **OK** et **fermez** la fenêtre Alarm Zone.
+
+   <Image src='/img/integration/gallagher/configuration-hw6.png' alone />
+
+7. Maintenant, nous devons **créer** une Access Zone dans Configure.
+
+   Allez dans Access Zone ; la fenêtre s’ouvrira. Maintenant, faites un **clic droit** dans la fenêtre Access Zone et **sélectionnez** New → puis **cliquez** sur Access Zone ; cela créera une Access Zone.
+
+   <Image src='/img/integration/gallagher/configuration-hw7.png' alone />
+
+8. **Ouvrez** la fenêtre Access Zone Properties de l’Access Zone que nous avons créée, puis allez dans General Setting. Puis **définissez** le nom sur **Suprema Access Zone**.
+
+   <Image src='/img/integration/gallagher/configuration-hw8.png' alone />
+
+9. **Allez dans** Access Mode Tab Setting. **Sélectionnez** Schedule as Default Access Zone Secure et **cliquez** sur le bouton **OK**.
+
+   <Image src='/img/integration/gallagher/configuration-hw9.png' alone />
+
+10. Maintenant, **allez dans** la fenêtre Hardware, puis faites un **clic droit** sur Controller 6000. Sélectionnez New → HBUS Devices → HBUS I/O. Cette étape créera HBUS sous le contrôleur.
+
+    <Image src='/img/integration/gallagher/configuration-hw10.png' width={600} alone />
+
+11. Configurons le HBUS que nous avons créé en faisant un **double-clic** dessus pour modifier les propriétés. Dans General setting, **définissez** le nom sur **HBUS I/O Wiegand Module (Suprema)**.
+
+    **Allez dans** l’onglet Connections et **choisissez** Controller 6000 pour le champ Controller, définissez Hardware Variant sur 4 in 2 out, puis cliquez sur le bouton **OK**.
+
+    <Image src='/img/integration/gallagher/configuration-hw11.png' width={600} alone />
+
+12. Pour connecter votre contrôleur Gallagher au système, **ouvrez** les propriétés de Controller 6000 et **cliquez** sur l’onglet Server Address. Cochez use different IP for the server et saisissez l’adresse IP de votre PC/serveur. Ensuite, **cliquez** sur le bouton **Apply**.
+
+    <Image src='/img/integration/gallagher/configuration-hw12.png' width={600} alone />
+
+13. Dans le paramètre Controller Address, définissez l’adresse MAC de votre contrôleur (veuillez vérifier sur votre contrôleur C6000). Définissez également l’adresse IP attribuée au contrôleur, le Subnet et la Gateway. **Cliquez** sur le bouton **Apply**.
+
+    <Image src='/img/integration/gallagher/configuration-hw13.png' width={600} alone />
+
+14. Dans l’onglet Setup, définissez Plug in Module sur **4H Module** (choisissez selon votre contrôleur), puis Hardware RS485 Bus 1 sur **OSDP** et RS485 Bus 2 sur **HBUS**, puis appuyez sur Apply.
+
+    <Image src='/img/integration/gallagher/configuration-hw14.png' width={600} alone />
+
+    :::info
+
+    Votre configuration peut varier selon vos appareils et composants Gallagher.
+
+    :::
+
+15. Dans les options Status and Overrides, **cochez** les deux cases Disable Front Tamper et DisableRear Tamper.
+
+    <Image src='/img/integration/gallagher/configuration-hw15.png' width={600} alone />
+
+16. Pour connecter votre contrôleur au système, **éteignez** le contrôleur et attendez que le voyant rouge s’éteigne. Ensuite, **activez** le 2e bouton en partant de la gauche.
+
+    :::info
+
+    Avant d’effectuer cette étape, veuillez vous assurer que le pare-feu de votre PC est désactivé.
+
+    :::
+
+    <Image src='/img/integration/gallagher/configuration-hw16.png' width={400} alone />
+
+17. Lorsque l’état du contrôleur redevient normal, **désactivez** le 2e bouton (mettez le 2e bouton en position basse/dip).
+
+    :::info
+
+    Une fois le contrôleur en ligne et en état normal, vous pouvez mettre tous les interrupteurs dip sur off, y compris le 2.
+
+    :::
+
+    <Image src='/img/integration/gallagher/configuration-hw17.png' width={400} alone />
+
+    **Note supplémentaire lors de la première mise sous tension et de la connexion d’un nouveau contrôleur :**
+
+    Vous n’avez besoin d’activer \#2 que lors de la première mise sous tension d’un nouveau contrôleur et de la connexion à un serveur.
+
+    De plus, le cavalier \#2 peut être utilisé lors de certaines réinitialisations du contrôleur. Il doit être en place si vous effectuez des mises à niveau du contrôleur.
+
+    <Image src='/img/integration/gallagher/configuration-hw18.png' width={600} alone />
+
+    :::info
+
+    Connectez les appareils pour accéder à l’HBUS dans le paramètre HBUS du contrôleur. (Pour connecter des appareils, veuillez vous référer à la configuration BioStar 2.)
+
+    :::
+
+18. Dans l’option HBUS Devices de Controller 6000, **glissez-déposez** le module HBUS I/O 4 in 2 Out module - Wiegand depuis **Plugin Modules** vers **Undetected devices** HBUS I/O.
+
+    <Image src='/img/integration/gallagher/configuration-hw19.png' alone />
+
+19. Pour créer une porte, allez dans Configure, Door puis **cliquez avec le bouton droit** et créez une nouvelle porte.
+
+    <Image src='/img/integration/gallagher/configuration-hw20.png' alone />
+
+20. **Définissez** le nom de la porte sur **Suprema Door** puis allez dans Event Response et **choisissez** alarm comme System Alarm Zone.
+
+    <Image src='/img/integration/gallagher/configuration-hw21.png' alone />
+
+21. Dans **Connections sélectionnez** Controller comme Controller 6000, puis cliquez sur **Apply** et **OK**.
+
+    <Image src='/img/integration/gallagher/configuration-hw22.png' alone />
+
+22. Pour créer une **connexion OSDP; faites un clic droit sur la fenêtre Hardware. Sélectionnez New** → **OSDP Device** → **cliquez ensuite sur OSDP Reader**, pour créer OSDP Reader dans Hardware.
+
+    Une nouvelle fenêtre s’ouvre. **Définissez** son nom sur Suprema OSDP Reader et, dans les paramètres Event Response, dans l’onglet **définissez** Alarm Zone pour tous les événements sur : System Alarm Zone. Ensuite, **cliquez** sur Apply & **appuyez** sur OK pour enregistrer les modifications.
+
+    <Image src='/img/integration/gallagher/configuration-hw23.png' alone />
+
+    **Revenez** à la Hardware Window. **Double-cliquez** sur Controller 6000 pour ouvrir les Properties. **Cliquez** sur l’onglet OSDP Devices.
+
+23. **Faites glisser** le lecteur OSDP de la **Hardware Window vers** les **Controller properties** dans l’onglet OSDP Devices. **Définissez** Configured Address sur 0, Suprema OSDP Device Address sur 0 et Baudrate sur **115200**.
+
+    <Image src='/img/integration/gallagher/configuration-hw24.png' width={600} alone />
+
+    :::info
+
+    Si vous avez un lecteur OSDP 2x, veuillez modifier l’adresse OSDP dans BioStar 2.
+
+    :::
+
+24. Pour créer le lecteur Wiegand. **Faites un clic droit** dans la Hardware Window. Cliquez sur New → Third-Party Reader. Une nouvelle fenêtre apparaît ; **définissez** son nom sur Suprema Wiegand Reader, puis dans l’onglet Event Response. **Choisissez** Alarm Zone : System Alarm Zone et **appuyez sur OK**.
+
+    <Image src='/img/integration/gallagher/configuration-hw25.png' alone />
+
+25. **Accédez** à la Door que nous avons créée ; dans les Properties, sous **Entry Zone**, définissez Access Zone sur **Suprema Access Zone** et reader sur **Suprema Wiegand Reader** et **Suprema OSDP Reader**, puis **appuyez** sur le bouton **OK**.
+
+    <Image src='/img/integration/gallagher/configuration-hw26.png' alone />
+
+26. Dans les Properties **HBUS I/O**, accédez aux paramètres **Reader** et définissez Reader 1 sur Suprema Wiegand Reader, puis **appuyez** sur le bouton **OK**. **Fermez** la fenêtre Door et la fenêtre Controller.
+
+    <Image src='/img/integration/gallagher/configuration-hw27.png' width={600} alone />
+
+27. Pour créer un type de carte, Configure → Card Type, **faites un clic droit** et créez un nouveau **Card Type**. **Définissez** son nom sur **Suprema Card Type**.
+
+    :::info
+
+    - Une licence QR Device est requise pour lire le Gallagher QR Code. Veuillez contacter Suprema pour l’obtenir.
+
+    - Veuillez utiliser les mêmes termes que ceux mentionnés pour les champs.
+
+    :::
+
+    <Image src='/img/integration/gallagher/configuration-hw28.png' alone />
+
+28. Dans les propriétés du type de carte, **allez** dans l’option de configuration : définissez Region code sur **A** et Facility code sur **10000**, card number range sur **1 to 99999999999999999999 (20 times)**, puis activez la notification d’expiration de carte. **Appuyez sur OK**.
+
+    <Image src='/img/integration/gallagher/configuration-hw29.png' width={600} alone />
+
+29. Créez un autre type de carte : Configure → Card Type, **faites un clic droit** et créez un nouveau **Card Type**. Définissez son nom sur **HID Seos Corporate**. Et **allez dans** properties (setup) pour configurer le type de carte. Utilisez les configurations ci-dessous pour configurer la carte, puis **appuyez** sur Apply et **OK**.
+
+    <Image src='/img/integration/gallagher/configuration-hw30.png' width={600} alone />
+
+30. <Anchor id="create-another-card-type" />Créez un autre type de carte : Configure → Card Type, **clic droit** et créez un nouveau **Card Type**. Définissez son nom sur **Suprema QR Code**.
+
+    <Image src='/img/integration/gallagher/configuration-hw31.png' alone />
+
+31. Dans Card type properties, **allez dans** l’option setup, définissez Region code sur **A** et Facility code sur **10000**, définissez card number range sur **4194304 to 8388607**, puis activez card expiry notification. **Appuyez sur OK**.
+
+    <Image src='/img/integration/gallagher/configuration-hw32.png' width={600} alone />
+
+32. Pour créer un format de carte universel : Configure → Universal Card Format, **clic droit** et créez un nouveau format de carte universel. Nous devons créer 4 formats de carte.
+
+    1. **Créez** un nouveau format nommé **Suprema 26 bits** Wiegand et définissez le format comme sur l’image ci-dessous :
+
+       <Image src='/img/integration/gallagher/configuration-hw33.png' alone />
+
+    2. **Créez** un deuxième format de carte nommé **Suprema CSN 32 bits**, puis, dans le format, **définissez** comme indiqué ci-dessous.
+
+       <Image src='/img/integration/gallagher/configuration-hw34.png' alone />
+
+    3. **Créez** un troisième format de carte nommé **Suprema CSN 56 bits**, puis, dans le format, **définissez** comme indiqué ci-dessous.
+
+       <Image src='/img/integration/gallagher/configuration-hw35.png' alone />
+
+    4. **Créez** un quatrième format de carte nommé **Suprema Virtual Card (25bit)**, puis, dans le format, **définissez** comme indiqué ci-dessous.
+
+       <Image src='/img/integration/gallagher/configuration-hw36.png' alone />
+
+    5. **Créez** un cinquième format de carte nommé **HID 48bit**, puis, dans le format, **définissez** comme indiqué ci-dessous.
+
+       <Image src='/img/integration/gallagher/configuration-hw37.png' alone />
+
+    6. **Créez** un sixième format de carte nommé **Suprema QR 23 bits**, puis, dans le format, **définissez** comme indiqué ci-dessous.
+
+       <Image src='/img/integration/gallagher/configuration-hw38.png' alone />
+
+33. **Faites glisser** les six types de carte et déposez-les dans Controller properties, Card Format Setting, puis **appliquez** les paramètres. **Appuyez** sur **OK** puis **Close** pour fermer toutes les fenêtres de Gallagher Configuration Client.
+
+    <Image src='/img/integration/gallagher/configuration-hw39.png' width={600} alone />
+
+34. **Allez dans** Config Client : Configure → Hardware.
+
+    <Image src='/img/integration/gallagher/configuration-hw40.png' width={600} alone />
+
+    Ensuite, **clic droit** dans la fenêtre, puis **créez** un Output et **définissez** le nom sur **Wiegand Output** dans l’onglet General.
+
+    <Image src='/img/integration/gallagher/configuration-hw41.png' alone />
+
+35. Maintenant, **cliquez** sur Advance à gauche, **définissez** 1 seconde dans l’option Output times, puis **appuyez sur Apply** et **OK**.
+
+    <Image src='/img/integration/gallagher/configuration-hw42.png' alone />
+
+36. Maintenant, **allez dans** la fenêtre Hardware → **double-cliquez** sur HBUS I/O Wiegand Module (Suprema) à gauche, **allez dans** Outputs et **sélectionnez** Wiegand Output, puis **appuyez sur Apply** et **OK**.
+
+    <Image src='/img/integration/gallagher/configuration-hw43.png' width={600} alone />
+
+## Configuration de BioStar 2 {#biostar2-setup}
+
+1. Pour ouvrir BioStar 2, **saisissez** `https://[Your system IP Address]/#/login` dans votre navigateur ; le formulaire de connexion s’ouvrira.
+
+   <Image src='/img/integration/gallagher/biostar2-setup1.png' width={800} alone />
+
+2. **Renseignez** vos identifiants BioStar 2 pour vous connecter, **allez dans** la page des paramètres, puis **sélectionnez** Card Format.
+
+   <Image src='/img/integration/gallagher/biostar2-setup2.png' width={800} alone />
+
+3. Dans les paramètres de carte, **cliquez** sur le bouton **edit** pour créer un nouveau format de carte.
+
+   <Image src='/img/integration/gallagher/biostar2-setup3.png' width={800} alone />
+
+4. Ici aussi, nous devons créer trois types de carte : **56-bit**, **32-bit** et **26-bit**.
+
+   1. **Définissez** le nom sur **56-bit Gallagher**, le nombre total de bits sur 56 et, dans le champ ID, **appuyez** sur Add, puis **définissez** le bit de début sur 0 et le bit de fin sur 55.
+
+      <Image src='/img/integration/gallagher/biostar2-setup4.png' width={800} alone />
+
+   2. **Définissez** le nom sur **32-bit Gallagher**, le nombre total de bits sur 32, puis dans le **champ ID**, **appuyez** sur Add et **définissez** le bit de début sur 0 et le bit de fin sur 31.
+
+      <Image src='/img/integration/gallagher/biostar2-setup5.png' width={800} alone />
+
+   3. **Définissez** le nom sur **26-bit Gallagher**, le nombre total de bits sur 26, puis dans le **champ ID**, **appuyez** sur Add et **définissez** le bit de début sur 0 et le bit de fin sur 25.
+
+      <Image src='/img/integration/gallagher/biostar2-setup6.png' width={800} alone />
+
+5. Maintenant, dans le format de carte, **allez** dans la section Smart Card en **appuyant** sur le bouton Smart Card et **cliquez** sur le bouton ADD SMART CARD.
+
+   <Image src='/img/integration/gallagher/biostar2-setup7.png' width={800} alone />
+
+6. Saisissez maintenant le **name** : AOC Inside MIFARE type, **entrez 1** pour Start Block Index, **cochez** la case Use Face template, puis **appuyez sur** le bouton Apply.
+
+   :::info
+
+   Si vous ne souhaitez pas utiliser de visage visuel et que vous voulez uniquement utiliser une empreinte digitale sur la carte à puce, vous pouvez décocher la case.
+
+   :::
+
+   <Image src='/img/integration/gallagher/biostar2-setup8.png' width={800} alone />
+
+7. Pour connecter des appareils au système, **allez** dans le panneau des appareils et **appuyez** sur le bouton SEARCH DEVICE.
+
+   <Image src='/img/integration/gallagher/biostar2-setup9.png' width={800} alone />
+
+8. Maintenant, **appuyez** sur le bouton Search, puis **sélectionnez** l’appareil et **appuyez** sur le bouton Add.
+
+   <Image src='/img/integration/gallagher/biostar2-setup10.png' width={800} alone />
+
+9. Les appareils connectés seront listés dans le panneau des appareils sur le côté gauche.
+
+   <Image src='/img/integration/gallagher/biostar2-setup11.png' width={800} alone />
+
+### CONNEXION DU LECTEUR WIEGAND
+
+1. **Cliquez** sur l’appareil connecté via la connexion Wiegand. **Faites défiler vers le bas** jusqu’à voir Card Type.
+
+   Veuillez **activer** la **CSN card**, **cochez** **Mifare/Felica**, **définissez** le format type sur **Wiegand**, Byte order sur **LSB** et Wiegand format sur **56-bit Gallagher**.
+
+   <Image src='/img/integration/gallagher/wiegand-reader-connection1.png' width={800} alone />
+
+2. Allez maintenant dans Advanced setting et faites défiler vers le bas jusqu’à voir trigger et action, puis **appuyez** sur le bouton Add et **définissez** les champs comme indiqué sur l’image.
+
+   <Image src='/img/integration/gallagher/wiegand-reader-connection2.png' width={800} alone />
+
+3. Appuyez à nouveau sur le bouton Add pour ajouter un autre trigger et action.
+
+   <Image src='/img/integration/gallagher/wiegand-reader-connection3.png' width={800} alone />
+
+4. Dans l’Advanced Section, sous Trigger & Action : Wiegand setting, Input/Output doit être défini sur **Output**, Wiegand Input Format sur Default, Pulse width sur **40**, pulse interval sur **10000**, output mode sur **normal**, cochez fail code et envoyez output info vers le **Card ID**.
+
+   <Image src='/img/integration/gallagher/wiegand-reader-connection4.png' width={800} alone />
+
+### CONNEXION DU LECTEUR OSDP
+
+1. Pour une connexion OSDP, **cliquez** sur l’appareil connecté au panneau OSDP et faites défiler vers le bas jusqu’à voir Serial.
+
+   **Définissez** RS485 sur Default et Baud rate sur **115200**.
+
+   <Image src='/img/integration/gallagher/osdp-reader-connection1.png' width={800} alone />
+
+2. Dans Intelligent Slave Expectation, définissez le code sur **Enabled**, output info sur Card ID et OSDP ID sur **0**.
+
+   :::info
+
+   Si vous avez plusieurs appareils OSDP, veuillez **changer** l’OSDP ID pour un autre numéro et, pour output, Info doit être Card ID.
+
+   :::
+
+   <Image src='/img/integration/gallagher/osdp-reader-connection2.png' width={800} alone />
+
+### Configurations e-mail pour le code QR {#email-config-qr-code}
+
+:::info
+
+- Les confirmations par e-mail et les e-mails pour les profils utilisateur sont obligatoires pour le code QR.
+
+- Des licences sont requises pour les e-mails. Veuillez contacter l’administrateur afin d’obtenir les licences nécessaires.
+
+:::
+
+1. **Accédez à** la page des paramètres et **sélectionnez** Email Settings.
+
+   <Image src='/img/integration/gallagher/email-configuration-qr-code1.png' width={800} alone />
+
+2. **Appuyez sur** le bouton de paramétrage SMTP dans les paramètres e-mail, renseignez les informations pour SMTP Option, puis **appuyez sur** le bouton Apply.
+
+   <Image src='/img/integration/gallagher/email-configuration-qr-code2.png' width={400} alone />
+
+3. Pour vérification, vous pouvez utiliser la fonctionnalité de test d’e-mail : saisissez l’adresse e-mail à tester, puis **appuyez sur** le bouton send email.
+
+   Pour utiliser la carte QR Code, **activez** l’option QR dans les paramètres, renseignez les informations selon les besoins, puis **appuyez sur** le bouton Apply.
+
+   <Image src='/img/integration/gallagher/email-configuration-qr-code3.png' width={800} alone />
+
+## Suprema Integration with Gallagher v2.0
+
+1. **Ouvrez** Gallagher Command Centre dans l’option Cardholder viewer et **accédez à** viewer configuration.
+
+   <Image src='/img/integration/gallagher/suprema-integration-gallagher1.png' width={800} alone />
+
+2. Dans Viewer Configuration, configurez les fenêtres comme indiqué dans l’image ci-dessous, puis utilisez la boîte à outils des fenêtres pour **glisser-déposer** les fenêtres.
+
+   - Cardholder Details
+
+   - Cardholder Access Groups
+
+   - Cardholder Cards
+
+   - Event trail
+
+   - URL Tile
+
+   - Cardholder Images
+
+   <Image src='/img/integration/gallagher/suprema-integration-gallagher2.png' width={800} alone />
+
+3. Dans la fenêtre URL, **cliquez sur** click to configure, définissez Specific URL sur `<127.0.0.1>:28523` et choisissez Disable Navigation pour Navigation. Et **appuyez sur** le **bouton d’enregistrement** pour enregistrer les paramètres.
+
+   <Image src='/img/integration/gallagher/suprema-integration-gallagher3.png' alone />
+
+4. Une fois la configuration terminée, **appuyez sur** le **bouton d’enregistrement**, puis **cliquez avec le bouton droit** sur viewer configuration et rechargez le viewer pour voir la modification.
+
+5. **Connectez** l’**encodeur Mifare** au PC.
+
+6. **Accédez** au Device Manager de votre système, sous Other devices repérez SDI011 Contactless Reader (dans votre cas, il peut s’agir d’un autre périphérique), **cliquez avec le bouton droit** dessus et choisissez Update driver.
+
+   <Image src='/img/integration/gallagher/suprema-integration-gallagher4.png' width={600} alone />
+
+7. **Browse my computer** for the driver et sélectionnez le dossier que nous avons fourni.
+
+   <Image src='/img/integration/gallagher/suprema-integration-gallagher5.png' alone />
+
+8. Lorsque vous mettez à jour le pilote pour la première fois, un lecteur de carte à puce sera disponible.
+
+   :::info
+
+   Le nom du périphérique USB peut varier d’un périphérique à l’autre.
+
+   :::
+
+9. Nous devons maintenant mettre à jour **à nouveau** le pilote du Contactless Reader avec le même fichier. Vous verrez ensuite que le nouveau pilote de carte à puce sera disponible.
+
+   <Image src='/img/integration/gallagher/suprema-integration-gallagher6.png' alone />
+
+## Ajouter un groupe d’accès
+
+1. **Accédez à** Administration, où vous pouvez voir Access Groups en haut à gauche ; **cliquez** dessus, puis vous verrez le bouton New Access Group en bas à gauche. **Cliquez** sur ce bouton.
+
+   <Image src='/img/integration/gallagher/add-access-group1.png' width={600} alone />
+
+2. Après avoir **cliqué sur le bouton New Access Group**, une fenêtre contextuelle s’ouvre comme illustré sur l’image ci-dessous. **Définissez** le champ Name sur **Suprema Access Group** et **cliquez** sur le bouton Close ; la fenêtre contextuelle se ferme.
+
+   <Image src='/img/integration/gallagher/add-access-group2.png' alone />
+
+3. Après avoir **cliqué** sur le bouton Close, l’écran s’affiche comme sur l’image ci-dessous. **Cliquez** sur **le bouton Add Access** dans le coin inférieur gauche.
+
+   <Image src='/img/integration/gallagher/add-access-group3.png' width={800} alone />
+
+4. Après avoir **cliqué sur le bouton Add Access**, une fenêtre contextuelle s’ouvre comme illustré sur l’image ci-dessous. **Cochez** la **case à cocher**, puis cliquez sur le bouton Add **Selection**.
+
+   <Image src='/img/integration/gallagher/add-access-group4.png' width={600} alone />
+
+   Ensuite, **sélectionnez** le bouton **radio** et cliquez sur le bouton **OK** ; la fenêtre contextuelle se ferme.
+
+   <Image src='/img/integration/gallagher/add-access-group5.png' width={600} alone />
+
+5. **Cliquez** sur le bouton **Save** ; votre groupe d’accès sera ajouté avec succès.
+
+   <Image src='/img/integration/gallagher/add-access-group6.png' width={600} alone />

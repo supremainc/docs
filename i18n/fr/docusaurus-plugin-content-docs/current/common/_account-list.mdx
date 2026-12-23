@@ -1,0 +1,29 @@
+* <Cmd sid='setting.account.administrator' product='2' />: Il s’agit d’un niveau d’administrateur pouvant utiliser tous les menus.
+
+* <Cmd sid='setting.account.userOperator' product='2' />: Le menu <Cmd sid='shell.header.user' /> dispose des autorisations **read** et **edit**. Aucune autorisation n’est disponible pour les autres groupes de paramètres, à l’exception du menu <Cmd sid='shell.header.user' />.
+
+* <Cmd sid='setting.account.monitoringOperator' product='2' />: Les menus <Cmd sid='shell.header.arena' /> et <Cmd sid='shell.header.data' /> disposent des autorisations **read** et **edit**, et le menu <Cmd sid='shell.header.dashboard' /> dispose de l’autorisation **read**.
+
+* <Cmd sid='setting.account.taOperator' product='2' />: Le menu <Cmd sid='common.gnb.time_attendance' product='2' /> dispose des autorisations **read** et **edit**, et le menu <Cmd sid='shell.header.user' /> dispose de l’autorisation **read**.
+
+* <Cmd sid='setting.account.visitorOperator' product='2' />: Le menu <Cmd sid='common.gnb.visitor' product='2' /> dispose des autorisations **read** et **edit**.
+
+:::info
+
+<Include pages='set-permission'>
+
+* Sélectionnez <Cmd sid='common.selectNone' /> si vous ne souhaitez pas définir de niveau d’administrateur. Dans ce cas, l’utilisateur ne peut pas se connecter à **BioStar X**.
+
+</Include>
+
+* L’autorisation **Edit** du menu <Cmd sid='shell.header.arena' /> permet d’ajouter des onglets ou de contrôler les entrées de l’arborescence d’état.
+
+* L’autorisation **Edit** du menu <Cmd sid='shell.header.data' /> permet d’enregistrer des rapports, d’ajouter des planifications de rapports automatisées et d’accéder aux paramètres.
+
+* Pour plus d’informations sur l’ajout d’autorisations utilisateur personnalisées, consultez <DocLink docId='platform/biostar_x/settings-adding-custom-account' />.
+
+* Les autorisations des comptes par défaut ne peuvent pas être modifiées ni supprimées.
+
+* Des niveaux tels que <Cmd sid='setting.account.taOperator' product='2' /> et <Cmd sid='setting.account.visitorOperator' product='2' /> nécessitent des licences distinctes. Pour en savoir plus sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+
+:::

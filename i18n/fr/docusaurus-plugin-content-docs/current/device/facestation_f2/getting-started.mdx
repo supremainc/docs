@@ -1,0 +1,170 @@
+---
+id: getting-started
+title: Premiers pas
+description: Présente les procédures initiales pour commencer à utiliser l’appareil.
+keywords:
+  - Composants
+  - Nom
+  - Fonctionnalité
+  - Câble
+  - Connecteur
+---
+
+Présente les procédures initiales pour commencer à utiliser l’appareil.
+
+## Composants
+
+<Table className='component'>
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-device-fsf2-odb.svg' width={110} className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-wall-bracket-fsf2-odb.svg' width={90} className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-drilling-template-fsf2-odb.svg' width={110} className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>FaceStation F2 (FSF2-ODB)</Td>
+
+<Td>Support mural (FSF2-ODB)</Td>
+
+<Td>Gabarit de perçage (FSF2-ODB)</Td>
+
+</Row>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-device-fsf2-dbab.svg' width={110} className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-wall-bracket-fsf2-dbab.svg' width={90} className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-drilling-template-fsf2-dbab.svg' width={110} className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>FaceStation F2 (FSF2-DB, FSF2-AB)</Td>
+
+<Td>Support mural (FSF2-DB, FSF2-AB)</Td>
+
+<Td>Gabarit de perçage (FSF2-DB, FSF2-AB)</Td>
+
+</Row>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-cable-cover-fsf2.svg' width={90} className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-diode1.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-resistor.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Cache-câble</Td>
+
+<Td>Diode</Td>
+
+<Td>Résistance de 120 Ω</Td>
+
+</Row>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-pvc-anchors6.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-fixing-screws6.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-bracket-fixing-screw.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Cheville en PVC x6</Td>
+
+<Td>Vis de fixation x6</Td>
+
+<Td>Vis de fixation du support (empreinte étoile)</Td>
+
+</Row>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-connection-cables-fs2.svg' height={158} className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-quick-guide.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-oss-guide.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Câbles de connexion</Td>
+
+<Td>Guide de démarrage rapide</Td>
+
+<Td>Guide des logiciels open source</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+{/* 구성품 노트 */}
+import Componentsnote from '../../common/_getting-started-components-note.mdx'
+
+<Componentsnote />
+
+<PageBreak />
+
+## Nom et fonction de chaque élément
+
+<Image src='/img/device/name-function-each-part-fsf2.png' className='none' width='80%' />
+
+* **Lampe LED** : La lampe LED s’allume lorsqu’elle détecte un utilisateur dans l’obscurité.
+
+* **Caméra infrarouge**: Capture l’image infrarouge du visage.
+
+* **Caméra visuelle**: Capture une image réelle du visage.
+
+* **Écran**: Fournit une interface utilisateur pour le fonctionnement.
+
+* **Unité d’authentification par carte RF et carte d’accès mobile**: Élément permettant de lire une carte RFID ou une carte d’accès mobile pour l’accès.
+
+* **Unité de reconnaissance d’empreintes digitales** : <Badge only>FSF2-ODB</Badge> La partie qui reconnaît l’empreinte digitale pour l’accès.
+
+* **Ethernet** : Connectez le câble Ethernet.
+
+* **Entrée (4 broches)** : Connectez le câble d’entrée.
+
+* **Entrée/sortie Wiegand (4 broches)** : Connectez le câble d’entrée/sortie Wiegand.
+
+* **RS-485 (4 broches)** : Connectez le câble RS-485.
+
+* **Haut-parleur**: Diffuse le son.
+
+* **Relais (3 broches)** : Connectez le câble de relais.
+
+* **Alimentation (2 broches)** : Connecte le câble d’alimentation.
+
+* **Logement pour carte SAM** : Une carte SAM peut être utilisée.
+
+* **Emplacement mémoire USB (Type-C)** : connecte la mémoire USB.
+
+{/* 케이블 및 커넥터 */}
+import CablesandConnectors from '../../common/_getting-started-cables-and-connectors.mdx'
+
+<CablesandConnectors />
+
+<PageBreak />
+
+{/* 올바른 얼굴 등록 및 인증 방법 */}
+import DocumentA from '../../common/_face-enrollment-authentication-method.mdx'
+
+<DocumentA name='90-100 cm' />
+
+<PageBreak />
+
+{/* 올바른 지문 입력 방법 */}
+import Enrollfingerprint from '../../common/_enroll-fingerprint.mdx'
+
+<Enrollfingerprint />

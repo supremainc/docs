@@ -1,0 +1,212 @@
+---
+id: monitoring-video
+title: Surveillance vidéo
+description: Découvrez, étape par étape, comment effectuer les principales tâches de surveillance vidéo (ajouter une vidéo, redimensionner, repositionner et vérifier les alarmes).
+keywords:
+  - Surveillance
+  - Vidéo
+---
+
+La fonctionnalité de surveillance vidéo vous permet de surveiller et de contrôler en temps réel les vidéos des caméras liées aux portes, aux zones et aux appareils. Découvrez comment utiliser les tuiles vidéo pour ajouter une vidéo de caméra, redimensionner, repositionner, passer en plein écran et effectuer d’autres tâches. Elle vous aide également à réagir rapidement aux situations de sécurité grâce à des fonctionnalités de gestion telles que la vérification et l’effacement de l’état des alarmes.
+
+:::info
+
+* La **tuile vidéo** est la zone au centre de l’écran où s’affiche la vidéo de la caméra. Il s’agit d’un composant d’interface qui vous permet d’afficher et de surveiller plusieurs vidéos de caméras en même temps. Dans une tuile vidéo, vous pouvez redimensionner ou repositionner une vidéo, la fermer ou passer en plein écran selon vos besoins.
+
+  <Image src='/img/biostarx-monitoring-video-tiles.png' width='70%' />
+
+* La zone <Cmd sid='arena.title' /> est désactivée si le système ne comporte aucun périphérique caméra enregistré ou aucun composant de plan enregistré (zones, installations, étages).
+
+* Pour plus d’informations sur l’intégration avec un VMS ainsi que sur l’ajout et la gestion de caméras, consultez <DocLink docId='platform/biostar_x/settings-videos' />.
+
+* Si une erreur de chargement se produit lorsque vous lisez une vidéo enregistrée depuis le VMS, installez un certificat sur le serveur VMS et installez le certificat du serveur VMS sur le PC client. Pour plus d’informations, consultez les documents suivants.
+
+  * [Installer le certificat sur le serveur VMS](settings-video-integration#install-vms-certification)
+
+  * [Installer le certificat du serveur VMS sur le PC client](settings-video-integration#video-troubleshooting)
+
+* Si les caméras associées à la zone ne sont pas visibles, vérifiez les autorisations du groupe de caméras. Si un administrateur disposant d’autorisations personnalisées n’a pas défini les autorisations de groupe de caméras, il est possible que les caméras n’apparaissent pas. Pour plus d’informations sur la définition des autorisations de groupe de caméras, consultez <DocLink docId='platform/biostar_x/settings-videos-camera#addCameraPermission' />.
+
+* La surveillance vidéo est disponible en option supplémentaire avec la licence **Essential** ou supérieure. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+
+:::
+
+## Lire la vidéo {/* #play-video */}
+
+Ajoutez une vidéo de caméra à une tuile vidéo pour la surveillance. La tuile vidéo se trouve au centre de l’écran et vous permet de surveiller plusieurs vidéos de caméras en même temps.
+
+1. Sélectionnez l’appareil de caméra que vous souhaitez afficher dans les onglets <Cmd sid='arena.tree.door.title' />, <Cmd sid='arena.tree.map.title' /> ou <Cmd sid='arena.tree.device.title' /> de la barre latérale gauche.
+
+2. Cliquez avec le bouton droit.
+
+3. Cliquez sur <Cmd sid='arena.tree.contextMenu.openVideo' /> dans le menu contextuel.
+
+Vous pouvez placer la vidéo de la caméra sélectionnée dans la tuile vidéo au centre de l’écran.
+
+<Image src='/img/monitoring-door-control-open-video.png' />
+
+:::info
+
+* Vous pouvez également sélectionner une caméra dans la liste de la barre latérale, puis la faire glisser et la déposer dans la zone de la tuile vidéo.
+
+  <Image src='/img/monitoring-door-control-open-video-drag-drop.png' />
+
+* Les vidéos sont ajoutées aux tuiles vidéo dans l'ordre, en commençant par le coin supérieur gauche de l'écran ; si l'écran actuel ne dispose pas d'espace, un message d'erreur s'affiche.
+
+:::
+
+## Contrôler la vidéo {/* #control-video */}
+
+Par défaut, la vidéo placée dans une tuile vidéo est lue en direct. Utilisez les outils de lecture pour arrêter la vidéo ou afficher une vidéo enregistrée à une heure antérieure.
+
+<Image src='/img/monitoring-video-player.png' alone />
+
+<Calloutlists>
+
+1. Le nom du périphérique caméra.
+
+2. Ces boutons permettent de lire la vidéo en plein écran (<Image src='/img/menus/ico-fullscreen.svg' ico alone />) ou de la retirer de la tuile vidéo (<Image src='/img/menus/ico-close.svg' ico alone />).
+
+3. Il s'agit d'un curseur qui vous permet d'ajuster la position de lecture de la vidéo. Faites glisser le curseur pour afficher la vidéo à un moment antérieur.
+
+4. Pour lancer ou mettre en pause la vidéo, cliquez sur <Image src='/img/menus/ico-play.svg' ico alone /> ou <Image src='/img/menus/ico-pause.svg' ico alone />.
+
+5. Cette icône indique que la vidéo en cours est lue en temps réel. Pour revenir à la vidéo en direct pendant la lecture d’une vidéo à un moment antérieur, cliquez sur cette icône.
+
+</Calloutlists>
+
+### Conserver l’état de lecture des vidéos enregistrées et la notification d’échec de lecture {/* #recording-playback-failure */}
+
+Si vous quittez l’onglet <Cmd sid='arena.video.title' /> (par exemple, en accédant à une autre page, en basculant vers l’onglet <Cmd sid='arena.tree.map.title' /> ou en actualisant), puis que vous revenez à l’onglet <Cmd sid='arena.video.title' />, la vidéo enregistrée que vous étiez en train de lire conserve son état de lecture. Chaque tuile vidéo recharge ensuite sa vidéo dans l’ordre où elle a été placée.
+
+:::info
+
+Comme les temps de réponse varient selon la vidéo, l’échec de lecture peut apparaître à des moments différents sur chaque tuile. Cependant, les échecs de lecture ont tendance à apparaître d’abord sur les tuiles à la fin de l’ordre des tuiles.
+
+:::
+
+## Outil de contrôle de la porte {/* #door-control-tool */}
+
+Après avoir ajouté une vidéo, utilisez l’outil <Cmd sid='arena.map.doorControl' /> pour effectuer des tâches supplémentaires. Lorsque vous sélectionnez une caméra associée à une porte dans une tuile vidéo, l’outil <Cmd sid='arena.map.doorControl' /> devient actif pour contrôler la porte. Il prend en charge les fonctions de déverrouillage, de verrouillage, de remise à l’état normal et d’effacement des alarmes.
+
+<Image src='/img/monitoring-door-control.png' alt='Door control' />
+
+:::info
+
+* L’outil <Cmd sid='arena.map.doorControl' /> est disponible lorsqu’aucun élément n’est ouvert dans le volet droit. Si des informations détaillées sont ouvertes dans le volet droit, fermez-les avant d’utiliser l’outil.
+
+* Cette fonctionnalité nécessite qu’une caméra soit associée à la porte. Pour plus d’informations sur l’association des caméras et des portes, consultez <DocLink docId='platform/biostar_x/settings-videos-rule' />.
+
+* Pour plus d’informations sur les fonctionnalités disponibles dans l’outil <Cmd sid='arena.map.doorControl' />, consultez <DocLink docId='platform/biostar_x/control-door' />.
+
+:::
+
+## Vérifier l’alarme vidéo {/* #check-the-video-alarm */}
+
+Lorsqu’une des portes associées à la caméra passe en état d’alarme, une icône d’alarme apparaît sur la vidéo. L’icône d’alarme ne disparaît qu’après l’effacement de toutes les alarmes des portes associées.
+
+<Image src='/img/monitoring-video-alarm.png' alt='Alarm' />
+
+Pour effacer l’alarme de porte, cliquez avec le bouton droit sur la porte dans la liste, puis cliquez sur <Cmd sid='arena.tree.contextMenu.clearAlarm' /> dans le menu contextuel. Sinon, dans l’outil <Cmd sid='arena.map.doorControl' />, cliquez sur <Cmd sid='arena.tree.contextMenu.clearAlarm' />.
+
+<Image src='/img/biostarx-monitoring-camera-clear-alarm.png' />
+
+Un message de réussite ou d’échec s’affiche en haut de l’écran.
+
+<Image src='/img/biostarx-monitoring-camera-clear-alarm-success.png' />
+
+:::info
+
+Pour plus d’informations sur la section <Cmd sid='arena.eventTable.event' /> en bas de l’écran, consultez <DocLink docId='platform/biostar_x/monitoring-event' />.
+
+:::
+
+## Consulter le journal vidéo {/* #check-video-log */}
+
+Lorsqu’un événement spécifique se produit à une porte définie par une règle, l’entrée d’événement correspondante dans la liste de la section <Cmd sid='arena.eventTable.title' /> affiche l’icône de journal vidéo (<IcVidLog />). Lorsque vous cliquez sur une entrée d’événement avec l’icône de journal vidéo, des informations détaillées s’affichent dans le volet droit. Cela vous permet d’afficher la vidéo au moment où l’événement s’est produit.
+
+<Image src='/img/biostarx-monitoring-camera-event-video-log.png' />
+
+:::info
+
+* L’icône de journal vidéo n’apparaît que lorsqu’une caméra est associée à la porte. Pour plus d’informations sur l’association des caméras et des portes, consultez <DocLink docId='platform/biostar_x/settings-videos-rule' />.
+
+* Selon la règle de paramétrage des événements, la lecture donne la priorité à la première caméra associée. Pour lire la vidéo sur un écran plus grand, double-cliquez dessus.
+
+* Une porte prend en charge jusqu’à quatre caméras associées ; cliquez sur le bouton de caméra sous la vidéo pour lire la vidéo de la caméra sélectionnée. Si une seule caméra est liée, le bouton Caméra n’apparaît pas.
+
+* Pour plus d’informations sur la section <Cmd sid='arena.eventTable.event' /> en bas de l’écran, consultez <DocLink docId='platform/biostar_x/monitoring-event' />.
+
+:::
+
+## Définir la disposition des vignettes vidéo {/* #video-tile-layout-setting */}
+
+Redimensionnez la vidéo placée dans une tuile vidéo ou déplacez-la vers un autre emplacement. Surveillez en ajustant la taille et la position de la vidéo en fonction de son importance.
+
+### Modifier la taille de la vidéo {/* #change-video-size */}
+
+1. Lorsque vous cliquez sur la vidéo pour la redimensionner, le cadre de la vidéo sélectionnée devient actif.
+
+   <Image src='/img/monitoring-video-adjust-size-01.png' alone />
+
+2. Lorsque vous survolez la bordure du cadre avec le curseur de la souris, le curseur se transforme en curseur de redimensionnement.
+
+3. Cliquez sur un coin et faites-le glisser jusqu’à la taille souhaitée. 
+
+   <Image src='/img/monitoring-video-adjust-size-02.png' alone />
+
+Redimensionnez la vidéo proportionnellement à la taille de la tuile. Vous pouvez également réduire la taille de la vidéo.
+
+<Image src='/img/monitoring-video-adjust-size-03.png' alone />
+
+### Agrandir la taille de la vidéo {/* #video-size-enlargement */}
+
+Pour agrandir la vidéo à la taille maximale de la tuile vidéo, double-cliquez sur la vidéo. La vidéo s’agrandit à la taille de la tuile vidéo.
+
+<Image src='/img/common/monitoring-video-extend.gif' alone />
+
+### Modifier l’emplacement de la vidéo {/* #changing-the-video-location */}
+
+Cliquez sur la vidéo pour la déplacer, puis faites-la glisser vers le nouvel emplacement. La vidéo sélectionnée peut être déplacée.
+
+<Image src='/img/monitoring-video-move-position.png' alone />
+
+{/* 크기를 늘린 영상은 이동되지 않습니다. ??? */}
+
+## Afficher en mode plein écran {/* #full-screen */}
+
+<Columns>
+<Column>
+
+<Image src='/img/monitoring-video-fullscreen.png' alone />
+
+</Column>
+<Column className='padding--l10'>
+
+Pour afficher en plein écran la vidéo placée dans la tuile vidéo, cliquez sur <IcFullscreen /> dans le coin supérieur droit de la vidéo.
+
+Pour quitter le plein écran, cliquez sur <IcRestorscreen/> dans le coin supérieur droit de l’écran. Vous pouvez également appuyer sur <kbd>ESC</kbd>.
+
+</Column>
+</Columns>
+
+## Fermer la vidéo {/* #close-the-video */}
+
+<Columns>
+<Column>
+
+<Image src='/img/monitoring-video-close.png' alone />
+
+</Column>
+<Column className='padding--l10'>
+
+Pour fermer la vidéo placée dans la tuile vidéo, cliquez sur <IcClose /> dans le coin supérieur droit de la vidéo.
+
+</Column>
+</Columns>
+
+## Fermer toutes les vidéos {/* #close-all-video */}
+
+Pour fermer toutes les vidéos placées dans la tuile vidéo, cliquez sur <IcMoreB/> dans le coin supérieur droit de l’écran. Cliquez sur <Cmd sid='arena.monitoring.contextMenu.closeAll' /> dans le menu contextuel.
+
+<Image src='/img/biostarx-monitoring-video-close-all.png' />

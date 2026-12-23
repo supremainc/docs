@@ -1,0 +1,255 @@
+---
+id: settings-device-using-wireless-door-lock
+title: Utiliser une serrure de porte sans fil
+description: Découvrez comment enregistrer une serrure de porte sans fil sur une CoreStation dans BioStar X et gérer les modes d’authentification et l’état.
+---
+
+Une serrure de porte sans fil vous permet de contrôler l’accès avec une CoreStation sans câblage jusqu’à la porte. Une serrure de porte sans fil communique sans fil avec l’antenne OSDP connectée à une CoreStation.
+
+Découvrez comment utiliser une serrure de porte sans fil, de l’activation d’une licence de périphérique à l’enregistrement d’une antenne OSDP et d’une serrure de porte sans fil, au paramétrage des modes d’authentification et à la gestion de l’état.
+
+## Avant de commencer
+
+Vous pouvez ajouter une serrure de porte sans fil à une CoreStation enregistrée dans **BioStar X**. Pour plus d’informations sur l’enregistrement de CoreStation, consultez <DocLink docId='platform/biostar_x/settings-adding-devices' />.
+
+### Versions et appareils pris en charge
+
+* **CoreStation v1.7.1** ou version ultérieure, **BioStar X v1.0.0** ou version ultérieure
+
+* Antenne OSDP : U&Z CX8936 (OSDP v2.2 ou version ultérieure)
+
+* Serrure de porte sans fil : U&Z CX217x (poignée), CX212x (pommeau)
+
+* Carte : carte CSN, type MIFARE ou DESFire
+
+### Limites de connexion
+
+Une antenne OSDP doit être connectée à la CoreStation pour connecter une serrure de porte sans fil.
+
+* Jusqu’à deux antennes OSDP par CoreStation
+
+* Jusqu’à six serrures de porte sans fil par antenne OSDP (jusqu’à 12 serrures de porte sans fil par CoreStation)
+
+### Prérequis
+
+* Licence de périphérique pour serrure de porte sans fil (contactez votre revendeur BioStar X)
+
+* Carte SERVICEKEY (fournie par le revendeur de la serrure de porte sans fil)
+
+:::info
+
+Vous pouvez obtenir des licences de périphérique pour jusqu’à 12 périphériques, selon le nombre de serrures de porte sans fil que vous connectez. Le total ne peut pas dépasser 12 périphériques, même si vous activez plusieurs licences de périphérique.
+
+:::
+
+## Enregistrer un périphérique de serrure de porte sans fil
+
+<Steps>
+<Step>
+
+### Activer une licence d’appareil
+
+L’enregistrement et l’utilisation d’une serrure de porte sans fil nécessitent une licence de périphérique distincte.
+
+Utilisez **BioStar X** pour activer des licences de périphérique de **wireless door lock** sur une CoreStation.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.license.root' /> → <Cmd sid='setting.server.license.device' product='2' />.
+
+3. Cliquez sur <Cmd sid='user.list.csvImport.browse' product='2' />.
+
+   <Image src='/img/biostarx-settings-license-device-license.png' className='none' />
+
+4. Sélectionnez le fichier de licence de périphérique pour serrure de porte sans fil que vous avez reçu.
+
+5. Vérifiez <Cmd sid='setting.server.license.device.list' product='2' />. Pour activer la licence de périphérique, cliquez sur <Cmd sid='setting.server.license.button.activate' product='2' />.
+
+:::info
+
+* Si l’activation de la licence échoue, vérifiez le message d’erreur et réessayez.
+
+* Le fichier de licence de l’appareil est un fichier chiffré et ne peut pas être modifié arbitrairement.
+
+* Les licences de périphérique sont émises en fonction du numéro de série (S/N) du périphérique. Si vous modifiez le numéro de série (S/N) du périphérique d’une manière non autorisée, Suprema ne fournit pas de service de garantie pour la licence.
+
+* Pour plus d’informations sur les licences d’appareils, consultez <DocLink docId='platform/biostar_x/licensing#deviceLicense' />.
+
+:::
+
+</Step>
+<Step>
+
+### Enregistrer une antenne OSDP
+
+Pour ajouter une serrure de porte sans fil à une CoreStation, enregistrez d’abord l’antenne OSDP.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+3. Cliquez avec le bouton droit sur l’appareil CoreStation dans la liste <Cmd sid='menu.device.allDeviceGroups' product='2' />.
+
+4. Dans le menu contextuel, cliquez sur <Cmd sid='device.menu.addOsdpDevice' product='2' />.
+
+   <Image src='/img/biostarx-setting-device-list-add-osdp.png' />
+
+5. Lorsque la fenêtre <Cmd sid='device.menu.selectOsdpDeviceType' product='2' /> s’affiche, sélectionnez <Cmd sid='device.info.osdpModule' product='2' /> et cliquez sur <Cmd sid='button.ok' product='2' />.
+
+   <Image src='/img/biostarx-setting-device-select-osdp-antenna.png' />
+
+6. Lorsque la liste des ports s’affiche, sélectionnez un port dont <Cmd sid='device.info.portStatus' product='2' /> est défini sur <Cmd sid='device.info.portStatusAvailable' product='2' /> pour ajouter l’antenne OSDP.
+
+   <Image src='/img/biostarx-setting-device-add-osdp-module.png' />
+
+7. Définissez <Cmd sid='device.info.information' product='2' /> et <Cmd sid='device.info.osdpNetworkRS485' product='2' />, puis cliquez sur <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/biostarx-setting-device-add-osdp-device.png' />
+
+   :::note
+
+   <Cmd sid='device.info.osdpOsdpID' product='2' /> est défini sur 0 par défaut. Saisissez la valeur de <Cmd sid='device.info.osdpOsdpID' product='2' /> configurée sur l’antenne OSDP.
+
+   :::
+
+</Step>
+<Step>
+
+### Enregistrer une serrure de porte sans fil
+
+Enregistrez la serrure de porte sans fil auprès de l’antenne OSDP.
+
+1. Cliquez avec le bouton droit sur l’antenne OSDP ajoutée.
+
+2. Dans le menu contextuel, cliquez sur <Cmd sid='device.menu.autoAddWirelessDoorLock' product='2' />.
+
+   <Image src='/img/biostarx-setting-device-osdp-popup.png' />
+
+3. Présentez la carte SERVICEKEY fournie sur la serrure de porte sans fil.
+
+La liste des appareils affiche la serrure de porte sans fil connectée sous l’antenne OSDP. Lorsque la connexion réussit, la LED bleue de la serrure de porte sans fil s’allume.
+
+<Image src='/img/biostarx-setting-device-osdp-conneted-wireless-door-lock.png' />
+
+:::info
+
+* La carte SERVICEKEY est une carte dédiée que vous présentez pour passer en mode service et appairer la serrure de porte sans fil avec l’antenne OSDP. La carte SERVICEKEY est disponible auprès du revendeur de la serrure de porte sans fil.
+
+* La serrure de porte sans fil connectée peut être définie comme dispositif d’entrée ou de sortie pour une porte. Pour plus d’informations sur l’enregistrement des portes, consultez <DocLink docId='platform/biostar_x/settings-door-add' />.
+
+:::
+
+</Step>
+<Step>
+
+### Définir le mode d’authentification {/* #setAuthmode */}
+
+Définissez le mode d’authentification pour l’accès via la serrure de porte sans fil. La serrure de porte sans fil n’utilise que des cartes CSN pour l’authentification.
+
+1. Cliquez sur la serrure de porte sans fil dans la liste des appareils.
+
+2. Dans la section <Cmd sid='device.info.authentication' product='2' />, sous <Cmd sid='device.info.authenticationMode' product='2' />, cliquez sur <Cmd sid='button.plusAdd' product='2' />.
+
+3. Lorsque la fenêtre <Cmd sid='device.addNewAuthMode' product='2' /> s’affiche, faites glisser <Cmd sid='user.authMode.card' product='2' /> vers une zone vide.
+
+   <Image src='/img/biostarx-setting-device-wl-door-lock-auth-mode.png' />
+
+4. Sélectionnez un horaire dans le champ <Cmd sid='schedule.schedule' product='2' />.
+
+5. Pour ajouter le mode d’authentification, cliquez sur <Cmd sid='button.ok' product='2' />.
+
+6. Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' /> dans l’angle inférieur droit de l’écran.
+
+:::info
+
+* Lorsque l’authentification par carte CSN réussit, la serrure de porte sans fil allume la LED verte. Si l’authentification échoue, la serrure de porte sans fil allume la LED rouge.
+
+* Si l’horaire dont vous avez besoin ne figure pas dans la liste, cliquez sur <Cmd sid='button.plusAddSchedule' product='2' /> dans le champ <Cmd sid='schedule.schedule' product='2' /> pour ajouter un horaire.
+
+* Pour plus d’informations sur l’ajout d’horaires, consultez <DocLink docId='platform/biostar_x/settings-schedule' />.
+
+:::
+
+</Step>
+</Steps>
+
+## Modifier les paramètres de la serrure de porte sans fil
+
+Après avoir enregistré la serrure de porte sans fil, vous pouvez modifier le nom de l’appareil, l’état et les paramètres d’authentification.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+3. Cliquez sur la serrure de porte sans fil dans la liste des appareils.
+
+   <Image src='/img/biostarx-setting-device-wl-door-lock-details.png' />
+
+   * <Cmd sid='device.info.osdpName' product='2' />: Saisissez un nom d’appareil. Si vous le laissez vide, le système l’attribue automatiquement.
+
+   * <Cmd sid='device.info.osdpStatus' product='2' />: Définissez l’état de l’appareil. Si vous le définissez sur <Cmd sid='common.inactive' product='2' />, CoreStation ne communique pas avec la serrure de porte sans fil. Utilisez cette option lors de l’inspection de la serrure de porte sans fil ou du remplacement de la batterie. Pour plus d’informations sur la modification de l’état dans la liste des appareils, consultez <DocLink inner='#changeStatus' />.
+
+   * <Cmd sid='device.info.authenticationMode' product='2' /> : La serrure de porte sans fil ne peut utiliser qu’une carte CSN comme mode d’authentification. Pour plus d’informations, consultez <DocLink inner='#setAuthmode' />.
+
+   * <Cmd sid='device.info.usersHaveFullAccess' product='2' /> : Accorde un accès complet aux utilisateurs enregistrés sur la CoreStation connectée sans définir de groupe d’accès.
+
+4. Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' />.
+
+## Modifier l’état de la serrure de porte sans fil {/* #changeStatus */}
+
+Dans la liste des appareils, activez ou désactivez la serrure de porte sans fil.
+
+1. Cliquez avec le bouton droit sur la serrure de porte sans fil sous <Cmd sid='menu.device.allDeviceGroups' product='2' />.
+
+2. Dans le menu contextuel, cliquez sur <Cmd sid='device.menu.activeWirelessDoorLock' product='2' /> ou <Cmd sid='device.menu.deActiveWirelessDoorLock' product='2' />.
+
+<Image src='/img/biostarx-setting-device-status-wl-door-lock.png' />
+
+## Supprimer une serrure de porte sans fil
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+3. Dans la liste des appareils, cochez la case tout à gauche de la serrure de porte sans fil à supprimer.
+
+4. Cliquez sur <Cmd sid='button.deleteDevice' product='2' /> dans le coin supérieur droit de la liste des appareils.
+
+   <Image src='/img/biostarx-setting-device-list-remove-wl-door-lock.png' />
+
+5. Lorsque le message de confirmation de suppression s’affiche, cliquez sur <Cmd sid='button.delete' product='2' />.
+
+:::tip
+
+<Columns>
+<Column className='width--30'>
+
+<Image src='/img/biostarx-setting-device-remove-wl-door-lock.png' />
+
+</Column>
+<Column className='padding--l20'>
+
+* Vous pouvez également supprimer une serrure de porte sans fil dans la liste <Cmd sid='menu.device.allDeviceGroups' product='2' /> située à gauche de la liste des appareils. Pour supprimer une serrure de porte sans fil, cliquez avec le bouton droit sur la serrure de porte sans fil, puis cliquez sur <Cmd sid='device.menu.deleteWirelessDoorLock' product='2' />.
+
+</Column>
+</Columns>
+
+:::
+
+:::info
+
+La suppression d’une serrure de porte sans fil ne supprime pas les licences d’appareil activées sur la CoreStation. Vous pouvez connecter autant d’autres serrures de porte sans fil que vous en avez supprimées.
+
+:::
+
+## Vérifier l’état de la serrure de porte sans fil dans Monitoring
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.arena' />.
+
+2. Dans la barre latérale gauche, cliquez sur l’onglet <Cmd sid='common.gnb.device' product='2' />.
+
+3. Cliquez sur la serrure de porte sans fil dans la liste des appareils.
+
+Un panneau affichant des informations détaillées et les événements récents de la serrure de porte sans fil apparaît sur le côté droit de l’écran.
+
+<Image src='/img/biostarx-monitoring-device-wl-door-lock.png' />

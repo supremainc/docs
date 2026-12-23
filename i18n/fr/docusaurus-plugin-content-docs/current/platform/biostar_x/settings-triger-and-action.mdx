@@ -1,0 +1,111 @@
+---
+id: settings-triger-and-action
+title: Configurer les déclencheurs et les actions
+description: Vous pouvez configurer un appareil ou BioStar X pour exécuter les actions sélectionnées lorsqu'un événement spécifique se produit sur un appareil, une porte ou une zone.
+keywords:
+  - Déclencher
+  - ⁪Action⁪⁪
+---
+
+Vous pouvez configurer un appareil ou **BioStar X** pour exécuter les actions sélectionnées lorsqu'un événement spécifique se produit sur un appareil, une porte ou une zone.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.triggerAndAction.root' /> dans la barre latérale gauche. 
+
+3. Cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='button.func.addTriggerAndAction' product='2' /> dans l'angle supérieur gauche de l'écran.
+
+   <Image src='/img/biostarx-settings-trigger-and-action.png' />
+
+Suivez les instructions à l'écran pour renseigner les détails.
+
+<Image src='/img/biostarx-settings-trigger-and-action-add.png' />
+
+<Steps>
+
+<Step>
+
+## Saisir un nom
+
+<Cmd sid='common.name' product='2' />: Saisissez un nom pour les déclencheurs et les actions.
+
+</Step>
+<Step>
+
+## Définir un horaire
+
+<Cmd sid='triggerAction.schedule' product='2' />: Sélectionnez l'horaire applicable aux déclencheurs et aux actions.
+
+:::info
+
+* Si aucun horaire n'est disponible lorsque vous sélectionnez <Cmd sid='triggerAction.input' product='2' /> pour définir des conditions personnalisées, cliquez sur <Cmd sid='button.plusAddSchedule' product='2' /> pour en ajouter un.
+
+* Pour plus d’informations sur les paramètres d’horaire, voir <DocLink docId='platform/biostar_x/settings-schedule' />.
+
+:::
+
+</Step>
+<Step>
+
+## Utiliser comme action rapide
+
+Lorsque vous définissez <Cmd sid='common.quickAction' product='2' />, vous pouvez contrôler plusieurs portes à la fois à l'aide du bouton <Cmd sid='common.quickAction' product='2' /> sur l'écran principal de **BioStar X**. Cochez la case <Cmd sid='triggerAction.quickAction' product='2' />.
+
+:::info
+
+* Cette fonctionnalité est disponible uniquement lorsque l'option <Cmd sid='triggerAction.schedule' product='2' /> est définie sur <Cmd>Always</Cmd>.
+
+* <Cmd sid='common.quickAction' product='2' /> peut être configuré dans <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.customInterface.root' />. Pour plus d'informations sur <Cmd sid='common.quickAction' product='2' />, consultez <DocLink docId='platform/biostar_x/settings-custom-interface' />.
+
+:::
+
+</Step>
+<Step>
+
+## Sélectionner des appareils, des portes et le contrôle d'accès avancé {/* #select-device-door-advanced-ac */}
+
+Sélectionnez les cibles auxquelles envoyer les signaux d'événements. Vous pouvez sélectionner plusieurs appareils, et chacun fonctionne de manière indépendante, même si sa connexion à **BioStar X** est perdue.
+
+:::info
+
+L’option <Cmd sid='common.zone' product='2' /> est disponible via une option complémentaire avec une licence **Essential** ou supérieure. Pour plus d'informations sur la politique de licence, consultez <DocLink docId='platform/biostar_x/licensing' />.
+
+:::
+
+</Step>
+<Step>
+
+## Définir les événements de condition de déclenchement
+
+Définissez les événements de condition. Vous devez sélectionner un ou plusieurs événements.
+
+:::info
+
+Selon les options que vous avez sélectionnées à l’[étape précédente](#select-device-door-advanced-ac), différentes listes d’événements deviennent disponibles.
+
+:::
+
+</Step>
+<Step>
+
+## Définir les actions
+
+Sélectionnez le périphérique pour exécuter les actions. Vous pouvez sélectionner des actions pour un périphérique, une porte ou **BioStar X**.
+
+Dans la section <Cmd sid='triggerAction.action' product='2' />, définissez les signaux à envoyer lorsque les événements de condition sélectionnés se produisent. Pour recevoir les journaux par e-mail, configurez cela dans **BioStar X**.
+
+:::info
+
+* Lorsque vous cliquez sur l’onglet <Cmd sid='common.device' product='2' />, <Cmd sid='common.door' product='2' /> ou <Cmd>BioStar X</Cmd>, le contenu de la section Actions change.
+
+* Pour définir les informations du serveur de messagerie, dans l’onglet <Cmd>BioStar X</Cmd>, cliquez sur <IcSet2 />. Lorsque la fenêtre <Cmd sid='setting.triggerAction.smtpOption' product='2' /> s'affiche, saisissez les informations du serveur de messagerie, puis cliquez sur <Cmd sid='button.apply' product='2' />. Pour plus d'informations, consultez <DocLink docId='platform/biostar_x/settings-email-setting#email-contents-setting' />.
+
+* Pour plus d’informations sur les détails du serveur de messagerie, contactez votre administrateur système.
+
+:::
+
+</Step>
+
+</Steps>
+
+Une fois tous les paramètres configurés, cliquez sur <Cmd sid='button.apply' product='2' />.

@@ -1,0 +1,172 @@
+---
+id: getting-started
+title: Premiers pas
+description: Présente les procédures initiales pour commencer à utiliser l’appareil.
+keywords:
+  - Composants
+  - Nom
+  - Fonctionnalité
+  - Câble
+  - Connecteur
+---
+
+Présente les procédures initiales pour commencer à utiliser l’appareil.
+
+## Composants
+
+<Table className='component'>
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-device-bs3.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-wall-bracket-bs3.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-drilling-template-bs3.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-quick-guide.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-connection-cables-bs3.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>BioStation 3</Td>
+
+<Td>Support mural</Td>
+
+<Td>Gabarit de perçage</Td>
+
+<Td>Guide de démarrage rapide</Td>
+
+<Td>Câbles de connexion</Td>
+
+</Row>
+</Tbody>
+
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-diode1.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-resistor.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-pvc-anchors2.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-fixing-screws2.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-bracket-fixing-screw.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Diode</Td>
+
+<Td>Résistance de 120 Ω</Td>
+
+<Td>Chevilles PVC x2</Td>
+
+<Td>Vis de fixation x2</Td>
+
+<Td>Vis de fixation du support (empreinte étoile)</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+{/* 구성품 노트 */}
+import Componentsnote from '../../common/_getting-started-components-note.mdx'
+
+<Componentsnote />
+
+## Nom et fonction de chaque élément
+
+<Image src='/img/device/name-function-each-part-bs3.png' className='none' width='60%' />
+
+* **Microphone**: Transmet la voix de l’utilisateur lorsque l’interphone est connecté.
+
+  * Le fait de couvrir ou d’obstruer le microphone peut perturber la transmission vocale.
+
+* **Caméra infrarouge**: Capture l’image infrarouge du visage.
+
+* **Caméra visuelle**: Capture une image réelle du visage.
+
+* **Écran**: Fournit une interface utilisateur pour le fonctionnement.
+
+* **Unité d’authentification par carte RF et carte d’accès mobile**: Élément permettant de lire une carte RFID ou une carte d’accès mobile pour l’accès.
+
+* **Voyant LED** : indique l'état de fonctionnement de l'appareil via la couleur de la LED.
+
+  * Vert : authentification réussie.
+
+  * Rouge : authentification échouée.
+
+  * Bleu : fonctionnement normal.
+
+  * Clignotement bleu/vert :
+
+    * Lors de la configuration de <Cmd sid='ui_012' product='dev' />, impossible de récupérer l’adresse IP.
+
+    * En mode <Cmd sid='ui_205' product='dev' />, la connexion à l’appareil maître est interrompue.
+
+  * Clignotement rouge/violet : l’appareil est verrouillé.
+
+  * Clignotement jaune : en attente de saisie.
+
+* **Haut-parleur**: Diffuse le son.
+
+* **Ethernet** : Connectez le câble Ethernet.
+
+* **Entrée (5 broches)** : Connectez le câble d’entrée.
+
+* **Port d’extension USB (5 broches)** : connectez d’autres produits accessoires.
+
+* **Sortie Wiegand (4 broches)** : Connectez le câble de sortie Wiegand.
+
+* **Entrée Wiegand (4 broches)** : Connectez le câble d’entrée Wiegand.
+
+* **RS-485 (4 broches)** : Connectez le câble RS-485.
+
+* **Relais (3 broches)** : Connectez le câble de relais.
+
+* **Alimentation (2 broches)** : Connecte le câble d’alimentation.
+
+* **Emplacement mémoire USB (Type-C)** : connecte la mémoire USB.
+
+<PageBreak />
+
+{/* 케이블 및 커넥터 */}
+import CablesandConnectors from '../../common/_getting-started-cables-and-connectors.mdx'
+
+<CablesandConnectors />
+
+<PageBreak />
+
+{/* 올바른 얼굴 등록 및 인증 방법 */}
+import DocumentA from '../../common/_face-enrollment-authentication-method.mdx'
+
+<DocumentA name='60~100 cm' />
+
+<PageBreak />
+
+## Remarque sur l’utilisation du code QR et la licence de l’appareil
+
+### Comment scanner un code QR
+
+Vous pouvez délivrer un code QR à un utilisateur et l’utiliser comme méthode d’authentification. Scannez correctement le code QR en suivant les instructions à l’écran afin d’augmenter le taux de reconnaissance.
+
+<Image src='/img/device/qr-scanning-bs3.svg' className='none' width={350} alone />
+
+* Maintenez une distance de 30~40 cm entre la caméra de l’appareil et le code QR.
+
+* Placez le code QR au centre de l’écran de numérisation de l’appareil.
+
+* Lors de l’authentification avec le code QR téléchargé sur votre smartphone, réglez la luminosité de votre smartphone afin que l’appareil puisse lire clairement le code QR.
+
+### Notes relatives à la licence de l’appareil
+
+* L’utilisation de l’authentification par code QR nécessite une licence distincte pour l’appareil. Contactez le point de vente afin d’obtenir une licence d’appareil.
+
+* Le fichier de licence de l’appareil est un fichier chiffré et ne peut pas être modifié arbitrairement.
+
+* Les licences de l’appareil sont délivrées sur la base de l’identifiant de l’appareil. Si l’identifiant de l’appareil est modifié de manière inhabituelle, aucun service de garantie n’est fourni pour la licence.

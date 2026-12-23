@@ -1,0 +1,91 @@
+---
+id: ug-add-card-to-ccure
+title: Ajouter une carte à C-CURE (nouveau)
+description: Décrit la fonctionnalité Ajouter une carte à C-CURE, qui synchronise les cartes enrôlées dans Device Hub vers les credentials C-CURE.
+keywords:
+  - Ajouter une carte à C-CURE
+  - Identifiants
+  - Synchronisation des cartes
+---
+
+Ajouter une carte à C-CURE est une fonctionnalité de connecteur qui synchronise les cartes enrôlées dans Device Hub vers C-CURE 9000 en tant que credentials sur la même fiche de personnel. Elle complète la synchronisation unidirectionnelle existante (personnel/credentials de C-CURE vers Device Hub).
+
+## Fonctionnement
+
+- **Créer** : Lorsqu’un opérateur ajoute une carte dans Device Hub pour un utilisateur de personnel C-CURE, le connecteur crée un credential correspondant dans C-CURE.
+
+- **Mettre à jour** : Si le numéro de carte ou le code de site change dans Device Hub, le credential C-CURE associé est mis à jour.
+
+- **Supprimer** : Si la carte Device Hub est supprimée, le connecteur supprime le credential C-CURE associé.
+
+- **Aucune carte Device Hub en double** : Les credentials créés par cette fonctionnalité ne sont pas réécrits dans l’ingress Device Hub (`acm_cards`) ; l’enrôlement d’origine dans Device Hub reste donc la source de vérité pour cette carte.
+
+## Processus opérateur
+
+1. Créez et enregistrez la fiche de personnel dans C-CURE 9000 Admin Workstation (obligatoire avant que les credentials de Device Hub soient disponibles).
+
+2. Ouvrez la fiche de personnel, définissez **Current View** sur **Device Hub View**, puis ouvrez l’onglet **Suprema Device Hub**.
+
+3. Connectez-vous à Device Hub si vous y êtes invité, puis enrôlez la carte dans l’interface des credentials de Device Hub.
+
+4. Attendez l’intervalle d’interrogation du connecteur (par défaut **5 secondes**). Le connecteur lit la modification de carte Device Hub et crée ou met à jour le credential C-CURE.
+
+5. Actualisez ou rouvrez la fiche de personnel dans C-CURE pour confirmer que le credential apparaît dans la liste des cartes/credentials du personnel.
+
+:::info
+
+**Prérequis** : La fiche de personnel doit déjà exister dans C-CURE et être liée à Device Hub (`usr_ccure{personnelId}`). Les cartes des utilisateurs qui n’existent pas dans C-CURE sont ignorées.
+
+:::
+
+## Quand la fonctionnalité est activée
+
+Les versions actuelles de l’installeur activent automatiquement Ajouter une carte à C-CURE. Confirmez ces paramètres dans `ccureSDKConnector.exe.config` (généralement sous `C:\Program Files\Suprema Device Hub\CcureSDKConnector\`) :
+
+<Table>
+<Thead>
+<Row>
+<Th>Paramètre</Th>
+<Th>Valeur typique</Th>
+<Th>Objectif</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>`BiosyncCardsToCcureEnabled`</Td>
+<Td>`true`</Td>
+<Td>Activer la synchronisation des cartes Device Hub vers les credentials C-CURE</Td>
+</Row>
+<Row>
+<Td>`BiosyncDbCanonicalCards`</Td>
+<Td>`cards`</Td>
+<Td>Base de données canonique des cartes Device Hub (lue par le connecteur)</Td>
+</Row>
+<Row>
+<Td>`BiosyncCardsToCcurePollSeconds`</Td>
+<Td>`5`</Td>
+<Td>Fréquence à laquelle le connecteur vérifie les modifications de cartes</Td>
+</Row>
+<Row>
+<Td>`CcureOperatorName` / `CcureOperatorPassword`</Td>
+<Td>(défini lors de l’installation)</Td>
+<Td>Identifiants opérateur C-CURE requis pour la création/la mise à jour de credentials</Td>
+</Row>
+</Tbody>
+</Table>
+
+Après modification de la configuration, redémarrez le service Windows **CcureSDKConnector**.
+
+## Comment vérifier
+
+- Au démarrage du connecteur, la console ou le journal doit inclure des lignes telles que `[config] Cards-to-C-CURE enabled` et `[cards-to-ccure] Poll timer armed.`
+
+- Lorsqu’une carte est importée, recherchez `[cards-to-ccure] Created C-CURE credential ...` (ou Updated / Deleted) dans le journal du connecteur.
+
+- Dans C-CURE Admin, ouvrez le même dossier du personnel et confirmez que le numéro de carte « Credential card number » correspond à l’enrôlement Device Hub.
+
+:::info
+
+Les champs de carte C-CURE dans Admin ne sont toujours pas utilisés pour transmettre des cartes vers Device Hub. Enrôlez ou modifiez toujours les cartes Device Hub dans l’interface utilisateur de Device Hub ; Add Card to C-CURE n’écrit les cartes Device Hub que dans C-CURE. Des exemples de types de carte pour ce site figurent dans [Exemples de types de carte](ug-card-type-examples).
+
+:::

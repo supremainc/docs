@@ -1,0 +1,518 @@
+---
+id: user-management-user-list
+title: Manager les utilisateurs
+description: Gérez efficacement les utilisateurs enregistrés dans BioStar Air. Vous pouvez gérer l’ensemble des utilisateurs de votre organisation grâce à des fonctionnalités telles que l’affichage des listes d’utilisateurs, le filtrage, la modification des informations, l’attribution de groupes et de niveaux d’accès, l’émission d’identifiants, l’exécution d’opérations par lot et la génération de rapports.
+keywords:
+  - BioStar Air
+  - gestion des utilisateurs
+  - liste d’utilisateurs
+  - identifiants
+  - niveau d’accès
+  - groupe d'utilisateurs
+  - rapport
+---
+
+La liste des utilisateurs est un outil de gestion essentiel pour les administrateurs chargés du contrôle d’accès au sein d’une organisation. Vous pouvez effectuer toutes les tâches de gestion des utilisateurs, notamment la gestion de l’organisation via le regroupement des utilisateurs, la réponse immédiate aux arrivées et aux départs d’employés grâce à l’activation/la suspension en temps réel, la gestion intégrée de divers identifiants, le renforcement de la sécurité grâce au suivi des périodes de validité, ainsi que la préparation des rapports et des audits au moyen du filtrage et de la génération de rapports.
+
+## Afficher la liste des utilisateurs
+
+La liste d’utilisateurs affiche en un coup d’œil tous les utilisateurs enregistrés dans BioStar Air. Consultez les informations de chaque utilisateur et utilisez les fonctionnalités de filtrage et de tri pour trouver rapidement des utilisateurs. Modifiez, supprimez et attribuez des groupes aux utilisateurs directement depuis la liste d’utilisateurs.
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+Cliquez sur <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_submenu" product="air" /> dans la barre latérale gauche. 
+
+<Image src='/img/air/bsair-user-list-overview.png' />
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--40'>
+
+<Image src='/img/air/bsair-app-mng-user.png' className='none' />
+
+</Column>
+<Column className='padding--l40'>
+
+Utilisez la fonctionnalité de gestion des utilisateurs dans l’application BioStar Air.
+
+1. Lancez **BioStar Air** sur votre appareil mobile.
+
+2. Appuyez sur <Cmd sid='site_setting_tab_management' product='air' /> dans la barre de navigation inférieure.
+
+3. Appuyez sur <Cmd sid="user_submenu" product="air" />.
+
+Une liste d’utilisateurs s’affiche. Ajoutez de nouveaux utilisateurs ou modifiez les informations des utilisateurs existants.
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>
+
+### Informations sur l’utilisateur
+
+Le tableau de la liste des utilisateurs fournit les informations suivantes.
+
+* <Cmd sid="user_table_column8" product="air" />: Indique si l’utilisateur est un utilisateur régulier ou temporaire. Pour plus d’informations sur les utilisateurs réguliers et temporaires, consultez <DocLink docId='platform/biostar_air/user-card-types' />.
+
+* <Cmd sid="user_table_column1" product="air" /> : Nom de l’utilisateur.
+
+* <Cmd sid="user_info_id" product="air" /> : ID unique de l’utilisateur.
+
+* <Cmd sid="user_table_column2" product="air" />: Affiche les identifiants émis à l’utilisateur. Pour plus d’informations sur les types d’identifiants, consultez <DocLink docId='platform/biostar_air/user-card-types' />.
+
+* <Cmd sid="user_table_column3" product="air" /> : Période de validité des identifiants délivrés à l’utilisateur.
+
+* <Cmd sid="user_table_column4" product="air" /> : Indique si l’utilisateur est actif ou inactif.
+
+* <Cmd sid="user_table_column5" product="air" />: Le groupe auquel l’utilisateur appartient. Pour plus d’informations sur les groupes d’utilisateurs, consultez <DocLink docId='platform/biostar_air/managing-user-groups' />.
+
+* <Cmd sid="user_table_column6" product="air" />: Le niveau d’accès attribué à l’utilisateur. Pour plus d’informations sur les niveaux d’accès, consultez <DocLink docId='platform/biostar_air/manage-access-level' />.
+
+* <Cmd sid="user_table_column7" product="air" />: Les autorisations de l’utilisateur pour les étages auxquels il peut accéder. Pour plus d’informations sur les niveaux d’étage, consultez <DocLink docId='platform/biostar_air/manage-floor-level' />.
+
+### Filtre {/* #userFiltering */}
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+Utilisez la fonction de filtrage dans l’en-tête supérieur de la liste des utilisateurs. Cliquez sur <IcAirFilter title='Filter' /> dans l’en-tête pour définir les conditions souhaitées.
+
+<Image src='/img/air/bsair-user-list-user-filtering.png' />
+
+:::info
+
+Cliquez sur <IcAirFilterReset title='Clear Filters' /> en haut de la liste d’utilisateurs pour effacer les filtres appliqués.
+
+:::
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+Dans l’application mobile, vous pouvez filtrer et afficher les utilisateurs dans la liste d’utilisateurs selon les critères souhaités. Appuyez sur <Cmd sid='logs_filters_action_btn' product='air' /> en haut à droite de la liste d’utilisateurs. Filtrez les utilisateurs selon les critères suivants :
+
+<Image src='/img/air/bsair-app-mng-user-filter.png' className='none' width='60%' />
+
+* <Cmd sid='user_table_column8' product='air' /> : Filtre par type d’utilisateur (régulier ou temporaire).
+
+* <Cmd sid='user_table_column2' product='air' /> : Filtre par type d’identifiant.
+
+* <Cmd sid='user_table_column4' product='air' /> : Filtre par statut d’activation.
+
+* <Cmd sid='user_table_column5' product='air' /> : Filtre par groupe d’utilisateurs.
+
+</TabItem>
+</Tabs>
+
+### Fonctionnalités supplémentaires {/* #additionalFunctions */}
+
+Les fonctionnalités disponibles en haut de la liste des utilisateurs sont les suivantes.
+
+* <IcAirGroup width='24px' height='24px' title='Manage Groups' />: Attribuez, supprimez ou déplacez les utilisateurs sélectionnés vers un groupe. Pour plus d’informations, consultez <DocLink inner='#manageUserGroups' />.
+
+* <IcAirLock width='24px' height='24px' title='Set Access' /> : Modifiez le niveau d’accès des utilisateurs sélectionnés. Pour plus d’informations sur les niveaux d’accès, consultez <DocLink docId='platform/biostar_air/manage-access-level' />.
+
+  <Image src='/img/air/bsair-user-list-tool-aclevel.png' />
+
+* <IcAirMtag width='24px' height='24px' title='Mobile Consecutive Tag' /> : Permet aux utilisateurs sélectionnés de badger des cartes mobiles de manière consécutive, sans temps d’attente. L’application Suprema Pass prend en charge cette fonctionnalité à partir de la version 2.9.0.
+   <Image src='/img/air/bsair-user-list-tool-mobile-tag.png' />
+
+* <IcAirUtemplate width='24px' height='24px' title='User Template' /> : Appliquez un modèle d’utilisateur aux utilisateurs sélectionnés. Ajoutez toute autre information nécessaire en plus des informations utilisateur par défaut.
+
+  <Image src='/img/air/bsair-user-list-user-template.png' width='43%' />
+
+* <IcAirDown width='24px' height='24px' title='Download' /> : Exportez les informations des utilisateurs sélectionnés vers un fichier PDF ou CSV.
+
+* <IcAirUpface width='24px' height='24px' title='Image Upload' /> : Téléversez des images utilisateur en lot. Le nom de chaque fichier image à téléverser doit correspondre à l’ID de l’utilisateur.
+
+   Par exemple, le fichier 601.jpg correspond à l’ID utilisateur 601.
+
+   :::note
+
+   **Exigences relatives au format de fichier**
+
+  * Formats pris en charge : *.jpg*, *.jpeg*, *.png*
+
+  * Limite de taille de fichier : **1 Mo** par image
+
+   :::
+
+* <IcAirFaceLink width='26px' height='26px' title='Send Face Registration Link' />: Envoyez un lien d’enrôlement du visage aux utilisateurs sélectionnés par e-mail ou message texte. Lorsqu’un utilisateur clique sur le lien et enrôle son visage sur la page web, il obtient l’accès via l’authentification faciale.
+
+   :::note
+
+   Le lien ne peut pas être envoyé aux utilisateurs sans adresse e-mail ou numéro de téléphone enregistré.
+
+   :::
+
+* <IcAirOver width='26px' height='26px' title='Release Override' />: Si vous modifiez manuellement, en local, les informations d’un utilisateur synchronisé via SCIM, son statut passe à <Cmd sid='sso_scim.identity_source.override' product='air' />. Annulez les modifications locales pour revenir au statut géré par SCIM. Pour plus d’informations, consultez <DocLink docId='platform/biostar_air/site-sso-scim-settings' />.
+
+  <Image src='/img/air/bsair-user-list-with-idp-override.png' />
+
+* <IcAirFilterReset width='26px' height='26px' title='Clear Filters' />: Efface tous les filtres appliqués à la liste d’utilisateurs. Cette fonctionnalité n’est disponible que lorsque des filtres sont appliqués. Pour plus d’informations sur l’application de filtres, consultez <DocLink inner='#userFiltering' />.
+
+* <IcAirReport width='26px' height='26px' title='Report' />: Configurez des rapports utilisateur. Une fois le rapport généré, il est envoyé à l’adresse e-mail de l’administrateur. Pour plus d’informations sur la configuration des rapports, consultez <DocLink inner='#userReport' />.
+
+* <IcAirMask width='24px' height='24px' title='Apply Masking' />: Masquez (`***`) des informations telles que les noms et les identifiants dans la liste d’utilisateurs afin de protéger la confidentialité. Cette fonctionnalité est utile dans les environnements exigeant la confidentialité. Sélectionnez le bouton à bascule pour activer cette fonctionnalité, puis cliquez sur <Cmd sid='save_btn' product='air' />.
+
+  <Image src='/img/air/bsair-user-list-user-masking.png' />
+
+## Modifier les informations de l’utilisateur {/* #editUserDetails */}
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+Suivez ces étapes pour modifier les détails d’un utilisateur ou changer ses identifiants d’accès.
+
+1. Cliquez sur <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur l’utilisateur à modifier dans la liste.
+
+   <Image src='/img/air/bsair-user-list.png' />
+
+3. Cliquez sur <IcAirEdit /> en haut à droite des détails de l’utilisateur.
+
+   <Image src='/img/air/bsair-user-details.png' />
+
+4. Modifiez les détails requis lorsque la fenêtre <Cmd sid="user_edit_header" product="air" /> s’affiche.
+
+   <Image src='/img/air/bsair-user-details-edit-info.png' />
+
+5. Après la modification, cliquez sur <Cmd sid="save_btn" product="air" /> en bas à droite.
+
+</TabItem>
+
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--40'>
+
+<Image src='/img/air/bsair-app-mng-user-edit.png' />
+
+</Column>
+<Column className='padding--l40'>
+
+Pour modifier les informations d’un utilisateur dans l’application mobile, procédez comme suit.
+
+1. Appuyez sur l’utilisateur à modifier dans la liste des utilisateurs. 
+
+2. Appuyez sur <IcAirEdit /> en haut à droite. 
+
+3. Modifiez les informations nécessaires sur l’écran <Cmd sid='user_edit_header' product='air' />.
+
+4. Pour enregistrer les modifications, appuyez sur <Cmd sid='save_btn' product='air' />.
+
+   Utilisez <Cmd sid='add_user_card_activate_btn' product='air' /> pour délivrer des identifiants d’accès.
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>
+
+:::info
+
+Pour en savoir plus sur les informations utilisateur, consultez <DocLink docId='platform/biostar_air/adding-individual-users' />.
+
+:::
+
+## Gérer les groupes d’utilisateurs {/* #manageUserGroups */}
+
+Affectez des utilisateurs à un groupe d’utilisateurs, déplacez-les vers un autre groupe ou retirez-les d’un groupe. Pour plus d’informations sur la création et la gestion des groupes d’utilisateurs, consultez <DocLink docId='platform/biostar_air/managing-user-groups' />.
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+### Affecter des utilisateurs à un groupe {/* #assigning-users-to-a-group */}
+
+Après avoir créé un groupe d’utilisateurs, vous pouvez ajouter des utilisateurs au groupe depuis la liste des utilisateurs.
+
+1. Cliquez sur <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur la case à cocher à côté des utilisateurs à affecter au groupe dans la liste des utilisateurs.
+
+3. Cliquez sur <IcAirGroup title='Manage Groups' /> en haut à gauche de la liste des utilisateurs.
+
+   <Image src='/img/air/bsair-user-group-assign.png' />
+
+4. Lorsque la fenêtre <Cmd sid='manage_user_groups_header' product='air' /> s’affiche, sélectionnez le groupe parent ou le sous-groupe auquel affecter les utilisateurs.
+
+   <Image src='/img/air/bsair-user-group-assign-popup.png' width='50%' />
+
+5. Cliquez sur <Cmd sid='manage_grops_ok_btn' product='air' /> pour enregistrer les paramètres du groupe.
+
+Vérifiez que les utilisateurs sont affectés au nouveau groupe dans la colonne <Cmd sid='user_table_column5' product='air' /> de la liste des utilisateurs.
+
+<Image src='/img/air/bsair-user-group-assign-result.png' />
+
+Retournez à <Cmd sid='user_groups_submenu' product='air' /> pour vérifier que la colonne <Cmd sid='user_groups_table_col2' product='air' /> du groupe est mise à jour.
+
+### Retirer des utilisateurs d’un groupe ou les déplacer entre des groupes {/* #disableGroup */}
+
+Vous pouvez retirer des utilisateurs d’un groupe d’utilisateurs ou les déplacer vers un autre groupe.
+
+1. Cliquez sur <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur la case à cocher à côté des utilisateurs à retirer d’un groupe ou à déplacer d’un groupe à l’autre dans la liste des utilisateurs.
+
+   :::note
+
+   Lorsque vous déplacez des utilisateurs, sélectionnez d’abord des utilisateurs du même groupe, puis continuez.
+
+   :::
+
+3. Cliquez sur <IcAirGroup /> en haut à gauche de la liste des utilisateurs.
+
+4. Lorsque la fenêtre <Cmd sid='manage_user_groups_header' product='air' /> s’affiche, effectuez l’une des actions suivantes :
+
+   * Pour retirer des utilisateurs du groupe, décochez la case du groupe sélectionné.
+
+   * Pour déplacer des utilisateurs vers un autre groupe, cochez la case du groupe actuel, puis choisissez le groupe cible.
+
+5. Cliquez sur <Cmd sid='manage_grops_ok_btn' product='air' /> pour enregistrer les paramètres du groupe.
+
+Vérifiez les modifications du groupe dans la colonne <Cmd sid='user_table_column5' product='air' /> de la liste des utilisateurs.
+
+</TabItem>
+
+<TabItem value='mobile' label='Mobile'>
+
+Vous pouvez gérer les groupes d’utilisateurs dans l’application mobile. Appuyez sur <IcAirGroup /> en haut de la liste des utilisateurs. La liste des groupes d’utilisateurs s’affiche.
+
+<Image src='/img/air/bsair-app-mng-user-group.png' className='none' width='60%' />
+
+* Pour afficher les utilisateurs d’un groupe, appuyez sur <IcBw /> à droite du groupe souhaité.
+
+* Pour ajouter un nouveau groupe, appuyez sur <IcAdd title='Add' /> en haut à droite.
+
+* Pour modifier le nom d’un groupe, appuyez longuement sur le groupe à modifier et touchez <IcAirEdit title='Edit' /> en bas.
+
+* Pour supprimer un groupe, appuyez longuement sur le groupe à supprimer et touchez <IcAirRemove title='Remove' /> en bas. Sélectionnez un ou plusieurs groupes pour les supprimer.
+
+:::info
+
+Pour plus d’informations sur la gestion des groupes d’utilisateurs, consultez <DocLink docId='platform/biostar_air/managing-user-groups' />.
+
+:::
+
+</TabItem>
+</Tabs>
+
+## Gérer le statut des utilisateurs {/* #manageUserStatus */}
+
+Activez ou suspendez les autorisations d’accès d’un utilisateur. Vous pouvez également réémettre des identifiants.
+
+:::info
+
+Lorsqu’un administrateur réémet les identifiants d’un utilisateur dans BioStar Air, les identifiants mobiles, codes QR et LinkPass précédemment émis sont révoqués et remplacés. L’utilisateur recevra un e-mail ou un SMS, selon les paramètres du site, contenant un lien vers les identifiants mis à jour. L’utilisateur doit suivre le lien pour télécharger le nouvel identifiant mobile dans l’application Suprema Pass ou accéder au nouveau code QR ou LinkPass. Les tentatives d’accès à l’aide d’identifiants mobiles, de codes QR ou de LinkPass révoqués échoueront.
+
+:::
+
+### Utilisateur individuel
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+1. Cliquez sur <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur l’utilisateur dont vous souhaitez modifier le statut.
+
+3. Sélectionnez l’action souhaitée en haut des détails de l’utilisateur.
+
+<Image src='/img/air/bsair-user-details-manage-status.png' />
+
+* <IcAirActive width="24px" height="24px" title="Activate" />: Activez les autorisations d’accès de l’utilisateur. Utilisez cette fonctionnalité pour l’activation initiale des nouveaux utilisateurs ou la réactivation des utilisateurs suspendus.
+
+* <IcAirReissue width="24px" height="24px" title="Reissue" />: Réémettre les identifiants. Utilisez cette fonctionnalité lorsque les identifiants de l’utilisateur ont expiré ou ne sont pas disponibles.
+
+* <IcAirSuspend width="24px" height="24px" title="Suspend" />: Bloquer l’accès de l’utilisateur. Utilisez cette fonctionnalité lorsque l’utilisateur est actif.
+
+</TabItem>
+
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--40'>
+
+<Image src='/img/air/bsair-app-mng-user-action.png' />
+
+</Column>
+<Column className='padding--l40'>
+
+Dans l’application mobile, touchez un utilisateur dans la liste. Sur l’écran <Cmd sid='user_detail' product='air' />, touchez <span className='rect green'><IcAirMore /></span>. Le menu **Actions utilisateur** s’affiche.
+
+* <Cmd sid='user_activate_action' product='air' /> / <Cmd sid='after_suspend_user_reactivate_action' product='air' />: Activez les autorisations d’accès de l’utilisateur. Utilisez cette fonctionnalité pour l’activation initiale des nouveaux utilisateurs ou la réactivation des utilisateurs suspendus.
+
+* <Cmd sid='user_reactivate_action' product='air' />: Réémet les identifiants de l’utilisateur.
+
+* <Cmd sid='suspend_action' product='air' />: Désactive temporairement l’utilisateur. Les utilisateurs suspendus se voient refuser l’accès.
+
+* <Cmd sid='delete_action' product='air' />: Supprime l’utilisateur du système.
+
+:::info
+
+L’option <Cmd sid='after_suspend_user_reactivate_action' product='air' /> apparaît uniquement pour les utilisateurs suspendus.
+
+:::
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>
+
+### Actions par lot
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+1. Cliquez sur <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cochez la case de chaque utilisateur dont vous souhaitez modifier le statut. Vous pouvez sélectionner un ou plusieurs utilisateurs.
+
+3. Cliquez sur <IcAirMore /> en haut à gauche de l’écran, puis sélectionnez l’action souhaitée dans le menu contextuel.
+
+<Image src='/img/air/bsair-user-list-multi-user-batch-action.png' />
+
+* <Cmd sid='user_activate_action' product='air' /> / <Cmd sid='after_suspend_user_reactivate_action' product='air' />: Activez les autorisations d’accès de l’utilisateur. Utilisez cette fonctionnalité pour l’activation initiale des nouveaux utilisateurs ou la réactivation des utilisateurs suspendus.
+
+* <Cmd sid="user_reactivate_action" product="air" />: Réémettre les identifiants. Utilisez cette fonctionnalité lorsque les identifiants de l’utilisateur ont expiré ou ne sont pas disponibles.
+
+* <Cmd sid="suspend_action" product="air" />: Bloquer l’accès de l’utilisateur. Utilisez cette fonctionnalité lorsque l’utilisateur est actif.
+
+</TabItem>
+
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--40'>
+
+<Image src='/img/air/bsair-app-mng-user-bulk-action.png' />
+
+</Column>
+<Column className='padding--l40'>
+
+Dans l’application mobile, appuyez longuement sur un utilisateur dans la liste des utilisateurs pour modifier son statut. Sélectionnez tous les autres utilisateurs dont vous souhaitez modifier le statut. Touchez l’action souhaitée dans le menu **Actions utilisateur** en bas de l’écran.
+
+* <Cmd sid='user_activate_action' product='air' /> / <Cmd sid='after_suspend_user_reactivate_action' product='air' />: Activez les autorisations d’accès de l’utilisateur. Utilisez cette fonctionnalité pour l’activation initiale des nouveaux utilisateurs ou la réactivation des utilisateurs suspendus.
+
+* <Cmd sid='user_reactivate_action' product='air' />: Réémet les identifiants de l’utilisateur.
+
+* <Cmd sid='suspend_action' product='air' />: Désactive temporairement l’utilisateur. Les utilisateurs suspendus se voient refuser l’accès.
+
+* <Cmd sid='delete_action' product='air' />: Supprime l’utilisateur du système.
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>
+
+:::info
+
+L’option <Cmd sid='after_suspend_user_reactivate_action' product='air' /> apparaît uniquement pour les utilisateurs suspendus.
+
+:::
+
+## Envoyer le lien d’enrôlement du visage {/* #sendFaceRegistrationLink */}
+
+Envoyez un lien d’enrôlement du visage aux utilisateurs existants par e-mail ou par message texte afin qu’ils puissent enrôler leur visage. Lorsqu’un utilisateur clique sur le lien et enrôle son visage sur la page web, l’accès lui est accordé via l’authentification faciale.
+
+:::info
+
+Le lien ne peut pas être envoyé aux utilisateurs sans adresse e-mail ou numéro de téléphone enregistré.
+
+:::
+
+### Utilisateur individuel
+
+1. Cliquez sur <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur l’utilisateur auquel envoyer le lien d’enrôlement du visage.
+
+3. Cliquez sur <IcAirFaceLink title='Send Face Registration Link' /> en haut à droite des détails de l’utilisateur.
+
+   <Image src='/img/air/bsair-user-details-send-enroll-link.png' />
+
+4. Lorsqu’un message contextuel s’affiche, cliquez sur <Cmd sid='btn_yes' product='air' />.
+
+### Actions par lot
+
+1. Cliquez sur <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cochez les cases des utilisateurs dans la liste pour envoyer le lien d’enrôlement du visage. Vous pouvez sélectionner un ou plusieurs utilisateurs.
+
+3. Cliquez sur <IcAirFaceLink title='Send Face Registration Link' /> en haut à gauche de l’écran.
+
+   <Image src='/img/air/bsair-user-batch-send-enroll-link.png' />
+
+4. Lorsqu’un message contextuel s’affiche, cliquez sur <Cmd sid='btn_yes' product='air' />.
+
+## Supprimer des utilisateurs {/* #deleteUser */}
+
+:::caution
+
+Les utilisateurs supprimés ne peuvent pas être restaurés. Veillez à vérifier avant de supprimer.
+
+:::
+
+### Utilisateur individuel {/* #deleteSingleUser */}
+
+1. Cliquez sur <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur l’utilisateur à supprimer dans la liste.
+
+   <Image src='/img/air/bsair-user-list.png' />
+
+3. Cliquez sur <span className="air-remove"><IcAirRemove /></span> dans les détails de l’utilisateur.
+
+   <Image src='/img/air/bsair-user-details-remove.png' />
+
+4. Lorsqu’un message d’avertissement s’affiche, cliquez sur <Cmd sid='delete_user_yes_btn' product='air' />.
+
+### Supprimer des utilisateurs par lot {/* #deleteMultipleUsers */}
+
+1. Cliquez sur <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cochez la case de chaque utilisateur à supprimer dans la liste. Vous pouvez sélectionner un ou plusieurs utilisateurs.
+
+   <Image src='/img/air/bsair-user-list-multi-select.png' />
+
+3. Cliquez sur <IcAirMore /> → <Cmd sid="delete_action" product="air" /> en haut à gauche de l’écran.
+
+   <Image src='/img/air/bsair-user-list-multi-select-remove-opt.png' />
+
+4. Lorsqu’un message d’avertissement s’affiche, cliquez sur <Cmd sid='delete_user_yes_btn' product='air' />.
+
+## Créer un rapport utilisateur {/* #userReport */}
+
+Créez un rapport sur les utilisateurs et envoyez-le à l’adresse e-mail de l’administrateur. 
+
+1. Cliquez sur <IcAirReport /> en haut de la liste des utilisateurs.
+
+2. Lorsque la fenêtre <Cmd sid="report_popup_title" product="air" /> s’affiche, saisissez un nom de rapport.
+
+   <Image src='/img/air/bsair-user-report-setting.png' />
+
+3. Pour chaque option de filtre, sélectionnez les données à inclure dans le rapport.
+
+4. Cliquez sur <Cmd sid="report_form_text_add" product="air" /> pour enregistrer le rapport.
+
+5. Un <Cmd sid="report_form_text_title" product="air" /> est créé et un lien de téléchargement est envoyé à l’adresse e-mail de l’administrateur.
+
+<Image src='/img/air/bsair-user-report-setting-list.png' />
+
+:::info
+
+Dans <Cmd sid="report_form_text_title" product="air" />, recherchez, modifiez, téléchargez ou supprimez les rapports générés.
+
+:::
+
+## Rechercher des utilisateurs {/* #searchUsers */}
+
+Utilisez le champ de recherche en haut à droite de la liste des utilisateurs pour trouver rapidement des utilisateurs. Recherchez-les par nom d’utilisateur, identifiant ou numéro de téléphone.
+
+<Image src='/img/air/bsair-user-list-search.png' />

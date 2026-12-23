@@ -8,6 +8,7 @@ export const LOCALE_MAP = {
   en: 'en-US',
   ja: 'ja-JP',
   es: 'es-419',
+  fr: 'fr-FR'
 };
 
 export function getInLanguage(locale) {

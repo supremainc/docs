@@ -1,0 +1,138 @@
+---
+id: protect-database-data
+title: Base de données et protection des données
+description: Explique comment protéger les informations sensibles stockées dans la base de données BioStar X grâce au chiffrement, aux contrôles d’accès et à la journalisation d’audit.
+---
+
+BioStar X requiert une base de données pour stocker des informations sensibles telles que les identifiants utilisateur, les journaux d’accès et les données de configuration. Selon le déploiement, vous pouvez utiliser **MariaDB** (11.4) ou **Microsoft SQL Server**.
+
+## Renforcer l’authentification et le contrôle d’accès
+
+* Exigez une authentification pour toutes les connexions à la base de données.
+
+* Utilisez des comptes de base de données dédiés pour BioStar X, et non des comptes partagés ou par défaut.
+
+* Attribuez le rôle de moindre privilège nécessaire (lecture/écriture pour les données applicatives, aucune modification du schéma).
+
+* Auditez régulièrement les comptes de base de données afin d’identifier les utilisateurs inutilisés ou disposant de privilèges excessifs.
+
+* Supprimez les entrées d’utilisateurs de la base de données inutilisées ou obsolètes, en particulier après des changements d’adresse IP ou d’infrastructure.
+
+:::caution
+
+N’autorisez jamais BioStar X à se connecter en utilisant `sa` ou des comptes superutilisateur équivalents.
+
+:::
+
+## Chiffrer les données en transit
+
+### MariaDB
+
+```ini title='my.cnf'
+[mysqld]
+require_secure_transport=ON
+ssl_cert=/etc/mysql/server-cert.pem
+ssl_key=/etc/mysql/server-key.pem
+ssl_ca=/etc/mysql/ca-cert.pem
+```
+
+**Vérifiez** :
+
+```sql title='SQL'
+SHOW VARIABLES LIKE '%ssl%';
+```
+
+### SQL Server
+
+1. Ouvrez **SQL Server Configuration Manager**.
+
+2. Accédez à **SQL Server Network Configuration** → **Protocols for MSSQLSERVER**.
+
+3. Activez **Force Encryption**.
+
+4. Installez un certificat approuvé sur le serveur.
+
+## Chiffrer les données au repos
+
+### MariaDB
+
+* Activez le plugin `file_key_management` pour le chiffrement au repos.
+
+* Définissez les clés de chiffrement dans un fichier de clés sécurisé.
+
+* Appliquez le chiffrement table par table si le TDE complet n’est pas disponible.
+
+:::caution
+
+Léger impact sur les performances (généralement 3–5 %). Si vous déplacez/restaurez la base de données sur un autre serveur, vous aurez besoin du certificat et des clés. La fonction de restauration de BioStar X ne prend pas en charge les sauvegardes chiffrées — cela devra être effectué manuellement.
+
+:::
+
+### TDE de SQL Server
+
+```sql title='SQL'
+CREATE MASTER KEY ENCRYPTION BY PASSWORD = 'StrongP@ssw0rd!';
+CREATE CERTIFICATE MyServerCert WITH SUBJECT = 'BioStarX';
+CREATE DATABASE ENCRYPTION KEY WITH ALGORITHM = AES_256 ENCRYPTION BY SERVER CERTIFICATE MyServerCert;
+ALTER DATABASE biostarx_ac SET ENCRYPTION ON;
+```
+
+## Activer l’audit de la base de données {#enableDatabaseAudit}
+
+### MariaDB
+
+```sql title='SQL'
+INSTALL SONAME 'server_audit';
+SET GLOBAL server_audit_logging=ON;
+SET GLOBAL server_audit_events='CONNECT,QUERY_DML,QUERY_DDL';
+```
+
+### SQL Server
+
+```sql title='SQL'
+CREATE SERVER AUDIT BioStarX_Audit TO FILE (FILEPATH = 'C:\AuditLogs\');
+CREATE SERVER AUDIT SPECIFICATION BioStarX_Spec FOR SERVER AUDIT BioStarX_Audit ADD (FAILED_LOGIN_GROUP);
+ALTER SERVER AUDIT BioStarX_Audit WITH (STATE = ON);
+```
+
+## Sauvegarde et stockage sécurisé
+
+* Effectuez régulièrement des sauvegardes chiffrées de la base de données BioStar X.
+
+* Stockez les sauvegardes sur un serveur sécurisé distinct, et non sur le même hôte.
+
+* Testez périodiquement la restauration des sauvegardes.
+
+* Stockez les sauvegardes sur des volumes chiffrés avec BitLocker.
+
+### MariaDB
+
+```bash title='Bash'
+mariadb-dump --all-databases --ssl --result-file=/secure/backups/biostarx.sql
+gpg -c /secure/backups/biostarx.sql
+```
+
+:::caution
+
+La fonction de sauvegarde de BioStar X (manuelle ou planifiée) n’est pas chiffrée. La fonction de restauration de BioStar X ne prend pas en charge les sauvegardes chiffrées.
+
+:::
+
+### SQL Server
+
+```sql title='SQL'
+BACKUP DATABASE biostarx_db TO DISK = 'D:\backups\biostarx_db.bak' 
+WITH ENCRYPTION (ALGORITHM = AES_256, SERVER CERTIFICATE = MyServerCert);
+```
+
+## Restreindre l’accès à distance
+
+### MariaDB
+
+```ini title='my.cnf'
+bind-address=127.0.0.1
+```
+
+### SQL Server
+
+Configurez des règles de pare-feu pour n’autoriser les connexions que depuis le serveur applicatif BioStar X.

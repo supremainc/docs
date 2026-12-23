@@ -1,0 +1,122 @@
+---
+id: network-firewall
+title: Réseau et pare-feu
+description: Explique comment réduire la surface d’attaque et empêcher l’accès non autorisé au serveur BioStar X grâce au pare-feu Microsoft Defender et à la segmentation réseau.
+---
+
+La sécurisation du périmètre réseau et des paramètres de pare-feu sur l’hôte est essentielle pour protéger BioStar X contre les accès non autorisés et les déplacements latéraux au sein du réseau. Étant donné que BioStar X peut exposer des services via HTTPS, REST, gRPC, WebSockets et Thrift, il est important de contrôler strictement les connexions entrantes et sortantes.
+
+## Activer et configurer le pare-feu Microsoft Defender
+
+Un pare-feu correctement configuré garantit que seul le trafic explicitement autorisé atteint BioStar X, ce qui réduit considérablement la surface d’attaque.
+
+### Ports réseau par défaut de BioStar X
+
+| Service | Objectif | Port(s) par défaut |
+| --- | --- | --- |
+| Service Web principal de BioStar X | HTTPS / interface Web | 5002 |
+| ^ | Thrift RPC | 9310 |
+| Service principal de BioStar X | WebSocket | 9002 |
+| ^ | FastCGI | 9000 |
+| ^ | API | 9010 |
+| ^ | RPC | 51218 |
+| Service de passerelle unifiée | HTTPS | 443 |
+| Service de coordination | Communication client | 21810 |
+| Serveur principal | Serveur TCP | 51212 |
+| ^ | Serveur SSL | 51213 |
+| ^ | gRPC | 51219 |
+| Service de cache | Client | 10800 |
+| ^ | Communication | 47500 |
+| ^ | Découverte | 47100 |
+
+:::info
+
+Lorsque Multi Communications Server est déployé, il utilise les mêmes ports de communication que Main Server (`51212`, `51219`). Les administrateurs doivent s’assurer que ces ports sont accessibles entre Multi Communications Server et Main Server, conformément à la topologie de déploiement.
+
+:::
+
+### Étape par étape
+
+1. Ouvrez **Pare-feu Windows Defender avec fonctions avancées de sécurité** (`wf.msc`).
+
+2. Accédez à **Règles de trafic entrant** et supprimez ou désactivez les règles non requises.
+
+3. Créez des règles d’autorisation explicites pour :
+
+   * **Unified Gateway HTTPS (`443`)** : externe/public si nécessaire.
+
+   * **Core Web Service HTTPS (`5002`)** : mais idéalement via un proxy sur 443.
+
+   * Ports internes uniquement (gRPC `51219`, Cache `10800`/`47500`/`47100`, Coordinator `21810`, Thrift `9310`) : autorisez uniquement depuis localhost ou des sous-réseaux de confiance.
+
+4. Définissez tout autre trafic entrant sur **Bloquer**.
+
+5. Accédez à **Règles de trafic sortant** et restreignez-les aux points de terminaison de confiance connus.
+
+:::caution
+
+Évitez les règles générales « Allow All ». La modification des ports par défaut apporte un faible bénéfice d’obscurcissement, mais ne remplace pas l’application des règles du pare-feu.
+
+:::
+
+## Limiter l’accès à distance
+
+* Restreignez le **Bureau à distance** (RDP) aux seuls administrateurs autorisés.
+
+* Si RDP est requis : utilisez NLA, placez le serveur derrière un VPN ou un hôte de rebond.
+
+* Si ce n’est pas nécessaire : désactivez-le (**Propriétés système** → **Paramètres d’utilisation à distance**).
+
+## Sécuriser la segmentation du réseau
+
+* Placez les serveurs BioStar X dans un VLAN dédié ou une DMZ dédiée, séparés des réseaux utilisateurs.
+
+* N’autorisez la communication entre BioStar X et les systèmes requis (p. ex., serveur de base de données, clients API, lecteurs) qu’avec ces systèmes.
+
+* Restreignez l’accès d’administration (RDP, SSH) aux seuls sous-réseaux d’administration.
+
+:::note
+
+**Bonne pratique**
+
+Combinez la segmentation avec des pare-feu hôtes pour une **défense en profondeur**.
+
+:::
+
+## Renforcer les protocoles réseau
+
+### Désactiver SMBv1
+
+Commande PowerShell pour désactiver SMBv1 :
+
+```powershell title='PowerShell'
+Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol
+```
+
+### Imposer TLS 1.2+
+
+* Chemin du registre : `HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols`
+
+   Désactivez SSL 2.0, SSL 3.0, TLS 1.0 et TLS 1.1.
+
+* Vérifiez avec IIS Crypto ou `nmap --script ssl-enum-ciphers`.
+
+:::caution
+
+Testez en préproduction avant de désactiver des protocoles afin d’éviter des problèmes de compatibilité.
+
+:::
+
+## Détection et surveillance des intrusions réseau
+
+* Déployez un IDS/IPS (Snort, Suricata ou solution commerciale).
+
+* Activez la journalisation du pare-feu Windows Defender pour les paquets rejetés et les connexions autorisées.
+
+* Transférez les journaux vers le SIEM pour une surveillance centralisée.
+
+:::info
+
+Chemin du journal du pare-feu : `%systemroot%\system32\LogFiles\Firewall\pfirewall.log`
+
+:::

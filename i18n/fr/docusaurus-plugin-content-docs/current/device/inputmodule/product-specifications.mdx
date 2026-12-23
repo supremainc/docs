@@ -1,0 +1,59 @@
+---
+id: product-specifications
+title: Spécifications du produit
+description: Fournit les principales spécifications du produit, notamment ses dimensions, ses fonctionnalités et ses performances.
+keywords:
+  - Général
+  - Capacité
+  - Interface
+  - Électrique
+  - Dimensions
+---
+
+Fournit les principales spécifications du produit, notamment ses dimensions, ses fonctionnalités et ses performances.
+
+import specs from '@site/static/specs/im120_specs.json';
+
+{/* 일반 */}
+
+<SpecSection data={specs.inputmodule.general} />
+
+{/* 저장 용량 */}
+
+<SpecSection data={specs.inputmodule.storage} />
+
+{/* 인터페이스 */}
+
+<SpecSection data={specs.inputmodule.interface} />
+
+{/* 전기 규격 */}
+
+<SpecSection data={specs.inputmodule.power} />
+
+<PageBreak />
+
+## Dimensions et poids
+
+:::note
+
+La tolérance dimensionnelle est de ±0,3 mm.
+
+:::
+
+<Image src='/img/device/im120-dimension.svg' className='none' />
+
+---
+
+:::note
+
+<Anno id='anno1'>1)</Anno> Jusqu’à 10 événements survenus lorsque la connexion réseau a été perdue seront enregistrés par port. Au-delà de 10 événements, ils seront supprimés du journal dans l’ordre où ils se sont produits.
+
+<Anno id='anno2'>2)</Anno> Vous pouvez choisir d’utiliser Input ou Supervised input.
+
+:::
+
+:::info
+
+Les spécifications du produit sont susceptibles d’être modifiées sans préavis afin d’améliorer les performances.
+
+:::

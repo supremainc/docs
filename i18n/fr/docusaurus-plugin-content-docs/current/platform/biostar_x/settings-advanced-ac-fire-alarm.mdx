@@ -1,0 +1,70 @@
+---
+id: settings-advanced-ac-fire-alarm
+title: Alarme Incendie
+description: Découvrez comment configurer des alarmes incendie. Une alarme incendie est une fonctionnalité qui déverrouille ou verrouille toutes les portes ou tous les ascenseurs lorsqu’un incendie se produit.
+keywords:
+  - Contrôle d’accès avancé
+  - Alarme Incendie
+---
+
+Découvrez comment configurer des alarmes incendie. Une alarme incendie est une fonctionnalité qui déverrouille ou verrouille toutes les portes ou tous les ascenseurs lorsqu’un incendie se produit.
+
+## Enregistrer une alarme incendie {/* #addFireAlarm */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.advancedAc.root' />.
+
+3. Cliquez sur <Cmd sid='button.func.addZone' product='2' />.
+
+4. Sélectionnez <Cmd sid='zone.fireAlarm' product='2' /> et cliquez sur <Cmd sid='button.apply' product='2' />.
+
+5. Dans la section <Cmd sid='common.information' product='2' />, saisissez le nom de l’alarme incendie à ajouter.
+
+   <Image src='/img/biostarx-settings-adv-ac-add-fire-alarm.png' />
+
+6. Dans la section <Cmd sid='common.setting' product='2' />, définissez les détails de l’alarme incendie. Pour plus d’informations, voir <DocLink inner='#setting' />.
+
+7. Dans la section <Cmd sid='common.alarm' product='2' />, définissez les actions à exécuter lorsqu’une alarme incendie se déclenche.
+
+8. Une fois tous les paramètres configurés, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+:::info
+
+La section <Cmd sid='common.alarm' product='2' /> n’est disponible que lorsque <Cmd sid='zone.pause.doorselected' product='2' /> est défini.
+
+:::
+
+## Options de configuration {/* #setting */}
+
+Les détails de configuration d’une alarme incendie sont les suivants.
+
+* <Cmd sid='zone.globalZone' product='2' /> : Définissez la portée.
+
+  * <Cmd sid='zone.globalZone.local' product='2' /> : s’applique uniquement aux appareils connectés au périphérique d’accès via RS-485.
+
+  * <Cmd sid='zone.globalZone.global' product='2' /> : Sélectionnez cette option pour utiliser tous les périphériques enregistrés dans **BioStar X**.
+
+* <Cmd sid='zone.pause.activatedAndDeactivated' product='2' /> : Activez le paramètre ou désactivez-le temporairement.
+
+* <Cmd sid='zone.pause.doorselected' product='2' /> : sélectionnez les portes auxquelles attribuer une règle d’alarme incendie.
+
+* <Cmd sid='zone.pause.liftselected' product='2' /> : sélectionnez les ascenseurs auxquels attribuer une règle d’alarme incendie.
+
+* <Cmd sid='zone.deviceInput' product='2' /> : cliquez sur <Cmd sid='button.addplus' product='2' /> et définissez les appareils qui déclencheront des signaux d’alarme incendie.
+
+:::info
+
+* Si vous définissez <Cmd sid='zone.globalZone' product='2' /> sur <Cmd sid='zone.globalZone.local' product='2' />, vous pouvez configurer la fonctionnalité d’alarme incendie pour les portes ou les ascenseurs, mais pas les deux.
+
+* Si vous définissez <Cmd sid='zone.globalZone' product='2' /> sur <Cmd sid='zone.globalZone.global' product='2' />, vous pouvez configurer la fonctionnalité d’alarme incendie pour les portes et les ascenseurs en même temps.
+
+* Pour plus d’informations sur l’enregistrement des appareils, consultez les documents suivants.
+
+  * <DocLink docId='platform/biostar_x/settings-adding-devices' />
+
+  * <DocLink docId='platform/biostar_x/settings-adding-wiegand' />
+
+  * <DocLink docId='platform/biostar_x/settings-adding-slave-device' />
+
+:::

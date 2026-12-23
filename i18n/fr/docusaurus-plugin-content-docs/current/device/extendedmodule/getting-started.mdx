@@ -1,0 +1,161 @@
+---
+id: getting-started
+title: Premiers pas
+description: Présente les procédures initiales pour commencer à utiliser l’appareil.
+keywords:
+  - Composants
+  - Nom
+  - Fonctionnalité
+  - Câble
+  - Connecteur
+---
+
+Présente les procédures initiales pour commencer à utiliser l’appareil.
+
+:::caution
+
+La connexion du module d’extension n’est pas prise en charge avec le micrologiciel standard ; un micrologiciel personnalisé distinct est donc requis.
+
+:::
+
+## Composants
+
+<Table className='component'>
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-extm.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-pinmap-extm.svg' alone /></Td>
+
+<Td><Image src='/img/device/component-screws2.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Module d’extension</Td>
+
+<Td>Libellé du schéma de brochage</Td>
+
+<Td>Vis de fixation x2</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+<Table className='component'>
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/cable-rs485-4pin.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/cable-rs485-4pin.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Câble RS-232C</Td>
+
+<Td>Câble RS-485</Td>
+
+</Row>
+
+<Row className='center white'>
+
+<Td><Image src='/img/device/cable-usb-4pin.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/cable-usb-4pin-short.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Câble de connexion au port d’extension USB (BioStation 3)</Td>
+
+<Td>Câble de connexion au port d’extension USB (BioStation 2a)</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+{/* 구성품 노트 */}
+import Componentsnote from '../../common/_getting-started-components-note.mdx'
+
+<Componentsnote />
+
+## Nom et fonction de chaque élément
+
+<Image src='/img/device/name-function-each-part-extm.png' className='none' width='50%' />
+
+* **Emplacement pour carte SAM** : Vous pouvez utiliser des cartes SAM (module d’accès sécurisé).
+
+* **Port d’extension USB (5 broches)** : Connecte l’appareil au module d’extension.
+
+* **RS-485 (4 broches)** : Connectez le câble RS-485.
+
+* **RS-232C (4 broches)** : Connectez le câble RS-232C.
+
+## Câbles et connecteurs
+
+### RS-232C
+
+<Image src='/img/device/cable-rs485-4pin.svg' className='none' alone />
+
+<div className='overflow-x col3--10-20-70'>
+
+| Broche | Nom | Couleur |
+| --- | --- | --- |
+| 1 | 232 TX | Bleu |
+| 2 | 232 RX | Jaune |
+| 3 | 232 GND | Noir |
+| 4 | SH GND | Gris |
+
+</div>
+
+### RS-485
+
+<Image src='/img/device/cable-rs485-4pin.svg' className='none' alone />
+
+<div className='overflow-x col3--10-20-70'>
+
+| Broche | Nom | Couleur |
+| --- | --- | --- |
+| 1 | 485 TRXP | Bleu |
+| 2 | 485 TRXN | Jaune |
+| 3 | 485 GND | Noir |
+| 4 | SH GND | Gris |
+
+</div>
+
+### Câble de connexion au port d’extension USB
+
+<Image src='/img/device/cable-usb-4pin.svg' className='none' alone />
+
+<div className='overflow-x col3--10-20-70'>
+
+| Broche | Nom | Couleur |
+| --- | --- | --- |
+| 1 | MAIN VBUS | Rouge |
+| 2 | MAIN DM | Blanc |
+| 3 | MAIN DP | Vert |
+| 4 | NC | - |
+| 5 | MAIN GND | Noir |
+
+</div>
+
+## Exemple d’installation
+
+:::caution
+
+La connexion du module d’extension n’est pas prise en charge avec le micrologiciel standard ; un micrologiciel personnalisé distinct est donc requis.
+
+:::
+
+Le montage du module d’extension sur un appareil Suprema permet d’utiliser des ports RS-485 et RS-232C supplémentaires, ainsi que des cartes SAM.
+
+Les appareils Suprema pouvant accueillir le module d’extension sont les suivants.
+
+* **<Linkto to='device/biostation_3'>BioStation 3</Linkto>**
+
+* **<Linkto to='device/biostation_2a'>BioStation 2a</Linkto>**
+
+<Image src='/img/device/installation-example-extm.png' className='none' width='70%' />

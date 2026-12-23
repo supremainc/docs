@@ -1,0 +1,178 @@
+---
+id: visitor-register-manage
+title: Gérer les demandes de visite
+description: Approuvez, modifiez, ajoutez ou supprimez des demandes de visite.
+keywords:
+  - Demande de visite
+  - Gestion
+---
+
+Approuvez ou modifiez des demandes de visite. Les administrateurs peuvent également ajouter ou supprimer des visiteurs directement.
+
+## Approuver une visite
+
+Découvrez comment examiner les demandes de visite et approuver l’accès d’un visiteur.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.visitor' />.
+
+2. Cliquez sur le visiteur à approuver dans la liste des visiteurs.
+
+   <Image src='/img/biostarx-visitor-register-lists.png' />
+
+3. Après avoir examiné les informations de visite du visiteur, modifiez les champs qui doivent l’être, puis cliquez sur <Cmd sid='common.edit' product='2' />.
+
+4. Cliquez sur <Cmd sid='visitor.status.checkIn' product='2' /> dans l’angle inférieur droit de l’écran.
+
+5. Vérifiez le contenu de <Cmd sid='visitor.visitRegisterInfo' product='2' /> puis, pour approuver la visite, cliquez sur <Cmd sid='button.checkin' product='2' /> dans l’angle inférieur droit de l’écran.
+
+   <Image src='/img/biostarx-visitor-register-item-approved.png' />
+
+:::info
+
+* Si un visiteur n’a pas accepté les conditions d’accès des visiteurs lors de la demande de visite, le bouton <Cmd sid='button.checkin' product='2' /> est désactivé. Cliquez sur <Cmd sid='visitor.term.watch' product='2' /> pour fournir les conditions d’accès au visiteur et obtenir son accord. Si le visiteur n’accepte pas les conditions d’accès des visiteurs, la visite est restreinte.
+
+  <Image src='/img/visitor-register-manage-view-term.png' />
+
+* Si un périphérique d’enrôlement de carte est configuré sur le PC du visiteur, le bouton <Cmd sid='visitor.button.approveAndRegisterCard' product='2' /> est activé. Cliquez sur <Cmd sid='visitor.button.approveAndRegisterCard' product='2' /> pour approuver le visiteur et émettre une carte d’accès. Pour plus d’informations, consultez <DocLink inner='#approve-and-register-card' />.
+
+* Pour configurer l’utilisation des cartes sur le PC du visiteur, cliquez sur <Cmd sid='shell.header.setting' /> → <Cmd sid='shell.header.visitor' /> et définissez au moins les options suivantes. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-visitor#settings-visitor' />.
+
+  <Image src='/img/biostarx-visitor-settings-use-card.png' />
+
+  * <Cmd sid='visitor.site' product='2' /> <Cmd sid='common.setting' product='2' /> → <Cmd sid='common.card' product='2' /> <Cmd sid='common.use' product='2' /> / <Cmd sid='user.cardType' product='2' />
+
+  * <Cmd sid='visitor.pc.management' product='2' /> <Cmd sid='visitor.pc.setting' product='2' /> → <Cmd sid='common.card' product='2' /> <Cmd sid='setting.server.enrollment_device.device_name' product='2' />
+
+:::
+
+### Approuver et enrôler une carte {/* #approve-and-register-card */}
+
+Découvrez comment approuver les demandes de visite et émettre des cartes d’accès. 
+
+1. Dans l’écran <Cmd sid='visitor.visitRegisterInfo' product='2' />, cliquez sur <Cmd sid='visitor.button.approveAndRegisterCard' product='2' /> dans l’angle inférieur droit de l’écran.
+
+   <Image src='/img/biostarx-visitor-register-item-approved-card.png' />
+
+2. Lorsque la fenêtre d’enrôlement de carte s’affiche, sélectionnez une méthode d’enrôlement.
+
+   * <Cmd sid='common.registerByCardReader' product='2' />
+
+   * <Cmd sid='common.enterManually' product='2' />
+
+#### <Cmd sid='common.registerByCardReader' product='2' className='normal' />
+
+Vous pouvez scanner les informations de la carte avec un appareil connecté au PC du visiteur pour enrôler la carte.
+
+1. Sélectionnez <Cmd sid='common.registerByCardReader' product='2' /> pour <Cmd sid='common.registrationOption' product='2' />.
+
+   <Image src='/img/biostarx-visitor-register-item-approved-card-reader.png' />
+
+2. Pour scanner la carte afin de l’enrôler, cliquez sur <Cmd sid='common.readCard' product='2' />.
+
+3. Pour enrôler la carte, cliquez sur <Cmd sid='button.enroll' product='2' />.
+
+#### <Cmd sid='common.enterManually' product='2' className='normal' />
+
+Enrôlez une carte en saisissant manuellement le numéro de carte.
+
+1. Sélectionnez <Cmd sid='common.enterManually' product='2' /> pour <Cmd sid='common.registrationOption' product='2' />.
+
+   <Image src='/img/biostarx-visitor-register-item-approved-card-manual.png' />
+
+2. Saisissez <Cmd sid='user.cardId' product='2' /> manuellement.
+
+3. Pour enrôler la carte, cliquez sur <Cmd sid='button.enroll' product='2' />.
+
+## Approuver des visiteurs par recherche d’empreinte digitale
+
+Recherchez des visiteurs dont les empreintes digitales sont enrôlées, puis approuvez-les.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.visitor' />.
+
+2. Cliquez sur <Cmd sid='visitor.button.searchVisitorByFingerprint' product='2' /> dans l’angle supérieur gauche de la liste des demandes de visite.
+
+   <Image src='/img/biostarx-visitor-list-search-fingerprint.png' />
+
+3. Scannez l’empreinte digitale du visiteur sur le lecteur d’empreintes digitales.
+
+4. Lorsque le système trouve un visiteur correspondant à l’empreinte digitale, un message de confirmation s’affiche. Cliquez sur <Cmd sid='visitor.button.registerInformation' product='2' />.
+
+   <Image src='/img/biostarx-visitor-list-search-fingerprint-confirm.png' />
+
+5. Après avoir examiné les informations de visite du visiteur, modifiez les champs qui doivent l’être, puis cliquez sur <Cmd sid='common.edit' product='2' />.
+
+6. Cliquez sur <Cmd sid='visitor.status.checkIn' product='2' /> dans l’angle inférieur droit de l’écran.
+
+7. Vérifiez le contenu de <Cmd sid='visitor.visitRegisterInfo' product='2' /> puis, pour approuver la visite, cliquez sur <Cmd sid='button.checkin' product='2' /> dans l’angle inférieur droit de l’écran.
+
+## Ajouter un visiteur
+
+Découvrez comment ajouter des visiteurs directement en tant qu’administrateur.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.visitor' />.
+
+2. Cliquez sur <IcAdd /> <Cmd sid='button.func.addVisitor' product='2' /> dans l’angle supérieur gauche de la liste des visiteurs.
+
+   <Image src='/img/biostarx-visitor-register-lists-add.png' />
+
+3. Saisissez le nom et le numéro de téléphone du visiteur dans la section <Cmd sid='common.visitor' product='2' />.
+
+   <Image src='/img/biostarx-visitor-register-lists-add-visitor-info.png' />
+
+4. Saisissez le nom et le numéro de téléphone de l’hôte dans la section <Cmd sid='visitor.host' product='2' />.
+
+   <Image src='/img/biostarx-visitor-register-lists-add-admin-info.png' />
+
+   :::note
+
+   Lorsque vous saisissez un nom ou un numéro de téléphone, une liste d’utilisateurs correspondant aux informations saisies s’affiche. Pour désigner l’utilisateur souhaité, cliquez sur <Cmd sid='button.choose' product='2' />.
+
+   :::
+
+5. Définissez le groupe d’accès et la période de visite dans la section <Cmd sid='visitor.accessInfo' product='2' />.
+
+   <Image src='/img/biostarx-visitor-register-lists-add-access-info.png' />
+
+   :::note
+
+   Vous ne pouvez sélectionner que les groupes d’accès du site affectés au PC de demande de visite. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-visitor#settings-visitor-site' />.
+
+   :::
+
+6. Définissez l’identifiant dans la section <Cmd sid='common.credential' product='2' />.
+
+   <Image src='/img/biostarx-visitor-register-lists-add-credential.png' />
+
+   * <Cmd sid='common.card' product='2' />: Pour utiliser l’authentification par carte, définissez-la sur <Cmd sid='visitor.request' product='2' />.
+
+   * <Cmd sid='common.fingerPrint' product='2' />: Pour utiliser l’authentification par empreinte digitale, cliquez sur <Cmd sid='button.addFingerprint' product='2' /> puis enrôlez l’empreinte digitale du visiteur.
+
+7. Pour terminer l’ajout du visiteur, cliquez sur <Cmd sid='button.register' product='2' /> dans l’angle inférieur droit de l’écran.
+
+:::info
+
+* Le nom peut comporter jusqu’à 48 caractères.
+
+* Pour plus d’informations sur l’ajout de champs personnalisés aux informations des visiteurs, consultez <DocLink docId='platform/biostar_x/settings-visitor#settings-visitor-custom-field' />.
+
+:::
+
+## Supprimer un visiteur
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.visitor' />.
+
+2. Dans la liste des demandes de visite, cochez la case du visiteur à supprimer.
+
+   <Image src='/img/biostarx-visitor-register-lists-remove-visitor.png' />
+
+3. Cliquez sur <Cmd sid='button.func.deleteVisitor' product='2' /> dans l’angle supérieur droit de l’écran.
+
+4. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='button.yes' product='2' />.
+
+:::info
+
+* Le bouton <Cmd sid='button.func.deleteVisitor' product='2' /> est activé lorsque vous cochez la case d’un visiteur.
+
+* Les visiteurs ne peuvent être supprimés que depuis la liste des demandes de visite.
+
+:::

@@ -1,0 +1,96 @@
+---
+id: security-overview
+title: Cadre de sécurité
+description: Découvrez les mesures de sécurité complètes de BioStar Air. Comprend le chiffrement de bout en bout, la certification ISO 27001, la protection des identifiants mobiles et les pratiques de gestion des vulnérabilités.
+keywords:
+  - sécurité
+  - BioStar Air
+---
+
+BioStar Air est la solution sécurisée de contrôle d’accès mobile de Suprema, basée sur le cloud. Les équipes d’ingénierie matérielle, logicielle et micrologicielle de Suprema travaillent selon le principe de « sécurité dès la conception ». Chaque couche de l’architecture du système et chaque point de contact de communication sont conçus pour préserver la confidentialité et l’intégrité des données.
+
+**Mesures clés** :
+
+* Protection des données et chiffrement du portail de gestion et de la base de données BioStar Air
+
+* Chiffrement et protection des données en transit entre l’API BioStar Air et les clients
+
+* Chiffrement des données de carte mobile stockées sur le smartphone
+
+* Protection des communications entre le smartphone et le lecteur (Suprema Pass)
+
+* Prévention de la falsification des identifiants mobiles (Suprema Pass)
+
+## Certification ISO 27001
+
+Suprema a obtenu la certification ISO 27001, répondant aux normes mondiales en matière de gestion de la protection des données, de contrôles de sécurité et de gestion de la confidentialité. Depuis août 2019, la conformité à l’ISO 27001 s’aligne également sur des réglementations similaires telles que le Règlement général sur la protection des données (RGPD) et le California Consumer Privacy Act (CCPA).
+
+## Technologie éprouvée pour une sécurité de bout en bout
+
+### Accès sécurisé au portail et protection des données
+
+Le portail de gestion BioStar Air s’exécute sur une instance de base de données chiffrée Amazon RDS sur AWS, utilisant un chiffrement AES-256 ou plus robuste. Toutes les données personnelles sont en outre chiffrées.
+
+### Communication chiffrée avec l’API BioStar Air
+
+Toutes les communications avec l’API REST BioStar Air sont chiffrées via TLS 1.2 sur HTTPS et nécessitent un jeton d’accès (expiration d’une heure par défaut). AWS API Gateway limite le débit des requêtes API afin d’empêcher les attaques par force brute.
+
+### Identifiants de cartes mobiles chiffrés et hachés
+
+Les numéros d’identification des cartes mobiles sont chiffrés avec AES-256 afin d’éviter toute exposition sur des serveurs tiers. Les données de carte sont signées numériquement pour la vérification de l’authenticité.
+
+### Stockage sécurisé des cartes mobiles sur l’appareil
+
+Les identifiants mobiles Suprema Pass et les données associées sont chiffrés avec AES-256. Les clés de chiffrement sont stockées dans l’environnement d’exécution de confiance (TEE) de l’appareil, tel que Secure Enclave (Apple) ou TrustZone (ARM).
+
+### Communication sécurisée entre l’appareil mobile et le lecteur
+
+Pour bloquer les attaques par rejeu via Bluetooth Low Energy (BLE), BioStar Air utilise une clé de chiffrement à usage unique pour chaque connexion et met fin à la connexion immédiatement après la transmission, empêchant ainsi les attaques de type man-in-the-middle (MITM).
+
+### Prévention de la contrefaçon des cartes mobiles
+
+Chaque identifiant mobile Suprema Pass est protégé par une signature numérique basée sur une PKI, unique à chaque site BioStar Air. Un processus de vérification propriétaire détecte toute tentative de modification ou de contrefaçon.
+
+## Gestion des vulnérabilités
+
+L’équipe de sécurité de l’information de Suprema pilote la gestion des vulnérabilités, avec le soutien d’experts externes en sécurité.
+
+* Analyses continues automatisées des menaces
+
+* Audit annuel de renouvellement ISO 27001 avec examen complet du système
+
+* Tests d’intrusion et évaluation des risques avant les versions majeures
+
+* Vérifications de l’hygiène des mots de passe, de la résistance à l’ingénierie sociale et de la conformité des procédures
+
+* Documentation complète et rapports sur toutes les vulnérabilités et les actions de remédiation
+
+## Approche d’évaluation des risques
+
+Les actifs sont classés selon des niveaux de confidentialité, d’intégrité et de disponibilité. Les menaces sont identifiées, les vulnérabilités sont évaluées et les risques sont estimés en fonction de la probabilité et de l’impact. Les actions d’atténuation sont priorisées selon la gravité du risque.
+
+## Authentification multifacteur (MFA)
+
+L’authentification multifacteur (MFA) est déployée par étapes.
+
+* 2FA par e-mail pour les comptes d’administrateur
+
+* 2FA par code d’accès pour l’application BioStar Air
+
+* Verrouillage automatique des comptes d’administrateur inactifs après 90 jours
+
+* Expiration du mot de passe configurable (30, 60 ou 90 jours)
+
+## Principales politiques de sécurité
+
+* Chiffrement des données en transit : TLS 1.2
+
+* Chiffrement des données au repos : AES-256
+
+* Protection contre les attaques DoS : limitation du débit des requêtes via AWS API Gateway
+
+* Disponibilité du service : 99,9 % de temps de disponibilité ([selon le SLA](https://supremainc.com/en/util/biostar-air-service-level-agreement.html))
+
+* Sécurité des API : authentification par jeton, HTTPS uniquement, validation stricte des points de terminaison
+
+* Accès au portail : dans le cloud pour une gestion globale ; une option de cloud privé est en cours de développement

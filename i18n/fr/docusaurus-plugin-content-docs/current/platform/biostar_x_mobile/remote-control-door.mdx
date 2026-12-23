@@ -1,0 +1,101 @@
+---
+id: remote-control-door
+title: Contrôle à distance des portes
+description: Vérifiez en temps réel l’état des portes dans l’application mobile et contrôlez-les selon les besoins. Prise en charge d’un large éventail d’options de contrôle, du fonctionnement normal à la réponse en situation d’urgence.
+keywords:
+  - Porte
+  - Contrôle à distance
+---
+
+Dans la liste des portes, vérifiez en temps réel l’état de chaque porte et contrôlez-la selon les besoins. En fonctionnement normal, gérez les portes à l’aide des fonctions de contrôle de base. Utilisez des options de contrôle supplémentaires pour renforcer la sécurité ou en cas d’urgence.
+
+Appuyez sur <Cmd>DOOR</Cmd> sur l’écran d’accueil de l’application. La liste des portes enregistrées dans BioStar X s’affiche.
+
+:::info
+
+Vous pouvez également y accéder via le menu latéral. Appuyez sur <IcHamberg title='Icône de menu' width={20} height={20} /> → <Cmd>Door</Cmd>.
+
+:::
+
+## Vérifier l’état des portes
+
+Dans la liste des portes, l’icône d’état vous permet d’identifier en un coup d’œil les conditions anormales du dispositif attribué à chaque porte. L’icône d’état de la porte indique si la porte est ouverte, fermée ou si une alarme est active.
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-doors-list.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+<div className='col2-2-8'>
+
+| Icône d’état | Description |
+| :-: | --- |
+| ![Door Error](/img/mobile/bsx-mobile-door-status-error.png) | La porte présente un problème. État anormal : le système a perdu la connexion avec le périphérique assigné à la porte, ou une erreur du Multi Communications Server ou de synchronisation s’est produite. |
+| ![Door Opened](/img/mobile/bsx-mobile-door-status-unlock.png) | La porte est ouverte. |
+| ![Door Closed](/img/mobile/bsx-mobile-door-status-lock.png) | La porte est fermée. |
+| ![Door Alarm](/img/mobile/bsx-mobile-door-status-alarm.png) | Une alarme s’est déclenchée à la porte. |
+| ![Door APB](/img/mobile/bsx-mobile-door-status-apb.png) | Une alarme APB s’est produite sur la porte. |
+
+</div>
+
+</Column>
+</Columns>
+
+## Ouvrir/Verrouiller la porte
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-door-control.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+La fonction de contrôle à distance des portes vous permet d’ouvrir ou de verrouiller la porte afin d’autoriser ou de bloquer l’accès.
+
+* <Cmd>Open</Cmd> : ouvre temporairement la porte afin d’autoriser l’accès. La porte se referme automatiquement après le délai défini.
+
+* <Cmd>Release</Cmd> : configure la porte pour n’autoriser l’accès qu’aux utilisateurs authentifiés. L’état de la porte change en fonction du planning défini pour la porte.
+
+:::info
+
+Pour plus d’informations sur l’ouverture temporaire d’une porte et le réglage du délai de fermeture automatique, consultez <Cmd sid='common.open' product='2' /> → <Cmd sid='door.openTime' product='2' /> dans <DocLink docId='platform/biostar_x/settings-door-add#option' />.
+
+:::
+
+</Column>
+</Columns>
+
+## Contrôle supplémentaire
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-door-control-more.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+Lorsque la sécurité doit être renforcée ou que l’accès doit être contrôlé pendant une longue période, verrouillez ou déverrouillez manuellement la porte sans limite de temps. Vous pouvez également effacer l’alarme déclenchée.
+
+Appuyez sur <IcAirMore title='More' /> tout à droite de la porte pour utiliser des options de contrôle supplémentaires.
+
+* <Cmd>Manual Lock</Cmd> : Verrouille manuellement la porte afin de bloquer l’accès. Cette fonction verrouille la porte sans limite de temps. Dans cet état, l’accès est bloqué pour tous les utilisateurs.
+
+* <Cmd>Manual Unlock</Cmd> : Déverrouille manuellement la porte afin d’autoriser l’accès. Cette fonction déverrouille la porte sans limite de temps. Dans cet état, l’accès est autorisé pour tous les utilisateurs.
+
+* <Cmd>Clear Alarm</Cmd> : Efface l’alarme survenue sur la porte.
+
+* <Cmd>Clear APB</Cmd> : Efface l’état APB de tous les utilisateurs sur la porte sélectionnée.
+
+:::info
+
+Après avoir verrouillé ou déverrouillé manuellement une porte, l’état de la porte ne change pas automatiquement. Pour des raisons de sécurité, utilisez <Cmd>Release</Cmd> pour que la porte fonctionne selon le calendrier configuré.
+
+:::
+
+</Column>
+</Columns>

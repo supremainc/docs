@@ -1,0 +1,44 @@
+---
+id: custom-install
+title: Installation personnalisée
+description: Apprenez comment effectuer une installation personnalisée qui utilise une base de données que vous avez déjà installée.
+keywords:
+  - Installation personnalisée
+---
+
+Apprenez comment installer **BioStar X** étape par étape à l’aide de la méthode <Cmd code='biostar2.install.customInstall' className='bold'/>. <Cmd code='biostar2.install.customInstall' className='bold'/> se connecte à une base de données existante (MariaDB ou MS SQL Server) sur un serveur local ou distant et génère le schéma de la base de données. Avant de commencer l’installation, préparez la base de données et le compte utilisateur auxquels vous vous connecterez.
+
+## Avant de commencer {/* #start-before */}
+
+* Les bases de données suivantes sont prises en charge pour être utilisées avec **BioStar X**.
+
+  * MariaDB 11.4.4
+
+  * MS SQL Server 2012 SP3
+
+  * MS SQL Server 2014 SP2
+
+  * MS SQL Server 2016 SP1
+
+  * MS SQL Server 2017
+
+  * MS SQL Server 2019
+
+  * MS SQL Server 2022
+
+* MS SQL Server prend en charge TLS 1.2 pour une communication sécurisée.
+
+* Si la création des tables de la base de données échoue après avoir défini MS SQL Server comme base de données, exécutez les scripts dans *C:\Program Files\BioStar X\dbscript\mssql* pour créer les tables.
+
+* Lorsque vous sélectionnez <Cmd code='biostar2.install.customInstall' className='bold'/> comme option d’installation, vous ne pouvez pas définir **AC DB name**, **TA DB name** et **VE DB name** sur la même valeur.
+
+* Pour utiliser l’authentification Windows, [Microsoft ODBC Driver 17 for SQL Server](https://learn.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server?view=sql-server-ver16#version-17) est requis.
+  Installez d’abord le pilote.
+
+import InstallStep from '../../common/_biostar-install-steps.mdx';
+
+<InstallStep />
+
+import InstallNotes from '../../common/_install-note.mdx';
+
+<InstallNotes />

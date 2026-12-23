@@ -1,0 +1,193 @@
+---
+id: configure-line-crossing
+title: Configurer l’événement de détection de franchissement de ligne
+description: Détecte les personnes qui franchissent des lignes virtuelles configurées et déclenche des événements en temps réel. Spécifiez le sens de franchissement afin de surveiller uniquement une direction de déplacement.
+---
+
+La configuration d’un événement de détection de franchissement de ligne permet de détecter les personnes qui franchissent des lignes virtuelles configurées et de déclencher des événements en temps réel. Spécifiez le sens de franchissement (A→B, B→A ou les deux) pour surveiller uniquement une direction. Vous pouvez ajouter une zone du visage pour prioriser le suivi des visages ; les utilisateurs enrôlés sont automatiquement identifiés.
+
+## Quand l’utiliser ?
+
+* Surveiller et compter le passage aux entrées
+
+* Surveiller l’entrée dans une direction spécifique uniquement (détecter un flux à sens unique)
+
+* Détecter l’entrée dans des zones spécifiques en dehors des heures d’ouverture
+
+* Suivre les déplacements à gauche/à droite par rapport à la ligne
+
+## Créer un événement de détection de franchissement de ligne
+
+Utilisez le menu <Cmd sid='live' product='cam' /> pour détecter les personnes franchissant une ligne configurée dans une zone spécifique et déclencher des événements. De plus, définir une zone de visage donne la priorité au suivi des visages dans cette zone ; les utilisateurs enregistrés sont automatiquement identifiés.
+
+<Steps>
+<Step>
+
+### Démarrer la création de l’événement
+
+1. Cliquez sur le menu <Cmd sid='ai_and_rule_short' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='ai_analysis' product='cam' /> dans la barre latérale gauche.
+
+   <ProdImg src='/img/cam-server/ai-analysis-events.png' />
+
+3. Cliquez sur <Cmd sid='add_button' product='cam' /> en haut à droite de l’écran.
+
+4. Dans la fenêtre <Cmd sid='select_ai_analysis_type' product='cam' />, cliquez sur <Cmd sid='ai_analysis_line_crossing' product='cam' />.
+
+   <ProdImg src='/img/cam-server/ai-analysis-events-add-line-crossing.png' />
+
+5. Lorsque la fenêtre contextuelle <Cmd sid='face_analytics_consent_title' product='cam' /> s’affiche, consultez les informations, cochez la case de consentement, puis cliquez sur <Cmd sid='face_analytics_consent_agree' product='cam' />.
+
+   <ProdImg src='/img/cam-server/ai-analysis-notice-face-auth.png' width='50%' />
+
+   :::note
+
+   * Pour utiliser la fonctionnalité d’authentification faciale, respectez la réglementation locale. Impossible de continuer sans consentement.
+
+   * La fenêtre contextuelle <Cmd sid='face_analytics_consent_title' product='cam' /> ne s’affiche qu’une seule fois. Les créations d’événements IA ultérieures supposent le consentement.
+
+   :::
+
+6. Renseignez les paramètres requis dans le panneau <Cmd sid='ai_analysis_line_crossing' product='cam' /> situé à droite.
+
+   <ProdImg src='/img/cam-server/ai-analysis-events-add-line-crossing-settings.png' />
+
+</Step>
+<Step>
+
+### Définir le nom de l’événement
+
+Saisissez le nom de l’événement IA dans le champ de saisie <Cmd sid='name' product='cam' />. Le nom peut comporter jusqu’à 64 caractères.
+
+</Step>
+<Step>
+
+### Paramètres de la ligne virtuelle
+
+Placez la ligne virtuelle à l’emplacement approprié dans la vue en direct. La caméra détecte les personnes qui franchissent des lignes virtuelles configurées et déclenche des événements. Définissez au moins une ligne virtuelle. Cliquez sur <Cmd sid='add_button' product='cam' /> pour en ajouter jusqu’à 10. Une ligne orange apparaît dans la vue en direct ; faites glisser les coins ou les points pour ajuster la forme. Faites glisser le centre pour déplacer la ligne.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-add-line-crossing-settings-position.png' />
+
+* <Cmd sid='name' product='cam' /> : Modifiez le nom de la ligne virtuelle. Attribuez un nom clair et descriptif. Le nom de la ligne virtuelle apparaît au survol dans la vue en direct.
+
+* <Cmd sid='condition' product='cam' /> : Définissez la condition de franchissement de la ligne virtuelle. Sélectionnez l’une des trois options de direction ci-dessous.
+
+  * <Cmd>A -> B</Cmd> : Déclenchez un événement lors d’un franchissement de A vers B.
+
+  * <Cmd>B -> A</Cmd> : Déclenchez un événement lors d’un franchissement de B vers A.
+
+  * <Cmd>A \<-> B</Cmd> : Déclenchez un événement lors d’un franchissement dans les deux sens.
+
+* <Cmd sid='reference_point' product='cam' /> : Sélectionnez le point de référence dans le cadre de détection de personne afin de déterminer si une personne franchit une ligne virtuelle. Définissez ce paramètre pour chaque ligne. Par défaut, il s’agit de <Cmd sid='reference_point_center' product='cam' />.
+
+  * <Cmd sid='reference_point_center' product='cam' /> : Utilisez le centre du cadre comme point de référence. Le système compte un franchissement lorsque le centre du corps touche la ligne.
+
+  * <Cmd sid='reference_point_lower' product='cam' /> : Utilisez le point situé à 80 % de la hauteur depuis le haut, le long de l’axe longitudinal du cadre. Le système compte un franchissement lorsque le bas du corps touche la ligne. Sélectionnez cette option pour déclencher un événement lorsque les pieds franchissent la ligne, comme si elle était au sol.
+
+  Cliquez sur l’icône <IcCamHelp title='Help' /> à droite de <Cmd sid='reference_point' product='cam' /> pour afficher, sous forme de schéma, l’emplacement et les critères de détection de chaque point de référence.
+
+  <ProdImg src='/img/cam-server/ai-analysis-events-add-line-crossing-help.png' />
+
+:::info
+
+* La prise en charge de l’option <Cmd sid='reference_point' product='cam' /> est incluse à partir de la version de micrologiciel 1.1.0. Sur les appareils qui ne prennent pas en charge la sélection du point de référence, tous les franchissements de ligne utilisent <Cmd sid='reference_point_center' product='cam' />.
+
+* <Cmd sid='reference_point_lower' product='cam' /> correspond à une position calculée à partir du cadre de détection de personne, et non à la position réelle des pieds.
+
+* Activez <Cmd sid='reference_point' product='cam' /> dans [Options d’affichage de l’IA](live-basic#displayBox) pour vérifier le point de référence dans le menu <Cmd sid='live' product='cam' />.
+
+* Cliquez sur <IcCamReset title='reset' /> pour réinitialiser la forme et la taille de la ligne virtuelle configurée.
+
+* Cliquez sur <IcCamTrash title='delete' /> pour supprimer une ligne virtuelle ajoutée.
+
+:::
+
+</Step>
+<Step>
+
+### Paramètres de la zone du visage (facultatifs)
+
+Définissez la zone de détection des visages. Une fois définie, le système privilégie le suivi des visages dans cette zone. Les zones faciales peuvent chevaucher les lignes virtuelles. Cliquez sur <Cmd sid='add_button' product='cam' /> pour ajouter jusqu’à 10 zones du visage. Un cadre bleu apparaît dans Live View ; faites glisser les coins ou les points pour ajuster la forme. Faites glisser le centre pour déplacer la ligne.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-add-line-crossing-settings-face-area.png' />
+
+* <Cmd sid='name' product='cam' /> : Modifiez le nom de la zone du visage. Attribuez un nom clair et descriptif. Le nom de la zone faciale s’affiche au survol dans la Vue en direct.
+
+:::info
+
+* Les utilisateurs enrôlés sont automatiquement identifiés dans le menu <Cmd sid='live' product='cam' /> et leurs noms sont affichés. Les utilisateurs non enrôlés apparaissent comme <Cmd sid='unknown_face' product='cam' />.
+
+* Cliquez sur <IcCamReset title='reset' /> pour réinitialiser la forme et la taille de la zone faciale configurée.
+
+* Cliquez sur <IcCamTrash title='delete' /> pour supprimer une zone faciale ajoutée.
+
+* Dans les paramètres de la caméra, si vous utilisez l’option <Cmd sid='adaptive_ae_mode' product='cam' />, configurez-la de sorte que la zone du visage inclue l’emplacement où une personne se tiendrait ou passerait réellement et que son visage soit clairement visible.
+
+:::
+
+</Step>
+<Step>
+
+import DetectPeople from './_ai-event-detect-people.mdx';
+
+<DetectPeople />
+
+</Step>
+<Step>
+
+### Définir les conditions de déclenchement de l’événement et les paramètres de comptage des événements
+
+Dans la section <Cmd sid='option' product='cam' />, définissez les conditions de déclenchement de l’événement et le comptage des événements.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-add-line-crossing-options.png' />
+
+* <Cmd sid='every_delay' product='cam' /> : Définissez la durée minimale à considérer comme un événement. Un événement se produit uniquement lorsque l’état de détection dure plus longtemps que le temps défini. La durée peut être définie jusqu’à 60 secondes maximum.
+
+   :::note
+
+   Si trop d’événements se produisent, augmentez la valeur <Cmd sid='every_delay' product='cam' />. Un mouvement détecté pendant une durée inférieure au temps défini n’est pas considéré comme un événement, ce qui réduit les événements inutiles.
+
+   :::
+
+* <Cmd sid='event_count' product='cam' /> : Réglez sur <Cmd sid='on' product='cam' /> pour compter chaque franchissement de ligne. S’il existe plusieurs lignes, comptez chaque ligne séparément.
+
+* <Cmd sid='all_event_count_reset' product='cam' /> : Réglez sur <Cmd sid='on' product='cam' /> pour initialiser chaque jour les compteurs d’événements de toutes les lignes à l’heure spécifiée. Initialisez les compteurs d’événements de toutes les lignes à l’heure définie dans <Cmd sid='reset_time' product='cam' />.
+
+:::info
+
+* Si vous réglez <Cmd sid='event_count' product='cam' /> sur <Cmd sid='on' product='cam' />, il s’affiche dans le menu <Cmd sid='live' product='cam' /> au-dessus de la vidéo pour chaque ligne, au format <Cmd sid='count' product='cam' /> <Cmd>: N</Cmd>. Cliquez sur le bouton <IcMoreB title='More' /> et sélectionnez <Cmd sid='count_reset' product='cam' /> pour initialiser manuellement le comptage des événements.
+
+  <ProdImg src='/img/cam-server/ai-analysis-events-live-reset-counts.png' />
+
+* La prise en charge des options de comptage des événements est incluse dans la version 1.1.0 du firmware ou ultérieure.
+
+:::
+
+</Step>
+<Step>
+
+### Enregistrer les paramètres
+
+Après avoir terminé tous les réglages, cliquez sur <Cmd sid='create' product='cam' /> en haut à droite. L’interface revient à l’écran précédent et le nouvel événement IA est ajouté à la liste.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-add-line-crossing-settings-complete.png' />
+
+</Step>
+</Steps>
+
+## Vérifier dans la Vue en direct
+
+Cliquez sur le menu <Cmd sid='live' product='cam' /> en haut à gauche de l’écran. Vérifiez que l’icône <Image src='/img/cam-server/ico-content-ai-show.svg' alt='AI On' alone ico /> en haut à droite du flux de la caméra est activée. Les lignes virtuelles et les zones faciales configurées sont superposées à la vidéo. Un événement se produit chaque fois qu’une personne franchit une ligne virtuelle. Si des zones faciales sont définies, la caméra y détecte des visages ; les utilisateurs enrôlés sont automatiquement identifiés et leurs noms sont affichés.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-line-crosing-result.png' />
+
+:::info
+
+* Les utilisateurs non enrôlés apparaissent comme <Cmd sid='unknown_face' product='cam' />. Les utilisateurs enrôlés s’affichent avec leur nom.
+
+* Un éclairage insuffisant ou un contre-jour peut empêcher la caméra de détecter les visages. Améliorez l’éclairage de la zone ou ajustez la position et l’angle de la caméra afin que les visages soient clairement visibles.
+
+* Les visages doivent être face à la caméra pour être détectés. Les visages de profil ou de dos peuvent ne pas être détectés.
+
+:::

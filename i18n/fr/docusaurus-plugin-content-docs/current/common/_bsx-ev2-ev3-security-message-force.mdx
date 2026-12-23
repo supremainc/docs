@@ -1,0 +1,29 @@
+* <Cmd sid='device.card.secureMessaging.enforce' product='2' /> : lorsque cette option est définie sur <Cmd sid='common.on' product='2' />, l’authentification n’est disponible qu’avec les cartes prenant en charge la messagerie sécurisée EV2 (DESFire EV2/EV3). L’authentification avec des cartes DESFire EV1 qui ne prennent pas en charge la messagerie sécurisée EV2 est refusée.
+
+  <Include type={props.type} ref='suprema'>
+
+   Cette option est activée lorsque <Cmd sid='device.card.desfire_ev1' product='2' /> est sélectionné et que <Cmd sid='setting.cardFormat.encryptionType' product='2' /> de la <Cmd sid='device.card.supremaSmartCard' product='2' /> sélectionnée est <Cmd>AES</Cmd>. Si <Cmd sid='common.supremaSmartCard' product='2' /> n’est pas utilisé, cette option s’affiche comme <Cmd sid='common.off' product='2' />.
+
+  <Image src='/img/biostarx-setting-device-detail-card-smart-security-force.png' className='none' />
+
+  </Include>
+
+  <Include type={props.type} ref='custom'>
+
+   Cette option est activée lorsque <Cmd sid='device.card.desfire_ev1' product='2' /> est sélectionné et que <Cmd sid='setting.cardFormat.encryptionType' product='2' /> de la <Cmd sid='device.card.customSmartCard' product='2' /> sélectionnée est <Cmd>AES</Cmd>. Si <Cmd sid='common.customSmartCard' product='2' /> n’est pas utilisé, cette option s’affiche comme <Cmd sid='common.off' product='2' />.
+
+  <Image src='/img/biostarx-setting-device-detail-card-custom-security-force.png' className='none' />
+
+  </Include>
+
+   :::note
+
+  * <Cmd sid='common.supremaSmartCard' product='2' /> et <Cmd sid='common.customSmartCard' product='2' /> partagent les mêmes paramètres. Si l’une ou l’autre est utilisée, un message de confirmation s’affiche lorsque vous modifiez l’une ou l’autre valeur. Lorsque vous cliquez sur <Cmd sid='button.ok' product='2' /> dans la fenêtre de message, les deux options sont modifiées simultanément. Si l’une ou l’autre n’est pas utilisée, vous pouvez modifier la valeur sans message de confirmation.
+
+  * La messagerie sécurisée est disponible uniquement sur les cartes DESFire EV2 et EV3. Pour l’utiliser, activez DESFire et définissez le type de chiffrement de la configuration de la carte sur AES.
+
+  * Si l’appareil ne prend pas en charge la fonction de messagerie sécurisée EV2, l’option <Cmd sid='device.card.secureMessaging.enforce' product='2' /> n’apparaît pas.
+
+  * Vous pouvez également sélectionner plusieurs appareils et définir cette option avec <Cmd sid='device.batchEdit' product='2' />. La modification en lot exclut automatiquement les appareils qui ne prennent pas en charge la messagerie sécurisée EV2.
+
+   :::

@@ -1,0 +1,49 @@
+---
+id: installation
+title: Connecter
+description: Vous pouvez consulter des exemples de raccordement du produit.
+keywords:
+  - Secure I/O 2
+  - Equipement
+---
+
+Vous pouvez consulter des exemples de raccordement du produit.
+
+:::info
+
+* Utilisez des câbles AWG22 à AWG16 pour le raccordement au produit.
+
+* Pour raccorder le câble au connecteur de câble du produit, dénudez l’extrémité du câble sur environ 5 à 6 mm.
+
+:::
+
+{/* ## 전원 연결 */}
+import PowerConnection from "../../common/_device-power-connection.mdx";
+
+<PowerConnection />
+
+## Connexion RS-485
+
+<Image src='/img/device/installation-rs485-connection-sio2.png' width='75%' className='none' />
+
+:::info
+
+* Utilisez une paire torsadée AWG24 d’une longueur maximale de 1,2 km pour le câble RS-485.
+
+* Il est recommandé d’utiliser des câbles RS-485 avec une impédance caractéristique de 120 Ω.
+
+* En cas de connexion RS-485 en chaînage (daisy chain), raccordez la résistance de terminaison (120 Ω) aux deux extrémités du chaînage. Si la connexion est effectuée au milieu de la ligne, le niveau du signal diminue et les performances de communication se dégradent. Veillez à la raccorder aux deux extrémités du chaînage.
+
+:::
+
+<PageBreak />
+
+{/* ## 릴레이 연결 */}
+import RelayConnectioin from "../../common/_device-indoor-module-relay-connection.mdx";
+
+<RelayConnectioin />
+
+{/* ## 출입문 센서 및 퇴실 버튼 연결 */}
+import RtsConnection from "../../common/_device-door-sensor-connection.mdx";
+
+<RtsConnection />

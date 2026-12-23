@@ -88,7 +88,7 @@ const config = {
   // may want to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: 'ko',
-    locales: ['ko', 'en', 'es', 'ja'],
+    locales: ['ko', 'en', 'es', 'fr', 'ja'],
     localeConfigs: {
       ko: {
         label: '한국어',
@@ -101,6 +101,13 @@ const config = {
         label: 'Español',
         direction: 'ltr',
         htmlLang: 'es-419',
+      },
+      fr: {
+        // 언어별 단독 빌드(--locale es)에서도 /fr/ 경로를 유지하도록 명시한다.
+        baseUrl: `${siteBaseUrl}fr/`,
+        label: 'Français',
+        direction: 'ltr',
+        htmlLang: 'fr-FR',
       },
       en: {
         // 언어별 단독 빌드(--locale en)에서도 /en/ 경로를 유지하도록 명시한다.
@@ -336,6 +343,10 @@ const config = {
             '/common/**',
             '/_unused/**',
             '/products/**',
+            '/en/products/**',
+            '/es/products/**',
+            '/ja/products/**',
+            '/fr/products/**',
             '/bsx-license-calculator/**',
           ],
           autoSectionDepth: 2

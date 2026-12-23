@@ -1,0 +1,167 @@
+---
+id: daylight-saving-time
+title: Heure d’été (DST)
+description: Découvrez comment configurer les paramètres automatiques et manuels de l’heure d’été, DST, dans BioStar Air, activer l’heure d’été, DST, pour les appareils et gérer les ajustements de fuseau horaire sur plusieurs sites.
+keywords:
+  - Daylight Saving Time - DST
+  - DST
+  - fuseau horaire
+---
+
+Utilisez les paramètres d’heure d’été (DST) pour configurer la façon dont le site ajuste son heure. Ceci est particulièrement important pour garantir un suivi du temps cohérent et précis lors de la gestion d’un site qui dispose d’appareils et d’enregistrements répartis sur plusieurs fuseaux horaires.
+
+Pour une gestion précise de l’heure dans BioStar Air, **les paramètres DST à trois emplacements** sont requis :
+
+* **Profil DST** : définit la date et l’heure de début et de fin de l’heure d’été pour chaque fuseau horaire.
+
+* **Heure du site** : définissez le fuseau horaire appliqué au site et aux journaux des événements.
+
+* **Heure de l’appareil** : configurez chaque lecteur afin qu’il ajuste correctement son horloge.
+
+Les trois paramètres doivent être correctement configurés pour les sites situés dans un fuseau horaire qui applique l’heure d’été.
+
+:::tip
+
+Regardez la vidéo suivante pour obtenir un guide de configuration des paramètres d’heure d’été (DST).
+
+<YouTube className='fit--content' videoId="e51UOKLECz8" />
+
+:::
+
+:::info
+
+Tenez compte des points suivants lors de l’examen de <Cmd sid="event_logs_submenu" product="air" className="normal" />.
+
+* Si l’heure de l’appareil est configurée, les horodatages du journal des événements s’ajustent en fonction de l’heure d’été de chaque appareil.
+
+* Si l’heure du site est configurée, les horodatages s’ajustent selon la configuration de l’heure d’été du site, plutôt qu’en fonction de chaque appareil.
+
+:::
+
+## Étape 1 : Créer un profil DST {/* #addingNewdst */}
+
+Un profil DST définit la date et l’heure de début et de fin de l’heure d’été pour un fuseau horaire donné. Vous devez créer un profil DST pour chaque fuseau horaire où se trouvent le site et les lecteurs.
+
+### Ajouter un nouveau profil
+
+1. Cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="daylight_saving_time_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur <Cmd sid="btn_add_DST" product="air" /> en haut à droite de l’écran.
+
+   <Image src='/img/air/bsair-settings-dst.png' />
+
+3. Sélectionnez l’élément souhaité dans <Cmd sid="device_editable_fields_timezone" product="air" /> lorsque le panneau <Cmd sid="dst_add_modal_title" product="air" /> s’affiche.
+
+4. Sélectionnez une configuration automatique ou manuelle dans <Cmd sid='dst_add_modal_subtitle_setting_dst' product='air' />.
+
+   * **Auto** : la configuration de l’heure d’été pour le fuseau horaire sélectionné est ajoutée automatiquement. Les dates de début et de fin de l’heure d’été sont déterminées selon les règles standard de ce fuseau horaire.
+
+     <Image src='/img/air/bsair-settings-dst-add-auto.png' />
+
+   * **Manuel** : définissez les heures de début et de fin appropriées pour le fuseau horaire afin de configurer manuellement.
+
+     <Image src='/img/air/bsair-settings-dst-add-manual.png' />
+
+     * <Cmd sid="date_label" product="air" /> : sélectionnez les dates de début et de fin de l’heure d’été.
+
+     * <Cmd sid="dropdown_label_week" product="air" /> : sélectionnez les semaines de début et de fin de l’heure d’été.
+
+5. Cliquez sur <Cmd sid='save_btn' product='air' /> en bas pour enregistrer le profil DST.
+
+### Modifier un profil DST existant {/* #editingDstConfiguration */}
+
+1. Cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="daylight_saving_time_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur le profil DST que vous souhaitez modifier dans la liste. Vous pouvez également sélectionner la case à cocher et cliquer sur <IcAirEdit title='Edit' /> en haut.
+
+3. Modifiez les heures de début et de fin lorsque le panneau <Cmd sid="dst_update_modal_title" product="air" /> apparaît.
+
+   <Image src='/img/air/bsair-settings-dst-edit.png' caption />
+
+4. Cliquez sur <Cmd sid="save_btn" product="air" /> en bas pour enregistrer les modifications.
+
+### Supprimer un profil DST {/* #deleteDstProfile */}
+
+1. Cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="daylight_saving_time_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur la case à cocher du profil DST que vous souhaitez supprimer dans la liste. Vous pouvez sélectionner un ou plusieurs profils.
+
+3. Cliquez sur <IcAirRemove title='Delete' /> en haut de l’écran.
+
+4. Lorsque la fenêtre de message apparaît, cliquez sur le bouton <Cmd sid='user_group_yes_btn' product='air' />.
+
+## Étape 2 : Paramètres horaires du site {/* #setSiteTime */}
+
+L’heure du site détermine le fuseau horaire par défaut utilisé par l’ensemble du système. Les éléments suivants sont affectés par ce paramètre :
+
+* Horodatages du journal des événements
+
+* Rapports et données de surveillance
+
+* Fuseau horaire par défaut appliqué lors de l’enregistrement d’un nouvel appareil
+
+Suivez les instructions ci-dessous pour définir le fuseau horaire du site et activer l’heure d’été.
+
+1. Cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="site_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur l’onglet <Cmd sid='site_setting_tab_setting' product='air' />.
+
+3. Sélectionnez le fuseau horaire souhaité dans <Cmd sid='site_profile_input4' product='air' />.
+
+   <Image src='/img/air/bsair-settings-site-setting-timezone.png' />
+
+4. Activez <Cmd sid='device_field_dst_usage' product='air' /> pour appliquer l’heure d’été au fuseau horaire sélectionné.
+
+:::caution
+
+Si l’option <Cmd sid='device_field_dst_usage' product='air' /> n’est pas activée dans un fuseau horaire où l’heure d’été s’applique, le système n’ajustera pas automatiquement l’heure et les journaux d’événements peuvent s’afficher de manière incorrecte.
+
+:::
+
+## Étape 3 : Activer l’heure d’été DST pour les appareils {/* #enablingDstForDevices */}
+
+Chaque appareil connecté à BioStar Air possède sa propre horloge, utilisée pour le contrôle d’accès et les enregistrements de présence. Configurez les paramètres de l’heure d’été pour tout appareil situé dans un fuseau horaire où l’heure d’été s’applique.
+
+Les appareils dotés d’un écran, tels que BioStation 3, affichent l’heure. Les appareils sans écran, tels que XPass 2, conservent leurs horloges internes pour le contrôle d’accès et les enregistrements de pointage et de présence.
+
+Configurez l’heure d’été sur tous les appareils, qu’ils aient un écran ou non, afin de garantir que les journaux d’événements, les enregistrements d’accès et les données de présence soient enregistrés avec précision.
+
+1. Cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur l’appareil auquel vous souhaitez appliquer les paramètres DST dans la liste.
+
+3. Sélectionnez le fuseau horaire souhaité dans la section <Cmd sid="device_editable_fields_timezone" product="air" />, puis activez l’option <Cmd sid="device_field_dst_usage" product="air" />.
+
+   <Image src='/img/air/bsair-device-mng-edit-timezone.png' />
+
+   :::note
+
+   Ce paramètre est activé par défaut pour les fuseaux horaires où l’heure d’été s’applique.
+
+   :::
+
+4. Cliquez sur <Cmd sid="save_btn" product="air" /> en bas pour enregistrer les modifications.
+
+:::info
+
+Si l’heure de l’appareil n’est pas réglée correctement, les problèmes suivants peuvent survenir :
+
+* **Erreur « Accès refusé »** : l’heure d’accès est définie pour commencer à 07:00, mais si l’appareil pense qu’il est 06:00, l’entrée de l’utilisateur sera refusée.
+
+* **Erreur de planification** : le verrouillage/déverrouillage à l’heure planifiée peut être imprécis.
+
+* **Erreur d’enregistrement** : Les heures indiquées dans le journal des événements et dans les enregistrements de temps et de présence ne correspondent pas à l’heure réelle.
+
+:::
+
+## Liste de contrôle {/* #checklist */}
+
+Pour garantir un suivi précis de l’heure dans les régions qui appliquent l’heure d’été (DST), assurez-vous d’avoir effectué les trois étapes suivantes.
+
+* **Créer des profils DST** : Avez-vous créé les profils DST nécessaires pour chaque fuseau horaire ?
+
+* **Paramètres horaires du site** : Avez-vous défini le fuseau horaire du site et activé l’option <Cmd sid='device_field_dst_usage' product='air' /> ?
+
+* **Paramètres DST des appareils** : Avez-vous défini le fuseau horaire de chaque appareil et activé l’option <Cmd sid='device_field_dst_usage' product='air' /> ?
+
+Si les trois éléments sont correctement configurés, les journaux des événements, les heures d’accès et les enregistrements de présence afficheront tous l’heure correcte.

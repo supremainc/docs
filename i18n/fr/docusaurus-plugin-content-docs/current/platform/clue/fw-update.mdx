@@ -1,0 +1,132 @@
+---
+id: fw-update
+title: Modifier le micrologiciel
+description: Découvrez comment basculer un appareil BioStar existant en mode de prise en charge CLUe. Une seule mise à jour avec le firmware dédié à CLUe installe également le certificat automatiquement.
+---
+
+Les appareils suivants prennent en charge CLUe. Une seule mise à jour du firmware fait basculer l’appareil du mode de prise en charge BioStar existant vers le mode de prise en charge CLUe.
+
+* BioStation 3, BioEntry W3, BioEntry W2, BioLite N2, X-Station 2, XPass 2
+
+:::caution
+
+Avant de mettre à jour le firmware, **assurez-vous que l’appareil ne contient plus aucune donnée utilisateur**. Si des données utilisateur restent, elles peuvent entrer en conflit avec les informations utilisateur synchronisées depuis le système CLUe.
+
+:::
+
+## Passer en mode de prise en charge de CLUe
+
+:::info
+
+Pour préenregistrer l’appareil avant la mise à jour du firmware, fournissez le numéro de série (SN) et le nom du modèle (par exemple, BS3-DB) à <Support />. Le support préenregistre ensuite l’appareil pour vous.
+
+:::
+
+<Steps>
+<Step>
+
+### Préparer une version de firmware prise en charge par CLUe
+
+Obtenez le firmware auprès de votre bureau Suprema local ou de l’équipe CLUe. Les versions disponibles pour l’appareil sont les suivantes.
+
+* *xpass2_v1_x_CL-AU.bin*
+
+* *bs3-all_v1.x._CL-AU.bin*
+
+* *xs2-all_v1.x CL-AU.zip*
+
+* *bln2-oab_v1.x CL-AU.bin*
+
+* *bln2-odb_v1.x CL-AU.bin*
+
+* *bln2-pab_v1.x CL-AU.bin*
+
+* *bew3-all_v1.x CL-AU.bin*
+
+* *bew2_oa/d/hp_v1.x CL-AU.bin*
+
+:::info
+
+Le suffixe `AU` signifie « Auto Update to CLUe FW ».
+
+:::
+
+</Step>
+<Step>
+
+### Vérifier la connexion Internet
+
+**Avant de mettre à jour le micrologiciel, assurez-vous que l’appareil peut se connecter à Internet et au serveur CLUe**.
+
+Après la mise à jour du micrologiciel CLUe, l’appareil récupère automatiquement le certificat depuis le serveur CLUe, l’applique, puis tente de se connecter ; une connexion Internet est donc nécessaire. L’appareil obtient également une adresse IP via DHCP par défaut ; assurez-vous donc qu’il peut recevoir une adresse IP dynamique.
+
+* Le paramètre réseau par défaut est DHCP.
+
+* L’appareil utilise le serveur DNS 8.8.8.8.
+
+</Step>
+<Step>
+
+### Mettre à jour le firmware
+
+**Pendant le processus de mise à jour, l’appareil redémarre au moins deux ou trois fois**.
+
+La mise à jour principale du firmware peut prendre un certain temps, mais l’obtention du certificat et le paramétrage du firmware prennent relativement peu de temps. L’ensemble du processus prend environ trois à cinq minutes ; gardez donc l’appareil sous tension et connecté à Internet jusqu’à la fin de la mise à jour.
+
+:::info
+
+Vous pouvez également mettre à jour le micrologiciel à l’aide de BioStar 2 ou d’une clé USB.
+
+:::
+
+</Step>
+<Step>
+
+### Confirmer que la mise à jour est terminée
+
+**Une fois toutes les mises à jour terminées, l’icône CLUe apparaît sur l’écran principal de l’appareil**.
+
+<Image src='/img/clue/bs3-main-clue.png' />
+
+Pour les appareils sans écran, vous pouvez vérifier l’état d’enregistrement de l’appareil en saisissant le numéro de série dans le portail CLUe.
+
+</Step>
+<Step>
+
+### Enregistrer l’appareil
+
+**Demandez à votre représentant Suprema d’attribuer l’appareil à votre compte via le portail**.
+
+Vous pouvez ensuite attribuer l’appareil à la Place désignée et l’utiliser avec les paramètres de porte. Pour une gestion sécurisée des appareils, le système CLUe exige que chaque Branch Admin attribue les appareils au groupe Place correspondant.
+
+</Step>
+<Step>
+
+### Définir le mot de passe du menu de l’appareil
+
+Après la mise à jour du micrologiciel, les appareils dotés d’un écran LCD vous invitent à définir un mot de passe du menu. Suivez les instructions à l’écran pour définir le mot de passe. Vous pouvez également définir le mot de passe du menu via le portail CLUe.
+
+Contrairement aux appareils BioStar, les appareils CLUe sont souvent utilisés sans données utilisateur. Par conséquent, définissez un mot de passe du menu afin d’empêcher toute modification non autorisée des paramètres du menu.
+
+<ProdImg src='/img/clue/place-access-device-password.png' />
+
+</Step>
+</Steps>
+
+## Dépannage
+
+Si l’icône du cloud n’apparaît pas sur l’écran de l’appareil, vérifiez les éléments suivants :
+
+* Tout d’abord, vérifiez la connexion Internet. L’appareil se connecte directement au serveur cloud ; il doit donc rester connecté à Internet. Le micrologiciel CLUe utilise également le port HTTPS standard 443 pour les communications sortantes.
+
+* Si l’icône du cloud n’apparaît toujours pas, exécutez un **Ping test** sur l’appareil pour vérifier la connexion Internet.
+
+  | Equipement | Chemin |
+  | --- | --- |
+  | BioStation 3 | Menu (<Image src='/img/common/ico-menu.svg' ico alone />) → <Cmd sid='ui_193' product='dev' /> → <Cmd sid='ui_344' product='dev' /> → <Cmd sid='ui_252' product='dev' /> → <Cmd sid='ui_390' product='dev' /> |
+  | BioLite N2 | **ESC** → <Cmd sid='ui_103' product='dev' /> → <Cmd sid='ui_059' product='dev' /> →  <Cmd sid='ui_390' product='dev' /> |
+  | X-Station 2 | Menu (<Image src='/img/common/ico-menu2.svg' ico alone />) → <Cmd sid='ui_344' product='dev' /> → <Cmd sid='ui_252' product='dev' /> → <Cmd sid='ui_390' product='dev' /> |
+
+  * Si la fenêtre contextuelle **Ping test successful** apparaît, la connexion Internet fonctionne correctement.
+
+  * Si la fenêtre contextuelle **Unknown** ou **Fail** apparaît, vérifiez si le réseau bloque ce serveur DNS.

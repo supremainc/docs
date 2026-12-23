@@ -1,0 +1,137 @@
+---
+id: installation
+title: Installation
+description: Décrit les prérequis, les exigences système et réseau, ainsi que la procédure d’installation du plug-in Milestone x Suprema.
+keywords:
+  - Prérequis
+  - Configuration requise
+  - Installation du plugin
+---
+
+## Prérequis
+
+Les prérequis suivants sont nécessaires pour utiliser l’intégration Suprema avec Milestone XProtect. Vérifiez les conditions de prise en charge avant d’installer l’intégration Suprema avec Milestone XProtect.
+
+- XProtect 2026 R1
+
+- Installer BioStar X
+
+- Une licence Milestone XProtect et une licence BioStar X sont requises.
+
+   :::info
+
+   XProtect VMS et BioStar X doivent d’abord être installés.
+
+   :::
+
+- Tous les paramètres de configuration du contrôle d’accès de BioStar X doivent être finalisés.
+
+- Exigences système
+
+  - CPU : quadricœur 4 GHz
+
+  - RAM : minimum 10 Go
+
+  - Espace disque : au moins 1 To d’espace disque libre disponible
+
+  - **Exigences Milestone XProtect**
+
+    - Version : XProtect Professional ou XProtect Corporate 25.2 ou ultérieure.
+
+    - Plateforme : Windows Server 2016, Windows Server 2019 ou Windows Server 2022.
+
+    - .NET Framework : 4.8.1 ou version ultérieure.
+
+  - **Exigences BioStar X**
+
+    - Version : BioStar X 2.6.0 ou ultérieure.
+
+    - Réseau : connectivité TCP/IP entre le serveur Milestone XProtect et le serveur BioStar X.
+
+    - Accès : identifiants administrateur pour le système BioStar X.
+
+  - **Exigences réseau**
+
+     Ports :
+
+    - Port HTTP : _Remplacer le port prédéfini 9000 par un port disponible_
+
+       Le port par défaut (9000) est déjà utilisé sur Milestone, ce qui crée un conflit avec la configuration de BioStar X. Veuillez remplacer le port 9000 par un port approprié ou disponible.
+
+       Vous pouvez trouver le port dans `C:\Program Files\BioStar X(x64)\setting.conf`. Ouvrez le fichier setting.conf en sélectionnant « Exécuter en tant qu’administrateur ».
+
+      <div className='grid-container'>
+
+      <Image src='/img/integration/milestone/setting-conf-folder.png' width={600} alone />
+
+      <Image src='/img/integration/milestone/setting-conf-port.png' width={400} alone />
+
+      </div>
+
+    - Port HTTPS : _Remplacez le port prédéfini 443 par un port disponible_
+
+       Le port par défaut (443) est déjà utilisé sur Milestone, ce qui crée un conflit avec la configuration de BioStar X. Veuillez remplacer le port 443 par un port approprié ou disponible.
+
+      <Image src='/img/integration/milestone/biostar-x-setting-https-port.png' alone />
+
+  - Protocoles : TCP/IP, HTTP/HTTPS
+
+  - Pare-feu : autorisez la communication bidirectionnelle entre les serveurs Milestone XProtect et BioStar X sur les ports configurés.
+
+  - Système d’exploitation :
+
+     Microsoft Windows® 10 Pro (64 bits)\*
+
+     Microsoft Windows® 10 Enterprise (64 bits)\*
+
+     Microsoft Windows® 11 Pro (64 bits)\*
+
+     Microsoft Windows® 11 Enterprise (64 bits)\*
+
+  - Autre : Microsoft .NET Framework 4.5.1
+
+## Installation du plugin Milestone x Suprema
+
+Le **plugin Milestone x Suprema** est utilisé pour connecter le système de contrôle d’accès et le VMS XProtect. Autrement dit, il fonctionne comme un intergiciel pour échanger des données entre BioStar X et le VMS XProtect.
+
+Avant l’installation, **le serveur d’événements Milestone XProtect doit être arrêté manuellement**.
+
+Pour ce faire, accédez à la zone de notification, cliquez avec le bouton droit sur l’icône du serveur d’événements Milestone XProtect, puis cliquez sur « stop Event Server service ». Et **si l’installation s’est terminée avec succès, redémarrez-le**.
+
+:::info
+
+Ces plugins ont été créés avec le MIP SDK 2023 R3 et testés avec Milestone XProtect Professional 2023 R3. Pour d’autres versions de XProtect, veuillez contacter l’[équipe du support technique global Suprema](https://support.supremainc.com).
+
+:::
+
+1. **Télécharger le plugin (v1.1.1)**
+
+   - Obtenez le programme d’installation MilestonePluginSetup.msi depuis votre source de distribution.
+
+   - Assurez-vous de disposer des privilèges d’administration locale sur le serveur Milestone XProtect.
+
+2. **Exécutez le programme d’installation**
+
+   Cliquez avec le bouton droit sur MilestonePluginSetup.msi → Exécuter en tant qu’administrateur.
+
+3. **Suivez l’assistant d’installation**
+
+   - Acceptez le contrat de licence.
+
+     <Image src='/img/integration/milestone/install-license-agreement.png' alone />
+
+   - Sélectionnez le répertoire d’installation (le chemin par défaut est recommandé).
+
+     <Image src='/img/integration/milestone/install-destination-location.png' alone />
+
+   - Terminez le processus d’installation.
+
+     <Image src='/img/integration/milestone/install-complete.png' alone />
+
+4. **Vérifiez l’installation**
+
+   - Vérifiez que `MIPAccessControl.dll` est présent dans le répertoire des plugins de contrôle d’accès de Milestone XProtect.
+
+   - Redémarrez le Milestone Management Client pour charger le plugin.
+
+   <Image src='/img/integration/milestone/install-verify.png' alone />

@@ -1,0 +1,79 @@
+---
+id: managing-door-groups
+title: Gérer les groupes de portes
+description: Organisez les portes en groupes pour gérer plus efficacement les politiques de contrôle d’accès. Attribuez des niveaux d’accès et des autorisations au niveau du groupe afin de simplifier le respect d’exigences de sécurité complexes.
+keywords:
+  - Groupe de portes
+  - Groupe d'Equipements
+  - BioStar Air
+---
+
+En regroupant les portes, vous pouvez gérer plus efficacement les politiques de contrôle d’accès. Appliquez des politiques de sécurité cohérentes à plusieurs portes en définissant en une seule fois les niveaux d’accès et les autorisations pour les groupes.
+
+:::info
+
+* Pour plus d’informations sur la gestion des portes enregistrées, consultez <DocLink docId='platform/biostar_air/managing-registered-doors' />.
+
+* Pour plus d’informations sur les niveaux d’accès, consultez <DocLink docId='platform/biostar_air/manage-access-level' />.
+
+:::
+
+## Ajouter un groupe de portes {/* #addingDoorGroups */}
+
+1. Cliquez sur <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_groups_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur <Cmd sid="doors_group_add_btn" product="air" /> en haut à droite de l’écran.
+
+   <Image src='/img/air/bsair-door-group.png' />
+
+3. Lorsque la fenêtre <Cmd sid="doors_group_title_add_popup_overlay" product="air" /> apparaît, saisissez le nom du groupe de portes.
+
+   <Image src='/img/air/bsair-door-group-add.png' />
+
+   :::note
+
+   Cliquez sur <Cmd sid="device_group_label_checkbox" product="air" /> et sélectionnez le groupe parent pour ajouter le groupe d’appareils en tant que sous-groupe d’un groupe spécifique.
+
+   :::
+
+4. Dans <Cmd sid="doors_group_label_add_device" product="air" />, sélectionnez les portes à inclure dans le groupe.
+
+5. Cliquez sur <Cmd sid="btn_ok" product="air" /> pour enregistrer le groupe de portes.
+
+La liste des groupes de portes affiche le groupe nouvellement ajouté et le nombre de portes qu’il contient. Cliquez sur un groupe de portes pour afficher les portes qu’il contient.
+
+<Image src='/img/air/bsair-door-group-added-group.png' />
+
+:::info
+
+* Les portes ajoutées à un sous-groupe ne sont pas automatiquement incluses dans le groupe parent.
+
+* Ajoutez un groupe parent vide, sans appareils ni portes.
+
+:::
+
+## Renommer un groupe de portes {/* #renamingDoorGroups */}
+
+1. Cliquez sur <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_groups_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cochez la case du groupe de portes que vous souhaitez renommer dans la liste.
+
+3. Cliquez sur <IcAirEdit title='Edit' /> en haut de la liste des groupes de portes.
+
+4. Lorsque la fenêtre <Cmd sid="doors_group_title_edit_popup_overlay" product="air" /> apparaît, saisissez le nouveau nom du groupe.
+
+   <Image src='/img/air/bsair-door-group-edit-name.png' />
+
+5. Cliquez sur <Cmd sid='popup_ok_btn' product='air' /> pour enregistrer le nom du groupe modifié.
+
+## Supprimer un groupe de portes {/* #deletingDoorGroups */}
+
+1. Cliquez sur <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_groups_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cochez la case du groupe de portes que vous souhaitez supprimer dans la liste.
+
+3. Cliquez sur <IcAirRemove title='Delete' /> en haut de la liste des groupes de portes.
+
+4. Lorsqu’un message d’avertissement s’affiche, cliquez sur <Cmd sid='btn_yes' product='air' />.
+
+Le groupe de portes sélectionné est supprimé de la liste. Ses sous-groupes sont également supprimés. Les portes d’accès ne seront pas supprimées, même si le groupe est supprimé.

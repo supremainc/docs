@@ -1,0 +1,84 @@
+---
+id: tna-report-edit
+title: Modifier les cartes de temps
+description: Découvrez comment modifier les cartes de temps dans un rapport généré.
+keywords:
+  - Cartes de temps
+  - Editer
+---
+
+Cliquez sur le tableau du rapport généré pour modifier les cartes de temps.
+
+:::info
+
+* Pour modifier les cartes de temps, commencez par générer un rapport. Pour plus d’informations sur la génération de rapports, consultez <DocLink docId='platform/biostar_x/tna-report' />.
+
+* Les enregistrements d’entrée/sortie des utilisateurs sans horaire T&A enregistré ne peuvent pas être modifiés.
+
+:::
+
+1. Pour modifier un enregistrement, cliquez sur l’entrée dans la liste des rapports générés.
+
+2. Modifiez les cartes de temps ou ajoutez une absence à l’aide de l’une des méthodes suivantes.
+
+## Modifier dans la liste
+
+<Image src='/img/biostarx-tna-report-edit-list.png' className='none' />
+
+<Calloutlists className='svg-none-style'>
+
+1. <Cmd sid='timeCard.dateRange' product='2' />: Définissez la période des cartes de temps à afficher dans la liste.
+
+2. **Cartes de temps quotidiennes**: Affiche les cartes de temps quotidiennes.
+
+   * Cliquez sur l’heure d’entrée/de sortie pour ajouter, modifier ou supprimer une entrée de carte de temps. Après avoir cliqué sur l’heure d’entrée/de sortie, cliquez sur <IcEdit /> pour modifier l’entrée de carte de temps existante, puis cliquez sur <Cmd sid='button.apply' product='2' /> pour enregistrer les modifications.
+
+   * Pour ajouter une absence, cliquez sur <IcEdit />. Pour ajouter un congé, vous devez disposer d’un code horaire configuré pour l’absence. Cliquez sur <IcTrash2 /> à côté de l’absence ajoutée de l’utilisateur pour la supprimer.
+
+3. **Récapitulatif des cartes de temps**: Affiche les cartes de temps pour la période définie.
+
+4. **Actualiser** / **Afficher dans le calendrier**
+
+   * <IcRefresh />: Actualise la liste des cartes de temps.
+
+   * <IcCalc />: Affiche les cartes de temps au format calendrier.
+
+</Calloutlists>
+
+:::info
+
+Pour plus d’informations sur la création de codes horaires, consultez <DocLink docId='platform/biostar_x/tna-rule-shift-paycode' />.
+
+:::
+
+## Modifier dans le calendrier
+
+<Image src='/img/biostarx-tna-report-edit-calendar.png' className='none' />
+
+<Calloutlists className='svg-none-style'>
+
+1. **Type d’événement**: Sélectionnez les types d’événement à afficher ou à masquer sur le calendrier.
+
+2. **Mois** : Pour passer au mois précédent ou suivant, cliquez sur <IcFw /> ou <IcBw />.
+
+3. **Cartes de temps quotidiennes**: Affiche les cartes de temps quotidiennes.
+
+   * Cliquez sur les heures de travail (en blanc) pour ajouter, modifier ou supprimer une entrée de carte de pointage. Cliquez sur <IcEdit /> pour modifier l’entrée de carte de pointage existante, puis cliquez sur <Cmd sid='button.apply' product='2' /> pour enregistrer les modifications.
+
+   * Pour ajouter une absence d’utilisateur, cliquez sur un quart de travail (en gris). Pour ajouter une absence d’utilisateur, vous devez disposer d’un code de temps configuré pour les absences. Cliquez sur <IcTrash2 /> à côté de l’absence ajoutée de l’utilisateur pour la supprimer.
+
+4. **Récapitulatif des cartes de pointage** : Affiche les cartes de pointage mensuelles.
+
+5. **Actualiser** / **Afficher dans la liste**
+
+   * <IcRefresh />: Actualise la liste des cartes de temps.
+
+   * <IcList /> : Affiche les cartes de pointage sous forme de liste.
+
+</Calloutlists>
+
+:::info
+
+Pour plus d’informations sur la création de codes horaires, consultez <DocLink docId='platform/biostar_x/tna-rule-shift-paycode' />.
+
+:::

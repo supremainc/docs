@@ -1,0 +1,118 @@
+---
+id: settings-device-details-thermal-mask
+title: Configurer la caméra thermique et la détection du masque
+description: Découvrez comment définir les options détaillées d’utilisation d’une caméra thermique et de la détection du masque.
+keywords:
+  - Equipement
+  - caméra thermique
+  - masque
+---
+
+Dans la section <Cmd sid='device.info.temperMask' product='2' /> ou <Cmd sid='device.info.mask' product='2' />, définissez les options détaillées relatives à l’utilisation d’une caméra thermique et à la détection du port du masque.
+
+* Vous pouvez associer une caméra thermique à un appareil d’authentification faciale Suprema afin de mesurer la température des utilisateurs franchissant la porte et de restreindre l’accès aux utilisateurs dont la température dépasse le seuil.
+
+* L’appareil détecte le port du masque et restreint l’accès aux utilisateurs qui ne portent pas de masque.
+
+:::info
+
+* La fonctionnalité de paramétrage <Cmd sid='device.thermal.title' product='2' /> est prise en charge sur les modèles FaceStation 2 et FaceStation F2. Voir ci-dessous les caméras thermiques prises en charge.
+
+  * TCM10-FS2
+
+  * TCM10-FSF2
+
+* Le paramètre <Cmd sid='device.mask.useMask' product='2' /> est pris en charge sur les modèles FaceStation F2, BioStation 3, BioEntry W3 et BioStation 3 Max.
+
+* Si vous avez effectué des modifications, cliquez sur <Cmd sid='button.apply' product='2' />. Les modifications non enregistrées ne sont pas appliquées à l’appareil.
+
+:::
+
+## Paramètres du masque {/* #mask-settings */}
+
+Dans le groupe <Cmd sid='device.mask.title' product='2' />, définissez si la détection de masque doit être utilisée.
+
+* <Cmd sid='device.mask.useMask' product='2' />: Sélectionnez si vous souhaitez utiliser la détection du masque.
+
+  * <Cmd sid='device.mask.checkModeHard' product='2' /> : L’authentification est refusée aux utilisateurs qui ne portent pas de masque, et un événement « sans masque » est consigné dans le journal.
+
+  * <Cmd sid='device.mask.checkModeSoft' product='2' /> : Les utilisateurs qui ne portent pas de masque peuvent s’authentifier, mais un événement « sans masque » est consigné dans le journal.
+
+  * <Cmd sid='device.thermal.maskCheckModeOff' product='2' /> : Désactive la détection de masque.
+
+* <Cmd sid='device.thermal.maskdetectlevel' product='2' />: Sélectionnez la sensibilité de détection du masque.
+
+:::info
+
+Pour plus d’informations sur l’option <Cmd sid='device.thermal.maskOnlyMode' product='2' />, consultez <DocLink inner='#thermal-mask-verification' />.
+
+:::
+
+## Paramètres de la caméra thermique {/* #thermal-camera-settings */}
+
+Dans le groupe <Cmd sid='device.thermal.title' product='2' />, définissez si la caméra thermique doit être utilisée et configurez les options détaillées.
+
+* <Cmd sid='device.thermal.useThermalCamera' product='2' />: Définissez si vous souhaitez utiliser la caméra thermique.
+
+  * <Cmd sid='device.thermal.checkModeHard' product='2' /> : L’authentification est refusée aux utilisateurs dont la température dépasse le seuil, et un événement de dépassement de seuil est enregistré dans le journal.
+
+  * <Cmd sid='device.thermal.checkModeSoft' product='2' /> : Les utilisateurs dont la température dépasse le seuil peuvent s’authentifier, mais un événement de dépassement de seuil est enregistré dans le journal.
+
+* <Cmd sid='device.thermal.usecentigrade' product='2' />: Définissez l’unité d’affichage de la température.
+
+* <Cmd sid='device.thermal.temperatureThresholdCelc' product='2' /> / <Cmd sid='device.thermal.temperatureThresholdFahr' product='2' /> : Définissez les températures seuil minimale et maximale pour restreindre l’accès.
+
+  L’appareil restreint l’accès des utilisateurs dont la température de surface est inférieure à <Cmd>Low</Cmd> ou supérieure à <Cmd>High</Cmd>, selon l’option <Cmd sid='device.thermal.useThermalCamera' product='2' />. Définissez une valeur de 1℃ à 45℃. La valeur <Cmd>Low</Cmd> ne peut pas être supérieure à la valeur <Cmd>High</Cmd>.
+
+* <Cmd sid='device.thermal.useAuditTemperature' product='2' />: Définissez s’il faut enregistrer le journal de température de l’utilisateur.
+
+  * <Cmd sid='device.info.enabled' product='2' /> : Enregistre dans le journal le résultat de l’authentification et la température de l’utilisateur.
+
+  * <Cmd sid='device.info.disable' product='2' /> : Enregistre uniquement le résultat de l’authentification dans le journal.
+
+* <Cmd sid='device.thermal.useTemperatureRejectSound' product='2' /> : Définissez si une alerte sonore doit être émise lorsque l’authentification échoue parce que la température dépasse le seuil.
+
+* <Cmd sid='device.thermal.useOverlapThermal' product='2' /> : Définissez si les images infrarouges doivent être affichées à l’écran de l’appareil.
+
+* <Cmd sid='device.thermal.cameraconfig' product='2' />: Définissez les options détaillées de la caméra thermique.
+
+  * <Cmd sid='device.thermal.compensationCalcTemp' product='2' /> : Ajustez la température mesurée à la hausse ou à la baisse d’une valeur fixe en fonction de l’environnement dans lequel le produit est utilisé. Par exemple, si la température est toujours mesurée 0,1 °C plus élevée, définissez la valeur de compensation de température sur -0,1 °C.
+
+  * <Cmd sid='device.thermal.distance' product='2' />: Définissez la distance entre l’utilisateur et la caméra thermique.
+
+  * <Cmd sid='device.thermal.emissionRate' product='2' />: Définissez l’émissivité infrarouge.
+
+  * <Cmd sid='device.thermal.useDynamicROI' product='2' /> : Si d’autres sources lumineuses sont installées à proximité, configurez la caméra thermique pour mesurer automatiquement la température de l’utilisateur, et non celle des sources lumineuses.
+
+  * <Cmd sid='device.thermal.roiX' product='2' /> / <Cmd sid='device.thermal.roiY' product='2' /> / <Cmd sid='device.thermal.roiWidth' product='2' /> / <Cmd sid='device.thermal.roiHeight' product='2' /> : Si l’option <Cmd sid='device.thermal.useDynamicROI' product='2' /> est définie sur <Cmd sid='device.info.disable' product='2' />, définissez la ROI (région d’intérêt) manuellement. Ajustez l’emplacement et la taille de la ROI afin de définir manuellement la zone dans laquelle la caméra thermique mesure la température.
+
+:::info
+
+* Le paramétrage des valeurs <Cmd>Low</Cmd> et <Cmd>High</Cmd> de l’option <Cmd sid='device.thermal.temperatureThreshold' product='2' /> est pris en charge dans les versions de firmware suivantes ou ultérieures.
+
+  * Firmware FaceStation 2 v1.4.2 ou ultérieur
+
+  * Firmware FaceStation F2 v1.0.2 ou ultérieur
+
+* Pour des performances optimales, utilisez les paramètres par défaut des sous-options de <Cmd sid='device.thermal.cameraconfig' product='2' />. Voir ci-dessous les valeurs par défaut de chaque option par appareil.
+
+  | Option | FaceStation 2 | FaceStation F2 |
+  | --- | :-: | :-: |
+  | <Cmd sid='device.thermal.distance' product='2' /> | 100 | 100 |
+  | <Cmd sid='device.thermal.emissionRate' product='2' /> | 0.98 | 0.98 |
+  | <Cmd sid='device.thermal.roiX' product='2' /> | 47 | 30 |
+  | <Cmd sid='device.thermal.roiY' product='2' /> | 45 | 25 |
+  | <Cmd sid='device.thermal.roiWidth' product='2' /> | 15 | 50 |
+  | <Cmd sid='device.thermal.roiHeight' product='2' /> | 10 | 55 |
+
+:::
+
+## Méthodes de vérification thermique et de détection du masque {/* #thermal-mask-verification */}
+
+Dans le groupe <Cmd sid='device.thermal.mode' product='2' /> ou <Cmd sid='device.thermal.maskOnlyMode' product='2' />, définir l’option <Cmd sid='device.mask.useMask' product='2' /> ou <Cmd sid='device.thermal.useThermalCamera' product='2' /> sur <Cmd sid='common.use' product='2' /> vous permet de définir la méthode de vérification en fonction de l’usage prévu de l’appareil.
+
+* <Cmd sid='device.thermal.authBeforeMode' product='2' /> : Vérifie si l’utilisateur porte un masque ou mesure la température après l’authentification.
+
+* <Cmd sid='device.thermal.authAfterMode' product='2' /> : Vérifie si l’utilisateur porte un masque ou mesure la température, puis authentifie l’utilisateur. Dans ce cas, les utilisateurs qui ne portent pas de masque ou dont la température dépasse le seuil ne peuvent pas s’authentifier.
+
+* <Cmd sid='device.thermal.authTemperatureOnlyMode' product='2' /> : Utilise l’appareil uniquement pour vérifier si l’utilisateur porte un masque ou pour mesurer la température. Dans ce cas, tous les utilisateurs qui portent un masque ou dont la température est inférieure ou égale au seuil peuvent entrer, quelle que soit l’authentification.

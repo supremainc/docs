@@ -1,0 +1,223 @@
+---
+id: settings-device-details-network
+title: Configurer le réseau
+description: Découvrez comment configurer les paramètres réseau de l’appareil, tels que TCP/IP, RS-485 et la communication avec le serveur.
+keywords:
+  - Equipement
+  - Réseau
+  - TCP/IP
+  - RS-485
+  - Communication avec le serveur
+  - Communication série
+  - Intelligent Esclave
+---
+
+Découvrez comment configurer les paramètres réseau d’un appareil enregistré. La section <Cmd sid='device.info.network' product='2' /> vous permet de configurer les paramètres réseau de l’appareil, tels que TCP/IP, RS-485 et la communication avec le serveur.
+
+<Image src='/img/biostarx-setting-device-edit-network.png' />
+
+:::info
+
+* Les options réseau disponibles peuvent varier selon le type d'appareil.
+
+* Si vous avez effectué des modifications, cliquez sur <Cmd sid='button.apply' product='2' />. Les modifications non enregistrées ne sont pas appliquées à l’appareil.
+
+:::
+
+## Paramètres TCP/IP
+
+Le groupe <Cmd sid='device.info.tcpIpSetting' product='2' /> vous permet de définir l’adresse IP de l’appareil.
+
+:::info
+
+Pour plus d’informations sur les paramètres d’adresse IP lors de l’enregistrement d’un appareil, consultez <DocLink docId='platform/biostar_x/settings-adding-devices#setipaddress' />.
+
+:::
+
+### Paramètres IP dynamiques
+
+Pour configurer l’appareil afin d’utiliser une adresse IP dynamique, cochez la case <Cmd sid='device.info.useDhcp' product='2' />. L’appareil reçoit automatiquement une adresse IP du serveur DHCP. Dans ce cas, l’adresse IP de l’appareil peut changer.
+
+### Paramètres IP statiques
+
+Pour définir une adresse IP statique pour l’appareil, décochez la case <Cmd sid='device.info.useDhcp' product='2' />. Saisissez les informations réseau de l’appareil dans les champs ci-dessous. 
+
+* <Cmd sid='device.info.ipAddress' product='2' />: Saisissez l’adresse IP de l’appareil. Saisissez l’adresse IP au format `xxx.xxx.xxx.xxx`. Chaque octet doit être un nombre compris entre 0 et 255.
+
+* <Cmd sid='device.info.subnetMask' product='2' />: Saisissez le masque de sous-réseau de l’appareil.
+
+* <Cmd sid='device.info.gateway' product='2' />: Saisissez l’adresse de la passerelle de l’appareil.
+
+* <Cmd sid='device.info.devicePort' product='2' />: Saisissez le numéro de port de l’appareil.
+
+* <Cmd sid='device.info.dnsServerAddress' product='2' />: Saisissez l’adresse du serveur DNS de l’appareil.
+
+<details>
+
+<summary>Afficher les appareils et les versions du firmware prenant en charge la saisie d’une adresse de serveur DNS</summary>
+
+* BioStation 3 Max firmware v1.0.0 ou version ultérieure
+
+* XPass Q2 firmware v1.0.0 ou version ultérieure
+
+* BioEntry W3 firmware v1.0.0 ou version ultérieure
+
+* Micrologiciel BioStation 3 v1.0.0 ou ultérieur
+
+* Micrologiciel X-Station 2 v1.0.0 ou ultérieur
+
+* Micrologiciel FaceStation F2 v1.0.0 ou ultérieur
+
+* Firmware XPass 2 v1.0.0 ou version ultérieure
+
+* Micrologiciel FaceLite v1.0.0 ou ultérieur
+
+* Firmware BioLite N2 v1.0.0 ou version ultérieure
+
+* Micrologiciel FaceStation 2 v1.0.0 ou ultérieur
+
+* Firmware BioStation L2 v1.0.0 ou version ultérieure
+
+* Firmware BioStation A2 v1.0.0 ou version ultérieure
+
+* BioStation 2 micrologiciel v1.2.0 ou ultérieur
+
+</details>
+
+## Paramètres du réseau local sans fil
+
+Dans le groupe <Cmd sid='device.info.wlan' product='2' />, vous pouvez activer ou désactiver le réseau local sans fil de l’appareil. Vous pouvez définir les détails sur l’appareil ; pour plus d’informations, consultez le guide d’utilisation de l’appareil.
+
+:::info
+
+Pour les appareils prenant en charge les paramètres de réseau local sans fil, voir ci-dessous.
+
+* BioStation 2
+
+* BioStation A2
+
+* FaceStation 2
+
+* BioStation 3
+
+:::
+
+## Paramètres de communication avec le serveur
+
+Dans le groupe <Cmd sid='device.info.server' product='2' />, vous pouvez définir la manière dont l’appareil communique avec le serveur **BioStar X**.
+
+* <Cmd sid='device.info.deviceToServerConnection' product='2' />: Sélectionnez cette option pour saisir l’adresse IP et le numéro de port du serveur **BioStar X** auquel l’appareil se connecte.
+
+* <Cmd sid='device.info.serverIP' product='2' />: Saisissez l’adresse IP ou le nom de domaine du serveur **BioStar X**.
+
+* <Cmd sid='device.info.serverPort' product='2' />: Saisissez le numéro de port du serveur **BioStar X**.
+
+:::tip
+
+Cette fonctionnalité est utile lorsque l’adresse IP du serveur **BioStar X** change. Si vous définissez cette option sur plusieurs appareils avant de modifier l’adresse IP du serveur **BioStar X**, les appareils se connectent automatiquement à l’adresse IP mise à jour.
+
+:::
+
+<details>
+
+<summary>Afficher les appareils et les versions du firmware permettant de saisir un domaine dans <Cmd sid='device.info.serverIP' product='2' /></summary>
+
+* BioStation 3 Max firmware v1.0.0 ou version ultérieure
+
+* XPass Q2 firmware v1.0.0 ou version ultérieure
+
+* BioEntry W3 firmware v1.0.0 ou version ultérieure
+
+* Micrologiciel BioStation 3 v1.0.0 ou ultérieur
+
+* Micrologiciel X-Station 2 v1.0.0 ou ultérieur
+
+* Micrologiciel FaceStation F2 v1.0.0 ou ultérieur
+
+* Firmware XPass 2 v1.0.0 ou version ultérieure
+
+* Micrologiciel FaceLite v1.0.0 ou ultérieur
+
+* Firmware BioLite N2 v1.0.0 ou version ultérieure
+
+* Firmware BioEntry P2 v1.0.0 ou version ultérieure
+
+* Micrologiciel FaceStation 2 v1.0.0 ou ultérieur
+
+* Firmware BioEntry W2 v1.0.0 ou version ultérieure
+
+* Firmware BioStation L2 v1.0.0 ou version ultérieure
+
+* Firmware BioStation A2 v1.0.0 ou version ultérieure
+
+* BioStation 2 micrologiciel v1.2.0 ou ultérieur
+
+</details>
+
+## Paramètres de communication série
+
+Dans le groupe <Cmd sid='device.info.serialSetting' product='2' />, vous pouvez définir le mode, la vitesse de transmission et les résultats d’authentification à afficher pour les appareils connectés via RS-485.
+
+* <Cmd sid='device.info.rs485' product='2' />: Définissez le mode RS-485.
+
+* <Cmd sid='device.info.baudRate' product='2' />: Définissez la vitesse de communication RS-485.
+
+* <Cmd sid='device.info.osdpAuthResult' product='2' />: Sélectionnez le résultat d’authentification à afficher sur l’écran de l’appareil lorsque vous utilisez l’appareil avec un contrôleur tiers.
+
+  * <Cmd sid='device.info.osdpControllerResult' product='2' />: Affiche sur l’appareil le résultat d’authentification provenant du contrôleur tiers.
+
+  * <Cmd sid='device.info.osdpDeviceResult' product='2' />: Affiche le résultat d’authentification de l’appareil.
+
+:::info
+
+L’option <Cmd sid='device.info.osdpAuthResult' product='2' /> est activée lorsque l’option <Cmd sid='device.info.rs485' product='2' /> est définie sur <Cmd sid='device.rs485.slave' product='2' /> ou <Cmd sid='device.rs485.default' product='2' />.
+
+:::
+
+## Paramètres de l’esclave intelligent
+
+Dans le groupe <Cmd sid='device.info.intelligentPD' product='2' />, configurez l’appareil pour envoyer le résultat sous forme de données de carte [Open Supervised Device Protocol (OSDP)](../../reference/glossary#osdp) lorsqu’un utilisateur s’authentifie avec une empreinte digitale sur un appareil Suprema connecté à un contrôleur tiers. Cette fonction prend en charge les correspondances 1:1 ou 1:N multiples.
+
+* <Cmd sid='device.info.ipdUseFailCode' product='2' />: Pour enregistrer des journaux précis lorsqu’une exception telle qu’un échec d’authentification se produit pendant l’utilisation de l’esclave intelligent, saisissez le code d’exception au format décimal (0 à 18446744073709551615) ou hexadécimal (0 à FFFFFFFFFFFFFFFF). Les valeurs hexadécimales peuvent contenir des chiffres et des lettres.
+
+  <Image src='/img/biostarx-setting-device-edit-network-exception-code.png' />
+
+* <Cmd sid='device.info.ipdCardFormat' product='2' />: Sélectionnez si vous souhaitez envoyer l’ID de carte ou l’ID d’utilisateur lorsque l’authentification réussit.
+
+* <Cmd sid='device.info.ipdOsdpID' product='2' />: Saisissez l’adresse OSDP de l’appareil. Saisissez un nombre compris entre 0 et 126.
+
+:::info
+
+* Saisissez jusqu’à 8 octets de données pour <Cmd sid='device.info.ipdUseFailCode' product='2' />.
+
+* L’option <Cmd sid='device.info.intelligentPD' product='2' /> est activée lorsque l’option <Cmd sid='device.info.rs485' product='2' /> est définie sur <Cmd sid='device.rs485.default' product='2' />.
+
+:::
+
+<details>
+
+<summary>Afficher les appareils et les versions du micrologiciel qui prennent en charge l’option <Cmd sid='device.info.intelligentPD' product='2' /></summary>
+
+* BioStation 3 Max firmware v1.0.0 ou version ultérieure
+
+* XPass Q2 firmware v1.0.0 ou version ultérieure
+
+* BioEntry W3 firmware v1.0.0 ou version ultérieure
+
+* Micrologiciel BioStation 3 v1.0.0 ou ultérieur
+
+* Micrologiciel X-Station 2 v1.1.0 ou version ultérieure
+
+* Micrologiciel FaceStation F2 v1.1.2 ou version ultérieure
+
+* Micrologiciel XPass 2 v1.2.3 ou version ultérieure
+
+* Micrologiciel BioLite N2 v1.4.1 ou version ultérieure
+
+* Micrologiciel BioEntry P2 v1.4.1 ou version ultérieure
+
+* Firmware BioEntry W2 v1.6.3 ou version ultérieure
+
+* Firmware BioStation L2 v1.6.1 ou version ultérieure
+
+</details>

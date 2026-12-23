@@ -1,0 +1,166 @@
+---
+id: configuration
+title: Paramètres de l’appareil
+description: Guide des paramètres et de la gestion des appareils.
+keywords:
+  - Paramètres de l’appareil
+  - Esclave
+  - Informations
+  - Sauvegarde
+  - Restauration
+  - Réseau
+  - Authentification
+  - Paramètres avancés
+---
+
+Guide des paramètres et de la gestion des appareils.
+
+## Rechercher et enregistrer un appareil esclave
+
+Vous pouvez facilement étendre le réseau du système de contrôle d’accès en ajoutant des appareils esclaves à CoreStation. CoreStation (maître) et les appareils esclaves peuvent être connectés via RS-485, et des appareils supplémentaires tels que Secure I/O peuvent également être connectés.
+
+1. Cliquez sur **CONFIGURE**.
+
+2. Dans la liste des appareils, cliquez avec le bouton droit sur CoreStation, puis cliquez sur **Search Slave Device**. Une liste d’appareils esclaves connectés à CoreStation s’affiche.
+
+   <Image src='/img/device/config-search-slave-device1.png' alone />
+
+3. Sélectionnez l’appareil à enregistrer comme esclave, puis cliquez sur **Add**. Vous pouvez également sélectionner des ports individuels pour ajouter des appareils esclaves.
+
+   <Image src='/img/device/config-search-slave-device2.png' alone />
+
+## Redémarrer l’appareil
+
+L’utilisateur peut redémarrer l’appareil.
+
+1. Cliquez sur **CONFIGURE**.
+
+2. Dans la liste des appareils, cliquez avec le bouton droit sur CoreStation, puis cliquez sur **Reboot**.
+
+   <Image src='/img/device/config-reboot.png' alone />
+
+## Modifier les paramètres et les informations de l’appareil
+
+Vous pouvez configurer les informations détaillées de CoreStation.
+
+1. Cliquez sur **CONFIGURE**.
+
+2. Modifiez les champs nécessaires.
+
+3. Pour finaliser tous les paramètres et enregistrer les modifications, cliquez sur **Apply**.
+
+### Informations
+
+<Image src='/img/device/config-information.png' alone />
+
+<div className='overflow-x col2--20-80'>
+
+| Nom | Description de la fonctionnalité |
+| --- | --- |
+| **Name** | Vous pouvez vérifier le nom de l’appareil. |
+| **Device ID** | Vous pouvez vérifier l’ID de l’appareil. |
+| **Device Type** | Vous pouvez vérifier le type d’appareil. |
+| **Firmware Version** | Vous pouvez installer une nouvelle version du firmware en cliquant sur **Firmware Upgrade** et en sélectionnant le fichier du firmware à mettre à jour. |
+| **Kernel Version** | Vous pouvez vérifier la version du noyau. |
+| **Hardware Version** | Vous pouvez vérifier la version matérielle. |
+| **Factory Default** | Vous pouvez supprimer toutes les informations stockées sur l’appareil et réinitialiser les paramètres. |
+| **Restore to Default** | Vous pouvez initialiser les paramètres de l’appareil.<br/>- **ALL**: initialise tous les paramètres.<br/>- **without Network** : Initialise tous les paramètres sauf les paramètres réseau. |
+| **Locked** | Lorsque le périphérique est verrouillé en raison des conditions de fonctionnement, vous pouvez utiliser le bouton **Unlock**. |
+| **Time Zone** | Vous pouvez définir le fuseau horaire du périphérique. |
+| **Display Date** | Vous pouvez définir manuellement la date et l’heure.<br/>- **Get Time** : cliquez pour récupérer l’heure définie sur le périphérique.<br/>- **Set Time** : cliquez pour appliquer au périphérique l’heure définie dans CoreStation Setup Manager. |
+
+</div>
+
+:::info
+
+Le menu **Factory Default** peut être utilisé lorsqu’un certificat racine est stocké sur le périphérique. L’exécution d’une réinitialisation d’usine supprimera le compte administrateur.
+
+:::
+
+### Sauvegarde et restauration
+
+<Image src='/img/device/config-backup-restore.png' alone />
+
+<div className='overflow-x col2--20-80'>
+
+| Nom | Description de la fonctionnalité |
+| --- | --- |
+| **Device Backup** | Cliquez sur **Export Backup Data** pour sauvegarder les informations de configuration de CoreStation dans un fichier. Le fichier de sauvegarde est compressé, chiffré et enregistré à l’emplacement de téléchargement défini dans le navigateur. |
+| **Restore Device** | Cliquez sur **Import Backup Data** pour restaurer les informations de configuration de CoreStation à partir d’un fichier sauvegardé. |
+
+</div>
+
+:::info
+
+* Le fichier de sauvegarde inclut l’ID de l’appareil, le réseau (IP, DNS, serveur, passerelle), le débit en bauds RS485 (par canal), la clé SCB et le certificat racine. L’adresse MAC n’est pas incluse dans le fichier de sauvegarde. Lorsque vous remplacez un appareil, l’adresse MAC change ; l’adresse IP peut donc changer dans un environnement DHCP. Utilisez une adresse IP statique pour la sauvegarde et la restauration.
+
+* La restauration est disponible uniquement entre des appareils du même type que celui utilisé pour créer le fichier de sauvegarde.
+
+* Si des périphériques esclaves sont connectés à CoreStation, la restauration de la clé SCB n’est pas prise en charge. Vous ne pouvez pas restaurer un CoreStation qui utilise déjà la clé SCB pour connecter des périphériques esclaves.
+
+:::
+
+### Réseau
+
+<Image src='/img/device/config-network.png' alone />
+
+<div className='overflow-x col2--20-80'>
+
+| Nom | Description de la fonctionnalité |
+| --- | --- |
+| **Use DHCP** | Sélectionnez cette option pour que le périphérique utilise une adresse IP dynamique. Si vous sélectionnez cet élément, une adresse IP fixe ne peut pas être attribuée. |
+| **IP Address** | Vous pouvez vérifier l’adresse IP du périphérique. |
+| **Gateway** | Vous pouvez vérifier la passerelle du périphérique. |
+| **DNS Server Address** | Vous pouvez vérifier l’adresse du serveur DNS du périphérique. |
+| **Subnet Mask** | Vous pouvez vérifier le masque de sous-réseau du périphérique. |
+| **Device Port** | Saisissez le port que le périphérique utilisera. |
+| **Device to Server Connection** | La sélection de cette option vous permet de saisir les informations du serveur BioStar X afin de connecter le périphérique au serveur. |
+| **Server Address** | Saisissez l’adresse IP ou l’adresse de domaine du serveur BioStar X. |
+| **Server Port** | Saisissez le port du serveur BioStar X. |
+| **RS485** | Seul le mode maître est disponible. |
+| **SCB Key** | Saisissez la clé de sécurité à appliquer directement à CoreStation. |
+| **Baud Rate** | Vous pouvez définir la vitesse de transmission pour chaque port RS-485. |
+
+</div>
+
+:::info
+
+Si des périphériques esclaves sont connectés à CoreStation, vous ne pouvez pas définir la clé SCB.
+
+:::
+
+### Authentification
+
+<Image src='/img/device/config-auth.png' alone />
+
+<div className='overflow-x col2--20-80'>
+
+| Nom | Description de la fonctionnalité |
+| --- | --- |
+| **1:N Security Level** | Vous pouvez définir le niveau de sécurité utilisé pour authentifier les empreintes digitales. Plus le niveau de sécurité augmente, plus le taux de faux rejet (FRR) augmente, tandis que le taux de fausse acceptation (FAR) diminue. |
+| **1:N Fast Mode** | Vous pouvez définir la vitesse d’authentification des empreintes digitales. La sélection de **Auto** définit la vitesse d’authentification en fonction du nombre total de modèles d’empreintes digitales enregistrés sur l’appareil. |
+| **Template Format** | Vous pouvez vérifier le format configuré des modèles d’empreintes digitales. |
+
+</div>
+
+:::info
+
+L’authentification biométrique est prise en charge uniquement sur CoreStation.
+
+:::
+
+### Paramètres avancés
+
+<Image src='/img/device/config-advanced.png' alone />
+
+<div className='overflow-x col2--20-80'>
+
+| Nom | Description de la fonctionnalité |
+| --- | --- |
+| **AC Fail** | Vous pouvez configurer un port AUX pour surveiller les signaux d’entrée d’alimentation. |
+| **Tamper** | Vous pouvez configurer un port AUX pour les notifications de sabotage. |
+| **Fire** | Vous pouvez configurer un port AUX pour surveiller les signaux de détection d’incendie. |
+| **Configuration** | Vous pouvez définir le port d’entrée supervisée de CoreStation comme port d’entrée et configurer la valeur de la résistance à utiliser pour l’entrée supervisée. Les valeurs de résistance peuvent être définies sur 1 kΩ, 2,2 kΩ, 4,7 kΩ ou 10 kΩ. |
+| **Secure Tamper** | En cas de sabotage de l’appareil, vous pouvez le configurer pour supprimer toutes les informations utilisateur, les journaux et les clés de sécurité stockés sur l’appareil. |
+
+</div>

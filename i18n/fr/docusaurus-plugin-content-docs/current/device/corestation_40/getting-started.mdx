@@ -1,0 +1,209 @@
+---
+id: getting-started
+title: Premiers pas
+description: Présente les procédures initiales pour commencer à utiliser l’appareil.
+keywords:
+  - Composants
+  - Nom
+  - Fonctionnalité
+  - Câble
+  - Connecteur
+---
+
+Présente les procédures initiales pour commencer à utiliser l’appareil.
+
+## Composants
+
+<Table className='component'>
+<Tbody>
+
+<Row className='center white'>
+<Td rowspan={3} colspan={2}><Image src='/img/device/component-device-cs40.svg' className='none' height={350} alone /></Td>
+<Td><Image src='/img/device/component-quick-guide.svg' className='none' alone /></Td>
+</Row>
+
+<Row className='center'>
+<Td>Guide rapide</Td>
+</Row>
+
+<Row className='center white'>
+<Td><Image src='/img/device/component-oss-guide.svg' className='none' alone /></Td>
+</Row>
+
+<Row className='center'>
+
+<Td colspan={2}>CoreStation</Td>
+
+<Td>Guide des logiciels open source</Td>
+
+</Row>
+
+<Row className='center white'>
+<Td><Image src='/img/device/component-screws12.svg' className='none' alone /></Td>
+<Td><Image src='/img/device/component-spacer6.svg' className='none' alone /></Td>
+<Td><Image src='/img/device/component-diode4.svg' className='none' alone /></Td>
+</Row>
+
+<Row className='center'>
+
+<Td>Vis de fixation x12</Td>
+
+<Td>Entretoise x6</Td>
+
+<Td>Diode x4</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+{/* 구성품 노트 */}
+import Componentsnote from '../../common/_getting-started-components-note.mdx'
+
+<Componentsnote />
+
+<PageBreak />
+
+{/* 액세서리_함체(ENCR-10) */}
+import Accessoryencr10 from '../../common/_device-encr10-accessory.mdx'
+
+<Accessoryencr10 />
+
+<PageBreak />
+
+## Nom et fonction de chaque élément {/* #name-and-function-of-each-part */}
+
+<Magnify src='/img/device/product-part-cs40.svg' width='60%' zoomFactor={.4} mgWidth={500} mgHeight={500} alone />
+
+| Non. | Nom | Non. | Nom |
+| :-: | --- | :-: | --- |
+| 1 | Connexion **HOST RS-485** | 20 | Bouton **RESET** |
+| 2 | Interrupteur de résistance de terminaison **HOST RS-485** | 21 | Connexion **AUX IN (0, 1)** |
+| 3 | Bouton **INIT** | 22 | Connexion d’alimentation du CoreStation (DC 12V IN) |
+| 4 | Connexion **ETHERNET** | 23 | Connexion **RELAY 3** |
+| 5 | Connexion **RELAY 1** | 24 | Connexion **SUPERVISED INPUT (6:7)** ou **Input (6:7)** |
+| 6 | Connexion **SUPERVISED INPUT (2:3)** ou **Input (2:3)** | 25 | Connexion **OUTPUT (6:7)** |
+| 7 | Connexion **OUTPUT (2:3)** | 26 | Connexion **WIEGAND 3** |
+| 8 | Connexion **WIEGAND 1** | 27 | Sortie 12VDC |
+| 9 | Sortie 12VDC | 28 | Connexion **RS-485 3** |
+| 10 | Connexion **RS-485 1** | 29 | Interrupteur de résistance de terminaison **RS-485 3** |
+| 11 | Commutateur de résistance de terminaison **RS-485 1** | 30 | LED d’état du CoreStation |
+| 12 | Connexion **RELAY 0** | 31 | Connexion **RELAY 2** |
+| 13 | Connexion **SUPERVISED INPUT (0:1)** ou **Input (0:1)** | 32 | Connexion **SUPERVISED INPUT (4:5)** ou **Input (4:5)** |
+| 14 | Connexion **OUTPUT (0:1)** | 33 | Connexion **OUTPUT (4:5)** |
+| 15 | Connexion **WIEGAND 0** | 34 | Connexion **WIEGAND 2** |
+| 16 | Sortie 12VDC | 35 | Sortie 12VDC |
+| 17 | Connexion **RS-485 0** | 36 | Connexion **RS-485 2** |
+| 18 | Commutateur de résistance de terminaison **RS-485 0** | 37 | Interrupteur de résistance de terminaison **RS-485 2** |
+| 19 | Batterie RTC |  |  |
+
+:::info
+
+* Appuyez sur le bouton **RESET** pour redémarrer le produit.
+
+* Appuyez sur le bouton **INIT** pour initialiser les paramètres réseau ou supprimer toutes les données et les certificats stockés sur l’appareil. Pour plus d’informations, consultez [Initialiser les paramètres réseau](installation#reset-network-settings) ou [Initialisation d’usine](installation#factory-default).
+
+* Vous pouvez utiliser la sortie d’alimentation du produit (12 V, jusqu’à 1,5 A) pour alimenter le dispositif Wiegand lorsque vous le connectez au produit. Si vous connectez trois dispositifs Wiegand qui consomment 200 mA, vous pouvez connecter des dispositifs consommant jusqu’à 900 mA aux bornes de sortie d’alimentation restantes.
+
+* La capacité de la batterie RTC est de 226 mAh, et la durée de vie prévue peut varier en fonction de l’environnement d’installation et du mode d’utilisation. Lors du remplacement de la batterie RTC, veuillez utiliser une CR2032.
+
+:::
+
+<PageBreak />
+
+### LED d’état de communication
+
+| DEL | Statut |
+| --- | --- |
+| **HOST RS-485 TX** | Orange clignotant : transmission de données RS-485 |
+| **HOST RS-485 RX** | Vert clignotant : réception de données RS-485 |
+| **RELAY (0 ~ 3)** | Rouge allumé : fonctionnement du relais |
+| **SUPERVISED INPUT (0 ~ 7)** | Lors de l’utilisation de l’entrée<br/>- Vert allumé : normalement fermé<br/>- Éteint : normalement ouvert |
+| ^ | Lors de l’utilisation de l’entrée supervisée<br/>- Vert allumé : normalement fermé (court-circuit), normalement ouvert, interrupteur activé<br/>- Éteint : interrupteur désactivé |
+| **AUX IN (0, 1)** | Orange allumé : réception du signal AUX |
+
+### Niveau de contrôle d’accès
+
+| Fonctionnalité | Niveau |
+| --- | --- |
+| Attaque destructive | I |
+| Sécurité de ligne | I |
+| Endurance | IV |
+| Alimentation de secours | I |
+| Dispositif de verrouillage à point unique avec serrures à clé | I |
+
+<PageBreak />
+
+### LED d’état du CoreStation
+
+L’état du produit peut être vérifié à l’aide des DEL STATUS 1 / 2 situées sur le côté gauche de la face avant du produit, qui affichent successivement l’état d’Ethernet, de RS-485 0, de RS-485 1, de RS-485 2, de RS-485 3, de RS-485 HOST et du système, à intervalles d’une seconde.
+
+| Objet | DEL 1 | DEL 2 | Statut |
+| --- | --- | --- | --- |
+| Ethernet | Rouge | Rouge | Échec de la connexion IP dynamique |
+| ^ | Rouge | Jaune | En attente de la connexion IP dynamique |
+| ^ | Rouge | Bleu ciel | Connexion IP statique réussie |
+| ^ | Rouge | Bleu | Connexion IP dynamique réussie |
+| ^ | Rouge | Magenta | Échec de la connexion IP statique |
+| ^ | Rouge | Désactivé | Erreur matérielle |
+| RS-485 0 | Jaune | Rouge | Aucun périphérique esclave |
+| ^ | Jaune | Jaune | Périphérique esclave déconnecté |
+| ^ | Jaune | Bleu | Périphérique esclave normal |
+| ^ | Jaune | Désactivé | Erreur matérielle |
+| RS-485 1 | Vert | Rouge | Aucun périphérique esclave |
+| ^ | Vert | Jaune | Périphérique esclave déconnecté |
+| ^ | Vert | Bleu | Périphérique esclave normal |
+| ^ | Vert | Désactivé | Erreur matérielle |
+| RS-485 2 | Bleu ciel | Rouge | Aucun périphérique esclave |
+| ^ | Bleu ciel | Jaune | Périphérique esclave déconnecté |
+| ^ | Bleu ciel | Bleu | Périphérique esclave normal |
+| ^ | Bleu ciel | Désactivé | Erreur matérielle |
+| RS-485 3 | Bleu | Rouge | Aucun périphérique esclave |
+| ^ | Bleu | Jaune | Périphérique esclave déconnecté |
+| ^ | Bleu | Bleu | Périphérique esclave normal |
+| ^ | Bleu | Désactivé | Erreur matérielle |
+| RS-485 HOST | Magenta | Rouge | Aucun périphérique esclave |
+| ^ | Magenta | Jaune | Périphérique esclave déconnecté |
+| ^ | Magenta | Bleu | Périphérique esclave normal |
+| ^ | Magenta | Désactivé | Erreur matérielle |
+| Système | Blanc | Rouge | Verrouillage du système (conditions de fonctionnement et comportement de l’appareil) |
+| ^ | Blanc | Jaune | Verrouillage du système (conditions de fonctionnement et comportement de BioStar X) |
+| ^ | Blanc | Vert | Connexion à BioStar X réussie |
+| ^ | Blanc | Bleu ciel | Connexion à BioStar X réussie + anti-sabotage activé |
+| ^ | Blanc | Bleu | Tamper Actif |
+| ^ | Blanc | Magenta | Verrouillage du système (conditions de fonctionnement et comportement de l’appareil) + anti-sabotage activé |
+| ^ | Blanc | Blanc | Verrouillage du système (conditions de fonctionnement et comportement de BioStar X) + anti-sabotage activé |
+| ^ | Magenta | Magenta | Migration de la base de données en cours |
+
+<PageBreak />
+
+### Exemple d’installation
+
+Ce produit est un système centralisé de contrôle d’accès capable d’effectuer une authentification biométrique. Conçu pour des systèmes de classe entreprise, le produit peut stocker des informations pour 500 000 utilisateurs au maximum et effectuer 400 000 correspondances d’empreintes digitales par seconde.
+
+S’intègre à BioStar X pour permettre à la fois le contrôle d’accès et la gestion des temps et présences, et fournit diverses interfaces, notamment RS-485 (OSDP), Wiegand, entrée supervisée et AUX.
+
+<Image src='/img/device/installation-example-cs40.png' width={800} />
+
+<PageBreak />
+
+### Schéma du système
+
+Connectez jusqu’à 64 périphériques RS-485 et chaînez un Door Module pour prendre en charge jusqu’à 132 périphériques Wiegand.
+
+<Image src='/img/device/system-configuration-cs40.png' />
+
+<PageBreak />
+
+### Schéma de connexion global
+
+Pour une utilisation fiable du produit, il est recommandé d’utiliser un boîtier dédié. Le boîtier comprend une carte de commande des DEL, une carte de commande d’alimentation, un dispositif d’alimentation, une batterie et un contact d’autoprotection.
+
+<Image src='/img/device/cs40-led-status.png' className='none' alone />
+
+<Image src='/img/device/cs40-wiring.png' className='none' alone />
+
+:::info
+
+Ne branchez pas l’appareil sur une prise commandée par un interrupteur A.
+
+:::

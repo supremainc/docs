@@ -1,0 +1,49 @@
+---
+id: add-door
+title: Ajouter des portes
+description: Découvrez comment ajouter des portes à une Place CLUe et configurer les paramètres requis, tels que les relais et les boutons de sortie.
+---
+
+La configuration des portes est obligatoire dans CLUe. Si vous ne configurez pas les portes, la communication avec le serveur, y compris la synchronisation des utilisateurs, ne fonctionne pas correctement. Effectuez cette étape avant de démarrer le service.
+
+## Configurer les portes
+
+1. Connectez-vous au [portail web CLUe](https://clue.moon.supremainc.com).
+
+2. Sélectionnez la Place à laquelle ajouter une porte.
+
+3. Cliquez sur <Cmd sid='door' product='clue' /> → <Cmd sid='door' product='clue' /> dans la barre latérale gauche.
+
+   <ProdImg src='/img/clue/place-doors.png' />
+
+4. Cliquez sur <IcCLEditR title='Edit' /> → <Cmd sid='add_5' product='clue' /> dans le coin supérieur droit de l’écran.
+
+   <ProdImg src='/img/clue/place-doors-add.png' />
+
+5. Saisissez le nom de la porte et sélectionnez les autres paramètres requis, tels que le dispositif d’entrée, le relais et le bouton de sortie.
+
+   <ProdImg src='/img/clue/place-doors-add-details.png' />
+
+6. Une fois la configuration de la porte terminée, cliquez sur <Cmd sid='add_2' product='clue' />.
+
+:::info
+
+<Cmd sid='sensor_ignore_option' product='clue' />
+
+* <Cmd sid='use' product='clue' /> : le relais de la porte change d’état une fois le temps de verrouillage écoulé, quel que soit l’état du capteur de porte.
+
+* <Cmd sid='not_in_use' product='clue' /> : le relais de la porte ne revient pas à son état initial, même si le capteur de porte détecte un état ouvert. Sélectionnez cette option si vous configurez une porte automatique.
+
+:::
+
+## Utiliser les relais des appareils esclaves
+
+Si vous utilisez un appareil esclave RS485, tel que SIO2, DM-20 ou DI-24, assignez-le à une Place distincte, même s’il se connecte à l’appareil maître. Assignez-le à une Place de la même manière que vous assignez un appareil standard. Pour plus d’informations sur l’attribution d’un appareil à une Place, consultez <DocLink docId='platform/clue/add-device' />.
+
+* Cochez les appareils esclaves dans la liste des appareils.
+
+  <Image src='/img/clue/device-list-slave-device-02.png' alone />
+
+* Sélectionnez l’appareil maître, puis ajoutez les appareils esclaves connectés. Les ports de relais et d’entrée des appareils esclaves deviennent alors disponibles.
+
+  <Image src='/img/clue/device-list-slave-device-03.png' alone />

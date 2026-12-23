@@ -1,0 +1,101 @@
+---
+id: settings-door-auth-control
+title: Configurer le contrôle de porte via l’authentification
+description: Découvrez comment configurer le contrôle de porte via l’authentification, qui bascule une porte en mode Always Unlock lorsqu’un utilisateur autorisé badge deux fois de suite avec une carte.
+---
+
+Le contrôle de porte via l’authentification bascule une porte en mode Always Unlock lorsqu’un utilisateur désigné s’authentifie deux fois de suite avec la même carte sur un appareil pris en charge (Double Badge). En mode Always Unlock, si l’utilisateur badge à nouveau deux fois de suite ou si le calendrier autorisé se termine, la porte revient automatiquement à son mode initial.
+
+## Avant de commencer {/* #before-start */}
+
+* La porte doit appartenir à un groupe d’accès. Sur l’écran Add Door, vous ne pouvez pas utiliser cette fonctionnalité, car la porte n’appartient pas encore à un groupe d’accès. Après avoir enregistré la porte, ajoutez-la à un groupe d’accès et configurez cette fonctionnalité sur l’écran Edit Door Info. Pour plus d’informations sur les paramètres des groupes d’accès, consultez <DocLink docId='platform/biostar_x/settings-access-control' />.
+
+* Pour plus d’informations sur l’enregistrement des portes et la modification des informations de porte, consultez les documents suivants.
+
+  * <DocLink docId='platform/biostar_x/settings-door-add' />
+
+  * <DocLink docId='platform/biostar_x/settings-door-edit-info' />
+
+:::info
+
+* Le contrôle de porte par authentification est pris en charge sur les appareils suivants, avec les versions de firmware indiquées ou ultérieures. Cette fonctionnalité est disponible uniquement sur les portes qui utilisent des appareils pris en charge.
+
+  * Micrologiciel XPass 2 v1.5.3 ou version ultérieure
+
+  * Micrologiciel FaceStation F2 v2.3.0 ou version ultérieure
+
+* Cette fonctionnalité ne fonctionne qu’avec des identifiants de type carte (CSN, Wiegand, cartes à puce et CSN/ToM de carte mobile). Cette fonctionnalité ne s’applique pas aux identifiants de type modèle ni à l’authentification biométrique, comme l’authentification par empreinte digitale ou faciale, et le système les traite comme une authentification d’accès standard.
+
+* Le contrôle de porte via l’authentification fonctionne uniquement lorsque le mode d’authentification de l’appareil est défini sur Carte. **BioStar X** ne vérifie pas le mode d’authentification de l’appareil ; assurez-vous donc de vérifier le mode d’authentification de l’appareil avant d’utiliser cette fonctionnalité.
+
+* L’appareil ne reconnaît une double présentation du badge que lorsque l’intervalle entre la première et la deuxième authentification est inférieur ou égal à 3 secondes. Si l’intervalle dépasse 3 secondes, l’appareil traite les deux authentifications comme des authentifications d’accès distinctes.
+
+:::
+
+## Configurer le contrôle de porte via l’authentification {/* #setting */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessPoint.root' /> → <Cmd sid='setting.menu.door.root' />.
+
+3. Dans la liste des portes, cliquez sur la porte à configurer.
+
+4. Dans la section <Cmd sid='common.option' product='2' />, accédez à <Cmd sid='door.authDoorControl.title' product='2' />.
+
+   <Image src='/img/biostarx-setting-door-auth-control.png' />
+
+5. Définissez l’option <Cmd sid='common.use' product='2' /> sur <Cmd sid='common.on' product='2' />.
+
+   <Image src='/img/biostarx-setting-door-auth-control-use.png' />
+
+6. Dans <Cmd sid='common.schedule' product='2' />, sélectionnez l’horaire pour utiliser cette fonctionnalité. La valeur par défaut est <Cmd>Always</Cmd>. Si aucun horaire ne répond à vos besoins, ajoutez d’abord un horaire.
+
+7. Pour ajouter des utilisateurs pouvant contrôler la porte avec Double Badge, cliquez sur <Cmd sid='button.plusAdd' product='2' /> et sélectionnez-les dans la liste <Cmd sid='common.user' product='2' />.
+
+   <Image src='/img/biostarx-setting-door-auth-control-users.png' />
+
+   :::note
+
+   * La liste <Cmd sid='common.user' product='2' /> affiche uniquement les utilisateurs disposant des autorisations d’accès à la porte. Cliquez sur <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.accessControl.root' /> pour vérifier les groupes d’accès et les niveaux d’accès.
+
+   * Le maximum est de 12 utilisateurs.
+
+   * Pour rechercher un utilisateur spécifique, cliquez sur <IcSearch title='Search' />.
+
+   * Sélectionnez uniquement des utilisateurs individuels, pas des groupes d’utilisateurs.
+
+   :::
+
+8. Une fois tous les paramètres configurés, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+:::info
+
+* Pour plus d’informations sur l’ajout d’horaires, consultez <DocLink docId='platform/biostar_x/settings-schedule' />.
+
+* Pour plus d’informations sur la configuration des groupes d’accès et des niveaux d’accès, consultez <DocLink docId='platform/biostar_x/settings-access-control' />.
+
+:::
+
+## Remarques {/* #note */}
+
+* Pour une porte qui utilise le contrôle de porte par authentification, vous ne pouvez pas remplacer l’appareil d’entrée ou de sortie par un modèle non pris en charge. Pour modifier l’appareil, commencez par définir l’option <Cmd sid='door.authDoorControl.title' product='2' /> sur <Cmd sid='common.off' product='2' />.
+
+* Si un utilisateur désigné comme utilisateur de contrôle perd l’accès à la porte en raison d’un changement de groupe d’accès, la liste affiche cet utilisateur avec le statut <Cmd sid='door.authDoorControl.noAccessBadge' product='2' />. Vous ne pouvez pas enregistrer dans cet état ; accordez à nouveau l’accès à la porte ou supprimez l’utilisateur de la liste.
+
+  <Image src='/img/biostarx-setting-door-auth-control-not-allow-users.png' />
+
+* Vous ne pouvez pas enregistrer tant que vous n’avez pas spécifié au moins un utilisateur de contrôle.
+
+* Si le calendrier sélectionné est supprimé, le champ <Cmd sid='common.schedule' product='2' /> affiche <Cmd sid='door.authDoorControl.deletedSchedule' product='2' />. Vous ne pouvez pas enregistrer dans cet état ; sélectionnez donc un autre horaire.
+
+* En cas de violation de l’[anti-passback](../../reference/glossary#apb), le contrôle de porte par authentification ne fonctionne pas en mode Hard (accès refusé), mais fonctionne en mode Soft (accès autorisé).
+
+* Si d’autres fonctionnalités avancées de contrôle d’accès, telles que l’alarme incendie, le verrouillage planifié ou le déverrouillage planifié, s’appliquent également, ces fonctionnalités avancées de contrôle d’accès ont la priorité.
+
+## Informations connexes {/* #related */}
+
+* L’état du contrôle de porte par authentification apparaît dans le volet d’aperçu de la porte sur <Cmd sid='shell.header.arena' />, et les événements associés apparaissent dans <Cmd sid='arena.eventTable.title' /> sous la forme de <Cmd sid='eventType.23824' product='2' />. Pour plus d’informations sur la surveillance des portes, consultez <DocLink docId='platform/biostar_x/monitoring-door' />.
+
+  <Image src='/img/biostarx-setting-door-auth-control-monitoring.png' />
+
+* La piste d’audit enregistre les modifications de paramètres. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-system-audit-trail-ac' />.

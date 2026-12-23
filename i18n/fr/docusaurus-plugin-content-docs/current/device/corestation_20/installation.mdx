@@ -1,0 +1,185 @@
+---
+id: installation
+title: Installation
+description: Fournit l’ensemble du processus ainsi que des exemples de connexion nécessaires à l’installation du produit.
+keywords:
+  - Installation
+  - CoreStation 20
+  - Equipement
+---
+
+Fournit les procédures d’installation complètes et des exemples de raccordement requis pour l’appareil.
+
+## Fixation du produit
+
+Fixez solidement le produit à l’emplacement de montage à l’aide d’une vis de fixation.
+
+<Image src='/img/device/device-fix-cs20.png' className='none' width='50%' alone />
+
+<PageBreak />
+
+{/* ## 전원 연결 */}
+import PowerConnection from "../../common/_device-power-connection.mdx";
+
+<PowerConnection />
+
+### Spécifications d’alimentation du lecteur et de la serrure selon l’alimentation utilisée
+
+| Alimentation | Lecteur (courant maximal, nombre d’appareils) | Serrure (courant maximal, nombre d’appareils) |
+| --- | --- | --- |
+| DC 12V | 600mA (300mA x 2) | 1.2A (600mA x 2) |
+| DC 24V | 300mA (150mA x 2) | 600mA (300mA x 2) |
+| PoE+ (sortie 12V) | 600mA (300mA x 2) | 600mA (600mA x 1) |
+
+<PageBreak />
+
+### Longueur d’extension maximale selon les caractéristiques du câble
+
+La distance de connexion possible peut varier selon les spécifications du câble et l’environnement d’installation lors du raccordement de l’alimentation. Un câblage incorrect peut provoquer un dysfonctionnement de l’appareil. Ce produit prend en charge l’alimentation DC 12V, DC 24V et PoE+ ; veillez donc à connecter correctement l’alimentation en vérifiant la longueur d’extension maximale en fonction des spécifications de chaque câble.
+
+<Table>
+<Thead>
+<Row>
+
+<Th rowspan={2}>Caractéristiques du câble</Th>
+
+<Th colspan={2}>CC 12V</Th>
+
+<Th colspan={2}>CC 24V</Th>
+
+<Th colspan={2}>PoE+ (sortie 12V)</Th>
+
+</Row>
+<Row>
+
+<Th>Lecteur (300mA)</Th>
+
+<Th>Serrure (600mA)</Th>
+
+<Th>Lecteur (150mA)</Th>
+
+<Th>Serrure (300mA)</Th>
+
+<Th>Lecteur (300mA)</Th>
+
+<Th>Serrure (600mA)</Th>
+
+</Row>
+</Thead>
+<Tbody>
+
+<Row className='center'>
+<Td>14 AWG</Td>
+<Td>380 m</Td>
+<Td>190 m</Td>
+<Td>1540 m</Td>
+<Td>770 m</Td>
+<Td>380 m</Td>
+<Td>190 m</Td>
+</Row>
+
+<Row className='center'>
+<Td>16 AWG</Td>
+<Td>240 m</Td>
+<Td>120 m</Td>
+<Td>960 m</Td>
+<Td>480 m</Td>
+<Td>240 m</Td>
+<Td>120 m</Td>
+</Row>
+
+<Row className='center'>
+<Td>18 AWG</Td>
+<Td>150 m</Td>
+<Td>75 m</Td>
+<Td>600 m</Td>
+<Td>300 m</Td>
+<Td>150 m</Td>
+<Td>75 m</Td>
+</Row>
+
+</Tbody>
+</Table>
+
+<PageBreak />
+
+{/* ## 네트워크 연결 */}
+import NetworkConnection from "../../common/_device-network-connection.mdx";
+
+<NetworkConnection />
+
+<PageBreak />
+
+## Connexion RS-485
+
+Ce produit prend en charge trois ports RS-485 et, en connectant la Door Interface en guirlande, jusqu’à 34 portes peuvent être configurées.
+
+<Image src='/img/device/installation-rs485-connection-cs20.png' width='55%' className='none' />
+
+:::info
+
+* Le nombre total d’appareils RS-485 connectés au produit ne doit pas dépasser 84. (Y compris la Door Interface)
+
+* Jusqu’à 2 appareils peuvent être connectés par port pour RS-485 0 et RS-485 1.
+
+* Si plus de 3 appareils sont connectés à un même port RS-485, l’appareil souhaité peut ne pas apparaître dans la liste des appareils pouvant être connectés lors de la recherche d’appareils esclaves.
+
+* Utilisez des câbles RS-485 AWG26 ou d’une section supérieure, et tout le câblage doit être conforme aux normes ANSI/NFPA 70.
+
+* Utilisez une paire torsadée AWG24 d’une longueur maximale de 1,2 km pour le câble RS-485.
+
+* Il est recommandé d’utiliser des câbles RS-485 avec une impédance caractéristique de 120 Ω.
+
+* Connectez des résistances de terminaison (120 Ω) aux deux extrémités de la connexion RS-485 en chaîne. Si la connexion est effectuée au milieu de la ligne, le niveau du signal diminue et les performances de communication se dégradent. Veillez à la raccorder aux deux extrémités du chaînage. Réglez l’interrupteur de la résistance de terminaison de ce produit sur ON.
+
+:::
+
+<PageBreak />
+
+{/* ## 릴레이 연결 */}
+import RelayConnectioin from "../../common/_device-indoor-module-relay-connection.mdx";
+
+<RelayConnectioin />
+
+<PageBreak />
+
+{/* ## Wiegand 연결 */}
+import WiegandConnection from "../../common/_device-wiegand-connection.mdx";
+
+<WiegandConnection />
+
+{/* ## 출입문 센서 및 퇴실 버튼 연결 */}
+import RtsConnection from "../../common/_device-door-sensor-connection.mdx";
+
+<RtsConnection />
+
+<PageBreak />
+
+{/* ## AUX 입력 연결 */}
+import AuxConnection from "../../common/_device-aux-connection.mdx";
+
+<AuxConnection />
+
+## Emplacement de carte SAM <Badge only>CS-20P</Badge>
+
+Vous pouvez utiliser une carte SAM (Secure Access Module).
+
+<Image src='/img/device/installation-sam-slot-connection-cs20.png' width='40%' className='none' />
+
+:::info
+
+<Badge only>CS-20P</Badge> Utilisez uniquement des appareils esclaves directement connectés au port lecteur CS-20P lorsqu’une carte SAM est installée.
+
+:::
+
+<PageBreak />
+
+{/* ## 네트워크 설정 초기화 */}
+import Resetnetwork from "../../common/_cs-device-reset-network-settings.mdx";
+
+<Resetnetwork />
+
+{/* ## 공장 초기화 {/* #factory-reset} \*/}
+import FactoryReset from "../../common/_cs-fatory-reset.mdx";
+
+<FactoryReset />
