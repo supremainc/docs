@@ -5,7 +5,7 @@ title: Firmware Version 1.2.0
 
 # Firmware Version 1.2.0 (Build No. 1.2.0_261217)
 
-Release<Separator/>2026-12-22
+Release<Separator/>2026-12-23
 
 ## New Features and Improvements
 
@@ -61,7 +61,7 @@ Release<Separator/>2026-12-22
 1. Improved the device to return an error when an unsupported value is set for the authentication message display settings via the SDK
 
     {/* (BS3MFW-652) [USB] default hash key 인 경우 -> export/import 안되게 수정 */}
-1. Changed USB memory import and export to be unavailable on devices with the default **Hash Key** to enhance security
+1. Changed USB memory export to be unavailable on devices with the default **Hash Key** to enhance security
 
     {/* (BS3MFW-638) [launcher] upgrade_untargz() 가 tar exit 1 을 성공 처리하여 부분 설치 발생 */}
 1. Improved firmware upgrade stability
@@ -71,8 +71,8 @@ Release<Separator/>2026-12-22
     - For devices already installed, upgrade the firmware and then apply the device certificate in BioStar X v1.0.4 or later to use Suprema Card.
 
     {/* (BS3MFW-612) iBeta Level 2 적용 */}
-1. Improved fake face detection performance
-    - Passed the iBeta Level 2 ISO/IEC 30107-3 Presentation Attack Detection (PAD) test with improved fake face detection performance.
+1. Improved face anti-spoofing performance
+    - Enhanced to meet iBeta Level 2 (ISO/IEC 30107-3)
 
     {/* (BS3MFW-450) 인증 적용(일본 인증 이미지 적용 - UX) */}
 1. Added Japanese certification (JATE) information to the device screen
