@@ -23,6 +23,12 @@ keywords: [시스템 백업, backup, 자동 백업, 수동 백업, 데이터 보
 
 :::
 
+:::warning
+
+**BioStar X v1.0.3** 이하에서 네트워크 경로를 백업 파일 저장 경로로 사용했다면, **BioStar X v1.0.4** 이상으로 업그레이드한 후 서버 PC의 로컬 폴더로 경로를 다시 지정하세요. 경로를 변경하지 않으면 수동 백업과 자동 백업이 모두 실행되지 않습니다.
+
+:::
+
 ## 수동 백업
 
 사용자가 직접 백업 파일을 생성할 수 있습니다.
@@ -35,9 +41,11 @@ keywords: [시스템 백업, backup, 자동 백업, 수동 백업, 데이터 보
 
     <Image src='/img/biostarx-settings-system-system-backup-general.png' className='none' />
 
-    * <Cmd sid='backup.filePath' product='2' />: 백업 파일을 저장할 경로를 입력하세요. 저장 경로는 이미 생성되어 있는 디렉토리 경로를 입력하세요.
+    * <Cmd sid='backup.filePath' product='2' />: 백업 파일을 저장할 경로를 입력하세요. **BioStar X** 서버 PC에 이미 생성되어 있는 로컬 폴더의 전체 경로를 입력하세요. (예: *D:\bsx_backup*)
 
     * <Cmd sid='backup.numberFileToKeep' product='2' />: 최대 백업 파일 수를 설정하세요.
+
+1. 설정을 변경했다면 <Cmd sid="button.apply" product='2' />을 클릭해 저장하세요.
 
 1. 백업 파일을 생성하려면 <Cmd sid="backup.backupNow" product='2' /> 버튼을 클릭하세요.
 
@@ -50,6 +58,14 @@ keywords: [시스템 백업, backup, 자동 백업, 수동 백업, 데이터 보
 * 최대 백업 수를 초과할 경우 가장 오래된 백업 파일부터 자동으로 삭제됩니다.
 
 * <Cmd sid="backup.numberFileToKeep" product='2' />는 1 ~ 100 사이의 숫자만 입력할 수 있습니다.
+
+* **BioStar X v1.0.4** 이상에서는 다음 경로를 백업 파일 저장 경로로 사용할 수 없습니다.
+
+  * 공유 폴더, NAS 등의 네트워크 경로 (예: *\\\\서버\\공유폴더*)
+
+  * **BioStar X** 설치 경로의 *nginx*, *ta*, *vp* 폴더와 그 하위 폴더
+
+* 백업 파일을 NAS나 다른 PC에 보관하려면 서버 PC의 로컬 폴더에 백업한 후 생성된 파일을 복사하세요.
 
 :::
 
