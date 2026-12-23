@@ -192,9 +192,13 @@ description: 고급 설정 섹션에서 마스터 관리자, 장치 관리자, �
 
     <Image src='/img/biostarx-setting-device-edit-advanced-tna-auto.png' />
 
+import TnaModeLimitation from './_bsx-tna-mode-limitation.mdx';
+
 :::info
 
-* LCD 화면이 없는 장치는 근태 모드를 <Cmd sid='device.tna.mode.fixed' product='2' />과 <Cmd sid='device.tna.mode.bySchedule' product='2' />으로 설정할 수 있으며, 고정된 근태 이벤트를 등록하거나 미리 설정된 스케줄에 따라 변경되는 근태 이벤트를 등록할 수 있습니다. 지원하는 장치 종류는 XPass Q2, XPass 2a, XPass 2, XPass D2, BioEntry P2, BioEntry W2입니다.
+<TnaModeLimitation />
+
+* **BioStar X v1.0.3** 이하에서 위 장치에 <Cmd sid='device.tna.mode.byUser' product='2' /> 또는 <Cmd sid='device.tna.mode.lastChoice' product='2' />이 설정되어 있었다면, **BioStar X v1.0.4** 이상으로 업그레이드한 뒤 장치 상세 화면에 <Cmd sid='device.tna.mode.unused' product='2' />으로 표시됩니다. 화면에 표시된 값은 저장해야 장치에 적용되므로, 근태 모드를 확인하고 <Cmd sid='button.apply' product='2' /> 버튼을 클릭하세요.
 
 * 새 스케줄 설정에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-schedule' />를 참고하세요.
 
