@@ -224,7 +224,7 @@ Release<Separator/>TBD
 
 1. The SSL handshake timeout also covers the TLS handshake itself.
 
-   A device that accepted the TCP connection but stalled during TLS could hold the connect function longer than the configured timeout.
+   If a device accepted the TCP connection but stalled during TLS, the connect function might not return even after the configured timeout.
 
 1. The SSL handshake timeout starts after the root CA has been sent when a device is paired for the first time.
 

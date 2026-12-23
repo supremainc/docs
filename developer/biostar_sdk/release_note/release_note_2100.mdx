@@ -76,7 +76,7 @@
 
    구조체 `BS2FaceConfig`에 추가된 필드로 설정하며, 기존 함수 [BS2_GetFaceConfig](../bs2_getfaceconfig) / [BS2_SetFaceConfig](../bs2_setfaceconfig)를 그대로 사용합니다. 구조체의 크기는 변하지 않습니다.
 
-   장치는 범위를 벗어난 값이나 라이선스가 없는 값을 거절하지 않고 보정합니다. 이때도 [BS2_SetFaceConfig](../bs2_setfaceconfig)는 성공을 반환하므로, 설정을 다시 읽어 실제로 적용된 값을 확인하세요.
+   장치는 범위를 벗어난 값이나 라이선스가 없는 값을 거부하지 않고 보정합니다. 이때도 [BS2_SetFaceConfig](../bs2_setfaceconfig)는 성공을 반환하므로, 설정을 다시 읽어 실제로 적용된 값을 확인하세요.
 
    - 구조체 [BS2FaceConfig](../configuration_api#bs2faceconfig) 참조 (`mfdOperationMode`, `reAuthPreventionSec`, `mfdMaxFaceCount`, `mfdSortType`)
 
