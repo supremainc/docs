@@ -1677,11 +1677,13 @@ function createSidebars(preview) {
         {
           type: 'link',
           label: 'BioStar 2 학습 센터',
+          description: getLocalizedConfigValue('learningcenterDescription'),
           href: '/how-to/bs2_learning_center/'
         },
         {
           type: 'link',
           label: '기술 정보',
+          description: getLocalizedConfigValue('technicalinformationDescription'),
           href: '/how-to/technical_information/'
         }
       ]
