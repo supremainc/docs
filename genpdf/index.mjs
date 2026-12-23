@@ -18,7 +18,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { program } from 'commander';
-import { loadTranslations, ROOT_DIR } from './config.mjs';
+import { loadTranslations, isSdkMode, ROOT_DIR } from './config.mjs';
 import { extractHeadingsFromMarkdown } from './utils.mjs';
 import { loadMdxFile, extractDocIds, extractDocIdsWithDepth, extractReleaseNoteIds, extractReleaseNoteIdsWithDepth } from './loader.mjs';
 import { buildHtmlDocument } from './html.mjs';
@@ -65,11 +65,13 @@ async function main() {
     }
     console.log('');
 
-    // Load sidebars.js
-    const sidebarsPath = path.join(ROOT_DIR, 'sidebars.js');
-    
+    // Load sidebarsDeveloper.js when SDK=true (set in generatepdf.bat), otherwise sidebars.js
+    const sidebarsFile = isSdkMode() ? 'sidebarsDeveloper.js' : 'sidebars.js';
+    const sidebarsPath = path.join(ROOT_DIR, sidebarsFile);
+    console.log(`> Sidebar file: ${sidebarsFile}`);
+
     if (!fs.existsSync(sidebarsPath)) {
-      console.error('❌ sidebars.js not found');
+      console.error(`❌ ${sidebarsFile} not found`);
       process.exit(1);
     }
 

@@ -281,6 +281,10 @@ header p {
   margin: 25pt 0;
 }
 
+.doc-content hr + hr {
+  display: none;
+}
+
 .doc-content h3 + hr {
   margin-top: 0;
 }
@@ -410,7 +414,7 @@ header p {
   font-family: 'Noto Sans Coptic', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans', monospace;
   text-wrap: initial;
   white-space: pre-wrap;
-  break-inside: avoid-page;
+  break-before: avoid;
 }
 
 .doc-content pre code {
@@ -635,6 +639,18 @@ details.deviceInfo summary, details.faq summary {
 
 .doc-content table td img {
   border: none;
+}
+
+.doc-content .mermaid-diagram {
+  margin: 15px 0;
+  break-inside: avoid-page;
+}
+
+/* important: overrides the 65% limit for images in print */
+.doc-content .mermaid-diagram img {
+  height: auto;
+  max-width: 100% !important;
+  margin: 0 auto;
 }
 
 .doc-content figure {

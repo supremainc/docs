@@ -5,7 +5,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
-import { getDocBasePath } from './config.mjs';
+import { getDocBasePath, isSdkMode } from './config.mjs';
 import { generateHeadingId, extractHeadingsFromMarkdown } from './utils.mjs';
 import { fileURLToPath } from 'url';
 
@@ -899,6 +899,28 @@ export function processImportsInMdx(content, basePath, currentFilePath = '') {
 }
 
 /**
+ * Resolve document title. Without a frontmatter title, use the leading H1
+ * and remove it from the body so the title is not rendered twice.
+ * SDK docs have no frontmatter by design; for other docs a warning is shown.
+ * @param {string|undefined} title - Frontmatter title
+ * @param {string} content - Document body
+ * @param {string} docId - Document ID (for the warning)
+ * @returns {{title: string|undefined, body: string}} Title and remaining body
+ */
+function resolveTitle(title, content, docId) {
+  if (title) return { title, body: content };
+
+  if (!isSdkMode()) {
+    console.warn(`⚠️  No title in frontmatter: ${docId}`);
+  }
+
+  const h1 = content.match(/^\s*#[ \t]+(.+?)[ \t]*(?:\r?\n|$)/);
+  if (!h1) return { title: undefined, body: content };
+
+  return { title: h1[1], body: content.slice(h1[0].length) };
+}
+
+/**
  * Load and parse MDX file
  * @param {string} docId - Document ID
  * @param {string} language - Language code
@@ -923,12 +945,15 @@ export function loadMdxFile(docId, language) {
   fileContent = processImportsInMdx(fileContent, path.dirname(filePath));
   
   const { data: frontmatter, content } = matter(fileContent);
+  const { title, body } = resolveTitle(frontmatter.title, content, docId);
 
   return {
-    frontmatter: frontmatter || {},
-    content,
+    frontmatter: { ...frontmatter, title },
+    content: body,
     filePath,
     docId,
+    // Keep using docId (not the H1 title) as fallback, so the section id
+    // does not collide with the heading id (e.g. bs2_getaccessgroup)
     headingId: generateHeadingId(frontmatter.title || docId)
   };
 }
