@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        locale: [ko, en, es, ja]
+        locale: [ko, en, es, fr, ja]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,10 +39,10 @@ jobs:
       - name: Build website (${{ matrix.locale }})
         run: yarn build:preview --locale ${{ matrix.locale }}
       - name: Remove duplicated locale img folders
-        # Docusaurus는 static/img 전체를 로케일마다(en/es/ja) 그대로 복사한다.
+        # Docusaurus는 static/img 전체를 로케일마다(en/es/fr/ja) 그대로 복사한다.
         # Image/ProdImg 컴포넌트가 preview에서 공용 루트 /img 경로만 참조하므로
         # 로케일별 사본은 삭제하고, ko 빌드의 build/img만 남긴다 (GitHub Pages 1GB 제한 대응).
-        run: rm -rf build/en/img build/es/img build/ja/img
+        run: rm -rf build/en/img build/es/img build/fr/img build/ja/img
       - name: Pack build output
         # 작은 파일이 많아 아티팩트 업로드가 느려지므로 하나의 tar로 묶는다.
         run: tar -czf site-${{ matrix.locale }}.tar.gz -C build .
@@ -73,7 +73,7 @@ jobs:
           fail=0
           test -f build/index.html || { echo "::error::build/index.html 없음"; fail=1; }
           test -d build/img || { echo "::error::build/img 없음 (preview 공용 이미지)"; fail=1; }
-          for l in en es ja; do
+          for l in en es fr ja; do
             test -f "build/$l/index.html" || { echo "::error::build/$l/index.html 없음"; fail=1; continue; }
             # 언어별 페이지가 자기 언어 경로(/docs/<locale>/assets)의 자산을 참조하는지 확인
             grep -q "/docs/$l/assets/" "build/$l/index.html" || { echo "::error::$l 페이지의 자산 경로가 /docs/$l/로 시작하지 않음"; fail=1; }
