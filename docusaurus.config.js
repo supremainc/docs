@@ -28,6 +28,7 @@ const localeFontFamily = {
   ja: 'Noto+Sans+JP:wght@100..900',
   en: 'Noto+Sans:wght@100..900',
   es: 'Noto+Sans:wght@100..900',
+  fr: 'Noto+Sans:wght@100..900',
 };
 const googleFontsUrl =
   'https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Noto+Sans+Coptic&family=' +
