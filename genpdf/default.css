@@ -8,6 +8,8 @@
   --color-fd-secondary-foreground: #e8e8e8;
   --ifm-color-color-gray: #333;
   --ifm-air-main-color: #0c47af;
+  --ifm-warning-color: red;
+  --ifm-color-deprecated-lightest: #fcecf0;
 }
 
 * {
@@ -1806,6 +1808,14 @@ span.center {
 
 span.bottom {
   background-color: #EA4235;
+}
+
+.deprecate {
+  color: var(--ifm-warning-color);
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--ifm-color-deprecated-lightest);
+  font-weight: bold;
 }
 
 .status {
