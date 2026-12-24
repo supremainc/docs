@@ -23,6 +23,18 @@ export function prettyJson(raw) {
   catch { return raw.replace(/\r\n/g, '\n'); }
 }
 
+// 설명의 첫 줄에서 마크다운 기호를 제거해 목록에 표시할 일반 텍스트로 만든다.
+export function toPlainSummary(text) {
+  if (typeof text !== 'string') return '';
+  return text
+    .split('\n')[0]
+    .trim()
+    .replace(/^#{1,6}\s+/, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/\*\*|`/g, '')
+    .trim();
+}
+
 export function toSlug(name) {
   return (name || '')
     .toLowerCase()
