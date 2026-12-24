@@ -1,0 +1,750 @@
+<!doctype html><html lang=fr-FR dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-integration/genetec/system-management" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>Gestion du système | Suprema Docs</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=robots content="noindex, nofollow"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:image content=https://supremadocs.blob.core.windows.net/img/sns_img02.jpg /><meta data-rh=true name=twitter:image content=https://supremadocs.blob.core.windows.net/img/sns_img02.jpg /><meta data-rh=true property=og:url content=https://supremainc.github.io/docs/fr/integration/genetec/system-management /><meta data-rh=true property=og:locale content=fr_FR /><meta data-rh=true property=og:locale:alternate content=ko_KR /><meta data-rh=true property=og:locale:alternate content=en_US /><meta data-rh=true property=og:locale:alternate content=es_419 /><meta data-rh=true property=og:locale:alternate content=ja_JP /><meta data-rh=true name=docusaurus_locale content=fr /><meta data-rh=true name=docsearch:language content=fr /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="Gestion du système | Suprema Docs"/><meta data-rh=true name=description content="Couvre les prérequis système, l’enregistrement et la configuration des périphériques Suprema, l’attribution de Synergis Cloud Link et les paramètres du matériel de porte pour l’intégration Genetec Security Center."/><meta data-rh=true property=og:description content="Couvre les prérequis système, l’enregistrement et la configuration des périphériques Suprema, l’attribution de Synergis Cloud Link et les paramètres du matériel de porte pour l’intégration Genetec Security Center."/><meta data-rh=true name=keywords content="Configuration du système,Enregistrement d'équipements,Configuration des portes"/><link data-rh=true rel=icon href=/docs/fr/website_favicon.png /><link data-rh=true rel=canonical href=https://supremainc.github.io/docs/fr/integration/genetec/system-management /><link data-rh=true rel=alternate href=https://supremainc.github.io/docs/integration/genetec/system-management hreflang=ko-KR /><link data-rh=true rel=alternate href=https://supremainc.github.io/docs/en/integration/genetec/system-management hreflang=en-US /><link data-rh=true rel=alternate href=https://supremainc.github.io/docs/es/integration/genetec/system-management hreflang=es-419 /><link data-rh=true rel=alternate href=https://supremainc.github.io/docs/fr/integration/genetec/system-management hreflang=fr-FR /><link data-rh=true rel=alternate href=https://supremainc.github.io/docs/ja/integration/genetec/system-management hreflang=ja-JP /><link data-rh=true rel=alternate href=https://supremainc.github.io/docs/integration/genetec/system-management hreflang=x-default /><link data-rh=true rel=preconnect href=https://11LXF9EJH7-dsn.algolia.net crossorigin=anonymous /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@graph":[{"@id":"https://supremainc.github.io/docs/fr/integration/genetec/system-management/#webpage","@type":"WebPage","breadcrumb":{"@id":"https://supremainc.github.io/docs/fr/integration/genetec/system-management/#breadcrumb"},"datePublished":"2026-01-02","description":"Couvre les prérequis système, l’enregistrement et la configuration des périphériques Suprema, l’attribution de Synergis Cloud Link et les paramètres du matériel de porte pour l’intégration Genetec Security Center.","inLanguage":"fr-FR","isPartOf":{"@id":"https://supremainc.github.io/#website"},"name":"Gestion du système","potentialAction":[{"@type":"ReadAction","target":["https://supremainc.github.io/docs/fr/integration/genetec/system-management"]}],"speakable":{"@type":"SpeakableSpecification","cssSelector":["h1","article p:first-of-type","[data-speakable]"]},"url":"https://supremainc.github.io/docs/fr/integration/genetec/system-management"},{"@id":"https://supremainc.github.io/docs/fr/integration/genetec/system-management/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://supremainc.github.io/docs/fr/integration/genetec/","name":"Genetec","position":1},{"@type":"ListItem","item":"https://supremainc.github.io/docs/fr/integration/genetec/system-management","name":"Gestion du système","position":2}]},{"@id":"https://supremainc.github.io/#website","@type":"WebSite","description":"Retrouvez ici toutes les informations sur les produits Suprema et BioStar.","inLanguage":"fr-FR","name":"Suprema Docs","potentialAction":[{"@type":"SearchAction","query-input":"required name=searchTerms","target":{"@type":"EntryPoint","urlTemplate":"https://supremainc.github.io/search?q={searchTerms}"}}],"publisher":{"@id":"https://supremainc.github.io/#organization"},"url":"https://supremainc.github.io"},{"@id":"https://supremainc.github.io/#organization","@type":"Organization","address":{"@type":"PostalAddress","addressCountry":"KR","postalCode":"13554","streetAddress":"L17F Parkview Tower, 248, Jeongjail-ro, Bundang-gu, Seongnam-si, Gyeonggi-do, Republic of Korea"},"alternateName":"Suprema","contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://support.supremainc.com"},"logo":{"@id":"https://supremainc.com/#logo","@type":"ImageObject","caption":"Suprema - Security & Biometrics","contentUrl":"https://supremadocs.blob.core.windows.net/img/sns_img02.jpg","height":900,"url":"https://supremadocs.blob.core.windows.net/img/sns_img02.jpg","width":1440},"name":"Suprema Inc.","sameAs":["https://blog.naver.com/supremakr","https://www.facebook.com/supremaglobal","https://www.youtube.com/user/supremainc","https://www.instagram.com/official.suprema","https://pf.kakao.com/_xnkPxes","https://www.linkedin.com/company/suprema-inc-/"],"url":"https://supremainc.com"}]}</script><link rel=alternate type=application/rss+xml href=/docs/fr/changelog/rss.xml title="Suprema Docs RSS Feed"><link rel=alternate type=application/atom+xml href=/docs/fr/changelog/atom.xml title="Suprema Docs Atom Feed"><link rel=search type=application/opensearchdescription+xml title="Suprema Docs" href=/docs/fr/opensearch.xml><script>window.__COPY_PAGE_BUTTON_OPTIONS__={customStyles:{},generateMarkdownRoutes:!1,placement:"auto",mcpServer:null,id:"default"}</script><script src=https://cdn.jsdelivr.net/npm/@azure/msal-browser@4.21.0/lib/msal-browser.min.js crossorigin=anonymous></script><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin=anonymous><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Noto+Sans+Coptic&family=Noto+Sans:wght@100..900&display=swap" media=print onload='this.media="all"'><noscript><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Noto+Sans+Coptic&family=Noto+Sans:wght@100..900&display=swap"></noscript><link rel=stylesheet href=/docs/fr/assets/css/styles.6a7c520d.css /><script src=/docs/fr/assets/js/runtime~main.b8830f05.js defer></script><script src=/docs/fr/assets/js/main.04d695ad.js defer></script></head><body><svg style="display: none;"><defs>
+<symbol id=theme-svg-external-link viewBox="0 0 24 24"><path fill=currentColor d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{for(var[t,e]of new URLSearchParams(window.location.search).entries())if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}(),document.documentElement.setAttribute("data-announcement-bar-initially-dismissed",function(){try{return"true"===localStorage.getItem("docusaurus.announcement.dismiss")}catch(t){}return!1}())</script><div id=__docusaurus><link rel=preload as=image href=https://supremadocs.blob.core.windows.net/img/suprema-logo.svg /><link rel=preload as=image href=https://supremadocs.blob.core.windows.net/img/suprema-logo-white.svg /><link rel=preload as=image href=https://supremadocs.blob.core.windows.net/img/suprema-logo-bottom.svg /><div role=region aria-label="Passer au contenu principal"><a class=skipToContent_fXgn href=#__docusaurus_skipToContent_fallback>Passer au contenu principal</a></div><div class="theme-announcement-bar announcementBar_mb4j" style=background-color:#FFB27D;color:#091E42 role=banner><div class="content_zf74 announcementBarContent_xLdY"><b>Ce document contient du contenu qui n'a pas encore été publié dans la version de service. Pour consulter la documentation des fonctionnalités officiellement publiées, cliquez sur <a href=https://docs.supremainc.com/fr/integration/genetec/system-management/ target=_blank>le lien suivant</a>.</b></div></div><nav aria-label=Principal class="theme-layout-navbar navbar navbar--fixed-top"><div class=navbar__inner><div class="theme-layout-navbar-left navbar__items"><button aria-label="Afficher/masquer la barre latérale" aria-expanded=false class="navbar__toggle clean-btn" type=button><svg width=30 height=30 viewBox="0 0 30 30" aria-hidden=true><path stroke=currentColor stroke-linecap=round stroke-miterlimit=10 stroke-width=2 d="M4 7h22M4 15h22M4 23h22"/></svg></button><a class=navbar__brand href=/docs/fr/><div class=navbar__logo><img src=https://supremadocs.blob.core.windows.net/img/suprema-logo.svg alt="Suprema Docs" class="themedComponent_mlkZ themedComponent--light_NVdE" width=120px /><img src=https://supremadocs.blob.core.windows.net/img/suprema-logo-white.svg alt="Suprema Docs" class="themedComponent_mlkZ themedComponent--dark_xIcU" width=120px /></div><b class="navbar__title text--truncate">Documentation</b></a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href=# aria-haspopup=true aria-expanded=false role=button class=navbar__link>Plateformes</a><ul class=dropdown__menu><li><a class=dropdown__link href=/docs/fr/platform/biostar_x>BioStar X</a><li><a class=dropdown__link href=/docs/fr/platform/biostar_x_mobile>BioStar X Mobile</a><li><a class=dropdown__link href=/docs/fr/platform/biostar_air>BioStar Air</a><li><a class=dropdown__link href=/docs/fr/platform/clue>CLUe</a></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href=# aria-haspopup=true aria-expanded=false role=button class=navbar__link>Caméras IA</a><ul class=dropdown__menu><li><a class=dropdown__link href=/docs/fr/device/vionyx>ViOnyx</a><li><a class=dropdown__link href=/docs/fr/device/vionyx_webserver>ViOnyx Web Server</a></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href=# aria-haspopup=true aria-expanded=false role=button class="navbar__link navbar-devices">Dispositifs</a><ul class=dropdown__menu><li><a class=dropdown__link href=/docs/fr/device/biostation_3_max>BioStation 3 Max</a><li><a class=dropdown__link href=/docs/fr/device/bioentry_w3>BioEntry W3</a><li><a class=dropdown__link href=/docs/fr/device/biostation_2a>BioStation 2a</a><li><a class=dropdown__link href=/docs/fr/device/biostation_3>BioStation 3</a><li><a class=dropdown__link href=/docs/fr/device/biostation_3_clue>BioStation 3 (CLUe)</a><li><a class=dropdown__link href=/docs/fr/device/facestation_f2>FaceStation F2</a><li><a class=dropdown__link href=/docs/fr/device/facestation_2>FaceStation 2</a><li><a class=dropdown__link href=/docs/fr/device/biolite_n2>BioLite N2</a><li><a class=dropdown__link href=/docs/fr/device/biolite_n2_clue>BioLite N2 (CLUe)</a><li><a class=dropdown__link href=/docs/fr/device/bioentry_w2>BioEntry W2</a><li><a class=dropdown__link href=/docs/fr/device/bioentry_p2>BioEntry P2</a><li><a class=dropdown__link href=/docs/fr/device/bioentry_r2>BioEntry R2</a><li><a class=dropdown__link href=/docs/fr/device/xstation_2>X-Station 2</a><li><a class=dropdown__link href=/docs/fr/device/xstation_2_clue>X-Station 2 (CLUe)</a><li><a class=dropdown__link href=/docs/fr/device/xpass_q2>XPass Q2</a><li><a class=dropdown__link href=/docs/fr/device/xpass_2>XPass 2</a><li><a class=dropdown__link href=/docs/fr/device/xpass_2a>XPass 2a</a><li><a class=dropdown__link href=/docs/fr/device/xpass_d2>XPass D2</a><li><a class=dropdown__link href=/docs/fr/device/xpass_s2>XPass S2</a><li><a class=dropdown__link href=/docs/fr/device/corestation_20>CoreStation 20</a><li><a class=dropdown__link href=/docs/fr/device/corestation_40>CoreStation</a><li><a class=dropdown__link href=/docs/fr/device/enclosure>Enclosure</a><li><a class=dropdown__link href=/docs/fr/device/doorinterface>Door Interface</a><li><a class=dropdown__link href=/docs/fr/device/inputmodule>Input Module</a><li><a class=dropdown__link href=/docs/fr/device/outputmodule>Output Module</a><li><a class=dropdown__link href=/docs/fr/device/doormodule>Door Module</a><li><a class=dropdown__link href=/docs/fr/device/securemodule>Secure I/O 2</a><li><a class=dropdown__link href=/docs/fr/device/extendedmodule>Extended Module</a><li><a class=dropdown__link href=/docs/fr/device/extendedmodule_sc>Extended Module-SC</a><li><a class=dropdown__link href=/docs/fr/device/device_manager>Device Manager</a><li><a class=dropdown__link href=/docs/fr/device/corestation_setup_manager>CoreStation Setup Manager</a></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href=# aria-haspopup=true aria-expanded=false role=button class=navbar__link>Intégration</a><ul class=dropdown__menu><li><a aria-current=page class="dropdown__link dropdown__link--active" href=/docs/fr/integration/genetec>Genetec</a><li><a class=dropdown__link href=/docs/fr/integration/gallagher>Gallagher</a><li><a class=dropdown__link href=/docs/fr/integration/ccure/software-house-index>Software House</a><li><a class=dropdown__link href=/docs/fr/integration/milestone>Milestone</a></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href=# aria-haspopup=true aria-expanded=false role=button class=navbar__link>Développeurs</a><ul class=dropdown__menu><li><a class=dropdown__link href=/docs/fr/developer/bsxapi>API BioStar X</a><li><a class=dropdown__link href=/docs/fr/developer/clue>CLUe API</a><li><a class=dropdown__link href=/docs/fr/developer/vionyx>ViOnyx AI Camera API</a><li><a href=https://developers.biostarair.com target=_blank rel="noopener noreferrer" class=dropdown__link>BioStar Air Developer</a><li><a class=dropdown__link href=/docs/fr/developer/biostar_sdk/start>BioStar Device SDK</a><li><a href=https://bs2api.biostar2.com target=_blank rel="noopener noreferrer" class=dropdown__link>BioStar 2 API</a><li><a href=https://supremainc.github.io/g-sdk target=_blank rel="noopener noreferrer" class=dropdown__link>Suprema G-SDK</a></ul></div><a class="navbar__item navbar__link" href=/docs/fr/reference>Référence</a><a class="navbar__item navbar__link" href=/docs/fr/changelog>Journal des modifications</a><a class="navbar__item navbar__link" href=/docs/fr/legal/disclaimers>Juridique</a><div class=navbarSearchContainer_Bca1><button class=search-pop-trigger aria-label=Chercher><svg width=20 height=20 class=DocSearch-Search-Icon viewBox="0 0 24 24" aria-hidden=true><circle cx=11 cy=11 r=8 stroke=currentColor fill=none stroke-width=1.4 /><path d="m21 21-4.3-4.3" stroke=currentColor fill=none stroke-linecap=round stroke-linejoin=round /></svg><span class=shortCut>Ctrl+K</span></button></div><button type=button class=navButton_nlZA aria-expanded=false aria-controls=ask-ai-panel><svg xmlns=http://www.w3.org/2000/svg width=24 height=24 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round class="lucide lucide-sparkles lucide-stars" aria-hidden=true><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx=4 cy=20 r=2 /></svg><span>Ask AI</span></button><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href=# aria-haspopup=true aria-expanded=false role=button class=navbar__link><svg viewBox="0 0 24 24" width=20 height=20 aria-hidden=true class=iconLanguage_DSK9><path fill=currentColor d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>Français</a><ul class=dropdown__menu><li><a href=/docs/integration/genetec/system-management target=_self rel="noopener noreferrer" class=dropdown__link lang=ko-KR>한국어</a><li><a href=/docs/en/integration/genetec/system-management target=_self rel="noopener noreferrer" class=dropdown__link lang=en-US>English</a><li><a href=/docs/es/integration/genetec/system-management target=_self rel="noopener noreferrer" class=dropdown__link lang=es-419>Español</a><li><a href=/docs/fr/integration/genetec/system-management target=_self rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang=fr-FR>Français</a><li><a href=/docs/ja/integration/genetec/system-management target=_self rel="noopener noreferrer" class=dropdown__link lang=ja-JP>日本語</a></ul></div><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type=button disabled title="mode système" aria-label="Basculer entre les modes sombre et clair (actuellement mode système)"><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill=currentColor d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill=currentColor d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill=currentColor d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"/></svg></button></div></div></div><div role=presentation class=navbar-sidebar__backdrop></div></nav><div id=__docusaurus_skipToContent_fallback class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class=docsWrapper_hBAB><button aria-label="Remonter en haut de la page" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type=button></button><div class=docRoot_UBD9><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class=sidebarViewport_aRkj><div class=sidebar_njMd><nav aria-label="Barre latérale de la documentation" class="menu thin-scrollbar menu_SIkG menuWithAnnouncementBar_GW3s"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item p-title"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--active" href=/docs/fr/integration/genetec><span class=categoryLinkLabel_W154>Genetec</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/docs/fr/integration/genetec/installation><span class=linkLabel_WmDU>Installation</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current=page tabindex=0 href=/docs/fr/integration/genetec/system-management><span class=linkLabel_WmDU>Gestion du système</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/docs/fr/integration/genetec/cardholder-management><span class=linkLabel_WmDU>Gestion des titulaires de cartes</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/docs/fr/integration/genetec/appendices><span class=linkLabel_WmDU>Appendices</span></a></ul></ul></nav><button type=button title="Réduire la barre latérale" aria-label="Réduire la barre latérale" class="button button--secondary button--outline collapseSidebarButton_PEFL"><svg width=20 height=20 aria-hidden=true class=collapseSidebarButtonIcon_kv0_><g fill=#7a7a7a><path d="M9.992 10.023c0 .2-.062.399-.172.547l-4.996 7.492a.982.982 0 01-.828.454H1c-.55 0-1-.453-1-1 0-.2.059-.403.168-.551l4.629-6.942L.168 3.078A.939.939 0 010 2.528c0-.548.45-.997 1-.997h2.996c.352 0 .649.18.828.45L9.82 9.472c.11.148.172.347.172.55zm0 0"/><path d="M19.98 10.023c0 .2-.058.399-.168.547l-4.996 7.492a.987.987 0 01-.828.454h-3c-.547 0-.996-.453-.996-1 0-.2.059-.403.168-.551l4.625-6.942-4.625-6.945a.939.939 0 01-.168-.55 1 1 0 01.996-.997h3c.348 0 .649.18.828.45l4.996 7.492c.11.148.168.347.168.55zm0 0"/></g></svg></button></div></div></aside><main class=docMainContainer_TBSr><div class="container padding-top--md padding-bottom--lg"><div class=row><div class="col docItemCol_z5aJ"><div class=docItemContainer_c0TR><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Alpn" aria-label="Fil d’Ariane"><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label=Accueil class=breadcrumbs__link href=/docs/fr/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_xK9p><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class="breadcrumbs__item item-1"><a class=breadcrumbs__link href=/docs/fr/integration/genetec><span>Genetec</span></a><li class="breadcrumbs__item breadcrumbs__item--active item-2"><span class=breadcrumbs__link>Gestion du système</span></ul><div class=btnprint_MOIq><div class=pdfDropdown_hR9S><button disabled class=printbtn_FzsH aria-haspopup=true aria-expanded=false><svg xmlns=http://www.w3.org/2000/svg width=16 height=16 fill=none viewBox="0 0 16 16"><path stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=1.333 d="m4 6 4 4 4-4"/></svg> PDF</button><button class=feedbackTrigger_JVwE aria-label="Envoyer un retour">Feedback</button></div></div></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_XdKt"><button type=button class="clean-btn tocCollapsibleButton_TO0P">Afficher la table des matières</button></div><div class="theme-doc-markdown markdown"><div class="col lastUpdate print--invisible"><svg xmlns=http://www.w3.org/2000/svg width=16 height=16 fill=none viewBox="0 0 16 16"><path fill=#767676 d="M2.344 2.344 1.28 1.28C.81.81 0 1.144 0 1.81V5.25c0 .416.334.75.75.75h3.44a.751.751 0 0 0 .532-1.281l-.963-.963A6.002 6.002 0 0 1 14 8a6.002 6.002 0 0 1-9.427 4.925 1 1 0 0 0-1.394.247 1 1 0 0 0 .247 1.394A8 8 0 0 0 8 16a8 8 0 0 0 8-8A8 8 0 0 0 2.344 2.344M8 4a.75.75 0 0 0-.75.75V8c0 .2.078.39.219.531l2.25 2.25a.75.75 0 0 0 1.06-1.06l-2.032-2.03V4.75a.75.75 0 0 0-.75-.75z"/></svg><span class=theme-last-updated>Dernière mise à jour | <!-- --> <b><time datetime=2026-12-23T04:43:48.000Z itemprop=dateModified>23 déc. 2026</time></b></span></div><header><h1>Gestion du système</h1></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=configuration-du-système>Configuration du système<a href=#configuration-du-système class=hash-link aria-label="Lien direct et copie de Configuration du système" title="Lien direct et copie de Configuration du système" translate=no>​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=prérequis>Prérequis<a href=#prérequis class=hash-link aria-label="Lien direct et copie de Prérequis" title="Lien direct et copie de Prérequis" translate=no>​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=licence>Licence<a href=#licence class=hash-link aria-label="Lien direct et copie de Licence" title="Lien direct et copie de Licence" translate=no>​</a></h4>
+<ol>
+<li class="">
+<p>Licence logicielle</p>
+<ol>
+<li class="">
+<p>Genetec</p>
+<ul>
+<li class="">
+<p>Security Center : 1 unité.</p>
+</li>
+<li class="">
+<p>Connexion SDK : GSC-1SDK-SUPREMA-READ (Une licence prend en charge 2 connexions.)</p>
+<ol>
+<li class="">
+<p>Connexion à Config Tool : 2 unités</p>
+</li>
+<li class="">
+<p>Connexion à Security Desk : 1 unité</p>
+</li>
+<li class="">
+<p>Plugin d’extraction Suprema : 1 unité par <strong>Genetec Security Center Server</strong></p>
+</li>
+<li class="">
+<p>Plugin de périphérique Suprema : 1 unité par <strong>Suprema device plugin</strong></p>
+<div class="theme-admonition theme-admonition-info admonition_Gfwi alert alert--info"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Info</div><div class=admonitionContent_UjKb><p>Un plugin de périphérique prend en charge jusqu’à 4 Synergis Cloud Link (256 périphériques Suprema), et vous pouvez ajouter autant de plugins de périphérique Suprema que nécessaire.<ul>
+<li class="">Nécessite au total 3 GSC-1SDK-SUPREMA-READ par serveur.</li>
+</ul></div></div>
+</li>
+</ol>
+</li>
+</ul>
+</li>
+<li class="">
+<p>Suprema</p>
+<ul>
+<li class="">Licence de plugin : INT_GEN_GSC</li>
+</ul>
+</li>
+</ol>
+</li>
+<li class="">
+<p>Licence de l’appareil</p>
+<ol>
+<li class="">
+<p>Genetec</p>
+<ul>
+<li class="">GSC-Sy-X-1R(E) : 1 unité par périphérique Suprema affecté à une porte en tant que lecteur.</li>
+</ul>
+</li>
+<li class="">
+<p>Suprema</p>
+<ul>
+<li class="">
+<p>Seuls les périphériques dont l’ID est enregistré dans la licence du serveur peuvent être enregistrés dans le plugin.</p>
+</li>
+<li class="">
+<p>SKU : Modèle d’appareil - GEN.</p>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+</ol>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=base-de-données>Base de données<a href=#base-de-données class=hash-link aria-label="Lien direct et copie de Base de données" title="Lien direct et copie de Base de données" translate=no>​</a></h4>
+<ol>
+<li class="">
+<p>Autorisations pour la base de données SQL</p>
+<p>Pour assurer le bon fonctionnement du plugin (Device Plugin et Extractor DB), veuillez accorder au compte SQL les autorisations suivantes :</p>
+<ol>
+<li class="">
+<p>Rôles de serveur :</p>
+<ul>
+<li class="">
+<p>db_creator</p>
+</li>
+<li class="">
+<p>processadmin</p>
+</li>
+<li class="">
+<p>public</p>
+</li>
+</ul>
+</li>
+<li class="">
+<p>Rôles de base de données :</p>
+<ul>
+<li class="">
+<p>db_backupoperator</p>
+</li>
+<li class="">
+<p>db_datareader</p>
+</li>
+<li class="">
+<p>db_datawriter</p>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+<li class="">
+<p>Exigences relatives à la taille de la base de données</p>
+<p>La capacité de stockage requise pour la base de données varie en fonction du nombre d’utilisateurs inscrits avec des données biométriques. Lorsque des modèles faciaux sont enregistrés, le plugin Suprema Extractor génère et stocke les modèles correspondants dans sa base de données.</p>
+<div class="theme-admonition theme-admonition-note admonition_Gfwi alert alert--secondary"><div class=admonitionContent_UjKb><div class=admNote><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"/></svg></div><ul>
+<li class="">
+<p>Chaque modèle facial nécessite environ 104 Ko d’espace dans la base de données.</p>
+</li>
+<li class="">
+<p>Assurez-vous d’allouer une capacité de stockage suffisante en fonction du nombre attendu d’utilisateurs biométriques.</p>
+</li>
+</ul></div></div>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/database-size-requirements.png width=552 height=61 /></p>
+</li>
+</ol>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=protocole-rio>Protocole RIO<a href=#protocole-rio class=hash-link aria-label="Lien direct et copie de Protocole RIO" title="Lien direct et copie de Protocole RIO" translate=no>​</a></h4>
+<p>Pour garantir le bon fonctionnement du plugin, veuillez activer le protocole RIO pour Synergis Cloud Link ou Softwire.</p>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id=procédure>Procédure<a href=#procédure class=hash-link aria-label="Lien direct et copie de Procédure" title="Lien direct et copie de Procédure" translate=no>​</a></h5>
+<ol>
+<li class="">
+<p>Saisissez l’URL suivante dans votre navigateur.</p>
+<blockquote>
+<p><code>https://[Unit IP]/Features/DuiRIO/Enabled/Set?value=true</code></p>
+</blockquote>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/rio-protocol-login.png width=300 height=192 /></p>
+</li>
+<li class="">
+<p>Connectez-vous à Synergis Cloud Link ou Softwire.</p>
+</li>
+<li class="">
+<p>Cliquez sur l’URL <code>http://[IPaddress]/Features/DuiRIO/Enabled/Set?value=true</code>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/rio-protocol-login-successful.png width=400 height=138 /></p>
+<div class="theme-admonition theme-admonition-note admonition_Gfwi alert alert--secondary"><div class=admonitionContent_UjKb><div class=admNote><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"/></svg></div><p>Lorsque le protocole RIO est activé, l’onglet <strong>RIO</strong> devient disponible sur la page <strong>Hardware</strong>, sous <strong>Config Tool</strong> → <strong>Access control</strong> → <strong>Cloud Link</strong>.<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/rio-protocol-hardware.png width=800 height=auto /></div></div>
+</li>
+</ol>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=paramètre-de-qualité-dimage-du-profil>Paramètre de qualité d’image du profil<a href=#paramètre-de-qualité-dimage-du-profil class=hash-link aria-label="Lien direct et copie de Paramètre de qualité d’image du profil" title="Lien direct et copie de Paramètre de qualité d’image du profil" translate=no>​</a></h4>
+<p>Si vous souhaitez <strong>extraire des modèles faciaux à partir des images de profil des titulaires de carte</strong> dans GSC, ajustez la taille de l’image afin d’assurer une qualité d’image suffisante.</p>
+<ul>
+<li class="">
+<p>Chemin : <strong>Config Tool</strong> → <strong>Access control</strong> → <strong>General settings</strong></p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/profile-image-quality-setting.png width=600 height=auto /></p>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=paramètres-de-lappareil>Paramètres de l’appareil<a href=#paramètres-de-lappareil class=hash-link aria-label="Lien direct et copie de Paramètres de l’appareil" title="Lien direct et copie de Paramètres de l’appareil" translate=no>​</a></h4>
+<ol>
+<li class="">
+<p>Supprimer tous les utilisateurs et journaux des appareils.</p>
+</li>
+<li class="">
+<p>Réinitialiser les appareils aux paramètres d’usine.</p>
+</li>
+<li class="">
+<p>Définir le type d’ID utilisateur sur alphanumérique.</p>
+<div class="theme-admonition theme-admonition-info admonition_Gfwi alert alert--info"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Info</div><div class=admonitionContent_UjKb><p><strong>IP et PW par défaut pour l’administrateur de l’appareil.</strong><ul>
+<li class="">
+<p>ID: su</p>
+</li>
+<li class="">
+<p>PW: 1234</p>
+</li>
+</ul><p>Vous pouvez modifier le PW dans <strong>Config Tool</strong> → <strong>Suprema Plugin Configuration</strong> → la page <strong>Superadmin Credential</strong>.</div></div>
+</li>
+<li class="">
+<p>Paramètres réseau.</p>
+<ul>
+<li class="">
+<p>Prend en charge DHCP.</p>
+</li>
+<li class="">
+<p>Paramètres réseau requis conformément à la politique du site.</p>
+</li>
+</ul>
+</li>
+<li class="">
+<p>Paramètre du type d’ID utilisateur.</p>
+<p>Le type d’ID utilisateur doit être défini sur alphanumérique avant de connecter l’appareil au plugin Suprema.</p>
+</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=enregistrement-déquipements>Enregistrement d'équipements<a href=#enregistrement-déquipements class=hash-link aria-label="Lien direct et copie de Enregistrement d'équipements" title="Lien direct et copie de Enregistrement d'équipements" translate=no>​</a></h2>
+<ol>
+<li class="">
+<p>Dans <strong>Config Tool</strong>, cliquez sur <strong>Plugins</strong> sous <strong>Tasks</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/config-tool-tasks-plugins.png width=800 height=auto /></p>
+</li>
+<li class="">
+<p>Cliquez sur <strong>Suprema Device Plugin</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/suprema-device-plugin.png width=254 height=188 /></p>
+</li>
+<li class="">
+<p>Accédez à l’onglet <strong>Device Management</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/device-management1.png width=532 height=59 /></p>
+</li>
+<li class="">
+<p>Cliquez sur le bouton <strong>Search Device</strong>. Tous les appareils disponibles s’afficheront.</p>
+<p>Si <strong>Device Communication Mode</strong> est défini sur <strong>Device To Server</strong>, cliquez sur le bouton <strong>Refresh List</strong> dans le volet ci-dessous.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/device-management2.png width=600 height=auto /></p>
+</li>
+<li class="">
+<p>Sélectionnez l’appareil à ajouter en cochant la case <strong>Select</strong>, puis cliquez sur le bouton <strong>Add Devices</strong>. Pour enregistrer tous les appareils, cliquez sur le bouton <strong>Add All Devices</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/device-management3.png width=600 height=auto /></p>
+</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=modification-des-paramètres-et-des-informations-du-périphérique>Modification des paramètres et des informations du périphérique<a href=#modification-des-paramètres-et-des-informations-du-périphérique class=hash-link aria-label="Lien direct et copie de Modification des paramètres et des informations du périphérique" title="Lien direct et copie de Modification des paramètres et des informations du périphérique" translate=no>​</a></h2>
+<p>Les paramètres et les informations des périphériques enregistrés peuvent être modifiés.</p>
+<ol>
+<li class="">
+<p>Dans <strong>Config Tool</strong>, cliquez sur <strong>Plugins</strong> sous <strong>Tasks</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/config-tool-tasks-plugins.png width=800 height=auto /></p>
+</li>
+<li class="">
+<p>Cliquez sur la flèche à gauche de <strong>Suprema Device Plugin</strong>, puis sélectionnez un périphérique enregistré. La zone <strong>Paramètres du périphérique</strong> s’affiche.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/suprema-device-plugin-settings.png width=248 height=208 /></p>
+</li>
+<li class="">
+<p>Définissez les options souhaitées, puis cliquez sur le bouton <strong>Appliquer</strong> en bas pour appliquer les paramètres modifiés.</p>
+</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=paramètres-du-périphérique>Paramètres du périphérique<a href=#paramètres-du-périphérique class=hash-link aria-label="Lien direct et copie de Paramètres du périphérique" title="Lien direct et copie de Paramètres du périphérique" translate=no>​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=informations>Informations<a href=#informations class=hash-link aria-label="Lien direct et copie de Informations" title="Lien direct et copie de Informations" translate=no>​</a></h3>
+<p>Vous pouvez saisir ou modifier le nom et le groupe d’un périphérique. Si une nouvelle version du micrologiciel est disponible, vous pouvez mettre à niveau le micrologiciel.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/device-settings-information.png width=650 height=auto /></p>
+<div class="overflow-x cols3--10-30-60"><table><thead><tr><th style=text-align:center>N°.<th>Élément<th>Description<tbody><tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=25 height=26 fill=none viewBox="0 0 25 26"><path fill=#A42444 d="M12.5 25.03c6.904 0 12.5-5.596 12.5-12.5S19.404.03 12.5.03 0 5.626 0 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M13.51 18.95h-1.89v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07a7 7 0 0 1-.49.47c-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22 3.67-2.88h1.58v12.85z"/></svg></span><td><strong>Nom</strong><td>Saisissez un nom de périphérique.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.58 25.03c6.904 0 12.5-5.596 12.5-12.5S19.484.03 12.58.03.08 5.626.08 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M16.91 19.04H8.27v-1.48l3.31-3.37c.65-.66 1.19-1.23 1.62-1.72s.76-.95.97-1.4c.22-.45.32-.94.32-1.47 0-.65-.19-1.14-.57-1.48s-.88-.5-1.5-.5c-.59 0-1.12.11-1.58.32-.47.22-.95.53-1.46.94L8.35 7.6c.52-.43 1.1-.81 1.76-1.12.66-.32 1.45-.48 2.36-.48 1.21 0 2.17.31 2.88.94.71.62 1.06 1.46 1.06 2.5 0 .68-.14 1.32-.41 1.91-.28.59-.67 1.17-1.17 1.75s-1.1 1.19-1.78 1.84l-2.39 2.32v.09h6.25z"/></svg></span><td><strong>Description</strong><td>Consultez le nom du produit, l’ID et l’adresse IP.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.67 25.03c6.904 0 12.5-5.596 12.5-12.5S19.574.03 12.67.03.17 5.626.17 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M16.59 9.1c0 .88-.25 1.57-.74 2.09s-1.14.86-1.94 1.03v.07c1.02.12 1.79.44 2.3.97.52.53.77 1.21.77 2.05 0 .74-.18 1.41-.53 1.99s-.9 1.04-1.64 1.37-1.68.5-2.83.5c-.68 0-1.32-.05-1.91-.16s-1.15-.29-1.67-.54v-1.73c.54.28 1.12.49 1.75.63.62.14 1.21.22 1.76.22 1.1 0 1.89-.21 2.37-.62.47-.41.71-.99.71-1.74s-.29-1.25-.86-1.58c-.58-.33-1.44-.5-2.59-.5h-1.17v-1.57h1.19c1.09 0 1.88-.2 2.38-.61s.74-.94.74-1.6c0-.58-.19-1.02-.57-1.34s-.92-.48-1.63-.48c-.66 0-1.23.11-1.72.32s-.94.45-1.36.73l-.94-1.31c.48-.36 1.06-.67 1.73-.93q1.005-.39 2.34-.39 1.995 0 3.03.87c.69.58 1.04 1.34 1.04 2.28z"/></svg></span><td><strong>ID du périphérique</strong><td>Consultez l’ID du périphérique.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.75 25.03c6.904 0 12.5-5.596 12.5-12.5S19.654.03 12.75.03.25 5.626.25 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M17.56 16.14h-1.78v2.84h-1.85v-2.84H7.97v-1.51l5.92-8.55h1.89v8.44h1.78zm-3.64-1.62v-3.49c0-.56 0-1.09.03-1.59.02-.5.04-.92.06-1.25h-.07c-.1.24-.22.49-.36.74s-.28.47-.41.67l-3.4 4.93h4.16z"/></svg></span><td><strong>Version du micrologiciel</strong><td>Cliquez sur <strong>Mettre à niveau</strong> pour installer une nouvelle version du micrologiciel.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.83 25.03c6.904 0 12.5-5.596 12.5-12.5S19.734.03 12.83.03.33 5.626.33 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M12.76 10.89c1.27 0 2.3.33 3.08.99s1.17 1.6 1.17 2.83c0 1.36-.43 2.42-1.28 3.19s-2.06 1.15-3.62 1.15c-.67 0-1.3-.06-1.88-.18s-1.08-.29-1.49-.52V16.6c.43.25.96.46 1.58.61.62.16 1.21.23 1.77.23.9 0 1.62-.21 2.16-.62s.81-1.06.81-1.93c0-.78-.24-1.38-.73-1.79s-1.25-.62-2.29-.62c-.34 0-.71.03-1.12.09s-.75.12-1 .18l-.88-.52.49-6.21h6.61v1.69h-4.95l-.29 3.37c.2-.04.46-.07.77-.12.31-.04.68-.06 1.1-.06z"/></svg></span><td><strong>Version du noyau</strong><td>Consultez la version du noyau.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.92 25.03c6.904 0 12.5-5.596 12.5-12.5S19.824.03 12.92.03.42 5.626.42 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M8.65 13.48c0-.74.05-1.48.15-2.2q.15-1.08.54-2.04c.26-.64.61-1.21 1.07-1.71s1.03-.89 1.74-1.17 1.55-.42 2.55-.42c.25 0 .54 0 .86.03q.48.03.78.12v1.6c-.23-.07-.48-.13-.75-.16-.27-.04-.54-.05-.8-.05-.83 0-1.51.13-2.05.38s-.97.6-1.28 1.04-.54.96-.68 1.55q-.21.885-.27 1.89h.11c.26-.42.64-.78 1.12-1.07s1.1-.44 1.85-.44c1.12 0 2.01.34 2.69 1.04s1.02 1.67 1.02 2.92c0 1.34-.38 2.41-1.12 3.19-.75.78-1.77 1.17-3.05 1.17-.83 0-1.58-.2-2.26-.61s-1.21-1.03-1.61-1.86-.59-1.89-.59-3.18zm4.45 4.07c.68 0 1.24-.23 1.67-.68s.65-1.15.65-2.1q0-1.14-.57-1.8c-.38-.44-.95-.67-1.7-.67-.52 0-.97.11-1.35.32-.38.22-.68.49-.9.83s-.32.68-.32 1.03c0 .48.1.96.29 1.43s.47.86.85 1.17c.37.31.83.46 1.39.46z"/></svg></span><td><strong>Fuseau horaire</strong><td>Définissez le fuseau horaire du périphérique.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M13 25.03c6.904 0 12.5-5.596 12.5-12.5S19.904.03 13 .03.5 5.626.5 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="m10.25 18.95 5.13-11.16H8.63V6.1h8.8v1.37l-5.11 11.48z"/></svg></span><td><strong>Device Type</strong><td>Afficher le type de l’appareil.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M13.09 25.03c6.904 0 12.5-5.596 12.5-12.5S19.994.03 13.09.03.59 5.626.59 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M13.07 5.92c.76 0 1.43.12 2.02.35s1.05.58 1.39 1.04.51 1.03.51 1.7c0 .77-.23 1.4-.7 1.89s-1.03.91-1.69 1.24c.5.25.97.54 1.39.86.43.32.77.69 1.03 1.12q.39.645.39 1.5 0 1.08-.54 1.86c-.36.52-.86.93-1.5 1.21s-1.39.43-2.26.43c-1.39 0-2.47-.3-3.22-.91-.76-.61-1.13-1.46-1.13-2.55 0-.58.12-1.08.36-1.52s.56-.81.95-1.12c.4-.31.83-.58 1.3-.79-.62-.36-1.15-.79-1.57-1.31-.42-.51-.63-1.15-.63-1.93 0-.66.17-1.22.52-1.68s.82-.81 1.4-1.04c.59-.23 1.25-.35 1.98-.35m-2.48 9.72c0 .58.2 1.06.61 1.44s1.03.58 1.87.58 1.44-.19 1.86-.57.64-.87.64-1.47-.23-1.07-.7-1.46c-.47-.38-1.05-.73-1.75-1.03l-.27-.11c-.73.31-1.29.67-1.68 1.09-.39.41-.58.92-.58 1.52zm2.46-8.22c-.6 0-1.09.15-1.48.44-.38.29-.58.71-.58 1.25 0 .6.21 1.07.62 1.4s.92.63 1.5.89c.55-.24 1.03-.53 1.42-.88.4-.35.59-.82.59-1.4 0-.54-.19-.96-.58-1.25-.38-.29-.89-.44-1.51-.44z"/></svg></span><td><strong>Product Name</strong><td>Afficher le nom du modèle.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M13.17 25.03c6.904 0 12.5-5.596 12.5-12.5S20.074.03 13.17.03.67 5.626.67 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M17.47 11.59q0 1.095-.15 2.19c-.1.73-.28 1.41-.54 2.05s-.62 1.21-1.07 1.71c-.46.5-1.04.89-1.75 1.17s-1.56.42-2.56.42c-.24 0-.52-.01-.85-.04-.33-.02-.6-.07-.8-.13v-1.6c.23.07.48.13.77.16.28.04.55.05.82.05.83 0 1.51-.12 2.05-.37s.97-.59 1.28-1.04c.31-.44.54-.96.68-1.54s.23-1.21.25-1.88h-.11c-.26.41-.63.76-1.1 1.05s-1.1.44-1.89.44c-1.1 0-1.99-.34-2.66-1.03s-1.01-1.66-1.01-2.91c0-1.36.38-2.42 1.13-3.2S11.73 5.92 13 5.92c.83 0 1.58.2 2.26.61s1.21 1.03 1.61 1.86.59 1.89.59 3.18zm-4.44-4.08c-.68 0-1.24.23-1.67.68s-.65 1.15-.65 2.09c0 .77.19 1.37.56 1.82.37.44.94.67 1.69.67.53 0 .99-.11 1.38-.32.39-.22.69-.49.9-.83s.32-.68.32-1.04c0-.48-.09-.95-.28-1.42a2.86 2.86 0 0 0-.85-1.17c-.38-.31-.84-.47-1.4-.47z"/></svg></span><td><strong>Hardware Version</strong><td>Afficher la version matérielle.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M13.25 25.02c6.904 0 12.5-5.596 12.5-12.5S20.154.02 13.25.02.75 5.616.75 12.52s5.596 12.5 12.5 12.5"/><path fill=#fff d="M9.84 18.96H7.95v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07-.16.17-.32.32-.49.47-.17.14-.36.31-.58.49l-1.4 1.13L4.58 9l3.67-2.88h1.58v12.85zM21.92 12.52c0 1.39-.14 2.58-.43 3.56s-.75 1.74-1.39 2.27-1.49.79-2.53.79c-1.48 0-2.56-.58-3.27-1.76-.7-1.17-1.05-2.79-1.05-4.87 0-1.39.14-2.58.42-3.56s.74-1.74 1.38-2.26q.96-.78 2.52-.78c1.46 0 2.56.58 3.28 1.74s1.08 2.78 1.08 4.87zm-6.76 0c0 1.68.18 2.94.54 3.77s.98 1.25 1.87 1.25 1.5-.41 1.87-1.24.56-2.09.56-3.78-.19-2.92-.56-3.75-1-1.25-1.87-1.25-1.51.42-1.87 1.25q-.54 1.245-.54 3.75"/></svg></span><td><strong>Time Synchronization with Server</strong><td>Sélectionnez l’option permettant de synchroniser l’heure de l’appareil avec le serveur.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=25 height=26 fill=none viewBox="0 0 25 26"><path fill=#A42444 d="M12.5 25.03c6.904 0 12.5-5.596 12.5-12.5S19.404.03 12.5.03 0 5.626 0 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M10.48 18.95H8.59v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07-.16.17-.32.32-.49.47-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22 3.67-2.88h1.58v12.85zM19.77 18.95h-1.89v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07a7 7 0 0 1-.49.47c-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22 3.67-2.88h1.58v12.85z"/></svg></span><td><strong>Display Date</strong><td>Afficher l’heure affichée.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.58 25.03c6.904 0 12.5-5.596 12.5-12.5S19.484.03 12.58.03.08 5.626.08 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M9.18 19.04H7.29v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07a7 7 0 0 1-.49.47c-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22L7.59 6.2h1.58v12.85zM21.24 19.04H12.6v-1.48l3.31-3.37c.65-.66 1.19-1.23 1.62-1.72s.76-.95.97-1.4c.22-.45.32-.94.32-1.47 0-.65-.19-1.14-.57-1.48s-.88-.5-1.5-.5c-.59 0-1.12.11-1.58.32-.47.22-.95.53-1.46.94L12.68 7.6c.52-.43 1.1-.81 1.76-1.12.66-.32 1.45-.48 2.36-.48 1.21 0 2.17.31 2.88.94.71.62 1.06 1.46 1.06 2.5 0 .68-.14 1.32-.41 1.91-.28.59-.67 1.17-1.17 1.75s-1.1 1.19-1.78 1.84l-2.39 2.32v.09h6.25z"/></svg></span><td><strong>Date Format</strong><td>Sélectionnez un format de date.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.66 25.07c6.904 0 12.5-5.596 12.5-12.5S19.564.07 12.66.07.16 5.666.16 12.57s5.596 12.5 12.5 12.5"/><path fill=#fff d="M9.31 19H7.42v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07-.16.17-.32.32-.49.47-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22 3.67-2.88H9.3v12.85zM20.88 9.12c0 .88-.25 1.57-.74 2.09s-1.14.86-1.94 1.03v.07c1.02.12 1.79.44 2.3.97.52.53.77 1.21.77 2.05 0 .74-.18 1.41-.53 1.99s-.9 1.04-1.64 1.37-1.68.5-2.83.5c-.68 0-1.32-.05-1.91-.16s-1.15-.29-1.67-.54v-1.73c.54.28 1.12.49 1.75.63.62.14 1.21.22 1.76.22 1.1 0 1.89-.21 2.37-.62.47-.41.71-.99.71-1.74s-.29-1.25-.86-1.58c-.58-.33-1.44-.5-2.59-.5h-1.17V11.6h1.19c1.09 0 1.88-.2 2.38-.61s.74-.94.74-1.6c0-.58-.19-1.02-.57-1.34s-.92-.48-1.63-.48c-.66 0-1.23.11-1.72.32s-.94.45-1.36.73l-.94-1.31c.48-.36 1.06-.67 1.73-.93q1.005-.39 2.34-.39 1.995 0 3.03.87c.69.58 1.04 1.34 1.04 2.28z"/></svg></span><td><strong>Get Time</strong><td>Cliquez sur le bouton pour récupérer l’heure définie sur l’appareil.</table></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=réseau>Réseau<a href=#réseau class=hash-link aria-label="Lien direct et copie de Réseau" title="Lien direct et copie de Réseau" translate=no>​</a></h3>
+<p>Vous pouvez configurer les paramètres de connexion réseau de l’appareil.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/device-settings-network.png width=650 height=auto /></p>
+<div class="cols3--10-30-60 first--column--center"><table><thead><tr><th>N°.<th>Élément<th>Description<tbody><tr><td><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=25 height=26 fill=none viewBox="0 0 25 26"><path fill=#A42444 d="M12.5 25.03c6.904 0 12.5-5.596 12.5-12.5S19.404.03 12.5.03 0 5.626 0 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M13.51 18.95h-1.89v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07a7 7 0 0 1-.49.47c-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22 3.67-2.88h1.58v12.85z"/></svg></span><td><strong>TCP/IP</strong><td><p>Vous pouvez configurer les paramètres de connexion TCP/IP de l’appareil.<ul>
+<li class="">
+<p><strong>Use DHCP</strong>: Sélectionnez cette option pour permettre à l’appareil d’utiliser une adresse IP dynamique. Si cette option est sélectionnée, les paramètres réseau ne peuvent pas être saisis.</p>
+</li>
+<li class="">
+<p><strong>IP Address</strong>, <strong>Subnet Mask</strong>, <strong>Gateway</strong>: Saisissez les paramètres réseau de l’appareil.</p>
+</li>
+<li class="">
+<p><strong>Device Port</strong>: Saisissez un port à utiliser par l’appareil.</p>
+</li>
+<li class="">
+<p><strong>DNS Server</strong>: Saisissez l’adresse d’un serveur DNS.</p>
+</li>
+</ul><tr><td><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.58 25.03c6.904 0 12.5-5.596 12.5-12.5S19.484.03 12.58.03.08 5.626.08 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M16.91 19.04H8.27v-1.48l3.31-3.37c.65-.66 1.19-1.23 1.62-1.72s.76-.95.97-1.4c.22-.45.32-.94.32-1.47 0-.65-.19-1.14-.57-1.48s-.88-.5-1.5-.5c-.59 0-1.12.11-1.58.32-.47.22-.95.53-1.46.94L8.35 7.6c.52-.43 1.1-.81 1.76-1.12.66-.32 1.45-.48 2.36-.48 1.21 0 2.17.31 2.88.94.71.62 1.06 1.46 1.06 2.5 0 .68-.14 1.32-.41 1.91-.28.59-.67 1.17-1.17 1.75s-1.1 1.19-1.78 1.84l-2.39 2.32v.09h6.25z"/></svg></span><td><strong>Server</strong><td><p>Vous pouvez saisir les paramètres de connexion à utiliser en mode serveur.<ul>
+<li class="">
+<p><strong>Device → Server Connection</strong>: Sélectionnez cette option pour configurer les paramètres de connexion aux appareils. Si cette option est sélectionnée, les paramètres réseau du serveur peuvent être saisis.</p>
+</li>
+<li class="">
+<p><strong>Server Address</strong>: Saisissez l’adresse IP ou le nom de domaine du serveur.</p>
+</li>
+<li class="">
+<p><strong>Server Port</strong>: Saisissez le numéro de port du serveur.</p>
+</li>
+</ul><tr><td><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.67 25.03c6.904 0 12.5-5.596 12.5-12.5S19.574.03 12.67.03.17 5.626.17 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M16.59 9.1c0 .88-.25 1.57-.74 2.09s-1.14.86-1.94 1.03v.07c1.02.12 1.79.44 2.3.97.52.53.77 1.21.77 2.05 0 .74-.18 1.41-.53 1.99s-.9 1.04-1.64 1.37-1.68.5-2.83.5c-.68 0-1.32-.05-1.91-.16s-1.15-.29-1.67-.54v-1.73c.54.28 1.12.49 1.75.63.62.14 1.21.22 1.76.22 1.1 0 1.89-.21 2.37-.62.47-.41.71-.99.71-1.74s-.29-1.25-.86-1.58c-.58-.33-1.44-.5-2.59-.5h-1.17v-1.57h1.19c1.09 0 1.88-.2 2.38-.61s.74-.94.74-1.6c0-.58-.19-1.02-.57-1.34s-.92-.48-1.63-.48c-.66 0-1.23.11-1.72.32s-.94.45-1.36.73l-.94-1.31c.48-.36 1.06-.67 1.73-.93q1.005-.39 2.34-.39 1.995 0 3.03.87c.69.58 1.04 1.34 1.04 2.28z"/></svg></span><td><strong>Serial</strong><td><p>Vous pouvez configurer le mode de connexion et le débit en bauds des appareils connectés via RS-485.<ul>
+<li class="">
+<p><strong>RS-485</strong>: Définissez un mode RS-485.</p>
+</li>
+<li class="">
+<p><strong>Baud Rate</strong>: Définissez le débit en bauds de la connexion RS-485.</p>
+</li>
+</ul></table></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=authentification>Authentification<a href=#authentification class=hash-link aria-label="Lien direct et copie de Authentification" title="Lien direct et copie de Authentification" translate=no>​</a></h3>
+<p>Vous pouvez configurer les paramètres d’authentification des utilisateurs de l’appareil.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=appareil-dauthentification-faciale>Appareil d’authentification faciale<a href=#appareil-dauthentification-faciale class=hash-link aria-label="Lien direct et copie de Appareil d’authentification faciale" title="Lien direct et copie de Appareil d’authentification faciale" translate=no>​</a></h4>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/device-settings-authentication1.png width=850 height=auto /></p>
+<div class="cols3--10-30-60 first--column--center"><table><thead><tr><th>N°.<th>Élément<th>Description<tbody><tr><td><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=25 height=26 fill=none viewBox="0 0 25 26"><path fill=#A42444 d="M12.5 25.03c6.904 0 12.5-5.596 12.5-12.5S19.404.03 12.5.03 0 5.626 0 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M13.51 18.95h-1.89v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07a7 7 0 0 1-.49.47c-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22 3.67-2.88h1.58v12.85z"/></svg></span><td><strong>Auth Mode</strong><td><p>Vous pouvez configurer les modes d’authentification de l’appareil. Utilisez n’importe quelle combinaison d’empreinte digitale, d’ID, de carte, de code PIN et de visage comme modes d’authentification.<p>Cliquez sur <strong>+Add</strong> et créez un mode d’authentification en faisant glisser-déposer les options disponibles.<tr><td><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.58 25.03c6.904 0 12.5-5.596 12.5-12.5S19.484.03 12.58.03.08 5.626.08 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M16.91 19.04H8.27v-1.48l3.31-3.37c.65-.66 1.19-1.23 1.62-1.72s.76-.95.97-1.4c.22-.45.32-.94.32-1.47 0-.65-.19-1.14-.57-1.48s-.88-.5-1.5-.5c-.59 0-1.12.11-1.58.32-.47.22-.95.53-1.46.94L8.35 7.6c.52-.43 1.1-.81 1.76-1.12.66-.32 1.45-.48 2.36-.48 1.21 0 2.17.31 2.88.94.71.62 1.06 1.46 1.06 2.5 0 .68-.14 1.32-.41 1.91-.28.59-.67 1.17-1.17 1.75s-1.1 1.19-1.78 1.84l-2.39 2.32v.09h6.25z"/></svg></span><td><strong>Auth Timeout</strong><td><p>Lorsque vous utilisez une combinaison de plusieurs identifiants dans <strong>Auth Mode</strong>, le système attend cette durée pour authentifier le second identifiant.<p>Définissez un délai d’expiration pour authentifier le second identifiant après l’authentification du premier. Si le second identifiant n’est pas authentifié dans ce délai, l’authentification échoue.<tr><td><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.67 25.03c6.904 0 12.5-5.596 12.5-12.5S19.574.03 12.67.03.17 5.626.17 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M16.59 9.1c0 .88-.25 1.57-.74 2.09s-1.14.86-1.94 1.03v.07c1.02.12 1.79.44 2.3.97.52.53.77 1.21.77 2.05 0 .74-.18 1.41-.53 1.99s-.9 1.04-1.64 1.37-1.68.5-2.83.5c-.68 0-1.32-.05-1.91-.16s-1.15-.29-1.67-.54v-1.73c.54.28 1.12.49 1.75.63.62.14 1.21.22 1.76.22 1.1 0 1.89-.21 2.37-.62.47-.41.71-.99.71-1.74s-.29-1.25-.86-1.58c-.58-.33-1.44-.5-2.59-.5h-1.17v-1.57h1.19c1.09 0 1.88-.2 2.38-.61s.74-.94.74-1.6c0-.58-.19-1.02-.57-1.34s-.92-.48-1.63-.48c-.66 0-1.23.11-1.72.32s-.94.45-1.36.73l-.94-1.31c.48-.36 1.06-.67 1.73-.93q1.005-.39 2.34-.39 1.995 0 3.03.87c.69.58 1.04 1.34 1.04 2.28z"/></svg></span><td><strong>Full Access</strong><td><p>Vous pouvez accorder un accès complet aux utilisateurs enregistrés dans l’appareil sans définir de groupes d’accès.<tr><td><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.75 25.03c6.904 0 12.5-5.596 12.5-12.5S19.654.03 12.75.03.25 5.626.25 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M17.56 16.14h-1.78v2.84h-1.85v-2.84H7.97v-1.51l5.92-8.55h1.89v8.44h1.78zm-3.64-1.62v-3.49c0-.56 0-1.09.03-1.59.02-.5.04-.92.06-1.25h-.07c-.1.24-.22.49-.36.74s-.28.47-.41.67l-3.4 4.93h4.16z"/></svg></span><td><strong>Face</strong><td><p>Vous pouvez configurer les paramètres détaillés relatifs à l’authentification faciale.<ul>
+<li class="">
+<p><strong>1<!-- -->:N<!-- --> Security Level</strong>: Vous pouvez définir un niveau de sécurité à utiliser pour l’authentification faciale. Plus le niveau de sécurité est élevé, plus le taux de faux rejet (FRR) augmente, mais plus le taux de fausse acceptation (FAR) diminue.</p>
+</li>
+<li class="">
+<p><strong>Enrollment Time</strong>: Si un visage n’est pas enregistré dans le délai défini lors de l’enregistrement du visage d’un utilisateur, l’enregistrement du visage sera annulé.</p>
+</li>
+<li class="">
+<p><strong>Motion Sensor</strong>: Définissez la sensibilité de détection des mouvements à proximité de l’appareil.</p>
+</li>
+<li class="">
+<p><strong>Face Detect Setting</strong>: Définissez l’environnement de reconnaissance du visage de l’utilisateur pendant l’authentification faciale.</p>
+<ul>
+<li class="">
+<p><strong>Maximum Head Pose Angle</strong>: Définissez l’angle maximal de rotation de la tête.</p>
+</li>
+<li class="">
+<p><strong>Detection Distance</strong>: Définissez les distances de détection minimale et maximale.</p>
+</li>
+<li class="">
+<p><strong>Wide Search</strong>: Réglez sur <strong>ON</strong> pour rechercher un visage dans l’ensemble de l’image de la caméra.</p>
+</li>
+</ul>
+</li>
+</ul><tr><td><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.83 25.03c6.904 0 12.5-5.596 12.5-12.5S19.734.03 12.83.03.33 5.626.33 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M12.76 10.89c1.27 0 2.3.33 3.08.99s1.17 1.6 1.17 2.83c0 1.36-.43 2.42-1.28 3.19s-2.06 1.15-3.62 1.15c-.67 0-1.3-.06-1.88-.18s-1.08-.29-1.49-.52V16.6c.43.25.96.46 1.58.61.62.16 1.21.23 1.77.23.9 0 1.62-.21 2.16-.62s.81-1.06.81-1.93c0-.78-.24-1.38-.73-1.79s-1.25-.62-2.29-.62c-.34 0-.71.03-1.12.09s-.75.12-1 .18l-.88-.52.49-6.21h6.61v1.69h-4.95l-.29 3.37c.2-.04.46-.07.77-.12.31-.04.68-.06 1.1-.06z"/></svg></span><td><strong>Use Suprema Handler</strong><td><p>Cette option active ou désactive la communication RIO entre l’appareil Suprema et le Cloud Link.<ul>
+<li class="">
+<p><strong>Enable</strong>: Les événements générés par l’appareil Suprema sont envoyés au Cloud Link via le Plugin.</p>
+</li>
+<li class="">
+<p><strong>Désactiver</strong> : les événements générés par l’appareil Suprema ne sont pas envoyés au plug-in.</p>
+</li>
+</ul><p>Désactivez cette option lorsque l’<strong>appareil Suprema est utilisé comme lecteur connecté à un contrôleur Mercury</strong>.</table></div>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=dispositif-dauthentification-par-empreinte-digitale>Dispositif d’authentification par empreinte digitale<a href=#dispositif-dauthentification-par-empreinte-digitale class=hash-link aria-label="Lien direct et copie de Dispositif d’authentification par empreinte digitale" title="Lien direct et copie de Dispositif d’authentification par empreinte digitale" translate=no>​</a></h4>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/device-settings-authentication2.png width=700 height=auto /></p>
+<div class="cols3--10-30-60 first--column--center"><table><thead><tr><th>N°.<th>Élément<th>Description<tbody><tr><td><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=25 height=26 fill=none viewBox="0 0 25 26"><path fill=#A42444 d="M12.5 25.03c6.904 0 12.5-5.596 12.5-12.5S19.404.03 12.5.03 0 5.626 0 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M13.51 18.95h-1.89v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07a7 7 0 0 1-.49.47c-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22 3.67-2.88h1.58v12.85z"/></svg></span><td><strong>Auth Mode</strong><td><p>Vous pouvez configurer les modes d’authentification de l’appareil. Utilisez n’importe quelle combinaison d’empreinte digitale, d’ID, de carte, de code PIN et de visage comme modes d’authentification.<p>Cliquez sur <strong>+Add</strong> et créez un mode d’authentification en faisant glisser-déposer les options disponibles.<tr><td><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.58 25.03c6.904 0 12.5-5.596 12.5-12.5S19.484.03 12.58.03.08 5.626.08 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M16.91 19.04H8.27v-1.48l3.31-3.37c.65-.66 1.19-1.23 1.62-1.72s.76-.95.97-1.4c.22-.45.32-.94.32-1.47 0-.65-.19-1.14-.57-1.48s-.88-.5-1.5-.5c-.59 0-1.12.11-1.58.32-.47.22-.95.53-1.46.94L8.35 7.6c.52-.43 1.1-.81 1.76-1.12.66-.32 1.45-.48 2.36-.48 1.21 0 2.17.31 2.88.94.71.62 1.06 1.46 1.06 2.5 0 .68-.14 1.32-.41 1.91-.28.59-.67 1.17-1.17 1.75s-1.1 1.19-1.78 1.84l-2.39 2.32v.09h6.25z"/></svg></span><td><strong>Auth Timeout</strong><td><p>Lorsque vous utilisez une combinaison de plusieurs identifiants dans <strong>Auth Mode</strong>, le système attend cette durée pour authentifier le second identifiant.<p>Définissez un délai d’expiration pour authentifier le second identifiant après l’authentification du premier. Si le second identifiant n’est pas authentifié dans ce délai, l’authentification échoue.<tr><td><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.67 25.03c6.904 0 12.5-5.596 12.5-12.5S19.574.03 12.67.03.17 5.626.17 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M16.59 9.1c0 .88-.25 1.57-.74 2.09s-1.14.86-1.94 1.03v.07c1.02.12 1.79.44 2.3.97.52.53.77 1.21.77 2.05 0 .74-.18 1.41-.53 1.99s-.9 1.04-1.64 1.37-1.68.5-2.83.5c-.68 0-1.32-.05-1.91-.16s-1.15-.29-1.67-.54v-1.73c.54.28 1.12.49 1.75.63.62.14 1.21.22 1.76.22 1.1 0 1.89-.21 2.37-.62.47-.41.71-.99.71-1.74s-.29-1.25-.86-1.58c-.58-.33-1.44-.5-2.59-.5h-1.17v-1.57h1.19c1.09 0 1.88-.2 2.38-.61s.74-.94.74-1.6c0-.58-.19-1.02-.57-1.34s-.92-.48-1.63-.48c-.66 0-1.23.11-1.72.32s-.94.45-1.36.73l-.94-1.31c.48-.36 1.06-.67 1.73-.93q1.005-.39 2.34-.39 1.995 0 3.03.87c.69.58 1.04 1.34 1.04 2.28z"/></svg></span><td><strong>Full Access</strong><td><p>Vous pouvez accorder un accès complet aux utilisateurs enregistrés dans l’appareil sans définir de groupes d’accès.<tr><td><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.75 25.03c6.904 0 12.5-5.596 12.5-12.5S19.654.03 12.75.03.25 5.626.25 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M17.56 16.14h-1.78v2.84h-1.85v-2.84H7.97v-1.51l5.92-8.55h1.89v8.44h1.78zm-3.64-1.62v-3.49c0-.56 0-1.09.03-1.59.02-.5.04-.92.06-1.25h-.07c-.1.24-.22.49-.36.74s-.28.47-.41.67l-3.4 4.93h4.16z"/></svg></span><td><strong>Empreinte digitale</strong><td><p>Vous pouvez configurer les paramètres détaillés de l’authentification par empreinte digitale.<ul>
+<li class="">
+<p><strong>Niveau de sécurité 1<!-- -->:N</strong> : vous pouvez définir un niveau de sécurité à utiliser pour l’authentification par empreinte digitale. Plus le niveau de sécurité est élevé, plus le taux de faux rejet (FRR) augmente, mais plus le taux de fausse acceptation (FAR) diminue.</p>
+</li>
+<li class="">
+<p><strong>Délai d’expiration de la numérisation</strong> : si aucun doigt n’est enregistré dans le délai défini lors de l’enregistrement du doigt d’un utilisateur, l’enregistrement du doigt est annulé.</p>
+</li>
+<li class="">
+<p><strong>Sensibilité du capteur</strong> : définissez la sensibilité du capteur de reconnaissance d’empreintes digitales. Augmentez la sensibilité pour obtenir des informations d’empreintes digitales plus précises.</p>
+</li>
+<li class="">
+<p><strong>Mode rapide 1<!-- -->:N</strong> : vous pouvez définir la vitesse de l’authentification par empreinte digitale. La sélection de <strong>Auto</strong> définit la vitesse d’authentification en fonction du nombre total de modèles d’empreintes digitales enregistrés sur l’appareil.</p>
+</li>
+<li class="">
+<p><strong>Format du modèle</strong> : vous pouvez vérifier le format de modèle d’empreinte digitale configuré.</p>
+</li>
+<li class="">
+<p><strong>Délai d’expiration de la correspondance</strong> : définissez le délai d’expiration pour la comparaison d’empreintes digitales. Si l’authentification n’est pas terminée dans le délai spécifié, elle échoue.</p>
+</li>
+<li class="">
+<p><strong>LFD d’empreinte digitale</strong> : définissez le niveau de détection des <a class="" href=/docs/fr/reference/glossary#fake_fp>fausses empreintes digitales</a>. Des niveaux plus élevés de détection des fausses empreintes digitales peuvent également augmenter les taux de rejet des empreintes digitales de personnes réelles.</p>
+</li>
+<li class="">
+<p><strong>Mode du capteur</strong> : définissez le mode de fonctionnement du capteur d’empreintes digitales.</p>
+<ul>
+<li class="">
+<p><strong>Auto On</strong> : le capteur d’empreintes digitales s’allume en détectant le doigt de l’utilisateur.</p>
+</li>
+<li class="">
+<p><strong>Always On</strong> : le capteur d’empreintes digitales reste toujours allumé.</p>
+</li>
+</ul>
+</li>
+</ul><tr><td><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.83 25.03c6.904 0 12.5-5.596 12.5-12.5S19.734.03 12.83.03.33 5.626.33 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M12.76 10.89c1.27 0 2.3.33 3.08.99s1.17 1.6 1.17 2.83c0 1.36-.43 2.42-1.28 3.19s-2.06 1.15-3.62 1.15c-.67 0-1.3-.06-1.88-.18s-1.08-.29-1.49-.52V16.6c.43.25.96.46 1.58.61.62.16 1.21.23 1.77.23.9 0 1.62-.21 2.16-.62s.81-1.06.81-1.93c0-.78-.24-1.38-.73-1.79s-1.25-.62-2.29-.62c-.34 0-.71.03-1.12.09s-.75.12-1 .18l-.88-.52.49-6.21h6.61v1.69h-4.95l-.29 3.37c.2-.04.46-.07.77-.12.31-.04.68-.06 1.1-.06z"/></svg></span><td><strong>Use Suprema Handler</strong><td><p>Cette option active ou désactive la communication RIO entre l’appareil Suprema et le Cloud Link.<ul>
+<li class="">
+<p><strong>Enable</strong>: Les événements générés par l’appareil Suprema sont envoyés au Cloud Link via le Plugin.</p>
+</li>
+<li class="">
+<p><strong>Désactiver</strong> : les événements générés par l’appareil Suprema ne sont pas envoyés au plug-in.</p>
+</li>
+</ul><p>Désactivez cette option lorsque l’<strong>appareil Suprema est utilisé comme lecteur connecté à un contrôleur Mercury</strong>.</table></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=avancée>Avancée<a href=#avancée class=hash-link aria-label="Lien direct et copie de Avancée" title="Lien direct et copie de Avancée" translate=no>​</a></h3>
+<p>Vous pouvez configurer l’affichage/le son et Wiegand.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/device-settings-advanced.png width=750 height=auto /></p>
+<div class="overflow-x cols3--10-30-60"><table><thead><tr><th style=text-align:center>N°.<th>Élément<th>Description<tbody><tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=25 height=26 fill=none viewBox="0 0 25 26"><path fill=#A42444 d="M12.5 25.03c6.904 0 12.5-5.596 12.5-12.5S19.404.03 12.5.03 0 5.626 0 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M13.51 18.95h-1.89v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07a7 7 0 0 1-.49.47c-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22 3.67-2.88h1.58v12.85z"/></svg></span><td><strong>Langue</strong><td>Définit la langue d’affichage de l’appareil.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.58 25.03c6.904 0 12.5-5.596 12.5-12.5S19.484.03 12.58.03.08 5.626.08 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M16.91 19.04H8.27v-1.48l3.31-3.37c.65-.66 1.19-1.23 1.62-1.72s.76-.95.97-1.4c.22-.45.32-.94.32-1.47 0-.65-.19-1.14-.57-1.48s-.88-.5-1.5-.5c-.59 0-1.12.11-1.58.32-.47.22-.95.53-1.46.94L8.35 7.6c.52-.43 1.1-.81 1.76-1.12.66-.32 1.45-.48 2.36-.48 1.21 0 2.17.31 2.88.94.71.62 1.06 1.46 1.06 2.5 0 .68-.14 1.32-.41 1.91-.28.59-.67 1.17-1.17 1.75s-1.1 1.19-1.78 1.84l-2.39 2.32v.09h6.25z"/></svg></span><td><strong>Volume de l’appareil</strong><td>Contrôle le volume par défaut de l’appareil.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.67 25.03c6.904 0 12.5-5.596 12.5-12.5S19.574.03 12.67.03.17 5.626.17 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M16.59 9.1c0 .88-.25 1.57-.74 2.09s-1.14.86-1.94 1.03v.07c1.02.12 1.79.44 2.3.97.52.53.77 1.21.77 2.05 0 .74-.18 1.41-.53 1.99s-.9 1.04-1.64 1.37-1.68.5-2.83.5c-.68 0-1.32-.05-1.91-.16s-1.15-.29-1.67-.54v-1.73c.54.28 1.12.49 1.75.63.62.14 1.21.22 1.76.22 1.1 0 1.89-.21 2.37-.62.47-.41.71-.99.71-1.74s-.29-1.25-.86-1.58c-.58-.33-1.44-.5-2.59-.5h-1.17v-1.57h1.19c1.09 0 1.88-.2 2.38-.61s.74-.94.74-1.6c0-.58-.19-1.02-.57-1.34s-.92-.48-1.63-.48c-.66 0-1.23.11-1.72.32s-.94.45-1.36.73l-.94-1.31c.48-.36 1.06-.67 1.73-.93q1.005-.39 2.34-.39 1.995 0 3.03.87c.69.58 1.04 1.34 1.04 2.28z"/></svg></span><td><strong>Délai d’expiration du menu</strong><td>Définit le délai d’expiration de l’écran de menu.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.75 25.03c6.904 0 12.5-5.596 12.5-12.5S19.654.03 12.75.03.25 5.626.25 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M17.56 16.14h-1.78v2.84h-1.85v-2.84H7.97v-1.51l5.92-8.55h1.89v8.44h1.78zm-3.64-1.62v-3.49c0-.56 0-1.09.03-1.59.02-.5.04-.92.06-1.25h-.07c-.1.24-.22.49-.36.74s-.28.47-.41.67l-3.4 4.93h4.16z"/></svg></span><td><strong>Volume du haut-parleur de l’interphone</strong><td>Définit le volume du haut-parleur lors de l’utilisation de la fonction interphone.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.83 25.03c6.904 0 12.5-5.596 12.5-12.5S19.734.03 12.83.03.33 5.626.33 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M12.76 10.89c1.27 0 2.3.33 3.08.99s1.17 1.6 1.17 2.83c0 1.36-.43 2.42-1.28 3.19s-2.06 1.15-3.62 1.15c-.67 0-1.3-.06-1.88-.18s-1.08-.29-1.49-.52V16.6c.43.25.96.46 1.58.61.62.16 1.21.23 1.77.23.9 0 1.62-.21 2.16-.62s.81-1.06.81-1.93c0-.78-.24-1.38-.73-1.79s-1.25-.62-2.29-.62c-.34 0-.71.03-1.12.09s-.75.12-1 .18l-.88-.52.49-6.21h6.61v1.69h-4.95l-.29 3.37c.2-.04.46-.07.77-.12.31-.04.68-.06 1.1-.06z"/></svg></span><td><strong>Volume du microphone de l’interphone</strong><td>Définit le volume du microphone lors de l’utilisation de la fonction interphone.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.92 25.03c6.904 0 12.5-5.596 12.5-12.5S19.824.03 12.92.03.42 5.626.42 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M8.65 13.48c0-.74.05-1.48.15-2.2q.15-1.08.54-2.04c.26-.64.61-1.21 1.07-1.71s1.03-.89 1.74-1.17 1.55-.42 2.55-.42c.25 0 .54 0 .86.03q.48.03.78.12v1.6c-.23-.07-.48-.13-.75-.16-.27-.04-.54-.05-.8-.05-.83 0-1.51.13-2.05.38s-.97.6-1.28 1.04-.54.96-.68 1.55q-.21.885-.27 1.89h.11c.26-.42.64-.78 1.12-1.07s1.1-.44 1.85-.44c1.12 0 2.01.34 2.69 1.04s1.02 1.67 1.02 2.92c0 1.34-.38 2.41-1.12 3.19-.75.78-1.77 1.17-3.05 1.17-.83 0-1.58-.2-2.26-.61s-1.21-1.03-1.61-1.86-.59-1.89-.59-3.18zm4.45 4.07c.68 0 1.24-.23 1.67-.68s.65-1.15.65-2.1q0-1.14-.57-1.8c-.38-.44-.95-.67-1.7-.67-.52 0-.97.11-1.35.32-.38.22-.68.49-.9.83s-.32.68-.32 1.03c0 .48.1.96.29 1.43s.47.86.85 1.17c.37.31.83.46 1.39.46z"/></svg></span><td><strong>Backlight Timeout</strong><td>Définit le délai d’expiration du rétroéclairage.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M13 25.03c6.904 0 12.5-5.596 12.5-12.5S19.904.03 13 .03.5 5.626.5 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="m10.25 18.95 5.13-11.16H8.63V6.1h8.8v1.37l-5.11 11.48z"/></svg></span><td><strong>Msg. Timeout</strong><td>Définit le délai après lequel divers messages disparaissent automatiquement.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M13.09 25.03c6.904 0 12.5-5.596 12.5-12.5S19.994.03 13.09.03.59 5.626.59 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M13.07 5.92c.76 0 1.43.12 2.02.35s1.05.58 1.39 1.04.51 1.03.51 1.7c0 .77-.23 1.4-.7 1.89s-1.03.91-1.69 1.24c.5.25.97.54 1.39.86.43.32.77.69 1.03 1.12q.39.645.39 1.5 0 1.08-.54 1.86c-.36.52-.86.93-1.5 1.21s-1.39.43-2.26.43c-1.39 0-2.47-.3-3.22-.91-.76-.61-1.13-1.46-1.13-2.55 0-.58.12-1.08.36-1.52s.56-.81.95-1.12c.4-.31.83-.58 1.3-.79-.62-.36-1.15-.79-1.57-1.31-.42-.51-.63-1.15-.63-1.93 0-.66.17-1.22.52-1.68s.82-.81 1.4-1.04c.59-.23 1.25-.35 1.98-.35m-2.48 9.72c0 .58.2 1.06.61 1.44s1.03.58 1.87.58 1.44-.19 1.86-.57.64-.87.64-1.47-.23-1.07-.7-1.46c-.47-.38-1.05-.73-1.75-1.03l-.27-.11c-.73.31-1.29.67-1.68 1.09-.39.41-.58.92-.58 1.52zm2.46-8.22c-.6 0-1.09.15-1.48.44-.38.29-.58.71-.58 1.25 0 .6.21 1.07.62 1.4s.92.63 1.5.89c.55-.24 1.03-.53 1.42-.88.4-.35.59-.82.59-1.4 0-.54-.19-.96-.58-1.25-.38-.29-.89-.44-1.51-.44z"/></svg></span><td><strong>Screen Saver</strong><td>Active la fonction d’économiseur d’écran. Elle réduit la consommation d’énergie inutile en diminuant la luminosité de l’écran LCD lorsque l’appareil n’est pas utilisé.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M13.17 25.03c6.904 0 12.5-5.596 12.5-12.5S20.074.03 13.17.03.67 5.626.67 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M17.47 11.59q0 1.095-.15 2.19c-.1.73-.28 1.41-.54 2.05s-.62 1.21-1.07 1.71c-.46.5-1.04.89-1.75 1.17s-1.56.42-2.56.42c-.24 0-.52-.01-.85-.04-.33-.02-.6-.07-.8-.13v-1.6c.23.07.48.13.77.16.28.04.55.05.82.05.83 0 1.51-.12 2.05-.37s.97-.59 1.28-1.04c.31-.44.54-.96.68-1.54s.23-1.21.25-1.88h-.11c-.26.41-.63.76-1.1 1.05s-1.1.44-1.89.44c-1.1 0-1.99-.34-2.66-1.03s-1.01-1.66-1.01-2.91c0-1.36.38-2.42 1.13-3.2S11.73 5.92 13 5.92c.83 0 1.58.2 2.26.61s1.21 1.03 1.61 1.86.59 1.89.59 3.18zm-4.44-4.08c-.68 0-1.24.23-1.67.68s-.65 1.15-.65 2.09c0 .77.19 1.37.56 1.82.37.44.94.67 1.69.67.53 0 .99-.11 1.38-.32.39-.22.69-.49.9-.83s.32-.68.32-1.04c0-.48-.09-.95-.28-1.42a2.86 2.86 0 0 0-.85-1.17c-.38-.31-.84-.47-1.4-.47z"/></svg></span><td><strong>Use Voice</strong><td>Active le guidage vocal.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M13.25 25.02c6.904 0 12.5-5.596 12.5-12.5S20.154.02 13.25.02.75 5.616.75 12.52s5.596 12.5 12.5 12.5"/><path fill=#fff d="M9.84 18.96H7.95v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07-.16.17-.32.32-.49.47-.17.14-.36.31-.58.49l-1.4 1.13L4.58 9l3.67-2.88h1.58v12.85zM21.92 12.52c0 1.39-.14 2.58-.43 3.56s-.75 1.74-1.39 2.27-1.49.79-2.53.79c-1.48 0-2.56-.58-3.27-1.76-.7-1.17-1.05-2.79-1.05-4.87 0-1.39.14-2.58.42-3.56s.74-1.74 1.38-2.26q.96-.78 2.52-.78c1.46 0 2.56.58 3.28 1.74s1.08 2.78 1.08 4.87zm-6.76 0c0 1.68.18 2.94.54 3.77s.98 1.25 1.87 1.25 1.5-.41 1.87-1.24.56-2.09.56-3.78-.19-2.92-.56-3.75-1-1.25-1.87-1.25-1.51.42-1.87 1.25q-.54 1.245-.54 3.75"/></svg></span><td><strong>Sound</strong><td>Configure l’effet sonore pour les événements de démarrage, de réussite d’authentification et d’échec d’authentification.<br/>Cliquez sur <strong>Find</strong> et sélectionnez un fichier <code>*.wav</code> (moins de 500 Ko).<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=25 height=26 fill=none viewBox="0 0 25 26"><path fill=#A42444 d="M12.5 25.03c6.904 0 12.5-5.596 12.5-12.5S19.404.03 12.5.03 0 5.626 0 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M10.48 18.95H8.59v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07-.16.17-.32.32-.49.47-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22 3.67-2.88h1.58v12.85zM19.77 18.95h-1.89v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07a7 7 0 0 1-.49.47c-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22 3.67-2.88h1.58v12.85z"/></svg></span><td><strong>Input/Output</strong><td>Vous pouvez sélectionner le mode d’entrée/sortie.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.58 25.03c6.904 0 12.5-5.596 12.5-12.5S19.484.03 12.58.03.08 5.626.08 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M9.18 19.04H7.29v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07a7 7 0 0 1-.49.47c-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22L7.59 6.2h1.58v12.85zM21.24 19.04H12.6v-1.48l3.31-3.37c.65-.66 1.19-1.23 1.62-1.72s.76-.95.97-1.4c.22-.45.32-.94.32-1.47 0-.65-.19-1.14-.57-1.48s-.88-.5-1.5-.5c-.59 0-1.12.11-1.58.32-.47.22-.95.53-1.46.94L12.68 7.6c.52-.43 1.1-.81 1.76-1.12.66-.32 1.45-.48 2.36-.48 1.21 0 2.17.31 2.88.94.71.62 1.06 1.46 1.06 2.5 0 .68-.14 1.32-.41 1.91-.28.59-.67 1.17-1.17 1.75s-1.1 1.19-1.78 1.84l-2.39 2.32v.09h6.25z"/></svg></span><td><strong>Wiegand I/p Format</strong><td>Vous pouvez définir un format Wiegand.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.66 25.07c6.904 0 12.5-5.596 12.5-12.5S19.564.07 12.66.07.16 5.666.16 12.57s5.596 12.5 12.5 12.5"/><path fill=#fff d="M9.31 19H7.42v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07-.16.17-.32.32-.49.47-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22 3.67-2.88H9.3v12.85zM20.88 9.12c0 .88-.25 1.57-.74 2.09s-1.14.86-1.94 1.03v.07c1.02.12 1.79.44 2.3.97.52.53.77 1.21.77 2.05 0 .74-.18 1.41-.53 1.99s-.9 1.04-1.64 1.37-1.68.5-2.83.5c-.68 0-1.32-.05-1.91-.16s-1.15-.29-1.67-.54v-1.73c.54.28 1.12.49 1.75.63.62.14 1.21.22 1.76.22 1.1 0 1.89-.21 2.37-.62.47-.41.71-.99.71-1.74s-.29-1.25-.86-1.58c-.58-.33-1.44-.5-2.59-.5h-1.17V11.6h1.19c1.09 0 1.88-.2 2.38-.61s.74-.94.74-1.6c0-.58-.19-1.02-.57-1.34s-.92-.48-1.63-.48c-.66 0-1.23.11-1.72.32s-.94.45-1.36.73l-.94-1.31c.48-.36 1.06-.67 1.73-.93q1.005-.39 2.34-.39 1.995 0 3.03.87c.69.58 1.04 1.34 1.04 2.28z"/></svg></span><td><strong>Output Mode</strong><td>Vous pouvez définir le mode de sortie du signal Wiegand. S’il est défini sur <strong>Normal</strong>, une carte est lue dans le format Wiegand configuré. S’il est défini sur <strong>ByPass</strong>, le CSN est envoyé quel que soit le résultat de l’authentification Wiegand. <strong>ByPass</strong> doit être défini lors de l’utilisation de l’appareil sans fonction de contrôle de la porte d’entrée.<br/>S’il est défini sur le mode <strong>Normal</strong>, il est possible de configurer <strong>Fail Code</strong> et de sélectionner une valeur à transmettre lorsque l’authentification de carte Wiegand échoue.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.75 25.04c6.904 0 12.5-5.596 12.5-12.5S19.654.04 12.75.04.25 5.636.25 12.54s5.596 12.5 12.5 12.5"/><path fill=#fff d="M9.1 18.99H7.21v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07-.16.17-.32.32-.49.47-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22 3.67-2.88h1.58V19zM21.65 16.15h-1.78v2.84h-1.85v-2.84h-5.96v-1.51l5.92-8.55h1.89v8.44h1.78zm-3.63-1.62v-3.49c0-.56 0-1.09.03-1.59.02-.5.04-.92.06-1.25h-.07c-.1.24-.22.49-.36.74s-.28.47-.41.67l-3.4 4.93h4.16z"/></svg></span><td><strong>Pulse Width(μs)</strong><td>Vous pouvez définir la largeur d’impulsion du signal Wiegand.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.83 25.07c6.904 0 12.5-5.596 12.5-12.5S19.734.07 12.83.07.33 5.666.33 12.57s5.596 12.5 12.5 12.5"/><path fill=#fff d="M9.5 18.91H7.61v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07-.16.17-.32.32-.49.47-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22 3.67-2.88h1.58v12.85zM17.17 10.94c1.27 0 2.3.33 3.08.99s1.17 1.6 1.17 2.83c0 1.36-.43 2.42-1.28 3.19s-2.06 1.15-3.62 1.15c-.67 0-1.3-.06-1.88-.18s-1.08-.29-1.49-.52v-1.75c.43.25.96.46 1.58.61.62.16 1.21.23 1.77.23.9 0 1.62-.21 2.16-.62s.81-1.06.81-1.93c0-.78-.24-1.38-.73-1.79s-1.25-.62-2.29-.62c-.34 0-.71.03-1.12.09s-.75.12-1 .18l-.88-.52.49-6.21h6.61v1.69H15.6l-.29 3.37c.2-.04.46-.07.77-.12.31-.04.68-.06 1.1-.06z"/></svg></span><td><strong>Pulse Interval(μs)</strong><td>Vous pouvez définir l’intervalle d’impulsions du signal Wiegand.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.92 25.08c6.904 0 12.5-5.596 12.5-12.5S19.824.08 12.92.08.42 5.676.42 12.58s5.596 12.5 12.5 12.5"/><path fill=#fff d="M9.48 19H7.59v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07-.16.17-.32.32-.49.47-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22 3.67-2.88h1.58v12.85zM12.96 13.52c0-.74.05-1.48.15-2.2q.15-1.08.54-2.04c.26-.64.61-1.21 1.07-1.71s1.03-.89 1.74-1.17q1.05-.42 2.55-.42c.25 0 .54 0 .86.03q.48.03.78.12v1.6c-.23-.07-.48-.13-.75-.16-.27-.04-.54-.05-.8-.05-.83 0-1.51.13-2.05.38s-.97.6-1.28 1.04-.54.96-.68 1.55q-.21.885-.27 1.89h.11c.26-.42.64-.78 1.12-1.07s1.1-.44 1.85-.44c1.12 0 2.01.35 2.69 1.04s1.02 1.67 1.02 2.93c0 1.34-.38 2.41-1.12 3.19-.75.78-1.77 1.17-3.05 1.17-.83 0-1.58-.2-2.26-.61s-1.21-1.03-1.61-1.86-.59-1.89-.59-3.18zm4.45 4.07c.68 0 1.24-.22 1.67-.67s.65-1.15.65-2.1q0-1.14-.57-1.8c-.38-.44-.95-.67-1.7-.67-.52 0-.97.11-1.35.32-.38.22-.68.49-.9.83s-.32.68-.32 1.03c0 .48.1.96.29 1.43s.47.86.85 1.17c.37.31.83.46 1.39.46z"/></svg></span><td><strong>Output Info</strong><td>Vous pouvez sélectionner les informations envoyées au périphérique lorsque l’utilisateur s’authentifie.</table></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=masque>Masque<a href=#masque class=hash-link aria-label="Lien direct et copie de Masque" title="Lien direct et copie de Masque" translate=no>​</a></h3>
+<p>Vous pouvez configurer les paramètres détaillés de la détection de masque.</p>
+<p>Les appareils d’authentification faciale peuvent détecter les masques et restreindre l’accès aux utilisateurs qui n’en portent pas.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/device-settings-mask.png width=450 height=auto /></p>
+<div class="cols3--10-30-60 first--column--center"><table><thead><tr><th>N°.<th>Élément<th>Description<tbody><tr><td><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=25 height=26 fill=none viewBox="0 0 25 26"><path fill=#A42444 d="M12.5 25.03c6.904 0 12.5-5.596 12.5-12.5S19.404.03 12.5.03 0 5.626 0 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M13.51 18.95h-1.89v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07a7 7 0 0 1-.49.47c-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22 3.67-2.88h1.58v12.85z"/></svg></span><td><strong>Mask Detection</strong><td><p>Vous pouvez choisir d’utiliser ou non la détection de masque. Si vous sélectionnez <strong>Use (Deny access when failed to detect mask)</strong>, l’appareil refuse l’authentification des utilisateurs ne portant pas de masque et enregistre les journaux d’événements. Si vous sélectionnez <strong>Use (Allow access after leaving log when failed to detect mask)</strong>, les utilisateurs ne portant pas de masque peuvent s’authentifier, mais les journaux d’événements sont tout de même enregistrés.<tr><td><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.58 25.03c6.904 0 12.5-5.596 12.5-12.5S19.484.03 12.58.03.08 5.626.08 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M16.91 19.04H8.27v-1.48l3.31-3.37c.65-.66 1.19-1.23 1.62-1.72s.76-.95.97-1.4c.22-.45.32-.94.32-1.47 0-.65-.19-1.14-.57-1.48s-.88-.5-1.5-.5c-.59 0-1.12.11-1.58.32-.47.22-.95.53-1.46.94L8.35 7.6c.52-.43 1.1-.81 1.76-1.12.66-.32 1.45-.48 2.36-.48 1.21 0 2.17.31 2.88.94.71.62 1.06 1.46 1.06 2.5 0 .68-.14 1.32-.41 1.91-.28.59-.67 1.17-1.17 1.75s-1.1 1.19-1.78 1.84l-2.39 2.32v.09h6.25z"/></svg></span><td><strong>Mask Detect Level</strong><td>Vous pouvez définir la sensibilité de la détection de masque.<tr><td><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.67 25.03c6.904 0 12.5-5.596 12.5-12.5S19.574.03 12.67.03.17 5.626.17 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M16.59 9.1c0 .88-.25 1.57-.74 2.09s-1.14.86-1.94 1.03v.07c1.02.12 1.79.44 2.3.97.52.53.77 1.21.77 2.05 0 .74-.18 1.41-.53 1.99s-.9 1.04-1.64 1.37-1.68.5-2.83.5c-.68 0-1.32-.05-1.91-.16s-1.15-.29-1.67-.54v-1.73c.54.28 1.12.49 1.75.63.62.14 1.21.22 1.76.22 1.1 0 1.89-.21 2.37-.62.47-.41.71-.99.71-1.74s-.29-1.25-.86-1.58c-.58-.33-1.44-.5-2.59-.5h-1.17v-1.57h1.19c1.09 0 1.88-.2 2.38-.61s.74-.94.74-1.6c0-.58-.19-1.02-.57-1.34s-.92-.48-1.63-.48c-.66 0-1.23.11-1.72.32s-.94.45-1.36.73l-.94-1.31c.48-.36 1.06-.67 1.73-.93q1.005-.39 2.34-.39 1.995 0 3.03.87c.69.58 1.04 1.34 1.04 2.28z"/></svg></span><td><strong>Check Mode</strong><td><ul>
+<li class="">
+<p><strong>Check after authentication</strong>: Authentifiez l’utilisateur, puis détectez s’il porte un masque.</p>
+</li>
+<li class="">
+<p><strong>Check before authentication</strong>: Détectez si l’utilisateur porte un masque, puis authentifiez-le. Ce mode ne tente pas d’authentifier l’identité d’un utilisateur s’il ne porte pas de masque.</p>
+</li>
+<li class="">
+<p><strong>Check without authentication</strong>: Détectez si l’utilisateur porte un masque, sans authentification. Lorsque ce mode est activé, tout utilisateur portant un masque peut y accéder, sans authentification.</p>
+</li>
+</ul></table></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=interphone>Interphone<a href=#interphone class=hash-link aria-label="Lien direct et copie de Interphone" title="Lien direct et copie de Interphone" translate=no>​</a></h3>
+<p>Vous pouvez définir les paramètres détaillés de l’interphone SIP.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/device-settings-intercom.png width=750 height=auto /></p>
+<div class="overflow-x cols3--10-30-60"><table><thead><tr><th style=text-align:center>N°.<th>Élément<th>Description<tbody><tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=25 height=26 fill=none viewBox="0 0 25 26"><path fill=#A42444 d="M12.5 25.03c6.904 0 12.5-5.596 12.5-12.5S19.404.03 12.5.03 0 5.626 0 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M13.51 18.95h-1.89v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07a7 7 0 0 1-.49.47c-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22 3.67-2.88h1.58v12.85z"/></svg></span><td><strong>SIP Server Address</strong><td>Saisissez l’adresse du serveur SIP.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.58 25.03c6.904 0 12.5-5.596 12.5-12.5S19.484.03 12.58.03.08 5.626.08 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M16.91 19.04H8.27v-1.48l3.31-3.37c.65-.66 1.19-1.23 1.62-1.72s.76-.95.97-1.4c.22-.45.32-.94.32-1.47 0-.65-.19-1.14-.57-1.48s-.88-.5-1.5-.5c-.59 0-1.12.11-1.58.32-.47.22-.95.53-1.46.94L8.35 7.6c.52-.43 1.1-.81 1.76-1.12.66-.32 1.45-.48 2.36-.48 1.21 0 2.17.31 2.88.94.71.62 1.06 1.46 1.06 2.5 0 .68-.14 1.32-.41 1.91-.28.59-.67 1.17-1.17 1.75s-1.1 1.19-1.78 1.84l-2.39 2.32v.09h6.25z"/></svg></span><td><strong>SIP Server Port</strong><td>Saisissez le port du serveur SIP.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.67 25.03c6.904 0 12.5-5.596 12.5-12.5S19.574.03 12.67.03.17 5.626.17 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M16.59 9.1c0 .88-.25 1.57-.74 2.09s-1.14.86-1.94 1.03v.07c1.02.12 1.79.44 2.3.97.52.53.77 1.21.77 2.05 0 .74-.18 1.41-.53 1.99s-.9 1.04-1.64 1.37-1.68.5-2.83.5c-.68 0-1.32-.05-1.91-.16s-1.15-.29-1.67-.54v-1.73c.54.28 1.12.49 1.75.63.62.14 1.21.22 1.76.22 1.1 0 1.89-.21 2.37-.62.47-.41.71-.99.71-1.74s-.29-1.25-.86-1.58c-.58-.33-1.44-.5-2.59-.5h-1.17v-1.57h1.19c1.09 0 1.88-.2 2.38-.61s.74-.94.74-1.6c0-.58-.19-1.02-.57-1.34s-.92-.48-1.63-.48c-.66 0-1.23.11-1.72.32s-.94.45-1.36.73l-.94-1.31c.48-.36 1.06-.67 1.73-.93q1.005-.39 2.34-.39 1.995 0 3.03.87c.69.58 1.04 1.34 1.04 2.28z"/></svg></span><td><strong>SIP Username</strong><td>Saisissez le nom d’utilisateur de votre compte SIP.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.75 25.03c6.904 0 12.5-5.596 12.5-12.5S19.654.03 12.75.03.25 5.626.25 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M17.56 16.14h-1.78v2.84h-1.85v-2.84H7.97v-1.51l5.92-8.55h1.89v8.44h1.78zm-3.64-1.62v-3.49c0-.56 0-1.09.03-1.59.02-.5.04-.92.06-1.25h-.07c-.1.24-.22.49-.36.74s-.28.47-.41.67l-3.4 4.93h4.16z"/></svg></span><td><strong>Password</strong><td>Saisissez le mot de passe de votre compte SIP.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.83 25.03c6.904 0 12.5-5.596 12.5-12.5S19.734.03 12.83.03.33 5.626.33 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M12.76 10.89c1.27 0 2.3.33 3.08.99s1.17 1.6 1.17 2.83c0 1.36-.43 2.42-1.28 3.19s-2.06 1.15-3.62 1.15c-.67 0-1.3-.06-1.88-.18s-1.08-.29-1.49-.52V16.6c.43.25.96.46 1.58.61.62.16 1.21.23 1.77.23.9 0 1.62-.21 2.16-.62s.81-1.06.81-1.93c0-.78-.24-1.38-.73-1.79s-1.25-.62-2.29-.62c-.34 0-.71.03-1.12.09s-.75.12-1 .18l-.88-.52.49-6.21h6.61v1.69h-4.95l-.29 3.37c.2-.04.46-.07.77-.12.31-.04.68-.06 1.1-.06z"/></svg></span><td><strong>Authorization ID</strong><td>Saisissez l’identifiant d’autorisation de votre compte SIP.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.92 25.03c6.904 0 12.5-5.596 12.5-12.5S19.824.03 12.92.03.42 5.626.42 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M8.65 13.48c0-.74.05-1.48.15-2.2q.15-1.08.54-2.04c.26-.64.61-1.21 1.07-1.71s1.03-.89 1.74-1.17 1.55-.42 2.55-.42c.25 0 .54 0 .86.03q.48.03.78.12v1.6c-.23-.07-.48-.13-.75-.16-.27-.04-.54-.05-.8-.05-.83 0-1.51.13-2.05.38s-.97.6-1.28 1.04-.54.96-.68 1.55q-.21.885-.27 1.89h.11c.26-.42.64-.78 1.12-1.07s1.1-.44 1.85-.44c1.12 0 2.01.34 2.69 1.04s1.02 1.67 1.02 2.92c0 1.34-.38 2.41-1.12 3.19-.75.78-1.77 1.17-3.05 1.17-.83 0-1.58-.2-2.26-.61s-1.21-1.03-1.61-1.86-.59-1.89-.59-3.18zm4.45 4.07c.68 0 1.24-.23 1.67-.68s.65-1.15.65-2.1q0-1.14-.57-1.8c-.38-.44-.95-.67-1.7-.67-.52 0-.97.11-1.35.32-.38.22-.68.49-.9.83s-.32.68-.32 1.03c0 .48.1.96.29 1.43s.47.86.85 1.17c.37.31.83.46 1.39.46z"/></svg></span><td><strong>Registration Duration(sec)</strong><td>Saisissez la durée d’enregistrement en secondes. L’appareil (point de terminaison SIP) tente de s’enregistrer sur le serveur SIP à chaque durée d’enregistrement définie.<br/>- La durée d’enregistrement peut être définie entre 60 et 600 s.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M13 25.03c6.904 0 12.5-5.596 12.5-12.5S19.904.03 13 .03.5 5.626.5 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="m10.25 18.95 5.13-11.16H8.63V6.1h8.8v1.37l-5.11 11.48z"/></svg></span><td><strong>Open Door Button(DTMF)</strong><td>Configurez une touche pour ouvrir la porte depuis le téléphone.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M13.09 25.03c6.904 0 12.5-5.596 12.5-12.5S19.994.03 13.09.03.59 5.626.59 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M13.07 5.92c.76 0 1.43.12 2.02.35s1.05.58 1.39 1.04.51 1.03.51 1.7c0 .77-.23 1.4-.7 1.89s-1.03.91-1.69 1.24c.5.25.97.54 1.39.86.43.32.77.69 1.03 1.12q.39.645.39 1.5 0 1.08-.54 1.86c-.36.52-.86.93-1.5 1.21s-1.39.43-2.26.43c-1.39 0-2.47-.3-3.22-.91-.76-.61-1.13-1.46-1.13-2.55 0-.58.12-1.08.36-1.52s.56-.81.95-1.12c.4-.31.83-.58 1.3-.79-.62-.36-1.15-.79-1.57-1.31-.42-.51-.63-1.15-.63-1.93 0-.66.17-1.22.52-1.68s.82-.81 1.4-1.04c.59-.23 1.25-.35 1.98-.35m-2.48 9.72c0 .58.2 1.06.61 1.44s1.03.58 1.87.58 1.44-.19 1.86-.57.64-.87.64-1.47-.23-1.07-.7-1.46c-.47-.38-1.05-.73-1.75-1.03l-.27-.11c-.73.31-1.29.67-1.68 1.09-.39.41-.58.92-.58 1.52zm2.46-8.22c-.6 0-1.09.15-1.48.44-.38.29-.58.71-.58 1.25 0 .6.21 1.07.62 1.4s.92.63 1.5.89c.55-.24 1.03-.53 1.42-.88.4-.35.59-.82.59-1.4 0-.54-.19-.96-.58-1.25-.38-.29-.89-.44-1.51-.44z"/></svg></span><td><strong>Outbound Proxy Server</strong><td>Si votre service SIP dispose d’un serveur proxy distinct (sortant), définissez cette option sur <strong>Use</strong>.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M13.17 25.03c6.904 0 12.5-5.596 12.5-12.5S20.074.03 13.17.03.67 5.626.67 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M17.47 11.59q0 1.095-.15 2.19c-.1.73-.28 1.41-.54 2.05s-.62 1.21-1.07 1.71c-.46.5-1.04.89-1.75 1.17s-1.56.42-2.56.42c-.24 0-.52-.01-.85-.04-.33-.02-.6-.07-.8-.13v-1.6c.23.07.48.13.77.16.28.04.55.05.82.05.83 0 1.51-.12 2.05-.37s.97-.59 1.28-1.04c.31-.44.54-.96.68-1.54s.23-1.21.25-1.88h-.11c-.26.41-.63.76-1.1 1.05s-1.1.44-1.89.44c-1.1 0-1.99-.34-2.66-1.03s-1.01-1.66-1.01-2.91c0-1.36.38-2.42 1.13-3.2S11.73 5.92 13 5.92c.83 0 1.58.2 2.26.61s1.21 1.03 1.61 1.86.59 1.89.59 3.18zm-4.44-4.08c-.68 0-1.24.23-1.67.68s-.65 1.15-.65 2.09c0 .77.19 1.37.56 1.82.37.44.94.67 1.69.67.53 0 .99-.11 1.38-.32.39-.22.69-.49.9-.83s.32-.68.32-1.04c0-.48-.09-.95-.28-1.42a2.86 2.86 0 0 0-.85-1.17c-.38-.31-.84-.47-1.4-.47z"/></svg></span><td><strong>Outbound Proxy Server Address</strong><td>Saisissez l’adresse du serveur proxy sortant.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M13.25 25.02c6.904 0 12.5-5.596 12.5-12.5S20.154.02 13.25.02.75 5.616.75 12.52s5.596 12.5 12.5 12.5"/><path fill=#fff d="M9.84 18.96H7.95v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07-.16.17-.32.32-.49.47-.17.14-.36.31-.58.49l-1.4 1.13L4.58 9l3.67-2.88h1.58v12.85zM21.92 12.52c0 1.39-.14 2.58-.43 3.56s-.75 1.74-1.39 2.27-1.49.79-2.53.79c-1.48 0-2.56-.58-3.27-1.76-.7-1.17-1.05-2.79-1.05-4.87 0-1.39.14-2.58.42-3.56s.74-1.74 1.38-2.26q.96-.78 2.52-.78c1.46 0 2.56.58 3.28 1.74s1.08 2.78 1.08 4.87zm-6.76 0c0 1.68.18 2.94.54 3.77s.98 1.25 1.87 1.25 1.5-.41 1.87-1.24.56-2.09.56-3.78-.19-2.92-.56-3.75-1-1.25-1.87-1.25-1.51.42-1.87 1.25q-.54 1.245-.54 3.75"/></svg></span><td><strong>Outbound Proxy Server Port</strong><td>Saisissez le port du serveur proxy sortant.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=25 height=26 fill=none viewBox="0 0 25 26"><path fill=#A42444 d="M12.5 25.03c6.904 0 12.5-5.596 12.5-12.5S19.404.03 12.5.03 0 5.626 0 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M10.48 18.95H8.59v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07-.16.17-.32.32-.49.47-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22 3.67-2.88h1.58v12.85zM19.77 18.95h-1.89v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07a7 7 0 0 1-.49.47c-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22 3.67-2.88h1.58v12.85z"/></svg></span><td><strong>Display Extension Number</strong><td>Si vous ne souhaitez pas que l’appareil affiche les numéros d’extension à l’écran, définissez cette option sur <strong>Not Use</strong>.<tr><td style=text-align:center><span class=leadNum_DX6E><svg xmlns=http://www.w3.org/2000/svg width=26 height=26 fill=none viewBox="0 0 26 26"><path fill=#A42444 d="M12.58 25.03c6.904 0 12.5-5.596 12.5-12.5S19.484.03 12.58.03.08 5.626.08 12.53s5.596 12.5 12.5 12.5"/><path fill=#fff d="M9.18 19.04H7.29v-8.53c0-.46 0-.87.02-1.23.01-.37.03-.72.05-1.07a7 7 0 0 1-.49.47c-.17.14-.36.31-.58.49l-1.4 1.13-.97-1.22L7.59 6.2h1.58v12.85zM21.24 19.04H12.6v-1.48l3.31-3.37c.65-.66 1.19-1.23 1.62-1.72s.76-.95.97-1.4c.22-.45.32-.94.32-1.47 0-.65-.19-1.14-.57-1.48s-.88-.5-1.5-.5c-.59 0-1.12.11-1.58.32-.47.22-.95.53-1.46.94L12.68 7.6c.52-.43 1.1-.81 1.76-1.12.66-.32 1.45-.48 2.36-.48 1.21 0 2.17.31 2.88.94.71.62 1.06 1.46 1.06 2.5 0 .68-.14 1.32-.41 1.91-.28.59-.67 1.17-1.17 1.75s-1.1 1.19-1.78 1.84l-2.39 2.32v.09h6.25z"/></svg></span><td><strong>Extension Number</strong><td>Enregistrez jusqu’à 128 numéros d’extension. Cliquez sur <strong>Edit</strong> pour ajouter ou supprimer.<br/>- <strong>Add</strong>: Ajoutez un numéro d’extension.<br/>- <strong>Delete</strong>: Supprimez un numéro d’extension.</table></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=affecter-lappareil-à-cloud-link>Affecter l’appareil à Cloud Link<a href=#affecter-lappareil-à-cloud-link class=hash-link aria-label="Lien direct et copie de Affecter l’appareil à Cloud Link" title="Lien direct et copie de Affecter l’appareil à Cloud Link" translate=no>​</a></h2>
+<ol>
+<li class="">
+<p>Dans <strong>Config Tool</strong>, cliquez sur <strong>Access control</strong> sous <strong>Tasks</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/config-tool-tasks-access-control.png width=800 height=auto /></p>
+</li>
+<li class="">
+<p>Accédez à l’onglet <strong>Manage Suprema Devices</strong> en haut de l’écran.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/access-control-manage-suprema-devices1.png width=800 height=183 /></p>
+</li>
+<li class="">
+<p>Saisissez le <strong>Cloud Link Host</strong> (adresse IP), le <strong>Cloud Link Username</strong> (ID) et le <strong>Cloud Link Password</strong>, puis cliquez sur le bouton <strong>Validate Login</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/manage-suprema-devices2.png width=800 height=313 /></p>
+</li>
+<li class="">
+<p>Cliquez sur le bouton <strong>View Devices To Add</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/manage-suprema-devices3.png width=800 height=252 /></p>
+</li>
+<li class="">
+<p>Sélectionnez l’appareil à attribuer en cochant la case <strong>Select</strong>, puis cliquez sur le bouton <strong>Assign</strong> ou <strong>Assign Selected</strong>. Pour attribuer tous les appareils, cliquez sur le bouton <strong>Assign All</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/manage-suprema-devices4.png width=400 height=auto /></p>
+</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=card-format-setting>Paramétrage du format de carte<a href=#card-format-setting class=hash-link aria-label="Lien direct et copie de Paramétrage du format de carte" title="Lien direct et copie de Paramétrage du format de carte" translate=no>​</a></h2>
+<ol>
+<li class="">
+<p>Dans le <strong>Config Tool</strong>, cliquez sur <strong>Suprema Plugin Configuration</strong> sous <strong>Tasks</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/card-format-setting1.png width=800 height=auto /></p>
+</li>
+<li class="">
+<p>Sélectionnez le type de carte et le format.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/card-format-setting2.png width=800 height=auto /></p>
+<ul>
+<li class="">
+<p><strong>Byte Order</strong> : prend en charge <strong>MSB</strong> ou <strong>LSB</strong>.</p>
+</li>
+<li class="">
+<p>CSN Card_<strong>Format type</strong> : Après avoir activé le CSN Card_<strong>Format type</strong> et sélectionné un format Wiegand, <strong>le plugin convertit les données de carte reçues du périphérique au format Wiegand sélectionné et les transmet au Cloud Link</strong>.</p>
+</li>
+<li class="">
+<p>Paramétrage des cartes Wiegand : les appareils peuvent lire des cartes Wiegand en fonction du <strong>format de carte Wiegand sélectionné</strong>.</p>
+</li>
+<li class="">
+<p>Identifiant personnalisé : lors de l’utilisation d’un format d’identifiant personnalisé, la compatibilité avec les appareils Suprema doit être vérifiée au préalable.</p>
+</li>
+</ul>
+</li>
+<li class="">
+<p>Cliquez sur le bouton <strong>Save</strong> pour appliquer le type de carte et le format sélectionnés à tous les appareils.</p>
+</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=paramétrage-des-cartes-wiegand>Paramétrage des cartes Wiegand<a href=#paramétrage-des-cartes-wiegand class=hash-link aria-label="Lien direct et copie de Paramétrage des cartes Wiegand" title="Lien direct et copie de Paramétrage des cartes Wiegand" translate=no>​</a></h3>
+<p>Ajoutez un format de carte Wiegand pour les périphériques Suprema.</p>
+<ol>
+<li class="">
+<p>Accédez à <strong>Config Tool</strong> → <strong>Tasks</strong> → <strong>Suprema Plugin Configurations</strong> → onglet Wiegand Format.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/card-format-setting.png width=800 height=auto /></p>
+</li>
+<li class="">
+<p>Cliquez sur le bouton <strong>+ Add</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/card-format-setting-wiegand.png width=1000 height=527 /></p>
+<ul>
+<li class="">
+<p><strong>Information</strong> : saisissez <strong>Name</strong>, <strong>Description</strong> et <strong>Total Bits</strong>. Pour utiliser un code site, cochez <strong>Facility Code Field</strong> et définissez ses <strong>Start Bit</strong> et <strong>End Bit</strong>.</p>
+</li>
+<li class="">
+<p><strong>ID Field</strong> : définissez ses <strong>Start Bit</strong> et <strong>End Bit</strong>. Cliquez sur <strong>+ Add</strong> pour ajouter d’autres champs d’ID.</p>
+</li>
+<li class="">
+<p><strong>Parity Bits</strong> : cliquez sur <strong>+ Add</strong> et définissez <strong>Position</strong>, <strong>Type</strong> (<strong>Odd</strong> / <strong>Even</strong>), <strong>Start Bit</strong> et <strong>End Bit</strong>.</p>
+</li>
+<li class="">
+<p><strong>Genetec Mapping</strong> : saisissez <strong>Genetec Card Format Name</strong>, puis cliquez sur <strong>+ Add</strong> pour ajouter chaque champ (p. ex., FC, CN, IL) et définir <strong>Start Bit</strong>, <strong>Length</strong>, <strong>Reverse</strong> et <strong>Output Order</strong>.</p>
+<ul>
+<li class=""><strong>Output Order</strong> : cochez <strong>Yes</strong> pour utiliser le LSB, ou décochez (<strong>No</strong>) pour utiliser le MSB.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="">
+<p>Cliquez sur <strong>Apply</strong>.</p>
+</li>
+</ol>
+<div class="theme-admonition theme-admonition-info admonition_Gfwi alert alert--info"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Info</div><div class=admonitionContent_UjKb><ul>
+<li class="">
+<p><strong>Genetec Card Format Name</strong> doit être exactement identique au nom du format de carte personnalisé configuré dans <strong>Config Tool</strong> → <strong>Access control</strong> → <strong>General settings</strong>.</p>
+</li>
+<li class="">
+<p>Définissez chaque champ <strong>Genetec Mapping</strong> (<strong>Start Bit</strong>, <strong>Length</strong>, <strong>Reverse</strong>, <strong>Output Order</strong>) de façon identique au champ correspondant de ce format de carte personnalisé. Les noms des champs (FC, CN, IL, etc.) n’ont pas besoin de correspondre.</p>
+</li>
+<li class="">
+<p><strong>Total Bits</strong> doit être saisi avant d’ajouter <strong>Parity Bits</strong>.</p>
+</li>
+<li class="">
+<p>Jusqu’à 15 formats Wiegand peuvent être utilisés. Les formats prédéfinis ne peuvent pas être modifiés ni supprimés.</p>
+</li>
+</ul></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=paramètres-des-cartes-à-puce-suprema>Paramètres des cartes à puce Suprema<a href=#paramètres-des-cartes-à-puce-suprema class=hash-link aria-label="Lien direct et copie de Paramètres des cartes à puce Suprema" title="Lien direct et copie de Paramètres des cartes à puce Suprema" translate=no>​</a></h3>
+<p>Définissez la mise en page des cartes à puce Suprema (<strong>MIFARE</strong>, <strong>iCLASS</strong>, <strong>DESFire</strong>, <strong>iCLASS Seos</strong>).</p>
+<ol>
+<li class="">
+<p>Accédez à <strong>Config Tool</strong> → <strong>Tasks</strong> → <strong>Suprema Plugin Configurations</strong> → onglet Smart Card.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/card-format-setting.png width=800 height=auto /></p>
+</li>
+<li class="">
+<p>Cliquez sur le bouton <strong>+ Add</strong>.</p>
+</li>
+<li class="">
+<p>Lorsque la fenêtre <strong>Add New Smart Card</strong> s'affiche, définissez <strong>Smart Card Type</strong> sur <strong>Suprema Smart Card</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/card-format-setting-smart.png width=1000 height=533 /></p>
+</li>
+<li class="">
+<p>Saisissez <strong>Name</strong>. Pour utiliser une clé de site secondaire, définissez <strong>Secondary Key</strong> sur <strong>Active</strong>.</p>
+</li>
+<li class="">
+<p>Sélectionnez l'onglet de la carte et configurez les options.</p>
+<details class="details_lb9f alert alert--info details_b_Ee" data-collapsed=true><summary>MIFARE</summary><div><div class=collapsibleContent_i85q><ul>
+<li class="">
+<p><strong>Primary Key</strong>: La clé qui chiffre la communication entre la carte à puce et le lecteur de carte.</p>
+</li>
+<li class="">
+<p><strong>Secondary Key</strong>: Utilisée pour l'authentification lorsque la clé de site principale de la carte ne correspond pas.</p>
+</li>
+<li class="">
+<p><strong>Start Block Index</strong>: Le bloc de départ où sont enregistrées les informations utilisateur et les gabarits.</p>
+</li>
+</ul></div></div></details>
+<details class="details_lb9f alert alert--info details_b_Ee" data-collapsed=true><summary>iCLASS</summary><div><div class=collapsibleContent_i85q><ul>
+<li class="">
+<p><strong>Primary Key</strong>: La clé qui chiffre la communication entre la carte à puce et le lecteur de carte.</p>
+</li>
+<li class="">
+<p><strong>Secondary Key</strong>: Utilisée pour l'authentification lorsque la clé de site principale de la carte ne correspond pas.</p>
+</li>
+<li class="">
+<p><strong>Start Block Index</strong>: Le bloc de départ où sont enregistrées les informations utilisateur et les gabarits.</p>
+</li>
+</ul></div></div></details>
+<details class="details_lb9f alert alert--info details_b_Ee" data-collapsed=true><summary>DESFire</summary><div><div class=collapsibleContent_i85q><ul>
+<li class="">
+<p><strong>DESFire Advanced</strong>: Vous pouvez utiliser des cartes DESFire émises par des tiers. Seul DESFire peut être configuré.</p>
+</li>
+<li class="">
+<p><strong>Primary Key</strong>: La clé qui chiffre la communication entre la carte à puce et le lecteur de carte.</p>
+</li>
+<li class="">
+<p><strong>Secondary Key</strong>: Utilisée pour l'authentification lorsque la clé de site principale de la carte ne correspond pas.</p>
+</li>
+<li class="">
+<p><strong>App ID</strong>: Configurez cette option pour lire une zone spécifique sur la carte. Fait office de répertoire contenant <strong>File ID</strong>.</p>
+</li>
+<li class="">
+<p><strong>File ID</strong>: Définissez l’ID de fichier.</p>
+</li>
+<li class="">
+<p><strong>Encryption Type</strong>: Définissez le type de chiffrement sur <strong>DES/3DES</strong> ou <strong>AES</strong>.</p>
+</li>
+</ul></div></div></details>
+<details class="details_lb9f alert alert--info details_b_Ee" data-collapsed=true><summary>iClass Seos</summary><div><div class=collapsibleContent_i85q><ul>
+<li class="">
+<p><strong>Primary Key</strong>: La clé qui chiffre la communication entre la carte à puce et le lecteur de carte.</p>
+</li>
+<li class="">
+<p><strong>Secondary Key</strong>: Utilisée pour l'authentification lorsque la clé de site principale de la carte ne correspond pas.</p>
+</li>
+<li class="">
+<p><strong>ADF Address Value</strong>: L'adresse ADF où sont stockés les identifiants numériques.</p>
+</li>
+</ul></div></div></details>
+</li>
+<li class="">
+<p>Dans <strong>Layout</strong>, définissez le nombre et la taille des gabarits d'empreinte digitale et de visage pouvant être écrits sur une carte Access On Card.</p>
+<ul>
+<li class="">
+<p><strong>Template Count</strong>: Définissez le nombre de gabarits d'empreinte digitale à inclure dans la mise en page.</p>
+</li>
+<li class="">
+<p><strong>Template Size</strong>: Définissez le nombre d'octets utilisés par chaque gabarit d'empreinte digitale.</p>
+</li>
+<li class="">
+<p><strong>Use Face Template</strong> : choisissez si vous souhaitez utiliser le gabarit facial.</p>
+</li>
+<li class="">
+<p><strong>Face Template Size</strong> : définissez le nombre d’octets utilisés par le gabarit facial.</p>
+</li>
+</ul>
+</li>
+<li class="">
+<p>Cliquez sur <strong>Apply</strong>.</p>
+</li>
+</ol>
+<div class="theme-admonition theme-admonition-info admonition_Gfwi alert alert--info"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Info</div><div class=admonitionContent_UjKb><ul>
+<li class="">
+<p>Les valeurs de clé doivent comporter entre 2 et 96 caractères et être converties en HEX avant application. Saisissez la clé dans le champ de saisie à droite, cliquez sur <strong>Convert to HEX</strong>, puis utilisez le <strong>Converting Result</strong> comme clé.</p>
+</li>
+<li class="">
+<p><strong>Use Face Template</strong> est disponible sur BioStation 3 Max, BioEntry W3, BioStation 3 et FaceStation F2.</p>
+</li>
+<li class="">
+<p>Pour utiliser <strong>DESFire Advanced</strong>, veuillez saisir avec précision les informations pour <strong>App Master Key</strong>, <strong>App Master Key Index</strong>, <strong>File Read Access Key</strong>, <strong>File Read Access Key Index</strong>, <strong>File Write Access Key</strong>, <strong>File Write Access Key Index</strong>, <strong>App ID</strong>, <strong>File ID</strong>, <strong>Encryption Type</strong>.</p>
+</li>
+</ul></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=paramétrage-de-carte-à-puce-personnalisée>Paramétrage de carte à puce personnalisée<a href=#paramétrage-de-carte-à-puce-personnalisée class=hash-link aria-label="Lien direct et copie de Paramétrage de carte à puce personnalisée" title="Lien direct et copie de Paramétrage de carte à puce personnalisée" translate=no>​</a></h3>
+<p>Définissez la mise en page des cartes à puce émises par des tiers. Les cartes à puce personnalisées prennent en charge <strong>MIFARE</strong>, <strong>DESFire</strong> et <strong>FeliCa</strong>.</p>
+<ol>
+<li class="">
+<p>Accédez à <strong>Config Tool</strong> → <strong>Tasks</strong> → <strong>Suprema Plugin Configurations</strong> → onglet Smart Card.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/card-format-setting.png width=800 height=auto /></p>
+</li>
+<li class="">
+<p>Cliquez sur le bouton <strong>+ Add</strong>.</p>
+</li>
+<li class="">
+<p>Lorsque la fenêtre <strong>Add New Smart Card</strong> s’affiche, définissez <strong>Smart Card Type</strong> sur <strong>Custom Smart Card</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/card-format-setting-custom.png width=1000 height=529 /></p>
+</li>
+<li class="">
+<p>Saisissez <strong>Name</strong>. Pour utiliser une clé de site secondaire, définissez <strong>Secondary Key</strong> sur <strong>Active</strong>.</p>
+</li>
+<li class="">
+<p>Sélectionnez l'onglet de la carte et configurez les options.</p>
+<details class="details_lb9f alert alert--info details_b_Ee" data-collapsed=true><summary>MIFARE</summary><div><div class=collapsibleContent_i85q><ul>
+<li class="">
+<p><strong>Primary Key</strong>: La clé qui chiffre la communication entre la carte à puce et le lecteur de carte.</p>
+</li>
+<li class="">
+<p><strong>Secondary Key</strong>: Utilisée pour l'authentification lorsque la clé de site principale de la carte ne correspond pas.</p>
+</li>
+<li class="">
+<p><strong>Start Block Index</strong>: Le bloc de départ où sont enregistrées les informations utilisateur et les gabarits.</p>
+</li>
+<li class="">
+<p><strong>Skip Bytes</strong> : définissez le point de départ pour la lecture du numéro de carte.</p>
+</li>
+<li class="">
+<p><strong>Data Size</strong> : configurez la taille des données de la carte à lire.</p>
+</li>
+</ul></div></div></details>
+<details class="details_lb9f alert alert--info details_b_Ee" data-collapsed=true><summary>DESFire</summary><div><div class=collapsibleContent_i85q><ul>
+<li class="">
+<p><strong>DESFire Advanced</strong>: Vous pouvez utiliser des cartes DESFire émises par des tiers. Seul DESFire peut être configuré.</p>
+</li>
+<li class="">
+<p><strong>Primary Key</strong>: La clé qui chiffre la communication entre la carte à puce et le lecteur de carte.</p>
+</li>
+<li class="">
+<p><strong>Secondary Key</strong>: Utilisée pour l'authentification lorsque la clé de site principale de la carte ne correspond pas.</p>
+</li>
+<li class="">
+<p><strong>App ID</strong>: Configurez cette option pour lire une zone spécifique sur la carte. Fait office de répertoire contenant <strong>File ID</strong>.</p>
+</li>
+<li class="">
+<p><strong>File ID</strong>: Définissez l’ID de fichier.</p>
+</li>
+<li class="">
+<p><strong>Encryption Type</strong>: Définissez le type de chiffrement sur <strong>DES/3DES</strong> ou <strong>AES</strong>.</p>
+</li>
+<li class="">
+<p><strong>Skip Bytes</strong> : définissez le point de départ pour la lecture du numéro de carte.</p>
+</li>
+<li class="">
+<p><strong>Data Size</strong> : configurez la taille des données de la carte à lire.</p>
+</li>
+</ul></div></div></details>
+<details class="details_lb9f alert alert--info details_b_Ee" data-collapsed=true><summary>Felica</summary><div><div class=collapsibleContent_i85q><ul>
+<li class="">
+<p><strong>System Code</strong> : saisissez le code système permettant de lire les cartes FeliCa, en hexadécimal, avec un maximum de 4 caractères.</p>
+</li>
+<li class="">
+<p><strong>Service Code</strong> : saisissez le code de service permettant de lire les cartes FeliCa, en hexadécimal, avec un maximum de 4 caractères.</p>
+</li>
+<li class="">
+<p><strong>ID Field</strong> : définissez les blocs à lire depuis la carte. Cliquez sur <strong>+ Add</strong> pour configurer jusqu’à 8 blocs (<strong>Block Number</strong> 0–150).</p>
+</li>
+</ul></div></div></details>
+</li>
+<li class="">
+<p>Cliquez sur <strong>Apply</strong>.</p>
+</li>
+</ol>
+<div class="theme-admonition theme-admonition-info admonition_Gfwi alert alert--info"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Info</div><div class=admonitionContent_UjKb><ul>
+<li class="">
+<p>Les valeurs de clé doivent comporter entre 2 et 96 caractères et être converties en HEX avant application (<strong>Convert to HEX</strong>).</p>
+</li>
+<li class="">
+<p>FeliCa est pris en charge uniquement sur la version de micrologiciel BioStation 3 1.3.0 ou ultérieure.</p>
+</li>
+<li class="">
+<p>Pour utiliser <strong>DESFire Advanced</strong>, veuillez saisir avec précision les informations pour <strong>App Master Key</strong>, <strong>App Master Key Index</strong>, <strong>File Read Access Key</strong>, <strong>File Read Access Key Index</strong>, <strong>File Write Access Key</strong>, <strong>File Write Access Key Index</strong>, <strong>App ID</strong>, <strong>File ID</strong>, <strong>Encryption Type</strong>.</p>
+</li>
+</ul></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=configuration-des-portes>Configuration des portes<a href=#configuration-des-portes class=hash-link aria-label="Lien direct et copie de Configuration des portes" title="Lien direct et copie de Configuration des portes" translate=no>​</a></h2>
+<ol>
+<li class="">
+<p>Dans le <strong>Config Tool</strong>, cliquez sur <strong>Area view</strong> sous <strong>Tasks</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/config-tool-tasks-area-view.png width=800 height=auto /></p>
+</li>
+<li class="">
+<p>Sélectionnez la porte et accédez à l’onglet <strong>Hardware</strong>.</p>
+</li>
+<li class="">
+<p>Attribuez des appareils Suprema à <strong>Reader</strong>, <strong>Request to exit</strong> et <strong>Entry sensor</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/area-view-hardware.png width=800 height=auto /></p>
+</li>
+</ol>
+<div class="theme-admonition theme-admonition-note admonition_Gfwi alert alert--secondary"><div class=admonitionContent_UjKb><div class=admNote><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"/></svg></div><p><strong>Limitation de configuration des entrées</strong><p>Dans l’architecture Suprema, les <strong>types d’entrée (p. ex., REX, Door Contact)</strong> ne peuvent être configurés <strong>qu’après que l’appareil a été associé à une porte</strong>.<p>Cause principale :<ul>
+<li class="">
+<p><strong>Le SDK Suprema exige que les entrées soient attribuées au niveau de la porte</strong>, et non au niveau de l’appareil.</p>
+</li>
+<li class="">
+<p>Par conséquent, il est <strong>impossible de préconfigurer les types d’entrée avant d’associer l’appareil à une porte</strong> dans Genetec.</p>
+</li>
+</ul></div></div>
+<div class="theme-admonition theme-admonition-caution admonition_Gfwi alert alert--warning"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 16 16"><path fill-rule=evenodd d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"/></svg></span>Attention</div><div class=admonitionContent_UjKb><p>Toute modification des types d’entrée effectuée via :<p><strong>Config Tool</strong> → <strong>Access control</strong> → <strong>Cloud Link</strong> → <strong>Peripherals Tab</strong> ne s’applique <strong>pas au périphérique Suprema</strong> directement.</p><br/><p><strong>Logique d’attribution automatique du plug-in</strong><div class="overflow-x table-fixed"><table><thead><tr><th style=text-align:center>Numéro d’entrée<th style=text-align:center>Type d’entrée attribué par le plug-in<tbody><tr><td style=text-align:center>Nombres impairs<td style=text-align:center>NO (normalement ouvert)<tr><td style=text-align:center>Nombres pairs<td style=text-align:center>NC (normalement fermé)</table></div><p>Cette attribution automatique contribue à assurer la compatibilité lors du mappage des entrées après la configuration de la porte.<p>Après avoir configuré ou mis à jour une porte, cliquez sur <strong>Sync Now</strong> dans <strong>Suprema Device Plugin</strong> → <strong>Device Sync Information</strong> pour appliquer les modifications au périphérique.<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/area-view-sync-now.png width=800 height=auto /></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=afficher-les-informations-de-synchronisation-de-lappareil>Afficher les informations de synchronisation de l’appareil<a href=#afficher-les-informations-de-synchronisation-de-lappareil class=hash-link aria-label="Lien direct et copie de Afficher les informations de synchronisation de l’appareil" title="Lien direct et copie de Afficher les informations de synchronisation de l’appareil" translate=no>​</a></h2>
+<ol>
+<li class="">
+<p>Dans <strong>Config Tool</strong>, cliquez sur <strong>Plugins</strong> sous <strong>Tasks</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/config-tool-tasks-plugins.png width=800 height=auto /></p>
+</li>
+<li class="">
+<p>Cliquez sur <strong>Suprema Device Plugin</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/suprema-device-plugin.png width=254 height=188 /></p>
+</li>
+<li class="">
+<p>Accédez à l’onglet <strong>Device Sync Information</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/device-sync-information1.png width=535 height=60 /></p>
+</li>
+<li class="">
+<p>Vous pouvez consulter les informations de synchronisation des appareils Suprema connectés.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/device-sync-information2.png width=800 height=auto /></p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/genetec/device-sync-information3.png width=800 height=auto /></p>
+<div class="overflow-x cols3--10-30-60"><table><thead><tr><th style=text-align:center>N°.<th>Élément<th>Description<tbody><tr><td style=text-align:center>1<td><strong>Device ID</strong><td>Affiche l’ID de l’appareil Suprema.<tr><td style=text-align:center>2<td><strong>Device Name</strong><td>Affiche le nom de l’appareil Suprema.<tr><td style=text-align:center>3<td><strong>Online Status</strong><td>Affiche l’état réseau de l’appareil.<br/>- <strong>True</strong> / <strong>False</strong><tr><td style=text-align:center>4<td><strong>Sync Status</strong><td>Affiche l’état de synchronisation de l’appareil.<br/>-	<strong>Idle</strong> /Cache loading/ Biometric downloading/ <strong>Syncing</strong><tr><td style=text-align:center>5<td><strong>Device Model</strong><td>Affiche le modèle de l’appareil Suprema.<tr><td style=text-align:center>6<td><strong>IP Address</strong><td>Affiche l’adresse IP de l’appareil Suprema.<tr><td style=text-align:center>7<td><strong>Device Port</strong><td>Affiche le port de l’appareil Suprema.<tr><td style=text-align:center>8<td><strong>Device Firmware Version</strong><td>Affiche la version du firmware de l’appareil Suprema.<tr><td style=text-align:center>9<td><strong>Failed Users</strong><td>Permet de vérifier les utilisateurs dont la synchronisation a échoué.<tr><td style=text-align:center>10<td><strong>Portes (en cours de synchronisation / échec / total)</strong><td>Affiche l’état de synchronisation des portes.<tr><td style=text-align:center>11<td><strong>Horaires (en cours de synchronisation / échec / total)</strong><td>Affiche l’état de synchronisation des horaires.<tr><td style=text-align:center>12<td><strong>Niveaux d’accès (en cours de synchronisation / échec / total)</strong><td>Affiche l’état de synchronisation des niveaux d’accès.<tr><td style=text-align:center>13<td><strong>Groupes d’accès (en cours de synchronisation / échec / total)</strong><td>Affiche l’état de synchronisation des groupes d’accès.<tr><td style=text-align:center>14<td><strong>Utilisateurs (en cours de synchronisation / échec / total)</strong><td>Affiche l’état de synchronisation des titulaires de carte.<tr><td style=text-align:center>15<td><strong>Heure du dernier déclenchement</strong><td>Heure à laquelle la synchronisation avec le périphérique a été déclenchée pour la dernière fois.<tr><td style=text-align:center>16<td><strong>Heure du dernier succès</strong><td>Heure à laquelle la synchronisation avec le périphérique a été effectuée avec succès pour la dernière fois.</table></div>
+<div class="theme-admonition theme-admonition-info admonition_Gfwi alert alert--info"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Info</div><div class=admonitionContent_UjKb><p>Les valeurs affichées pour chaque état de synchronisation sont les suivantes :<ul>
+<li class="">
+<p><strong>en cours de synchronisation</strong>: Nombre d’éléments actuellement en cours de synchronisation avec le périphérique.</p>
+</li>
+<li class="">
+<p><strong>échec</strong>: Nombre d’éléments dont la synchronisation avec le périphérique a échoué.</p>
+</li>
+<li class="">
+<p><strong>total</strong>: Nombre d’éléments synchronisés avec succès.</p>
+</li>
+</ul></div></div>
+</li>
+</ol></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class=feedbackWidget_j3Il><div class=feedbackTitle_R9ld>Cette page vous a-t-elle été utile ?</div><div class=selectFeedback_eOBc><button class="feedbackButton_EJI6  " aria-label="Positive feedback: Good"><span class=icon_kAAf>😊</span><span>Utile.</span></button><button class="feedbackButton_EJI6  " aria-label="Negative feedback: Bad"><span class=icon_kAAf>😫</span><span>À améliorer.</span></button></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Pages de documentation"><a class="pagination-nav__link pagination-nav__link--prev" href=/docs/fr/integration/genetec/installation><div class=pagination-nav__sublabel>Précédent</div><div class=pagination-nav__label>Installation</div></a><a class="pagination-nav__link pagination-nav__link--next" href=/docs/fr/integration/genetec/cardholder-management><div class=pagination-nav__sublabel>Suivant</div><div class=pagination-nav__label>Gestion des titulaires de cartes</div></a></nav></div></div><div class="col col--3"><div class=copyPageContainer__Oo3 style="position:sticky;top:calc(var(--ifm-navbar-height) + 1rem)" data-copy-page-button-container=""><button class=copyPageButton_s7x8 aria-expanded=false aria-haspopup=true data-copy-page-button-trigger=""><svg width=16 height=16 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><rect x=9 y=9 width=13 height=13 rx=2 ry=2 /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class=copyPageText_SGZL>Copy page</span><svg width=12 height=12 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 class=chevron_IXfU><polyline points="6,9 12,15 18,9"/></svg></button></div><div class="tableOfContents_pzBX thin-scrollbar"></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer"><div class="container container-fluid"><div class="footer__bottom text--left"><div class=margin-bottom--sm><img src=https://supremadocs.blob.core.windows.net/img/suprema-logo-bottom.svg alt="Suprema Sécurité et biométrie" class="footer__logo themedComponent_mlkZ themedComponent--light_NVdE" width=173px /><img src=https://supremadocs.blob.core.windows.net/img/suprema-logo-bottom.svg alt="Suprema Sécurité et biométrie" class="footer__logo themedComponent_mlkZ themedComponent--dark_xIcU" width=173px /></div></div><div class="footer__bottom sns--right"><ul class=sns__list><div class="footer__bottom sns--right"><ul class=sns__list><li><a href=https://www.linkedin.com/company/suprema-inc- target=_blank rel="noopener noreferrer"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAjCAYAAAAe2bNZAAAACXBIWXMAAAsTAAALEwEAmpwYAAAA70lEQVR42u3XPUoEQRCG4WdVTEw1M1UET2BiZKKRJ/AMgjChB5gjGAoGgtGaaayhgWBgZGAqg8Iu4g+OSQWLKP6wO7NIfVF30VS//RXVTXfqujYumjBGSpiESZh/CTP1k0VlWa5jH3fYwM1vNimKYqjObGMWS9hqu0zHqPGI01bLhAOcoY/biM1gOsZvePiQ93VUzlS4wDV2I7YX8QqXWEMX93iJtZujcOY7zX9SvkUcYRXnTbb2V3kmsdPGPXMYbizgaiC+0nSZqmj555ifYDnGc0070xsAgae/HDjfpoRJmGGpk5+4hEmYhEmYlvQO+74srj8PcOoAAAAASUVORK5CYII=" alt=LinkedIn /></a><li><a href=https://www.facebook.com/supremaglobal target=_blank rel="noopener noreferrer"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAjCAYAAAAe2bNZAAAACXBIWXMAAAsTAAALEwEAmpwYAAAArElEQVR42u2XOwrCQBCGv5UQy2DAJr3gLcRzeI8tbez2IJ4lt4mIViJrk2IZSCGYzYL/DwvzYOGDmdmHizFSilYUJMEIRjC/UvXthhCCDe2AM3AEOuAFPL337ewwRnugB5okVo8re5kuBmTRnjkY/wSsAZelZ4y2if0ArqVM0/u/RxuYenM0Jud0Ai9ZpiGxN6Z8t9ww7UT/3E1Ot7ZgBCMYAKfvrWAEI5iZ9QEdXBhIqJQhWAAAAABJRU5ErkJggg==" alt=Facebook /></a><li><a href=https://www.youtube.com/user/supremainc target=_blank rel="noopener noreferrer"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAjCAYAAAAe2bNZAAAACXBIWXMAAAsTAAALEwEAmpwYAAABIUlEQVR42u3XP0pDQRDH8U9EIdFCtFARbGJnobWVhwhoYeufA4g5xBNPIJ4g4iU8hIiipVgoahEVwWez1cO8vJgNpNgfbLM7DN+dmZ1ha3meGxdNGCMlmASTYBLMqDXZzyDLshqO0MIC6mhg9o/L/OANH/jEEy5x2m6386FhsIeTASI9FxY0sRkAz2KkaSdCBrZj1Uyzx/49HivCrMaCme+xf421EP78nz4GhpkuOXvFAbZwU2I3EwtmqoLNFTaQDfFQqhlVUB372B1pn8F3SXQaOMQxlvv4iALTDQ2uqHU8YLGijygwLz1gVgbIwHOsAr6NUFN3sWA6EWA6sdJ0Hgq4haXCkCwOyy6+wpB8D4PyIvjoq1r6NyWYBJNgEkyC4Rd70TD9XaltowAAAABJRU5ErkJggg==" alt=Youtube /></a><li><a href=https://www.instagram.com/official.suprema/ target=_blank rel="noopener noreferrer"><img src=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAjCAYAAAAe2bNZAAAACXBIWXMAAAsTAAALEwEAmpwYAAAClElEQVR42u1WQVLiQBR9/zelBRtzhMwNnBNMPIHMCcATjGwse0VYNdEFzAnQG+AJDCeQGwxHiCssNf+76ViRASXgzMLiVaUq0A15ef/91x/YYYcdviCoymbnXAggYuZARIJV+5g5y/N8RkRTa+3sU8k450IiGhFRVPVtVTVV1ZN1SNE6RIwxd6oaAJgAGItIVihQ3PvPr4oxcwCgCeAHgExEvn9EqPYRGWPMSFUDEelZa+OKwgyTJIkBdIloBOBoY2WccyEz/xGRibU2quItY8ydiEzPz8+PLi4ublU1EpFv76nzrjLMfOjrPl7x0AhAk4gOVPUewNhamwIIVTUgotD//gZA5K+rTcsUAgARZeUv4zgOGo3GQFXbrxITAcCvJEmG8/m8V6/XfxLRDABEJGNmeN9t5hkRCZgZzPyGzP7+/lBVWwCmAHpENMvz/JCZuwBOG41GcHZ2dvKXJ4iCrQxcvFm5NMzcAjCbz+dHcRwXa9PBYDB+enq6VdW2c+7alwwA1soarpySRE1PsFciAgDodDqZqvbK+6qANwixwJOZLlt/fn4uVDj452QKM9dqtfC9DgRw/z+UKdq8G8dxsNhl3sQr42BrAxctDgDW2jRJkmsArXq9fuec64nIlIhCY0zXZ8zvknmLo2E7MostXWBvb+/08fERAFrMPGJ+I/D1w8NDvCwiVDXbJmeWhlWn08kAtJ1zV0TU9Gmbqeq4rMiiMsaYrQ7K1P/ZMYDh4qJ/cLqG6Y9VdWUHrmVga+2MiFIiipIk6W4yvV1eXnb9ITnZeoTI8/zEzzNxv9+PiOimnMgL6RqWS6OqxyIS+Thof9qkx8xXflCqiomItD9l0ltC6hBA+NEM7NVLq8zAO+yww5fEC4LXWfVMU1ZGAAAAAElFTkSuQmCC width=35px alt=Instagram /></a></ul></div></ul><div class=dropdown><div><button class=dropdown-button>FAMILY SITE <!-- -->+</button></div></div></div></div><div class="container text--left"><div class=footer__copyright>Copyright © Suprema Inc. Tous droits réservés. | SUPREMA Co., Ltd. Numéro d’immatriculation de l’entreprise 431-87-00369</div></div></footer></div>
+<script>!function(){function e(){let e=navigator?.userAgent||"";return/Algolias+Crawler|AlgoliaWebCrawler|algoliasearch|jsdom/i.test(e)}if(console.log("=== Early Crawler Detection ==="),console.log("User Agent:",navigator?.userAgent||"unknown"),console.log("Is Crawler:",e()),e()){console.log("✓ Algolia Crawler detected - Skipping MSAL authentication"),console.log("Crawler can now access and index the content");return}function o(){if(void 0===window.msal){console.log("Waiting for MSAL library to load..."),setTimeout(o,100);return}console.log("MSAL library loaded successfully"),function(){console.log("MSAL Auth Plugin - Environment info:",{hostname:window.location.hostname,pathname:window.location.pathname,port:window.location.port,protocol:window.location.protocol,userAgent:navigator.userAgent});let e={auth:{clientId:"b6f96dc8-bf6f-40b7-9b85-fc996090bc67",authority:"https://login.microsoftonline.com/5303b6fd-d5c2-4a9e-b1cf-b03b0162bd4d",redirectUri:"https://supremainc.github.io/docs",postLogoutRedirectUri:"https://supremainc.github.io/docs",navigateToLoginRequestUrl:!0},cache:{cacheLocation:"localStorage"},system:{loggerOptions:{loggerCallback:(e,o,n)=>{if(!n)switch(e){case window.msal.LogLevel.Error:console.error(o);return;case window.msal.LogLevel.Info:console.info(o);return;case window.msal.LogLevel.Verbose:console.debug(o);return;case window.msal.LogLevel.Warning:console.warn(o);return}}}}},o={scopes:["User.Read"]};function n(){let n,t,r,i;if(n=navigator?.userAgent||"",/AlgoliaWebCrawler|Algolia Crawler|algoliasearch|jsdom|bot|crawler/i.test(n)&&(console.log("⚠️ Secondary crawler detection triggered"),1)||(console.log("Authentication enabled for regular users"),0))return;let l=(r=(t=window.navigator.userAgent).indexOf("MSIE "),i=t.indexOf("Trident/"),r>0||i>0?{isSupported:!1,reason:"Internet Explorer is not fully supported. Please use a modern browser."}:{isSupported:!0});if(!l.isSupported){document.body.innerHTML=`
+                                                <div style="
+                                                    display: flex;
+                                                    flex-direction: column;
+                                                    justify-content: center;
+                                                    align-items: center;
+                                                    height: 100vh;
+                                                    background-color: #333;
+                                                    color: #fff;
+                                                    font-family: Arial, sans-serif;
+                                                    text-align: center;
+                                                    padding: 20px;
+                                                ">
+                                                    <h2>브라우저 호환성 알림</h2>
+                                                    <p>${l.reason}</p>
+                                                    <p>Chrome, Firefox, Safari, 또는 Edge 브라우저를 사용해주세요.</p>
+                                                </div>
+                                            `;return}let c=new window.msal.PublicClientApplication(e);function a(){let e,o=c.getAllAccounts();o&&0!==o.length?1===o.length?(c.setActiveAccount(o[0]),console.log("User authenticated:",o[0].username)):(console.warn("Multiple accounts detected. Using first account."),c.setActiveAccount(o[0])):(e=`
+                                                <div style="
+                                                    display: flex;
+                                                    flex-direction: column;
+                                                    justify-content: center;
+                                                    align-items: center;
+                                                    height: 100vh;
+                                                    background-color: #333;
+                                                    color: #fff;
+                                                    font-family: Arial, sans-serif;
+                                                ">
+                                                    <div style="
+                                                        background-color: #A32343;
+                                                        color: #fff;
+                                                        padding: 15px 30px;
+                                                        border-radius: 5px;
+                                                        cursor: pointer;
+                                                        font-weight: bold;
+                                                        border: none;
+                                                        font-size: 16px;
+                                                    " onclick="signIn()">
+                                                        Sign in with your Microsoft account
+                                                    </div>
+                                                </div>
+                                            `,document.body.innerHTML=e)}function s(e){null!==e?(c.setActiveAccount(e.account),console.log("Authentication successful:",e.account.username),window.location.reload()):a()}c.initialize().then(()=>{c.handleRedirectPromise().then(s).catch(e=>{console.error("Redirect handling error:",e)}),a()}).catch(e=>{console.error("MSAL initialization error:",e)}),window.signIn=function(){c.loginPopup(o).then(s).catch(function(e){console.error("Login error:",e),("popup_window_error"===e.errorCode||"empty_window_error"===e.errorCode)&&c.loginRedirect(o)})}}"loading"===document.readyState?document.addEventListener("DOMContentLoaded",n):n()}()}console.log("✓ Regular user detected - Proceed with MSAL authentication"),"loading"===document.readyState?document.addEventListener("DOMContentLoaded",o):o()}()</script></body>

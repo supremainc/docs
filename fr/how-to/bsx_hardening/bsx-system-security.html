@@ -1,0 +1,697 @@
+<!doctype html><html lang=fr-FR dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-how-to/bsx_hardening/bsx-system-security" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>Sécurité du système | Suprema Docs</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=robots content="noindex, nofollow"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:image content=https://supremadocs.blob.core.windows.net/img/sns_img02.jpg /><meta data-rh=true name=twitter:image content=https://supremadocs.blob.core.windows.net/img/sns_img02.jpg /><meta data-rh=true property=og:url content=https://supremainc.github.io/docs/fr/how-to/bsx_hardening/bsx-system-security /><meta data-rh=true property=og:locale content=fr_FR /><meta data-rh=true property=og:locale:alternate content=ko_KR /><meta data-rh=true property=og:locale:alternate content=en_US /><meta data-rh=true property=og:locale:alternate content=es_419 /><meta data-rh=true property=og:locale:alternate content=ja_JP /><meta data-rh=true name=docusaurus_locale content=fr /><meta data-rh=true name=docsearch:language content=fr /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="Sécurité du système | Suprema Docs"/><meta data-rh=true name=description content="Explique comment renforcer la couche applicative de BioStar X grâce à une authentification forte, au contrôle d’accès basé sur les rôles, à des communications chiffrées et à des sauvegardes régulières."/><meta data-rh=true property=og:description content="Explique comment renforcer la couche applicative de BioStar X grâce à une authentification forte, au contrôle d’accès basé sur les rôles, à des communications chiffrées et à des sauvegardes régulières."/><link data-rh=true rel=icon href=/docs/fr/website_favicon.png /><link data-rh=true rel=canonical href=https://supremainc.github.io/docs/fr/how-to/bsx_hardening/bsx-system-security /><link data-rh=true rel=alternate href=https://supremainc.github.io/docs/how-to/bsx_hardening/bsx-system-security hreflang=ko-KR /><link data-rh=true rel=alternate href=https://supremainc.github.io/docs/en/how-to/bsx_hardening/bsx-system-security hreflang=en-US /><link data-rh=true rel=alternate href=https://supremainc.github.io/docs/es/how-to/bsx_hardening/bsx-system-security hreflang=es-419 /><link data-rh=true rel=alternate href=https://supremainc.github.io/docs/fr/how-to/bsx_hardening/bsx-system-security hreflang=fr-FR /><link data-rh=true rel=alternate href=https://supremainc.github.io/docs/ja/how-to/bsx_hardening/bsx-system-security hreflang=ja-JP /><link data-rh=true rel=alternate href=https://supremainc.github.io/docs/how-to/bsx_hardening/bsx-system-security hreflang=x-default /><link data-rh=true rel=preconnect href=https://11LXF9EJH7-dsn.algolia.net crossorigin=anonymous /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@graph":[{"@id":"https://supremainc.github.io/docs/fr/how-to/bsx_hardening/bsx-system-security/#webpage","@type":"WebPage","breadcrumb":{"@id":"https://supremainc.github.io/docs/fr/how-to/bsx_hardening/bsx-system-security/#breadcrumb"},"datePublished":"2026-01-02","description":"Explique comment renforcer la couche applicative de BioStar X grâce à une authentification forte, au contrôle d’accès basé sur les rôles, à des communications chiffrées et à des sauvegardes régulières.","inLanguage":"fr-FR","isPartOf":{"@id":"https://supremainc.github.io/#website"},"name":"Sécurité du système","potentialAction":[{"@type":"ReadAction","target":["https://supremainc.github.io/docs/fr/how-to/bsx_hardening/bsx-system-security"]}],"speakable":{"@type":"SpeakableSpecification","cssSelector":["h1","article p:first-of-type","[data-speakable]"]},"url":"https://supremainc.github.io/docs/fr/how-to/bsx_hardening/bsx-system-security"},{"@id":"https://supremainc.github.io/docs/fr/how-to/bsx_hardening/bsx-system-security/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://supremainc.github.io/docs/fr/how-to/bsx_hardening/","name":"Guide de durcissement BioStar X","position":1},{"@type":"ListItem","item":"https://supremainc.github.io/docs/fr/how-to/bsx_hardening/hardening-biostarx","name":"Durcissement de BioStar X","position":2},{"@type":"ListItem","item":"https://supremainc.github.io/docs/fr/how-to/bsx_hardening/bsx-system-security","name":"Sécurité du système","position":3}]},{"@id":"https://supremainc.github.io/#website","@type":"WebSite","description":"Retrouvez ici toutes les informations sur les produits Suprema et BioStar.","inLanguage":"fr-FR","name":"Suprema Docs","potentialAction":[{"@type":"SearchAction","query-input":"required name=searchTerms","target":{"@type":"EntryPoint","urlTemplate":"https://supremainc.github.io/search?q={searchTerms}"}}],"publisher":{"@id":"https://supremainc.github.io/#organization"},"url":"https://supremainc.github.io"},{"@id":"https://supremainc.github.io/#organization","@type":"Organization","address":{"@type":"PostalAddress","addressCountry":"KR","postalCode":"13554","streetAddress":"L17F Parkview Tower, 248, Jeongjail-ro, Bundang-gu, Seongnam-si, Gyeonggi-do, Republic of Korea"},"alternateName":"Suprema","contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://support.supremainc.com"},"logo":{"@id":"https://supremainc.com/#logo","@type":"ImageObject","caption":"Suprema - Security & Biometrics","contentUrl":"https://supremadocs.blob.core.windows.net/img/sns_img02.jpg","height":900,"url":"https://supremadocs.blob.core.windows.net/img/sns_img02.jpg","width":1440},"name":"Suprema Inc.","sameAs":["https://blog.naver.com/supremakr","https://www.facebook.com/supremaglobal","https://www.youtube.com/user/supremainc","https://www.instagram.com/official.suprema","https://pf.kakao.com/_xnkPxes","https://www.linkedin.com/company/suprema-inc-/"],"url":"https://supremainc.com"}]}</script><link rel=alternate type=application/rss+xml href=/docs/fr/changelog/rss.xml title="Suprema Docs RSS Feed"><link rel=alternate type=application/atom+xml href=/docs/fr/changelog/atom.xml title="Suprema Docs Atom Feed"><link rel=search type=application/opensearchdescription+xml title="Suprema Docs" href=/docs/fr/opensearch.xml><script>window.__COPY_PAGE_BUTTON_OPTIONS__={customStyles:{},generateMarkdownRoutes:!1,placement:"auto",mcpServer:null,id:"default"}</script><script src=https://cdn.jsdelivr.net/npm/@azure/msal-browser@4.21.0/lib/msal-browser.min.js crossorigin=anonymous></script><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin=anonymous><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Noto+Sans+Coptic&family=Noto+Sans:wght@100..900&display=swap" media=print onload='this.media="all"'><noscript><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Noto+Sans+Coptic&family=Noto+Sans:wght@100..900&display=swap"></noscript><link rel=stylesheet href=/docs/fr/assets/css/styles.6a7c520d.css /><script src=/docs/fr/assets/js/runtime~main.b8830f05.js defer></script><script src=/docs/fr/assets/js/main.04d695ad.js defer></script></head><body><svg style="display: none;"><defs>
+<symbol id=theme-svg-external-link viewBox="0 0 24 24"><path fill=currentColor d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{for(var[t,e]of new URLSearchParams(window.location.search).entries())if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}(),document.documentElement.setAttribute("data-announcement-bar-initially-dismissed",function(){try{return"true"===localStorage.getItem("docusaurus.announcement.dismiss")}catch(t){}return!1}())</script><div id=__docusaurus><link rel=preload as=image href=https://supremadocs.blob.core.windows.net/img/suprema-logo.svg /><link rel=preload as=image href=https://supremadocs.blob.core.windows.net/img/suprema-logo-white.svg /><link rel=preload as=image href=https://supremadocs.blob.core.windows.net/img/suprema-logo-bottom.svg /><div role=region aria-label="Passer au contenu principal"><a class=skipToContent_fXgn href=#__docusaurus_skipToContent_fallback>Passer au contenu principal</a></div><div class="theme-announcement-bar announcementBar_mb4j" style=background-color:#FFB27D;color:#091E42 role=banner><div class="content_zf74 announcementBarContent_xLdY"><b>Ce document contient du contenu qui n'a pas encore été publié dans la version de service. Pour consulter la documentation des fonctionnalités officiellement publiées, cliquez sur <a href=https://docs.supremainc.com/fr/how-to/bsx_hardening/bsx-system-security/ target=_blank>le lien suivant</a>.</b></div></div><nav aria-label=Principal class="theme-layout-navbar navbar navbar--fixed-top"><div class=navbar__inner><div class="theme-layout-navbar-left navbar__items"><button aria-label="Afficher/masquer la barre latérale" aria-expanded=false class="navbar__toggle clean-btn" type=button><svg width=30 height=30 viewBox="0 0 30 30" aria-hidden=true><path stroke=currentColor stroke-linecap=round stroke-miterlimit=10 stroke-width=2 d="M4 7h22M4 15h22M4 23h22"/></svg></button><a class=navbar__brand href=/docs/fr/><div class=navbar__logo><img src=https://supremadocs.blob.core.windows.net/img/suprema-logo.svg alt="Suprema Docs" class="themedComponent_mlkZ themedComponent--light_NVdE" width=120px /><img src=https://supremadocs.blob.core.windows.net/img/suprema-logo-white.svg alt="Suprema Docs" class="themedComponent_mlkZ themedComponent--dark_xIcU" width=120px /></div><b class="navbar__title text--truncate">Documentation</b></a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href=# aria-haspopup=true aria-expanded=false role=button class=navbar__link>Plateformes</a><ul class=dropdown__menu><li><a class=dropdown__link href=/docs/fr/platform/biostar_x>BioStar X</a><li><a class=dropdown__link href=/docs/fr/platform/biostar_x_mobile>BioStar X Mobile</a><li><a class=dropdown__link href=/docs/fr/platform/biostar_air>BioStar Air</a><li><a class=dropdown__link href=/docs/fr/platform/clue>CLUe</a></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href=# aria-haspopup=true aria-expanded=false role=button class=navbar__link>Caméras IA</a><ul class=dropdown__menu><li><a class=dropdown__link href=/docs/fr/device/vionyx>ViOnyx</a><li><a class=dropdown__link href=/docs/fr/device/vionyx_webserver>ViOnyx Web Server</a></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href=# aria-haspopup=true aria-expanded=false role=button class="navbar__link navbar-devices">Dispositifs</a><ul class=dropdown__menu><li><a class=dropdown__link href=/docs/fr/device/biostation_3_max>BioStation 3 Max</a><li><a class=dropdown__link href=/docs/fr/device/bioentry_w3>BioEntry W3</a><li><a class=dropdown__link href=/docs/fr/device/biostation_2a>BioStation 2a</a><li><a class=dropdown__link href=/docs/fr/device/biostation_3>BioStation 3</a><li><a class=dropdown__link href=/docs/fr/device/biostation_3_clue>BioStation 3 (CLUe)</a><li><a class=dropdown__link href=/docs/fr/device/facestation_f2>FaceStation F2</a><li><a class=dropdown__link href=/docs/fr/device/facestation_2>FaceStation 2</a><li><a class=dropdown__link href=/docs/fr/device/biolite_n2>BioLite N2</a><li><a class=dropdown__link href=/docs/fr/device/biolite_n2_clue>BioLite N2 (CLUe)</a><li><a class=dropdown__link href=/docs/fr/device/bioentry_w2>BioEntry W2</a><li><a class=dropdown__link href=/docs/fr/device/bioentry_p2>BioEntry P2</a><li><a class=dropdown__link href=/docs/fr/device/bioentry_r2>BioEntry R2</a><li><a class=dropdown__link href=/docs/fr/device/xstation_2>X-Station 2</a><li><a class=dropdown__link href=/docs/fr/device/xstation_2_clue>X-Station 2 (CLUe)</a><li><a class=dropdown__link href=/docs/fr/device/xpass_q2>XPass Q2</a><li><a class=dropdown__link href=/docs/fr/device/xpass_2>XPass 2</a><li><a class=dropdown__link href=/docs/fr/device/xpass_2a>XPass 2a</a><li><a class=dropdown__link href=/docs/fr/device/xpass_d2>XPass D2</a><li><a class=dropdown__link href=/docs/fr/device/xpass_s2>XPass S2</a><li><a class=dropdown__link href=/docs/fr/device/corestation_20>CoreStation 20</a><li><a class=dropdown__link href=/docs/fr/device/corestation_40>CoreStation</a><li><a class=dropdown__link href=/docs/fr/device/enclosure>Enclosure</a><li><a class=dropdown__link href=/docs/fr/device/doorinterface>Door Interface</a><li><a class=dropdown__link href=/docs/fr/device/inputmodule>Input Module</a><li><a class=dropdown__link href=/docs/fr/device/outputmodule>Output Module</a><li><a class=dropdown__link href=/docs/fr/device/doormodule>Door Module</a><li><a class=dropdown__link href=/docs/fr/device/securemodule>Secure I/O 2</a><li><a class=dropdown__link href=/docs/fr/device/extendedmodule>Extended Module</a><li><a class=dropdown__link href=/docs/fr/device/extendedmodule_sc>Extended Module-SC</a><li><a class=dropdown__link href=/docs/fr/device/device_manager>Device Manager</a><li><a class=dropdown__link href=/docs/fr/device/corestation_setup_manager>CoreStation Setup Manager</a></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href=# aria-haspopup=true aria-expanded=false role=button class=navbar__link>Intégration</a><ul class=dropdown__menu><li><a class=dropdown__link href=/docs/fr/integration/genetec>Genetec</a><li><a class=dropdown__link href=/docs/fr/integration/gallagher>Gallagher</a><li><a class=dropdown__link href=/docs/fr/integration/ccure/software-house-index>Software House</a><li><a class=dropdown__link href=/docs/fr/integration/milestone>Milestone</a></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href=# aria-haspopup=true aria-expanded=false role=button class=navbar__link>Développeurs</a><ul class=dropdown__menu><li><a class=dropdown__link href=/docs/fr/developer/bsxapi>API BioStar X</a><li><a class=dropdown__link href=/docs/fr/developer/clue>CLUe API</a><li><a class=dropdown__link href=/docs/fr/developer/vionyx>ViOnyx AI Camera API</a><li><a href=https://developers.biostarair.com target=_blank rel="noopener noreferrer" class=dropdown__link>BioStar Air Developer</a><li><a class=dropdown__link href=/docs/fr/developer/biostar_sdk/start>BioStar Device SDK</a><li><a href=https://bs2api.biostar2.com target=_blank rel="noopener noreferrer" class=dropdown__link>BioStar 2 API</a><li><a href=https://supremainc.github.io/g-sdk target=_blank rel="noopener noreferrer" class=dropdown__link>Suprema G-SDK</a></ul></div><a class="navbar__item navbar__link" href=/docs/fr/reference>Référence</a><a class="navbar__item navbar__link" href=/docs/fr/changelog>Journal des modifications</a><a class="navbar__item navbar__link" href=/docs/fr/legal/disclaimers>Juridique</a><div class=navbarSearchContainer_Bca1><button class=search-pop-trigger aria-label=Chercher><svg width=20 height=20 class=DocSearch-Search-Icon viewBox="0 0 24 24" aria-hidden=true><circle cx=11 cy=11 r=8 stroke=currentColor fill=none stroke-width=1.4 /><path d="m21 21-4.3-4.3" stroke=currentColor fill=none stroke-linecap=round stroke-linejoin=round /></svg><span class=shortCut>Ctrl+K</span></button></div><button type=button class=navButton_nlZA aria-expanded=false aria-controls=ask-ai-panel><svg xmlns=http://www.w3.org/2000/svg width=24 height=24 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round class="lucide lucide-sparkles lucide-stars" aria-hidden=true><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx=4 cy=20 r=2 /></svg><span>Ask AI</span></button><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href=# aria-haspopup=true aria-expanded=false role=button class=navbar__link><svg viewBox="0 0 24 24" width=20 height=20 aria-hidden=true class=iconLanguage_DSK9><path fill=currentColor d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>Français</a><ul class=dropdown__menu><li><a href=/docs/how-to/bsx_hardening/bsx-system-security target=_self rel="noopener noreferrer" class=dropdown__link lang=ko-KR>한국어</a><li><a href=/docs/en/how-to/bsx_hardening/bsx-system-security target=_self rel="noopener noreferrer" class=dropdown__link lang=en-US>English</a><li><a href=/docs/es/how-to/bsx_hardening/bsx-system-security target=_self rel="noopener noreferrer" class=dropdown__link lang=es-419>Español</a><li><a href=/docs/fr/how-to/bsx_hardening/bsx-system-security target=_self rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang=fr-FR>Français</a><li><a href=/docs/ja/how-to/bsx_hardening/bsx-system-security target=_self rel="noopener noreferrer" class=dropdown__link lang=ja-JP>日本語</a></ul></div><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type=button disabled title="mode système" aria-label="Basculer entre les modes sombre et clair (actuellement mode système)"><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill=currentColor d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill=currentColor d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill=currentColor d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"/></svg></button></div></div></div><div role=presentation class=navbar-sidebar__backdrop></div></nav><div id=__docusaurus_skipToContent_fallback class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class=docsWrapper_hBAB><button aria-label="Remonter en haut de la page" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type=button></button><div class=docRoot_UBD9><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class=sidebarViewport_aRkj><div class=sidebar_njMd><nav aria-label="Barre latérale de la documentation" class="menu thin-scrollbar menu_SIkG menuWithAnnouncementBar_GW3s"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item p-title"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--active" href=/docs/fr/how-to/bsx_hardening><span class=categoryLinkLabel_W154>Guide de durcissement BioStar X</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/docs/fr/how-to/bsx_hardening/security-principle><span class=linkLabel_WmDU>Principes fondamentaux du contrôle d’accès sécurisé</span></a><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist" tabindex=0 href=/docs/fr/how-to/bsx_hardening/server-hardening-overview><span class=categoryLinkLabel_W154>Guide de durcissement des serveurs</span></a><button aria-label="Développer la catégorie de la barre latérale 'Guide de durcissement des serveurs'" aria-expanded=false type=button class="clean-btn menu__caret"></button></div><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" tabindex=0 href=/docs/fr/how-to/bsx_hardening/hardening-biostarx><span class=categoryLinkLabel_W154>Durcissement de BioStar X</span></a><button aria-label="Réduire la catégorie de la barre latérale 'Durcissement de BioStar X'" aria-expanded=true type=button class="clean-btn menu__caret"></button></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current=page tabindex=0 href=/docs/fr/how-to/bsx_hardening/bsx-system-security><span class=linkLabel_WmDU>Sécurité du système</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class=menu__link tabindex=0 href=/docs/fr/how-to/bsx_hardening/bsx-privacy-data-security><span class=linkLabel_WmDU>Sécurité des données personnelles</span></a></ul><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/docs/fr/how-to/bsx_hardening/hardening-suprema-device><span class=linkLabel_WmDU>Durcissement des appareils Suprema</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/docs/fr/how-to/bsx_hardening/references><span class=linkLabel_WmDU>Références</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/docs/fr/how-to/bsx_hardening/appendices><span class=linkLabel_WmDU>Annexes</span></a></ul></ul></nav><button type=button title="Réduire la barre latérale" aria-label="Réduire la barre latérale" class="button button--secondary button--outline collapseSidebarButton_PEFL"><svg width=20 height=20 aria-hidden=true class=collapseSidebarButtonIcon_kv0_><g fill=#7a7a7a><path d="M9.992 10.023c0 .2-.062.399-.172.547l-4.996 7.492a.982.982 0 01-.828.454H1c-.55 0-1-.453-1-1 0-.2.059-.403.168-.551l4.629-6.942L.168 3.078A.939.939 0 010 2.528c0-.548.45-.997 1-.997h2.996c.352 0 .649.18.828.45L9.82 9.472c.11.148.172.347.172.55zm0 0"/><path d="M19.98 10.023c0 .2-.058.399-.168.547l-4.996 7.492a.987.987 0 01-.828.454h-3c-.547 0-.996-.453-.996-1 0-.2.059-.403.168-.551l4.625-6.942-4.625-6.945a.939.939 0 01-.168-.55 1 1 0 01.996-.997h3c.348 0 .649.18.828.45l4.996 7.492c.11.148.168.347.168.55zm0 0"/></g></svg></button></div></div></aside><main class=docMainContainer_TBSr><div class="container padding-top--md padding-bottom--lg"><div class=row><div class="col docItemCol_z5aJ"><div class=docItemContainer_c0TR><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Alpn" aria-label="Fil d’Ariane"><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label=Accueil class=breadcrumbs__link href=/docs/fr/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_xK9p><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class="breadcrumbs__item item-1"><a class=breadcrumbs__link href=/docs/fr/how-to/bsx_hardening><span>Guide de durcissement BioStar X</span></a><li class="breadcrumbs__item item-2"><a class=breadcrumbs__link href=/docs/fr/how-to/bsx_hardening/hardening-biostarx><span>Durcissement de BioStar X</span></a><li class="breadcrumbs__item breadcrumbs__item--active item-3"><span class=breadcrumbs__link>Sécurité du système</span></ul><div class=btnprint_MOIq><div class=pdfDropdown_hR9S><button disabled class=printbtn_FzsH aria-haspopup=true aria-expanded=false><svg xmlns=http://www.w3.org/2000/svg width=16 height=16 fill=none viewBox="0 0 16 16"><path stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=1.333 d="m4 6 4 4 4-4"/></svg> PDF</button><button class=feedbackTrigger_JVwE aria-label="Envoyer un retour">Feedback</button></div></div></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_XdKt"><button type=button class="clean-btn tocCollapsibleButton_TO0P">Afficher la table des matières</button></div><div class="theme-doc-markdown markdown"><div class="col lastUpdate print--invisible"><svg xmlns=http://www.w3.org/2000/svg width=16 height=16 fill=none viewBox="0 0 16 16"><path fill=#767676 d="M2.344 2.344 1.28 1.28C.81.81 0 1.144 0 1.81V5.25c0 .416.334.75.75.75h3.44a.751.751 0 0 0 .532-1.281l-.963-.963A6.002 6.002 0 0 1 14 8a6.002 6.002 0 0 1-9.427 4.925 1 1 0 0 0-1.394.247 1 1 0 0 0 .247 1.394A8 8 0 0 0 8 16a8 8 0 0 0 8-8A8 8 0 0 0 2.344 2.344M8 4a.75.75 0 0 0-.75.75V8c0 .2.078.39.219.531l2.25 2.25a.75.75 0 0 0 1.06-1.06l-2.032-2.03V4.75a.75.75 0 0 0-.75-.75z"/></svg><span class=theme-last-updated>Dernière mise à jour | <!-- --> <b><time datetime=2026-12-23T04:43:48.000Z itemprop=dateModified>23 déc. 2026</time></b></span></div><header><h1>Sécurité du système</h1></header><p>Après avoir renforcé la sécurité du serveur BioStar X, l’étape suivante consiste à sécuriser l’application BioStar X elle-même. Les comptes administrateur par défaut, les mots de passe faibles et les communications non chiffrées avec les appareils deviennent des voies permettant de compromettre directement le système tout en contournant la sécurité au niveau de l’infrastructure. Ce document explique comment établir une base de référence de sécurité au niveau de la couche applicative via l’authentification BioStar X, la gestion des rôles, le chiffrement des appareils et des stratégies de sauvegarde.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=changeDefaultAdmin>Modifier l’identifiant de connexion et le mot de passe administrateur par défaut<a href=#changeDefaultAdmin class=hash-link aria-label="Lien direct et copie de Modifier l’identifiant de connexion et le mot de passe administrateur par défaut" title="Lien direct et copie de Modifier l’identifiant de connexion et le mot de passe administrateur par défaut" translate=no>​</a></h2>
+<p>Modifiez l’identifiant de connexion <strong>Administrator</strong> par défaut (<code>admin</code>) et attribuez un mot de passe fort et unique immédiatement après l’installation.</p>
+<p>Les identifiants par défaut constituent l’un des points d’entrée les plus fréquents pour les attaquants. Comme chaque installation de BioStar X est livrée avec un compte Administrator prédéfini (UID : 1), le laisser inchangé rend le système prévisible et très vulnérable aux attaques par force brute ou par dictionnaire.</p>
+<ol>
+<li class="">
+<p>Connectez-vous avec le compte administrateur par défaut (identifiant de connexion : <code>admin</code>).</p>
+</li>
+<li class="">
+<p>Accédez à <span class=cmd>User</span>.</p>
+</li>
+<li class="">
+<p>Double-cliquez sur le compte <strong>Administrator</strong>.</p>
+<blockquote>
+<p>Nom d’utilisateur : <em>Administrator</em>, UID : 1</p>
+</blockquote>
+</li>
+<li class="">
+<p>Dans la page de modification de l’utilisateur, repérez la section <span class=cmd>Permission</span> :</p>
+<ul>
+<li class="">
+<p><span class=cmd>Login ID</span> : Remplacez <code>admin</code> par un identifiant utilisateur unique et non évident. Évitez des noms tels que <code>root</code>, <code>system</code> ou le nom de votre entreprise.</p>
+</li>
+<li class="">
+<p><span class=cmd>Password</span> : Remplacez-le par un mot de passe sécurisé. Par défaut, BioStar X impose des mots de passe de <strong>force moyenne</strong>. Les mots de passe doivent comporter 8 à 32 caractères et inclure à la fois des lettres (majuscules/minuscules) et des chiffres.</p>
+</li>
+</ul>
+</li>
+<li class="">
+<p>Cliquez sur <span class=cmd>Save</span> en haut à droite de l’écran.</p>
+</li>
+<li class="">
+<p>Déconnectez-vous, puis reconnectez-vous avec les <strong>nouveaux identifiants</strong> afin de confirmer la modification.</p>
+</li>
+</ol>
+<div class="theme-admonition theme-admonition-note admonition_Gfwi alert alert--secondary"><div class=admonitionContent_UjKb><div class=admNote><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"/></svg></div><p><strong>Bonne pratique</strong><ul>
+<li class="">
+<p>N’utilisez <strong>pas</strong> de noms de personnes ni de schémas simples (<code>admin1</code>, <code>company2025</code>).</p>
+</li>
+<li class="">
+<p>Stockez les nouveaux identifiants dans un gestionnaire de mots de passe sécurisé ou un coffre-fort d’entreprise.</p>
+</li>
+<li class="">
+<p>Créez un <strong>compte administrateur secondaire</strong> pour une utilisation en cas d’urgence.</p>
+</li>
+<li class="">
+<p>Consultez régulièrement les <strong>journaux d’audit</strong> pour les tentatives de connexion au compte Administrator.</p>
+</li>
+</ul></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=séparation-des-accès>Séparation des accès<a href=#séparation-des-accès class=hash-link aria-label="Lien direct et copie de Séparation des accès" title="Lien direct et copie de Séparation des accès" translate=no>​</a></h2>
+<p>Appliquez une séparation stricte des rôles dans BioStar X en attribuant des comptes <strong>Administrateur</strong>, <strong>Opérateur</strong> et <strong>Auditeur</strong> avec des privilèges clairement définis.</p>
+<p>Un seul compte super-utilisateur pour toutes les tâches introduit un risque inutile. En séparant les rôles, vous :</p>
+<ul>
+<li class="">
+<p>Réduisez le risque de mauvaise configuration accidentelle.</p>
+</li>
+<li class="">
+<p>Limitez les menaces internes (aucun utilisateur unique ne dispose d’un pouvoir sans contrôle).</p>
+</li>
+<li class="">
+<p>Améliorez l’auditabilité et la conformité (responsabilité clairement attribuée par rôle).</p>
+</li>
+</ul>
+<p>Cette pratique s’aligne sur le <strong>principe du moindre privilège</strong> et la <strong>séparation des tâches</strong> — deux principes fondamentaux de l’ISO 27001, du NIST et d’autres référentiels.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=approche-recommandée-après-linstallation>Approche recommandée après l’installation<a href=#approche-recommandée-après-linstallation class=hash-link aria-label="Lien direct et copie de Approche recommandée après l’installation" title="Lien direct et copie de Approche recommandée après l’installation" translate=no>​</a></h3>
+<ol>
+<li class="">
+<p><strong>Renommer et sécuriser l’administrateur par défaut</strong> :</p>
+<p>Considérez-le comme un <strong>compte d’urgence « break-glass » à utiliser uniquement en dernier recours</strong>. Pour plus d’informations, voir <a href=#changeDefaultAdmin>#changeDefaultAdmin</a>.</p>
+</li>
+<li class="">
+<p><strong>Créer des comptes de rôle nominatifs</strong> :</p>
+<ul>
+<li class="">
+<p><strong>Rôle d’administrateur</strong> : Pour la configuration du système et la gestion des rôles. Limitez à <strong>1–2 personnes de confiance</strong>.</p>
+</li>
+<li class="">
+<p><strong>Rôle d’opérateur</strong> : Pour les opérations quotidiennes. Aucun accès aux paramètres de sécurité du système ni aux journaux d’audit.</p>
+</li>
+<li class="">
+<p><strong>Rôle d’auditeur</strong> : Accès en lecture seule aux journaux, rapports et configurations. Aucune possibilité de modifier les paramètres.</p>
+</li>
+</ul>
+</li>
+<li class="">
+<p><strong>Activer l’authentification multifacteur (MFA)</strong> :</p>
+<p>Imposez la MFA pour tous les comptes de rôle. Pour plus d’informations, voir <a href=#setMfa>#setMfa</a>.</p>
+</li>
+<li class="">
+<p><strong>Utiliser des niveaux de compte personnalisés (si nécessaire)</strong> :</p>
+<ul>
+<li class="">
+<p>Accédez à <span class=cmd>Settings</span> → <span class=cmd>Account</span>, puis cliquez sur <span class=cmd>Add Custom Level</span>.</p>
+</li>
+<li class="">
+<p>Configurez un accès granulaire pour les groupes d’utilisateurs, les groupes d’appareils, les groupes de portes, etc.</p>
+</li>
+<li class="">
+<p>Sélectionnez l’autorisation <span class=cmd>Edit/Read</span> ou <span class=cmd>Read</span> pour chaque élément de menu dans <span class=cmd>Admin Menu Settings</span>.</p>
+</li>
+</ul>
+</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=exemple-étape-par-étape--création-dun-rôle-dauditeur-personnalisé>Exemple étape par étape : création d’un rôle d’auditeur personnalisé<a href=#exemple-étape-par-étape--création-dun-rôle-dauditeur-personnalisé class=hash-link aria-label="Lien direct et copie de Exemple étape par étape : création d’un rôle d’auditeur personnalisé" title="Lien direct et copie de Exemple étape par étape : création d’un rôle d’auditeur personnalisé" translate=no>​</a></h3>
+<ol>
+<li class="">
+<p>Accédez à <span class=cmd>Settings</span> → <span class=cmd>Account</span>.</p>
+</li>
+<li class="">
+<p>Cliquez sur <span class=cmd>Add Custom Level</span>.</p>
+</li>
+<li class="">
+<p>Saisissez <span class=cmd>Name</span> sous la forme <code>Auditor</code>, puis ajoutez une description.</p>
+</li>
+<li class="">
+<p>Sous <span class=cmd>Admin Menu Settings</span>, définissez :</p>
+<ul>
+<li class="">
+<p><span class=cmd>User</span>: <span class=cmd>Read</span></p>
+</li>
+<li class="">
+<p><span class=cmd>Monitoring</span>: <span class=cmd>Read</span></p>
+</li>
+<li class="">
+<p><span class=cmd>Data</span>: <span class=cmd>Read</span></p>
+</li>
+<li class="">
+<p><span class=cmd>Dashboard</span>: <span class=cmd>Read</span></p>
+</li>
+<li class="">
+<p><span class=cmd>Settings</span> : ne sélectionnez pas.</p>
+</li>
+</ul>
+</li>
+<li class="">
+<p>Cliquez sur <span class=cmd>Apply</span>, puis affectez ce rôle aux comptes d’auditeur désignés.</p>
+</li>
+</ol>
+<div class="theme-admonition theme-admonition-note admonition_Gfwi alert alert--secondary"><div class=admonitionContent_UjKb><div class=admNote><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"/></svg></div><p><strong>Bonne pratique</strong><ul>
+<li class="">
+<p>Attribuez des <strong>comptes uniques par individu</strong> — évitez les identifiants partagés.</p>
+</li>
+<li class="">
+<p>Passez en revue les rôles des comptes chaque trimestre et supprimez les comptes inutilisés.</p>
+</li>
+<li class="">
+<p>Conservez le compte intégré Administrator renommé uniquement pour les situations d’urgence.</p>
+</li>
+</ul></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=application-dune-politique-de-mot-de-passe-robuste>Application d’une politique de mot de passe robuste<a href=#application-dune-politique-de-mot-de-passe-robuste class=hash-link aria-label="Lien direct et copie de Application d’une politique de mot de passe robuste" title="Lien direct et copie de Application d’une politique de mot de passe robuste" translate=no>​</a></h2>
+<p>Configurez BioStar X pour appliquer des politiques de mot de passe robustes à tous les comptes utilisateur.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=options-de-politique-de-mot-de-passe-dans-biostar-x>Options de politique de mot de passe dans BioStar X<a href=#options-de-politique-de-mot-de-passe-dans-biostar-x class=hash-link aria-label="Lien direct et copie de Options de politique de mot de passe dans BioStar X" title="Lien direct et copie de Options de politique de mot de passe dans BioStar X" translate=no>​</a></h3>
+<ul>
+<li class="">
+<span class=cmd>Password Level</span>
+<ul>
+<li class="">
+<p><span class=cmd>Low</span> : vous pouvez saisir jusqu’à 32 caractères.</p>
+</li>
+<li class="">
+<p><span class=cmd>Medium</span> : lors de la définition d’un mot de passe, une combinaison de 8 à 32 caractères alphabétiques (majuscules ou minuscules) et de chiffres est requise.</p>
+</li>
+<li class="">
+<p><span class=cmd>Strong</span> : lors de la définition d’un mot de passe, une combinaison de 10 à 32 caractères alphabétiques (majuscules et minuscules, incluant au moins une lettre majuscule), de chiffres et de caractères spéciaux est requise.</p>
+</li>
+</ul>
+</li>
+<li class="">
+<p><span class=cmd>Maximum Password Age</span> : peut être défini entre 1 et 180 jours.</p>
+</li>
+<li class="">
+<p><span class=cmd>Maximum Invalid Attempts</span> : si vous saisissez le mot de passe incorrectement plus de fois que le nombre défini, vous ne pourrez pas vous connecter pendant la durée définie. La valeur par défaut est de 100 tentatives en 10 minutes ; il est recommandé de <strong>ramener ce nombre à 5–10 tentatives en 15 minutes</strong>.</p>
+</li>
+<li class="">
+<p><span class=cmd>Maximum Password Change Limit</span> : pour limiter le nombre de changements de mot de passe qu’un utilisateur peut effectuer en une journée.</p>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=étape-par-étape--renforcement-de-la-politique-de-mot-de-passe>Étape par étape : renforcement de la politique de mot de passe<a href=#étape-par-étape--renforcement-de-la-politique-de-mot-de-passe class=hash-link aria-label="Lien direct et copie de Étape par étape : renforcement de la politique de mot de passe" title="Lien direct et copie de Étape par étape : renforcement de la politique de mot de passe" translate=no>​</a></h3>
+<ol>
+<li class="">
+<p>Accédez à <span class=cmd>Settings</span> → <span class=cmd>System</span> → <span class=cmd>Security</span>.</p>
+</li>
+<li class="">
+<p>Sous <span class=cmd>Login Password</span>, configurez :</p>
+<ul>
+<li class="">
+<p><span class=cmd>Password Level</span>: <span class=cmd>Strong</span></p>
+</li>
+<li class="">
+<p><span class=cmd>Maximum Password Age</span> : activez et définissez à <strong>90 jours</strong></p>
+</li>
+<li class="">
+<p><span class=cmd>Maximum Invalid Attempts</span> : activez et définissez à <strong>5 tentatives</strong> par <strong>15 minutes</strong></p>
+</li>
+<li class="">
+<p><span class=cmd>Maximum Password Change Limit</span> : Activer, définir sur un maximum de <strong>5 fois</strong></p>
+</li>
+</ul>
+</li>
+<li class="">
+<p>Cliquez sur <span class=cmd>Apply</span> en bas à droite de l’écran.</p>
+</li>
+</ol>
+<p>Communiquez les nouvelles politiques à tous les utilisateurs.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=sécurité-des-sessions>Sécurité des sessions<a href=#sécurité-des-sessions class=hash-link aria-label="Lien direct et copie de Sécurité des sessions" title="Lien direct et copie de Sécurité des sessions" translate=no>​</a></h2>
+<p><strong>Chemin</strong> : <span class=cmd>Settings</span> → <span class=cmd>System</span> → <span class=cmd>Security</span> → <span class=cmd>Session Security</span></p>
+<p>Désactivez <span class=cmd>Simultaneous Connection Allow</span> afin de garantir que chaque compte ne puisse être utilisé que pour une seule session active à la fois.</p>
+<ul>
+<li class="">
+<p><span class=cmd>Active</span> : Les connexions simultanées multiples avec les mêmes identifiants sont autorisées.</p>
+</li>
+<li class="">
+<p><span class=cmd>Inactive</span> : Une seule connexion par compte est autorisée. Une nouvelle connexion déconnecte automatiquement la session précédente.</p>
+</li>
+</ul>
+<div class="theme-admonition theme-admonition-caution admonition_Gfwi alert alert--warning"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 16 16"><path fill-rule=evenodd d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"/></svg></span>Attention</div><div class=admonitionContent_UjKb><ul>
+<li class="">
+<p>Le partage de compte passe inaperçu — impossible de savoir qui a effectué quelle action.</p>
+</li>
+<li class="">
+<p>Des attaquants qui obtiennent des identifiants volés peuvent se connecter sans être détectés pendant que l’utilisateur légitime est encore actif.</p>
+</li>
+<li class="">
+<p>Les journaux d’audit perdent leur valeur, car ils ne peuvent pas attribuer les actions à des personnes précises.</p>
+</li>
+</ul></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=setMfa>Authentification multifacteur<a href=#setMfa class=hash-link aria-label="Lien direct et copie de Authentification multifacteur" title="Lien direct et copie de Authentification multifacteur" translate=no>​</a></h2>
+<p>Activez l’authentification multifacteur pour tous les comptes à privilèges élevés (Admin, Operator) dans BioStar X en exigeant une empreinte digitale comme facteur biométrique supplémentaire.</p>
+<div class="theme-admonition theme-admonition-note admonition_Gfwi alert alert--secondary"><div class=admonitionContent_UjKb><div class=admNote><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"/></svg></div><p><strong>Fonctionnement dans BioStar X</strong><ul>
+<li class="">
+<p>L’authentification multifacteur est mise en œuvre à l’aide d’un lecteur d’empreintes digitales (Suprema BioMini ou BioMini Plus 2).</p>
+</li>
+<li class="">
+<p>Après avoir saisi leur Login ID et leur Password, le système demande une lecture d’empreinte digitale.</p>
+</li>
+</ul></div></div>
+<div class="theme-admonition theme-admonition-caution admonition_Gfwi alert alert--warning"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 16 16"><path fill-rule=evenodd d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"/></svg></span>Attention</div><div class=admonitionContent_UjKb><ul>
+<li class="">
+<p>Si le compte Admin a l’authentification multifacteur activée et que le module d’empreinte digitale ne fonctionne pas, vous risquez d’être bloqué.</p>
+</li>
+<li class="">
+<p>L’authentification multifacteur n’est pas prise en charge lors de la connexion via les interfaces cloud.</p>
+</li>
+<li class="">
+<p>L’authentification multifacteur ne peut pas être activée pour les comptes authentifiés via Active Directory ou des services non pris en charge.</p>
+</li>
+</ul></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=étape-par-étape>Étape par étape<a href=#étape-par-étape class=hash-link aria-label="Lien direct et copie de Étape par étape" title="Lien direct et copie de Étape par étape" translate=no>​</a></h3>
+<ol>
+<li class="">
+<p>Connectez et installez le lecteur d’empreintes digitales sur le serveur BioStar X ou sur la machine cliente.</p>
+</li>
+<li class="">
+<p>Dans BioStar X, accédez à <span class=cmd>User</span>.</p>
+</li>
+<li class="">
+<p>Ouvrez le profil de l’utilisateur et assurez-vous que l’empreinte digitale est enregistrée.</p>
+</li>
+<li class="">
+<p>Définissez <span class=cmd>Multi-Factor Auth for Login</span> sur <span class=cmd>Use</span> dans la section <span class=cmd>Permission</span>.</p>
+</li>
+<li class="">
+<p>Cliquez sur <span class=cmd>Save</span> en haut à droite de l’écran pour appliquer les modifications.</p>
+</li>
+</ol>
+<p>Testez en vous connectant : saisissez des identifiants valides, puis scannez votre empreinte digitale pour accéder.</p>
+<div class="theme-admonition theme-admonition-note admonition_Gfwi alert alert--secondary"><div class=admonitionContent_UjKb><div class=admNote><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"/></svg></div><p><strong>Bonnes pratiques et mesures de sécurité :</strong><ul>
+<li class="">
+<p>Enrôlez des empreintes digitales de secours (doigt alternatif) afin d’atténuer les défaillances du lecteur.</p>
+</li>
+<li class="">
+<p>L’Administrateur intégré d’origine (compte « break-glass ») doit disposer d’un mécanisme de récupération en cas de défaillance du matériel biométrique.</p>
+</li>
+<li class="">
+<p>Documentez les comptes pour lesquels l’authentification multifacteur est activée et maintenez un mécanisme de récupération.</p>
+</li>
+</ul></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=secureComm>Communication sécurisée avec l’appareil<a href=#secureComm class=hash-link aria-label="Lien direct et copie de Communication sécurisée avec l’appareil" title="Lien direct et copie de Communication sécurisée avec l’appareil" translate=no>​</a></h2>
+<p>Activez <span class=cmd>Secure communication with device</span> pour chiffrer le trafic entre BioStar X et les appareils connectés à l’aide de certificats numériques (type TLS/SSL).</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=option-a--certificats-générés-par-le-serveur-par-défaut>Option A : certificats générés par le serveur (par défaut)<a href=#option-a--certificats-générés-par-le-serveur-par-défaut class=hash-link aria-label="Lien direct et copie de Option A : certificats générés par le serveur (par défaut)" title="Lien direct et copie de Option A : certificats générés par le serveur (par défaut)" translate=no>​</a></h3>
+<p>BioStar X génère un certificat et le déploie automatiquement sur les appareils.</p>
+<div class="theme-admonition theme-admonition-caution admonition_Gfwi alert alert--warning"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 16 16"><path fill-rule=evenodd d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"/></svg></span>Attention</div><div class=admonitionContent_UjKb><p>Si cette option est désactivée puis réactivée, un nouveau certificat est généré, ce qui peut nécessiter des réinitialisations manuelles des appareils.</div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=option-b--certificats-externes-recommandés-pour-un-usage-en-entreprise>Option B : certificats externes (recommandés pour un usage en entreprise)<a href=#option-b--certificats-externes-recommandés-pour-un-usage-en-entreprise class=hash-link aria-label="Lien direct et copie de Option B : certificats externes (recommandés pour un usage en entreprise)" title="Lien direct et copie de Option B : certificats externes (recommandés pour un usage en entreprise)" translate=no>​</a></h3>
+<ul>
+<li class="">
+<p>Téléversez la chaîne de certificats et la clé privée de votre organisation.</p>
+</li>
+<li class="">
+<p>Permet une intégration plus simple avec la PKI de l’entreprise.</p>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=étape-par-étape-1>Étape par étape<a href=#étape-par-étape-1 class=hash-link aria-label="Lien direct et copie de Étape par étape" title="Lien direct et copie de Étape par étape" translate=no>​</a></h3>
+<ol>
+<li class="">
+<p>Connectez-vous à BioStar X avec un compte administrateur.</p>
+</li>
+<li class="">
+<p>Allez dans <span class=cmd>Settings</span> → <span class=cmd>System</span> → <span class=cmd>Security</span> → <span class=cmd>Advanced Security Settings</span>.</p>
+</li>
+<li class="">
+<p>Définissez <span class=cmd>Secure communication with device</span> sur <span class=cmd>Use</span>.</p>
+</li>
+<li class="">
+<p>Si vous utilisez des certificats CA externes, définissez <span class=cmd>Use external certificates</span> sur <span class=cmd>Use</span>.</p>
+<ul>
+<li class="">Téléversez la CA racine, le certificat public et la clé privée.</li>
+</ul>
+</li>
+<li class="">
+<p>Appliquez et vérifiez que les appareils se reconnectent correctement via des canaux sécurisés.</p>
+</li>
+</ol>
+<div class="theme-admonition theme-admonition-note admonition_Gfwi alert alert--secondary"><div class=admonitionContent_UjKb><div class=admNote><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"/></svg></div><p><strong>Bonne pratique</strong><ul>
+<li class="">
+<p>Utilisez toujours des <strong>clés robustes</strong> (RSA 2048+ ou équivalent ECC).</p>
+</li>
+<li class="">
+<p>Utilisez des certificats avec des <strong>valeurs CN/SAN</strong> appropriées qui correspondent à la manière dont les appareils se connectent (nom d’hôte ou IP).</p>
+</li>
+<li class="">
+<p>Renouvelez les certificats avant leur expiration ; tenez un calendrier de renouvellement.</p>
+</li>
+</ul></div></div>
+<div class="theme-admonition theme-admonition-note admonition_Gfwi alert alert--secondary"><div class=admonitionContent_UjKb><div class=admNote><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"/></svg></div><p><strong>Remarque sur le téléversement des journaux</strong><p>Si <span class=cmd>Log Upload</span> est défini sur <span class=cmd>Manual</span>, vous risquez une <strong>visibilité retardée des événements</strong> ou des <strong>lacunes dans les pistes d’audit</strong>. Dans la mesure du possible, conservez <span class=cmd>Log Upload</span> sur <span class=cmd>Automatic</span>.</div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=gestion-des-clés-de-hachage-des-appareils>Gestion des clés de hachage des appareils<a href=#gestion-des-clés-de-hachage-des-appareils class=hash-link aria-label="Lien direct et copie de Gestion des clés de hachage des appareils" title="Lien direct et copie de Gestion des clés de hachage des appareils" translate=no>​</a></h2>
+<p>Activez <span class=cmd>Device Hashkey Management</span> pour contrôler manuellement la clé de chiffrement utilisée entre BioStar X et les appareils. Cela active la résistance au sabotage. Les appareils peuvent effacer automatiquement les données critiques en cas de détection d’un sabotage physique.</p>
+<div class="theme-admonition theme-admonition-important admonition_Gfwi alert alert--important"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Important</div><div class=admonitionContent_UjKb><p>Alors que <a href=#secureComm>#secureComm</a> protège les données en transit, <span class=cmd>Device Hashkey Management</span> va plus loin :<ul>
+<li class="">
+<p>Cela garantit que la <strong>clé de chiffrement des données est contrôlée par l’administrateur</strong>, et n’est pas générée automatiquement.</p>
+</li>
+<li class="">
+<p>Cela active la <strong>protection anti-sabotage</strong>. Si un appareil détecte une ouverture ou une manipulation non autorisée, il supprime les utilisateurs stockés, les journaux et sa clé de chiffrement.</p>
+</li>
+</ul></div></div>
+<div class="theme-admonition theme-admonition-caution admonition_Gfwi alert alert--warning"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 16 16"><path fill-rule=evenodd d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"/></svg></span>Attention</div><div class=admonitionContent_UjKb><ul>
+<li class="">
+<p>La gestion manuelle des clés <strong>ne peut pas être appliquée si des utilisateurs non administrateurs disposent d’un mot de passe ou d’un PIN de connexion</strong>.</p>
+</li>
+<li class="">
+<p>Supprimez ces identifiants de connexion avant d’activer cette option.</p>
+</li>
+</ul></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=étape-par-étape-2>Étape par étape<a href=#étape-par-étape-2 class=hash-link aria-label="Lien direct et copie de Étape par étape" title="Lien direct et copie de Étape par étape" translate=no>​</a></h3>
+<ol>
+<li class="">
+<p>Connectez-vous à BioStar X avec un compte administrateur.</p>
+</li>
+<li class="">
+<p>Accédez à <span class=cmd>Settings</span> → <span class=cmd>System</span> → <span class=cmd>Security</span> → <span class=cmd>Advanced Security Settings</span>.</p>
+</li>
+<li class="">
+<p>Définissez <span class=cmd>Device Hashkey Management</span> sur <span class=cmd>Use</span>.</p>
+</li>
+<li class="">
+<p>Lisez et confirmez la fenêtre contextuelle d’avertissement.</p>
+</li>
+<li class="">
+<p>Avant d’appliquer, supprimez sur les appareils toute connexion par mot de passe/PIN pour des utilisateurs non administrateurs.</p>
+</li>
+<li class="">
+<p>Renouvelez la clé de chiffrement et le mot de passe administrateur lorsque vous y êtes invité.</p>
+</li>
+<li class="">
+<p>Vérifiez que les appareils peuvent toujours synchroniser les utilisateurs, les journaux et les événements.</p>
+</li>
+<li class="">
+<p>Documentez le changement de clé (date, administrateur responsable, prochaine rotation planifiée).</p>
+</li>
+</ol>
+<div class="theme-admonition theme-admonition-note admonition_Gfwi alert alert--secondary"><div class=admonitionContent_UjKb><div class=admNote><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"/></svg></div><p><strong>Bonne pratique</strong><ul>
+<li class="">
+<p>Renouvelez la clé de hachage de l’appareil selon un cycle régulier (p. ex., annuellement ou semestriellement).</p>
+</li>
+<li class="">
+<p>Documentez tous les renouvellements et stockez-les dans un coffre-fort sécurisé.</p>
+</li>
+<li class="">
+<p>Testez les événements de sabotage sur un appareil de laboratoire/préproduction.</p>
+</li>
+<li class="">
+<p>Combinez avec <a href=#secureComm>#secureComm</a> pour une défense en profondeur complète.</p>
+</li>
+</ul></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=sauvegarde-système>Sauvegarde système<a href=#sauvegarde-système class=hash-link aria-label="Lien direct et copie de Sauvegarde système" title="Lien direct et copie de Sauvegarde système" translate=no>​</a></h2>
+<p>Utilisez la fonctionnalité <strong>Sauvegarde système</strong> intégrée pour sauvegarder régulièrement la base de données, les paramètres système et les valeurs des clés de BioStar X.</p>
+<div class="theme-admonition theme-admonition-caution admonition_Gfwi alert alert--warning"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 16 16"><path fill-rule=evenodd d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"/></svg></span>Attention</div><div class=admonitionContent_UjKb><ul>
+<li class="">
+<p>Si BioStar X et MSSQL sont installés sur des serveurs différents, <strong>Sauvegarde/Restauration système n’est pas disponible</strong>.</p>
+</li>
+<li class="">
+<p>La fonction de sauvegarde de BioStar X (manuelle ou planifiée) est <strong>non chiffrée</strong>.</p>
+</li>
+<li class="">
+<p>La fonction de restauration de BioStar X ne prend pas en charge les sauvegardes chiffrées.</p>
+</li>
+</ul></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=paramètres-de-sauvegarde-manuelle>Paramètres de sauvegarde manuelle<a href=#paramètres-de-sauvegarde-manuelle class=hash-link aria-label="Lien direct et copie de Paramètres de sauvegarde manuelle" title="Lien direct et copie de Paramètres de sauvegarde manuelle" translate=no>​</a></h3>
+<p><strong>Chemin</strong>: <span class=cmd>Settings</span> → <span class=cmd>System</span> → <span class=cmd>System Backup</span></p>
+<ul>
+<li class="">
+<p><span class=cmd>Backup File Path</span>: Définissez le répertoire. Le chemin d’accès doit exister et disposer des autorisations d’écriture appropriées.</p>
+</li>
+<li class="">
+<p><span class=cmd>Number of Backup Files to Keep</span>: Plage 1–100. Recommandation : au moins <strong>7–10 sauvegardes tournantes</strong> pour des planifications quotidiennes.</p>
+</li>
+<li class="">
+<p><span class=cmd>Backup Now</span>: Déclenchez une sauvegarde immédiate à la demande. Utile avant des mises à niveau ou des changements majeurs.</p>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=sauvegarde-système-automatique>Sauvegarde système automatique<a href=#sauvegarde-système-automatique class=hash-link aria-label="Lien direct et copie de Sauvegarde système automatique" title="Lien direct et copie de Sauvegarde système automatique" translate=no>​</a></h3>
+<ul>
+<li class="">
+<p><span class=cmd>Frequency</span>: <span class=cmd>Daily</span> / <span class=cmd>Weekly</span> / <span class=cmd>Monthly</span></p>
+</li>
+<li class="">
+<p><span class=cmd>Time</span>: Spécifiez l’heure. Suit le fuseau horaire du serveur BioStar X.</p>
+</li>
+</ul>
+<div class="theme-admonition theme-admonition-note admonition_Gfwi alert alert--secondary"><div class=admonitionContent_UjKb><div class=admNote><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"/></svg></div><p><strong>Bonne pratique</strong><p>En production, <strong>des sauvegardes quotidiennes en heures creuses</strong>.<blockquote>
+<p>p. ex. 02:00 heure locale</p>
+</blockquote></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=configuration-des-sauvegardes-automatiques>Configuration des sauvegardes automatiques<a href=#configuration-des-sauvegardes-automatiques class=hash-link aria-label="Lien direct et copie de Configuration des sauvegardes automatiques" title="Lien direct et copie de Configuration des sauvegardes automatiques" translate=no>​</a></h3>
+<ol>
+<li class="">
+<p>Accédez à <span class=cmd>Settings</span> → <span class=cmd>System</span> → <span class=cmd>System Backup</span>.</p>
+</li>
+<li class="">
+<p>Sous <span class=cmd>Automatic System Backup</span>, définissez :</p>
+<ul>
+<li class="">
+<p><span class=cmd>Frequency</span>: <span class=cmd>Daily</span></p>
+</li>
+<li class="">
+<p><span class=cmd>Time</span>: 02:00 (ou une autre heure creuse)</p>
+</li>
+<li class="">
+<p><span class=cmd>Number of Backup Files to Keep</span>: 30</p>
+</li>
+</ul>
+</li>
+<li class="">
+<p>Cliquez sur <span class=cmd>Apply</span> pour enregistrer les paramètres.</p>
+</li>
+<li class="">
+<p>Vérifiez que les sauvegardes sont créées en contrôlant le répertoire cible.</p>
+</li>
+<li class="">
+<p>Testez périodiquement les <strong>procédures de restauration</strong> dans un environnement de préproduction.</p>
+</li>
+</ol>
+<div class="theme-admonition theme-admonition-caution admonition_Gfwi alert alert--warning"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 16 16"><path fill-rule=evenodd d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"/></svg></span>Attention</div><div class=admonitionContent_UjKb><p>Assurez-vous que le serveur est protégé par un onduleur. N’interrompez pas les opérations tant que l’état « In Progress » est affiché. Les interruptions peuvent provoquer une corruption de la base de données.</div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=intégration-de-répertoire>Intégration de répertoire<a href=#intégration-de-répertoire class=hash-link aria-label="Lien direct et copie de Intégration de répertoire" title="Lien direct et copie de Intégration de répertoire" translate=no>​</a></h2>
+<p>L’intégration d’annuaire permet à BioStar X de se connecter à des systèmes d’identité d’entreprise tels que <strong>Entra ID (Azure AD)</strong> ou <strong>Microsoft Active Directory (AD)</strong>.</p>
+<ul>
+<li class="">
+<p><strong>Sécurité renforcée</strong> : Les politiques d’entreprise relatives aux règles de mot de passe, à l’authentification multifacteur et à l’accès conditionnel sont automatiquement appliquées à BioStar X.</p>
+</li>
+<li class="">
+<p><strong>Contrôle centralisé</strong> : Le cycle de vie des utilisateurs est géré dans Entra ID/AD, réduisant le risque de comptes obsolètes.</p>
+</li>
+<li class="">
+<p><strong>Audit et conformité</strong> : Toutes les actions des utilisateurs sont rattachées aux comptes d’entreprise.</p>
+</li>
+</ul>
+<div class="theme-admonition theme-admonition-info admonition_Gfwi alert alert--info"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Info</div><div class=admonitionContent_UjKb><p>L’intégration d’annuaire nécessite l’activation de la <strong>licence Advance</strong>.</div></div>
+<div class="theme-admonition theme-admonition-note admonition_Gfwi alert alert--secondary"><div class=admonitionContent_UjKb><div class=admNote><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"/></svg></div><p><strong>Bonne pratique</strong><ul>
+<li class="">
+<p>Utilisez des <strong>comptes de service Entra ID/AD dédiés</strong> avec des privilèges limités.</p>
+</li>
+<li class="">
+<p>Limitez la synchronisation aux <strong>seuls groupes pertinents</strong>.</p>
+</li>
+<li class="">
+<p>Utilisez toujours <strong>LDAPS</strong> pour les connexions à Active Directory.</p>
+</li>
+<li class="">
+<p>Vérifiez régulièrement les comptes synchronisés afin d’identifier les entrées obsolètes.</p>
+</li>
+</ul></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=microsoft-entra-id--procédure-pas-à-pas>Microsoft Entra ID — Procédure pas à pas<a href=#microsoft-entra-id--procédure-pas-à-pas class=hash-link aria-label="Lien direct et copie de Microsoft Entra ID — Procédure pas à pas" title="Lien direct et copie de Microsoft Entra ID — Procédure pas à pas" translate=no>​</a></h3>
+<ol>
+<li class="">
+<p>Connectez-vous à BioStar X avec un compte administrateur.</p>
+</li>
+<li class="">
+<p>Accédez à <span class=cmd>Settings</span> → <span class=cmd>Directory Integration</span>.</p>
+</li>
+<li class="">
+<p>Sous <span class=cmd>Directory Service</span>, sélectionnez <span class=cmd>Microsoft Entra ID</span>.</p>
+</li>
+<li class="">
+<p>Configurez <span class=cmd>Directory Server</span> :</p>
+<ul>
+<li class="">
+<p><span class=cmd>Client ID</span> : saisissez le <strong>Client ID</strong> de l’application enregistrée dans <strong>Entra ID</strong>.</p>
+</li>
+<li class="">
+<p><span class=cmd>Client Secret</span>: Saisissez le <strong>Client secret</strong> ajouté dans <strong>Certificates & secrets</strong> de l’application enregistrée dans <strong>Entra ID</strong>.</p>
+</li>
+<li class="">
+<p><span class=cmd>Primary Domain</span>: Saisissez le nom de domaine principal que vous avez indiqué lors de la création de votre organisation dans <strong>Entra ID</strong>.</p>
+</li>
+</ul>
+</li>
+<li class="">
+<p>Cliquez sur <span class=cmd>Connect</span> pour récupérer les informations des groupes d’utilisateurs dans BioStar X.</p>
+</li>
+<li class="">
+<p>Activez <span class=cmd>BioStar X Login with Entra ID</span>.</p>
+</li>
+<li class="">
+<p>Copiez <span class=cmd>Redirection URI</span> et collez-le dans les paramètres de redirection SSO du portail <strong>Entra ID</strong>.</p>
+</li>
+<li class="">
+<p>Sélectionnez le mode de synchronisation souhaité sous <span class=cmd>Sync Mode</span>.</p>
+</li>
+<li class="">
+<p>Cliquez sur <span class=cmd>Apply</span> pour enregistrer les paramètres.</p>
+</li>
+</ol>
+<p>Confirmez la synchronisation en vérifiant la liste des utilisateurs.</p>
+<div class="theme-admonition theme-admonition-info admonition_Gfwi alert alert--info"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Info</div><div class=admonitionContent_UjKb><ul>
+<li class="">
+<p>Pour plus d’informations sur l’enregistrement d’une application dans <strong>Entra ID</strong>, consultez <a href=https://learn.microsoft.com/entra/identity-platform/quickstart-register-app target=_blank rel="noopener noreferrer" class="">le lien suivant</a>.</p>
+</li>
+<li class="">
+<p>Pour plus d’informations sur la configuration de <strong>Certificates & secrets</strong> dans <strong>Entra ID</strong>, consultez <a href="https://learn.microsoft.com/entra/identity-platform/how-to-add-credentials?tabs=client-secret" target=_blank rel="noopener noreferrer" class="">le lien suivant</a>.</p>
+</li>
+<li class="">
+<p>Le <strong>Tenant ID</strong> se trouve dans la section <strong>Overview</strong> de l’application enregistrée dans <strong>Entra ID</strong>.</p>
+</li>
+<li class="">
+<p>Vous pouvez consulter les informations de <span class=cmd>Primary Domain</span> dans la section <strong>Overview</strong> d’<strong>Entra ID</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/en/biostarx-setting-directory-primary-domain.png width=1000 height=478 /></p>
+</li>
+</ul></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=microsoft-active-directory--procédure-pas-à-pas>Microsoft Active Directory — Procédure pas à pas<a href=#microsoft-active-directory--procédure-pas-à-pas class=hash-link aria-label="Lien direct et copie de Microsoft Active Directory — Procédure pas à pas" title="Lien direct et copie de Microsoft Active Directory — Procédure pas à pas" translate=no>​</a></h3>
+<ol>
+<li class="">
+<p>Connectez-vous à BioStar X avec un compte administrateur.</p>
+</li>
+<li class="">
+<p>Accédez à <span class=cmd>Settings</span> → <span class=cmd>Directory Integration</span>.</p>
+</li>
+<li class="">
+<p>Sous <span class=cmd>Directory Service</span>, sélectionnez <span class=cmd>Microsoft Active Directory</span>.</p>
+</li>
+<li class="">
+<p>Configurez <span class=cmd>Directory Server</span> :</p>
+<ul>
+<li class="">
+<p><span class=cmd>Server Address</span>: Adresse IP ou nom d’hôte du serveur AD.</p>
+</li>
+<li class="">
+<p><span class=cmd>User Name</span> et <span class=cmd>Password</span>: Identifiants du compte de service AD.</p>
+</li>
+<li class="">
+<p><span class=cmd>Base Domain Name</span>: Nom distinctif de votre domaine AD.</p>
+</li>
+</ul>
+</li>
+<li class="">
+<p>Pour utiliser une connexion chiffrée (LDAPS), activez <span class=cmd>Secure Transfer</span> :</p>
+<ul>
+<li class="">
+<p>Installez les services de certificats AD sur le serveur AD.</p>
+</li>
+<li class="">
+<p>Exportez le certificat racine, convertissez-le en <em>.jks</em>, puis placez-le dans le chemin d’installation de BioStar X.</p>
+</li>
+<li class="">
+<p>Saisissez <span class=cmd>Keystore Password</span> dans BioStar X.</p>
+</li>
+</ul>
+</li>
+<li class="">
+<p>Cliquez sur <span class=cmd>Connect</span> pour récupérer les informations des groupes d’utilisateurs dans BioStar X.</p>
+</li>
+<li class="">
+<p>Décochez les groupes inutiles dans <span class=cmd>User Group Filter</span>.</p>
+</li>
+<li class="">
+<p>Activez <span class=cmd>BioStar X Login with Active Directory</span>.</p>
+</li>
+<li class="">
+<p>Sélectionnez le mode de synchronisation souhaité sous <span class=cmd>Sync Mode</span>.</p>
+</li>
+<li class="">
+<p>Cliquez sur <span class=cmd>Apply</span> pour enregistrer les paramètres.</p>
+</li>
+</ol>
+<p>Confirmez la synchronisation en vérifiant la liste des utilisateurs.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=paramètres-du-journal-système>Paramètres du journal système<a href=#paramètres-du-journal-système class=hash-link aria-label="Lien direct et copie de Paramètres du journal système" title="Lien direct et copie de Paramètres du journal système" translate=no>​</a></h2>
+<p><strong>Chemin :</strong> <span class=cmd>Settings</span> → <span class=cmd>Server</span> → <span class=cmd>Server</span></p>
+<p>Configurez la journalisation de BioStar X afin de conserver des données suffisantes pour les audits et le dépannage.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=durée-de-sauvegarde-des-logs-systèmes>Durée de Sauvegarde des Logs Systèmes<a href=#durée-de-sauvegarde-des-logs-systèmes class=hash-link aria-label="Lien direct et copie de Durée de Sauvegarde des Logs Systèmes" title="Lien direct et copie de Durée de Sauvegarde des Logs Systèmes" translate=no>​</a></h3>
+<ul>
+<li class="">
+<p><span class=cmd>Log Upload</span> : Sélectionnez la méthode de téléversement des journaux d’événements.</p>
+<ul>
+<li class="">
+<p><span class=cmd>Automatic</span> (par défaut) : Les journaux sont automatiquement supprimés après la période de conservation.</p>
+</li>
+<li class="">
+<p><span class=cmd>Manual</span> : Les journaux doivent être purgés manuellement.</p>
+</li>
+</ul>
+</li>
+<li class="">
+<p><span class=cmd>System log storage duration</span> : 1–120 jours (par défaut : 60 jours).</p>
+</li>
+</ul>
+<div class="theme-admonition theme-admonition-note admonition_Gfwi alert alert--secondary"><div class=admonitionContent_UjKb><div class=admNote><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"/></svg></div><p><strong>Bonne pratique</strong><p>Dans les environnements soumis à des exigences de conformité, définissez une conservation de 90 à 120 jours et transférez les journaux vers un SIEM.</div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=paramètres-du-niveau-de-journalisation-système>Paramètres du niveau de journalisation système<a href=#paramètres-du-niveau-de-journalisation-système class=hash-link aria-label="Lien direct et copie de Paramètres du niveau de journalisation système" title="Lien direct et copie de Paramètres du niveau de journalisation système" translate=no>​</a></h3>
+<p>Par sous-système : Debug, Network, SQL, System, Web, WebSocket</p>
+<table><thead><tr><th>Niveau<th>Description<tbody><tr><td>Trace<td>Capture tout (très verbeux)<tr><td>Déboguer<td>Journaux détaillés de niveau développeur<tr><td>Info<td>Événements opérationnels, connexions réussies (par défaut pour la plupart des cas)<tr><td>Attention<td>Problèmes potentiels<tr><td>Erreur<td>Échecs uniquement</table>
+<div class="theme-admonition theme-admonition-caution admonition_Gfwi alert alert--warning"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 16 16"><path fill-rule=evenodd d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"/></svg></span>Attention</div><div class=admonitionContent_UjKb><p>Exécuter en mode <strong>Trace</strong> ou <strong>Debug</strong> en production peut générer un volume excessif de journaux, affecter les performances et remplir rapidement les disques. À réserver uniquement au dépannage à court terme.</div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=niveaux-de-journalisation-par-défaut-de-biostar-x>Niveaux de journalisation par défaut de BioStar X<a href=#niveaux-de-journalisation-par-défaut-de-biostar-x class=hash-link aria-label="Lien direct et copie de Niveaux de journalisation par défaut de BioStar X" title="Lien direct et copie de Niveaux de journalisation par défaut de BioStar X" translate=no>​</a></h3>
+<ul>
+<li class="">
+<p>Debug, SQL, WebSocket : <strong>Ne pas utiliser</strong></p>
+</li>
+<li class="">
+<p>Network, System, Web : <strong>Info</strong></p>
+</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=configuration-des-ports-du-serveur>Configuration des ports du serveur<a href=#configuration-des-ports-du-serveur class=hash-link aria-label="Lien direct et copie de Configuration des ports du serveur" title="Lien direct et copie de Configuration des ports du serveur" translate=no>​</a></h2>
+<p>Configurez explicitement les ports de BioStar X et privilégiez les canaux sécurisés chaque fois que possible. Utilisez le port HTTPS par défaut (<code>443</code>) pour l’accès au système, et limitez les ports de communication des périphériques aux seuls réseaux de confiance.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=modifier-le-port-https>Modifier le port HTTPS<a href=#modifier-le-port-https class=hash-link aria-label="Lien direct et copie de Modifier le port HTTPS" title="Lien direct et copie de Modifier le port HTTPS" translate=no>​</a></h3>
+<ol>
+<li class="">
+<p>Ouvrez <span class=cmd>BioStar X Service Manager</span> : <code>http://127.0.0.1:28088/</code></p>
+</li>
+<li class="">
+<p>Dans le menu latéral, sélectionnez <span class=cmd>SERVICE SETTINGS</span>.</p>
+</li>
+<li class="">
+<p>Sous <span class=cmd>Unified Gateway Service</span>, repérez le champ <span class=cmd>HTTPS Port</span> (par défaut : 443).</p>
+</li>
+<li class="">
+<p>Modifiez le port selon la valeur souhaitée.</p>
+<blockquote>
+<p>p. ex., 8443</p>
+</blockquote>
+</li>
+<li class="">
+<p>Cliquez sur <span class=cmd>Apply</span> et redémarrez le service si nécessaire.</p>
+</li>
+<li class="">
+<p>Mettez à jour les règles du pare-feu et les connexions des clients en conséquence.</p>
+</li>
+</ol></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class=feedbackWidget_j3Il><div class=feedbackTitle_R9ld>Cette page vous a-t-elle été utile ?</div><div class=selectFeedback_eOBc><button class="feedbackButton_EJI6  " aria-label="Positive feedback: Good"><span class=icon_kAAf>😊</span><span>Utile.</span></button><button class="feedbackButton_EJI6  " aria-label="Negative feedback: Bad"><span class=icon_kAAf>😫</span><span>À améliorer.</span></button></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Pages de documentation"><a class="pagination-nav__link pagination-nav__link--prev" href=/docs/fr/how-to/bsx_hardening/hardening-biostarx><div class=pagination-nav__sublabel>Précédent</div><div class=pagination-nav__label>Durcissement de BioStar X</div></a><a class="pagination-nav__link pagination-nav__link--next" href=/docs/fr/how-to/bsx_hardening/bsx-privacy-data-security><div class=pagination-nav__sublabel>Suivant</div><div class=pagination-nav__label>Sécurité des données personnelles</div></a></nav></div></div><div class="col col--3"><div class=copyPageContainer__Oo3 style="position:sticky;top:calc(var(--ifm-navbar-height) + 1rem)" data-copy-page-button-container=""><button class=copyPageButton_s7x8 aria-expanded=false aria-haspopup=true data-copy-page-button-trigger=""><svg width=16 height=16 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><rect x=9 y=9 width=13 height=13 rx=2 ry=2 /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class=copyPageText_SGZL>Copy page</span><svg width=12 height=12 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 class=chevron_IXfU><polyline points="6,9 12,15 18,9"/></svg></button></div><div class="tableOfContents_pzBX thin-scrollbar"></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer"><div class="container container-fluid"><div class="footer__bottom text--left"><div class=margin-bottom--sm><img src=https://supremadocs.blob.core.windows.net/img/suprema-logo-bottom.svg alt="Suprema Sécurité et biométrie" class="footer__logo themedComponent_mlkZ themedComponent--light_NVdE" width=173px /><img src=https://supremadocs.blob.core.windows.net/img/suprema-logo-bottom.svg alt="Suprema Sécurité et biométrie" class="footer__logo themedComponent_mlkZ themedComponent--dark_xIcU" width=173px /></div></div><div class="footer__bottom sns--right"><ul class=sns__list><div class="footer__bottom sns--right"><ul class=sns__list><li><a href=https://www.linkedin.com/company/suprema-inc- target=_blank rel="noopener noreferrer"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAjCAYAAAAe2bNZAAAACXBIWXMAAAsTAAALEwEAmpwYAAAA70lEQVR42u3XPUoEQRCG4WdVTEw1M1UET2BiZKKRJ/AMgjChB5gjGAoGgtGaaayhgWBgZGAqg8Iu4g+OSQWLKP6wO7NIfVF30VS//RXVTXfqujYumjBGSpiESZh/CTP1k0VlWa5jH3fYwM1vNimKYqjObGMWS9hqu0zHqPGI01bLhAOcoY/biM1gOsZvePiQ93VUzlS4wDV2I7YX8QqXWEMX93iJtZujcOY7zX9SvkUcYRXnTbb2V3kmsdPGPXMYbizgaiC+0nSZqmj555ifYDnGc0070xsAgae/HDjfpoRJmGGpk5+4hEmYhEmYlvQO+74srj8PcOoAAAAASUVORK5CYII=" alt=LinkedIn /></a><li><a href=https://www.facebook.com/supremaglobal target=_blank rel="noopener noreferrer"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAjCAYAAAAe2bNZAAAACXBIWXMAAAsTAAALEwEAmpwYAAAArElEQVR42u2XOwrCQBCGv5UQy2DAJr3gLcRzeI8tbez2IJ4lt4mIViJrk2IZSCGYzYL/DwvzYOGDmdmHizFSilYUJMEIRjC/UvXthhCCDe2AM3AEOuAFPL337ewwRnugB5okVo8re5kuBmTRnjkY/wSsAZelZ4y2if0ArqVM0/u/RxuYenM0Jud0Ai9ZpiGxN6Z8t9ww7UT/3E1Ot7ZgBCMYAKfvrWAEI5iZ9QEdXBhIqJQhWAAAAABJRU5ErkJggg==" alt=Facebook /></a><li><a href=https://www.youtube.com/user/supremainc target=_blank rel="noopener noreferrer"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAjCAYAAAAe2bNZAAAACXBIWXMAAAsTAAALEwEAmpwYAAABIUlEQVR42u3XP0pDQRDH8U9EIdFCtFARbGJnobWVhwhoYeufA4g5xBNPIJ4g4iU8hIiipVgoahEVwWez1cO8vJgNpNgfbLM7DN+dmZ1ha3meGxdNGCMlmASTYBLMqDXZzyDLshqO0MIC6mhg9o/L/OANH/jEEy5x2m6386FhsIeTASI9FxY0sRkAz2KkaSdCBrZj1Uyzx/49HivCrMaCme+xf421EP78nz4GhpkuOXvFAbZwU2I3EwtmqoLNFTaQDfFQqhlVUB372B1pn8F3SXQaOMQxlvv4iALTDQ2uqHU8YLGijygwLz1gVgbIwHOsAr6NUFN3sWA6EWA6sdJ0Hgq4haXCkCwOyy6+wpB8D4PyIvjoq1r6NyWYBJNgEkyC4Rd70TD9XaltowAAAABJRU5ErkJggg==" alt=Youtube /></a><li><a href=https://www.instagram.com/official.suprema/ target=_blank rel="noopener noreferrer"><img src=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAjCAYAAAAe2bNZAAAACXBIWXMAAAsTAAALEwEAmpwYAAAClElEQVR42u1WQVLiQBR9/zelBRtzhMwNnBNMPIHMCcATjGwse0VYNdEFzAnQG+AJDCeQGwxHiCssNf+76ViRASXgzMLiVaUq0A15ef/91x/YYYcdviCoymbnXAggYuZARIJV+5g5y/N8RkRTa+3sU8k450IiGhFRVPVtVTVV1ZN1SNE6RIwxd6oaAJgAGItIVihQ3PvPr4oxcwCgCeAHgExEvn9EqPYRGWPMSFUDEelZa+OKwgyTJIkBdIloBOBoY2WccyEz/xGRibU2quItY8ydiEzPz8+PLi4ublU1EpFv76nzrjLMfOjrPl7x0AhAk4gOVPUewNhamwIIVTUgotD//gZA5K+rTcsUAgARZeUv4zgOGo3GQFXbrxITAcCvJEmG8/m8V6/XfxLRDABEJGNmeN9t5hkRCZgZzPyGzP7+/lBVWwCmAHpENMvz/JCZuwBOG41GcHZ2dvKXJ4iCrQxcvFm5NMzcAjCbz+dHcRwXa9PBYDB+enq6VdW2c+7alwwA1soarpySRE1PsFciAgDodDqZqvbK+6qANwixwJOZLlt/fn4uVDj452QKM9dqtfC9DgRw/z+UKdq8G8dxsNhl3sQr42BrAxctDgDW2jRJkmsArXq9fuec64nIlIhCY0zXZ8zvknmLo2E7MostXWBvb+/08fERAFrMPGJ+I/D1w8NDvCwiVDXbJmeWhlWn08kAtJ1zV0TU9Gmbqeq4rMiiMsaYrQ7K1P/ZMYDh4qJ/cLqG6Y9VdWUHrmVga+2MiFIiipIk6W4yvV1eXnb9ITnZeoTI8/zEzzNxv9+PiOimnMgL6RqWS6OqxyIS+Thof9qkx8xXflCqiomItD9l0ltC6hBA+NEM7NVLq8zAO+yww5fEC4LXWfVMU1ZGAAAAAElFTkSuQmCC width=35px alt=Instagram /></a></ul></div></ul><div class=dropdown><div><button class=dropdown-button>FAMILY SITE <!-- -->+</button></div></div></div></div><div class="container text--left"><div class=footer__copyright>Copyright © Suprema Inc. Tous droits réservés. | SUPREMA Co., Ltd. Numéro d’immatriculation de l’entreprise 431-87-00369</div></div></footer></div>
+<script>!function(){function e(){let e=navigator?.userAgent||"";return/Algolias+Crawler|AlgoliaWebCrawler|algoliasearch|jsdom/i.test(e)}if(console.log("=== Early Crawler Detection ==="),console.log("User Agent:",navigator?.userAgent||"unknown"),console.log("Is Crawler:",e()),e()){console.log("✓ Algolia Crawler detected - Skipping MSAL authentication"),console.log("Crawler can now access and index the content");return}function o(){if(void 0===window.msal){console.log("Waiting for MSAL library to load..."),setTimeout(o,100);return}console.log("MSAL library loaded successfully"),function(){console.log("MSAL Auth Plugin - Environment info:",{hostname:window.location.hostname,pathname:window.location.pathname,port:window.location.port,protocol:window.location.protocol,userAgent:navigator.userAgent});let e={auth:{clientId:"b6f96dc8-bf6f-40b7-9b85-fc996090bc67",authority:"https://login.microsoftonline.com/5303b6fd-d5c2-4a9e-b1cf-b03b0162bd4d",redirectUri:"https://supremainc.github.io/docs",postLogoutRedirectUri:"https://supremainc.github.io/docs",navigateToLoginRequestUrl:!0},cache:{cacheLocation:"localStorage"},system:{loggerOptions:{loggerCallback:(e,o,n)=>{if(!n)switch(e){case window.msal.LogLevel.Error:console.error(o);return;case window.msal.LogLevel.Info:console.info(o);return;case window.msal.LogLevel.Verbose:console.debug(o);return;case window.msal.LogLevel.Warning:console.warn(o);return}}}}},o={scopes:["User.Read"]};function n(){let n,t,r,i;if(n=navigator?.userAgent||"",/AlgoliaWebCrawler|Algolia Crawler|algoliasearch|jsdom|bot|crawler/i.test(n)&&(console.log("⚠️ Secondary crawler detection triggered"),1)||(console.log("Authentication enabled for regular users"),0))return;let l=(r=(t=window.navigator.userAgent).indexOf("MSIE "),i=t.indexOf("Trident/"),r>0||i>0?{isSupported:!1,reason:"Internet Explorer is not fully supported. Please use a modern browser."}:{isSupported:!0});if(!l.isSupported){document.body.innerHTML=`
+                                                <div style="
+                                                    display: flex;
+                                                    flex-direction: column;
+                                                    justify-content: center;
+                                                    align-items: center;
+                                                    height: 100vh;
+                                                    background-color: #333;
+                                                    color: #fff;
+                                                    font-family: Arial, sans-serif;
+                                                    text-align: center;
+                                                    padding: 20px;
+                                                ">
+                                                    <h2>브라우저 호환성 알림</h2>
+                                                    <p>${l.reason}</p>
+                                                    <p>Chrome, Firefox, Safari, 또는 Edge 브라우저를 사용해주세요.</p>
+                                                </div>
+                                            `;return}let c=new window.msal.PublicClientApplication(e);function a(){let e,o=c.getAllAccounts();o&&0!==o.length?1===o.length?(c.setActiveAccount(o[0]),console.log("User authenticated:",o[0].username)):(console.warn("Multiple accounts detected. Using first account."),c.setActiveAccount(o[0])):(e=`
+                                                <div style="
+                                                    display: flex;
+                                                    flex-direction: column;
+                                                    justify-content: center;
+                                                    align-items: center;
+                                                    height: 100vh;
+                                                    background-color: #333;
+                                                    color: #fff;
+                                                    font-family: Arial, sans-serif;
+                                                ">
+                                                    <div style="
+                                                        background-color: #A32343;
+                                                        color: #fff;
+                                                        padding: 15px 30px;
+                                                        border-radius: 5px;
+                                                        cursor: pointer;
+                                                        font-weight: bold;
+                                                        border: none;
+                                                        font-size: 16px;
+                                                    " onclick="signIn()">
+                                                        Sign in with your Microsoft account
+                                                    </div>
+                                                </div>
+                                            `,document.body.innerHTML=e)}function s(e){null!==e?(c.setActiveAccount(e.account),console.log("Authentication successful:",e.account.username),window.location.reload()):a()}c.initialize().then(()=>{c.handleRedirectPromise().then(s).catch(e=>{console.error("Redirect handling error:",e)}),a()}).catch(e=>{console.error("MSAL initialization error:",e)}),window.signIn=function(){c.loginPopup(o).then(s).catch(function(e){console.error("Login error:",e),("popup_window_error"===e.errorCode||"empty_window_error"===e.errorCode)&&c.loginRedirect(o)})}}"loading"===document.readyState?document.addEventListener("DOMContentLoaded",n):n()}()}console.log("✓ Regular user detected - Proceed with MSAL authentication"),"loading"===document.readyState?document.addEventListener("DOMContentLoaded",o):o()}()</script></body>

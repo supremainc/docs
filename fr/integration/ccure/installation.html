@@ -1,0 +1,481 @@
+<!doctype html><html lang=fr-FR dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-integration/ccure/installation" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.2"><title data-rh=true>Installation de l’intégration Suprema - C•CURE | Suprema Docs</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=robots content="noindex, nofollow"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:image content=https://supremadocs.blob.core.windows.net/img/sns_img02.jpg /><meta data-rh=true name=twitter:image content=https://supremadocs.blob.core.windows.net/img/sns_img02.jpg /><meta data-rh=true property=og:url content=https://supremainc.github.io/docs/fr/integration/ccure/installation /><meta data-rh=true property=og:locale content=fr_FR /><meta data-rh=true property=og:locale:alternate content=ko_KR /><meta data-rh=true property=og:locale:alternate content=en_US /><meta data-rh=true property=og:locale:alternate content=es_419 /><meta data-rh=true property=og:locale:alternate content=ja_JP /><meta data-rh=true name=docusaurus_locale content=fr /><meta data-rh=true name=docsearch:language content=fr /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="Installation de l’intégration Suprema - C•CURE | Suprema Docs"/><meta data-rh=true name=description content="Fournit des instructions complètes pour installer et configurer l’intégration Suprema - C•CURE, y compris la configuration du serveur et du client, les exigences de ports et la synchronisation des utilisateurs."/><meta data-rh=true property=og:description content="Fournit des instructions complètes pour installer et configurer l’intégration Suprema - C•CURE, y compris la configuration du serveur et du client, les exigences de ports et la synchronisation des utilisateurs."/><meta data-rh=true name=keywords content="Installation,Paramètres,Intégration C•CURE"/><link data-rh=true rel=icon href=/docs/fr/website_favicon.png /><link data-rh=true rel=canonical href=https://supremainc.github.io/docs/fr/integration/ccure/installation /><link data-rh=true rel=alternate href=https://supremainc.github.io/docs/integration/ccure/installation hreflang=ko-KR /><link data-rh=true rel=alternate href=https://supremainc.github.io/docs/en/integration/ccure/installation hreflang=en-US /><link data-rh=true rel=alternate href=https://supremainc.github.io/docs/es/integration/ccure/installation hreflang=es-419 /><link data-rh=true rel=alternate href=https://supremainc.github.io/docs/fr/integration/ccure/installation hreflang=fr-FR /><link data-rh=true rel=alternate href=https://supremainc.github.io/docs/ja/integration/ccure/installation hreflang=ja-JP /><link data-rh=true rel=alternate href=https://supremainc.github.io/docs/integration/ccure/installation hreflang=x-default /><link data-rh=true rel=preconnect href=https://11LXF9EJH7-dsn.algolia.net crossorigin=anonymous /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@graph":[{"@id":"https://supremainc.github.io/docs/fr/integration/ccure/installation/#webpage","@type":"WebPage","breadcrumb":{"@id":"https://supremainc.github.io/docs/fr/integration/ccure/installation/#breadcrumb"},"datePublished":"2026-01-02","description":"Fournit des instructions complètes pour installer et configurer l’intégration Suprema - C•CURE, y compris la configuration du serveur et du client, les exigences de ports et la synchronisation des utilisateurs.","inLanguage":"fr-FR","isPartOf":{"@id":"https://supremainc.github.io/#website"},"name":"Installation de l’intégration Suprema - C•CURE","potentialAction":[{"@type":"ReadAction","target":["https://supremainc.github.io/docs/fr/integration/ccure/installation"]}],"speakable":{"@type":"SpeakableSpecification","cssSelector":["h1","article p:first-of-type","[data-speakable]"]},"url":"https://supremainc.github.io/docs/fr/integration/ccure/installation"},{"@id":"https://supremainc.github.io/docs/fr/integration/ccure/installation/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://supremainc.github.io/docs/fr/integration/ccure/","name":"C•CURE Middleware","position":1},{"@type":"ListItem","item":"https://supremainc.github.io/docs/fr/integration/ccure/installation","name":"Installation de l’intégration Suprema - C•CURE","position":2}]},{"@id":"https://supremainc.github.io/#website","@type":"WebSite","description":"Retrouvez ici toutes les informations sur les produits Suprema et BioStar.","inLanguage":"fr-FR","name":"Suprema Docs","potentialAction":[{"@type":"SearchAction","query-input":"required name=searchTerms","target":{"@type":"EntryPoint","urlTemplate":"https://supremainc.github.io/search?q={searchTerms}"}}],"publisher":{"@id":"https://supremainc.github.io/#organization"},"url":"https://supremainc.github.io"},{"@id":"https://supremainc.github.io/#organization","@type":"Organization","address":{"@type":"PostalAddress","addressCountry":"KR","postalCode":"13554","streetAddress":"L17F Parkview Tower, 248, Jeongjail-ro, Bundang-gu, Seongnam-si, Gyeonggi-do, Republic of Korea"},"alternateName":"Suprema","contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://support.supremainc.com"},"logo":{"@id":"https://supremainc.com/#logo","@type":"ImageObject","caption":"Suprema - Security & Biometrics","contentUrl":"https://supremadocs.blob.core.windows.net/img/sns_img02.jpg","height":900,"url":"https://supremadocs.blob.core.windows.net/img/sns_img02.jpg","width":1440},"name":"Suprema Inc.","sameAs":["https://blog.naver.com/supremakr","https://www.facebook.com/supremaglobal","https://www.youtube.com/user/supremainc","https://www.instagram.com/official.suprema","https://pf.kakao.com/_xnkPxes","https://www.linkedin.com/company/suprema-inc-/"],"url":"https://supremainc.com"}]}</script><link rel=alternate type=application/rss+xml href=/docs/fr/changelog/rss.xml title="Suprema Docs RSS Feed"><link rel=alternate type=application/atom+xml href=/docs/fr/changelog/atom.xml title="Suprema Docs Atom Feed"><link rel=search type=application/opensearchdescription+xml title="Suprema Docs" href=/docs/fr/opensearch.xml><script>window.__COPY_PAGE_BUTTON_OPTIONS__={customStyles:{},generateMarkdownRoutes:!1,placement:"auto",mcpServer:null,id:"default"}</script><script src=https://cdn.jsdelivr.net/npm/@azure/msal-browser@4.21.0/lib/msal-browser.min.js crossorigin=anonymous></script><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin=anonymous><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Noto+Sans+Coptic&family=Noto+Sans:wght@100..900&display=swap" media=print onload='this.media="all"'><noscript><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Noto+Sans+Coptic&family=Noto+Sans:wght@100..900&display=swap"></noscript><link rel=stylesheet href=/docs/fr/assets/css/styles.6a7c520d.css /><script src=/docs/fr/assets/js/runtime~main.b8830f05.js defer></script><script src=/docs/fr/assets/js/main.04d695ad.js defer></script></head><body><svg style="display: none;"><defs>
+<symbol id=theme-svg-external-link viewBox="0 0 24 24"><path fill=currentColor d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{for(var[t,e]of new URLSearchParams(window.location.search).entries())if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}(),document.documentElement.setAttribute("data-announcement-bar-initially-dismissed",function(){try{return"true"===localStorage.getItem("docusaurus.announcement.dismiss")}catch(t){}return!1}())</script><div id=__docusaurus><link rel=preload as=image href=https://supremadocs.blob.core.windows.net/img/suprema-logo.svg /><link rel=preload as=image href=https://supremadocs.blob.core.windows.net/img/suprema-logo-white.svg /><link rel=preload as=image href=https://supremadocs.blob.core.windows.net/img/suprema-logo-bottom.svg /><div role=region aria-label="Passer au contenu principal"><a class=skipToContent_fXgn href=#__docusaurus_skipToContent_fallback>Passer au contenu principal</a></div><div class="theme-announcement-bar announcementBar_mb4j" style=background-color:#FFB27D;color:#091E42 role=banner><div class="content_zf74 announcementBarContent_xLdY"><b>Ce document contient du contenu qui n'a pas encore été publié dans la version de service. Pour consulter la documentation des fonctionnalités officiellement publiées, cliquez sur <a href=https://docs.supremainc.com/fr/integration/ccure/installation/ target=_blank>le lien suivant</a>.</b></div></div><nav aria-label=Principal class="theme-layout-navbar navbar navbar--fixed-top"><div class=navbar__inner><div class="theme-layout-navbar-left navbar__items"><button aria-label="Afficher/masquer la barre latérale" aria-expanded=false class="navbar__toggle clean-btn" type=button><svg width=30 height=30 viewBox="0 0 30 30" aria-hidden=true><path stroke=currentColor stroke-linecap=round stroke-miterlimit=10 stroke-width=2 d="M4 7h22M4 15h22M4 23h22"/></svg></button><a class=navbar__brand href=/docs/fr/><div class=navbar__logo><img src=https://supremadocs.blob.core.windows.net/img/suprema-logo.svg alt="Suprema Docs" class="themedComponent_mlkZ themedComponent--light_NVdE" width=120px /><img src=https://supremadocs.blob.core.windows.net/img/suprema-logo-white.svg alt="Suprema Docs" class="themedComponent_mlkZ themedComponent--dark_xIcU" width=120px /></div><b class="navbar__title text--truncate">Documentation</b></a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href=# aria-haspopup=true aria-expanded=false role=button class=navbar__link>Plateformes</a><ul class=dropdown__menu><li><a class=dropdown__link href=/docs/fr/platform/biostar_x>BioStar X</a><li><a class=dropdown__link href=/docs/fr/platform/biostar_x_mobile>BioStar X Mobile</a><li><a class=dropdown__link href=/docs/fr/platform/biostar_air>BioStar Air</a><li><a class=dropdown__link href=/docs/fr/platform/clue>CLUe</a></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href=# aria-haspopup=true aria-expanded=false role=button class=navbar__link>Caméras IA</a><ul class=dropdown__menu><li><a class=dropdown__link href=/docs/fr/device/vionyx>ViOnyx</a><li><a class=dropdown__link href=/docs/fr/device/vionyx_webserver>ViOnyx Web Server</a></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href=# aria-haspopup=true aria-expanded=false role=button class="navbar__link navbar-devices">Dispositifs</a><ul class=dropdown__menu><li><a class=dropdown__link href=/docs/fr/device/biostation_3_max>BioStation 3 Max</a><li><a class=dropdown__link href=/docs/fr/device/bioentry_w3>BioEntry W3</a><li><a class=dropdown__link href=/docs/fr/device/biostation_2a>BioStation 2a</a><li><a class=dropdown__link href=/docs/fr/device/biostation_3>BioStation 3</a><li><a class=dropdown__link href=/docs/fr/device/biostation_3_clue>BioStation 3 (CLUe)</a><li><a class=dropdown__link href=/docs/fr/device/facestation_f2>FaceStation F2</a><li><a class=dropdown__link href=/docs/fr/device/facestation_2>FaceStation 2</a><li><a class=dropdown__link href=/docs/fr/device/biolite_n2>BioLite N2</a><li><a class=dropdown__link href=/docs/fr/device/biolite_n2_clue>BioLite N2 (CLUe)</a><li><a class=dropdown__link href=/docs/fr/device/bioentry_w2>BioEntry W2</a><li><a class=dropdown__link href=/docs/fr/device/bioentry_p2>BioEntry P2</a><li><a class=dropdown__link href=/docs/fr/device/bioentry_r2>BioEntry R2</a><li><a class=dropdown__link href=/docs/fr/device/xstation_2>X-Station 2</a><li><a class=dropdown__link href=/docs/fr/device/xstation_2_clue>X-Station 2 (CLUe)</a><li><a class=dropdown__link href=/docs/fr/device/xpass_q2>XPass Q2</a><li><a class=dropdown__link href=/docs/fr/device/xpass_2>XPass 2</a><li><a class=dropdown__link href=/docs/fr/device/xpass_2a>XPass 2a</a><li><a class=dropdown__link href=/docs/fr/device/xpass_d2>XPass D2</a><li><a class=dropdown__link href=/docs/fr/device/xpass_s2>XPass S2</a><li><a class=dropdown__link href=/docs/fr/device/corestation_20>CoreStation 20</a><li><a class=dropdown__link href=/docs/fr/device/corestation_40>CoreStation</a><li><a class=dropdown__link href=/docs/fr/device/enclosure>Enclosure</a><li><a class=dropdown__link href=/docs/fr/device/doorinterface>Door Interface</a><li><a class=dropdown__link href=/docs/fr/device/inputmodule>Input Module</a><li><a class=dropdown__link href=/docs/fr/device/outputmodule>Output Module</a><li><a class=dropdown__link href=/docs/fr/device/doormodule>Door Module</a><li><a class=dropdown__link href=/docs/fr/device/securemodule>Secure I/O 2</a><li><a class=dropdown__link href=/docs/fr/device/extendedmodule>Extended Module</a><li><a class=dropdown__link href=/docs/fr/device/extendedmodule_sc>Extended Module-SC</a><li><a class=dropdown__link href=/docs/fr/device/device_manager>Device Manager</a><li><a class=dropdown__link href=/docs/fr/device/corestation_setup_manager>CoreStation Setup Manager</a></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href=# aria-haspopup=true aria-expanded=false role=button class=navbar__link>Intégration</a><ul class=dropdown__menu><li><a class=dropdown__link href=/docs/fr/integration/genetec>Genetec</a><li><a class=dropdown__link href=/docs/fr/integration/gallagher>Gallagher</a><li><a class=dropdown__link href=/docs/fr/integration/ccure/software-house-index>Software House</a><li><a class=dropdown__link href=/docs/fr/integration/milestone>Milestone</a></ul></div><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href=# aria-haspopup=true aria-expanded=false role=button class=navbar__link>Développeurs</a><ul class=dropdown__menu><li><a class=dropdown__link href=/docs/fr/developer/bsxapi>API BioStar X</a><li><a class=dropdown__link href=/docs/fr/developer/clue>CLUe API</a><li><a class=dropdown__link href=/docs/fr/developer/vionyx>ViOnyx AI Camera API</a><li><a href=https://developers.biostarair.com target=_blank rel="noopener noreferrer" class=dropdown__link>BioStar Air Developer</a><li><a class=dropdown__link href=/docs/fr/developer/biostar_sdk/start>BioStar Device SDK</a><li><a href=https://bs2api.biostar2.com target=_blank rel="noopener noreferrer" class=dropdown__link>BioStar 2 API</a><li><a href=https://supremainc.github.io/g-sdk target=_blank rel="noopener noreferrer" class=dropdown__link>Suprema G-SDK</a></ul></div><a class="navbar__item navbar__link" href=/docs/fr/reference>Référence</a><a class="navbar__item navbar__link" href=/docs/fr/changelog>Journal des modifications</a><a class="navbar__item navbar__link" href=/docs/fr/legal/disclaimers>Juridique</a><div class=navbarSearchContainer_Bca1><button class=search-pop-trigger aria-label=Chercher><svg width=20 height=20 class=DocSearch-Search-Icon viewBox="0 0 24 24" aria-hidden=true><circle cx=11 cy=11 r=8 stroke=currentColor fill=none stroke-width=1.4 /><path d="m21 21-4.3-4.3" stroke=currentColor fill=none stroke-linecap=round stroke-linejoin=round /></svg><span class=shortCut>Ctrl+K</span></button></div><button type=button class=navButton_nlZA aria-expanded=false aria-controls=ask-ai-panel><svg xmlns=http://www.w3.org/2000/svg width=24 height=24 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round class="lucide lucide-sparkles lucide-stars" aria-hidden=true><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx=4 cy=20 r=2 /></svg><span>Ask AI</span></button><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href=# aria-haspopup=true aria-expanded=false role=button class=navbar__link><svg viewBox="0 0 24 24" width=20 height=20 aria-hidden=true class=iconLanguage_DSK9><path fill=currentColor d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>Français</a><ul class=dropdown__menu><li><a href=/docs/integration/ccure/installation target=_self rel="noopener noreferrer" class=dropdown__link lang=ko-KR>한국어</a><li><a href=/docs/en/integration/ccure/installation target=_self rel="noopener noreferrer" class=dropdown__link lang=en-US>English</a><li><a href=/docs/es/integration/ccure/installation target=_self rel="noopener noreferrer" class=dropdown__link lang=es-419>Español</a><li><a href=/docs/fr/integration/ccure/installation target=_self rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang=fr-FR>Français</a><li><a href=/docs/ja/integration/ccure/installation target=_self rel="noopener noreferrer" class=dropdown__link lang=ja-JP>日本語</a></ul></div><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type=button disabled title="mode système" aria-label="Basculer entre les modes sombre et clair (actuellement mode système)"><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill=currentColor d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill=currentColor d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill=currentColor d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"/></svg></button></div></div></div><div role=presentation class=navbar-sidebar__backdrop></div></nav><div id=__docusaurus_skipToContent_fallback class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class=docsWrapper_hBAB><button aria-label="Remonter en haut de la page" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type=button></button><div class=docRoot_UBD9><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class=sidebarViewport_aRkj><div class=sidebar_njMd><nav aria-label="Barre latérale de la documentation" class="menu thin-scrollbar menu_SIkG menuWithAnnouncementBar_GW3s"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item p-title"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--active" href=/docs/fr/integration/ccure><span class=categoryLinkLabel_W154>C•CURE Middleware</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/docs/fr/integration/ccure/getting-started><span class=linkLabel_WmDU>Prise en main</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current=page tabindex=0 href=/docs/fr/integration/ccure/installation><span class=linkLabel_WmDU>Installation de l’intégration Suprema - C•CURE</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/docs/fr/integration/ccure/enrolling-biometrics><span class=linkLabel_WmDU>Enrôlement biométrique depuis C•CURE 9000</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/docs/fr/integration/ccure/appendices><span class=linkLabel_WmDU>Appendices</span></a></ul></ul></nav><button type=button title="Réduire la barre latérale" aria-label="Réduire la barre latérale" class="button button--secondary button--outline collapseSidebarButton_PEFL"><svg width=20 height=20 aria-hidden=true class=collapseSidebarButtonIcon_kv0_><g fill=#7a7a7a><path d="M9.992 10.023c0 .2-.062.399-.172.547l-4.996 7.492a.982.982 0 01-.828.454H1c-.55 0-1-.453-1-1 0-.2.059-.403.168-.551l4.629-6.942L.168 3.078A.939.939 0 010 2.528c0-.548.45-.997 1-.997h2.996c.352 0 .649.18.828.45L9.82 9.472c.11.148.172.347.172.55zm0 0"/><path d="M19.98 10.023c0 .2-.058.399-.168.547l-4.996 7.492a.987.987 0 01-.828.454h-3c-.547 0-.996-.453-.996-1 0-.2.059-.403.168-.551l4.625-6.942-4.625-6.945a.939.939 0 01-.168-.55 1 1 0 01.996-.997h3c.348 0 .649.18.828.45l4.996 7.492c.11.148.168.347.168.55zm0 0"/></g></svg></button></div></div></aside><main class=docMainContainer_TBSr><div class="container padding-top--md padding-bottom--lg"><div class=row><div class="col docItemCol_z5aJ"><div class=docItemContainer_c0TR><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Alpn" aria-label="Fil d’Ariane"><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label=Accueil class=breadcrumbs__link href=/docs/fr/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_xK9p><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class="breadcrumbs__item item-1"><a class=breadcrumbs__link href=/docs/fr/integration/ccure><span>C•CURE Middleware</span></a><li class="breadcrumbs__item breadcrumbs__item--active item-2"><span class=breadcrumbs__link>Installation de l’intégration Suprema - C•CURE</span></ul><div class=btnprint_MOIq><div class=pdfDropdown_hR9S><button disabled class=printbtn_FzsH aria-haspopup=true aria-expanded=false><svg xmlns=http://www.w3.org/2000/svg width=16 height=16 fill=none viewBox="0 0 16 16"><path stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=1.333 d="m4 6 4 4 4-4"/></svg> PDF</button><button class=feedbackTrigger_JVwE aria-label="Envoyer un retour">Feedback</button></div></div></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_XdKt"><button type=button class="clean-btn tocCollapsibleButton_TO0P">Afficher la table des matières</button></div><div class="theme-doc-markdown markdown"><div class="col lastUpdate print--invisible"><svg xmlns=http://www.w3.org/2000/svg width=16 height=16 fill=none viewBox="0 0 16 16"><path fill=#767676 d="M2.344 2.344 1.28 1.28C.81.81 0 1.144 0 1.81V5.25c0 .416.334.75.75.75h3.44a.751.751 0 0 0 .532-1.281l-.963-.963A6.002 6.002 0 0 1 14 8a6.002 6.002 0 0 1-9.427 4.925 1 1 0 0 0-1.394.247 1 1 0 0 0 .247 1.394A8 8 0 0 0 8 16a8 8 0 0 0 8-8A8 8 0 0 0 2.344 2.344M8 4a.75.75 0 0 0-.75.75V8c0 .2.078.39.219.531l2.25 2.25a.75.75 0 0 0 1.06-1.06l-2.032-2.03V4.75a.75.75 0 0 0-.75-.75z"/></svg><span class=theme-last-updated>Dernière mise à jour | <!-- --> <b><time datetime=2026-12-23T04:43:48.000Z itemprop=dateModified>23 déc. 2026</time></b></span></div><header><h1>Installation de l’intégration Suprema - C•CURE</h1></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=prérequis>Prérequis<a href=#prérequis class=hash-link aria-label="Lien direct et copie de Prérequis" title="Lien direct et copie de Prérequis" translate=no>​</a></h2>
+<ul>
+<li class="">
+<p>Software House C•CURE 9000 (version 2.90, 3.0, 3.10)</p>
+</li>
+<li class="">
+<p>Suprema BioStar 2 (version 2.9.0 ou ultérieure)</p>
+</li>
+</ul>
+<div class="theme-admonition theme-admonition-info admonition_Gfwi alert alert--info"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Info</div><div class=admonitionContent_UjKb><p>Vous devez installer le serveur BioStar 2 et le serveur C•CURE 9000 sur la MÊME machine.</div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=considérations>Considérations<a href=#considérations class=hash-link aria-label="Lien direct et copie de Considérations" title="Lien direct et copie de Considérations" translate=no>​</a></h2>
+<ul>
+<li class="">
+<p>Pour obtenir des instructions spécifiques sur l’installation et la configuration de C•CURE 9000 ou de BioStar 2, veuillez vous reporter au manuel d’installation de chacune de ces plateformes.</p>
+</li>
+<li class="">
+<p>Si vous utilisez MS SQL 2014 Express (une version plus récente est préférable), installez le Service Pack 2 en vous reportant à la page web suivante.</p>
+<blockquote>
+<p><a href="https://www.microsoft.com/en-us/download/details.aspx?id=53168" target=_blank rel="noopener noreferrer" class="">https://www.microsoft.com/en-us/download/details.aspx?id=53168</a></p>
+</blockquote>
+</li>
+<li class="">
+<p>Veuillez garder à l’esprit qu’en raison de considérations de sécurité, cette intégration ne prend pas en charge HTTP, uniquement HTTPS (via TLS 1.2) ; assurez-vous donc que votre BioStar 2 est configuré pour n’utiliser que HTTPS.</p>
+</li>
+<li class="">
+<p>Les valeurs par défaut des ports utilisés sont les suivantes. Si un autre programme utilise le même port, les prérequis ou cette intégration peuvent ne pas fonctionner correctement.</p>
+<ul>
+<li class="">
+<p>Intégration Suprema - C•CURE</p>
+<div class="overflow-x cols3--20-20-60"><table><thead><tr><th style=text-align:center>Type<th style=text-align:center>Port<th>Description<tbody><tr><td style=text-align:center>Port<td style=text-align:center>7733<td>HTTPS via TLS 1.2<tr><td style=text-align:center>Port<td style=text-align:center>51211<td>Appareils Suprema</table></div>
+</li>
+<li class="">
+<p>Service back-end de Suprema BioStar 2</p>
+<div class="overflow-x cols3--20-20-60"><table><thead><tr><th style=text-align:center>Type<th style=text-align:center>Port<th>Description<tbody><tr><td style=text-align:center>Port<td style=text-align:center>443<td>HTTPS sur TLS 1.2<tr><td style=text-align:center>Port<td style=text-align:center>3312<td>Lorsque le schéma MariaDB est utilisé.<tr><td style=text-align:center>Port<td style=text-align:center>9002<td>WebSocket</table></div>
+</li>
+<li class="">
+<p>C•CURE 9000 v2.9 ou v3.0</p>
+<div class="overflow-x cols3--20-20-60"><table><thead><tr><th style=text-align:center>Type<th style=text-align:center>Port<th>Description<tbody><tr><td style=text-align:center>Port<td style=text-align:center>161<td>Pour collecter et organiser des informations sur les appareils.<tr><td style=text-align:center>Port<td style=text-align:center>2901/2<td>Port d’écoute GCM iSTAR Ultra G2 pour une connexion chiffrée SSL IP-ACM2 avec certificat/clé par défaut.<tr><td style=text-align:center>Port<td style=text-align:center>28014<td>Port de livraison des certificats signés TLS 1.3. iSTAR Ultra G2 ouvre le port. L’hôte fournit les certificats signés.</table></div>
+</li>
+<li class="">
+<p>Microsoft SQL Server</p>
+<div class="overflow-x cols3--20-20-60"><table><thead><tr><th style=text-align:center>Type<th style=text-align:center>Port<th>Description<tbody><tr><td style=text-align:center>Port<td style=text-align:center>1433<td>Ou selon la configuration.</table></div>
+</li>
+</ul>
+</li>
+<li class="">
+<p>Les données sont transférées sous TLS 1.2 avec des certificats privés. Les données sensibles (utilisateurs, mots de passe, configurations), en plus du chiffrement au niveau de la couche de transport, sont stockées chiffrées.</p>
+</li>
+<li class="">
+<p>Avant le démarrage de l’installation, veuillez vous ASSURER que MS SQL est configuré pour :</p>
+<ul>
+<li class="">
+<p>Autoriser les connexions IP sur le port souhaité (1433 par défaut), depuis l’adresse IP souhaitée (es), comme illustré dans les images suivantes.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/tcp-ip-properties1.png width=705 height=445 /></p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/tcp-ip-properties2.png width=524 height=452 /></p>
+</li>
+</ul>
+<div class="theme-admonition theme-admonition-info admonition_Gfwi alert alert--info"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Info</div><div class=admonitionContent_UjKb><p>Un redémarrage du PC peut être nécessaire pour que les nouveaux paramètres prennent effet dans MS SQL.</div></div>
+</li>
+<li class="">
+<p>Autoriser l’authentification SQL :</p>
+<ul>
+<li class="">
+<p>Dans SQL Server Management Studio : Object Explorer, faites un clic droit sur <strong>Server</strong> → <strong>Properties</strong> → <strong>Security</strong> → sélectionnez <strong>SQL Server and Windows Authentication mode</strong> → <strong>Apply</strong>.</p>
+<div class=grid-container><p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/allow-sql-authentication1.png width=232 height=471 /><p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/allow-sql-authentication2.png width=457 height=294 /></div>
+</li>
+<li class="">
+<p>L’authentification Windows et l’authentification SQL (locale et basée sur un domaine) sont prises en charge pour cette intégration.</p>
+</li>
+<li class="">
+<p>Pour l’authentification Windows, veuillez noter que le compte utilisateur Windows actuel (sur lequel l’intégration a été installée) doit disposer des droits d’accès aux bases de données C•CURE, que l’utilisateur soit local ou de domaine. Sinon, le CT d’intégration ne pourra pas se connecter.</p>
+</li>
+<li class="">
+<p>Veuillez tenir compte des configurations spécifiques de la base de données lors d’une intégration avec Active Directory. En cas de problème de connexion à la base de données, veuillez ouvrir un ticket afin de demander l’assistance technique.</p>
+</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=procédure-dinstallation>Procédure d’installation<a href=#procédure-dinstallation class=hash-link aria-label="Lien direct et copie de Procédure d’installation" title="Lien direct et copie de Procédure d’installation" translate=no>​</a></h2>
+<p>La précédente version BASIC de cette intégration n’est plus prise en charge. Actuellement, seule la version ADVANCED est prise en charge ; un programme d’installation spécifique vous sera fourni selon la version d’intégration avec laquelle vous souhaitez travailler.</p>
+<p>Ce guide concerne la version ADVANCED.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=installer-lintégration-serveur>Installer l’intégration serveur<a href=#installer-lintégration-serveur class=hash-link aria-label="Lien direct et copie de Installer l’intégration serveur" title="Lien direct et copie de Installer l’intégration serveur" translate=no>​</a></h3>
+<div class="theme-admonition theme-admonition-info admonition_Gfwi alert alert--info"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Info</div><div class=admonitionContent_UjKb><p>Les services CrossFire peuvent être complètement arrêtés avant de commencer cette installation, puis redémarrés une fois celle-ci terminée.</div></div>
+<ol>
+<li class="">
+<p>Double-cliquez sur le programme d’installation (Suprema-CCURE_Integration-v2.x.exe).</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/install-server1.png width=400 height=auto /></p>
+</li>
+<li class="">
+<p>Tout d’abord, choisissez la version que vous allez installer :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/install-server2.png width=400 height=auto /></p>
+</li>
+<li class="">
+<p>Cochez l’option <strong>Server</strong>, puis cliquez sur <strong>Install</strong> ; cela vous permettra de lancer le processus d’installation de l’intégration serveur.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/install-server3.png width=400 height=auto /></p>
+<div class="theme-admonition theme-admonition-info admonition_Gfwi alert alert--info"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Info</div><div class=admonitionContent_UjKb><p>Comme il s’agit d’un installateur stub, vous devez savoir qu’une connexion Internet permanente DOIT être disponible.</div></div>
+</li>
+<li class="">
+<p>Une fois le téléchargement terminé, l’écran suivant s’affiche. Sélectionnez une langue, puis cliquez sur <strong>OK</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/install-server4.png width=350 height=auto /></p>
+</li>
+<li class="">
+<p>L’assistant vous guidera tout au long du processus d’installation.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/install-server5.png width=496 height=384 /></p>
+</li>
+<li class="">
+<p>Pour poursuivre l’installation, acceptez le contrat de licence, puis cliquez sur <strong>Next</strong>.</p>
+</li>
+<li class="">
+<p>Vous verrez le programme d’installation exécuter le processus d’installation.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/install-server6.png width=496 height=384 /></p>
+</li>
+<li class="">
+<p>L’installateur de l’intégration peut afficher quelques fenêtres CMD tout en affichant le message d’installation :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/install-server7.png width=496 height=386 /></p>
+</li>
+<li class="">
+<p>Une fois l’installation terminée, l’écran de configuration s’affiche.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/install-server8.png width=496 height=384 /></p>
+</li>
+<li class="">
+<p>Un redémarrage du système peut être nécessaire après l’installation.</p>
+</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=installer-lintégration-client>Installer l’intégration client<a href=#installer-lintégration-client class=hash-link aria-label="Lien direct et copie de Installer l’intégration client" title="Lien direct et copie de Installer l’intégration client" translate=no>​</a></h3>
+<div class="theme-admonition theme-admonition-info admonition_Gfwi alert alert--info"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Info</div><div class=admonitionContent_UjKb><p>Toutes les instances d’Administrator Workstation et de Monitoring Station doivent être fermées avant de commencer cette installation.</div></div>
+<ol>
+<li class="">
+<p>Double-cliquez sur le programme d’installation (Suprema-CCURE_Integration-v2.x.exe).</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/install-server1.png width=400 height=auto /></p>
+</li>
+<li class="">
+<p>Tout d’abord, choisissez la version que vous allez installer :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/install-server2.png width=400 height=auto /></p>
+</li>
+<li class="">
+<p>Cochez l’option <strong>Client</strong>, puis cliquez sur Install ; vous pourrez ainsi démarrer le processus d’installation de l’intégration client.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/install-client3.png width=400 height=auto /></p>
+<div class="theme-admonition theme-admonition-info admonition_Gfwi alert alert--info"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Info</div><div class=admonitionContent_UjKb><p>Comme il s’agit d’un installateur stub, vous devez savoir qu’une connexion Internet permanente DOIT être disponible.</div></div>
+</li>
+<li class="">
+<p>Une fois le téléchargement terminé, l’écran suivant s’affiche. Sélectionnez une langue, puis cliquez sur <strong>OK</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/install-server4.png width=350 height=auto /></p>
+</li>
+<li class="">
+<p>L’assistant vous guidera tout au long du processus d’installation.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/install-client5.png width=496 height=384 /></p>
+</li>
+<li class="">
+<p>Pour poursuivre l’installation, acceptez le contrat de licence, puis cliquez sur <strong>Next</strong>.</p>
+</li>
+<li class="">
+<p>L’installateur de l’intégration peut afficher quelques fenêtres CMD tout en affichant le message d’installation :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/install-server7.png width=496 height=386 /></p>
+</li>
+<li class="">
+<p>Fermez la fenêtre une fois l’installation terminée.</p>
+</li>
+</ol>
+<div class="theme-admonition theme-admonition-info admonition_Gfwi alert alert--info"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Info</div><div class=admonitionContent_UjKb><ul>
+<li class="">
+<p>Vous DEVEZ vous assurer que le PC dispose d’un accès Internet tout au long de l’installation.</p>
+</li>
+<li class="">
+<p>Assurez-vous de désactiver l’antivirus pendant l’installation, car il bloque parfois le processus d’installation.</p>
+</li>
+<li class="">
+<p>Le programme d’installation du serveur d’intégration Suprema - C•CURE doit être installé sur le même PC que le serveur C•CURE et le serveur BioStar 2.</p>
+</li>
+</ul></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=connexion>Connexion<a href=#connexion class=hash-link aria-label="Lien direct et copie de Connexion" title="Lien direct et copie de Connexion" translate=no>​</a></h2>
+<p>Le Suprema - C•CURE Integration Configuration Tool est un outil web auquel vous pouvez accéder depuis n’importe où sur votre réseau, tant que vous avez accès à la machine sur laquelle il a été installé.</p>
+<p>Via cet outil de configuration, vous pouvez ajuster de nombreux paramètres de l’intégration.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=premier-démarrage>Premier démarrage<a href=#premier-démarrage class=hash-link aria-label="Lien direct et copie de Premier démarrage" title="Lien direct et copie de Premier démarrage" translate=no>​</a></h2>
+<ol>
+<li class="">
+<p>Lancez votre navigateur web.</p>
+<p>Nous recommandons les navigateurs Brave Browser, Microsoft Edge ou Google Chrome.</p>
+</li>
+<li class="">
+<p>Le Suprema - C•CURE Integration Configuration Tool est accessible via :</p>
+<blockquote>
+<p>https://BioStar 2_server_IP_or_Domain_Name<!-- -->:PORT<!-- -->/modules/SupremaCCURE/index.html</p>
+</blockquote>
+<p>Le PORT doit être identique à celui de la configuration du serveur BioStar 2. Vous pouvez trouver le port approprié en vérifiant l’application <strong>BioStar 2 Settings</strong> dans le menu Démarrer du PC sur lequel vous avez installé à la fois le serveur C•CURE 9000 et le serveur BioStar 2.</p>
+<blockquote>
+<p><a href=https://127.0.0.1:443/modules/SupremaCCURE/index.html target=_blank rel="noopener noreferrer" class="">https://127.0.0.1:443/modules/SupremaCCURE/index.html</a></p>
+</blockquote>
+<div class="theme-admonition theme-admonition-info admonition_Gfwi alert alert--info"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Info</div><div class=admonitionContent_UjKb><p>Vous avez des difficultés à trouver l’adresse IP ou le nom de domaine ? Veuillez vous reporter à la section Dépannage.</div></div>
+</li>
+<li class="">
+<p>Vous devez vous connecter avec les identifiants de l’administrateur Suprema ; l’ID du compte administrateur est <em>admin</em> et le mot de passe est celui que vous avez configuré lors de l’installation du serveur BioStar 2.</p>
+</li>
+<li class="">
+<p>Lors de votre première connexion, vous pouvez voir l’avertissement « <em>Not secure</em> » à l’écran ; cela est dû à l’utilisation de certificats privés (auto-signés). Veuillez cliquer sur <strong>OK</strong> et vous verrez l’écran de connexion suivant.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/first-run1.png width=400 height=auto /></p>
+<p>Si, juste après l’affichage de l’écran précédent, l’avis suivant apparaît :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/first-run2.png width=400 height=auto /></p>
+<p>Veuillez consulter la section de dépannage : que faire lorsque l’avis <strong>Service Not running</strong> s’affiche dans l’Integration CT.</p>
+</li>
+<li class="">
+<p>Lors du premier démarrage, ou lorsque vous ne disposez pas d’une licence valide dans le système, vous verrez l’avis suivant s’afficher à l’écran :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/first-run3.png width=400 height=auto /></p>
+</li>
+<li class="">
+<p>L’outil de configuration de l’intégration affichera un message d’avertissement indiquant que vous devez aller dans <strong>System Settings</strong>.</p>
+</li>
+<li class="">
+<p>Une fois dans <strong>System Settings</strong>, vous pourrez activer vos licence(s).</p>
+</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=menu-principal>Menu principal<a href=#menu-principal class=hash-link aria-label="Lien direct et copie de Menu principal" title="Lien direct et copie de Menu principal" translate=no>​</a></h2>
+<p>Le menu suivant s’affichera :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/main-menu.png width=600 height=auto /></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=ajout-dappareils>Ajout d’appareils<a href=#ajout-dappareils class=hash-link aria-label="Lien direct et copie de Ajout d’appareils" title="Lien direct et copie de Ajout d’appareils" translate=no>​</a></h3>
+<p>Après avoir effectué les connexions physiques entre votre contrôleur iStar et les appareils Suprema, vous pouvez ajouter les appareils à la plateforme à l’aide du menu ADD DEVICES de l’outil de configuration de l’intégration Suprema - C•CURE.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/main-ico-devices.png width=140 height=auto /></p>
+<p>Permet d’ajouter ou de supprimer de nouveaux appareils dans le système. Une fois sélectionné, cliquez sur le bouton <strong>Add/Update</strong>. Les appareils actuellement ajoutés apparaîtront dans la colonne de gauche (le cas échéant).</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/adding-devices1.png width=400 height=auto /></p>
+<p>Juste à côté de l’icône de l’appareil, vous verrez l’état de l’appareil : en vert, l’appareil est en ligne et fonctionne correctement ; en rouge, l’appareil n’est pas en ligne.</p>
+<p>Vous verrez également le Device ID, le modèle spécifique et le nom sous lequel il a été enregistré.</p>
+<p>Si vous souhaitez ajouter d’autres appareils, vous pouvez vous référer à la colonne à droite de votre écran :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/adding-devices2.png width=400 height=auto /></p>
+<p>Après avoir cliqué sur le bouton <strong>Search</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/adding-devices3.png width=400 height=auto /></p>
+<p>Les résultats peuvent s’afficher comme illustré dans l’image suivante.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/adding-devices4.png width=500 height=auto /></p>
+<p>Veuillez sélectionner les appareils que vous souhaitez ajouter à la plateforme, puis cliquez sur le bouton <strong>Add Devices</strong> pour effectuer l’action.</p>
+<p>Désormais, le Normal Search effectuera une recherche UDP des appareils Suprema sur votre réseau, tandis que l’Advanced Search :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/adding-devices5.png width=400 height=auto /></p>
+<p>Effectuera une recherche TCP vers une paire spécifique d’adresse IP et de port, afin de localiser un appareil à la fois.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/adding-devices3.png width=400 height=auto /></p>
+<p>Les résultats s’afficheront à l’écran.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/adding-devices6.png width=400 height=auto /></p>
+<p>De la même manière que dans le cas précédent avec le Normal Search, une fois que vous avez sélectionné au moins un appareil, le bouton <strong>Add Devices</strong> s’activera et vous permettra d’effectuer l’action.</p>
+<p>Après avoir ajouté au moins un appareil, et à condition que les appareils ajoutés soient correctement configurés avec le panneau iStar, vous pourrez ajouter des données biométriques aux utilisateurs depuis C•CURE 9000 v2.90, v3.0, v3.10.</p>
+<div class="theme-admonition theme-admonition-info admonition_Gfwi alert alert--info"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Info</div><div class=admonitionContent_UjKb><ul>
+<li class="">
+<p>Veuillez noter que vos appareils Suprema doivent être correctement licenciés avant de les ajouter à l’intégration. S’ils ne sont pas sous licence, vous ne pourrez pas les ajouter ni travailler avec eux.</p>
+</li>
+<li class="">
+<p>Si vous avez des questions concernant les licences d’appareils, veuillez vous reporter à la section QnA à la fin de ce document.</p>
+</li>
+</ul></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=opérations-en-masse-avec-lintégration-suprema---ccure>Opérations en masse avec l’intégration Suprema - C•CURE<a href=#opérations-en-masse-avec-lintégration-suprema---ccure class=hash-link aria-label="Lien direct et copie de Opérations en masse avec l’intégration Suprema - C•CURE" title="Lien direct et copie de Opérations en masse avec l’intégration Suprema - C•CURE" translate=no>​</a></h2>
+<p>Ces opérations sont disponibles pour vous simplifier la tâche et vous permettre de démarrer avec l’intégration si vous disposez d’un système comportant déjà un certain nombre d’utilisateurs et d’identifiants dans C•CURE.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=synchronisation-des-utilisateurs>Synchronisation des utilisateurs<a href=#synchronisation-des-utilisateurs class=hash-link aria-label="Lien direct et copie de Synchronisation des utilisateurs" title="Lien direct et copie de Synchronisation des utilisateurs" translate=no>​</a></h3>
+<p>Le menu <em>Users</em> est disponible dans le menu principal de l’outil de configuration de l’intégration :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/main-ico-users.png width=140 height=auto /></p>
+<p>Vous pouvez utiliser cette fonctionnalité pour synchroniser en lot tous les utilisateurs de CCURE 9000 vers les appareils Suprema ; une fois que vous cliquez sur le menu, vous verrez ce qui suit :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/users-sync1.png width=800 height=auto /></p>
+<p>Les options disponibles :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/users-sync-select-all.png width=113 height=80 class=none /></p>
+<p>Cela vous permettra de sélectionner TOUS les utilisateurs ou, si vous cliquez sur le bouton bascule <strong>All</strong>, il passera à :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/users-sync-select-page.png width=129 height=80 class=none /></p>
+<p>Autrement dit, pour sélectionner tous les utilisateurs de la page <em>actuelle</em> ; cela dépendra du fait que vous avez configuré l’interface pour afficher 10, 25, 50 ou 100 entrées à la fois, comme indiqué dans l’image suivante :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/users-sync2.png width=163 height=128 /></p>
+<p>Quelle que soit l’option sélectionnée, une fois que vous cliquez sur le bouton <strong>Select</strong>, les enregistrements d’utilisateurs seront automatiquement sélectionnés, et <strong>Selected User records</strong> indiquera automatiquement combien d’utilisateurs ont déjà été sélectionnés :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/users-sync3.png width=199 height=32 /></p>
+<p>Après avoir sélectionné le nombre d’utilisateurs que vous souhaitez synchroniser en masse, cliquez sur le bouton <img loading=lazy decoding=async src=/docs/img/menus/ico-sync.png width=79 height=38 class=ico /> ; l’avis suivant s’affichera.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/users-sync4.png width=400 height=auto /></p>
+<p>Une fois le processus terminé, vous verrez un avis du type :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/users-sync5.png width=400 height=auto /></p>
+<p>Il vous communiquera les résultats de l’opération, en affichant également le nombre d’utilisateurs traités avec succès ; et, en cas d’erreur pour certains utilisateurs, le rapport vous permettra aussi de télécharger une liste des utilisateurs en erreur afin de faciliter le dépannage.</p>
+<p>Les options suivantes :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/users-sync6.png width=475 height=91 class=none /></p>
+<p>La première option, comme son nom l’indique, vous permet d’effectuer une segmentation automatique des utilisateurs en fonction des autorisations C•CURE ; lorsque vous cliquez pour activer l’option, l’avis suivant s’affichera :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/users-sync7.png width=400 height=auto /></p>
+<p>Un guide est inclus via le lien <span class=cmd>ce GUIDE de configuration</span> fourni. Par conséquent, veillez à lire attentivement ce guide avant d’appliquer cette modification au processus de synchronisation des utilisateurs vers les appareils.</p>
+<p>La deuxième option, comme partiellement abordée dans la section précédente, vous permettra d’utiliser les images du personnel C•CURE pour le pré-enrôlement d’identifiants faciaux.</p>
+<p>Dans ce menu, l’option s’activera et vous permettra d’exécuter cette fonctionnalité à la demande.</p>
+<p>Ensuite, suivez la même procédure expliquée précédemment pour sélectionner les utilisateurs que vous souhaitez inclure dans le processus, puis cliquez sur le bouton <img loading=lazy decoding=async src=/docs/img/menus/ico-facial-pre-enrollment.png width=191 height=38 class=ico /> ; veuillez noter que seuls les utilisateurs ayant une image de profil dans C•CURE seront traités.</p>
+<p>L’avis suivant s’affichera en vous demandant de confirmer avant de continuer :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/users-sync8.png width=400 height=auto /></p>
+<p>Comme pour la fonctionnalité précédente, ce processus se terminera par un rapport :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/users-sync9.png width=400 height=auto /></p>
+<div class="theme-admonition theme-admonition-info admonition_Gfwi alert alert--info"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Info</div><div class=admonitionContent_UjKb><p>Veuillez garder à l’esprit qu’avant de lancer cette option, vous devez synchroniser les utilisateurs. Sauf si vous êtes certain que les utilisateurs sélectionnés ont déjà été synchronisés vers les appareils Suprema.</div></div>
+<p>L’interface graphique vous indiquera combien d’utilisateurs ont été récupérés depuis CCURE, par exemple :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/users-sync10.png width=196 height=37 /></p>
+<p>Veuillez garder à l’esprit que le nombre affiché ici peut différer du nombre d’utilisateurs affiché dans C•CURE, car l’intégration ne récupérera que les utilisateurs qui sont :</p>
+<ul>
+<li class="">
+<p>Non désactivé.</p>
+</li>
+<li class="">
+<p>Avoir au moins <strong>UN</strong> identifiant actif, c.-à-d. un identifiant dont le statut n’est pas défini sur perdu, expiré, désactivé, révoqué, etc.</p>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=pré-enrôlement>Pré-enrôlement<a href=#pré-enrôlement class=hash-link aria-label="Lien direct et copie de Pré-enrôlement" title="Lien direct et copie de Pré-enrôlement" translate=no>​</a></h3>
+<p>Le menu <em>Pre-Enrollment</em> est disponible dans l’Integration Configuration Tool :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/main-ico-pre-enrollment.png width=140 height=auto /></p>
+<p>Les données affichées dans cette boîte de dialogue vous permettent de sélectionner des utilisateurs et de leur envoyer un e-mail, individuellement ou en masse, afin d’activer le pré-enrôlement de la biométrie faciale depuis leurs appareils mobiles.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/user-available-pre-enrollment1.png width=800 height=auto /></p>
+<p>Veuillez noter que, même si vous sélectionnez un utilisateur, si le ou les utilisateur(s) sélectionnés n’ont pas d’adresse e-mail déjà définie dans leur profil, ils ne seront pas inclus dans le processus.</p>
+<p>Cette fonctionnalité vérifie également que tous les paramètres prérequis nécessaires ont déjà été configurés ; si ce n’est pas le cas, elle affiche une fenêtre de retour d’information indiquant ce qu’il reste à configurer avant d’envoyer les liens de pré-enrôlement, par exemple :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/user-available-pre-enrollment2.png width=400 height=auto /></p>
+<p>Grâce à ce retour, vous pouvez vous rendre au paramètre concerné et corriger votre configuration. Une fois cela fait, vous pouvez sélectionner de nouveau le bouton <img loading=lazy decoding=async src=/docs/img/menus/ico-send-pre-enrollment-link.png width=188 height=31 class=ico /> et le processus se déroulera correctement.</p>
+<p>Une fois le processus terminé, vous pourrez recevoir un e-mail similaire à celui présenté ci-dessous :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/user-available-pre-enrollment3.png width=560 height=522 /></p>
+<p>Vous devez suivre les instructions fournies à l’URL indiquée dans le message e-mail ; une fois l’opération terminée, votre identifiant facial pré-enrôlé sera prêt dès la première fois que vous vous présenterez devant un appareil Suprema pris en charge.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=autres-paramètres-disponibles-pour-la-configuration>Autres paramètres disponibles pour la configuration<a href=#autres-paramètres-disponibles-pour-la-configuration class=hash-link aria-label="Lien direct et copie de Autres paramètres disponibles pour la configuration" title="Lien direct et copie de Autres paramètres disponibles pour la configuration" translate=no>​</a></h2>
+<p>Après avoir cliqué sur le menu Configuration :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/main-ico-configuration.png width=140 height=auto /></p>
+<p>Les paramètres suivants s’affichent :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/configuration-main.png width=600 height=auto /></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=formats-des-cartes>Formats des cartes<a href=#formats-des-cartes class=hash-link aria-label="Lien direct et copie de Formats des cartes" title="Lien direct et copie de Formats des cartes" translate=no>​</a></h3>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/card-format.png width=500 height=auto /></p>
+<ul>
+<li class="">
+<p>Permet de configurer un Facility Code global.</p>
+</li>
+<li class="">
+<p>Sélectionnez et définissez les formats Wiegand afin de configurer l’interface entre le panneau iStar et les appareils Suprema.</p>
+</li>
+<li class="">
+<p>Veuillez noter que si votre site possède plus d’un Facility Code, chacune des cartes sous l’onglet Credentials dans la Personnel View DOIT avoir son propre Facility Code. Dans le cas contraire, la synchronisation peut se comporter de manière inattendue.</p>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=cloud>Cloud<a href=#cloud class=hash-link aria-label="Lien direct et copie de Cloud" title="Lien direct et copie de Cloud" translate=no>​</a></h3>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/cloud1.png width=600 height=auto /></p>
+<p>Permet de valider une licence Suprema AC afin de pouvoir utiliser les fonctionnalités de Suprema Cloud.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/cloud2.png width=600 height=auto /></p>
+<p>Une fois la licence validée, vous pourrez configurer un nom de sous-domaine pour votre serveur.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=smtp>SMTP<a href=#smtp class=hash-link aria-label="Lien direct et copie de SMTP" title="Lien direct et copie de SMTP" translate=no>​</a></h3>
+<p>Vous permet de configurer l’accès SMTP pour votre serveur afin d’utiliser la fonctionnalité de pré-enrôlement (individuelle et en masse).</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/smtp1.png width=600 height=auto /></p>
+<p>Elle vous permet également de personnaliser l’e-mail qui sera envoyé à vos clients ou utilisateurs.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/smtp2.png width=600 height=auto /></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=enrôlement-et-privilèges>Enrôlement et privilèges<a href=#enrôlement-et-privilèges class=hash-link aria-label="Lien direct et copie de Enrôlement et privilèges" title="Lien direct et copie de Enrôlement et privilèges" translate=no>​</a></h3>
+<p>Ce menu vous permet de créer des filtres pour les appareils d’enrôlement disponibles pour des opérateurs spécifiques, selon les privilèges qui leur sont attribués.</p>
+<p>Par conséquent, si l’opérateur connecté à C•CURE ne dispose d’aucun privilège requis pour l’enrôlement biométrique, aucun appareil ne s’affichera comme disponible pour enrôler les données biométriques des utilisateurs.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/enrollment-privileges.png width=800 height=auto /></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=qr-visiteur>QR visiteur<a href=#qr-visiteur class=hash-link aria-label="Lien direct et copie de QR visiteur" title="Lien direct et copie de QR visiteur" translate=no>​</a></h3>
+<p>Ce menu vous permet d’utiliser le QR visiteur C•CURE comme identifiant de contrôle d’accès. Autrement dit, lorsque vous créez un utilisateur visiteur dans C•CURE Portal et envoyez le QR visiteur pour chaque visite que vous prévoyez d’accueillir sur votre site, cette intégration se chargera de générer les identifiants appropriés avec la durée de validité exacte que vous avez sélectionnée pour la période de visite.</p>
+<div class="theme-admonition theme-admonition-info admonition_Gfwi alert alert--info"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Info</div><div class=admonitionContent_UjKb><p>Les appareils Suprema nécessitent une validation de licence pour activer cette fonctionnalité.</div></div>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/visitor-qr.png width=800 height=auto /></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=paramètres-système>Paramètres système<a href=#paramètres-système class=hash-link aria-label="Lien direct et copie de Paramètres système" title="Lien direct et copie de Paramètres système" translate=no>​</a></h3>
+<p>Vous disposez de deux options pour accéder aux paramètres système. La première, et la plus directe, consiste à aller dans le menu de la barre de navigation supérieure <img loading=lazy decoding=async src=/docs/img/menus/ico-system-settings.png width=134 height=24 class=ico />. La seconde consiste à accéder d’abord à Configuration depuis le menu principal :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/system-settings1.png width=500 height=auto class=none /></p>
+<p>Une fois dans les paramètres système, vous pouvez configurer ce qui suit :</p>
+<ul>
+<li class="">
+<p>Une licence valide.</p>
+</li>
+<li class="">
+<p>Les identifiants Suprema (nom d’utilisateur et mot de passe).</p>
+</li>
+<li class="">
+<p>Les identifiants de connexion C•CURE 9000.</p>
+</li>
+<li class="">
+<p>Autres paramètres.</p>
+</li>
+</ul>
+<p>Avant d’appliquer la licence, tous les paramètres seront désactivés jusqu’à ce que vous validiez la licence.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/system-settings2.png width=800 height=auto /></p>
+<p>Avec la licence <em>Advanced</em>, vous aurez la possibilité d’activer votre licence hors ligne. Si vous disposez d’une licence Basic, l’activation sera effectuée uniquement en ligne.</p>
+<p>Comme vous pouvez le voir sur l’image précédente, avec une licence Advanced vous disposerez également de la fonctionnalité de validation hors ligne des licences des appareils.</p>
+<p>Dans ce menu, vous verrez également :</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/system-settings3.png width=600 height=auto /></p>
+<p>Ce menu vous permet de valider ou d’activer d’autres types de licences serveur, comme dans le cas du <strong>Autoenrollment Kiosk</strong>, par exemple.</p>
+<p>Si vous effectuez une validation hors ligne de la licence serveur :</p>
+<ul>
+<li class="">
+<p>Vous devez d’abord saisir votre clé et le nom de la licence, puis cliquer sur le bouton <strong>Activate Offline</strong>.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/system-settings4.png width=400 height=auto /></p>
+</li>
+<li class="">
+<p>Suivez la première étape pour obtenir le fichier <code>*.req</code> et envoyez-le à votre représentant commercial.</p>
+</li>
+<li class="">
+<p>Une fois le fichier de licence reçu, vous pouvez passer à l’étape n° 2.</p>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id=après-lapplication-de-la-licence>Après l’application de la licence<a href=#après-lapplication-de-la-licence class=hash-link aria-label="Lien direct et copie de Après l’application de la licence" title="Lien direct et copie de Après l’application de la licence" translate=no>​</a></h4>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/applying-license.png width=400 height=auto /></p>
+<p>Après l’application de la licence, les autres paramètres seront activés.</p>
+<ul>
+<li class="">
+<p>Paramètres BioStar 2</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/applying-license-biostar2-settings.png width=400 height=auto /></p>
+<ul>
+<li class="">
+<p>Vous devez utiliser un compte de type administrateur pour que l’intégration fonctionne correctement.</p>
+</li>
+<li class="">
+<p>Après avoir saisi le compte administrateur et son mot de passe, cliquez sur <strong>Test Connection</strong>.</p>
+</li>
+<li class="">
+<p>Si la connexion réussit, le bouton <strong>Save Credentials</strong> se déverrouillera.</p>
+</li>
+<li class="">
+<p>Le bouton <strong>Edit</strong> vous permettra de modifier les identifiants si nécessaire.</p>
+</li>
+</ul>
+</li>
+<li class="">
+<p>Paramètres de C•CURE 9000</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/applying-license-ccure9000-settings.png width=400 height=auto /></p>
+<ul>
+<li class="">
+<p>Dans le champ d’hôte, vous devez saisir l’adresse IP ou le nom de domaine où la base de données est installée.</p>
+<blockquote>
+<p>Exemple : LOCALHOST\SQLSERVER</p>
+</blockquote>
+</li>
+<li class="">
+<p>Port de SQL Server.</p>
+</li>
+<li class="">
+<p>Authentification SQL ou authentification Windows.</p>
+</li>
+<li class="">
+<p>Utilisateur SQL et mot de passe pour l’authentification SQL utilisée.</p>
+</li>
+</ul>
+</li>
+<li class="">
+<p>GUI</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/applying-license-gui.png width=400 height=auto /></p>
+<ul>
+<li class="">
+<p>L’outil de configuration d’intégration est disponible en anglais et en espagnol.</p>
+</li>
+<li class="">
+<p>Le délai d’expiration de session correspond au temps avant la déconnexion automatique de la GUI (pour éviter tout accès non autorisé).</p>
+</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=kiosque-dauto-enrôlement>Kiosque d’auto-enrôlement<a href=#kiosque-dauto-enrôlement class=hash-link aria-label="Lien direct et copie de Kiosque d’auto-enrôlement" title="Lien direct et copie de Kiosque d’auto-enrôlement" translate=no>​</a></h3>
+<p>Une fois que vous avez activé une licence serveur pour cette fonctionnalité, le menu suivant apparaîtra dans le menu principal de l’intégration.</p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/autoenrollment-kiosk-main.png width=600 height=auto /></p>
+<p class=hasimg><img loading=lazy decoding=async src=/docs/img/integration/ccure/autoenrollment-kiosk.png width=787 height=254 /></p>
+<div class="theme-admonition theme-admonition-info admonition_Gfwi alert alert--info"><div class=admonitionHeading_f1Ed><span class=admonitionIcon_kpSf><svg viewBox="0 0 14 16"><path fill-rule=evenodd d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"/></svg></span>Info</div><div class=admonitionContent_UjKb><p>Les informations précédentes ne sont valables que pour une version Advanced de cette intégration.</div></div>
+<p>Pour plus d’informations sur l’utilisation du <strong>Autoenrollment Kiosk</strong>, veuillez vous référer au guide d’utilisation spécifique et au manuel d’installation qui s’y rapportent.</div><footer class="theme-doc-footer docusaurus-mt-lg"><div class=feedbackWidget_j3Il><div class=feedbackTitle_R9ld>Cette page vous a-t-elle été utile ?</div><div class=selectFeedback_eOBc><button class="feedbackButton_EJI6  " aria-label="Positive feedback: Good"><span class=icon_kAAf>😊</span><span>Utile.</span></button><button class="feedbackButton_EJI6  " aria-label="Negative feedback: Bad"><span class=icon_kAAf>😫</span><span>À améliorer.</span></button></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Pages de documentation"><a class="pagination-nav__link pagination-nav__link--prev" href=/docs/fr/integration/ccure/getting-started><div class=pagination-nav__sublabel>Précédent</div><div class=pagination-nav__label>Prise en main</div></a><a class="pagination-nav__link pagination-nav__link--next" href=/docs/fr/integration/ccure/enrolling-biometrics><div class=pagination-nav__sublabel>Suivant</div><div class=pagination-nav__label>Enrôlement biométrique depuis C•CURE 9000</div></a></nav></div></div><div class="col col--3"><div class=copyPageContainer__Oo3 style="position:sticky;top:calc(var(--ifm-navbar-height) + 1rem)" data-copy-page-button-container=""><button class=copyPageButton_s7x8 aria-expanded=false aria-haspopup=true data-copy-page-button-trigger=""><svg width=16 height=16 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><rect x=9 y=9 width=13 height=13 rx=2 ry=2 /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class=copyPageText_SGZL>Copy page</span><svg width=12 height=12 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 class=chevron_IXfU><polyline points="6,9 12,15 18,9"/></svg></button></div><div class="tableOfContents_pzBX thin-scrollbar"></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer"><div class="container container-fluid"><div class="footer__bottom text--left"><div class=margin-bottom--sm><img src=https://supremadocs.blob.core.windows.net/img/suprema-logo-bottom.svg alt="Suprema Sécurité et biométrie" class="footer__logo themedComponent_mlkZ themedComponent--light_NVdE" width=173px /><img src=https://supremadocs.blob.core.windows.net/img/suprema-logo-bottom.svg alt="Suprema Sécurité et biométrie" class="footer__logo themedComponent_mlkZ themedComponent--dark_xIcU" width=173px /></div></div><div class="footer__bottom sns--right"><ul class=sns__list><div class="footer__bottom sns--right"><ul class=sns__list><li><a href=https://www.linkedin.com/company/suprema-inc- target=_blank rel="noopener noreferrer"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAjCAYAAAAe2bNZAAAACXBIWXMAAAsTAAALEwEAmpwYAAAA70lEQVR42u3XPUoEQRCG4WdVTEw1M1UET2BiZKKRJ/AMgjChB5gjGAoGgtGaaayhgWBgZGAqg8Iu4g+OSQWLKP6wO7NIfVF30VS//RXVTXfqujYumjBGSpiESZh/CTP1k0VlWa5jH3fYwM1vNimKYqjObGMWS9hqu0zHqPGI01bLhAOcoY/biM1gOsZvePiQ93VUzlS4wDV2I7YX8QqXWEMX93iJtZujcOY7zX9SvkUcYRXnTbb2V3kmsdPGPXMYbizgaiC+0nSZqmj555ifYDnGc0070xsAgae/HDjfpoRJmGGpk5+4hEmYhEmYlvQO+74srj8PcOoAAAAASUVORK5CYII=" alt=LinkedIn /></a><li><a href=https://www.facebook.com/supremaglobal target=_blank rel="noopener noreferrer"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAjCAYAAAAe2bNZAAAACXBIWXMAAAsTAAALEwEAmpwYAAAArElEQVR42u2XOwrCQBCGv5UQy2DAJr3gLcRzeI8tbez2IJ4lt4mIViJrk2IZSCGYzYL/DwvzYOGDmdmHizFSilYUJMEIRjC/UvXthhCCDe2AM3AEOuAFPL337ewwRnugB5okVo8re5kuBmTRnjkY/wSsAZelZ4y2if0ArqVM0/u/RxuYenM0Jud0Ai9ZpiGxN6Z8t9ww7UT/3E1Ot7ZgBCMYAKfvrWAEI5iZ9QEdXBhIqJQhWAAAAABJRU5ErkJggg==" alt=Facebook /></a><li><a href=https://www.youtube.com/user/supremainc target=_blank rel="noopener noreferrer"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAjCAYAAAAe2bNZAAAACXBIWXMAAAsTAAALEwEAmpwYAAABIUlEQVR42u3XP0pDQRDH8U9EIdFCtFARbGJnobWVhwhoYeufA4g5xBNPIJ4g4iU8hIiipVgoahEVwWez1cO8vJgNpNgfbLM7DN+dmZ1ha3meGxdNGCMlmASTYBLMqDXZzyDLshqO0MIC6mhg9o/L/OANH/jEEy5x2m6386FhsIeTASI9FxY0sRkAz2KkaSdCBrZj1Uyzx/49HivCrMaCme+xf421EP78nz4GhpkuOXvFAbZwU2I3EwtmqoLNFTaQDfFQqhlVUB372B1pn8F3SXQaOMQxlvv4iALTDQ2uqHU8YLGijygwLz1gVgbIwHOsAr6NUFN3sWA6EWA6sdJ0Hgq4haXCkCwOyy6+wpB8D4PyIvjoq1r6NyWYBJNgEkyC4Rd70TD9XaltowAAAABJRU5ErkJggg==" alt=Youtube /></a><li><a href=https://www.instagram.com/official.suprema/ target=_blank rel="noopener noreferrer"><img src=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAjCAYAAAAe2bNZAAAACXBIWXMAAAsTAAALEwEAmpwYAAAClElEQVR42u1WQVLiQBR9/zelBRtzhMwNnBNMPIHMCcATjGwse0VYNdEFzAnQG+AJDCeQGwxHiCssNf+76ViRASXgzMLiVaUq0A15ef/91x/YYYcdviCoymbnXAggYuZARIJV+5g5y/N8RkRTa+3sU8k450IiGhFRVPVtVTVV1ZN1SNE6RIwxd6oaAJgAGItIVihQ3PvPr4oxcwCgCeAHgExEvn9EqPYRGWPMSFUDEelZa+OKwgyTJIkBdIloBOBoY2WccyEz/xGRibU2quItY8ydiEzPz8+PLi4ublU1EpFv76nzrjLMfOjrPl7x0AhAk4gOVPUewNhamwIIVTUgotD//gZA5K+rTcsUAgARZeUv4zgOGo3GQFXbrxITAcCvJEmG8/m8V6/XfxLRDABEJGNmeN9t5hkRCZgZzPyGzP7+/lBVWwCmAHpENMvz/JCZuwBOG41GcHZ2dvKXJ4iCrQxcvFm5NMzcAjCbz+dHcRwXa9PBYDB+enq6VdW2c+7alwwA1soarpySRE1PsFciAgDodDqZqvbK+6qANwixwJOZLlt/fn4uVDj452QKM9dqtfC9DgRw/z+UKdq8G8dxsNhl3sQr42BrAxctDgDW2jRJkmsArXq9fuec64nIlIhCY0zXZ8zvknmLo2E7MostXWBvb+/08fERAFrMPGJ+I/D1w8NDvCwiVDXbJmeWhlWn08kAtJ1zV0TU9Gmbqeq4rMiiMsaYrQ7K1P/ZMYDh4qJ/cLqG6Y9VdWUHrmVga+2MiFIiipIk6W4yvV1eXnb9ITnZeoTI8/zEzzNxv9+PiOimnMgL6RqWS6OqxyIS+Thof9qkx8xXflCqiomItD9l0ltC6hBA+NEM7NVLq8zAO+yww5fEC4LXWfVMU1ZGAAAAAElFTkSuQmCC width=35px alt=Instagram /></a></ul></div></ul><div class=dropdown><div><button class=dropdown-button>FAMILY SITE <!-- -->+</button></div></div></div></div><div class="container text--left"><div class=footer__copyright>Copyright © Suprema Inc. Tous droits réservés. | SUPREMA Co., Ltd. Numéro d’immatriculation de l’entreprise 431-87-00369</div></div></footer></div>
+<script>!function(){function e(){let e=navigator?.userAgent||"";return/Algolias+Crawler|AlgoliaWebCrawler|algoliasearch|jsdom/i.test(e)}if(console.log("=== Early Crawler Detection ==="),console.log("User Agent:",navigator?.userAgent||"unknown"),console.log("Is Crawler:",e()),e()){console.log("✓ Algolia Crawler detected - Skipping MSAL authentication"),console.log("Crawler can now access and index the content");return}function o(){if(void 0===window.msal){console.log("Waiting for MSAL library to load..."),setTimeout(o,100);return}console.log("MSAL library loaded successfully"),function(){console.log("MSAL Auth Plugin - Environment info:",{hostname:window.location.hostname,pathname:window.location.pathname,port:window.location.port,protocol:window.location.protocol,userAgent:navigator.userAgent});let e={auth:{clientId:"b6f96dc8-bf6f-40b7-9b85-fc996090bc67",authority:"https://login.microsoftonline.com/5303b6fd-d5c2-4a9e-b1cf-b03b0162bd4d",redirectUri:"https://supremainc.github.io/docs",postLogoutRedirectUri:"https://supremainc.github.io/docs",navigateToLoginRequestUrl:!0},cache:{cacheLocation:"localStorage"},system:{loggerOptions:{loggerCallback:(e,o,n)=>{if(!n)switch(e){case window.msal.LogLevel.Error:console.error(o);return;case window.msal.LogLevel.Info:console.info(o);return;case window.msal.LogLevel.Verbose:console.debug(o);return;case window.msal.LogLevel.Warning:console.warn(o);return}}}}},o={scopes:["User.Read"]};function n(){let n,t,r,i;if(n=navigator?.userAgent||"",/AlgoliaWebCrawler|Algolia Crawler|algoliasearch|jsdom|bot|crawler/i.test(n)&&(console.log("⚠️ Secondary crawler detection triggered"),1)||(console.log("Authentication enabled for regular users"),0))return;let l=(r=(t=window.navigator.userAgent).indexOf("MSIE "),i=t.indexOf("Trident/"),r>0||i>0?{isSupported:!1,reason:"Internet Explorer is not fully supported. Please use a modern browser."}:{isSupported:!0});if(!l.isSupported){document.body.innerHTML=`
+                                                <div style="
+                                                    display: flex;
+                                                    flex-direction: column;
+                                                    justify-content: center;
+                                                    align-items: center;
+                                                    height: 100vh;
+                                                    background-color: #333;
+                                                    color: #fff;
+                                                    font-family: Arial, sans-serif;
+                                                    text-align: center;
+                                                    padding: 20px;
+                                                ">
+                                                    <h2>브라우저 호환성 알림</h2>
+                                                    <p>${l.reason}</p>
+                                                    <p>Chrome, Firefox, Safari, 또는 Edge 브라우저를 사용해주세요.</p>
+                                                </div>
+                                            `;return}let c=new window.msal.PublicClientApplication(e);function a(){let e,o=c.getAllAccounts();o&&0!==o.length?1===o.length?(c.setActiveAccount(o[0]),console.log("User authenticated:",o[0].username)):(console.warn("Multiple accounts detected. Using first account."),c.setActiveAccount(o[0])):(e=`
+                                                <div style="
+                                                    display: flex;
+                                                    flex-direction: column;
+                                                    justify-content: center;
+                                                    align-items: center;
+                                                    height: 100vh;
+                                                    background-color: #333;
+                                                    color: #fff;
+                                                    font-family: Arial, sans-serif;
+                                                ">
+                                                    <div style="
+                                                        background-color: #A32343;
+                                                        color: #fff;
+                                                        padding: 15px 30px;
+                                                        border-radius: 5px;
+                                                        cursor: pointer;
+                                                        font-weight: bold;
+                                                        border: none;
+                                                        font-size: 16px;
+                                                    " onclick="signIn()">
+                                                        Sign in with your Microsoft account
+                                                    </div>
+                                                </div>
+                                            `,document.body.innerHTML=e)}function s(e){null!==e?(c.setActiveAccount(e.account),console.log("Authentication successful:",e.account.username),window.location.reload()):a()}c.initialize().then(()=>{c.handleRedirectPromise().then(s).catch(e=>{console.error("Redirect handling error:",e)}),a()}).catch(e=>{console.error("MSAL initialization error:",e)}),window.signIn=function(){c.loginPopup(o).then(s).catch(function(e){console.error("Login error:",e),("popup_window_error"===e.errorCode||"empty_window_error"===e.errorCode)&&c.loginRedirect(o)})}}"loading"===document.readyState?document.addEventListener("DOMContentLoaded",n):n()}()}console.log("✓ Regular user detected - Proceed with MSAL authentication"),"loading"===document.readyState?document.addEventListener("DOMContentLoaded",o):o()}()</script></body>
