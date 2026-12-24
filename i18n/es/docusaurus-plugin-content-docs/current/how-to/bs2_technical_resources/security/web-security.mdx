@@ -1,0 +1,167 @@
+# BioStar 2 y la seguridad web
+
+La seguridad web es crucial en el mundo moderno porque el 70% de todos los ciberataques se realizan a través de la web. Dado que la web se caracteriza por su fácil acceso, también es propensa a quedar expuesta a vulnerabilidades. Por lo tanto, los ataques a través de sitios web no son algo que el administrador pueda prevenir solo con una planificación cuidadosa y medidas de seguridad estrictas.
+
+Este artículo explica las diferencias entre los dos protocolos de seguridad (HTTP y HTTPS) que utiliza BioStar 2, una plataforma de seguridad basada en la web, y explica por qué se debe utilizar HTTPS.
+
+## HTTP
+
+HTTP es el acrónimo de Hypertext Transfer Protocol. Se utiliza para enviar y recibir documentos HTML (Hypertext Markup Language). Es un protocolo que envía datos entre el cliente web (usuario) y el servidor web (proveedor del servicio) a través de un navegador web. Normalmente utiliza el método TCP/UDP y el puerto 80.
+
+HTTP no mantiene su propio estado de conexión, por lo que el intercambio de datos se realiza mediante **REQUEST** y **RESPONSE**. Si este paso no existe, el servidor web no puede saber qué página está solicitando el navegador web, y el navegador web no puede saber qué página está transmitiendo el servidor web.
+
+HTTP ejecuta **REQUEST** y **RESPONSE** con texto sin cifrar, por lo que es más rápido que HTTPS; sin embargo, si alguien intercepta los datos y los lee, puede ver el contenido de la página que el cliente está visualizando.
+
+## HTTPS
+
+HTTPS es el acrónimo de Hypertext Transfer Protocol over Secure Socket Layer y es una forma de HTTP con seguridad mejorada. Cuando se usa HTTPS, todos los datos de **REQUEST** y **RESPONSE** se cifran antes de enviarse a la red. Esta capa de cifrado está compuesta por SSL (Secure Socket Layer) o TLS (Transport Layer Security). HTTPS puede ser más lento que HTTP porque cifra los datos que se comunican, pero ofrece una seguridad superior.
+
+<Image src='/img/how-to/httpandhttps.png' className='none' width='1000' alone />
+
+:::note
+
+**SSL y TLS**
+
+SSL fue desarrollado por Netscape. Se utilizó ampliamente y su nombre cambió a TLS cuando fue elegido como estándar internacional por la IETF (Internet Engineering Task Force), que es una organización internacional que desarrolla estándares de Internet. Sin embargo, el nombre SSL todavía se usa ampliamente hoy en día.
+
+:::
+
+## Certificado SSL
+
+Para utilizar HTTPS es necesario un certificado SSL. Se trata de un documento electrónico que garantiza la comunicación entre el cliente y el servidor mediante un tercero (autoridad de certificación). Cuando el cliente se conecta al servidor, el servidor transmite al cliente la información del certificado SSL, y el cliente se comunica después de verificar que este certificado sea confiable.
+
+Por lo tanto, si se utiliza un certificado SSL, no hay riesgo de que información privada como el ID de inicio de sesión, la contraseña, etc., ingresada en el navegador web, pueda ser interceptada. También permite identificar sitios fraudulentos y evitar la manipulación de datos.
+
+### Criptografía SSL
+
+Hay varios conceptos que deben comprenderse para entender SSL. SSL utiliza dos métodos de cifrado: cifrado de clave simétrica y de clave asimétrica. La contraseña que se utiliza en estos dos cifrados se denomina clave. El resultado cifrado cambia según esta clave y, por lo tanto, no es posible descifrarlo si se desconoce la clave.
+
+#### Cifrado de clave simétrica (clave simétrica)
+
+El cifrado con clave simétrica utiliza la misma clave para cifrar y descifrar. Por ejemplo, si el cifrado se realizó con la clave 1245, la clave necesaria para descifrar sería 1245.
+
+<Image src='/img/how-to/ssl_pre-shared_key.png' className='none' width='1000' alone />
+
+El tamaño de las claves simétricas suele ser de 128 o 256 bits, y es más difícil descifrar contraseñas con claves más largas. Por ejemplo, la clave de 128 bits puede tener 2<sup>128</sup> = 340,282,366,920,938,463,463,374,607,431,768,211,456 combinaciones diferentes de contraseñas, y se necesitarían miles de años para descifrar una clave de 128 bits con un ataque de fuerza bruta.
+
+#### Algoritmos de cifrado
+
+* AES (Estándar de cifrado avanzado)
+
+* DES (Data Encryption Standard)
+
+* 3DES
+
+* IDEA (International Data Encryption Algorithm)
+
+* Blowfish
+
+* Twofish
+
+* Serpent
+
+* CAST5
+
+* RC4
+
+#### Ventajas
+
+* Como se utiliza una sola clave, el titular de la clave puede cifrar y descifrar mensajes y archivos por sí mismo.
+
+* Este método es 100\~1000 veces más rápido que el cifrado de clave pública, que utiliza dos claves.
+
+* Se utilizan menos recursos porque solo se cifra una clave.
+
+#### Desventajas
+
+* Se necesita un canal seguro que permita enviar y recibir la clave simétrica.
+
+* Como el emisor y el receptor usan la misma clave, no se puede verificar que el mensaje recibido provenga de un usuario específico. No hay manera de comprobar si el mensaje recibido coincide con el mensaje original si otro usuario que tiene la misma clave simétrica modifica el mensaje en el camino. Por lo tanto, el usuario es vulnerable a ataques si la clave simétrica queda expuesta.
+
+* Si hay muchos usuarios conectándose, se presentará un problema de distribución de claves y se consumirán los recursos del sistema correspondientes.
+
+:::note
+
+**Ataque de fuerza bruta**
+
+Es un método de ataque que calcula todas las combinaciones posibles para descifrar una contraseña específica. La mayoría de los métodos de cifrado, en teoría, no son seguros frente a ataques de fuerza bruta. La información cifrada puede descifrarse si se dispone de tiempo suficiente.
+
+:::
+
+### Cifrado de clave asimétrica (clave pública y clave privada)
+
+El cifrado con clave simétrica es inútil cuando la clave se filtra, ya que utiliza una sola clave. Para evitar este problema, se concibió el cifrado de clave pública.
+
+El método de clave pública utiliza dos claves (clave pública y clave privada). Si un archivo se cifra con la clave A, se puede descifrar con la clave B y, si se cifra con la clave B, se puede descifrar con la clave A. Estas claves funcionan por pares. Por lo tanto, como las claves A y B forman un par, no se puede descifrar con la clave C.
+
+La clave pública se distribuye para cifrar y la clave privada es la que conserva quien distribuye la clave pública. En un ejemplo de servidor y cliente, la clave privada la conserva el servidor y la clave pública cifrada se proporciona al cliente. El cliente cifra los datos con la clave pública proporcionada por el servidor y transmite los datos. El servidor descifra los datos cifrados con la clave privada. Incluso si la clave pública se expone durante este proceso, un atacante no conocerá la clave privada, por lo que los datos no se pueden descifrar.
+
+<Image src='/img/how-to/ssl_public_key.png' className='none' width='1000' alone />
+
+Además de cifrar y proteger datos, el método de clave pública también se puede utilizar para verificar la identidad de la persona que distribuye los datos. Este método consiste en que el servidor cifra sus propios datos con la clave privada y descifra los datos con la clave pública. En este caso, los datos cifrados pueden ser descifrados por cualquiera que tenga una clave pública, pero solo el servidor puede cifrarlos. Si es posible descifrar mediante la clave pública, significa que la clave forma un par con la clave privada del servidor. Este cifrado con la clave privada se denomina firma digital, y el descifrado por parte del cliente se denomina verificación de firma. Por lo tanto, el propósito de este método no es proteger los datos, sino garantizar la identidad de la persona que proporciona los datos.
+
+#### Algoritmos de cifrado
+
+* RSA (Rivest-Shamir-Adleman cryptosystem)
+
+* DSA (Digital Signature Algorithm)
+
+#### Ventajas
+
+* No es necesario un canal seguro, que sí es necesario para el cifrado con clave simétrica, ya que se utiliza la clave pública.
+
+* Los usuarios están a salvo de ataques externos porque el cifrado y el descifrado se realizan mediante dos claves diferentes.
+
+#### Desventajas
+
+* El cifrado asimétrico es aproximadamente 100\~1000 veces más lento que el cifrado con clave simétrica.
+
+* Requiere más recursos que el cifrado con clave simétrica.
+
+## Combinación de cifrado con clave simétrica y cifrado con clave asimétrica
+
+Tanto el cifrado con clave simétrica como el cifrado con clave asimétrica tienen ventajas específicas, pero también presentan problemas de transporte de claves y un rendimiento degradado. En consecuencia, se desarrolló un criptosistema híbrido para mitigar estos problemas.
+
+El método de comunicación que utiliza un certificado SSL y un criptosistema híbrido es una combinación de cifrado simétrico y cifrado asimétrico.
+
+<Image src='/img/how-to/combining_sym_asym.png' className='none' width='600' alone />
+
+### Curso
+
+1. El sitio web envía su propia información y la clave pública del sitio web a la autoridad de certificación.
+
+2. La autoridad de certificación verifica la información del sitio web y la clave pública del sitio web, y luego los firma digitalmente con la clave privada de la autoridad de certificación. Este es el certificado SSL.
+
+3. La autoridad de certificación proporciona su clave pública al navegador web.
+
+4. Cuando el usuario se conecta al sitio web con un navegador web, el sitio web envía su certificado SSL al navegador web. Este certificado SSL contiene la información del sitio web y la clave pública del sitio web firmadas digitalmente con la clave privada de la autoridad de certificación.
+
+5. El navegador web verifica la firma del certificado SSL con la clave pública de la autoridad de certificación y verifica la información.
+
+6. La clave precompartida se cifra con la clave pública del sitio web, que está incluida en el certificado SSL, y se envía al sitio web.
+
+7. El sitio web descifra la clave precompartida cifrada enviada por el navegador web con su propia clave privada y obtiene la clave precompartida. Por lo tanto, la clave precompartida creada por el navegador web se ha transmitido de forma segura al sitio web.
+
+8. La comunicación entre el navegador web y el sitio web se realiza de forma segura utilizando la clave precompartida.
+
+:::info
+
+La clave precompartida es una clave necesaria para el cifrado de clave simétrica, y la comunicación entre el navegador web y el sitio web se cifra mediante cifrado de clave simétrica.
+
+:::
+
+## Conclusión
+
+HTTPS proporciona una seguridad sólida al utilizar el certificado SSL. BioStar 2 admite tanto HTTP como HTTPS y proporciona certificados para usarse en la comunicación HTTPS. Este certificado no está firmado por una autoridad de certificación oficial.
+
+Podrá usar BioStar 2 con seguridad mejorada a través de HTTPS si adquiere un certificado SSL firmado por una autoridad de certificación oficialmente autorizada.
+
+:::note
+
+**Autoridad de certificación**
+
+Puede obtener más información sobre los tipos de autoridades de certificación en Wikipedia.
+
+* https://en.wikipedia.org/wiki/Certificate_authority
+
+:::

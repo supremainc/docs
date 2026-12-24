@@ -1,0 +1,49 @@
+# 入力信号を利用したドアのアンチテールゲーティング
+
+アンチテールゲーティング機能は、BioStar 2.7.8およびSuprema機器の最新ファームウェア以降でサポートされます。この機能を使用するには、BioStar 2と機器のファームウェアを、いずれも以下の一覧にあるバージョン以上へアップグレードする必要があります。
+
+<Image src='/img/how-to/v8_6.png' className='none' width='700' alone />
+
+BioStar 2サーバーと機器のファームウェアのバージョンを両方とも揃えると、<Cmd sid='common.door' product='2' />と<Cmd sid='common.device' product='2' />でアンチテールゲーティング機能を設定できます。
+
+<Image src='/img/how-to/v8_7.png' className='none' width='500' alone />
+
+## ドアのアンチテールゲーティング
+
+ドア設定ページで、以下のとおりアンチテールゲーティング機能を確認できます。
+
+アンチテールゲーティングは、退出ボタンまたはドアセンサーで設定できます。
+
+<Image src='/img/how-to/v8_8.png' className='none' width='1000' alone />
+
+入力があり、アンチテールゲーティング機能が「オン」の場合、イベントログでアクセス拒否（アンチテールゲーティング）を確認できます。
+
+:::info
+
+入力がオンのときはアンチテールゲーティング機能がサポートされますが、「入力検知」ログは記録されません。
+
+:::
+
+<Image src='/img/how-to/v8_9.png' width='1000' alone />
+
+:::caution
+
+アンチテールゲーティング機能では、ドアに対するアラームおよびトリガー条件／アクションのイベントはサポートされません。
+
+:::
+
+<Image src='/img/how-to/v8_10.png' width='1000' alone />
+
+## 機器のアンチテールゲーティング
+
+対応するファームウェアバージョンでは、アンチテールゲーティング機能を搭載した機器に対して、トリガー条件とアクションを設定できます。
+
+* **BioStar 2** → <Cmd sid='common.device' product='2' /> → （機器選択） → <Cmd sid='device.info.advanced' product='2' /> → <Cmd sid='device.info.triggerNAction' product='2' />
+
+  <Image src='/img/how-to/v8_11.png' width='1000' alone />
+
+   :::caution
+
+   アンチテールゲーティング機能を設定した機器を下位バージョンのBioStar 2に再度追加するには、機器を工場出荷時設定にリセットする必要があります。
+
+   :::

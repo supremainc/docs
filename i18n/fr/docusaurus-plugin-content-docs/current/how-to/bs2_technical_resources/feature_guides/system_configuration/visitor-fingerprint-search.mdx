@@ -1,0 +1,59 @@
+# Comment rechercher l’empreinte digitale d’un visiteur enregistré
+
+À partir de BioStar 2.7.8, la recherche de visiteurs par empreinte digitale est prise en charge sur la page de l’application Visitor et dans le menu <Cmd sid='common.gnb.visitor' product='2' />.
+
+* S’il n’y a aucun lecteur d’empreintes dans les paramètres PC Visitor, le bouton de recherche par empreinte digitale ne s’affichera pas.
+
+* Si une même empreinte digitale est enregistrée dans les données d’empreintes digitales de plusieurs visiteurs, nous ne pouvons pas garantir l’exactitude des données trouvées.
+
+## Rechercher des visiteurs à l’aide d’empreintes digitales depuis la page d’accueil (= page d’auto-enregistrement de BioStar)
+
+Si un utilisateur a déjà visité le site, vous pouvez rechercher le visiteur via le bouton de recherche par empreinte digitale.
+
+:::caution
+
+Si l’utilisateur n’a pas accepté les conditions générales et la politique de confidentialité OU si les données utilisateur ont déjà expiré, l’utilisateur ne peut pas être recherché par empreinte digitale.
+
+:::
+
+1. Ouvrez la page d’accueil Visitor et cliquez sur le bouton de recherche par empreinte digitale.
+
+   <Image src='/img/how-to/v8_12.png' width='1000' alone />
+
+2. Si l’utilisateur a déjà visité le site, une fenêtre de confirmation s’affiche avec le nom et le numéro de téléphone indiqués. En revanche, si l’utilisateur est introuvable, une alerte s’affiche comme dans l’image ci-dessous.
+
+   <Image src='/img/how-to/v8_13.png' className='none' width='600' alone />
+
+3. Si les informations du visiteur correspondent à celles de l’utilisateur et que vous cliquez sur <Cmd sid='button.yes' product='2' />, l’utilisateur peut poursuivre pour accepter les conditions et mettre à jour ses informations, y compris l’empreinte digitale.
+
+   <Image src='/img/how-to/v8_14.png' width='1000' alone />
+
+## Rechercher des visiteurs à l’aide d’empreintes digitales depuis le menu VISITOR
+
+Au centre d’information (centre des visiteurs), un utilisateur peut rechercher des données visiteur via la recherche par empreinte digitale. Les visiteurs disposant d’un historique de visite ou ayant effectué le check-in peuvent être recherchés depuis ce menu.
+
+:::caution
+
+* Comme sur la page d’accueil, si l’utilisateur n’a pas accepté les conditions générales et la politique de confidentialité OU si les données utilisateur ont déjà expiré, l’utilisateur ne peut pas être recherché par empreinte digitale.
+
+* Vous ne pouvez pas rechercher un utilisateur dont les données ont expiré et qui a déjà effectué <Cmd sid='button.checkout' product='2' />.
+
+:::
+
+1. Accédez à **BioStar 2** → menu <Cmd sid='common.permission.module.visitor' product='2' /> et cliquez sur le bouton <Cmd sid='visitor.button.searchVisitorByFingerprint' product='2' /> pour effectuer une recherche par empreinte digitale.
+
+2. Si l’empreinte digitale est trouvée dans les données stockées, le nom d’utilisateur et le numéro de téléphone du visiteur s’affichent.
+
+   <Image src='/img/how-to/v8_15.png' width='900' alone />
+
+3. Si l’utilisateur trouvé est un visiteur qui vient de s’enregistrer mais n’a pas effectué <Cmd sid='visitor.status.checkIn' product='2' />, vous pouvez consulter et modifier ses informations, puis effectuer <Cmd sid='visitor.status.checkIn' product='2' /> sur la page de détail du visiteur. Si l’utilisateur trouvé est un visiteur qui a déjà effectué <Cmd sid='visitor.status.checkIn' product='2' />, vous pouvez consulter et modifier les informations utilisateur actuelles, puis effectuer <Cmd sid='button.checkout' product='2' /> sur la page de détail du visiteur.
+
+   <Image src='/img/how-to/v8_16.png' width='800' alone />
+
+4. La priorité de recherche par empreinte digitale est la suivante.
+
+   * Priorité 1 : rechercher dans les données de check-in et dans la liste des demandes de visite du jour, puis afficher le résultat.
+
+   * Priorité 2 : rechercher dans les données de check-in et dans la liste des demandes de visite à une date ultérieure à aujourd’hui, puis afficher le résultat.
+
+   * Les demandes de visite des jours passés sont considérées comme des données **À SUPPRIMER** et ne sont pas recherchées.

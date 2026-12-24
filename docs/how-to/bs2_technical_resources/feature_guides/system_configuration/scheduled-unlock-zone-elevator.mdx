@@ -1,0 +1,67 @@
+# 엘리베이터를 지원하도록 스케줄 개방 구역 기능 개선
+
+층 등급과 출입 그룹뿐만 아니라 정해진 스케줄에 따라 사용자가 특정 층에 출입할 수 있도록 엘리베이터를 제어하는 기능을 소개합니다. 이 기능을 사용하면 출입문의 스케줄 개방 구역처럼 엘리베이터의 스케줄 개방 구역을 관리할 수 있습니다.
+
+기존 스케줄 개방 구역은 출입문을 기반으로 작동하지만, 엘리베이터에서도 작동하도록 기능을 개선했습니다. 단, 엘리베이터 전체가 아니라 특정 층에서 작동합니다.
+
+:::info
+
+* 이 기능을 사용하려면 BioStar 2 서버 버전과 장치 펌웨어 버전을 모두 맞춰야 합니다.
+
+* BioStar 2 버전: V2.8.3 이상
+
+* 일부 펌웨어 버전은 아직 출시되지 않았습니다. **별표(\*) 표시 버전**은 2020년 3분기에 출시될 예정입니다. (*2020년 7월 29일 기준*)
+
+:::
+
+<Image src='/img/how-to/2.8.3_1_.png' width='700' alone /> 
+
+:::note
+
+**이 기능을 지원하는 신규 장치:**
+
+* FaceStation F2 FW 1.0.0 이상, BioStar V2.8.6 이상.
+
+* X-Station 2 FW 1.0.0 이상, BioStar V2.8.11 이상.
+
+:::
+
+## 엘리베이터의 스케줄 개방 구역 설정
+
+* 스케줄 개방 구역의 기본 설정은 <Cmd sid='common.door' product='2' />입니다. 엘리베이터 스케줄 개방 구역을 설정하려면 <Cmd sid='zone.selectoption' product='2' /> 버튼을 전환해야 합니다.
+
+* 버튼을 <Cmd sid='common.elevator' product='2' />로 변경하면 엘리베이터와 층 메뉴가 나타납니다.
+
+<Image src='/img/how-to/2.8.3_2_.png' width='700' alone />
+
+## 엘리베이터와 층 선택
+
+* 엘리베이터를 선택하면 층 선택 상자가 나타납니다.
+
+* **엘리베이터 1개와 여러 층**을 선택할 수 있습니다.
+
+* 다른 스케줄 개방 구역에 이미 설정된 엘리베이터도 선택할 수 있습니다.
+
+   <Image src='/img/how-to/2.8.3_3_.png' width='1000' alone />
+
+* <Cmd>사용자 인증에 의한 시작</Cmd> 기능도 설정할 수 있습니다.
+
+   <Image src='/img/how-to/2.8.3_4_.png' width='1000' alone />
+
+## 엘리베이터의 스케줄 개방 구역 상태 확인
+
+* 스케줄이 시작되면 엘리베이터의 스케줄 개방 구역이 <Cmd sid='common.status' product='2' /> 열에서 <Cmd sid='zone.scheduledUnlock' product='2' />으로 바뀝니다.
+
+   <Image src='/img/how-to/2.8.3_5_.png' width='1000' alone />
+
+* **BioStar 2** → <Cmd sid='common.monitoring' product='2' /> → <Cmd sid='monitoring.elevator.tree.title' product='2' /> 메뉴에서 각 층의 상태를 확인할 수 있습니다.
+
+   <Image src='/img/how-to/2.8.3_6_.png' width='1000' alone />
+
+* **BioStar 2** → <Cmd sid='common.monitoring' product='2' /> → **구역 상태** 메뉴에서 엘리베이터 스케줄 개방 구역을 확인할 수 있습니다.
+
+   <Image src='/img/how-to/2.8.3_7_.png' width='1000' alone />
+
+* 다음과 같이 **BioStar 2** → <Cmd sid='common.monitoring' product='2' /> → <Cmd sid='audit.menu.event_log' product='2' />에서 스케줄 개방 구역 기록을 확인할 수 있습니다.
+
+   <Image src='/img/how-to/2.8.3_8_.png' width='1000' alone />

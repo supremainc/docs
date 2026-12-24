@@ -1,0 +1,92 @@
+# BioStar 2 New Local APIでSwagger UIとPostmanを使用する
+
+## Swagger UI
+
+Swagger UIは、**REST API**を簡単にテストしてドキュメント化できるよう支援するツールです。
+
+**REST APIリクエストメソッド**
+
+| タイプ | 説明 |
+| :-: | --- |
+| **GET** | GETメソッドは、指定したリソースの表現を要求します。 GETを使用するリクエストは、データの参照のみを行う必要があります。 |
+| **POST** | POSTメソッドは、指定したリソースにエンティティを送信する際に使用します。 |
+| **PUT** | PUTメソッドは、対象リソースの現在の表現全体をリクエストペイロードで置き換えます。 |
+| **DELETE** | DELETEメソッドは、指定したリソースを削除します。 |
+
+New Local APIの使用を推奨します。 APIでBioStar 2にメッセージを送信する場合は、以下のURL形式を使用する必要があります:
+
+> `https://[Your BioStar 2 Server IP]:[BioStar 2 port]/swagger/index.html`
+
+<Image src='/img/how-to/newapi_1.png' width='1000' alone />
+
+Swagger UIではBioStar 2 API情報が提供されるため、APIを呼び出す前にAPIの種類とモデルスキーマを確認できます。以下は、ログインAPIでこのツールを活用する方法の例です。
+
+## Swagger UIの使用方法
+
+### POST /api/login API
+
+1. 右上の**Try it out**ボタンをクリックして、リクエスト本文を編集してください。
+
+2. BioStar 2にログインするための値を入力してください。
+
+3. 値を入力したら、画面下部の**Execute**ボタンをクリックして、レスポンスメッセージの結果を確認してください。
+
+   <Image src='/img/how-to/newapi_2.png' width='1000' alone />
+
+## Swagger UIと併用してPostmanを活用する
+
+Postmanは、API呼び出し結果を簡単に確認できるようにするユーティリティアプリです。使用を推奨します。 Postman を使用すると、複雑な HTTP リクエストをすばやく構成し、コレクションとして整理して同僚と共有できます。最大の利点は、API を呼び出した履歴が残ることです。
+
+Google で検索して Postman をダウンロードできます。
+
+* [Postman をダウンロード](https://www.postman.com/downloads/)
+
+### POST /api/login API
+
+**Swagger UIで ..**
+
+1. 本文に表示されたデータをすべてコピーしてください。
+
+**Postmanで ..**
+
+2. ドロップダウンリストから POST を選択し、ログイン API を呼び出す URL を入力してください。
+
+   > `https://192.128.16.35:456/api/login`
+
+3. Body - raw - JSON (application/json) を選択してください。
+
+4. Swagger UI でコピーしたデータを Postman に貼り付けてください。
+
+5. ログイン情報を入力してください。
+
+6. Send ボタンをクリックしてください。
+
+7. 応答結果がセクションの下部に表示されます。
+
+<YouTube className='fit--content' videoId="1YoSg4qHjTA" />
+
+### GET /api/users API
+
+**Postmanで ..**
+
+1. Postman でログイン API を実行してください。
+
+2. ログインに成功したら、応答ヘッダーの **bs-session-id** 値をコピーしてください。
+
+3. ドロップダウンリストから GET を選択し、ユーザー照会 API を呼び出す URL を入力してください。
+
+   > `https://192.168.16.35:456/api/users`
+
+4. Headers を選択し、**Bulk Edit** をクリックしてください。
+
+5. 以下のように値を入力してください：
+
+   * bs-session-id:[コピーした値]
+
+   * content-type:application/json
+
+6. Send ボタンをクリックしてください。
+
+7. 応答結果がセクションの下部に表示されます。
+
+<YouTube className='fit--content' videoId="QiMGhmbZwug" />

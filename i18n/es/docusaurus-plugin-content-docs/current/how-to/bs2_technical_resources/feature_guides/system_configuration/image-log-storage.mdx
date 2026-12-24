@@ -1,0 +1,77 @@
+# Ruta de almacenamiento del registro de imágenes y guardado automático
+
+A partir de BioStar 2 versión 2.7.2, el usuario puede preconfigurar la ruta de almacenamiento del registro de imágenes y el guardado automático sin necesidad de ver o revisar registros desde el menú de monitoreo.
+
+1. Configure la ruta de almacenamiento del registro de imágenes.
+
+   * Inicie sesión en **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.imageLog' product='2' /> → <Cmd sid='setting.imageLog.storagePath' product='2' />.
+
+     <Image src='/img/how-to/2-1.png' width='1000' alone />
+
+   * Configure la ruta del archivo del registro de imágenes como se muestra a continuación. El valor predeterminado es `.\imagelog\`.
+
+   :::caution
+
+   Algunos símbolos (`/` `*` `?` `\"` `<` `>` `|`) no se admiten para establecer la ruta del archivo del registro de imágenes.
+
+   :::
+
+   <Image src='/img/how-to/2-2.png' width='600' alone />
+
+2. Habilite la función de registro de imágenes en el dispositivo.
+
+   * Registre el dispositivo en su lista de dispositivos.
+
+   * Vaya a <Cmd sid='common.device' product='2' /> → (Dispositivo seleccionado) → <Cmd sid='device.info.advanced' product='2' /> → <Cmd sid='common.imageLog' product='2' /> → habilite <Cmd sid='common.imageLog' product='2' /> → haga clic en el botón <Cmd sid='button.apply' product='2' /> en la parte inferior.
+
+   <Image src='/img/how-to/2-3.png' width='1000' alone />
+
+   :::info
+
+   El registro de imágenes requiere la toma de fotografías; no todos los dispositivos de SUPREMA admiten la función de registro de imágenes. Si su dispositivo cuenta con una cámara para autenticación facial, puede usar la función de registro de imágenes según se indica a continuación.
+
+   :::
+
+3. Verifique que el registro de imágenes se guarde correctamente.
+
+   * Vaya a <Cmd sid='common.monitoring' product='2' /> → <Cmd sid='monitoring.realTimeEvent' product='2' />.
+
+   * Ejemplo que se muestra a continuación: configuración para guardar un registro de imágenes cuando la autenticación 1:1 se realiza correctamente.
+
+   Realice el proceso de autenticación con tarjeta y verifique el registro de imágenes guardado en la parte inferior izquierda.
+
+   <Image src='/img/how-to/2-4.png' width='1000' alone />
+
+   * Cuando se captura el registro de imágenes, la imagen se guarda automáticamente en la ruta del archivo del registro de imágenes que configuró en <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.imageLog' product='2' /> → <Cmd sid='setting.imageLog.storagePath' product='2' />.
+
+   * El siguiente ejemplo está configurado como `.\imagelog\`. El archivo de imagen se guarda en la carpeta '(ID del dispositivo)'.
+
+     <Image src='/img/how-to/2-5.png' width='600' alone />
+
+4. Guardado automático del registro de imágenes sin ver ni revisar registros desde el monitoreo.
+
+   * Aunque su dispositivo no esté conectado al servidor de BioStar 2, o no esté revisando todos los registros de imágenes a través de la página de monitoreo, los registros de imágenes se guardan automáticamente.
+
+   * Caso 1 (no revisó el registro de imágenes; el registro se guarda en la ruta del archivo del registro de imágenes): Si su dispositivo está conectado a BioStar 2, pero no revisó el registro de imágenes, el registro se guardará en la ruta del archivo del registro de imágenes que configuró en <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.imageLog' product='2' /> → <Cmd sid='setting.imageLog.storagePath' product='2' />.
+
+   * Caso 2: Si su dispositivo no está conectado a BioStar 2, los registros de imágenes se almacenarán en el dispositivo y se guardarán automáticamente en la ruta del archivo del registro de imágenes.
+
+   1. Su dispositivo guardó el registro de imágenes cuando ocurrieron eventos específicos, como autenticación 1:1 correcta, autenticación 1:N correcta, etc. 
+
+   2. Debe agregar su dispositivo a su árbol de dispositivos. 
+
+      <Image src='/img/how-to/2-6.png' width='1000' alone />
+
+   3. Sincronice su dispositivo con el servidor de BioStar 2. Si su dispositivo no se sincroniza, realice la sincronización manualmente como se indica a continuación. 
+
+      <Image src='/img/how-to/2-7.png' width='1000' alone />
+
+   4. Cuando el dispositivo esté sincronizado, revise los registros de imagen guardados como se muestra a continuación. (El registro de imagen en el recuadro azul es el anterior y el del recuadro rojo es el nuevo.) 
+
+      <Image src='/img/how-to/2-8.png' width='600' alone />
+
+   :::info
+
+   Las limitaciones de capacidad de los registros de imagen guardados varían según el dispositivo. Vuelva a verificar y confirme la limitación de su dispositivo en el Manual del usuario.
+
+   :::

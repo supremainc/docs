@@ -1,0 +1,61 @@
+# Comment configurer la correspondance de groupes
+
+La correspondance de groupes est une fonctionnalité introduite dans BioStar 2.4.1.
+
+Elle est utilisée sur FaceStation 2 pour permettre une correspondance 1:n jusqu’à 5000 utilisateurs.
+
+:::info
+
+Si vous n’êtes pas familiarisé avec la correspondance 1:n ou 1:1, reportez-vous au [lien de la FAQ](http://support.supremainc.com/solution/articles/24000006373--general-about-1-1-and-1-n-authentication).
+
+:::
+
+La raison pour laquelle FaceStation 2 permet une correspondance jusqu’à 3000 utilisateurs ne tient pas au manque d’espace de stockage sur l’appareil, mais au fait que notre algorithme est conçu pour garantir des performances satisfaisantes jusqu’à ce niveau.
+
+La correspondance de groupes met en correspondance les utilisateurs uniquement au sein du groupe spécifié. Un groupe de correspondance est toujours limité à 3000 utilisateurs, mais en combinant plusieurs groupes, vous pouvez atteindre 5000 utilisateurs en mode 1:n.
+
+:::info
+
+* Vous pouvez créer au maximum 10 groupes de correspondance.
+
+* Chaque groupe peut contenir jusqu’à 3000 gabarits faciaux (1 gabarit facial enrôlé par utilisateur).
+
+* La somme totale des gabarits faciaux avec la correspondance de groupes (tous groupes confondus) ne peut pas dépasser 5000.
+
+:::
+
+## Comment configurer
+
+1. Connectez-vous à BioStar 2.
+
+2. Cliquez sur <Cmd sid='setting.setting' product='2' />.
+
+3. Cliquez sur Face **Correspondance de groupes**.
+
+   <Image src='/img/how-to/2x_sc_group_matching_001.jpg' width='600' alone />
+
+4. Définissez <Cmd sid='globalSetting.facegroup.detail.useOption' product='2' /> sur **Utiliser**.
+
+5. Dans <Cmd sid='globalSetting.facegroup.detail.deviceTap.title' product='2' />, cliquez sur <Cmd sid='button.addplus' product='2' />.
+
+6. Sélectionnez votre appareil FaceStation 2.
+
+7. Cliquez sur <Cmd sid='common.add' product='2' />.
+
+8. Dans <Cmd sid='globalSetting.facegroup.detail.groupSettings' product='2' />, cliquez sur <Cmd sid='button.addplus' product='2' />.
+
+9. Dans le champ <Cmd sid='globalSetting.facegroup.detail.groupName' product='2' /> saisissez le nom de groupe souhaité.
+
+   <Image src='/img/how-to/2x_sc_group_matching_002.jpg' width='700' alone />
+
+10. Dans la liste déroulante <Cmd sid='common.permission.module.userGroup' product='2' />, sélectionnez un ou plusieurs groupes d’utilisateurs à inclure dans le groupe.
+
+11. Cliquez sur <Cmd sid='button.apply' product='2' />.
+
+12. Synchronisez l’appareil dans le menu <Cmd sid='common.gnb.device' product='2' />.
+
+Désormais, lorsque FaceStation 2 détecte un visage, l’option de correspondance de groupes s’affiche.
+
+<Image src='/img/how-to/2x_sc_group_matching_003.jpg' width='300' alone />
+
+L’utilisateur devra appuyer sur son groupe, puis l’appareil analysera le visage de l’utilisateur pour l’authentification.

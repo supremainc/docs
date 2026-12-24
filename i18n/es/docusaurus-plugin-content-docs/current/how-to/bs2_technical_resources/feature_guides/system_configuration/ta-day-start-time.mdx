@@ -1,0 +1,19 @@
+# ¿Qué es "Day Start Time" y cómo funciona?
+
+BioStar permite a los administradores cambiar <Cmd sid='shift.dayStartTime' product='2' /> según lo deseen al crear turnos. Pero, ¿qué es exactamente "Day Start Time"?
+
+"Day Start Time" es el punto de división entre un día y otro. Normalmente, la medianoche (00:00) es el momento de transición de un día al siguiente. Si configura <Cmd sid='shift.dayStartTime' product='2' /> como medianoche (00:00), todo el tiempo de trabajo entre 00:00:00 y 23:59:59 se contabilizará como 1 día. En otras palabras, el ciclo del turno de 24 horas se reinicia cada 24 horas a partir de <Cmd sid='shift.dayStartTime' product='2' /> que configuró.
+
+Por ejemplo, "Day Start Time" está configurado en medianoche (00:00).
+
+Si un empleado inicia su jornada a las 8 a. m. y termina a las 5 p. m., BioStar calculará el tiempo de trabajo en consecuencia y dará un total de 9 horas de trabajo.
+
+<Image src='/img/how-to/day_start_1.png' className='none' width='500' alone />
+
+Sin embargo, si un empleado inicia su jornada a las 8 p. m. y termina a las 5 a. m., BioStar no calculará correctamente el tiempo de trabajo. Esto se debe a "Day Start Time".
+
+<Image src='/img/how-to/day_start_2.png' className='none' width='500' alone />
+
+Dado que el turno se reinicia cada 24 horas según "Day Start Time", las primeras cuatro horas de 8 p. m. a medianoche se calcularán como día 1, y las últimas cinco horas de medianoche a 5 a. m. se calcularán como día 2.
+
+<Image src='/img/how-to/day_start_3.png' className='none' width='750' alone />

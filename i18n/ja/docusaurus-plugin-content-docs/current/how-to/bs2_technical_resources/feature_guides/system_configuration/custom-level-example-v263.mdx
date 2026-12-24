@@ -1,0 +1,127 @@
+# カスタム権限を設定する（2.6.3の例）
+
+以下は、2.4.0で変更された機能を実装する方法の例です。
+
+:::info
+
+* 従業員名：Max
+
+* 従業員の役職：IT代理
+
+* 従業員グループ（ユーザーグループ）：IT
+
+* 正門からの入退室に使用するデバイス（デバイスグループ）：BioStation L2
+
+* 業務スペース（ドアグループ）：IT Main Office A1
+
+* 部署（入退室グループ）：IT Department
+
+* 部下の従業員：
+
+  * 名前：Kantakana
+
+  * 役職：IT専門家
+
+:::
+
+アイテム詳細権限とメニュー別権限を適切に構成することで、上記の例を反映できます。
+
+このユーザーは代理であるため、部下の従業員を管理するために <Cmd sid='common.device' product='2' />、<Cmd sid='common.door' product='2' />、**勤怠**記録を <Cmd sid='button.edit' product='2' />したり <Cmd sid='common.read' product='2' />したりできます。
+
+ただし、<Cmd sid='common.user' product='2' />情報は<Cmd sid='common.read' product='2' />のみ可能であり、システムの一般的な**アカウント設定**や、特定のエリアに入退室できる人（<Cmd sid='common.permission.module.accessGroup' product='2' />）は編集できません。
+
+手順7で**カスタム権限**を設定する際に、これをどのように実装するかを確認できます。
+
+1. MaxはIT部署に所属しているため、入退室管理メニューで入退室グループと入退室レベルを設定できます。
+
+   <Image src='/img/how-to/custom_level_-_1.png' width='600' alone />
+
+2. 入退室グループを作成する際、入退室レベルも作成するようメッセージが表示されます。
+
+   * このドキュメントの後半でユーザーを特定のユーザーグループに割り当てるため、ここではユーザーを割り当てなくても構いません。
+
+   * 次の手順でドアグループも作成するため、後でこの手順に戻り、入退室グループに適切なユーザーグループを、入退室レベルにドアグループを割り当てることができます。
+
+   <Image src='/img/how-to/custome_level_-_2.png' width='1000' alone />
+
+3. ドアグループを設定するには、ドアメニューに移動してすべてのドアを右クリックし、次に <Cmd sid='door.addDoorGroup' product='2' /> をクリックしてください。
+
+   * その下にドアグループが作成されたことを確認でき、ここでは名前をIT Main Office A1に指定しました。
+
+   * このドアを、先ほど作成した入退室グループ **IT Main Office A1** に割り当てることができます。
+
+   <Image src='/img/how-to/custom_level_-_3.png' width='700' alone />
+
+   <Image src='/img/how-to/custom_level_-_4.png' width='1000' alone />
+
+4. 次にデバイスタブに移動し、前と同様にすべてのデバイスを右クリックしてから <Cmd sid='device.menu.addDeviceGroup' product='2' /> をクリックしてください。
+
+   * その下にデバイスグループが作成されたことを確認でき、ここでは名前をBioStation L2 (IT)に指定しました。
+
+   <Image src='/img/how-to/custome_level_-_5.png' width='500' alone />
+
+5. デバイスをクリックし、作成したばかりのデバイスグループ **BioStation L2 (IT)** に割り当ててください。
+
+   <Image src='/img/how-to/custome_level_-_6.png' width='1000' alone />
+
+6. <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.account' product='2' /> → <Cmd sid='setting.account.addCustomOperator' product='2' />に移動してください。
+
+   <Image src='/img/how-to/custom_level_-_it_assist.png' width='600' alone />
+
+7. ここでは名前を**IT Assistant Manager**に指定し、先ほど作成したアイテム詳細権限をすべて設定します。
+
+   * 次のステップでユーザーグループを作成したあと、このメニューに戻って作成したユーザーグループを割り当てることができます。
+
+   * このユーザーは、すべての <Cmd sid='settings.account.menu.setting' product='2' /> に対して <Cmd sid='common.read' product='2' /> 権限のみを持ちます。
+
+   <Image src='/img/how-to/it_assit.png' width='1000' alone />
+
+8. 最後にユーザーメニューに移動して、ユーザーを作成してください。
+
+   * 同様に、すべてのユーザーを右クリックしてから <Cmd sid='user.addUserGroup' product='2' /> をクリックし、ここでは名前を **IT** に指定します。
+
+   <Image src='/img/how-to/user_group_it.png' width='300' alone />
+
+9. 新しいユーザーを追加し、先ほど作成したグループ（ユーザーグループ）、オペレーターレベル、入退室グループを適切に設定してください。
+
+   * 覚えやすいログインIDとパスワードを設定してください。
+
+     * このとき、手順7に戻って、このユーザーに設定したユーザーグループに作成したカスタム権限を割り当てることができます → そうすると、ユーザー Maxにカスタム権限が自動的に適用されます。
+
+   * このユーザーの指紋も、指一本で登録してみてください。
+
+     <Image src='/img/how-to/max_-_it_assist.png' width='1000' alone />
+
+     * このとき、手順2に戻って、入退室グループと入退室レベルに、先ほど作成した適切なユーザーグループとドアグループを割り当ててください。
+
+10. ここでいったんログアウトし、Maxでログインすると、このユーザーの権限が制限されていることを確認できます。
+
+    * 以下は、このユーザーがユーザーメニューでユーザーを追加したり、入退室グループ、モニタリング、勤怠メニューを編集したりできない例です。
+
+    * ただし、前述のとおり、このユーザーにはデバイスとドアを編集または閲覧できる権限があります。
+
+    <Image src='/img/how-to/custom_level_-_11.png' width='1000' alone />
+
+    <Image src='/img/how-to/device.png' width='1000' alone />
+
+11. 次に、これをテストするため、IT部門でMaxの部下として働くIT専門家 Kantakanaというユーザーを作成し、このユーザーもユーザーグループ **IT** に所属させます。
+
+    このユーザーのオペレーターレベルはデフォルトの <Cmd sid='common.user' product='2' /> レベルであり、自分の情報と勤怠記録のみを閲覧できます。
+
+    * そのために、Maxアカウントからログアウトしてから、デフォルト管理者（ユーザーID = 1）で再度ログインしてください。
+
+    * ユーザーメニューに移動して <Cmd sid='button.func.addUser' product='2' /> をクリックし、以下のようにユーザーを作成してください。
+
+    * 指一本で、このユーザーの指紋をデバイスに登録してみてください。
+
+    <Image src='/img/how-to/kantakana.png' width='1000' alone />
+
+12. 次にログアウトした後、Maxで再度ログインし、モニタリングメニュー → リアルタイムログに移動してください。 Kantakanaとして登録した指をデバイスに置いてください。 Maxは、部下のKantakanaが認証した時刻を確認して、出勤時刻をモニタリングできます。 Maxとして登録した指紋でデバイス認証すると、Maxが自分のログをモニタリングする権限を持っていることも確認できます。
+
+    <Image src='/img/how-to/max_kantakana_monitoring.png' width='1000' alone />
+
+13. 逆に、Kantakanaでログインしてみてください。権限が制限されているため、自分のユーザー情報と勤怠記録を閲覧できるだけで、何も編集できないことを確認できます。
+
+    * そのため、Kantakanaは遅刻や休暇、またはシステム障害により出勤記録が正しく残っていない場合、自分のモニタリング記録を確認して修正するには、管理者であるMaxに連絡して情報を編集してもらう必要があります。
+
+    <Image src='/img/how-to/kantakana_login.png' width='1000' alone />

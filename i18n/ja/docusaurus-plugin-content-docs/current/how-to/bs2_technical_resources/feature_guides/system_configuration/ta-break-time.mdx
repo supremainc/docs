@@ -1,0 +1,81 @@
+# 休憩時間を計算する／無視するように勤怠スケジュールを設定する
+
+一日を通してユーザーの休憩時間を記録または無視するには、以下の設定を参照してください。
+
+固定勤務とフレックス勤務の設定の基本手順については、次のドキュメントを参照してください:
+
+* [固定勤務組織の勤怠設定方法](ta-fixed-shift)
+
+* [フレックス勤務組織の勤怠設定方法](ta-flexible-shift)
+
+## 休憩時間を設定する
+
+1. <Cmd sid='tab.shift' product='2' /> ページで <Cmd sid='rule.firstInLastOut' product='2' /> をオフにしてください。
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_01.png' width='600' alone />
+
+2. <Cmd sid='shift.breakByPunch' product='2' /> をオンにしてください。
+
+3. 必要に応じて **最大許容休憩時間** を設定してください。
+
+   :::info
+
+   ユーザーが最大許容休憩時間を超過すると、レポートに <Cmd sid='reportHeader.overBreak' product='2' /> として表示されます。
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_02.png' width='900' alone />
+
+   :::
+
+4. 必要に応じて <Cmd sid='scheduleTemplate.addScheduleTemplate' product='2' />、<Cmd sid='button.addSchedule' product='2' /> を行ってください。
+
+5. <IcSet2/> アイコンをクリックしてデバイス設定メニューに移動してください。
+
+6. 登録されたデバイスを選択し、<Cmd sid='setting.setting' product='2' /> をクリックしてください。
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_04.png' width='800' alone />
+
+7. 目的の <Cmd sid='device.info.mode' product='2' /> を選択してください。
+
+   :::info
+
+   勤怠モードについては、[勤怠デバイスの設定方法](ta-device-settings) を参照してください。 
+
+   :::
+
+8. <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' />、<Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' />、<Cmd sid='PUNCH_TYPE_BREAK_START' product='2' />、<Cmd sid='PUNCH_TYPE_BREAK_END' product='2' />、<Cmd sid='PUNCH_TYPE_MEAL_START' product='2' />、<Cmd sid='PUNCH_TYPE_MEAL_END' product='2' /> の勤怠タイプを設定してください。
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_05.png' width='1000' alone />
+
+   ユーザーは一日の間、次の順序で勤怠キーを入力する必要があります: <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' /> → <Cmd sid='PUNCH_TYPE_BREAK_START' product='2' /> → <Cmd sid='PUNCH_TYPE_BREAK_END' product='2' /> → <Cmd sid='PUNCH_TYPE_BREAK_START' product='2' /> → <Cmd sid='PUNCH_TYPE_BREAK_END' product='2' /> → <Cmd sid='visitor.status.checkOut' product='2' />。
+
+9. <Cmd sid='tna.settings.apply' product='2' /> をクリックしてください。
+
+   :::info
+
+   勤怠キーのないデバイスについては、[勤怠キーのないデバイスで正確な勤務時間/休憩時間を計算する方法](ta-worktime-without-ta-key) を参照してください。
+
+   :::
+
+## 休憩時間を無視するように設定する
+
+この設定は、その日の最初の認証と最後の認証を基準に勤務時間を計算します。
+
+1. <Cmd sid='tab.shift' product='2' /> ページで <Cmd sid='rule.firstInLastOut' product='2' /> をオンにしてください。
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_06.png' width='600' alone />
+
+2. <Cmd sid='shift.breakByPunch' product='2' /> をオフにしてください。
+
+3. 必要に応じて <Cmd sid='scheduleTemplate.addScheduleTemplate' product='2' />、<Cmd sid='button.addSchedule' product='2' /> を行ってください。
+
+4. <IcSet2/> アイコンをクリックしてデバイス設定メニューに移動してください。
+
+5. 登録されたデバイスを選択し、<Cmd sid='setting.setting' product='2' /> をクリックしてください。
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_04.png' width='800' alone />
+
+6. 勤怠モードで <Cmd sid='device.tna.mode.unused' product='2' /> を選択し、<Cmd sid='tna.settings.apply' product='2' /> をクリックしてください。
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_07.png' width='300' alone />
+
+   設定した勤務日の最初の認証と最後の認証を基準に勤務時間を計算するため、ユーザーは認証時に勤怠ボタンを押す必要はありません。

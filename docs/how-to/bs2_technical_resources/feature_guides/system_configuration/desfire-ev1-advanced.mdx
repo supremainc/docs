@@ -1,0 +1,53 @@
+# DESFire EV1 고급 옵션 활성화하기
+
+타사 프로그램으로 발급한 DESFire 카드를 슈프리마 장치에서 읽으려는 사용자가 있습니다. 카드의 각 키를 기본값과 다른 값으로 설정해 발급했다면 슈프리마 장치에도 모든 키를 똑같이 설정해야 합니다.
+
+<Image src='/img/how-to/how_to_enable_desfire_ev1_advanced_option_01.png' className='none' width='1000' alone />
+
+BioStar 2.7.0 이전에는 PICC 마스터 키만 설정할 수 있었지만, BioStar 2.7.0 이상에서는 앱 마스터 키, 파일 읽기 접근 키, 파일 쓰기 접근 키와 인덱스를 설정할 수 있습니다. 또한 암호화 유형으로 AES가 추가되었습니다.
+
+**호환 펌웨어**
+
+* BioStation 2: 1.7.0 이상
+
+* BioStation A2: 1.6.0 이상
+
+* BioStation L2: 1.4.0 이상
+
+* BioEntry W2: 1.3.0 이상
+
+* FaceStation 2: 1.2.0 이상
+
+* CoreStation: 1.2.0 이상
+
+* BioEntry P2: 1.2.0 이상
+
+* BioLite N2: 1.1.0 이상
+
+:::info
+
+펌웨어 버전이 V2.x인 엔트리 장치는 지원하지 않습니다.
+
+:::
+
+BioStar 2.7.0부터 DESFire 고급 옵션을 활성화하면 키를 세부적으로 설정할 수 있습니다.
+
+:::caution
+
+고급 옵션을 활성화하면 모바일 카드를 지원하지 않습니다. 암호화 유형으로 AES도 추가되었습니다.
+
+:::
+
+<Image src='/img/how-to/how_to_enable_desfire_ev1_advanced_option_02.png' width='1000' alone />
+
+:::info
+
+전체 키에는 한 가지 암호화 유형만 적용할 수 있습니다.
+
+:::
+
+단, 이 옵션을 활성화하면 PICC 키 옵션이 표시되지 않습니다. PICC 키를 설정하려면 먼저 DESFire 고급 옵션을 비활성화하고 기본/보조 설정에서 장치에 PICC 키를 설정하세요.
+
+<Image src='/img/how-to/how_to_enable_desfire_ev1_advanced_option_03.png' width='1000' alone />
+
+즉, 기본값이 아닌 PICC 키로 DESFire 고급 옵션을 설정하려면 옵션을 비활성화한 상태에서 한 번, 옵션을 다시 활성화한 상태에서 한 번, 총 두 번 설정해야 합니다.

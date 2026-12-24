@@ -1,0 +1,85 @@
+# エレベーター設定
+
+BioStar 2.4.0では、連動するエレベーターが複数の階に停止するよう権限を付与し、制御する機能が追加されました。本ドキュメントでは、エレベーター設定に必要な物理的な連動方法と構成要素を説明します。
+
+## マルチ出力モジュール OM-120
+
+<Image src='/img/how-to/om-120_no_back.png' className='none' width='200' alone />
+
+OM-120は、12個のリレーを備えた出力制御モジュールです。 BioStar 2と併用すると、エレベーターで選択した階へのアクセスを制御できます。
+
+1台のコントローラにRS-485のデイジーチェーン方式でOM-120を最大16台まで接続でき、AUX入力もサポートします。また、アンチパスバック区域や火災警報区域など、他の機能と併用できます。
+
+### 機能
+
+* 各モジュールは12個のリレーをサポートします。
+
+* BioStar 2のエレベーター設定一つで、最大192階（リレー12個 × OM-120 16台）を制御できます。
+
+* アンチパスバックアラームが発生した際に、特定の信号を出力するよう設定できます。
+
+* 選択したエレベーターグループを火災警報区域に追加して管理できます。
+
+* RS-485接続用の終端抵抗を内蔵しています。
+
+### エレベーター接続構成
+
+<Image src='/img/how-to/om120_topology_en.png' className='none' width='1000' alone />
+
+## 物理的構成および設定
+
+BioStar 2でエレベーターを設定する際に必須となる三つの要素は、<Cmd sid='elevator.list.column.controller' product='2' />、<Cmd sid='elevator.list.column.reader' product='2' />、<Cmd sid='elevator.list.column.module' product='2' />です。
+
+* <Cmd sid='elevator.list.column.controller' product='2' />は、リーダーでスキャンしたクレデンシャルをアクセスグループと照合して確認し、スレーブデバイスのリレーを制御します。マスターデバイスは1台のみ選択できます。
+
+* <Cmd sid='elevator.list.column.reader' product='2' />はエレベーター内に設置され、クレデンシャルをスキャンするために使用されます。マスターデバイス、スレーブデバイス、Wiegandデバイスから複数のデバイスを選択できます。
+
+* <Cmd sid='elevator.list.column.module' product='2' />は、コントローラの認証結果に基づいて、エレベーターボタンへ制御信号を送るために使用されます。設定できるのはOM-120のみで、複数のモジュールを選択できます。
+
+<Image src='/img/how-to/om120_option_en_01.png' width='1000' alone />
+
+*BioStar 2 エレベーター設定画面*
+
+エレベーター制御構成における各デバイスの物理的接続と機能は次のとおりです。
+
+<Image src='/img/how-to/om120_physical_diagram_en.png' className='none' width='800' alone />
+
+:::info
+
+* エレベーター制御を設定するには、**AC Advanced** ライセンスを有効化する必要があります。
+
+* 階別設定の <Cmd sid='elevator.list.column.reader' product='2' /> では最大 4 台まで選択できます。
+
+* BioEntry Plus、BioLite Net、BioEntry W は OM-120 をサポートしていません。
+
+:::
+
+### 36階建てビルでエレベーター4台を制御
+
+BioStar 2.4.0 ではエレベーターごとにコントローラが 1 台必要なため、エレベーター 4 台にはコントローラ 4 台が必要です。物理的な構成は、下図のように接続できます。
+
+<Image src='/img/how-to/case_36f_4elevators_en.png' className='none' width='1000' alone />
+
+## 階別権限の設定
+
+物理的な接続を完了した後、エレベーターのボタンが正しく有効化されるように、BioStar 2 で階別権限とアクセスグループを設定する必要があります。
+
+<Cmd sid='setting.server.license.ac' product='2' /> メニューで <Cmd sid='ac.al.main.addFloorlevel.button' product='2' /> をクリックしてください。登録済みのエレベーターを選択し、次にアクセス権限を設定する各階の名前を選択してください。この作業では、各エレベーターが運行する階のフロアレベルを設定します。
+
+:::info
+
+BioStar 2 ではフロアレベルを最大 128 個まで作成できます。 
+
+:::
+
+以下のエレベーター設定は、6階まで運行するエレベーター 1 の例です。
+
+<Image src='/img/how-to/om120_fl_setting_en.png' width='1000' alone />
+
+*フロアレベル設定画面*
+
+フロアレベルを正しく設定した後、<Cmd sid='setting.server.license.ac' product='2' /> メニューで <Cmd sid='button.func.addAccessGroup' product='2' /> をクリックし、フロアレベルを付与するユーザーを選択してください。
+
+<Image src='/img/how-to/om120_agforfl_en.png' width='700' alone />
+
+上図のように設定すると、*User 000*、*User 001*、*User 002* が *Elevator 1* を使用する際に、1階から6階までのボタンが有効化されます。

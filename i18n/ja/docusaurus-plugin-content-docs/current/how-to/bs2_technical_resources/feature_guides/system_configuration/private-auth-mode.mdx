@@ -1,0 +1,79 @@
+# 個人認証モードの設定方法
+
+Supremaデバイスでは、認証に必要な特定の動作モードを設定できます。ただし、より簡単な認証方法を提供したり、デバイスに設定されているものより多くの認証情報を使用してセキュリティを高めたりするために、ユーザーごとに異なる認証モードを使用する必要がある場合があります。
+
+## 仕組み
+
+ユーザーごとに特定の認証モードを設定して追加の認証オプションを提供したり、デバイスの基本設定を上書きしたりできます。
+
+## ユーザーに個人認証モードを設定する手順
+
+1. ユーザーメニューでユーザーを選択し、<Cmd sid='common.credential' product='2' /> メニューに移動してください。
+
+   <Image src='/img/how-to/private1.png' width='1000' alone />
+
+2. **個人認証モード**を有効にするには、<Cmd sid='common.authMode' product='2' /> のトグルボタンをクリックしてください。
+
+   <Image src='/img/how-to/private2.png' width='500' alone />
+
+3. <Cmd sid='button.addplus' product='2' /> ボタンをクリックしてください。
+
+   <Image src='/img/how-to/private3.png' width='500' alone />
+
+4. 希望する認証モードを設定し、<Cmd sid='button.ok' product='2' /> ボタンをクリックしてください。
+
+   <Image src='/img/how-to/private4.png' width='800' alone />
+
+   * FaceStation F2の拡張認証モード。
+
+      このモードでは、顔を含むユーザーの認証手段を組み合わせることができます。そうでない場合は、デバイスのデフォルト認証モードが適用されます。
+
+     <Image src='/img/how-to/private4-1.png' width='800' alone />
+
+5. 変更内容を保存してください。
+
+## デバイスの基本認証モードを含める／除外する
+
+BioStar 2には、デバイスの認証モードを含めるか除外するかを選択する追加オプションがあります。このオプションを**含める**に設定すると、ユーザーはデバイスに設定されている他の認証モードも使用できます。このオプションを <Cmd sid='predefinedReport.column.exclude' product='2' /> に設定すると、ユーザーは個人認証に設定された認証モードのみを使用できます。
+
+<Image src='/img/how-to/private10.png' width='500' alone />
+
+<Image src='/img/how-to/private11.png' width='500' alone />
+
+## デバイスの基本認証モードを含めるシナリオ
+
+1. デバイスに個人認証モードと似た認証モードがある場合。
+
+   <Cmd sid='common.device' product='2' />
+
+   <Image src='/img/how-to/private5.png' width='500' alone />
+
+   <Cmd sid='common.user' product='2' />
+
+   <Image src='/img/how-to/private6.png' width='500' alone />
+
+   この場合、ユーザーがカードで認証するには、カードをかざして指紋をスキャンし、その後PINを入力する必要があります。個人認証モードでカード認証時に使用する特定のモードが設定されているため、デバイスの認証モードは無視されます。このユーザーは、指紋のみの認証、ID + 指紋認証、ID + PIN認証も引き続き使用できます。その他のユーザーは、デバイスに設定されているすべての認証モードを使用できます。
+
+2. デバイスに個人認証モードで設定した認証モードがない場合。
+
+   <Cmd sid='common.device' product='2' />
+
+   <Image src='/img/how-to/private7.png' width='500' alone />
+
+   <Cmd sid='common.user' product='2' />
+
+   <Image src='/img/how-to/private6.png' width='500' alone />
+
+   この場合、カード関連の個人認証モードがないユーザーは、すべてカードで認証できません。ただし、個人認証モードが設定されているユーザーは、カードで認証できます。また、このユーザーは指紋単独、ID + 指紋、ID + PIN認証も引き続き使用できます。
+
+## デバイスの既定認証モードが含まれないシナリオ
+
+<Cmd sid='common.device' product='2' />
+
+<Image src='/img/how-to/private8.png' width='500' alone />
+
+<Cmd sid='common.user' product='2' />
+
+<Image src='/img/how-to/private9.png' width='500' alone />
+
+この場合、個人認証モードが設定されているユーザーが認証するには、カードをかざして指紋をスキャンし、その後PINを入力する必要があります。ただし、このユーザーは指紋単独認証を使用できません。

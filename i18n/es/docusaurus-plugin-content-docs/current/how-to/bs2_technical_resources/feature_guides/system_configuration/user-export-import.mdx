@@ -1,0 +1,129 @@
+# Cómo exportar e importar usuarios
+
+En BioStar 2 puede importar usuarios en masa con su información básica, como el nombre de usuario, el ID de usuario, el ID de tarjeta, etc.
+
+Puede exportar la información de usuarios en BioStar 2 a un archivo CSV, y también puede importarla mediante un archivo CSV.
+
+:::info
+
+* La importación CSV no permite importar la plantilla de huella dactilar del usuario. 
+
+* La importación CSV admite el registro en lote de Visual Face. Consulte el siguiente artículo: [Admite el registro en lote de Visual Face mediante la importación CSV](csv-visual-face-batch)
+
+* La importación CSV admite el registro de tarjetas de acceso móvil. Consulte el siguiente artículo: [Emisión de tarjetas de acceso móvil de Suprema mediante la importación CSV de usuarios de BioStar 2](csv-mobile-access-card)
+
+:::
+
+A partir de BioStar 2.3, la función de importación CSV se mejoró para incluir las siguientes funciones:
+
+1. Asignación de columnas.
+
+2. Opción para conservar o sobrescribir usuarios con el mismo ID de usuario.
+
+3. Salida de error cuando falla la importación.
+
+   :::info
+
+   Muestra la fila que no se pudo importar.
+
+   :::
+
+## Exportación de usuarios
+
+1. Haga clic en el menú <Cmd sid='common.gnb.user' product='2' />.
+
+2. Seleccione un usuario o varios usuarios para exportar.
+
+   :::info
+
+   Si desea exportar todos los usuarios del servidor, haga clic en el botón desplegable y luego haga clic en <Cmd sid='checkbox.selectAll' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_csv_import_export_001.png' width='200' alone />
+
+   :::
+
+3. Haga clic en <IcMoreW/> debajo de la barra de búsqueda de usuarios.
+
+4. Haz clic en <Cmd sid='button.downloadToCsv' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_csv_import_export_002.png' width='200' alone />
+
+5. El archivo csv se guarda en la carpeta **Descargas** de Windows.
+
+   <Image src='/img/how-to/2x_sc_csv_import_export_003.png' width='150' alone />
+
+## Ordenar antes de exportar
+
+Puede hacer clic en los nombres de las columnas para **ordenar** los valores según estas. Cuando los exporta después de ordenar, los datos de Excel se ordenan tal como están ordenados en BioStar 2.
+
+<Image src='/img/how-to/2x_sc_csv_import_export_009.png' width='1000' alone />
+
+## Importación de usuarios
+
+La mejor forma de conocer el formato de importación es exportar primero un usuario.
+
+Consulte las instrucciones anteriores para exportar un usuario.
+
+Puedes abrir un archivo .csv con cualquier herramienta de edición de texto o con un programa como Microsoft Excel.
+
+Las columnas están separadas por comas, por lo que puede ser difícil de leer con un editor de texto básico.
+
+Sin embargo, un programa como Microsoft Excel muestra las columnas por separado, por lo que es más fácil editarlo en estos programas.
+
+1. Exporta un usuario desde BioStar 2 como se muestra en la instrucción anterior.
+
+2. Abre el archivo con Excel para Windows (o puedes usar cualquier herramienta de edición de texto).
+
+3. Para agregar nuevos usuarios, usa el mismo formato para agregar filas adicionales.
+
+   <Image src='/img/how-to/2x_sc_csv_import_export_004.png' width='900' alone />
+
+4. Recuerda guardar el archivo en formato .csv (separado por comas) y no como `.txt` o archivo de Excel.
+
+   <Image src='/img/how-to/2x_sc_csv_import_export_005.png' width='600' alone />
+
+   :::info
+
+   * Si ingresas la información del usuario en un idioma distinto del inglés o el coreano, guarda el archivo CSV en formato UTF-8.
+
+   * El formato de fecha admite el formato DD/MM/YYYY y no admite el formato MM/DD/YYYY
+
+   * Si hay columnas adicionales en el archivo CSV aparte de las columnas básicas de usuario, BioStar 2 no podrá importar el archivo CSV. 
+
+   :::
+
+5. Ve a la pestaña <Cmd sid='common.gnb.user' product='2' /> en BioStar 2.
+
+6. Haz clic en <IcMoreW/>.
+
+7. Haz clic en <Cmd sid='menu.csvUpload' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_csv_import_export_006.png' width='150' alone />
+
+8. Selecciona tu archivo en tu PC local y haz clic en <Cmd sid='button.nextPage' product='2' />.
+
+9. Comprueba que las columnas estén configuradas correctamente. El nombre del campo CSV debe coincidir con el nombre del campo de datos de usuario si usaste un formato CSV exportado desde BioStar 2.
+
+10. Selecciona una opción para los casos en los que exista el mismo ID en BioStar 2.
+
+    <Image src='/img/how-to/2x_sc_csv_import_export_007.png' width='400' alone />
+
+11. Haz clic en <Cmd sid='button.nextPage' product='2' />.
+
+    :::info
+
+    Si se produce un error, aparecerá un mensaje emergente que te permitirá descargar un archivo.
+
+    Cuando descargues este archivo, contendrá la fila que no se pudo cargar.
+
+    Revisa el contenido para ver si hay algún problema en esas filas.
+
+    <Image src='/img/how-to/2x_sc_csv_import_export_008.png' width='300' alone />
+
+    :::
+
+## Demostración en video
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/2x_sc_how_to_export_and_import_users.mp4" type="video/mp4" />
+</video>

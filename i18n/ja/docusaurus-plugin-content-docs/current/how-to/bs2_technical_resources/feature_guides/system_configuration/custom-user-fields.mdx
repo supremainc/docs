@@ -1,0 +1,51 @@
+# カスタムユーザーフィールドの作成
+
+既定で提供されるユーザー情報以外に追加フィールドが必要な場合は、カスタムユーザーフィールドを使用できます。
+
+:::caution
+
+* この機能はBioStar 2 バージョン2.2.1以降で使用できます。
+
+* 検索ボックスでは、カスタムユーザーフィールドの値でユーザーを検索することは *できません*。
+
+  <Image src='/img/how-to/2xtraining_custom_user_field_001.png' width='500' alone />
+
+* `.csv` ファイルで、カスタムフィールドを含むユーザーを読み込むことが *できます*。
+
+  <Image src='/img/how-to/2xtraining_custom_user_field_002.png' width='500' alone />
+
+:::
+
+1. <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/2xtraining_custom_user_field_003.png' width='1000' alone />
+
+2. **ユーザー/デバイス管理**タブの <Cmd sid='setting.server.custom_field.title' product='2' />で <Cmd sid='button.addplus' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/2xtraining_custom_user_field_004.png' width='1000' alone />
+
+   :::info
+
+   作成できるカスタムユーザーフィールドは3種類あります：
+
+   * <Cmd sid='setting.server.custom_field.type.textbox' product='2' />：最大32文字まで入力できます。
+
+   * <Cmd sid='setting.server.custom_field.type.numericbox' product='2' />：最大10桁の数字まで入力できます。
+
+   * <Cmd sid='setting.server.custom_field.type.combobox' product='2' />：このドロップダウンボックスにオプションを最大20個まで作成できます。選択ボックスの項目はセミコロン（;）で区切ってください。
+
+   <Image src='/img/how-to/2xtraining_custom_user_field_005.png' width='1000' alone />
+
+   :::
+
+3. カスタムフィールドをすべて追加したら、ページ下部の <Cmd sid='button.apply' product='2' />をクリックしてください。
+
+4. <Cmd sid='common.gnb.user' product='2' />メニューに戻ると、既存のすべてのユーザーおよび新しいユーザーを追加する際に、追加フィールドが表示されます。
+
+   <Image src='/img/how-to/2xtraining_custom_user_field_005.png' width='1000' alone />
+
+## 動画デモ
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/how_to_create_custom_user_fields.mp4" type="video/mp4" />
+</video>

@@ -1,0 +1,81 @@
+# 휴식 시간을 계산하거나 무시하도록 근태 스케줄 설정하기
+
+하루 동안 사용자의 휴식 시간을 기록하거나 무시하려면 아래 설정을 참고하세요.
+
+고정 근무와 유연 근무 설정의 기본 단계는 다음 문서를 참고하세요:
+
+* [고정 근무 조직의 근태 설정 방법](ta-fixed-shift)
+
+* [유연 근무 조직의 근태 설정 방법](ta-flexible-shift)
+
+## 휴식 시간 설정하기
+
+1. <Cmd sid='tab.shift' product='2' /> 페이지에서 <Cmd sid='rule.firstInLastOut' product='2' />을 끄세요.
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_01.png' width='600' alone />
+
+1. <Cmd sid='shift.breakByPunch' product='2' />을 켜세요.
+
+1. 필요에 따라 **최대 허용 휴식 시간**을 설정하세요.
+
+   :::info
+
+   사용자가 최대 허용 휴식 시간을 초과하면 보고서에 <Cmd sid='reportHeader.overBreak' product='2' />으로 표시됩니다.
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_02.png' width='900' alone />
+
+   :::
+
+1. 필요에 따라 <Cmd sid='scheduleTemplate.addScheduleTemplate' product='2' />, <Cmd sid='button.addSchedule' product='2' />를 진행하세요.
+
+1. <IcSet2/> 아이콘을 눌러 장치 설정 메뉴로 이동하세요.
+
+1. 등록된 장치를 선택하고 <Cmd sid='setting.setting' product='2' />을 클릭하세요.
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_04.png' width='800' alone />
+
+1. 원하는 <Cmd sid='device.info.mode' product='2' />를 선택하세요.
+
+   :::info
+
+   근태 모드는 [근태 장치 설정 방법](ta-device-settings)을 참고하세요. 
+
+   :::
+
+1. <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' />, <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' />, <Cmd sid='PUNCH_TYPE_BREAK_START' product='2' />, <Cmd sid='PUNCH_TYPE_BREAK_END' product='2' />, <Cmd sid='PUNCH_TYPE_MEAL_START' product='2' />, <Cmd sid='PUNCH_TYPE_MEAL_END' product='2' />의 근태 유형을 설정하세요.
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_05.png' width='1000' alone />
+
+   사용자는 하루 동안 다음 순서로 근태 키를 입력해야 합니다: <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' /> → <Cmd sid='PUNCH_TYPE_BREAK_START' product='2' /> → <Cmd sid='PUNCH_TYPE_BREAK_END' product='2' /> → <Cmd sid='PUNCH_TYPE_BREAK_START' product='2' /> → <Cmd sid='PUNCH_TYPE_BREAK_END' product='2' /> → <Cmd sid='visitor.status.checkOut' product='2' />.
+
+1. <Cmd sid='tna.settings.apply' product='2' />을 클릭하세요.
+
+   :::info
+
+   근태 키가 없는 장치는 [근태 키가 없는 장치에서 정확한 근무 시간/휴식 시간을 계산하는 방법](ta-worktime-without-ta-key)을 참고하세요.
+
+   :::
+
+## 휴식 시간을 무시하도록 설정하기
+
+이 설정은 하루의 첫 번째 인증과 마지막 인증을 기준으로 근무 시간을 계산합니다.
+
+1. <Cmd sid='tab.shift' product='2' /> 페이지에서 <Cmd sid='rule.firstInLastOut' product='2' />을 켜세요.
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_06.png' width='600' alone />
+
+1. <Cmd sid='shift.breakByPunch' product='2' />을 끄세요.
+
+1. 필요에 따라 <Cmd sid='scheduleTemplate.addScheduleTemplate' product='2' />, <Cmd sid='button.addSchedule' product='2' />를 진행하세요.
+
+1. <IcSet2/> 아이콘을 눌러 장치 설정 메뉴로 이동하세요.
+
+1. 등록된 장치를 선택하고 <Cmd sid='setting.setting' product='2' />을 클릭하세요.
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_04.png' width='800' alone />
+
+1. 근태 모드에서 <Cmd sid='device.tna.mode.unused' product='2' />을 선택하고 <Cmd sid='tna.settings.apply' product='2' />을 클릭하세요.
+
+   <Image src='/img/how-to/2x_sc_ta_break_time_configuration_07.png' width='300' alone />
+
+   설정한 근무일의 첫 번째 인증과 마지막 인증을 기준으로 근무 시간을 계산하므로 사용자는 인증할 때 근태 버튼을 누를 필요가 없습니다.

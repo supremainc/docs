@@ -1,0 +1,97 @@
+# 多要素認証ログインの有効化と使用
+
+* **影響を受けるバージョン**: BioStar 2 v2.9.7 以上
+
+* **対応製品**: BioMini, BioMini Plus 2
+
+Suprema は 2.9.7 バージョンで、<Cmd sid='audit.user.fingerprint_login' product='2' /> という新機能を導入しました。この機能を使用すると、BioStar 2 の従来の ID とパスワードによるログイン方式に、指紋スキャナーを使用した指紋認証ステップを追加して、アカウントのセキュリティを強化できます。
+
+## 基本概念
+
+この新機能の基本的な概念は次のとおりです。
+
+<Image src='/img/how-to/1m.png' className='none' width='1000' alone />
+
+## 注意事項
+
+1. この新機能を使用するには、次の Suprema 指紋スキャナーが事前に BioStar 2 サーバーまたはクライアントに接続されている必要があります。
+
+   * BioMini
+
+   * BioMini Plus 2
+
+2. 多要素認証ログインが有効なユーザーが BioStar 2 Cloud を介して BioStar 2 にアクセスする場合、ログイン用の指紋認証がサポートされないため、多要素認証ログインを使用できません。
+
+3. Active Directory サーバーアカウントで「BioStar 2 ログインに使用」オプションが有効になっている場合、多要素認証ログインを使用できません。
+
+4. 多要素認証ログインが有効なユーザーは、BioStar 2 AC 以外の BioStar 2 サービスに登録できません。
+
+## 実行手順
+
+:::info
+
+指紋スキャナーを追加する前に、BioStar 2 サーバーに USB Agent を事前にインストールする必要があります。 USB Agent をインストールするには、以下の手順に従ってください。
+
+<Image src='/img/how-to/2m.png' className='none' width='1000' alone />
+
+:::
+
+1. BioStar 2 に Suprema 指紋スキャナー（BioMini または BioMini Plus 2）を追加してください。
+
+   Suprema 指紋スキャナーを BioStar 2 に接続し、USB スキャナーアイコンが正しく表示されることを確認してください。
+
+   <Image src='/img/how-to/3m.png' width='500' alone />
+
+2. ユーザーに <Cmd sid='audit.user.fingerprint_login' product='2' /> 機能を適用してください。
+
+   1. <Cmd sid='common.gnb.user' product='2' /> メニューに移動し、新機能を適用するユーザーを選択してください。まず、接続されている Suprema 指紋スキャナーでユーザーの指紋を登録してください。
+
+      <Image src='/img/how-to/4m.png' width='1000' alone />
+
+   2. オペレーターレベルのフィールドで None 以外のオプションを選択し、多要素認証ログインのオプションを有効に設定してください。次に、ログイン ID とパスワードを入力してください。
+
+      <Image src='/img/how-to/5m.png' width='1000' alone />
+
+      :::info
+
+      オペレーターレベルで None を選択すると、次の図のように多要素認証ログイン機能は表示されません。
+
+      <Image src='/img/how-to/6m.png' width='900' alone />
+
+      :::
+
+3. <Cmd sid='audit.user.fingerprint_login' product='2' /> 機能を使用して BioStar 2 にログインしてください。
+
+   1. BioStar 2 のログインページに移動してください。 2-2 の手順で設定した ID とパスワードを入力し、<Cmd sid='button.login' product='2' /> をクリックしてください。
+
+      <Image src='/img/how-to/7m.png' width='300' alone />
+
+   2. すると、指紋で認証するよう求める画面が表示されます。このとき、接続されている Suprema 指紋スキャナーで指紋をスキャンしてください。
+
+      <Image src='/img/how-to/8m.png' width='300' alone />
+
+      :::note
+
+      **指紋で認証する際は、次の注意事項を確認してください：**
+
+      1. スキャンの制限時間は 18 秒に固定されており、変更できません。
+
+      2. 指紋スキャンは最大 3 回まで連続して試行できます。 3回の試行以内に指紋を正しくスキャンできない場合、認証に失敗します。
+
+      3. 認証に失敗した場合は、Retry ボタンをクリックして指紋認証を再試行してください。ただし、再試行は 2 回までしかできません。
+
+         <Image src='/img/how-to/9m.png' width='300' alone />
+
+      4. 再試行 2 回を含む合計 3 回の試行で指紋認証に失敗すると、ログイン手順が ID とパスワードの入力ステップに戻ります。
+
+         <Image src='/img/how-to/10m.png' width='300' alone />
+
+      :::
+
+   3. 認証に成功すると、通常どおり BioStar 2 にログインされます。
+
+      <Image src='/img/how-to/11m.png' width='1000' alone />
+
+## 動画デモ
+
+<YouTube className='fit--content' videoId="YpuhBSbxMNI" />

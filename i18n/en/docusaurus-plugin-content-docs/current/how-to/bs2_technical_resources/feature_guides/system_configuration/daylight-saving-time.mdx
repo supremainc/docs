@@ -1,0 +1,103 @@
+# Set Up Daylight Saving Time
+
+You should configure Daylight Saving Time in three parts: BioStar 2 Server, BioStar 2 Client and Device. To utilize Daylight Saving Time, you must configure the same Daylight Saving Time for both BioStar 2 Client and device.
+
+* **Applied version**: BioStar 2.6.0 or above
+
+* **Supported device**:
+
+  <Image src='/img/how-to/biostar2_dst_7.png' className='none' width='500' alone />
+
+:::note
+
+**New devices that support this feature**:
+
+* FaceLite 2 V1.0.0 or above
+
+* XPass 2 V1.0.0 or above
+
+* FaceStation F2 V1.0.0 or above
+
+* X-Station 2 V1.0.0 or above
+
+:::
+
+## BioStar 2 Server
+
+1. Go to <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.dst' product='2' />.
+
+   <Image src='/img/how-to/biostar2_dst_1.png' width='1000' alone />
+
+2. Create new Daylight Saving Time by clicking <Cmd sid='button.addplus' product='2' /> button.
+
+   <Image src='/img/how-to/biostar2_dst_2.png' width='1000' alone />
+
+   <Image src='/img/how-to/biostar2_dst_3.png' width='700' alone />
+
+   * The maximum number of Daylight Saving Time you can create: Up to 200
+
+   * The maximum length of DST name: 48 letters
+
+## BioStar 2 Client
+
+1. Go to <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.preference' product='2' />.
+
+   <Image src='/img/how-to/biostar2_dst_4.png' width='1000' alone />
+
+2. Select Daylight Saving Time you want to configure. You can choose maximum two periods for Daylight Saving Time. **Please note that you cannot configure two Daylight Saving Time which period are overlapped**.
+
+   <Image src='/img/how-to/biostar2_dst_5.png' width='900' alone />
+
+   :::info
+
+   * All users who login to BioStar 2 can configure <Cmd sid='common.dst' product='2' /> in <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.preference' product='2' />. In other word, a user without the privilege for monitoring can configure it as well.
+
+   * If <Cmd sid='common.dst' product='2' /> is configured in BioStar 2 Client (<Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.preference' product='2' />), it cannot be modified or deleted. If you go to <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.dst' product='2' />, selected DST's icon is deactivated.
+
+   :::
+
+3. During the <Cmd sid='common.dst' product='2' />, the time of event logs (Monitoring & Real-time log) will apply +1 hour considering DST and Timezone.
+
+## Device
+
+If you want to configure DST in BioStar 2.
+
+1. Go to the <Cmd sid='common.device' product='2' /> setting in BioStar 2.
+
+2. Select <Cmd sid='common.dst' product='2' />. You can select maximum two DST. Please note that you cannot configure two <Cmd sid='common.dst' product='2' /> which period are overlapped.
+
+   <Image src='/img/how-to/biostar2_dst_6.png' width='1000' alone />
+
+:::info
+
+* If Daylight Saving Time is configured in device menu, it can be modified or deleted unlike BioStar 2 Client. If you go to <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.dst' product='2' />, selected DST's icon is activated.
+
+* Master device (or Default device) can select maximum two <Cmd sid='common.dst' product='2' />.
+
+* Slave device cannot select Daylight Saving Time by itself but its time will be displayed based on <Cmd sid='common.dst' product='2' /> which is configured in Master Device.
+
+* The Event log is managed based on UTC-0. However, the information on UTC, Time Zone and whether DST (<Cmd sid='common.dst' product='2' />) is applied or not is managed together.
+
+:::
+
+If you want to configure DST on the device directly.
+
+1. Go to the Device menu on the device.
+
+2. Go to <Cmd sid='common.gnb.device' product='2' /> → <Cmd sid='common.dst' product='2' />.
+
+3. If you create new <Cmd sid='common.dst' product='2' />, the DST will be automatically named as DST 1 (Daylight Saving Time 1), DST 2 (Daylight Saving Time 2) in turn. The name of DST is different depending on device model.
+
+4. If you delete DST 1 (Daylight Saving Time 1), DST 2 (Daylight Saving Time 2) will be changed into DST 1 (Daylight Saving Time 1).
+
+:::info
+
+* If you reset the device without network setting, <Cmd sid='common.dst' product='2' /> will be remained without initialization. 
+
+* Visitor's start & expiry time depends on the server PC's Windows time zone.
+
+* Visitor's update follows the BioStar 2 time zone, DST applied.
+
+* Visitor's authentication time follows the device's time, which follows the BioStar 2 time zone even with DST applied. 
+
+:::

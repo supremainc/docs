@@ -1,0 +1,103 @@
+# カスタムスマートカードレイアウトを設定する
+
+* **影響を受けるバージョン**: BioStar 2.9.4 以降
+
+* **影響を受ける製品およびバージョン**:
+
+  * XPass D2 ファームウェアバージョン v1.7.1（2023年4月リリース）以降
+
+  * Device Manager App v1.1.8（Android、2023年1月リリース）以降
+
+他社システムと連携し、BioStar 2 ソフトウェアとSupremaデバイスを使用しながら、他社発行のスマートカードを読み取る方法が必要でしたか？ BioStar 2 バージョン 2.9.4 でカスタムスマートカードレイアウト機能がサポートされ、他社発行のスマートカードを読み取れるようになりました。
+
+:::caution
+
+<Cmd sid='device.batch.customSmartCardLayout' product='2' /> 機能はカスタムスマートカードの読み取りのみをサポートしており、現時点ではカスタムスマートカードの発行（印刷）はサポートしていません。また、カスタムスマートカードレイアウト機能がないRS-485 マスターデバイスでは、接続されたスレーブデバイスでもカスタムスマートカードの読み取り機能は動作しません。
+
+:::
+
+BioStar 2 バージョン 2.9.4 では、スマートカードは大きく二つのタイプに分かれます。 <Cmd sid='common.supremaSmartCard' product='2' /> と <Cmd sid='common.customSmartCard' product='2' /> です。
+
+1. <Cmd sid='device.card.supremaSmartCard' product='2' />
+
+   SupremaスマートカードはSupremaデバイスまたはBioStar 2 ソフトウェアで発行され、各ユーザーの生体情報を含みます。
+
+2. <Cmd sid='device.card.customSmartCard' product='2' />
+
+   一方、カスタムスマートカードは他社製品またはシステムで発行されたカードで、生体情報はありません。
+
+   前述のとおり、BioStar 2 はカスタムスマートカードの読み取りはサポートしますが、カスタムスマートカードの発行はサポートしない点にご注意ください。 
+
+   :::info
+
+   カスタムスマートカードレイアウト機能は、MIFARE と DESFire の二つのカード形式をサポートします。
+
+   :::
+
+カスタムスマートカードレイアウトの主な機能は次のとおりです。
+
+* RAW 形式のカードデータをサポートします。
+
+* スマートカードのバイトオーダーをサポートします。
+
+* バイトスキップ設定により、データを読み取る際にバイトをスキップできます。
+
+スマートカードのバイトオーダーは、BioStar 2 バージョン 2.8.16 からサポートしています。この機能を使用すると、カードデータ構造で使用されているバイトオーダーに関係なく、スマートカードデータを正しく読み取り、処理できます。この互換機能により、バイトオーダーの不一致に起因する潜在的な問題を解消し、正しく動作できるようにします。
+
+バイトスキップ設定により、データを読み取る際にバイトをスキップできます。この機能は、特定のカードデータがより大きなデータブロック内に保存されている場合に、特に有用です。スキップするバイト数を指定すると、カードから必要な情報だけを取得でき、データ取得効率が向上します。
+
+<Image src='/img/how-to/how_to_setup_custom_smart_card_layout_1.png' width='700' alone />
+
+[\[Tutorial Video\] How to Configure Custom Smart Card Layout](https://suprema5-my.sharepoint.com/personal/phit_ahn_suprema_co_kr/_layouts/15/stream.aspx?id=%2Fpersonal%2Fphit%5Fahn%5Fsuprema%5Fco%5Fkr%2FDocuments%2FArticles%2F%5BTutorial%20Video%5D%20How%20to%20Configure%20Custom%20Smart%20Card%20Layout%2Emp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0RpcmVjdCJ9fQ&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview) 動画
+
+動画で設定したカスタムスマートカードレイアウトは、<Cmd sid='device.batchEdit' product='2' /> 機能を使用して、BioStar 2 バージョン 2.9.4 に接続された複数のデバイスに適用できます。
+
+BioStar 2 バージョン 2.9.4 以上にログイン → デバイス → まず <Cmd sid='common.customSmartCard' product='2' /> レイアウト機能をサポートする複数のデバイスを選択し、<Cmd sid='common.customSmartCard' product='2' /> を有効にしてから、先に作成したレイアウトを選択してください。
+
+<Image src='/img/how-to/how_to_setup_custom_smart_card_layout_2.png' className='none' width='1000' alone />
+
+## "BioStar 2 ソフトウェア → デバイス"で \[カスタムスマートカード\] 機能を設定する
+
+1. BioStar 2にログインしてください。
+
+2. デバイスに移動してください。
+
+3. <Cmd sid='common.customSmartCard' product='2' /> 機能をサポートするデバイスを選択してください。
+
+4. <Cmd sid='common.authentication' product='2' /> → <Cmd sid='user.cardType' product='2' />
+
+5. カスタムスマートカードを有効にしてください。
+
+:::info
+
+カスタムスマートカード機能はデフォルトで「無効」に設定されています。
+
+:::
+
+<Image src='/img/how-to/how_to_setup_custom_smart_card_layout_3.png' width='1000' alone />
+
+## BioStar 2 バージョン 2.9.4 以上でユーザーにカスタムスマートカードを登録する
+
+1. BioStar 2にログインしてください。
+
+2. ユーザーに移動してください。
+
+3. カスタムカードのクレデンシャルを追加するユーザーをクリックするか、<Cmd sid='button.func.addUser' product='2' /> をクリックして、カスタムカードのクレデンシャルがある新しいユーザーを作成してください。
+
+4. <Cmd sid='common.credential' product='2' /> → <Cmd sid='common.card' product='2' /> → <Cmd sid='user.cardType' product='2' /> → <Cmd sid='user.cardEnrol.cardTypeSmart' product='2' />
+
+5. カスタムスマートカード機能をサポートするデバイスを選択してください。
+
+   <Image src='/img/how-to/how_to_setup_custom_smart_card_layout_4.png' className='none' width='1000' alone />
+
+6. カスタムスマートカードの登録方法は、BioStar 2 ソフトウェアで CSN カードを登録する方法と同じです。
+
+   :::info
+
+   <Cmd sid='common.credential' product='2' /> → <Cmd sid='common.card' product='2' /> → <Cmd sid='user.cardType' product='2' /> → <Cmd sid='user.cardEnrol.cardTypeRead' product='2' />
+
+   BioStar 2 のカード読み取り機能はカスタムスマートカードにも適用できます。
+
+   * [How to Use Custom Smart Card Layout](https://support.supremainc.com/en/support/solutions/articles/24000087590) ドキュメント
+
+   :::

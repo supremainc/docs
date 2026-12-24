@@ -1,0 +1,41 @@
+# Extraction d’images améliorée pour les identifiants Visual Face
+
+* **Version concernée** : BioStar 2.9.0 ou version ultérieure
+
+Cet article vous présente l’extraction d’images améliorée pour les identifiants Visual Face dans BioStar 2 ainsi qu’une comparaison des algorithmes.
+
+Suprema a appliqué des algorithmes améliorés à FaceStation F2 v2.x.x et à BioStation 3 afin que les clients bénéficient de meilleures performances Visual Face. Parallèlement, sur le serveur BioStar 2, la méthode d’extraction des images pour les identifiants Visual Face dans la version v2.9.0 a été améliorée afin d’accroître la facilité d’utilisation pour les clients.
+
+## Extraction d’images améliorée pour les identifiants Visual Face sur BioStar 2
+
+### BioStar 2 v2.9.0 ou version ultérieure : NOUVEAU
+
+1. La photo de l’utilisateur pour l’identifiant Visual Face est chargée dans BioStar 2.
+
+2. Selon l’algorithme de BioStar 2, la partie du visage à utiliser comme identifiant Visual Face est extraite et la photo d’origine est recadrée à l’aide de l’image déformée « Warped Image ».
+
+3. Vérifiez si les appareils peuvent extraire le modèle Visual Face « Visual Face Template » à partir de l’image déformée recadrée « Warped Image » sur BioStar 2.
+
+<Image src='/img/how-to/2.9.0_l1-1.png' className='none' width='1000' alone />
+
+### BioStar 2 v2.8.6 - v2.8.17 : Précédent
+
+1. La photo de l’utilisateur pour l’identifiant Visual Face est chargée dans BioStar 2.
+
+2. Selon l’algorithme de BioStar 2, la partie du visage à utiliser comme identifiant Visual Face est extraite et la photo d’origine est recadrée à l’aide de l’image déformée « Warped Image ».
+
+3. Transférez l’image déformée « Warped Image » vers l’appareil FaceStation F2.
+
+4. Vérifiez si le modèle Visual Face « Visual Face Template » peut être extrait à partir de l’image déformée « Warped Image » reçue par l’appareil FaceStation F2.
+
+   * Pour cette raison, auparavant, les photos d’origine pour Visual Face pouvaient être enregistrées dans BioStar 2, mais ne pouvaient pas être transférées vers l’appareil.
+
+<Image src='/img/how-to/2.9.0_l1-2.png' className='none' width='1000' alone />
+
+## Tableau de comparaison des algorithmes Visual Face
+
+<Image src='/img/how-to/2.9.0_l1-3.png' width='600' alone />
+
+* Les « MODÈLES » de l’ancien algorithme (FaceStation F2 v1.x.x) et du nouvel algorithme (BioStar 2.9.0 et versions ultérieures, FaceStation F2 v2.x.x, BioStation 3) ne sont PAS compatibles entre eux.
+
+* Les « IMAGES DÉFORMÉES » de BioStar 2.9.0 et versions ultérieures, de FaceStation F2 et de BioStation 3 sont compatibles.

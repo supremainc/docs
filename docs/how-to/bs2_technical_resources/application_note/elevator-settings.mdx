@@ -1,0 +1,85 @@
+# 엘리베이터 설정
+
+BioStar 2.4.0에는 연동된 엘리베이터가 여러 층에 정지하도록 권한을 부여하고 제어하는 기능이 추가되었습니다. 이 문서에서는 엘리베이터 설정에 필요한 물리적 연동 방법과 구성 요소를 설명합니다.
+
+## 멀티 출력 모듈 OM-120
+
+<Image src='/img/how-to/om-120_no_back.png' className='none' width='200' alone />
+
+OM-120은 릴레이 12개를 갖춘 출력 제어 모듈입니다. BioStar 2와 함께 사용하면 엘리베이터에서 선택한 층으로의 출입을 제어할 수 있습니다.
+
+컨트롤러 1대에 RS-485 데이지 체인 방식으로 OM-120을 최대 16대까지 연결할 수 있으며, AUX 입력도 지원합니다. 또한 안티패스백 구역, 화재 경보 구역 같은 다른 기능과 함께 사용할 수 있습니다.
+
+### 기능
+
+* 모듈마다 릴레이 12개를 지원합니다.
+
+* BioStar 2의 엘리베이터 설정 하나로 최대 192개 층(릴레이 12개 x OM-120 16대)을 제어할 수 있습니다.
+
+* 안티패스백 경보가 발생했을 때 특정 신호를 출력하도록 설정할 수 있습니다.
+
+* 선택한 엘리베이터 그룹을 화재 경보 구역에 추가해 관리할 수 있습니다.
+
+* RS-485 연결을 위한 종단 저항이 내장되어 있습니다.
+
+### 엘리베이터 연결 구성
+
+<Image src='/img/how-to/om120_topology_en.png' className='none' width='1000' alone /> 
+
+## 물리적 구성 및 설정
+
+BioStar 2로 엘리베이터를 설정할 때 반드시 필요한 세 가지 요소는 <Cmd sid='elevator.list.column.controller' product='2' />, <Cmd sid='elevator.list.column.reader' product='2' />, <Cmd sid='elevator.list.column.module' product='2' />입니다.
+
+* <Cmd sid='elevator.list.column.controller' product='2' />는 리더에서 스캔한 크리덴셜을 출입 그룹과 대조해 확인하고, 슬레이브 장치의 릴레이를 제어합니다. 마스터 장치 1대만 선택할 수 있습니다.
+
+* <Cmd sid='elevator.list.column.reader' product='2' />는 엘리베이터 안에 설치되어 크리덴셜을 스캔하는 데 사용됩니다. 마스터 장치, 슬레이브 장치, Wiegand 장치 중에서 여러 장치를 선택할 수 있습니다.
+
+* <Cmd sid='elevator.list.column.module' product='2' />은 컨트롤러의 인증 결과에 따라 엘리베이터 버튼에 제어 신호를 보내는 데 사용됩니다. OM-120만 설정할 수 있으며, 여러 모듈을 선택할 수 있습니다.
+
+<Image src='/img/how-to/om120_option_en_01.png' width='1000' alone />
+
+*BioStar 2 엘리베이터 설정 화면*
+
+엘리베이터 제어 구성에서 각 장치의 물리적 연결과 기능은 아래와 같습니다.
+
+<Image src='/img/how-to/om120_physical_diagram_en.png' className='none' width='800' alone />
+
+:::info
+
+* 엘리베이터 제어를 설정하려면 **AC Advanced** 라이선스를 활성화해야 합니다.
+
+* 층별 설정의 <Cmd sid='elevator.list.column.reader' product='2' />에서 최대 4대까지 선택할 수 있습니다.
+
+* BioEntry Plus, BioLite Net, BioEntry W는 OM-120을 지원하지 않습니다.
+
+:::
+
+### 36층 건물에서 엘리베이터 4대 제어
+
+BioStar 2.4.0에서는 엘리베이터마다 컨트롤러가 1대씩 필요하므로 엘리베이터 4대에는 컨트롤러 4대가 필요합니다. 물리적 구성은 아래 그림과 같이 연결할 수 있습니다.
+
+<Image src='/img/how-to/case_36f_4elevators_en.png' className='none' width='1000' alone />
+
+## 층 권한 설정
+
+물리적 연결을 완료한 후 엘리베이터 버튼이 올바르게 활성화되도록 BioStar 2에서 층별 권한과 출입 그룹을 설정해야 합니다.
+
+<Cmd sid='setting.server.license.ac' product='2' /> 메뉴에서 <Cmd sid='ac.al.main.addFloorlevel.button' product='2' />를 클릭하세요. 등록된 엘리베이터를 선택한 다음 출입 권한을 설정할 각 층의 이름을 선택하세요. 이 작업으로 각 엘리베이터가 운행할 층 등급을 설정합니다.
+
+:::info
+
+BioStar 2에서는 층 등급을 최대 128개까지 만들 수 있습니다. 
+
+:::
+
+아래 엘리베이터 설정은 6층까지 운행하는 엘리베이터 1의 예시입니다.
+
+<Image src='/img/how-to/om120_fl_setting_en.png' width='1000' alone />
+
+*층 등급 설정 화면*
+
+층 등급을 올바르게 설정한 후 <Cmd sid='setting.server.license.ac' product='2' /> 메뉴에서 <Cmd sid='button.func.addAccessGroup' product='2' />를 클릭하고 층 등급을 부여할 사용자를 선택하세요.
+
+<Image src='/img/how-to/om120_agforfl_en.png' width='700' alone />
+
+위 그림과 같이 설정하면 *User 000*, *User 001*, *User 002*가 *Elevator 1*을 사용할 때 1층부터 6층까지의 버튼이 활성화됩니다.

@@ -1,0 +1,137 @@
+# Cómo configurar una Muster Zone
+
+BioStar 2.6 incorporó **Muster Zone**, que es una zona que le permite hacer seguimiento de cuántas personas hay en una zona específica en caso de que ocurra una emergencia.
+
+Esta función también se puede usar para enviar una alarma cuando un usuario permanece en una zona de peligro durante un período prolongado.
+
+Esta zona solo está disponible como una zona global, lo que significa que el servidor se encarga de realizar los cálculos lógicos y no el dispositivo. Los estados de las zonas se determinan en función de los registros cargados por los dispositivos de la zona.
+
+:::info
+
+* Si la información del usuario en el dispositivo es diferente de la información en el servidor, el usuario se muestra en función de la información del usuario en el servidor. 
+
+* La programación, los usuarios excluidos y el tiempo de restablecimiento no se admiten con esta función. 
+
+:::
+
+## Configurar una Muster Zone
+
+1. Inicie sesión en BioStar 2 con una cuenta de administrador que tenga privilegios de configuración de **ZONE**.
+
+2. Los usuarios, las puertas y los grupos de acceso deben configurarse previamente.
+
+   :::info
+
+   Consulte el artículo para aprender a configurar <Cmd sid='audit.user.access_groups' product='2' /> ([Cómo crear grupos de acceso](access-group-creation)) y <Cmd sid='reportApp.doors' product='2' /> ([Cómo agregar y configurar puertas](door-settings)).
+
+   :::
+
+3. Haga clic en el menú **ZONE**.
+
+4. Haga clic en **ADD ZONE**.
+
+5. Selecciona <Cmd sid='zone.muster' product='2' /> y haz clic en <Cmd sid='button.apply' product='2' />.
+
+6. Ingrese el <Cmd sid='zone.occupancy.list.name' product='2' /> de su Muster Zone.
+
+7. Solo está disponible la zona <Cmd sid='zone.globalZone.global' product='2' />.
+
+8. Configure sus **Entry and Exit Devices**.
+
+9. Seleccione su <Cmd sid='audit.user.access_groups' product='2' /> para elegir qué usuarios desea rastrear.
+
+   :::info
+
+   * La configuración del grupo de acceso solo se aplica a los usuarios de los grupos de acceso.
+
+   * La programación y otras configuraciones del grupo de acceso no se aplican a la Muster Zone.
+
+   :::
+
+   <Image src='/img/how-to/2x_sc_muster_zone_01.png' width='1000' alone />
+
+10. Configure su <Cmd sid='zone.muster.timeLimit' product='2' /> si desea hacer seguimiento del tiempo que un usuario debe permanecer en la zona hasta que se genere una alerta. Si no desea usar esta función, deje el valor en 0.
+
+    :::info
+
+    El valor máximo de Max Time Limit es de 4320 minutos (3 días).
+
+    :::
+
+11. Si desea configurar una acción de alarma cuando se exceda el límite máximo de tiempo, haga clic en <Cmd sid='button.addplus' product='2' /> en <Cmd sid='common.alarm' product='2' /> → <Cmd sid='common.action' product='2' />.
+
+12. Seleccione si desea configurar un <Cmd sid='zone.intrusion.outputType.alertSound' product='2' /> en el dispositivo o enviar una señal de relé mediante <Cmd sid='zone.intrusion.outputType.output' product='2' /> y haga clic en <Cmd sid='button.apply' product='2' />.
+
+    <Image src='/img/how-to/2x_sc_muster_zone_02.png' width='1000' alone />
+
+## Verificar el estado de la Muster Zone
+
+1. Haga clic en la pestaña <Cmd sid='common.gnb.monitoring' product='2' />.
+
+2. Haga clic en la pestaña **Zone Status**.
+
+3. Haga clic en <Cmd sid='monitoring.tracking' product='2' /> en la columna View.
+
+   <Image src='/img/how-to/2x_sc_muster_zone_03.png' width='1000' alone />
+
+4. El estado se actualizará cada minuto, pero si desea actualizarlo antes, haga clic en el botón de flecha circular.
+
+   <Image src='/img/how-to/2x_sc_muster_zone_04.png' width='1000' alone />
+
+   :::info
+
+   Los registros que aparecen al actualizar tardarán más en mostrarse que el registro en tiempo real. Aparecerá en función del momento en que los registros se guarden en la base de datos, lo cual puede tardar 5\~10 segundos después del evento real del registro.
+
+   :::
+
+5. Si se configuró un <Cmd sid='zone.muster.timeLimit' product='2' />, el usuario que exceda el límite se marcará con una fila en rojo.
+
+   <Image src='/img/how-to/2x_sc_muster_zone_05.png' width='1000' alone />
+
+   :::info
+
+   El evento <Cmd sid='monitoring.tracking.exceed' product='2' /> se borrará cuando el usuario salga y vuelva a entrar en la zona.
+
+   :::
+
+6. Haga clic en <IcMoreW/> para exportar un informe.
+
+   <Image src='/img/how-to/2x_sc_muster_zone_06.png' width='150' alone />
+
+7. Para exportar el informe como archivo de texto, haga clic en <Cmd sid='button.downloadToCsv' product='2' />.
+
+8. Para exportar a PDF, haga clic en <Cmd sid='button.print' product='2' />.
+
+9. Cambie <Cmd sid='printOption.fileFormat' product='2' /> a **PDF**.
+
+   <Image src='/img/how-to/2x_sc_muster_zone_07.png' width='500' alone />
+
+10. Haga clic en <Cmd sid='button.print' product='2' />.
+
+    <Image src='/img/how-to/2x_sc_muster_zone_08.png' width='1000' alone />
+
+:::caution
+
+Debe desactivar la función de bloqueo de ventanas emergentes para usar la función de impresión en PDF. 
+
+:::
+
+## Creación de un disparador de correo electrónico de Muster Zone
+
+Consulte el artículo siguiente para crear un disparador de correo electrónico.
+
+[Cómo configurar el disparador y la acción en Configuración](trigger-action)
+
+Puede configurar el evento **Muster Zone Alarm Detected** para enviar un correo electrónico a la dirección de correo electrónico configurada.
+
+<Image src='/img/how-to/2x_sc_muster_zone_09.png' width='1000' alone />
+
+A continuación se muestra un ejemplo del aviso por correo electrónico que recibiría cuando un usuario excede el <Cmd sid='zone.muster.timeLimit' product='2' /> configurado en la Muster Zone.
+
+<Image src='/img/how-to/2x_sc_muster_zone_10.png' width='450' alone />
+
+## Demostración en video
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/x2_sc_muster_zone_video.mp4" type="video/mp4" />
+</video>

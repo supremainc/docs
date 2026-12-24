@@ -1,0 +1,73 @@
+# ユーザー情報の部分更新に対応：BioStation 3 ファームウェア バージョン 1.0.0 以上
+
+* **影響を受けるバージョン**: BioStar 2.9.0 以上
+
+* **影響を受ける製品およびバージョン**: BioStation 3 ファームウェア バージョン 1.0.0 以上
+
+この新機能を使用すると、ユーザー設定プロセスを複数の部分に分けて処理できます。ユーザー情報が変更された場合、ユーザーのすべての情報を更新する代わりに、変更された内容のみをデバイスに送信します。
+
+## 旧バージョンの BioStar 2 におけるユーザー情報更新プロセス
+
+<Image src='/img/how-to/supports_user_information_partial_update_biostation_3_firmware_version_1.0.0_and_above_1.png' className='none' width='1000' alone />
+
+ユーザー情報のうち一つの項目だけを更新または編集した場合でも、変更されていない（初回保存時の）項目まで含めてすべて同期する必要があったため、不要なネットワークトラフィックが発生していました。
+
+## BioStar 2 バージョン 2.9.0 におけるユーザー情報の部分更新プロセス
+
+:::info
+
+以下のユーザー情報にのみ適用されます。例外: <Cmd sid='button.batchEdit' product='2' />を使用すると、編集していない項目まですべて同期されます。
+
+:::
+
+* 名前
+
+* 写真
+
+* 状態
+
+* 期間
+
+* クレデンシャル
+
+* 認証モード
+
+* 状態
+
+* アクセスグループ
+
+<Image src='/img/how-to/supports_user_information_partial_update_biostation_3_firmware_version_1.0.0_and_above_2.png' className='none' width='1000' alone />
+
+<br/>
+
+1. **BioStar 2** バージョン 2.9.0 → <Cmd sid='common.user' product='2' />。
+
+   ユーザー情報には、ユーザー名、ユーザープロフィール写真、PIN、ビジュアルフェイス、クレデンシャル用カードが含まれます
+
+   <Image src='/img/how-to/supports_user_information_partial_update_biostation_3_firmware_version_1.0.0_and_above_3.png' width='500' alone />
+
+2. 新しいユーザー情報を追加してください。この例では、指紋を新しいクレデンシャルとして追加します。
+
+   <Image src='/img/how-to/supports_user_information_partial_update_biostation_3_firmware_version_1.0.0_and_above_4.jpg' width='500' alone />
+
+3. これで、BioStar 2 バージョン 2.9.0 では、新たに追加した指紋クレデンシャルのみが同期されます。
+
+   <Image src='/img/how-to/supports_user_information_partial_update_biostation_3_firmware_version_1.0.0_and_above_5.png' width='400' alone />
+
+   BioStar 2 が変更されたユーザー情報のみを同期するため、この新機能により不要なネットワークトラフィックを削減できます。
+
+   また、ユーザーがデバイスと同期しようとするときにのみ生体認証テンプレートを上書きするため、生体認証のユーザーエクスペリエンスが向上します。
+
+## ユーザー情報の部分更新で新たに追加されたログ
+
+* <Cmd sid='eventType.10752' product='2' />
+
+* <Cmd sid='eventType.10756' product='2' />
+
+* <Cmd sid='eventType.10755' product='2' />
+
+* <Cmd sid='eventType.10754' product='2' />
+
+* <Cmd sid='eventType.10753' product='2' />
+
+上記のログは、**BioStar 2** → <Cmd sid='common.monitoring' product='2' /> の <Cmd sid='audit.menu.event_log' product='2' /> と <Cmd sid='monitoring.realTimeEvent' product='2' /> の両方で確認および検索できます。

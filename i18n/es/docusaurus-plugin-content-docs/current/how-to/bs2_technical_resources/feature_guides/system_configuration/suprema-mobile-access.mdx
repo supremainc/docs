@@ -1,0 +1,271 @@
+# Cómo usar Suprema Mobile Access
+
+## Resúmen
+
+El servicio Suprema Mobile Access se introdujo a partir de BioStar 2 versión 2.7.12. Sin embargo, se han identificado algunos inconvenientes en la versión anterior. Por ello, Suprema mejoró sus funciones para que fueran más fáciles de usar en BioStar 2 versión 2.7.14. Además, el nombre del servicio cambió de Suprema Mobile Credential a Suprema Mobile Access, y la app y el portal de Suprema Mobile Credential a Airfob Pass y Airfob Portal, para brindar a los clientes un mejor servicio que antes.
+
+A lo largo de este artículo, nos enfocaremos en nuevos clientes interesados en Mobile Access y también en usuarios previos de Suprema Mobile Credential en BioStar 2 versión 2.7.12.
+
+Presentaremos los cambios y las mejoras basadas en los criterios de BioStar 2 versión 2.7.14 y lo guiaremos sobre cómo usarlos.
+
+**Flujo de datos de Suprema Mobile Access desde el software BioStar 2 hasta un dispositivo**
+
+<Image src='/img/how-to/01.png' className='none' width='600' alone />
+
+:::caution
+
+* **Suprema Mobile Access** y **Suprema Mobile Credential** son el **mismo** producto. La marca cambió a partir del 27 de abril de 2020.
+
+  * [Artículo relacionado](https://support.supremainc.com/en/support/solutions/articles/24000054376)
+
+* **Suprema Mobile Access** y **BioStar 2 Mobile Card** son productos **diferentes**. Los enlaces con información detallada se encuentran al final de esta página. También puede leerlos antes de continuar con lo que sigue. [Difference Between BioStar 2 Mobile Card and Suprema Mobile Access](https://support.supremainc.com/en/support/solutions/articles/24000050105) / [What is the difference between BioStar 2 Mobile Card and Suprema Mobile Access](https://support.supremainc.com/en/support/solutions/articles/24000050338)
+
+* **NO SE PUEDE** registrar una nueva credencial de Suprema Mobile Access directamente desde los dispositivos Suprema. Asigne la credencial a través de BioStar 2 o ingrese manualmente el número de la tarjeta.
+
+* **La forma de registrar un dispositivo es diferente** en **BioStar 2 versión 2.7.12** y la **versión 2.7.14**. Si está usando **BioStar 2 versión 2.7.12**, debe eliminar todos los datos de los usuarios del dispositivo, borrar el dispositivo de BioStar 2 y restablecerlo a los valores de fábrica antes de comenzar con Suprema Mobile Credential. Pero si está usando **BioStar 2 versión 2.7.14**, entonces puede registrar el dispositivo en Airfob Portal aunque el dispositivo ya estuviera en uso en BioStar 2.
+
+:::
+
+## Cómo usar Suprema Mobile Access con el software BioStar 2
+
+<YouTube className='fit--content' videoId="oRLgoyVX9i0" />
+
+### Procedimiento general para registrar un dispositivo en BioStar 2
+
+Explicación breve del procedimiento de configuración.
+
+Para más detalles, omita esto y vaya al siguiente **Procedimiento detallado para BioStar 2 versión 2.7.14**.
+
+<Image src='/img/how-to/3kk16gqwiqvfor_yw72nsfibhfdopva7ma.png' className='none' width='1000' alone />
+
+### Procedimiento general para registrar un dispositivo en la app Airfob Pass
+
+Si está usando BioStar 2 versión 2.7.12 o desea registrar un dispositivo mediante la app Airfob Pass, consulte el siguiente procedimiento general.
+
+* Explicación breve del procedimiento de configuración.
+
+<Image src='/img/how-to/j1k71bqxceq4scvoa29mjk_qexwpkjaopw.png' className='none' width='1000' alone />
+
+### Procedimiento detallado para registrar un dispositivo en BioStar 2
+
+:::info
+
+A partir de la versión 2.7.14 de BioStar 2, ya no es necesario que el dispositivo esté recién restablecido a los valores predeterminados de fábrica.
+
+:::
+
+1. Regístrese en Airfob Portal.
+
+   * Dirección del portal: https://www.airfob.com/en/home
+
+   * Haga clic en **Get Started** para registrarse y crear su sitio. Es posible que deba comprar créditos.
+
+   * En la versión 2.7.14 de BioStar 2 o posterior, la tarjeta **Regular** solo es compatible con BioStar 2.
+
+     * [Artículo relacionado](https://support.supremainc.com/en/support/solutions/articles/24000054376)
+
+   * Se otorgan 50 créditos gratuitos cuando se crea un nuevo sitio **Regular** con fines de demostración y prueba. No se otorgan créditos de mantenimiento.
+
+     <Image src='/img/how-to/airfob_portal_main_page_done.jpg' width='1000' alone />
+
+2. Configure la información de Airfob Portal en la configuración de BioStar 2.
+
+   * Vaya a **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.mobileCredential' product='2' />.
+
+   * La configuración de Mobile Credential de BioStar 2 debe basarse en los datos del sitio del portal.
+
+   * <Cmd sid='common.email' product='2' /> & <Cmd sid='setting.mobileCredential.password' product='2' />: Los datos del usuario que inició sesión en el portal.
+
+   * <Cmd sid='setting.mobileCredential.siteId' product='2' />: El ID del sitio que el usuario creó a través del portal.
+
+     <Image src='/img/how-to/how_to_find_site_id_in_portal.airfob.png' width='1000' alone />
+
+   * El dominio y el puerto que se muestran a continuación son los predeterminados. Por favor, no lo cambie.
+
+   * <Cmd sid='setting.mobileCredential.mobileCredentialServerAddress' product='2' />: https://api.mc.suprema.io (predeterminado)
+
+   * <Cmd sid='setting.mobileCredential.mobileCredentialPort' product='2' />: número de puerto del protocolo del sitio del portal (predeterminado).
+
+     <Image src='/img/how-to/mobile_access_site_id_info.jpg' width='1000' alone />
+
+   * Si desea conocer más detalles sobre la configuración de Mobile Credential, haga clic en [Mejoras en el uso de Suprema Mobile Access en 2.7.14](mobile-access-v2714).
+
+   :::info
+
+   XPass 2, XPass D2 (Rev 2) y BLN2 se pueden usar con Suprema Mobile Access. Suprema ha lanzado la función para otros dispositivos de forma gradual. Para obtener más información sobre los dispositivos compatibles con Mobile Access, consulte [Lista de dispositivos compatibles con Mobile Access](https://support.supremainc.com/en/support/solutions/articles/24000058364).
+
+   :::
+
+3. Agregue un dispositivo al software BioStar 2 y a Airfob Portal.
+
+   * Vaya a **BioStar 2** → <Cmd sid='common.device' product='2' /> → <Cmd sid='device.searchDevice' product='2' /> o <Cmd sid='button.advancedSearch' product='2' /> para buscar un dispositivo conectado.
+
+     <Image src='/img/how-to/device_search.png' width='310' alone />
+
+     <Image src='/img/how-to/added_devcie.png' width='600' alone />
+
+   * Vaya a **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='audit.menu.setting.mobileCredential' product='2' /> y, en Registro de dispositivos, haga clic en el botón <Cmd sid='button.addplus' product='2' />.
+
+   * El dispositivo se comunicará con Airfob Portal y obtendrá un certificado.
+
+     <Image src='/img/how-to/add_red_device_to_mobile_access.png' width='1000' alone />
+
+4. Agregue un nuevo usuario a BioStar 2.
+
+   * Vaya a **BioStar 2** → <Cmd sid='common.user' product='2' /> → <Cmd sid='button.func.addUser' product='2' />.
+
+   * Ingrese el nombre de usuario y la dirección de correo electrónico (obligatorio).
+
+   * Haga clic en <Cmd sid='common.credential' product='2' /> → <Cmd sid='user.card.mobileCard' product='2' /> e ingrese el ID de la tarjeta para registrar la tarjeta de Suprema Mobile Access.
+
+   <Image src='/img/how-to/add_new_user_in_biostar_2_for_mobile_access.jpg' width='800' alone />
+
+   <Image src='/img/how-to/tt-bkjgpejnl_h_e1dzinintqzimqmmszq.png' width='1000' alone />
+
+5. Confirme el correo electrónico y autentique la credencial móvil creada en un dispositivo móvil.
+
+   1. Confirme el correo electrónico del nuevo usuario de BioStar 2 en su dispositivo móvil y haga clic en el enlace de descarga del contenido del correo electrónico.
+
+   2. Debe asegurarse de que el campo solicitado esté correctamente completado.
+
+      <Image src='/img/how-to/neruf0uffdgpdtzsnjj3zp1xq1arihmlmg.png' width='300' alone />
+
+   3. Active BLE o NFC en la configuración de su dispositivo móvil.
+
+   4. Coloque su tarjeta de Mobile Access en el dispositivo.
+
+      <Image src='/img/how-to/qxcpdredq0mmoyyefqcd8iljzcujq-dvvq.png' width='300' alone />
+
+### Información adicional sobre Suprema Mobile Access
+
+1. Al emitir la tarjeta de Mobile Credential, puede usar letras, '` `' (espacio), números y '`_`' (guion bajo) para el nombre de usuario.
+
+2. Si la tarjeta está bloqueada, el número de tarjeta se actualizará en <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.card' product='2' /> → **Blacklisted Card**.
+
+3. Si elimina usuarios (eliminar usuarios seleccionados / eliminar todos los usuarios), las tarjetas emitidas se eliminarán automáticamente del Airfob Portal.
+
+4. Aunque elimine todos los usuarios, el usuario Administrador permanecerá y se conservará la tarjeta de Mobile Access del Administrador.
+
+### Preguntas y respuestas sobre Suprema Mobile Access
+
+<details className='faqs'>
+<summary>**¿Cómo podemos obtener la Política de licencias de Mobile Access y cómo podemos comprar créditos de credenciales móviles?**</summary>
+
+Comuníquese con su representante regional de ventas de Suprema. Si no conoce al representante de ventas exacto, comuníquese con Suprema a través de nuestro [sitio web oficial](https://www.supremainc.com/en/about/contact-us.asp).
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Podemos seguir usando la Mobile Card de BioStar 2 si ya se ha usado? ¿Cuál es la política para la Mobile Card de BioStar 2?**</summary>
+
+Mientras no desinstale la aplicación, puede seguir usando la versión anterior. Pero le recomendamos usar la nueva tarjeta de Mobile Access, debido a un mejor rendimiento y a muchas mejoras en las interfaces de usuario. La Mobile Card de BioStar 2 se descontinuará a partir de septiembre de 2020. Una vez que actualice el nuevo firmware en los dispositivos, no podrá usar la Mobile Card actual de BioStar 2. Visite el [sitio](https://support.supremainc.com/) para obtener más información.
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Qué pasa si usamos XPass 2 y otros dispositivos de Suprema, como BioStation A2, y queremos usar Suprema Mobile Access?**</summary>
+
+Debe usar credenciales diferentes (tarjeta móvil, huella digital, tarjeta RF, etc.) para BioStation A2 (abril de 2020).
+
+</details>
+
+<details className='faqs'>
+<summary>**El lector solo tiene que ser del tipo de dispositivo MIFARE, ¿correcto? ¿O se podría agregar el lector FOB para usar multitecnología?**</summary>
+
+El lector debe operar a 13.56 MHz. Los lectores multitecnología admiten 13.56 MHz, por lo que Airfob Patch funciona con ellos.
+
+</details>
+
+<details className='faqs'>
+<summary>**Para que el acceso móvil funcione, ¿el sistema donde está instalado el software BioStar debe estar siempre conectado a internet o puede funcionar sin conexión?**</summary>
+
+Si desea administrar todo desde BioStar 2, entonces el servidor de BioStar 2 necesita una conexión a internet. Pero, en el caso de BioStar 2 en una red local, deberá registrar manualmente toda la información de los usuarios en Airfob Portal.
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Hay una actualización de firmware disponible para todos los modelos para que se conviertan en el dispositivo maestro de XPass D2 (Rev 2) y proporcionen la función de Mobile Access a la solución? ¿O por el momento solo XPass 2?**</summary>
+
+Actualmente, XPass 2, XPass D2 (Rev 2) y BioLite N2 son compatibles con Suprema Mobile Access. Ampliaremos la lista de dispositivos compatibles que pueden usar Suprema Mobile Access.
+
+**El artículo relacionado**
+
+* [Upgraded Hardware Introduction : XPass D2 (Rev 2)](https://support.supremainc.com/en/support/solutions/articles/24000054221)
+
+* [Supported Devices List of Mobile Access](https://support.supremainc.com/en/support/solutions/articles/24000058364)
+
+La información de versión del firmware compatible del maestro RS485 es la siguiente.
+
+* XPass 2: v1_2_0_20200409
+
+* BioLite N2: Se lanzó en 2Q de 2020.
+
+* CoreStation: Se lanzó en 3Q de 2020.
+
+* BioStation L2: Se lanzó en 3Q de 2020.
+
+* BioStation A2: Se lanzó en 3Q de 2020.
+
+* BioStation 2: Se lanzó en 3Q de 2020.
+
+* FaceStation 2 / FaceLite: Se lanzó en 3Q de 2020.
+
+* BioEntry W2: Se lanzó en 3Q de 2020.
+
+* BioEntry P2: Se lanzó en 3Q de 2020
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Qué pasa con la dirección URL después de que cambió Airfob Portal?**</summary>
+
+El anterior https://mc.suprema.io simplemente redireccionará a la nueva dirección del portal: https://www.airfob.com/en/home.
+
+</details>
+
+<details className='faqs'>
+<summary>**¿La multitarjeta funcionaría con tarjetas regulares?**</summary>
+
+Sí. La multitarjeta es compatible, independientemente de si se trata de una tarjeta regular o dinámica.
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Cuáles son los términos correctos para Suprema Mobile Access?**</summary>
+
+Consulte la siguiente tabla.
+
+* **Nombre del servicio**: Suprema Mobile Access
+
+* **Nombre de la tarjeta**: Mobile Access Card
+
+* **Nombre del portal**: Airfob Portal
+
+* **Nombre de la aplicación**: Airfob Pass
+
+* **Nombre del parche**: Airfob Patch
+
+</details>
+
+<details className='faqs'>
+<summary>**¿BioStar 2 admite tanto sitios regulares como dinámicos?**</summary>
+
+NO. Actualmente (BioStar 2.8.2) solo admite sitios regulares. BioStar 2 admitirá sitios dinámicos en el futuro, pero todavía no hay un plan de versiones.
+
+</details>
+
+### Enlaces útiles con información sobre Suprema Mobile Access
+
+* [\[Suprema Mobile Credential\] 3 Important Update Notice](https://support.supremainc.com/en/support/solutions/articles/24000054376)
+
+* [Página de soporte de Airfob](https://mocasystemen.crunch.help/)
+
+* Webinars relacionados:
+
+  * [Overview of BioStar 2’s Latest Release and How To Use Suprema Mobile Access](https://support.supremainc.com/en/support/solutions/articles/24000054883)
+
+  * [Overview of Suprema Mobile Access's Features](https://support.supremainc.com/en/support/solutions/articles/24000055757)
+
+* Canal de YouTube: [MOCA SYSTEM Inc](https://www.youtube.com/channel/UCCO6H0SkkzwfiEDM7NvFOaA/videos)
+
+* Sitio web oficial de SUPREMA: [Suprema Mobile Access](https://www.supremainc.com/en/platform/suprema-mobile-access.asp)

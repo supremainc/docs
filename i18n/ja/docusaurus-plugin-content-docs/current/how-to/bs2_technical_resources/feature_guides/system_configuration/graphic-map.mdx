@@ -1,0 +1,45 @@
+# グラフィックマップの有効化と設定
+
+BioStar 1でサポートしていたVisual Mapと同様のグラフィックマップは、**BioStar 2.7**から利用できます。グラフィックマップは、各出入口の状態を視覚的に確認できる機能です。
+
+:::info
+
+* グラフィックマップは **BioStar 2.7.0** 以降で利用できます。
+
+* AC Advanced 以上のライセンスが必要です。
+
+:::
+
+<Image src='/img/how-to/graphicmap_01.png' className='none' width='1000' alone />
+
+Advanced 以上のライセンスを有効化すると、グラフィックマップ表示メニューが有効になります。
+
+<Num num='1' /> <Cmd sid='common.monitoring' product='2' />、<Num num='2' /> <Cmd sid='monitoring.view.map' product='2' />、<Num num='3' /> <Cmd sid='graphicMap.addGraphicMap' product='2' /> に移動すると、設定ページが表示されます。
+
+<Num num='4' /> ここでは、グラフィックマップの名前、背景、マップに追加する出入口を設定できます。
+
+:::info
+
+**背景ファイル**: JPG、JPEG、PNG、BMP、GIF の5種類のファイル形式に対応し、最大5MBまでサポートします。 
+
+:::
+
+## グラフィックマップで出入口の状態はどのように表示されますか？
+
+1. **ログ**
+
+   各出入口のログが表示されます。タイトルバーは名前の長さに応じて長さが変わり、最大幅(200)を超えると省略記号(...)で表示されます。
+
+   <Image src='/img/how-to/graphicmap_02.png' className='none' width='200' alone />
+
+2. <Cmd sid='reportApp.widgetTypes.doorControl' product='2' />
+
+   グラフィックマップで出入口を制御できます。ここで出入口をクリックすると、リレー状態が開放と表示されます。リレー状態を確認できますか？開放されるとミント色で表示されます。リレーが手動状態の場合は黄色の南京錠に変わり、出入口を解除するまで出入口は施錠または開放状態のまま維持されます。
+
+   <Image src='/img/how-to/graphicmap_04.png' className='none' width='200' alone />
+
+3. <Cmd sid='common.alarm' product='2' />
+
+   出入口でアラームが鳴ると、グラフィックマップに状態メッセージとアラーム解除ボタンが表示されます。ただし、このアラームでは作業条件および動作の状態を表示または解除できず、出入口オプションで設定したアラーム(出入口長時間開放 / 出入口強制開放 / APB)のみを表示して解除できます。この部分は今後改善する予定です。
+
+   <Image src='/img/how-to/graphicmap_03.png' className='none' width='300' alone />

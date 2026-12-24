@@ -1,0 +1,53 @@
+# BioStar 1.x から BioStar 2.x への移行ツール
+
+:::caution
+
+BioStar 1 は販売、バグ修正、技術サポートのすべてが終了しています。まだ BioStar 1 を使用している場合は、BioStar 2 へ移行してください。 BioStar 1.x to BioStar 2.x Migration Tool を使用して、ユーザーデータとログを移行できます。
+
+* [販売終了のお知らせ](https://www.supremainc.com/en/hardware/eol_notice-detail.asp?iBOARD_CONT_NO=7915&iPage=1&)
+
+* [バグ修正終了のお知らせ](https://support.supremainc.com/en/support/solutions/articles/24000038939-biostar-1-x-support-discontinuance-notice)
+
+* [技術サポート終了のお知らせ](https://support.supremainc.com/en/support/solutions/articles/24000064776--announcement-suprema-plans-to-terminate-biostar-1-x-technical-support-on-july-1st-2021-)
+
+:::
+
+BioStar 2 はバージョン 2.7.6 から BioStar 1.x to BioStar 2.x Migration Tool を提供しています。
+
+<Image src='/img/how-to/migrationtool_top_01.png' className='none' width='1000' alone />
+
+BioStar 1 のデータベースに保存されたユーザー情報とログを、BioStar 2 に簡単に移行してそのまま利用できます。既存の BioStar 1 システムを使用していて、内外の入退室をより効果的に制御し、従業員の勤怠を管理するために BioStar 2 を選択した場合は、BioStar 1.x to BioStar 2.x Migration Tool を使用してユーザーデータを移行してください。
+
+:::info
+
+1. BioStar 1.x to BioStar 2.x Migration Tool は、BioStar 2 を初めてインストールするときに一度だけ使用してください。 BioStar 1.x to BioStar 2.x Migration Tool は、BioStar 1 と BioStar 2 間で自由にデータ互換を行うためのツールではなく、従来 BioStar 1 を使用していた組織が BioStar 2 を導入する際に、既存のユーザーデータを便利に移行できるよう支援するツールです。 BioStar 2 にすでにユーザーデータが作成されている状態でこのツールで移行すると、BioStar 2 に保存されている既存ユーザーはユーザー 1 を除き、すべて削除されます。
+
+2. BioStar 1.x to BioStar 2.x Migration Tool を実行する前に、運用環境を確認してください。
+
+   * BioStar 1 と BioStar 2 の両方がインストールされた管理者 PC で、直接移行を行ってください。
+
+   * BioStar 2 サーバーが実行中の状態で移行を行ってください。
+
+   * BioStar 1 のデータベースにアクセスできる環境で移行を行ってください。
+
+:::
+
+BioStar 1.x to BioStar 2.x Migration Tool は、バージョン 2.7.6 以上の BioStar 2 インストールパッケージに含まれています。
+
+:::info
+
+インストールパッケージには、BioStar 1.x to BioStar 2.x Migration Tool クイックガイドの韓国語版と英語版が含まれています。 BioStar 1.x to BioStar 2.x Migration Tool の使用方法の詳細は、クイックガイドを参照してください。
+
+:::
+
+BioStar 1.x to BioStar 2.x Migration Tool を使用して、ユーザーデータとログデータを移行できます。ユーザーを移行する場合、ユーザー、ユーザーグループ、ユーザープロファイル、カード（CSN のみ）データを移行できます。ログを移行する場合は、全体または期間を設定してユーザーログを移行できます。
+
+データ転送が完了すると、移行結果が表示されるポップアップが表示されます。
+
+:::info
+
+* データ転送中に移行が中断された場合、転送された時点までのデータのみが保存されます。移行を再試行すると、ユーザーデータは最初から全データを再度移行し、ログは中断した部分から続けて移行します。
+
+* ユーザー移行中にユーザーの重複や転送の失敗が発生した場合、エラーレポートでユーザー ID の一覧を確認できます。レポートのポップアップでエラーレポートをクリックすると、migrationResult.txt ファイルが作成されます。 migrationResult.txt ファイルは `C:\Program Files\BioStar 2(x64)\biostar-migration` で確認できます。
+
+:::

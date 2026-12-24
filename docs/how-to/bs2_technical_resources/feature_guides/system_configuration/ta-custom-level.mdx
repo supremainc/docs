@@ -1,0 +1,47 @@
+# 근태 관리 사용자 지정 등급 개선
+
+BioStar 2.7.10 이전에는 근태 사용자 지정 관리자에게 몇 가지 제약이 있었습니다. 예를 들어, 근태 사용자 지정 관리자는 관리자가 만든 근태 규칙과 스케줄을 볼 수 없었습니다. 그래서 근태 사용자 지정 관리자는 모든 근태 규칙과 스케줄을 확인할 수 없어 현재 운영 상황을 정확히 파악하기 어려웠습니다. 또한 근태 사용자 지정 운영자는 관리자, 근태 운영자 등 상위 권한 사용자가 만든 규칙과 스케줄을 보거나 편집할 수 없었습니다.
+
+BioStar 2.7.10부터 근태 사용자 지정 관리자는 권한과 관계없이 <Cmd sid='tab.payCode' product='2' />, <Cmd sid='tab.shift' product='2' />, <Cmd sid='tab.scheduleTemplate' product='2' />, <Cmd sid='rule.rule' product='2' />, <Cmd sid='ta.schedule' product='2' />을 확인할 수 있습니다. 또한 사용자 권한에 따라 해당 항목을 편집하거나 읽을 수 있습니다.
+
+<Image src='/img/how-to/v9_7.png' className='none' width='600' alone />
+
+## 근태 읽기 권한이 있는 근태 사용자 지정 관리자의 변경 사항
+
+* 사용자 지정 관리자는 권한과 관계없이 <Cmd sid='tab.payCode' product='2' />, <Cmd sid='tab.shift' product='2' />, <Cmd sid='tab.scheduleTemplate' product='2' />, <Cmd sid='rule.rule' product='2' />, <Cmd sid='ta.schedule' product='2' />을 확인할 수 있습니다.
+
+   <Image src='/img/how-to/v9_8.png' width='800' alone />
+
+   :::caution
+
+   * 사용자 지정 관리자에게 특정 사용자 그룹(또는 장치 그룹 등)만 할당되어 있으면 해당 그룹의 데이터만 확인할 수 있습니다.
+
+   * 아래 이미지처럼 사용자 지정 관리자는 스케줄에서 'User Group A'에 속한 사용자를 확인할 수 있습니다.
+
+   :::
+
+   <Image src='/img/how-to/v9_9.png' width='1000' alone />
+
+   <Image src='/img/how-to/v9_10.png' width='1000' alone />
+
+   <Image src='/img/how-to/v9_11.png' width='1000' alone />
+
+* 사용자 지정 관리자는 기본 보고서 검색 조건에서 <Cmd sid='ta.report.condition.reportType' product='2' />, <Cmd sid='common.permission.module.userGroup' product='2' />, <Cmd sid='common.users' product='2' />를 관리할 수 있습니다.
+
+   <Image src='/img/how-to/v9_12.png' width='1000' alone />
+
+* 사용자 지정 관리자는 필터를 저장하거나 열을 수정할 수 없습니다.
+
+   <Image src='/img/how-to/v9_13.png' width='1000' alone />
+
+* 사용자 지정 관리자는 자신이 설정한 기간으로 근태 보고서를 업데이트할 수 있습니다.
+
+* 사용자 지정 관리자는 확인 권한이 있는 근태 장치 목록을 볼 수 있습니다.
+
+* 사용자 지정 관리자가 등록된 목록에서 근태 장치를 클릭하면 해당 장치의 근태 설정을 확인할 수 있습니다.
+
+   <Image src='/img/how-to/v9_14.png' width='1000' alone />
+
+* 사용자 지정 관리자는 근태 설정 페이지에서 <Cmd sid='setting.triggerAction.senderInfor' product='2' />를 확인할 수 있지만 편집할 수는 없습니다.
+
+   <Image src='/img/how-to/v9_15.png' width='1000' alone />

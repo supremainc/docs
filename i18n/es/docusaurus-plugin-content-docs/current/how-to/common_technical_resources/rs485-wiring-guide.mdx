@@ -1,0 +1,33 @@
+# Guía de cableado RS-485
+
+La señalización RS-485 se basa en un esquema de señalización balanceado y diferencial, y ofrece muchas ventajas frente a la señalización no balanceada como RS-232, como una alta inmunidad al ruido y la capacidad de configuración multidrop. Estas son las preguntas más frecuentes sobre el uso de sistemas de señalización RS-485, que vale la pena leer antes de diseñar un sistema de red BioStar RS-485.
+
+## Cable
+
+El sistema de transmisión RS-485 requiere cables de par trenzado para obtener los mejores resultados, a fin de maximizar sus características de rechazo de ruido. Se recomienda que la impedancia característica del cable sea de 120 ohmios.
+
+## Terminación
+
+A medida que el cable se hace más largo, actúa como una línea de transmisión y las señales tienden a reflejarse al final de la línea. Para suprimir esta reflexión, se recomienda agregar resistencias de terminación entre los pares de señal en ambos extremos del cable. Los dispositivos BioStar tienen resistencias de terminación integradas que se pueden habilitar mediante interruptores deslizantes o configuración de software, por lo que puede habilitarlas si un dispositivo está ubicado en uno de los extremos del cable.
+
+* Use la resistencia adecuada para la terminación. La resistencia debe coincidir con la impedancia característica del cable. Como el sistema RS-485 recomienda cables de 120 ohmios, los dispositivos BioStar tienen resistencias de 120 ohmios integradas. Los dispositivos BioStar están diseñados para usarse con cables RS-485 que tengan una impedancia característica de 120 ohmios.
+
+* Ubíquelas en el lugar correcto. Las resistencias deben colocarse en ambos extremos del cable para suprimir la reflexión de la línea. NO COLOQUE más de dos resistencias de terminación dentro de un cable.
+
+## Topología
+
+Use [conexión en cadena](daisy-chain).
+
+<Image src='/img/how-to/ns29_img02.png' width='500' alone />
+
+Evite usar derivaciones largas para cada nodo. Las derivaciones largas actúan como líneas de transmisión y, si son inevitables, deben mantenerse lo más cortas posible.
+
+<Image src='/img/how-to/ns29_img03.png' width='500' alone />
+
+No use cableado en forma de estrella. Esto complica el sistema de líneas de transmisión y hace difícil, si no imposible, suprimir las reflexiones de línea.
+
+<Image src='/img/how-to/ns29_img04.png' width='500' alone />
+
+Puesta a tierra. Un malentendido común en una red RS-485 es pensar que solo requiere cables de dos hilos. Esto es incorrecto y se requiere un cable de tierra para igualar las diferencias de voltaje entre nodos. Las diferencias de potencial de tierra son perjudiciales para la calidad de la señal y la confiabilidad del transceptor de señal, por lo que deben mantenerse lo más bajas posible dentro de una red. Un enfoque sencillo es usar un conductor de tierra, a costa de la corriente de bucle de tierra.
+
+<Image src='/img/how-to/ns29_img05.gif' width='500' alone />

@@ -1,0 +1,73 @@
+# HTTPまたはHTTPSプロトコルを設定する
+
+BioStar 2.5以降では、サーバーとクライアント間の通信セキュリティを強化するため、BioStar 2 Webサーバーの既定プロトコルとしてHTTPSを使用します。
+
+HTTPに変更することもできますが、この通信プロトコルでは情報は一切暗号化されません。
+
+次は、インストール中に表示されるHTTPSポート設定画面です。
+
+443ポートが使用中の場合は、別のポートを使用してください。
+
+<Image src='/img/how-to/2x_sysconfig_https_default_001.jpg' width='500' alone />
+
+BioStar 2 クライアント接続が「安全ではありません」と表示されても慌てないでください。
+
+まず、クライアントPCにサーバーの証明書をインストールする必要があるためです。
+
+以下の案内に従って、エラーメッセージを解消してください。
+
+<Image src='/img/how-to/2x_sysconfig_https_default_002.png' width='800' alone />
+
+:::caution
+
+HTTPSプロトコルを使用するには、以下の[HTTPS設定](#https-settings)の手順に従い、必ず証明書をインストールしてください。証明書をインストールしないと、Webクライアントが遅くなったり、クリックに反応しないなど、異常動作することがあります。 
+
+:::
+
+## HTTPS設定 {/* #https-settings */}
+
+1. **BioStar Setting**を開いてください。
+
+   既定のHTTPSポート（443）を別のサービスが使用している場合は、別の値に変更してください。
+
+   <Image src='/img/how-to/2x_faq_bs2_https_004.png' width='500' alone />
+
+2. Chromeで`https://<server IP>:<port number>`にアクセスし、BioStar 2のWebページを開いてください。
+
+   次のような警告ページが表示されます：
+
+   <Image src='/img/how-to/2x_faq_bs2_https_005.png' width='400' alone />
+
+   <Image src='/img/how-to/2x_faq_bs2_https_007.png' width='700' alone />
+
+3. Proceed to **XXX.XXX.XX.XX (unsafe)** リンクをクリックしてください。
+
+4. BioStar 2の管理者アカウントでログインしてください。
+
+   <Image src='/img/how-to/2x_faq_bs2_https_001.png' width='500' alone />
+
+5. <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.https.https' product='2' />に移動してください。
+
+   <Image src='/img/how-to/2x_faq_bs2_https_009.png' width='1000' alone />
+
+6. <Cmd sid='button.certDownload' product='2' />ボタンをクリックして`cert-register.zip`ファイルをダウンロードしてください。
+
+   <Image src='/img/how-to/2x_faq_bs2_https_010.png' width='800' alone />
+
+7. `cert-register.zip`ファイルを解凍し、`cert-register.exe`ファイルを実行してください。
+
+   <Image src='/img/how-to/2x_faq_bs2_https_011.png' width='600' alone />
+
+8. **Enrollment Certification**ウィンドウで、BioStar 2サーバーのIPアドレスと**BioStar Setting**で指定したHTTPSポートを入力し、**Enrollment**ボタンをクリックしてください。
+
+   <Image src='/img/how-to/2x_faq_bs2_https_012.png' width='300' alone />
+
+9. **Security Warning**メッセージを読み、**Yes**をクリックしてください。
+
+   <Image src='/img/how-to/2x_faq_bs2_https_013.png' width='500' alone />
+
+10. ツールが証明書のインストールに成功すると、手順を完了するための次のウィンドウが表示されます。 **OK**をクリックして確認してください。
+
+    <Image src='/img/how-to/2x_faq_bs2_https_014.png' width='150' alone />
+
+11. インストールを確認するには、Webブラウザーを再起動してからBioStar 2のWebページを開いてください。 BioStar 2のWebページに初めてアクセスした際に表示されていたエラーメッセージが、もう表示されないことを確認してください。

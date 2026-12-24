@@ -1,0 +1,41 @@
+# Cómo enrolar una huella dactilar en BioMini mediante la API de BioStar 2
+
+Puede enrolar una huella dactilar en BioMini llamando a la API de BioStar 2.
+
+BioMini es un dispositivo solo para enrolamiento, pero no puede autenticar huellas dactilares. Por lo tanto, no aparece en GET/devices.
+
+Para utilizar BioMini con la API de BioStar 2, debe descargar el SDK de BioMini e instalarlo. Si necesita el SDK de BioMini, contacte a nuestro equipo de ventas (`sales_id@supremainc.com`).
+
+1. Instale el SDK de BioMini y copie dos archivos DLL en la ruta (`C:\Program Files (x86)\Suprema\BioMini\bin`).
+
+   * UFScanner.dll
+
+   * Suprema.UFScanner.dll
+
+   <Image src='/img/how-to/biomini_api_1.jpg' width='800' alone />
+
+   Pegue los archivos copiados en su proyecto.
+
+   <Image src='/img/how-to/biomini_api_2.jpg' width='800' alone />
+
+2. En su proyecto, agregue la DLL titulada **Suprema.UFScanner** como referencia y agregue el espacio de nombres **Suprema**.
+
+   <Image src='/img/how-to/biomini_api_3.png' width='800' alone />
+
+3. Declare variables y una constante. Luego, inicialice y configure BioMini.
+
+   <Image src='/img/how-to/biomini_api_4.png' width='800' alone />
+
+   * Líneas 18 y 44: El tamaño de la plantilla de huella dactilar es de 384 bytes.
+
+4. Cree una nueva función para enrolar una huella dactilar en BioMini.
+
+   <Image src='/img/how-to/biomini_api_5_new.jpg' width='800' alone />
+
+   <Image src='/img/how-to/biomini_api_6.jpg' width='800' alone />
+
+   * Líneas 233-236: 1 huella dactilar debe tener 2 plantillas respectivamente, por lo que debe declarar dos variables para almacenar cada plantilla.
+
+   * Líneas 247-267: Escanee la huella dactilar con BioMini. (Una huella dactilar con dos plantillas)
+
+Si desea obtener el código de ejemplo completo para C#, contáctenos (`tech@supremainc.com`).

@@ -1,0 +1,123 @@
+# 勤怠キーがないデバイスで、正確な勤務時間／休憩時間を計算するにはどうすればよいですか？
+
+:::note
+
+**このガイドは機能キーがないデバイス専用です**
+
+この設定方法は、**XPass 2**、**BioEntry W2**、**BioEntry W3**のように、勤怠キーを選択するためのタッチスクリーンやキーパッドがないデバイスに適用されます。
+
+機能キーがあるデバイス（BioStation 3、BioStation 2a、X-Station 2、FaceStation F2、BioLite N2、FaceStation 2）については、次のドキュメントを参照してください: [勤怠デバイス設定方法](ta-device-settings)
+
+:::
+
+## 概要
+
+**機能キーがある**デバイス（BioStation 3、BioStation 2a、X-Station 2、FaceStation F2、BioLite N2、FaceStation 2のようにタッチスクリーン／キーパッドがあるデバイス）では、[勤怠デバイス設定方法](ta-device-settings)に記載のとおり、一台のデバイスに複数の勤怠コード（コード 1、コード 2）を設定できます。ユーザーは認証時にデバイスで出勤／退勤を選択し、BioStarはユーザーが選択した値に基づいて勤務時間と休憩時間を計算します。
+
+しかし、**機能キーがない**デバイス（例: XPass 2、BioEntry W2、BioEntry W3）では、この方法は使用できません。これらのデバイスは、ユーザーが選択する勤怠オプションを表示できないため、一台のデバイスに複数のコードを割り当てることはできません。代わりに、各勤怠機能（出勤、退勤、休憩開始、休憩終了）を別々の物理デバイス、または別々の出入口の位置に割り当てる必要があります。
+
+:::note
+
+**よくある間違い**
+
+XPass 2またはBioEntry W2の一台のデバイスに、<Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' />(コード 1)と <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' />(コード 2)の両方を割り当てると、勤怠結果が誤って表示され、時間記録が欠落します。 
+
+:::
+
+以下は、勤怠機能キーがないデバイスで出勤と退勤の機能を設定する方法です。
+
+## 設定手順
+
+:::note
+
+**基本原則**
+
+機能キーがないデバイスを使用する場合は、各勤怠機能（出勤、退勤、休憩開始、休憩終了）を**別々の物理デバイス**または**別々の出入口の位置**に割り当てる必要があります。
+
+:::
+
+1. デバイスを二台用意してください。一台は出勤用、もう一台は退勤用です。
+
+2. <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='setting.setting' product='2' />へ移動し、デバイス二台を勤怠デバイスとして登録してください。
+
+3. <Cmd sid='timeCard.in' product='2' /> デバイスを選択し、<Cmd sid='PUNCH_TYPE_BREAK_END' product='2' />と併せて<Cmd sid='device.tna.mode.fixed' product='2' />オプションでモードを設定してください。
+
+   <Image src='/img/how-to/fixed_1.png' width='900' alone />
+
+4. <Cmd sid='timeCard.out' product='2' /> デバイスを選択し、<Cmd sid='PUNCH_TYPE_BREAK_START' product='2' />と併せて<Cmd sid='device.tna.mode.fixed' product='2' />オプションでモードを設定してください。
+
+   <Image src='/img/how-to/fixed_2.png' width='900' alone />
+
+## 勤怠計算結果
+
+BioStarは、勤怠キーを押さなくても、時間記録に基づいて勤務時間と休憩時間を計算します。ただし、BioStar 2.4より前のバージョンでは、結果が常に**休憩開始の欠落、休憩終了の欠落**として表示されます。
+
+<Image src='/img/how-to/fixed_3.png' width='700' alone />
+
+バージョン2.4からは、<Cmd sid='shift.breakByPunch' product='2' />と併せて<Cmd sid='rule.firstInLastOut' product='2' />を使用する場合、<Cmd sid='ta.shift.options.exceptionhandle' product='2' />を選択してください。これにより、レポートの結果が正常に表示されます。
+
+<Image src='/img/how-to/2x_ta_work_time_calculation_001.png' width='900' alone />
+
+## デバイスタイプ別のクイックリファレンス
+
+<div className='overflow-x col4--25-20-30'>
+
+| 機器タイプ | 例 | 勤怠設定方法 | 参考 |
+| --- | --- | --- | --- |
+| **機能キー付きの**デバイス（タッチスクリーン／キーパッド） | BioStation 3<br/>BioStation 2a<br/>X-Station 2<br/>FaceStation F2<br/>BioLite N2<br/>FaceStation 2 | **一台のデバイスに複数のコード**（最大16コード）<br/>ユーザーがデバイスで勤怠タイプを選択 | 複数の勤怠打刻タイプ（出勤、退勤、休憩開始、休憩終了、食事開始、食事終了）を指定可能 |
+| **機能キーなしの**デバイス | XPass 2<br/>BioEntry W2<br/>BioEntry W3 | **デバイスごとに勤怠タイプは1つ**<br/>固定モードまたは自動切替モードを使用 | 複数のコードは指定不可<br/>各デバイスは一つの勤怠機能のみを実行 |
+
+</div>
+
+:::info
+
+BioStar 2はデバイスあたり最大16個の勤怠コードをサポートします。ただし、勤怠打刻タイプは出勤、退勤、休憩開始、休憩終了、食事開始、食事終了の6種類です。
+
+:::
+
+**機能キー付きの**デバイスでは、複数コードを設定し、それぞれを異なる勤怠タイプに割り当てることができます。ユーザーは認証時に、デバイスで適切なタイプを選択します。
+
+**機能キーなしの**デバイスでは、固定モード（例：このデバイスは常に <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' />）または自動切替モード（例：午前は <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' />、夕方は <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' /> に自動で切り替え）を使用し、デバイスあたり一つの勤怠タイプのみを指定できます。
+
+## よくある質問
+
+<details className='faqs'>
+<summary>**XPass 2 デバイス一台に出勤と退勤の両方を割り当てられますか？**</summary>
+
+**いいえ**。 XPass 2には機能キーがないため、ユーザーが出勤／退勤を選択できません。**別の物理デバイス**を使用するか、各デバイスを**固定モード**に設定して、一つの勤怠機能のみを実行するようにしてください。
+
+</details>
+
+<details className='faqs'>
+<summary>**「勤怠設定方法」の例のように、同じXPass 2 デバイスにコード1とコード2を設定するとどうなりますか？**</summary>
+
+勤怠ログが誤って記録され、次のような問題が発生します：
+
+* 勤務時間の計算エラー
+
+* 打刻イベントの欠落
+
+* 重複記録
+
+* 勤怠結果を調査して修正するためにかかる時間
+
+</details>
+
+<details className='faqs'>
+<summary>**XPass 2 または BioEntry W2 デバイスが一台しかありません。どうすればよいですか？**</summary>
+
+二つの方法があります:
+
+* <Cmd sid='device.tna.mode.bySchedule' product='2' /> モードを使用: 端末が時間に応じて勤怠種別を自動的に切り替えます（固定勤務の従業員に適しています）。
+
+* 退勤用として、退室場所に二台目の端末を設置してください。
+
+</details>
+
+## トラブルシューティング
+
+| 問題 | 原因 | 解決方法 |
+| --- | --- | --- |
+| 勤怠結果に出勤／退勤時刻が誤って表示される | 機能キーのない一台の端末にコード1とコード2の両方を割り当てている | 再設定: 固定モードで別の端末を使用 |
+| **休憩開始／終了の欠落** メッセージ | 休憩用端末が設定されていない | 必要に応じて、休憩開始／終了用の端末を追加で設定 |
+| ユーザーが端末で勤怠種別を選択できない | 端末に機能キーがない（正常な動作） | 固定モードまたは自動切り替えモードを使用 |

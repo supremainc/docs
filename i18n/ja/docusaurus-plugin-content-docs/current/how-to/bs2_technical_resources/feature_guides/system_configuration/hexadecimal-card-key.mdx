@@ -1,0 +1,91 @@
+# 16進数のカードキーを設定する
+
+BioStar 2.6以前は、スマートカードレイアウトでカードキーの値を10進数で入力していました。
+
+しかし、実際にカードに保存されるキー値はASCII値に変換されていました。
+
+業界標準ではカードキーに16進数値を使用するため、既存ソリューションをBioStar 2と連携する際に混乱が生じました。
+
+そのため、容易に連携できるようにBioStar 2.6からはカードキーを16進数形式で入力します。
+
+## スマートカードレイアウトでカードキーを設定する
+
+1. <Cmd sid='setting.setting' product='2' /> 権限のある管理者アカウントでBioStar 2にログインしてください。
+
+2. <Cmd sid='common.permission.module.setting' product='2' />をクリックしてください。
+
+3. <Cmd sid='setting.cardFormat' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/2x_sc_smart_card_key_001.png' width='900' alone />
+
+4. <Cmd sid='common.smartCard' product='2' />を右クリックしてください。
+
+5. <Cmd sid='button.func.addSmartCard' product='2' />をクリックしてください。
+
+6. スマートカードレイアウトの <Cmd sid='common.name' product='2' />を入力してください。
+
+7. <Cmd sid='setting.cardFormat.primaryKey' product='2' />を選択してください。
+
+8. <Cmd sid='setting.cardFormat.newPrimaryKey' product='2' />入力欄に16進数キーを入力してください。
+
+9. <Cmd sid='setting.cardFormat.retypeNewPrimaryKey' product='2' />入力欄にキーをもう一度入力してください。
+
+   :::note
+
+   **入力可能なキー範囲**
+
+   * MIFARE: 0~FFFFFFFFFFFFの6バイトの範囲
+
+   * iCLASS: 0~FFFFFFFFFFFFFFFFの8バイトの範囲
+
+   * DESFire: 0~FFFF FFFF FFFF FFFF FFFF FFFF FFFF FFFFの16バイトの範囲
+
+   :::
+
+   <Image src='/img/how-to/2x_sc_smart_card_key_002.png' width='1000' alone />
+
+   :::info
+
+   16進数値を奇数桁で入力すると、値の先頭に0が追加されます。
+
+   最大長を満たさない場合、残りは自動的にFFで埋められます。
+
+   例:
+
+   * ユーザーが **1230** を入力 → 結果: 12 30 FF FF FF
+
+   * ユーザーが **AF0** を入力 → 結果: 0A F0 FF FF FF FF
+
+   :::
+
+10. <Cmd sid='setting.cardFormat.secondaryKey' product='2' />を選択して有効化してください。
+
+    <Image src='/img/how-to/2x_sc_smart_card_key_003.png' width='200' alone />
+
+11. 以前にカードに設定したキーがない場合は、<Cmd sid='setting.cardFormat.secondaryKey' product='2' />を選択して空欄のままにしてください。
+
+    :::caution
+
+    以前のバージョンのBioStar 2でキー値を設定していた場合は、まずその値を16進数に変換する必要があります。右側の16進数変換ツールを使用して値を変換してください。
+
+    <Image src='/img/how-to/2x_sc_smart_card_key_004.png' width='500' alone />
+
+    :::
+
+12. 必要に応じて<Cmd sid='setting.cardFormat.startBlockIndex' product='2' />を変更し、レイアウトが記録される位置を設定してください。
+
+13. 任意で<Cmd sid='setting.cardFormat.numberOfTemplate' product='2' />を変更してください。カード容量に注意してください。
+
+14. 必要に応じて<Cmd sid='setting.cardFormat.templateSize' product='2' />を変更してください。
+
+15. <Cmd sid='button.apply' product='2' />をクリックしてください。
+
+16. <Cmd sid='common.gnb.device' product='2' /> メニューに移動してください。
+
+17. デバイスを選択してください。
+
+18. <Cmd sid='common.authentication' product='2' /> → <Cmd sid='common.smartCardLayout' product='2' />で<Cmd sid='setting.cardFormat.layout' product='2' />を選択してください。
+
+19. <Cmd sid='button.apply' product='2' />をクリックしてください。
+
+    <Image src='/img/how-to/2x_sc_smart_card_key_005.png' width='900' alone />

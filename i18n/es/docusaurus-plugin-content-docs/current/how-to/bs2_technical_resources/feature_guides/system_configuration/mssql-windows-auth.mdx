@@ -1,0 +1,67 @@
+# Admite la autenticación de Windows para las conexiones al servidor de base de datos MS SQL
+
+A partir de BioStar 2.7.14, se admite el modo de autenticación de Windows para la conexión a la base de datos MS SQL. Para usar el modo de autenticación de Windows en su servidor BioStar 2, debe configurar la cuenta de inicio de sesión del servidor de base de datos MSSQL según el siguiente artículo.
+
+:::info
+
+* Si usó el modo de autenticación de MS SQL Server en la versión anterior e intenta actualizar a BioStar 2.7.14 o posterior, puede seleccionar únicamente el modo **SQL Server Authentication**.
+
+* Puede convertir del modo **SQL Server Authentication** al modo **Windows Authentication**, o viceversa, en BioStar 2.7.14 o posterior.
+
+:::
+
+Según la directiva de cuentas de Windows de la máquina servidor, hay dos maneras de configurar la autenticación de Windows de MSSQL.
+
+## Configuración básica para un entorno de PC sin Active Directory
+
+* Ejecute MS SQL Server Management Studio.
+
+* Vaya a **Security** → **Logins** → **NT AUTHORITY\\SYSTEMS** y haga doble clic.
+
+* Vaya a **Server Roles** y asigne los roles public y sysadmin.
+
+* Vaya a la página **User Mapping** y elija master, AC DB, TA DB y VE DB que creó.
+
+<Image src='/img/how-to/2.7.14-sql_1.png' width='1000' alone />
+
+## Configuración básica para un entorno de PC con Active Directory
+
+* Inicie sesión en el programa MS SQL Server Management Studio con una cuenta de administrador.
+
+* Haga clic derecho en **Security** → **Logins** y seleccione **New Login...**.
+
+* Elija el modo **Windows authentication** y haga clic en el botón **Search**.
+
+  <Image src='/img/how-to/2.7.14-sql_2.png' width='1000' alone />
+
+* Haga clic en el botón **Locations** y seleccione su Active Directory.
+
+  <Image src='/img/how-to/2.7.14-sql_3.png' width='900' alone />
+
+* Verifique su nombre y haga clic en **OK**.
+
+  <Image src='/img/how-to/2.7.14-sql_4.png' width='900' alone />
+
+* Vaya a la pestaña **Server Roles** y asigne el permiso **sysadmin**.
+
+  <Image src='/img/how-to/2.7.14-sql_5.png' width='800' alone />
+
+* Vaya a la pestaña **User Mapping** y establezca el esquema predeterminado de master, AC DB, TA DB y VE DB en **dbo**.
+
+* Haga clic en **OK**.
+
+  <Image src='/img/how-to/2.7.14-sql_6.png' width='800' alone />
+
+## Cambio en la instalación
+
+* Durante la instalación, puede encontrar **mssql windows auth**. Marque la casilla si elige **Custom Installation** → **MS-SQL**.
+
+* Si el modo de autenticación de Windows está activado, el cuadro de entrada de ID y contraseña se desactivará.
+
+<Image src='/img/how-to/2.7.14-sql_7.png' width='500' alone />
+
+:::caution
+
+Si hay algún problema al verificar la conexión a la base de datos, no podrá pasar al siguiente paso. 
+
+:::

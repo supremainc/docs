@@ -1,0 +1,137 @@
+# 소집 구역 설정하기
+
+BioStar 2.6에서 도입된 **소집 구역**은 비상 상황이 발생했을 때 지정한 구역에 몇 명이 있는지 추적할 수 있는 구역입니다.
+
+이 기능은 사용자가 위험 구역에 오랫동안 머무를 때 알람을 보내는 데에도 사용할 수 있습니다.
+
+이 구역은 글로벌 구역으로만 사용할 수 있으며, 이는 장치가 아니라 서버가 논리적 판단을 담당한다는 의미입니다. 구역의 상태는 구역에 있는 장치가 업로드한 로그를 바탕으로 결정됩니다.
+
+:::info
+
+* 장치의 사용자 정보가 서버의 정보와 다르면 서버의 사용자 정보를 기준으로 사용자가 표시됩니다. 
+
+* 이 기능에서는 스케줄, 예외 사용자, 초기화 시간을 지원하지 않습니다. 
+
+:::
+
+## 소집 구역 설정
+
+1. **구역** 설정 권한이 있는 관리자 계정으로 BioStar 2에 로그인하세요.
+
+1. 사용자, 출입문, 출입 그룹을 미리 설정해야 합니다.
+
+   :::info
+
+   <Cmd sid='audit.user.access_groups' product='2' />([출입 그룹 만들기](access-group-creation))과 <Cmd sid='reportApp.doors' product='2' />([출입문 추가 및 설정하기](door-settings))을 설정하는 방법은 해당 문서를 참고하세요.
+
+   :::
+
+1. **구역** 메뉴를 클릭하세요.
+
+1. **구역 추가**를 클릭하세요.
+
+1. <Cmd sid='zone.muster' product='2' />을 선택하고 <Cmd sid='button.apply' product='2' />을 클릭하세요.
+
+1. 소집 구역의 <Cmd sid='zone.occupancy.list.name' product='2' />을 입력하세요.
+
+1. <Cmd sid='zone.globalZone.global' product='2' /> 구역만 사용할 수 있습니다.
+
+1. **입실 및 퇴실 장치**를 설정하세요.
+
+1. 추적할 사용자를 정하기 위해 <Cmd sid='audit.user.access_groups' product='2' />을 선택하세요.
+
+   :::info
+
+   * 출입 그룹 설정은 출입 그룹에 속한 사용자에게만 적용됩니다.
+
+   * 출입 그룹의 스케줄과 기타 설정은 소집 구역에 적용되지 않습니다.
+
+   :::
+
+   <Image src='/img/how-to/2x_sc_muster_zone_01.png' width='1000' alone />
+
+1. 사용자가 구역에 얼마나 머물면 경보를 보낼지 추적하려면 <Cmd sid='zone.muster.timeLimit' product='2' />을 설정하세요. 이 기능을 사용하지 않으려면 값을 0으로 두세요.
+
+   :::info
+
+   최대 체류 시간의 최댓값은 4320분(3일)입니다.
+
+   :::
+
+1. 최대 체류 시간을 초과했을 때 알람 동작을 설정하려면 <Cmd sid='common.alarm' product='2' /> → <Cmd sid='common.action' product='2' />에서 <Cmd sid='button.addplus' product='2' />를 클릭하세요.
+
+1. 장치에서 <Cmd sid='zone.intrusion.outputType.alertSound' product='2' />를 울릴지, <Cmd sid='zone.intrusion.outputType.output' product='2' />을 통해 릴레이 신호를 보낼지 선택하고 <Cmd sid='button.apply' product='2' />을 클릭하세요.
+
+   <Image src='/img/how-to/2x_sc_muster_zone_02.png' width='1000' alone />
+
+## 소집 구역 상태 확인
+
+1. <Cmd sid='common.gnb.monitoring' product='2' /> 탭을 클릭하세요.
+
+1. **구역 상태** 탭을 클릭하세요.
+
+1. 보기 열에서 <Cmd sid='monitoring.tracking' product='2' />를 클릭하세요.
+
+   <Image src='/img/how-to/2x_sc_muster_zone_03.png' width='1000' alone />
+
+1. 상태는 1분마다 업데이트되며, 그 전에 업데이트하려면 원형 화살표 버튼을 클릭하세요.
+
+   <Image src='/img/how-to/2x_sc_muster_zone_04.png' width='1000' alone />
+
+   :::info
+
+   새로 고침할 때 나타나는 로그는 실시간 로그보다 늦게 나타납니다. 로그는 데이터베이스에 저장된 시간을 기준으로 나타나며, 실제 로그 이벤트가 발생하고 5\~10초 정도 걸릴 수 있습니다.
+
+   :::
+
+1. <Cmd sid='zone.muster.timeLimit' product='2' />을 설정했다면 시간을 초과한 사용자는 빨간색 행으로 표시됩니다.
+
+   <Image src='/img/how-to/2x_sc_muster_zone_05.png' width='1000' alone />
+
+   :::info
+
+   <Cmd sid='monitoring.tracking.exceed' product='2' /> 이벤트는 사용자가 구역에서 나갔다가 다시 들어오면 해제됩니다. 
+
+   :::
+
+1. 보고서를 내보내려면 <IcMoreW/>를 클릭하세요.
+
+   <Image src='/img/how-to/2x_sc_muster_zone_06.png' width='150' alone />
+
+1. 보고서를 텍스트 파일로 내보내려면 <Cmd sid='button.downloadToCsv' product='2' />를 클릭하세요.
+
+1. PDF로 내보내려면 <Cmd sid='button.print' product='2' />를 클릭하세요.
+
+1. <Cmd sid='printOption.fileFormat' product='2' />을 **PDF**로 변경하세요.
+
+   <Image src='/img/how-to/2x_sc_muster_zone_07.png' width='500' alone />
+
+1. <Cmd sid='button.print' product='2' />를 클릭하세요.
+
+   <Image src='/img/how-to/2x_sc_muster_zone_08.png' width='1000' alone />
+
+:::caution
+
+PDF 인쇄 기능을 사용하려면 팝업 차단 기능을 꺼야 합니다. 
+
+:::
+
+## 소집 구역 이메일 작업 조건 만들기
+
+이메일 작업 조건을 만드는 방법은 아래 문서를 참고하세요.
+
+[설정에서 작업 조건 및 동작 설정하기](trigger-action)
+
+**소집 알람 감지** 이벤트가 발생하면 설정한 이메일 주소로 이메일을 보내도록 설정할 수 있습니다.
+
+<Image src='/img/how-to/2x_sc_muster_zone_09.png' width='1000' alone />
+
+아래는 사용자가 소집 구역에서 설정한 <Cmd sid='zone.muster.timeLimit' product='2' />을 초과했을 때 받는 이메일 알림의 예시입니다.
+
+<Image src='/img/how-to/2x_sc_muster_zone_10.png' width='450' alone />
+
+## 동영상 데모
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/x2_sc_muster_zone_video.mp4" type="video/mp4" />
+</video>

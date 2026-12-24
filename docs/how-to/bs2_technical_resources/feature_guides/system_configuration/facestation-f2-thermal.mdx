@@ -1,0 +1,39 @@
+# FaceStation F2에서 열화상 기능 사용하기
+
+BioStar 2.8.6부터 BioStar 2에서 FaceStation F2를 지원합니다. FaceStation F2는 최초 펌웨어(1.0.0)부터 슈프리마의 열화상 카메라 제품인 TCM10-FSF2를 지원합니다. FaceStation 2에서 TCM10-FS2를 사용해 본 고객이라면 더 쉽게 사용할 수 있습니다.
+
+1. TCM10-FSF2 제품을 FaceStation F2에 연결하세요. 브래킷 샘플과 열화상 카메라 제품은 아래 사진을 참고하세요.
+
+   <Image src='/img/how-to/2.8.6_thermalf2_1.png' className='none' width='400' alone /> 
+
+   :::caution
+
+   * FaceStation F2와 FaceStation 2는 USB 포트 유형이 다릅니다. (FaceStation F2: USB Type C, FaceStation 2: USB Type A)
+
+   * TCM10-FS2 케이블은 TCM10-FSF2 케이블과 유형이 다릅니다.
+
+   * 지원하는 FaceStation F2 제품은 FSF2-DB, FSF2-AB, FSF2-ODB입니다.
+
+   :::
+
+1. BioStar 2에 FaceStation F2 제품을 추가하세요. BioStar 2 버전이 2.8.6 이상인지 다시 확인하세요.
+
+1. FaceStation F2 제품에서 열화상 카메라 기능을 활성화하세요.
+
+   1. FaceStation F2 장치 메뉴에서 확인하는 방법입니다.
+
+      * <Cmd sid='common.device' product='2' /> 메뉴 → <Cmd sid='common.authentication' product='2' /> → <Cmd sid='user.credential.visualface' product='2' /> → **고급 설정**
+
+      * 아래 링크에서 장치 사용자 가이드를 다운로드해 자세한 내용을 확인하세요. [Download Link](https://www.supremainc.com/en/hardware/fusion-multimodal-terminal-facestation-f2.asp)
+
+   1. BioStar 2에서 확인하는 방법입니다.
+
+      * **BioStar 2** → <Cmd sid='common.device' product='2' /> → (장치 선택) → <Cmd sid='device.info.temperMask' product='2' />
+
+         <Image src='/img/how-to/2.8.6_thermalf2_2.png' width='1000' alone />
+
+1. FaceStation F2와 TCM10-FSF2가 제대로 연결되어 있으면 아래 예시와 같이 사용자 인증 시 화면에 체온이 표시됩니다.
+
+   <Image src='/img/how-to/2.8.6_thermalf2_3.png' className='none' width='150' alone />
+
+   <Image src='/img/how-to/2.8.6_thermalf2_4.png' width='1000' alone />

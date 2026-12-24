@@ -1,0 +1,55 @@
+# ドア開放ログの改善
+
+* **影響を受けるバージョン**: BioStar 2.9.0 以上
+
+* **影響を受ける製品およびバージョン**:
+
+  * BioStation 3 バージョン 1.0.0
+
+  * FaceStation F2 バージョン 2.1.0（発売予定）
+
+  * BioLite N2 バージョン 1.5.0
+
+以前のバージョンのBioStar 2では、モニタリングメニューのイベントログとリアルタイムログのいずれでも、ドア開放ログは <Cmd sid='eventType.20480' product='2' /> のみとして表示されていました。
+
+<Image src='/img/how-to/improved_door_open_logs_1.png' width='1000' alone />
+
+## BioStar 2 バージョン 2.9.0
+
+**新しく追加されたドア開放ログ**
+
+* <Cmd sid='eventType.18944' product='2' />
+
+* <Cmd sid='eventType.19200' product='2' />
+
+* <Cmd sid='eventType.18945' product='2' />
+
+BioStar 2 バージョン 2.9.0では、ドア開放ログがより詳細に分類されます。詳細なドア開放ログは、モニタリングメニューのイベントログとリアルタイムログの両方で確認できます。また、これらの詳細なドア開放ログは、条件および動作や画像ログにも追加できます。
+
+* <Cmd sid='common.device' product='2' /> → <Cmd sid='device.info.triggerNAction' product='2' />
+
+  <Image src='/img/how-to/improved_door_open_logs_2.png' width='1000' alone />
+
+* **デバイス画像ログ**
+
+  <Image src='/img/how-to/improved_door_open_logs_3.png' width='1000' alone />
+
+### 新しく追加されたログは、モニタリングメニューのイベントログとリアルタイムログの両方で確認できます
+
+* <Cmd sid='eventType.18944' product='2' />
+
+* <Cmd sid='eventType.19200' product='2' />
+
+   オペレーターがBioStar 2のドア状態メニューで［開放］ボタンをクリックすると、ドア開放時間には、ドア開放時間の設定と同じ値が適用されます。
+
+   例えば、オペレーターが <Cmd sid='common.monitoring' product='2' /> → <Cmd sid='common.doorStatus' product='2' /> メニューでドアを開放します。
+
+  <Image src='/img/how-to/improved_door_open_logs_4.png' width='1000' alone />
+
+   BioStar 2 バージョン 2.9.0（新しく追加されたログ <Cmd sid='eventType.24068' product='2' /> が表示されます）
+
+  <Image src='/img/how-to/improved_door_open_logs_5.png' width='600' alone />
+
+* <Cmd sid='eventType.18945' product='2' />
+
+   リレーを作動させない退室ボタンの場合です。

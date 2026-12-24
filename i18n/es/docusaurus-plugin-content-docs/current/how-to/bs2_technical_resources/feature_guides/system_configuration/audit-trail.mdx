@@ -1,0 +1,79 @@
+# Cómo usar el registro de auditoría
+
+El registro de auditoría es una de las nuevas funciones de BioStar 2 versión 2.5.0. Esta nueva función permite que el administrador del sistema vea todas las acciones realizadas en BioStar 2. Esta función ayuda a los usuarios con privilegios administrativos a revisar datos específicos creados, modificados o eliminados por el administrador del sistema que inicia sesión en BioStar 2.
+
+:::note
+
+**La información guardada antes de la edición no se mostrará:**
+
+El registro de auditoría muestra qué elementos se editaron, pero no mostrará el valor original antes de realizar el cambio.
+
+Por ejemplo, si cambió la dirección de correo electrónico de un usuario, en la columna de modificación aparecería Email. Sin embargo, **no** mostrará la información de la dirección de correo electrónico: por ejemplo, que originalmente `ethan@gmail.com` se cambió a `james@gmail.com`.
+
+:::
+
+## ¿Dónde puede ver el registro de auditoría?
+
+Si va a <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.auditTrail' product='2' />, puede ver el menú de registro de auditoría.
+
+<Image src='/img/how-to/2x_sc_audit_1.png' width='1000' alone />
+
+## Detalles del filtro principal
+
+* <Cmd sid='common.datetime' product='2' />
+
+   Puede revisar fácilmente los registros en el registro de auditoría haciendo clic en Último 1 mes o Últimos 3 meses.
+
+  <Image src='/img/how-to/2x_sc_audit_2.png' width='1000' alone />
+
+  También puede establecer el período específico que desea revisar en el filtro <Cmd sid='common.datetime' product='2' />.
+
+  <Image src='/img/how-to/2x_sc_audit_3.png' width='1000' alone />
+
+* <Cmd sid='common.user' product='2' />
+
+   Puede buscar usuarios por nombre de usuario o por ID de usuario. Después de ingresar la información del usuario, presione la tecla **Enter**. Luego, podrá ver una lista de elementos.
+
+* **Nivel de operador**
+
+   Puede buscar los niveles de operador que se enumeran en el registro de auditoría. Después de ingresar la información del nivel de operador, presione la tecla **Enter**. Luego, podrá ver una lista de elementos.
+
+* <Cmd sid='common.ip' product='2' />
+
+   Puede buscar por IP. Después de ingresar la información de IP, presione la tecla **Enter**. Luego, podrá ver una lista de elementos.
+
+* <Cmd sid='auditTrail.menu' product='2' />
+
+   Puede seleccionar múltiples categorías.
+
+* <Cmd sid='auditTrail.target' product='2' />
+
+   Puede seleccionar determinados objetivos, como dispositivos y usuarios.
+
+* <Cmd sid='common.action' product='2' />
+
+   Puede seleccionar múltiples categorías.
+
+* <Cmd sid='monitoring.saveFilter' product='2' />
+
+   Puede guardar el filtro personalizado con una combinación de filtros.
+
+  <Image src='/img/how-to/2x_sc_audit_4.png' width='1000' alone />
+
+   :::info
+
+   En BioStar 2.5.0, solo puede crear un filtro personalizado. En otras palabras, no puede guardar varios filtros personalizados. Se mejorará en una futura versión de BioStar. 
+
+   :::
+
+* <Cmd sid='button.downloadToCsv' product='2' />
+
+   Puede exportar un archivo `*.csv`.
+
+  <Image src='/img/how-to/2x_sc_audit_5.png' width='1000' alone />
+
+* <Cmd sid='menu.columnSetting' product='2' />
+
+   Puede seleccionar las columnas que desea mostrar desde una lista de columnas.
+
+  <Image src='/img/how-to/2x_sc_audit_6.png' width='1000' alone />

@@ -1,0 +1,85 @@
+# Se agregó la opción Usar QR como tarjeta
+
+**Productos y versiones afectados**
+
+* **BioStar 2**: BioStar v2.8.16 o superior
+
+* **Dispositivo y firmware**: X-Station 2 v1.2.0 o superior
+
+:::caution
+
+* Los modelos X-Station 2 con sensor de hardware QR (XS2-QAPB, XS2-QDPB) son compatibles de forma predeterminada tras actualizar el firmware.
+
+* Otros modelos de X-Station 2 (XS2-DPB, XS2-ODPB, XS2-APB, XS2-OAPB) requieren activar la licencia para la función QR de la cámara. (Contacte a [supremainc.com](https://www.supremainc.com/en/about/contact-us.asp))
+
+:::
+
+En el BioStar 2 anterior, cuando un cliente que usaba una tarjeta CSN intentaba autenticar a un usuario mediante un código QR con el mismo valor que la CSN, no podía usarlo debido a la diferencia en la lógica de autenticación entre QR y CSN. Suprema permite la autenticación con un código QR con los mismos datos que la tarjeta CSN emitida o la tarjeta Wiegand para reflejar los requisitos del mercado.
+
+:::caution
+
+Para usar esta función, las versiones de firmware de BioStar 2 y X-Station 2 deben coincidir.
+
+:::
+
+<Cmd sid='common.device' product='2' /> → página de detalles de X-Station 2 → <Cmd sid='common.authentication' product='2' /> → <Cmd sid='user.credential.barcode' product='2' />
+
+<Image src='/img/how-to/2.8.16-6-1.png' width='900' alone />
+
+:::note
+
+<Cmd sid='device.info.background' product='2' />
+
+* Esta función es útil para quienes buscan integración con un sistema de gestión de visitantes + código QR. Con un sistema de gestión de visitantes de terceros, puede generar el código QR para los visitantes. Sin embargo, estos datos no están disponibles para usarse con el sistema Suprema.
+
+* En el firmware anterior de BioStar 2 y X-Station 2, no se podían sincronizar estos datos con Suprema X-Station 2 porque el QR de X-Station 2 solo puede usar BioStar 2 QR o el tipo de datos ASCII QR.
+
+* A partir de 2.8.16, puede usar el código QR en decimal como credencial de usuario de X-Station 2.
+
+**Cómo funciona**
+
+Suprema ofrece [Introducción a la nueva API local de BioStar 2](https://support.supremainc.com/en/support/solutions/articles/24000073033), una API RESTful a nivel de servidor, con la que puede comunicarse con un servidor BioStar 2. La API le permite actualizar el usuario de BioStar 2 desde el servidor con los datos decimales del código QR en la información de la tarjeta CSN del usuario de BioStar 2. Una vez que obtenga los datos sin procesar del QR del sistema de gestión de visitantes de terceros, puede integrarlos con el servidor BioStar 2.
+
+:::
+
+## Aviso sobre funciones
+
+1. <Cmd sid='device.info.normalize' product='2' /> está disponible solo cuando <Cmd sid='device.info.useBarcode' product='2' /> está habilitado.
+
+2. Esta función no es compatible con BioStar 2 QR.
+
+3. Esta función no es compatible con la tarjeta inteligente.
+
+## Escenario de usuario de ejemplo
+
+1. A un usuario (ID de usuario 2, Tom) se le ha asignado una tarjeta CSN.
+
+   <Image src='/img/how-to/2.8.16-6-2.png' width='1000' alone />
+
+2. Prepare el dispositivo modelo QR de X-Station 2.
+
+   <Image src='/img/how-to/2.8.16-6-3.png' width='900' alone />
+
+   :::info
+
+   Para comparar, preparamos un dispositivo compatible con la función <Cmd sid='device.info.normalize' product='2' /> y otro no compatible.
+
+   :::
+
+3. El usuario Tom presenta la tarjeta CSN (tarjeta RF) que tiene en el X-Station 2. En este momento, ambos X-Station 2 devuelven <Cmd sid='device.triggeraction.action.function.accessGranted' product='2' /> para el usuario Tom.
+
+   <Image src='/img/how-to/2.8.16-6-4.png' width='1000' alone />
+
+4. Genera un código QR con el mismo valor que el CSN que tiene Tom.
+
+   * **Tipo de QR**: Texto libre
+
+   * **Valor del QR**: 1251686652985216
+
+   * **Ejemplo de QR**:
+
+     <Image src='/img/how-to/2.8.16-6-5.png' width='200' alone />
+
+5. El usuario Tom intenta autenticarse en X-Station 2 con el código QR anterior. Solo los dispositivos habilitados con la función <Cmd sid='device.info.normalize' product='2' /> devolverán <Cmd sid='device.triggeraction.action.function.accessGranted' product='2' />.
+
+   <Image src='/img/how-to/2.8.16-6-6.png' width='1000' alone />

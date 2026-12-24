@@ -1,0 +1,129 @@
+# ユーザーのエクスポートとインポート
+
+BioStar 2では、ユーザー名、ユーザーID、カードIDなどの基本ユーザー情報とともに、ユーザーを一括でインポートできます
+
+BioStar 2のユーザー情報をCSVファイルにエクスポートでき、CSVファイルを使用してユーザーをインポートすることもできます。
+
+:::info
+
+* CSVインポートでは、ユーザーの指紋テンプレートをインポートできません。 
+
+* CSVインポートは、ビジュアルフェイスの一括登録をサポートしています。以下のドキュメントを確認してください: [CSVインポートを使用したビジュアルフェイス一括登録のサポート](csv-visual-face-batch)
+
+* CSVインポートは、モバイルアクセスカードの登録をサポートしています。以下のドキュメントを確認してください: [BioStar 2のユーザーCSVインポートでSupremaモバイルアクセスカードを発行する](csv-mobile-access-card)
+
+:::
+
+BioStar 2.3からCSVインポート機能が改善され、次の機能が追加されました:
+
+1. 列をマッピングできます。
+
+2. 同じユーザーIDを持つユーザーを保持するか、上書きできます。
+
+3. インポートに失敗した場合、エラーを表示します。
+
+   :::info
+
+   インポートに失敗した行を表示します。
+
+   :::
+
+## ユーザーのエクスポート
+
+1. <Cmd sid='common.gnb.user' product='2' />メニューをクリックしてください。
+
+2. エクスポートするユーザーを一人以上選択してください。
+
+   :::info
+
+   サーバー上のすべてのユーザーをエクスポートするには、ドロップダウンボタンをクリックしてから<Cmd sid='checkbox.selectAll' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/2x_sc_csv_import_export_001.png' width='200' alone />
+
+   :::
+
+3. ユーザー検索バーの下にある<IcMoreW/>をクリックしてください。
+
+4. <Cmd sid='button.downloadToCsv' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/2x_sc_csv_import_export_002.png' width='200' alone />
+
+5. CSVファイルはWindowsの**Downloads**フォルダーに保存されます。
+
+   <Image src='/img/how-to/2x_sc_csv_import_export_003.png' width='150' alone />
+
+## エクスポート前に並べ替える
+
+列名をクリックすると、その列を基準に値を**並べ替え**できます。並べ替えた後にエクスポートすると、ExcelのデータもBioStar 2で並べ替えた順序で保存されます。
+
+<Image src='/img/how-to/2x_sc_csv_import_export_009.png' width='1000' alone />
+
+## ユーザーのインポート
+
+インポート形式を把握する最善の方法は、まずユーザーをエクスポートしてみることです。
+
+ユーザーのエクスポート方法については、上記の説明を参照してください。
+
+.csvファイルは、任意のテキストエディターやMicrosoft Excelなどのプログラムで開くことができます。
+
+列がコンマで区切られているため、標準のテキストエディターでは読みづらい場合があります。
+
+一方、Microsoft Excelなどのプログラムでは列が分割表示されるため、編集が容易です。
+
+1. 上記の手順に従って、BioStar 2でユーザーをエクスポートします。
+
+2. Windows版Excelでファイルを開きます（他のテキストエディターを使用してもかまいません）。
+
+3. 新しいユーザーを追加するには、同じ形式で行を追加します。
+
+   <Image src='/img/how-to/2x_sc_csv_import_export_004.png' width='900' alone />
+
+4. ファイルは`.txt`やExcelファイルではなく、.csvファイル（コンマ区切り）形式で保存します。
+
+   <Image src='/img/how-to/2x_sc_csv_import_export_005.png' width='600' alone />
+
+   :::info
+
+   * ユーザー情報を英語または韓国語以外の言語で入力した場合は、CSVファイルをUTF-8形式で保存します。
+
+   * 日付形式はDD/MM/YYYYをサポートしており、MM/DD/YYYY形式はサポートしていません
+
+   * CSVファイルに基本のユーザー列以外の列が含まれている場合、BioStar 2はCSVファイルをインポートできません。 
+
+   :::
+
+5. BioStar 2で<Cmd sid='common.gnb.user' product='2' />タブに移動します。
+
+6. <IcMoreW/>をクリックします。
+
+7. <Cmd sid='menu.csvUpload' product='2' />をクリックします。
+
+   <Image src='/img/how-to/2x_sc_csv_import_export_006.png' width='150' alone />
+
+8. ローカルPCでファイルを選択し、<Cmd sid='button.nextPage' product='2' />をクリックします。
+
+9. 列が正しく設定されていることを確認します。 BioStar 2でエクスポートしたCSV形式を使用する場合、CSVフィールド名とユーザーデータフィールド名が一致している必要があります。
+
+10. BioStar 2に同じIDがすでに存在する場合に適用するオプションを選択します。
+
+    <Image src='/img/how-to/2x_sc_csv_import_export_007.png' width='400' alone />
+
+11. <Cmd sid='button.nextPage' product='2' />をクリックします。
+
+    :::info
+
+    エラーが発生すると、ファイルをダウンロードできるポップアップメッセージが表示されます。
+
+    このファイルをダウンロードすると、アップロードに失敗した行を確認できます。
+
+    該当する行の内容に問題がないか確認します。
+
+    <Image src='/img/how-to/2x_sc_csv_import_export_008.png' width='300' alone />
+
+    :::
+
+## 動画デモ
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/2x_sc_how_to_export_and_import_users.mp4" type="video/mp4" />
+</video>

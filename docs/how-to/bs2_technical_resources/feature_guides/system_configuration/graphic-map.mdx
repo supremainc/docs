@@ -1,0 +1,45 @@
+# 그래픽 맵 활성화 및 설정하기
+
+BioStar 1에서 지원하던 Visual Map과 비슷한 그래픽 맵을 **BioStar 2.7**부터 지원합니다. 그래픽 맵은 각 출입문의 상태를 시각적으로 확인할 수 있는 기능입니다.
+
+:::info
+
+* 그래픽 맵은 **BioStar 2.7.0** 이상에서 지원합니다.
+
+* AC Advanced 이상 라이선스가 필요합니다.
+
+:::
+
+<Image src='/img/how-to/graphicmap_01.png' className='none' width='1000' alone />
+
+Advanced 이상 라이선스를 활성화하면 그래픽맵 보기 메뉴가 활성화됩니다.
+
+<Num num='1' /> <Cmd sid='common.monitoring' product='2' />, <Num num='2' /> <Cmd sid='monitoring.view.map' product='2' />, <Num num='3' /> <Cmd sid='graphicMap.addGraphicMap' product='2' />로 이동하면 설정 페이지가 나타납니다.
+
+<Num num='4' /> 여기에서 그래픽 맵의 이름, 배경, 맵에 추가할 출입문을 설정할 수 있습니다.
+
+:::info
+
+**배경 파일**: JPG, JPEG, PNG, BMP, GIF의 5가지 파일 형식을 지원하며 최대 5MB까지 지원합니다. 
+
+:::
+
+## 그래픽 맵에서 출입문 상태는 어떻게 표시됩니까?
+
+1. **로그**
+
+   각 출입문의 로그가 표시됩니다. 제목 표시줄은 이름 길이에 따라 길이가 달라지며, 최대 너비(200)를 넘으면 줄임표(...)로 표시됩니다.
+
+   <Image src='/img/how-to/graphicmap_02.png' className='none' width='200' alone />
+
+1. <Cmd sid='reportApp.widgetTypes.doorControl' product='2' />
+
+   그래픽 맵에서 출입문을 제어할 수 있습니다. 여기에서 출입문을 클릭하면 릴레이 상태가 열림으로 표시됩니다. 릴레이 상태를 확인할 수 있습니까? 열리면 민트색으로 표시됩니다. 릴레이가 수동 상태이면 노란색 자물쇠로 바뀌며, 출입문을 해제하기 전까지 출입문이 잠금 또는 개방 상태로 유지됩니다.
+
+   <Image src='/img/how-to/graphicmap_04.png' className='none' width='200' alone />
+
+1. <Cmd sid='common.alarm' product='2' />
+
+   출입문에서 알람이 울리면 그래픽 맵에 상태 메시지와 알람 해제 버튼이 표시됩니다. 단, 이 알람으로는 작업 조건 및 동작의 상태를 표시하거나 해제할 수 없으며, 출입문 옵션에서 설정한 알람(출입문 장시간 열림 / 출입문 강제 열림 / APB)만 표시하고 해제할 수 있습니다. 이 부분은 향후 개선할 예정입니다.
+
+   <Image src='/img/how-to/graphicmap_03.png' className='none' width='300' alone />

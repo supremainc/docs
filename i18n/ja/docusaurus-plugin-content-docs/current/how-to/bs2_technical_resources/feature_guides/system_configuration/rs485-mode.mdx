@@ -1,0 +1,53 @@
+# RS485モード（マスター、デバイスデフォルト、スレーブ）
+
+このドキュメントでは、BioStar 2で変更されたRS485モードの概念を説明します。
+
+## RS-485モード
+
+次の三つのRS485モードに対応しています。
+
+* **デバイスデフォルト**: デバイス設定の工場出荷時の既定状態です。
+
+* <Cmd sid='device.rs485.master' product='2' />: RS485でスレーブデバイスを検索して追加できます。
+
+* <Cmd sid='device.rs485.slave' product='2' />: RS485で<Cmd sid='device.rs485.master' product='2' />デバイスによって検索され、追加されます。
+
+<div className='overflow-x'>
+
+| モード | TCP/IP接続 | RS485スレーブデバイスの検索 | デバイスマッチング |
+| :-: | :-: | :-: | :-: |
+| **デバイスデフォルト** | O | X | O |
+| <Cmd sid='device.rs485.master' product='2' /> | O | O | O |
+| <Cmd sid='device.rs485.slave' product='2' /> | O | X | X |
+
+</div>
+
+:::info
+
+スレーブデバイスはデバイスマッチングを行わず、入力されたクレデンシャルをマスターデバイスに送信し、結果を受け取って表示灯やLCD画面に表示するだけです。
+
+:::
+
+## スレーブ装置の追加
+
+1. RS485モードを<Cmd sid='device.rs485.master' product='2' />に変更してください。
+
+   <Image src='/img/how-to/102_01.png' width='800' alone />
+
+2. デバイスモードを確認してください。デバイスIPアドレスの前に**M**の表示が現れます。
+
+   <Image src='/img/how-to/102_02.png' width='200' alone />
+
+3. マウスカーソルをマスターデバイスに移動し、右クリックしてください。
+
+   <Image src='/img/how-to/102_04.png' width='300' alone />
+
+4. 検索されたスレーブデバイスがリストに表示されたら、チェックボックスを選択し、<Cmd sid='common.add' product='2' />ボタンをクリックしてください。
+
+   <Image src='/img/how-to/102_05.png' width='500' alone />
+
+:::info
+
+マスターデバイス1台に最大31台のデバイスを接続できますが、RS485で接続できる指紋デバイスは最大8台です。ユーザー数と接続されているデバイス数を考慮し、RS485で接続する指紋デバイスの台数は最小限にすることを推奨します。<Cmd sid='device.rs485.master' product='2' />デバイスとして使用するデバイスによっては、マッチング速度が低下する可能性があるためです。
+
+:::

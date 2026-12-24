@@ -1,0 +1,59 @@
+# 원 디바이스(레거시) 모드 설정 방법
+
+BioStar 2.5.0 이하에서는 타사 장치를 Wiegand 장치로 추가할 때 Wiegand 입력 신호를 처리할 수 있습니다. 즉, 타사 장치를 슈프리마 리더와 결합된 하나의 장치로 간주할 수 없습니다.
+
+예를 들어, 인증 모드가 <Cmd sid='common.card' product='2' /> + <Cmd sid='device.info.fingerprint' product='2' />인 상태에서 슈프리마 리더가 지원하지 않는 특수 카드를 사용해야 한다면 타사 리더를 Wiegand로 슈프리마 리더에 연결할 수 있습니다. 이때 많은 고객이 카드 인증 이벤트를 하나의 장치에서 발생한 것처럼 처리하기를 원합니다.
+
+BioStar 2.6.0부터 새로운 기능인 **원 디바이스 모드**를 도입했습니다. 이 기능에서는 장치 설정에 Wiegand 입력을 설정한 후 타사 리더를 마스터 장치에 Wiegand 리더로 추가하지 않은 상태에서 Wiegand 신호가 발생하면, 마스터 장치(슈프리마 리더)가 Wiegand 신호를 수신합니다.
+
+<Image src='/img/how-to/biostar2_one_device_mode_1.png' className='none' width='1000' alone />
+
+## 설정 방법은?
+
+원 디바이스 모드는 추가 작업 없이 설정할 수 있습니다. Wiegand 케이블로 타사 장치와 슈프리마 리더를 연결하기만 하면 됩니다.
+
+1. Wiegand 케이블로 타사 장치와 슈프리마 리더를 연결하세요. 이때 슈프리마 리더의 Wiegand 입력 포트에 연결해야 합니다.
+
+1. 연결 모드를 <Cmd sid='device.rs485.master' product='2' /> 또는 **장치 기본값**으로 설정하세요.
+
+   :::info
+
+   원 디바이스(레거시) 모드는 Wiegand 입력 설정이 구성되어 있으면 모든 종류의 장치를 지원합니다. <Cmd sid='device.rs485.slave' product='2' /> 장치는 원 디바이스 모드를 지원하지 않습니다. 마스터 또는 기본값(단독)만 지원합니다.
+
+   :::
+
+1. <Cmd sid='device.info.formatType' product='2' />를 <Cmd sid='common.wiegand' product='2' />로 변경하고 알맞은 Wiegand 형식을 선택하세요. 그리고 <Cmd sid='device.cardFormat.wiegand' product='2' />을 선택하세요.
+
+   <Image src='/img/how-to/biostar2_one_device_mode_2.png' width='800' alone />
+
+1. 고급 설정에서 **Wiegand 입력/출력**을 <Cmd sid='device.info.wiegandIn' product='2' />으로 설정한 후 알맞은 <Cmd sid='device.card.wiegand.format' product='2' />을 선택하세요.
+
+   <Image src='/img/how-to/biostar2_one_device_mode_3.png' width='800' alone />
+
+1. 이 설정으로 <Cmd sid='common.card' product='2' /> + <Cmd sid='device.info.fingerprint' product='2' /> 인증을 테스트합니다.
+
+   1. 슈프리마 리더의 인증 모드를 <Cmd sid='common.card' product='2' /> + <Cmd sid='device.info.fingerprint' product='2' />으로 설정합니다.
+
+      <Image src='/img/how-to/biostar2_one_device_mode_4.png' width='700' alone />
+
+   1. 타사 장치에서 카드 인증에 성공하면 Wiegand 입력 신호가 슈프리마 리더로 전송됩니다. 그 후 슈프리마 리더가 지문을 스캔하라고 요청합니다. 슈프리마 리더에서 지문 스캔에 성공하면 <Cmd sid='common.card' product='2' /> + <Cmd sid='device.info.fingerprint' product='2' /> 인증이 하나의 장치에서 발생한 것처럼 아래 이벤트가 발생합니다.
+
+      <Image src='/img/how-to/biostar2_one_device_mode_5.png' width='1000' alone />
+
+### 지원 장치 및 펌웨어 버전:
+
+<Image src='/img/how-to/biostar2_one_device_mode_6.png' className='none' width='500' alone />
+
+:::note
+
+**이 기능을 지원하는 신규 장치**:
+
+* FaceLite 2 V1.0.0 이상
+
+* XPass 2 V1.0.0 이상
+
+* FaceStation F2 V1.0.0 이상
+
+* X-Station 2 V1.0.0 이상
+
+:::

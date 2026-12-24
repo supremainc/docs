@@ -1,0 +1,77 @@
+# Microsoft ODBC Driver 17 for SQL Server のサポート（BioStar 2 v2.9.9 以降）
+
+## 概要
+
+BioStar 2 v2.9.9 以降、BioStar 2 は Windows 認証を使用する MS SQL と通信するために **Microsoft ODBC Driver 17 to connect with SQL** をサポートします。
+
+MS SQL の Windows 認証の設定方法については、次のドキュメントを参照してください。
+
+* [Supports Windows Authentication for MS SQL Database Server Connections](https://support.supremainc.com/en/support/solutions/articles/24000053794--biostar-2-supports-windows-authentication-for-ms-sql-database-server-connections)
+
+:::info
+
+そのため、MS SQL を Windows 認証でインストールしたものの **Microsoft ODBC Driver 17 for SQL Server** を一緒にインストールしていない場合、MS SQL とともに BioStar 2 をインストールする際に、BioStar 2 のインストールポップアップに **特定の警告ポップアップ** が表示されます。
+
+BioStar 2 v2.9.9 以降は、17.10.6、17.10.4.1 など Microsoft ODBC Driver の **17** バージョンのみをサポートします。
+
+:::
+
+詳細なシナリオについては、次の内容を参照してください。
+
+### 確認方法
+
+BioStar 2 サーバーをインストールする PC の Windows で、**設定** → **アプリと機能** に移動すると、**Microsoft ODBC Driver 17 for SQL Server** がインストールされているかを確認できます。
+
+<Image src='/img/how-to/odbc1.png' width='800' alone />
+
+### インストール方法
+
+**Microsoft ODBC Driver 17 for SQL Server** がまだインストールされていない場合は、[次のリンク](https://learn.microsoft.com/en-us/sql/connect/odbc/windows/release-notes-odbc-sql-server-windows?view=sql-server-ver16#previous-releases)にアクセスしてダウンロードし、インストールしてください。
+
+## インストールシナリオ
+
+### 正常にインストールされる場合
+
+**Microsoft ODBC Driver 17 for SQL Server** が事前にインストールされている場合、BioStar 2 のインストールポップアップで **MSSQL Windows auth** オプションを選択しても、別途警告ポップアップは表示されません。そのため、問題なく BioStar 2 をインストールできます。
+
+<Image src='/img/how-to/odbc2.png' width='500' alone />
+
+BioStar 2 サーバーをインストールする PC の Windows で、**設定** → **アプリと機能** に移動すると、**Microsoft ODBC Driver 17 for SQL Server** がインストールされているかを確認できます。
+
+<Image src='/img/how-to/odbc3.png' width='800' alone />
+
+### インストール時の警告
+
+インストール中、次の二つの状況で警告が表示される場合があります：
+
+1. ドライバーがインストールされていない場合：
+
+   Microsoft ODBC Driver 17 for SQL Server が事前にインストールされていない場合、BioStar 2 のインストールポップアップで **MSSQL Windows auth** チェックボックスを選択すると、次のような警告ポップアップが表示されます。
+
+   * BioStar 2 のインストールポップアップに警告ポップアップが表示される
+
+     <Image src='/img/how-to/odbc4.png' width='500' alone />
+
+   * **Microsoft ODBC Driver 17 for SQL Server** がインストールされていない
+
+     <Image src='/img/how-to/odbc5.png' width='900' alone />
+
+2. 誤ったバージョンがインストールされている場合：
+
+   Microsoft ODBC Driver for SQL Server が事前にインストールされていても 17 バージョンではない場合、BioStar 2 のインストールポップアップで **MSSQL Windows auth** チェックボックスを選択すると、次のような警告ポップアップが表示されます。
+
+   * BioStar 2 のインストールポップアップに警告ポップアップが表示される
+
+     <Image src='/img/how-to/odbc6.png' width='500' alone />
+
+   * **Microsoft ODBC Driver for SQL Server** はインストールされているが、17 バージョンではない
+
+     <Image src='/img/how-to/odbc7.png' width='1000' alone />
+
+## 概要
+
+**BioStar 2 のインストール前:**
+
+* サーバーに **Microsoft ODBC Driver 17 for SQL Server** がインストールされているか確認してください。
+
+* インストールされていない場合は、Microsoft から正しいバージョンをダウンロードしてインストールしてください。

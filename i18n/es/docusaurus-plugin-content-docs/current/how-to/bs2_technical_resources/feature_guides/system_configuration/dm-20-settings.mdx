@@ -1,0 +1,95 @@
+# Cómo configurar el DM-20
+
+1. Vaya al menú <Cmd sid='common.gnb.device' product='2' /> y haga clic en el dispositivo que será el maestro.
+
+2. Establezca <Cmd sid='device.info.rs485' product='2' /> en <Cmd sid='device.rs485.master' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_001.png' width='600' alone />
+
+3. Haz clic en <Cmd sid='button.apply' product='2' />.
+
+4. Haga clic con el botón derecho en su dispositivo y seleccione <Cmd sid='device.menu.searchSlaveDevice' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_002.png' width='400' alone />
+
+5. Si está cableado correctamente mediante RS-485, el DM-20 debería aparecer en la lista de dispositivos.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_003.png' width='500' alone />
+
+6. Haga clic en <Cmd sid='common.add' product='2' />.
+
+:::info
+
+* Si hace clic en el DM-20 en el menú de dispositivos, puede actualizar el firmware y también cambiar los valores de resistencia de entrada supervisada.
+
+* Para obtener más información sobre la entrada supervisada, consulte [Ejemplos de cableado del DM-20](../../application_note/dm-20-wiring-examples)
+
+:::
+
+**Menú del dispositivo DM-20**
+
+<Image src='/img/how-to/2x_sc_dm_20_configuration_004.png' width='1000' alone />
+
+## Configuración del DM-20 para disparador y acción del dispositivo
+
+1. Haga clic en el dispositivo maestro en el menú <Cmd sid='common.gnb.device' product='2' />.
+
+2. Vaya a <Cmd sid='device.info.advanced' product='2' /> → <Cmd sid='device.info.triggerNAction' product='2' />.
+
+3. Haz clic en <Cmd sid='button.addplus' product='2' />.
+
+4. En la lista desplegable <Cmd sid='common.device' product='2' />, seleccione DM-20.
+
+5. Configure los demás elementos según sea necesario.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_005.png' width='1000' alone />
+
+## Configuración del DM-20 para relé de puerta
+
+En este ejemplo, usaremos un lector Wiegand como dispositivo de salida.
+
+Para otros métodos de configuración de puertas, consulte [Ejemplos de cableado del DM-20](../../application_note/dm-20-wiring-examples)
+
+1. En el menú <Cmd sid='common.gnb.device' product='2' />, haga clic con el botón derecho en el dispositivo maestro y seleccione <Cmd sid='device.menu.addWiegandDevice' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_006.png' width='300' alone />
+
+2. Haga clic en <Cmd sid='common.add' product='2' />.
+
+3. Haz clic en el menú <Cmd sid='common.gnb.door' product='2' />.
+
+4. Haga clic en <Cmd sid='button.func.addDoor' product='2' />.
+
+5. Establezca <Cmd sid='door.entryDevice' product='2' /> como el dispositivo maestro.
+
+6. Establezca <Cmd sid='door.exitDevice' product='2' /> como el **lector Wiegand**.
+
+7. Configure <Cmd sid='common.doorRelay' product='2' />, <Cmd sid='door.exitButton' product='2' /> y <Cmd sid='door.doorSensor' product='2' /> con las entradas y el relé del DM-20 según sea necesario.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_007.png' width='1000' alone />
+
+8. Haz clic en <Cmd sid='button.apply' product='2' />.
+
+## Configuración del DM-20 para activar el relé según un evento
+
+1. Haga clic en el menú <Cmd sid='setting.setting' product='2' /> en la barra superior del cliente web.
+
+2. Selecciona <Cmd sid='settings.customInterface.quickAction.triggerAction' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_008.png' width='400' alone />
+
+3. Haga clic en <Cmd sid='button.func.addTriggerAndAction' product='2' />.
+
+4. Seleccione un <Cmd sid='schedule.schedule' product='2' /> en el que este disparador estará activo.
+
+5. Elija qué tipo de evento activará la salida (<Cmd sid='common.device' product='2' /> / <Cmd sid='common.door' product='2' /> / **Zona**).
+
+6. Seleccione <Cmd sid='common.device' product='2' /> / <Cmd sid='common.door' product='2' /> / **Zona** que servirá como base de este evento.
+
+7. Seleccione su DM-20 en la pestaña <Cmd sid='common.device' product='2' />.
+
+8. Configure el relé de <Cmd sid='triggerAction.output' product='2' /> y el intervalo de <Cmd sid='door.signal' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_dm_20_configuration_009.png' width='1000' alone />
+
+9. Haz clic en <Cmd sid='button.apply' product='2' />.

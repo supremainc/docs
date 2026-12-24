@@ -1,0 +1,31 @@
+# トラブルシューティング: v2.9.9以降、ホスト名で勤怠サーバーに接続できない
+
+## 概要
+
+BioStar 2 v2.9.9以降、勤怠モジュールの複数のセキュリティ脆弱性が改善され、特にHTTPによる外部サービス連携に関する部分が改善されました。
+
+これらの改善により、BioStar 2サーバーのIPアドレスではなく**ホスト名**でBioStar 2勤怠サーバーに接続すると、**403 Forbiddenエラー**が発生する場合があります。
+
+詳細な内容と解決方法は次の内容を参照してください。
+
+## 問題状況
+
+**ホスト名**でBioStar 2サーバーに接続した後、**BioStar 2勤怠**機能を開くと、下図のように**403 Forbiddenエラー**が発生します。
+
+* 例: Forbiddenエラーの発生
+
+<Image src='/img/how-to/forb1.png' width='400' alone />
+
+## 解決方法
+
+hostname:port(TA)で勤怠サービスに接続できるよう、次の手順に従ってserver_urlファイルの許可リストにホスト名を正しく登録してください。
+
+1. `C:\Program Files\BioStar 2(x64)`にある **server_url** ファイルを開いてください。
+
+2. BioStar 2のIPアドレスの下に**hostname:TA_port**行を追加して、ファイルを保存してください。
+
+   例えば、使用するホスト名が**ABC**で、勤怠ポートが**3002**に設定されている場合は、**server_url**ファイルに**ABC:3002**を入力してファイルを保存してください。
+
+   <Image src='/img/how-to/forb2.png' width='300' alone />
+
+3. BioStar 2 Time Attendanceサービスを **Restart** してください。これで、ホスト名でBioStar 2に接続してもBioStar 2勤怠機能が正常に動作します。

@@ -1,0 +1,57 @@
+# D2 Keypad 설정하기
+
+XPass D2 Keypad는 BioStar 2.6.2와 함께 출시된 새 장치입니다.
+
+이 장치는 카드나 PIN을 읽기만 하는 더미 리더로, 장치 자체에서 데이터 매칭을 수행하지 않습니다.
+
+이 장치는 슬레이브 장치나 Wiegand 출력을 보내는 Wiegand 리더로 사용할 수 있습니다.
+
+이 장치는 기본 26비트 형식으로 Wiegand 신호를 보내며, Wiegand 설정은 별도의 도구로 합니다.
+
+* 도구에 관한 정보: [Suprema Device Manager App 사용하기](device-manager-app)
+
+## 슬레이브 장치로 추가하기
+
+슬레이브 D2 Keypad 장치를 추가하려면 마스터 장치가 필요합니다.
+
+슬레이브 장치를 검색하는 방법은 아래 문서를 참고하세요.
+
+[RS485 모드(마스터, 기본, 슬레이브)](rs485-mode)
+
+<Image src='/img/how-to/d2keypad_slave.jpg' width='200' alone />
+
+장치 설정에서 <Cmd>키패드로 카드 ID 입력</Cmd> 옵션을 활성화하면 사용자가 D2 Keypad에서 카드 번호를 입력해 인증할 수 있습니다.
+
+<Image src='/img/how-to/d2keypad_option1.jpg' width='900' alone />
+
+:::note
+
+**입력 가능한 키 범위**
+
+키패드로 입력받을 수 있는 숫자 범위는 8바이트(0~18,446,744,073,709,551,615)입니다.
+
+:::
+
+## Wiegand 리더로 사용하기
+
+이전에 이 장치를 슬레이브 장치로 사용한 적이 있다면 Wiegand 리더(Wiegand 출력 전송)로 사용하려면 장치를 초기화해야 합니다.
+
+1. BioStar 2 클라이언트에서 슬레이브 장치로 등록된 장치를 삭제하세요.
+
+   <Image src='/img/how-to/d2keypad_delete.png' width='300' alone />
+
+1. 장치에서 금속 브래킷을 분리하세요.
+
+1. 리셋 버튼을 누르세요.
+
+   <Image src='/img/how-to/d2keypad_reset.jpg' className='none' width='450' alone />
+
+1. 마스터 장치에 **Wiegand 장치**로 추가해 Wiegand 리더로 사용하세요.
+
+   <Image src='/img/how-to/2x_sc_xpass_d2_04.png' width='300' alone />
+
+:::info
+
+이 장치는 슬레이브 장치로 사용하면서 동시에 Wiegand 출력을 사용할 수 없습니다.
+
+:::

@@ -1,0 +1,55 @@
+# Comment configurer une action pour un événement d’authentification sous contrainte
+
+* **Version applicable** : BioStar 2 v2.6 ou version ultérieure
+
+Dans BioStar 2 v2.6, vous pouvez créer un déclencheur et une action pour un événement d’authentification utilisateur.
+
+En cas de réussite d’une authentification sous contrainte, vous pouvez configurer le déclencheur et l’action comme indiqué ci-dessous.
+
+:::info
+
+Le Duress Finger est une empreinte digitale spéciale choisie pour déclencher un événement spécifique lors de l’authentification avec celle-ci. Si un utilisateur s’authentifie avec une empreinte digitale sous contrainte, l’authentification est enregistrée dans un journal en tant qu’authentification par empreinte digitale sous contrainte. L’administrateur système peut définir une alarme distincte à l’aide du journal.
+
+:::
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/duressinput_2_.mp4" type="video/mp4" />
+</video>
+
+1. Accédez au menu Utilisateur et enregistrez deux modèles d’empreintes digitales.
+
+2. Choisissez l’option <Cmd sid='user.duress' product='2' /> pour l’un des doigts, puis cliquez sur le bouton <Cmd sid='button.enroll' product='2' />.
+
+   <Image src='/img/how-to/duress_01.png' width='500' alone />
+
+3. Cliquez sur <Cmd sid='button.apply' product='2' /> dans les informations utilisateur.
+
+4. Accédez au menu <Cmd sid='common.device' product='2' /> et cliquez sur l’un des appareils connectés.
+
+5. Cliquez sur <Cmd sid='common.advanced' product='2' />.
+
+   <Image src='/img/how-to/duress_02.png' width='700' alone />
+
+6. Dans la configuration de l’appareil, accédez à <Cmd sid='device.info.triggerNAction' product='2' /> et cliquez sur <Cmd sid='button.addplus' product='2' />.
+
+   <Image src='/img/how-to/duress_03.png' width='1000' alone />
+
+7. Recherchez le type d’événement **1:N duress** ou **1:1 duress** dans la liste des événements du déclencheur, puis sélectionnez-le.
+
+   <Image src='/img/how-to/duress_04.png' width='700' alone />
+
+8. Sélectionnez la sortie de l’action afin de générer un signal de sortie depuis le port sélectionné.
+
+   Vous ne pouvez pas sélectionner un port de relais déjà utilisé, par exemple pour une porte ou un autre élément d’action.
+
+   Pour le paramétrage du signal, cliquez sur **Add signal** et effectuez la configuration.
+
+   <Image src='/img/how-to/duress_05.png' width='400' alone />
+
+9. Sélectionnez le paramétrage de signal prédéfini et cliquez sur <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/duress_06.png' width='700' alone />
+
+10. Accédez au menu de surveillance et confirmez l’événement du journal et l’action.
+
+    <Image src='/img/how-to/duress_07.png' width='1000' alone />

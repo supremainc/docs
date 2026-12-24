@@ -1,0 +1,39 @@
+# Comprender la salida Wiegand por modo de autenticación
+
+Los dispositivos Suprema pueden usarse como una unidad de control de acceso por sí mismos, pero puede haber situaciones en las que las unidades deban conectarse a controladores de acceso de terceros mediante Wiegand, como un lector inteligente que proporciona autenticación por huella dactilar o por rostro. En este caso, será necesario enviar una señal Wiegand después de una autenticación exitosa. En BioStar 2, se ha definido el concepto de enviar un valor Wiegand específico en función de las credenciales que tenga el usuario y de cuáles se utilicen.
+
+## Cómo funciona
+
+Cuando el dispositivo está configurado para enviar una señal Wiegand al autenticarse correctamente, la forma en que opera será distinta según las credenciales que se hayan usado para la autenticación.
+
+### Autenticación con tarjeta
+
+En BioStar 2, se pueden asignar hasta 8 tarjetas a un solo usuario.
+
+<Image src='/img/how-to/wieg1.png' width='600' alone />
+
+Cuando el dispositivo está configurado para enviar señales Wiegand, usar una tarjeta será sencillo. Enviará los datos de la tarjeta que el dispositivo haya interpretado. Por ejemplo, si para la autenticación se utilizó la tarjeta HID Corporate 1000 con el ID '1512-368214', los datos de la tarjeta se enviarán por Wiegand en formato HID Corporate 1000.
+
+<Image src='/img/how-to/wieg2.png' width='600' alone />
+
+### Autenticación por huella dactilar/rostro
+
+Como se mencionó antes, la autenticación con tarjeta enviará los datos de la tarjeta según cuál se haya utilizado.
+
+¿Qué ocurrirá cuando se use una huella dactilar o el rostro para la autenticación? La respuesta es que aun así enviará el ID de la tarjeta. Sin embargo, en este caso, enviará el primer ID de tarjeta que esté registrado para el usuario.
+
+Si el usuario tiene 8 tarjetas y se autentica con huella dactilar/rostro, el ID de tarjeta que se registró primero se enviará por Wiegand. Por ejemplo, si el usuario se autentica con huella dactilar/rostro, los datos de la tarjeta 56-41252 se enviarán por Wiegand en un formato 26-bit SIA Standard.
+
+<Image src='/img/how-to/wieg3.png' width='600' alone />
+
+### Cómo enviar una señal Wiegand con huella dactilar/rostro sin usar una tarjeta
+
+Habrá situaciones en las que el usuario no use una tarjeta, pero necesite enviar un determinado valor por Wiegand. En este caso, será esencial registrar manualmente un ID de tarjeta para el usuario.
+
+1. Registre una tarjeta configurando <Cmd sid='common.registrationOption' product='2' /> como <Cmd sid='common.enterManually' product='2' />.
+
+   <Image src='/img/how-to/wieg4.png' width='600' alone />
+
+2. También es posible usar fácilmente el ID de usuario como ID de tarjeta haciendo clic en el botón <Cmd sid='common.useUserId' product='2' />.
+
+   <Image src='/img/how-to/wieg5.png' width='600' alone />

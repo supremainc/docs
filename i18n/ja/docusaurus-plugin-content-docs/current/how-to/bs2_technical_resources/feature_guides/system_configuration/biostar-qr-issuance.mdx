@@ -1,0 +1,109 @@
+# BioStar 2 QRを発行する
+
+**影響を受ける製品およびバージョン**
+
+* <Cmd sid='common.device' product='2' />: X-Station 2 v1.0.1_20210329 以降
+
+* **BioStar 2**: BioStar v2.8.11 以降
+
+BioStar 2.8.11以降では、QR/バーコードをBioStar 2ユーザーのクレデンシャルとして使用できます。
+
+X-Station 2 QRモデル（XS2-QDPB、XS2-QAPB）では、QRまたはバーコードを読み取ってユーザーを認証できます。サーバーはQR情報が含まれたメールをユーザーに送信でき、ユーザーはモバイルまたはPCでQRコードをダウンロードできます。
+
+ユーザーはBioStar 2 QRコードだけでなく、他社のQRコード/バーコードデータもユーザーのクレデンシャルとして使用できます。
+
+:::caution
+
+* 本書では、BioStar 2 QRを発行する方法を説明します。
+
+* BioStar 2 QRはX-Station 2 QR製品でのみ使用できます。
+
+:::
+
+:::info
+
+X-Station 2の詳細については、[New Product Introduction: X-Station 2](https://support.supremainc.com/en/support/solutions/articles/24000068113)を参照してください。
+
+:::
+
+## BioStar 2 QRの発行方法
+
+BioStar 2システムでQRコードを生成し、ユーザーのクレデンシャルとして使用できます。 QRコードを発行する手順は次のとおりです。
+
+* ステップ1: BioStar 2でメール設定を構成し、ユーザーのメールアドレスへQRコードを送信するために <Cmd sid='common.emailContent.qrInformation' product='2' /> オプションを有効にしてください。
+
+* ステップ2: BioStar 2にX-Station 2 QRデバイスを追加してください。
+
+* ステップ3: ユーザーメニューに移動して新しいユーザーを追加し、ユーザーのメールアドレスとともにBioStar 2 QR情報を登録してください。
+
+* ステップ4: メールを確認し、メールに添付されたQRをダウンロードするか、QRを印刷してください。
+
+### ステップ1: BioStar 2でメール設定を構成し、ユーザーのメールアドレスへQRコードを送信するために「QR」オプションを有効にする
+
+1. 経路: <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.emailContent' product='2' /> → <Cmd sid='common.emailContent.information' product='2' />
+
+   * メールコンテンツ設定は、ビジュアルフェイス登録とQR登録にのみ使用されます。
+
+2. <Cmd sid='common.emailContent.smtp' product='2' />をクリックします。
+
+   <Image src='/img/how-to/biostar2qr_1.png' width='800' alone />
+
+3. 使用しているメールシステムのSMTP設定を参照し、情報を正確に入力してください。
+
+   * セキュリティの種類を確認し、セキュリティの種類に合わせてポート情報を入力してください。
+
+   * ユーザー名とパスワードが一致している必要があります。
+
+   <Image src='/img/how-to/biostar2qr_2.png' width='500' alone />
+
+4. QRを有効にし、残りの内容を入力してください。
+
+   <Image src='/img/how-to/biostar2qr_3.png' width='1000' alone />
+
+### ステップ2: BioStar 2にX-Station 2 QRデバイスを追加する
+
+XS2-QDPBとXS2-QAPBは、QRまたはバーコードをスキャンできます。製品名を確認し、BioStar 2.8.11以降にデバイスを追加してください。
+
+<Image src='/img/how-to/biostar2qr_4.png' width='500' alone />
+
+### ステップ3：ユーザーメニューに移動してQRを追加する
+
+1. BioStar 2 QRコードを生成するには、ユーザーメニューに移動してください。新規ユーザーを追加し、ユーザーにメールアドレスを登録してください。
+
+   <Image src='/img/how-to/biostar2qr_5.png' width='1000' alone />
+
+2. クレデンシャルで <Cmd sid='user.credential.barcode' product='2' /> をクリックしてください。
+
+   <Image src='/img/how-to/biostar2qr_6.png' width='1000' alone />
+
+3. BioStar 2 QRを選択し、<Cmd sid='button.enroll' product='2' /> をクリックしてください。
+
+   * 入力タイプとして「任意のカードID」または「IDを直接入力」を選択できます。
+
+   <Image src='/img/how-to/biostar2qr_7.png' width='500' alone />
+
+4. <Cmd sid='button.apply' product='2' /> をクリックしてユーザーデータを保存してください。
+
+   * これでユーザーはBioStar 2から送信されたメールを受信し、BioStar 2は接続されたデバイスにユーザーデータを同期します。
+
+5. 成功メッセージを確認してください。
+
+   <Image src='/img/how-to/biostar2qr_8.png' width='400' alone />
+
+### ステップ4：受信トレイを確認してください。メール本文に添付されたQRをダウンロードするか、QRを印刷してください
+
+ユーザーはモバイルまたはPCでメールを確認できます。
+
+これで添付されたQRを使用できます。
+
+<Image src='/img/how-to/biostar2qr_9.png' width='800' alone />
+
+:::info
+
+* BioStar 2 QRを使用する場合、デバイスの動作モードはカード認証モードと同じです。 
+
+* ユーザーが受信トレイでQRを見つけられない場合は、<Cmd sid='user.qrCard' product='2' /> をクリックしてメールを再送できます。
+
+  <Image src='/img/how-to/biostar2qr_10.png' width='1000' alone />
+
+:::

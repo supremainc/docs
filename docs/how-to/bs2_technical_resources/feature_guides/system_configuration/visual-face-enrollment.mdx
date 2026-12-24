@@ -1,0 +1,107 @@
+# 비주얼 페이스 크리덴셜 등록하기
+
+Suprema는 BioStar 2.8.6부터 비주얼 페이스 크리덴셜을 지원하는 첫 번째 모델인 FaceStation F2를 지원합니다. FaceStation F2에 대한 자세한 내용은 [linked page](https://www.supremainc.com/en/hardware/fusion-multimodal-terminal-facestation-f2.asp) 페이지를 확인하세요.
+
+비주얼 페이스 크리덴셜은 BioStar 2에서 등록하기, 장치 메뉴에서 사용자 크리덴셜을 직접 등록하기, 모바일 장치로 등록하기의 세 가지 방법으로 등록할 수 있습니다. 이 문서에서는 사용자 크리덴셜 등록의 기본인 BioStar 2에서 등록하는 방법과 Suprema가 새로 지원하는 방법인 비접촉 방식으로 쉽게 등록하는 방법을 알아봅니다.
+
+* 지원하는 비주얼 페이스 포즈 수: 사용자당 최대 2개
+
+## BioStar 2에서 비주얼 페이스 크리덴셜 등록하기
+
+1. BioStar 2.8.6 이상은 기본적으로 **비주얼 페이스** 크리덴셜을 지원합니다.
+
+1. BioStar 2에 FaceStation F2 장치를 추가하세요.
+
+1. BioStar 2 사용자 메뉴에서 **비주얼 페이스** 크리덴셜을 등록할 사용자를 선택하세요.
+
+1. 크리덴셜 목록에서 **비주얼 페이스**를 선택하세요.
+
+   <Image src='/img/how-to/2.8.6_visual_1.png' width='800' alone />
+
+1. FaceStation F2 장치를 선택하고 왼쪽의 <Cmd sid='button.addplus' product='2' /> 버튼을 클릭해 등록할 N번째 크리덴셜로 설정하세요.
+
+1. <Cmd sid='button.scan' product='2' /> 버튼을 클릭한 후 FaceStation F2 장치 앞에 얼굴을 위치시키세요.
+
+   <Image src='/img/how-to/2.8.6_visual_2.png' width='500' alone />
+
+1. 스캔이 완료되면 화면에서 얼굴을 확인할 수 있습니다.
+
+1. 이 이미지를 사용자 프로필 이미지로 사용할 수 있습니다.
+
+   <Image src='/img/how-to/2.8.6_visual_3.png' width='500' alone />
+
+1. 사용자의 얼굴을 스캔하지 않고 사진으로 등록하려면 <Cmd sid='button.uploadImage' product='2' /> 버튼을 누르세요.
+
+1. 사용자의 사진을 선택해 등록하세요.
+
+   * 지원하는 이미지 파일 형식은 JPG, JPEG, PNG입니다.
+
+   * 지원하는 이미지 파일 크기: 최소 250 x 250, 최대 10 MB.
+
+   * BioStar 2.8.10부터 최소 크기 제한이 없어졌습니다.
+
+   <Image src='/img/how-to/2.8.6_visual_4.png' width='500' alone />
+
+## 비주얼 페이스 모바일 등록으로 비주얼 페이스 등록하기
+
+:::caution
+
+이 기능을 사용하려면 BioStar 2 Cloud 서비스를 사용해야 합니다. Cloud 서비스를 사용하려면 BioStar 2 라이선스가 필요합니다. 라이선스를 구매하려면 구매처나 Suprema 영업 담당자에게 문의하세요. [Contacts](https://www.supremainc.com/en/wheretobuy/list.asp) 
+
+:::
+
+1. BioStar 2 Cloud 서비스를 활성화하세요.
+
+   <Image src='/img/how-to/2.8.6_visual_5.png' className='none' width='100' alone />
+
+1. **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.emailContent' product='2' />으로 이동한 후 사용자가 비주얼 페이스 모바일 등록 링크를 받을 이메일을 설정하세요.
+
+   <Image src='/img/how-to/2.8.6_visual_6.png' className='none' width='100' alone />
+
+   Suprema는 이메일 내용을 작성할 때 사용자 편의성을 높이기 위해 BioStar 2.8.8부터 다음 기능을 개선했습니다.
+
+   * 이메일 내용에 작성할 항목을 따로 설정할 필요가 없습니다.
+
+      <Image src='/img/how-to/288-10.png' width='800' alone />
+
+1. 이 기능은 SMTP 설정을 통해 수행됩니다. SMTP 설정은 작업 조건 및 동작의 이메일 알림 설정과 같습니다.
+
+   <Image src='/img/how-to/2.8.6_visual_7.png' width='500' alone />
+
+1. 설정을 마치면 테스트 메일 수신 주소에 테스트 메일을 받을 주소를 입력하고 메일 보내기를 클릭하세요. SMTP 설정이 올바르면 입력한 주소로 테스트 메일이 전송됩니다.
+
+   <Image src='/img/how-to/2.8.6_visual_8.png' width='500' alone />
+
+1. 테스트 메일이 정상적으로 전송되었으면 확인 버튼을 클릭해 설정을 저장하세요.
+
+1. BioStar 2에 사용자를 추가하세요. 이때 사용자 정보에 이메일 정보를 반드시 입력해야 합니다.
+
+   <Image src='/img/how-to/2.8.6_visual_9.png' width='1000' alone />
+
+1. 사용자를 만든 후 사용자 목록에서 이메일을 보낼 사용자를 선택하세요.
+
+1. 오른쪽 위의 <IcMoreW/> 버튼을 클릭한 후 **비주얼 페이스 모바일 등록 링크 전송**을 클릭하세요. 이메일이 정상적으로 전송되면 'Success' 팝업이 나타납니다.
+
+   <Image src='/img/how-to/2.8.6_visual_10.png' width='1000' alone />
+
+1. 휴대폰이나 태블릿처럼 카메라가 있는 모바일 장치로 사용자의 사진을 찍으세요.
+
+1. 사진이 있는 모바일 장치에서 이메일로 받은 링크를 클릭하세요.
+
+   * BioStar 2.8.6과 달리 BioStar 2.8.8 이상에서는 비주얼 페이스 등록 이메일 본문을 공통 형식으로 보냅니다.
+
+      <Image src='/img/how-to/288-11.png' className='none' width='700' alone />
+
+1. 화면에 표시되는 안내에 따라 얼굴 사진을 등록하세요.
+
+   * 지원하는 이미지 파일 형식은 JPG, JPEG, PNG입니다.
+
+   * 지원하는 이미지 파일 크기는 최소 250 x 250, 최대 10 MB입니다.
+
+   * BioStar 2.8.10부터 최소 크기 제한이 없어졌습니다.
+
+   * 비주얼 페이스 등록 링크는 24시간 후에 만료됩니다.
+
+1. **비주얼 페이스** 크리덴셜이 정상적으로 등록되면 마지막 화면에서 링크가 더 이상 유효하지 않다는 안내를 확인할 수 있습니다.
+
+   <Image src='/img/how-to/2.8.6_visual_12.png' width='1000' alone />

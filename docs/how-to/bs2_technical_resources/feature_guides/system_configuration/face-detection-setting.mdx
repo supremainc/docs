@@ -1,0 +1,27 @@
+# 얼굴 검출 설정 개선
+
+* **영향받는 버전**: BioStar 2.9.1 이상
+
+* **영향받는 제품 및 버전**:
+
+   * BioStation 3 펌웨어 버전 1.0.0 이상
+
+   * FaceStation F2 펌웨어 버전 2.1.1 이상
+
+새로운 고객에게는 얼굴 설정을 설명하는 일부 용어가 더 명확할 필요가 있었습니다. 고객의 이해를 돕기 위해 앞으로는 BioStation 3에 새로 탑재된 얼굴 검출 설정을 표준 모델로 사용합니다. 얼굴 검출 설정 메뉴는 이미 BioStation 3 펌웨어 버전 1.0.0 이상과 FaceStation F2 펌웨어 버전 2.1.1 이상에 적용되어 있습니다. BioStar 버전 2.9.1은 BioStation 3 펌웨어 버전 1.0.0 이상, FaceStation F2 펌웨어 버전 2.1.1 이상과 똑같은 얼굴 검출 설정 메뉴 옵션을 제공합니다.
+
+**BioStar 2** → <Cmd sid='common.device' product='2' /> → <Cmd sid='user.credential.visualface' product='2' /> → <Cmd sid='device.info.faceDetectSetting' product='2' />
+
+<Image src='/img/how-to/improved_face_detection_setting.png' width='1000' alone />
+
+* <Cmd sid='device.info.faceMaxRotation' product='2' />: 머리 회전의 최대 각도(머리의 좌우, 상하, 기울기 회전 움직임)를 설정합니다.
+
+* <Cmd sid='device.info.faceDetectDist' product='2' />: 장치와 사용자 사이의 최소 및 최대 인식 거리를 설정합니다.
+
+   :::info
+
+   인식 거리의 최댓값은 최솟값보다 커야 합니다. 두 값을 같게 설정할 수 없습니다.
+
+   :::
+
+* **광역 검색**: 장치의 검출 영역 범위를 설정하는 기능입니다. 광역 검색 모드를 켜면 화면에 사용자에게 가운데로 이동하라는 메시지를 표시하지 않으며, 사용자가 광역 검색 범위 안에 있기만 하면 인증을 진행할 수 있습니다. 광역 검색 모드를 끄면(BioStar 2 버전 2.9.1의 기본 설정) 얼굴 인식 장치가 인증을 진행할 수 있도록 장치 가운데로 이동하라는 안내 메시지를 표시합니다.

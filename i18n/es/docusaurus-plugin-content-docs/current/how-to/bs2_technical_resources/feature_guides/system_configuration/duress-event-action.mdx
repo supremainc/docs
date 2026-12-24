@@ -1,0 +1,55 @@
+# Cómo configurar una acción para el evento de autenticación bajo coacción
+
+* **Versión aplicable**: BioStar 2 v2.6 o superior
+
+En BioStar 2 v2.6, puede crear un disparador y una acción para el evento de autenticación de usuario.
+
+Cuando la autenticación bajo coacción se complete correctamente, puede configurar el disparador y la acción como se indica a continuación.
+
+:::info
+
+Una huella de coacción es una huella especial elegida para activar un evento determinado cuando se autentica con ella. Si un usuario se autentica con una huella de coacción, la autenticación se registra como autenticación con huella de coacción en el registro. El administrador del sistema puede configurar una alarma independiente usando el registro.
+
+:::
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/duressinput_2_.mp4" type="video/mp4" />
+</video>
+
+1. Vaya al menú de usuario e inscriba dos plantillas de huella digital.
+
+2. Elija la opción <Cmd sid='user.duress' product='2' /> para uno de los dedos y, luego, haga clic en el botón <Cmd sid='button.enroll' product='2' />.
+
+   <Image src='/img/how-to/duress_01.png' width='500' alone />
+
+3. En la información del usuario, haga clic en <Cmd sid='button.apply' product='2' />.
+
+4. Vaya al menú <Cmd sid='common.device' product='2' /> y haga clic en uno de los dispositivos conectados.
+
+5. Haga clic en <Cmd sid='common.advanced' product='2' />.
+
+   <Image src='/img/how-to/duress_02.png' width='700' alone />
+
+6. Vaya a <Cmd sid='device.info.triggerNAction' product='2' /> de la configuración del dispositivo y haga clic en <Cmd sid='button.addplus' product='2' />.
+
+   <Image src='/img/how-to/duress_03.png' width='1000' alone />
+
+7. Busque el tipo de evento como **1:N duress** o **1:1 duress** en la lista de eventos de Trigger y selecciónelo.
+
+   <Image src='/img/how-to/duress_04.png' width='700' alone />
+
+8. Elija la salida de Acción para emitir una señal de salida desde el puerto seleccionado.
+
+   No puede seleccionar un puerto de relé que ya esté en uso, como el de una puerta u otro elemento de acción.
+
+   Para configurar la señal, haga clic en **Add signal** y realice la configuración.
+
+   <Image src='/img/how-to/duress_05.png' width='400' alone />
+
+9. Seleccione la configuración de señal predefinida y haga clic en <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/duress_06.png' width='700' alone />
+
+10. Vaya al menú de monitoreo y confirme el evento y la acción en el registro.
+
+    <Image src='/img/how-to/duress_07.png' width='1000' alone />

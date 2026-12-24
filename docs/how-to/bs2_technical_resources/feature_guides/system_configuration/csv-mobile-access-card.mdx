@@ -1,0 +1,49 @@
+# BioStar 2 사용자 CSV 불러오기로 슈프리마 모바일 출입 카드 발급하기
+
+사용자 한 명에게 여러 카드를 한 번에 등록해야 할 때가 있습니다. 이때는 **BioStar 2** → <Cmd sid='common.user' product='2' /> 메뉴의 CSV 불러오기 기능을 사용할 수 있습니다. 일반 RF 카드를 등록하는 것과 같은 방법으로 BioStar 2 CSV 불러오기 기능을 사용해 모바일 출입 카드를 등록할 수 있습니다.
+
+다음은 CSV 불러오기로 슈프리마 모바일 출입 카드를 여러 장 한 번에 발급하는 방법의 예시입니다.
+
+1. **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → 모바일 출입으로 이동해 Airfob Portal에서 만든 사이트와 연결하세요.
+
+   * 자세한 단계는 링크된 문서에서 설명합니다.
+
+   * [슈프리마 모바일 출입 사용하기](suprema-mobile-access)
+
+   <Image src='/img/how-to/2.8.4_1_1_.png' width='1000' alone />
+
+1. 사용자 정보가 담긴 CSV 파일을 만드세요.
+
+   * 일반 CSN 카드(RF 카드)와 모바일 출입 카드를 함께 사용한다면 두 카드 종류를 반드시 별도의 열로 구분하세요.
+
+   * 이 예시에서는 아래 이미지와 같이 모바일 출입 카드를 가진 'Test User 6'를 추가합니다.
+
+   <Image src='/img/how-to/2.8.4_1_2_.png' width='800' alone />
+
+1. 다음 단계에 따라 BioStar 2 → 사용자에서 사용자 CSV 파일을 불러오세요.
+
+   * 모바일 출입 카드 열을 **csn_mobile** 열과 매핑해야 합니다.
+
+   * 이미 존재하는 사용자 정보가 포함된 CSV 파일을 불러오더라도 이전에 발급된 모바일 출입 카드는 다시 발급되지 않습니다.
+
+   <Image src='/img/how-to/2.8.4_1_3_.png' width='1000' alone />
+
+   :::caution
+
+   * **BioStar 2** → <Cmd sid='common.user' product='2' /> → <Cmd sid='menu.csvUpload' product='2' />에서 열을 매핑할 때 주의하세요.
+
+   * **csn_mobile** 열을 잘못된 RF 카드 열과 매핑하면 전체 크레딧 수가 자동으로 차감되며, 잘못 발급된 모바일 출입 카드는 되돌릴 수 없습니다.
+
+   :::
+
+1. Airfob Portal에서 전체 크레딧 수가 차감된 것을 확인하세요.
+
+   Airfob Portal의 크레딧은 새로 발급된 모바일 출입 카드 수만큼 차감됩니다.
+
+   * CSV 파일을 불러오기 전
+
+      <Image src='/img/how-to/2.8.4_1_4_.png' width='1000' alone />
+
+   * CSV 파일을 불러온 후
+
+      <Image src='/img/how-to/pmqpoq2cevw-rrxclb-w_aafxu--j15jwa.png' width='1000' alone />

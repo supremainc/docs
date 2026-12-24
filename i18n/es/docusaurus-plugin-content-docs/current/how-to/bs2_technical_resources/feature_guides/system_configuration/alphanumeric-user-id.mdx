@@ -1,0 +1,69 @@
+# Cómo usar IDs alfanuméricos
+
+## Concepto y precauciones
+
+En BioStar versión 2.4 y posteriores, puede usar IDs de usuario alfanuméricos.
+
+Esto significa que puede tener un ID de usuario con letras y los caracteres especiales de guion (`-`) y guion bajo (`_`).
+
+La longitud del ID de usuario puede ser de hasta 32 caracteres.
+
+<Image src='/img/how-to/2x_sc_alphanumeric_id_000.png' width='500' alone />
+
+Hay varias precauciones que debe tener en cuenta.
+
+1. No puede usar BioLite Net, BioEntry Plus, BioEntry W.
+
+2. Se eliminarán todos los usuarios guardados en XPass y XPass S2, y todas las configuraciones, excepto las de red, se restablecerán a los valores predeterminados.
+
+3. Cuando vuelva del formato alfanumérico a los ID numéricos, debe eliminar todos los usuarios del servidor antes de continuar, porque no son compatibles.
+
+## Configuración del servidor
+
+Debe actualizar el firmware de los dispositivos antes de continuar. A continuación se muestra la lista de dispositivos y firmware compatibles, que también aparece en el manual del administrador.
+
+* X-Station 2 FW 1.0.0 o posterior
+
+* FaceStation F2 FW 1.0.0 o posterior
+
+* CoreStation FW 1.0.0 o posterior
+
+* FaceStation 2 FW 1.0.0 o posterior
+
+* FaceLite FW 1.0.0 o posterior
+
+* BioEntry W2 FW 1.1.0 o posterior
+
+* BioStation L2 FW 1.2.0 o posterior
+
+* BioStation A2 FW 1.3.0 o posterior
+
+* BioStation 2 FW 1.4.0 o posterior
+
+* BioLite N2 FW 1.0.0 o posterior
+
+* BioEntry P2 FW 1.0.0 o posterior
+
+* BioEntry R2 FW 1.0.0 o posterior
+
+* XPass 2 FW 1.0.0 o posterior
+
+* XPass D2 FW 1.0.0 o posterior
+
+* XPass FW 2.4.0 o posterior
+
+* XPass S2 FW 2.4.0 o posterior
+
+1. Inicie sesión en BioStar 2.
+
+2. Vaya al menú <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />.
+
+3. En la pestaña **Gestión de usuarios/dispositivos**, cambie <Cmd sid='setting.userDevice.useridType' product='2' /> a <Cmd sid='setting.userDevice.useridType.alphanumeric' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_alphanumeric_id_001.png' width='1000' alone />
+
+4. Lea atentamente el mensaje de advertencia emergente y haga clic en <Cmd sid='button.continue' product='2' />.
+
+5. Haz clic en <Cmd sid='button.apply' product='2' />.
+
+Ahora puede crear usuarios alfanuméricos en la pestaña <Cmd sid='common.gnb.user' product='2' />.

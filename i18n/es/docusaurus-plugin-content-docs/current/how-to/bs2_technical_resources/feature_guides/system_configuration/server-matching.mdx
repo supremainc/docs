@@ -1,0 +1,53 @@
+# Cómo usar la comparación en servidor
+
+Más de diez dispositivos pueden tener cada uno configuraciones y especificaciones diferentes usando BioStar 2.
+
+Los usuarios pueden enfrentar dificultades y confusión al calcular el número total de usuarios en cada dispositivo y podrían superar el número máximo de plantillas permitido en cada dispositivo. Además, algunos usuarios pueden considerar que almacenar plantillas de huellas digitales en el dispositivo supone un problema de seguridad.
+
+El modo de comparación en servidor puede usarse para resolver los casos anteriores.
+
+El método de comparación en servidor compara la huella digital escaneada en el dispositivo con la plantilla de huella digital almacenada en la base de datos del servidor.
+
+Debe activarse la licencia BioStar 2 AC Advanced o superior para usar el método de comparación en servidor.
+
+[Cómo activar la licencia de BioStar 2](license-activation)
+
+Primero, debe activar la comparación en servidor desde el servidor (BioStar 2 Server), así como activarla en el dispositivo que se usará.
+
+## Activar la comparación en servidor desde el servidor
+
+1. Vaya a <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' /> → <Cmd sid='common.serverMatching' product='2' />.
+
+   <Image src='/img/how-to/server_matching_001.png' width='1000' alone />
+
+2. Habilite la opción <Cmd sid='device.info.useServerMatching' product='2' />.
+
+   <Image src='/img/how-to/activate_server_matching.jpg' width='1000' alone />
+
+3. Haz clic en <Cmd sid='button.apply' product='2' />.
+
+## Activar la comparación en servidor desde el dispositivo
+
+1. Vaya a <Cmd sid='common.device' product='2' /> → Haga clic en un dispositivo específico que se usará para el modo de comparación en servidor → <Cmd sid='common.authentication' product='2' />.
+
+   <Image src='/img/how-to/server_matching_003.png' width='600' alone />
+
+2. Habilite la opción <Cmd sid='common.serverMatching' product='2' />.
+
+   <Image src='/img/how-to/server_matching_004.png' width='500' alone />
+
+Ahora podrá comparar las huellas digitales sin tener información de usuario dentro del dispositivo.
+
+Verifique si ha activado el modo de sincronización automática de usuarios en **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.server' product='2' /> → **User/Device Management** → <Cmd sid='audit.setting.server.user_sync_method' product='2' />. Si es así, desactive el modo de sincronización automática de usuarios. Esto se debe a que, si este modo está activado, la información de los usuarios recién registrados se transferirá automáticamente al dispositivo, lo que desactiva el modo de comparación en servidor.
+
+<Image src='/img/how-to/server_matching_005.png' width='400' alone />
+
+## Cómo eliminar usuarios dentro del dispositivo
+
+1. Vaya a <Cmd sid='common.device' product='2' /> → Seleccione la casilla de verificación del dispositivo del que necesita eliminar la información de usuario → <Cmd sid='button.manageUsersInDevice' product='2' />.
+
+   <Image src='/img/how-to/server_matching_006.png' width='500' alone />
+
+2. Elimine los usuarios seleccionándolos y haciendo clic en el botón <Cmd sid='button.delete' product='2' />.
+
+   <Image src='/img/how-to/server_matching_007.png' width='700' alone />

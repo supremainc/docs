@@ -1,0 +1,92 @@
+# Cómo usar Swagger UI y Postman para la API New Local de BioStar 2
+
+## Swagger UI
+
+Es una herramienta que ayuda a probar y documentar **REST API** fácilmente.
+
+**Métodos de solicitud para REST API**
+
+| Tipo | Descripción |
+| :-: | --- |
+| **GET** | El método GET solicita una representación del recurso especificado. Las solicitudes con GET solo deben recuperar datos. |
+| **POST** | El método POST se utiliza para enviar una entidad al recurso especificado. |
+| **PUT** | El método PUT reemplaza todas las representaciones actuales del recurso de destino con la carga útil de la solicitud. |
+| **DELETE** | El método DELETE elimina el recurso especificado. |
+
+Recomendamos que utilice la API New Local. Cuando envíe el mensaje a BioStar 2 mediante la API, debe usar el siguiente formato de URL:
+
+> `https://[Your BioStar 2 Server IP]:[BioStar 2 port]/swagger/index.html`
+
+<Image src='/img/how-to/newapi_1.png' width='1000' alone />
+
+Proporcionamos la información de la API de BioStar 2 a través de Swagger UI para que pueda revisar los tipos de API y los esquemas de sus modelos antes de llamar a la API. A continuación se muestra un ejemplo de cómo usar esta herramienta con la API de inicio de sesión.
+
+## Cómo usar Swagger UI
+
+### POST /api/login API
+
+1. Haga clic en el botón **Try it out**, ubicado en la esquina superior derecha, para editar el cuerpo de la solicitud.
+
+2. Ingrese los valores para iniciar sesión en BioStar 2.
+
+3. Después de ingresar los valores, haga clic en el botón **Execute** que se encuentra en la parte inferior de la pantalla para comprobar el mensaje de respuesta.
+
+   <Image src='/img/how-to/newapi_2.png' width='1000' alone />
+
+## Cómo usar Postman con Swagger UI
+
+Postman es una aplicación útil que le ayuda a confirmar fácilmente el resultado de llamar a una API. Recomendamos usarlo. Al usar Postman, puede crear solicitudes HTTP complejas rápidamente, organizarlas en colecciones y compartirlas con sus compañeros de trabajo. La mayor ventaja es que se conserva el historial de las llamadas a la API.
+
+Puede descargar Postman buscando en Google.
+
+* [Descargar Postman](https://www.postman.com/downloads/)
+
+### POST /api/login API
+
+**En Swagger UI ..**
+
+1. Copie todos los datos que se muestran en el cuerpo.
+
+**En Postman ..**
+
+2. Seleccione POST en la lista desplegable y, luego, ingrese la URL para llamar a la API de inicio de sesión.
+
+   > `https://192.128.16.35:456/api/login`
+
+3. Seleccione Body - raw - JSON (application/json).
+
+4. Pegue en Postman los datos copiados de Swagger UI.
+
+5. Ingrese los valores para iniciar sesión.
+
+6. Haga clic en el botón Send.
+
+7. El resultado de la respuesta se mostrará en la parte inferior de la sección.
+
+<YouTube className='fit--content' videoId="1YoSg4qHjTA" />
+
+### GET /api/users API
+
+**En Postman ..**
+
+1. Ejecute la API de inicio de sesión en Postman.
+
+2. Si inicia sesión correctamente, copie el valor de **bs-session-id** en los encabezados de la respuesta.
+
+3. Seleccione GET en la lista desplegable y, luego, ingrese la URL para llamar a la API para obtener usuarios.
+
+   > `https://192.168.16.35:456/api/users`
+
+4. Seleccione Headers y haga clic en **Bulk Edit**.
+
+5. Ingrese los valores como se muestra a continuación:
+
+   * bs-session-id:[valor copiado]
+
+   * content-type:application/json
+
+6. Haga clic en el botón Send.
+
+7. El resultado de la respuesta se mostrará en la parte inferior de la sección.
+
+<YouTube className='fit--content' videoId="QiMGhmbZwug" />

@@ -1,0 +1,115 @@
+# Comment configurer un niveau personnalisé
+
+La fonctionnalité de niveau personnalisé vous permet d’accorder des privilèges spécifiques aux administrateurs dans des menus précis.
+
+## BioStar version 2.6 et ultérieures
+
+À partir de BioStar 2.6.3, le paramètre Admin Item Setting est modifié afin qu’un niveau personnalisé puisse être attribué à un groupe d’utilisateurs, un groupe de périphériques, un groupe de portes et un groupe d’accès spécifiques. De plus, le menu Monitoring permet désormais à l’administrateur d’attribuer des droits <Cmd sid='common.read' product='2' />.
+
+1. Accédez à <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.account' product='2' />.
+
+   <Image src='/img/how-to/biostar2_custom_level_1.png' width='900' alone />
+
+2. Créez un nouveau niveau personnalisé. À ce stade, vous pouvez configurer les paramètres des éléments et les paramètres des menus.
+
+   <Image src='/img/how-to/custom_level_-_2.6.3.png' width='1000' alone />
+
+   Vous pouvez également constater maintenant que le paramètre du menu d’administration Monitoring permet l’attribution de <Cmd sid='common.read' product='2' />.
+
+   <Cmd sid='settings.account.menu.detailSetting' product='2' /> inclut les groupes d’utilisateurs, de périphériques, de portes et d’accès (y compris le groupe d’ascenseurs).
+
+   Chaque élément peut être configuré pour chaque groupe ou pour tous les groupes.
+
+   <Cmd sid='settings.account.menu.setting' product='2' /> se compose des catégories Dashboard, User, Device, Door, Elevator, Zone, Access Control, Monitoring, Time and Attendance, Setting et Video.
+
+   Pour chaque menu, vous pouvez définir les privilèges <Cmd sid='button.edit' product='2' /> et <Cmd sid='common.read' product='2' />.
+
+   Lorsque vous cochez <Cmd sid='button.edit' product='2' />, <Cmd sid='common.read' product='2' /> est automatiquement coché.
+
+   Selon ces paramètres de privilèges, la valeur de la colonne <Cmd sid='setting.account.menu.canCreate' product='2' /> sera modifiée (N/A, Disabled ou Enabled).
+
+:::info
+
+* L’extension des paramètres Admin Item Settings à un paramétrage universel du niveau personnalisé aura une incidence sur les paramètres du menu d’administration.
+
+* Le bouton Account peut désormais être visible pour tous les utilisateurs disposant de privilèges d’administrateur, contrairement aux versions précédentes où seul l’administrateur par défaut (avec l’ID utilisateur : 1) avait le privilège d’accéder à cette fonctionnalité.
+
+* Jusqu’à BioStar 2.6.2, les administrateurs avec un niveau personnalisé ne pouvaient pas recevoir d’alertes, mais ils peuvent désormais en recevoir à partir de BioStar 2.6.3.
+
+:::
+
+Pour voir un exemple de cette modification, reportez-vous à [Comment configurer un niveau personnalisé (Exemple pour 2.6.3)](custom-level-example-v263).
+
+Jusqu’à BioStar 2.6.2, les paramètres Admin Item Settings étaient limités uniquement à la section Monitoring, comme dans la capture d’écran ci-dessous.
+
+<Image src='/img/how-to/biostar2_custom_level_2.png' width='1000' alone />
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/how_to_configure_a_custom_level.mp4" type="video/mp4" />
+</video>
+
+## BioStar version 2.4 et ultérieures
+
+Dans BioStar version 2.4, le niveau personnalisé a été davantage étendu afin de permettre des niveaux personnalisés qui contrôlent des utilisateurs, des périphériques, des portes et des groupes d’accès spécifiques.
+
+<Image src='/img/how-to/2xtraining_custom_admin_007_.png' width='900' alone />
+
+Cependant, notez que les éléments personnalisés s’appliquent uniquement à leur menu spécifique.
+
+Cela signifie que même si vous appliquez un utilisateur spécifique dans l’élément de menu <Cmd sid='common.user' product='2' /> et des périphériques spécifiques dans l’élément de menu <Cmd sid='common.device' product='2' />, l’opérateur personnalisé verra *tous* les journaux des périphériques et des utilisateurs dans le menu <Cmd sid='common.monitoring' product='2' />, car les paramètres ne s’appliquent pas aux autres menus.
+
+:::caution
+
+**Problème connu**
+
+Vous ne pouvez ajouter de nouveaux niveaux personnalisés qu’avec le compte administrateur par défaut (ID 1) dans BioStar 2.4.
+
+Consultez le lien suivant : [Freshdesk Known Issue Forum](http://support.supremainc.com/support/discussions/topics/24000001177)
+
+:::
+
+## Version BioStar 2.3
+
+Dans BioStar 2.3, la fonctionnalité de création d’administrateurs personnalisés a été introduite. Vous pouvez ajouter un administrateur personnalisé dans <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.account' product='2' />.
+
+Vous trouverez ci-dessous un exemple de scénario dans lequel nous allons créer un administrateur personnalisé pouvant uniquement modifier les utilisateurs et le menu T&A.
+
+1. Cliquez sur <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.account' product='2' />.
+
+   <Image src='/img/how-to/2xtraining_custom_admin_002.png' width='500' alone />
+
+2. Cliquez sur <Cmd sid='setting.account.addCustomOperator' product='2' />.
+
+   <Image src='/img/how-to/2xtraining_custom_admin_003.png' width='600' alone />
+
+3. Saisissez un nom pour le niveau personnalisé.
+
+4. Cliquez sur <Cmd sid='button.edit' product='2' /> pour <Cmd sid='common.user' product='2' /> et <Cmd sid='common.permission.module.time_attendance' product='2' /> pour le niveau d’opérateur.
+
+5. Sélectionnez un utilisateur pour appliquer ce niveau personnalisé en cliquant sur <Cmd sid='button.addplus' product='2' />.
+
+   <Image src='/img/how-to/2xtraining_custom_admin_004.png' width='1000' alone />
+
+6. À présent, si vous vérifiez l’utilisateur dans l’onglet <Cmd sid='common.gnb.user' product='2' />, vous verrez que cet utilisateur dispose du **niveau d’opérateur** personnalisé. Créez un <Cmd sid='common.loginId' product='2' /> et un <Cmd sid='common.password' product='2' /> pour l’utilisateur. Cliquez sur <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/2xtraining_custom_admin_005.png' width='1000' alone />
+
+7. Déconnectez-vous, puis connectez-vous avec votre nouvel utilisateur administrateur personnalisé.
+
+8. Vous verrez que cet utilisateur dispose uniquement d’un accès complet et des privilèges pour les menus <Cmd sid='common.gnb.user' product='2' /> et <Cmd sid='common.permission.module.time_attendance' product='2' />.
+
+   <Image src='/img/how-to/2xtraining_custom_admin_006.png' width='500' alone />
+
+## Versions antérieures à 2.3
+
+Avant la sortie de BioStar 2.3, il n’existait que 4 niveaux d’opérateur pour les utilisateurs. Leurs fonctions étaient limitées à leurs rôles, comme indiqué ci-dessous :
+
+* <Cmd sid='setting.account.administrator' product='2' /> : Privilèges complets sur toutes les opérations.
+
+* <Cmd sid='setting.account.userOperator' product='2' /> : Privilèges complets uniquement pour modifier les utilisateurs.
+
+* <Cmd sid='setting.account.monitoringOperator' product='2' /> : Privilèges complets uniquement sur la page de surveillance.
+
+* **Utilisateur mobile** : Privilège uniquement pour consulter tous les menus.
+
+<Image src='/img/how-to/2xtraining_custom_admin_001.png' width='700' alone />

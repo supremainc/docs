@@ -1,0 +1,31 @@
+# 他社QRの使用方法
+
+**影響を受ける製品およびバージョン**
+
+* <Cmd sid='common.device' product='2' />: X-Station 2 v1.0.1_20210329 以降
+
+* **BioStar 2**: BioStar v2.8.11 以降
+
+他社QRデータが出力可能なASCII文字で構成されている場合、X-Station 2 QRデバイスは他社QRのデータをユーザークレデンシャルとして保存できます。 BioStar 2では、QR/バーコードデータとして最大32文字まで使用できます。
+
+この場合、BioStar 2のシステム管理者がQR/バーコードデータを直接追加する必要があります。
+
+また、CSVファイルをインポートして、複数ユーザーのQR/バーコードデータを一括で登録することもできます。
+
+## 他社QR/バーコードの追加方法
+
+1. **手動追加**
+
+   既存のQRシステムが出力可能なASCIIでQRコードを生成しているか確認してください。 <Cmd sid='common.user' product='2' /> → <Cmd sid='common.credential' product='2' />に移動し、QR/バーコードの種類リストから <Cmd sid='user.credential.barcode' product='2' />を選択して新規追加してください。<Cmd sid='button.apply' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/3rdpartyqr_1.png' width='500' alone />
+
+2. **ユーザーCSVのインポート**
+
+   ユーザーメニューのCSVインポート機能で、既存のQR/バーコードデータを更新できます。
+
+   <Image src='/img/how-to/3rdpartyqr_2.png' width='1000' alone />
+
+   <Image src='/img/how-to/3rdpartyqr_3.png' width='500' alone />
+
+   <Image src='/img/how-to/3rdpartyqr_4.png' width='1000' alone />

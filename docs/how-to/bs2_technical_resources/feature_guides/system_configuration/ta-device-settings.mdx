@@ -1,0 +1,109 @@
+# 근태 장치 설정 방법
+
+장치의 로그가 근태 보고서에 반영되려면 근태 장치와 장치의 근태 모드를 설정해야 합니다.
+
+## 근태 장치 설정하기
+
+1. <Cmd sid='setting.server.license.ta' product='2' /> 메뉴로 이동하세요.
+
+1. 설정(톱니바퀴) 아이콘을 클릭하세요.
+
+   <Image src='/img/how-to/2x_sc_configure_t&a_device001.jpg' width='300' alone />
+
+1. 근태 장치로 사용할 장치를 선택하세요.
+
+1. **+ 등록**을 클릭하세요.
+
+   <Image src='/img/how-to/2x_sc_configure_t&a_device002.png' width='1000' alone />
+
+이제 <Cmd sid='setting.registerDevices' product='2' /> 목록에 장치가 표시됩니다.
+
+## 근태 모드 설정하기
+
+터치스크린/키패드가 있는 장치와 없는 장치는 근태 모드 옵션이 서로 다릅니다.
+
+:::note
+
+* **장치 유형별 사용 가능한 근태 모드**
+
+   * 터치스크린/키패드가 있는 장치: 사용 안 함, 수동 변경, 자동 변경, 수동 고정, 고정
+
+   * 터치스크린/키패드가 없는 장치: 사용 안 함, 자동 변경, 고정
+
+* **장치 유형 참고 사항**
+
+   아래 설정은 **터치스크린/키패드가 있는** 장치(예: BioStation 3, BioStation 2a, X-Station 2, FaceStation F2, BioLite N2, FaceStation 2)에 적용됩니다.
+
+   다음은 **터치스크린/키패드가 없는** 장치(예: XPass 2, BioEntry W2, BioEntry W3)에 대한 내용입니다:
+
+   * 같은 장치 설정에 여러 코드를 할당하지 마세요.
+
+   * 각 근태 기능(출근, 퇴근, 휴식 시작 등)은 고정 모드를 사용해 각각 다른 물리적 장치에 할당해야 합니다.
+
+   * 참고: [근태 키가 없는 장치에서 정확한 근무 시간/휴식 시간을 계산하려면?](ta-worktime-without-ta-key)
+
+:::
+
+아래는 사용자가 인증 후 근태 이벤트를 선택하도록 설정하는 예시입니다.
+
+1. <Cmd sid='device.info.mode' product='2' />에서 <Cmd sid='device.tna.mode.byUser' product='2' />을 선택하세요.
+
+1. <Cmd sid='device.info.tnaRequired' product='2' />를 **Yes**로 변경하세요.
+
+1. <Cmd sid='device.tna.eventKey.f1' product='2' />의 <Cmd sid='device.tna.label' product='2' />을 출근 등록으로 설정하세요.
+
+1. <Cmd sid='device.tna.eventKey.f1' product='2' />의 <Cmd sid='setting.typeCode' product='2' />을 출근으로 설정하세요.
+
+1. <Cmd sid='device.tna.eventKey.f2' product='2' />의 <Cmd sid='device.tna.label' product='2' />을 퇴근 등록으로 설정하세요.
+
+1. <Cmd sid='device.tna.eventKey.f2' product='2' />의 <Cmd sid='setting.typeCode' product='2' />을 퇴근으로 설정하세요.
+
+1. <Cmd sid='tna.settings.apply' product='2' />을 클릭하세요.
+
+   <Image src='/img/how-to/2x_sc_configure_t&a_device003.png' width='1000' alone />
+
+사용자 인증에 성공하면 장치 화면에 옵션(출근 또는 퇴근)이 표시되고, 사용자가 하나를 선택해 근태 이벤트를 기록합니다.
+
+:::note
+
+**근태 기록 유형**
+
+* 근태 기록 유형은 출근, 퇴근, 휴식 시작, 휴식 종료, 식사 시간 시작, 식사 시간 종료의 6가지입니다.
+
+* BioStar 2는 장치당 최대 16개의 근태 코드를 지원합니다. 터치스크린/키패드가 있는 장치는 여러 코드를 서로 다른 근태 유형에 할당할 수 있으며, 사용자가 장치에서 알맞은 유형을 선택합니다. 
+
+:::
+
+## 근태 모드 옵션
+
+사용할 수 있는 근태 모드의 의미는 다음과 같습니다:
+
+* <Cmd sid='device.tna.mode.byUser' product='2' />: 사용자가 근태 이벤트 유형을 선택해야 합니다. <Cmd sid='device.info.tnaRequired' product='2' />를 선택하면 사용자가 근태 이벤트 유형을 선택할 때까지 인증이 완료되지 않습니다.
+
+* <Cmd sid='device.tna.mode.bySchedule' product='2' />: 설정한 스케줄에 따라 근태 유형이 자동으로 변경됩니다. <Cmd sid='setting.setting' product='2' /> → <Cmd sid='schedule.schedule' product='2' /> → <Cmd sid='button.addSchedule' product='2' />에서 새 스케줄을 만들 수 있습니다.
+
+   <Image src='/img/how-to/2x_sc_configure_t_a_device005.png' width='1000' alone />
+
+   <Image src='/img/how-to/2x_sc_configure_t&a_device004.png' width='1000' alone />
+
+* <Cmd sid='device.tna.mode.lastChoice' product='2' />: 사용자가 마지막으로 선택한 근태 유형이 유지됩니다. 예를 들어, 사용자가 출근 근태 유형으로 인증하면 다른 사용자가 변경할 때까지 장치의 근태 유형이 출근으로 유지됩니다.
+
+* <Cmd sid='device.tna.mode.fixed' product='2' />: 근태 유형이 항상 하나의 고정된 유형으로 유지됩니다. 사용자는 근태 키를 누를 필요가 없습니다.
+
+* <Cmd sid='device.tna.mode.unused' product='2' />: 근태 유형을 기록하지 않습니다. 휴식 시간을 계산하지 않고 일일 근무 규칙에서 처음 인증 출근 & 마지막 인증 퇴근 옵션만 사용할 때 선택할 수 있습니다.
+
+## 자주 묻는 질문
+
+<details className='faqs'>
+<summary>**코드 1은 반드시 "출근", 코드 2는 "퇴근"이어야 하나요?**</summary>
+
+기능 키가 있는 장치에서는 코드 번호가 중요하지 않습니다. 시스템은 라벨(캡션) 필드를 사용해 근태 유형을 판단합니다. 하지만 일관성을 위해 <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' />에는 코드 1, <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' />에는 코드 2를 사용하는 것을 권장합니다.
+
+</details>
+
+<details className='faqs'>
+<summary>**시스템은 캡션과 코드 번호 중 무엇을 참조하나요?**</summary>
+
+시스템은 주로 코드 번호가 아니라 캡션(라벨) 필드를 참조합니다. 코드 번호는 식별자이며, 로그의 근태 기능은 캡션에 따라 결정됩니다.
+
+</details>

@@ -1,0 +1,89 @@
+# Configuration de la connexion lors de l’utilisation de la fonction « Secure Communication With Device »
+
+Cet article présente la configuration de la connexion lors de l’utilisation de la fonction <Cmd sid='setting.sever.secure.comm.menu' product='2' /> en mode **Server to Device** et en mode **Device to Server**.
+
+Vous pouvez consulter le concept de <Cmd sid='setting.sever.secure.comm.menu' product='2' />, ainsi que la configuration de la connexion lors de l’utilisation de <Cmd sid='setting.sever.secure.comm.menu' product='2' />.
+
+:::info
+
+Pour comprendre la définition de chaque mode de connexion, tel que le mode **Server to Device** ou le mode **Device to Server**, veuillez consulter l’article suivant.
+
+* [Utilisation des ports du serveur et de l’appareil BioStar 2](server-device-port-usage)
+
+:::
+
+### Mode serveur vers appareil
+
+<Image src='/img/how-to/std_mode.png' className='none' width='600' alone />
+
+### Mode appareil vers serveur
+
+<Image src='/img/how-to/dts_mode.png' className='none' width='600' alone />
+
+## Concept
+
+Qu’est-ce que <Cmd sid='setting.sever.secure.comm.menu' product='2' /> ?
+
+Pour sécuriser les données qui seront transférées entre le serveur BioStar 2 et l’appareil Suprema, les utilisateurs peuvent utiliser la fonction spécifique <Cmd sid='setting.sever.secure.comm.menu' product='2' /> dans BioStar 2. Si la fonction est activée, le certificat sera transféré du serveur BioStar 2 vers l’appareil Suprema. Pour savoir comment activer la fonction, veuillez vous reporter aux procédures suivantes.
+
+* Ajoutez l’appareil au **serveur BioStar 2** → Accédez à <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.systemSecurity' product='2' /> → <Cmd sid='setting.server.secure.comm.title' product='2' /> → Activez la fonction <Cmd sid='setting.sever.secure.comm.menu' product='2' /> et cliquez sur <Cmd sid='button.apply' product='2' />.
+
+  <Image src='/img/how-to/concept.png' width='700' alone />
+
+* Pour plus d’informations, consultez les documents suivants.
+
+   [Comment configurer la communication sécurisée entre l’appareil et le serveur (TLS/SSL)](secure-communication-tls)
+
+## Configuration de la connexion
+
+Comment l’appareil Suprema se connectera-t-il à BioStar 2 lorsque la fonction <Cmd sid='setting.sever.secure.comm.menu' product='2' /> a été activée ?
+
+Une fois la fonction <Cmd sid='setting.sever.secure.comm.menu' product='2' /> activée, le serveur BioStar 2 transférera le certificat à l’appareil Suprema afin de configurer la communication sécurisée entre eux. De plus, afin de comprendre quel processus s’applique lors de l’utilisation du mode **Device to Server** ou du mode **Server to Device**, veuillez vous reporter aux deux cas suivants.
+
+### Si vous utilisez le mode « Server to Device »
+
+<Image src='/img/how-to/4.std_mode.png' className='none' width='700' alone />
+
+1. L’appareil Suprema doit d’abord être connecté à BioStar 2, selon la séquence suivante.
+
+   1. Le serveur BioStar 2 envoie une demande de connexion en utilisant un port aléatoire vers le port 51211 de l’appareil Suprema.
+
+   2. Lorsque l’appareil reçoit une demande de connexion, il envoie une réponse en utilisant le port 51211 vers le port aléatoire du serveur BioStar 2.
+
+   3. L’appareil Suprema est connecté au serveur BioStar 2.
+
+2. Si vous activez la fonction <Cmd sid='setting.sever.secure.comm.menu' product='2' /> dans BioStar 2, le serveur BioStar 2 envoie le certificat pour la communication sécurisée en utilisant son port aléatoire vers le port 51211 de l’appareil Suprema via la connexion existante.
+
+3. Une fois le transfert du certificat terminé, la connexion existante entre l’appareil Suprema et le serveur BioStar 2 est temporairement interrompue.
+
+4. Le serveur BioStar 2 se reconnecte ensuite à l’appareil Suprema en utilisant la même séquence que celle de l’étape 1.
+
+:::info
+
+Le port aléatoire de BioStar 2 utilisé à ce moment-là peut ne pas être le même que celui utilisé à l’étape 1.
+
+:::
+
+### Si vous utilisez le mode « Device to Server »
+
+<Image src='/img/how-to/5._dts_mode.png' className='none' width='700' alone />
+
+1. L’appareil Suprema doit d’abord être connecté à BioStar 2, selon la séquence suivante.
+
+   1. L’appareil Suprema envoie une demande de connexion en utilisant un port aléatoire vers le port 51212 du serveur BioStar 2.
+
+   2. Lorsque le serveur BioStar 2 reçoit une demande de connexion, il envoie une réponse en utilisant le port 51212 vers le port aléatoire de l’appareil Suprema.
+
+   3. L’appareil Suprema est connecté au serveur BioStar 2.
+
+2. Si vous activez la fonction <Cmd sid='setting.sever.secure.comm.menu' product='2' /> dans BioStar 2, le serveur BioStar 2 envoie le certificat pour la communication sécurisée via son port 51212 vers le port aléatoire de l’appareil Suprema, au moyen de la connexion existante.
+
+3. Une fois le transfert du certificat terminé, la connexion existante entre l’appareil Suprema et le serveur BioStar 2 est temporairement interrompue.
+
+4. Le serveur BioStar 2 se reconnecte ensuite à l’appareil Suprema en utilisant la même séquence que celle de l’étape 1. Cependant, lors de cette reconnexion, le port de BioStar 2 à utiliser n’est pas 51212, mais 51213.
+
+:::info
+
+Le port aléatoire de l’appareil Suprema utilisé à ce moment-là peut ne pas être le même que celui utilisé à l’étape 1.
+
+:::
