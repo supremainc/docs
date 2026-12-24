@@ -905,9 +905,11 @@ export function processImportsInMdx(content, basePath, currentFilePath = '') {
  * @param {string|undefined} title - Frontmatter title
  * @param {string} content - Document body
  * @param {string} docId - Document ID (for the warning)
+ * @param {boolean} keepH1 - Keep the H1 in the body. Release notes need it: their CSS
+ *   hides the section title and shows the H1 of the body instead
  * @returns {{title: string|undefined, body: string}} Title and remaining body
  */
-function resolveTitle(title, content, docId) {
+function resolveTitle(title, content, docId, keepH1 = false) {
   if (title) return { title, body: content };
 
   if (!isSdkMode()) {
@@ -917,16 +919,17 @@ function resolveTitle(title, content, docId) {
   const h1 = content.match(/^\s*#[ \t]+(.+?)[ \t]*(?:\r?\n|$)/);
   if (!h1) return { title: undefined, body: content };
 
-  return { title: h1[1], body: content.slice(h1[0].length) };
+  return { title: h1[1], body: keepH1 ? content : content.slice(h1[0].length) };
 }
 
 /**
  * Load and parse MDX file
  * @param {string} docId - Document ID
  * @param {string} language - Language code
+ * @param {boolean} isReleaseNote - Whether release notes are generated (--rn)
  * @returns {Object|null} Loaded file object or null
  */
-export function loadMdxFile(docId, language) {
+export function loadMdxFile(docId, language, isReleaseNote = false) {
   const docBasePath = getDocBasePath(language);
   let filePath = path.join(docBasePath, `${docId}.mdx`);
   
@@ -945,7 +948,7 @@ export function loadMdxFile(docId, language) {
   fileContent = processImportsInMdx(fileContent, path.dirname(filePath));
   
   const { data: frontmatter, content } = matter(fileContent);
-  const { title, body } = resolveTitle(frontmatter.title, content, docId);
+  const { title, body } = resolveTitle(frontmatter.title, content, docId, isReleaseNote);
 
   return {
     frontmatter: { ...frontmatter, title },

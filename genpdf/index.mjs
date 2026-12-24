@@ -112,7 +112,7 @@ async function main() {
       .map(item => {
         const docId = typeof item === 'string' ? item : item.docId;
         const depth = typeof item === 'object' ? item.depth : 0;
-        const file = loadMdxFile(docId, options.language);
+        const file = loadMdxFile(docId, options.language, options.rn);
         if (file) {
           // Skip full AST parsing to avoid MDX syntax errors
           // Just extract basic heading information from raw markdown
