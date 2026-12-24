@@ -1,0 +1,243 @@
+---
+id: monitoring-map
+title: Surveillance avec des cartes
+description: Découvrez comment surveiller et contrôler l’état en temps réel des portes et des caméras par zone et par étage à l’aide de la fonction Map Monitoring. Elle s’intègre à une carte GIS pour gérer visuellement les structures de zones et d’étages et offre des fonctions telles que le contrôle des portes et la lecture vidéo des caméras.
+keywords:
+  - Surveillance
+  - Carte
+  - Zones
+  - Etage
+---
+
+Découvrez comment surveiller et contrôler l’état en temps réel des portes et des caméras par zone et par étage dans chaque zone à l’aide de la fonction Map Monitoring. Map Monitoring vous permet de naviguer facilement entre les zones et les étages dans une interface visuelle intégrée à Google Maps et d’utiliser des fonctions telles que le contrôle des portes et la lecture vidéo des caméras.
+
+Pour accéder à la page <Cmd sid='arena.title' />, cliquez sur <Cmd sid='arena.title' /> dans <Cmd sid='shell.header.launcher' /> ou sélectionnez <Cmd sid='arena.title' /> dans le menu situé dans l’angle supérieur gauche de l’écran.
+
+Dans **BioStar X**, vous pouvez configurer plusieurs sites au sein d’une même zone. Chaque site peut inclure plusieurs étages. Sur un étage, vous pouvez configurer des portes et des caméras en fonction du plan d’étage et les surveiller. Voir l’image ci-dessous.
+
+![Structure de zone](/img/common/monitoring-map-area-tree.png)
+
+Liez la zone configurée comme indiqué à une carte GIS, puis accédez à Zone → Site → Étage sur la carte pour surveiller et contrôler les portes et les caméras. Cette structure apparaît également dans la barre latérale de la page <Cmd sid='arena.title' />.
+
+:::info
+
+* Pour plus d’informations sur la configuration de la carte, consultez <DocLink docId='platform/biostar_x/settings-map-management' />.
+
+* La zone <Cmd sid='arena.title' /> est désactivée si le système ne comporte aucun périphérique caméra enregistré ou aucun composant de plan enregistré (zones, installations, étages).
+
+* La fonction de surveillance sur carte intégrée au GIS est disponible en option complémentaire avec une licence **Essential** ou supérieure. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+
+:::
+
+## Composants et fonctionnalités optionnelles {/* #component-and-options */}
+
+### Composants de l’arborescence de la carte {/* #mapTreeComponent */}
+
+La barre latérale gauche affiche les composants de l’arborescence de la carte. L’icône de chaque composant dans l’arborescence de la carte indique s’il s’agit d’une zone, d’un site, d’un étage, d’une porte ou d’une caméra.
+
+<Columns>
+<Column>
+
+<Image src='/img/monitoring-map-area-tree-example.png' />
+
+</Column>
+<Column>
+
+<div className='table-fixed'>
+
+| Icône | Nom |
+| :-: | :-: |
+| <IcArea width='35px' height='35px' /> | Zone |
+| <IcFacility width='35px' height='35px' /> | Établissement |
+| <IcFloor width='35px' height='35px' /> | Etage |
+| <IcDoorClose width='35px' height='35px' /> | Porte |
+| <IcCamOk width='auto' height='35px'/> | Caméra |
+
+</div>
+
+</Column>
+</Columns>
+
+### Composants de la zone de la carte {/* #mapCmponent */}
+
+Les composants affichés sur la carte incluent les zones, les sites et les caméras connectées aux sites. Vous pouvez accéder aux étages via un site. Sur un étage, vous pouvez voir les portes et les caméras.
+
+<Image src='/img/biostarx-monitoring-map-main.png' />
+
+<div className='col2--20-80'>
+
+| Composant | Description |
+| :-: | --- |
+| ![Icône du site](/img/common/monitoring-map-area-icon.svg) | **Site** : cliquez sur un site placé sur la carte pour accéder aux étages configurés pour ce site. |
+| ![Icône de porte](/img/common/monitoring-map-floor-door-icon.svg) | **Porte** : Cliquez sur une porte placée sur la carte pour afficher un menu contextuel permettant de contrôler cette porte. Pour plus d’informations sur les fonctionnalités disponibles, consultez <DocLink docId='platform/biostar_x/control-door' />. |
+| ![Icône de caméra](/img/common/monitoring-map-camera-icon.svg) | **Caméra** : cliquez sur une caméra pour lire la vidéo du site ou de l’étage correspondant. |
+| ![Icône d’erreur de caméra](/img/common/monitoring-map-err-camera-icon.svg) | **Erreur de caméra** : s’affiche lorsque la caméra n’est pas connectée ou est éteinte. |
+| <IcFUlockDr width='45' height='45' /> | **Porte déverrouillée** : la porte placée sur l’étage est déverrouillée. |
+| <IcFLockDr width='45' height='45' /> | **Porte verrouillée** : la porte placée sur l’étage est verrouillée. |
+
+</div>
+
+### Fonctionnalités facultatives {/* #options */}
+
+Les options disponibles sur la carte ou l’étage sont répertoriées ci-dessous.
+
+<div className='col2--20-80'>
+
+| Fonctionnalité | Description |
+| :-: | --- |
+| ![Zoom avant/arrière](/img/common/monitoring-map-zoom-reduce-vertical.svg) / ![Zoom avant/arrière](/img/common/monitoring-map-zoom-reduce-horizon.svg) | Cliquez sur les boutons situés dans les coins supérieur gauche et inférieur droit de la carte pour zoomer ou dézoomer. Vous pouvez également utiliser la molette de la souris pour zoomer ou dézoomer sur la carte. |
+| <IcZoom /> | Cliquez sur les boutons situés dans le coin inférieur droit de l’étage pour zoomer ou dézoomer. |
+| <IcMapmore width='30' height='30' /> | Cliquez sur le bouton pour utiliser des fonctionnalités supplémentaires. |
+| <IcClose width='30' height='30'/> | Pour fermer la carte ou l’étage dans la tuile vidéo, cliquez sur le bouton dans le coin supérieur droit de la tuile vidéo. |
+| <IcMove width='30' height='30'/> | Cliquez et faites glisser l’icône pour déplacer la carte vers un autre emplacement. |
+
+</div>
+
+:::info
+
+* Cliquez et faites glisser sur la carte pour vous déplacer vers un autre emplacement. Utilisez la molette de la souris pour zoomer ou dézoomer.
+
+* Double-cliquez sur la carte pour l’agrandir en plein écran. Double-cliquez à nouveau ou appuyez sur <Kbd>ESC</Kbd> pour revenir à la taille d’origine.
+
+:::
+
+### Vérifier l’état
+
+Dans la barre latérale gauche, vous pouvez vérifier l’état de chaque porte et de chaque caméra pour les sites ou les étages. Pour connaître l’état de chaque icône, reportez-vous à la section ci-dessous.
+
+<div className='col2--20-80'>
+
+| Icône d’état | Description |
+| :-: | --- |
+| <IcErr width='35px' height='35px' /> | Une erreur de Multi Communications Server s’est produite, ou la connexion a été perdue. |
+| <IcAlert width='40px' height='40px' /> | Une alarme s’est déclenchée à la porte. Si un stationnement prolongé ou une intrusion est détecté, l’icône correspondante s’affiche. |
+| <IcCamOk width='auto' height='35px'/> | La caméra est connectée. |
+| <IcCamFail width='auto' height='35px'/> | La caméra est éteinte ou déconnectée. |
+
+</div>
+
+### Afficher les entrées nécessitant une intervention {/* #checkAttentionFilter */}
+
+Les administrateurs peuvent consulter en un seul endroit uniquement les entrées nécessitant une intervention. Cliquez sur <Cmd sid='arena.tree.door.entitiesNeedAttention' /> dans la barre latérale gauche. Vous pouvez vérifier l’état des portes affectées à la hiérarchie des zones, des sites et des étages, et intervenir sur les portes présentant des problèmes.
+
+<Image src='/img/monitoring-map-tree-attention-filter.png' />
+
+:::info
+
+Pour connaître les critères permettant de déterminer quelles portes nécessitent une intervention, consultez <DocLink docId='platform/biostar_x/check-door-status#check-the-attention-criteria' />.
+
+:::
+
+## Ouvrir la carte {/* #open-map */}
+
+Si la zone est liée à la carte SIG, la section <Cmd sid='arena.title' /> affiche la carte.
+
+1. Dans la barre latérale gauche, sélectionnez le site à afficher sur la carte.
+
+2. Cliquez avec le bouton droit. 
+
+3. Cliquez sur <Cmd sid='arena.tree.contextMenu.openMap' /> dans le menu contextuel.
+
+La carte de la zone sélectionnée apparaît dans la tuile vidéo de la section <Cmd sid='arena.title' />.
+
+<Image src='/img/monitoring-map-open-map.png' alt='Ouvrir la carte' />
+
+:::info
+
+* Double-cliquez sur le site dans la barre latérale gauche pour ouvrir la carte sur laquelle se trouve le site.
+
+* L’image est un exemple d’écran. L’écran réel peut être différent.
+
+* Pour plus d’informations sur la configuration des zones liées à la carte GIS, voir <DocLink docId='platform/biostar_x/settings-map-manage-area' />.
+
+:::
+
+## Redimensionner et déplacer la carte {/* #resize-map */}
+
+Pour redimensionner la carte, cliquez sur une zone vide de la carte. Des poignées de redimensionnement apparaissent à chaque coin. Cliquez sur une poignée et faites-la glisser pour redimensionner la carte.
+
+<Image src='/img/common/biostarx-monitoring-map-resize.gif' alone />
+
+Pour déplacer la carte après le redimensionnement, cliquez sur l’icône <IcMove /> sur la carte et faites-la glisser vers un autre emplacement.
+
+<Image src='/img/common/biostarx-monitoring-map-move.gif' alone />
+
+## Accéder à un étage {/* #entry-floor */}
+
+Pour accéder à un étage depuis la carte, cliquez sur un site. Lorsque la liste des étages accessibles depuis le menu contextuel s’affiche, sélectionnez l’étage souhaité. Vous pouvez consulter le plan d’étage, les portes et les caméras de l’étage sélectionné.
+
+Ou bien, double-cliquez sur l’étage dans la barre latérale gauche, ou faites un clic droit dessus et sélectionnez <Cmd sid='arena.tree.contextMenu.openMap' /> dans le menu contextuel.
+
+<Image src='/img/monitoring-map-select-floor.png' />
+
+| Composant | Description |
+| :-: | --- |
+| <IcFUlockDr width='45' height='45' /> | **Porte déverrouillée** : la porte placée sur l’étage est déverrouillée. |
+| <IcFLockDr width='45' height='45' /> | **Porte verrouillée** : la porte placée sur l’étage est verrouillée. |
+| <IcFloorCam width='45' height='45' /> | **Caméra** : cliquez sur une caméra pour lire la vidéo du site ou de l’étage correspondant. |
+
+* Survolez une porte ou une caméra pour vérifier son état actuel.
+
+  <Image src='/img/monitoring-map-floor-status-check.png' className='none' />
+
+* En cliquant sur la porte, un menu contextuel s’affiche et vous permet de contrôler cette porte. Pour plus d’informations sur les fonctionnalités disponibles, consultez <DocLink docId='platform/biostar_x/control-door' />.
+
+  <Image src='/img/monitoring-map-floor-control-door.png' />
+
+* Double-cliquez sur une caméra pour afficher la vidéo en direct.
+
+  <Image src='/img/common/monitoring-map-select-floor-play-video.png' alone />
+
+:::info
+
+* Pour revenir à la carte qui affiche le site, cliquez sur <IcBack/> dans le coin supérieur gauche de l’écran.
+
+* Pour plus d’informations sur la configuration des portes et des caméras sur un étage (Floor), consultez <DocLink docId='platform/biostar_x/settings-map-manage-floor' />.
+
+* Pour plus d’informations sur les commandes vidéo et les outils affichés dans la vidéo, voir <DocLink docId='platform/biostar_x/monitoring-video#control-video' />.
+
+* L’image est un exemple d’écran. L’écran réel peut être différent.
+
+:::
+
+## Passer à un autre étage {/* #move-to-another-floor */}
+
+Pour passer à un autre étage, cliquez sur l’option de sélection d’étage dans le coin supérieur gauche de la carte, puis sélectionnez un étage dans la liste.
+
+<Image src='/img/common/monitoring-map-select-floor-list-box.png' alone />
+
+:::info
+
+* Pour revenir à la carte qui affiche le site, cliquez sur <IcBack/> dans le coin supérieur gauche de l’écran.
+
+* L’option de sélection d’étage dans le coin supérieur gauche de la carte n’affiche que les étages configurés pour le site. Si l’étage n’est pas configuré pour le site, il n’apparaît pas dans la liste. Pour plus d’informations sur la configuration des étages au sein d’un site, voir <DocLink docId='platform/biostar_x/settings-map-manage-facility' />.
+
+:::
+
+## Contrôler une caméra {/* #control-camera */}
+
+* Pour contrôler une caméra sur la carte ou sur l’étage, cliquez sur une caméra. Sélectionnez une fonctionnalité dans le menu contextuel.
+
+  <Image src='/img/biostarx-monitoring-map-camera-popup.png' className='none' />
+
+  * <Cmd sid='map.menu.camera.playVideo' /> : Affiche la vidéo de la caméra en temps réel.
+
+  * <Cmd sid='map.menu.camera.showCoverage' /> / <Cmd sid='map.menu.camera.hideCoverage' /> : Affiche ou masque la zone de couverture de la caméra.
+
+  * <Cmd sid='map.menu.door.viewDetail' /> : Affiche des informations détaillées sur la caméra. Affiche le nom, le groupe, l’ID, l’adresse IP et d’autres détails de la caméra dans le volet de droite.
+
+* Pour placer et lire le flux de la caméra dans la tuile vidéo, double-cliquez sur la caméra dans la liste <Cmd sid='arena.map.title' /> de la barre latérale gauche. Ou faites un clic droit et sélectionnez <Cmd sid='arena.tree.contextMenu.openVideo' /> dans le menu contextuel.
+
+  <Image src='/img/biostarx-monitoring-map-open-camera.png' />
+
+  Pour afficher des informations détaillées, comme le nom et le groupe de la caméra, cliquez sur <Cmd sid='arena.tree.contextMenu.viewDetail' /> dans le menu contextuel.
+
+:::info
+
+* Les vidéos sont ajoutées aux tuiles vidéo dans l'ordre, en commençant par le coin supérieur gauche de l'écran ; si l'écran actuel ne dispose pas d'espace, un message d'erreur s'affiche.
+
+* Pour plus d’informations sur les commandes vidéo et les outils affichés dans la vidéo, voir <DocLink docId='platform/biostar_x/monitoring-video#control-video' />.
+
+* Si une caméra n’est pas visible sur la carte, vérifiez les autorisations du groupe de caméras. Si un administrateur disposant d’autorisations personnalisées n’a pas défini les autorisations de groupe de caméras, il est possible que les caméras n’apparaissent pas. Pour plus d’informations sur la définition des autorisations de groupe de caméras, consultez <DocLink docId='platform/biostar_x/settings-videos-camera#addCameraPermission' />.
+
+:::

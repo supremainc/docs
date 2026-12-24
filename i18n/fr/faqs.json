@@ -1,0 +1,486 @@
+[
+  {
+    "category": {
+      "title": "Alimentation",
+      "hid": "power",
+      "contents": [
+        {
+          "product": [
+            "biostation_3",
+            "biostation_3_clue",
+            "biostation_2a",
+            "facestation_f2",
+            "biolite_n2",
+            "biolite_n2_clue",
+            "facestation_2",
+            "xstation_2",
+            "xstation_2_clue",
+            "biostation_3_max"
+          ],
+          "question": "L’alimentation est fournie, mais l’appareil ne fonctionne pas.",
+          "answer": [
+            "Si le terminal et le support sont éloignés l’un de l’autre, l’appareil peut ne pas fonctionner en raison du contact anti-sabotage.",
+            "Vérifiez l’adaptateur ou le câble d’alimentation."
+          ]
+        },
+        {
+          "product": [
+            "vionyx"
+          ],
+          "question": "Aucune vidéo n’est enregistrée, ou l’image ne s’affiche pas.",
+          "answer": [
+            "Si vous utilisez un adaptateur secteur, assurez-vous que sa puissance de sortie est égale ou supérieure à la consommation électrique maximale de la caméra.",
+            "Ne connectez pas un adaptateur secteur et le PoE+ en même temps. Cela pourrait provoquer un dysfonctionnement de l’appareil.",
+            "Si l’alimentation est fournie via un câble Ethernet, assurez-vous qu’il est connecté selon la norme PoE+. La norme recommandée est PoE+.",
+            "Vérifiez que le câble réseau est bien branché et que le joint en caoutchouc étanche Ethernet est correctement serré."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": {
+      "title": "PIN",
+      "hid": "pin",
+      "contents": [
+        {
+          "product": [
+            "biostation_3_clue",
+            "biolite_n2_clue",
+            "xstation_2_clue"
+          ],
+          "question": "J’ai perdu mon code PIN.",
+          "answer": [
+            "Si vous perdez votre PIN, contactez la société d’installation."
+          ]
+        },
+        {
+          "product": [
+            "biostation_3",
+            "biostation_2a",
+            "facestation_f2",
+            "biolite_n2",
+            "facestation_2",
+            "xstation_2",
+            "biostation_3_max"
+          ],
+          "question": "J’ai perdu mon code PIN.",
+          "answer": [
+            "Pour un PIN utilisateur normal, demandez-le à l’administrateur et saisissez-le à nouveau.",
+            "Si vous avez perdu le PIN administrateur, contactez la société d’installation."
+          ]
+        },
+        {
+          "product": [
+            "biostation_3_clue",
+            "biolite_n2_clue",
+            "xstation_2_clue"
+          ],
+          "question": "J’ai saisi mon PIN et appuyé sur le bouton <span class='cmd'>OK</span>, mais je ne peux toujours pas ouvrir la porte.",
+          "answer": [
+            "Vérifiez que vous avez correctement saisi le PIN enregistré.",
+            "Vérifiez si vous avez changé le PIN récemment."
+          ]
+        },
+        {
+          "product": [
+            "biostation_3",
+            "biostation_2a",
+            "facestation_f2",
+            "biolite_n2",
+            "facestation_2",
+            "xstation_2",
+            "biostation_3_max"
+          ],
+          "question": "J’ai saisi mon PIN et appuyé sur le bouton <span class='cmd'>OK</span>, mais je ne peux toujours pas ouvrir la porte.",
+          "answer": [
+            "Vérifiez que vous avez correctement saisi le PIN enregistré.",
+            "Vérifiez si vous avez changé le PIN récemment.",
+            "Si vous ne vous souvenez pas du PIN, demandez-le à l’administrateur et saisissez-le à nouveau."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": {
+      "title": "QR/Code-barres",
+      "hid": "qrbarcode",
+      "contents": [
+        {
+          "product": [
+            "xstation_2",
+            "xstation_2_clue"
+          ],
+          "question": "La lecture d’un QR code/code-barres échoue.",
+          "answer": [
+            "Reportez-vous à la <a href='getting-started#how-to-scan-qrbarcode'>Méthode correcte d’authentification par QR/code-barres</a> et réessayez.",
+            "<b>XS2-QDPB</b>, <b>XS2-QAPB</b> : placez le faisceau de guidage au centre du code QR.",
+            "<b>XS2-DPB</b>, <b>XS2-APB</b>, <b>XS2-ODPB</b>, <b>XS2-OAPB</b> : placez le QR code/code-barres au centre de l’écran de numérisation de l’appareil.",
+            "Réglez la luminosité de votre smartphone afin que l’appareil puisse lire clairement le QR code/code-barres, puis réessayez.",
+            "Si le problème persiste, contactez l’administrateur qui a émis le QR code/code-barres."
+          ]
+        },
+        {
+          "product": [
+            "biostation_3_max"
+          ],
+          "question": "La lecture d’un QR code/code-barres échoue.",
+          "answer": [
+            "Reportez-vous à la <a href='getting-started#how-to-scan-qrbarcode'>Méthode correcte d’authentification par QR/code-barres</a> et réessayez.",
+            "Réglez la luminosité de votre smartphone afin que l’appareil puisse lire clairement le QR code/code-barres, puis réessayez.",
+            "Si le problème persiste, contactez l’administrateur qui a émis le QR code/code-barres."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": {
+      "title": "Visage visuel",
+      "hid": "face",
+      "contents": [
+        {
+          "product": [
+            "biostation_3",
+            "biostation_3_clue",
+            "facestation_f2",
+            "facestation_2",
+            "biostation_3_max"
+          ],
+          "question": "Le visage a été enregistré, mais l’authentification faciale ne se déroule pas correctement et des erreurs se produisent fréquemment.",
+          "answer": [
+            "Consultez <a href='getting-started#cautions-enrolling-faces'>Précautions pour l’enrôlement facial</a> et enregistrez à nouveau le visage.",
+            "S’il y a de nombreux visages enregistrés, modifiez <span class='cmd'>Délai d’expiration de correspondance</span> et réessayez."
+          ]
+        },
+        {
+          "product": [
+            "biostation_3",
+            "biostation_3_clue",
+            "facestation_f2",
+            "facestation_2",
+            "biostation_3_max"
+          ],
+          "question": "L’authentification faciale a soudainement cessé de fonctionner.",
+          "answer": [
+            "Consultez les <a href='getting-started#cautions-authenticating-face'>Précautions pour l’authentification faciale</a> et réessayez."
+          ]
+        },
+        {
+          "product": [
+            "biostation_3",
+            "biostation_3_clue",
+            "facestation_f2",
+            "biostation_3_max"
+          ],
+          "question": "<span class='cmd'>Mask Detection</span> est défini sur <span class='cmd'>Enabled</span>, mais l’authentification faciale ne se déroule pas correctement lorsque vous portez un masque.",
+          "answer": [
+            "Authentifiez votre visage deux fois en abaissant le masque jusqu’à la pointe de votre nez. Ensuite, authentifiez à nouveau votre visage en portant un masque qui couvre complètement votre nez. Si le problème persiste, contactez l’entreprise d’installation."
+          ]
+        },
+        {
+          "product": [
+            "facestation_f2",
+            "facestation_2"
+          ],
+          "question": "La caméra thermique ne parvient pas à mesurer la température.",
+          "answer": [
+            "Vérifiez que la caméra thermique est correctement connectée au terminal.",
+            "Mesurez à nouveau la température sans couvrir votre front. Si le problème persiste, contactez l’entreprise d’installation."
+          ]
+        },
+        {
+          "product": [
+            "facestation_f2",
+            "facestation_2"
+          ],
+          "question": "La caméra thermique mesure une température inférieure à la température réelle.",
+          "answer": [
+            "Si un utilisateur mesure sa température après avoir été exposé longtemps au froid, la température mesurée peut être inférieure à la température réelle. Attendez 1 à 2 minutes à l’intérieur, puis réessayez. Si le problème persiste, contactez l’entreprise d’installation."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": {
+      "title": "Empreinte digitale",
+      "hid": "fingerprint",
+      "contents": [
+        {
+          "product": [
+            "biostation_2a",
+            "biolite_n2",
+            "biolite_n2_clue",
+            "xstation_2",
+            "xstation_2_clue",
+            "facestation_f2",
+            "biostation_3_max"
+          ],
+          "question": "L’empreinte digitale a été enregistrée, mais l’authentification par empreinte digitale ne se déroule pas correctement et des erreurs se produisent fréquemment.",
+          "answer": [
+            "Consultez la <a href='getting-started#cautions-enrolling-fingers'>Méthode correcte de saisie de l’empreinte digitale</a> et enregistrez à nouveau l’empreinte digitale.",
+            "Si votre empreinte digitale présente une coupure, l’appareil peut reconnaître votre empreinte digitale comme celle de quelqu’un d’autre.",
+            "S’il y a de nombreuses empreintes digitales enregistrées, modifiez <span class='cmd'>Délai d’expiration de correspondance</span> et réessayez.",
+            "Le taux d’authentification peut varier selon les empreintes digitales en raison de caractéristiques différentes. Enregistrez l’empreinte d’un autre doigt."
+          ]
+        },
+        {
+          "product": [
+            "biostation_2a",
+            "biolite_n2",
+            "biolite_n2_clue",
+            "xstation_2",
+            "xstation_2_clue",
+            "facestation_f2",
+            "biostation_3_max"
+          ],
+          "question": "Soudain, l’authentification par empreinte digitale ne fonctionne plus.",
+          "answer": [
+            "Vérifiez si votre doigt ou le capteur d’empreintes est maculé de sueur, d’eau ou de poussière, puis essuyez le doigt ou le capteur d’empreintes.",
+            "Essuyez votre doigt et le capteur d’empreintes avec une serviette sèche, puis réessayez.",
+            "Si votre empreinte digitale est trop sèche, soufflez dessus puis réessayez."
+          ]
+        },
+        {
+          "product": [
+            "biostation_2a",
+            "biolite_n2",
+            "biolite_n2_clue",
+            "xstation_2",
+            "xstation_2_clue",
+            "facestation_f2",
+            "biostation_3_max"
+          ],
+          "question": "Le capteur d’empreintes ne s’allume pas.",
+          "answer": [
+            "Lorsque <span class='cmd'>Sensor Mode</span> est réglé sur <span class='cmd'>Auto On</span>, le capteur ne s’allume que lorsque vous posez le doigt sur le capteur d’empreintes. Si vous souhaitez que le capteur d’empreintes soit toujours allumé, réglez <span class='cmd'>Sensor Mode</span> sur <span class='cmd'>Always On</span>."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": {
+      "title": "Serrure de porte",
+      "hid": "doorlock",
+      "contents": [
+        {
+          "product": [
+            "biostation_3",
+            "biostation_3_clue",
+            "biostation_2a",
+            "facestation_f2",
+            "biolite_n2",
+            "biolite_n2_clue",
+            "facestation_2",
+            "xstation_2",
+            "xstation_2_clue",
+            "biostation_3_max"
+          ],
+          "question": "La porte ne se verrouille pas lorsque je la ferme.",
+          "answer": [
+            "La serrure électrique est peut-être défectueuse. Faites-la vérifier par l’entreprise d’installation."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": {
+      "title": "Temps",
+      "hid": "time",
+      "contents": [
+        {
+          "product": [
+            "biostation_3",
+            "biostation_3_clue",
+            "biostation_2a",
+            "facestation_f2",
+            "biolite_n2",
+            "biolite_n2_clue",
+            "facestation_2",
+            "xstation_2",
+            "xstation_2_clue",
+            "biostation_3_max"
+          ],
+          "question": "L’heure est soudain devenue incorrecte.",
+          "answer": [
+            "L’appareil est équipé d’une batterie intégrée, mais si l’alimentation n’est pas fournie pendant une longue période, la batterie intégrée peut se décharger, ce qui rend l’heure incorrecte. Vous pouvez corriger l’heure en vous reportant à <a href='settings#date-time'>Date et heure</a>."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": {
+      "title": "Accès administrateur",
+      "hid": "admin",
+      "contents": [
+        {
+          "product": [
+            "biostation_3",
+            "biostation_2a",
+            "facestation_f2",
+            "biolite_n2",
+            "facestation_2",
+            "xstation_2",
+            "biostation_3_max"
+          ],
+          "question": "J’ai perdu mon code PIN administrateur, je ne peux donc pas accéder au mode administrateur.",
+          "answer": [
+            "L’administrateur accorde l’autorisation d’accès sur l’appareil ; seul l’administrateur peut donc accéder au menu administrateur.",
+            "Si vous avez perdu le PIN administrateur, contactez la société d’installation."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": {
+      "title": "Administrateur principal (produits orientés CE)",
+      "hid": "admin",
+      "contents": [
+        {
+          "product": [
+            "biostation_3",
+            "biolite_n2",
+            "biostation_2a",
+            "xstation_2"
+          ],
+          "question": "La configuration de l’Administrateur principal est-elle prise en charge après une mise à niveau du micrologiciel depuis un appareil existant ?",
+          "answer": [
+            "L’<b>Administrateur principal</b> est <b>pris en charge uniquement sur les produits orientés CE avec une étiquette marquée CE</b>. Utilisez l’autocollant d’étiquette au dos du produit pour identifier les produits <b>orientés CE / globaux (non-CE)</b>. Pour plus de détails, consultez la <a href='getting-started#master-admin-support-policy'>politique de prise en charge de l’Administrateur principal</a>."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": {
+      "title": "Installation et utilisation",
+      "hid": "vionyx",
+      "contents": [
+        {
+          "product": [
+            "vionyx"
+          ],
+          "question": "L’image apparaît inclinée après l’installation de la caméra.",
+          "answer": [
+            "Lorsqu’elle est montée au mur, assurez-vous que le triangle rouge sur la plaque de montage pointe vers 12 heures (nord).",
+            "Faites pivoter le corps de la caméra vers la gauche ou vers la droite pour ajuster l’angle d’installation. Le réglage maximal est de 8° de chaque côté (15° au total). Si vous avez besoin d’un réglage plus important, changez la position des trous de la plaque de montage et réinstallez."
+          ]
+        },
+        {
+          "product": [
+            "vionyx"
+          ],
+          "question": "Lorsque des utilisateurs de Windows 10 accèdent au serveur web via Chrome ou Firefox, le volume du microphone peut fluctuer périodiquement.",
+          "answer": [
+            "Cela se produit lorsque le pilote du microphone est défini sur Realtek. Remplacez le pilote du microphone par « High Definition Audio Device » (valeur par défaut de Windows) ou installez un pilote tiers."
+          ]
+        },
+        {
+          "product": [
+            "vionyx"
+          ],
+          "question": "Quelles sont les spécifications requises des fichiers WAVE pour la lecture audio lors d’événements ?",
+          "answer": [
+            "Utilisez une fréquence d’échantillonnage de 24000 Hz ou 48000 Hz.",
+            "Utilisez 8 ou 16 bits par échantillon (bps).",
+            "Seuls les formats encodés en PCM sont pris en charge."
+          ]
+        },
+        {
+          "product": [
+            "vionyx"
+          ],
+          "question": "Je ne vois pas la vidéo.",
+          "answer": [
+            "Si la transmission vidéo est configurée en multidiffusion, assurez-vous que le routeur du réseau local de la caméra prend en charge la multidiffusion."
+          ]
+        },
+        {
+          "product": [
+            "vionyx"
+          ],
+          "question": "Un événement d’analyse vidéo s’est produit, mais aucune alarme n’a été générée.",
+          "answer": [
+            "Assurez-vous que le port de sortie d’alarme est correctement configuré."
+          ]
+        },
+        {
+          "product": [
+            "vionyx"
+          ],
+          "question": "Impossible d’accéder à la caméra depuis le navigateur.",
+          "answer": [
+            "Assurez-vous que les paramètres réseau de la caméra sont corrects.",
+            "Assurez-vous que le câble réseau est correctement connecté.",
+            "Si elle est connectée via DHCP, assurez-vous que la caméra a obtenu une adresse IP dynamique.",
+            "Si la caméra est connectée à un routeur, assurez-vous que la redirection de port est correctement configurée."
+          ]
+        },
+        {
+          "product": [
+            "vionyx"
+          ],
+          "question": "La connexion au serveur web qui surveillait la vidéo a été perdue.",
+          "answer": [
+            "Si un autre utilisateur modifie les paramètres de la caméra ou du réseau, le serveur web connecté se déconnecte.",
+            "Assurez-vous que la connexion réseau fonctionne."
+          ]
+        },
+        {
+          "product": [
+            "vionyx"
+          ],
+          "question": "Les caméras connectées au réseau ne sont pas détectées.",
+          "answer": [
+            "La communication de l’appareil peut être bloquée par le pare-feu ou les paramètres de sécurité du réseau. Assurez-vous que les ports (TCP, UDP) requis pour la détection et la communication des appareils sont autorisés sur le réseau."
+          ]
+        },
+        {
+          "product": [
+            "vionyx"
+          ],
+          "question": "L’enregistrement n’est pas sauvegardé sur la carte Micro SD.",
+          "answer": [
+            "Vérifiez si la carte Micro SD est défectueuse.",
+            "Mettez toujours l’appareil hors tension avant de remplacer la carte Micro SD."
+          ]
+        },
+        {
+          "product": [
+            "vionyx"
+          ],
+          "question": "La carte Micro SD est insérée, mais n’est pas reconnue.",
+          "answer": [
+            "Assurez-vous que la carte Micro SD est insérée dans le bon sens. Le bon fonctionnement des cartes Micro SD formatées par d’autres appareils ne peut pas être garanti avec cette caméra.",
+            "Assurez-vous que la capacité de la carte (recommandée : 16 Go–1 To) et le fabricant (Samsung, SanDisk, Transcend) répondent aux spécifications recommandées. Utilisez les gammes High Endurance ou Pro Endurance pour les opérations d’écriture en continu. La compatibilité peut varier avec des cartes d’autres fabricants ou d’autres gammes."
+          ]
+        },
+        {
+          "product": [
+            "vionyx"
+          ],
+          "question": "De l’humidité ou de la condensation se forme à l’intérieur de la caméra.",
+          "answer": [
+            "Après avoir assemblé le couvercle, assurez-vous que les 3 vis de retenue sont entièrement serrées. Le fait de ne pas serrer complètement les vis peut compromettre les performances d’étanchéité à l’eau et à la poussière (IP66/IP67).",
+            "Lors du câblage de l’Ethernet et des autres câbles, assurez-vous que le caoutchouc étanche, les raccords et les écrous fournis pour le câble Ethernet sont entièrement et solidement fixés, sans interstices. Insérez entièrement les bouchons d’obturation étanches dans tous les trous inutilisés."
+          ]
+        },
+        {
+          "product": [
+            "vionyx"
+          ],
+          "question": "Les performances de reconnaissance des visages et des objets par l’IA ont nettement diminué.",
+          "answer": [
+            "Assurez-vous que l’objectif n’est pas exposé à la lumière directe du soleil et qu’il n’est pas installé dans une zone avec un fort contre-jour. Les reflets de l’objectif ou le contre-jour sont l’une des principales causes de la baisse de la précision de détection de l’IA."
+          ]
+        }
+      ]
+    }
+  }
+]

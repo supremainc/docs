@@ -1,0 +1,43 @@
+---
+id: settings-device-manage-device-users
+title: Gérer les utilisateurs enregistrés sur un appareil
+description: Découvrez comment gérer les utilisateurs enregistrés sur l’appareil.
+---
+
+Vérifiez le nombre d’utilisateurs, d’empreintes digitales, de visages et de cartes enregistrés sur un appareil. Vous pouvez comparer ces informations avec celles des utilisateurs enregistrés dans **BioStar X**, puis envoyer des utilisateurs vers le serveur **BioStar X** ou les supprimer de l’appareil.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+3. Dans la liste <Cmd sid='menu.device.allDeviceGroups' product='2' />, faites un clic droit sur l’appareil.
+
+4. Dans le menu contextuel, cliquez sur <Cmd sid='button.manageUsersInDevice' product='2' />.
+
+   <Image src='/img/biostarx-setting-device-manage-device-users.png' />
+
+Lorsque la fenêtre <Cmd sid='device.menu.manageUsersInDevice' product='2' /> s’affiche, comparez les informations utilisateur enregistrées sur l’appareil avec les informations utilisateur enregistrées dans **BioStar X**.
+
+<Image src='/img/biostarx-setting-device-manage-device-users-popup.png' />
+
+Vérifiez les valeurs de la colonne <Cmd sid='common.status' product='2' /> pour choisir de supprimer les informations utilisateur de l’appareil ou de les envoyer vers le serveur **BioStar X**. Les valeurs de la colonne <Cmd sid='common.status' product='2' /> sont les suivantes.
+
+* <Cmd sid='user.syncStatus.same' product='2' />: Utilisateur dont les informations sont identiques à celles enregistrées sur le serveur **BioStar X**
+
+* <Cmd sid='user.syncStatus.different' product='2' />: Utilisateur dont les informations diffèrent de celles enregistrées sur le serveur **BioStar X**
+
+* <Cmd sid='user.syncStatus.newUser' product='2' />: Utilisateur non enregistré sur le serveur **BioStar X**
+
+Pour supprimer les informations utilisateur de l’appareil, sélectionnez les utilisateurs à supprimer, puis cliquez sur <Cmd sid='button.delete' product='2' />. Pour envoyer les informations utilisateur vers le serveur **BioStar X**, cliquez sur <Cmd sid='button.upload' product='2' />.
+
+:::info
+
+* Vous ne pouvez utiliser <Cmd sid='button.manageUsersInDevice' product='2' /> que pour un seul appareil à la fois.
+
+* Lorsque vous cliquez sur <Cmd sid='button.upload' product='2' />, vous pouvez mettre à jour un utilisateur sur le serveur **BioStar X** avec le même ID à l’aide des informations de l’appareil.
+
+* Les informations utilisateur supprimées sont retirées uniquement de l’appareil et restent sur le serveur **BioStar X**.
+
+* Pour plus d’informations sur les paramètres de l’appareil, consultez <DocLink docId='platform/biostar_x/settings-device-details' />.
+
+:::

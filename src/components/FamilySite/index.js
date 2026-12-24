@@ -9,7 +9,12 @@ const DropdownMenu = () => {
   const links = [
     { name: 'Suprema Inc', url: `https://supremainc.com/${currentLocale}` },
     { name: 'Download Center', url: `https://download.supremainc.com/` },
-    { name: 'OEM Biometric Modules', url: `https://www.suprema.co.kr/embedded-modules/${currentLocale}/main.asp` },
+    {
+      name: 'OEM Biometric Modules',
+      url: currentLocale === 'fr'
+        ? 'https://supremainc.com/embedded-modules/fr/main.asp'
+        : `https://www.suprema.co.kr/embedded-modules/${currentLocale}/main.asp`,
+    },
     { name: 'MOCA SYSTEM', url: 'https://www.airfob.com/' },
   ];
 

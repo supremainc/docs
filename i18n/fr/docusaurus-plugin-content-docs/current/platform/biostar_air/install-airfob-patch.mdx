@@ -1,0 +1,99 @@
+---
+id: install-airfob-patch
+title: Installer l’Airfob Patch
+description: Ce guide explique comment installer l’Airfob Patch.
+keywords:
+  - Airfob Patch
+  - Installation
+  - Enregistrement des appareils
+---
+
+Ce guide explique comment installer l’Airfob Patch. L’Airfob Patch met à niveau un système de contrôle d’accès existant afin qu’il fonctionne avec les identifiants mobiles BioStar Air.
+
+:::info
+
+* L’Airfob Patch est compatible avec la technologie MIFARE 1K, mais n’est pas compatible avec les lecteurs **basse fréquence** 125 kHz.
+
+* L’Airfob Patch authentifie des identifiants BioStar Air Bluetooth chiffrés et émule un signal RFID MIFARE vers le lecteur. Il se fixe aux lecteurs de contrôle d’accès à l’aide d’un ruban adhésif et ne nécessite aucun câblage.
+
+* Pour plus d’informations sur l’enregistrement d’un Airfob Patch dans l’application BioStar Air, voir <DocLink docId='platform/biostar_air/configuring-the-airfob-patch-and-tag' />.
+
+:::
+
+## Présentation de l’installation
+
+Trouvez l’emplacement où l’Airfob Patch est alimenté par le champ RF du lecteur.
+
+<Image src='/img/air/airfob-patch-installation-process.png' alone />
+
+## Vérifier l’emplacement d’installation de l’Airfob Patch
+
+Avant de fixer définitivement l’Airfob Patch au lecteur de contrôle d’accès avec le ruban adhésif fourni, trouvez le meilleur emplacement sur le lecteur en suivant les actions du schéma et les instructions ci-dessous.
+
+<Image src='/img/air/airfob-patch-install-access-device.png' alone />
+
+1. Positionnez l’Airfob Patch sur le lecteur de contrôle d’accès de façon à ce qu’ils se touchent.
+
+2. Trouvez un endroit où la LED de l’Airfob Patch clignote en vert au moins une fois par seconde.
+
+3. Maintenez l’Airfob Patch sur le lecteur ou fixez-le temporairement avec un ruban adhésif amovible. Enregistrez l’Airfob Patch à l’aide de l’application BioStar Air. Pour plus d’informations, voir <DocLink docId='platform/biostar_air/configuring-the-airfob-patch-and-tag#registerApp' />.
+
+4. Effectuez au moins cinq authentifications de test à l’aide d’un Airfob ou d’un identifiant mobile BioStar Air.
+
+5. Retirez le film de protection du ruban adhésif double face au dos de l’Airfob Patch.
+
+6. Fixez définitivement l’Airfob Patch au lecteur de contrôle d’accès.
+
+:::info
+
+* L’Airfob Patch ne nécessite pas d’alimentation supplémentaire. Le fait de le fixer sur un lecteur de contrôle d’accès mettra l’appareil sous tension.
+
+* Lorsque vous fixez l’Airfob Patch à un lecteur à l’aide du ruban adhésif double face fourni, considérez cette fixation comme définitive. Le retrait de l’Airfob Patch peut le détruire et rendre toute réutilisation impossible.
+
+:::
+
+### Dépannage
+
+<details className='faqs--air'>
+
+<summary>Q. Le lecteur de contrôle d’accès n’émet pas cinq bips consécutifs.</summary>
+
+Si le lecteur de contrôle d’accès n’émet pas cinq bips consécutifs, redémarrez l’Airfob Patch.
+
+1. Détachez l’Airfob Patch du lecteur de contrôle d’accès.
+
+2. Lorsque l’alimentation s’éteint, la LED de l’Airfob Patch clignote en rouge pendant environ 6 secondes, puis s’éteint.
+
+3. Assurez-vous que l’Airfob Patch est hors tension, puis recommencez depuis le début.
+
+</details>
+
+<details className='faqs--air'>
+
+<summary>Q. La LED de l’Airfob Patch clignote en rouge.</summary>
+
+Si la LED de l’Airfob Patch clignote en rouge, ajustez la position de l’Airfob Patch.
+
+1. Déplacez l’Airfob Patch vers un autre emplacement sur le lecteur de contrôle d’accès et vérifiez si la LED clignote en vert.
+
+2. Si la puissance du signal est élevée, la LED clignote à des intervalles de 0,5 seconde ou de 1 seconde.
+
+3. Si vous modifiez la position de l’Airfob Patch, redémarrez l’Airfob Patch et recommencez depuis le début.
+
+</details>
+
+<details className='faqs--air'>
+
+<summary>Q. Le lecteur de contrôle d’accès ne reconnaît pas l’Airfob Patch.</summary>
+
+<Image src='/img/air/airfob-patch-position.png' alone />
+
+* Les deux appareils fonctionnent correctement lorsque la position de la bobine RF du lecteur de contrôle d’accès correspond à la position de l’antenne RF de l’Airfob Patch.
+
+* Si des droits d’accès valides ne sont pas accordés lorsque vous touchez le lecteur de contrôle d’accès avec un appareil mobile, ajustez ou faites pivoter l’Airfob Patch afin de trouver un emplacement où il fonctionne correctement.
+
+* La position et l’orientation de l’Airfob Patch peuvent varier selon le lecteur de contrôle d’accès.
+
+* La portée de fonctionnement de l’Airfob Patch peut être plus ou moins grande selon la puissance du signal RF du lecteur de contrôle d’accès ainsi que la position et la taille de la bobine RF.
+
+</details>

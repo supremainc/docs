@@ -1,0 +1,57 @@
+---
+id: product-specifications
+title: Spécifications du produit
+description: Fournit les principales spécifications du produit, notamment ses dimensions, ses fonctionnalités et ses performances.
+keywords:
+  - Identifiants
+  - Général
+  - Visage visuel
+  - Capacité
+  - Interface
+  - Électrique
+  - Dimensions
+---
+
+Fournit les principales spécifications du produit, notamment ses dimensions, ses fonctionnalités et ses performances.
+
+import specs from '@site/static/specs/vionyx_specs.json';
+
+{/* 일반 */}
+
+<SpecSection data={specs.vionyx.general} />
+
+{/* 카메라 */}
+
+<SpecSection data={specs.vionyx.camera} />
+
+{/* 비디오 및 오디오 */}
+
+<SpecSection data={specs.vionyx.video_audio} />
+
+{/* 인터페이스 */}
+
+<SpecSection data={specs.vionyx.interface} />
+
+{/* 전기 규격 */}
+
+<SpecSection data={specs.vionyx.power} />
+
+## Dimensions et poids
+
+<Image src='/img/camera/vionyx-dimension.svg' className='none' />
+
+---
+
+:::note
+
+<Anno id='anno1'>1)</Anno> La prise en charge sera ajoutée lors d’une future mise à jour du micrologiciel.
+
+<Anno id='anno2'>2)</Anno> Il est recommandé d’utiliser une alimentation PoE+ (IEEE 802.3at, 30 W). Lors de l’utilisation du PoE standard, certaines fonctionnalités du produit peuvent être limitées selon la consommation électrique du système.
+
+:::
+
+:::info
+
+Les spécifications du produit sont susceptibles d’être modifiées sans préavis afin d’améliorer les performances.
+
+:::

@@ -1,0 +1,89 @@
+---
+id: introduction
+title: Introduction
+description: Fournit un aperçu de l’intégration Suprema avec Milestone XProtect, notamment ses fonctionnalités, le schéma du système, les différences structurelles entre BioStar X et XProtect, ainsi que les fonctionnalités proposées.
+keywords:
+  - Vue d'ensemble
+  - Fonctionnalités
+  - Schéma du système
+---
+
+:::info
+
+Pour plus de détails sur les fonctionnalités de XProtect VMS et de XProtect Smart Client, consultez les manuels du logiciel Milestone.
+
+:::
+
+## Public cible
+
+Ce document s’adresse aux opérateurs ainsi qu’aux administrateurs système et décrit l’intégration entre Suprema BioStar X et Milestone XProtect. Les opérateurs/administrateurs système doivent avoir une connaissance de base de Milestone XProtect et une connaissance approfondie de Suprema BioStar X.
+
+Le plugin **MIPAccessControl** assure une intégration transparente entre Milestone XProtect et les systèmes de contrôle d’accès Suprema BioStar X. Ce guide explique comment installer, configurer et utiliser le plugin pour surveiller les événements de contrôle d’accès, gérer les dispositifs et contrôler les portes, les ascenseurs et les zones de sécurité.
+
+## Fonctionnalités
+
+BioStar X de Suprema est une plateforme de sécurité web puissante qui permet de s’intégrer facilement à des systèmes tiers. Cette intégration repose sur le serveur BioStar X de Suprema et permet aux opérateurs d’afficher les événements de contrôle d’accès et les alarmes dans XProtect Smart Client.
+
+Grâce à l’ensemble des fonctionnalités de BioStar X, XProtect VMS crée une solution complète de contrôle d’accès. De plus, en associant la vidéo et les événements de contrôle d’accès, les opérateurs peuvent contrôler les caméras et visualiser les vidéos en temps réel et les vidéos enregistrées depuis une interface unique, simple à utiliser.
+
+<br/>
+
+L’intégration Suprema avec Milestone XProtect offre les fonctionnalités suivantes :
+
+- Gestion et administration des utilisateurs, des portes, des zones et des ascenseurs avec XProtect Smart Client.
+
+  - **Surveiller les événements en temps réel** : Suivre l’accès aux portes, les violations, les alarmes et l’état du système.
+
+  - **Contrôler les dispositifs** : Verrouiller et déverrouiller les portes, activer et désactiver les ascenseurs, et armer ou désarmer les zones.
+
+  - **Gérer les titulaires de carte** : Afficher les informations utilisateur, les photos et les droits d’accès.
+
+  - **Recevoir des alertes** : Recevoir des notifications concernant les événements de sécurité et les modifications du système.
+
+  - Afficher les événements de contrôle d’accès en direct et historiques depuis le logiciel Milestone et permettre à l’opérateur de rechercher des événements historiques à l’aide d’un ensemble de paramètres.
+
+- Acquitter l’alarme de contrôle d’accès de BioStar X dans XProtect Smart Client.
+
+- Ouvrir et fermer les portes via la fonction Maps de XProtect Smart Client.
+
+## Schéma du système
+
+<Image src='/img/integration/milestone/system-diagram.png' className='none' alone />
+
+## Différences structurelles entre BioStar X et XProtect
+
+BioStar X est une plateforme de sécurité capable de gérer tous les composants du contrôle d’accès, tandis que XProtect utilise une topologie simple basée sur les ACU. Il existe donc quelques différences entre BioStar X et XProtect. Par exemple, les éléments Porte, Zone et Ascenseur de BioStar X se situent au même niveau que l’élément Porte de XProtect, mais ceux de BioStar X comportent davantage d’éléments spécifiques. Voir l’image ci-dessous.
+
+<Image src='/img/integration/milestone/structural-differences.png' className='none' alone />
+
+## Fonctionnalités
+
+Dans XProtect Smart Client, vous pouvez utiliser les fonctionnalités ci-dessous avec ce plugin :
+
+- Récupère l’utilisateur (titulaire de carte) depuis BioStar X.
+
+- Récupère la porte depuis BioStar X.
+
+- Récupère la zone depuis BioStar X.
+
+- Récupère l’ascenseur depuis BioStar X.
+
+- Affiche l’état de la porte en temps réel.
+
+- Affiche l’événement de contrôle d’accès en temps réel.
+
+- Affiche l’alarme de contrôle d’accès de BioStar X.
+
+- Acquitte l’alarme de contrôle d’accès de BioStar X.
+
+- Contrôle l’état de la porte de BioStar X (Clear Alarm, Clear APB, Open, Lock Door, Unlock Door, Release Door).
+
+- Contrôle l’état de la zone de BioStar X (Clear Alarm, Clear APB).
+
+- Contrôle l’état de l’ascenseur de BioStar X (Clear Alarm).
+
+- Associe les portes et les caméras pour les surveiller conjointement.
+
+- Positionne et surveille la porte, la zone et l’ascenseur avec Maps.
+
+- Génère un rapport sur les événements de contrôle d’accès.

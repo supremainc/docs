@@ -1,0 +1,77 @@
+---
+id: product-specifications
+title: Spécifications du produit
+description: Fournit les principales spécifications du produit, notamment ses dimensions, ses fonctionnalités et ses performances.
+keywords:
+  - Identifiants
+  - Général
+  - Visage visuel
+  - Capacité
+  - Interface
+  - Électrique
+  - Dimensions
+---
+
+Fournit les principales spécifications du produit, notamment ses dimensions, ses fonctionnalités et ses performances.
+
+import specs from '@site/static/specs/fsf2_specs.json';
+
+{/* 크리덴셜 */}
+
+<SpecSection data={specs.facestationf2.credentials} />
+
+{/* 일반 */}
+
+<SpecSection data={specs.facestationf2.general} />
+
+{/* 저장 용량 */}
+
+<SpecSection data={specs.facestationf2.storage} />
+
+{/* 인터페이스 */}
+
+<SpecSection data={specs.facestationf2.interface} />
+
+{/* 전기 규격 */}
+
+<SpecSection data={specs.facestationf2.power} />
+
+<PageBreak />
+
+## Dimensions et poids
+
+<Badge only>FSF2-ODB</Badge>
+
+<Image src='/img/device/fsf2-odb-dimension.svg' className='none' />
+
+<PageBreak />
+
+<Badge only>FSF2-DB, FSF2-AB</Badge>
+
+<Image src='/img/device/fsf2-dbadb-dimension.svg' className='none' />
+
+---
+
+:::note
+
+<Anno id='anno1'>1)</Anno> La distance minimale d’authentification faciale indiquée correspond au réglage par défaut du produit, et la distance d’authentification faciale recommandée est de 0,5 à 1,3 m.
+
+<Anno id='anno2'>2)</Anno> Les cartes DESFire EV2/EV3 sont rétrocompatibles avec les cartes DESFire EV1 et prennent en charge les fonctionnalités CSN et de carte à puce, y compris celles de la carte DESFire EV1.
+
+<Anno id='anno3'>3)</Anno> La portée de détection RF peut varier en fonction de l’environnement d’installation.
+
+<Anno id='anno4'>4)</Anno> Le nombre d’utilisateurs enregistrés sans aucune donnée d’identification.
+
+:::
+
+:::info
+
+* Les spécifications du produit sont susceptibles d’être modifiées sans préavis afin d’améliorer les performances.
+
+* Lorsque <Badge only>FSF2-DB, FSF2-AB</Badge> est le maître, un appareil esclave équipé d’un capteur d’empreintes digitales authentifie les empreintes digitales.
+
+  * Max. Identifiants d’empreintes digitales (1:N) : 100 000
+
+  * Max. Identifiants d’empreintes digitales (1:1) : 100 000
+
+:::

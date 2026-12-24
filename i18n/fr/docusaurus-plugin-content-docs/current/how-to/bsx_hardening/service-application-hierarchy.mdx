@@ -1,0 +1,89 @@
+---
+id: service-application-hierarchy
+title: Couche des services et des applications
+description: Explique comment durcir la couche logicielle de BioStar X grâce à des comptes de service dédiés, au chiffrement des fichiers de configuration et à des contrôles applicatifs.
+---
+
+La couche des services et des applications vise à sécuriser les composants logiciels et l’environnement d’exécution de BioStar X.
+
+## Appliquer le principe du moindre privilège aux services
+
+* Exécutez les services BioStar X sous des comptes de service dédiés plutôt que sous les comptes Local System ou Administrator.
+
+* Accordez uniquement les droits minimaux requis (ouverture de session en tant que service, lecture/écriture sur des répertoires spécifiques).
+
+* Utilisez des comptes distincts pour chaque composant de service BioStar X lorsque possible.
+
+### Étape par étape
+
+1. Créez un compte d’utilisateur local dédié pour les services BioStar X.
+
+2. Ouvrez **Services.msc** → cliquez avec le bouton droit sur le service BioStar X → **Propriétés** → onglet **Connexion**.
+
+3. Attribuez le compte dédié.
+
+4. Appliquez des ACL du système de fichiers afin que le compte ne puisse accéder qu’aux répertoires nécessaires.
+
+5. Refusez les droits d’ouverture de session interactive à ces comptes.
+
+:::caution
+
+L’utilisation de comptes partagés entre plusieurs services complique l’audit des compromissions.
+
+:::
+
+## Sécuriser les fichiers de configuration de l’application
+
+* Restreignez l’accès aux fichiers de configuration qui contiennent des secrets (p. ex. chaînes de connexion à la base de données, clés API).
+
+* Utilisez Windows Data Protection API (DPAPI) ou des solutions de type Key Vault, si elles sont prises en charge.
+
+* Stockez les secrets séparément des binaires ; évitez le codage en dur.
+
+### Protéger les fichiers de clés de chiffrement (répertoire `util/`)
+
+* Restreignez les autorisations NTFS afin que seul le compte de service BioStar X dispose d’un accès en lecture.
+
+* Refusez l’accès aux utilisateurs standard et aux ouvertures de session interactives.
+
+* Sauvegardez le répertoire `util/` de manière sécurisée avant les mises à niveau (stockage hors ligne recommandé).
+
+:::caution
+
+La perte ou la compromission de ces fichiers peut entraîner une perte de données ou un déchiffrement non autorisé.
+
+:::
+
+:::note
+
+**Bonne pratique**
+
+Effectuez une rotation régulière des secrets stockés (mots de passe de base de données, clés API).
+
+:::
+
+## Maintenir les composants d’exécution de l’application
+
+* Maintenez BioStar X et ses composants d’exécution dépendants (p. ex. les Visual C++ Redistributables) à jour.
+
+* Abonnez-vous aux avis de sécurité des fournisseurs pour les correctifs.
+
+* Documentez les procédures de mise à jour pour éviter les interruptions de service.
+
+## Liste d’autorisation des applications
+
+* Utilisez Windows Defender Application Control (WDAC) ou AppLocker pour n’autoriser que les binaires de confiance.
+
+* Bloquez l’exécution depuis des répertoires temporaires (p. ex., `%TEMP%`, `%APPDATA%`).
+
+### Étape par étape
+
+1. Ouvrez `Local Security Policy → Application Control Policies → AppLocker`.
+
+2. Définissez des règles pour les chemins des exécutables, des scripts et des DLL.
+
+3. Autorisez les binaires BioStar X signés.
+
+4. Interdisez l’exécution depuis des répertoires accessibles en écriture par les utilisateurs.
+
+5. **Déployez d’abord en mode Audit** pour tester, puis appliquez-les.

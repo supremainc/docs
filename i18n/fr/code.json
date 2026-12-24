@@ -1,0 +1,1283 @@
+{
+  "externalLinks.BioStation2a.desc": {
+    "message": "Ressentez la puissance de l’IA"
+  },
+  "externalLinks.BioEntryW3.desc": {
+    "message": "Simple, durable, sécurisé<br/>Appareil d’authentification faciale alimenté par l’IA"
+  },
+  "externalLinks.BioStation3.desc": {
+    "message": "La nouvelle expérience d’accès aux portes"
+  },
+  "externalLinks.FaceStationF2.desc": {
+    "message": "Terminal multimodal Fusion"
+  },
+  "externalLinks.XStation2.desc": {
+    "message": "Terminal intelligent polyvalent"
+  },
+  "externalLinks.BioentryP2.desc": {
+    "message": "Lecteur d’empreintes digitales IP compact"
+  },
+  "externalLinks.XPass2.desc": {
+    "message": "Lecteur RFID compact d’extérieur"
+  },
+  "externalLinks.XPassS2.desc": {
+    "message": "Lecteur RFID IP"
+  },
+  "externalLinks.Aiirfobpatch.desc": {
+    "message": "Convertisseur mobile vers carte RF"
+  },
+  "externalLinks.CoreStation.desc": {
+    "message": "Contrôleur biométrique intelligent"
+  },
+  "externalLinks.CoreStation20.desc": {
+    "message": "Sécurité renforcée, extension flexible"
+  },
+  "externalLinks.CoreStationEnclosure.desc": {
+    "message": "Boîtier pour CoreStation"
+  },
+  "externalLinks.peripheral.im120.desc": {
+    "message": "Module d’extension d’entrées multiples"
+  },
+  "externalLinks.peripheral.om120.desc": {
+    "message": "Module d’extension à sorties multiples"
+  },
+  "externalLinks.peripheral.di24.desc": {
+    "message": "Contrôle évolutif, accès ininterrompu"
+  },
+  "externalLinks.peripheral.sio2.desc": {
+    "message": "Module de contrôle de sécurité pour portes d’accès"
+  },
+  "externalLinks.peripheral.extendedmodule.desc": {
+    "message": "Module de communication et de sécurité évolutif"
+  },
+  "externalLinks.apps.devicemanager.desc": {
+    "message": "Application de gestion des dispositifs de contrôle d’accès sur mobile"
+  },
+  "externalLinks.apps.setupmanager.desc": {
+    "message": "Serveur web de gestion centralisée du contrôle d’accès"
+  },
+  "externalLinks.ViOnyx.desc": {
+    "message": "Caméra d’analyse vidéo intelligente alimentée par l’IA"
+  },
+  "externalLinks.BioStation3Max.desc": {
+    "message": "Terminal biométrique alimenté par l’IA"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "Fil d’Ariane",
+    "description": "The ARIA label for the breadcrumbs"
+  },
+  "theme.admonition.caution": {
+    "message": "Attention",
+    "description": "The default label used for the Caution admonition (:::caution)"
+  },
+  "theme.admonition.danger": {
+    "message": "Danger",
+    "description": "The default label used for the Danger admonition (:::danger)"
+  },
+  "theme.admonition.info": {
+    "message": "Info",
+    "description": "The default label used for the Info admonition (:::info)"
+  },
+  "theme.admonition.note": {
+    "message": "Remarque",
+    "description": "The default label used for the Note admonition (:::note)"
+  },
+  "theme.admonition.tip": {
+    "message": "Astuce",
+    "description": "The default label used for the Tip admonition (:::tip)"
+  },
+  "theme.admonition.warning": {
+    "message": "Attention",
+    "description": "The default label used for the Warning admonition (:::warning)"
+  },
+  "theme.admonition.important": {
+    "message": "Important",
+    "description": "Libellé par défaut utilisé pour l’avertissement Important (:::important)"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "Accueil",
+    "description": "The ARIA label for the home page in the breadcrumbs"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "Cette page a cessé de fonctionner.",
+    "description": "The title of the fallback page when the page crashed"
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "Remonter en haut de la page",
+    "description": "The ARIA label for the back to top button"
+  },
+  "theme.blog.archive.title": {
+    "message": "Archives",
+    "description": "The page & hero title of the blog archive page"
+  },
+  "theme.blog.archive.description": {
+    "message": "Archives",
+    "description": "The page & hero description of the blog archive page"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "Navigation de la page de liste du blog",
+    "description": "The ARIA label for the blog pagination"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "Articles plus récents",
+    "description": "The label used to navigate to the newer blog posts page (previous page)"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "Articles plus anciens",
+    "description": "The label used to navigate to the older blog posts page (next page)"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "Navigation de la page d’article de blog",
+    "description": "The ARIA label for the blog posts pagination"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "Article plus récent",
+    "description": "The blog post button label to navigate to the newer/previous post"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "Article plus ancien",
+    "description": "The blog post button label to navigate to the older/next post"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "Voir toutes les étiquettes",
+    "description": "The label of the link targeting the tag list page"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "Basculer entre les modes sombre et clair (actuellement {mode})",
+    "description": "The ARIA label for the color mode toggle"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "Mode sombre",
+    "description": "The name for the dark color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "Mode clair",
+    "description": "The name for the light color mode"
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "1 élément|{count} éléments",
+    "description": "The default description for a category card in the generated index about how many items this category includes"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "Pages de documentation",
+    "description": "The ARIA label for the docs pagination"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "Précédent",
+    "description": "The label used to navigate to the previous doc"
+  },
+  "theme.docs.paginator.next": {
+    "message": "Suivant",
+    "description": "The label used to navigate to the next doc"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "Un document étiqueté|{count} documents étiquetés",
+    "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} avec l’étiquette « {tagName} »",
+    "description": "The title of the page for a docs tag"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "Version : {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "Ceci est une documentation non publiée pour la version {versionLabel} de {siteTitle}.",
+    "description": "The label used to tell the user that he's browsing an unreleased doc version"
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "Ceci est la documentation de {siteTitle} {versionLabel}, qui n’est plus activement maintenue.",
+    "description": "The label used to tell the user that he's browsing an unmaintained doc version"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "Pour une documentation à jour, consultez la {latestVersionLink} ({versionLabel}).",
+    "description": "The label used to tell the user to check the latest version"
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "dernière version",
+    "description": "The label used for the latest version suggestion link label"
+  },
+  "theme.common.editThisPage": {
+    "message": "Modifier cette page",
+    "description": "The link label to edit the current page"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "Lien direct et copie de {heading}",
+    "description": "Title for link to heading"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " {date}",
+    "description": "The words used to describe on which date a page has been last updated"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " par {user}",
+    "description": "The words used to describe by who the page has been last updated"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "Dernière mise à jour | {atDate}{byUser}",
+    "description": "The sentence used to display when a page has been last updated, and by who"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "Versions",
+    "description": "The label for the navbar versions dropdown on mobile view"
+  },
+  "theme.NotFound.title": {
+    "message": "Page introuvable",
+    "description": "The title of the 404 page"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "Étiquettes :",
+    "description": "The label alongside a tag list"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "Fermer",
+    "description": "The ARIA label for close button of announcement bar"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "Navigation des articles récents du blog",
+    "description": "The ARIA label for recent posts in the blog sidebar"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "Copié",
+    "description": "The copied button label on code blocks"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "Copier le code dans le presse-papiers",
+    "description": "The ARIA label for copy code blocks button"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "Copier",
+    "description": "The copy button label on code blocks"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "Basculer le retour à la ligne",
+    "description": "The title attribute for toggle word wrapping button of code block lines"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "Développer la catégorie de la barre latérale '{label}'",
+    "description": "The ARIA label to expand the sidebar category"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "Réduire la catégorie de la barre latérale '{label}'",
+    "description": "The ARIA label to collapse the sidebar category"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Principal",
+    "description": "The ARIA label for the main navigation"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Langues",
+    "description": "The label for the mobile language switcher dropdown"
+  },
+  "theme.NotFound.p1": {
+    "message": "Nous n'avons pas trouvé ce que vous cherchiez.",
+    "description": "The first paragraph of the 404 page"
+  },
+  "theme.NotFound.p2": {
+    "message": "Veuillez contacter le propriétaire du site qui vous a redirigé vers l’URL d’origine et l’informer que son lien ne fonctionne pas.",
+    "description": "The 2nd paragraph of the 404 page"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "Afficher la table des matières",
+    "description": "The label used by the button on the collapsible TOC component"
+  },
+  "theme.blog.post.readMore": {
+    "message": "Lire la suite",
+    "description": "The label used in blog post item excerpts to link to full blog posts"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "Lire la suite sur {title}",
+    "description": "The ARIA label for the link to full blog posts from excerpts"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "Une min de lecture|{readingTime} min de lecture",
+    "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "Réduire la barre latérale",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "Réduire la barre latérale",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Barre latérale de la documentation",
+    "description": "The ARIA label for the sidebar navigation"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "Fermer la barre latérale",
+    "description": "The ARIA label for close button of mobile sidebar"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← Retour au menu principal",
+    "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "Afficher/masquer la barre latérale",
+    "description": "The ARIA label for hamburger menu button of mobile navigation"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "Développer la barre latérale",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "Développer la barre latérale",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.blog.post.plurals": {
+    "message": "Un article|{count} articles",
+    "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} marqués avec \"{tagName}\"",
+    "description": "The title of the page for a blog tag"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}",
+    "description": "The title of the page for a blog author"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "Auteurs",
+    "description": "The title of the authors page"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "Voir tous les auteurs",
+    "description": "The label of the link targeting the blog authors page"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "Cet auteur n'a pas encore écrit d'articles.",
+    "description": "The text for authors with 0 blog post"
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "Page non répertoriée",
+    "description": "The unlisted content banner title"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "Cette page n’est pas répertoriée. Les moteurs de recherche ne l’indexeront pas et seuls les utilisateurs disposant d’un lien direct pourront y accéder.",
+    "description": "The unlisted content banner message"
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Page en brouillon",
+    "description": "The draft content banner title"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "Cette page est un brouillon. Elle ne sera visible qu’en dev et sera exclue du build de production.",
+    "description": "The draft content banner message"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "Réessayer",
+    "description": "The label of the button to try again rendering when the React error boundary captures an error"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "Passer au contenu principal",
+    "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "Tags",
+    "description": "The title of the tag list page"
+  },
+  "theme.docs.nextStep": {
+    "message": "Étape suivante"
+  },
+  "theme.docs.overview.viewContent": {
+    "message": "Lire la suite"
+  },
+  "theme.docs.glossary.all": {
+    "message": "Réinitialiser",
+    "description": "The label for the glossary all button"
+  },
+  "theme.figureCaption.desc": {
+    "message": "L’image ci-dessus est un écran d’exemple et peut différer de l’écran réel."
+  },
+  "theme.cover.address": {
+    "message": "<b>Suprema Inc.</b><br/>17F Parkview Tower, 248, Jeongjail-ro, Bundang-gu, Seongnam-si, Gyeonggi-do, 13554, République de Corée<br/>Tél. : +82 31 783 4502 | Fax : +82 31 783 4503 | Contact : sales_sys@supremainc.com"
+  },
+  "theme.cover.copyright": {
+    "message": "© 2025 Suprema Inc. Suprema ainsi que les noms et numéros de produits mentionnés dans le présent document sont des marques déposées de Suprema, Inc.<br/>Toutes les marques et tous les noms de produits non-Suprema sont des marques commerciales ou des marques déposées de leurs sociétés respectives.<br/>L’apparence du produit, le statut du build et/ou les spécifications peuvent être modifiés sans préavis."
+  },
+  "theme.cover.qrCodetext": {
+    "message": "Pour plus d’informations sur les bureaux des filiales internationales de Suprema,<br/>consultez la page web ci-dessous en scannant le code QR.<br/>https://supremainc.com/en/about/global-office.asp"
+  },
+  "theme.revision.badge": {
+    "message": "Affects version"
+  },
+  "index.search": {
+    "message": "Chercher"
+  },
+  "index.biostarx.subtitle": {
+    "message": "Une plateforme. Une confiance totale."
+  },
+  "index.biostarx.description": {
+    "message": "BioStar X est la plateforme de sécurité unifiée de Suprema, offrant un accès biométrique de premier plan, une supervision intégrée et une infrastructure robuste conçue pour l’évolutivité, la disponibilité et la conformité."
+  },
+  "index.biostarair.subtitle": {
+    "message": "Zéro sur site. BioStar Air"
+  },
+  "index.biostarair.description": {
+    "message": "La seule solution de contrôle d’accès qui connecte nativement au cloud les lecteurs biométriques les plus avancés au monde."
+  },
+  "index.shortcut.linkText": {
+    "message": "Accéder à →"
+  },
+  "index.shortcut.compare.title": {
+    "message": "Comparer les fonctionnalités et les spécifications des produits"
+  },
+  "index.shortcut.compare.description": {
+    "message": "Vous pouvez comparer les fonctionnalités et les spécifications de chaque produit proposé par Suprema. Comparez en un coup d’œil les fonctionnalités et les spécifications de différents produits."
+  },
+  "index.shortcut.howto.title": {
+    "message": "Articles pratiques"
+  },
+  "index.shortcut.howto.description": {
+    "message": "Propose des guides pas à pas orientés utilisateur pour tirer le meilleur parti des appareils et logiciels de Suprema. Suivez facilement les instructions et les exemples."
+  },
+  "index.shortcut.docHub.title": {
+    "message": "Centre de documentation"
+  },
+  "index.shortcut.docHub.description": {
+    "message": "Téléchargez les manuels des produits Suprema, les notes de version, les gabarits de perçage et les spécifications A&E en un seul endroit."
+  },
+  "index.productTitle.biometricsDevice": {
+    "message": "Appareils biométriques"
+  },
+  "index.productTitle.rfMobileDevices": {
+    "message": "Appareils RF/mobiles"
+  },
+  "index.productTitle.intelligentController": {
+    "message": "Contrôleur intelligent"
+  },
+  "index.productTitle.peripheral": {
+    "message": "Périphériques"
+  },
+  "index.productTitle.apps": {
+    "message": "APPS"
+  },
+  "index.productTitle.developers": {
+    "message": "Développeurs"
+  },
+  "index.heroBanner.shortcut.biostarx": {
+    "message": "Découvrir BioStar X →"
+  },
+  "index.heroBanner.shortcut.biostarair": {
+    "message": "Découvrir BioStar Air →"
+  },
+  "windows.key.start": {
+    "message": "Start"
+  },
+  "biostar2.install.ok": {
+    "message": "OK"
+  },
+  "biostar2.install.agree": {
+    "message": "I accept the agreement"
+  },
+  "biostar2.install.next": {
+    "message": "Next"
+  },
+  "biostar2.install.expressInstall": {
+    "message": "Express installation"
+  },
+  "biostar2.install.customInstall": {
+    "message": "Custom installation"
+  },
+  "biostar2.install.btnInstall": {
+    "message": "Install"
+  },
+  "biostar2.install.complete": {
+    "message": "Finish"
+  },
+  "specs.common.supported": {
+    "message": "Pris en charge"
+  },
+  "specs.common.Notsupported": {
+    "message": "Non pris en charge"
+  },
+  "specs.credentials": {
+    "message": "Identifiants"
+  },
+  "specs.credentials.biometrics": {
+    "message": "Biométrique"
+  },
+  "specs.credentials.biometrics.face": {
+    "message": "Visage visuel"
+  },
+  "specs.credentials.biometrics.fingerprint": {
+    "message": "Empreinte digitale"
+  },
+  "specs.credentials.rfcard": {
+    "message": "Carte RF"
+  },
+  "specs.credentials.rf_distance": {
+    "message": "Portée de lecture RF"
+  },
+  "specs.credentials.multi_controller": {
+    "message": "Multi-contrôleur"
+  },
+  "specs.credentials.mobile": {
+    "message": "Téléphone Mobile"
+  },
+  "specs.credentials.keypad": {
+    "message": "Clavier à code aléatoire (PIN)"
+  },
+  "specs.credentials.qr_barcode": {
+    "message": "QR/Code-barres"
+  },
+  "specs.credentials.qr_barcode_read_range": {
+    "message": "Portée de lecture QR/code-barres"
+  },
+  "specs.credentials.biometrics.face.auth_distance": {
+    "message": "Distance d’authentification"
+  },
+  "specs.credentials.biometrics.face.auth_height": {
+    "message": "Hauteur d’authentification"
+  },
+  "specs.credentials.biometrics.face.matching_speed": {
+    "message": "Vitesse de correspondance"
+  },
+  "specs.credentials.biometrics.face.live_face_detection": {
+    "message": "Détection de vitalité du visage"
+  },
+  "specs.credentials.biometrics.fingerprint.image_dimension": {
+    "message": "Dimensions de l’image"
+  },
+  "specs.credentials.biometrics.fingerprint.image_bit_depth": {
+    "message": "Profondeur de bits de l’image"
+  },
+  "specs.credentials.biometrics.fingerprint.resolution": {
+    "message": "Résolution"
+  },
+  "specs.credentials.biometrics.fingerprint.template": {
+    "message": "Modèle"
+  },
+  "specs.credentials.biometrics.fingerprint.extractor_matcher": {
+    "message": "Extracteur / comparateur"
+  },
+  "specs.credentials.biometrics.fingerprint.sensor_certificates": {
+    "message": "Certificats du capteur"
+  },
+  "specs.credentials.biometrics.fingerprint.live_fingerprint_detection": {
+    "message": "Détection de vivacité de l’empreinte digitale"
+  },
+  "specs.general": {
+    "message": "Général"
+  },
+  "specs.general.modelName": {
+    "message": "Nom du modèle"
+  },
+  "specs.general.cpu": {
+    "message": "CPU"
+  },
+  "specs.general.memory": {
+    "message": "Mémoire"
+  },
+  "specs.general.crypto_chip": {
+    "message": "Puce cryptographique"
+  },
+  "specs.general.lcd_type": {
+    "message": "Ecran"
+  },
+  "specs.general.led_type": {
+    "message": "DEL"
+  },
+  "specs.general.led_type.multiColor": {
+    "message": "Multicolore"
+  },
+  "specs.general.lcd_resolution": {
+    "message": "Résolution de l’écran"
+  },
+  "specs.general.sound": {
+    "message": "Sons Personnalisés"
+  },
+  "specs.general.operating_temp": {
+    "message": "Température de fonctionnement"
+  },
+  "specs.general.storage_temp": {
+    "message": "Température de stockage"
+  },
+  "specs.general.operating_humidity": {
+    "message": "Humidité de fonctionnement"
+  },
+  "specs.general.storage_humidity": {
+    "message": "Humidité de stockage"
+  },
+  "specs.general.operating_condition": {
+    "message": "Conditions ambiantes de fonctionnement"
+  },
+  "specs.general.camera": {
+    "message": "Caméra"
+  },
+  "specs.general.camera_type": {
+    "message": "Type de caméra"
+  },
+  "specs.general.camera_resolution": {
+    "message": "Résolution de la caméra"
+  },
+  "specs.general.camera_angle": {
+    "message": "Angle de la caméra"
+  },
+  "specs.general.ip_rating": {
+    "message": "Indice de protection IP"
+  },
+  "specs.general.ik_rating": {
+    "message": "Indice de protection IK"
+  },
+  "specs.general.certifications": {
+    "message": "Certifications"
+  },
+  "specs.general.supported_products": {
+    "message": "Produits pris en charge"
+  },
+  "specs.general.material": {
+    "message": "Matériau"
+  },
+  "specs.general.dimensions": {
+    "message": "Dimensions (L x H x P)"
+  },
+  "specs.general.weight": {
+    "message": "Poids"
+  },
+  "specs.general.weight.device": {
+    "message": "Equipement"
+  },
+  "specs.general.weight.bracket": {
+    "message": "Support"
+  },
+  "specs.storage": {
+    "message": "Capacité"
+  },
+  "specs.storage.max_users": {
+    "message": "Nb max. d’utilisateurs"
+  },
+  "specs.storage.max_user_profile_images": {
+    "message": "Nombre max. d’images de profil utilisateur"
+  },
+  "specs.storage.max_credentials_1n": {
+    "message": "Nb max. d’identifiants (1:N)"
+  },
+  "specs.storage.max_credentials_1on1": {
+    "message": "Nb max. d’identifiants (1:1)"
+  },
+  "specs.storage.max_text_logs": {
+    "message": "Nb max. de journaux texte"
+  },
+  "specs.storage.max_image_logs": {
+    "message": "Nb max. de journaux d’images"
+  },
+  "specs.storage.max_card": {
+    "message": "Nombre max. de cartes"
+  },
+  "specs.interface": {
+    "message": "Interface"
+  },
+  "specs.interface.ethernet": {
+    "message": "Ethernet"
+  },
+  "specs.interface.wifi": {
+    "message": "Wi-Fi"
+  },
+  "specs.interface.network_protocol": {
+    "message": "Protocole réseau"
+  },
+  "specs.interface.rs485": {
+    "message": "RS-485"
+  },
+  "specs.interface.rs232c": {
+    "message": "RS-232C"
+  },
+  "specs.interface.rs485_protocol": {
+    "message": "Protocole de communication RS-485"
+  },
+  "specs.interface.wiegand": {
+    "message": "Wiegand"
+  },
+  "specs.interface.input": {
+    "message": "Entrée"
+  },
+  "specs.interface.output": {
+    "message": "Sortie"
+  },
+  "specs.interface.supervised": {
+    "message": "Entrée supervisée"
+  },
+  "specs.interface.auxInput": {
+    "message": "Entrée AUX"
+  },
+  "specs.interface.ttl_input": {
+    "message": "Entrée TTL"
+  },
+  "specs.interface.relay": {
+    "message": "Relai"
+  },
+  "specs.interface.poe": {
+    "message": "PoE"
+  },
+  "specs.interface.poe_plus": {
+    "message": "PoE+"
+  },
+  "specs.interface.interphone": {
+    "message": "Interphone"
+  },
+  "specs.interface.rtsp": {
+    "message": "RTSP"
+  },
+  "specs.interface.usb": {
+    "message": "USB"
+  },
+  "specs.interface.usb_ext": {
+    "message": "Port d’extension USB"
+  },
+  "specs.interface.tamper": {
+    "message": "Anti effraction"
+  },
+  "specs.interface.micro_sd": {
+    "message": "Emplacement pour carte microSD"
+  },
+  "specs.interface.samSlot": {
+    "message": "Emplacement SAM"
+  },
+  "specs.interface.led": {
+    "message": "DEL"
+  },
+  "specs.interface.beep": {
+    "message": "Bip"
+  },
+  "specs.power": {
+    "message": "Électrique"
+  },
+  "specs.power.power": {
+    "message": "Alimentation"
+  },
+  "specs.power.power_output": {
+    "message": "Sortie d’alimentation"
+  },
+  "specs.power.powerSupply": {
+    "message": "Entrée CA de l’alimentation (SMPS)"
+  },
+  "specs.power.power_consumption": {
+    "message": "Consommation électrique"
+  },
+  "specs.power.switch_input_vih": {
+    "message": "Entrée interrupteur VIH"
+  },
+  "specs.power.alarm_input_vih": {
+    "message": "Entrée d’alarme VIH"
+  },
+  "specs.power.led_beep_input_vih": {
+    "message": "Entrée LED, bip VIH"
+  },
+  "specs.power.switch_input_vil": {
+    "message": "Entrée interrupteur VIL"
+  },
+  "specs.power.alarm_input_vil": {
+    "message": "Entrée d’alarme VIL"
+  },
+  "specs.power.led_beep_input_vil": {
+    "message": "Entrée LED, bip VIL"
+  },
+  "specs.power.switch_pullup": {
+    "message": "Résistance de pull-up de l’interrupteur"
+  },
+  "specs.power.led_beep_pullup": {
+    "message": "Résistance de pull-up de la LED et du bip"
+  },
+  "specs.power.wiegand_voh": {
+    "message": "Sortie Wiegand VOH"
+  },
+  "specs.power.wiegand_vol": {
+    "message": "Sortie Wiegand VOL"
+  },
+  "specs.power.wiegand_pullup": {
+    "message": "Résistance de pull-up de la sortie Wiegand"
+  },
+  "specs.power.relay": {
+    "message": "Relai"
+  },
+  "specs.power.poe12vout": {
+    "message": "PoE (sortie 12 V)"
+  },
+  "specs.power.poe_plus12vout": {
+    "message": "PoE+ (sortie 12V)"
+  },
+  "specs.size_weight": {
+    "message": "Dimensions et poids"
+  },
+  "specs.size_weight.size": {
+    "message": "Dimensions"
+  },
+  "specs.size_weight.weight": {
+    "message": "Poids"
+  },
+  "specs.size_weight.device": {
+    "message": "Equipement"
+  },
+  "specs.size_weight.bracket": {
+    "message": "Support"
+  },
+  "specs.size_weight.bracket.weight_include": {
+    "message": "(y compris les rondelles et les boulons)"
+  },
+  "specs.power_supply": {
+    "message": "Alimentation électrique"
+  },
+  "specs.power_supply.modelName": {
+    "message": "Nom du modèle"
+  },
+  "specs.power_supply.vendor": {
+    "message": "Fournisseur"
+  },
+  "specs.power_supply.input": {
+    "message": "Entrée"
+  },
+  "specs.power_supply.output": {
+    "message": "Sortie"
+  },
+  "specs.backup_battery": {
+    "message": "Batterie de secours"
+  },
+  "specs.backup_battery.modelName": {
+    "message": "Nom du modèle"
+  },
+  "specs.backup_battery.vendor": {
+    "message": "Fournisseur"
+  },
+  "specs.backup_battery.voltage": {
+    "message": "Tension"
+  },
+  "specs.backup_battery.capacity": {
+    "message": "Capacité"
+  },
+  "specs.general.extended_memory": {
+    "message": "Mémoire extensible"
+  },
+  "specs.camera": {
+    "message": "Caméra"
+  },
+  "specs.camera.image_sensor": {
+    "message": "Capteur d’image"
+  },
+  "specs.camera.lens": {
+    "message": "Objectif"
+  },
+  "specs.camera.fov": {
+    "message": "Champ de vision (FOV)"
+  },
+  "specs.camera.min_illumination": {
+    "message": "Éclairement minimal"
+  },
+  "specs.camera.zoom": {
+    "message": "Zoom et PTZ"
+  },
+  "specs.camera.ir_led": {
+    "message": "LED IR"
+  },
+  "specs.video_audio": {
+    "message": "Vidéo et audio"
+  },
+  "specs.video_audio.video_compression": {
+    "message": "Compression vidéo"
+  },
+  "specs.video_audio.wdr": {
+    "message": "Plage dynamique étendue (WDR)"
+  },
+  "specs.video_audio.audio": {
+    "message": "Audio"
+  },
+  "specs.interface.alarm": {
+    "message": "Alarme"
+  },
+  "specs.interface.audio": {
+    "message": "Audio"
+  },
+  "externalLinks.FaceStation2.desc": {
+    "message": "Terminal d'authentification faciale IP"
+  },
+  "externalLinks.BioStationL2.desc": {
+    "message": "Terminal d'empreintes digitales IP"
+  },
+  "externalLinks.BioLiteN2.desc": {
+    "message": "Terminal d'empreintes digitales IP pour extérieur"
+  },
+  "externalLinks.BioentryW2.desc": {
+    "message": "Dispositif d'empreintes digitales IP pour extérieur"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "1 document trouvé|{count} documents trouvés",
+    "description": "Pluralized label for \"{count} documents found\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "Résultats de recherche pour \"{query}\"",
+    "description": "The search page title for non-empty query"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "Recherche de documents en cours.",
+    "description": "The search page title for empty query"
+  },
+  "theme.SearchPage.inputPlaceholder": {
+    "message": "Saisissez votre recherche ici.",
+    "description": "The placeholder for search page input"
+  },
+  "theme.SearchPage.inputLabel": {
+    "message": "Chercher",
+    "description": "The ARIA label for search page input"
+  },
+  "theme.SearchPage.algoliaLabel": {
+    "message": "Recherche par Algolia",
+    "description": "The description label for Algolia mention"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "Aucun résultat",
+    "description": "The paragraph for empty search result"
+  },
+  "theme.SearchPage.fetchingNewResults": {
+    "message": "Récupération de nouveaux résultats...",
+    "description": "The paragraph for fetching new search results"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "Voir tous les {count} résultats"
+  },
+  "theme.SearchBar.label": {
+    "message": "Chercher",
+    "description": "The ARIA label and placeholder for search button"
+  },
+  "theme.SearchBar.product.label": {
+    "message": "Produits"
+  },
+  "theme.SearchBar.relatedDocs.title": {
+    "message": "Documents associés"
+  },
+  "theme.SearchModal.searchBox.resetButtonTitle": {
+    "message": "Effacer la requête",
+    "description": "The label and ARIA label for search box reset button"
+  },
+  "theme.SearchModal.searchBox.cancelButtonText": {
+    "message": "Annuler",
+    "description": "The label and ARIA label for search box cancel button"
+  },
+  "theme.SearchModal.startScreen.recentSearchesTitle": {
+    "message": "Récentes",
+    "description": "The title for recent searches"
+  },
+  "theme.SearchModal.startScreen.noRecentSearchesText": {
+    "message": "Aucune recherche récente",
+    "description": "The text when there are no recent searches"
+  },
+  "theme.SearchModal.startScreen.saveRecentSearchButtonTitle": {
+    "message": "Enregistrer cette recherche",
+    "description": "The title for save recent search button"
+  },
+  "theme.SearchModal.startScreen.removeRecentSearchButtonTitle": {
+    "message": "Supprimer cette recherche de l'historique",
+    "description": "The title for remove recent search button"
+  },
+  "theme.SearchModal.startScreen.favoriteSearchesTitle": {
+    "message": "Favoris",
+    "description": "The title for favorite searches"
+  },
+  "theme.SearchModal.startScreen.removeFavoriteSearchButtonTitle": {
+    "message": "Retirer cette recherche des favoris",
+    "description": "The title for remove favorite search button"
+  },
+  "theme.SearchModal.errorScreen.titleText": {
+    "message": "Impossible de récupérer les résultats",
+    "description": "The title for error screen"
+  },
+  "theme.SearchModal.errorScreen.helpText": {
+    "message": "Vous devriez vérifier votre connexion réseau.",
+    "description": "The help text for error screen"
+  },
+  "theme.SearchModal.footer.selectText": {
+    "message": "pour sélectionner",
+    "description": "The select text for footer"
+  },
+  "theme.SearchModal.footer.selectKeyAriaLabel": {
+    "message": "Touche Entrée",
+    "description": "The ARIA label for select key in footer"
+  },
+  "theme.SearchModal.footer.navigateText": {
+    "message": "pour naviguer",
+    "description": "The navigate text for footer"
+  },
+  "theme.SearchModal.footer.navigateUpKeyAriaLabel": {
+    "message": "Flèche vers le haut",
+    "description": "The ARIA label for navigate up key in footer"
+  },
+  "theme.SearchModal.footer.navigateDownKeyAriaLabel": {
+    "message": "Flèche vers le bas",
+    "description": "The ARIA label for navigate down key in footer"
+  },
+  "theme.SearchModal.footer.closeText": {
+    "message": "pour fermer",
+    "description": "The close text for footer"
+  },
+  "theme.SearchModal.footer.closeKeyAriaLabel": {
+    "message": "Touche Échap",
+    "description": "The ARIA label for close key in footer"
+  },
+  "theme.SearchModal.footer.searchByText": {
+    "message": "Rechercher par",
+    "description": "The 'Powered by' text for footer"
+  },
+  "theme.SearchModal.noResultsScreen.noResultsText": {
+    "message": "Aucun résultat pour",
+    "description": "The text when there are no results"
+  },
+  "theme.SearchModal.noResultsScreen.suggestedQueryText": {
+    "message": "Essayez de rechercher",
+    "description": "The text for suggested query"
+  },
+  "theme.SearchModal.noResultsScreen.reportMissingResultsText": {
+    "message": "Vous pensez que cette requête devrait renvoyer des résultats ?",
+    "description": "The text for reporting missing results"
+  },
+  "theme.SearchModal.noResultsScreen.reportMissingResultsLinkText": {
+    "message": "Faites-le-nous savoir.",
+    "description": "The link text for reporting missing results"
+  },
+  "theme.SearchModal.placeholder": {
+    "message": "Rechercher dans la documentation",
+    "description": "The placeholder of the input of the DocSearch pop-up modal"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "mode système",
+    "description": "The name for the system color mode"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Développer la liste déroulante",
+    "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Réduire la liste déroulante",
+    "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
+  },
+  "theme.mslogin.buttonText": {
+    "message": "🔑 Se connecter avec un compte Microsoft",
+    "description": "The text for the login button"
+  },
+  "theme.typedefstruct.fieldDetails": {
+    "message": "Détails du champ"
+  },
+  "theme.typedefstruct.availableValue": {
+    "message": "Valeurs disponibles"
+  },
+  "theme.typedefstruct.value": {
+    "message": "Valeur"
+  },
+  "theme.typedefstruct.description": {
+    "message": "Description"
+  },
+  "theme.typedefstruct.references": {
+    "message": "Références"
+  },
+  "theme.typedefstruct.relatedStructs": {
+    "message": "Structures associées"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(s’ouvre dans un nouvel onglet)",
+    "description": "The ARIA label for the external link icon"
+  },
+  "theme.SearchModal.searchBox.placeholderText": {
+    "message": "Rechercher dans la documentation",
+    "description": "The placeholder text for the main search input field"
+  },
+  "theme.SearchModal.searchBox.placeholderTextAskAi": {
+    "message": "Posez une autre question...",
+    "description": "The placeholder text when in AI question mode"
+  },
+  "theme.SearchModal.searchBox.placeholderTextAskAiStreaming": {
+    "message": "Réponse en cours...",
+    "description": "The placeholder text for search box when AI is streaming an answer"
+  },
+  "theme.SearchModal.searchBox.enterKeyHint": {
+    "message": "Chercher",
+    "description": "The hint for the search box enter key text"
+  },
+  "theme.SearchModal.searchBox.enterKeyHintAskAi": {
+    "message": "Entrée",
+    "description": "The hint for the Ask AI search box enter key text"
+  },
+  "theme.SearchModal.searchBox.searchInputLabel": {
+    "message": "Chercher",
+    "description": "The ARIA label for search input"
+  },
+  "theme.SearchModal.searchBox.backToKeywordSearchButtonText": {
+    "message": "Retour à la recherche par mot-clé",
+    "description": "The text for back to keyword search button"
+  },
+  "theme.SearchModal.searchBox.backToKeywordSearchButtonAriaLabel": {
+    "message": "Retour à la recherche par mot-clé",
+    "description": "The ARIA label for back to keyword search button"
+  },
+  "theme.SearchModal.startScreen.recentConversationsTitle": {
+    "message": "Conversations récentes",
+    "description": "The title for recent conversations"
+  },
+  "theme.SearchModal.startScreen.removeRecentConversationButtonTitle": {
+    "message": "Supprimer cette conversation de l’historique",
+    "description": "The title for remove recent conversation button"
+  },
+  "theme.SearchModal.resultsScreen.askAiPlaceholder": {
+    "message": "Demander à l’IA : ",
+    "description": "The placeholder text for Ask AI input"
+  },
+  "theme.SearchModal.askAiScreen.disclaimerText": {
+    "message": "Les réponses sont générées par l’IA, qui peut commettre des erreurs. Vérifiez les réponses.",
+    "description": "The disclaimer text for AI answers"
+  },
+  "theme.SearchModal.askAiScreen.relatedSourcesText": {
+    "message": "Sources associées",
+    "description": "The text for related sources"
+  },
+  "theme.SearchModal.askAiScreen.thinkingText": {
+    "message": "Réflexion...",
+    "description": "The text when AI is thinking"
+  },
+  "theme.SearchModal.askAiScreen.copyButtonText": {
+    "message": "Copier",
+    "description": "The text for copy button"
+  },
+  "theme.SearchModal.askAiScreen.copyButtonCopiedText": {
+    "message": "Copié !",
+    "description": "The text for copy button when copied"
+  },
+  "theme.SearchModal.askAiScreen.copyButtonTitle": {
+    "message": "Copier",
+    "description": "The title for copy button"
+  },
+  "theme.SearchModal.askAiScreen.likeButtonTitle": {
+    "message": "J’aime",
+    "description": "The title for like button"
+  },
+  "theme.SearchModal.askAiScreen.dislikeButtonTitle": {
+    "message": "Je n’aime pas",
+    "description": "The title for dislike button"
+  },
+  "theme.SearchModal.askAiScreen.thanksForFeedbackText": {
+    "message": "Merci pour votre retour !",
+    "description": "The text for thanks for feedback"
+  },
+  "theme.SearchModal.askAiScreen.preToolCallText": {
+    "message": "Recherche...",
+    "description": "The text before tool call"
+  },
+  "theme.SearchModal.askAiScreen.duringToolCallText": {
+    "message": "Recherche: ",
+    "description": "The text during tool call"
+  },
+  "theme.SearchModal.askAiScreen.afterToolCallText": {
+    "message": "Recherche de ",
+    "description": "The text after tool call"
+  },
+  "theme.SearchModal.footer.submitQuestionText": {
+    "message": "Envoyer la question",
+    "description": "The submit question text for footer"
+  },
+  "theme.SearchModal.footer.backToSearchText": {
+    "message": "Retour à la recherche",
+    "description": "The back to search text for footer"
+  },
+  "externalLinks.peripheral.dm20.desc": {
+    "message": "Module d’E/S de sécurité multi-portes"
+  },
+  "feedback.components.sendFeedback": {
+    "message": "Envoyer un retour"
+  },
+  "feedback.components.thanksForFeedback": {
+    "message": "Merci pour votre retour !"
+  },
+  "feedback.components.successSubtext": {
+    "message": "Votre retour est précieux pour améliorer la documentation."
+  },
+  "feedback.components.feedbackTitle": {
+    "message": "Cette page vous a-t-elle été utile ?"
+  },
+  "feedback.components.feedbackDescription": {
+    "message": "Votre retour est précieux pour améliorer la documentation."
+  },
+  "feedback.components.feedbackTypeGood": {
+    "message": "Utile."
+  },
+  "feedback.components.feedbackTypeBad": {
+    "message": "À améliorer."
+  },
+  "feedback.components.quickSubmitButton.onGoing": {
+    "message": "Envoi..."
+  },
+  "feedback.components.quickSubmitButton.idle": {
+    "message": "Envoi rapide (sans commentaire supplémentaire)"
+  },
+  "feedback.components.feedbackDetail": {
+    "message": "Veuillez fournir plus de détails sur votre retour."
+  },
+  "feedback.components.required": {
+    "message": "(Obligatoire)"
+  },
+  "feedback.components.optional": {
+    "message": "(Facultatif)"
+  },
+  "feedback.component.feedbackTextarea.negativePlaceholder": {
+    "message": "Veuillez fournir des informations détaillées sur les problèmes rencontrés dans la documentation afin que nous puissions les résoudre à votre satisfaction."
+  },
+  "feedback.component.feedbackTextarea.positivePlaceholder": {
+    "message": "N’hésitez pas à indiquer les points à améliorer ou à ajouter des commentaires."
+  },
+  "feedback.component.requiredNote": {
+    "message": "* Obligatoire"
+  },
+  "feedback.components.errorMessage": {
+    "message": "Une erreur s’est produite lors de l’envoi de vos commentaires. Veuillez réessayer plus tard."
+  },
+  "feedback.components.validationError": {
+    "message": "Veuillez fournir des commentaires détaillés sur les points à améliorer."
+  },
+  "feedback.component.feedbackCompletedMessage": {
+    "message": "Commentaires envoyés"
+  },
+  "feedback.component.cancelButton.label": {
+    "message": "Annuler la saisie des commentaires"
+  },
+  "feedback.component.privacyNote": {
+    "message": "Les commentaires envoyés sont utilisés uniquement pour améliorer la documentation<br/>et ne permettent pas de recueillir des informations permettant de vous identifier."
+  },
+  "externalLinks.XPassQ2.desc": {
+    "message": "Lecteur QR/RFID intelligent"
+  },
+  "externalLinks.dev.sdk.desc": {
+    "message": "Intégrez les fonctions principales des dispositifs d’empreintes digitales à des logiciels tiers"
+  },
+  "externalLinks.dev.xapi.desc": {
+    "message": "Documentation API vous permettant de visualiser toutes les API de BioStar X en un coup d’œil"
+  },
+  "externalLinks.dev.clueapi.desc": {
+    "message": "Documentation API permettant de consulter les API de CLUe en un coup d’œil"
+  },
+  "externalLinks.dev.2api.desc": {
+    "message": "Documentation API vous permettant de visualiser toutes les API de BioStar 2 en un coup d’œil"
+  },
+  "externalLinks.dev.gsdk.desc": {
+    "message": "Solution multiplateforme prenant en charge divers langages de programmation"
+  },
+  "externalLinks.dev.svpsdk.desc": {
+    "message": "Fonctions principales des appareils Suprema prises en charge par des logiciels tiers"
+  },
+  "externalLinks.dev.bsair.desc": {
+    "message": "Intégration transparente d’API avec les systèmes existants"
+  },
+  "externalLinks.apps.supremapass.desc": {
+    "message": "Identifiants mobiles BioStar Air"
+  },
+  "searchBox.refinementList.clearAll": {
+    "message": "Tout effacer"
+  },
+  "searchBox.recentList.clearButton": {
+    "message": "Effacer les recherches récentes"
+  },
+  "theme.docCardList.prefix.latest": {
+    "message": "Derniers"
+  },
+  "component.DocbreadcrumOption.print": {
+    "message": "Imprimer"
+  },
+  "component.DocbreadcrumOption.download": {
+    "message": "Téléchargement"
+  }
+}

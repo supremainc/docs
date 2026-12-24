@@ -1,0 +1,365 @@
+---
+id: integration-gallagher
+title: Intégration de Suprema avec Gallagher
+description: Guide d’enrôlement des utilisateurs et de gestion des appareils pour l’intégration de Suprema avec Gallagher, incluant l’empreinte digitale, le visage Visual Face, l’attribution de carte, le code QR et la configuration de carte à puce.
+keywords:
+  - Enrôlement des utilisateurs
+  - Carte à puce
+  - Code QR
+---
+
+1. Dans Cardholder Viewer, recherchez rest et cela chargera toutes les fenêtres.
+
+   <Image src='/img/integration/gallagher/suprema-integration-gallagher7.png' width={600} alone />
+
+   <Image src='/img/integration/gallagher/suprema-integration-gallagher8.png' width={800} alone />
+
+2. Tout d’abord, l’écran ci-dessous s’affiche, et vous devez **entrer** la clé API Gallagher, l’IP du serveur BioStar 2, le PORT du serveur BioStar 2, ainsi que le nom SYSTEM/HOST de l’adresse du middleware pour continuer.
+
+   :::info
+
+   Si vous exécutez le middleware sur un port spécifique sur deux serveurs différents avec des adresses IP particulières, veuillez vous reporter à : Configurer les règles entrantes pour le middleware.
+
+   :::
+
+   <Image src='/img/integration/gallagher/suprema-integration-gallagher9.png' alone />
+
+3. Sur l’écran License, **entrez** la clé de licence et le nom de projet **exact** que vous recevez de l’administrateur.
+
+   <Image src='/img/integration/gallagher/suprema-integration-gallagher10.png' alone />
+
+4. Sur l’écran de connexion, **entrez** les identifiants de Suprema BioStar 2.
+
+   :::info
+
+   Sur l’écran de connexion, si vous obtenez une **erreur** indiquant **LAN is disconnected or IP is changed for (IP Address)**. Veuillez vous reporter à : [Dépanner l’erreur de la page de connexion](troubleshooting#login-lan-disconnected-error).
+
+   :::
+
+   <Image src='/img/integration/gallagher/suprema-integration-gallagher11.png' width={800} alone />
+
+   Après avoir saisi les identifiants corrects, l’écran de synchronisation des utilisateurs ci-dessous s’ouvrira pour la synchronisation initiale.
+
+   <Image src='/img/integration/gallagher/suprema-integration-gallagher12.png' alone />
+
+   Après la synchronisation des utilisateurs, le bouton Close apparaîtra à l’écran ; **appuyez sur** le bouton Close pour continuer.
+
+   <Image src='/img/integration/gallagher/suprema-integration-gallagher13.png' alone />
+
+   Après la synchronisation des utilisateurs, l’écran de recherche d’utilisateurs apparaîtra.
+
+   <Image src='/img/integration/gallagher/suprema-integration-gallagher14.png' width={800} alone />
+
+5. **Recherchez** rest puis appuyez sur le bouton de recherche ; l’utilisateur recherché apparaîtra dans le tableau.
+
+   <Image src='/img/integration/gallagher/suprema-integration-gallagher15.png' width={800} alone />
+
+6. À présent, connectez le Mifare Encoder au système. **Appuyez** sur le bouton Assign Access, choisissez le groupe d’accès Suprema Access que nous avons créé, puis **appuyez** sur le bouton Save.
+
+   <Image src='/img/integration/gallagher/suprema-integration-gallagher16.png' width={800} alone />
+
+   <Image src='/img/integration/gallagher/suprema-integration-gallagher17.png' alone />
+
+7. Après avoir ajouté le groupe d’accès et connecté le Mifare Encoder, faites un **clic droit** sur Viewer Configuration et rechargez le Viewer.
+
+8. En plaçant la carte sur l’Encoder, le bouton Assign Card from the Encoder s’activera ; **appuyez** sur ce bouton pour attribuer la carte à l’utilisateur, puis **appuyez** sur le bouton **Save**. Ensuite, **appuyez** sur le bouton **Edit** dans le middleware.
+
+   :::info
+
+   Si vous souhaitez enrôler uniquement la biométrie, n’attribuez aucune carte à l’avance ; **appuyez** simplement sur le bouton Edit après avoir attribué la zone d’accès.
+
+   :::
+
+   <Image src='/img/integration/gallagher/suprema-integration-gallagher18.png' width={800} alone />
+
+   Vous pouvez attribuer plusieurs cartes à l’utilisateur ; lorsque vous attribuez la carte et **appuyez** sur le bouton Save, **appuyez** sur le **bouton Sync** vert : cela synchronisera toutes les données de cet utilisateur.
+
+   <Image src='/img/integration/gallagher/suprema-integration-gallagher19.png' width={800} alone />
+
+9. **Appuyez** sur le bouton Fingerprint ; le module d’empreinte digitale se chargera.
+
+   <Image src='/img/integration/gallagher/suprema-integration-gallagher20.png' width={800} alone />
+
+10. **Sélectionnez** l’appareil dans la liste.
+
+    <Image src='/img/integration/gallagher/suprema-integration-gallagher21.png' width={800} alone />
+
+11. Vous pouvez **sélectionner** la main gauche ou droite ; ensuite, vérifiez la qualité de l’empreinte digitale et **appuyez** sur le bouton Scan : la numérisation démarrera. Une fois la numérisation terminée, le bouton scan devient le bouton delete et l’empreinte digitale s’affiche à l’écran. Les données sont enregistrées automatiquement ; lorsque l’enregistrement des données réussit, l’empreinte digitale enregistrée est affichée en couleur.
+
+    <Image src='/img/integration/gallagher/suprema-integration-gallagher22.png' width={800} alone />
+
+12. Si vous souhaitez une image brute, **cochez** la case Raw Image, puis **scannez** le doigt.
+
+    <Image src='/img/integration/gallagher/suprema-integration-gallagher23.png' width={800} alone />
+
+13. Pour supprimer une seule empreinte digitale, **appuyez** sur le bouton **delete** ; une fenêtre contextuelle s’affiche ; puis **appuyez** sur le bouton **Yes**. Cela supprimera l’empreinte digitale concernée.
+
+    <Image src='/img/integration/gallagher/suprema-integration-gallagher24.png' width={800} alone />
+
+    Pour réinitialiser toutes les données d’empreintes digitales, **appuyez** sur le bouton **reset** ; une fenêtre contextuelle s’affiche ; puis **appuyez** sur Yes. Cela réinitialisera toutes les données d’empreintes digitales.
+
+14. Vous pouvez utiliser BioMini Plus 2 pour enrôler les données d’empreintes digitales des utilisateurs. Pour cela, connectez simplement l’appareil et vous le verrez dans la **section** fingerprint select device. **Sélectionnez** l’appareil et commencez l’enrôlement des données pour l’utilisateur.
+
+    <Image src='/img/integration/gallagher/suprema-integration-gallagher25.png' width={800} alone />
+
+15. Pour enrôler Visual Face, **appuyez** sur le bouton à côté de l’empreinte digitale ; cela chargera le module Visual Face.
+
+    <Image src='/img/integration/gallagher/suprema-integration-gallagher26.png' width={800} alone />
+
+    Il existe deux méthodes pour numériser Visual Face. Vous pouvez la téléverser ou numériser le visage pour l’enrôler.
+
+16. **Appuyez** sur l’icône **upload** ; une nouvelle fenêtre s’ouvre, puis vous pouvez choisir l’image à téléverser.
+
+    Si vous **appuyez** sur le bouton **scan**, cela activera l’appareil que vous avez sélectionné ; utilisez cet appareil sélectionné pour scanner votre visage. Les données seront enregistrées automatiquement après le téléversement ou la numérisation de Visual Face, puis un message de réussite s’affichera.
+
+    <Image src='/img/integration/gallagher/suprema-integration-gallagher27.png' width={800} alone />
+
+    :::info
+
+    - La taille de fichier image prise en charge va jusqu’à 2MB.
+
+    - Les formats de fichier image pris en charge sont JPG, JPEG et PNG.
+
+    - Si une erreur survient lors de la saisie de Visual Face avec une image de profil, veuillez utiliser une image plus nette.
+
+    :::
+
+17. Si vous souhaitez rescanner ou téléverser à nouveau les données, vous devez supprimer les anciennes données : **appuyez** sur le **bouton delete rouge** dans la fenêtre contextuelle puis **appuyez sur Yes** ; cela supprimera cette image.
+
+    <Image src='/img/integration/gallagher/suprema-integration-gallagher28.png' width={800} alone />
+
+18. Et si vous souhaitez réinitialiser toutes les données Visual Face, **appuyez** sur le bouton **reset** puis **appuyez** sur Yes ; cela réinitialisera toutes les données.
+
+    <Image src='/img/integration/gallagher/suprema-integration-gallagher29.png' width={800} alone />
+
+19. Si vous quittez puis recherchez à nouveau l’utilisateur, toutes les données enregistrées apparaîtront dans le tableau.
+
+    <Image src='/img/integration/gallagher/suprema-integration-gallagher30.png' width={800} alone />
+
+    Vous pouvez également rechercher l’utilisateur avec son id : **modifiez** la liste déroulante user name en user id, puis **recherchez** un utilisateur avec un id.
+
+## Enrôlez le Photo ID de l’utilisateur dans Command Centre pour le Face Template
+
+1. **Accédez** à Administration, **cliquez** sur Personal Data Field et **cliquez** sur New Personal Data Field.
+
+   <Image src='/img/integration/gallagher/enroll-template.png' width={600} alone />
+
+2. Dans la fenêtre contextuelle, **définissez** le nom sur Image, puis **cliquez** sur le bouton Close. Dans le champ Data Type, **sélectionnez** Image comme Data Type. Ne modifiez rien ici, puis assignez un Access Group en **appuyant** sur le bouton Add Access Group dans la section Access Group et en **sélectionnant** Suprema Access Zone. Après avoir **sélectionné** Access Zone, **appuyez** sur le bouton Add Selection pour le champ.
+
+   <Image src='/img/integration/gallagher/enroll-face-template1.png' alone />
+
+3. Après avoir assigné Access Zone, **appuyez** sur le bouton Save en bas.
+
+   <Image src='/img/integration/gallagher/enroll-face-template2.png' width={800} alone />
+
+4. Maintenant, **accédez à** Viewer Configuration et **cliquez** sur Click to configure pour Cardholder Images. Dans Cardholder Images Configuration, **choisissez** Selected PDFs, **sélectionnez** le champ Image et **cliquez** sur le bouton Close. Maintenant, **cliquez** sur le bouton Save en bas à gauche pour enregistrer les modifications. Maintenant, **cliquez avec le bouton droit** sur Viewer Configuration et rechargez le Viewer pour refléter les modifications.
+
+   <Image src='/img/integration/gallagher/enroll-face-template3.png' alone />
+
+5. Dans Cardholder Viewer, vous pouvez voir l’onglet Cardholder Images. Vous pouvez téléverser des images en **cliquant** sur l’icône jaune. Pour cela, nous devons attribuer une Access Zone à l’utilisateur. Après avoir téléversé l’image, **cliquez** sur le bouton Save.
+
+   <Image src='/img/integration/gallagher/enroll-face-template4.png' alone />
+
+6. Si vous souhaitez voir le message d’erreur rencontré par les utilisateurs lors de la mise à jour des informations utilisateur, vous le trouverez dans la section ErrorLog en **cliquant** sur cette icône. Une fenêtre contextuelle s’ouvrira et affichera différentes erreurs pour l’utilisateur.
+
+   <Image src='/img/integration/gallagher/enroll-face-template5.png' width={800} alone />
+
+7. Comme sur l’image ci-dessous, nous avons une erreur pour un utilisateur. Ici, **Type** définit le type d’erreur, **Status** Un-solved signifie que l’erreur n’est pas encore résolue pour l’utilisateur et Solved indique que l’erreur est résolue pour l’utilisateur. La première zone rouge indique le nom de l’utilisateur et l’autre zone rouge indique l’ID utilisateur.
+
+   <Image src='/img/integration/gallagher/enroll-face-template6.png' alone />
+
+8. L’image ci-dessous montre la situation après avoir modifié l’image de l’utilisateur depuis le Gallagher Command Center : nous obtenons l’erreur lors de l’enrôlement du visage de l’utilisateur, et après un enrôlement réussi, la couleur du message d’erreur change également et **Status** change aussi.
+
+   <Image src='/img/integration/gallagher/enroll-face-template7.png' alone />
+
+9. Si vous souhaitez modifier les paramètres sur l’appareil, **cliquez** sur le bouton **settings**, puis vous verrez les écrans ci-dessous :
+
+   <Image src='/img/integration/gallagher/enroll-face-template8.png' width={800} alone />
+
+## Enrôlez l’adresse e-mail de l’utilisateur dans le Command Center pour le QR Code {#enroll-email-qr-code}
+
+1. **Accédez** à Administration, **cliquez** sur Personal Data Field et **cliquez** sur New Personal Data Field.
+
+   <Image src='/img/integration/gallagher/enroll-template.png' width={600} alone />
+
+2. Dans la fenêtre contextuelle, **définissez** le nom sur Email et **cliquez** sur le bouton Close. Dans le champ Data Type, **sélectionnez** Email comme Data Type et **cochez** la case Unique Value. Ne changez rien ici et attribuez l’Access Group en **cliquant** sur le bouton Add Access Group dans la section Access Group et en **sélectionnant** Suprema Access Zone. Après avoir **sélectionné** Access Zone, **cliquez** sur le bouton Add Selection pour le champ.
+
+   :::info
+
+   Veuillez utiliser les mêmes termes que ceux mentionnés pour les champs.
+
+   :::
+
+   <Image src='/img/integration/gallagher/enroll-email-qr1.png' alone />
+
+3. Après avoir assigné Access Zone, **appuyez** sur le bouton Save en bas.
+
+   <Image src='/img/integration/gallagher/enroll-email-qr2.png' width={800} alone />
+
+4. Maintenant, **accédez à** Viewer Configuration et **cliquez** sur Click to configure pour Cardholder Details. Dans Cardholder Details Configuration, **choisissez** Selected PDFs, **sélectionnez** le champ Email et **cliquez** sur le bouton Close. Maintenant, **cliquez** sur le bouton Save en bas à gauche pour enregistrer les modifications. Cliquez avec le bouton droit sur Viewer Configuration et **cliquez** sur reload viewer.
+
+   <Image src='/img/integration/gallagher/enroll-email-qr3.png' alone />
+
+5. Pour attribuer le QR Code, accédez au profil utilisateur dans le middleware et **cliquez** sur l’icône QR. Comme indiqué ci-dessous, le bouton Add QR est **désactivé** et une note indique que l’e-mail de l’utilisateur n’a pas été attribué dans Gallagher.
+
+   <Image src='/img/integration/gallagher/enroll-email-qr4.png' width={800} alone />
+
+   :::info
+
+   - Pour configurer les paramètres SMTP - [Configure SMTP for QR Code](configuration#email-config-qr-code).
+
+   - Pour configurer l’adresse e-mail dans Gallagher, [email configuration in Gallagher](#enroll-email-qr-code).
+
+   - Configurez le type de carte QR dans Gallagher - [Create QR Code card Type](configuration#create-another-card-type).
+
+   :::
+
+6. Pour attribuer une adresse e-mail à un utilisateur, dans le Command Center, accédez aux informations de l’utilisateur et saisissez son e-mail dans le champ e-mail de Cardholder Details, puis **cliquez** sur le bouton Save.
+
+   <Image src='/img/integration/gallagher/enroll-email-qr5.png' alone />
+
+7. Dans le profil utilisateur du middleware, **appuyez** sur le bouton Sync, et l’adresse e-mail sera automatiquement attribuée au profil utilisateur dans BioStar 2. Le bouton Email sera désormais activé et la note sera supprimée.
+
+   <Image src='/img/integration/gallagher/enroll-email-qr6.png' width={800} alone />
+
+8. Maintenant, **appuyez** sur le bouton Add QR Code dans la section QR du profil utilisateur ; cela ajoutera le code QR à Gallagher et à BioStar 2 et **enverra** le code QR à l’adresse e-mail que nous avons attribuée ci-dessus !
+
+   <Image src='/img/integration/gallagher/enroll-email-qr7.png' width={800} alone />
+
+   Une fois le code Qr ajouté, vous pouvez actualiser les données en **appuyant** sur le bouton sync.
+
+   <Image src='/img/integration/gallagher/enroll-email-qr8.png' width={800} alone />
+
+9. Vous devez **appuyer** sur le bouton Sync pour synchroniser les appareils ; vous pouvez voir ici tous les appareils connectés et sélectionner n’importe quel appareil connecté pour afficher les paramètres de l’appareil.
+
+   <Image src='/img/integration/gallagher/enroll-email-qr9.png' width={800} alone />
+
+10. L’image ci-dessous indique les paramètres OSDP de l’appareil.
+
+    <Image src='/img/integration/gallagher/enroll-email-qr10.png' width={800} alone />
+
+11. Les images ci-dessous concernent le paramétrage Wiegand de l’appareil.
+
+    <Image src='/img/integration/gallagher/enroll-email-qr11.png' width={800} alone />
+
+    <Image src='/img/integration/gallagher/enroll-email-qr12.png' width={800} alone />
+
+12. L’image ci-dessus correspond donc au mode administrateur, où vous pouvez choisir les modes selon vos besoins. Comme vous pouvez le voir dans l’image ci-dessous, en **appuyant** sur le bouton +, vous pouvez sélectionner différents utilisateurs dans la liste déroulante.
+
+    <Image src='/img/integration/gallagher/enroll-email-qr13.png' width={800} alone />
+
+13. Après avoir **sélectionné** l’utilisateur, l’affichage peut ressembler à l’image ci-dessous ; vous pouvez supprimer l’utilisateur de la liste en **cliquant** sur le bouton Delete.
+
+    <Image src='/img/integration/gallagher/enroll-email-qr14.png' width={800} alone />
+
+14. Il s’agit du mode de déclenchement et d’action pour le mode de sortie de l’appareil. Vous pouvez le configurer en **appuyant** sur le bouton +.
+
+    <Image src='/img/integration/gallagher/enroll-email-qr15.png' width={800} alone />
+
+## Sélection de la carte par défaut
+
+1. Vous pouvez sélectionner la carte par défaut en **appuyant** sur le bouton d’option correspondant à l’utilisateur.
+
+   <Image src='/img/integration/gallagher/default-card-selection1.png' width={800} alone />
+
+2. Vous pouvez **définir** l’expiration du porteur de carte en définissant la date d’expiration de la carte par défaut.
+
+   <Image src='/img/integration/gallagher/default-card-selection2.png' width={800} alone />
+
+   :::info
+
+   Si vous avez apporté des modifications aux informations du porteur de carte depuis le Command Centre. Vous devez ouvrir le même utilisateur dans l’intégration Suprema avec le middleware, puis appuyer sur le bouton Sync.
+
+   :::
+
+## Carte à puce (AOC/TOC)
+
+:::info
+
+Vous devez disposer de BioStar 2 version 2.9.4 ou supérieure pour utiliser la fonctionnalité de carte à puce.
+
+:::
+
+1. Si vous souhaitez utiliser l’option Smart Card (AOC/TOC), accédez à Settings sur l’appareil, **appuyez** sur le bouton **settings**, puis dans Device Management **sélectionnez** l’appareil que vous souhaitez configurer et **sélectionnez** l’option Smart Card.
+
+   <Image src='/img/integration/gallagher/smart-card1.png' width={800} alone />
+
+2. Maintenant, **activez** le bouton bascule Smart Card et effectuez les réglages suivants comme sur l’écran ci-dessous.
+
+   <Image src='/img/integration/gallagher/smart-card2.png' width={800} alone />
+
+3. Après avoir modifié tous les paramètres, **appuyez** sur le bouton Apply. Ensuite, **appuyez** sur le bouton Exit Settings en bas à gauche pour quitter l’onglet des paramètres.
+
+   <Image src='/img/integration/gallagher/smart-card3.png' width={800} alone />
+
+4. Recherchez maintenant l’utilisateur sur l’écran de recherche d’utilisateurs auquel vous souhaitez appliquer la carte à puce, puis **appuyez** sur le bouton Edit pour afficher les détails de l’utilisateur.
+
+   <Image src='/img/integration/gallagher/smart-card4.png' width={800} alone />
+
+5. Pour attribuer la carte à puce, vous devez attribuer une carte depuis l’encodeur de Gallagher, dans l’onglet Cardholder cards du porteur de carte.
+
+   <Image src='/img/integration/gallagher/smart-card5.png' alone />
+
+6. Après avoir appuyé sur le bouton, vous pouvez voir le numéro de carte ; vous devez maintenant **appuyer** sur Save dans Gallagher et vous pourrez voir la carte nouvellement attribuée.
+
+   <Image src='/img/integration/gallagher/smart-card6.png' alone />
+
+7. Dans le tableau des détails de l’utilisateur, **accédez** à la section Card, puis **appuyez** sur le bouton Use AOC pour attribuer une carte à puce à l’utilisateur.
+
+   :::info
+
+   Pour attribuer une Smart Card (AOC) à l’utilisateur, celui-ci doit disposer de données biométriques.
+
+   :::
+
+   <Image src='/img/integration/gallagher/smart-card7.png' width={800} alone />
+
+8. À présent, **sélectionnez** l’appareil que vous souhaitez utiliser pour l’AOC et **utilisez** le même numéro pour l’ID de carte que celui obtenu lors de l’attribution depuis l’encodeur. **Sélectionnez** le modèle de visage et **choisissez une** image dans l’onglet Visual Face. **Appuyez** sur le bouton write smart card.
+
+   <Image src='/img/integration/gallagher/smart-card8.png' width={800} alone />
+
+9. Vous devez maintenant **scanner** la même carte sur l’appareil sélectionné afin d’attribuer la carte à l’utilisateur. Si vous ne scannez pas la même carte, vous obtiendrez un message d’erreur ; sinon, le système écrira la carte pour l’utilisateur et effacera toutes les informations biométriques de l’utilisateur.
+
+   :::info
+
+   Vous ne pouvez attribuer qu’une seule donnée biométrique à la Smart Card (AOC) pour l’utilisateur.
+
+   :::
+
+10. Pour attribuer la carte à puce avec une empreinte digitale, l’utilisateur doit disposer d’une empreinte digitale ; il est possible d’attribuer jusqu’à 2 empreintes digitales par carte. Dans la section Card de l’utilisateur, **appuyez** sur le bouton Use AOC et sélectionnez l’appareil ; **utilisez** le même numéro pour l’ID de carte que celui obtenu lors de l’attribution d’une carte depuis l’encodeur. **Sélectionnez** les empreintes digitales que vous souhaitez utiliser pour la carte à puce. **Appuyez** sur le bouton write smart card.
+
+    <Image src='/img/integration/gallagher/smart-card9.png' width={800} alone />
+
+11. Vous devez maintenant **scanner** la même carte sur l’appareil sélectionné afin d’attribuer la carte à l’utilisateur. Si vous ne scannez pas la même carte, vous obtiendrez un message d’erreur ; sinon, le système écrira la carte pour l’utilisateur et effacera toutes les informations biométriques de l’utilisateur.
+
+## Carte HID ICLASS
+
+1. Si vous souhaitez utiliser l’option de carte HID ICLASS, accédez à settings sur l’appareil, **appuyez** sur le bouton **settings**, puis, dans Device Management, **sélectionnez** l’appareil que vous souhaitez configurer et **sélectionnez** l’option Wiegand Settings ; faites ensuite défiler vers le bas et recherchez Wiegand settings.
+
+   <Image src='/img/integration/gallagher/hid-iclass-card1.png' width={800} alone />
+
+2. Activez maintenant l’option Wiegand Settings, puis **sélectionnez** ICLASS AND HID PROX Options. Le format Wiegand doit être identique à celui sélectionné par défaut dans la liste déroulante. **Appuyez** sur le bouton Apply pour enregistrer les modifications.
+
+   :::info
+
+   Pour utiliser la carte Wiegand, les utilisateurs doivent disposer d’au moins une donnée biométrique.
+
+   :::
+
+   <Image src='/img/integration/gallagher/hid-iclass-card2.png' width={800} alone />
+
+3. Pour utiliser la fonctionnalité, vous devez attribuer la carte à l’utilisateur. Accédez à Gallagher Command Centre, appuyez sur le bouton assign card, **sélectionnez** HID Seos Corporate, **saisissez** le numéro, **appuyez sur** le bouton OK, puis **appuyez** sur Save.
+
+   <Image src='/img/integration/gallagher/hid-iclass-card3.png' alone />
+
+## Carte QR Code
+
+Si vous souhaitez utiliser l’option de carte QR Code, accédez à settings en **appuyant** sur le bouton **settings**, puis, dans Device Management, **sélectionnez** l’appareil que vous souhaitez configurer. Ensuite, **sélectionnez** l’option QR Code Settings et **activez** use of QR/Barcode through the camera dans les paramètres de l’option camera. **Appuyez** sur le bouton Apply pour enregistrer les modifications.
+
+<Image src='/img/integration/gallagher/qr-code-card.png' width={800} alone />
+
+## Licensed devices
+
+Si vous souhaitez vérifier les appareils associés à la **licence**, vous devez aller dans **Admin Management** sous **settings**, puis **cliquer** sur Licensed devices, et ensuite **appuyer sur** le bouton sync. La liste la plus récente des appareils associés à votre licence s’affichera.
+
+<Image src='/img/integration/gallagher/licensed-devices.png' alone />

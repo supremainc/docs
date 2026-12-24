@@ -1,0 +1,73 @@
+---
+id: multi-building-presence-muster
+title: Configuration de Presence Engine et des muster points pour les sites multi-bâtiments
+description: Découvrez comment configurer une perimeter zone et des muster points par bâtiment sur un site BioStar Air multi-bâtiments, et comment choisir la portée du Roll Call pour chaque urgence.
+---
+
+BioStar Air utilise le **Presence Engine** pour déterminer quels utilisateurs sont actuellement sur site. Le **Roll Call** utilise ensuite ces informations de présence, ainsi que les muster points configurés, pour déterminer qui doit être inclus dans une évacuation et où les personnes doivent se présenter.
+
+Pour les sites multi-bâtiments, il est important de configurer correctement la **perimeter zone** et les muster points, car ils répondent à des besoins différents.
+
+## 1. Configurer la zone périmétrique
+
+La perimeter zone définit quels utilisateurs sont considérés comme On Site. Les utilisateurs qui entrent par une porte de périmètre configurée sont considérés comme On Site jusqu’à ce qu’ils sortent par une porte de périmètre.
+
+Lors d’un Roll Call, seuls les utilisateurs actuellement considérés comme On Site sont inclus par défaut. Ces utilisateurs peuvent également recevoir une notification via l’application Suprema Pass leur demandant de se présenter à leur muster point attribué.
+
+Pour un site comprenant plusieurs bâtiments, la perimeter zone doit généralement inclure les portes d’entrée et de sortie qui représentent les transitions entre hors site et sur site, pour l’ensemble des bâtiments inclus dans le site.
+
+La perimeter zone répond à la question : **Qui est actuellement sur site ?**
+
+## 2. Configurer les points de rassemblement
+
+Les muster points déterminent comment les utilisateurs On Site sont organisés pendant une évacuation. 
+
+Chaque muster point peut inclure :
+
+* Dispositifs
+
+* Groupes d’utilisateurs
+
+* Administrateurs
+
+Pour un site multi-bâtiments, créez un muster point distinct pour chaque bâtiment ou groupe d’évacuation. 
+
+Par exemple :
+
+* Bâtiment A → Muster point du bâtiment A
+
+* Bâtiment B → Muster point du bâtiment B
+
+* Bâtiment C → Muster point du bâtiment C
+
+Assignez les groupes d’utilisateurs, les administrateurs et les dispositifs de muster à chaque muster point.
+
+Le muster point répond à la question : **Qui doit se présenter où pendant ce Roll Call ?**
+
+## 3. Sélectionner la portée du Roll Call
+
+Lors du lancement d’un Roll Call, un administrateur peut sélectionner soit l’ensemble du site, soit des muster points spécifiques.
+
+* Si l’ensemble du site est sélectionné, le Roll Call couvre tous les utilisateurs actuellement considérés comme On Site.
+
+* Si seuls des points de rassemblement spécifiques sont sélectionnés, le Roll Call est limité aux utilisateurs On Site affectés aux groupes d’utilisateurs de ces points de rassemblement, ainsi qu’aux administrateurs qui leur sont affectés.
+
+Par exemple, si une urgence n’affecte que le bâtiment B, l’administrateur peut démarrer un Roll Call pour le point de rassemblement du bâtiment B plutôt que de lancer un Roll Call à l’échelle du site.
+
+## Configuration recommandée pour les sites multi-bâtiments
+
+Pour un campus multi-bâtiments typique :
+
+* Configurez une zone périmétrique couvrant les points d’entrée et de sortie externes du site.
+
+* Créez un point de rassemblement distinct pour chaque bâtiment ou groupe d’évacuation.
+
+* Assignez les groupes d’utilisateurs, les administrateurs et les dispositifs de muster à chaque muster point.
+
+* Démarrez soit un Roll Call à l’échelle du site, soit un Roll Call pour des points de rassemblement sélectionnés, selon l’étendue de l’urgence.
+
+En résumé :
+
+* **Zone périmétrique** = **Qui est actuellement On Site ?**
+
+* **Point de rassemblement** = **Qui doit se présenter où pendant le Roll Call ?**

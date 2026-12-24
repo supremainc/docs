@@ -1,0 +1,472 @@
+---
+id: settings
+title: Paramétrage
+description: Fournit des instructions sur la manière de définir les configurations du système et de l’appareil.
+keywords:
+  - Ecran
+  - Sons Personnalisés
+  - Réseau
+  - Equipement
+---
+
+Fournit des instructions sur la manière de définir les configurations du système et de l’appareil.
+
+## Affichage et son
+
+Vous pouvez modifier les paramètres d’affichage et de son de l’appareil.
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_366' product='dev' /> puis appuyez sur **OK**.
+
+   <Image src='/img/device/bs2a-displaysound.png' />
+
+3. Sélectionnez l’élément souhaité, puis appuyez sur <IcFw />/<IcBw /> pour modifier les paramètres.
+
+   * <Cmd sid='ui_364' product='dev' />: Vous pouvez choisir les éléments à afficher en arrière-plan de l’écran d’accueil.
+
+   * <Cmd sid='ui_227' product='dev' />: Vous pouvez sélectionner la langue qui sera affichée à l’écran.
+
+   * <Cmd sid='ui_284' product='dev' />: Définissez si vous souhaitez utiliser un message privé, qui s’affichera à l’écran lorsque l’utilisateur s’authentifie. Le paramètre <Cmd sid='ui_284' product='dev' /> peut être configuré à l’aide du BioStar Device SDK. S’il n’est pas défini, aucun message ne s’affiche lorsque l’authentification réussit, même si <Cmd sid='ui_284' product='dev' /> est activé sur l’appareil.
+
+   * <Cmd sid='ui_184' product='dev' />: Définissez si vous souhaitez utiliser un message privé, qui s’affichera à l’écran lorsque l’utilisateur s’authentifie. <Cmd sid='ui_184' product='dev' /> peut être configuré à l’aide de l’API BioStar X. S’il n’est pas défini, aucun message ne s’affiche lorsque l’authentification réussit, même si <Cmd sid='ui_184' product='dev' /> est activé sur l’appareil.
+
+   * <Cmd sid='ui_148' product='dev' />: Définissez la durée (sec) avant l’extinction du rétroéclairage de l’écran.
+
+   * <Cmd sid='ui_131' product='dev' />: Définissez le délai (sec) avant que l’écran du menu ne disparaisse automatiquement. Si aucun bouton n’est actionné pendant la durée définie, l’écran revient à l’écran d’accueil.
+
+   * <Cmd sid='ui_135' product='dev' />: Définissez le délai (sec) avant qu’un message de fin de configuration ou un message de notification ne disparaisse automatiquement.
+
+   * <Cmd sid='ui_251' product='dev' />: Vous pouvez utiliser le guidage vocal à la place des sons de notification.
+
+   * <Cmd sid='ui_153' product='dev' />: Réglez le volume.
+
+4. Appuyez sur **OK** pour enregistrer les paramètres.
+
+:::info
+
+Pour plus d’informations sur le BioStar Device SDK, consultez la [page BioStar Device SDK](https://kb.supremainc.com/bs2sdk/doku.php) sur la base de connaissances Suprema.
+
+:::
+
+## Equipement
+
+### Date et heure {/* #date-time */}
+
+Vous pouvez définir la date et l’heure. Définissez correctement la date et l’heure afin de collecter des données de journalisation précises.
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_280' product='dev' /> → <Cmd sid='ui_098' product='dev' /> puis appuyez sur **OK**.
+
+   <Image src='/img/device/bs2a-datetime.png' />
+
+3. Sélectionnez l’élément souhaité, puis appuyez sur <IcFw />/<IcBw /> pour modifier les paramètres.
+
+   * <Cmd sid='ui_096' product='dev' /> : Vous pouvez vérifier la date actuelle. Pour les modifier manuellement, désactivez <Cmd sid='ui_208' product='dev' />.
+
+   * <Cmd sid='ui_207' product='dev' /> : Vous pouvez vérifier l’heure actuelle. Pour les modifier manuellement, désactivez <Cmd sid='ui_208' product='dev' />.
+
+   * <Cmd sid='ui_358' product='dev' /> : Définissez le fuseau horaire du lieu actuel.
+
+   * <Cmd sid='ui_208' product='dev' /> : Synchronisez l’heure avec le serveur. Si vous souhaitez synchroniser l’heure avec le serveur, activez <Cmd sid='ui_208' product='dev' />.
+
+   * <Cmd sid='ui_097' product='dev' /> : Vous pouvez définir le format de date. Vous pouvez sélectionner <Cmd sid='ui_062' product='dev' />, <Cmd sid='ui_033' product='dev' /> et <Cmd sid='ui_009' product='dev' />.
+
+   * <Cmd sid='ui_209' product='dev' /> : Vous pouvez définir le format de l’heure. Vous pouvez sélectionner <Cmd sid='ui_238' product='dev' /> et <Cmd sid='ui_005' product='dev' />.
+
+4. Appuyez sur **OK** pour enregistrer les paramètres.
+
+:::info
+
+Vous pouvez saisir la date et l’heure en appuyant sur les touches numériques. Vous pouvez supprimer la valeur saisie avec le bouton <IcFw /> et saisir le séparateur avec le bouton <IcBw />.
+
+:::
+
+### Mémoire USB
+
+Connectez une clé USB pour importer les informations utilisateur vers l’appareil, ou exporter les journaux et les informations utilisateur depuis l’appareil. Vous pouvez également mettre à jour le firmware.
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_280' product='dev' /> → <Cmd sid='ui_061' product='dev' /> puis appuyez sur **OK**.
+
+   <Image src='/img/device/bs2a-usb.png' />
+
+3. Sélectionnez l’élément souhaité pour continuer.
+
+   * <Cmd sid='ui_100' product='dev' />: Sélectionnez les informations que vous souhaitez exporter vers la clé USB connectée. Sélectionnez l’élément puis appuyez sur **OK**.
+
+   * <Cmd sid='ui_063' product='dev' />: Importez les informations utilisateur depuis la clé USB connectée. Sélectionnez l’élément puis appuyez sur **OK**.
+
+   * <Cmd sid='ui_353' product='dev' /> : Si le fichier du micrologiciel est enregistré sur la mémoire USB connectée, vous pouvez appuyer sur **OK** pour mettre à jour le micrologiciel.
+
+:::caution
+
+Ne débranchez pas l’alimentation pendant la mise à jour du firmware de l’appareil. L’appareil peut ne pas fonctionner correctement.
+
+:::
+
+### Redémarrer l’appareil
+
+L’utilisateur peut redémarrer l’appareil.
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_280' product='dev' /> → <Cmd sid='ui_286' product='dev' /> puis appuyez sur **OK**.
+
+   <Image src='/img/device/bs2a-restart.png' />
+
+3. Appuyez sur **OK** pour redémarrer l’appareil. Appuyez sur **ESC** pour revenir à l’écran précédent.
+
+### Réinitialisation
+
+Les paramètres de l’appareil, les paramètres réseau et les niveaux d’opérateur seront réinitialisés.
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_280' product='dev' /> → <Cmd sid='ui_317' product='dev' /> puis appuyez sur **OK**.
+
+   <Image src='/img/device/bs2a-restore-default.png' />
+
+3. Sélectionnez l’élément souhaité pour continuer.
+
+   * <Cmd sid='ui_304' product='dev' /> : Initialise tous les paramètres enregistrés sur l’appareil. Appuyez sur **OK** pour initialiser tous les paramètres de l’appareil. Appuyez sur **ESC** pour revenir à l’écran précédent.
+
+   * <Cmd sid='ui_104' product='dev' /> : Initialise tous les paramètres à l’exception des paramètres réseau. Appuyez sur **OK** pour initialiser tous les paramètres, à l’exception des paramètres réseau. Appuyez sur **ESC** pour revenir à l’écran précédent.
+
+   * <Cmd sid='ui_072' product='dev' /> : Supprime toutes les informations enregistrées dans l’appareil ainsi que le certificat racine, et rétablit les paramètres par défaut.
+
+   * <Cmd sid='ui_121' product='dev' /> : Supprime le certificat racine enregistré dans l’appareil.
+
+4. L’exécution de <Cmd sid='ui_317' product='dev' /> redémarrera l’appareil.
+
+:::info
+
+* Lors de la réinitialisation, le niveau d’opérateur sera également réinitialisé. Après la réinitialisation, veillez à définir à nouveau le niveau d’opérateur.
+
+* Le paramètre de langue ne changera pas après la réinitialisation.
+
+* Le menu <Cmd sid='ui_072' product='dev' /> peut être utilisé lorsque le certificat racine est enregistré sur l’appareil.
+
+* Le menu <Cmd sid='ui_121' product='dev' /> ne peut être utilisé que lorsque le certificat racine est enregistré sur l’appareil et qu’un administrateur a été désigné.
+
+:::
+
+### Administrateur principal <Badge only>Produits orientés CE</Badge>
+
+Vous pouvez modifier la méthode d’authentification du Master Admin.
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_280' product='dev' /> → <Cmd sid='ui_128' product='dev' />.
+
+3. Configurez les méthodes d’authentification souhaitées.
+
+   <div className='grid-container'>
+
+   <Image src='/img/device/bs2a-master-admin.png' />
+
+   <Image src='/img/device/bs2a-master-admin-edit.png' />
+
+   </div>
+
+:::info
+
+* Vous devez enrôler au moins deux types d’identifiants.
+
+* Cette fonctionnalité est disponible uniquement sur les nouveaux appareils exécutant le micrologiciel v1.2.0 ou une version ultérieure.
+
+:::
+
+### Authentification à deux facteurs de l’administrateur <Badge only>Produits destinés au marché CE</Badge> {/* #admin-2-step-authentication */}
+
+Un produit CE dont le firmware a été mis à niveau ne fournit pas les paramètres <Cmd sid="ui_128" product='dev' />, mais vous pouvez utiliser l’option <Cmd sid="ui_073" product='dev' /> pour renforcer les privilèges de l’administrateur général et améliorer la sécurité de l’appareil.
+
+:::info
+
+* <Cmd sid="ui_073" product='dev' /> ne peut être activé que si tous les administrateurs enrôlés disposent d’au moins deux types d’identifiants.
+
+  * Le PIN ne peut pas être utilisé comme identifiant autonome ; la combinaison ID + PIN n’est donc pas prise en charge.
+
+* Après la mise à niveau du firmware, l’appareil ne peut pas être rétrogradé vers une version inférieure.
+
+:::
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_280' product='dev' /> → <Cmd sid='ui_073' product='dev' />.
+
+   <Image src='/img/device/bs2a-administrator-two-step-auth.png' />
+
+:::info
+
+S’il n’y a pas deux types d’identifiants enrôlés pour tous les administrateurs, l’activation échoue et un message d’erreur s’affiche.
+
+Enrôlez deux types d’identifiants pour tous les administrateurs, puis réessayez.
+
+* Le PIN ne peut pas être utilisé comme identifiant autonome ; la combinaison ID + PIN n’est donc pas prise en charge.
+
+<Image src='/img/device/bs2a-master-admin-error-message.png' />
+
+:::
+
+:::caution
+
+Si vous activez <Cmd sid='ui_073' product='dev' /> et réduisez les types d’identifiants de tous les administrateurs à moins de deux, vous ne pourrez pas accéder au menu administrateur lorsque BioStar X ou BioStar 2 n’est pas disponible. Par conséquent, vous devez être particulièrement prudent lors de la suppression des identifiants d’administrateur.
+
+:::
+
+### Réglementaire
+
+Vous pouvez vérifier les certifications réglementaires et les marques de conformité sur le produit.
+
+* CE / FCC / KC / UKCA / RCM
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_280' product='dev' /> → <Cmd sid='ui_076' product='dev' /> puis appuyez sur **OK**. Vous pouvez vérifier les certifications réglementaires.
+
+   <Image src='/img/device/bs2a-regulatory.png' />
+
+### Licence de logiciel open source {/* #license */}
+
+Vous pouvez consulter la licence sur le produit.
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_280' product='dev' /> → <Cmd sid='ui_239' product='dev' /> puis appuyez sur **OK**. Vous pouvez consulter la licence.
+
+   <Image src='/img/device/bs2a-open-license.png' />
+
+### Autres paramètres
+
+#### Heure d’été
+
+Vous pouvez utiliser l’appareil en appliquant l’heure d’été. Définissez correctement les heures de début et de fin.
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_280' product='dev' /> → <Cmd sid='ui_090' product='dev' /> → <Cmd sid='ui_270' product='dev' /> puis appuyez sur **OK**.
+
+3. Sélectionnez <Cmd sid='ui_271' product='dev' /> puis appuyez sur **OK**.
+
+   <Image src='/img/device/bs2a-add-dst.png' />
+
+4. Sélectionnez l’élément souhaité, puis appuyez sur <IcFw />/<IcBw /> pour modifier les paramètres.
+
+   * <Cmd sid='ui_253' product='dev' /> : Définit le nom de l’heure d’été.
+
+   * <Cmd sid='ui_217' product='dev' /> / <Cmd sid='ui_218' product='dev' /> / <Cmd sid='ui_216' product='dev' /> / <Cmd sid='ui_215' product='dev' /> : Définissez les détails du début de l’heure d’été.
+
+   * <Cmd sid='ui_094' product='dev' /> / <Cmd sid='ui_095' product='dev' /> / <Cmd sid='ui_093' product='dev' /> / <Cmd sid='ui_092' product='dev' />: Définissez les détails relatifs à la fin de l’heure d’été.
+
+5. Appuyez sur **OK** pour enregistrer les paramètres.
+
+#### Type d’ID utilisateur
+
+Sélectionnez le type d’ID utilisateur à enregistrer sur l’appareil.
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_280' product='dev' /> → <Cmd sid='ui_090' product='dev' /> → <Cmd sid='ui_168' product='dev' /> puis appuyez sur **OK**.
+
+   <Image src='/img/device/bs2a-userid.png' />
+
+3. Appuyez sur <IcFw />/<IcBw /> pour modifier les paramètres.
+
+   * <Cmd sid='ui_200' product='dev' />: Vous pouvez saisir un ID utilisateur composé uniquement de chiffres.
+
+   * <Cmd sid='ui_237' product='dev' />: Vous pouvez saisir un ID utilisateur à l’aide de caractères alphanumériques et de certains symboles `_` `-`.
+
+4. Appuyez sur **OK** pour enregistrer les paramètres.
+
+#### Relai
+
+Vous pouvez définir les ports d’entrée de <Cmd sid='ui_144' product='dev' /> et <Cmd sid='ui_015' product='dev' /> sur l’appareil. Utile en mode autonome.
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_280' product='dev' /> → <Cmd sid='ui_090' product='dev' /> → <Cmd sid='ui_122' product='dev' /> puis appuyez sur **OK**.
+
+   <Image src='/img/device/bs2a-relay.png' />
+
+3. Appuyez sur <IcFw />/<IcBw /> pour modifier les paramètres.
+
+   * <Cmd sid='ui_122' product='dev' /> : Vous pouvez activer ou désactiver le relais. L’activation des paramètres du relais vous permet de configurer <Cmd sid='ui_144' product='dev' /> et <Cmd sid='ui_015' product='dev' />.
+
+   * <Cmd sid='ui_144' product='dev' /> : Définissez la durée pendant laquelle la porte reste ouverte après l’authentification d’un utilisateur standard.
+
+   * <Cmd sid='ui_015' product='dev' /> : Sélectionnez le port d’entrée connecté au bouton de sortie.
+
+   * <Cmd sid='ui_274' product='dev' /> : Sélectionnez le type d’interrupteur (<Cmd sid='ui_036' product='dev' /> ou <Cmd sid='ui_035' product='dev' />) pour le port d’entrée du bouton de sortie.
+
+4. Appuyez sur **OK** pour enregistrer les paramètres.
+
+#### Tamper Sécurisé
+
+Vous pouvez définir si vous souhaitez utiliser la fonction anti-sabotage. Lorsque l’anti-sabotage est activé, vous pouvez configurer la suppression de tous les utilisateurs, de tous les journaux et de la clé de sécurité.
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_280' product='dev' /> → <Cmd sid='ui_090' product='dev' /> → <Cmd sid='ui_150' product='dev' />, puis appuyez sur **OK**.
+
+   <Image src='/img/device/bs2a-secure-tamper.png' />
+
+3. Pour le configurer afin qu’il supprime tous les utilisateurs, les journaux et les clés sécurisées lorsqu’un événement de sabotage se produit, appuyez sur <IcFw />/<IcBw /> et définissez <Cmd sid='ui_161' product='dev' />.
+
+4. Appuyez sur **OK** pour enregistrer les paramètres.
+
+#### Informations sur l’appareil
+
+Vous pouvez consulter le nom du modèle, l’ID de l’appareil, le numéro de série, la version de l’appareil et du firmware, le noyau et l’adresse MAC.
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_280' product='dev' /> → <Cmd sid='ui_090' product='dev' /> → <Cmd sid='ui_289' product='dev' />, puis appuyez sur **OK**. Vous pouvez afficher les informations pour <Cmd sid='ui_136' product='dev' />, <Cmd sid='ui_282' product='dev' />, <Cmd sid='ui_210' product='dev' />, <Cmd sid='ui_019' product='dev' />, <Cmd sid='ui_017' product='dev' />, <Cmd sid='ui_332' product='dev' />, <Cmd sid='ui_031' product='dev' /> et <Cmd sid='ui_142' product='dev' />.
+
+   <Image src='/img/device/bs2a-info.png' />
+
+   :::info
+
+   <Cmd sid='ui_142' product='dev' /> est disponible uniquement sur le modèle BS2A-OAPWB.
+
+   :::
+
+#### Informations sur la mémoire
+
+Affichez l’état d’utilisation de la mémoire.
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_280' product='dev' /> → <Cmd sid='ui_090' product='dev' /> → <Cmd sid='ui_134' product='dev' />, puis appuyez sur **OK**. Vous pouvez afficher l’état d’utilisation de la mémoire de l’appareil.
+
+   <Image src='/img/device/bs2a-memory.png' />
+
+## Réseau
+
+Vous pouvez modifier les paramètres de communication des appareils, comme l’Ethernet, le serveur et la communication série.
+
+### TCP/IP
+
+#### Ethernet
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_344' product='dev' /> → <Cmd sid='ui_059' product='dev' />, puis appuyez sur **OK**.
+
+3. Appuyez sur <IcFw /> / <IcBw /> dans <Cmd sid='ui_309' product='dev' /> et sélectionnez <Cmd sid='ui_252' product='dev' />.
+
+   <Image src='/img/device/bs2a-network-ethernet.png' />
+
+4. Modifiez l’élément souhaité.
+
+   * <Cmd sid='ui_355' product='dev' />: Vous pouvez définir les ports de l’appareil.
+
+   * <Cmd sid='ui_012' product='dev' />: Définissez s’il faut utiliser le DHCP. Si le paramètre DHCP est désactivé, l’utilisateur peut modifier <Cmd sid='ui_029' product='dev' />, <Cmd sid='ui_068' product='dev' /> et <Cmd sid='ui_192' product='dev' />.
+
+   * <Cmd sid='ui_014' product='dev' />: Vous pouvez définir l’adresse DNS.
+
+   * <Cmd sid='ui_029' product='dev' />: Vous pouvez vérifier l’adresse IP de l’appareil. Pour modifier, désactivez le paramètre DHCP.
+
+   * <Cmd sid='ui_068' product='dev' />: Vous pouvez vérifier la passerelle de l’appareil. Pour modifier, désactivez le paramètre DHCP.
+
+   * <Cmd sid='ui_192' product='dev' />: Vous pouvez vérifier le masque de sous-réseau de l’appareil. Pour modifier, désactivez le paramètre DHCP.
+
+5. Appuyez sur **OK** pour enregistrer les paramètres.
+
+:::info
+
+* <Cmd sid='ui_252' product='dev' /> ne peut pas être utilisé avec <Cmd sid='ui_141' product='dev' />.
+
+* <Cmd sid='ui_029' product='dev' />, <Cmd sid='ui_068' product='dev' />, <Cmd sid='ui_192' product='dev' /> peuvent être saisis à l’aide des touches numériques. Vous pouvez supprimer la valeur saisie avec le bouton <IcFw /> et saisir le séparateur avec le bouton <IcBw />.
+
+:::
+
+#### LAN sans fil {/* #wireless */}
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_344' product='dev' /> → <Cmd sid='ui_059' product='dev' />, puis appuyez sur **OK**.
+
+3. Appuyez sur <IcFw /> / <IcBw /> dans <Cmd sid='ui_309' product='dev' /> et sélectionnez <Cmd sid='ui_141' product='dev' />.
+
+   <Image src='/img/device/bs2a-network-wifi.png' />
+
+4. Modifiez l’élément souhaité.
+
+   * <Cmd sid='ui_007' product='dev' />: Sélectionnez l’AP auquel vous souhaitez vous connecter.
+
+   * <Cmd sid='ui_221' product='dev' />: La méthode de chiffrement configurée sur l’AP est affichée.
+
+   * <Cmd sid='ui_220' product='dev' />: Saisissez le mot de passe d’accès de l’AP.
+
+   * <Cmd sid='ui_355' product='dev' />: Vous pouvez définir les ports de l’appareil.
+
+   * <Cmd sid='ui_012' product='dev' />: Définissez s’il faut utiliser le DHCP. Si le paramètre DHCP est désactivé, l’utilisateur peut modifier <Cmd sid='ui_029' product='dev' />, <Cmd sid='ui_068' product='dev' /> et <Cmd sid='ui_192' product='dev' />.
+
+   * <Cmd sid='ui_014' product='dev' />: Vous pouvez définir l’adresse DNS.
+
+   * <Cmd sid='ui_029' product='dev' />: Vous pouvez vérifier l’adresse IP de l’appareil. Pour modifier, désactivez le paramètre DHCP.
+
+   * <Cmd sid='ui_068' product='dev' />: Vous pouvez vérifier la passerelle de l’appareil. Pour modifier, désactivez le paramètre DHCP.
+
+   * <Cmd sid='ui_192' product='dev' />: Vous pouvez vérifier le masque de sous-réseau de l’appareil. Pour modifier, désactivez le paramètre DHCP.
+
+5. Appuyez sur **OK** pour enregistrer les paramètres.
+
+:::info
+
+* <Cmd sid='ui_141' product='dev' /> est uniquement disponible pour le modèle BS2A-OAPWB.
+
+* <Cmd sid='ui_141' product='dev' /> ne peut pas être utilisé avec <Cmd sid='ui_252' product='dev' />.
+
+* <Cmd sid='ui_029' product='dev' />, <Cmd sid='ui_068' product='dev' />, <Cmd sid='ui_192' product='dev' /> peuvent être saisis à l’aide des touches numériques. Vous pouvez supprimer la valeur saisie avec le bouton <IcFw /> et saisir le séparateur avec le bouton <IcBw />.
+
+* Pour se connecter à <Cmd sid='ui_141' product='dev' />, un routeur sans fil est requis. Pour l’installation et la configuration du routeur sans fil, reportez-vous au manuel d’utilisation du routeur sans fil.
+
+:::
+
+### Serveur
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_344' product='dev' /> → <Cmd sid='ui_180' product='dev' />, puis appuyez sur **OK**.
+
+   <Image src='/img/device/bs2a-network-server.png' />
+
+3. Appuyez sur <IcFw />/<IcBw /> pour modifier les paramètres.
+
+   * <Cmd sid='ui_234' product='dev' />: La sélection de <Cmd sid='ui_281' product='dev' /> enverra un signal de connexion directement à un serveur avec les informations saisies sur l’appareil. Lorsque le paramètre <Cmd sid='ui_281' product='dev' /> est activé, l’utilisateur peut saisir <Cmd sid='ui_183' product='dev' />, <Cmd sid='ui_182' product='dev' />, <Cmd sid='ui_189' product='dev' />.
+
+   * <Cmd sid='ui_183' product='dev' />: Vous pouvez saisir <Cmd sid='ui_183' product='dev' /> à la place de <Cmd sid='ui_182' product='dev' />.
+
+   * <Cmd sid='ui_182' product='dev' />: Saisissez l’adresse IP du PC sur lequel BioStar X est installé.
+
+   * <Cmd sid='ui_189' product='dev' />: Saisissez le port du PC sur lequel BioStar X est installé.
+
+4. Appuyez sur **OK** pour enregistrer les paramètres.
+
+:::info
+
+<Cmd sid='ui_182' product='dev' />, <Cmd sid='ui_189' product='dev' /> peuvent être saisis à l’aide des touches numériques. Vous pouvez supprimer la valeur saisie avec le bouton <IcFw /> et saisir le séparateur avec le bouton <IcBw />.
+
+:::
+
+### RS-485
+
+1. Appuyez sur <Image src='/img/common/ico-menu1.svg' ico alone /> et authentifiez-vous avec les identifiants d’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_344' product='dev' /> → <Cmd sid='ui_049' product='dev' />, puis appuyez sur **OK**.
+
+   <Image src='/img/device/bs2a-network-serial.png' />
+
+3. Sélectionnez l’élément souhaité, puis appuyez sur <IcFw />/<IcBw /> pour modifier les paramètres.
+
+   * <Cmd sid='ui_112' product='dev' />: Vous pouvez sélectionner le mode de fonctionnement RS-485.
+
+   * <Cmd sid='ui_345' product='dev' />: Vous pouvez sélectionner les performances de communication souhaitées.
+
+   * <Cmd sid='ui_257' product='dev' />: Lors de l’utilisation de <Cmd sid='ui_269' product='dev' />, sélectionnez l’option permettant d’afficher à l’écran les résultats d’authentification des contrôleurs ou appareils de 3e partie. Disponible lorsque <Cmd sid='ui_112' product='dev' /> est défini sur <Cmd sid='ui_088' product='dev' /> ou <Cmd sid='ui_205' product='dev' />.
+
+4. Appuyez sur **OK** pour enregistrer les paramètres.

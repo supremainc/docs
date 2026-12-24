@@ -1,0 +1,113 @@
+---
+id: migration-face
+title: Migration des Visages
+description: Mettez à niveau les visages enregistrés dans une version antérieure de BioStar X vers le dernier algorithme afin d’améliorer les performances de reconnaissance.
+keywords:
+  - Visage visuel
+  - Migration
+  - Reconnaissance faciale
+---
+
+Mettez à niveau les visages enregistrés dans une version antérieure de **BioStar X** vers le dernier algorithme afin d’améliorer les performances de reconnaissance. Le protocole a été amélioré pour n’envoyer que les modèles, sans les images de visage, lors de la synchronisation des utilisateurs, ce qui réduit considérablement le temps de synchronisation et évite les problèmes liés à la confidentialité.
+
+## Avant de commencer
+
+Avant d’exécuter la fonctionnalité de migration des visages, vérifiez les éléments suivants.
+
+:::note
+
+**Qu’est-ce que la migration des visages ?**
+
+Cette fonctionnalité génère deux types de modèles de visage à partir des images utilisateur déjà stockées sur le serveur BioStar X. Pour synchroniser les visages uniquement sous forme de modèles lors de la synchronisation des utilisateurs, exécutez <Cmd sid='team.menu.faceMigration' />.
+
+:::
+
+### Appareils et versions de firmware pris en charge
+
+Pour la liste des appareils pouvant synchroniser les visages sous forme de modèles, consultez la liste ci-dessous.
+
+* BioStation 3 Max firmware v1.0.0 ou version ultérieure
+
+* BioEntry W3 firmware v1.0.0 ou version ultérieure
+
+* BioStation 3 firmware v1.3.1 ou version ultérieure
+
+* FaceStation F2 firmware v2.2.0 ou version ultérieure
+
+<details>
+
+<summary>**Avis : prise en charge du firmware FaceStation F2 v1.x.x abandonnée**</summary>
+
+**BioStar X** a optimisé les performances de synchronisation en n’envoyant que les modèles lors de la synchronisation du visage d’un utilisateur vers un appareil. Par conséquent, la prise en charge du firmware FaceStation F2 v1.x.x, qui ne peut extraire les modèles que sur l’appareil, est abandonnée. Si vous utilisez actuellement le firmware FaceStation F2 v1.x.x, mettez à niveau vers le dernier firmware pour utiliser **BioStar X** avec FaceStation F2.
+
+Téléchargez le dernier firmware depuis le [Suprema Download Center](https://download.supremainc.com/).
+
+</details>
+
+### Remarques sur les types de modèles de visage
+
+BioStation 3 Max, BioEntry W3 et BioStation 3 utilisent un type de modèle facial différent de celui de FaceStation F2.
+
+* **Type NPU** : BioStation 3 Max, BioEntry W3, BioStation 3
+
+* **Type GPU** : FaceStation F2
+
+:::note
+
+* **Temps de synchronisation entre des appareils ayant des types de modèles faciaux différents**
+
+  Avant d’exécuter <Cmd sid='team.menu.faceMigration' />, si vous ajoutez BioStation 3 Max, BioEntry W3 ou BioStation 3 à un environnement composé uniquement de FaceStation F2 et que vous synchronisez, le type de modèle change. Les modèles de type NPU sont extraits des images ; cela peut donc prendre beaucoup de temps en fonction du nombre de visages enregistrés sur le serveur.
+
+* **Recommandé : enrôler les visages dans BioStar X**
+
+  Si vous enrôlez un visage sur un appareil dont l’option **Store Face Image** est désactivée, seul le modèle est synchronisé dans **BioStar X** ; le visage ne peut donc pas être synchronisé sur des appareils utilisant un type de modèle facial différent. Par conséquent, nous recommandons d’enrôler les visages dans **BioStar X**.
+
+:::
+
+### Remarques relatives aux appareils
+
+Le fichier de données utilisateur exporté depuis **BioStar X** ne contient que des modèles sans images ; vous ne pouvez donc pas importer le fichier de données utilisateur dans FaceStation F2 et BioStation 3 avec un firmware antérieur.
+
+Par conséquent, FaceStation F2 et BioStation 3 ne peuvent exporter des fichiers de données qu’avec les versions de firmware suivantes ou ultérieures.
+
+* FaceStation F2 firmware v2.2.0 ou version ultérieure
+
+* BioStation 3 firmware v1.3.1 ou version ultérieure
+
+:::caution
+
+Si vous utilisez FaceStation F2 ou BioStation 3, envisagez de passer à la dernière version du firmware. Téléchargez le dernier firmware depuis le [Suprema Download Center](https://download.supremainc.com/).
+
+:::
+
+## Exécuter la migration des visages
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.user' />.
+
+2. Sélectionnez <IcMoreW/> dans le coin supérieur droit de l’écran, puis cliquez sur <Cmd sid='team.menu.faceMigration' />.
+
+   <Image src='/img/biostarx-user-face-migration.png' />
+
+3. Vérifiez le contenu de la fenêtre contextuelle d’avertissement, puis cliquez sur <Cmd sid='common.button.continue' />.
+
+   <Image src='/img/biostarx-user-face-migration-warning.png' width='60%' />
+
+Exécutez la migration des visages. Lorsque la migration des visages est terminée, une fenêtre contextuelle s’affiche et indique le nombre total de visages ainsi que le nombre de réussites et d’échecs.
+
+* Une fois la migration réussie, synchronisez les informations utilisateur avec l’appareil afin d’appliquer les modifications. Pour plus d’informations sur la façon de transférer les informations utilisateur vers l’appareil, consultez <DocLink docId='platform/biostar_x/transfer-user-info-to-device' />.
+
+* Si la migration des visages échoue, vous pouvez télécharger la liste des utilisateurs pour lesquels la migration a échoué au format CSV. Pour supprimer tous les visages dont la migration a échoué, cliquez sur <Cmd sid='common.delete' />.
+
+:::info
+
+* Seul le compte administrateur avec l’ID utilisateur **1** peut utiliser cette fonctionnalité.
+
+* Ne quittez pas la page actuelle pendant la migration.
+
+* Selon l’utilisateur, des images de visage enrôlées plus grandes peuvent nécessiter plus de temps pour générer des modèles.
+
+* Pour environ 1 000 visages, le processus prend environ 18 minutes, mais cela peut varier selon les performances du serveur.
+
+* Pour plus d’informations sur la façon de stocker uniquement le modèle, sans enregistrer l’image faciale de l’utilisateur sur le serveur, consultez <DocLink docId='platform/biostar_x/settings-server-server#storevisualfaceimage' />.
+
+:::

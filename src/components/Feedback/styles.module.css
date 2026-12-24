@@ -29,7 +29,7 @@
   cursor: pointer;
 }
 
-html[lang="es-419"] .feedbackTrigger {
+html[lang="es-419"] .feedbackTrigger, html[lang="fr-FR"] .feedbackTrigger {
   position: relative;
   top: -1px;
 }

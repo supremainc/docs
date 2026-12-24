@@ -1,0 +1,87 @@
+---
+id: settings-device-usb-agent
+title: Configurer l’agent USB
+description: Découvrez comment utiliser un dispositif d’enrôlement d’empreintes digitales USB et un dispositif d’enrôlement de cartes lors de l’accès à BioStar X depuis un PC client.
+---
+
+Prend en charge les dispositifs d’enrôlement d’empreintes digitales USB, les dispositifs d’enrôlement de cartes et les scanners d’identité lorsque vous accédez à **BioStar X** depuis un PC client. Pour ce faire, installez l’agent de périphérique USB. Découvrez comment installer et configurer l’agent de périphérique USB.
+
+## Appareils pris en charge
+
+Les périphériques suivants peuvent être utilisés après l’installation de l’agent de périphérique USB.
+
+* Scanners d’empreintes digitales USB : BioMini, BioMini Plus 2, BioMini Slim 2
+
+* Lecteur de cartes USB : DUALi DE-620
+
+* Scanner d’identité DESKO
+
+:::info
+
+Les scanners d’identité DESKO sont pris en charge dans BioStar X version 1.0.3 ou ultérieure.
+
+:::
+
+## Installer l’agent de périphérique USB {/* #install-usb-agent */}
+
+Pour utiliser des dispositifs d’enrôlement d’empreintes digitales USB, des dispositifs d’enrôlement de cartes et des scanners d’identité lors de l’accès à **BioStar X** depuis un PC client, installez l’agent de périphérique USB.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.usbAgent' /> dans la barre latérale gauche.
+
+3. Cliquez sur <Cmd sid='button.download' product='2' /> dans la section <Cmd sid='settings.usgAgent.lable' product='2' />.
+
+   <Image src='/img/biostarx-setting-device-usb-agent-download.png' />
+
+4. Exécutez le fichier téléchargé et suivez les instructions à l’écran pour terminer l’installation.
+
+:::info
+
+Si **User Account Control** est activé sous Windows, l’agent USB ne peut pas démarrer automatiquement. Désactivez User Account Control ou exécutez l’agent directement avec des privilèges d’administrateur.
+
+:::
+
+## Définir l’ordre des octets pour le périphérique de carte USB {/* #usb-card-device-byte-order */}
+
+Vous pouvez définir l’ordre des octets pour le périphérique de carte USB.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.usbAgent' /> dans la barre latérale gauche.
+
+3. Dans la section <Cmd sid='settings.usbAgent.byteOrder.title' product='2' />, définissez l’option <Cmd sid='settings.usbAgent.byteOrder' product='2' />.
+
+   <Image src='/img/biostarx-setting-device-usb-byte-order.png' />
+
+   * <Cmd>MSB</Cmd> : traite les données de carte de l’octet de poids fort à l’octet de poids faible et stocke le numéro de série de la carte (CSN) séquentiellement de gauche à droite.
+
+   * <Cmd>LSB</Cmd>: Traite les données de la carte de l’octet de poids faible à l’octet de poids fort et enregistre le numéro de série de la carte (CSN).
+
+4. Une fois tous les paramètres configurés, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+:::info
+
+L’option <Cmd sid='settings.usbAgent.byteOrder' product='2' /> s’applique uniquement aux cartes CSN.
+
+:::
+
+## Définir le port de l’USB Agent
+
+Définissez le port utilisé par l’USB Agent.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.usbAgent' /> dans la barre latérale gauche.
+
+3. Dans la section <Cmd sid='settings.usbAgent.port.title' product='2' />, saisissez le numéro de port dans le champ de saisie <Cmd sid='settings.usbAgent.port' product='2' />.
+
+   <Image src='/img/biostarx-setting-device-usb-agent-port.png' />
+
+4. Une fois tous les paramètres configurés, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+:::info
+
+L’USB Agent s’exécute sur chaque PC client, et le paramètre du numéro de port permet au serveur de communiquer via ce port.
+
+:::

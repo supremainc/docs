@@ -1,0 +1,172 @@
+---
+id: view-system-logs
+title: Afficher les journaux système
+description: Afficher les journaux de la caméra par catégorie, niveau et acteur, les exporter au format CSV ou télécharger les journaux de l’appareil.
+---
+
+Consultez et gérez les journaux relatifs à l’accès utilisateur de la caméra, aux événements, à l’analyse IA et aux opérations système. Dans l’interface web, filtrez les journaux par catégorie, niveau et acteur. Exportez les journaux au format CSV ou téléchargez les journaux chiffrés de l’appareil pour une analyse détaillée.
+
+Consultez les journaux dans les situations suivantes.
+
+* Pour vérifier qui a accédé à la caméra et quand
+
+* Pour suivre quand un événement spécifique s'est produit
+
+* Pour vérifier les principales opérations du système, telles que le démarrage et le redémarrage
+
+* Pour examiner les enregistrements d'accès pour la surveillance de la sécurité
+
+* Pour collecter les journaux système afin de résoudre les problèmes
+
+* Lorsque vous devez distinguer les actions exécutées par un administrateur ou un opérateur des actions exécutées automatiquement par la caméra
+
+:::info
+
+* Les journaux sont conservés automatiquement en fonction de la taille de la mémoire de l'appareil.
+
+* Chaque type de journal est conservé pendant environ 1 mois.
+
+* Lorsque la mémoire est pleine, les journaux les plus anciens sont supprimés automatiquement.
+
+* Seuls les administrateurs et les opérateurs disposant de l’autorisation de lecture/écriture peuvent utiliser le menu <Cmd sid='system_logs' product='cam' />. Cependant, seuls les administrateurs peuvent consulter les journaux <Cmd sid='system' product='cam' />.
+
+:::
+
+## Afficher les journaux
+
+1. Cliquez sur le menu <Cmd sid='system' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='system_logs' product='cam' /> dans la barre latérale gauche. Afficher tous les journaux.
+
+   <ProdImg src='/img/cam-server/cam-webserver-system-log.png' />
+
+3. Sélectionnez des critères dans <Cmd sid='all_logs' product='cam' />, <Cmd sid='all_levels' product='cam' />, <Cmd sid='all_types' product='cam' /> et <Cmd sid='all_actors' product='cam' /> en haut à gauche de la liste des journaux. Utilisez-les pour filtrer les journaux par catégorie, niveau, type et acteur.
+
+   <ProdImg src='/img/cam-server/cam-webserver-system-log-filter.png' className='none' />
+
+4. Cliquez sur <IcSearch title='Search' /> en haut de la liste des journaux pour filtrer les journaux en fonction des critères sélectionnés.
+
+:::info
+
+* Pour afficher les journaux sur une période donnée, cliquez dans les champs de saisie de date et d'heure. Lorsque le calendrier et le sélecteur d'heure s'affichent, sélectionnez la date et l'heure de début souhaitées. Définissez la date et l'heure de fin de la même manière.
+
+  <ProdImg src='/img/cam-server/cam-webserver-system-log-date.png' width='40%' />
+
+* Faites défiler la liste vers le bas pour la rafraîchir et continuer à afficher des journaux plus anciens.
+
+* Pour plus d'informations sur les types de journaux, voir <DocLink docId='device/vionyx_webserver/system-log-type' />.
+
+:::
+
+### Types de journaux
+
+Les journaux sont classés comme suit.
+
+* <Cmd sid='ai_analysis' product='cam' /> : Enregistrements d'événements liés à l'analyse IA.
+
+* <Cmd sid='access' product='cam' />: Consultez les enregistrements liés à l’accès des utilisateurs et aux comptes, tels que la connexion, la déconnexion et la création de compte.
+
+* <Cmd sid='event' product='cam' /> : Enregistrements des occurrences d'événements, des envois de Webhook et des exécutions de règles.
+
+* <Cmd sid='system' product='cam' /> : Enregistrements des opérations du système, telles que le démarrage, le redémarrage et l'initialisation. Ce journal est **consultable uniquement par les administrateurs**.
+
+:::info
+
+Sélectionnez <Cmd sid='log_category_download' product='cam' /> pour télécharger le fichier journal chiffré de l'appareil. Pour plus d'informations, voir <DocLink inner='#downloadDeviceLogs' />.
+
+:::
+
+### Niveaux de journaux
+
+Les journaux sont classés selon les niveaux suivants.
+
+* <Cmd sid='log_level_info' product='cam' /> : Affichez les journaux de messages d’information générale.
+
+* <Cmd sid='log_level_warning' product='cam' /> : Affichez les journaux de messages d’avertissement.
+
+* <Cmd sid='log_level_error' product='cam' /> : Affichez les journaux de messages d’erreur.
+
+### Acteurs {/* #logActors */}
+
+L’entité qui génère un journal est appelée un acteur. Les acteurs sont classés comme suit.
+
+* <Cmd sid='actor_type_user' product='cam' />: Un administrateur ou un opérateur qui exécute des tâches directement dans l’interface web.
+
+* <Cmd sid='actor_system' product='cam' />: Une caméra qui exécute automatiquement des tâches en fonction de règles d’IA et de planifications.
+
+## Exporter les journaux
+
+Téléchargez les journaux au format CSV pour une analyse externe ou un archivage.
+
+1. Cliquez sur le menu <Cmd sid='system' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='system_logs' product='cam' /> dans la barre latérale gauche.
+
+3. Sélectionnez, dans <Cmd sid='all_logs' product='cam' />, <Cmd sid='all_levels' product='cam' />, <Cmd sid='all_types' product='cam' /> et <Cmd sid='all_actors' product='cam' /> en haut à gauche de la liste des journaux, les critères des journaux à exporter. Définissez une période de recherche pour exporter les journaux sur une plage horaire spécifique. Le fichier CSV reflète les critères et la période sélectionnés.
+
+4. Cliquez sur <Cmd sid='csv_export' product='cam' /> en haut à droite de l’écran.
+
+5. Lorsque la fenêtre contextuelle <Cmd sid='csv_export' product='cam' /> s’affiche, sélectionnez la langue d’exportation.
+
+   <ProdImg src='/img/cam-server/cam-webserver-system-log-export.png' />
+
+6. Cliquez sur <Cmd sid='ok' product='cam' />.
+
+Téléchargez la liste des journaux sous forme de fichier CSV.
+
+:::info
+
+* Format du nom de fichier CSV : `system-logs-YYYYMMDD_HHMMSS.csv`. 
+
+  > Exemple : *system-logs-20240326_153000.csv*
+
+* Le fichier est enregistré dans le dossier de téléchargement par défaut du navigateur ou dans un emplacement sélectionné par l’utilisateur.
+
+:::
+
+## Conservation et gestion des journaux
+
+### Suppression automatique des journaux
+
+Lorsque la mémoire de la caméra est pleine, les journaux les plus anciens sont automatiquement supprimés.
+
+<div className='table-fixed'>
+
+| **Catégorie de journal** | **Période de conservation** |
+| --- | --- |
+| <Cmd sid='ai_analysis' product='cam' /> | Environ un mois |
+| <Cmd sid='access' product='cam' /> | Environ un mois |
+| <Cmd sid='event' product='cam' /> | Environ un mois |
+| <Cmd sid='system' product='cam' /> | Environ un mois |
+
+</div>
+
+### Comment conserver les journaux importants
+
+Pour conserver les journaux importants à long terme, suivez les étapes suivantes :
+
+* Exportez régulièrement les journaux au format CSV.
+
+* Stockez les fichiers exportés sur un stockage externe (NAS, stockage cloud, etc.).
+
+* Indiquez la date d’exportation et la période des journaux dans le fichier.
+
+## Téléchargement des journaux de l’appareil {/* #downloadDeviceLogs */}
+
+Téléchargez les fichiers de journaux stockés sur l’appareil sous forme chiffrée. Les journaux de l’appareil sont des fichiers journaux détaillés qui contiennent tous les événements et les enregistrements d’exploitation générés par le système de la caméra. Le fichier est chiffré afin de le sécuriser et de pouvoir le fournir à <Support /> si nécessaire pour le dépannage.
+
+1. Cliquez sur le menu <Cmd sid='system' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='system_logs' product='cam' /> dans la barre latérale gauche.
+
+3. Sélectionnez <Cmd sid='log_category_download' product='cam' /> dans <Cmd sid='all_logs' product='cam' /> en haut à gauche de la liste des journaux.
+
+   <ProdImg src='/img/cam-server/cam-webserver-system-log-download-device-log.png' />
+
+4. Pour télécharger les journaux d’un acteur spécifique, sélectionnez un acteur dans <Cmd sid='all_actors' product='cam' />. Si aucun acteur n’est sélectionné, le système télécharge les journaux pour tous les acteurs. Pour plus d’informations sur les acteurs, consultez <DocLink inner='#logActors' />.
+
+5. Cliquez sur <Cmd sid='log_category_download' product='cam' /> en haut à droite de la liste des journaux.
+
+Téléchargez localement le fichier journal de l’appareil. Le nom du fichier utilise le format `device_logs_{device-serial-number}_YYYYMMDDTHHMMSS.zip.enc`.
+
+> Exemple : *device_logs_1234567890_20240326T153000.zip.enc*

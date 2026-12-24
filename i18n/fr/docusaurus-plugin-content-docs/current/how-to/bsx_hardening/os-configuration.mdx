@@ -1,0 +1,263 @@
+---
+id: os-configuration
+title: Configuration du système d’exploitation
+description: Décrit comment renforcer l’environnement Windows Server avant de déployer BioStar X. Couvre la sélection d’une version LTS, l’application des correctifs de sécurité, la suppression des fonctionnalités inutiles, l’activation du chiffrement BitLocker et la configuration des politiques d’authentification.
+---
+
+La sécurisation du système d’exploitation est la première étape du processus de renforcement de BioStar X. Les systèmes d’exploitation non corrigés, les services inutiles et des paramètres d’authentification faibles sont des vecteurs d’attaque courants pour toute charge de travail serveur, y compris BioStar X. Suivez les recommandations de ce document pour renforcer votre environnement Windows Server.
+
+## Utiliser les versions LTS de Windows Server
+
+Exécuter BioStar X sur une version de Windows non prise en charge ou obsolète expose le système à des vulnérabilités non corrigées. Microsoft propose des versions Long-Term Servicing (LTS) de Windows Server qui garantissent des mises à jour de sécurité, des correctifs de stabilité et une prise en charge pendant plus de 10 ans (5 ans de support standard + 5 ans de support étendu). Choisir une version LTS garantit à votre serveur BioStar X la plus longue période de prise en charge de sécurité possible, avec moins de mises à jour de fonctionnalités perturbatrices.
+
+:::note
+
+**Résumé pour les administrateurs**
+
+* Déployez toujours BioStar X sur les **éditions LTS de Windows Server** (2019 ou 2022).
+
+* **Vérifiez** la version du système d’exploitation après l’installation.
+
+* **Planifiez les mises à niveau** avant les dates de fin de support.
+
+* **Conservez les mises à jour automatiques activées** ou connectez le serveur à WSUS/SCCM.
+
+* **Documentez le cycle de vie** afin d’éviter d’exécuter un logiciel non pris en charge.
+
+:::
+
+### Identifier les versions prises en charge
+
+Les éditions LTS de Windows Server suivantes sont prises en charge activement par Microsoft (en mai 2026) :
+
+* Windows Server 2019 (LTS) — Support standard : jusqu’en janvier 2024 / Support de sécurité étendu : jusqu’en janvier 2029
+
+* Windows Server 2022 (LTS) — Support standard : jusqu’en octobre 2026 / Support de sécurité étendu : jusqu’en octobre 2031
+
+* Windows Server 2025 (LTS) — Support standard : jusqu’en novembre 2029 / Support de sécurité étendu : jusqu’en novembre 2034
+
+:::caution
+
+Évitez les versions du canal Semi-Annual Channel (SAC) : elles ont une durée de vie courte et ne sont pas destinées aux charges de travail en production comme BioStar X.
+
+:::
+
+### Vérifier la version actuelle du système d’exploitation
+
+* Appuyez sur `Win + R`, tapez `winver`, puis appuyez sur Entrée. Cela affichera l’édition et la version.
+
+* Vous pouvez également exécuter la commande suivante dans PowerShell pour vérifier le nom et la version du système d’exploitation :
+
+  ```powershell title='PowerShell'
+  systeminfo | findstr /B /C:"OS Name" /C:"OS Version"
+  ```
+
+### Planifier une mise à niveau si nécessaire
+
+* Si le serveur exécute Windows Server 2016 ou une version antérieure, vous devez planifier une migration.
+
+* La mise à niveau vers 2019 ou 2022 LTS garantit les mises à jour de sécurité et la compatibilité avec les protocoles TLS modernes (TLS 1.2/1.3).
+
+:::note
+
+**Bonne pratique**
+
+Créez une nouvelle machine virtuelle ou un nouveau serveur avec le système d’exploitation pris en charge. Et installez BioStar X à neuf, puis migrez la configuration et la base de données. Cela réduit au minimum les temps d’arrêt et les risques.
+
+:::
+
+### Assurez-vous que Windows Update est configuré
+
+Activez les **mises à jour automatiques** pour les correctifs de sécurité. Ou, si vous utilisez Windows Server Update Services (WSUS) ou System Center Configuration Manager (SCCM), assurez-vous que l’hôte est correctement inscrit.
+
+## Appliquer les dernières mises à jour Windows et les correctifs de sécurité
+
+Avant le déploiement en production, appliquez les dernières mises à jour Windows et les correctifs de sécurité afin de protéger le système contre les vulnérabilités connues.
+
+Les serveurs Windows non corrigés sont le **vecteur d’attaque n°1** pour les rançongiciels, l’exécution de code à distance et les exploits d’élévation de privilèges. L’application des dernières mises à jour de sécurité garantit que l’hôte BioStar X commence son cycle de vie protégé contre toutes les **vulnérabilités connues**.
+
+### Vérifier le niveau de correctifs actuel
+
+* Ouvrez **Paramètres** → **Windows Update**, puis cliquez sur **Rechercher des mises à jour** pour vérifier l’état des correctifs.
+
+* Pour vérifier les 10 correctifs les plus récemment installés à l’aide de PowerShell, exécutez la commande suivante :
+
+  ```powershell title='PowerShell'
+  Get-HotFix | Sort-Object -Descending InstalledOn | Select-Object -First 10
+  ```
+
+:::caution
+
+Si le correctif le plus récent date de plus de 30 jours, mettez à jour immédiatement.
+
+:::
+
+### Processus de mise à jour
+
+1. Exécutez Windows Update manuellement.
+
+2. Installez toutes les mises à jour de sécurité et critiques.
+
+   :::note
+
+   Nous recommandons d’appliquer les derniers correctifs sans délai, même si le serveur n’est pas encore en production.
+
+   :::
+
+3. Redémarrez si nécessaire.
+
+4. Vérifiez l’état des mises à jour — relancez jusqu’à ce que « Vous êtes à jour » s’affiche.
+
+### Stratégie de correctifs continue
+
+* **« Patch Tuesday » mensuel** : Microsoft publie de nouveaux correctifs le 2e mardi de chaque mois.
+
+* Appliquez les correctifs **dans un délai de 1 à 2 semaines** après leur publication en production, après des tests en préproduction si possible.
+
+* Si vous ne pouvez pas appliquer les correctifs immédiatement, activez des **mesures compensatoires** : restrictions de pare-feu, désactivation de l’accès à Internet, surveillance renforcée jusqu’à l’application des correctifs.
+
+## Supprimer ou désactiver les fonctionnalités Windows inutiles
+
+Chaque fonctionnalité Windows activée augmente la **surface d’attaque** du serveur. Des services comme le Spouleur d’impression, Fax ou IIS sont rarement nécessaires sur des hôtes BioStar X dédiés et présentent un historique de vulnérabilités critiques (p. ex., PrintNightmare).
+
+> p. ex., Internet Explorer, SMBv1, composants hérités
+
+1. Ouvrez <Start /> → **Gestionnaire de serveur** → **Gérer** → **Supprimer des rôles et des fonctionnalités**.
+
+2. Passez en revue les rôles installés (p. ex., Services de fichiers, IIS, Services d’impression).
+
+3. Supprimez les rôles non requis par BioStar X.
+
+4. Ne conservez les **Fonctionnalités .NET Framework** et **Expérience utilisateur du Bureau** que si elles sont nécessaires à votre flux de travail d’administration.
+
+5. Ouvrez `services.msc` et définissez les services inutiles (p. ex., Fax, Registre à distance, Bluetooth, SMBv1) sur **Désactivé**.
+
+:::note
+
+**Bonne pratique**
+
+Conservez l’hôte **dédié** uniquement à BioStar X. Aucune charge de travail supplémentaire.
+
+:::
+
+## Assurez-vous que Windows Defender est activé et à jour.
+
+Windows Defender (antivirus intégré) protège contre les logiciels malveillants et les rançongiciels. Le désactiver laisse l’hôte exposé.
+
+1. Ouvrez **Paramètres** → **Confidentialité et sécurité** → **Sécurité Windows** → **Protection contre les virus et menaces**.
+
+2. Vérifiez que **Gérer les paramètres** → **Protection en temps réel** est activé.
+
+3. Vérifiez que **Protection fournie par le cloud** et **Envoi automatique d’échantillons** sont activés.
+
+4. Maintenez les renseignements de sécurité (parfois appelés définitions) à jour. Généralement automatique via Windows Update.
+
+:::caution
+
+Si vous utilisez un antivirus de 3e partie, assurez-vous qu’**une seule solution antivirus** est en cours d’exécution afin d’éviter les conflits.
+
+:::
+
+## Activez BitLocker pour se protéger contre le vol physique {#enableBitLocker}
+
+Si un attaquant obtient un accès physique au serveur (p. ex., disque volé, instantané de VM, support de sauvegarde), des lecteurs non chiffrés permettent un accès direct aux données sensibles telles que les identifiants, les journaux et les informations biométriques. BitLocker fournit un chiffrement complet du disque pour protéger les données au repos.
+
+### Recommandation
+
+* Activer BitLocker sur :
+
+  * Lecteur du système d’exploitation (C:)
+
+  * Tous les lecteurs de données contenant : la base de données BioStar X, les journaux et les sauvegardes
+
+* Utilisez TPM + PIN dans la mesure du possible pour une protection renforcée
+
+### Étape par étape
+
+1. Ouvrez **Panneau de configuration** → **Système et sécurité** → **Chiffrement de lecteur BitLocker**.
+
+2. Cliquez sur **Activer BitLocker** pour chaque lecteur.
+
+3. Choisissez la méthode d’authentification : **TPM** (par défaut) ou **TPM + PIN** (recommandé).
+
+4. Enregistrez la clé de récupération : **Active Directory** / **Azure AD** (de préférence) ou un **coffre-fort sécurisé** (ne la stockez PAS localement).
+
+5. Choisissez le mode de chiffrement : **XTS-AES 256 bits** (recommandé).
+
+6. Démarrez le chiffrement.
+
+### Surveiller l’état de BitLocker
+
+Exécutez la commande suivante pour vérifier l’état de BitLocker.
+
+```powershell title='PowerShell'
+Get-BitLockerVolume
+```
+
+:::info
+
+BitLocker protège uniquement les **données au repos**. Il ne remplace PAS le chiffrement de la base de données ni le chiffrement TLS.
+
+:::
+
+## Appliquer des politiques d’authentification sécurisées
+
+Des comptes locaux faibles ou des informations d’identification mises en cache rendent le serveur vulnérable aux attaques par force brute ou à l’élévation de privilèges.
+
+1. Ouvrez **Stratégie de sécurité locale** (`secpol.msc`).
+
+2. Configurez les éléments suivants dans **Stratégies de compte** → **Stratégie de mot de passe** :
+
+   * **Longueur minimale du mot de passe** : 12 caractères ou plus
+
+   * **Le mot de passe doit respecter des exigences de complexité** : Activé
+
+   * **Durée de vie maximale du mot de passe** : 90 jours
+
+3. Configurez les éléments suivants dans **Stratégies de compte** → **Stratégie de verrouillage de compte** :
+
+   * **Seuil de verrouillage de compte** : 5 tentatives
+
+4. Désactivez ou renommez le compte **Administrateur** par défaut.
+
+5. Exigez l’authentification multifacteur (MFA) pour l’accès RDP ou l’administration à distance.
+
+## Appliquez les paramètres de stratégie de groupe pour les lignes de base de sécurité
+
+Le **Security Compliance Toolkit (SCT)** de Microsoft fournit des **objets de stratégie de groupe (GPO)** téléchargeables, alignés sur les lignes de base de sécurité. Ces lignes de base réduisent les risques de mauvaise configuration et garantissent l’exécution de BioStar X sur un OS Windows renforcé.
+
+1. Téléchargez la dernière version du [Microsoft Security Compliance Toolkit](https://www.microsoft.com/download/details.aspx?id=55319).
+
+2. Sélectionnez la ligne de base correspondant à votre version d’OS : **Windows Server 2019** ou **ligne de base de sécurité Windows Server 2022**.
+
+3. Importez les GPO de la ligne de base dans la **console de gestion des stratégies de groupe (GPMC)**
+
+   Ouvrez `gpmc.msc` → Clic droit sur **Objets de stratégie de groupe** → Cliquez sur **Importer des paramètres**.
+
+4. Liez le GPO de la ligne de base à l’OU, unité d’organisation, du **serveur BioStar X** dans Active Directory (ou appliquez-le localement si le serveur est autonome).
+
+5. Passez en revue les paramètres critiques : 
+
+   verrouillage de compte, journalisation d’audit, sécurité réseau (signature SMB, signature LDAP, désactivation du repli NTLM), protection LSA.
+
+6. **Testez d’abord en préproduction**, confirmez la compatibilité avec BioStar X, puis déployez en production.
+
+## Désactivez le Bureau à distance s’il n’est pas nécessaire
+
+Le RDP est un vecteur d’attaque courant (force brute, bourrage d’identifiants).
+
+### Si ce n’est pas nécessaire
+
+Sélectionnez **Ne pas autoriser les connexions à distance à cet ordinateur** dans **Propriétés système** → **Utilisation à distance**
+
+### Renforcez la sécurité si nécessaire
+
+Si le Bureau à distance est requis, appliquez les mesures de durcissement de sécurité suivantes afin de réduire les risques.
+
+* Limitez l’accès au VPN ou au LAN uniquement.
+
+* Exigez l’authentification au niveau du réseau (NLA).
+
+* Modifiez le port RDP par défaut (3389 → personnalisé).
+
+* Surveillez à l’aide des journaux d’événements et d’alertes.

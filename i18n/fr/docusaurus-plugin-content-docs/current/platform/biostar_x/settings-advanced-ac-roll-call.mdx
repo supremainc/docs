@@ -1,0 +1,197 @@
+---
+id: settings-advanced-ac-roll-call
+title: Appel de Rappel
+description: Découvrez comment configurer l’appel de présence.
+---
+
+Roll Call génère rapidement une liste du personnel à partir des enregistrements d’entrée pour une période et un lieu spécifiques. En cas d’urgence, le système peut déterminer si un utilisateur est arrivé au lieu de Roll Call en s’authentifiant sur le dispositif d’entrée ou de sortie situé à un emplacement prédéfini.
+
+Utilisez-le pour la gestion des urgences, les contrôles de sécurité et la transmission d’informations aux équipes de secours. Cela vous permet de gérer efficacement l’état du personnel à l’aide des journaux d’accès.
+
+:::info
+
+Les paramètres d’appel de présence sont disponibles en option supplémentaire avec une licence **Essential** ou supérieure. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+
+:::
+
+## Enregistrer l’appel de présence {/* #addRollcallZone */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.advancedAc.root' />.
+
+3. Cliquez sur <Cmd sid='button.func.addZone' product='2' />.
+
+4. Sélectionnez <Cmd sid='zone.rollCall' product='2' />, puis cliquez sur <Cmd sid='button.apply' product='2' />.
+
+5. Dans la section <Cmd sid='common.information' product='2' />, saisissez le nom et la description du paramètre Roll Call à ajouter.
+
+   <Image src='/img/biostarx-settings-adv-ac-add-rollcall.png' />
+
+6. Dans la section <Cmd sid='device.info.configuration' product='2' />, définissez les paramètres détaillés. Pour plus d’informations, voir <DocLink inner='#setting' />.
+
+7. Une fois tous les paramètres configurés, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+:::info
+
+Dans <Cmd sid='common.name' product='2' />, saisissez jusqu’à 48 caractères et utilisez un nom différent de celui des autres paramètres.
+
+:::
+
+## Options de configuration {/* #setting */}
+
+Les détails des paramètres d’appel de présence sont les suivants.
+
+<Image src='/img/biostarx-settings-adv-ac-add-rollcall-config.png' />
+
+* <Cmd sid='zone.globalZone' product='2' /> : Affiche la portée. Les paramètres Roll Call ne sont pris en charge qu’en mode <Cmd sid='zone.globalZone.global' product='2' /> et peuvent être définis pour tous les périphériques enregistrés dans **BioStar X**.
+
+* <Cmd sid='zone.pause.activatedAndDeactivated' product='2' /> : Activez le paramètre ou désactivez-le temporairement.
+
+* <Cmd sid='zone.rollCall.onSiteOnly' product='2' /> : si défini sur <Cmd sid='common.use' product='2' />, le système restreint les cibles du Roll Call aux **utilisateurs qui se sont authentifiés en dernier sur un périphérique d’entrée sur site** au démarrage du Roll Call. La valeur par défaut est <Cmd sid='common.notUse' product='2' />, et dans ce cas tous les utilisateurs configurés (groupes d’utilisateurs + utilisateurs individuels) sont des cibles du Roll Call.
+
+   :::note
+
+   Le système détermine si chaque utilisateur se trouve sur site en fonction des enregistrements d’authentification provenant des dispositifs d’entrée ou de sortie sur site au cours des 7 derniers jours. Au démarrage du Roll Call, si l’authentification la plus récente a eu lieu sur un périphérique d’entrée sur site, l’utilisateur est considéré comme sur site ; si elle a eu lieu sur un périphérique de sortie sur site, l’utilisateur est considéré comme hors site. Les utilisateurs sans enregistrements d’authentification au cours des 7 derniers jours sont considérés comme hors site et sont exclus de la liste cible.
+
+   La liste cible est finalisée une seule fois au démarrage du Roll Call et ne change pas si des utilisateurs entrent ou sortent pendant l’exécution du Roll Call.
+
+   :::
+
+  Les options suivantes sont disponibles lorsque <Cmd sid='zone.rollCall.onSiteOnly' product='2' /> est défini sur <Cmd sid='common.use' product='2' />.
+
+  * <Cmd sid='zone.rollCall.siteEntryDevices' product='2' /> : sélectionnez le périphérique à utiliser pour l’authentification d’entrée sur site.
+
+  * <Cmd sid='zone.rollCall.siteExitDevices' product='2' /> : sélectionnez le périphérique à utiliser pour l’authentification de sortie sur site.
+
+* <Cmd sid='zone.rollCall.manualStatusChange' product='2' /> : activez cette option pour autoriser les changements d’état manuels.
+
+* <Cmd sid='zone.rollCall.entryDevices' product='2' /> : sélectionnez le périphérique à utiliser lors de l’entrée. Sélectionnez dans la liste des appareils enregistrés.
+
+* <Cmd sid='zone.rollCall.exitDevices' product='2' /> : sélectionnez le périphérique à utiliser lors de la sortie. Sélectionnez dans la liste des appareils enregistrés.
+
+* <Cmd sid='common.users' product='2' /> : sélectionnez les groupes d’utilisateurs ou les utilisateurs individuels pouvant entrer.
+
+:::info
+
+* Vous ne pouvez pas définir le même périphérique à la fois pour <Cmd sid='zone.rollCall.entryDevices' product='2' /> et <Cmd sid='zone.rollCall.exitDevices' product='2' />.
+
+* Vous pouvez sélectionner jusqu’à 10 périphériques pour <Cmd sid='zone.rollCall.entryDevices' product='2' /> et <Cmd sid='zone.rollCall.exitDevices' product='2' />.
+
+* Pour plus d’informations sur l’enregistrement des appareils, consultez les documents suivants.
+
+  * <DocLink docId='platform/biostar_x/settings-adding-devices' />
+
+  * <DocLink docId='platform/biostar_x/settings-adding-wiegand' />
+
+  * <DocLink docId='platform/biostar_x/settings-adding-slave-device' />
+
+:::
+
+## Vérifier l’état de la liste d’appel de présence {/* #rollCallZoneList */}
+
+La liste d’appel de présence affiche les détails et l’état de chaque paramètre d’appel de présence.
+
+<Image src='/img/biostarx-settings-adv-ac-rollcall-list.png' />
+
+* <Cmd sid='common.name' product='2' /> : Affiche le nom.
+
+* <Cmd sid='zone.rollCall.entryDevices' product='2' /> / <Cmd sid='zone.rollCall.exitDevices' product='2' /> : Affiche les dispositifs sélectionnés.
+
+* <Cmd sid='common.userGroup' product='2' /> / <Cmd sid='common.users' product='2' /> : affiche les groupes d’utilisateurs et les utilisateurs sélectionnés.
+
+* <Cmd sid='zone.pause.activatedAndDeactivated' product='2' /> : Affiche l’état d’activation.
+
+* <Cmd sid='zone.rollCall.onSiteOnly' product='2' /> : indique si l’option est activée.
+
+* <Cmd sid='zone.rollCall.siteEntryDevices' product='2' /> / <Cmd sid='zone.rollCall.siteExitDevices' product='2' /> : Affiche les dispositifs d’entrée ou de sortie sur site sélectionnés.
+
+* <Cmd sid='common.status' product='2' /> : affiche l’état d’avancement du Roll Call (par exemple, <Cmd sid='zone.rollCall.notStart' product='2' /> et <Cmd sid='zone.rollCall.inProgress' product='2' />).
+
+* <Cmd sid='common.description' product='2' /> : Affiche la description.
+
+## Activer ou désactiver {/* #activateDeactivateRollCall */}
+
+Activez des paramètres Roll Call désactivés ou désactivez des paramètres actifs.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.advancedAc.root' />.
+
+3. Dans la liste, cliquez sur <Cmd sid='zone.rollCall' product='2' />.
+
+4. Dans la liste des paramètres Roll Call, cochez la case correspondant à l’entrée à activer ou à désactiver.
+
+   <Image src='/img/biostarx-settings-adv-ac-rollcall-list-enable.png' />
+
+5. Cliquez sur <Cmd sid='zone.pause.activate' product='2' /> ou <Cmd sid='zone.pause.deactivate' product='2' /> dans le coin supérieur droit de l’écran.
+
+:::info
+
+* Cliquez sur <Cmd sid='zone.pause.deactivate' product='2' />, puis un message de confirmation s’affiche. Cliquez sur <Cmd sid='button.yes' product='2' /> ou <Cmd sid='button.no' product='2' />.
+
+* Vous ne pouvez pas désactiver un appel nominal en cours. Vérifiez, puis réessayez.
+
+:::
+
+## Supprimer {/* #deleteRollCall */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.advancedAc.root' />.
+
+3. Dans la liste, cliquez sur <Cmd sid='zone.rollCall' product='2' />.
+
+4. Dans la liste des paramètres d'appel nominal, cochez la case correspondant à l'entrée à supprimer.
+
+   <Image src='/img/biostarx-settings-adv-ac-rollcall-list-delete.png' />
+
+5. Cliquez sur <Cmd sid='button.deleteZone' product='2' /> dans le coin supérieur droit de l’écran.
+
+6. Lorsque le message d’avertissement apparaît, cliquez sur <Cmd sid='button.continue' product='2' />.
+
+:::info
+
+Vous ne pouvez pas supprimer un appel nominal en cours. Terminez l'appel nominal, puis réessayez.
+
+:::
+
+import ExploreListPages from '../../common/_explore-list-pages.mdx';
+import RollCall from '../../common/_bsx-rollcall.mdx';
+import EndRollCall from '../../common/_bsx-end-rollcall.mdx';
+
+<ExploreListPages />
+
+<RollCall />
+
+<EndRollCall />
+
+## Afficher les rapports d’appel de présence {/* #viewRollCallReport */}
+
+Pour afficher le rapport d'appel nominal, procédez comme suit.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.data' />.
+
+2. Cliquez sur <Cmd sid='data.sidebar.events' /> → <Cmd sid='data.sidebar.rollCall' /> dans la barre latérale gauche.
+
+3. Lorsque la fenêtre <Cmd sid='data.dialog.rollCall.selectRollCall' /> apparaît, sélectionnez l’élément d’appel de présence que vous souhaitez vérifier dans le rapport, puis cliquez sur <Cmd sid='data.button.next' />.
+
+   <Image src='/img/biostarx-settings-adv-ac-rollcoll-report-01.png' />
+
+   :::note
+
+   Si l'entrée d'appel nominal n'est pas visible, ajustez la plage horaire en haut de l'écran.
+
+   :::
+
+4. Dans la fenêtre des paramètres des options, sélectionnez les données à inclure dans le rapport, puis cliquez sur <Cmd sid='data.button.generate' />.
+
+   <Image src='/img/biostarx-settings-adv-ac-rollcoll-report-02.png' />
+
+Le système génère un rapport. Le rapport affiche les informations de chaque utilisateur, l'heure d'entrée, l'heure de sortie, le dernier emplacement et les notes.
+
+<Image src='/img/biostarx-settings-adv-ac-rollcoll-report-generated.png' caption />
+
+Dans les rapports d'appel nominal contenant des utilisateurs non confirmés, <Cmd sid='data.header.rollCall.endReason' product='2' /> s'affiche.
+
+<Image src='/img/biostarx-settings-adv-ac-rollcoll-report-generated-uncounted-reason.png' caption />

@@ -1,0 +1,65 @@
+---
+id: physical-security
+title: Sécurité physique
+description: Explique comment protéger le serveur BioStar X contre les accès physiques non autorisés et le vol au moyen de contrôles d’accès physiques, du chiffrement des disques et de la gestion de l’environnement.
+---
+
+Les contrôles de sécurité physique empêchent les personnes non autorisées d’obtenir un accès direct aux serveurs ou au stockage hébergeant BioStar X.
+
+## Emplacement sécurisé des serveurs
+
+* Hébergez les serveurs BioStar X dans un centre de données physiquement sécurisé ou dans une salle serveur verrouillée.
+
+* L’accès doit être limité au seul personnel informatique autorisé.
+
+* Utilisez la vidéosurveillance (CCTV) et des journaux d’accès pour les salles serveurs.
+
+* Placez les serveurs dans des baies ou des cages verrouillées ; tenez un registre des visiteurs.
+
+## Protéger les supports portables et de sauvegarde
+
+* Stockez les disques ou bandes de sauvegarde dans des zones sécurisées avec contrôle d’accès.
+
+* Utilisez le chiffrement pour tout stockage amovible contenant des données BioStar X.
+
+* Chiffrez les sauvegardes avec AES-256 avant le transport.
+
+:::note
+
+**Bonne pratique**
+
+Utilisez des **sauvegardes chiffrées dans le cloud** pour réduire la dépendance aux supports physiques.
+
+:::
+
+## Sécuriser les paramètres BIOS/UEFI
+
+* Définissez des mots de passe BIOS/UEFI pour empêcher les modifications de configuration non autorisées.
+
+* Désactivez le démarrage depuis des périphériques externes (USB, DVD).
+
+* Activez Secure Boot si cette fonctionnalité est prise en charge.
+
+:::caution
+
+Conservez les mots de passe BIOS/UEFI documentés dans un coffre-fort sécurisé. Les perdre peut bloquer la maintenance légitime.
+
+:::
+
+## Se protéger contre le vol d’appareils
+
+* Activez le chiffrement complet du disque avec BitLocker sur tous les lecteurs système et de données.
+
+* Pour plus d’informations sur la configuration de BitLocker, consultez <DocLink docId='how-to/bsx_hardening/os-configuration#enableBitLocker' />.
+
+* Utilisez TPM + PIN pour une protection renforcée, le cas échéant.
+
+* Utilisez des antivols à câble ou des racks sécurisés pour les déploiements en dehors des centres de données.
+
+## Contrôles environnementaux
+
+* Assurez-vous que les salles serveurs disposent d’une température, d’une humidité et d’une alimentation électrique stables (UPS).
+
+* Protégez-vous contre les incendies (extincteurs ou systèmes d’extinction tels que FM200 ou des gaz inertes).
+
+* Surveillez la température et l’humidité à l’aide de capteurs.

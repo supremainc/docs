@@ -1,0 +1,137 @@
+---
+id: managing-user-groups
+title: Gérer les groupes d’utilisateurs
+description: Ce guide explique comment créer, organiser et gérer des groupes d’utilisateurs et des sous-groupes afin de catégoriser efficacement les utilisateurs et de contrôler l’accès dans BioStar Air.
+keywords:
+  - Gestion d'utilisateurs
+  - BioStar Air
+  - Groupe d'utilisateurs
+---
+
+Utilisez des groupes d’utilisateurs pour classer et gérer les utilisateurs par service, rôle, site, etc. Dans BioStar Air, les groupes d’utilisateurs ne sont pas hiérarchiques : un utilisateur peut donc appartenir à plusieurs groupes simultanément, ce qui vous permet de combiner librement des groupes par service, rôle et site. Les groupes vous permettent de gérer les niveaux d’accès de manière centralisée et de traiter efficacement le filtrage des journaux d’événements, la génération de rapports et l’affectation des appareils aux zones de rassemblement.
+
+:::tip
+
+Consultez la vidéo suivante pour visionner ce guide sur la gestion des groupes d’utilisateurs.
+
+<YouTube className='fit--content' videoId="sNxu5pQuOsI" />
+
+:::
+
+## Avant de commencer
+
+### Composition des groupes d’utilisateurs
+
+Les groupes d’utilisateurs ne sont pas organisés de manière hiérarchique.
+
+* Les utilisateurs d’un sous-groupe n’apparaissent **pas** automatiquement dans le groupe parent.
+
+* Le nombre total d’utilisateurs du groupe parent n’inclut pas les membres des sous-groupes, sauf s’ils sont ajoutés manuellement.
+
+* La sélection d’un sous-groupe affiche uniquement les utilisateurs affectés à ce sous-groupe.
+
+### Configurer plusieurs groupes d’utilisateurs
+
+Dans BioStar Air, les utilisateurs peuvent appartenir à **plusieurs groupes d’utilisateurs**.
+
+Dans BioStar 2, les groupes d’utilisateurs étaient généralement associés à un seul service. BioStar Air les dissocie, ce qui permet un usage plus dynamique.
+
+* Filtrez la liste des utilisateurs par groupe pour gérer rapidement les niveaux d’accès.
+
+  > p. ex., service RH
+
+* Créez des groupes spécifiques au contexte, couvrant plusieurs services.
+
+  > p. ex., vestiaire des hommes
+
+* Les groupes d’utilisateurs sont utilisés pour le **filtrage des journaux d’événements** et la **génération de rapports**.
+
+* Attribuez des groupes d’utilisateurs à des appareils de **point de rassemblement** ou à des groupes d’appareils afin d’appliquer des protocoles de sécurité spécifiques.
+
+Cette flexibilité facilite la gestion des rôles utilisateurs qui se chevauchent et des scénarios d’accès.
+
+## Créer un groupe {/* #creatingUserGroup */}
+
+### Créer un groupe d’utilisateurs
+
+Créez un nouveau groupe d’utilisateurs.
+
+1. Cliquez sur <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_groups_submenu" product="air" /> dans la barre latérale gauche.
+
+   <Image src='/img/air/bsair-gettingstarted-user-group-mng.png' />
+
+2. Cliquez sur <Cmd sid="add_user_group_btn" product="air" /> en haut à droite de l’écran.
+
+3. Lorsque la fenêtre <Cmd sid="add_user_group_popup_title" product="air" /> s’affiche, saisissez le nom du groupe d’utilisateurs.
+
+   <Image src='/img/air/bsair-gettingstarted-user-group-mng-add.png' />
+
+4. Cliquez sur <Cmd sid='manage_grops_ok_btn' product='air' /> pour créer le groupe.
+
+:::info
+
+* La suppression d’un groupe ne supprime pas les utilisateurs de ce groupe. Les utilisateurs sont uniquement retirés du groupe.
+
+* Pour plus d’informations sur l’affectation d’utilisateurs à des groupes, consultez <DocLink docId='platform/biostar_air/user-management-user-list#manageUserGroups' />.
+
+:::
+
+### Créer un sous-groupe {/* #creatingSubgroup */}
+
+Vous pouvez utiliser des sous-groupes pour classer plus précisément les groupes d’utilisateurs. Toutefois, les sous-groupes **ne sont pas hiérarchiques**. Cela signifie que les utilisateurs d’un sous-groupe ne sont pas automatiquement inclus dans le groupe parent.
+
+1. Cliquez sur <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_groups_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur <Cmd sid="add_user_group_btn" product="air" /> en haut à droite de l’écran.
+
+3. Lorsque la fenêtre <Cmd sid="add_user_group_popup_title" product="air" /> s’affiche, cliquez sur l’option <Cmd sid="add_sub_group_text" product="air" />.
+
+   <Image src='/img/air/bsair-user-sub-group-popup.png' />
+
+4. Dans <Cmd sid="select_group_placeholder" product="air" />, sélectionnez le groupe parent.
+
+5. Saisissez le nom du groupe dans <Cmd sid='user_subgroup_name_input' product='air' />.
+
+6. Cliquez sur <Cmd sid='manage_grops_ok_btn' product='air' /> pour créer un sous-groupe.
+
+Le sous-groupe nouvellement créé s’affiche en retrait sous le groupe parent dans la liste des groupes d’utilisateurs.
+
+<Image src='/img/air/bsair-user-sub-group-list.png' />
+
+## Modifier le nom du groupe {/* #editGroupName */}
+
+Modifiez le nom d’un groupe d’utilisateurs existant.
+
+1. Cliquez sur <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_groups_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cochez la case du groupe d’utilisateurs à modifier dans la liste.
+
+3. Cliquez sur <IcAirEdit title='Edit' /> en haut à gauche de la liste des groupes d’utilisateurs.
+
+   <Image src='/img/air/bsair-user-group-edit.png' />
+
+4. Lorsque la fenêtre <Cmd sid="edit_user_group_btn" product="air" /> s’affiche, modifiez le nom du groupe.
+
+   <Image src='/img/air/bsair-user-group-edit-popup.png' />
+
+5. Cliquez sur <Cmd sid='manage_grops_ok_btn' product='air' /> pour enregistrer les modifications.
+
+:::info
+
+Le nom du groupe ne peut être modifié que lorsqu’un seul groupe est sélectionné.
+
+:::
+
+## Supprimer un groupe {/* #deleteGroup */}
+
+Supprimez les groupes d’utilisateurs qui ne sont plus nécessaires.
+
+1. Cliquez sur <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_groups_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cochez la case du groupe d’utilisateurs à supprimer dans la liste.
+
+3. Cliquez sur <IcAirRemove title='Delete' /> en haut à gauche de la liste des groupes d’utilisateurs.
+
+   <Image src='/img/air/bsair-user-group-remove.png' />
+
+4. Lorsqu’un message d’avertissement s’affiche, cliquez sur <Cmd sid='user_group_yes_btn' product='air' />.

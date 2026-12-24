@@ -1,0 +1,27 @@
+---
+id: zone-management
+title: Gestion des zones
+description: Découvrez comment créer des zones dans BioStar Air, contrôler le flux d’accès des utilisateurs avec des règles d’anti-passback (APB), afficher et effacer les violations, et gérer des zones d’intrusion intégrées à une centrale d’alarme.
+---
+
+Une zone est un regroupement logique de portes et de dispositifs qui prend en charge l’anti-passback (APB), les vérifications de l’état de présence sur site, le comptage des personnes, l’intégration à une centrale d’alarme et d’autres fonctionnalités à venir.
+
+## Comprendre les zones et l’anti-passback (APB)
+
+Pour appliquer l’anti-passback à une zone, l’administrateur doit d’abord définir les points d’entrée et de sortie de la zone. À partir de ces points, le système détermine si un utilisateur se trouve à l’intérieur ou à l’extérieur de la zone. Un utilisateur ne peut pas réentrer dans la zone, même avec un autre moyen d’identification, sans en être d’abord sorti. L’anti-passback définit également des points d’entrée et de sortie clairs, empêchant les utilisateurs de faire demi-tour et de sortir par une entrée.
+
+## Zone périmétrique
+
+Comme l’anti-passback, BioStar Air fournit une **zone périmétrique** qui détermine l’état de présence sur site d’un utilisateur. C’est important pour les fonctionnalités **On-Site Now** et **Roll Call**. Vous pouvez également appliquer l’anti-passback à la zone périmétrique si nécessaire.
+
+## Zone d’intrusion
+
+Une **zone d’intrusion** est une zone dans BioStar Air qui arme et désarme une centrale d’alarme externe connectée à CoreStation 20 (CS-20). Les utilisateurs peuvent armer ou désarmer la zone avec le dispositif et la carte RFID qu’ils utilisent déjà pour l’accès ; ils n’ont donc pas besoin d’un clavier d’alarme distinct à la porte, ni d’apprendre à l’utiliser.
+
+Dans une zone d’intrusion, spécifiez les portes protégées pour bloquer l’accès lorsqu’elle est armée, les utilisateurs (niveaux d’accès) autorisés à armer ou désarmer, ainsi que les dispositifs utilisés pour l’armement et le désarmement. Lorsqu’elle est armée, l’accès est refusé aux portes protégées, et BioStar Air vérifie l’état réel de la zone d’intrusion à l’aide de signaux d’état provenant de la centrale d’alarme.
+
+Consultez les documents suivants pour apprendre à gérer les zones, les violations APB et les zones d’intrusion dans le portail BioStar Air.
+
+---
+
+<DocCardList />

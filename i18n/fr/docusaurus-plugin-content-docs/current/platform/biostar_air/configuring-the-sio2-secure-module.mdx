@@ -1,0 +1,100 @@
+---
+id: configuring-the-sio2-secure-module
+title: Configurer le Secure I/O 2
+description: Ce guide explique comment configurer le Secure I/O 2 afin de renforcer la sécurité du système de contrôle d’accès.
+keywords:
+  - SIO2
+  - secure module
+  - paramètres
+---
+
+Le **Secure I/O 2** renforce la sécurité du système de contrôle d’accès en servant d’intermédiaire entre le lecteur compatible avec BioStar Air et les relais. Il communique avec le lecteur via un **câble RS485** et empêche les failles de sécurité grâce à une communication chiffrée.
+
+:::caution
+
+Reportez-vous au schéma de câblage inclus dans l’emballage du produit pour obtenir des instructions d’installation précises du **Secure I/O 2**. Les méthodes d’installation pouvant varier selon l’environnement, demandez l’assistance d’un professionnel auprès d’un distributeur Suprema.
+
+:::
+
+## Activer SIO2 dans le portail BioStar Air {/* #how-to-activate-sio2-in-the-biostar-air-portal */}
+
+Activez l’option <Cmd sid="add_doors.sio2" product="air" /> en suivant ces étapes afin d’intégrer correctement le Secure I/O 2 et de renforcer la sécurité du système de contrôle d’accès.
+
+:::info
+
+Si SIO2 est installé mais que les paramètres ne sont pas modifiés dans le portail BioStar Air, il se peut qu’il ne fonctionne pas.
+
+:::
+
+<Steps>
+<Step>
+
+### Enregistrer le lecteur {/* #register-the-reader */}
+
+* Vérifiez que le lecteur, SIO2 et le relais de porte sont correctement connectés.
+
+* Enregistrez le lecteur sur le site via l’**application BioStar Air**.
+
+</Step>
+<Step>
+
+### Vérifier la connexion de l’appareil {/* #check-device-connection */}
+
+1. Accédez au [portail BioStar Air](https://admin.biostarair.com/).
+
+2. Cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> dans la barre latérale gauche.
+
+3. Dans la liste des appareils, vérifiez que l’appareil apparaît en **vert** (<StatusOK />) pour confirmer la connexion.
+
+</Step>
+<Step>
+
+### Affecter SIO2 à une porte {/* #assign-sio2-to-a-door */}
+
+1. Cliquez sur <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur la porte associée à l’appareil dans la liste. L’enregistrement de l’appareil crée automatiquement une porte.
+
+</Step>
+<Step>
+
+### Activer SIO2 {/* #enable-sio2 */}
+
+1. Lorsque le panneau <Cmd sid="edit_door.title" product="air" /> apparaît, accédez à <Cmd>Secondary Device</Cmd>.
+
+2. Activez l’option <Cmd sid="add_doors.sio2" product="air" />.
+
+<Image src='/img/air/bsair-door-mng-edit-door-sio2-enable.png' />
+
+</Step>
+<Step>
+
+### Configurer le relais et les capteurs {/* #configure-relay-and-sensors */}
+
+<Image src='/img/air/bsair-door-mng-edit-door-sio2-settings.png' caption />
+
+* Pour <Cmd sid="add_doors.door_relay" product="air" />, sélectionnez **Relay 0**.
+
+   :::note
+
+   Le module SIO2 ne dispose que d’un seul port de relais de porte.
+
+   :::
+
+* Pour <Cmd sid="device_editable_fields_door_sensor" product="air" />, sélectionnez le numéro du port d’entrée du SIO2 connecté.
+
+* Si <Cmd sid="device_editable_fields_exit_btn" product="air" /> est connecté, sélectionnez le port d’entrée correspondant sur le SIO2.
+
+* Si un autre type de dispositif de sortie est utilisé, sélectionnez <Cmd sid="door_product_column3" product="air" />.
+
+</Step>
+<Step>
+
+### Enregistrer les paramètres {/* #save-the-settings */}
+
+* Cliquez sur <Cmd sid="save_btn" product="air" /> pour appliquer les paramètres.
+
+* Le Secure I/O 2 fonctionne désormais normalement.
+
+</Step>
+</Steps>

@@ -1,0 +1,954 @@
+---
+id: bsair-release-notes
+title: BioStar Air
+description: This document provides a summary of feature improvements, bug fixes, and major changes for each version of the BioStar Air platform.
+toc_max_heading_level: 2
+---
+
+import Bsair2140 from './_bsair-v2.14-release-notes.mdx';
+import Bsair2130 from './_bsair-v2.13-release-notes.mdx';
+
+<Bsair2140 />
+
+<hr style={{margin: '4rem 0'}} />
+
+<Bsair2130 />
+
+<hr style={{margin: '4rem 0'}} />
+
+## Version 2.12.0 {/* #2120 */}
+
+Release<Separator/>2026-04-23
+
+BioStar Air 2.12.0 continues our commitment to making cloud access control more flexible, scalable, and practical for real-world installations.
+
+This release expands BioStar Air beyond direct-to-cloud device architecture by adding support for **CoreStation 20**, **XPass D2**, **XPass 2 Primary mode**, and **RS-485 device connections**. With these updates, customers and installers can support both direct-to-cloud and controller-based configurations from the same platform.
+
+Whether you are upgrading an existing site, reusing installed wiring, or setting up entry and exit readers, this release gives you more flexibility in how BioStar Air systems are designed and installed.
+
+Version 2.12.0 also introduces **Technician Access** and improves **Administrator Lifecycle Management**, making it easier to manage external support access, administrator invitations, account status, and access permissions.
+
+---
+
+### Controller-Based Architecture and RS-485 Support
+
+BioStar Air now supports controller-based architecture using **CoreStation 20**, **XPass 2 Primary mode**, **XPass D2 secondary readers**, and **RS-485 connections**.
+
+This gives installers more flexibility when working with existing infrastructure. Instead of requiring every device to connect directly to the network, supported secondary devices can now be connected locally through a **CoreStation 20** panel or **XPass 2** primary device.
+
+With this update, you can:
+
+* Register and manage **CoreStation 20** panels in BioStar Air.
+
+* Connect supported secondary devices using **RS-485**.
+
+* Configure **XPass 2** as a primary device.
+
+* Register **XPass D2** as a secondary reader.
+
+* Add supported **OSDP** and **Wiegand** readers to **CoreStation 20**.
+
+This helps support retrofit projects, entry/exit reader configurations, and sites where reusing existing wiring is more practical than adding new network connections for every reader.
+
+#### CoreStation 20 Panel Support
+
+A new <Cmd sid='device_slaves_panels' product='air' className='bold' /> menu has been added under <Cmd sid='device_menu' product='air' className='bold' />.
+
+From this menu, administrators and installers can register CoreStation 20 panels, view panel information and status, discover supported secondary devices, add supported OSDP and Wiegand readers, and configure panel settings.
+
+Supported panel settings include card settings, network settings, serial settings, Wiegand input, supervised input, and secure tamper settings.
+
+Secondary devices connected to CoreStation 20 do not operate independently. Access control decisions are managed by the connected panel.
+
+#### XPass 2 Primary Mode
+
+XPass 2 can now be configured as a **primary device** for supported RS-485 connections.
+
+When XPass 2 is used as a primary device, supported secondary devices such as **XPass D2** and **SIO2** can be connected and managed under the XPass 2 device.
+
+:::note
+
+A firmware upgrade is required before XPass 2 can use RS-485 primary and secondary device connections.
+
+:::
+
+#### XPass D2 Secondary Device Support
+
+XPass D2 is now supported as a **secondary reader** in BioStar Air.
+
+XPass D2 can be added under a supported primary device or panel and used in door configurations. Available settings may vary depending on the XPass D2 model.
+
+:::note
+
+XPass D2 does not operate independently. It depends on the connected primary device or panel for access control operation.
+
+:::
+
+#### OSDP and Wiegand Reader Support with CoreStation 20
+
+CoreStation 20 now supports adding OSDP and Wiegand readers in BioStar Air.
+
+OSDP readers are assigned manually to a port. Wiegand readers are assigned through available Wiegand input slots.
+
+:::note
+
+For Wiegand readers, BioStar Air does not verify physical device presence or wiring status. Correct wiring and input configuration are required for proper operation.
+
+:::
+
+
+#### Important Setup Notes
+
+Before adding or assigning RS-485 devices, check the following:
+
+* RS-485 baud rate, wiring, port selection, and device configuration must match the connected devices.
+
+* Device discovery depends on correct physical wiring and configuration.
+
+* OSDP readers are assigned manually to ports and are not discovered automatically.
+
+* Wiegand reader operation depends on correct input configuration.
+
+* nDevices used for the same door must be connected under the same primary device or panel.
+
+---
+
+### Technician Access
+
+Technician Access allows partners to assign technicians to specific customer sites without creating permanent administrator accounts.
+
+Technicians are managed from the Partner Portal and can be assigned to individual customer sites with a defined access level. Site administrators remain in control because Technician Access must be enabled and unlocked from the customer site before the technician can access it.
+
+Available technician access levels include:
+
+* <Cmd sid='none_option_placeholder_text' product='air' className='bold' />
+
+* <Cmd sid='techincians_list_permissions_devices_only' product='air' className='bold' />
+
+* <Cmd sid='techincians_list_permissions_full_excluding_users' product='air' className='bold' />
+
+* <Cmd sid='techincians_list_permissions_full_including_users' product='air' className='bold' />
+
+This helps partners support installation and troubleshooting work while allowing customers to limit access to sensitive user information.
+
+:::note
+
+Technician Access does not automatically expire. Site administrators should lock or delete technician access when installation or support work is complete.
+
+:::
+
+---
+
+### Administrator Lifecycle Management
+
+We’ve improved administrator management across the BioStar Air Admin Portal and Partner Portal.
+
+Invitations now remain visible after they are sent, making it easier to track pending invitations, resend expired links, and revoke access when needed. This gives administrators better visibility into who has access, who has been invited, and which invitations still require action.
+
+This update adds or improves lifecycle actions such as:
+
+* Viewing invitation status
+
+* Re-sending invitations
+
+* Revoking invitations
+
+* Locking or unlocking accounts
+
+* Deleting administrator or technician access
+
+Invitation statuses include **accepted**, **pending**, **revoked**, and **link expired**.
+
+:::note
+
+Invitation links expire after 7 days. If an invitation expires, an administrator can resend the invitation.
+
+:::
+
+---
+
+### Event Logs and Alerts
+
+We’ve improved event log and alert handling to give administrators better visibility into device and system activity.
+
+With v2.12:
+
+* Network disconnection alerts can now be received in real time when device connectivity is lost.
+
+* New RS-485 connection events are available for secondary devices.
+
+* Exit button events are now recorded in event logs.
+
+* Event logs can now display the RF card ID in a new column.
+
+:::note
+
+If an existing alert was configured for network disconnection events, review the alert settings after the update.
+
+:::
+
+Due to firmware limitations, RF card ID display is available only when the user has a single RF card registered.
+
+---
+
+### Device and Admin Portal Improvements
+
+We’ve made several improvements to simplify everyday administration and reduce extra steps for administrators and installers.
+
+#### Face Registration Link Improvements
+
+Face self-registration links can now be sent from the **User Information** and **Edit User** pages.
+
+Previously, face self-registration links could only be sent from the bulk action menu in the **Registered Users** list. This makes it easier to send a registration link while managing an individual user.
+
+#### BioStation 3 Device Setting Improvements
+
+BioStation 3 device settings have been improved.
+
+This release adds:
+
+* The <Cmd sid='device_edit_tna_mobile_required_label' product='air' className='bold' /> option directly in the BioStation 3 device menu settings in Biostar Air.
+
+* A warning when disabling Video Service while a camera is connected to the BioStation 3.
+
+* Improved syncing priority for users with Device Manager permissions.
+
+:::note
+
+At least one user should be set as a Device Manager to help ensure BioStation 3 device menu access is controlled properly.
+
+:::
+
+#### Firmware Release Notes in Firmware Update Pop-up
+
+The firmware update pop-up now includes links to firmware release notes, making it easier to review firmware changes before updating a device.
+
+#### Elevator Device Registration Guidance
+
+BioStar Air now provides clearer guidance when registering or assigning devices for elevator use.
+
+This helps administrators and installers understand when a device cannot be assigned to an elevator because it is already assigned to a door.
+
+#### Session Timeout Improvement
+
+Session timeout behavior has been improved in the Admin Portal.
+
+Previously, administrators could be logged out after a fixed duration even while actively using the portal. Session timeout now renews based on activity, allowing administrators to remain logged in while actively working.
+
+---
+
+### User, Access Level, and Door Setting Changes
+
+Several user, access level, and door settings have been updated to better match supported device behavior.
+
+Changes include:
+
+* The **PIN** field has been renamed to <Cmd sid='device_authentication_2fa_pin' product='air' className='bold' /> for improved clarity.
+
+* Individual access level validity settings have been removed.
+
+* Each access level can use one holiday group.
+
+* **Exit Button Schedule** has been removed from door settings to align with actual supported device behavior.
+
+---
+
+### Bug Fixes
+
+This release includes over 100 bug fixes and stability improvements.
+
+Notable fixes include:
+
+* Improved validation for usernames during CSV import.
+
+* XPass 2 NFC/RF card setting is now on by default during registration.
+
+* Fixed an issue where the BioStar Air mobile app could crash when pressing the add button in the DST menu.
+
+* Fixed an issue where the iOS app screen could freeze after being invited to a new site.
+
+<hr style={{margin: '4rem 0'}} />
+
+## Version 2.11.0 {/* #2110 */}
+
+Release<Separator/>2025-11-25
+
+BioStar Air 2.11.0 continues our commitment to making cloud access control more reliable than traditional on-premise systems. This release introduces major improvements to offline behavior, updates to the admin experience, and powerful new capabilities for BioStation 3.
+
+Whether you're managing a single site or dozens of locations, this update makes BioStar Air easier to use, more resilient, and ready for more complex deployments.
+
+
+### RFID Card Active Sync on XPass 2 and X-Station 2
+
+As part of our long-term goal to exceed the reliability of on-premise access control, we’ve fully re-engineered how BioStar Air handles credential redundancy. With the new **Active Sync** architecture, readers continue working normally even when disconnected from the network.
+
+All primary credential types remain fully functional during network outages:
+
+- **RF Cards**
+
+- **Biometric Templates**
+
+- **Mobile Credentials**
+
+- **PINs**
+
+:::info
+
+You'll still need a network connection to use Dynamic QR and LinkPass Credentials.
+
+:::
+
+Readers still plug in and sync automatically, with no new installation steps. Credential data is continuously synchronized in the background.
+
+This feature is being rolled out by device type:
+
+- **BioStation 3 / BioEntry W3**
+
+  Available now. No firmware update required.
+
+- **XPass 2**
+
+  Rolling out beginning Nov 25, 2025. If firmware v2.11 is not visible yet, please be patient. All customers will receive it by **Dec 9**.
+
+- **X-Station 2**
+
+   Scheduled for release on **Dec 23, 2025**.
+
+
+### Interface Updates
+
+We've made several UI enhancements to simplify everyday administration and reduce repetitive actions.
+
+#### Device List
+
+- Added a **Refresh Status**(<IcAirRef width='24px' height='24px' />) button for situations where the displayed status may be out of date.
+
+- You can now **delete devices directly from the web portal** without using the mobile app. 
+
+  :::note
+
+  Devices must have an active network connection or they will still need to be deleted with the mobile app. Supported on the same schedule as firmware updates listed above.
+
+  :::
+
+#### Personal Information Masking
+
+A new **Mask Personal Information** button hides sensitive user details while viewing event logs, admin logs, or user information on-screen. Helpful for audits or shared-screen reviews.
+
+#### Reports
+
+All dropdown filters are now **searchable**, making it easier to build report templates quickly.
+
+#### User List
+
+Improved the user-selection UI. Admins now see a **visual count of selected users** before performing batch actions.
+
+#### Partner Portal
+
+- Improved **user and device counts**.
+
+- Improved **site deletion workflow** warns you if devices are still registered to the site.
+
+
+### BioStation 3 – Video Gateway Support
+
+BioStation 3 can now operate as a **video gateway**, allowing it to process and relay video streams from multiple 4K cameras simultaneously. This gives sites a powerful and flexible way to deploy video without additional hardware.
+
+To enable:
+
+1. Update your BioStation 3 firmware.
+
+1. Open Device Settings for your BioStation 3.
+
+1. Toggle **Video Gateway** on.
+
+:::info
+
+Refer to our knowledge base article on <DocLink docId='platform/biostar_air/ip-camera-support-and-configuration' />.
+
+:::
+
+
+### Event Logs & Alerts
+
+Previously, some network-disconnection logs were stored on the device and only uploaded once the reader reconnected. This caused delays in alert visibility.
+
+With v2.11:
+
+- **Network disconnection events are now generated server-side**.
+
+- Alerts appear immediately when a reader loses connectivity
+
+- Admins can respond more quickly to wiring issues, outages, or unexpected device behavior
+
+This ensures consistent, real-time awareness, even when devices go offline.
+
+
+<hr style={{margin: '4rem 0'}} />
+
+
+## Version 2.10.0 {/* #2100 */}
+
+Release<Separator/>2025-08-12
+
+We're excited to announce BioStar Air 2.10.0 — a major update that introduces support for our most advanced biometric reader, BioStation 3, along with powerful new features to improve credential management, user setup, and device control. This release gives both administrators and installers more flexibility, security, and ease of use than ever before.
+
+### BioStation 3 Support
+
+BioStation 3 (BS3) is Suprema's flagship intelligent terminal, combining facial authentication, mobile access, card reading, and intercom functionality in one compact device. With BioStar Air 2.10.0, BS3 is fully supported and manageable from the BioStar Air portal and mobile apps.
+
+**Key BS3 features now available in BioStar Air**:
+
+* **Face Authentication**: Fast Mode for speed, Fusion Mode for enhanced security
+
+* **RFID Support**: MIFARE Classic, FeliCa, DESFire, EM4100 (125 KHz), and select proprietary formats (iCLASS, Prox where supported)
+
+* **Mobile Credentials**: Seamless Suprema Pass integration
+
+* **QR Code Scanning**: Supports dynamic QR codes and CSNs encoded as QR codes (license required)
+
+* **SIP Intercom**: Audio/video calls to the BioStar Air App or web dashboard, with remote door unlock via DTMF
+
+* **Device Branding**: Upload custom logos or wallpapers via the Edit Device screen
+
+* **Time & Attendance Keys**: On-screen event codes for shift start/end and breaks
+
+
+### Smarter Credential Management
+
+#### Custom Wiegand Format Support
+
+Define and manage your own Wiegand formats, including facility codes, segment definitions, and parity bits. Configure from Settings → Credential Formats in the web portal. Formats appear as separate columns in CSV imports, allowing you to:
+
+* Assign multiple cards per user with a / separator
+
+* Optionally name each card inline for clarity
+
+#### Assign Up to 8 Cards Per User
+
+Support for multiple credentials per user has been expanded to allow up to eight RFID cards (CSN or Wiegand) per account.
+
+#### PIN Code Support
+
+Set PINs directly in the Edit User screen or via CSV import. For security, PINs cannot be viewed or exported.
+
+#### Mobile App Enhancements
+
+* **iOS**: Edit User screen now includes a **Read** button to scan cards via a connected reader
+
+* **Android**: NFC-on-phone scan replaced with dropdown-based reader scan (matches iOS behavior)
+
+#### Better CSV Upload Feedback
+
+CSV imports now show line-by-line error messages, making it faster to correct issues.
+
+#### Validity Period Improvements
+
+For "infinite" access periods, the start date is automatically set to today at 00:00. Quick adjustments (+1 day, +1 week, etc.) update only the end date.
+
+
+### Device Management Enhancements
+
+* **Wiegand Output Mode**: Toggle between Normal and Bypass modes per device
+
+* **Firmware Update Safeguard**: Update button is greyed out during active updates
+
+* **Byte Order Settings**: Configure per device or apply in bulk from the Device List
+
+
+### Video Performance Improvements
+
+Backend optimizations improve Uniview camera stream stability and responsiveness. Additional camera brand support is planned for future releases.
+
+
+### Private Reports
+
+One-time reports are now sent only to the admin who generated them, preventing accidental distribution to all administrators.
+
+
+### Real-Time Patch Diagnostics
+
+When registering Airfob Patch, the system now displays live voltage and RSSI readings, making placement and performance testing faster and more accurate.
+
+<YouTube className='fit--content' videoId="si2Pu0W8ABw" />
+
+
+<hr style={{margin: '4rem 0'}} />
+
+
+## Version 2.9.1 {/* #291 */}
+
+Release<Separator/>2025-05-27
+
+### Key Features and Improvements
+
+#### BioStar Air Portal
+
+1. Supports Microsoft Single Sign-On (SSO)
+
+1. Added basic T&A reports
+
+1. Supports BioEntry W3 facial authentication
+
+#### BioStar Air Partner Portal
+
+1. Added basic T&A reports
+
+
+<hr style={{margin: '4rem 0'}} />
+
+
+## Version 2.9.0 {/* #290 */}
+
+Release<Separator/>2025-05-21
+
+This release renames the platform from Airfob Space to BioStar Air. Additionally, the URLs for each platform have been updated as follows:
+
+* [https://admin.biostarair.com](https://admin.biostarair.com)
+
+* [https://developer.biostarair.com](https://developer.biostarair.com)
+
+* [https://partner.biostarair.com](https://partner.biostarair.com)
+
+### Key Features and Improvements
+
+#### BioStar Air Portal
+
+1. Supports AM-AA devices.
+
+1. Supports Webhook.
+
+1. Improved door online status display.
+
+1. Improved sign-up form.
+
+1. Added administrator contact information.
+
+1. Added disposable OTP for XPass 2 keypad.
+
+1. Supports Wiegand Double Badge.
+
+
+#### BioStar Air Partner Portal
+
+1. Added email address masking in the list.
+
+
+#### Suprema Pass Mobile App
+
+1. Improved menu UI.
+
+1. Added BLE connection control using the accelerometer sensor.
+
+1. Updated encryption and decryption keys to allow credential transfer during mobile device migration.
+
+1. Improved batch update for user information and access rights.
+
+1. Supports Double Badge.
+
+
+#### BioStar Air Mobile App
+
+1. Improved overall app UI.
+
+1. Improved menu usability.
+
+1. Improved device registration screen.
+
+1. Added PIN support for keypad devices.
+
+1. Added Support screen.
+
+1. Supports Webhook.
+
+
+### Bug Fixes
+
+#### Suprema Pass Mobile App
+
+1. Fixed minor bugs
+
+
+<hr style={{margin: '4rem 0'}} />
+
+
+## Version 2.8.0 {/* #280 */}
+
+Release<Separator/>2024-12-30
+
+### Key Features and Improvements
+
+#### BioStar Air Portal
+
+1. Added access level validity period support.
+
+1. Added Aifob Patch radar support.
+
+1. Added My Info editing for administrators.
+
+1. Added 26-bit Wiegand output.
+
+1. Added camera settings.
+
+1. Added logs and alerts for the following situations:
+
+   * Door held open
+
+   * Door forced open
+
+1. Applied site timezone during device registration.
+
+1. Improved event logging when mobile devices are offline
+
+1. Improved UI behavior when mobile device font size is enlarged.
+
+1. Applied security updates to external development modules.
+
+
+#### BioStar Air Partner Portal / Developers Portal
+
+1. Added global/EU server selection.
+
+1. Applied security updates to external development modules.
+
+
+#### Suprema Pass Mobile App
+
+1. Added RSSI display by device.
+
+1. Added app permission guidance.
+
+1. Added popup guidance for connection method settings.
+
+
+#### BioStar Air Mobile App
+
+1. Added firmware update notifications.
+
+1. Added background mode settings.
+
+1. Added access level validity period display.
+
+1. Added app permission guidance.
+
+1. Added Aifob Patch radar support.
+
+1. Added 26-bit Wiegand output.
+
+1. Improved login UI.
+
+1. Added password change flow after 5 failed login attempts.
+
+1. Added individual video profile settings.
+
+
+<hr style={{margin: '4rem 0'}} />
+
+
+## Version 2.7.1 {/* #271 */}
+
+Release<Separator/>2024-10-12
+
+### Key Features and Improvements
+
+1. Added single email login.
+
+:::note
+
+* Web portal and Android will be released first.
+
+* iOS will be released approximately 2-3 days later after App Store review.
+
+* For accounts that require consolidation, please contact the development team.
+
+:::
+
+
+<hr style={{margin: '4rem 0'}} />
+
+
+## Version 2.7.0 {/* #270 */}
+
+Release<Separator/>2024-08-22
+
+### Key Features and Improvements
+
+#### BioStar Air Portal
+
+1. Added support center button.
+
+1. Added administrator notifications.
+
+1. Improved internal SDK stability.
+
+1. Improved administrator list display.
+
+1. Improved separating date and time fields in event log export.
+
+1. Added schedule support for exit button behavior.
+
+1. Added partial search for user names in event logs.
+
+1. Improved RF card registration.
+
+1. Improved video UI.
+
+1. Added support center menu on the home screen.
+
+1. Added QR code to the card issuance email download link.
+
+
+#### BioStar Air Mobile App
+
+<Badge only>iOS 1.0.11</Badge> / <Badge only>Android 1.0.12</Badge>
+
+1. Added user image upload for profile settings.
+
+1. Added RFID card reader support to improve RFID card number input speed.
+
+1. Added settings page.
+
+   * **Site Settings**
+
+   * **Administrator Settings**
+
+   * **Daylight Saving Time Settings**
+
+1. Added notifications.
+
+1. Added door schedule feature.
+
+1. Improved CCTV functionality.
+
+1. Improved navigation across all menus.
+
+
+#### BioStar Air Partner Portal
+
+1. Added partner-specific credit policy editing.
+
+
+<hr style={{margin: '4rem 0'}} />
+
+
+## Version 2.6.0 {/* #260 */}
+
+Release<Separator/>2024-06-03
+
+### Key Features and Improvements
+
+#### BioStar Air Portal
+
+1. Added video-related functionality.
+
+1. Added Aifob Patch HD support.
+
+1. Added XPass 2 keypad support.
+
+1. Added **Global**/**EU** server selection at login.
+
+1. Added distinction between **Regular** and **Temporary** users.
+
+
+#### Suprema Pass Mobile App
+
+<Badge only>iOS 1.0.20</Badge> / <Badge only>Android 1.0.27</Badge>
+
+1. Added mobile QR credentials.
+
+1. Improved internal SDK stability.
+
+#### BioStar Air Mobile App
+
+<Badge only>iOS 1.0.9</Badge> / <Badge only>Android 1.0.10</Badge>
+
+1. Added camera functionality.
+
+1. Added **Global**/**EU** server selection.
+
+1. Added **Home** and **Monitoring** screens.
+
+1. Added event log viewing.
+
+1. Added support for password change upon expiration.
+
+1. Improved overall UI/UX.
+
+
+<hr style={{margin: '4rem 0'}} />
+
+## Version 2.5.1 {/* #251 */}
+
+Release<Separator/>2024-03-14
+
+### Key Features and Improvements
+
+1. Added support for first check-in / last check-out in T&A.
+
+1. Added support for T&A code options.
+
+
+<hr style={{margin: '4rem 0'}} />
+
+
+## Version 2.5.0 {/* #250 */}
+
+Release<Separator/>2024-03-12
+
+### Key Features and Improvements
+
+#### BioStar Air Portal
+
+1. Added QR credentials.
+
+1. Added API credentials.
+
+1. Added **User Template** feature.
+
+1. Added hexadecimal card IDs in CSV user import.
+
+1. Added support for MSB/LSB of card IDs.
+
+1. Improved behavior of activate/reactivate buttons.
+
+1. Changed notifications for card suspension/deletion from SMS to push notifications.
+
+1. Improved event logs date filtering.
+
+1. Applied tab-based layout to the **Site Settings**.
+
+
+#### BioStar Air Partner Portal
+
+1. Applied the credit system.
+
+
+<hr style={{margin: '4rem 0'}} />
+
+
+## Version 2.4.0 {/* #240 */}
+
+Release<Separator/>2023-12-20
+
+
+### Key Features and Improvements
+
+#### BioStar Air Portal
+
+1. Added Time & Attendance configuration for Aifob Patch.
+
+1. Added device beep settings.
+
+1. Added support for RaonArk door locks.
+
+1. Improved credit center UI.
+
+1. Added Korean chatbot support.
+
+
+#### Suprema Pass Mobile App
+
+<Badge only>iOS 1.0.15</Badge> / <Badge only>Android 1.0.24</Badge>
+
+1. Updated card list design.
+
+
+#### BioStar Air Mobile App
+
+<Badge only>iOS 1.0.7</Badge> / <Badge only>Android 1.0.8</Badge>
+
+1. Added **User** menu.
+
+1. Added **Door** menu.
+
+1. Improved **Device** menu screen.
+
+1. Minor bug fixes and improvements.
+
+
+<hr style={{margin: '4rem 0'}} />
+
+
+## Version 2.3.0 {/* #230 */}
+
+Release<Separator/>2023-10-16
+
+### Key Features and Improvements
+
+1. Added elevator support with OM-120.
+
+1. Added mobile time & attendance.
+
+1. Added branch site functionality.
+
+1. Added account lock after 5 failed login attempts.
+
+1. Added APB battery status display in the device list.
+
+
+### Bug Fixes
+
+1. Fixed event log refresh issues.
+
+1. Fixed issue where the end date was not updated when refreshing without a date filter.
+
+1. Fixed issue where the schedule name was not displayed correctly in the admin screen.
+
+1. FFixed additional minor UI issues.
+
+
+<hr style={{margin: '4rem 0'}} />
+
+
+## Version 2.2.0 {/* #220 */}
+
+Release<Separator/>2023-08-04
+
+### Key Features and Improvements
+
+1. Added **Door Management** functionality
+
+   * Existing devices are automatically assigned to doors.
+
+   * New doors are automatically created when registering new devices.
+
+1. Added email customization.
+
+1. Added SMS credential issuance.
+
+1. Improved clarity of event log messages.
+
+1. Separated session timeout and duplicate login popups.
+
+1. Updated graph labels for clarity in the **Dashboard**.
+
+
+<hr style={{margin: '4rem 0'}} />
+
+
+## Version 2.1.0 {/* #210 */}
+
+Release<Separator/>2023-07-07
+
+### Key Features and Improvements
+
+1. Added **Door Status** menu.
+
+1. Added mobile card ID manual input feature.
+
+1. Improved CSV import/export functionality with multilingual support.
+
+1. Updated table display to show total item counts.
+
+1. Standardized Korean administrator role names:
+
+   * Master / Administrator / Operator / Observer
+
+1. Improved date and time display in **Dashboard** and **Event Log**.
+
+1. Improved holiday list display.
+
+
+### Bug Fixes
+
+1. Fixed minor UI and message issues.

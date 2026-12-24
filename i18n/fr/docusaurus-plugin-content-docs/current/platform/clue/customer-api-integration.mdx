@@ -1,0 +1,625 @@
+---
+id: customer-api-integration
+title: Intégrer avec une API client
+description: Découvrez comment enregistrer une API client dans un groupe de Places CLUe et la connecter à un titre d’accès afin d’intégrer les règles de décision d’accès du client au contrôle d’accès CLUe.
+---
+
+L’intégration de l’API client est une méthode d’accès dans laquelle CLUe envoie à une API externe exploitée par le client des données d’identification reconnues, telles qu’un visage, une empreinte digitale, une carte RF, un code PIN, un QR CLUe ou un QR personnalisé. L’accès est ensuite autorisé ou refusé en fonction de la réponse. Cette méthode vous permet d’appliquer des politiques spécifiques au client, telles que les autorisations d’accès, le suivi de présence et la gestion des visiteurs, directement au contrôle d’accès CLUe, sans développement supplémentaire.
+
+CLUe se contente d’identifier les identifiants et de les envoyer à l’API client. La réponse de l’API client détermine si l’accès est autorisé.
+
+## Avant de commencer
+
+### Public cible
+
+Ce document s’adresse aux **Place Group Admins** et aux **Place Admins**.
+
+* **Place Group Admin** : enregistre, modifie et supprime les API client, associe des types de titres d’accès aux API et applique les paramètres aux sous-Places.
+
+* **Place Admin** : examine les paramètres hérités du groupe de Places et applique, si nécessaire, des dérogations spécifiques à la Place.
+
+:::info
+
+Ce document s’adresse aux administrateurs informatiques familiers avec **HTTPS**, les **codes d’état HTTP**, les **webhooks** (HTTP POST), **JSON** et **JSONPath**. Coordonnez à l’avance, avec le contact côté client, la spécification de l’API client, y compris l’URL, l’en-tête d’authentification et la structure JSON de la requête/de la réponse.
+
+:::
+
+### Prérequis
+
+* Pour accéder à ce menu, vous devez être invité en tant qu’administrateur dans le groupe de Places ou la Place cible.
+
+* Préparez à l’avance l’URL du webhook d’authentification du client (**HTTPS requis**, **doit accepter HTTP POST**) ainsi que les valeurs d’en-tête d’authentification requises.
+
+### Termes clés
+
+| Termes | Description |
+| --- | --- |
+| Intégration de l’API client | Une méthode d’accès qui envoie des données d’identification à une API externe exploitée par le client afin de les valider lorsqu’un utilisateur présente un identifiant à l’appareil. |
+| Cartes | Visage / Empreinte digitale / Carte RF / Code PIN utilisateur / QR CLUe / QR personnalisé |
+| <Cmd sid='webhook_url' product='clue' className='normal' /> | Un point de terminaison HTTPS que le serveur du client expose pour recevoir les requêtes d’authentification envoyées par CLUe via **HTTP POST** avec `Content-Type: application/json`. |
+| En-tête de requête | Une paire clé/valeur envoyée avec la requête à des fins d’authentification et d’autorisation. (Par exemple, jeton `Authorization`) |
+| <Cmd sid='auto_fields' product='clue' className='normal' /> | Une valeur que le système renseigne automatiquement dans le corps de la requête. Sélectionnez uniquement les champs requis. |
+| <Cmd sid='manual_fields' product='clue' className='normal' /> | Une valeur fixe que vous saisissez manuellement pour l’inclure dans le corps de la requête. |
+| Critères de décision | Un ensemble de règles qui interprète la réponse du client comme un accès autorisé ou refusé, y compris statusCode, le résultat clé/valeur en cas de réussite et les clés de message de réussite/échec. L’écran affiche cela dans la section <Cmd sid='response_parsing' product='clue' />. |
+| Mode de décision | Un composant des critères de décision. Sélectionnez l’une de ces options : code de réponse HTTP uniquement, champ du corps de réponse uniquement, ou une combinaison des deux. |
+
+## Intégration de l’API client
+
+L’intégration de l’API client est une méthode d’accès qui envoie les données d’identification reconnues par l’appareil CLUe à une API HTTPS exploitée par le client et décide d’autoriser ou de refuser l’accès en fonction de la réponse. Cela vous permet d’appliquer directement des politiques spécifiques au client, telles que les autorisations d’accès, le suivi de présence et la gestion des visiteurs, au contrôle d’accès CLUe.
+
+* Vous pouvez connecter une API client différente pour chaque type d’identifiant, tel que le visage, l’empreinte digitale, la carte RF, le code PIN, le QR CLUe et le QR personnalisé.
+
+* Avant d’enregistrer l’inscription, vérifiez l’intégration à l’aide d’un appel de test.
+
+* CLUe se contente d’identifier et d’envoyer les identifiants. La réponse de l’API client détermine la décision effective d’autoriser ou de refuser.
+
+### Identifiants pris en charge
+
+* Visage visuel
+
+* Empreinte digitale
+
+* Carte RF
+
+* PIN utilisateur
+
+* CLUe QR
+
+* QR personnalisé
+
+### Rôles des groupes de Places et des Places
+
+| Niveau | Rôle | Responsabilités |
+| --- | --- | --- |
+| Groupe de sites | Administrateur du groupe de lieux | Enregistrer, modifier et supprimer des API client, et connecter les API aux identifiants |
+| Site | Place Admin | Examiner les paramètres hérités et appliquer, si nécessaire, des dérogations propres à la Place |
+
+:::note
+
+**Règles d’application**
+
+* **Enregistré au niveau du groupe de Places** : Les mêmes paramètres s’appliquent immédiatement à toutes les sous-Places du groupe de Places. Les dérogations existantes propres à la Place sont remplacées par les valeurs du groupe de Places.
+
+* **Enregistré au niveau de la Place** : Les paramètres s’appliquent uniquement à cette Place. Ils n’affectent pas les autres Places ni le groupe de Places parent.
+
+:::
+
+## Flux de travail principaux
+
+L’intégration de l’API client comporte deux principaux flux de travail. Il s’agit du **flux de travail de configuration**, que les administrateurs exécutent en premier, et du **flux de travail des événements d’accès**, qui s’exécute lorsqu’un utilisateur tente d’obtenir l’accès.
+
+### Vue d’ensemble du workflow de configuration {/* #settingWorkflow */}
+
+Voici les étapes que vous effectuez en tant qu’administrateur. Chaque étape est expliquée en détail dans <DocLink inner='#settingWorkflowDetails' />.
+
+1. (Groupe de sites) Sélectionnez la méthode d’accès. 
+
+   * <Cmd sid='vendor' product='clue' /> ou <Cmd sid='mixed_advanced_method' product='clue' />
+
+   * L’entrée <Cmd sid='customer_api_integration' product='clue' /> devient active dans la barre latérale gauche.
+
+2. (Groupe de sites) Enregistrez l’API dans <Cmd sid='customer_api_integration' product='clue' />.
+
+   Basic info → Custom header → Auto field → Manual field → Run test → Configure response parsing → Save
+
+3. (Groupe de sites) Connectez l’API enregistrée à chaque identifiant.
+
+   Lorsque vous enregistrez, les mêmes paramètres s’appliquent automatiquement à toutes les sous-Places.
+
+4. (Facultatif) Définir une dérogation propre à la Place.
+
+   La dérogation s’applique uniquement à la Place sélectionnée. Par défaut, les paramètres du groupe de Places restent en vigueur.
+
+### Vue d’ensemble du flux de travail des événements d’accès
+
+Il s’agit de la séquence qui s’exécute après la configuration lorsqu’un utilisateur tente d’obtenir l’accès.
+
+1. L’utilisateur présente un identifiant à l’appareil. (Visage / Empreinte digitale / Carte RF / PIN / CLUe QR / QR personnalisé)
+
+2. L’appareil envoie une demande de vérification au serveur CLUe.
+
+3. Le serveur CLUe envoie une demande de vérification au serveur client. 
+
+   Inclut l’URL de webhook enregistrée, l’en-tête personnalisé, les champs automatiques et les champs manuels
+
+4. Le serveur CLUe décide de l’accès en fonction de la réponse du client.
+
+   Les critères de décision configurés déterminent si l’accès est autorisé ou refusé.
+
+5. Le système renvoie le résultat à l’appareil.
+
+   Si la réponse inclut un message, il s’affiche sur l’écran de l’appareil.
+
+## Flux de travail de configuration {/* #settingWorkflowDetails */}
+
+### Étape 1 — Activer l’intégration de l’API client
+
+1. Connectez-vous au [portail web CLUe](https://clue.moon.supremainc.com).
+
+2. Sélectionnez le groupe de Places.
+
+3. Cliquez sur <IcAirMore title='more' /> → <Cmd sid='settings_2' product='clue' /> dans l’angle supérieur droit de l’écran.
+
+   <ProdImg src='/img/clue/clue-vendor-api-integ-place-group-settings.png' />
+
+4. Cliquez sur <Cmd sid='service' product='clue' /> dans la barre latérale gauche.
+
+   :::note
+
+   Au départ, <Cmd sid='access_type' product='clue' /> est défini sur <Cmd sid='none_2' product='clue' />. Dans cet état, aucun paramètre n’est actif.
+
+   <ProdImg src='/img/clue/clue-vendor-api-integ-place-group-service-none.png' />
+
+   :::
+
+5. Sous <Cmd sid='access_type' product='clue' />, sélectionnez <Cmd sid='vendor' product='clue' />.
+
+6. La section <Cmd sid='verify_vendor' product='clue' /> apparaît.
+
+   <ProdImg src='/img/clue/clue-vendor-api-integ-place-group-service-select-vendor.png' />
+
+   La section <Cmd sid='verify_vendor' product='clue' /> affiche les six informations d’identification prises en charge. Par la suite, vous pourrez connecter une API client enregistrée à chaque titre d’accès.
+
+7. Lorsque <Cmd sid='customer_api_integration' product='clue' /> devient actif dans la barre latérale gauche, cliquez dessus.
+
+:::info
+
+* <Cmd sid='customer_api_integration' product='clue' /> devient actif lorsque <Cmd sid='access_type' product='clue' /> est défini sur <Cmd sid='vendor' product='clue' /> ou <Cmd sid='mixed_advanced_method' product='clue' />.
+
+* Vous n’avez pas besoin d’enregistrer à cette étape. Pour enregistrer l’API à laquelle se connecter, consultez <DocLink inner="#vendorApiregistration" />.
+
+:::
+
+### Étape 2 — Enregistrer une API cliente {/* #vendorApiregistration */}
+
+<Steps>
+<Step>
+
+#### Ajouter une API
+
+1. Cliquez sur <Cmd sid='add_api' product='clue' /> dans l’angle supérieur droit de l’écran.
+
+   <ProdImg src='/img/clue/clue-vendor-api-integ-place-group-service-vendor-api.png' />
+
+2. Lorsque le panneau <Cmd sid='add_api' product='clue' /> apparaît, saisissez les informations requises.
+
+   <ProdImg src='/img/clue/clue-vendor-api-integ-place-group-service-vendor-api-set-pannel.png' />
+
+</Step>
+<Step>
+
+#### Saisir les informations de base
+
+| Champ | Description | Obligatoire | Règle de saisie |
+| --- | --- | :-: | --- |
+| <Cmd sid='connector_name' product='clue' /> | Saisissez un nom permettant d’identifier cette intégration. | Oui | Jusqu’à 64 caractères. |
+| <Cmd sid='auth_type' product='clue' /> | Sélectionnez l’information d’identification qui utilisera cette API. | Oui | Sélectionnez l’un des six types. |
+| <Cmd sid='webhook_url' product='clue' /> | URL du webhook client. | Oui | Doit commencer par `https://` et peut comporter jusqu’à 512 caractères. Les URL `http://` ne peuvent pas être enregistrées. |
+
+:::info
+
+<Cmd sid='auth_type' product='clue' /> ne peut pas être modifié une fois défini. Pour l’utiliser avec un autre type d’information d’identification, enregistrez une nouvelle API.
+
+:::
+
+#### Spécification de la requête
+
+CLUe envoie uniquement des requêtes **HTTP POST** avec `Content-Type: application/json` à l’URL enregistrée. L’API client doit accepter les requêtes dans ce format. Les points de terminaison qui n’autorisent que d’autres méthodes, telles que `GET` ou `PUT`, ne sont pas pris en charge.
+
+#### Spécification de la réponse {/* #responseSpec */}
+
+L’API du client doit inclure `Content-Type: application/json` dans l’en-tête de réponse et renvoyer le corps de la réponse au format JSON. CLUe ne peut pas analyser des réponses non JSON, telles que des pages d’erreur HTML, du texte brut ou du XML. La vérification d’accès en mode test et en mode production échoue dans les deux cas.
+
+```json title="Example response body"
+{
+   "valid": true,
+   "message": "Access granted."
+}
+```
+
+Dans l’exemple ci-dessus, définissez le critère d’évaluation `Key` sur `$.valid` et `Value` sur `true` (`BOOLEAN`) pour définir la condition de réussite, puis définissez <Cmd sid='success_message_jsonpath' product='clue' /> sur `$.message` pour afficher le message de réussite. Faites correspondre les noms de clé et la structure réels à la spécification de l’API du client.
+
+:::note
+
+**Limite d’inscription**
+
+Vous pouvez enregistrer jusqu’à **trois** API par type d’identifiant. En d’autres termes, vous pouvez enregistrer jusqu’à 18 API par groupe Place, sur les six types : visage, empreinte digitale, carte RF, PIN, QR CLUe et QR personnalisé. Vous ne pouvez pas en enregistrer davantage pour un type d’identifiant qui possède déjà trois API. Sélectionnez l’API que chaque identifiant utilise réellement dans <DocLink inner="#credentialApiAssignment" />.
+
+:::
+
+</Step>
+<Step>
+
+#### Ajouter des en-têtes personnalisés
+
+Ajoutez des en-têtes personnalisés si l’API du client nécessite des en-têtes **Authentication** ou **Authorization**.
+
+> Exemple : jeton `Authorization`, clé API
+
+<ProdImg src='/img/clue/clue-vendor-api-integ-custom-header.png' />
+
+| Champ | Description |
+| --- | --- |
+| <Cmd sid='header_name' product='clue' /> | Saisissez le nom de l’en-tête, par exemple `Authorization`. Les noms en double ne sont pas autorisés. |
+| <Cmd sid='header_value' product='clue' /> | Saisissez la valeur de l’en-tête. |
+
+* Vous pouvez ajouter jusqu’à **10** en-têtes personnalisés.
+
+* Laissez cette section vide si l’API du client est un point de terminaison public ou ne nécessite pas d’en-têtes distincts.
+
+* Pour insérer une ligne, cliquez sur <Cmd sid='add' product='clue' />. Pour en supprimer une, cliquez sur <IcClose title='Delete' />.
+
+:::note
+
+**Les en-têtes fixes ne peuvent pas être définis**
+
+`Content-Type` et `Accept` ne peuvent pas être ajoutés en tant qu’en-têtes personnalisés. CLUe envoie `Content-Type: application/json` et `Accept: application/json` en tant que valeurs fixes en interne ; vous n’avez donc pas besoin de les définir séparément. Si vous essayez d’ajouter un en-tête portant l’un de ces noms, le système ne l’enregistre pas. L’API du client doit être conçue en tenant compte de ces deux en-têtes.
+
+:::
+
+</Step>
+<Step>
+
+#### Sélectionner les champs automatiques
+
+Les <Cmd sid='auto_fields' product='clue' /> sont des valeurs que le système **renseigne automatiquement dans le corps de la requête**. Les champs automatiques disponibles varient selon le type d’identifiant. L’emplacement de la valeur de chaque champ apparaît sous la forme d’un **espace réservé** `{{...}}`, et le système le remplace par les valeurs réelles de l’appareil ou de l’utilisateur au moment de la requête.
+
+<ProdImg src='/img/clue/clue-vendor-api-integ-auto-field.png' caption />
+
+| Clé par défaut | Espace réservé (emplacement de la valeur) | Disponible pour | Valeur réelle |
+| --- | --- | --- | --- |
+| `deviceId` | `{{DEVICE_SERIAL}}` | Tous les types d’identifiants | Le numéro de série de l’appareil qui a envoyé la requête |
+| `userKey` | `{{USER_KEY}}` | Visage / Empreinte digitale / QR CLUe | L’identifiant utilisateur géré par CLUe |
+| `rfCard` | `{{CARD_NUMBER}}` | Carte RF | Numéro de carte présentée |
+| `uniquePin` | `{{UNIQUE_PIN}}` | PIN utilisateur | Valeur du code PIN saisi |
+| `qrCode` | `{{QR_CODE}}` | QR personnalisé | Charge utile du QR |
+
+:::note
+
+**Règles de sélection des champs**
+
+* Utilisez la case à cocher à gauche de chaque champ pour **décider de l’inclure ou non dans la requête**.
+
+* Vous n’avez pas besoin de tous les sélectionner. Sélectionnez uniquement les valeurs dont l’API client a réellement besoin pour prendre une décision. Réduire les données inutiles facilite le dépannage.
+
+* Vous pouvez modifier la clé (nom du champ). Modifiez-le pour qu’il corresponde au nom requis par l’API client, par exemple `userKey → employeeId`. L’espace réservé dans le champ de valeur est défini par le système et ne peut pas être modifié.
+
+* Le type de données de chaque champ, tel que `STRING`, s’affiche à droite du champ.
+
+:::
+
+:::info
+
+* Vous ne pouvez pas ajouter d’espaces réservés au-delà de ces cinq. Si l’API client nécessite des valeurs supplémentaires, consultez <DocLink inner="#manualField" /> pour ajouter des valeurs fixes, ou coordonnez-vous avec le client afin qu’il les déduise du numéro de série de l’appareil ou de la clé utilisateur.
+
+* Vous pouvez inclure jusqu’à **10** champs dans le corps de la requête, en combinant des champs automatiques et des champs manuels. Plus vous sélectionnez de champs automatiques, moins vous pouvez utiliser de champs manuels.
+
+:::
+
+</Step>
+<Step>
+
+#### Ajouter des champs manuels {/* #manualField */}
+
+Ajoutez des champs manuels lorsque l’API client exige des valeurs fixes dans la requête.
+
+<ProdImg src='/img/clue/clue-vendor-api-integ-manual-field.png' />
+
+| Champ | Description |
+| --- | --- |
+| <Cmd sid='field_name' product='clue' /> | Les noms de champs doivent être uniques et doivent différer des noms de champs automatiques. |
+| **Type de champ** | Sélectionnez `STRING`, `NUMBER` ou `BOOLEAN`. |
+| <Cmd sid='value' product='clue' /> | Saisissez la valeur de ce champ. Le système la convertit en un type de données JSON approprié en fonction du type sélectionné.<br /> Exemple : `NUMBER: 123`, `STRING: "123"`, `BOOLEAN: true/false` |
+
+* Vous pouvez inclure jusqu’à **10** champs au total, en combinant les champs automatiques et les champs manuels.
+
+* Si aucun champ manuel n’est ajouté, le message <Cmd sid='no_manual_fields_defined' product='clue' /> s’affiche.
+
+* Pour insérer une ligne, cliquez sur <Cmd sid='add' product='clue' />. Pour en supprimer une, cliquez sur <IcCLDel title='Delete' width='20' height='20' />.
+
+</Step>
+<Step>
+
+#### Exécuter le test API {/* #apiTest */}
+
+Une fois les informations de base, les en-têtes personnalisés, les champs automatiques et les champs manuels renseignés, exécutez un test avant de configurer les critères de décision. La réponse réelle issue du test est requise pour configurer les critères de décision (<DocLink inner="#responseParsing" />).
+
+Utilisez <Cmd sid='api_test_console' product='clue' /> sur le côté droit du panneau <Cmd sid='add_api' product='clue' />.
+
+##### Paramètres de test
+
+Les champs de saisie affichés dans la console de test varient selon le type d’identifiant. <Cmd sid='device_id' product='clue' /> (numéro de série de l’appareil) est requis pour tous les types. Saisissez les valeurs restantes dans le même format que celui géré par le client pour ce type d’identifiant.
+
+| Méthode d’authentification | Valeur à saisir | Espace réservé correspondant |
+| --- | --- | --- |
+| Tous les types | <Cmd sid='device_id' product='clue' /> — 9 à 12 chiffres, numéro de série de l’appareil | `{{DEVICE_SERIAL}}` |
+| Visage / Empreinte digitale / QR CLUe | <Cmd sid='user_key' product='clue' /> — 1 à 64 caractères, l’identifiant utilisateur géré par CLUe | `{{USER_KEY}}` |
+| Carte RF | Le **numéro de carte** géré par le client | `{{CARD_NUMBER}}` |
+| PIN utilisateur | Le **code PIN utilisateur** géré par le client | `{{UNIQUE_PIN}}` |
+| QR personnalisé | La **charge utile QR** gérée par le client | `{{QR_CODE}}` |
+
+Les valeurs saisies dans la console de test remplacent les espaces réservés des champs automatiques et sont envoyées comme corps réel de la requête. Pour les tests, saisissez des valeurs qui existent réellement dans la base de données du client afin de vérifier les réponses d’autorisation et de refus. Dans un environnement en production, les valeurs reconnues par l’appareil sont renseignées automatiquement.
+
+##### Exécuter le test
+
+1. Cliquez sur <Cmd sid='execute_test' product='clue' /> en bas de la console.
+
+2. Un indicateur de progression s’affiche pendant l’exécution du test. 
+
+3. Lorsque les résultats sont disponibles, les détails de la requête et de la réponse apparaissent dans la zone de la console <Cmd sid='terminal_output' product='clue' />.
+
+Si vous fermez le panneau ou revenez à l’étape précédente pendant l’exécution, le test s’arrête.
+
+Lorsque la réponse est reçue avec succès, passez à l’étape suivante et configurez les critères de décision en fonction de la réponse. Si les paramètres d’URL, d’en-tête ou de champ empêchent d’obtenir une réponse, vérifiez les valeurs et testez à nouveau.
+
+:::note
+
+**Requis avant l’enregistrement**
+
+Le bouton <Cmd sid='save_configuration' product='clue' /> est activé après au moins un test réussi. Ici, la réussite signifie recevoir une réponse HTTP de quelque type que ce soit du serveur client, y compris des réponses 4xx et 5xx. Si une erreur réseau empêche de recevoir une réponse, vous ne pouvez pas enregistrer.
+
+:::
+
+##### Exemple d’échec du test — lorsque le corps de la réponse n’est pas au format JSON
+
+Même si le serveur client renvoie une réponse, la console de test affiche une erreur et un journal d’échec si le corps n’est pas au format JSON ou si l’en-tête de réponse `Content-Type` n’est pas `application/json`. Le bouton <Cmd sid='save_configuration' product='clue' /> n’est pas activé. 
+
+<ProdImg src='/img/clue/clue-vendor-api-integ-test-fail-sample.png' caption />
+
+À l’aide de <DocLink inner="#responseSpec" />, vérifiez avec le contact client que l’API respecte les deux conditions ci-dessous.
+
+* L’en-tête de réponse inclut `Content-Type: application/json`
+
+* Le corps de la réponse est un JSON valide, et non une page d’erreur HTML, du texte brut ou du XML
+
+</Step>
+<Step>
+
+#### Configurer l’analyse de la réponse {/* #responseParsing */}
+
+À cette étape, en fonction de la réponse reçue, définissez quelles réponses sont considérées comme autorisant l’accès (succès). Les réponses qui correspondent aux critères configurés sont autorisées. Toutes les autres sont refusées.
+
+Le mode de décision est déterminé automatiquement en fonction des champs que vous saisissez. Au moins l’un de <Cmd sid='statuscode' product='clue' /> et <Cmd sid='success_result' product='clue' /> <Cmd>JSONPath</Cmd> est requis. Si vous laissez les deux champs vides, vous ne pouvez pas enregistrer.
+
+<ProdImg src='/img/clue/clue-vendor-api-integ-test-success.png' caption />
+
+| #  | Mode | Entrée | Critères de réussite |
+| --- | --- | --- | --- |
+| 1 | Validation du code de réponse | <Cmd sid='statuscode' product='clue' /> uniquement | La réussite survient lorsque le code d’état HTTP correspond à l’une des valeurs de la liste. |
+| 2 | Validation du corps de la réponse | <Cmd sid='success_result' product='clue' /> <Cmd>JSONPath</Cmd> uniquement | Le succès est reconnu lorsque le corps de la réponse satisfait la condition `Key = Value`, quel que soit le code de réponse HTTP. Si la condition correspond, les réponses 4xx et 5xx sont tout de même autorisées. |
+| 3 | Validation combinée | Les deux | Le succès est reconnu lorsque le code d’état correspond et que la condition du corps de la réponse est également remplie. Si le code d’état ne correspond pas, le système n’évalue pas le corps de la réponse. |
+
+<Cmd sid='statuscode' product='clue' /> (utilisé dans les modes 1 et 3)
+
+* Seuls sont acceptés les entiers de 100 à 399. Vous ne pouvez pas définir des codes `4xx` ou `5xx` comme codes de succès.
+
+* Vous pouvez spécifier jusqu’à trois valeurs, et les valeurs en double ne sont pas autorisées.
+
+* Si vous définissez plusieurs valeurs, le succès s’applique dès lors que l’une d’entre elles correspond, comme `200` ou `201`.
+
+<Cmd sid='success_result' product='clue' /> <Cmd>JSONPath</Cmd> (utilisé dans les modes 2 et 3)
+
+* Saisissez le `Key`, le `Value` et le type de données (`BOOLEAN`, `STRING` ou `NUMBER`) qui identifient la réponse de succès.
+
+* Une seule condition sur la clé de succès est autorisée.
+
+* Les réponses qui ne correspondent pas à cette condition sont refusées.
+
+<Cmd sid='success_message_jsonpath' product='clue' /> / <Cmd sid='failure_message_jsonpath' product='clue' /> (facultatif)
+
+* Spécifiez la clé permettant d’extraire la chaîne affichée sur l’appareil en cas de succès et d’échec. `$.message` est couramment utilisé.
+
+* Vous pouvez enregistrer sans spécifier de clé. Si ce champ est laissé vide, le système se contente d’autoriser ou de refuser et n’affiche aucun message sur l’appareil.
+
+* Vous pouvez définir des clés différentes pour le succès et l’échec.
+
+* La valeur de la clé spécifiée doit être une chaîne, et elle ne doit pas être trop longue pour l’écran de l’appareil.
+
+:::tip
+
+**Si la saisie directe du JSONPath est difficile**
+
+Faites glisser-déposer des champs depuis la zone de réponse dans les champs <Cmd sid='success_result' product='clue' /> <Cmd>JSONPath</Cmd>, <Cmd sid='success_message_jsonpath' product='clue' /> et <Cmd sid='failure_message_jsonpath' product='clue' />. Le chemin JSONPath se remplit automatiquement. Vous n’avez pas besoin de saisir le JSONPath manuellement.
+
+<ProdImg src='/img/clue/clue-vendor-api-integ-test-success-sample.png' />
+
+:::
+
+</Step>
+<Step>
+
+#### Enregistrer {/* #save */}
+
+Le bouton <Cmd sid='save_configuration' product='clue' /> en bas du panneau <Cmd sid='add_api' product='clue' /> est activé lorsque tous les champs requis et les critères d’évaluation sont correctement renseignés, et que le test de l’API réussit au moins une fois.
+
+<ProdImg src='/img/clue/clue-vendor-api-integ-test-success-save.png' />
+
+* Si un champ obligatoire manque, si le format de l’URL est invalide, si une valeur de champ saisie manuellement ne peut pas être convertie en type spécifié, si des critères de jugement manquent ou si le test n’a pas réussi, y compris en cas d’erreurs réseau, le bouton <Cmd sid='save_configuration' product='clue' /> reste désactivé.
+
+* Pour terminer l’enregistrement, cliquez sur <Cmd sid='save_configuration' product='clue' />.
+
+Lorsque vous enregistrez l’API, le panneau se ferme et l’API nouvellement enregistrée apparaît dans la liste sous forme de carte. La carte affiche des informations telles que le nom, le type d’identifiant et l’URL enregistrée.
+
+<ProdImg src='/img/clue/clue-vendor-api-integ-list.png' />
+
+* Pour modifier une API, cliquez sur la carte. Le panneau de modification s’ouvre. Vous pouvez modifier <Cmd sid='connector_name' product='clue' />, <Cmd sid='webhook_url' product='clue' />, <Cmd sid='auto_fields' product='clue' />, <Cmd sid='manual_fields' product='clue' /> et <Cmd sid='response_parsing' product='clue' />. <Cmd sid='auth_type' product='clue' /> ne peut pas être modifié.
+
+* <Cmd sid='remove' product='clue' /> : Supprime l’API enregistrée. Si cette API était connectée à un identifiant, cette connexion est automatiquement supprimée et la modification est appliquée immédiatement à l’appareil. Un identifiant déconnecté fonctionne alors uniquement avec l’authentification de l’appareil, sans vérification client. Pour éviter une interruption de service, enregistrez et connectez une API de remplacement avant de supprimer celle-ci.
+
+  <ProdImg src='/img/clue/clue-vendor-api-integ-list-edit.png' />
+
+</Step>
+</Steps>
+
+### Étape 3 — Attribuer des API à chaque identifiant {/* #credentialApiAssignment */}
+
+Cliquez sur <Cmd sid='service' product='clue' /> → <Cmd sid='service' product='clue' /> dans la barre latérale gauche. Dans la section <Cmd sid='verify_vendor' product='clue' />, spécifiez l’API pour chaque identifiant.
+
+<ProdImg src='/img/clue/clue-vendor-api-service-verify-vendor.png' />
+
+* Cliquez sur la liste déroulante à côté de chaque identifiant pour afficher la liste des API enregistrées. Seules les API dont <Cmd sid='auth_type' product='clue' /> correspond à l’identifiant sélectionné apparaissent.
+
+* Pour chaque identifiant de visage, d’empreinte digitale, de carte RF, de code PIN, de QR CLUe et de QR personnalisé, sélectionnez l’API à utiliser. Vous pouvez attribuer une API différente à chaque identifiant.
+
+* Un identifiant sans API attribuée fonctionne uniquement avec l’authentification de l’appareil. Aucune requête de vérification n’est envoyée à l’API client pour cet identifiant. Ne laissez sans attribution que les identifiants qui n’ont pas besoin de vérification client.
+
+#### Enregistrer et appliquer les règles
+
+Après avoir attribué des API enregistrées à des identifiants et cliqué sur <Cmd sid='modify' product='clue' />, une boîte de dialogue de confirmation vous demande s’il faut appliquer les modifications aux sous-Places.
+
+<ProdImg src='/img/clue/clue-vendor-api-service-verify-vendor-edit-save.png' />
+
+* <Cmd sid='ok' product='clue' /> : Les mêmes paramètres s’appliquent immédiatement à toutes les sous-Places du groupe de Places actuel. Les dérogations existantes propres à la Place sont remplacées par les valeurs du groupe de Places.
+
+* <Cmd sid='cancel' product='clue' /> : N’enregistre pas les modifications.
+
+Dans la plupart des cas, les paramètres au niveau du groupe de Places suffisent pour conserver la cohérence entre toutes les sous-Places. Si vous avez besoin d’une API différente pour une Place spécifique, consultez <DocLink inner="#spaceOverride" />.
+
+### Étape 4 — Définir une dérogation spécifique à une Place (facultatif) {/* #spaceOverride */}
+
+Découvrez comment attribuer une API différente à une Place spécifique au lieu d’utiliser les paramètres hérités du groupe de Places. Les paramètres appliqués uniquement à une Place spécifique n’affectent pas les autres Places ni le groupe de Places parent.
+
+1. Accédez à une Place spécifique sous le groupe de Places.
+
+2. Cliquez sur <Cmd sid='settings' product='clue' /> → <Cmd sid='service' product='clue' /> dans la barre latérale gauche.
+
+   <ProdImg src='/img/clue/clue-vendor-api-place-service-assign-api.png' />
+
+3. Dans chaque liste déroulante d’identifiants de la section <Cmd sid='verify_vendor' product='clue' />, sélectionnez **une API différente à utiliser uniquement pour cette Place**.
+
+4. Pour enregistrer les modifications, cliquez sur <Cmd sid='modify' product='clue' />. 
+
+Les modifications sont enregistrées uniquement pour la Place actuelle. Elles ne s’appliquent pas aux autres Places.
+
+:::info
+
+Seuls les Place Admins invités à cette Place peuvent accéder à <Cmd sid='settings' product='clue' /> → <Cmd sid='service' product='clue' />.
+
+:::
+
+:::caution
+
+Si vous attribuez une API à une Place spécifique, puis modifiez et enregistrez l’attribution identifiant-API dans le groupe de Places parent, les valeurs du groupe de Places écrasent la dérogation spécifique à la Place. Si vous devez conserver des paramètres spécifiques à une Place après une modification du groupe de Places, réattribuez-les dans <Cmd sid='settings' product='clue' /> → <Cmd sid='service' product='clue' /> de cette Place après la mise à jour du groupe de Places.
+
+:::
+
+## Récapitulatif des règles de saisie
+
+| Champ | Obligatoire | Règles |
+| --- | :-: | --- |
+| <Cmd sid='connector_name' product='clue' /> | Oui | Jusqu’à 64 caractères |
+| <Cmd sid='auth_type' product='clue' /> | Oui | Ne peut pas être modifié après l’enregistrement |
+| <Cmd sid='webhook_url' product='clue' /> | Oui | `https://` requis / jusqu’à 512 caractères / CLUe envoie uniquement des requêtes **HTTP POST**/`application/json` vers cette URL |
+| Nombre d’API de type <Cmd sid='auth_type' product='clue' /> | - | Jusqu’à **3** API par type d’identifiant peuvent être enregistrées |
+| <Cmd sid='custom_headers' product='clue' /> | Facultatif | Jusqu’à 10 paires clé/valeur / noms en double non autorisés (sans tenir compte de la casse) |
+| <Cmd sid='auto_fields' product='clue' /> | Facultatif | Seuls les champs sélectionnés sont inclus dans la requête / les noms de clés peuvent être modifiés / le système renseigne automatiquement les valeurs |
+| <Cmd sid='manual_fields' product='clue' /> | Facultatif | Jusqu’à **10** champs au total, y compris les champs automatiques / noms en double non autorisés / les valeurs sont converties en données JSON selon le type sélectionné (`STRING` / `NUMBER` / `BOOLEAN`) |
+| <Cmd sid='user_key' product='clue' /> (Test) | Dépend de <Cmd sid='auth_type' product='clue' /> | 1 à 64 caractères |
+| <Cmd sid='device_id' product='clue' /> (Test) | Oui | Uniquement 9 à 12 chiffres |
+| <Cmd sid='response_parsing' product='clue' /> | - | Au moins l’un des <Cmd sid='statuscode' product='clue' /> ou <Cmd sid='success_result' product='clue' /> <Cmd>JSONPath</Cmd> est **requis**. Si les deux sont saisis, la validation combinée s’active. |
+| <Cmd sid='statuscode' product='clue' /> | - | Entiers compris entre 100 et 399 / jusqu’à 3 / doublons non autorisés |
+| <Cmd sid='success_result' product='clue' /> <Cmd>JSONPath</Cmd> | - | 1 champ : `Key` + `Value` + type de données (`BOOLEAN` / `STRING` / `NUMBER`) |
+| <Cmd sid='success_message_jsonpath' product='clue' /> / <Cmd sid='failure_message_jsonpath' product='clue' /> | Facultatif | Si ce champ est spécifié, il s’agit de la clé à extraire du corps de la réponse. La valeur doit être une chaîne et doit tenir sur l’écran de l’appareil. Si ce champ n’est pas spécifié, aucun message n’apparaît sur l’appareil. |
+| Enregistrer les conditions | - | Enregistrement possible uniquement après un test réussi |
+
+## Dépannage {/* #troubleshooting */}
+
+### Problèmes d’accès (dépannage étape par étape) {/* #accessTroubleshooting */}
+
+Voir <DocLink inner='#settingWorkflow' /> pour cerner la zone du problème.
+
+| Étape | Symptôme | Points à vérifier |
+| :-: | --- | --- |
+| 1 | Un identifiant spécifique n’est pas reconnu | Assurez-vous que l’identifiant est enrôlé sur l’appareil et actif. |
+| 2 | Échec de la communication appareil-serveur | Vérifiez la connexion réseau et l’état d’enregistrement de l’appareil. |
+| 3 | La requête n’atteint pas le serveur client | Vérifiez l’URL enregistrée (HTTPS), les en-têtes personnalisés et les règles du pare-feu. |
+| 4 | Le client répond, mais toutes les tentatives sont refusées | Vérifiez les critères de décision, notamment le mode de décision, la clé/valeur de succès et le code d’état HTTP. |
+| 5 | L’autorisation/le refus fonctionnent correctement, mais aucun message n’apparaît | Vérifiez <Cmd sid='success_message_jsonpath' product='clue' />/<Cmd sid='failure_message_jsonpath' product='clue' /> et la chaîne de message dans le corps de la réponse. |
+
+### <Cmd sid='save_configuration' product='clue' className='normal' /> bouton désactivé
+
+Si vous ne pouvez pas cliquer sur <Cmd sid='save_configuration' product='clue' />, vérifiez les éléments suivants dans l’ordre.
+
+* **Champs obligatoires** : Assurez-vous qu’aucun de <Cmd sid='connector_name' product='clue' />, <Cmd sid='auth_type' product='clue' /> ou <Cmd sid='webhook_url' product='clue' /> n’est vide.
+
+* <Cmd sid='webhook_url' product='clue' /> : Assurez-vous qu’elle commence par `https://` et ne dépasse pas la limite de 512 caractères.
+
+* <Cmd sid='manual_fields' product='clue' /> : Assurez-vous que la valeur peut être convertie au type sélectionné (`STRING` / `NUMBER` / `BOOLEAN`).
+
+  > Exemple : lorsque vous saisissez un caractère non numérique dans `NUMBER`
+
+* <Cmd sid='response_parsing' product='clue' /> : Assurez-vous d’avoir saisi au moins l’un des éléments suivants : <Cmd sid='statuscode' product='clue' /> ou <Cmd sid='success_result' product='clue' /> <Cmd>JSONPath</Cmd>. 
+   
+   * Si vous utilisez <Cmd sid='success_result' product='clue' /> <Cmd>JSONPath</Cmd>, assurez-vous d’avoir saisi la `Key`, la `Value` et le type de données.
+   
+   * <Cmd sid='success_message_jsonpath' product='clue' />/<Cmd sid='failure_message_jsonpath' product='clue' /> sont facultatifs et n’affectent pas l’enregistrement.
+
+* **Test API** : Assurez-vous qu’au moins un test a réussi. Vous ne pouvez pas enregistrer sans qu’au moins un test ait réussi.
+
+### Échec du test
+
+Les échecs de test se répartissent en trois types.
+
+* <DocLink inner='#inputValidation' />
+
+* <DocLink inner='#requestFailure' />
+
+* <DocLink inner='#responseMismatch' />
+
+#### (A) Bloqué lors de la validation de la saisie {/* #inputValidation */}
+
+La requête elle-même n’est pas envoyée, car l’entrée ne respecte pas les règles.
+
+| Symptôme | Points à vérifier |
+| --- | --- |
+| Erreur de format de l’URL du webhook | Assurez-vous que <Cmd sid='webhook_url' product='clue' /> commence par `https://` et ne dépasse pas 512 caractères. |
+| Erreur de format de la clé des critères de décision | Assurez-vous que <Cmd sid='success_result' product='clue' /> <Cmd>JSONPath</Cmd>, <Cmd sid='success_message_jsonpath' product='clue' /> et <Cmd sid='failure_message_jsonpath' product='clue' /> utilisent le format JSONPath commençant par `$.`, et ne dépassent pas 128 caractères. |
+| Aucun critère de décision spécifié | Assurez-vous d’avoir saisi au moins l’un des éléments suivants : <Cmd sid='statuscode' product='clue' /> ou <Cmd sid='success_result' product='clue' /> <Cmd>JSONPath</Cmd>. |
+| Erreur de plage/nombre de codes d’état de réussite | Assurez-vous que chaque valeur est comprise entre 100 et 399, qu’au maximum trois valeurs sont définies et qu’il n’y a pas de doublons. |
+| Clé de champ en double | Assurez-vous que les clés dans <Cmd sid='auto_fields' product='clue' /> et <Cmd sid='manual_fields' product='clue' /> sont uniques et ne se chevauchent pas. |
+| Clé d’en-tête de requête en double | Assurez-vous que les clés d’en-tête de la requête sont uniques (insensibles à la casse). |
+| Nom d’en-tête restreint utilisé | Assurez-vous de ne pas avoir ajouté `Content-Type` ou `Accept` comme en-têtes personnalisés. Ces noms sont réservés aux valeurs fixes du système, quelle que soit la casse. |
+| Trop de champs ou d’en-têtes | Assurez-vous de ne pas avoir plus de 10 champs <Cmd sid='auto_fields' product='clue' /> et <Cmd sid='manual_fields' product='clue' /> au total, et pas plus de 10 en-têtes personnalisés. |
+| Trop d’enregistrements <Cmd sid='auth_type' product='clue' /> | Vérifiez si ce type d’informations d’identification dispose déjà de trois API enregistrées. |
+| Erreur de format de <Cmd sid='user_key' product='clue' /> | Assurez-vous que le <Cmd sid='user_key' product='clue' /> dans la console de test respecte le jeu de caractères autorisé (lettres, chiffres, `-`, `_`, `@`, `.`) et une longueur de 1 à 64 caractères. |
+| Erreur de format de <Cmd sid='device_id' product='clue' /> | Assurez-vous que le <Cmd sid='device_id' product='clue' /> dans la console de test comporte de 9 à 12 chiffres. |
+
+#### (B) Requête envoyée, mais le test a échoué {/* #requestFailure */}
+
+Le résultat du test affiche `success = false`, et vous ne pouvez pas enregistrer dans cet état.
+
+| Symptôme | Points à vérifier |
+| --- | --- |
+| Échec de connexion / erreur réseau (aucune réponse du serveur du client) | Vérifiez l’accès externe au serveur du client, la validité du certificat HTTPS, les paramètres de pare-feu et de port, ainsi que les en-têtes personnalisés, comme des jetons expirés ou des fautes de frappe. |
+| Délai d’attente dépassé (aucune réponse) | Vérifiez le temps de réponse du serveur du client et l’état du réseau. Le test échoue si aucune réponse n’arrive dans les quelques secondes. |
+| Réponse reçue, mais le corps n’est pas du JSON | Vérifiez si le client renvoie une réponse JSON et si le `Content-Type` de la réponse est défini sur `application/json`. Cela inclut les pages d’erreur HTML et du texte vide. |
+
+#### (C) Réponse reçue, mais le résultat n’est pas celui attendu {/* #responseMismatch */}
+
+Avec `success = true`, le code d’état HTTP réel apparaît dans <Cmd sid='statuscode' product='clue' />, et la réponse brute du client apparaît dans <Cmd sid='terminal_output' product='clue' />. Vous pouvez enregistrer, et vous devez configurer l’analyse de la réponse en vous basant sur la réponse à cette étape.
+
+| Symptôme | Points à vérifier |
+| --- | --- |
+| Code d’état reçu, mais tout accès est refusé | **Modes 1 et 3** : Vérifiez la liste des codes d’état considérés comme un succès. **Mode 2** : Vérifiez la condition clé/valeur dans le corps. Le code d’état est ignoré. |
+| La condition du champ du corps ne correspond pas | Vérifiez la `Key`, la `Value` et le type de données (`BOOLEAN` / `STRING` / `NUMBER`) saisis dans <Cmd sid='success_result' product='clue' /> <Cmd>JSONPath</Cmd>. Vérifiez si la réponse est `\"true\"` (STRING) ou `true` (BOOLEAN). Le type doit correspondre. |
+| <Cmd sid='manual_fields' product='clue' /> apparaît dans un format incorrect dans le corps de la requête | Vérifiez à nouveau si le type <Cmd sid='manual_fields' product='clue' /> (`STRING` / `NUMBER` / `BOOLEAN`) correspond à la valeur d’entrée réelle. |
+
+:::info
+
+* L’API de test affiche le corps de la réponse tel quel, sans l’analyser. Utilisez donc le JSON de réponse réel affiché dans <Cmd sid='terminal_output' product='clue' /> pour faire correspondre les paramètres JSONPath, key et value.
+
+* Consultez <DocLink inner="#accessTroubleshooting" /> pour identifier la cause de l’échec côté appareil.
+
+:::
+
+### Problème de nom en double
+
+Les noms de clé dans <Cmd sid='auto_fields' product='clue' /> et <Cmd sid='manual_fields' product='clue' /> ne peuvent pas se chevaucher. Les clés d’en-tête de requête ne peuvent pas non plus se chevaucher. Si vous avez modifié un nom de clé dans <Cmd sid='auto_fields' product='clue' />, assurez-vous qu’il n’entre pas en conflit avec <Cmd sid='manual_fields' product='clue' />.
+
+### Aucun message n’apparaît sur l’appareil
+
+* Assurez-vous que le corps de la réponse contient bien le champ spécifié par <Cmd sid='success_message_jsonpath' product='clue' /> ou <Cmd sid='failure_message_jsonpath' product='clue' />.
+
+* Assurez-vous que la valeur pour cette clé est une **chaîne**. Les nombres, les objets et les tableaux n’apparaissent pas.
+
+* Assurez-vous que le nom configuré pour <Cmd sid='success_message_jsonpath' product='clue' /> / <Cmd sid='failure_message_jsonpath' product='clue' /> correspond exactement à la clé de réponse réelle.

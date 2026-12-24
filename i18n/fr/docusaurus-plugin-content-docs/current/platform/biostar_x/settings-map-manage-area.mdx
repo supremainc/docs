@@ -1,0 +1,160 @@
+---
+id: settings-map-manage-area
+title: Configurer des zones
+description: Après avoir configuré les étages et les installations, vous pouvez configurer des zones. Vous pouvez gérer et vérifier les zones que vous sécurisez sur la carte.
+keywords:
+  - Carte
+  - Zones
+  - Etage
+  - Établissement
+---
+
+Après avoir configuré les étages et les installations, vous pouvez configurer des zones. Vous pouvez gérer et vérifier les zones que vous sécurisez sur la carte. Lorsque vous configurez une zone, la page <Cmd sid='shell.header.arena' /> vous permet de saisir l’installation et l’étage de cette zone afin de la surveiller.
+
+<Image src='/img/monitoring-map-open-map.png' />
+
+:::info
+
+* Enregistrez les étages et les installations avant de configurer des zones. Pour plus d’informations sur l’enregistrement des étages et des installations, reportez-vous à ce qui suit :
+
+  * <DocLink docId='platform/biostar_x/settings-map-manage-floor' />
+
+  * <DocLink docId='platform/biostar_x/settings-map-manage-facility' />
+
+* Pour plus d’informations sur la surveillance de la carte, consultez <DocLink docId='platform/biostar_x/monitoring-map' />.
+
+* L’ajout et la configuration de zones sont disponibles en tant qu’option complémentaire avec une licence **Essential** ou supérieure. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+
+:::
+
+## Ajouter une zone {/* #add-area */}
+
+Vous pouvez configurer et gérer des zones correspondant aux zones de sécurité que vous gérez actuellement sur la carte.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.map.root' /> → <Cmd sid='setting.menu.map.area' /> dans la barre latérale gauche.
+
+3. Cliquez sur <Cmd sid='setting.area.table.action.newArea' /> dans le coin supérieur droit de l’écran de la liste des zones.
+
+   <Image src='/img/biostarx-settings-map-add-area.png' />
+
+4. Dans l’écran <Cmd sid='setting.area.page.title' />, saisissez le nom et la description de la zone à ajouter dans la section <Cmd sid='setting.area.information.section.title' />.
+
+5. Sur la carte, dans la section <Cmd sid='setting.area.configuration.section.title' />, définissez l’emplacement de la zone à ajouter.
+
+6. Cliquez avec le bouton droit sur la carte et sélectionnez <Cmd sid='setting.area.label.setArea' />.
+
+   <Image src='/img/biostarx-settings-map-area-add-01.png' />
+
+7. Définissez la zone selon la forme dont vous avez besoin. Cliquez pour démarrer, puis faites glisser pour définir la zone.
+
+   <Image src='/img/biostarx-settings-map-area-drawing.gif' alone />
+
+   :::note
+
+   Pour définir à nouveau la zone, vous devez supprimer la zone existante. Pour supprimer la zone, cliquez sur <IcFremove />.
+
+   :::
+
+8. Pour ajouter une installation à la zone définie, cliquez avec le bouton droit et sélectionnez <Cmd sid='map.menu.add.facility' />.
+
+   <Image src='/img/biostarx-settings-map-area-add-02.png' />
+
+   :::note
+
+   Lorsque vous ajoutez une zone, vous devez définir au moins un site, une porte ou une caméra.
+
+   * Pour ajouter une porte, cliquez avec le bouton droit et sélectionnez <Cmd sid='setting.area.label.addDoor' />.
+
+   * Pour ajouter une caméra, cliquez avec le bouton droit et sélectionnez <Cmd sid='setting.area.label.addCamera' />.
+
+   :::
+
+9. Lorsque la fenêtre <Cmd sid='setting.area.label.addFacility' /> s’affiche, sélectionnez l’installation à ajouter, puis cliquez sur <Cmd sid='common.apply' />.
+
+   <Image src='/img/biostarx-settings-map-area-add-03.png' />
+
+   :::note
+
+   Lorsque vous ajoutez une porte ou une caméra, la fenêtre <Cmd sid='setting.area.label.addDoor' /> ou <Cmd sid='setting.area.label.addCamera' /> s’affiche également. Sélectionnez l’élément à ajouter et cliquez sur <Cmd sid='common.apply' />.
+
+   :::
+
+10. Une fois les paramètres de la zone configurés, cliquez sur <Cmd sid='button.apply' product='2' /> dans le coin inférieur droit de l’écran.
+
+:::info
+
+* Le champ de saisie dans l’angle supérieur gauche de la carte vous permet de rechercher un emplacement. Pour revenir à votre emplacement actuel, cliquez sur <IcCurP />.
+
+  <Image src='/img/biostarx-settings-map-area-find-point.png' />
+
+* Lorsque vous ajoutez une zone sur la carte, vous ne pouvez la définir que sous la forme d’un seul polygone. Lorsque vous définissez une zone, assurez-vous que les points de départ et d’arrivée sont identiques. Après avoir configuré une zone, vous ne pouvez pas en modifier la forme. Pour modifier une zone, supprimez-la puis ajoutez-la de nouveau.
+
+* Repositionnez les sites, les portes et les caméras ajoutés par glisser-déposer sur la carte.
+
+:::
+
+## Modifier une zone {/* #edit-area */}
+
+Vous pouvez supprimer une zone existante et la configurer à nouveau, ou ajouter ou supprimer des sites, des portes ou des caméras.
+
+### Réinitialiser une zone
+
+Pour réinitialiser une zone sur la carte, supprimez la zone existante et ajoutez-la de nouveau. 
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.map.root' /> → <Cmd sid='setting.menu.map.area' /> dans la barre latérale gauche.
+
+3. Sélectionnez la zone à réinitialiser dans la liste des zones. 
+
+4. Sur la carte, dans la section <Cmd sid='setting.area.configuration.section.title' />, cliquez sur <IcFremove /> dans l’angle supérieur gauche de la zone existante.
+
+   <Image src='/img/biostarx-settings-map-area-reset.png' alone />
+
+5. Cliquez avec le bouton droit sur la carte et sélectionnez <Cmd sid='setting.area.label.setArea' /> dans le menu contextuel.
+
+6. Pour définir la zone comme souhaité et enregistrer, cliquez sur <Cmd sid='button.apply' product='2' /> dans le coin inférieur droit de l’écran.
+
+### Supprimer un site, une porte ou une caméra
+
+Cliquez sur le site, la porte ou la caméra à supprimer sur la carte. L’icône <IcFremove /> s’affiche. Cliquez sur l’icône pour supprimer l’installation sélectionnée.
+
+<Image src='/img/biostarx-settings-map-area-x-btn.png' alone />
+
+### Définir la couverture de la caméra
+
+Définissez la zone de couverture de la caméra sur la carte. Cliquez avec le bouton droit sur l’icône à l’emplacement de la caméra, puis sélectionnez <Cmd sid='setting.area.button.addCoverage' />.
+
+<Image src='/img/biostarx-settings-map-area-camera-setting.png' />
+
+* Pour modifier la zone de couverture, cliquez et faites glisser la zone de couverture verte dans la direction souhaitée.
+
+  <Image src='/img/biostarx-settings-map-area-camera-rot.png' alone />
+
+* Pour ajuster la zone de couverture, cliquez et faites glisser un coin d’extrémité de la zone afin de la redimensionner.
+
+  <Image src='/img/biostarx-settings-map-area-camera-adjust.png' alone />
+
+* Pour supprimer la zone de couverture, cliquez sur <IcFremove />.
+
+:::caution
+
+La zone de couverture que vous définissez sert uniquement à faciliter la gestion de la sécurité et ne reflète pas la couverture réelle de la caméra.
+
+:::
+
+## Supprimer une zone
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.map.root' /> → <Cmd sid='setting.menu.map.area' /> dans la barre latérale gauche.
+
+3. Cochez la case de la zone à supprimer dans la liste des zones.
+
+   <Image src='/img/biostarx-settings-map-area-remove-item.png' />
+
+4. Cliquez sur <Cmd sid='common.delete' /> dans le coin supérieur droit de l’écran.
+
+5. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='common.dialog.yes' />.

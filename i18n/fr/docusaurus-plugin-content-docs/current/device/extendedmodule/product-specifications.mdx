@@ -1,0 +1,35 @@
+---
+id: product-specifications
+title: Spécifications du produit
+description: Fournit les principales spécifications du produit, notamment ses dimensions, ses fonctionnalités et ses performances.
+keywords:
+  - Général
+  - Interface
+  - Dimensions
+---
+
+Fournit les principales spécifications du produit, notamment ses dimensions, ses fonctionnalités et ses performances.
+
+import specs from '@site/static/specs/extm_specs.json';
+
+{/* 일반 */}
+
+<SpecSection data={specs.extendedmodule.general} />
+
+{/* 인터페이스 */}
+
+<SpecSection data={specs.extendedmodule.interface} />
+
+<PageBreak />
+
+## Dimensions et poids
+
+<Image src='/img/device/extm-dimension.svg' className='none' />
+
+---
+
+:::info
+
+Les spécifications du produit sont susceptibles d’être modifiées sans préavis afin d’améliorer les performances.
+
+:::

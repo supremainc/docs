@@ -1,0 +1,149 @@
+---
+id: live-basic
+title: Voir en direct
+description: Utilisez le menu Live dans ViOnyx Web Server pour afficher la vidéo de la caméra en direct, sélectionner des canaux et des modes d’affichage, et zoomer ou passer en plein écran.
+---
+
+Utilisez le menu <Cmd sid='live' product='cam' /> de ViOnyx Web Server pour afficher la vidéo de la caméra en direct. Sélectionnez le canal et le mode d’affichage souhaités, puis zoomez ou affichez en plein écran.
+
+## Disposition de base de la vue en direct
+
+Lorsque vous accédez pour la première fois au menu <Cmd sid='live' product='cam' />, la vidéo s’affiche dans l’état par défaut suivant.
+
+<ProdImg src='/img/cam-server/vionyx-live-basic.png' />
+
+<div className='menu-icon-table'>
+
+| Objet | Composant | Description |
+| :-: | :-: | --- |
+| <Num num='1' /> | <Image src='/img/cam-server/ico-content-ai-hide.svg' width='100%' alone className='none' alt='AI Event' /> | - Les fonctionnalités d’IA sont désactivées. Cliquez sur l’icône pour activer les fonctionnalités d’IA.<br />- Cliquez sur <IcMoreB title='More' /> et ajustez le paramètre pour afficher ou masquer les événements IA et les cadres utilisateur. |
+| <Num num='2' /> | <IcPanelFace width='26px' height='26px' title='Face Shot' /> | Ouvrez le panneau <Cmd sid='face_shot' product='cam' />(Face Shot). |
+| <Num num='3' /> | CH | Sélectionnez le mode d’affichage disponible pour chaque canal. |
+| <Num num='4' /> | <IcKnob width='28px' height='28px' title='Rotate' /> | Faites pivoter la vidéo en direct. |
+| ^ | <IcCapture width='26px' height='26px' title='Capture' /> | Capturez la vidéo en direct. |
+| ^ | <IcFull width='26px' height='26px' title='Full Screen' /> | Affichez la vidéo en direct en plein écran. |
+
+</div>
+
+## Sélectionner le canal et le mode d’affichage
+
+ViOnyx Web Server propose plusieurs canaux et modes d’affichage. Sélectionnez le canal et le mode d’affichage souhaités dans la liste déroulante <Cmd>CH</Cmd> en bas de l’écran.
+
+<Image src='/img/cam-server/vionyx-live-basic-select-ch.png' alone />
+
+**Canaux et modes d’affichage pris en charge**
+
+<div className='table--viewmode'>
+
+| Canal | Mode d’affichage | Description | Exemple |
+| :-: | --- | --- | :-: |
+| **1ch** | Fisheye View (Main/Sub) | Vidéo originale issue de l’objectif fisheye pour le canal principal | <Image src='/img/cam-server/vionyx-live-basic-fisheye-view-mode.png' width='50%' alone /> |
+| **2ch** | Quad View (Main) | Vue en 4 volets pour le canal panorama | <Image src='/img/cam-server/vionyx-live-basic-quad-view-mode.png' width='50%' alone /> |
+
+</div>
+
+:::info
+
+* Les flux principal et secondaire de chaque canal fournissent des résolutions différentes. Le flux principal est le flux de haute qualité ; le flux secondaire est le flux de faible qualité.
+
+* L’image est un exemple d’écran. L’écran réel peut être différent.
+
+:::
+
+## Zoom
+
+Utilisez la souris pour zoomer et dézoomer.
+
+* Faites défiler vers le haut : zoom avant
+
+* Faites défiler vers le bas : zoom arrière
+
+* Double-cliquez : revenez à la taille d’origine (1x)
+
+:::info
+
+* Plage de zoom : 1x \~ 8x.
+
+* Le zoom utilise un agrandissement numérique ; l’image peut donc devenir floue à des niveaux de zoom élevés.
+
+:::
+
+## Faire pivoter l’écran
+
+Cliquez et faites glisser <IcKnob title='Rotate View' /> pour faire pivoter la vidéo en direct. Vous pouvez aussi saisir directement l’angle de rotation dans le champ de saisie situé à droite du bouton <IcKnob title='Rotate View' />.
+
+<ProdImg src='/img/cam-server/vionyx-live-basic-rotate-screen.png' />
+
+## Capture d’écran
+
+Cliquez sur <IcCapture title='Capture' /> pour capturer la vidéo en direct. L’image capturée est enregistrée au format `capture_{ch1|ch2}_{main|sub}_{YYYY-MM-DDTHH-MM-SS}.jpeg`.
+
+<ProdImg src='/img/cam-server/vionyx-live-basic-capture-screen.png' />
+
+## Mode plein écran
+
+Utilisez le mode plein écran pour afficher la vidéo en plus grand. Cliquez sur <IcFull /> en bas à droite de l’écran.
+
+<ProdImg src='/img/cam-server/vionyx-live-basic-full-screen.png' />
+
+* Les changements de mode d’affichage et le zoom restent disponibles en mode plein écran.
+
+* Pour quitter le mode plein écran, appuyez sur la touche <Kbd>ESC</Kbd> ou cliquez à nouveau sur <IcMin />.
+
+## Options d’affichage de l’IA {/* #displayBox */}
+
+Cliquez sur <IcMoreB /> en haut à droite de l’écran pour définir les options d’affichage IA de la vidéo en direct.
+
+<ProdImg src='/img/cam-server/live-view-event-user-box.png' width='60%' />
+
+* <Cmd sid='event_box_popup' product='cam' />: Lorsqu’un événement IA se produit, l’événement apparaît sous forme de fenêtre contextuelle en haut à gauche de la vidéo en direct.
+
+* <Cmd sid='user_box_popup' product='cam' />: Lorsqu’un visage est détecté via un événement IA, l’encadré utilisateur apparaît sous forme de fenêtre contextuelle en bas à droite de la vidéo en direct.
+
+* <Cmd sid='base_opacity' product='cam' /> : Ajustez l’opacité des fenêtres contextuelles d’événement et des fenêtres contextuelles utilisateur.
+
+* <Cmd sid='reference_point' product='cam' /> : Affichez un point de référence au-dessus du cadre de détection de personne dans la vidéo en direct. Activez cette option pour afficher une légende en haut à droite de la vidéo.
+
+  * Point bleu clair (<Centerpoint />) : centre du cadre.
+
+  * Point rouge (<Bottompoint />) : à 80 % depuis le haut le long du grand axe du cadre. Si la caméra est installée au plafond et orientée vers le bas, il apparaît près des pieds de la personne.
+
+:::info
+
+* La fenêtre contextuelle reste visible pendant la durée définie dans l’option <Cmd sid='display_time' product='cam' /> (en secondes).
+
+* L’option <Cmd sid='reference_point' product='cam' /> ne peut être utilisée que lorsque la fonction IA (<Image src='/img/cam-server/ico-content-ai-show.svg' alt='AI On' alone ico />) est activée.
+
+* La version 1.1.0 du firmware ou une version ultérieure prend en charge les options <Cmd sid='base_opacity' product='cam' /> et <Cmd sid='reference_point' product='cam' />.
+
+:::
+
+## Ouvrir le panneau Face Shot
+
+Si vous avez activé la fonctionnalité d’événements IA, vous pouvez consulter les visages détectés par la caméra. Pour ouvrir le panneau <Cmd sid='face_shot' product='cam' />, cliquez sur <IcPanelFace /> en haut à droite de l’écran.
+
+<ProdImg src='/img/cam-server/vionyx-live-basic-ai-face-shot.png' />
+
+Cliquez sur les icônes d’outils en haut du panneau <Cmd sid='face_shot' product='cam' /> pour utiliser les fonctionnalités suivantes :
+
+* <Image src='/img/menus/ico-faceshot-pause.svg' ico alone className='none' /> / <Image src='/img/menus/ico-faceshot-play.svg' ico alone className='none' />: Mettre Face Shot en pause ou le reprendre.
+
+* <Image src='/img/menus/ico-faceshot-filter.svg' ico alone className='none' />: Filtrer les résultats de Face Shot.
+
+* <Image src='/img/menus/ico-faceshot-max.svg' ico alone className='none' />: Agrandir le panneau <Cmd sid='face_shot' product='cam' /> en plein écran.
+
+:::info
+
+Pour plus d’informations sur les paramètres des événements IA et des règles, voir <DocLink docId='device/vionyx_webserver/configure-ai-events-and-rules' />.
+
+:::
+
+## Lorsque la vidéo ne se lit pas
+
+Si la vidéo de la caméra ne se charge pas, suivez ces étapes pour vérifier la connexion réseau.
+
+1. Vérifiez les connexions de la caméra et du réseau.
+
+2. Appuyez sur **Actualiser (F5)** dans votre navigateur web.
+
+3. Le système tente automatiquement de se reconnecter.

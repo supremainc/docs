@@ -1,0 +1,102 @@
+---
+id: settings-advanced-ac-intrusion-alarm
+title: Alarme Anti-Intrusion
+description: Découvrez comment configurer des alarmes d’intrusion. La fonctionnalité d’alarme d’intrusion verrouille les portes ou déclenche une alarme lorsqu’une intrusion est détectée.
+keywords:
+  - Contrôle d’accès avancé
+  - Alarme Anti-Intrusion
+---
+
+Découvrez comment configurer des alarmes d’intrusion. Les paramètres d’alarme d’intrusion verrouillent les portes ou déclenchent une alarme lorsqu’une intrusion est détectée.
+
+:::info
+
+<Glossary termid='intrusion_alarm_zone' />
+
+:::
+
+## Enregistrer une alarme d’intrusion {/* #addIntrusionAlarmZone */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.advancedAc.root' />.
+
+3. Cliquez sur <Cmd sid='button.func.addZone' product='2' />.
+
+4. Sélectionnez <Cmd sid='zone.intrusion' product='2' /> puis cliquez sur <Cmd sid='button.apply' product='2' />.
+
+5. Dans la section <Cmd sid='common.information' product='2' />, saisissez le nom du paramètre d’alarme d’intrusion à ajouter.
+
+   <Image src='/img/biostarx-settings-adv-ac-add-intrusion.png' />
+
+6. Dans la section <Cmd sid='common.setting' product='2' />, définissez les détails des paramètres d’alarme d’intrusion. Pour plus d’informations, voir <DocLink inner='#setting' />.
+
+7. Dans la section <Cmd sid='zone.intrusion.armConfiguration' product='2' />, ajoutez les paramètres d’authentification pour l’armement et le désarmement. Pour plus d’informations, consultez <DocLink inner='#armConfiguration' />.
+
+   <Image src='/img/biostarx-settings-adv-ac-add-intrusion-set-arm.png' />
+
+   :::note
+
+   La section <Cmd sid='zone.intrusion.armConfiguration' product='2' /> s’affiche lorsque vous sélectionnez une porte dans la section <Cmd sid='common.information' product='2' />.
+
+   :::
+
+8. Dans la section <Cmd sid='zone.intrusion.intrusionSetting' product='2' />, définissez les signaux de détection d’intrusion. Pour plus d’informations, consultez <DocLink inner='#intrusionSetting' />.
+
+   <Image src='/img/biostarx-settings-adv-ac-add-intrusion-set-intrusion.png' />
+
+9. Dans la section <Cmd sid='common.alarm' product='2' />, définissez les actions à exécuter lorsque des événements spécifiques se produisent.
+
+10. Une fois tous les paramètres configurés, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+:::info
+
+Les sections <Cmd sid='zone.intrusion.armConfiguration' product='2' />, <Cmd sid='zone.intrusion.intrusionSetting' product='2' /> et <Cmd sid='common.alarm' product='2' /> sont disponibles uniquement si l’option <Cmd sid='zone.pause.doorselected' product='2' /> est définie dans la section <Cmd sid='common.setting' product='2' />.
+
+:::
+
+## Options de configuration {/* #setting */}
+
+Les paramètres détaillés de l’alarme d’intrusion sont les suivants.
+
+* <Cmd sid='zone.globalZone' product='2' /> : Définissez la portée. Les paramètres d’alarme d’intrusion ne prennent en charge que le mode <Cmd sid='zone.globalZone.local' product='2' /> et ne peuvent être définis qu’avec des périphériques d’entrée et des périphériques connectés via RS-485.
+
+* <Cmd sid='zone.pause.activatedAndDeactivated' product='2' /> : Activez le paramètre ou désactivez-le temporairement.
+
+* <Cmd sid='zone.pause.doorselected' product='2' /> : Sélectionnez la porte à laquelle appliquer la fonctionnalité d’alarme d’intrusion.
+
+## Paramètres d’armement et de désarmement {/* #armConfiguration */}
+
+Ajoutez des paramètres d’authentification pour l’armement et le désarmement.
+
+<Image src='/img/biostarx-settings-adv-ac-add-intrusion-set-arm.png' />
+
+* <Cmd sid='zone.intrusion.delayTime' product='2' /> : Définissez le délai pour l’armement ou le désarmement. En d’autres termes, le délai d’armement correspond au temps écoulé entre l’authentification et le début de l’armement, et le délai de désarmement correspond au temps écoulé entre la détection d’une intrusion et le déclenchement de l’alarme.
+
+* <Cmd sid='zone.intrusion.accessCard' product='2' />: Ajoutez des cartes autorisées pour l’armement ou le désarmement. Vous pouvez ajouter jusqu’à 128 cartes d’armement/désarmement.
+
+* <Cmd sid='zone.intrusion.accessGroup' product='2' />: Sélectionnez des groupes autorisés pour l’armement ou le désarmement. Vous pouvez enregistrer jusqu’à 128 groupes d’armement/désarmement.
+
+* <Cmd sid='zone.intrusion.armInput' product='2' />: Définissez l’armement/désarmement par appareil ou par signal d’entrée. Cliquez sur <Cmd sid='button.plusAdd' product='2' /> et configurez chaque élément.
+
+### Ajouter l’armement/désarmement par appareil {/* #addArmInput */}
+
+Cliquez sur <Cmd sid='button.plusAdd' product='2' /> dans l’option <Cmd sid='zone.intrusion.armInput' product='2' /> (<Cmd sid='common.device' product='2' />). Sélectionnez l’appareil qui contrôle la fonction d’alarme anti-intrusion, puis sélectionnez <Cmd sid='zone.intrusion.armType' product='2' />.
+
+Dans <Cmd sid='zone.intrusion.inputType' product='2' />, sélectionnez <Cmd sid='zone.intrusion.inputType.card' product='2' />, <Cmd sid='zone.intrusion.inputType.key' product='2' /> ou <Cmd sid='zone.intrusion.inputType.cardOrKey' product='2' />. Les appareils sans écran LCD ne peuvent utiliser que <Cmd sid='zone.intrusion.inputType.card' product='2' /> comme type d’entrée.
+
+<Image src='/img/biostarx-settings-advanced-ac-intusion-add-device.png' />
+
+### Ajouter l’armement/désarmement par signal d’entrée {/* #addArmInputBySignal */}
+
+Cliquez sur <Cmd sid='button.plusAdd' product='2' /> dans l’option <Cmd sid='zone.intrusion.armInput' product='2' /> (<Cmd sid='zone.intrusion.inputType.input' product='2' />). Sélectionnez l’appareil qui contrôle la fonction d’alarme anti-intrusion. Cliquez sur <Cmd sid='zone.intrusion.inputType.port' product='2' /> pour sélectionner le port d’entrée de l’appareil sélectionné.
+
+Sélectionnez <Cmd sid='zone.intrusion.armType' product='2' />, puis définissez le type d’interrupteur et la durée du signal.
+
+<Image src='/img/biostarx-settings-advanced-ac-intusion-add-signal.png' />
+
+## Paramètres de détection d’intrusion {/* #intrusionSetting */}
+
+Configurez les signaux de détection d’intrusion. Cliquez sur <Cmd sid='button.addplus' product='2' /> et définissez les options comme indiqué ci-dessous pour détecter une intrusion si un capteur N/O sur le port d’entrée 0 de la BioStation 3 envoie un signal pendant 100 ms.
+
+<Image src='/img/biostarx-settings-advanced-ac-intusion-detect-settings.png' />

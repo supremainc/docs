@@ -1,0 +1,143 @@
+---
+id: configure-privacy-overlay
+title: Configurer les paramètres de confidentialité et d’incrustation
+description: Explique comment masquer des zones sensibles, flouter automatiquement les visages et afficher la date/l’heure ainsi que le nom de la caméra sur la vidéo.
+---
+
+Le paramètre <Cmd sid='privacy_overlay' product='cam' className='normal' /> vous permet de masquer des zones sensibles ou de flouter automatiquement les visages dans la vidéo de la caméra. Affichez également la date/l’heure et le nom de la caméra sur la vidéo afin d’indiquer clairement la source et l’heure d’enregistrement. Tous les paramètres prennent effet immédiatement dans la Vue en direct.
+
+Configurez les paramètres de confidentialité et d’incrustation dans les situations suivantes.
+
+* Lorsque vous devez masquer des zones spécifiques susceptibles de porter atteinte à la vie privée
+
+* Lorsque vous devez respecter des politiques de confidentialité en floutant automatiquement les visages
+
+* Lorsque vous devez garantir la traçabilité de la vidéo enregistrée en affichant la date/l’heure
+
+* Lorsque vous utilisez plusieurs caméras, affichez les noms des caméras pour clarifier la source de la vidéo
+
+:::info
+
+Les paramètres de confidentialité (masquage, floutage des visages) s’appliquent uniquement à l’affichage vidéo ; l’analyse par IA s’effectue sur les images d’origine et n’affecte pas les performances de l’IA.
+
+:::
+
+## Paramètres de confidentialité et d’incrustation
+
+1. Cliquez sur <Cmd sid='settings' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='basic' product='cam' /> → <Cmd sid='privacy_overlay' product='cam' /> dans la barre latérale gauche.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-privacy-overlay.png' />
+
+3. Pour enregistrer les modifications, cliquez sur <Cmd sid='save' product='cam' /> dans le coin supérieur droit de l’écran. 
+
+Les modifications enregistrées s’appliquent à la caméra immédiatement après l’enregistrement.
+
+## Paramètres des zones de confidentialité
+
+Masquez des zones spécifiques dans la vidéo enregistrée qui doivent rester privées. Configurez jusqu’à 10 zones ; chaque zone est fixe et ne se déplace pas.
+
+1. Cliquez sur le bouton bascule dans la section <Cmd sid='area_setting' product='cam' />.
+
+2. Cliquez sur <Cmd sid='add_button' product='cam' />.
+
+3. Une zone de masquage est ajoutée à la Vue en direct. Faites glisser les coins de la zone pour la redimensionner, ou faites glisser la zone entière pour la déplacer.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-privacy-overlay-add-area.png' />
+
+4. Après avoir créé une zone de masquage, définissez le nom, l’ordre et la couleur de la zone dans le panneau de paramètres à droite.
+
+   * <Cmd sid='name' product='cam' /> : Le nom de la zone de masquage est généré automatiquement et peut être modifié si nécessaire.
+
+   * <Cmd sid='order' product='cam' /> : Ajustez l’ordre d’affichage lorsque des zones de masquage se chevauchent. Un nombre plus élevé apparaît au-dessus.
+
+   * <Cmd sid='color' product='cam' />: Sélectionnez la couleur de la zone de masquage.
+
+5. Pour enregistrer la zone de masquage ajoutée, cliquez sur <Cmd sid='save' product='cam' /> dans l’angle supérieur droit de l’écran.
+
+Les zones de masquage enregistrées sont appliquées à Live View et aux vidéos enregistrées.
+
+:::info
+
+* Les zones masquées sont automatiquement appliquées à tous les modes d’affichage (fisheye, panorama simple, panorama double et quad).
+
+* Pour réinitialiser les paramètres des zones de masquage, cliquez sur <IcCamReset title='reset' />.
+
+* Pour supprimer une zone de masquage, cliquez sur <IcCamTrash title='delete' />.
+
+:::
+
+## Paramètres de confidentialité du visage
+
+Floutez automatiquement les visages détectés ou les corps entiers afin de protéger les informations personnelles. Activez <Cmd sid='face_privacy_setting' product='cam' /> et choisissez la portée de floutage souhaitée.
+
+<ProdImg src='/img/cam-server/cam-webserver-settings-privacy-overlay-face-body.png' />
+
+* <Cmd sid='face_only' product='cam' />: Tous les visages détectés sont automatiquement floutés.
+
+* <Cmd sid='full_body' product='cam' />: L’ensemble du corps détecté est automatiquement flouté.
+
+:::info
+
+Le floutage des visages ou des corps entiers n’affecte pas les performances de l’IA. Lorsque la caméra affiche une vidéo floutée, l’analyse par IA s’exécute sur les images d’origine ; ainsi, les fonctions d’IA telles que l’authentification faciale et le suivi d’objets fonctionnent normalement.
+
+:::
+
+## Paramètres de superposition
+
+Affichez la date/l’heure et le nom de la caméra dans Live View. Activez <Cmd sid='overlay' product='cam' /> et ajustez les détails dans <Cmd sid='date_and_time_overlay' product='cam' /> et <Cmd sid='camera_name' product='cam' />.
+
+<ProdImg src='/img/cam-server/cam-webserver-settings-privacy-overlay-date-camera.png' className='none' />
+
+:::info
+
+Chaque paramètre est enregistré automatiquement lors de la modification et appliqué immédiatement à Live View.
+
+:::
+
+### <Cmd sid='date_and_time_overlay' product='cam' className='normal' />
+
+Définissez le format, la taille et la couleur de la date et de l’heure affichées dans Live View. Dans Live View, vérifiez la position de la date/l’heure, puis faites-la glisser avec la souris pour ajuster sa position ou sa taille si nécessaire.
+
+* <Cmd sid='date' product='cam' /> / <Cmd sid='time' product='cam' />: Cliquez sur le bouton bascule pour activer ou désactiver la superposition de la date et de l’heure.
+
+* <Cmd sid='date_format' product='cam' />: Sélectionnez le format de la date.
+
+  * YYYY-MM-DD (par défaut, ex. : 2026-01-12)
+
+  * MM-DD-YYYY (ex. : 01-12-2026)
+
+  * DD-MM-YYYY (ex. : 12-01-2026)
+
+* <Cmd sid='time_format' product='cam' />: Sélectionnez le format de l’heure.
+
+  * HH:MM:SS (par défaut, p. ex. : 13:45:56)
+
+  * HH:MM (secondes omises, p. ex. : 13:45)
+
+* <Cmd sid='font_size' product='cam' />: Sélectionnez la taille de police affichée dans la Vue en direct. Sélectionnez une valeur de 1 à 20.
+
+* <Cmd sid='color' product='cam' />: Sélectionnez la couleur du texte affichée dans la Vue en direct.
+
+:::info
+
+La superposition de la date et de l’heure apparaît uniquement dans Fisheye View.
+
+:::
+
+### <Cmd sid='camera_name' product='cam' className='normal' />
+
+Affichez le nom de la caméra dans la Vue en direct pour identifier clairement la source vidéo. Dans la Vue en direct, vérifiez la position du nom de la caméra, puis faites-le glisser avec la souris pour ajuster sa position ou sa taille si nécessaire.
+
+* <Cmd sid='display' product='cam' />: Cliquez sur le bouton bascule pour activer ou désactiver la superposition du nom de la caméra.
+
+* <Cmd sid='name' product='cam' />: Saisissez le nom de la caméra.
+
+* <Cmd sid='font_size' product='cam' />: Sélectionnez la taille de police affichée dans la Vue en direct. Sélectionnez une valeur de 1 à 32.
+
+* <Cmd sid='color' product='cam' />: Sélectionnez la couleur du texte affichée dans la Vue en direct.
+
+## Enregistrer les paramètres
+
+Vérifiez immédiatement les paramètres dans la Vue en direct. Pour les enregistrer, cliquez sur <Cmd sid='save' product='cam' /> dans le coin supérieur droit de l’écran. Les paramètres enregistrés s’appliquent à la caméra et s’affichent dans la Vue en direct et la vidéo enregistrée.

@@ -1,0 +1,127 @@
+---
+id: user-card-types
+title: Types de cartes et d’identifiants utilisateur
+description: Cet article présente les types d’utilisateurs (réguliers et temporaires) pris en charge à partir de BioStar Air version 2.6, ainsi que les identifiants disponibles pour chaque type. Les utilisateurs réguliers peuvent utiliser une carte mobile, une carte RF, un code QR, LinkPass, le visage et un PIN, tandis que les utilisateurs temporaires peuvent utiliser le code QR dynamique basé sur le Web et LinkPass.
+keywords:
+  - Gestion d'utilisateurs
+  - BioStar Air
+  - Types de cartes utilisateur
+---
+
+À partir de la version 2.6 de BioStar Air, deux types d’utilisateurs ont été introduits afin d’améliorer la gestion des utilisateurs.
+
+* <Cmd sid="user_regular_card_type" product="air" /> : Un utilisateur membre régulier d’une organisation ou d’un site et nécessitant un accès à long terme et continu. Tous les types d’identifiants peuvent être émis.
+
+* <Cmd sid="user_temporary_card_type" product="air" /> : Un visiteur ou une personne non membre régulier nécessitant un accès à court terme et limité. Cela peut inclure des invités, des visiteurs externes, des sous-traitants de courte durée, des coursiers de livraison, etc. Seuls les identifiants <Cmd sid="user_form_input20" product="air" />, notamment le code QR et LinkPass, peuvent être émis.
+
+:::info
+
+Pour plus d’informations sur l’émission d’identifiants lors de l’ajout ou de la modification d’utilisateurs, reportez-vous à <DocLink docId='platform/biostar_air/adding-individual-users#issuingCredentials' />.
+
+:::
+
+:::tip
+
+Regardez la vidéo ci-dessous pour un tutoriel sur les types d’utilisateurs et de cartes.
+
+<YouTube className='fit--content' videoId="xTxIzG-30S0" />
+
+:::
+
+## Types de cartes pour les utilisateurs réguliers {/* #regular-user-card-typs */}
+
+Les identifiants que vous pouvez émettre pour les utilisateurs réguliers sont les suivants.
+
+:::info
+
+Pour plus d’informations sur l’utilisation des identifiants mobiles avec l’application Suprema Pass, reportez-vous à <DocLink docId='platform/biostar_air/opening-doors-with-mobile-credentials' />.
+
+:::
+
+### <Cmd sid='card_type_mobile' product='air' className='normal' /> {/* #mobileCard */}
+
+* Un **Card ID** unique est attribué automatiquement, mais il peut aussi être défini manuellement.
+
+* Lorsque vous utilisez un **Airfob Tag** ou un **Airfob Patch**, intégrez-les à un système de contrôle d’accès existant en utilisant le numéro de carte mobile comme numéro de série de la carte.
+
+* Pour assurer la compatibilité avec un système antérieur, l’ID de carte mobile peut correspondre au numéro de carte RF de l’ancien site.
+
+### <Cmd sid='card_type_rf' product='air' className='normal' /> {/* #rfCard */}
+
+* Ajoutez jusqu’à huit cartes RFID par utilisateur.
+
+* Configurez <Cmd sid="rf_card_type" product="air" />(CSN ou Wiegand), <Cmd sid="wiegand_card_id" product="air" />, et <Cmd sid="rf_card_name" product="air" /> pour simplifier la gestion lorsque plusieurs cartes sont attribuées.
+
+* Sélectionnez un lecteur dans <Cmd sid="newest_rf_card_text_device" product="air" /> pour scanner une carte RFID existante à l’aide d’un appareil Suprema connecté.
+
+* Si une carte RF existante possède un **CSN** (numéro de série de la carte), saisissez le CSN manuellement.
+
+* Sur les appareils à clavier (XP2-GKDPB, XPD2-GKDB), vous pouvez saisir le numéro d’une carte CSN sur le clavier et l’utiliser comme un code PIN. Pour plus d’informations, consultez [Configurer l’authentification PIN sur clavier](troubleshooting-keypad-pin-authentication#configurePinAuthentication).
+
+### <Cmd sid='card_type_option3' product='air' className='normal' /> {/* #qrCode */}
+
+* Les utilisateurs réguliers peuvent utiliser le **code QR** d’une carte mobile.
+
+* Accédez au code QR en appuyant sur le bouton dans l’interface de la carte mobile.
+
+### <Cmd sid='card_type_option4' product='air' className='normal' /> {/* #linkPass */}
+
+* Envoyez un lien web à l’adresse e-mail ou au numéro de téléphone de l’utilisateur.
+
+* L’utilisateur ouvre le lien reçu dans un navigateur web et clique sur <Cmd sid="web_card_preview_button1" product="air" /> pour accéder.
+
+:::info
+
+Pour plus d’informations sur les identifiants LinkPass, reportez-vous à <DocLink docId='platform/biostar_air/linkpass-credentials' />.
+
+:::
+
+### Identifiant facial {/* #face */}
+
+* Ajoutez jusqu’à deux images de profil facial par utilisateur.
+
+* Effectuez l’enrôlement via un lecteur connecté ou en téléversant une image.
+
+* Envoyez un lien par e-mail à l’utilisateur, puis prenez une photo avec l’appareil photo d’un appareil mobile pour l’enrôler.
+
+### Code PIN 2FA {/* #pin */}
+
+Définissez un code PIN à 4–16 chiffres à utiliser dans le cadre de l’authentification à deux facteurs (2FA).
+
+:::note
+
+Un code PIN 2FA est un code PIN que vous saisissez comme second facteur d’authentification après vous être authentifié avec une carte. Pour accéder uniquement avec un code PIN sur un appareil à clavier sans carte, consultez [Configurer l’authentification PIN sur clavier](troubleshooting-keypad-pin-authentication#configurePinAuthentication).
+
+:::
+
+## Types de cartes pour les utilisateurs temporaires {/* #temporary-user-card-typs */}
+
+Les utilisateurs temporaires ne reçoivent pas de cartes mobiles ni de cartes RFID. À la place, délivrez des **identifiants web** qui ne nécessitent pas de téléchargement d’application. Les options disponibles sont les suivantes :
+
+### <Cmd sid='card_type_option3' product='air' className='normal' /> {/* #TempQrCode */}
+
+* Envoyez par e-mail ou par message texte.
+
+* Accessible via un navigateur web.
+
+* Utilisez un **code QR dynamique**, mis à jour toutes les cinq minutes, pour renforcer la sécurité.
+
+### <Cmd sid='card_type_option4' product='air' className='normal' /> {/* #TempLinkPass */}
+
+Envoyez un lien web à l’utilisateur par e-mail ou par message texte. L’utilisateur obtient l’accès en cliquant sur <Cmd sid="web_card_preview_button1" product="air" /> dans un navigateur web.
+
+:::info
+
+Pour plus d’informations sur les identifiants LinkPass, reportez-vous à <DocLink docId='platform/biostar_air/linkpass-credentials' />.
+
+:::
+
+## Gestion des niveaux d’accès {/* #managing-access-levels */}
+
+Définissez des **niveaux d’accès** pour contrôler les zones où les identifiants peuvent être utilisés, que l’utilisateur soit régulier ou temporaire.
+
+:::caution
+
+Si l’utilisateur est temporaire, attribuez avec soin des niveaux d’accès restrictifs et évitez de délivrer des identifiants avec un accès illimité.
+
+:::

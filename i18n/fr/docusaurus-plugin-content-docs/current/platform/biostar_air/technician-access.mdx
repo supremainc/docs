@@ -1,0 +1,227 @@
+---
+id: technician-access
+title: Inviter des techniciens dans le Portail partenaire
+description: Découvrez comment inviter des techniciens dans le Portail partenaire, gérer les statuts d’invitation et modifier ou supprimer des comptes de techniciens.
+keywords:
+  - Technicien
+  - Invitation
+  - Gestion
+---
+
+Grâce aux comptes de technicien, accordez aux partenaires et aux installateurs un accès limité aux sites, sans utiliser de compte d’administrateur partagé. Les techniciens sont gérés de manière centralisée dans le Portail partenaire et peuvent être affectés à des sites individuels.
+
+**Principaux avantages des comptes de technicien**
+
+* **Sécurité renforcée** : Réduisez le risque d’accès non autorisé en supprimant les comptes d’administrateur partagés
+
+* **Conformité** : Contribuez au respect des réglementations en matière de confidentialité (telles que le RGPD) et proposez une option pour restreindre l’accès aux données utilisateur
+
+* **Contrôle d’accès** : Configurez des autorisations granulaires, de l’accès aux appareils jusqu’aux privilèges d’administrateur complet
+
+* **Piste d’audit** : Enregistrez les activités de chaque technicien dans les journaux d’audit afin d’assurer la traçabilité des actions
+
+* **Efficacité accrue** : Affectez et gérez des techniciens sur plusieurs sites sans conflits de connexion
+
+* **Révocation immédiate** : Révoquez l’accès d’un technicien immédiatement, à tout moment
+
+## Inviter des techniciens
+
+Les partenaires doivent inviter des techniciens pour créer des comptes de technicien avant d’accorder l’accès aux sites. Les comptes de technicien sont créés à partir d’une adresse e-mail. Les techniciens invités activent leur compte en acceptant l’invitation envoyée à leur adresse e-mail.
+
+1. Connectez-vous au [Partner Portal](https://partner.biostarair.com).
+
+2. Cliquez sur <Cmd sid='technicians.title' product='pn' /> dans la barre latérale gauche.
+
+3. Cliquez sur l’onglet <Cmd sid='adminsPage.adminsAndTechnicians' product='pn' />.
+
+   <Image src='/img/air/bsair-partner-admin-technicial-list.png' />
+
+4. Cliquez sur <Cmd sid='common.button.invite' product='pn' /> en haut à droite de l’écran.
+
+5. Lorsque la fenêtre <Cmd sid='inviteTechnicianModal.title' product='pn' /> s’affiche, saisissez l’adresse e-mail du technicien que vous souhaitez inviter.
+
+   <Image src='/img/air/bsair-partner-admin-technicial-list-invite.png' />
+
+6. Cliquez sur <Cmd sid='common.button.add' product='pn' /> lorsqu’il devient actif.
+
+7. Les techniciens ajoutés apparaissent sous le champ de saisie de l’adresse e-mail. Répétez les étapes 5–6 pour inviter d’autres techniciens.
+
+   <Image src='/img/air/bsair-partner-admin-technicial-list-invite-add.png' />
+
+8. Après avoir ajouté tous les techniciens, cliquez sur <Cmd sid='common.button.ok' product='pn' />.
+
+9. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='common.button.confirm' product='pn' />.
+
+:::info
+
+* Inviter des techniciens dans le Portail partenaire ne leur donne pas accès aux sites ; vous devez inviter les techniciens pour chaque site séparément. Pour plus d’informations sur l’invitation d’un technicien à un site, consultez <DocLink docId='platform/biostar_air/assign-technician' />.
+
+* Les techniciens qui s’inscrivent à l’aide de l’e-mail d’invitation peuvent se connecter au Portail partenaire, mais leur accès aux menus est limité. Ils peuvent uniquement changer leur propre mot de passe, supprimer leur compte et définir leur langue.
+
+:::
+
+### Statut d’invitation
+
+Après avoir invité des techniciens, les partenaires peuvent consulter le statut d’invitation de chaque technicien dans la liste des techniciens. 
+
+#### Inscription en attente
+
+Le statut de l’invitation s’affiche comme <Cmd sid='adminLCM.pending_status' product='pn' /> jusqu’à ce que le technicien invité accepte l’invitation. Les techniciens invités peuvent cliquer sur le lien contenu dans l’e-mail pour créer un compte ou se connecter au Partner Portal.
+
+<Image src='/img/air/bsair-partner-admin-technicial-list-pending.png' />
+
+:::info
+
+Les techniciens invités disposent de 7 jours maximum pour accepter l’invitation. Après 7 jours, l’invitation expire et le statut passe à <Cmd sid='adminLCM.user_status_expired' product='pn' />. Si une invitation expire, les partenaires peuvent renvoyer le lien d’invitation afin que le technicien puisse s’inscrire à nouveau. Pour plus d’informations sur le renvoi des liens d’invitation, voir <DocLink inner='#resendInvitation' />.
+
+:::
+
+#### Inscription terminée
+
+Lorsqu’un technicien accepte l’e-mail d’invitation et termine l’inscription, le statut de son invitation passe à <Cmd sid='adminLCM.user_status_accepted' product='pn' />.
+
+<Image src='/img/air/bsair-partner-admin-technicial-list-accepted.png' />
+
+#### Invitation révoquée
+
+Les partenaires peuvent annuler une invitation s’ils ont saisi l’adresse e-mail du technicien de manière incorrecte, ou si le problème a été résolu et que l’invitation n’est plus nécessaire. Le statut de l’invitation passe à <Cmd sid='adminLCM.user_status_revoked' product='pn' />. Pour plus d’informations sur la révocation de l’invitation d’un technicien, voir <DocLink inner='#revokeInvite' />.
+
+<Image src='/img/air/bsair-partner-admin-technicial-list-revoked.png' />
+
+### Invitation révoquée {/* #revokeInvite */}
+
+Les partenaires peuvent annuler une invitation s’ils ont saisi l’adresse e-mail du technicien de manière incorrecte, ou si le problème a été résolu et que l’invitation n’est plus nécessaire. Après l’annulation d’une invitation, l’utilisateur ne pourra pas utiliser le lien d’invitation pour s’inscrire.
+
+1. Dans la liste des techniciens, cochez la case pour chaque technicien dont le statut d’invitation est <Cmd sid='adminLCM.pending_status' product='pn' />. Vous pouvez sélectionner 1 ou plusieurs techniciens.
+
+2. Cliquez sur <IcAirRevoke title='Revoke Invitation' /> en haut à gauche de la liste des techniciens.
+
+   <Image src='/img/air/bsair-partner-admin-technicial-list-revoke-technicial.png' />
+
+   :::note
+
+   Seuls les techniciens dont le statut est <Cmd sid='adminLCM.pending_status' product='pn' /> peuvent voir leur invitation révoquée.
+
+   :::
+
+3. Si un message contextuel s’affiche, vérifiez le message puis cliquez sur <Cmd sid='common.button.yes' product='pn' />.
+
+4. Lorsque le message de réussite de l’annulation de l’invitation s’affiche, cliquez sur <Cmd sid='common.button.close' product='pn' />.
+
+Dans la liste des techniciens, le statut d’invitation d’un technicien révoqué passe à <Cmd sid='adminLCM.user_status_revoked' product='pn' />.
+
+<Image src='/img/air/bsair-partner-admin-technicial-list-revoked.png' />
+
+### Renvoyer le lien d’invitation {/* #resendInvitation */}
+
+Renvoyez le lien d’invitation si un technicien invité n’a pas reçu l’e-mail d’invitation, l’a perdu ou si le lien d’invitation a expiré.
+
+1. Dans la liste des techniciens, cochez la case pour chaque technicien dont le statut d’invitation est <Cmd sid='adminLCM.pending_status' product='pn' />, <Cmd sid='adminLCM.user_status_expired' product='pn' /> ou <Cmd sid='adminLCM.user_status_revoked' product='pn' />. Vous pouvez sélectionner 1 ou plusieurs techniciens.
+
+2. Cliquez sur <IcAirResend title='Resend Invitation' /> en haut à gauche de la liste des techniciens.
+
+   <Image src='/img/air/bsair-partner-admin-technicial-list-resend-invite.png' />
+
+3. Si un message contextuel s’affiche, vérifiez le message puis cliquez sur <Cmd sid='common.button.yes' product='pn' />.
+
+4. Lorsque le message de réussite du renvoi du lien d’invitation s’affiche, cliquez sur <Cmd sid='common.button.close' product='pn' />.
+
+Après le renvoi du lien d’invitation d’un technicien, le statut de son invitation passe à <Cmd sid='adminLCM.pending_status' product='pn' /> dans la liste des techniciens.
+
+<Image src='/img/air/bsair-partner-admin-technicial-list-pending.png' />
+
+## Gérer les techniciens {/* #manageTechnician */}
+
+Après que le technicien invité a accepté l’invitation par e-mail et terminé l’inscription, les partenaires peuvent gérer les éléments suivants dans la liste des techniciens.
+
+* Verrouiller ou déverrouiller des comptes de technicien
+
+* Modifier l’accès au site
+
+* Supprimer des comptes de technicien
+
+### Verrouiller ou déverrouiller des comptes de technicien
+
+Les partenaires peuvent verrouiller ou déverrouiller les comptes de technicien à l’aide de l’option <Cmd sid='adminLCM.column_admin_account_status' product='pn' />. Le verrouillage d’un compte de technicien empêche le technicien de se connecter au Partner Portal et aux sites attribués. Les informations du compte sont conservées, ce qui permet une réactivation si nécessaire.
+
+Dans la colonne <Cmd sid='adminLCM.column_admin_account_status' product='pn' />, les techniciens verrouillés sont affichés comme <Cmd sid='common.label.locked' product='pn' /> et les techniciens déverrouillés sont affichés comme <Cmd sid='common.label.unlocked' product='pn' />.
+
+<Image src='/img/air/bsair-partner-admin-technicial-list-lock-unlock-status.png' />
+
+:::info
+
+* Par défaut, les comptes des techniciens qui ont terminé la procédure d’inscription sont déverrouillés.
+
+* Bien qu’un compte administrateur du Partner Portal puisse apparaître dans la liste des techniciens s’il dispose d’un accès technicien à certains sites, ce compte administrateur ne peut pas être verrouillé ou déverrouillé depuis la liste des techniciens.
+
+:::
+
+#### Verrouiller ou déverrouiller un compte de technicien individuel
+
+Dans la liste des techniciens, cliquez sur le bouton de bascule dans la colonne <Cmd sid='adminLCM.column_admin_account_status' product='pn' /> pour verrouiller ou déverrouiller un compte de technicien individuel.
+
+1. Dans la liste des techniciens, cliquez sur le bouton de bascule dans la colonne <Cmd sid='adminLCM.column_admin_account_status' product='pn' />.
+
+   <Image src='/img/air/bsair-partner-admin-technicial-list-lock-unlock.png' />
+
+2. Si un message contextuel s’affiche, vérifiez le message puis cliquez sur <Cmd sid='common.button.yes' product='pn' />.
+
+3. Lorsque le message de réussite confirmant le verrouillage ou le déverrouillage du compte apparaît, cliquez sur <Cmd sid='common.button.close' product='pn' />.
+
+#### Verrouiller ou déverrouiller plusieurs comptes de techniciens
+
+Sélectionnez plusieurs comptes de techniciens dans la liste des techniciens pour les verrouiller ou les déverrouiller en masse.
+
+1. Dans la liste des techniciens, cochez la case de chaque technicien à verrouiller ou à déverrouiller. Vous pouvez sélectionner 1 technicien ou plus.
+
+2. Cliquez sur <IcAirPlock title='Lock Account' /> ou <IcAirPunlock title='Unlock Account' /> dans le coin supérieur gauche de l'écran.
+
+   <Image src='/img/air/bsair-partner-admin-technicial-list-multi-lock-unlock.png' />
+
+3. Si un message contextuel s’affiche, vérifiez le message puis cliquez sur <Cmd sid='common.button.yes' product='pn' />.
+
+4. Lorsque le message de réussite confirmant le verrouillage ou le déverrouillage du compte apparaît, cliquez sur <Cmd sid='common.button.close' product='pn' />.
+
+### Modifier l’accès au site
+
+Vous pouvez modifier l'accès d'un technicien aux sites.
+
+1. Dans la liste des techniciens, cliquez sur un technicien dont la colonne <Cmd sid='common.label.invited_sites' product='pn' /> indique 1 ou plusieurs sites.
+
+   <Image src='/img/air/bsair-partner-admin-technicial-list-invited.png' />
+
+2. Lorsque la fenêtre <Cmd sid='editTechnicianModal.title' product='pn' /> s'affiche, consultez la liste des sites auxquels le technicien est invité dans <Cmd sid='common.label.invited_sites' product='pn' />.
+
+   <Image src='/img/air/bsair-partner-admin-technicial-list-edit.png' width='60%' />
+
+3. Cliquez sur le bouton de bascule dans la colonne <Cmd sid='adminLCM.column_admin_account_status' product='pn' /> pour autoriser ou bloquer l'accès aux sites.
+
+4. Cliquez sur <Cmd sid='common.button.save' product='pn' /> pour enregistrer les modifications.
+
+5. Lorsqu'un message de réussite apparaît confirmant les modifications d'accès aux sites, cliquez sur <Cmd sid='common.button.close' product='pn' />.
+
+:::info
+
+* Une fois qu'un technicien est affecté à un site et que les autorisations sont définies dans le Partner Portal, seul un compte administrateur peut modifier ces autorisations dans le portail d'administration BioStar Air.
+
+* Si un administrateur de site verrouille l'accès d'un technicien aux sites dans le portail BioStar Air, il ne peut pas être déverrouillé depuis le Partner Portal. Pour modifier l'accès d'un technicien aux sites, utilisez un compte disposant de privilèges d'administration pour ce site dans le portail BioStar Air.
+
+* Pour plus d'informations sur l'octroi de l'accès à un site à un technicien, voir <DocLink docId='platform/biostar_air/assign-technician' />.
+
+:::
+
+### Supprimer des comptes de technicien
+
+Si vous n'avez plus besoin de l'assistance d'un technicien, vous pouvez supprimer son compte. La suppression d'un compte de technicien empêche le technicien de se connecter au Partner Portal et supprime définitivement du système toutes les informations associées au compte.
+
+1. Dans la liste des techniciens, cochez la case du technicien que vous souhaitez supprimer. Vous pouvez sélectionner 1 technicien ou plus.
+
+2. Cliquez sur <IcAirRemove title='Delete' /> dans le coin supérieur gauche de l'écran.
+
+   <Image src='/img/air/bsair-partner-admin-technicial-list-delete.png' />
+
+3. Si un message contextuel s’affiche, consultez-le puis cliquez sur <Cmd sid='common.button.confirm' product='pn' />.
+
+4. Lorsque le message de réussite de suppression du compte apparaît, cliquez sur <Cmd sid='common.button.close' product='pn' />.
+
+Les comptes de techniciens supprimés n'apparaissent plus dans la liste des techniciens.

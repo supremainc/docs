@@ -1,0 +1,75 @@
+---
+id: product-specifications
+title: Spécifications du produit
+description: Fournit les principales spécifications du produit, notamment ses dimensions, ses fonctionnalités et ses performances.
+keywords:
+  - Identifiants
+  - Général
+  - Visage visuel
+  - Capacité
+  - Interface
+  - Électrique
+  - Dimensions
+---
+
+Fournit les principales spécifications du produit, notamment ses dimensions, ses fonctionnalités et ses performances.
+
+import specs from '@site/static/specs/bs3m_specs.json';
+
+{/* 크리덴셜 */}
+
+<SpecSection data={specs.biostation3max.credentials} />
+
+{/* 일반 */}
+
+<SpecSection data={specs.biostation3max.general} />
+
+{/* 저장 용량 */}
+
+<SpecSection data={specs.biostation3max.storage} />
+
+{/* 인터페이스 */}
+
+<SpecSection data={specs.biostation3max.interface} />
+
+{/* 전기 규격 */}
+
+<SpecSection data={specs.biostation3max.power} />
+
+## Dimensions et poids
+
+<Badge only>BS3M-DB, BS3M-APB</Badge>
+
+<Image src='/img/device/bs3m-db-apb-dimension.svg' className='none' />
+
+<PageBreak />
+
+<Badge only>BS3M-ODB, BS3M-OAPB</Badge>
+
+<Image src='/img/device/bs3m-odb-oapb-dimension.svg' className='none' />
+
+---
+
+:::note
+
+<Anno id='anno1'>1)</Anno> La distance minimale d’authentification faciale indiquée correspond au réglage par défaut du produit, et la distance d’authentification faciale recommandée est de 0,5 à 1,3 m.
+
+<Anno id='anno2'>2)</Anno> La portée de détection RF peut varier en fonction de l’environnement d’installation.
+
+<Anno id='anno3'>3)</Anno> Prend en charge les QR codes/codes-barres composés d’au plus 32 chaînes de code ASCII.
+
+<Anno id='anno4'>4)</Anno> La licence QR de l'appareil photo est requise pour utiliser une authentification QR/code-barres plus diversifiée. Pour des informations détaillées sur les licences des appareils, veuillez consulter le <Linkto to='platform/biostar_x/settings-license-device-license'>Guide de l’administrateur BioStar X</Linkto>.
+
+<Anno id='anno5'>5)</Anno> La distance de reconnaissance des QR codes/codes-barres indiquée est une distance recommandée, et la distance de reconnaissance réelle peut varier en fonction de la taille du QR code/code-barres et de l’environnement d’installation.
+
+<Anno id='anno6'>6)</Anno> Le nombre d’utilisateurs enregistrés sans aucune donnée d’identification.
+
+<Anno id='anno7'>7)</Anno> Nécessite une alimentation PoE+ (IEEE 802.3at, 30 W) ou PoE++ (IEEE 802.3bt, 60–100 W). Le PoE standard (IEEE 802.3af, 15.4 W) n’est pas pris en charge. L’utilisation du PoE standard peut entraîner un fonctionnement instable des appareils ou des dommages permanents. Avant de connecter l’appareil, assurez-vous que votre commutateur réseau ou votre injecteur PoE prend en charge PoE+ ou PoE++.
+
+:::
+
+:::info
+
+Les spécifications du produit sont susceptibles d’être modifiées sans préavis afin d’améliorer les performances.
+
+:::
