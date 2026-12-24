@@ -1559,6 +1559,7 @@ function createSidebars(preview) {
             id: 'platform/biostar_x/release-notes'
           },
           items: [
+            'platform/biostar_x/release-notes/104',
             'platform/biostar_x/release-notes/103',
             'platform/biostar_x/release-notes/102',
             'platform/biostar_x/release-notes/101',
