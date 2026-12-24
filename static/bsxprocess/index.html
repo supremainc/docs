@@ -12,7 +12,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BioStar X 제품 출시 프로세스 v3.1</title>
+<title>BioStar X 제품 출시 프로세스 v3.2</title>
 <style>
   :root{
     --accent:#9E2B3E; --accent-dark:#7C2231; --accent-bg:#FBF3F4;
@@ -167,8 +167,8 @@
 </nav>
 <main>
 
-<h1>BioStar X 제품 출시 프로세스 <span class="chip">v3.1</span></h1>
-<p class="docmeta">최종 수정 2026-11-26 &middot; 기반: 제품 출시 프로세스 v1.2 (XPS-TSS-MCS 합의) + R&amp;D(BSS/QES) 협의 반영</p>
+<h1>BioStar X 제품 출시 프로세스 <span class="chip">v3.2</span></h1>
+<p class="docmeta">최종 수정 2026-12-23 &middot; 기반: 제품 출시 프로세스 v1.2 (XPS-TSS-MCS 합의) + R&amp;D(BSS/QES) 협의 반영</p>
 
 <h2 id="s1">1. 개요</h2>
 <p>BioStar X 릴리스에 대한 표준 출시 프로세스를 정의한다. XPS, BSS, QES, TSS TS, TSS TW, MCS 간 역할과 일정을 명확히 하여 일관된 품질의 릴리스를 보장한다.</p>
@@ -188,7 +188,7 @@
   <thead><tr><th class="num">#</th><th>단계</th><th>기간</th><th>핵심 활동</th></tr></thead>
   <tbody>
     <tr><td class="num">2-1-1</td><td class="owner">PREPARE</td><td class="when">W-6 ~ W-5</td><td>R&amp;D 입력물 준비. BSS JIRA 필터 정리 및 누락 검토, BSS 변경 내역/매뉴얼 콘텐츠/API 정보 전달. XPS PLI 배포.</td></tr>
-    <tr><td class="num">2-1-2</td><td class="owner">READY</td><td class="when">W-4 ~ W-3</td><td>RN 범위 1차(잠정) 확정 및 TSS 공유, TSS TW RN 초안 작성 및 PM 승인, 내부 온보딩 트레이닝 + 잠정 Revision Note 공유.</td></tr>
+    <tr><td class="num">2-1-2</td><td class="owner">READY</td><td class="when">W-4 ~ W-3</td><td>RN 범위 1차(잠정) 확정 및 TSS 공유, TSS TW RN 초안 작성, 내부 온보딩 트레이닝 + 잠정 Revision Note 공유.</td></tr>
     <tr><td class="num">2-1-3</td><td class="owner">SET</td><td class="when">W-2 ~ W-1</td><td>TSS TS 외부 교육 자료 완성, MCS 외부 자료 검수/최종화, Known Issues 합동 회의, 매뉴얼 완성, RN 최종 확정(테스트 종료), 제품 출시 미팅.</td></tr>
     <tr><td class="num">2-1-4</td><td class="owner">GO</td><td class="when">W0 ~ W+1</td><td>제품 등록(등록 트랙). 매뉴얼/교육 자료 배포, 마케팅 캠페인 런치, 포스트런치 모니터링(출시 트랙).</td></tr>
   </tbody>
@@ -215,7 +215,7 @@
   <thead><tr><th class="num">#</th><th>산출물</th><th>주관</th><th>지원</th><th>대상</th></tr></thead>
   <tbody>
     <tr><td class="num">3-1</td><td><b>PLI (Product Launch Information)</b></td><td class="owner">XPS</td><td>—</td><td>내부</td></tr>
-    <tr><td class="num">3-2</td><td><b>Revision Note</b></td><td class="owner">TSS TW</td><td>XPS (검토/승인), BSS (JIRA 필터/변경 내역), QES (Known Issues)</td><td>내부 · 외부</td></tr>
+    <tr><td class="num">3-2</td><td><b>Revision Note</b></td><td class="owner">TSS TW</td><td>XPS (범위 결정/최종 승인), BSS (JIRA 필터/변경 내역), QES (Known Issues)</td><td>내부 · 외부</td></tr>
     <tr><td class="num">3-3</td><td><b>매뉴얼 (사용자/API)</b></td><td class="owner">TSS TW</td><td>XPS (검토/승인), BSS (JIRA 필터/매뉴얼 콘텐츠/API 변경), QES (빌드)</td><td>내부 · 외부</td></tr>
     <tr><td class="num">3-4</td><td><b>외부 교육 자료 (개발/실시)</b></td><td class="owner">TSS TS</td><td>XPS (콘텐츠 입력), BSS (기술 검토)</td><td>내부 · 외부</td></tr>
     <tr><td class="num">3-5</td><td><b>외부 교육 자료 (검수/최종화)</b></td><td class="owner">MCS</td><td>TSS TS (원안 제공)</td><td>내부 · 외부</td></tr>
@@ -257,7 +257,7 @@
     <tr data-phase="r2" data-owner="QES"><td class="num">4-1-4</td><td class="when" data-w="-5,-4">W-5~W-4<span class="wdate"></span></td><td>버그별 RN 공개 여부를 작성하고, 전체 목록에 대한 PM 리뷰를 거쳐 RN 범위를 1차(잠정) 확정. 확정 완료는 PM이 TSS에 공유</td><td class="owner"><span class="otag">QES</span></td><td>확정된 RN 범위 (잠정)</td></tr>
     <tr data-phase="r2" data-owner="QES"><td class="num">4-1-5</td><td class="when" data-w="-4">W-4<span class="wdate"></span></td><td>사내 베타 빌드를 TSS TW에 전달</td><td class="owner"><span class="otag">QES</span></td><td>매뉴얼 작업용 빌드</td></tr>
     <tr data-phase="r2" data-owner="TSS TW"><td class="num">4-1-6</td><td class="when" data-w="-4">W-4<span class="wdate"></span></td><td>사내 베타 빌드 기반으로 매뉴얼 초안 본격 작성 (스크린샷 포함)</td><td class="owner"><span class="otag">TSS TW</span></td><td>매뉴얼 초안</td></tr>
-    <tr data-phase="r2" data-owner="TSS TW"><td class="num">4-1-7</td><td class="when" data-w="-4,-3">W-4~W-3<span class="wdate"></span></td><td>잠정 확정된 RN 범위 기반으로 RN 초안을 작성하고, PM 1차 검토/승인을 거쳐 잠정 Revision Note 확정</td><td class="owner"><span class="otag">TSS TW</span></td><td>잠정 Revision Note</td></tr>
+    <tr data-phase="r2" data-owner="TSS TW"><td class="num">4-1-7</td><td class="when" data-w="-4,-3">W-4~W-3<span class="wdate"></span></td><td>잠정 확정된 RN 범위 기반으로 RN 초안을 작성하여 잠정 Revision Note 확정</td><td class="owner"><span class="otag">TSS TW</span></td><td>잠정 Revision Note</td></tr>
     <tr class="phase-row" data-phase="r3"><td colspan="5" data-w="-2,-1">SET 단계 (W-2 ~ W-1)<span class="wdate"></span></td></tr>
     <tr data-phase="r3" data-owner="QES"><td class="num">4-1-8</td><td class="when" data-w="-2">W-2<span class="wdate"></span></td><td>Known Issues 리스트를 정리</td><td class="owner"><span class="otag">QES</span></td><td>Known Issues 리스트</td></tr>
     <tr data-phase="r3" data-owner="BSS"><td class="num">4-1-9</td><td class="when" data-w="-2">W-2<span class="wdate"></span></td><td>매뉴얼 초안의 신규/변경 기능 섹션을 기술 정확성(동작 절차·설정값·API) 관점에서 확인</td><td class="owner"><span class="otag">BSS</span></td><td>기술 확인 완료된 초안</td></tr>
@@ -463,9 +463,8 @@
     <tr><td class="num">B-1-4</td><td>W-4: PM 리뷰 → RN 범위 확정</td><td class="owner">XPS (PM)</td><td>고객 전달 항목 최종 판단은 시장 관점의 결정.</td></tr>
     <tr><td class="num">B-1-5</td><td>W-4: TSS에 완료 알림</td><td class="owner">XPS (PM)</td><td>PM이 범위를 확정했으므로 PM이 직접 TSS(TS+TW)에 알림. RN 범위는 교육/서포트 준비에도 직결.</td></tr>
     <tr><td class="num">B-1-6</td><td>W-4~W-3: RN 초안 작성</td><td class="owner">TSS TW</td><td>기술 문서 작성 전문가의 영역.</td></tr>
-    <tr><td class="num">B-1-7</td><td>W-3: 1차 검토/승인</td><td class="owner">XPS (PM)</td><td>잠정 RN의 시장 관점 게이트키퍼. 내부 온보딩 공유본.</td></tr>
-    <tr><td class="num">B-1-8</td><td>W-1: RN 반영 이슈 최종 판단</td><td class="owner">QES</td><td>테스트 종료 전 RN 반영 이슈는 유동적. 테스트 결과 기반 최종 판단은 검증 주체인 QES만 가능.</td></tr>
-    <tr><td class="num">B-1-9</td><td>W-1: RN 변경분 반영 결정·최종 승인</td><td class="owner">XPS (PM)</td><td>고객 전달 범위의 최종 승인은 시장 관점의 결정.</td></tr>
+    <tr><td class="num">B-1-7</td><td>W-1: RN 반영 이슈 최종 판단</td><td class="owner">QES</td><td>테스트 종료 전 RN 반영 이슈는 유동적. 테스트 결과 기반 최종 판단은 검증 주체인 QES만 가능.</td></tr>
+    <tr><td class="num">B-1-8</td><td>W-1: RN 변경분 반영 결정·최종 승인</td><td class="owner">XPS (PM)</td><td>고객 전달 범위의 최종 승인은 시장 관점의 결정.</td></tr>
   </tbody>
 </table>
 
