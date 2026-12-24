@@ -1,0 +1,71 @@
+# Comment configurer une zone de limitation d’occupation
+
+**Produits et versions concernés**
+
+* <Cmd sid='common.device' product='2' />:
+
+  * FaceStation 2 v1.5.0 ou version ultérieure
+
+  * FaceStation F2 v1.1.0 ou version ultérieure
+
+* **BioStar 2** : BioStar v2.8.11 ou version ultérieure
+
+La zone de limitation d’occupation permet à un administrateur de gérer et de contrôler la densité d’occupation d’un lieu afin d’éviter la surpopulation et de surveiller l’état de la zone. Vous pouvez utiliser cette fonctionnalité pour gérer les espaces intérieurs afin d’éviter la surpopulation dans le cadre des politiques liées à la COVID-19. La zone de limitation d’occupation de Suprema autorise uniquement un nombre limité de personnes à entrer, en se basant sur l’enregistrement d’authentification des appareils d’entrée/sortie, et restreint l’accès au-delà de cette limite, ce qui permet de surveiller les occupants présents dans la zone.
+
+:::caution
+
+* Une licence BioStar 2 AC est requise pour utiliser la fonctionnalité de zone de limitation d’occupation.
+
+* Pour plus d’informations sur les licences, veuillez consulter [Server License Specification](https://support.supremainc.com/en/support/solutions/articles/24000017584).
+
+:::
+
+## Comment configurer une zone de limitation d’occupation
+
+Vous pouvez configurer la zone de limitation d’occupation en suivant les étapes ci-dessous.
+
+1. Accédez à **Zone** et cliquez sur **Add Zone**.
+
+2. Choisissez <Cmd sid='zone.occupancy.title' product='2' /> pour créer une nouvelle zone.
+
+   <Image src='/img/how-to/olzone_1.png' width='1000' alone />
+
+3. Saisissez un nom pour la zone et sélectionnez les appareils afin de configurer la zone.
+
+   * Veuillez noter que la zone de limitation d’occupation ne prend en charge que FaceStation 2 et FaceStation F2.
+
+     <Image src='/img/how-to/olzone_2.png' width='1000' alone />
+
+   * La zone de limitation d’occupation ne prend en charge que le mode global.
+
+     <Image src='/img/how-to/olzone_3.png' width='1000' alone />
+
+4. Dans Limit, saisissez le nombre de personnes pouvant entrer dans cette zone en même temps.
+
+   Vous pouvez saisir des nombres de 0 à 10 000.
+
+   * **Limit 0** : les personnes peuvent entrer dans la zone sans limite.
+
+     <Image src='/img/how-to/olzone_4.png' width='1000' alone />
+
+   * <Cmd sid='zone.occupancy.almostFull' product='2' /> : définissez une alerte à destination d’un administrateur ou configurez l’enregistrement des journaux d’événements avant que Count n’atteigne la limite d’occupation.
+
+     * Vous pouvez configurer deux alertes et devez saisir des nombres inférieurs à la valeur de Limit. Les valeurs des alertes doivent être différentes.
+
+     <Image src='/img/how-to/olzone_5.png' width='1000' alone />
+
+   * <Cmd sid='zone.occupancy.autoCountReset' product='2' /> : définissez l’heure à laquelle Count est initialisé automatiquement. Count sera initialisé chaque jour à l’heure que vous avez définie.
+
+     <Image src='/img/how-to/olzone_6.png' width='1000' alone />
+
+   * <Cmd sid='zone.occupancy.networkFailureAction' product='2' /> : définissez s’il faut autoriser les utilisateurs à entrer ou sortir lorsqu’une erreur réseau se produit sur l’appareil défini dans la zone. Si vous le définissez sur Allow Entry and Exit, les restrictions d’entrée s’arrêtent lorsque l’appareil perd la connexion réseau ; ainsi, les personnes peuvent entrer dans la zone même si le Count dans la zone dépasse la limite d’occupation.
+
+     <Image src='/img/how-to/olzone_7.png' width='1000' alone />
+
+5. S’il y a des utilisateurs qui doivent pouvoir accéder à cette zone quelles que soient les règles, définissez Bypass Group.
+
+   <Image src='/img/how-to/olzone_8.png' width='1000' alone />
+
+## Démonstration vidéo
+
+<YouTube className='fit--content' videoId="wwkZZ2L53a4" />

@@ -1,0 +1,67 @@
+# Comment modifier des périphériques par lots
+
+Vous aurez très souvent besoin de gérer les périphériques utilisés pour le contrôle d’accès et la gestion du temps et des présences. L’environnement réseau a peut-être changé, ou vous devez peut-être ajouter un utilisateur spécifique afin qu’il dispose des privilèges nécessaires pour contrôler le périphérique lui-même. Afin de réduire la charge de travail de l’administrateur, BioStar 2 propose une fonctionnalité permettant de modifier par lots certains paramètres du périphérique.
+
+## Comment accéder au menu de modification par lots
+
+1. Sélectionnez les périphériques à modifier.
+
+   <Image src='/img/how-to/batch_edit1.png' width='800' alone />
+
+2. Cliquez sur <Cmd sid='button.batchEdit' product='2' />.
+
+   <Image src='/img/how-to/batch_edit2.png' width='800' alone />
+
+3. Un écran s’affiche et présente toutes les options modifiables.
+
+   <Image src='/img/how-to/batch_edit3.png' width='700' alone />
+
+4. Pour modifier une option, cliquez sur l’icône en forme de crayon et modifiez les valeurs.
+
+   <Image src='/img/how-to/batch_edit4.png' width='700' alone />
+
+5. Après avoir modifié la configuration, cliquez sur le bouton <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/batch_edit5.png' width='700' alone />
+
+## Options pouvant être modifiées par lots
+
+* <Cmd sid='device.info.useDhcp' product='2' /> : Configure le périphérique pour obtenir son adresse depuis le serveur DHCP ou pour attribuer manuellement une IP statique.
+
+* <Cmd sid='device.info.useServerMatching' product='2' /> : Configure le périphérique pour effectuer la comparaison d’authentification après l’enregistrement des données utilisateur sur le serveur.
+
+* <Cmd sid='settings.account.menu.fullAccess' product='2' /> : Configure le périphérique pour autoriser toutes les authentifications ou pour fonctionner selon les configurations des groupes d’accès.
+
+* <Cmd sid='device.info.timeZone' product='2' /> : Configure le fuseau horaire du périphérique.
+
+* <Cmd sid='common.dst' product='2' /> : Configure le périphérique pour appliquer l’heure d’été à son horloge.
+
+* <Cmd sid='common.smartCardLayout' product='2' /> : Configure le format de carte à puce du périphérique, utilisé pour lire la carte à puce émise par BioStar 2.
+
+* <Cmd sid='device.info.subnetMask' product='2' /> : Configure le masque de sous-réseau du périphérique.
+
+* <Cmd sid='device.info.gateway' product='2' /> : Configure l’adresse de passerelle du périphérique.
+
+* <Cmd sid='device.info.matchingTimeout' product='2' /> : Configure la durée maximale pendant laquelle le périphérique compare le modèle d’empreinte digitale scanné aux modèles enregistrés.
+
+* <Cmd sid='device.info.devicePort' product='2' /> : Configure le port utilisé pour communiquer lors de l’utilisation de la connexion <Cmd sid='common.server' product='2' /> → <Cmd sid='common.device' product='2' />.
+
+* <Cmd sid='device.info.connectionMode' product='2' /> : Configure le mode de connexion sur <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' /> ou <Cmd sid='common.server' product='2' /> → <Cmd sid='common.device' product='2' />.
+
+* <Cmd sid='device.info.serverIP' product='2' /> : Configure l’adresse du serveur auquel le périphérique tentera de se connecter lorsqu’il est défini sur le mode <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' />.
+
+* <Cmd sid='device.info.rs485' product='2' /> : Configure le mode RS-485 du périphérique sur maître, par défaut ou esclave.
+
+* <Cmd sid='device.info.baudRate' product='2' /> : Configure le débit en bauds à utiliser lors des communications via RS-485.
+
+* <Cmd sid='device.info.administrator' product='2' /> : Configure un utilisateur qui disposera des privilèges d’administrateur sur le périphérique.
+
+* <Cmd sid='device.info.useScreenSaver' product='2' />: Configurez l’appareil pour activer l’écran de veille.
+
+* <Cmd sid='device.thermal.useThermalCamera' product='2' />: Configurez l’appareil pour utiliser ou non la caméra thermique.
+
+* <Cmd sid='device.thermal.temp' product='2' />: Configurez l’appareil pour définir le seuil de la température mesurée sur l’utilisateur.
+
+* <Cmd sid='device.thermal.compensationtemp' product='2' />: Configurez l’appareil pour appliquer la correction de la température mesurée sur l’utilisateur.
+
+* <Cmd sid='device.thermal.mode' product='2' />: Configurez l’appareil pour vérifier l’état thermique et l’option Mask Check lors de l’authentification.

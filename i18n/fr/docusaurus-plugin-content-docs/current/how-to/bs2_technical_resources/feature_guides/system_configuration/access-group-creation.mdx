@@ -1,0 +1,55 @@
+# Comment créer des groupes d’accès
+
+Avant de créer des groupes d’accès, assurez-vous de désactiver <Cmd sid='settings.account.menu.fullAccess' product='2' /> sur les appareils.
+
+<Cmd sid='settings.account.menu.fullAccess' product='2' /> indique que l’appareil ignore la configuration des groupes d’accès et prend la décision d’authentification uniquement en fonction des données utilisateur et du mode d’authentification dont il dispose.
+
+Pour un usage simple et limité du contrôle d’accès, le mode <Cmd sid='settings.account.menu.fullAccess' product='2' /> ne pose pas de problème. Cependant, il est recommandé d’utiliser un groupe d’accès pour contrôler l’accès des utilisateurs lorsque vous utilisez la fonction de synchronisation automatique des utilisateurs, car elle envoie toutes les données utilisateur aux appareils connectés.
+
+Consultez le contenu du cours Fondamentaux pour plus d’informations sur le concept détaillé de groupe d’accès.
+
+:::note
+
+**Avantage supplémentaire d’un groupe d’accès**
+
+* En associant un groupe d’utilisateurs à un groupe d’accès, le même groupe d’accès peut être attribué automatiquement aux nouveaux utilisateurs du groupe d’utilisateurs.
+
+* En créant un groupe d’accès spécifique avec des membres VIP ou de la direction, il est facile de définir ce groupe d’accès comme « Bypass Group » pour les zones, telles que APB et Scheduled Lock. Ainsi, les membres du groupe d’accès peuvent entrer et sortir des portes sans limitation.
+
+:::
+
+## Comment créer des groupes d’accès
+
+1. Accédez à <Cmd sid='common.permission.module.ac' product='2' /> et cliquez sur le bouton <Cmd sid='button.func.addAccessLevel' product='2' />.
+
+   Un niveau d’accès se compose d’une porte et d’une plage horaire, et un groupe d’accès se compose de niveaux d’accès et d’utilisateurs. Il est donc nécessaire de créer d’abord un niveau d’accès, puis d’affecter des utilisateurs au niveau d’accès pour créer un groupe d’accès.
+
+   <Image src='/img/how-to/37.png' width='800' alone />
+
+2. Créez une porte et une plage horaire, puis cliquez sur Appliquer pour créer un niveau d’accès.
+
+   <Image src='/img/how-to/39.png' width='900' alone />
+
+3. Cliquez sur le bouton <Cmd sid='button.func.addAccessGroup' product='2' /> et ajoutez un niveau d’accès ainsi qu’un groupe d’utilisateurs ou des utilisateurs individuels, puis cliquez sur <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/40.png' width='1000' alone />
+
+4. Vérifiez la liste du nouveau groupe d’accès.
+
+   <Image src='/img/how-to/41.png' width='1000' alone />
+
+5. Accédez à l’onglet Utilisateur et vérifiez le groupe d’accès dans la liste des utilisateurs.
+
+   <Image src='/img/how-to/42.png' width='1000' alone />
+
+:::info
+
+Si vous créez un nouvel utilisateur directement depuis l’appareil et que cet appareil n’est affecté à aucune porte, l’appareil sera reconnu comme étant destiné uniquement à un usage T&A. Ainsi, le nouvel utilisateur peut s’authentifier même lorsque Full Access est désactivé sur cet appareil. 
+
+:::
+
+## Démonstration vidéo
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/access_group.mp4" type="video/mp4" />
+</video>

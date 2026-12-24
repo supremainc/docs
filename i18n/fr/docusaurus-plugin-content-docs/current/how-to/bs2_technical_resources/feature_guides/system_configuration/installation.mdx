@@ -1,0 +1,77 @@
+# Installation de BioStar 2
+
+Avant de commencer, veuillez vérifier les prérequis système.
+
+Reportez-vous à la [page FAQ](http://support.supremainc.com/solution/articles/24000012962--biostar-2-system-requirements-supported-operating-system).
+
+:::info
+
+À partir de BioStar 2.8.0, le chiffrement des données personnelles est **activé** par défaut.
+
+Reportez-vous au [guide des nouveautés et de configuration de BioStar 2.8.0](https://support.supremainc.com/en/support/solutions/articles/24000055635).
+
+<Image src='/img/how-to/encryptionon.png' width='1000' alone />
+
+:::
+
+1. Exécutez le fichier d’installation en fonction de la version de l’OS du serveur. S’il s’agit d’un OS 64 bits, exécutez le fichier d’installation nommé `BioStar 2 Setup(x64).xxxx.exe`.
+
+   <Image src='/img/how-to/64bit.png' width='300' alone />
+
+2. Choisissez la langue et cochez la case pour accepter le contrat.
+
+   <Image src='/img/how-to/install1.jpg' width='500' alone />
+
+3. Choisissez le type d’installation de la base de données.
+
+   :::info
+
+   * L’**installation express** installe automatiquement la base de données par défaut de BioStar 2, MariaDB.
+
+   * L’**installation personnalisée** est requise pour installer l’instance de base de données BioStar 2 dans une base de données existante, telle que MSSQL ou MariaDB.
+
+   :::
+
+   <Image src='/img/how-to/install3.jpg' width='500' alone />
+
+4. Si l’installation express est sélectionnée, saisissez le mot de passe root de la base de données selon les exigences. Si l’installation personnalisée est sélectionnée, saisissez l’adresse IP, le port et les informations du compte de la base de données existante.
+
+   :::caution
+
+   Il est très important de ne pas perdre le mot de passe, car il est nécessaire de le saisir lors de la mise à niveau de la version du serveur. 
+
+   :::
+
+   <Image src='/img/how-to/install2.jpg' width='500' alone />
+
+   <Image src='/img/how-to/install4.jpg' width='500' alone />
+
+   <Image src='/img/how-to/install5.jpg' width='500' alone />
+
+5. Sélectionnez l’emplacement où BioStar 2 sera installé. Nous recommandons une installation à l’emplacement par défaut.
+
+   <Image src='/img/how-to/install6.jpg' width='500' alone />
+
+6. Vérifiez la disponibilité du port et modifiez-le si le port par défaut est déjà utilisé par une autre application.
+
+   <Image src='/img/how-to/install8.jpg' width='500' alone />
+
+7. Sélectionnez les composants que vous souhaitez installer. Dans le cas de l’utilisation d’un BioMini ou d’un périphérique d’enrôlement de carte USB au service RH, il est nécessaire d’installer l’USB device Agent.
+
+   <Image src='/img/how-to/install9.jpg' width='500' alone />
+
+8. Vérifiez les détails, puis cliquez sur le bouton **Install** pour démarrer.
+
+   <Image src='/img/how-to/install10.jpg' width='500' alone />
+
+   <Image src='/img/how-to/install11.jpg' width='500' alone />
+
+9. Attendez la fin de l’installation. Essayez de ne pas interrompre l’installation pendant son déroulement.
+
+10. Les paramètres BioStar s’afficheront également, ainsi qu’une fenêtre contextuelle demandant l’installation du pilote du périphérique d’enrôlement de carte USB. Si vous souhaitez utiliser un périphérique d’enrôlement de carte USB sur le PC serveur où l’installation a été effectuée, poursuivez l’installation du pilote.
+
+    <Image src='/img/how-to/install12.jpg' width='500' alone />
+
+11. Une fois l’installation terminée, vérifiez BioStar Setting pour confirmer l’état du système.
+
+    <Image src='/img/how-to/install13.jpg' width='500' alone />

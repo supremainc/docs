@@ -1,0 +1,153 @@
+# Comment gérer manuellement le HashKey du serveur et des appareils
+
+## Concept
+
+Il s’agit d’une nouvelle fonctionnalité de sécurité introduite avec BioStar 2.6. ce qui vous permet de choisir votre propre HashKey pour chiffrer votre base de données et vos appareils.
+
+:::warning
+
+N’utilisez pas cette fonctionnalité sans avoir pleinement compris les effets de la fonctionnalité de chiffrement.
+
+Si vous appliquez cette fonctionnalité à un site existant, cela entraînera une perte de données et vous obligera à reconfigurer tous les PIN et mots de passe.
+
+Le serveur et les appareils sont inutilisables pendant le processus de migration, et Secure Tamper est toujours activé lorsque vous utilisez cette fonctionnalité.
+
+:::
+
+Vous devez activer la fonctionnalité <Cmd sid='setting.sever.secure.comm.menu' product='2' /> pour utiliser cette fonctionnalité.
+
+Veuillez prendre note des précautions suivantes avant d’utiliser cette fonctionnalité :
+
+<Cmd sid='common.device' product='2' />
+
+* TOUS les utilisateurs de l’appareil sont supprimés, puis transférés à nouveau sur l’appareil lorsque cette fonctionnalité est activée.
+
+* Lorsqu’un nouvel appareil est ajouté au serveur qui a été chiffré, TOUTES les données seront supprimées puis synchronisées à nouveau avec le serveur.
+
+* Secure Tamper est activé par défaut lorsque vous utilisez cette fonctionnalité. Vous ne pouvez pas désactiver la fonctionnalité. Cela signifie que lorsque l’appareil est retiré de son support, TOUTES les données présentes dans l’appareil seront supprimées.
+
+<Cmd sid='common.user' product='2' />
+
+* Tous les utilisateurs disposant d’un PIN ou d’un mot de passe doivent reconfigurer leur mot de passe, car il n’est plus utilisable après le chiffrement.
+
+* Vous ne pouvez pas appliquer cette fonctionnalité si un utilisateur possède un PIN ou un mot de passe. Vous devez tous les supprimer avant de poursuivre.
+
+* Si des cartes à puce ont été émises avant le chiffrement, l’authentification carte + empreinte digitale fonctionnera, mais l’authentification carte + PIN ne fonctionnera pas. La carte à puce devra être réémise avec un nouveau PIN.
+
+:::info
+
+La raison pour laquelle les PIN et les mots de passe d’identifiant ne peuvent pas être utilisés après le chiffrement est que ces éléments font l’objet d’un chiffrement irréversible.
+
+:::
+
+**Base de données**
+
+* Une phase de migration est effectuée pour chiffrer la base de données une fois la fonctionnalité appliquée. Le client BioStar n’est pas utilisable à ce stade.
+
+* La migration chiffre les données personnelles (mot de passe, PIN, visage et modèle d’empreinte digitale) dans la base de données.
+
+**HashKey**
+
+* La clé de sécurité configurée manuellement est stockée dans un emplacement secret et non dans la base de données.
+
+* Sur les appareils P2 et N2, la clé de sécurité est stockée dans l’élément sécurisé, qui est un matériel distinct de la mémoire flash.
+
+* Vous devez conserver une trace de la clé de sécurité manuelle que vous avez configurée.
+
+## Comment configurer
+
+1. Connectez-vous à BioStar 2 avec le compte administrateur pour **ID utilisateur 1**. Les autres utilisateurs administrateurs ne peuvent pas accéder à <Cmd sid='setting.server.secure.comm.title' product='2' />.
+
+2. Accédez à <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.systemSecurity' product='2' /> → <Cmd sid='setting.server.secure.comm.title' product='2' />.
+
+3. Activez <Cmd sid='setting.sever.secure.comm.menu' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_encryption_key_management_001.png' width='1000' alone />
+
+4. Cliquez sur <Cmd sid='button.continue' product='2' /> lorsqu’une fenêtre contextuelle d’avertissement apparaît.
+
+5. Activez **Server & device Hashkey management**.
+
+   :::warning
+
+   N’utilisez pas cette fonctionnalité tant que vous n’avez pas pleinement compris l’effet des précautions mentionnées ci-dessus.
+
+   :::
+
+6. Cliquez sur <Cmd sid='button.continue' product='2' /> lorsqu’une fenêtre contextuelle d’avertissement apparaît.
+
+   :::info
+
+   S’il existe encore des utilisateurs disposant d’un PW ou d’un PIN autres que l’administrateur par défaut (ID 1), vous devez supprimer tous les PW et PIN avant de continuer.
+
+   Sinon, vous ne pouvez pas activer la fonctionnalité.
+
+   :::
+
+7. Cliquez sur <Cmd sid='setting.server.secure.comm.key_change' product='2' /> pour l’élément **HashKey**.
+
+   <Image src='/img/how-to/2x_sc_encryption_key_management_002.png' width='1000' alone />
+
+8. Saisissez votre nouvelle valeur de chiffrement.
+
+   :::info
+
+   Votre HashKey doit comporter 32 lettres.
+
+   :::
+
+9. Saisissez le mot de passe de l’administrateur par défaut. Il s’agira du mot de passe de l’administrateur par défaut ID 1.
+
+10. Cliquez sur <Cmd sid='button.ok' product='2' />.
+
+    <Image src='/img/how-to/2x_sc_encryption_key_management_003.png' width='500' alone />
+
+11. Cliquez sur <Cmd sid='button.apply' product='2' />.
+
+12. Lorsque la page de migration apparaît, cliquez sur <Cmd sid='button.start' product='2' />.
+
+13. Attendez que la migration des données soit terminée.
+
+    <Image src='/img/how-to/2x_sc_encryption_key_management_004.png' width='400' alone />
+
+14. Connectez-vous à BioStar 2 avec votre nouveau mot de passe administrateur. L’identifiant est **admin**.
+
+    <Image src='/img/how-to/2x_sc_encryption_key_management_005.png' width='400' alone />
+
+## Désactivation de la fonctionnalité
+
+Lors de la désactivation de la fonctionnalité, les mêmes restrictions relatives au PIN et au PW doivent être appliquées.
+
+Vous devrez supprimer les PIN et mots de passe de tous les utilisateurs pour continuer.
+
+1. Connectez-vous à BioStar 2 avec le compte administrateur.
+
+2. Accédez à <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.systemSecurity' product='2' /> → <Cmd sid='setting.server.secure.comm.title' product='2' />.
+
+3. Désactivez **Server & device Hashkey management**.
+
+   :::info
+
+   S’il existe encore des utilisateurs disposant d’un PW ou d’un PIN autres que l’administrateur par défaut (ID 1), vous devez supprimer tous les PW et PIN avant de continuer.
+
+   Sinon, vous ne pourrez pas désactiver la fonctionnalité.
+
+   :::
+
+4. Une fenêtre contextuelle s’affichera pour vous demander de modifier le mot de passe administrateur par défaut.
+
+   <Image src='/img/how-to/2x_sc_encryption_key_management_006.png' width='500' alone />
+
+5. saisissez votre mot de passe et cliquez sur <Cmd sid='button.ok' product='2' />.
+
+6. Cliquez sur <Cmd sid='button.apply' product='2' />.
+
+7. Lorsque la page de migration apparaît, cliquez sur <Cmd sid='button.start' product='2' />.
+
+8. Attendez que la migration des données soit terminée.
+
+   <Image src='/img/how-to/2x_sc_encryption_key_management_004.png' width='400' alone />
+
+9. Connectez-vous à BioStar 2 avec votre nouveau mot de passe administrateur. L’identifiant est **admin**.
+
+   <Image src='/img/how-to/2x_sc_encryption_key_management_005.png' width='400' alone />

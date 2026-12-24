@@ -1,0 +1,41 @@
+# Comment enrôler une empreinte digitale sur BioMini via l’API BioStar 2
+
+Vous pouvez enrôler une empreinte digitale sur BioMini en appelant l’API BioStar 2.
+
+BioMini est uniquement un dispositif d’enrôlement, mais ne peut pas authentifier une empreinte digitale. Par conséquent, il n’apparaît pas dans GET/devices.
+
+Pour utiliser BioMini avec l’API BioStar 2, vous devez télécharger le SDK BioMini et l’installer. Si vous avez besoin du SDK BioMini, contactez notre équipe commerciale (`sales_id@supremainc.com`).
+
+1. Installez le SDK BioMini et copiez deux fichiers DLL situés dans le chemin (`C:\Program Files (x86)\Suprema\BioMini\bin`).
+
+   * UFScanner.dll
+
+   * Suprema.UFScanner.dll
+
+   <Image src='/img/how-to/biomini_api_1.jpg' width='800' alone />
+
+   Collez les fichiers copiés dans votre projet.
+
+   <Image src='/img/how-to/biomini_api_2.jpg' width='800' alone />
+
+2. Dans votre projet, ajoutez la DLL intitulée **Suprema.UFScanner** en tant que référence et ajoutez l’espace de noms **Suprema**.
+
+   <Image src='/img/how-to/biomini_api_3.png' width='800' alone />
+
+3. Déclarez les variables et la constante. Ensuite, initialisez et configurez BioMini.
+
+   <Image src='/img/how-to/biomini_api_4.png' width='800' alone />
+
+   * Lignes 18, 44 : la taille du modèle d’empreinte digitale est de 384 octets.
+
+4. Créez une nouvelle fonction afin d’enrôler une empreinte digitale sur BioMini.
+
+   <Image src='/img/how-to/biomini_api_5_new.jpg' width='800' alone />
+
+   <Image src='/img/how-to/biomini_api_6.jpg' width='800' alone />
+
+   * Lignes 233-236 : 1 empreinte digitale doit comporter 2 modèles ; vous devez donc déclarer deux variables pour stocker chacun des modèles.
+
+   * Lignes 247-267 : numérisez l’empreinte digitale avec BioMini. (Une empreinte digitale avec deux modèles)
+
+Si vous souhaitez obtenir l’exemple de code complet en C#, contactez-nous (`tech@supremainc.com`).

@@ -1,0 +1,103 @@
+# Comment utiliser l’application Suprema Device Manager
+
+## Qu’est-ce que l’application Suprema Device Manager ?
+
+Application de configuration XPass D2 via communication BLE.
+
+<Image src='/img/how-to/dm1.jpg' className='none' width='1000' alone />
+
+:::caution
+
+L’application Suprema Device Manager peut être utilisée avec XPass D2 FW 1.1.0 ou version ultérieure. L’application Suprema Device Manager est compatible avec tous les modèles XPass D2 (MDB, GDB et GKDB).
+
+:::
+
+## Quels paramètres l’application Suprema Device Manager prend-elle en charge ?
+
+Elle prend en charge tous les paramètres requis pour XPass D2, y compris la mise à niveau du FW.
+
+<Image src='/img/how-to/dm2.jpg' width='1000' alone />
+
+## Comment l’utiliser ?
+
+1. Téléchargez l’application Suprema Device Manager et lancez-la.
+
+   <Image src='/img/how-to/dm7.jpg' width='100' alone />
+
+   :::caution
+
+   L’application Suprema Device Manager nécessite l’**autorisation de LOCALISATION** pour une fonction essentielle.
+
+   Si vous n’accordez pas l’autorisation, l’application ne fonctionnera pas correctement. 
+
+   :::
+
+2. Appuyez sur **Template Management** pour créer un modèle.
+
+   <Image src='/img/how-to/img_8020_1_.png' width='300' alone />
+
+3. Modifiez les paramètres nécessaires à l’aide du mot de passe administrateur de l’appareil, puis enregistrez le modèle. Le mot de passe administrateur de l’appareil sert au contrôle des autorisations d’accès. Une fois le mot de passe administrateur défini, l’accès est restreint. Les applications dont le mot de passe ne correspond pas ne peuvent pas accéder à l’appareil tant qu’une réinitialisation d’usine de l’appareil n’a pas été effectuée.
+
+   <Image src='/img/how-to/img_8022.png' width='300' alone />
+
+4. Choisissez le modèle, appuyez sur le bouton <Cmd sid='button.start' product='2' /> et rapprochez l’application de l’appareil.
+
+   <div className='grid-container'>
+
+   <Image src='/img/how-to/img_8024.png' width='300' alone />
+
+   <Image src='/img/how-to/img_8025.png' width='300' alone />
+
+   </div>
+
+5. Une fois la configuration terminée avec succès, l’application affiche un message de réussite.
+
+   <Image src='/img/how-to/img_8027.png' width='300' alone />
+
+## Fonctionnalités supplémentaires
+
+1. Appuyez sur **Device Discovery**.
+
+   <Image src='/img/how-to/img_8020_1_.png' width='300' alone />
+
+2. Choisissez l’appareil auquel vous connecter, ou rapprochez-vous de l’appareil.
+
+   <Image src='/img/how-to/img_8033.png' width='300' alone />
+
+3. Saisissez le mot de passe pour accéder.
+
+   <Image src='/img/how-to/img_8028.png' width='300' alone />
+
+4. Appuyez sur l’icône en haut à droite et sélectionnez l’élément de menu.
+
+   <Image src='/img/how-to/img_8030.png' width='300' alone />
+
+5. FW upgrade, Device Restart, Scan Card et Change PW sont pris en charge.
+
+   :::info
+
+   Pour la mise à niveau du FW, les fichiers FW doivent être stockés dans la mémoire de l’appareil mobile.
+
+   :::
+
+## Quand l’application Suprema Device Manager peut-elle établir une connexion ?
+
+Si n’importe qui peut télécharger l’application, établir une connexion et modifier les paramètres d’un lecteur déjà en service, cela peut créer un problème de sécurité. C’est pourquoi le mécanisme ci-dessous protège la connexion existante.
+
+* Lorsque l’appareil vient d’être déballé. Il existe une clé par défaut. L’application Device Manager peut accéder à l’appareil avec la clé privée saisie à l’aide du mot de passe administrateur de l’appareil. Une fois la connexion établie, la valeur de la clé par défaut de l’appareil est remplacée par la valeur de la clé privée saisie.
+
+  <Image src='/img/how-to/dm4.jpg' className='none' width='1000' alone />
+
+* En bref, lorsque l’appareil est déjà en service. L’application Device Manager ne peut pas établir de connexion avec la clé par défaut. Cela est vérifié en déterminant si l’appareil a reçu une clé RS485 d’un appareil maître ou si les paramètres de sortie Wiegand ont été modifiés.
+
+  <Image src='/img/how-to/dm5.jpg' className='none' width='1000' alone />
+
+* Pour revenir à la clé par défaut, l’appareil doit être réinitialisé aux paramètres d’usine en appuyant quatre fois de suite sur le bouton de réinitialisation à l’arrière. Ensuite, l’appareil supprimera toutes les connexions précédentes et rétablira la clé par défaut. Du point de vue de la sécurité, comme l’appareil va se déconnecter et déclencher un événement de sabotage, les administrateurs devront évaluer et appliquer les mesures nécessaires après avoir vérifié la situation.
+
+  <Image src='/img/how-to/dm6.jpg' className='none' width='1000' alone />
+
+## Démonstration vidéo
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/device_mp_24.mp4" type="video/mp4" />
+</video>

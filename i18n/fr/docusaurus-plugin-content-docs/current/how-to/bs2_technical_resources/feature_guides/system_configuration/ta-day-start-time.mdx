@@ -1,0 +1,19 @@
+# Qu’est-ce que l’« heure de début de journée » et comment fonctionne-t-elle ?
+
+BioStar permet aux administrateurs de modifier <Cmd sid='shift.dayStartTime' product='2' /> selon leurs besoins lors de la création des postes. Mais qu’est-ce que l’heure de début de journée exactement ?
+
+L’heure de début de journée est le point de séparation entre un jour et le suivant. Normalement, minuit (00:00) marque le passage d’un jour au lendemain. Si vous définissez <Cmd sid='shift.dayStartTime' product='2' /> sur minuit (00:00), tout le temps de travail compris entre 00:00:00 et 23:59:59 sera comptabilisé comme 1 journée. Autrement dit, le cycle de poste de 24 heures se répète toutes les 24 heures à partir de la valeur <Cmd sid='shift.dayStartTime' product='2' /> que vous avez configurée.
+
+Par exemple, l’heure de début de journée est définie sur minuit (00:00).
+
+Si un employé commence à travailler à 8am et termine à 5pm, BioStar calculera le temps de travail en conséquence et indiquera un temps de travail total de 9 heures.
+
+<Image src='/img/how-to/day_start_1.png' className='none' width='500' alone />
+
+Cependant, si un employé commence à travailler à 8pm et termine à 5am, BioStar ne calculera pas correctement le temps de travail. Cela est dû à l’heure de début de journée.
+
+<Image src='/img/how-to/day_start_2.png' className='none' width='500' alone />
+
+Étant donné que le quart se répète toutes les 24 heures en fonction de l’heure de début de journée, les quatre premières heures, de 8pm à minuit, seront comptabilisées comme le jour 1, et les cinq dernières heures, de minuit à 5am, seront comptabilisées comme le jour 2.
+
+<Image src='/img/how-to/day_start_3.png' className='none' width='750' alone />

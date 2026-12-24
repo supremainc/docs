@@ -1,0 +1,29 @@
+# Comment configurer un administrateur personnalisé pour la section Monitoring
+
+Si vous souhaitez savoir ce qui a changé depuis BioStar 2.6 et les versions ultérieures concernant le niveau personnalisé, veuillez consulter l’article.
+
+[Comment configurer un niveau personnalisé](custom-level)
+
+Dans BioStar 2.5 ou une version antérieure, tous les utilisateurs disposant du privilège Monitoring peuvent voir tous les journaux d’événements générés dans la section Monitoring. À partir de BioStar 2.6, vous pouvez configurer les éléments personnalisés accessibles, tels que User, Device, Door, Elevator et Zone, afin de limiter les éléments pouvant être surveillés.
+
+1. Accédez à <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.account' product='2' />.
+
+   <Image src='/img/how-to/biostar2_custom_level_1.png' width='900' alone />
+
+2. Créez un nouveau niveau personnalisé. À ce stade, vous pouvez configurer les éléments personnalisés du Monitoring.
+
+   <Image src='/img/how-to/biostar2_custom_level_2.png' width='1000' alone />
+
+* Les journaux en temps réel et les journaux d’événements sont filtrés selon la condition ci-dessous.
+
+   :::info
+
+   User Group sélectionné **AND** Device Group (à l’exclusion de Door Status, Floor Status et Zone Status).
+
+   :::
+
+* Door Status est affiché en fonction du Door Group sélectionné.
+
+* Floor Status est affiché en fonction de l’Elevator Group sélectionné.
+
+* Zone Status est affiché en fonction du Zone Group sélectionné.
