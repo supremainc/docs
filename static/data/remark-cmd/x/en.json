@@ -1653,6 +1653,8 @@
   "setting.card.stc.unblock.reasonCount": "{{0}}: {{1}}",
   "setting.card.stc.unblock.confirmCount": "Unblock {{0}}",
   "setting.card.stc.unblock.allResultsUnsupported": "All results cannot be unblocked at once. Clear Select All and select the cards to unblock.",
+  "setting.card.stc.unblock.message": "Unblock this card? The user will be able to use it again.",
+  "setting.card.stc.unblock.confirm": "Unblock",
   "setting.card.stc.discard.title": "Discard Card",
   "setting.card.stc.discard.message": "The card is discarded. It is unassigned from the user it is assigned to.",
   "setting.card.stc.discard.confirm": "Discard Card",
@@ -3691,7 +3693,7 @@
   "wallet.delete.result.notConfigured": "Cannot delete the card because Mobile Wallet is not connected. Reconnect it in Settings > Credential > Mobile Wallet, and then delete the card.",
   "wallet.delete.result.notIssued": "There is no Mobile Wallet Card to delete. The card was not issued or has already been deleted.",
   "wallet.delete.result.userNotFound": "Cannot delete the card because the user does not exist or has already been deleted. Check the user list.",
-  "wallet.delete.result.cardNotBlocked": "Cannot delete the card because it is not blocked. Block the card, and then try again.",
+  "wallet.delete.result.cardNotBlocked": "Only blocked cards can be deleted. Block the card and try again.",
   "wallet.deleteConfirm": "The Mobile Wallet Card will be blocked and deleted. For offline user devices and registered devices, the deletion will be applied when they reconnect. Deleted cards cannot be restored. Continue?",
   "wallet.deleteTitle": "Delete Mobile Wallet Card",
   "wallet.disconnectFailed": "Failed to delete the Mobile Wallet authentication key from the following devices.",
@@ -3886,6 +3888,6 @@
   "wallet.nameRequiredWhileLinked": "A Mobile Wallet Card is assigned to this user. Enter the user's name.",
   "wallet.nameEmailRequiredOnSave": "A name and email address are required to issue a Mobile Wallet Card. Please enter the missing information and save again.",
   "wallet.enrollFieldValueMissingWithSource": "There is no value to display for {{fieldName}}. Enter a value for {{sourceFieldName}} in the user's profile and try again.",
-  "wallet.discardConfirm": "The Mobile Wallet Card will be discarded. The card will be unassigned from the user and deleted. Discarded cards cannot be restored. Continue?",
+  "wallet.discardConfirm": "The card will be unassigned from its user and then deleted. Continue?",
   "predefinedReport.column.walletStatus": "Mobile Wallet Status"
 }

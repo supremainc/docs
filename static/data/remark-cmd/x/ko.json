@@ -1641,6 +1641,8 @@
   "setting.card.stc.unblock.reasonCount": "{{0}} {{1}} 장",
   "setting.card.stc.unblock.confirmCount": "{{0}}개 차단 해제",
   "setting.card.stc.unblock.allResultsUnsupported": "전체 결과를 한 번에 차단 해제할 수 없습니다. 전체 선택을 해제하고 차단 해제할 카드를 선택하세요.",
+  "setting.card.stc.unblock.message": "카드 차단을 해제하면 사용자가 이 카드를 다시 사용할 수 있습니다. 차단을 해제하시겠습니까?",
+  "setting.card.stc.unblock.confirm": "차단 해제",
   "setting.card.stc.discard.title": "카드 폐기",
   "setting.card.stc.discard.message": "카드가 폐기됩니다. 할당된 사용자에게서 카드 할당이 해제됩니다.",
   "setting.card.stc.discard.confirm": "카드 폐기",
@@ -3586,7 +3588,7 @@
   "wallet.delete.result.notConfigured": "모바일 월렛이 연결되어 있지 않아 카드를 삭제할 수 없습니다. '설정 > 크리덴셜 > 모바일 월렛'에서 다시 연결한 후 카드를 삭제하세요.",
   "wallet.delete.result.notIssued": "삭제할 모바일 월렛 카드가 없습니다. 카드가 발급되지 않았거나 이미 삭제되었습니다.",
   "wallet.delete.result.userNotFound": "사용자가 없거나 이미 삭제되어 카드를 삭제할 수 없습니다. 사용자 목록을 확인하세요.",
-  "wallet.delete.result.cardNotBlocked": "차단되지 않은 카드여서 삭제할 수 없습니다. 카드를 차단한 후 다시 시도하세요.",
+  "wallet.delete.result.cardNotBlocked": "차단된 모바일 월렛 카드만 삭제할 수 있습니다. 카드를 차단한 후 다시 시도하세요.",
   "wallet.deleteConfirm": "모바일 월렛 카드를 차단하고 삭제합니다. 오프라인 상태인 사용자의 기기와 등록된 장치에는 다시 연결될 때 삭제가 반영됩니다. 삭제한 카드는 복구할 수 없습니다. 계속하시겠습니까?",
   "wallet.deleteTitle": "모바일 월렛 카드 삭제",
   "wallet.disconnectFailed": "다음 장치에서 모바일 월렛 인증 키를 삭제하지 못했습니다.",
@@ -3781,6 +3783,6 @@
   "wallet.nameRequiredWhileLinked": "모바일 월렛 카드가 할당되어 있습니다. 사용자 이름을 입력하세요.",
   "wallet.nameEmailRequiredOnSave": "모바일 월렛 카드를 발급하려면 사용자 이름과 이메일 주소가 모두 필요합니다. 누락된 정보를 입력한 후 다시 저장하세요.",
   "wallet.enrollFieldValueMissingWithSource": "{{fieldName}}에 표시할 값이 없습니다. 사용자 정보에서 {{sourceFieldName}} 값을 입력한 후 다시 시도하세요.",
-  "wallet.discardConfirm": "모바일 월렛 카드를 폐기합니다. 사용자 할당이 해제되고 카드 삭제가 진행됩니다. 폐기한 카드는 복구할 수 없습니다. 계속하시겠습니까?",
+  "wallet.discardConfirm": "카드를 폐기합니다. 이 카드를 쓰던 사용자에게서 할당이 해제된 후 삭제됩니다. 계속하시겠습니까?",
   "predefinedReport.column.walletStatus": "모바일 월렛 상태"
 }
