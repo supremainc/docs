@@ -1004,6 +1004,11 @@ html[lang='en'] .doc-content .container table {
   margin: 15px 0;
 }
 
+.doc-content ol ul li table {
+  font-size: 7pt;
+  word-break: break-all;
+}
+
 .doc-content table.component, .doc-content .table--licensing table {
   table-layout: fixed;
 }
