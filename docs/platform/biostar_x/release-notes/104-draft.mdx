@@ -1,0 +1,489 @@
+---
+id: 104-draft
+title: 버전 1.0.4 (Draft)
+draft: true
+---
+
+# 버전 1.0.4 (빌드 번호 1.0.4.XXX) - Draft
+
+릴리스<Separator/>2027-01-15
+
+## 신규 기능 및 개선
+
+---
+
+<Jira num='BX-10280' /> BioStar X Device Support for XPass 2a (XPass 2a 디바이스 지원)
+1. 신규 장치 지원
+    - XPass 2a: XP2A-GDPB, XP2A-GKDPB, XP2A-MAPB, XP2A-MDPB, XP2A-MAPB-H
+
+<Jira num='BX-8873' /> [BSX-205] Key Diversification
+1. 카드마다 고유한 키를 적용해 DESFire 카드를 발급하고 인증하는 **키 다변화** 기능 추가
+
+<Jira num='BX-8873' /> [BSX-205] Proximity Check
+1. 카드가 장치에 실제로 가까이 있는지 확인해 릴레이 공격을 차단하는 **근접 검사** 기능 추가
+
+<Jira num='BX-7991' /> 스마트 카드 얼굴 템플릿 기록 수
+1. 스마트 카드 발급 시 기록할 수 있는 얼굴 템플릿을 최대 2개로 제한
+
+<Jira num='BX-9365' /> [BES-4925] 얼굴 위조 검출 최고 단계 Most Secure (Level 2) 추가
+1. **위조 얼굴 검출**에 iBeta Level 2(ISO/IEC 30107-3)를 적용한 **아주 강함 (레벨 2)** 단계 추가
+    - 기존 **아주 강함** 단계는 **아주 강함 (레벨 1)** 단계로 변경되었습니다.
+
+<Jira num='BX-8874' /> [X1.0.4][로드맵 전략] Biometric Duplicate Check on BioStar X (BSX-235)
+1. 얼굴을 등록할 때 다른 사용자에게 이미 등록된 얼굴인지 확인하는 **중복 검사** 기능 추가
+
+<Jira num='BX-6813' /> 얼굴 등록할때 이미지 품질 체크하는 로직 상이함
+1. 얼굴 등록 시 이미지 품질 검사 기준 변경 및 **신분증 스캔**에 **얼굴 등록 품질** 설정 추가
+    - 선명도 기준이 30에서 34로 변경되어, 이전 버전에서 등록되던 흐릿한 이미지가 등록되지 않을 수 있습니다. 이미 등록된 얼굴은 그대로 사용할 수 있습니다.
+
+<Jira num='BX-6875' /> 고화질 프로필 이미지에 대한 지원을 위해 원본 이미지를 추가 저장되도록 수정.
+1. 사용자 프로필 사진의 원본 이미지 저장 지원
+    - 카드 인쇄 품질을 높이기 위해 원본 이미지가 추가로 저장됩니다. 원본 이미지는 최대 10MiB까지 지원하며, 사용자당 데이터베이스 용량이 최대 10MiB 증가할 수 있습니다.
+    - 이미 등록된 사진은 다시 등록해야 원본 이미지가 저장됩니다.
+    - API에 `photo_original` 필드가 추가되었습니다.
+
+<Jira num='BX-9082' /> 신분증 스캔 기능 이용시 사용자 이름에 성과 이름이 함께 입력 필요
+1. **신분증 스캔** 시 사용자 이름에 성과 이름이 함께 입력되도록 개선 및 **성명 표기 순서** 설정 추가
+
+<Jira num='BX-8456' /> [Directory Integration] EntraID 동기화 대상 설정과 사용자·그룹 변경분 동기화 및 오류 안내 개선
+1. Entra ID 연동에 **동기화 대상** 설정 추가 및 동기화 방식 개선
+    - 기본값은 **사용자 및 사용자 그룹**이며 기존 동작이 유지됩니다.
+    :::caution
+    사용자 그룹을 일부만 선택한 환경에서는 Entra ID 앱에 그룹 구성원 읽기 권한이 필요합니다. 권한이 없으면 동기화가 실패합니다.
+    :::
+
+<Jira num='BX-8868' /> [X1.0.4][EN-60839 인증 Grade 4] Duress PIN (BSX-267)
+1. **협박 PIN** 기능 추가
+    - 위협 상황에서 PIN의 마지막 자리에 1을 더해 입력하면 출입문은 평소와 같이 열리고, BioStar X에 협박 이벤트가 전달됩니다.
+
+<Jira num='BX-8869' /> [X1.0.4][EN-60839 인증 Grade 4] Pre-Alarm (BSX-273)
+1. 출입문 장시간 열림 알람이 발생하기 전에 장치에서 미리 알리는 **사전 경고** 기능 추가
+
+<Jira num='BX-8867' /> [X1.0.4][Mohammed 6 Hospital] Per-User AC/TA Authentication Action (BSX-233)
+1. **출입 그룹 유형**(출입 통제/근태 기록만)에 따라 출입문을 개방하거나 근태만 기록하는 기능 추가
+
+<Jira num='BX-8865' /> [X1.0.4][Mohammed 6 Hospital] Removal of Per-User Access Group Limit (BSX-370)
+1. 사용자당 할당할 수 있는 **출입 그룹** 수를 최대 16개에서 2048개로 확장
+    - **스케줄 및 사용자별 출입 그룹 확장**을 사용하도록 설정해야 적용됩니다.
+
+<Jira num='BX-8866' /> [X1.0.4][Mohammed 6 Hospital] Max Schedules (128 → expand) (BSX-288)
+1. 장치에 저장할 수 있는 **스케줄** 수를 최대 128개에서 2048개로 확장
+    - **스케줄 및 사용자별 출입 그룹 확장**을 사용하도록 설정해야 적용됩니다.
+
+<Jira num='BX-6739' /> [FISS - Dashboard] BioStar X - Checkpoint widget improvement
+1. **대시보드**의 **실시간 출입 모니터링** 위젯 크기가 작을 때 내용이 겹쳐 표시되는 문제 개선
+
+<Jira num='BX-8768' /> [DATA] 사용자 그룹 2만 개 환경에서 유효기간 만료 사용자 리포트 생성 시 리포트 헤더 API가 413초 걸려 결과 표시까지 6.9분 소요됨
+1. 사용자 그룹이 많은 환경에서 **유효기간 만료 사용자** 리포트 생성 속도 개선
+
+<Jira num='BX-6962' /> BIOSTAR X MS SQL Server 2025 지원
+1. MS SQL Server 2025 지원
+    - 서버 PC에 OLE DB 드라이버 18.6 이상 또는 19.x가 설치되어 있어야 합니다.
+    - 기존 지원 버전(2012 SP3~2022)은 추가 조건 없이 사용할 수 있습니다.
+
+{/* 확인 필요: 1.0.4 포함 여부(개발자에게 문의 중) */}
+<Jira num='BX-10213' /> Installer 로그·오류 처리·DB 설정 버그 5건 수정
+1. 설치 프로그램의 오류 처리 및 로그 기록 개선
+    - 설치 단계에 실패하면 해당 단계에서 설치가 중단됩니다.
+    - 설치 로그는 `C:\ProgramData\Suprema\BioStar X\InstallLogs`에 항상 저장됩니다.
+    - Video DB가 없으면 설치 중에 생성되며, 기존 데이터는 유지됩니다.
+    - **Windows 인증**을 선택하면 입력해 둔 계정과 암호를 사용하지 않습니다.
+
+<Jira num='BX-10511' /> <Jira num='BX-10713' /> 내부 포트 접속 범위 및 방화벽 규칙 변경
+1. 내부 통신용 포트에 서버 PC에서만 접속할 수 있도록 변경
+    - 대상 포트: 3002, 3012, 5002, 9000, 9010, 9310
+    - 설치 프로그램이 등록하는 방화벽 규칙이 포트 및 원격 IP 단위로 변경됩니다.
+    :::caution
+    다른 PC에서 위 포트로 직접 접속하던 구성은 업그레이드 후 연결되지 않습니다.
+    :::
+
+<Jira num='BX-8072' /> 서버 설정값 검사 추가
+1. 서버 설정값의 유효성 검사 추가
+    :::caution
+    허용 범위를 벗어난 설정값은 해당 항목만 기본값으로 변경됩니다. 설정 파일을 직접 수정해 사용하는 환경에서는 업그레이드 후 설정값을 확인하세요.
+    :::
+
+<Jira num='BX-10518' /> 백업 경로 제한
+1. **시스템 백업** 경로로 지정할 수 있는 위치 제한
+    - 설치 폴더 안의 웹 공개 폴더, 네트워크 경로, 상대 경로는 백업 경로로 지정할 수 없습니다.
+    :::caution
+    위 경로로 백업하던 환경에서는 업그레이드 후 수동 백업과 자동 백업이 실행되지 않습니다. 서버 PC의 로컬 폴더로 백업 경로를 다시 설정하세요.
+    :::
+
+<Jira num='BX-6948' /> 장치 TLS 1.3 보안통신 지원
+1. **장치와 보안 통신**에 TLS 1.3 지원
+    - TLS 1.3을 지원하지 않는 장치는 기존과 같이 TLS 1.2로 연결됩니다.
+
+<Jira num='BX-9048' /> DB(MariaDB·MSSQL) TLS 1.3 보안통신 지원
+1. 데이터베이스 통신에 TLS 1.3 지원
+    - BioStar X와 함께 설치된 MariaDB를 사용하는 환경에서는 업그레이드 후 데이터베이스 통신이 암호화됩니다. 이전 방식으로 되돌리려면 `system.conf` 파일에서 `db_tls=off`로 설정한 뒤 전체 서비스를 재시작하세요.
+    - MSSQL 환경에서는 `db_tls`를 `strict`로 설정하지 않으면 기존 접속 방식이 유지됩니다.
+    - 별도로 설치한 MariaDB는 지원 범위에 포함되지 않습니다.
+
+<Jira num='BX-7086' /> 서버 암호화를 FIPS 140-3 검증 모듈(OpenSSL FIPS 3.5.9)로 처리 — 저장 데이터·장치 보안통신, 기존 데이터·장치 연결 유지
+1. 서버의 저장 데이터 암호화와 장치 보안 통신에 FIPS 140-3 검증 암호 모듈 적용
+    - 별도로 설정하지 않아도 적용되며, 기존 데이터와 장치 연결은 그대로 유지됩니다.
+
+<Jira num='BX-8014' /> 웹 게이트웨이의 내부 서버 인증서 확인
+1. 웹 게이트웨이가 내부 서버의 인증서를 확인하도록 변경
+    - 기본 설치 환경에는 영향이 없습니다.
+    :::caution
+    인증서 파일을 삭제하거나 옮긴 환경에서는 웹 게이트웨이가 시작되지 않으므로 업그레이드하기 전에 확인하세요.
+    :::
+
+<Jira num='BX-10659' /> [PQC][쇼어취약] 내부 HTTPS·TLS 키 교환에 TLS 1.3 Hybrid ML-KEM 적용 (JDK 25 LTS)
+1. 웹 브라우저와 서버 간 HTTPS 통신 및 서버 내부 통신에 양자내성암호(ML-KEM) 결합형 키 교환 방식 적용
+    - 이 방식을 지원하지 않는 웹 브라우저는 기존 방식으로 연결됩니다.
+
+<Jira num='BX-9335' /> 신규 설치 시 사이트별 랜덤 장치 키 사용
+1. 신규 설치 시 장치 해시키를 사이트마다 다른 임의의 값으로 설정하도록 변경
+    - 업그레이드하거나 기존 데이터베이스를 연결해 설치하는 경우에는 기존 방식이 유지됩니다.
+    :::caution
+    신규 설치한 서버에 장치를 처음 연결하면 장치에 저장된 사용자, 크리덴셜, 출입 설정이 초기화됩니다. 이벤트 로그는 유지됩니다.
+
+    API 연동에서 PIN을 해시한 값으로 전송하면 장치에서 인증되지 않으므로 평문으로 전송하세요.
+    :::
+
+<Jira num='BX-8006' /> 비디오 플러그인 로그인 처리 변경
+1. **비디오** 플러그인의 로그인 처리 방식 변경
+    - 비디오 플러그인을 재시작하면 다시 로그인해야 할 수 있습니다.
+    :::caution
+    비디오 API를 직접 호출하는 외부 연동이 있으면 업그레이드 후 정상 동작하는지 확인하세요.
+    :::
+
+<Jira num='BX-8016' /> 근태 관리 로그인 세션 처리 변경
+1. **근태 관리**의 로그인 세션 처리 방식 변경
+    - 업그레이드 후 **근태 관리**를 처음 실행하면 기존 로그인 세션이 종료되어 다시 로그인해야 합니다. 저장된 근태 기록과 설정은 유지됩니다.
+
+<Jira num='BX-10602' /> 비밀번호 변경 시 현재 비밀번호 확인
+1. 본인 비밀번호 변경 시 현재 비밀번호 확인 강화
+    :::caution
+    API로 본인 비밀번호를 변경하는 연동에서는 현재 비밀번호를 함께 전송해야 합니다.
+    :::
+
+<Jira num='BX-10513' /> 사용자 권한 변경 제한
+1. 관리자만 다른 사용자에게 운영자 권한을 지정할 수 있도록 변경
+    :::caution
+    관리자가 아닌 계정으로 API나 CSV 파일을 사용해 운영자 권한을 지정하던 환경에서는 요청이 거부됩니다.
+    :::
+
+<Jira num='BX-10514' /> <Jira num='BX-10515' /> 사용자 개별 조회 API 권한 변경
+1. 사용자 개별 조회 API를 사용할 수 있는 권한 범위 변경
+    :::caution
+    모니터링 권한만 있는 계정이나 담당 사용자 그룹을 벗어난 조회 요청은 거부될 수 있습니다. 응답 형식은 변경되지 않습니다.
+    :::
+
+<Jira num='BX-10516' /> 출입문 제어 권한 범위 확인
+1. 출입문 제어 시 담당 출입문 그룹 범위를 확인하도록 변경
+    - 담당 범위를 벗어난 출입문은 제어할 수 없습니다. 모니터링 운영자와 관리자의 출입문 제어는 기존과 같습니다.
+
+<Jira num='BX-10517' /> 업로드 파일 이름 검사
+1. 첨부 파일 업로드 및 데이터 가져오기 시 파일 이름 검사 추가
+    :::caution
+    API로 업로드할 때 파일 이름에 경로가 포함되어 있으면 요청이 거부됩니다.
+    :::
+
+<Jira num='BX-8001' /> [보안][scaleUtil] scaleUtil / F-001 [인증·CWE-798] 비-TLS ZooKeeper 클라이언트에 평문 자격증명 하드코딩
+<Jira num='BX-8008' /> [보안][advanced-biostar-setting] advanced-biostar-setting / F-003 [인젝션·CWE-78] gRPC handleResetMainActiveServer Command Injection (SYSTEM 권한)
+<Jira num='BX-5938' /> 권한 없는 사용자 Delete 가능한 문제 (상세 페이지 삭제, 리스트 삭제)
+<Jira num='BX-6339' /> [DAST] Session Reuse
+<Jira num='BX-8915' /> (X1.0.4) 침투 테스트(Pen Test) 결과 보안 취약점 - 입력값 검증
+<Jira num='BX-10410' /> [보안] User Operator 가 일괄 편집 API(PUT /api/users?adv=mode1)로 관리자 권한 승격 가능 (CVE-2023-31923 우회)
+<Jira num='BX-10574' /> [보안][모의해킹 BS2 2.9.12 WEB-SER-019] system\_login이 바이너리에 하드코딩된 공용 RSA 키로 복호화되는 블롭만 확인하여 계정 없이 관리자+ROLE\_SYSTEM 세션 획득 (영향도 4)
+<Jira num='BX-10575' /> [보안][모의해킹 BS2 2.9.12 WEB-SER-003] 사용자 단건 조회(GET /api/users/\{id\})가 권한 범위 검사 없이 타인의 지문 원본 이미지·템플릿 반환 (영향도 5)
+<Jira num='BX-10577' /> [보안][모의해킹 BS2 2.9.12 WEB-SER-001] 사용자 정보 수정(PUT /api/users/\{id\}) title 필드 SQL Injection으로 DB 정보 유출 및 관리자 권한 상승 (영향도 5)
+<Jira num='BX-8013' /> [보안][usbagent] usbagent / F-003 [암호화·CWE-330/327] 카드 인증 RndA 고정 상수+세션키 엔트로피 절반
+<Jira num='BX-8015' /> [보안][usbagent] usbagent / F-004 [암호화·CWE-244/359/922] 민감 자료(PIN/생체 템플릿/세션·사이트 키) 메모리 wipe 누락
+<Jira num='BX-9066' /> [보안] 장치 보안 통신용 루트 인증서를 장치로 보낼 때 루트 개인키가 함께 전송됨 — 키를 얻으면 서버를 사칭할 수 있음
+<Jira num='BX-10573' /> [보안][모의해킹 BS2 2.9.12 WEB-SER-031] 서버 설정 조회(GET /api/setting/biostar)가 권한 검사 제외 목록에 있어 일반 사용자가 설정 126개 필드 전체 조회 (영향도 4)
+<Jira num='BX-7993' /> [보안][biostar-server-common] biostar-server-common / F-001 [경로·CWE-22/73/434] gRPC UploadFile 첫 chunk filename Path Traversal(임의 파일 쓰기/RCE)
+<Jira num='BX-7994' /> [보안][biostar-server-common] biostar-server-common / F-002 [경로·CWE-22/200] gRPC DownloadFile filename Arbitrary File Read
+<Jira num='BX-7995' /> [보안][biostar-server-common] biostar-server-common / F-003 [경로·CWE-22/73] FileTransfer SendFile(Follower) Path Traversal(임의 파일 덮어쓰기/삭제)
+<Jira num='BX-8070' /> [보안][biostar-server-common] biostar-server-common / F-005 [인가/BFLA·CWE-285/863] handlePostRequestServiceTask BFLA — Follower JWT로 admin 명령 실행
+<Jira num='BX-8167' /> [보안][scaleUtil] scaleUtil / F-009 [로깅·CWE-93/117] CRLF Log Injection — 일괄(110건)
+<Jira num='BX-8170' /> [보안][scaleUtil] scaleUtil / F-016 [권한·CWE-426] certutil.exe PATH 신뢰(Untrusted Search Path)
+<Jira num='BX-8248' /> [보안][scaleUtil] scaleUtil / F-006 [경로·CWE-22] Path Traversal — ZooKeeper backup/restore 파일 경로
+<Jira num='BX-8249' /> [보안][scaleUtil] scaleUtil / F-007 [경로·CWE-22] Path Traversal — 인증서/설정 파일 흐름(일괄)
+<Jira num='BX-10576' /> [보안][모의해킹 BS2 2.9.12 WEB-SER-001] 이벤트/감사 검색(POST /api/events/search, /search/thermal) 조건값 SQL Injection (time-based blind) (영향도 5)
+<Jira num='BX-7997' /> [보안][igniteService] igniteService / F-001 [의존성·CWE-94/1357] CVE-2022-22965 Spring4Shell — spring-jdbc:5.3.14 강제 다운그레이드
+<Jira num='BX-7999' /> [보안][igniteService] igniteService / F-003 [의존성·CWE-502/41] CVE-2025-24813 외 — Tomcat embed 9.0.83 다수 RCE/정보누출
+<Jira num='BX-11101' /> (CVE) Thymeleaf 취약점 조치 건 — advanced-biostar-setting thymeleaf 2.1.6/3.1.2 (CVE-2026-40477, CVE-2026-40478, CVE-2026-41901, KEV)
+<Jira num='BX-11100' /> (CVE) 7-Zip Mark-of-the-Web 우회 취약점 조치 건 — biostar-installer 7-zip 23.01 (CVE-2025-0411, KEV)
+<Jira num='BX-11102' /> (CVE) Brotli 취약점 조치 건 — biostar-v2-0, videoplugin brotli 1.0.4/1.1.1 (CVE-2026-111497, KEV)
+<Jira num='BX-9284' /> CVE-2026-91403 자바 jre 보안취약점
+<Jira num='BX-8000' /> [보안][igniteService] igniteService / F-004 [의존성·CWE-502] CVE-2022-1471/CVE-2022-25857 — SnakeYAML 1.30 역직렬화 RCE
+<Jira num='BX-6683' /> (CVE) org.yaml\:snakeyaml 취약점 조치 건
+<Jira num='BX-7808' /> [보안] Log4j 2.25.5 미만 잔존 제거 — 설정 서버·캐시 서비스·scaleUtil
+<Jira num='BX-6687' /> (CVE) zlib 취약점 조치 건
+<Jira num='BX-8913' /> (X1.0.4) SongShan Airport BioStar 2 2.9.8 CVE(JQuery, Axios, Lodash) 패치
+<Jira num='BX-6676' /> (CVE) axios 취약점 조치 건
+<Jira num='BX-6418' /> (CVE) jackson-databind 2.15.2 업그레이드
+<Jira num='BX-6682' /> (CVE) io.netty\:netty-codec-http 취약점 조치 건
+<Jira num='BX-6685' /> (CVE) com.google.protobuf\:protobuf-java 취약점 조치 건
+<Jira num='BX-6686' /> (CVE) qs 취약점 조치 건
+<Jira num='BX-6701' /> (CVE) org.json\:json 취약점 조치 건
+<Jira num='BX-6706' /> (CVE) io.grpc\:grpc-netty-shaded 취약점 조치 건
+<Jira num='BX-6709' /> (CVE) org.jdom\:jdom2 취약점 조치 건
+<Jira num='BX-6710' /> (CVE) org.springframework.security\:spring-security-web 취약점 조치 건
+<Jira num='BX-6678' /> (CVE) sequelize 취약점 조치 건
+<Jira num='BX-6690' /> (CVE) Nodemailer 취약점 조치 건
+<Jira num='BX-6703' /> (CVE) uuid 취약점 조치 건
+1. 보안 취약점 개선
+    - 접근 권한 관련 보안 취약점 개선
+    - 로그인 및 세션 관련 보안 취약점 개선
+    - 입력값 검증 관련 보안 취약점 개선
+    - 파일 경로 처리 관련 보안 취약점 개선
+    - 암호화 키 및 인증 정보 관련 보안 취약점 개선
+    - 로그 기록 관련 보안 취약점 개선
+    - Spring Framework, Spring Security, Apache Tomcat 버전 업데이트
+    - Java 실행환경(JRE) 버전 업데이트
+    - OpenSSL 라이브러리 버전 업데이트
+    - Log4j 라이브러리 버전 업데이트
+    - Axios, Lodash 라이브러리 버전 업데이트 및 jQuery 라이브러리 제거
+    - 7-Zip 버전 업데이트
+    - 보안 취약점 관련 라이브러리 업데이트
+
+<Jira num='BX-8005' /> [보안][biostar-2-ta-client] biostar-2-ta-client / F-003 [인젝션·CWE-79/94/601] DOM-XSS / Open Redirect via biostar\_protocol URL 파라미터
+<Jira num='BX-9331' /> Nodejs 업그레이드 (v22.24.0)
+1. 근태 관리 보안 취약점 개선
+    - 입력값 검증 관련 보안 취약점 개선
+    - Node.js 버전 업데이트
+
+## 버그 수정
+
+---
+
+<BugLists>
+
+<Jira num='BX-9067' /> [Installer] BS2→BSX 업그레이드(MariaDB) 시 AC DB 이름 변경 실패를 감지하지 못하고 기존 biostar2\_ac DB를 삭제함
+1. BioStar 2에서 BioStar X로 업그레이드할 때 디스크 여유 공간이 부족하면 데이터베이스 이전에 실패하고 기존 데이터베이스가 삭제되는 문제 <Badge>1.0.0</Badge>
+    :::caution
+    MariaDB 환경에서 업그레이드하려면 데이터베이스 크기의 2.5배에 5GB를 더한 디스크 여유 공간이 필요하며, 부족하면 설치가 진행되지 않습니다. 업그레이드하기 전에 여유 공간을 확인하고 데이터베이스를 백업하세요.
+    :::
+
+<Jira num='BX-9096' /> 2.6.3이하 BioStar 2 버전에서 BioStar X로 업그레이드하면 로그인 불가
+1. BioStar 2 v2.6.3 이하 버전부터 업그레이드해 온 서버를 BioStar X로 업그레이드하면 로그인할 수 없는 문제 <Badge>1.0.0</Badge>
+    - 이미 로그인할 수 없는 서버는 v1.0.4로 업그레이드해도 복구되지 않으므로 기술 지원팀에 문의하세요.
+
+<Jira num='BX-9324' /> (X1.0.4) 스마트 앱 컨트롤 켜진 Windows 11 에서 설치 마지막 단계 Bad Image(zlibwapi.dll) 오류
+1. 스마트 앱 컨트롤이 켜진 Windows 11에서 설치 마지막 단계에 오류가 발생하는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-7458' /> 장치와 보안 통신 사용 중 응답 없는 장치 1대 때문에 Device Service가 멈추는 이슈 수정.
+1. **장치와 보안 통신** 사용 중 응답하지 않는 장치가 있으면 장치 서비스가 멈추는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-7671' /> (X1.0.4) 암복호화 마이그레이션 API 호출 시 설정 변경이 없어도 무조건 서비스가 종료 후 서비스 자동 재시작 안 하는 문제
+1. 암호화 마이그레이션 API를 호출하면 설정 변경이 없어도 서비스가 종료되고 다시 시작되지 않는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-10162' /> [Crash] DB 연결 끊김 상태에서 서버 상태 갱신 시 장치 서버 비정상 종료
+1. 데이터베이스 연결이 끊긴 상태에서 장치 서버가 비정상 종료되는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-10163' /> [Crash] DB 연결 불가 상태에서 장치 서버 종료 처리 중 예외로 비정상 종료
+1. 데이터베이스에 연결할 수 없는 상태에서 장치 서버를 종료할 때 비정상 종료되는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-10727' /> Event Log Export 시, 감사로그 때문에 Core Web 서버 메모리 부족(OOM)
+1. 삭제된 사용자의 이벤트가 많이 포함된 이벤트 로그를 CSV로 내보낼 때 서버 메모리가 부족해지는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-7962' /> MariaDB에서 월이 바뀔 때 이벤트 로그가 간헐적으로 저장되지 않는 문제 수정
+1. MariaDB 환경에서 월이 바뀐 뒤 처음 발생한 이벤트가 저장되지 않는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-10866' /> [Event] Device Service 재시작 뒤 서버 생성 이벤트(장치 연결 끊김 등)가 번호 겹침으로 저장되지 않고 사라짐
+1. 장치 서비스를 재시작한 뒤 장치 연결 해제 등 서버에서 생성한 이벤트가 저장되지 않는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-10584' /> [SETTING] GIS Map 라이선스 한 건을 활성화하면 성공 창에 라이선스 이름과 등록 이력 안내가 표시되지 않는 문제
+1. 라이선스를 한 개만 활성화하면 라이선스 이름과 등록 이력 안내가 표시되지 않는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-8767' /> MS-SQL 사용자 지정 경로의 시스템 백업·복원 개선
+1. MSSQL의 기본 백업 폴더가 SQL Server 설치 폴더와 다른 위치에 있으면 **시스템 백업** 파일이 생성되지 않는 문제 <Badge>1.0.0</Badge>
+    :::caution
+    SQL Server의 트랜잭션 로그 백업을 별도로 운영하면서 전체 백업은 BioStar X의 **시스템 백업**만 사용하던 환경에서는, 업그레이드 후 SQL Server에서 전체 백업을 한 번 실행하세요.
+    :::
+
+<Jira num='BX-9278' /> The default administrator is never asked to change a password that is past the Maximum Password Age
+1. 기본 관리자 계정에 **비밀번호 변경 주기**가 적용되지 않는 문제 <Badge>1.0.0</Badge>
+    - 업그레이드 후 비밀번호 변경 주기가 지난 기본 관리자는 로그인할 때 비밀번호를 변경해야 합니다. 비밀번호를 변경한 적이 없으면 계정 생성일을 기준으로 계산합니다.
+
+<Jira num='BX-6765' /> 낮은 권한을 가진 사용자가 민감한 정보에 접근 가능한 부분 수정.
+1. 방문자 메뉴 권한만 가진 운영자가 다른 사용자의 정보와 권한 설정을 조회할 수 있는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-3147' /> [협의 된 잔여 이슈] 권한 없는 Access Group 이 User List 에 출력되는 문제 (라벨, 카운트 포함)
+1. 특정 **출입 그룹** 권한만 가진 운영자의 사용자 목록에 권한이 없는 출입 그룹의 이름과 개수가 표시되는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-10172' /> [Settings] 고급 출입 통제 권한을 주지 않은 BioStar X 계정 생성 후 로그인 시 고급 출입 통제 메뉴가 출력됨
+1. 라이선스를 등록하기 전에 추가한 계정에 권한이 없는 **고급 출입 통제** 메뉴가 표시되는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-8863' /> 모니터링 권한이 없는 경우 New Area에서 Camera추가 불가
+1. 모니터링 권한이 없으면 새 구역에 카메라를 추가할 수 없는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-10688' /> [Monitoring] 아이템 권한이 없는 Advanced AC Preview 의 Recent Events 에 이벤트가 표시됨
+1. **모니터링**에서 권한이 없는 고급 출입 통제 항목의 미리보기에 최근 이벤트가 표시되는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-10689' /> [Monitoring] 장치 권한이 없는 Occupancy Limit Preview 진입 시 권한 에러 토스트가 표시되지 않음
+1. **모니터링**에서 장치 권한이 없는 관리자가 **재실 인원 제한** 구역 미리보기 진입 시 권한 오류 안내가 표시되지 않는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-6842' /> Xperix BioMini Slim 2 SDK에서 슈프리마 지문 템플릿 사이즈 상한을 초과해 USB Agent 크래시되는 현상 (BioStar X)
+1. USB Agent에서 BioMini Slim2로 스캔한 지문 템플릿이 크기 제한을 초과하면 앱이 비정상 종료되는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-6981' /> 체크인된 방문자가 있으면 사용자 목록 한 페이지에 사용자가 덜 표시되는 이슈 수정
+1. 체크인한 방문자가 있을 때 사용자 목록을 ID, 이름, 이메일로 정렬하면 한 페이지에 표시되는 사용자 수가 줄어드는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-8890' /> 사용자 정렬 인덱스 값 범위 초과로 인해 출입 통제 화면과 사용자 수정 화면에서 출입 그룹 목록이 보이지 않는 이슈 수정
+1. 데이터베이스 암호화를 사용하는 MariaDB 환경에서 출입 통제 화면과 사용자 수정 화면에 **출입 그룹** 목록이 표시되지 않는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-8412' /> SQL Server 강제 매개 변수화 DB에서 특정 장치 사용자 동기화 누락 예방
+1. 강제 매개 변수화를 사용하는 MSSQL 환경에서 사용자 ID 유형이 **영숫자**이고 사용자 자동 동기화가 **특정 장치**일 때, **출입 그룹**에 사용자 그룹만 추가하면 해당 사용자가 장치에 반영되지 않는 문제 <Badge>X.X.X</Badge>
+
+<Jira num='BX-9333' /> [장치로 전송] 사용자를 약 2만 명 넘게(Profile Image 포함) 보내면 나머지가 전송되지 않음 — 20만 명까지 전송되게 수정
+1. 프로필 이미지를 포함해 약 2만 명을 초과하는 사용자를 **장치로 전송**하거나 동기화하면 나머지 사용자가 전송되지 않는 문제 <Badge>1.0.3</Badge>
+    - 최대 20만 명까지 전송할 수 있습니다.
+
+<Jira num='BX-7124' /> [Directory Integration] AD OU 이름에 콤마·등호가 있으면 사용자 그룹 필터를 불러오지 못하는 이슈 개선
+1. Active Directory OU 이름에 쉼표(,), 등호(=)가 포함된 경우 사용자 그룹 필터를 불러오지 못하는 문제 <Badge>X.X.X</Badge>
+    :::caution
+    업그레이드한 뒤 사용자 그룹 필터를 다시 불러와 저장하세요.
+    :::
+
+<Jira num='BX-8817' /> Entra ID 일부 그룹 동기화 시 선택하지 않은 그룹 사용자 값 때문에 동기화 실패가 되는 부분 개선
+1. Entra ID 또는 Active Directory에서 일부 그룹만 동기화할 때 선택하지 않은 그룹의 사용자 정보 때문에 동기화가 실패하는 문제 <Badge>X.X.X</Badge>
+
+<Jira num='BX-7822' /> 침입 알람 발생 시 이메일 발송 등 Trigger & Action 미동작 수정
+1. 침입 알람 발생 시 **작업 조건 및 동작**이 실행되지 않는 문제 <Badge>1.0.0</Badge>
+    - 기존 경비 구역의 동작은 다시 저장하지 않아도 실행됩니다.
+    :::caution
+    구역 ID가 있는 침입 감지 및 경비 진입 실패 이벤트에서는 API로 만든 출입문 기준 동작이 실행되지 않습니다.
+    :::
+
+<Jira num='BX-7264' /> [X1.0.4] CS-40 Master-Slave 환경에서 Trigger&Action Input Event 명칭 변경이 간헐적으로 반영 안 되는 문제
+1. CS-40에 여러 슬레이브 장치를 연결한 환경에서 입력 포트에 지정한 이벤트 이름이 이벤트 로그에 표시되지 않거나, 재시작 후 다른 포트에 적용되는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-10879' /> [Settings>Trigger & Action][Angular 대조] 목록 Select All 뒤 체크를 해제하거나 검색 결과만 보인 상태에서 삭제하면 DELETE multiple/trigger\_actions?id=\* 로 서버의 모든 규칙이 삭제됨 (1.0.3 결함, 복사 안 함 — TGS-022, TGS-437)
+1. **작업 조건 및 동작** 목록에서 일부 규칙의 선택을 해제하거나 검색한 뒤 삭제하면 모든 규칙이 삭제되는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-7922' /> 글로벌 안티패스백·재실 인원 제한 구역에 함께 속한 장치에서 한 구역 규칙이 적용되지 않음
+1. 글로벌 안티패스백 구역과 **재실 인원 제한** 구역에 함께 속한 장치에서 한 구역의 규칙이 적용되지 않는 문제 <Badge>1.0.0</Badge>
+    :::caution
+    업그레이드 후에는 두 구역의 규칙이 모두 적용되므로, 이전에 허용되던 출입이 거부될 수 있습니다.
+    :::
+
+<Jira num='BX-10158' /> [Crash] 엘리베이터가 포함된 화재경보 구역 삭제/동기화 시 장치 서버 비정상 종료 (ZoneFireAlarm::saveMandatory null 접근)
+1. 엘리베이터가 포함된 **화재 경보** 구역을 삭제하거나 동기화할 때 장치 서버가 비정상 종료되는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-10352' /> [Muster Zone] 사용자를 연속 추가한 직후의 인증이 소집 현황(Tracking)에 추가 인원에 비례해 늦게 반영됨 (30명 추가 시 최대 28.7초)
+1. **소집** 구역에 사용자를 연속으로 추가한 직후 인증 결과가 **소집 상태**에 늦게 반영되는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-10706' /> [SETTINGS] 인원 점검 추가 시 현장 입실·현장 퇴실 장치를 같은 장치로 선택하고 Apply 하면 일반 입실/퇴실 장치용 오류 문구가 표시됨
+1. **인원 점검** 추가 시 현장 입실 장치와 현장 퇴실 장치를 같은 장치로 선택하면 잘못된 오류 문구가 표시되는 문제 <Badge>1.0.3</Badge>
+
+{/* 확인 필요: 이미 비활성화된 사용자가 장치에 남아 있는지 확인하는 방법과 다시 동기화하는 절차 */}
+<Jira num='BX-9091' /> [USER] 사용자 자동 비활성화로 비활성 처리된 사용자가 장치에 반영되지 않아 장치 인증이 계속 성공함
+1. 자동 비활성화된 사용자가 장치에 반영되지 않아 장치에서 계속 인증되는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-8973' /> [SETTING] 인증 실패 잠금을 사용 중인 장치를 일괄 편집으로 다른 항목만 저장해도 인증 실패 잠금이 사용 안 함(값 0)으로 초기화됨
+1. 장치를 **일괄 편집**하면 **인증 실패 잠금** 설정이 사용 안 함으로 변경되는 문제 <Badge>1.0.3</Badge>
+    :::caution
+    장치를 일괄 편집한 적이 있으면 업그레이드 후 **인증 실패 잠금** 설정을 다시 확인하세요.
+    :::
+
+<Jira num='BX-8886' /> Master + Wiegand Reader 등록 후 Wiegand Reader 장치 상세 수정 시 출입문에 "인증을 통한 출입문 제어" 옵션이 출력되지 않음
+1. 마스터 장치에 연결된 Wiegand 리더의 설정을 수정하면 출입문에 **인증을 통한 출입문 제어** 옵션이 표시되지 않는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-8900' /> 인증을 통한 출입문 제어 설정할 때 부모 장치가 기능을 지원하는 경우 Slave 로만(Master 도 기능 지원) 구성 할 수 없는 문제
+1. 마스터 장치가 **인증을 통한 출입문 제어**를 지원하면 슬레이브 장치만으로 이 기능을 구성할 수 없는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-10166' /> [장치 상세] Fusion Matching Mode 를 끈 채 저장한 뒤 다시 켜면 Fake Detection 이 Secure 가 아닌 Normal 로 표시됨
+1. **퓨전 매칭 모드**를 끄고 저장한 뒤 다시 켜면 **위조 얼굴 검출** 단계가 기본값보다 낮은 **보통**으로 변경되는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-10433' /> [Settings][Card Format] Slave 장치에서 내보낸 장치 설정 파일을 같은 Slave 장치에 가져오면 실패 경고 팝업이 출력됨 (Proximity Check 설정 값은 반영됨)
+1. 슬레이브 장치에서 내보낸 장치 설정 파일을 같은 장치에 가져오면 실패 메시지가 표시되는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-9510' /> [DataFile] 장치 해시 키 값에 따라 서버가 내보낸 데이터 파일을 장치에서 가져오지 못함 (수동 키를 1 만 32자로 지정하면 재현)
+1. 장치 해시키 값에 따라 서버에서 내보낸 데이터 파일을 장치에서 가져오지 못하는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-10583' /> Max User ID(32자)에 대해서 Server Private Mesage가 미표시 되는 현상
+1. 사용자 ID가 최대 길이(32자)이면 장치에 서버 개인 메시지가 표시되지 않는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-8522' /> [Monitoring] Monitoring메뉴의 출입문 탭 출력 중 장치 연결이 해제된 상태에서 출입문 알람 발생 후 장치 연결되었을 때에 Tree의 출입문에 알람 표시가 되지 않음 (출입문 탭 재진입 또는 출입문 Preview 진입 시 복구)
+1. 장치 연결이 해제된 동안 발생한 출입문 알람이 재연결 후 **모니터링**의 출입문 트리에 표시되지 않는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-8759' /> [Monitoring] Video에 연결된 출입문의 Master장치가 네트워크 해제 되었을 때에 Video 선택 시 Door Control이 사라지는 문제 및 Video 재선택 후 Video 선택 해제 시 Door Control이 비활성화 되지 않고 이전 출입문 선택을 유지하며 제어 버튼 선택 시 동작하지 않음
+1. **모니터링**에서 비디오에 연결된 출입문의 마스터 장치 연결이 해제되면 출입문 제어 버튼이 사라지거나 동작하지 않는 문제 <Badge>1.0.2</Badge>
+
+<Jira num='BX-8837' /> [MONITORING] 맵의 출입문 컨텍스트 메뉴에서 개방·잠금 > 시간 설정 선택 시 펌웨어 버전 확인 토스트가 표시되고 동작하지 않음 (출입문 트리에서는 정상 동작)
+1. 출입문이 26개 이상인 그룹의 일부 출입문에서 **모니터링** 맵의 출입문 메뉴로 시간을 설정해 개방하거나 잠글 때 펌웨어 버전 확인 메시지가 표시되고 동작하지 않는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-11191' /> [Mobile/Web] 장치 인증 이벤트가 실시간(웹소켓)으로 전달되지 않아 앱 Real-time Log·웹 모니터링에 미표시 (서버에는 저장됨)
+1. 특정 장치 그룹 권한만 가진 운영자의 **모니터링**과 BioStar X Mobile의 **실시간 로그**에 장치 이벤트가 표시되지 않는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-8811' /> [Monitoring] 이벤트 영역 실시간 로그에 이벤트 명이 없는 실시간 로그가 출력되는 문제
+<Jira num='BX-8810' /> [Data] All Events 에 Face Import 로 인한 동기화 이벤트 발생 과정 중 이벤트 코드만 노출된 이벤트가 기록되는 문제
+1. 장치 메모리 확보 이벤트의 이름이 **모니터링**의 실시간 로그와 **모든 이벤트**에 표시되지 않는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-8919' /> BioStar X 암호화 대상 컬럼인데 빠진 부분 검토
+1. 데이터베이스 암호화 환경에서 **경보 이력**의 **확인자**가 이름 없이 ID로만 표시되는 문제 <Badge>1.0.2</Badge>
+    - 업그레이드하기 전에 확인한 기록은 계속 ID로만 표시됩니다.
+
+<Jira num='BX-8613' /> DB 암호화 환경에서 보고서·사용자 목록의 사용자별 행이 다른 사용자와 섞이거나 페이지마다 순서가 달라지는 문제
+1. 데이터베이스 암호화 환경에서 리포트와 사용자 목록의 정보가 다른 사용자와 섞이거나 페이지마다 순서가 달라지는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-8672' /> 장치별 사용자 리포트를 내보내면 1분 뒤 실패한다 — 사용자 지정 리포트는 PDF·인쇄만 실패
+1. 데이터가 많은 환경에서 장치별 사용자 리포트의 내보내기와 사용자 지정 리포트의 PDF 내보내기 및 인쇄에 실패하는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-9063' /> [Data] 시간대 UTC+5 계정에서 Custom Report 이벤트 선택 후 Next를 누르면 회색 빈 화면이 됨
+1. 시간대가 UTC+5인 계정으로 **커스텀 리포트**에서 이벤트를 선택하고 다음 단계로 이동하면 빈 화면이 표시되는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-7378' /> [Setting] VMS Integration 메뉴에서 설정 변경(VMS Event/Bookmark)시 감사 로그가 생성 되지 않는 문제
+1. VMS 연동 메뉴에서 VMS 이벤트/북마크 설정을 변경해도 **감사 추적**에 기록되지 않는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-8491' /> [AC Audit] 출입 통제 감사 로그에서 CSV 내보내기 시 상세에 파일명 출력되지 않음
+1. 출입 통제 **감사 추적**에서 CSV 내보내기 시 상세 정보에 파일명이 표시되지 않는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-8525' /> [SETTING][AUDIT] 장치 설정 가져오기 시 고급 > Wiegand 입력 형식이 감사 상세에 Wiegand 형식 이름이 아닌 "0(-)"로 표시됨
+1. 장치 설정을 가져올 때 **감사 추적** 상세 정보에 Wiegand 입력 형식의 이름이 올바르게 표시되지 않는 문제 <Badge>X.X.X</Badge>
+
+<Jira num='BX-8559' /> BioStation 3 (v1.5.0) 장치 신규 등록 후 상세 페이지에서 Apply 시 변경되지 않은 설정 값이 AC 감사 로그에 기록됨
+1. 새로 등록한 BioStation 3의 상세 페이지에서 설정을 저장하면 변경하지 않은 설정값도 **감사 추적**에 기록되는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-8560' /> RS485: Default 설정된 장치를 서버에 신규 등록 후 장치 상세에서 전송 속도(시리얼 통신) 수정 및 저장시 AC 감사 로그에 예외 코드 값도 수정됨으로 기록되는 문제
+1. 장치 상세 화면에서 RS485 **전송 속도**를 변경하면 변경하지 않은 예외 코드도 수정된 것으로 **감사 추적**에 기록되는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-8629' /> [Settings > Mobile Access] 모바일 엑세스 설정 후 비밀번호 매칭 문제로 연결/발급/재전송 실패 발생하는 경우 AC 감사 로그에 해당 행위 기록안하는 문제
+1. AirPop Portal 계정이 잠겨 **모바일 출입 카드**의 연결, 발급, 재전송에 실패해도 **감사 추적**에 기록되지 않는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-8740' /> zone status 변경(arm/disarm 상태 전환) api 에 대한 감사기록 누락
+1. **모니터링** 맵에서 구역의 경비/해제 상태를 변경해도 **감사 추적**에 기록되지 않는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-8796' /> [SETTING] 시스템 로그 저장 기간에 따라 로그 파일이 자동 삭제되어도 감사 기록이 남지 않음
+1. 저장 기간에 따라 시스템 로그 파일이 자동 삭제되어도 **감사 추적**에 기록되지 않는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-8797' /> [SETTING] 출입통제 이벤트 로그 저장 기간에 따라 이벤트 로그가 자동 삭제되어도 감사 기록이 남지 않음
+1. 저장 기간에 따라 출입 통제 이벤트 로그가 자동 삭제되어도 **감사 추적**에 기록되지 않는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-8808' /> [User] 얼굴 마이그레이션 후 추출에 실패한 사용자의 얼굴 크리덴셜 삭제 기능 동작(api/users/delete/migration\_visualface) 시 AC 감사 로그 기록 안됨
+1. 얼굴 마이그레이션 후 추출에 실패한 사용자의 얼굴 크리덴셜을 삭제해도 **감사 추적**에 기록되지 않는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-8923' /> BioStar 2 (v2.9.12) 에서 백업 및 복원된 환경으로 부터 BioStar X 1.0.3 업그레이드 시 AC 감사 로그에 일부 기록 안되는 문제
+1. BioStar 2 v2.9.12에서 백업 및 복원한 환경을 BioStar X v1.0.3으로 업그레이드하면 **감사 추적**에 일부 기록이 남지 않는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-8862' /> Punch Log 자동 삭제가 실행되어도 T&A Audit Log 에 기록되지 않는 문제
+1. 근태 기록이 자동 삭제되어도 **근태 관리**의 **감사 추적**에 기록되지 않는 문제 <Badge>1.0.3</Badge>
+
+<Jira num='BX-8764' /> CS40 연결 XPass D2의 잘못된 근태 모드 적용 방지
+1. 근태 키가 없는 장치에 잘못된 **근태 모드**가 적용되는 문제 <Badge>X.X.X</Badge>
+    :::note
+    아래 장치의 **근태 모드**가 **BioStar X v1.0.3 이하**에서 **수동 변경** 또는 **수동 고정**으로 설정되어 있었다면, **BioStar X v1.0.4** 이상으로 업그레이드한 뒤 장치 상세 화면에 **사용 안 함**으로 표시됩니다. 화면에 표시된 값은 저장해야 장치에 적용되므로, 근태 모드를 확인하고 **확인** 버튼을 클릭하세요.
+
+    * XPass Q2, XPass 2(Keypad 모델 포함), XPass D2(Keypad 모델 포함)
+    * BioEntry W3, BioEntry R2, BioEntry P2, BioEntry W2
+
+    위 장치에는 **수동 변경**과 **수동 고정**을 저장할 수 없습니다.
+    :::
+
+<Jira num='BX-6754' /> 사용자 그룹 계층(depth)이 어긋나면 사용자 그룹 동기화가 멈춰 사용자 정보가 T&A 에 업데이트되지 않는 문제
+1. 사용자 그룹의 계층 정보가 맞지 않으면 동기화가 중단되어 사용자 정보가 **근태 관리**에 반영되지 않는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-7296' /> Individual Report 에서 All Punches 일 때 일별 초과근무 시간이 표시되지 않는 문제
+1. **근태 관리**의 개별 리포트에서 **모든 이력**을 선택하면 일별 연장 근무 시간이 표시되지 않는 문제 <Badge>1.0.0</Badge>
+
+<Jira num='BX-8434' /> DST 전환 시 휴가(Leave)가 Daily Report 에 반영되지 않고 결근으로 표시되는 문제
+1. 일광 절약 시간 전환 시 **부재**가 **근태 관리**의 일일 리포트에 반영되지 않고 결근으로 표시되는 문제 <Badge>1.0.0</Badge>
+
+</BugLists>
