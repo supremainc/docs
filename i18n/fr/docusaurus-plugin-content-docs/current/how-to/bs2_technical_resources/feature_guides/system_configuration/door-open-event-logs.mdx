@@ -1,0 +1,55 @@
+# Améliorations des journaux d’événements relatifs à l’ouverture de porte
+
+:::info
+
+Dans les versions précédentes de BioStar 2, les journaux d’ouverture de porte étaient limités à <Cmd sid='eventType.20480' product='2' /> dans le menu Monitoring, à la fois dans <Cmd sid='audit.menu.event_log' product='2' /> et <Cmd sid='monitoring.realTimeEvent' product='2' />.
+
+:::
+
+<Image src='/img/how-to/improved_door_open_logs_1.png' width='1000' alone />
+
+BioStar 2 version 2.9.0 : nouveaux journaux d’ouverture de porte ajoutés.
+
+:::info
+
+* Demande d'ouverture de porte par le bouton de sortie
+
+* Demande d'ouverture de porte par l'opérateur
+
+* Demande d'ouverture de porte par le bouton de sortie (le relais ne s'active pas)
+
+:::
+
+Désormais, BioStar 2 version 2.9.0 fournit des journaux d’ouverture de porte détaillés. Des journaux d’ouverture de porte détaillés sont disponibles dans le menu Surveillance, à la fois dans l’Event Log et dans le Real-time Log. De plus, ces fonctions détaillées de déverrouillage de porte peuvent être ajoutées à trigger & action, ainsi qu’à image log.
+
+* <Cmd sid='common.device' product='2' /> → <Cmd sid='device.info.triggerNAction' product='2' />
+
+  <Image src='/img/how-to/improved_door_open_logs_2.png' width='1000' alone />
+
+* **Device Image Log**
+
+  <Image src='/img/how-to/improved_door_open_logs_3.png' width='1000' alone />
+
+Les nouveaux journaux ajoutés se trouvent dans le menu Monitoring, à la fois dans <Cmd sid='audit.menu.event_log' product='2' /> et <Cmd sid='monitoring.realTimeEvent' product='2' />.
+
+* Demande d'ouverture de porte par le bouton de sortie
+
+* Demande d'ouverture de porte par l'opérateur
+
+  * Lorsque l’opérateur clique sur le bouton d’ouverture dans le menu État de la porte de BioStar 2, la durée d’ouverture de la porte utilisera le même paramètre que le temps d’ouverture de la porte.
+
+:::info
+
+Exemple de cas : l’opérateur utilise Monitoring → Door Status Menu pour déverrouiller la porte
+
+:::
+
+<Image src='/img/how-to/apbdoorsensor_04.png' width='1000' alone />
+
+BioStar 2 version 2.9.0 (le nouveau journal : **Demande de déverrouillage de porte par l’opérateur** s’affiche)
+
+<Image src='/img/how-to/door_open_log_image_5.png' width='1000' alone />
+
+* <Cmd sid='eventType.18945' product='2' />
+
+  * Cas d’un bouton de sortie qui ne déclenche PAS le relais.

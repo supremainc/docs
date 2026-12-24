@@ -1,0 +1,119 @@
+# Comment utiliser la nouvelle fonctionnalité « Enroll Profile Photo & Visual Face Using a Webcam »
+
+* **Version concernée** : BioStar v2.9.5 ou version ultérieure
+
+Depuis la v2.9.5 de BioStar 2, la fonctionnalité **Enroll Profile Photo & Visual Face Using a Webcam** a été introduite.
+
+Avec cette nouvelle fonctionnalité, l’utilisateur peut ajouter une photo prise avec une webcam connectée à un PC, à utiliser comme photo de profil de l’utilisateur ou comme identifiant Visual Face.
+
+:::info
+
+Les identifiants Visual Face créés avec des photos prises avec une webcam de PC ne sont compatibles qu’avec les appareils FaceStation F2 et BioStation 3. 
+
+:::
+
+## Effet attendu
+
+Cette nouvelle fonctionnalité devrait être utile sur les sites où l’enrôlement de l’identifiant Visual Face via les appareils est difficile.
+
+## Fonctionnalités clés
+
+1. Pour utiliser cette nouvelle fonctionnalité, vous devez d’abord disposer d’un PC équipé d’une webcam. Ensuite, lorsque vous recevez la demande d’autorisation d’accès à la caméra du navigateur, vous devez l’accorder.
+
+   :::info
+
+   * Selon le navigateur, la procédure pour autoriser l’utilisation de la caméra peut varier.
+
+   * BioStar 2 recommande d’utiliser Google Chrome version 75 ou ultérieure.
+
+   * Cette fonctionnalité ne peut être utilisée qu’avec <Cmd sid='setting.https.https' product='2' />, et elle ne prend pas en charge HTTP. Veuillez vous assurer que BioStar 2 Setting est activé en HTTPS.
+
+   :::
+
+2. Vous pouvez également importer une photo depuis votre PC pour l’enrôlement en cliquant sur Upload photo. Cependant, soyez attentif aux points ci-dessous.
+
+   :::info
+
+   * La taille de fichier d’image prise en charge est de 10 Mo maximum.
+
+   * Les formats de fichiers image pris en charge sont JPG, JPEG et PNG.
+
+   * Après avoir cliqué sur Take Photo, la prise de photo peut prendre quelques secondes.
+
+   :::
+
+## Attention
+
+Lors de l’enrôlement d’un identifiant Visual Face à l’aide d’une webcam, soyez attentif aux points ci-dessous.
+
+* Maintenez une distance raisonnable par rapport à la webcam.
+
+* Enrôlez votre visage de face, sans bouger.
+
+* Ne changez pas l’expression faciale de l’utilisateur.
+
+* N’enrôlez pas le visage lorsque l’utilisateur porte un masque, un chapeau ou un cache-œil.
+
+* N’enrôlez pas le visage si l’utilisateur a la tête relevée ou baissée.
+
+* Ne portez pas de maquillage trop chargé.
+
+* Les utilisateurs ne doivent pas enrôler leur visage les yeux fermés.
+
+* Assurez-vous que les deux épaules de l’utilisateur apparaissent correctement à l’écran.
+
+* Veillez à ne pas afficher deux visages à l’écran. Enrôlez une seule personne à la fois.
+
+## Comment enrôler le visage visuel et le profil utilisateur à l’aide d’une webcam
+
+1. Connectez d’abord une webcam à votre PC et connectez-vous à BioStar 2.
+
+2. Cliquez sur <Cmd sid='common.gnb.user' product='2' /> puis cliquez sur <Cmd sid='button.func.addUser' product='2' />. Ensuite, sélectionnez l’utilisateur pour lequel vous souhaitez enrôler la photo de profil à l’aide d’une webcam.
+
+   <Image src='/img/how-to/1w.png' width='300' alone />
+
+3. Cliquez sur **Ajouter une photo**. Ensuite, cliquez sur **Autoriser** si une fenêtre pop-up vous demande l’autorisation d’accéder à la caméra du navigateur.
+
+   <Image src='/img/how-to/3w.png' width='1000' alone />
+
+   :::info
+
+   Si la webcam s’est correctement activée, après avoir cliqué sur <Cmd sid='button.addPhoto' product='2' />, une icône rouge semblable à celle de la capture d’écran ci-dessous apparaît dans l’onglet BioStar 2 du navigateur.
+
+   <Image src='/img/how-to/2w.png' width='400' alone />
+
+   :::
+
+4. Vous pouvez voir l’image affichée par la webcam activée dans la fenêtre pop-up <Cmd sid='user.header.imageRegistration' product='2' />. Ensuite, placez votre visage devant la webcam et cliquez sur <Cmd sid='button.takePhoto' product='2' />.
+
+   <Image src='/img/how-to/4w.png' width='600' alone />
+
+   :::info
+
+   * Après avoir cliqué sur <Cmd sid='button.takePhoto' product='2' />, il peut falloir quelques secondes pour que la photo soit prise.
+
+   * Pour utiliser une photo déjà enregistrée sur votre PC au lieu d’en prendre une, utilisez l’option <Cmd sid='button.uploadPhoto' product='2' />.
+
+   :::
+
+   Notez que les étapes suivantes servent à enrôler l’identifiant de visage visuel avec la photo prise.
+
+5. <Badge only>Facultatif</Badge> Cochez l’option **Utiliser comme identifiant de visage visuel** pour la photo prise par la webcam, puis cliquez sur <Cmd sid='button.ok' product='2' />.
+
+   <Image src='/img/how-to/5w.png' width='600' alone />
+
+   :::info
+
+   * <Cmd sid='user.imageRegistration.useProfile' product='2' />: Si vous cochez cette option et cliquez sur OK, la photo prise par la webcam ou la photo téléversée depuis votre PC sera enrôlée comme image de profil de l’utilisateur.
+
+   * **Utiliser comme identifiant de visage visuel** : Si vous cochez cette option et cliquez sur OK, la photo prise par la webcam ou la photo téléversée depuis votre PC sera enrôlée comme identifiant de visage visuel de l’utilisateur. Vous pourrez alors vous authentifier sur des appareils prenant en charge le visage visuel.
+
+   :::
+
+6. <Badge only>Facultatif</Badge> La photo sera alors automatiquement enrôlée à la fois comme image de profil de l’utilisateur et comme identifiant de visage visuel. Pour terminer l’enrôlement, cliquez sur <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/6w.png' width='1000' alone />
+
+## Démo
+
+<YouTube className='fit--content' videoId="loIYBHMJ4m8" />

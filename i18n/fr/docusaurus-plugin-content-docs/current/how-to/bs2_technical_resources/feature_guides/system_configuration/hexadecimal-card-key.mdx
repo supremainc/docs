@@ -1,0 +1,91 @@
+# Comment configurer une clé de carte hexadécimale
+
+Jusqu’à BioStar 2.6, la valeur de la clé de carte était saisie sous forme de nombres décimaux dans la mise en page de carte à puce.
+
+Cependant, la valeur réelle de la clé stockée dans la carte était convertie en valeur ASCII.
+
+Cela a provoqué une confusion lors de l’intégration de solutions existantes avec BioStar 2, car la norme du secteur utilise des valeurs hexadécimales pour la clé de carte.
+
+Ainsi, afin de faciliter l’intégration, la configuration de la clé de carte est désormais saisie au format hexadécimal dans BioStar 2.6.
+
+## Configuration de la clé de carte dans la mise en page de carte à puce
+
+1. Connectez-vous à BioStar 2 avec un compte administrateur disposant des droits de configuration <Cmd sid='setting.setting' product='2' />.
+
+2. Cliquez sur <Cmd sid='common.permission.module.setting' product='2' />.
+
+3. Cliquez sur <Cmd sid='setting.cardFormat' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_smart_card_key_001.png' width='900' alone />
+
+4. Cliquez avec le bouton droit sur <Cmd sid='common.smartCard' product='2' />.
+
+5. Cliquez sur <Cmd sid='button.func.addSmartCard' product='2' />.
+
+6. Saisissez un <Cmd sid='common.name' product='2' /> pour la mise en page de carte à puce.
+
+7. Cochez <Cmd sid='setting.cardFormat.primaryKey' product='2' />.
+
+8. Saisissez une clé hexadécimale dans le champ de texte <Cmd sid='setting.cardFormat.newPrimaryKey' product='2' />.
+
+9. Répétez la saisie de la clé dans le champ de texte <Cmd sid='setting.cardFormat.retypeNewPrimaryKey' product='2' />.
+
+   :::note
+
+   **Plages de saisie possibles au clavier**
+
+   * MIFARE : plage de 6 octets de 0 à FFFFFFFFFFFF
+
+   * iCLASS : plage de 8 octets de 0 à FFFFFFFFFFFFFFFF
+
+   * DESFire : plage de 16 octets de 0 à FFFF FFFF FFFF FFFF FFFF FFFF FFFF FFFF
+
+   :::
+
+   <Image src='/img/how-to/2x_sc_smart_card_key_002.png' width='1000' alone />
+
+   :::info
+
+   Si une valeur hexadécimale de longueur impaire est saisie, un 0 sera ajouté au début de la valeur.
+
+   Si la longueur maximale n’est pas atteinte, la clé sera automatiquement complétée avec FF.
+
+   Par exemple :
+
+   * L’utilisateur saisit **1230** → Résultat : 12 30 FF FF FF
+
+   * L’utilisateur saisit **AF0** → Résultat : 0A F0 FF FF FF FF
+
+   :::
+
+10. Cochez <Cmd sid='setting.cardFormat.secondaryKey' product='2' /> pour l’activer.
+
+    <Image src='/img/how-to/2x_sc_smart_card_key_003.png' width='200' alone />
+
+11. Si aucune clé n’était auparavant configurée sur la carte, cochez <Cmd sid='setting.cardFormat.secondaryKey' product='2' /> et laissez le champ vide.
+
+    :::caution
+
+    Si vous aviez précédemment configuré la valeur de la clé dans des versions antérieures de BioStar 2, vous devrez d’abord convertir la valeur en nombre hexadécimal. Utilisez l’outil de conversion hexadécimale à droite pour convertir la valeur.
+
+    <Image src='/img/how-to/2x_sc_smart_card_key_004.png' width='500' alone />
+
+    :::
+
+12. Modifiez le <Cmd sid='setting.cardFormat.startBlockIndex' product='2' /> pour configurer l’emplacement où la disposition sera écrite si nécessaire.
+
+13. Modifiez le <Cmd sid='setting.cardFormat.numberOfTemplate' product='2' /> si vous le souhaitez. Faites attention à la taille de votre carte.
+
+14. Modifiez le <Cmd sid='setting.cardFormat.templateSize' product='2' /> si nécessaire.
+
+15. Cliquez sur <Cmd sid='button.apply' product='2' />.
+
+16. Accédez au menu <Cmd sid='common.gnb.device' product='2' />.
+
+17. Sélectionnez votre périphérique.
+
+18. Sélectionnez votre <Cmd sid='setting.cardFormat.layout' product='2' /> dans <Cmd sid='common.authentication' product='2' /> → <Cmd sid='common.smartCardLayout' product='2' />.
+
+19. Cliquez sur <Cmd sid='button.apply' product='2' />.
+
+    <Image src='/img/how-to/2x_sc_smart_card_key_005.png' width='900' alone />

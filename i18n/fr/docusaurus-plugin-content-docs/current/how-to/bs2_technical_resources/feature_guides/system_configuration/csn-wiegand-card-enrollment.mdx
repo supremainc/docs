@@ -1,0 +1,115 @@
+# Comment enrôler les cartes CSN et Wiegand
+
+Vous pouvez facilement enrôler des cartes pour les utilisateurs dans BioStar 2 à l’aide d’un appareil Suprema ou d’un lecteur USB (DE-620).
+
+Votre appareil peut prendre en charge les cartes Wiegand ou CSN en fonction du modèle.
+
+Consultez le lien suivant pour connaître les types de cartes pris en charge selon le modèle de l’appareil : [Supported Card and Card Formats based on Model Type](http://support.supremainc.com/solution/articles/24000006349--biostar-2-supported-card-and-card-formats-based-on-model-type)
+
+:::info
+
+DE-620 est pris en charge par BioStar 2 v2.4.0 et versions ultérieures. 
+
+:::
+
+## Enrôler une carte CSN
+
+1. Cliquez sur le menu <Cmd sid='common.gnb.device' product='2' /> de votre BioStar 2.
+
+2. Sélectionnez votre périphérique.
+
+3. Dans l’onglet <Cmd sid='common.authentication' product='2' />, dans <Cmd sid='device.cardFormat.csn' product='2' />, définissez <Cmd sid='device.info.formatType' product='2' /> sur <Cmd sid='device.card.wiegand.out.normal' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_csn_wiegand_card_enroll_001.png' width='800' alone />
+
+4. Cliquez sur <Cmd sid='button.apply' product='2' />.
+
+5. Cliquez sur le menu <Cmd sid='common.gnb.user' product='2' /> de votre BioStar 2.
+
+6. Cliquez sur <Cmd sid='button.func.addUser' product='2' />.
+
+7. Saisissez les informations utilisateur de base. (par ex. <Cmd sid='common.name' product='2' />, <Cmd sid='user.authMode.id' product='2' /> etc.)
+
+8. Cliquez sur <Cmd sid='button.addCard' product='2' />.
+
+9. Définissez <Cmd sid='user.cardType' product='2' /> sur <Cmd sid='user.cardEnrol.cardTypeCSN' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_csn_wiegand_card_enroll_002.png' width='600' alone />
+
+10. Sélectionnez <Cmd sid='common.registrationOption' product='2' /> comme <Cmd sid='common.registerByCardReader' product='2' />.
+
+    :::note
+
+    **Autres options d’enrôlement :**
+
+    * <Cmd sid='common.assignCard' product='2' />: Vous pourrez réutiliser une carte qui a déjà été enrôlée, mais qui a été supprimée d’un utilisateur.
+
+       La liste des cartes non attribuées est visible dans la liste <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.card' product='2' /> → <Cmd sid='setting.card.unassignedCard' product='2' />.
+
+    * <Cmd sid='common.enterManually' product='2' />: Permet de saisir manuellement l’ID de la carte.
+
+    :::
+
+11. Cliquez sur <Cmd sid='common.readCard' product='2' />.
+
+12. Présentez la carte à l’appareil de votre choix.
+
+13. Lorsque la carte est lue avec succès, cliquez sur <Cmd sid='button.enroll' product='2' />. 
+
+    :::info
+
+    Si vous avez déjà enrôlé la carte pour un autre utilisateur puis supprimé la carte, un message d’erreur s’affichera.
+
+    <Image src='/img/how-to/2x_sc_csn_wiegand_card_enroll_003.png' width='300' alone />
+
+    Dans ce cas, vous devez utiliser l’option d’enrôlement <Cmd sid='common.assignCard' product='2' /> <Cmd sid='common.registrationOption' product='2' /> pour rechercher la carte CSN et l’enrôler.
+
+    :::
+
+14. Cliquez sur <Cmd sid='button.apply' product='2' />.
+
+## Enrôler une carte Wiegand
+
+1. Cliquez sur le menu <Cmd sid='common.gnb.device' product='2' />.
+
+2. Sélectionnez votre périphérique.
+
+3. Dans l’onglet <Cmd sid='common.authentication' product='2' />, dans <Cmd sid='device.cardFormat.wiegand' product='2' />, définissez le <Cmd sid='device.cardFormat.wiegand' product='2' /> souhaité.
+
+   <Image src='/img/how-to/2x_sc_csn_wiegand_card_enroll_004.png' width='700' alone />
+
+   :::info
+
+   * Vous pouvez définir la lecture de plusieurs formats Wiegand en en sélectionnant plusieurs. 
+
+   * Si vous utilisez un format Wiegand personnalisé qui n’est pas répertorié parmi les formats par défaut, vous pouvez configurer votre format dans <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.cardFormat' product='2' /> → <Cmd sid='common.wiegand' product='2' />.
+
+   :::
+
+4. Cliquez sur <Cmd sid='button.apply' product='2' />.
+
+5. Cliquez sur le menu <Cmd sid='common.gnb.user' product='2' /> de votre BioStar 2.
+
+6. Cliquez sur <Cmd sid='button.func.addUser' product='2' />.
+
+7. Saisissez des informations utilisateur de base, telles que <Cmd sid='common.name' product='2' />, <Cmd sid='user.authMode.id' product='2' />, etc.
+
+8. Cliquez sur <Cmd sid='button.addCard' product='2' />.
+
+9. Définissez <Cmd sid='user.cardType' product='2' /> sur <Cmd sid='common.wiegand' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_csn_wiegand_card_enroll_005.png' width='600' alone />
+
+10. Sélectionnez votre <Cmd sid='user.cardEnrol.cardFormat' product='2' />.
+
+11. Sélectionnez <Cmd sid='common.registerByCardReader' product='2' /> pour <Cmd sid='common.registrationOption' product='2' />.
+
+12. Sélectionnez votre <Cmd sid='common.device' product='2' />.
+
+13. Cliquez sur <Cmd sid='common.readCard' product='2' />.
+
+14. Présentez votre carte sur l’appareil.
+
+15. Cliquez sur <Cmd sid='button.enroll' product='2' />.
+
+16. Cliquez sur <Cmd sid='button.apply' product='2' />.

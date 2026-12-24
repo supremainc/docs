@@ -1,0 +1,71 @@
+# Comment configurer une zone d’interverrouillage
+
+Pour fournir une zone d’interverrouillage sécurisée, l’une des portes doit être verrouillée lorsque l’entrée externe, telle qu’un capteur d’état de porte, indique que l’autre porte est ouverte. Cette fonctionnalité est généralement considérée comme importante dans les laboratoires ou les salles d’opération, où le contrôle des poussières est une préoccupation majeure.
+
+<Image src='/img/how-to/interlock.png' className='none' width='400' alone />
+
+* **Version applicable** : BioStar 2 v2.6
+
+:::note
+
+**Cas compatible :**
+
+Seule la zone locale est prise en charge pour la zone d’interverrouillage.
+
+CoreStation doit être le maître RS485 de la zone locale.
+
+* FW : v1.1.0 ou version ultérieure
+
+La zone d’interverrouillage sera prise en charge par le firmware de CoreStation. Cela signifie que vous pouvez utiliser n’importe quel appareil pour configurer la zone d’interverrouillage, en tant que périphérique esclave de CoreStation.
+
+Veuillez noter que CoreStation ne prend pas en charge FaceStation F2 et BioStation 3 en tant que périphériques esclaves.
+
+:::
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/interlock_zone.mp4" type="video/mp4" />
+</video>
+
+1. Activez la licence BioStar 2 AC au niveau Standard ou supérieur. Pour toute question relative aux licences, veuillez contacter notre représentant commercial.
+
+2. Vérifiez le menu **Zone**.
+
+3. Accédez au menu <Cmd sid='common.device' product='2' />.
+
+4. Ajoutez CoreStation et ses périphériques esclaves.
+
+   <Image src='/img/how-to/interlock_device.png' width='500' alone />
+
+5. Vérifiez que la version du firmware de CoreStation est 1.1.0 ou ultérieure.
+
+6. Accédez au menu <Cmd sid='common.door' product='2' /> et créez deux portes.
+
+7. Vérifiez que chaque porte est configurée pour <Cmd sid='door.doorSensor' product='2' />.
+
+   <Image src='/img/how-to/interlock_door.png' width='1000' alone />
+
+8. Cliquez sur **Zone**.
+
+9. Ajoutez une zone d’interverrouillage.
+
+10. Configurez la porte de la zone d’interverrouillage.
+
+    :::info
+
+    Vous pouvez sélectionner jusqu’à 4 portes. 
+
+    :::
+
+    <Image src='/img/how-to/interlock_door2.png' width='1000' alone />
+
+11. Si vous souhaitez déclencher une alerte sonore ou un signal de sortie, définissez une alarme de la zone d’interverrouillage.
+
+    <Image src='/img/how-to/interlock_alert.png' width='900' alone />
+
+12. Pour confirmer la configuration des paramètres d’interverrouillage, accédez à <Cmd sid='common.monitoring' product='2' />.
+
+13. Ouvrez l’une des portes et laissez-la ouverte, puis essayez de vous authentifier à cette même porte.
+
+14. Confirmez <Cmd sid='eventType.41472' product='2' /> comme suit.
+
+    <Image src='/img/how-to/interlock_log.png' width='1000' alone />

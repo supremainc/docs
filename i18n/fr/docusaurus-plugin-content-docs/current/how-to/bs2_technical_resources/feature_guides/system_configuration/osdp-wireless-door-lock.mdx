@@ -1,0 +1,327 @@
+# Prise en charge de la serrure de porte sans fil via l’intégration OSDP
+
+* **Version concernée** : BioStar v2.9.4 ou ultérieure
+
+* **Produits et versions concernés** : CoreStation v1.7.1 ou version ultérieure
+
+Suprema a intégré une **serrure de porte sans fil** du fabricant Uhlmann & Zacher (U&Z) à CoreStation. Avec CoreStation v1.7.1 et BioStar 2 v2.9.4, vous pouvez utiliser la fonctionnalité de serrure de porte sans fil.
+
+Grâce à cette nouvelle fonctionnalité, les utilisateurs peuvent s’authentifier via une communication sans fil, même sur une serrure de porte sans fil située à distance de CoreStation.
+
+<Image src='/img/how-to/p1.jpg' width='1000' alone />
+
+:::info
+
+Ce que vous devez savoir avant de commencer l’**intégration de la serrure de porte sans fil** de CoreStation :
+
+1. Seuls les <Cmd sid='device.card.CSN' product='2' /> de type <Cmd sid='setting.cardFormat.mifare' product='2' /> ou <Cmd sid='setting.cardFormat.desfire' product='2' /> peuvent être pris en charge pour cette fonction.
+
+2. Cette fonctionnalité fonctionne sur la base de l’<Cmd sid='setting.xlicense.activation' product='2' /> associée.
+
+3. La version OSDP prise en charge est actuellement la **v2.2**.
+
+:::
+
+## Arrière plan
+
+Dans les versions de BioStar 2 v2.9.3 et antérieures, la configuration de la serrure de porte n’était possible que via un **câblage physique**. Par conséquent, pour des raisons esthétiques ou de sécurité, le besoin d’introduire une serrure de porte permettant une connexion sans fil s’est fait sentir. Pour répondre à ce besoin du marché, Suprema a lancé la **serrure de porte sans fil** développée en partenariat avec **U&Z**.
+
+## Concepts de base
+
+* Paramètres
+
+  <Image src='/img/how-to/p2.jpg' width='1000' alone />
+
+* Ordre de traitement des données
+
+  1. Scannez la carte enregistrée sur la serrure de porte sans fil.
+
+  2. Envoyez les données de la carte à l’antenne OSDP via une **communication sans fil (BLE)**.
+
+  3. Envoyez les données de la carte à CoreStation via **OSDP**.
+
+  4. CoreStation compare les données de carte reçues avec les données de carte qu’il a enregistrées, puis envoie le résultat à l’antenne OSDP via OSDP.
+
+  5. L’antenne OSDP envoie le résultat à la serrure de porte sans fil via une **communication sans fil (BLE)**.
+
+  6. La serrure de porte sans fil indique le résultat via <Cmd sid='device.triggeraction.action.function.greenled' product='2' /> ou <Cmd sid='device.triggeraction.action.function.redled' product='2' />, selon le résultat reçu de CoreStation.
+
+   :::info
+
+   Lorsque vous ajoutez le <Cmd sid='device.info.osdpModule' product='2' /> et la **serrure de porte sans fil** dans BioStar 2, vous pouvez voir l’icône pour chaque produit comme ci-dessous.
+
+   :::
+
+* Antenne OSDP
+
+  <Image src='/img/how-to/p3.png' className='none' width='98' alone />
+
+* Serrure de porte sans fil
+
+  1. Type de bouton
+
+     <Image src='/img/how-to/p4.png' className='none' width='100' alone />
+
+  2. Type de poignée
+
+     <Image src='/img/how-to/p5.png' className='none' width='100' alone />
+
+## Fonctionnalités clés
+
+Veuillez consulter ci-dessous les principales fonctionnalités de **Wireless Door Lock**.
+
+1. Vous pouvez ajouter jusqu’à **DEUX antennes OSDP** et **DOUZE Wireless Door Locks** par CoreStation.
+
+   :::info
+
+   * **UNE SEULE** antenne OSDP peut être connectée à **UN SEUL** port RS-485 de CoreStation via OSDP.
+
+   * Jusqu’à **SIX** Wireless Door Locks peuvent être ajoutés par **UN** module d’antenne OSDP.
+
+   :::
+
+2. Une **licence spécifique** est requise pour utiliser cette nouvelle fonction **Wireless Door Lock**. **Vous DEVEZ donc d’abord acheter la licence spécifique pour cette fonction** et activer dans BioStar 2 le fichier de licence reçu après l’achat. Ce n’est qu’après cela que vous pouvez ajouter l’antenne OSDP sur CoreStation dans BioStar 2.
+
+   :::info
+
+   Pour plus de détails sur l’activation du fichier de licence dans BioStar 2, veuillez vous reporter au début de la procédure d’exécution de cet article.
+
+   :::
+
+3. Pour utiliser cette nouvelle fonctionnalité, vous devez acheter et utiliser séparément les **DEUX types de produits** (**OSDP Antenna et Wireless Door Lock**) fabriqués par U&Z. Pour vérifier quels modèles sont disponibles pour chaque produit, veuillez vous reporter aux informations ci-dessous.
+
+   * <Cmd sid='device.info.osdpModule' product='2' /> : **un seul** modèle est pris en charge.
+
+     * CX8936 BLE
+
+   * **Wireless Door Lock** : **deux types** de modèles sont pris en charge (**type bouton ou type poignée**).
+
+     * **Type bouton** : CX212x
+
+       <Image src='/img/how-to/p6.jpg' width='500' alone />
+
+     * **Type poignée** : CX217x
+
+       <Image src='/img/how-to/p7.jpg' width='500' alone />
+
+4. Lorsque vous utilisez cette nouvelle fonctionnalité, vous pouvez utiliser les fonctions ci-dessous en les configurant dans BioStar 2.
+
+   1. Utilisez le Wireless Door Lock comme appareil d’entrée ou appareil de sortie lors de la configuration de la porte.
+
+      :::info
+
+      * Si vous sélectionnez le Wireless Door Lock comme appareil d’entrée, vous DEVEZ sélectionner le Wireless Door Lock comme appareil de sortie.
+
+      * Si vous sélectionnez Wireless Door Lock comme appareil d’entrée ou de sortie, il n’y a AUCUNE fenêtre contextuelle pour les réglages du relais.
+
+      <Image src='/img/how-to/p7.jpg' width='500' alone />
+
+      :::
+
+   2. Configurer et utiliser Trigger & Action (comment configurer Trigger & Action dans Setting).
+
+   3. Configurer et utiliser la fonction APB dans Zone (comment configurer l’anti-passback).
+
+   4. Peut être utilisé pour le contrôle d’accès.
+
+      :::info
+
+      * Seules les cartes CSN de type MIFARE ou DESFire sont prises en charge pour cette fonction.
+
+      * Vous pouvez définir le planning du groupe d’accès configuré.
+
+      :::
+
+5. Lors de l’utilisation du Wireless Door Lock, les données de carte de l’utilisateur sont chiffrées par <Cmd sid='device.info.scbKey' product='2' /> puis les données chiffrées sont envoyées à l’antenne OSDP. La clé est générée automatiquement lors de l’ajout de CoreStation dans BioStar 2.
+
+   :::info
+
+   Si vous ajoutez l’antenne OSDP au CoreStation via la procédure standard, la fenêtre contextuelle de configuration de la SCB KEY dans le CoreStation est désactivée.
+
+   :::
+
+   <Image src='/img/how-to/p8.jpg' width='700' alone />
+
+6. Lorsque vous essayez de vous authentifier sur la Wireless Door Lock à l’aide du <Cmd sid='device.card.CSN' product='2' />, vous pouvez obtenir les résultats ci-dessous.
+
+   * Si l’authentification **RÉUSSIT**, le <Cmd sid='device.triggeraction.action.function.greenled' product='2' /> s’allume sur la Wireless Door Lock.
+
+   * Si l’authentification **ÉCHOUE**, le <Cmd sid='device.triggeraction.action.function.redled' product='2' /> s’allume sur la Wireless Door Lock.
+
+## Attention
+
+1. Vous devez définir le débit en bauds du port connecté à l’antenne OSDP sur le CoreStation sur **115200** si le pack produit incluant l’antenne OSDP et la Wireless Door Lock a été **acheté via Suprema**.
+
+   :::info
+
+   Cependant, si le pack produit ci-dessus a été acheté par d’autres canaux que Suprema, vous devez définir le débit en bauds du port connecté à l’antenne OSDP sur le CoreStation sur 9600.
+
+   :::
+
+2. Vous pouvez définir l’ID OSDP **de 0 à 119** par module d’antenne OSDP.
+
+   :::info
+
+   Vous ne **POUVEZ PAS modifier** l’ID OSDP de l’antenne OSDP après avoir ajouté l’antenne OSDP au CoreStation via la procédure standard.
+
+   :::
+
+3. Vous ne **POUVEZ PAS enrôler directement** la carte à utiliser en lisant la carte sur la Wireless Door Lock. Vous devez donc enrôler à l’avance la carte à utiliser sur un autre appareil déjà ajouté dans BioStar 2, puis synchroniser la carte enrôlée avec le CoreStation.
+
+4. Vous pouvez vérifier le <Cmd sid='device.info.batteryStatus' product='2' /> de la Wireless Door Lock dans le <Cmd sid='monitoring.doorLockStatus' product='2' /> du <Cmd sid='common.gnb.monitoring' product='2' /> dans BioStar 2.
+
+   <Image src='/img/how-to/p9.jpg' width='1000' alone />
+
+   :::info
+
+   Vous pouvez recevoir la mise à jour de l’état de batterie de la Wireless Door Lock chaque fois que celui-ci change, en sélectionnant des options parmi les 3 types d’état de batterie (<Cmd sid='device.info.BatteryGoodStatus' product='2' />, <Cmd sid='device.info.BatteryHalfStatus' product='2' /> et <Cmd sid='device.info.BatteryLowStatus' product='2' />), puis en configurant l’alerte correspondante dans <Cmd sid='setting.preference.sound.alert' product='2' /> au sein de <Cmd sid='common.permission.module.setting' product='2' /> de BioStar 2.
+
+   <Image src='/img/how-to/p10.jpg' width='500' alone />
+
+   :::
+
+5. L’unité d’achat de licence est basée sur une Wireless Door Lock.
+
+## Procédure d’exécution
+
+:::info
+
+Vous **DEVRIEZ** d’abord acheter la <Cmd sid='common.license' product='2' /> avant de suivre ces procédures. Veuillez donc d’abord contacter notre représentant commercial dans votre région, puis acheter le fichier de licence en fonction du NOMBRE de Wireless Door Lock que vous souhaitez utiliser.
+
+:::
+
+### Configurer le CoreStation et enrôler la carte
+
+1. Une fois la licence achetée, connectez-vous à BioStar 2 et accédez à <Cmd sid='common.license' product='2' /> dans <Cmd sid='common.permission.module.setting' product='2' />.
+
+   <Image src='/img/how-to/p11.png' width='100' alone />
+
+   Ensuite, accédez à <Cmd sid='setting.server.license.device' product='2' /> et cliquez sur <Cmd sid='button.browse' product='2' />.
+
+   <Image src='/img/how-to/p12.png' width='700' alone />
+
+   Après cela, sélectionnez votre fichier de licence et ouvrez-le. Vous pouvez ensuite consulter les informations de la licence. À ce stade, cliquez sur <Cmd sid='setting.server.license.button.activate' product='2' /> s’il n’y a aucun problème.
+
+   <Image src='/img/how-to/p13.png' width='1000' alone />
+
+2. Ajoutez votre **CoreStation** dans <Cmd sid='common.gnb.device' product='2' />.
+
+   <Image src='/img/how-to/p14.png' width='700' alone />
+
+   Et mettez à jour le micrologiciel vers la **v.1.7.1 ou une version ultérieure**.
+
+   <Image src='/img/how-to/p15.png' width='900' alone />
+
+3. Enrôlez d’abord la carte à utiliser via d’autres appareils Suprema, puis synchronisez les données utilisateur avec le CoreStation. Pour la synchronisation, il existe une méthode automatique et des méthodes manuelles, comme indiqué ci-dessous.
+
+   :::info
+
+   Seules les cartes CSN de type <Cmd sid='setting.cardFormat.mifare' product='2' /> ou <Cmd sid='setting.cardFormat.desfire' product='2' /> sont prises en charge pour cette fonction.
+
+   :::
+
+   * **Méthode automatique** : accédez à Server dans Settings de BioStar 2, puis à User/Device Management. Ensuite, sélectionnez l’option appropriée dans Automatic User Synchronization. Pour plus d’informations, consultez les documents suivants. Comment synchroniser les appareils avec le serveur.
+
+     <Image src='/img/how-to/p16.png' width='600' alone />
+
+   * **Méthode manuelle** :
+
+      **Option 1.**
+
+     Accédez à <Cmd sid='common.users' product='2' /> et sélectionnez l’utilisateur pour lequel la carte a été enregistrée. Ensuite, cliquez sur <Cmd sid='user.header.transferToDevice' product='2' /> et sélectionnez votre **CoreStation**. Puis, cliquez sur <Cmd sid='button.transfer' product='2' />.
+
+     <Image src='/img/how-to/p17.png' width='1000' alone />
+
+      **Option 2.**
+
+      Cliquez avec le bouton droit sur la CoreStation ajoutée dans BioStar 2. Puis, cliquez sur <Cmd sid='button.syncDevice' product='2' /> ou <Cmd sid='device.sync_all' product='2' />.
+
+     <Image src='/img/how-to/p18.png' width='400' alone />
+
+### Connectez l’antenne OSDP et la CoreStation via RS-485
+
+1. Connectez chaque port RS-485 de l’antenne OSDP et de la CoreStation à l’aide d’un câble.
+
+   <Image src='/img/how-to/p19.png' className='none' width='500' alone />
+
+   :::info
+
+   Veuillez vous reporter au câblage de l’antenne OSDP.
+
+   * **RS485A1 et RS485B1** : pour la communication RS485.
+
+   * **Vin et GND** : pour l’alimentation électrique.
+
+   <Image src='/img/how-to/p20.png' width='1000' alone />
+
+   :::
+
+2. Ensuite, accédez à DEVICE dans BioStar 2, puis cliquez avec le bouton droit sur la CoreStation 40 ajoutée. Ensuite, sélectionnez <Cmd sid='device.menu.addOsdpDevice' product='2' /> et cliquez sur <Cmd sid='button.ok' product='2' />.
+
+   <Image src='/img/how-to/p21.png' width='1000' alone />
+
+3. Vous pouvez alors trouver le port RS485 désormais disponible. À ce moment-là, sélectionnez le <Cmd sid='setting.mobileCredential.mobileCredentialPort' product='2' /> de la CoreStation qui est **connecté à l’antenne OSDP**.
+
+   <Image src='/img/how-to/p22.png' width='600' alone />
+
+4. Ensuite, vous pouvez trouver les informations relatives à l’**antenne OSDP connectée** dans le port sélectionné. Si les informations sont correctes, cliquez sur <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/p23.png' width='1000' alone />
+
+   Ensuite, vous pouvez trouver le <Cmd sid='device.info.osdpModule' product='2' /> ajouté sur votre CoreStation.
+
+   <Image src='/img/how-to/p24.png' width='300' alone />
+
+### Ajouter la serrure de porte sans fil à l’antenne OSDP ajoutée
+
+:::info
+
+Il est possible d’ajouter automatiquement une serrure de porte sans fil à l’antenne OSDP uniquement lorsque la serrure de porte sans fil est d’abord en **mode service**. Pour mettre la serrure de porte sans fil en mode service, la **carte « SERVICEKEY »** est présentée sur la serrure de porte sans fil.
+
+<Image src='/img/how-to/p25.png' width='300' alone />
+
+:::
+
+1. Présentez la **carte SERVICEKEY** sur la serrure de porte sans fil à utiliser. Ensuite, si la **carte SERVICEKEY** est reconnue correctement, la LED de la serrure de porte sans fil s’allume en <Cmd sid='device.info.ledBuzzer.color.blue' product='2' />.
+
+   :::info
+
+   Comme la LED s’éteint automatiquement après quelques secondes, vous devez passer à l’étape suivante avant cela.
+
+   <Image src='/img/how-to/p26.png' width='300' alone />
+
+   :::
+
+2. Avant que la **LED BLEUE** de la serrure de porte sans fil ne s’éteigne, cliquez avec le bouton droit sur l’antenne OSDP ajoutée, puis sélectionnez <Cmd sid='device.menu.autoAddWirelessDoorLock' product='2' />.
+
+   <Image src='/img/how-to/p27.png' width='500' alone />
+
+3. Ensuite, l’antenne OSDP recherchera la **serrure de porte sans fil en mode service**, puis ajoutera automatiquement la serrure de porte sans fil si une **serrure de porte sans fil en mode service** se trouve dans le rayon de communication Bluetooth. Si l’ajout est effectué automatiquement, vous pouvez voir la fenêtre contextuelle ci-dessous dans BioStar 2.
+
+   <Image src='/img/how-to/p28.png' width='700' alone />
+
+4. Ensuite, pour terminer l’ajout de la serrure de porte sans fil, vous devez cliquer avec le bouton droit sur la serrure de porte sans fil ajoutée et sélectionner <Cmd sid='device.menu.activeWirelessDoorLock' product='2' />.
+
+   <Image src='/img/how-to/p29.png' width='500' alone />
+
+5. Enfin, vous pouvez constater que la serrure de porte sans fil a bien été ajoutée, comme ci-dessous.
+
+   <Image src='/img/how-to/p30.png' width='900' alone />
+
+6. Pour vérifier cette fonction, présentez la carte enregistrée sur la serrure de porte sans fil.
+
+   * Si l’authentification **RÉUSSIT**, le <Cmd sid='device.triggeraction.action.function.greenled' product='2' /> s’allume sur la Wireless Door Lock.
+
+   * Si l’authentification **ÉCHOUE**, le <Cmd sid='device.triggeraction.action.function.redled' product='2' /> s’allume sur la Wireless Door Lock.
+
+   Exemple : authentification réussie
+
+   <Image src='/img/how-to/p31.png' width='500' alone />
+
+   Vous pouvez également consulter les résultats d’authentification dans <Cmd sid='audit.menu.event_log' product='2' /> de <Cmd sid='common.gnb.monitoring' product='2' /> dans BioStar 2.
+
+   <Image src='/img/how-to/p32.png' width='1000' alone />
+
+## Démo
+
+<YouTube className='fit--content' videoId="47xiEgLcg_Q" />

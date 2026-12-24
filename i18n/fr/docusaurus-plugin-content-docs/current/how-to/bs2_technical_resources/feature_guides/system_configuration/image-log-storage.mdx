@@ -1,0 +1,77 @@
+# Chemin de stockage du journal d’images et enregistrement automatique
+
+À partir de BioStar 2 version 2.7.2, l’utilisateur peut préconfigurer le chemin de stockage du journal d’images et l’enregistrement automatique, sans avoir à afficher ni à vérifier les journaux depuis le menu de surveillance.
+
+1. Configurez le chemin de stockage du journal d’images.
+
+   * Connectez-vous à **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.imageLog' product='2' /> → <Cmd sid='setting.imageLog.storagePath' product='2' />.
+
+     <Image src='/img/how-to/2-1.png' width='1000' alone />
+
+   * Configurez le chemin du fichier de journal d’images comme ci-dessous. La valeur par défaut est `.\imagelog\`.
+
+   :::caution
+
+   Certains symboles (`/` `*` `?` `"` `<` `>` `|`) ne sont pas pris en charge pour définir le chemin du fichier de journal d’images.
+
+   :::
+
+   <Image src='/img/how-to/2-2.png' width='600' alone />
+
+2. Activez la fonctionnalité de journal d’images sur l’appareil.
+
+   * Enregistrez l’appareil dans votre liste d’appareils.
+
+   * Accédez à <Cmd sid='common.device' product='2' /> → (Appareil sélectionné) → <Cmd sid='device.info.advanced' product='2' /> → <Cmd sid='common.imageLog' product='2' /> → activez <Cmd sid='common.imageLog' product='2' /> → cliquez sur le bouton <Cmd sid='button.apply' product='2' /> en bas.
+
+   <Image src='/img/how-to/2-3.png' width='1000' alone />
+
+   :::info
+
+   Le journal d’images nécessite une prise de photo ; tous les appareils SUPREMA ne prennent pas en charge la fonctionnalité de journal d’images. Si votre appareil dispose d’une caméra pour l’authentification faciale, vous pouvez utiliser la fonctionnalité de journal d’images comme indiqué ci-dessous.
+
+   :::
+
+3. Vérifiez que votre journal d’images est correctement enregistré.
+
+   * Accédez à <Cmd sid='common.monitoring' product='2' /> → <Cmd sid='monitoring.realTimeEvent' product='2' />.
+
+   * Exemple ci-dessous : configuration pour enregistrer un journal d’images lorsque l’authentification 1:1 a réussi.
+
+   Effectuez la procédure d’authentification par carte et vérifiez le journal d’images enregistré en bas à gauche.
+
+   <Image src='/img/how-to/2-4.png' width='1000' alone />
+
+   * Lorsque le journal d’images est capturé, l’image est automatiquement enregistrée dans le chemin du fichier de journal d’images que vous avez configuré dans <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.imageLog' product='2' /> → <Cmd sid='setting.imageLog.storagePath' product='2' />.
+
+   * L’exemple suivant est configuré sur `.\imagelog\`. Le fichier image est enregistré dans le « dossier (ID de l’appareil) ».
+
+     <Image src='/img/how-to/2-5.png' width='600' alone />
+
+4. Enregistrement automatique du journal d’images sans afficher ni vérifier les journaux depuis la surveillance.
+
+   * Même si votre appareil n’est pas connecté au serveur BioStar 2, ou si vous ne consultiez pas tous les journaux d’images via la page de surveillance, les journaux d’images sont enregistrés automatiquement.
+
+   * Cas 1 (vous n’avez pas consulté le journal d’images, le journal est enregistré dans le chemin du fichier de journal d’images) : si votre appareil est connecté à BioStar 2, mais que vous n’avez pas consulté le journal d’images, le journal sera enregistré dans le chemin du fichier de journal d’images que vous avez configuré dans <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.imageLog' product='2' /> → <Cmd sid='setting.imageLog.storagePath' product='2' />.
+
+   * Cas 2 : si votre appareil n’est pas connecté à BioStar 2, les journaux d’images seront stockés dans l’appareil et seront automatiquement enregistrés dans le chemin du fichier de journal d’images.
+
+   1. Votre appareil a enregistré le journal d’images lorsque des événements spécifiques se sont produits, par exemple une authentification 1:1 réussie, une authentification 1:N réussie, etc. 
+
+   2. Vous devez ajouter votre appareil à votre arborescence des appareils. 
+
+      <Image src='/img/how-to/2-6.png' width='1000' alone />
+
+   3. Synchronisez votre appareil avec le serveur BioStar 2. Si votre appareil ne se synchronise pas, veuillez effectuer la synchronisation manuellement comme indiqué ci-dessous. 
+
+      <Image src='/img/how-to/2-7.png' width='1000' alone />
+
+   4. Une fois l’appareil synchronisé, vérifiez les journaux d’images enregistrés comme indiqué ci-dessous. (Le journal d’images dans le cadre bleu est l’ancien, et celui dans le cadre rouge est le nouveau.) 
+
+      <Image src='/img/how-to/2-8.png' width='600' alone />
+
+   :::info
+
+   Les limites de capacité des journaux d’images enregistrés varient d’un appareil à l’autre. Veuillez revérifier et confirmer les limites de votre appareil dans le guide de l’utilisateur.
+
+   :::

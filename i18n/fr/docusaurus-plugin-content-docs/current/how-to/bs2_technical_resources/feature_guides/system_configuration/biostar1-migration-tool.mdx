@@ -1,0 +1,53 @@
+# Outil de migration de BioStar 1.x vers BioStar 2.x
+
+:::caution
+
+Les ventes, les corrections de bugs et le support technique pour BioStar 1 ont tous pris fin. Si vous utilisez encore BioStar 1, passez à BioStar 2. Vous pouvez utiliser l’outil de migration de BioStar 1.x vers BioStar 2.x pour migrer les données utilisateur et les journaux.
+
+* [Avis de fin de vente](https://www.supremainc.com/en/hardware/eol_notice-detail.asp?iBOARD_CONT_NO=7915&iPage=1&)
+
+* [End of bug fixes notice](https://support.supremainc.com/en/support/solutions/articles/24000038939-biostar-1-x-support-discontinuance-notice)
+
+* [End of technical support notice](https://support.supremainc.com/en/support/solutions/articles/24000064776--announcement-suprema-plans-to-terminate-biostar-1-x-technical-support-on-july-1st-2021-)
+
+:::
+
+BioStar 2 fournit l’outil de migration de BioStar 1.x vers BioStar 2.x à partir de la version 2.7.6.
+
+<Image src='/img/how-to/migrationtool_top_01.png' className='none' width='1000' alone />
+
+Les informations utilisateur et les journaux stockés dans la base de données BioStar 1 peuvent être facilement transférés vers BioStar 2 et utilisés tels quels. Si vous utilisiez auparavant le système BioStar 1, mais que vous avez choisi BioStar 2 afin de contrôler plus efficacement les accès internes et externes et de gérer la présence des employés, utilisez l’outil de migration de BioStar 1.x vers BioStar 2.x pour transférer les données utilisateur.
+
+:::info
+
+1. N’utilisez l’outil de migration de BioStar 1.x vers BioStar 2.x qu’une seule fois lors de l’installation initiale de BioStar 2. L’outil de migration de BioStar 1.x vers BioStar 2.x n’est pas conçu pour assurer la compatibilité totale des données entre BioStar 1 et BioStar 2 ; il s’agit plutôt d’un outil utile permettant aux organisations qui utilisaient auparavant BioStar 1 de transférer facilement les données utilisateur existantes lorsqu’elles prévoient d’utiliser BioStar 2. Si les données utilisateur ont déjà été créées dans BioStar 2 et qu’une migration est effectuée à l’aide de cet outil, tous les utilisateurs existants stockés dans BioStar 2 seront supprimés, à l’exception de User 1.
+
+2. Vérifiez l’environnement d’exploitation avant d’exécuter l’outil de migration de BioStar 1.x vers BioStar 2.x.
+
+   * Effectuez la migration directement depuis le PC administrateur sur lequel BioStar 1 et BioStar 2 sont tous deux installés.
+
+   * Effectuez la migration avec le serveur BioStar 2 en cours d’exécution.
+
+   * Effectuez la migration dans un environnement permettant d’accéder à la base de données BioStar 1.
+
+:::
+
+L’outil de migration de BioStar 1.x vers BioStar 2.x est fourni via le package d’installation de BioStar 2 pour la version 2.7.6 ou ultérieure.
+
+:::info
+
+Les versions coréenne et anglaise du Guide de démarrage rapide de l’outil de migration de BioStar 1.x vers BioStar 2.x sont incluses dans le package d’installation. Pour plus d’informations sur l’utilisation de l’outil de migration de BioStar 1.x vers BioStar 2.x, reportez-vous au Guide de démarrage rapide.
+
+:::
+
+Les données utilisateur et les données de journaux peuvent être migrées à l’aide de l’outil de migration de BioStar 1.x vers BioStar 2.x. Lors de la migration des utilisateurs, les données des groupes d’utilisateurs, des profils utilisateur et des cartes (CSN uniquement) peuvent être transférées. Lors de la migration des journaux, les journaux utilisateur peuvent être déplacés en définissant soit la totalité, soit une période.
+
+Une fois le transfert des données terminé, une fenêtre contextuelle affichera les valeurs du résultat de la migration.
+
+:::info
+
+* Si la migration est interrompue pendant le transfert des données, les données ne seront enregistrées que jusqu’au point où le transfert a été effectué. Si vous relancez la migration, la migration de l’ensemble des données reprendra depuis le début pour « Users » et se poursuivra à partir de la partie interrompue pour « Log ».
+
+* Si un doublon d’utilisateur ou un échec de transfert se produit lors de la migration des utilisateurs, vous pouvez consulter la liste des ID utilisateur dans le rapport d’erreur. Cliquez sur le rapport d’erreur dans la fenêtre contextuelle du rapport pour créer le fichier migrationResult.txt. Le fichier migrationResult.txt se trouve dans `C:\Program Files\BioStar 2(x64)\biostar-migration`.
+
+:::

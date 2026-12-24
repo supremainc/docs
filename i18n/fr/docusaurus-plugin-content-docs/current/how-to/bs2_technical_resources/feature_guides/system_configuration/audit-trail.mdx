@@ -1,0 +1,79 @@
+# Comment utiliser la piste d’audit
+
+La piste d’audit est l’une des nouvelles fonctionnalités de BioStar 2 version 2.5.0. Cette nouvelle fonctionnalité permet à l’administrateur système de voir toutes les actions effectuées dans BioStar 2. Cette fonction aide les utilisateurs disposant d’un niveau d’administration à vérifier des données spécifiques créées, modifiées ou supprimées par l’administrateur système qui se connecte à BioStar 2.
+
+:::note
+
+**Les informations enregistrées avant la modification ne seront pas affichées :**
+
+La piste d’audit indique quels éléments ont été modifiés, mais n’affiche pas la valeur d’origine avant la modification.
+
+Par exemple, si vous modifiez l’adresse e-mail d’un utilisateur, le journal indiquera « Email » dans la colonne Modification. Cependant, elle n’affichera **pas** les informations de l’adresse e-mail, par exemple : l’adresse d’origine `ethan@gmail.com` remplacée par `james@gmail.com`.
+
+:::
+
+## Où peut-on consulter la piste d’audit ?
+
+Si vous allez dans <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.auditTrail' product='2' />, vous pouvez voir le menu Audit Trail.
+
+<Image src='/img/how-to/2x_sc_audit_1.png' width='1000' alone />
+
+## Détails des principaux filtres
+
+* <Cmd sid='common.datetime' product='2' />
+
+   Vous pouvez facilement consulter les enregistrements de la piste d’audit en cliquant sur les 1 ou 3 derniers mois.
+
+  <Image src='/img/how-to/2x_sc_audit_2.png' width='1000' alone />
+
+  Vous pouvez aussi définir la période spécifique que vous souhaitez consulter dans le filtre <Cmd sid='common.datetime' product='2' />.
+
+  <Image src='/img/how-to/2x_sc_audit_3.png' width='1000' alone />
+
+* <Cmd sid='common.user' product='2' />
+
+   Vous pouvez rechercher des utilisateurs par nom d’utilisateur ou par ID utilisateur. Après avoir saisi les informations sur l’utilisateur, appuyez sur la touche **Entrée**. Vous pouvez alors voir une liste d’éléments.
+
+* **Niveau d’opérateur**
+
+   Vous pouvez rechercher les niveaux d’opérateur listés dans la piste d’audit. Après avoir saisi les informations sur le niveau d’opérateur, appuyez sur la touche **Entrée**. Vous pouvez alors voir une liste d’éléments.
+
+* <Cmd sid='common.ip' product='2' />
+
+   Vous pouvez rechercher une adresse IP. Après avoir saisi l’adresse IP, appuyez sur la touche **Entrée**. Vous pouvez alors voir une liste d’éléments.
+
+* <Cmd sid='auditTrail.menu' product='2' />
+
+   Vous pouvez sélectionner plusieurs catégories.
+
+* <Cmd sid='auditTrail.target' product='2' />
+
+   Vous pouvez sélectionner certaines cibles, comme des appareils ou des utilisateurs.
+
+* <Cmd sid='common.action' product='2' />
+
+   Vous pouvez sélectionner plusieurs catégories.
+
+* <Cmd sid='monitoring.saveFilter' product='2' />
+
+   Vous pouvez enregistrer le filtre personnalisé en combinant plusieurs filtres.
+
+  <Image src='/img/how-to/2x_sc_audit_4.png' width='1000' alone />
+
+   :::info
+
+   Dans BioStar 2.5.0, vous ne pouvez créer qu’un seul filtre personnalisé. En d’autres termes, vous ne pouvez pas enregistrer plusieurs filtres personnalisés. Cela sera amélioré dans une prochaine version de BioStar. 
+
+   :::
+
+* <Cmd sid='button.downloadToCsv' product='2' />
+
+   Vous pouvez exporter un fichier `*.csv`.
+
+  <Image src='/img/how-to/2x_sc_audit_5.png' width='1000' alone />
+
+* <Cmd sid='menu.columnSetting' product='2' />
+
+   Vous pouvez sélectionner, dans une liste de colonnes, celles que vous souhaitez afficher.
+
+  <Image src='/img/how-to/2x_sc_audit_6.png' width='1000' alone />

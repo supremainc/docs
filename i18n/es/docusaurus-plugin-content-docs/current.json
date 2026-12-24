@@ -699,17 +699,13 @@
     "message": "Administrar Control De Acceso",
     "description": "La etiqueta para la categoría 'Administrar el control de acceso' en la barra lateral 'aicamwebserver'"
   },
-  "sidebar.bs2_learning_center.category.BioStar 2 학습 센터": {
-    "message": "Centro de aprendizaje de BioStar 2",
-    "description": "La etiqueta de la categoría 'BioStar 2 학습 센터' en la barra lateral 'bs2_learning_center'"
-  },
   "sidebar.bs2_technical_resources.category.BioStar 2 기초 과정": {
-    "message": "Curso básico de BioStar 2",
+    "message": "Conceptos básicos de BioStar 2",
     "description": "La etiqueta de la categoría 'BioStar 2 기초 과정' en la barra lateral 'bs2_technical_resources'"
   },
   "sidebar.bs2_technical_resources.category.BioStar 2 시스템 구성": {
-    "message": "Configuración del sistema BioStar 2",
-    "description": "La etiqueta de la categoría 'Configuración del sistema BioStar 2' en la barra lateral 'bs2_technical_resources'"
+    "message": "Estructura del sistema BioStar 2",
+    "description": "La etiqueta de la categoría 'BioStar 2 시스템 구성' en la barra lateral 'bs2_technical_resources'"
   },
   "sidebar.bs2_technical_resources.category.일반": {
     "message": "General",
@@ -740,7 +736,7 @@
     "description": "La etiqueta de la categoría '보고서' en la barra lateral 'bs2_technical_resources'"
   },
   "sidebar.bs2_technical_resources.category.근태관리": {
-    "message": "Control & Presencia",
+    "message": "Gestión de T&A",
     "description": "La etiqueta de la categoría '근태관리' en la barra lateral 'bs2_technical_resources'"
   },
   "sidebar.bs2_technical_resources.category.모니터링": {
@@ -767,16 +763,12 @@
     "message": "Diseño y desarrollo del sistema BioStar 2",
     "description": "La etiqueta de la categoría 'BioStar 2 시스템 설계 및 개발' en la barra lateral 'bs2_technical_resources'"
   },
-  "sidebar.howto.link.BioStar 2 학습 센터": {
-    "message": "Centro de aprendizaje de BioStar 2",
-    "description": "La etiqueta del enlace 'BioStar 2 학습 센터' en la barra lateral 'howto', que enlaza a '/how-to/bs2_learning_center/'"
-  },
   "sidebar.milestone.category.Milestone": {
     "message": "Milestone",
     "description": "La etiqueta para la categoría 'Milestone' en la barra lateral 'milestone'"
   },
   "sidebar.bs2_technical_resources.category.기초 과정": {
-    "message": "Curso básico",
+    "message": "Conceptos básicos",
     "description": "La etiqueta de la categoría '기초 과정' en la barra lateral 'bs2_technical_resources'"
   },
   "sidebar.bs2_technical_resources.category.시스템 구성": {
@@ -785,26 +777,38 @@
   },
   "sidebar.bs2_technical_resources.category.시스템 설계 및 개발": {
     "message": "Diseño y desarrollo de sistemas",
-    "description": "La etiqueta para la categoría '시스템 설계 및 개발' en la barra lateral 'bs2_technical_resources'"
+    "description": "La etiqueta de la categoría '시스템 설계 및 개발' en la barra lateral 'bs2_technical_resources'"
   },
-  "sidebar.technical_information.category.기술 정보": {
-    "message": "Información técnica",
-    "description": "La etiqueta para la categoría '기술 정보' en la barra lateral 'technical_information'"
+  "sidebar.bs2_technical_resources.category.BioStar 2 기술 자료": {
+    "message": "Recursos técnicos de BioStar 2",
+    "description": "La etiqueta de la categoría 'BioStar 2 기술 자료' en la barra lateral 'bs2_technical_resources'"
   },
-  "sidebar.technical_information.category.기술 소개": {
-    "message": "Columna técnica",
-    "description": "La etiqueta para la categoría '기술 소개' en la barra lateral 'technical_information'"
+  "sidebar.bs2_technical_resources.category.기능별 사용 가이드": {
+    "message": "guías de funciones",
+    "description": "La etiqueta de la categoría '기능별 사용 가이드' en la barra lateral 'bs2_technical_resources'"
+  },
+  "sidebar.bs2_technical_resources.category.기술 가이드": {
+    "message": "guías técnicas",
+    "description": "La etiqueta de la categoría '기술 가이드' en la barra lateral 'bs2_technical_resources'"
   },
   "sidebar.bs2_technical_resources.category.기술 백서": {
     "message": "Libro blanco",
-    "description": "La etiqueta para la categoría '기술 백서' en la barra lateral 'bs2_technical_resources'"
+    "description": "La etiqueta de la categoría '기술 백서' en la barra lateral 'bs2_technical_resources'"
   },
   "sidebar.bs2_technical_resources.category.응용 노트": {
     "message": "Nota de aplicación",
-    "description": "La etiqueta para la categoría '응용 노트' en la barra lateral 'bs2_technical_resources'"
+    "description": "La etiqueta de la categoría '응용 노트' en la barra lateral 'bs2_technical_resources'"
   },
-  "sidebar.howto.link.기술 정보": {
-    "message": "Información técnica",
-    "description": "La etiqueta para el enlace '기술 정보' en la barra lateral 'howto', que enlaza a '/how-to/technical_information/'"
+  "sidebar.bs2_technical_resources.category.보안 관련 안내": {
+    "message": "Información de seguridad",
+    "description": "La etiqueta de la categoría '보안 관련 안내' en la barra lateral 'bs2_technical_resources'"
+  },
+  "sidebar.howto.link.BioStar 2 기술 자료": {
+    "message": "Recursos técnicos de BioStar 2",
+    "description": "La etiqueta del enlace 'BioStar 2 기술 자료' en la barra lateral 'howto', que enlaza a '/how-to/bs2_technical_resources/'"
+  },
+  "sidebar.howto.category.공통 기술 자료": {
+    "message": "Recursos técnicos comunes",
+    "description": "La etiqueta de la categoría '공통 기술 자료' en la barra lateral 'howto'"
   }
 }
