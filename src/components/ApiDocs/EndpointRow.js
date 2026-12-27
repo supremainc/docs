@@ -1,11 +1,12 @@
 import React from 'react';
 import MethodBadge from './MethodBadge';
 import DeprecatedBadge from './DeprecatedBadge';
+import { toPlainSummary } from './utils';
 
 export default function EndpointRow({ req, onSelect }) {
   const method = req.request?.method;
   const desc = req.request?.description;
-  const shortDesc = typeof desc === 'string' ? desc.split('\n')[0].replace(/\*\*/g, '').trim().replace('#### ', '') : '';
+  const shortDesc = toPlainSummary(desc);
   return (
     <button onClick={() => onSelect(req)} style={{
       display: 'flex', alignItems: 'flex-start', gap: 12, width: '100%',
