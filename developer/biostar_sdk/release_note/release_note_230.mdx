@@ -28,7 +28,7 @@
 
 1. `IsAcceptableUserID` 파라미터가 [BS2_GetUserList](../bs2_getuserlist) 함수에 추가되었습니다.
 
-   이 콜백 함수는 BioStar 2 Device SDK를 이용하여 개발하는 개발자들에게는 아무런 관련이 없습니다. 이 필드는 BioStar v1.91에서만 사용되며 BioStar v1.91은 최신 장치들인 BioStation 2, BioStation A2, BioStation L2, BioEntry W2를 지원할 수 있도록 BioStar 2 Device SDK를 인테그레이션한 버전입니다. BioStar 1에서 사용자 ID의 최댓값은 4294967295이지만 2세대 장치들은 최대 32 자리의 ID를 가질 수 있도록 설계되었습니다. 장치에서 BioStar 1 서버로 기존 BioStar 1의 최대 사용자 ID를 넘어가는 값을 전송하지 못하도록 막기 위해 해당 파라미터가 추가되었습니다.
+   이 콜백 함수는 BioStar Device SDK를 이용하여 개발하는 개발자들에게는 아무런 관련이 없습니다. 이 필드는 BioStar v1.91에서만 사용되며 BioStar v1.91은 최신 장치들인 BioStation 2, BioStation A2, BioStation L2, BioEntry W2를 지원할 수 있도록 BioStar Device SDK를 인테그레이션한 버전입니다. BioStar 1에서 사용자 ID의 최댓값은 4294967295이지만 2세대 장치들은 최대 32 자리의 ID를 가질 수 있도록 설계되었습니다. 장치에서 BioStar 1 서버로 기존 BioStar 1의 최대 사용자 ID를 넘어가는 값을 전송하지 못하도록 막기 위해 해당 파라미터가 추가되었습니다.
 
    ```cpp title='변경 전'
    #include "BS_API.h"
