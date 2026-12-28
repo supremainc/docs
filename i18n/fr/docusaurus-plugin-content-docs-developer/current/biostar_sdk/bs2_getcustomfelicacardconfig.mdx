@@ -1,0 +1,125 @@
+# BS2_GetCustomFelicaCardConfig
+
+<Badge only>+ v2.10.0</Badge> Retrieves the custom FeliCa card settings.
+
+The settings tell the device which FeliCa system code, service codes and area codes to read, which blocks and bytes form the card data, and which keys to use to access the card. They are a separate structure from the MIFARE / DESFire custom smart card settings ([BS2_GetCustomCardConfig](bs2_getcustomcardconfig)) and are read and written separately.
+
+:::info
+
+The device does not return key values. Even when the function succeeds, `serviceKey`, `groupKey`, `diversificationCode` and `liteMasterKey` are all filled with 0.
+
+:::
+
+:::caution
+
+Before calling, check `customSmartCardFelicaSupported` of [BS2DeviceCapabilities](device_api#bs2devicecapabilities) with [BS2_GetDeviceCapabilities](bs2_getdevicecapabilities).
+
+On a device that does not support custom FeliCa cards, the error code answered by the device is returned as is, and its value depends on the firmware. Decide by `customSmartCardFelicaSupported`, not by the return value.
+
+:::
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_GetCustomFelicaCardConfig(void* context, BS2_DEVICE_ID deviceId, BS2CustomFelicaCardConfig* config);
+```
+
+:::info
+
+[See BS2CustomFelicaCardConfig Structure](configuration_api#bs2customfelicacardconfig) 
+
+:::
+
+## Parameter
+
+- \[In\] `context` : Context
+
+- \[In\] `deviceId` : Device Identifier
+
+- \[Out\] `config` : Pointer to store the custom FeliCa card settings
+
+:::info
+
+`config` is a structure allocated by the caller. It is not an object allocated by the SDK, so do not call [BS2_ReleaseObject](bs2_releaseobject) on it.
+
+:::
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned. If there is an error, the corresponding error code will be returned.
+
+If `context` or `config` is `NULL`, `BS_SDK_ERROR_NULL_POINTER` will be returned.
+
+## Sample Code
+
+```cpp title='C++'
+BS2DeviceCapabilities capabilities = { 0, };
+BS2CustomFelicaCardConfig config;
+
+int sdkResult = BS2_GetDeviceCapabilities(context, deviceId, &capabilities);
+if (BS_SDK_SUCCESS != sdkResult)
+    return sdkResult;
+
+if (!capabilities.customSmartCardFelicaSupported)
+{
+    printf("Device does not support custom FeliCa card.\n");
+    return BS_SDK_ERROR_NOT_SUPPORTED;
+}
+
+memset(&config, 0x0, sizeof(config));
+sdkResult = BS2_GetCustomFelicaCardConfig(context, deviceId, &config);
+if (BS_SDK_SUCCESS != sdkResult)
+    return sdkResult;
+
+printf("systemCode : 0x%04X\n", config.systemCode);
+printf("blockList[0] : serviceCode 0x%04X, blockNum %u, data.skipByte %u, data.dataSize %u\n",
+    config.blockList[0].serviceCode, config.blockList[0].blockNum,
+    config.blockList[0].data.skipByte, config.blockList[0].data.dataSize);
+printf("areaCodeList[0] : 0x%04X\n", config.areaCodeList[0]);
+
+// The device does not return keys: serviceKey, groupKey, diversificationCode and liteMasterKey are always zero here.
+
+return sdkResult;
+```
+
+```csharp title='C#'
+BS2DeviceCapabilities capabilities;
+BS2ErrorCode result = (BS2ErrorCode)API.BS2_GetDeviceCapabilities(sdkContext, deviceID, out capabilities);
+if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+{
+    Console.WriteLine("Got error({0}).", result);
+    return;
+}
+
+if ((capabilities.functionSupported3 & (byte)BS2CapabilityFunctionSupport3.FUNCTION3_SUPPORT_CUSTOMSMARTCARDFELICA) == 0)
+{
+    Console.WriteLine("Device does not support custom FeliCa card.");
+    return;
+}
+
+BS2CustomFelicaCardConfig config;
+result = (BS2ErrorCode)API.BS2_GetCustomFelicaCardConfig(sdkContext, deviceID, out config);
+if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+{
+    Console.WriteLine("Got error({0}).", result);
+    return;
+}
+
+Console.WriteLine("systemCode : 0x{0:X4}", config.systemCode);
+Console.WriteLine("blockList[0] : serviceCode 0x{0:X4}, blockNum {1}, data.skipByte {2}, data.dataSize {3}",
+    config.blockList[0].serviceCode, config.blockList[0].blockNum,
+    config.blockList[0].data.skipByte, config.blockList[0].data.dataSize);
+Console.WriteLine("areaCodeList[0] : 0x{0:X4}", config.areaCodeList[0]);
+
+// The device does not return keys: serviceKey, groupKey, diversificationCode and liteMasterKey are always zero here.
+```
+
+## See Also
+
+[BS2_SetCustomFelicaCardConfig](bs2_setcustomfelicacardconfig)
+
+[BS2_GetDeviceCapabilities](bs2_getdevicecapabilities)
+
+[BS2_GetCustomCardConfig](bs2_getcustomcardconfig)

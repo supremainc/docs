@@ -35,15 +35,25 @@ export function loadTranslations(language) {
  * @returns {string} Document base path
  */
 export function getDocBasePath(language) {
+  const isSdk = isSdkMode();
   const supportedLanguages = ['ko', 'en', 'es', 'ja'];
   const lang = supportedLanguages.includes(language) ? language : 'ko';
   
-  // Korean uses 'docs', others use i18n structure
+  // Korean uses 'docs' ('developer' for SDK), others use i18n structure
   if (lang === 'ko') {
-    return path.join(ROOT_DIR, 'docs');
+    return path.join(ROOT_DIR, isSdk ? 'developer' : 'docs');
   }
   
-  return path.join(ROOT_DIR, 'i18n', lang, 'docusaurus-plugin-content-docs', 'current');
+  const pluginDir = isSdk ? 'docusaurus-plugin-content-docs-developer' : 'docusaurus-plugin-content-docs';
+  return path.join(ROOT_DIR, 'i18n', lang, pluginDir, 'current');
+}
+
+/**
+ * Whether to build developer (SDK) docs. Set by SDK=true in generatepdf.bat
+ * @returns {boolean}
+ */
+export function isSdkMode() {
+  return process.env.SDK?.trim().toLowerCase() === 'true';
 }
 
 export function getEmbeddedScript() {
