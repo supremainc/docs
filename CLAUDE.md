@@ -179,7 +179,6 @@ yarn build:preview
 
 - `yarn write-translations`: 번역 대상 문자열 추출
 - `yarn write-heading-ids`: 헤딩 ID 생성
-- `yarn build:postman`: Postman 컬렉션 생성
 - `yarn addcodesample`: 코드 샘플 자동 추가
 
 ### 번역/국제화
