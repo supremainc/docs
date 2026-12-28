@@ -269,3 +269,11 @@ Release<Separator/>TBD
    If you wrote an application after these examples, check it for the same code. `BS2_SetDeviceTime` takes UTC.
 
    - Refer to function [BS2_SetDeviceTime](../bs2_setdevicetime), [BS2_GetDeviceTime](../bs2_getdevicetime), [BS2_RemoveBlackList](../bs2_removeblacklist), [BS2_GetLog](../bs2_getlog), [BS2_SetBarcodeConfig](../bs2_setbarcodeconfig)
+
+1. Fixed the C# wrapper definition of `BS2LicenseBlob`, which stopped a 64-bit C# application in `BS2_EnableDeviceLicense` and `BS2_DisableDeviceLicense`.
+
+   The C# structure was declared with `Pack = 1`, so in a 64-bit process it was 24 bytes instead of the 32 bytes of the SDK structure. A 32-bit process was not affected. If your C# code copied this definition from `SFStruct.cs`, remove `Pack = 1` there as well.
+
+   - Refer to structure `BS2LicenseBlob` (C# wrapper, `SFStruct.cs`)
+
+   - Refer to function [BS2_EnableDeviceLicense](../bs2_enabledevicelicense), [BS2_DisableDeviceLicense](../bs2_disabledevicelicense)
