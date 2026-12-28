@@ -253,3 +253,19 @@
    예제 프로젝트는 `Example/cli/cpp/Lib/Window/lib/x86` 또는 `x64`의 `BS_SDK_V2.lib`를 링크하는데, 패키지에 이 폴더가 없었습니다. 이제 패키지에 이 폴더가 포함되며, 같은 패키지의 `Lib/Window/lib`와 동일한 파일이 들어 있습니다. DeviceAPI, UserAPI, GlobalFireAlarmZoneAPI 프로젝트의 x86 Release 구성에 빠져 있던 include 및 라이브러리 설정도 추가했습니다.
 
    빌드 과정에서 DLL은 복사되지 않습니다. 예제를 실행하기 전에 이 폴더의 DLL을 빌드된 실행 파일과 같은 폴더에 복사하십시오.
+
+1. C# 예제(BSDemo)의 결함 5건을 수정했습니다. SDK 함수는 변경되지 않았습니다.
+
+   - Set device time: PC의 현지 시각을 UTC로 바꾸지 않고 전송하여, 장치 시각이 PC의 UTC 오프셋만큼 빠르게 설정되던 문제를 수정했습니다. Get device time은 장치 시각을 UTC와 PC 현지 시각으로 함께 표시합니다.
+
+   - Remove blacklist: 선택한 카드를 요청의 잘못된 위치에 기록하여 다른 카드가 삭제되거나 예제가 종료될 수 있던 문제를 수정했습니다. 목록의 발급 횟수와 카드 ID 표시도 수정했습니다.
+
+   - Start Global APB zone by door open: ESC 입력 후 메뉴로 돌아오지 않고 핸들러가 해제되지 않던 문제를 수정했습니다.
+
+   - Synchronization between local and device log: 장치 로그 중 처음 1024건만 저장되던 문제를 수정했습니다.
+
+   - Set BarcodeConfig: XPass Q2에서 저장하지 않고 종료되던 문제를 수정했습니다.
+
+   이 예제를 참고하여 작성한 프로그램이 있다면 같은 코드가 있는지 확인하십시오. `BS2_SetDeviceTime`에는 UTC 시각을 전달해야 합니다.
+
+   - 함수 [BS2_SetDeviceTime](../bs2_setdevicetime), [BS2_GetDeviceTime](../bs2_getdevicetime), [BS2_RemoveBlackList](../bs2_removeblacklist), [BS2_GetLog](../bs2_getlog), [BS2_SetBarcodeConfig](../bs2_setbarcodeconfig) 참조

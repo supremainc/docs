@@ -253,3 +253,19 @@ Release<Separator/>TBD
    The example projects link `BS_SDK_V2.lib` from `Example/cli/cpp/Lib/Window/lib/x86` or `x64`, and the package did not contain that folder. The package now contains it, with the same files as `Lib/Window/lib` of the same package. The x86 Release configuration of the DeviceAPI, UserAPI and GlobalFireAlarmZoneAPI projects had no include and library settings; they were added.
 
    The build does not copy the DLLs. Before you run an example, copy the DLLs of that folder next to the built executable.
+
+1. Fixed five defects of the C# example (BSDemo). The SDK functions are not changed.
+
+   - Set device time: the example sent the local time of the computer instead of UTC, so the device clock was ahead by the UTC offset of the computer. Get device time now shows the device time as UTC and as the local time of the computer.
+
+   - Remove blacklist: the example wrote the selected cards to the wrong position of the request, so a different card could be removed or the example could stop. The issue count and the card ID in the list are also shown correctly now.
+
+   - Start Global APB zone by door open: the example did not return to the menu after ESC, and the handler stayed registered.
+
+   - Synchronization between local and device log: only the first 1024 logs of the device were stored.
+
+   - Set BarcodeConfig: the example ended without saving on XPass Q2.
+
+   If you wrote an application after these examples, check it for the same code. `BS2_SetDeviceTime` takes UTC.
+
+   - Refer to function [BS2_SetDeviceTime](../bs2_setdevicetime), [BS2_GetDeviceTime](../bs2_getdevicetime), [BS2_RemoveBlackList](../bs2_removeblacklist), [BS2_GetLog](../bs2_getlog), [BS2_SetBarcodeConfig](../bs2_setbarcodeconfig)
