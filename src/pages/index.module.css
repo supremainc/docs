@@ -293,7 +293,7 @@
 /* ---------- 3. 배너 ---------- */
 .banners {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -307,7 +307,8 @@
   overflow: hidden;
 }
 
-.bannerDirectory {
+.bannerDirectory,
+.bannerHowto {
   --banner-color: var(--sd-info);
   --banner-text: var(--sd-info-text);
   background: var(--sd-info-soft);
@@ -323,6 +324,7 @@
 
 .bannerText {
   flex: 1 1 auto;
+  align-self: stretch;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -356,7 +358,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 2px 0 0;
+  margin: 2px 0 8px;
   padding: 0;
   list-style: none;
 }
@@ -370,8 +372,9 @@
   color: var(--sd-text-2);
 }
 
+/* 카드마다 글 길이가 달라도 버튼 위치는 아래쪽에 맞춤 */
 .bannerBtn {
-  margin-top: 6px;
+  margin-top: auto;
   background: var(--banner-color);
   color: #ffffff;
 }
@@ -460,6 +463,82 @@
   margin-top: 4px;
 }
 
+.illusHowto {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+}
+
+.step {
+  position: relative;
+  display: block;
+  width: 172px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--sd-surface-raised);
+  border: 1px solid color-mix(in srgb, var(--banner-color) 18%, transparent);
+  box-shadow: var(--sd-shadow);
+}
+
+.step i {
+  position: absolute;
+  display: block;
+}
+
+.stepDot {
+  left: 10px;
+  top: 9px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--banner-color);
+  color: #ffffff;
+}
+
+.stepDot svg {
+  position: absolute;
+  inset: 4px;
+}
+
+.stepDotTodo {
+  background: transparent;
+  border: 2px solid color-mix(in srgb, var(--banner-color) 35%, transparent);
+}
+
+.stepLine {
+  left: 44px;
+  top: 12px;
+  width: 96px;
+  height: 5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--banner-color) 30%, transparent);
+}
+
+.stepLineShort {
+  top: 23px;
+  width: 62px;
+  background: color-mix(in srgb, var(--banner-color) 15%, transparent);
+}
+
+.stepActive {
+  left: 24px;
+  background: var(--banner-color);
+  border-color: transparent;
+}
+
+.stepActive .stepDot {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.stepActive .stepLine {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.stepActive .stepLineShort {
+  background: rgba(255, 255, 255, 0.5);
+}
+
 .sheet {
   position: absolute;
   width: 100px;
@@ -531,8 +610,13 @@
 }
 
 :global(html[data-theme='dark']) .illus .tileLine,
+:global(html[data-theme='dark']) .illus .stepLine,
 :global(html[data-theme='dark']) .illus .sheetFront i:not(.sheetHead) {
   background: rgba(255, 255, 255, 0.35);
+}
+
+:global(html[data-theme='dark']) .illus .stepDotTodo {
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
 /* ---------- 섹션 공통 ---------- */
@@ -745,6 +829,32 @@
 }
 
 /* ---------- 반응형 ---------- */
+/* 노트북 너비: 글이 카드 전체 너비를 쓰고 그림은 버튼 오른쪽 아래에 작게 표시 */
+@media (min-width: 1321px) and (max-width: 1700px) {
+  .banner {
+    padding: 20px 22px;
+  }
+  .banner .illus {
+    position: absolute;
+    right: 32px;
+    bottom: 32px;
+    zoom: 0.46;
+  }
+}
+
+/* 카드가 더 좁은 노트북에서는 버튼과 겹치지 않도록 그림을 숨김 */
+@media (min-width: 1321px) and (max-width: 1500px) {
+  .banner .illus {
+    display: none;
+  }
+}
+
+@media (max-width: 1320px) {
+  .banners {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 1400px) {
   .docGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -753,9 +863,6 @@
 
 @media (max-width: 1200px) {
   .heroRow {
-    grid-template-columns: 1fr;
-  }
-  .banners {
     grid-template-columns: 1fr;
   }
 }

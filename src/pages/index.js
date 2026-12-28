@@ -236,7 +236,7 @@ function PlatformSection() {
   );
 }
 
-/* ---------- 3. 제품 디렉터리 · Document Hub 배너 ---------- */
+/* ---------- 3. 제품 디렉터리 · 제품 활용 가이드 · Document Hub 배너 ---------- */
 function DirectoryIllustration() {
   return (
     <div className={clsx(styles.illus, styles.illusDirectory)} aria-hidden='true'>
@@ -245,6 +245,27 @@ function DirectoryIllustration() {
           <i className={styles.tileThumb} />
           <i className={styles.tileLine} />
           <i className={clsx(styles.tileLine, styles.tileLineShort)} />
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/* 순서대로 따라 하는 단계 목록 그림 */
+function HowtoIllustration() {
+  return (
+    <div className={clsx(styles.illus, styles.illusHowto)} aria-hidden='true'>
+      {['done', 'active', 'todo'].map((state) => (
+        <span key={state} className={clsx(styles.step, state === 'active' && styles.stepActive)}>
+          <i className={clsx(styles.stepDot, state === 'todo' && styles.stepDotTodo)}>
+            {state === 'done' && (
+              <svg width='14' height='14' viewBox='0 0 14 14' fill='none' stroke='currentColor' strokeWidth='2.4' strokeLinecap='round' strokeLinejoin='round'>
+                <path d='M2.5 7.5l3 3 6-7' />
+              </svg>
+            )}
+          </i>
+          <i className={styles.stepLine} />
+          <i className={clsx(styles.stepLine, styles.stepLineShort)} />
         </span>
       ))}
     </div>
@@ -280,6 +301,16 @@ function EntryBanners() {
           <Link className={styles.bannerBtn} to='/products'>{t('home.banner.directory.button', '제품 디렉터리 보기 →')}</Link>
         </div>
         <DirectoryIllustration />
+      </div>
+
+      <div className={clsx(styles.banner, styles.bannerHowto)}>
+        <div className={styles.bannerText}>
+          <p className={styles.bannerEyebrow}>{t('home.banner.howto.eyebrow', '제품 활용 가이드')}</p>
+          <Heading as='h2' className={styles.bannerTitle}>{t('home.banner.howto.title', '따라 하기 쉬운 단계별 안내')}</Heading>
+          <p className={styles.bannerDesc}>{t('home.banner.howto.desc', '장치와 소프트웨어를 실제 업무에 맞게 설정하고 활용하는 방법을 알아보세요.')}</p>
+          <Link className={styles.bannerBtn} to='/how-to/'>{t('home.banner.howto.button', '제품 활용 가이드 보기 →')}</Link>
+        </div>
+        <HowtoIllustration />
       </div>
 
       <div className={clsx(styles.banner, styles.bannerHub)}>
