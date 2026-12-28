@@ -316,7 +316,7 @@ function EntryBanners() {
       <div className={clsx(styles.banner, styles.bannerHub)}>
         <div className={styles.bannerText}>
           <p className={styles.bannerEyebrow}>Document Hub</p>
-          <Heading as='h2' className={styles.bannerTitle}>{t('home.banner.hub.title', '필요한 문서를 바로 다운로드')}</Heading>
+          <Heading as='h2' className={styles.bannerTitle}>{t('home.banner.hub.title', '제품 문서 자료실')}</Heading>
           <p className={styles.bannerDesc}>{t('home.banner.hub.desc', '원하는 제품 문서를 바로 내려받으세요.')}</p>
           <ul className={styles.docTypes}>
             <li>{t('home.banner.hub.type.manual', '매뉴얼')}</li>
