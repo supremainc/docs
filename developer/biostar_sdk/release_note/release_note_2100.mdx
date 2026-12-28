@@ -277,3 +277,11 @@
    - 구조체 `BS2LicenseBlob`(C# 래퍼, `SFStruct.cs`) 참조
 
    - 함수 [BS2_EnableDeviceLicense](../bs2_enabledevicelicense), [BS2_DisableDeviceLicense](../bs2_disabledevicelicense) 참조
+
+1. 목록을 반환하는 함수가, 반환할 항목이 없을 때 출력 포인터를 NULL로 설정하도록 수정했습니다.
+
+   장치에 항목이 없는 경우(예: 문이 없는 장치에서 `BS2_GetAllDoor` 호출) 함수는 성공과 개수 0을 반환했지만 출력 포인터는 호출 전 값 그대로 두었습니다. 포인터를 NULL로 초기화하지 않고 `BS2_ReleaseObject`에 전달한 프로그램은 종료될 수 있었습니다. `BS2_GetAllDoor`, `BS2_GetAllAccessGroup`, `BS2_GetAllBlackList`, `BS2_GetLog` 등 출력 포인터로 목록을 반환하는 모든 함수에 적용됩니다.
+
+   함수가 오류를 반환한 경우에는 출력 포인터가 변경되지 않습니다. 호출 전에 포인터를 NULL로 초기화하고, 성공한 경우에만 해제하십시오.
+
+   - 함수 [BS2_ReleaseObject](../bs2_releaseobject) 참조

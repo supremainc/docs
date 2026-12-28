@@ -277,3 +277,11 @@ Release<Separator/>TBD
    - Refer to structure `BS2LicenseBlob` (C# wrapper, `SFStruct.cs`)
 
    - Refer to function [BS2_EnableDeviceLicense](../bs2_enabledevicelicense), [BS2_DisableDeviceLicense](../bs2_disabledevicelicense)
+
+1. The functions that return a list now set the output pointer to NULL when there is nothing to return.
+
+   When a device had no item (for example `BS2_GetAllDoor` on a device without doors), the function returned success and a count of 0 but left the output pointer as the application had it. An application that had not set the pointer to NULL and passed it to `BS2_ReleaseObject` could stop. This applies to every function that returns a list through an output pointer, such as `BS2_GetAllDoor`, `BS2_GetAllAccessGroup`, `BS2_GetAllBlackList` and `BS2_GetLog`.
+
+   When a function returns an error, the output pointer is not changed. Set the pointer to NULL before the call and release it only after success.
+
+   - Refer to function [BS2_ReleaseObject](../bs2_releaseobject)
