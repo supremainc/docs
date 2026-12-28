@@ -359,7 +359,7 @@ function PopularDocs({ items }) {
       <div className={styles.sectionHead}>
         <div>
           <Heading as='h2' className={styles.sectionTitle}>{t('home.popular.title', '자주 찾는 문서')}</Heading>
-          <p className={styles.sectionDesc}>{t('home.popular.desc', '다른 사용자들이 많이 찾는 문서부터 살펴보세요.')}</p>
+          <p className={styles.sectionDesc}>{t('home.popular.desc', '다른 사용자들이 많이 찾는 문서를 살펴보세요.')}</p>
         </div>
       </div>
       <ol className={styles.docGrid}>

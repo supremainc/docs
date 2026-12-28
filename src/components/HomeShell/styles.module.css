@@ -51,6 +51,20 @@
   font-size: var(--sd-nav-font-size);
 }
 
+/* 모바일 메뉴 안에서는 메뉴 창 자체가 스크롤되므로 높이 제한을 풀고, 누르기 쉽게 간격을 넓힘 */
+.sidebarMobile {
+  position: static;
+  max-height: none;
+  overflow: visible;
+  padding: 8px 0 24px;
+}
+
+.sidebarMobile .navItem,
+.sidebarMobile .subToggle {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
 /* 메뉴가 화면보다 길어져도 상자가 눌리지 않고 스크롤되게 */
 .sidebar > * {
   flex-shrink: 0;

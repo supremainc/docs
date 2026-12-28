@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-table";
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
+import { HomeMobileMenu } from '@site/src/components/HomeShell';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import { translate } from '@docusaurus/Translate';
@@ -458,6 +459,7 @@ function DocHub({ data }) {
 export default function Main() {
   return (
     <Layout>
+      <HomeMobileMenu />
       <Head>
         <title>DocHub | Suprema Docs</title>
         <meta name="description" content="Access the latest product documentation, manuals, release notes, and quick guides for Suprema's range of products through DocHub." />

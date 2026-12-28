@@ -5,6 +5,8 @@ import ThemedImage from '@theme/ThemedImage';
 import { useLocation } from '@docusaurus/router';
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import { translate } from '@docusaurus/Translate';
+import { NavbarSecondaryMenuFiller } from '@docusaurus/theme-common';
+import { useNavbarMobileSidebar } from '@docusaurus/theme-common/internal';
 import { useProductCatalog, useDeviceCategories, useDocExists } from '@site/src/components/ProductCatalog';
 import styles from './styles.module.css';
 
@@ -205,7 +207,7 @@ function openOnly(state, key) {
   return next;
 }
 
-export function HomeSidebar() {
+export function HomeSidebar({ mobile = false }) {
   const nav = useHomeNav();
   const isActive = useIsActive();
   const [open, setOpen] = useState({});
@@ -249,7 +251,7 @@ export function HomeSidebar() {
   };
 
   return (
-    <nav ref={navRef} className={clsx(styles.sidebar, !animate && styles.noAnimate)} aria-label={translate({ id: 'homeNav.ariaLabel', message: '문서 메뉴' })}>
+    <nav ref={navRef} className={clsx(styles.sidebar, mobile && styles.sidebarMobile, !animate && styles.noAnimate)} aria-label={translate({ id: 'homeNav.ariaLabel', message: '문서 메뉴' })}>
       <div className={styles.homeGroup}>
         <div className={styles.groupTitle}>{translate({ id: 'homeNav.group.home', message: '홈' })}</div>
         {nav.home.map((item) =>
@@ -322,6 +324,27 @@ export function HomeSidebar() {
   );
 }
 
+/*
+ * 모바일: 상단 ☰ 버튼을 누르면 왼쪽 메뉴를 보여 줌 (문서 페이지의 모바일 메뉴와 같은 방식).
+ * '← 주 메뉴로 돌아가기'를 누르면 상단 메뉴(홈, 제품 디렉터리 등)가 나옵니다.
+ */
+function MobileMenu() {
+  const mobileSidebar = useNavbarMobileSidebar();
+  // 링크를 누르면 메뉴를 닫음 (펼치기 버튼은 그대로 둠)
+  const closeOnLink = (e) => {
+    if (e.target.closest('a')) mobileSidebar.toggle();
+  };
+  return (
+    <div onClick={closeOnLink}>
+      <HomeSidebar mobile />
+    </div>
+  );
+}
+
+export function HomeMobileMenu() {
+  return <NavbarSecondaryMenuFiller component={MobileMenu} props={{}} />;
+}
+
 /**
  * 홈·제품 디렉터리 공통 틀: 왼쪽 메뉴 + 본문
  * 색상 값(라이트/다크)은 src/css/custom.scss의 --sd-* 에 있습니다.
@@ -329,6 +352,7 @@ export function HomeSidebar() {
 export default function HomeShell({ children, className }) {
   return (
     <div className={clsx(styles.root, className)}>
+      <HomeMobileMenu />
       <div className={styles.shell}>
         <aside className={styles.aside}>
           <HomeSidebar />
