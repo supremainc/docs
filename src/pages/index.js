@@ -305,10 +305,10 @@ function EntryBanners() {
 
       <div className={clsx(styles.banner, styles.bannerHowto)}>
         <div className={styles.bannerText}>
-          <p className={styles.bannerEyebrow}>{t('home.banner.howto.eyebrow', '제품 활용 가이드')}</p>
+          <p className={styles.bannerEyebrow}>{t('home.banner.howto.eyebrow', 'How-to Articles')}</p>
           <Heading as='h2' className={styles.bannerTitle}>{t('home.banner.howto.title', '따라 하기 쉬운 단계별 안내')}</Heading>
-          <p className={styles.bannerDesc}>{t('home.banner.howto.desc', '장치와 소프트웨어를 실제 업무에 맞게 설정하고 활용하는 방법을 알아보세요.')}</p>
-          <Link className={styles.bannerBtn} to='/how-to/'>{t('home.banner.howto.button', '제품 활용 가이드 보기 →')}</Link>
+          <p className={styles.bannerDesc}>{t('home.banner.howto.desc', '사용자 중심의 제품 활용 가이드나 기술 문서를 확인해보세요.')}</p>
+          <Link className={styles.bannerBtn} to='/how-to/'>{t('home.banner.howto.button', 'How-to Articles 보기 →')}</Link>
         </div>
         <HowtoIllustration />
       </div>
@@ -317,12 +317,12 @@ function EntryBanners() {
         <div className={styles.bannerText}>
           <p className={styles.bannerEyebrow}>Document Hub</p>
           <Heading as='h2' className={styles.bannerTitle}>{t('home.banner.hub.title', '필요한 문서를 바로 다운로드')}</Heading>
-          <p className={styles.bannerDesc}>{t('home.banner.hub.desc', '슈프리마 제품의 문서 파일을 종류별로 골라 바로 내려받으세요.')}</p>
+          <p className={styles.bannerDesc}>{t('home.banner.hub.desc', '원하는 제품 문서를 바로 내려받으세요.')}</p>
           <ul className={styles.docTypes}>
             <li>{t('home.banner.hub.type.manual', '매뉴얼')}</li>
             <li>{t('home.banner.hub.type.releaseNote', '릴리스 노트')}</li>
             <li>{t('home.banner.hub.type.drilling', '드릴링 템플릿')}</li>
-            <li>{t('home.banner.hub.type.ae', 'A&E 사양서')}</li>
+            <li>{t('home.banner.hub.type.ae', 'A&E')}</li>
           </ul>
           <Link className={styles.bannerBtn} to='/dochub'>{t('home.banner.hub.button', 'Document Hub 바로 가기 →')}</Link>
         </div>

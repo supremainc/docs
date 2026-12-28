@@ -92,7 +92,7 @@ function useHomeNav() {
         { label: t('homeNav.directory', '제품 디렉터리'), to: '/products', icon: 'grid' },
         { label: t('homeNav.compares', '제품 기능 및 사양 비교'), to: '/reference/compares/', icon: 'compare' },
         {
-          label: t('homeNav.howto', '제품 활용 가이드'),
+          label: t('homeNav.howto', 'How-to Articles'),
           to: '/how-to/',
           icon: 'book',
           // 펼치면 보이는 하위 문서 (onlyIfDoc: 문서가 있을 때만 표시)

@@ -26,7 +26,7 @@ function backLinkFor(name, first) {
   if (!first || first.className !== 'p-title') return null;
   // 화면에 그릴 때 사이드바 항목은 문서 ID 대신 주소(href)를 가짐
   if (/\/how-to\/[^/]+/.test(first.href || '')) {
-    return { label: translate({ id: 'homeNav.howto', message: '제품 활용 가이드' }), href: '/how-to/', className: 'sidebar-back-link sidebar-back-howto' };
+    return { label: translate({ id: 'homeNav.howto', message: 'How-to Articles' }), href: '/how-to/', className: 'sidebar-back-link sidebar-back-howto' };
   }
   return { label: translate({ id: 'homeNav.directory', message: '제품 디렉터리' }), href: '/products', className: 'sidebar-back-link sidebar-directory-link' };
 }

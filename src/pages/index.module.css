@@ -243,6 +243,10 @@
 
 .btnPrimary,
 .btnSecondary,
+.bannerText > :nth-last-child(2) {
+  margin-bottom: 6px;
+}
+
 .bannerBtn {
   display: inline-flex;
   align-items: center;
@@ -302,7 +306,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 22px 26px;
+  padding: 18px 24px;
   border-radius: 12px;
   overflow: hidden;
 }
@@ -329,7 +333,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: 6px;
 }
 
 .bannerEyebrow {
@@ -350,25 +354,27 @@
 .bannerDesc {
   margin: 0;
   font-size: 14px;
-  line-height: 1.65;
+  line-height: 1.55;
   color: var(--sd-text-3);
 }
 
 .docTypes {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 2px 0 8px;
+  gap: 4px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .docTypes li {
-  padding: 1px 10px;
+  padding: 0 6px;
   border: 1px solid var(--sd-border-strong);
   border-radius: 999px;
   background: var(--sd-bg);
-  font-size: 12px;
+  font-size: 11px;
+  line-height: 18px;
+  white-space: nowrap;
   color: var(--sd-text-2);
 }
 
@@ -537,6 +543,12 @@
 
 .stepActive .stepLineShort {
   background: rgba(255, 255, 255, 0.5);
+}
+
+/* 그림 양옆의 빈 공간을 줄여 분류 태그가 한 줄에 들어가게 함 */
+.illusHub {
+  margin-left: -40px;
+  margin-right: -14px;
 }
 
 .sheet {
@@ -832,18 +844,19 @@
 /* 노트북 너비: 글이 카드 전체 너비를 쓰고 그림은 버튼 오른쪽 아래에 작게 표시 */
 @media (min-width: 1321px) and (max-width: 1700px) {
   .banner {
-    padding: 20px 22px;
+    padding: 18px 22px;
   }
   .banner .illus {
     position: absolute;
-    right: 32px;
-    bottom: 32px;
-    zoom: 0.46;
+    right: 44px;
+    bottom: 38px;
+    margin: 0;
+    zoom: 0.34;
   }
 }
 
 /* 카드가 더 좁은 노트북에서는 버튼과 겹치지 않도록 그림을 숨김 */
-@media (min-width: 1321px) and (max-width: 1500px) {
+@media (min-width: 1321px) and (max-width: 1400px) {
   .banner .illus {
     display: none;
   }
