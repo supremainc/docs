@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import ThemedImage from '@theme/ThemedImage';
@@ -189,6 +189,22 @@ function Collapse({ open, children }) {
 
 const OPEN_STATE_KEY = 'suprema-docs-home-nav-open';
 
+/*
+ * 메뉴는 같은 단계에서 하나만 펼쳐집니다.
+ * - 1단계: 제품 활용 가이드(home.…), 플랫폼, 장치, 인테그레이션 등
+ * - 2단계: 장치 안의 분류(device.…)
+ */
+const levelOf = (key) => (key.startsWith('home.') || !key.includes('.') ? 'top' : key.split('.')[0]);
+
+function openOnly(state, key) {
+  const next = {};
+  Object.keys(state).forEach((k) => {
+    if (state[k] && levelOf(k) !== levelOf(key)) next[k] = true;
+  });
+  next[key] = true;
+  return next;
+}
+
 export function HomeSidebar() {
   const nav = useHomeNav();
   const isActive = useIsActive();
@@ -200,7 +216,9 @@ export function HomeSidebar() {
   useEffect(() => {
     try {
       const saved = JSON.parse(window.sessionStorage.getItem(OPEN_STATE_KEY) || '{}');
-      if (saved && typeof saved === 'object') setOpen(saved);
+      if (saved && typeof saved === 'object') {
+        setOpen(Object.keys(saved).filter((k) => saved[k]).reduce(openOnly, {}));
+      }
     } catch {
       // 저장소를 쓸 수 없는 환경에서는 모두 닫힌 상태로 시작
     }
@@ -208,9 +226,19 @@ export function HomeSidebar() {
     return () => window.cancelAnimationFrame(id);
   }, []);
 
-  const toggle = (key) =>
+  const navRef = useRef(null);
+
+  const toggle = (key, event) => {
+    const button = event.currentTarget;
+    // 위쪽 메뉴가 닫히면서 방금 누른 메뉴가 화면 밖으로 밀려나면 다시 보이게 스크롤
+    window.setTimeout(() => {
+      const nav = navRef.current;
+      if (!nav) return;
+      const offset = button.getBoundingClientRect().top - nav.getBoundingClientRect().top;
+      if (offset < 0) nav.scrollTop += offset - 12;
+    }, 280);
     setOpen((s) => {
-      const next = { ...s, [key]: !s[key] };
+      const next = s[key] ? { ...s, [key]: false } : openOnly(s, key);
       try {
         window.sessionStorage.setItem(OPEN_STATE_KEY, JSON.stringify(next));
       } catch {
@@ -218,9 +246,10 @@ export function HomeSidebar() {
       }
       return next;
     });
+  };
 
   return (
-    <nav className={clsx(styles.sidebar, !animate && styles.noAnimate)} aria-label={translate({ id: 'homeNav.ariaLabel', message: '문서 메뉴' })}>
+    <nav ref={navRef} className={clsx(styles.sidebar, !animate && styles.noAnimate)} aria-label={translate({ id: 'homeNav.ariaLabel', message: '문서 메뉴' })}>
       <div className={styles.homeGroup}>
         <div className={styles.groupTitle}>{translate({ id: 'homeNav.group.home', message: '홈' })}</div>
         {nav.home.map((item) =>
@@ -236,7 +265,7 @@ export function HomeSidebar() {
                     { id: 'homeNav.expand', message: '{label} 하위 메뉴 펼치기' },
                     { label: item.label },
                   )}
-                  onClick={() => toggle(`home.${item.to}`)}
+                  onClick={(e) => toggle(`home.${item.to}`, e)}
                 >
                   <Icon name='chevronRight' size={14} className={clsx(styles.chevron, open[`home.${item.to}`] && styles.chevronOpen)} />
                 </button>
@@ -262,7 +291,7 @@ export function HomeSidebar() {
         const isOpen = !!open[group.key];
         return (
           <div key={group.key} className={styles.group}>
-            <Toggle label={group.label} count={count} open={isOpen} onClick={() => toggle(group.key)} />
+            <Toggle label={group.label} count={count} open={isOpen} onClick={(e) => toggle(group.key, e)} />
             <Collapse open={isOpen}>
               <div className={styles.groupBody}>
                 {group.items && group.items.map((item) => (
@@ -273,7 +302,7 @@ export function HomeSidebar() {
                   const subOpen = !!open[subKey];
                   return (
                     <div key={cat.key}>
-                      <Toggle variant='sub' label={cat.label} count={cat.items.length} open={subOpen} onClick={() => toggle(subKey)} />
+                      <Toggle variant='sub' label={cat.label} count={cat.items.length} open={subOpen} onClick={(e) => toggle(subKey, e)} />
                       <Collapse open={subOpen}>
                         <div className={styles.subBody}>
                           {cat.items.map((item) => (
@@ -295,7 +324,7 @@ export function HomeSidebar() {
 
 /**
  * 홈·제품 디렉터리 공통 틀: 왼쪽 메뉴 + 본문
- * styles.root에 새 디자인의 색상 값(라이트/다크)이 정의되어 있습니다.
+ * 색상 값(라이트/다크)은 src/css/custom.scss의 --sd-* 에 있습니다.
  */
 export default function HomeShell({ children, className }) {
   return (

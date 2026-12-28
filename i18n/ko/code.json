@@ -1279,5 +1279,347 @@
   },
   "component.DocbreadcrumOption.download": {
     "message": "다운로드"
+  },
+  "home.hero.title": {
+    "message": "어떤 문서를 찾고 계신가요?"
+  },
+  "home.hero.lead1": {
+    "message": "플랫폼, 장치, 인테그레이션, API·SDK 문서를 한곳에서 찾아보세요."
+  },
+  "home.hero.lead2": {
+    "message": "설치부터 연동까지, 하려는 작업에 맞는 문서를 바로 찾을 수 있습니다."
+  },
+  "home.hero.searchPlaceholder": {
+    "message": "제품명이나 키워드로 문서 검색"
+  },
+  "home.platform.tab.onprem": {
+    "message": "온프레미스 · BioStar X"
+  },
+  "home.platform.tab.cloud": {
+    "message": "클라우드 · BioStar Air"
+  },
+  "home.platform.x.feature1": {
+    "message": "하나의 화면에서 통합 관제 및 대응"
+  },
+  "home.platform.x.feature2": {
+    "message": "확장될수록, 더 강력해지는 인프라"
+  },
+  "home.platform.x.feature3": {
+    "message": "제약 없는 통합과 연결"
+  },
+  "home.platform.x.link.install": {
+    "message": "설치 가이드"
+  },
+  "home.platform.x.link.requirements": {
+    "message": "시스템 요구사항"
+  },
+  "home.platform.x.link.license": {
+    "message": "라이선스 계산기"
+  },
+  "home.platform.x.link.addDevice": {
+    "message": "장치 추가하기"
+  },
+  "home.platform.x.link.users": {
+    "message": "사용자 관리"
+  },
+  "home.platform.x.primary": {
+    "message": "BioStar X 문서 보기 →"
+  },
+  "home.platform.air.eyebrow": {
+    "message": "Zero on-prem."
+  },
+  "home.platform.air.feature1": {
+    "message": "서버 없이 클라우드로 운영"
+  },
+  "home.platform.air.feature2": {
+    "message": "어디서나 장치와 권한을 원격 관리"
+  },
+  "home.platform.air.feature3": {
+    "message": "모바일 앱으로 관리하고 출입하기"
+  },
+  "home.platform.air.link.start": {
+    "message": "시작하기"
+  },
+  "home.platform.air.link.hardware": {
+    "message": "하드웨어 설치하기"
+  },
+  "home.platform.air.link.addDevice": {
+    "message": "장치 등록하기"
+  },
+  "home.platform.air.link.access": {
+    "message": "출입 권한 설정"
+  },
+  "home.platform.air.primary": {
+    "message": "BioStar Air 문서 보기 →"
+  },
+  "home.platform.ariaLabel": {
+    "message": "플랫폼 소개"
+  },
+  "home.platform.quickLabel": {
+    "message": "문서 바로가기"
+  },
+  "home.banner.directory.eyebrow": {
+    "message": "제품 디렉터리"
+  },
+  "home.banner.directory.title": {
+    "message": "모든 장치 문서를 한곳에서"
+  },
+  "home.banner.directory.desc": {
+    "message": "AI 카메라부터 컨트롤러까지, 모든 장치 문서를 분류와 인증 방식별로 찾아보세요."
+  },
+  "home.banner.directory.button": {
+    "message": "제품 디렉터리 보기 →"
+  },
+  "home.banner.hub.title": {
+    "message": "필요한 문서를 바로 다운로드"
+  },
+  "home.banner.hub.desc": {
+    "message": "슈프리마 제품의 문서 파일을 종류별로 골라 바로 내려받으세요."
+  },
+  "home.banner.hub.type.manual": {
+    "message": "매뉴얼"
+  },
+  "home.banner.hub.type.releaseNote": {
+    "message": "릴리스 노트"
+  },
+  "home.banner.hub.type.drilling": {
+    "message": "드릴링 템플릿"
+  },
+  "home.banner.hub.type.ae": {
+    "message": "A&E 사양서"
+  },
+  "home.banner.hub.button": {
+    "message": "Document Hub 바로 가기 →"
+  },
+  "home.news.title": {
+    "message": "새 소식"
+  },
+  "home.news.desc": {
+    "message": "최근 추가되거나 변경된 제품 문서를 확인하세요."
+  },
+  "home.news.more": {
+    "message": "업데이트 내역 전체 보기 →"
+  },
+  "home.popular.title": {
+    "message": "자주 찾는 문서"
+  },
+  "home.popular.desc": {
+    "message": "다른 사용자들이 많이 찾는 문서부터 살펴보세요."
+  },
+  "home.popular.type.install": {
+    "message": "설치 가이드"
+  },
+  "home.popular.type.guide": {
+    "message": "사용자 가이드"
+  },
+  "home.popular.type.spec": {
+    "message": "제품 사양"
+  },
+  "home.popular.type.release": {
+    "message": "릴리스 노트"
+  },
+  "home.popular.type.api": {
+    "message": "API 문서"
+  },
+  "home.popular.type.howto": {
+    "message": "활용 가이드"
+  },
+  "home.popular.type.reference": {
+    "message": "참고 문서"
+  },
+  "home.ai.title": {
+    "message": "AI 어시스턴트와 함께 보기"
+  },
+  "home.ai.copied": {
+    "message": "복사됨"
+  },
+  "homeNav.ariaLabel": {
+    "message": "문서 메뉴"
+  },
+  "homeNav.group.home": {
+    "message": "홈"
+  },
+  "homeNav.directory": {
+    "message": "제품 디렉터리"
+  },
+  "homeNav.compares": {
+    "message": "제품 기능 및 사양 비교"
+  },
+  "homeNav.howto": {
+    "message": "제품 활용 가이드"
+  },
+  "homeNav.changelog": {
+    "message": "업데이트 내역"
+  },
+  "homeNav.glossary": {
+    "message": "용어집"
+  },
+  "homeNav.group.platform": {
+    "message": "플랫폼"
+  },
+  "homeNav.group.device": {
+    "message": "장치"
+  },
+  "homeNav.group.integration": {
+    "message": "인테그레이션"
+  },
+  "homeNav.group.developer": {
+    "message": "개발자 센터"
+  },
+  "homeNav.group.apps": {
+    "message": "앱·도구"
+  },
+  "catalog.category.platform": {
+    "message": "플랫폼"
+  },
+  "catalog.category.aiCamera": {
+    "message": "AI 카메라"
+  },
+  "catalog.category.biometric": {
+    "message": "바이오인식"
+  },
+  "catalog.category.rfMobile": {
+    "message": "RF·모바일"
+  },
+  "catalog.category.controller": {
+    "message": "지능형 컨트롤러"
+  },
+  "catalog.category.peripheral": {
+    "message": "주변 장치"
+  },
+  "catalog.platform.biostarx.desc": {
+    "message": "영상 관제(VMS)와 생체인식 출입통제를 통합한 보안 플랫폼"
+  },
+  "catalog.platform.biostarxmobile.desc": {
+    "message": "BioStar X를 모바일에서 관리하는 앱"
+  },
+  "catalog.platform.biostarair.desc": {
+    "message": "바이오메트릭 장치를 클라우드와 연결하는 출입 통제 솔루션"
+  },
+  "catalog.platform.clue.desc": {
+    "message": "클라우드 출입인증 매니지드 서비스"
+  },
+  "catalog.device.vionyxwebserver.desc": {
+    "message": "ViOnyx 카메라에 내장된 웹 기반 관리 서버"
+  },
+  "externalLinks.BioentryR2.desc": {
+    "message": "콤팩트 지문인식 리더"
+  },
+  "externalLinks.XPassD2.desc": {
+    "message": "옥외형 콤팩트 RFID 리더"
+  },
+  "directory.breadcrumb.aria": {
+    "message": "현재 위치"
+  },
+  "directory.lead": {
+    "message": "슈프리마 플랫폼과 장치 문서를 한곳에서 찾아보세요. 분류와 인증 방식으로 필터링하여 볼 수 있습니다."
+  },
+  "directory.search.placeholder": {
+    "message": "제품 이름으로 찾기"
+  },
+  "directory.total": {
+    "message": "{count}개 제품"
+  },
+  "directory.sort.aria": {
+    "message": "정렬"
+  },
+  "directory.sort.default": {
+    "message": "기본순"
+  },
+  "directory.sort.name": {
+    "message": "이름순"
+  },
+  "directory.filters.aria": {
+    "message": "필터"
+  },
+  "directory.filters.category": {
+    "message": "분류"
+  },
+  "directory.filters.auth": {
+    "message": "인증 방식"
+  },
+  "directory.filters.reset": {
+    "message": "필터 초기화"
+  },
+  "directory.auth.face": {
+    "message": "얼굴"
+  },
+  "directory.auth.fingerprint": {
+    "message": "지문"
+  },
+  "directory.auth.qr": {
+    "message": "QR/바코드"
+  },
+  "directory.card.link": {
+    "message": "문서 보기 →"
+  },
+  "directory.empty": {
+    "message": "조건에 맞는 제품이 없습니다. 필터를 바꿔 보세요."
+  },
+  "catalog.integration.genetec.desc": {
+    "message": "Genetec Security Center와 슈프리마 장치를 연동하는 가이드"
+  },
+  "catalog.integration.gallagher.desc": {
+    "message": "Gallagher Command Centre와 슈프리마 장치를 연동하는 가이드"
+  },
+  "catalog.integration.ccure.desc2": {
+    "message": "C•CURE 9000과 슈프리마 장치를 연동하는 두 가지 방법(C•CURE Middleware, Suprema Device Hub) 안내"
+  },
+  "catalog.integration.milestone.desc": {
+    "message": "Milestone XProtect와 BioStar X를 연동하는 가이드"
+  },
+  "catalog.developer.bsxapi.desc": {
+    "message": "BioStar X를 외부 시스템과 연동하는 API"
+  },
+  "catalog.developer.clueapi.desc": {
+    "message": "CLUe를 외부 시스템과 연동하는 API"
+  },
+  "catalog.developer.vionyxapi.desc": {
+    "message": "ViOnyx 카메라를 외부 시스템과 연동하는 API"
+  },
+  "catalog.developer.devicesdk.desc": {
+    "message": "슈프리마 장치를 직접 제어하는 애플리케이션을 만드는 개발 키트"
+  },
+  "catalog.developer.gsdk.desc": {
+    "message": "gRPC 기반으로 슈프리마 장치를 제어하는 게이트웨이 SDK"
+  },
+  "catalog.developer.bs2api.desc": {
+    "message": "BioStar 2를 외부 시스템과 연동하는 API"
+  },
+  "catalog.developer.airdev.desc": {
+    "message": "BioStar Air를 외부 시스템과 연동하는 API"
+  },
+  "catalog.apps.devicemanager.desc": {
+    "message": "BLE로 XPass D2, XPass 2, BioEntry W3, XPass Q2를 설정하는 모바일 앱"
+  },
+  "catalog.apps.cssetupmanager.desc": {
+    "message": "현장에서 CoreStation의 네트워크와 배선 상태를 확인하는 웹 서버"
+  },
+  "directory.card.linkExternal": {
+    "message": "사이트 열기 ↗"
+  },
+  "home.popular.badge": {
+    "message": "{product} {type}"
+  },
+  "catalog.platform.biostar2.desc": {
+    "message": "BioStar 2 시스템 구성과 기능별 설정 방법 안내"
+  },
+  "homeNav.howto.hardening": {
+    "message": "BioStar X 보안 강화"
+  },
+  "homeNav.howto.bs2": {
+    "message": "BioStar 2 시스템 구성"
+  },
+  "homeNav.expand": {
+    "message": "{label} 하위 메뉴 펼치기"
+  },
+  "home.ai.prompt": {
+    "message": "다음 문서를 참고해서 슈프리마 제품에 대한 내 질문에 답해 줘: {url}"
+  },
+  "home.ai.desc2": {
+    "message": "슈프리마 문서를 기준으로 답하도록 AI 어시스턴트를 바로 열 수 있습니다."
+  },
+  "home.ai.copyAddress": {
+    "message": "다른 AI 도구용 주소(llms.txt) 복사"
   }
 }

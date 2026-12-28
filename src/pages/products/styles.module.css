@@ -1,7 +1,8 @@
-/* 제품 디렉터리. 색상 값(--sd-*)은 src/components/HomeShell/styles.module.css에 정의되어 있습니다. */
+/* 제품 디렉터리. 색상 값(--sd-*)은 src/css/custom.scss에 정의되어 있습니다. */
 
 .page {
-  max-width: 1488px;
+  max-width: 1440px;
+  margin-inline: auto; /* 넓은 화면에서 가운데 배치 */
 }
 
 .breadcrumb {

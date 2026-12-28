@@ -1,9 +1,10 @@
-/* 홈 화면. 색상 값(--sd-*)은 src/components/HomeShell/styles.module.css에 정의되어 있습니다.
+/* 홈 화면. 색상 값(--sd-*)은 src/css/custom.scss에 정의되어 있습니다.
  * 크기 기준: FHD(1920×1080) 브라우저 한 화면에 제목·검색, 플랫폼 카드, 두 배너가 모두 보이도록 조정했습니다.
  */
 
 .page {
   max-width: 1440px;
+  margin-inline: auto; /* QHD처럼 넓은 화면에서 가운데 배치 */
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -27,7 +28,7 @@
 
 .heroLead {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.6;
   color: var(--sd-text-3);
 }
@@ -164,7 +165,7 @@
 
 .platformDesc {
   margin: 0 0 16px;
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.7;
   color: var(--sd-text-3);
   display: -webkit-box;
@@ -346,7 +347,7 @@
 
 .bannerDesc {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.65;
   color: var(--sd-text-3);
 }
@@ -523,6 +524,17 @@
   box-shadow: var(--sd-shadow);
 }
 
+/* 다크 모드에서 배너 일러스트가 배경에 묻히지 않도록 밝게 */
+:global(html[data-theme='dark']) .illus {
+  --sd-surface-raised: #4a5160;
+  --sd-accent-badge: #7a3448;
+}
+
+:global(html[data-theme='dark']) .illus .tileLine,
+:global(html[data-theme='dark']) .illus .sheetFront i:not(.sheetHead) {
+  background: rgba(255, 255, 255, 0.35);
+}
+
 /* ---------- 섹션 공통 ---------- */
 .section {
   display: flex;
@@ -546,7 +558,7 @@
 
 .sectionDesc {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--sd-text-3);
 }
 
@@ -557,14 +569,24 @@
   color: var(--sd-accent-text);
 }
 
-/* ---------- 4. 새 소식 ---------- */
-.newsGrid {
+/* ---------- 4·5. 새 소식, 자주 찾는 문서: 같은 모양의 문서 카드 ---------- */
+.docGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.newsCard {
+.docGrid > li {
+  display: flex;
+  min-width: 0;
+}
+
+.docCard {
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -576,128 +598,48 @@
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-.newsCard:hover {
+.docCard:hover {
   border-color: var(--sd-border-hover);
   box-shadow: var(--sd-shadow);
   text-decoration: none;
 }
 
-.newsMeta {
-  font-size: 12px;
+/* 첫 줄: 날짜 또는 순위 + 제품명 */
+.docMeta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--sd-text-3);
 }
 
-.newsProduct {
+.docLead {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.docLabel {
+  min-width: 0;
+  font-weight: 600;
   color: var(--sd-info-text);
 }
 
-.newsTitle {
-  font-size: 14.5px;
+.docTitle {
+  font-size: 15px;
   font-weight: 700;
-  color: var(--sd-accent-text);
+  line-height: 1.5;
+  color: var(--sd-text);
 }
 
-.newsSummary {
-  font-size: 13px;
+.docSummary {
+  font-size: 14px;
   line-height: 1.55;
   color: var(--sd-text-3);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-
-/* ---------- 5. 자주 찾는 문서 ---------- */
-.popularGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.popularGrid li {
-  display: flex;
-}
-
-.popularCard {
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 16px;
-  border: 1px solid var(--sd-border);
-  border-radius: 10px;
-  background: var(--sd-bg);
-  text-decoration: none;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.popularCard:hover {
-  border-color: var(--sd-border-hover);
-  box-shadow: var(--sd-shadow);
-  text-decoration: none;
-}
-
-.popularHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-
-.rank {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: var(--sd-accent-badge);
-  color: var(--sd-accent-text);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.rankTop {
-  background: var(--sd-accent);
-  color: #ffffff;
-}
-
-.docType {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: var(--sd-info-soft);
-  color: var(--sd-info-text);
-  font-size: 11.5px;
-  font-weight: 500;
-}
-
-.popularTitle {
-  margin-bottom: 12px; /* 제목과 링크 사이 최소 간격 */
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--sd-text);
-}
-
-.popularLink {
-  margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px solid var(--sd-border);
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--sd-accent-text);
-}
-
-.popularCard:hover .popularLink {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 /* ---------- 1-1. AI 어시스턴트 카드 (제목 오른쪽) ---------- */
@@ -804,8 +746,7 @@
 
 /* ---------- 반응형 ---------- */
 @media (max-width: 1400px) {
-  .newsGrid,
-  .popularGrid {
+  .docGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -846,8 +787,7 @@
   .illus {
     display: none;
   }
-  .newsGrid,
-  .popularGrid {
+  .docGrid {
     grid-template-columns: 1fr;
   }
   .segment {

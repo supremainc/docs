@@ -301,6 +301,20 @@ function EntryBanners() {
   );
 }
 
+/* ---------- 새 소식·자주 찾는 문서 공통 카드: 첫 줄(날짜 또는 순위 + 제품명) → 제목 → 설명 ---------- */
+function DocCard({ to, lead, label, title, summary }) {
+  return (
+    <Link className={styles.docCard} to={to}>
+      <span className={styles.docMeta}>
+        <span className={styles.docLead}>{lead}</span>
+        {label && <span className={styles.docLabel}>{label}</span>}
+      </span>
+      <span className={styles.docTitle}>{title}</span>
+      {summary && <span className={styles.docSummary}>{summary}</span>}
+    </Link>
+  );
+}
+
 /* ---------- 4. 새 소식 (업데이트 내역에서 자동) ---------- */
 function News({ items }) {
   if (!items || items.length === 0) return null;
@@ -309,21 +323,17 @@ function News({ items }) {
       <div className={styles.sectionHead}>
         <div>
           <Heading as='h2' className={styles.sectionTitle}>{t('home.news.title', '새 소식')}</Heading>
-          <p className={styles.sectionDesc}>{t('home.news.desc', '매달 업데이트 내역에서 최신 항목을 자동으로 가져옵니다.')}</p>
+          <p className={styles.sectionDesc}>{t('home.news.desc', '최근 추가되거나 변경된 제품 문서를 확인하세요.')}</p>
         </div>
         <Link className={styles.sectionMore} to='/changelog'>{t('home.news.more', '업데이트 내역 전체 보기 →')}</Link>
       </div>
-      <div className={styles.newsGrid}>
+      <ul className={styles.docGrid}>
         {items.map((n) => (
-          <Link key={`${n.product}-${n.href}`} className={styles.newsCard} to={n.href}>
-            <span className={styles.newsMeta}>
-              {n.date} · <span className={styles.newsProduct}>{n.product}</span>
-            </span>
-            <span className={styles.newsTitle}>{n.title}</span>
-            {n.summary && <span className={styles.newsSummary}>{n.summary}</span>}
-          </Link>
+          <li key={`${n.product}-${n.href}`}>
+            <DocCard to={n.href} lead={n.date} label={n.product} title={n.title} summary={n.summary} />
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
@@ -349,26 +359,22 @@ function PopularDocs({ items }) {
       <div className={styles.sectionHead}>
         <div>
           <Heading as='h2' className={styles.sectionTitle}>{t('home.popular.title', '자주 찾는 문서')}</Heading>
-          <p className={styles.sectionDesc}>{t('home.popular.desc', '최근 3개월 동안 가장 많이 본 문서입니다. 분기마다 갱신합니다.')}</p>
+          <p className={styles.sectionDesc}>{t('home.popular.desc', '다른 사용자들이 많이 찾는 문서부터 살펴보세요.')}</p>
         </div>
       </div>
-      <ol className={styles.popularGrid}>
+      <ol className={styles.docGrid}>
         {items.map((d, i) => (
           <li key={d.path}>
-            <Link className={styles.popularCard} to={d.path}>
-              <span className={styles.popularHead}>
-                <span className={clsx(styles.rank, i < 3 && styles.rankTop)}>{String(i + 1).padStart(2, '0')}</span>
-                {typeLabels[d.type] && (
-                  <span className={styles.docType}>
-                    {d.product
-                      ? translate({ id: 'home.popular.badge', message: '{product} {type}' }, { product: d.product, type: typeLabels[d.type] })
-                      : typeLabels[d.type]}
-                  </span>
-                )}
-              </span>
-              <span className={styles.popularTitle}>{d.title}</span>
-              <span className={styles.popularLink}>{t('home.popular.link', '문서 보기 →')}</span>
-            </Link>
+            <DocCard
+              to={d.path}
+              lead={String(i + 1).padStart(2, '0')}
+              label={
+                d.product && typeLabels[d.type]
+                  ? translate({ id: 'home.popular.badge', message: '{product} {type}' }, { product: d.product, type: typeLabels[d.type] })
+                  : d.product || typeLabels[d.type]
+              }
+              title={d.title}
+            />
           </li>
         ))}
       </ol>
