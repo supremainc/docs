@@ -4,7 +4,9 @@
   "private": true,
   "resolutions": {
     "postcss": "8.5.23",
-    "caniuse-lite": "1.0.30001810"
+    "caniuse-lite": "1.0.30001810",
+    "@swc/html": "1.15.47",
+    "mermaid": "11.17.2"
   },
   "scripts": {
     "docusaurus": "docusaurus",
@@ -23,7 +25,6 @@
     "translate": "tsx src/plugins/translate/index.ts",
     "translate:file": "tsx src/plugins/translate/index.ts --file",
     "mdx-to-html": "node genpdf/index.mjs",
-    "build:postman": "node generate-postman-collection.js",
     "build:postman:vionyx": "node generate-vionyx-postman-collection.js",
     "addcodesample": "node utils/addCodeSamples.js",
     "prepare": "husky"
