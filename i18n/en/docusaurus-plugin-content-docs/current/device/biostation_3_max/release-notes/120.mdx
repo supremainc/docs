@@ -3,9 +3,17 @@ id: 120
 title: Firmware Version 1.2.0
 ---
 
-# Firmware Version 1.2.0 (Build No. 1.2.0_261217)
+# Firmware Version 1.2.0 (Build No. 1.2.0_261223)
 
 Release<Separator/>2026-12-29
+
+:::caution
+
+- After upgrading the firmware to v1.2.0, it is not able to downgrade to an earlier version of the firmware.
+
+- For more information, check the serial number of the device and contact the [Suprema](https://supremainc.com).
+
+:::
 
 ## New Features and Improvements
 
@@ -54,15 +62,10 @@ Release<Separator/>2026-12-29
 
 1. Improved firmware upgrade stability
 
-1. Added support for **Suprema Card** based on the MIFARE DUOX® chip
-    - For devices already installed, upgrade the firmware and then apply the device certificate in BioStar X v1.0.4 or later to use Suprema Card.
-
 1. Improved face anti-spoofing performance
     - Enhanced to meet iBeta Level 2 (ISO/IEC 30107-3)
 
 1. Added Japanese certification (JATE) information to the device screen
-
-1. Improved recognition of HID Elite Key configuration cards
 
 1. Applied the FIPS 140-3 validated OpenSSL FIPS Provider.
 
@@ -93,7 +96,3 @@ Release<Separator/>2026-12-29
 1. Restricted menus accessible when entering the menu as the **Master Admin** on a device set to slave mode. <Badge>1.0.0</Badge>
 
 </BugLists>
-
----
-
-MIFARE and MIFARE DUOX are trademarks owned by NXP B.V.
