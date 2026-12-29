@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import clsx from 'clsx';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
@@ -16,6 +16,7 @@ import bsxImage from './biostarx_sec2_1.webp';
 import airImage from './biostarair-home.webp';
 import bannerDirectoryImage from './banner-directory.webp';
 import bannerHowtoImage from './banner-howto.webp';
+import bannerHowtoEnImage from './banner-howto-en.webp';
 import bannerHubImage from './banner-hub.webp';
 import styles from './index.module.css';
 import {
@@ -90,6 +91,10 @@ function usePlatforms() {
       // 로고 속 BioStar 글자 높이가 Air 로고와 같아지도록 높이를 정함 (X 마크 때문에 글자가 그림 높이의 약 60%)
       logo: { light: '/img/logo/platform-biostar-x.svg', dark: '/img/logo/platform-biostar-x-dark.svg', height: 42 },
       desc: t('home.platform.x.desc', '영상 관제와 생체 인증 출입 통제를 한 화면에서 운영하는 통합 보안 플랫폼입니다.'),
+      features: [
+        t('home.platform.x.feature1', '하나의 화면에서 통합 관제 및 대응'),
+        t('home.platform.x.feature2', '확장될수록, 더 강력해지는 인프라'),
+      ],
       image: bsxImage,
       imagePosition: 'center',
       quickLinks: [
@@ -100,7 +105,7 @@ function usePlatforms() {
         { label: t('home.platform.x.link.users', '사용자 관리'), to: '/platform/biostar_x/how-to-guide-user' },
         { label: 'BioStar X API', to: '/developer/bsxapi' },
       ],
-      primary: { label: t('home.platform.x.primary', 'BioStar X 문서 보기 →'), to: '/platform/biostar_x/' },
+      primary: { label: t('home.platform.x.primary', 'BioStar X 문서 보기'), to: '/platform/biostar_x/' },
       secondary: { label: 'BioStar X Mobile', to: '/platform/biostar_x_mobile/' },
     },
     {
@@ -109,6 +114,11 @@ function usePlatforms() {
       title: 'BioStar Air',
       logo: { light: '/img/logo/platform-biostar-air.svg', dark: '/img/logo/platform-biostar-air-dark.svg', height: 26 },
       desc: t('home.platform.air.desc', '서버를 두지 않고 클라우드에서 장치와 출입 권한을 관리하는 출입 통제 솔루션입니다.'),
+      features: [
+        t('home.platform.air.feature1', '서버 없이 클라우드로 운영'),
+        t('home.platform.air.feature2', '어디서나 장치와 권한을 원격 관리'),
+        t('home.platform.air.feature3', '모바일 앱으로 관리하고 출입하기'),
+      ],
       image: airImage,
       imagePosition: 'center 30%',
       quickLinks: [
@@ -118,15 +128,43 @@ function usePlatforms() {
         { label: t('home.platform.air.link.access', '출입 권한 설정'), to: '/platform/biostar_air/manage-access-authority' },
         { label: 'BioStar Air Developer', href: 'https://developers.biostarair.com' },
       ],
-      primary: { label: t('home.platform.air.primary', 'BioStar Air 문서 보기 →'), to: '/platform/biostar_air/' },
+      primary: { label: t('home.platform.air.primary', 'BioStar Air 문서 보기'), to: '/platform/biostar_air/' },
     },
   ];
+}
+
+/*
+ * 마지막에 고른 플랫폼 탭을 브라우저 탭이 열려 있는 동안 기억합니다.
+ * 문서로 이동했다가 뒤로 가기로 돌아와도 고른 탭이 그대로 보입니다.
+ */
+const PLATFORM_KEY = 'suprema-docs-home-platform';
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
+function useSavedPlatform(keys) {
+  const [active, setActive] = useState(keys[0]);
+  useIsomorphicLayoutEffect(() => {
+    try {
+      const saved = window.sessionStorage.getItem(PLATFORM_KEY);
+      if (keys.includes(saved)) setActive(saved);
+    } catch {
+      // 저장소를 쓸 수 없는 환경에서는 첫 번째 탭을 보여 줌
+    }
+  }, []);
+  const select = (key) => {
+    setActive(key);
+    try {
+      window.sessionStorage.setItem(PLATFORM_KEY, key);
+    } catch {
+      // 저장하지 못해도 탭 전환은 그대로 동작
+    }
+  };
+  return [active, select];
 }
 
 function PlatformSection() {
   const platforms = usePlatforms();
   const { withBaseUrl } = useBaseUrlUtils();
-  const [active, setActive] = useState('x');
+  const [active, setActive] = useSavedPlatform(platforms.map((x) => x.key));
 
   return (
     <section className={styles.platform} aria-label={t('home.platform.ariaLabel', '플랫폼 소개')}>
@@ -170,6 +208,9 @@ function PlatformSection() {
                 />
               </Heading>
               <p className={styles.platformDesc}>{x.desc}</p>
+              <ul className={styles.features}>
+                {x.features.map((f) => <li key={f}>{f}</li>)}
+              </ul>
               <div className={styles.quick}>
                 <p className={styles.quickLabel}>{t('home.platform.quickLabel', '문서 바로가기')}</p>
                 <ul className={styles.quickLinks}>
@@ -207,6 +248,9 @@ function BannerImage({ src, bleed }) {
 }
 
 function EntryBanners() {
+  const { i18n: { currentLocale } } = useDocusaurusContext();
+  // 영어·스페인어·일본어는 문서 본문과 같이 영문 화면을 사용
+  const howtoImage = currentLocale === 'ko' ? bannerHowtoImage : bannerHowtoEnImage;
   return (
     <section className={styles.banners}>
       <div className={clsx(styles.banner, styles.bannerDirectory)}>
@@ -214,7 +258,7 @@ function EntryBanners() {
           <p className={styles.bannerEyebrow}>{t('home.banner.directory.eyebrow', '제품 디렉터리')}</p>
           <Heading as='h2' className={styles.bannerTitle}>{t('home.banner.directory.title', '모든 장치 문서를 한곳에서')}</Heading>
           <p className={styles.bannerDesc}>{t('home.banner.directory.desc', 'AI 카메라부터 컨트롤러까지, 모든 장치 문서를 분류와 인증 방식별로 찾아보세요.')}</p>
-          <Link className={styles.bannerBtn} to='/products'>{t('home.banner.directory.button', '제품 디렉터리 보기 →')}</Link>
+          <Link className={styles.bannerBtn} to='/products'>{t('home.banner.directory.button', '제품 디렉터리 보기')}</Link>
         </div>
         <BannerImage src={bannerDirectoryImage} />
       </div>
@@ -224,9 +268,9 @@ function EntryBanners() {
           <p className={styles.bannerEyebrow}>{t('home.banner.howto.eyebrow', 'How-to Articles')}</p>
           <Heading as='h2' className={styles.bannerTitle}>{t('home.banner.howto.title', '따라 하기 쉬운 단계별 안내')}</Heading>
           <p className={styles.bannerDesc}>{t('home.banner.howto.desc', '사용자 중심의 제품 활용 가이드나 기술 문서를 확인해보세요.')}</p>
-          <Link className={styles.bannerBtn} to='/how-to/'>{t('home.banner.howto.button', 'How-to Articles 보기 →')}</Link>
+          <Link className={styles.bannerBtn} to='/how-to/'>{t('home.banner.howto.button', 'How-to Articles 보기')}</Link>
         </div>
-        <BannerImage src={bannerHowtoImage} bleed />
+        <BannerImage src={howtoImage} bleed />
       </div>
 
       <div className={clsx(styles.banner, styles.bannerHub)}>
@@ -240,7 +284,7 @@ function EntryBanners() {
             <li>{t('home.banner.hub.type.drilling', '드릴링 템플릿')}</li>
             <li>{t('home.banner.hub.type.ae', 'A&E')}</li>
           </ul>
-          <Link className={styles.bannerBtn} to='/dochub'>{t('home.banner.hub.button', 'Document Hub 바로 가기 →')}</Link>
+          <Link className={styles.bannerBtn} to='/dochub'>{t('home.banner.hub.button', 'Document Hub 바로 가기')}</Link>
         </div>
         <BannerImage src={bannerHubImage} />
       </div>

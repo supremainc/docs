@@ -157,7 +157,7 @@
 }
 
 .platformDesc {
-  margin: 0 0 16px;
+  margin: 0 0 8px;
   font-size: 14px;
   line-height: 1.7;
   color: var(--sd-text-3);
@@ -165,6 +165,32 @@
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.features {
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.features li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.8;
+  color: var(--sd-text-2);
+}
+
+.features li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.8em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--sd-accent-text);
 }
 
 .quickLabel {
