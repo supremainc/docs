@@ -301,7 +301,7 @@ CRC-16 CCITT checksums (`hdrCRC`, `cardCRC`) are used for the header and card da
 
 ### How to Calculate CRC {/* #crc-calculation */}
 
-The [BioStar 2 SDK](https://kb.supremainc.com/bs2sdk/doku.php) provides the **BS2_ComputeCRC16CCITT** function. Below is an example of its use.
+The [BioStar 2 SDK](/developer/biostar_sdk/start) provides the `BS2_ComputeCRC16CCITT` function. Below is an example of its use.
 
 ```csharp title='Calculate checksum'
 // Calculate card data checksum (cardCRC)
@@ -366,7 +366,7 @@ if (readCard.header.hdrCRC != calculatedHdrCRC) {
 
 * **Initial Value**: CRC-16 CCITT uses polynomial 0x1021 and **initial value 0xFFFF**.
 
-* **SDK Function**: The `BS2_ComputeCRC16CCITT` function is provided in the [BioStar 2 SDK](https://kb.supremainc.com/bs2sdk/doku.php).
+* **SDK Function**: The `BS2_ComputeCRC16CCITT` function is provided in the [BioStar 2 SDK](/developer/biostar_sdk/start).
 
 * **Data Order**: Input data is processed in little-endian byte order.
 
