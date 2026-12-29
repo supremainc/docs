@@ -11,7 +11,7 @@ Release<Separator/>2026-12-28
 
 - If you are using a device with firmware version v1.4.0, you must upgrade to v1.4.1 before use.<br/>As important security and stability improvements are included, using the latest version after the upgrade is mandatory.
 
-- After upgrading the firmware to v1.4.0, it is not able to downgrade to an earlier version of the firmware.
+- After upgrading the firmware to v1.6.0, it is not able to downgrade to an earlier version of the firmware.
 
 - For more information, check the serial number of the device and contact the [Suprema](https://supremainc.com).
 
@@ -21,31 +21,25 @@ Release<Separator/>2026-12-28
 
 ---
 
-    {/* (BS3FW-2464) XP2 V2 지원 */}
 1. Supported new devices
     - XPass 2a
 
-    {/* (BS3FW-2527) FIPS140-3 OpenSSL 적용 */}
 1. Applied the FIPS 140-3 validated OpenSSL FIPS Provider.
 
-    {/* (BS3FW-2516) iBeta Level 2 적용 */}
 1. Improved face anti-spoofing performance
     - Enhanced to meet iBeta Level 2 (ISO/IEC 30107-3)
 
-    {/* (BS3FW-2544) [BSF-3294] SDK, 잘못된 변수 사용으로 인한 Bootloop 발생 보고 */}
+1. Improved face data loading speed during device startup
+
 1. Improved the device to return an error when an unsupported value is set for the authentication message display settings via the SDK
 
-    {/* (BS3FW-2543) [USB] default hash key 인 경우 -> export/import 안되게 수정 */}
 1. Changed USB memory export to be unavailable on devices with the default **Hash Key** to enhance security
 
-    {/* (BS3FW-2526) [BSX-205] Proximity Check */}
 1. Added support for the **Proximity Check** feature, which blocks relay attacks by checking whether the card is physically close to the device
     - On a device with **Proximity Check** enabled, DESFire EV1 cards and cards using DES/3DES cannot be used for authentication.
 
-    {/* (BS3FW-2525) [BSX-205] Key Diversification for DESFire EV3 */}
 1. Added support for the **Key Diversification** feature, which issues and authenticates DESFire cards with a unique key for each card
 
-    {/* (BS3FW-2524) [BSX-233] Per-User AC/TA Authentication Action */}
 1. Added support for opening the door or recording T&A only, depending on the **Access Group** type (Default/T&A)
 
     :::caution
@@ -54,7 +48,6 @@ Release<Separator/>2026-12-28
 
     :::
 
-    {/* (BS3FW-2523) [BSX-288] Max Schedules (128 -> expand) */}
 1. Expanded the maximum number of **Schedules** that can be stored on a device from 128 to 2048
     :::caution
 
@@ -62,24 +55,18 @@ Release<Separator/>2026-12-28
 
     :::
 
-    {/* (BS3FW-2522) [BSX-267] Duress PIN */}
 1. Added support for the **Duress PIN** feature
     - In a threatening situation, entering the PIN with 1 added to the last digit unlocks the door as usual and sends a duress event to BioStar X.
 
-    {/* (BS3FW-2521) [BSX-273] Pre-Alarm */}
 1. Added support for the **Pre-Alarm** feature, which notifies users on the device before a Door Held Open alarm occurs
 
-    {/* (BS3FW-2520) [BSX-370] Removal of Per-User Access Group Limit */}
 1. Expanded the maximum number of **Access Groups** that can be assigned per user from 16 to 2048
     - Because the total number of Access Group assignments on a device is limited, not all users can be assigned 2048 Access Groups.
 
-    {/* (BS3FW-2358) [BDP-1592] Door Lock/Unlock Control Improvement */}
 1. Improved door control status to accurately display control results and change details in monitoring.
 
-    {/* (BS3FW-2357) [BDP-1593] 출입문 Toggle */}
 1. Added the **Door Control through Authentication** feature, which unlocks or normalizes a door through user authentication
 
-    {/* (BS3FW-2235) [BDP-805 관련] osdp_LED 커맨드로 정의되지 않은 값이 내려올 경우 무시하도록 수정필요 - 1.3.0 */}
 1. Improved the device to ignore undefined LED control commands received from a controller.
 
 1. Improved security vulnerabilities
@@ -90,22 +77,16 @@ Release<Separator/>2026-12-28
 
 <BugLists>
 
-    {/* (BS3FW-2537) [OSDP] 사용자 키가 설정된 상태에서 기본 키로 연결을 요청하는 CHLNG 수신 시 NAK 대신 CCRYPT로 응답하는 문제 - 1.0.0 */}
 1. Device responding differently from the OSDP standard when receiving a default key connection request with an SCBK set in OSDP secure communication. <Badge>1.0.0</Badge>
 
-    {/* (BS3FW-2536) [FISF-2491] Broadcast 주소(0x7F)로 수신한 KEYSET 명령을 복호화하지 않아 NAK로 응답하는 문제 - 1.0.0 */}
 1. Key setting failing and connection lost when a KEYSET command is received at the broadcast address during OSDP secure communication. <Badge>1.0.0</Badge>
 
-    {/* (BS3FW-2535) [FISF-2491] Broadcast 주소(0x7F)로 수신한 명령에 대한 응답 주소 0xFF가 아닌 자기 자신의 osdp id로 전송하는 문제 - 1.0.0 */}
 1. Device responding with an address that differs from the OSDP standard when receiving a command at the broadcast address during OSDP communication. <Badge>1.0.0</Badge>
 
-    {/* (BS3FW-2534) [FISF-2491] osdp_KETSET에 대해서 Security Block에 대한 길이 문제 - 1.3.1 */}
 1. Connection to the controller lost because the response to a KEYSET command differed from the OSDP standard during OSDP secure communication. <Badge>1.3.1</Badge>
 
-    {/* (BS3FW-2227) Slave로 연결된 장치에 라이선스 적용한 다음 라이선스 적용 장치 reboot시 라이선스 삭제되는 문제 - 1.4.1 */}
 1. Camera QR not working after applying license to a slave device. <Badge>1.4.1</Badge>
 
-    {/* (BS3FW-2600) Slave 장치에서 인증 후 스크린 세이버에 진입할 경우 20초간 모션 감지가 되지 않는 현상 - 1.5.0 */}
 1. Motion not detected for about 20 seconds when the screen saver starts after authentication on a slave device. <Badge>1.5.0</Badge>
 
 </BugLists>
