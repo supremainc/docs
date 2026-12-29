@@ -14,6 +14,9 @@ import HomeShell from '@site/src/components/HomeShell';
 import AiIcon from '@site/src/components/AiIcon';
 import bsxImage from './biostarx_sec2_1.webp';
 import airImage from './biostarair-home.webp';
+import bannerDirectoryImage from './banner-directory.webp';
+import bannerHowtoImage from './banner-howto.webp';
+import bannerHubImage from './banner-hub.webp';
 import styles from './index.module.css';
 import {
   buildWebsite,
@@ -57,24 +60,6 @@ function HomepageStructuredData() {
   );
 }
 
-/* ---------- 작은 아이콘 ---------- */
-const FEATURE_ICONS = {
-  monitor: <><rect x='3' y='4' width='18' height='12' rx='2' /><path d='M8 20h8M12 16v4M7 12l3-3 2 2 4-4' /></>,
-  layers: <><path d='M12 3l9 5-9 5-9-5 9-5z' /><path d='M3 13l9 5 9-5' /></>,
-  link: <><path d='M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1' /><path d='M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1' /></>,
-  cloud: <path d='M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z' />,
-  globe: <><circle cx='12' cy='12' r='9' /><path d='M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18' /></>,
-  phone: <><rect x='7' y='2.5' width='10' height='19' rx='2' /><path d='M11 18h2' /></>,
-};
-
-function FeatureIcon({ name }) {
-  return (
-    <svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>
-      {FEATURE_ICONS[name]}
-    </svg>
-  );
-}
-
 /* ---------- 1. 제목 + 검색 ---------- */
 function Hero() {
   return (
@@ -84,8 +69,7 @@ function Hero() {
           {t('home.hero.title', '어떤 문서를 찾고 계신가요?')}
         </Heading>
         <p className={styles.heroLead}>
-          {t('home.hero.lead1', '플랫폼, 장치, 인테그레이션, API·SDK 문서를 한곳에서 찾아보세요.')}{' '}
-          {t('home.hero.lead2', '설치부터 연동까지, 하려는 작업에 맞는 문서를 바로 찾을 수 있습니다.')}
+          {t('home.hero.lead1', '플랫폼, 장치, 인테그레이션, API·SDK 문서를 한곳에서 찾아보세요.')}
         </p>
         <div className={styles.heroSearch}>
           <SearchBar placeholder={t('home.hero.searchPlaceholder', '제품명이나 키워드로 문서 검색')} />
@@ -102,18 +86,12 @@ function usePlatforms() {
     {
       key: 'x',
       tab: t('home.platform.tab.onprem', '온프레미스 · BioStar X'),
-      eyebrow: t('index.biostarx.subtitle', '통합된 보안, 신뢰의 완성'),
       title: 'BioStar X',
       // 로고 속 BioStar 글자 높이가 Air 로고와 같아지도록 높이를 정함 (X 마크 때문에 글자가 그림 높이의 약 60%)
       logo: { light: '/img/logo/platform-biostar-x.svg', dark: '/img/logo/platform-biostar-x-dark.svg', height: 42 },
-      desc: t('index.biostarx.description', ''),
+      desc: t('home.platform.x.desc', '영상 관제와 생체 인증 출입 통제를 한 화면에서 운영하는 통합 보안 플랫폼입니다.'),
       image: bsxImage,
       imagePosition: 'center',
-      features: [
-        { icon: 'monitor', label: t('home.platform.x.feature1', '하나의 화면에서 통합 관제 및 대응') },
-        { icon: 'layers', label: t('home.platform.x.feature2', '확장될수록, 더 강력해지는 인프라') },
-        { icon: 'link', label: t('home.platform.x.feature3', '제약 없는 통합과 연결') },
-      ],
       quickLinks: [
         { label: t('home.platform.x.link.install', '설치 가이드'), to: '/platform/biostar_x/express-install' },
         { label: t('home.platform.x.link.requirements', '시스템 요구사항'), to: '/platform/biostar_x/system-requirements' },
@@ -128,17 +106,11 @@ function usePlatforms() {
     {
       key: 'air',
       tab: t('home.platform.tab.cloud', '클라우드 · BioStar Air'),
-      eyebrow: t('home.platform.air.eyebrow', 'Zero on-prem.'),
       title: 'BioStar Air',
       logo: { light: '/img/logo/platform-biostar-air.svg', dark: '/img/logo/platform-biostar-air-dark.svg', height: 26 },
-      desc: t('index.biostarair.description', ''),
+      desc: t('home.platform.air.desc', '서버를 두지 않고 클라우드에서 장치와 출입 권한을 관리하는 출입 통제 솔루션입니다.'),
       image: airImage,
       imagePosition: 'center 30%',
-      features: [
-        { icon: 'cloud', label: t('home.platform.air.feature1', '서버 없이 클라우드로 운영') },
-        { icon: 'globe', label: t('home.platform.air.feature2', '어디서나 장치와 권한을 원격 관리') },
-        { icon: 'phone', label: t('home.platform.air.feature3', '모바일 앱으로 관리하고 출입하기') },
-      ],
       quickLinks: [
         { label: t('home.platform.air.link.start', '시작하기'), to: '/platform/biostar_air/getting-started' },
         { label: t('home.platform.air.link.hardware', '하드웨어 설치하기'), to: '/platform/biostar_air/hardware-setup' },
@@ -190,7 +162,6 @@ function PlatformSection() {
             aria-hidden={x.key !== active}
           >
             <div className={styles.platformBody}>
-              <p className={styles.platformEyebrow}>{x.eyebrow}</p>
               <Heading as='h2' className={styles.platformTitle}>
                 <ThemedImage
                   alt={x.title}
@@ -199,27 +170,17 @@ function PlatformSection() {
                 />
               </Heading>
               <p className={styles.platformDesc}>{x.desc}</p>
-              <ul className={styles.features}>
-                {x.features.map((f) => (
-                  <li key={f.label}>
-                    <span className={styles.featureIcon}><FeatureIcon name={f.icon} /></span>
-                    {f.label}
-                  </li>
-                ))}
-              </ul>
               <div className={styles.quick}>
                 <p className={styles.quickLabel}>{t('home.platform.quickLabel', '문서 바로가기')}</p>
-                <div className={styles.chips}>
+                <ul className={styles.quickLinks}>
                   {x.quickLinks.map((l) => (
-                    <Link
-                      key={l.label}
-                      className={styles.chip}
-                      {...(l.href ? { href: l.href, target: '_blank', rel: 'noopener noreferrer' } : { to: l.to })}
-                    >
-                      {l.label}
-                    </Link>
+                    <li key={l.label}>
+                      <Link {...(l.href ? { href: l.href, target: '_blank', rel: 'noopener noreferrer' } : { to: l.to })}>
+                        {l.label}
+                      </Link>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
               <div className={styles.actions}>
                 <Link className={styles.btnPrimary} to={x.primary.to}>{x.primary.label}</Link>
@@ -237,57 +198,12 @@ function PlatformSection() {
 }
 
 /* ---------- 3. 제품 디렉터리 · 제품 활용 가이드 · Document Hub 배너 ---------- */
-function DirectoryIllustration() {
-  return (
-    <div className={clsx(styles.illus, styles.illusDirectory)} aria-hidden='true'>
-      {[false, true, false, false].map((active, i) => (
-        <span key={i} className={clsx(styles.tile, active && styles.tileActive)}>
-          <i className={styles.tileThumb} />
-          <i className={styles.tileLine} />
-          <i className={clsx(styles.tileLine, styles.tileLineShort)} />
-        </span>
-      ))}
-    </div>
-  );
-}
-
-/* 순서대로 따라 하는 단계 목록 그림 */
-function HowtoIllustration() {
-  return (
-    <div className={clsx(styles.illus, styles.illusHowto)} aria-hidden='true'>
-      {['done', 'active', 'todo'].map((state) => (
-        <span key={state} className={clsx(styles.step, state === 'active' && styles.stepActive)}>
-          <i className={clsx(styles.stepDot, state === 'todo' && styles.stepDotTodo)}>
-            {state === 'done' && (
-              <svg width='14' height='14' viewBox='0 0 14 14' fill='none' stroke='currentColor' strokeWidth='2.4' strokeLinecap='round' strokeLinejoin='round'>
-                <path d='M2.5 7.5l3 3 6-7' />
-              </svg>
-            )}
-          </i>
-          <i className={styles.stepLine} />
-          <i className={clsx(styles.stepLine, styles.stepLineShort)} />
-        </span>
-      ))}
-    </div>
-  );
-}
-
-function HubIllustration() {
-  return (
-    <div className={clsx(styles.illus, styles.illusHub)} aria-hidden='true'>
-      <span className={clsx(styles.sheet, styles.sheetBack)} />
-      <span className={clsx(styles.sheet, styles.sheetMiddle)} />
-      <span className={clsx(styles.sheet, styles.sheetFront)}>
-        <i className={styles.sheetHead} />
-        <i /><i /><i /><i />
-      </span>
-      <span className={styles.downloadBadge}>
-        <svg width='22' height='24' viewBox='0 0 22 24' fill='none' stroke='currentColor' strokeWidth='2.4' strokeLinecap='round' strokeLinejoin='round'>
-          <path d='M11 3v14M5 11l6 6 6-6M4 21h14' />
-        </svg>
-      </span>
-    </div>
-  );
+/*
+ * 배너 그림은 실제 자료로 만든 사진입니다(src/pages/banner-*.webp).
+ * - directory: 제품 사진 / howto: '마스터 관리자' 가이드의 장치 화면 / hub: PDF 매뉴얼 표지
+ */
+function BannerImage({ src, bleed }) {
+  return <img className={clsx(styles.bannerImage, bleed && styles.bannerImageBleed)} src={src} alt='' width='140' height='133' decoding='async' />;
 }
 
 function EntryBanners() {
@@ -300,7 +216,7 @@ function EntryBanners() {
           <p className={styles.bannerDesc}>{t('home.banner.directory.desc', 'AI 카메라부터 컨트롤러까지, 모든 장치 문서를 분류와 인증 방식별로 찾아보세요.')}</p>
           <Link className={styles.bannerBtn} to='/products'>{t('home.banner.directory.button', '제품 디렉터리 보기 →')}</Link>
         </div>
-        <DirectoryIllustration />
+        <BannerImage src={bannerDirectoryImage} />
       </div>
 
       <div className={clsx(styles.banner, styles.bannerHowto)}>
@@ -310,7 +226,7 @@ function EntryBanners() {
           <p className={styles.bannerDesc}>{t('home.banner.howto.desc', '사용자 중심의 제품 활용 가이드나 기술 문서를 확인해보세요.')}</p>
           <Link className={styles.bannerBtn} to='/how-to/'>{t('home.banner.howto.button', 'How-to Articles 보기 →')}</Link>
         </div>
-        <HowtoIllustration />
+        <BannerImage src={bannerHowtoImage} bleed />
       </div>
 
       <div className={clsx(styles.banner, styles.bannerHub)}>
@@ -326,45 +242,49 @@ function EntryBanners() {
           </ul>
           <Link className={styles.bannerBtn} to='/dochub'>{t('home.banner.hub.button', 'Document Hub 바로 가기 →')}</Link>
         </div>
-        <HubIllustration />
+        <BannerImage src={bannerHubImage} />
       </div>
     </section>
   );
 }
 
-/* ---------- 새 소식·자주 찾는 문서 공통 카드: 첫 줄(날짜 또는 순위 + 제품명) → 제목 → 설명 ---------- */
-function DocCard({ to, lead, label, title, summary }) {
-  return (
-    <Link className={styles.docCard} to={to}>
-      <span className={styles.docMeta}>
-        <span className={styles.docLead}>{lead}</span>
-        {label && <span className={styles.docLabel}>{label}</span>}
-      </span>
-      <span className={styles.docTitle}>{title}</span>
-      {summary && <span className={styles.docSummary}>{summary}</span>}
-    </Link>
-  );
+/* ---------- 4. 새 소식 (업데이트 내역에서 자동): 같은 달끼리 묶은 목록 ---------- */
+function groupByDate(items) {
+  const groups = [];
+  items.forEach((n) => {
+    const last = groups[groups.length - 1];
+    if (last && last.date === n.date) last.items.push(n);
+    else groups.push({ date: n.date, items: [n] });
+  });
+  return groups;
 }
 
-/* ---------- 4. 새 소식 (업데이트 내역에서 자동) ---------- */
 function News({ items }) {
   if (!items || items.length === 0) return null;
   return (
     <section className={styles.section}>
       <div className={styles.sectionHead}>
-        <div>
-          <Heading as='h2' className={styles.sectionTitle}>{t('home.news.title', '새 소식')}</Heading>
-          <p className={styles.sectionDesc}>{t('home.news.desc', '최근 추가되거나 변경된 제품 문서를 확인하세요.')}</p>
-        </div>
+        <Heading as='h2' className={styles.sectionTitle}>{t('home.news.title', '새 소식')}</Heading>
         <Link className={styles.sectionMore} to='/changelog'>{t('home.news.more', '업데이트 내역 전체 보기 →')}</Link>
       </div>
-      <ul className={styles.docGrid}>
-        {items.map((n) => (
-          <li key={`${n.product}-${n.href}`}>
-            <DocCard to={n.href} lead={n.date} label={n.product} title={n.title} summary={n.summary} />
-          </li>
-        ))}
-      </ul>
+      {groupByDate(items).map((g) => (
+        <div key={g.date} className={styles.newsGroup}>
+          <p className={styles.newsDate}>{g.date}</p>
+          <ul className={styles.newsList}>
+            {g.items.map((n) => (
+              <li key={`${n.product}-${n.href}`}>
+                <Link className={styles.newsItem} to={n.href}>
+                  <span className={styles.newsProduct}>{n.product}</span>
+                  <span className={styles.newsText}>
+                    <span className={styles.newsTitle}>{n.title}</span>
+                    {n.summary && <span className={styles.newsSummary}>{n.summary}</span>}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </section>
   );
 }
@@ -388,27 +308,22 @@ function PopularDocs({ items }) {
   return (
     <section className={styles.section}>
       <div className={styles.sectionHead}>
-        <div>
-          <Heading as='h2' className={styles.sectionTitle}>{t('home.popular.title', '자주 찾는 문서')}</Heading>
-          <p className={styles.sectionDesc}>{t('home.popular.desc', '다른 사용자들이 많이 찾는 문서를 살펴보세요.')}</p>
-        </div>
+        <Heading as='h2' className={styles.sectionTitle}>{t('home.popular.title', '자주 찾는 문서')}</Heading>
       </div>
-      <ol className={styles.docGrid}>
-        {items.map((d, i) => (
+      <ul className={styles.popularList}>
+        {items.map((d) => (
           <li key={d.path}>
-            <DocCard
-              to={d.path}
-              lead={String(i + 1).padStart(2, '0')}
-              label={
-                d.product && typeLabels[d.type]
+            <Link className={styles.popularItem} to={d.path}>
+              <span className={styles.popularTitle}>{d.title}</span>
+              <span className={styles.popularMeta}>
+                {d.product && typeLabels[d.type]
                   ? translate({ id: 'home.popular.badge', message: '{product} {type}' }, { product: d.product, type: typeLabels[d.type] })
-                  : d.product || typeLabels[d.type]
-              }
-              title={d.title}
-            />
+                  : d.product || typeLabels[d.type]}
+              </span>
+            </Link>
           </li>
         ))}
-      </ol>
+      </ul>
     </section>
   );
 }

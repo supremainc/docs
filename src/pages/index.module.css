@@ -143,13 +143,6 @@
   padding: 22px 28px;
 }
 
-.platformEyebrow {
-  margin: 0 0 4px;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--sd-text-2);
-}
-
 .platformTitle {
   display: flex;
   align-items: center;
@@ -174,37 +167,6 @@
   overflow: hidden;
 }
 
-.features {
-  list-style: none;
-  margin: 0 0 16px;
-  padding: 0 0 16px;
-  border-bottom: 1px solid var(--sd-border);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.features li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--sd-text);
-}
-
-.featureIcon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  background: var(--sd-accent-badge);
-  color: var(--sd-accent-text);
-}
-
 .quickLabel {
   margin: 0 0 8px;
   font-size: 12px;
@@ -212,25 +174,32 @@
   color: var(--sd-text-2);
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.quickLinks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.chip {
-  padding: 2px 10px;
-  border: 1px solid var(--sd-border-strong);
-  border-radius: 999px;
-  font-size: 12.5px;
-  color: var(--sd-text-2);
+.quickLinks li {
+  border-top: 1px solid var(--sd-border);
+}
+
+.quickLinks a {
+  display: block;
+  padding: 9px 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--sd-text);
   text-decoration: none;
 }
 
-.chip:hover {
-  border-color: var(--sd-accent);
+.quickLinks a:hover {
   color: var(--sd-accent-text);
-  text-decoration: none;
+  text-decoration: underline;
 }
 
 .actions {
@@ -392,244 +361,18 @@
   filter: brightness(1.08);
 }
 
-/* 배너 오른쪽 일러스트: 원래 그림을 65% 크기로 표시 */
-.illus {
-  position: relative;
+/* 배너 오른쪽 사진: 실제 제품, 가이드 화면, 매뉴얼 표지 */
+.bannerImage {
   flex: none;
-  width: 196px;
-  height: 150px;
-  zoom: 0.65;
+  width: 140px;
+  height: auto;
+  margin: -6px -8px -6px 0;
 }
 
-.illusDirectory {
-  display: grid;
-  grid-template-columns: repeat(2, 92px);
-  grid-template-rows: repeat(2, 70px);
-  column-gap: 12px;
-  row-gap: 8px;
-}
-
-.tile {
-  position: relative;
-  display: block;
-  border-radius: 10px;
-  background: var(--sd-surface-raised);
-  border: 1px solid color-mix(in srgb, var(--sd-info) 18%, transparent);
-  box-shadow: var(--sd-shadow);
-}
-
-.tile i {
-  position: absolute;
-  display: block;
-  border-radius: 3px;
-}
-
-.tileThumb {
-  left: 10px;
-  top: 10px;
-  width: 22px;
-  height: 22px;
-  border-radius: 6px !important;
-  background: var(--sd-info-soft);
-  border: 1px solid color-mix(in srgb, var(--sd-info) 12%, transparent);
-}
-
-.tileLine {
-  left: 10px;
-  top: 42px;
-  width: 46px;
-  height: 5px;
-  background: color-mix(in srgb, var(--sd-info) 30%, transparent);
-}
-
-.tileLineShort {
-  top: 53px;
-  width: 30px;
-  background: color-mix(in srgb, var(--sd-info) 15%, transparent);
-}
-
-.tileActive {
-  background: var(--sd-info);
-  border-color: transparent;
-}
-
-.tileActive .tileThumb {
-  background: rgba(255, 255, 255, 0.3);
-  border: 0;
-}
-
-.tileActive .tileLine {
-  background: rgba(255, 255, 255, 0.85);
-}
-
-.tileActive .tileLineShort {
-  background: rgba(255, 255, 255, 0.5);
-}
-
-.illusDirectory .tile:nth-child(odd) {
-  margin-top: 4px;
-}
-
-.illusHowto {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 9px;
-}
-
-.step {
-  position: relative;
-  display: block;
-  width: 172px;
-  height: 42px;
-  border-radius: 10px;
-  background: var(--sd-surface-raised);
-  border: 1px solid color-mix(in srgb, var(--banner-color) 18%, transparent);
-  box-shadow: var(--sd-shadow);
-}
-
-.step i {
-  position: absolute;
-  display: block;
-}
-
-.stepDot {
-  left: 10px;
-  top: 9px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--banner-color);
-  color: #ffffff;
-}
-
-.stepDot svg {
-  position: absolute;
-  inset: 4px;
-}
-
-.stepDotTodo {
-  background: transparent;
-  border: 2px solid color-mix(in srgb, var(--banner-color) 35%, transparent);
-}
-
-.stepLine {
-  left: 44px;
-  top: 12px;
-  width: 96px;
-  height: 5px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--banner-color) 30%, transparent);
-}
-
-.stepLineShort {
-  top: 23px;
-  width: 62px;
-  background: color-mix(in srgb, var(--banner-color) 15%, transparent);
-}
-
-.stepActive {
-  left: 24px;
-  background: var(--banner-color);
-  border-color: transparent;
-}
-
-.stepActive .stepDot {
-  background: rgba(255, 255, 255, 0.3);
-}
-
-.stepActive .stepLine {
-  background: rgba(255, 255, 255, 0.85);
-}
-
-.stepActive .stepLineShort {
-  background: rgba(255, 255, 255, 0.5);
-}
-
-/* 그림 양옆의 빈 공간을 줄여 분류 태그가 한 줄에 들어가게 함 */
-.illusHub {
-  margin-left: -40px;
-  margin-right: -14px;
-}
-
-.sheet {
-  position: absolute;
-  width: 100px;
-  height: 128px;
-  border-radius: 10px;
-  background: var(--sd-surface-raised);
-  border: 1px solid color-mix(in srgb, var(--sd-accent) 18%, transparent);
-}
-
-.sheetBack {
-  left: 70px;
-  top: 2px;
-  transform: rotate(-8deg);
-  background: var(--sd-accent-badge);
-}
-
-.sheetMiddle {
-  left: 40px;
-  top: 12px;
-  transform: rotate(6deg);
-}
-
-.sheetFront {
-  left: 52px;
-  top: 14px;
-  box-shadow: var(--sd-shadow);
-}
-
-.sheetFront i {
-  position: absolute;
-  left: 14px;
-  height: 5px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--sd-accent) 15%, transparent);
-}
-
-.sheetFront i:nth-child(2) { top: 34px; width: 72px; }
-.sheetFront i:nth-child(3) { top: 46px; width: 62px; }
-.sheetFront i:nth-child(4) { top: 58px; width: 70px; }
-.sheetFront i:nth-child(5) { top: 70px; width: 48px; }
-
-.sheetFront .sheetHead {
-  top: 16px;
-  width: 40px;
-  height: 7px;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--sd-accent) 60%, transparent);
-}
-
-.downloadBadge {
-  position: absolute;
-  left: 128px;
-  top: 98px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--sd-accent);
-  color: #ffffff;
-  box-shadow: var(--sd-shadow);
-}
-
-/* 다크 모드에서 배너 일러스트가 배경에 묻히지 않도록 밝게 */
-:global(html[data-theme='dark']) .illus {
-  --sd-surface-raised: #4a5160;
-  --sd-accent-badge: #7a3448;
-}
-
-:global(html[data-theme='dark']) .illus .tileLine,
-:global(html[data-theme='dark']) .illus .stepLine,
-:global(html[data-theme='dark']) .illus .sheetFront i:not(.sheetHead) {
-  background: rgba(255, 255, 255, 0.35);
-}
-
-:global(html[data-theme='dark']) .illus .stepDotTodo {
-  border-color: rgba(255, 255, 255, 0.4);
+/* 화면이 카드 아래로 이어지는 것처럼 바닥에 붙임 */
+.bannerImageBleed {
+  align-self: flex-end;
+  margin-bottom: -18px;
 }
 
 /* ---------- 섹션 공통 ---------- */
@@ -653,12 +396,6 @@
   color: var(--sd-text);
 }
 
-.sectionDesc {
-  margin: 0;
-  font-size: 14px;
-  color: var(--sd-text-3);
-}
-
 .sectionMore {
   flex: none;
   font-size: 13px;
@@ -666,77 +403,103 @@
   color: var(--sd-accent-text);
 }
 
-/* ---------- 4·5. 새 소식, 자주 찾는 문서: 같은 모양의 문서 카드 ---------- */
-.docGrid {
+/* ---------- 4. 새 소식: 날짜 | 제품 | 바뀐 내용 목록 ---------- */
+.newsGroup {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: 140px minmax(0, 1fr);
+  border-top: 1px solid var(--sd-border-strong);
+}
+
+.newsDate {
+  margin: 0;
+  padding: 12px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--sd-text-3);
+}
+
+.newsList {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.docGrid > li {
-  display: flex;
-  min-width: 0;
+.newsList li + li {
+  border-top: 1px solid var(--sd-border);
 }
 
-.docCard {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 16px;
-  border: 1px solid var(--sd-border);
-  border-radius: 10px;
-  background: var(--sd-bg);
-  text-decoration: none;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.docCard:hover {
-  border-color: var(--sd-border-hover);
-  box-shadow: var(--sd-shadow);
-  text-decoration: none;
-}
-
-/* 첫 줄: 날짜 또는 순위 + 제품명 */
-.docMeta {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  font-size: 13px;
+.newsItem {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  font-size: 15px;
   line-height: 1.5;
-  color: var(--sd-text-3);
+  text-decoration: none;
 }
 
-.docLead {
-  flex: none;
-  font-variant-numeric: tabular-nums;
+.newsItem:hover {
+  text-decoration: none;
 }
 
-.docLabel {
-  min-width: 0;
+.newsProduct {
   font-weight: 600;
   color: var(--sd-info-text);
 }
 
-.docTitle {
+.newsText {
+  min-width: 0;
+}
+
+.newsTitle {
+  margin-right: 12px;
+  font-weight: 700;
+  color: var(--sd-text);
+}
+
+.newsItem:hover .newsTitle,
+.popularItem:hover .popularTitle {
+  text-decoration: underline;
+}
+
+.newsSummary {
+  font-size: 14px;
+  color: var(--sd-text-3);
+}
+
+/* ---------- 5. 자주 찾는 문서: 테두리 없는 두 줄 링크 ---------- */
+.popularList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 24px;
+  margin: 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--sd-border-strong);
+  list-style: none;
+}
+
+.popularItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+}
+
+.popularItem:hover {
+  text-decoration: none;
+}
+
+.popularTitle {
   font-size: 15px;
   font-weight: 700;
   line-height: 1.5;
   color: var(--sd-text);
 }
 
-.docSummary {
-  font-size: 14px;
-  line-height: 1.55;
+.popularMeta {
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--sd-text-3);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 /* ---------- 1-1. AI 어시스턴트 카드 (제목 오른쪽) ---------- */
@@ -847,18 +610,22 @@
   .banner {
     padding: 18px 22px;
   }
-  .banner .illus {
+  .banner .bannerImage {
     position: absolute;
-    right: 44px;
-    bottom: 38px;
+    right: 14px;
+    bottom: 8px;
+    width: auto;
+    height: 58px;
     margin: 0;
-    zoom: 0.34;
+  }
+  .banner .bannerImageBleed {
+    bottom: 0;
   }
 }
 
 /* 카드가 더 좁은 노트북에서는 버튼과 겹치지 않도록 그림을 숨김 */
 @media (min-width: 1321px) and (max-width: 1400px) {
-  .banner .illus {
+  .banner .bannerImage {
     display: none;
   }
 }
@@ -870,7 +637,7 @@
 }
 
 @media (max-width: 1400px) {
-  .docGrid {
+  .popularList {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -905,14 +672,37 @@
   .banner {
     padding: 22px 18px;
   }
-  .illus {
+  .bannerImage {
     display: none;
   }
-  .docGrid {
+  .popularList {
     grid-template-columns: 1fr;
   }
   .segment {
     padding: 6px 12px;
     font-size: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .newsGroup {
+    grid-template-columns: 1fr;
+  }
+  .newsDate {
+    padding-bottom: 0;
+    font-size: 13px;
+  }
+  .newsItem {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .newsSummary {
+    display: block;
+  }
+  .popularList {
+    gap: 14px;
+  }
+  .quickLinks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
