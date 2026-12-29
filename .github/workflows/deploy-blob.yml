@@ -34,11 +34,11 @@ jobs:
       matrix:
         locale: [ko, en, es, fr, ja]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # 문서 최종 수정일(병합 날짜)을 Git 히스토리에서 읽으므로 전체 히스토리가 필요하다. (utils/mergeDateVcs.js)
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: yarn
@@ -53,7 +53,7 @@ jobs:
       - name: Pack build output
         # 작은 파일이 많아 아티팩트 업로드가 느려지므로 하나의 tar로 묶는다.
         run: tar -czf site-${{ matrix.locale }}.tar.gz -C build .
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: site-${{ matrix.locale }}
           path: site-${{ matrix.locale }}.tar.gz
@@ -64,7 +64,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: site-*
           path: artifacts
@@ -85,7 +85,7 @@ jobs:
           done
           exit $fail
       - name: Azure login
-        uses: azure/login@v2
+        uses: azure/login@v3
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
