@@ -28,41 +28,21 @@ module.exports = function () {
                                     return crawlerPatterns.test(ua);
                                 }
                                 
-                                console.log('=== Early Crawler Detection ===');
-                                console.log('User Agent:', navigator?.userAgent || 'unknown');
-                                console.log('Is Crawler:', isCrawler());
-                                
                                 if (isCrawler()) {
-                                    console.log('✓ Algolia Crawler detected - Skipping MSAL authentication');
-                                    console.log('Crawler can now access and index the content');
                                     return;  // 🎯 크롤러면 여기서 종료, MSAL.js 로드 안 함
                                 }
                                 
-                                console.log('✓ Regular user detected - Proceed with MSAL authentication');
-                                
                                 function waitForMSAL() {
                                     if (typeof window.msal === 'undefined') {
-                                        console.log('Waiting for MSAL library to load...');
                                         setTimeout(waitForMSAL, 100);
                                         return;
                                     }
                                     
-                                    console.log('MSAL library loaded successfully');
                                     initializeMSAL();
                                 }
                                 
                                 function initializeMSAL() {
                                     // 항상 인증 활성화 (테스트용)
-                                    console.log('MSAL Auth Plugin - Environment info:', {
-                                        hostname: window.location.hostname,
-                                        pathname: window.location.pathname,
-                                        port: window.location.port,
-                                        protocol: window.location.protocol,
-                                        userAgent: navigator.userAgent
-                                    });
-                                    
-
-                                    
                                     // Bot/Crawler 감지 함수 (이중 안전장치)
                                     function isAlgoliaCrawler() {
                                         // 초기 감지에서 이미 크롤러를 걸러냈으므로, 
@@ -71,7 +51,6 @@ module.exports = function () {
                                         const isAlgolia = /AlgoliaWebCrawler|Algolia Crawler|algoliasearch|jsdom|bot|crawler/i.test(ua);
                                         
                                         if (isAlgolia) {
-                                            console.log('⚠️ Secondary crawler detection triggered');
                                             return true;
                                         }
                                         return false;
@@ -103,7 +82,6 @@ module.exports = function () {
                                         }
                                         
                                         // 그 외 모든 경우에 인증 활성화
-                                        console.log('Authentication enabled for regular users');
                                         return true;
                                     }
                                     
@@ -126,12 +104,6 @@ module.exports = function () {
                                                     switch (level) {
                                                         case window.msal.LogLevel.Error:
                                                             console.error(message);
-                                                            return;
-                                                        case window.msal.LogLevel.Info:
-                                                            console.info(message);
-                                                            return;
-                                                        case window.msal.LogLevel.Verbose:
-                                                            console.debug(message);
                                                             return;
                                                         case window.msal.LogLevel.Warning:
                                                             console.warn(message);
@@ -202,7 +174,6 @@ module.exports = function () {
                                             } else if (currentAccounts.length === 1) {
                                                 // 단일 계정 - 자동 설정
                                                 msalInstance.setActiveAccount(currentAccounts[0]);
-                                                console.log('User authenticated:', currentAccounts[0].username);
                                             } else {
                                                 // 다중 계정 - 첫 번째 계정 사용
                                                 console.warn('Multiple accounts detected. Using first account.');
@@ -213,7 +184,6 @@ module.exports = function () {
                                         function handleResponse(resp) {
                                             if (resp !== null) {
                                                 msalInstance.setActiveAccount(resp.account);
-                                                console.log('Authentication successful:', resp.account.username);
                                                 // 페이지 새로고침으로 인증된 상태로 전환
                                                 window.location.reload();
                                             } else {
