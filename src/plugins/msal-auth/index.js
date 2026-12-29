@@ -95,7 +95,7 @@ module.exports = function () {
                                             navigateToLoginRequestUrl: true
                                         },
                                         cache: {
-                                            cacheLocation: "localStorage"
+                                            cacheLocation: "sessionStorage"
                                         },
                                         system: {
                                             loggerOptions: {
@@ -149,6 +149,15 @@ module.exports = function () {
                                             \`;
                                             return;
                                         }
+                                        // 이전에 localStorage에 저장된 로그인 정보 삭제
+                                        try {
+                                            Object.keys(window.localStorage)
+                                                .filter(key => key.startsWith("msal."))
+                                                .forEach(key => window.localStorage.removeItem(key));
+                                        } catch (err) {
+                                            console.warn("Failed to clear old login data:", err);
+                                        }
+
                                         // MSAL 인스턴스 생성
                                         const msalInstance = new window.msal.PublicClientApplication(msalConfig);
                                         
