@@ -243,10 +243,6 @@
 
 .btnPrimary,
 .btnSecondary,
-.bannerText > :nth-last-child(2) {
-  margin-bottom: 6px;
-}
-
 .bannerBtn {
   display: inline-flex;
   align-items: center;
@@ -376,6 +372,11 @@
   line-height: 18px;
   white-space: nowrap;
   color: var(--sd-text-2);
+}
+
+/* 본문과 버튼 사이 최소 간격 */
+.bannerText > :nth-last-child(2) {
+  margin-bottom: 6px;
 }
 
 /* 카드마다 글 길이가 달라도 버튼 위치는 아래쪽에 맞춤 */
