@@ -12,7 +12,7 @@ import { translate } from '@docusaurus/Translate';
 import SearchBar from '@theme/SearchBar';
 import HomeShell from '@site/src/components/HomeShell';
 import AiIcon from '@site/src/components/AiIcon';
-import bsxImage from './biostarx_sec2_1.webp';
+import bsxImage from './biostarx-home.webp';
 import airImage from './biostarair-home.webp';
 import bannerDirectoryImage from './banner-directory.webp';
 import bannerHowtoImage from './banner-howto.webp';
@@ -96,7 +96,7 @@ function usePlatforms() {
         t('home.platform.x.feature2', '확장될수록, 더 강력해지는 인프라'),
       ],
       image: bsxImage,
-      imagePosition: 'center',
+      imagePosition: '15% 25%',
       quickLinks: [
         { label: t('home.platform.x.link.install', '설치 가이드'), to: '/platform/biostar_x/express-install' },
         { label: t('home.platform.x.link.requirements', '시스템 요구사항'), to: '/platform/biostar_x/system-requirements' },
