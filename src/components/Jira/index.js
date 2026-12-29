@@ -10,11 +10,6 @@ export default function Jira({num, bss}) {
             </Link>
         )
     } else {
-        jiraLink = 'http://bss-jira.suprema.co.kr:8880/browse/' + bss;
-        return (
-            <Link to={jiraLink} target="_blank" className="jira-link">
-                [{bss}]
-            </Link>
-        )
+        return <span className="jira-link">[{bss}]</span>;
     }
 }
