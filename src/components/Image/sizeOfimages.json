@@ -2569,7 +2569,7 @@
   },
   "/img/biostarx-edit-user-batch-edit.png": {
     "width": 800,
-    "height": 504
+    "height": 638
   },
   "/img/biostarx-edit-user-credentials.png": {
     "width": 800,
@@ -3077,15 +3077,23 @@
   },
   "/img/biostarx-new-user-credential-card-readcard.png": {
     "width": 600,
-    "height": 568
+    "height": 584
   },
   "/img/biostarx-new-user-credential-card-smartcard.png": {
     "width": 600,
-    "height": 522
+    "height": 537
   },
   "/img/biostarx-new-user-credential-card-wiegand.png": {
     "width": 600,
     "height": 540
+  },
+  "/img/biostarx-new-user-credential-duresspin-not-allow.png": {
+    "width": 570,
+    "height": 373
+  },
+  "/img/biostarx-new-user-credential-duresspin.png": {
+    "width": 570,
+    "height": 321
   },
   "/img/biostarx-new-user-credential-face-import-csv-fails.png": {
     "width": 560,
@@ -3149,7 +3157,7 @@
   },
   "/img/biostarx-new-user-credential-pin.png": {
     "width": 500,
-    "height": 215
+    "height": 250
   },
   "/img/biostarx-new-user-credential-qrbarcode.png": {
     "width": 500,
@@ -3163,9 +3171,13 @@
     "width": 600,
     "height": 291
   },
+  "/img/biostarx-new-user-credential-smartcard-duresspin.png": {
+    "width": 580,
+    "height": 216
+  },
   "/img/biostarx-new-user-credential-smartcard-secure.png": {
     "width": 600,
-    "height": 464
+    "height": 480
   },
   "/img/biostarx-new-user-credential.png": {
     "width": 1069,
@@ -3305,15 +3317,19 @@
   },
   "/img/biostarx-setting-device-detail-card-custom-security-force.png": {
     "width": 1437,
-    "height": 337
+    "height": 439
   },
   "/img/biostarx-setting-device-detail-card-custom.png": {
     "width": 800,
     "height": 339
   },
+  "/img/biostarx-setting-device-detail-card-proximity-check.png": {
+    "width": 730,
+    "height": 185
+  },
   "/img/biostarx-setting-device-detail-card-smart-security-force.png": {
     "width": 1437,
-    "height": 337
+    "height": 439
   },
   "/img/biostarx-setting-device-detail-card-smart.png": {
     "width": 800,
@@ -3581,7 +3597,7 @@
   },
   "/img/biostarx-setting-directory-ad-server.png": {
     "width": 1400,
-    "height": 280
+    "height": 480
   },
   "/img/biostarx-setting-directory-btn-apply.png": {
     "width": 1400,
@@ -3619,17 +3635,29 @@
     "width": 1400,
     "height": 201
   },
+  "/img/biostarx-setting-directory-sync-add-update-delete-mode-ad.png": {
+    "width": 1067,
+    "height": 224
+  },
   "/img/biostarx-setting-directory-sync-add-update-delete-mode.png": {
     "width": 1067,
-    "height": 248
+    "height": 265
+  },
+  "/img/biostarx-setting-directory-sync-add-update-mode-ad.png": {
+    "width": 1066,
+    "height": 225
   },
   "/img/biostarx-setting-directory-sync-add-update-mode.png": {
     "width": 1066,
-    "height": 248
+    "height": 262
+  },
+  "/img/biostarx-setting-directory-sync-auto-sync-interval-ad.png": {
+    "width": 1067,
+    "height": 260
   },
   "/img/biostarx-setting-directory-sync-auto-sync-interval.png": {
     "width": 1067,
-    "height": 265
+    "height": 299
   },
   "/img/biostarx-setting-directory-sync-auto.png": {
     "width": 1400,
@@ -3653,19 +3681,19 @@
   },
   "/img/biostarx-setting-directory-userfield-ad.png": {
     "width": 1400,
-    "height": 412
+    "height": 478
   },
   "/img/biostarx-setting-directory-userfield-select-other-ad.png": {
     "width": 1000,
-    "height": 408
+    "height": 502
   },
   "/img/biostarx-setting-directory-userfield-select-other.png": {
     "width": 1000,
-    "height": 443
+    "height": 544
   },
   "/img/biostarx-setting-directory-userfield.png": {
     "width": 1400,
-    "height": 413
+    "height": 476
   },
   "/img/biostarx-setting-directory-usergroup-filter.png": {
     "width": 1400,
@@ -4091,13 +4119,41 @@
     "width": 1024,
     "height": 337
   },
+  "/img/biostarx-settings-credentail-card-block-reason.png": {
+    "width": 382,
+    "height": 298
+  },
   "/img/biostarx-settings-credentail-card-change-card-type-btn.png": {
-    "width": 200,
-    "height": 118
+    "width": 350,
+    "height": 246
   },
   "/img/biostarx-settings-credentail-card-change-data-format.png": {
-    "width": 400,
-    "height": 224
+    "width": 490,
+    "height": 296
+  },
+  "/img/biostarx-settings-credentail-card-column-layout.png": {
+    "width": 480,
+    "height": 462
+  },
+  "/img/biostarx-settings-credentail-card-delete.png": {
+    "width": 480,
+    "height": 204
+  },
+  "/img/biostarx-settings-credentail-card-deleted-mobile-card.png": {
+    "width": 350,
+    "height": 241
+  },
+  "/img/biostarx-settings-credentail-card-detail.png": {
+    "width": 1500,
+    "height": 490
+  },
+  "/img/biostarx-settings-credentail-card-filter-key-diversification.png": {
+    "width": 332,
+    "height": 293
+  },
+  "/img/biostarx-settings-credentail-card-filters.png": {
+    "width": 1500,
+    "height": 404
   },
   "/img/biostarx-settings-credentail-card-smart.png": {
     "width": 1000,
@@ -4109,7 +4165,7 @@
   },
   "/img/biostarx-settings-credentail-card.png": {
     "width": 1500,
-    "height": 293
+    "height": 506
   },
   "/img/biostarx-settings-credentail-custom-smart-format-type.png": {
     "width": 1000,
@@ -4135,57 +4191,101 @@
     "width": 1000,
     "height": 160
   },
+  "/img/biostarx-settings-credentail-mobile-removed-card-selected.png": {
+    "width": 763,
+    "height": 200
+  },
   "/img/biostarx-settings-credentail-mobile-removed-card.png": {
-    "width": 1000,
-    "height": 157
+    "width": 763,
+    "height": 207
   },
   "/img/biostarx-settings-credentail-smart-format-add.png": {
     "width": 1200,
-    "height": 818
+    "height": 760
   },
   "/img/biostarx-settings-credentail-smart-format-info.png": {
     "width": 1200,
-    "height": 618
+    "height": 564
   },
   "/img/biostarx-settings-credentail-smart-format-type.png": {
     "width": 1000,
-    "height": 598
+    "height": 565
+  },
+  "/img/biostarx-settings-credential-card-list-column-setting.png": {
+    "width": 480,
+    "height": 462
   },
   "/img/biostarx-settings-credential-cart-secondary-key.png": {
-    "width": 600,
+    "width": 632,
     "height": 240
+  },
+  "/img/biostarx-settings-credential-custom-card-desfire-advanced.png": {
+    "width": 800,
+    "height": 345
   },
   "/img/biostarx-settings-credential-custom-card-desfire.png": {
     "width": 800,
-    "height": 310
+    "height": 346
   },
   "/img/biostarx-settings-credential-custom-card-felica.png": {
     "width": 800,
-    "height": 207
+    "height": 248
   },
   "/img/biostarx-settings-credential-custom-card-mifare.png": {
     "width": 800,
-    "height": 276
+    "height": 313
   },
   "/img/biostarx-settings-credential-irface-group-match.png": {
     "width": 1200,
     "height": 395
   },
+  "/img/biostarx-settings-credential-key-diversification-finished.png": {
+    "width": 1367,
+    "height": 751
+  },
+  "/img/biostarx-settings-credential-key-diversification-migration-off-secondary-on.png": {
+    "width": 1137,
+    "height": 472
+  },
+  "/img/biostarx-settings-credential-key-diversification-migration-on.png": {
+    "width": 1135,
+    "height": 419
+  },
+  "/img/biostarx-settings-credential-key-diversification-migration.png": {
+    "width": 480,
+    "height": 258
+  },
+  "/img/biostarx-settings-credential-key-diversification-on.png": {
+    "width": 480,
+    "height": 240
+  },
+  "/img/biostarx-settings-credential-key-diversification-options.png": {
+    "width": 1134,
+    "height": 421
+  },
+  "/img/biostarx-settings-credential-smart-card-desfire-key-sync.png": {
+    "width": 1121,
+    "height": 401
+  },
   "/img/biostarx-settings-credential-smart-card-desfire.png": {
     "width": 800,
-    "height": 319
+    "height": 335
   },
   "/img/biostarx-settings-credential-smart-card-iclass.png": {
     "width": 800,
-    "height": 249
+    "height": 253
   },
   "/img/biostarx-settings-credential-smart-card-iclassseos.png": {
     "width": 800,
-    "height": 255
+    "height": 260
+  },
+  "/img/biostarx-settings-credential-smart-card-key-options.png": {
+    "width": 499,
+    "height": 166
   },
   "/img/biostarx-settings-credential-smart-card-mifare.png": {
     "width": 800,
-    "height": 294
+    "height": 283
   },
   "/img/biostarx-settings-credential-wiegand-format.png": {
     "width": 1200,
@@ -4630,6 +4730,10 @@
   "/img/biostarx-settings-system-restore-check-ver.png": {
     "width": 1200,
     "height": 539
+  },
+  "/img/biostarx-settings-system-security-advanced-device-hash-key.png": {
+    "width": 1200,
+    "height": 92
   },
   "/img/biostarx-settings-system-security-advanced-with-device.png": {
     "width": 1200,
@@ -13625,7 +13729,7 @@
   },
   "/img/en/biostarx-edit-user-batch-edit.png": {
     "width": 800,
-    "height": 518
+    "height": 638
   },
   "/img/en/biostarx-edit-user-credentials.png": {
     "width": 800,
@@ -14133,15 +14237,23 @@
   },
   "/img/en/biostarx-new-user-credential-card-readcard.png": {
     "width": 600,
-    "height": 568
+    "height": 584
   },
   "/img/en/biostarx-new-user-credential-card-smartcard.png": {
     "width": 600,
-    "height": 522
+    "height": 538
   },
   "/img/en/biostarx-new-user-credential-card-wiegand.png": {
     "width": 600,
     "height": 540
+  },
+  "/img/en/biostarx-new-user-credential-duresspin-not-allow.png": {
+    "width": 571,
+    "height": 389
+  },
+  "/img/en/biostarx-new-user-credential-duresspin.png": {
+    "width": 570,
+    "height": 337
   },
   "/img/en/biostarx-new-user-credential-face-import-csv-fails.png": {
     "width": 560,
@@ -14201,7 +14313,7 @@
   },
   "/img/en/biostarx-new-user-credential-pin.png": {
     "width": 500,
-    "height": 215
+    "height": 250
   },
   "/img/en/biostarx-new-user-credential-qrbarcode.png": {
     "width": 500,
@@ -14215,9 +14327,13 @@
     "width": 600,
     "height": 291
   },
+  "/img/en/biostarx-new-user-credential-smartcard-duresspin.png": {
+    "width": 580,
+    "height": 216
+  },
   "/img/en/biostarx-new-user-credential-smartcard-secure.png": {
     "width": 600,
-    "height": 464
+    "height": 480
   },
   "/img/en/biostarx-new-user-credential.png": {
     "width": 1069,
@@ -14357,15 +14473,19 @@
   },
   "/img/en/biostarx-setting-device-detail-card-custom-security-force.png": {
     "width": 1403,
-    "height": 337
+    "height": 439
   },
   "/img/en/biostarx-setting-device-detail-card-custom.png": {
     "width": 800,
-    "height": 340
+    "height": 331
+  },
+  "/img/en/biostarx-setting-device-detail-card-proximity-check.png": {
+    "width": 730,
+    "height": 185
   },
   "/img/en/biostarx-setting-device-detail-card-smart-security-force.png": {
     "width": 1403,
-    "height": 337
+    "height": 428
   },
   "/img/en/biostarx-setting-device-detail-card-smart.png": {
     "width": 800,
@@ -14633,7 +14753,7 @@
   },
   "/img/en/biostarx-setting-directory-ad-server.png": {
     "width": 1400,
-    "height": 281
+    "height": 498
   },
   "/img/en/biostarx-setting-directory-btn-apply.png": {
     "width": 1400,
@@ -14671,17 +14791,29 @@
     "width": 1400,
     "height": 202
   },
+  "/img/en/biostarx-setting-directory-sync-add-update-delete-mode-ad.png": {
+    "width": 1067,
+    "height": 224
+  },
   "/img/en/biostarx-setting-directory-sync-add-update-delete-mode.png": {
-    "width": 1065,
-    "height": 247
+    "width": 1067,
+    "height": 261
+  },
+  "/img/en/biostarx-setting-directory-sync-add-update-mode-ad.png": {
+    "width": 1066,
+    "height": 225
   },
   "/img/en/biostarx-setting-directory-sync-add-update-mode.png": {
     "width": 1066,
-    "height": 248
+    "height": 262
+  },
+  "/img/en/biostarx-setting-directory-sync-auto-sync-interval-ad.png": {
+    "width": 1067,
+    "height": 260
   },
   "/img/en/biostarx-setting-directory-sync-auto-sync-interval.png": {
     "width": 1067,
-    "height": 247
+    "height": 299
   },
   "/img/en/biostarx-setting-directory-sync-auto.png": {
     "width": 1400,
@@ -14705,19 +14837,19 @@
   },
   "/img/en/biostarx-setting-directory-userfield-ad.png": {
     "width": 1400,
-    "height": 415
+    "height": 478
   },
   "/img/en/biostarx-setting-directory-userfield-select-other-ad.png": {
     "width": 1000,
-    "height": 410
+    "height": 504
   },
   "/img/en/biostarx-setting-directory-userfield-select-other.png": {
     "width": 1000,
-    "height": 445
+    "height": 544
   },
   "/img/en/biostarx-setting-directory-userfield.png": {
     "width": 1400,
-    "height": 414
+    "height": 477
   },
   "/img/en/biostarx-setting-directory-usergroup-filter.png": {
     "width": 1400,
@@ -15139,13 +15271,41 @@
     "width": 1024,
     "height": 337
   },
+  "/img/en/biostarx-settings-credentail-card-block-reason.png": {
+    "width": 396,
+    "height": 298
+  },
   "/img/en/biostarx-settings-credentail-card-change-card-type-btn.png": {
-    "width": 237,
-    "height": 118
+    "width": 383,
+    "height": 246
   },
   "/img/en/biostarx-settings-credentail-card-change-data-format.png": {
-    "width": 380,
-    "height": 223
+    "width": 490,
+    "height": 311
+  },
+  "/img/en/biostarx-settings-credentail-card-column-layout.png": {
+    "width": 480,
+    "height": 462
+  },
+  "/img/en/biostarx-settings-credentail-card-delete.png": {
+    "width": 480,
+    "height": 204
+  },
+  "/img/en/biostarx-settings-credentail-card-deleted-mobile-card.png": {
+    "width": 350,
+    "height": 241
+  },
+  "/img/en/biostarx-settings-credentail-card-detail.png": {
+    "width": 1500,
+    "height": 490
+  },
+  "/img/en/biostarx-settings-credentail-card-filter-key-diversification.png": {
+    "width": 345,
+    "height": 293
+  },
+  "/img/en/biostarx-settings-credentail-card-filters.png": {
+    "width": 1500,
+    "height": 404
   },
   "/img/en/biostarx-settings-credentail-card-smart.png": {
     "width": 1000,
@@ -15157,11 +15317,11 @@
   },
   "/img/en/biostarx-settings-credentail-card.png": {
     "width": 1500,
-    "height": 290
+    "height": 506
   },
   "/img/en/biostarx-settings-credentail-custom-smart-format-type.png": {
     "width": 1000,
-    "height": 453
+    "height": 483
   },
   "/img/en/biostarx-settings-credentail-mobile-access-connection.png": {
     "width": 1200,
@@ -15183,57 +15343,101 @@
     "width": 1000,
     "height": 161
   },
+  "/img/en/biostarx-settings-credentail-mobile-removed-card-selected.png": {
+    "width": 763,
+    "height": 200
+  },
   "/img/en/biostarx-settings-credentail-mobile-removed-card.png": {
-    "width": 1000,
-    "height": 157
+    "width": 763,
+    "height": 207
   },
   "/img/en/biostarx-settings-credentail-smart-format-add.png": {
-    "width": 1198,
-    "height": 839
+    "width": 1200,
+    "height": 759
   },
   "/img/en/biostarx-settings-credentail-smart-format-info.png": {
     "width": 1202,
-    "height": 642
+    "height": 565
   },
   "/img/en/biostarx-settings-credentail-smart-format-type.png": {
     "width": 1000,
-    "height": 570
+    "height": 565
+  },
+  "/img/en/biostarx-settings-credential-card-list-column-setting.png": {
+    "width": 480,
+    "height": 462
   },
   "/img/en/biostarx-settings-credential-cart-secondary-key.png": {
-    "width": 600,
+    "width": 608,
     "height": 226
+  },
+  "/img/en/biostarx-settings-credential-custom-card-desfire-advanced.png": {
+    "width": 800,
+    "height": 345
   },
   "/img/en/biostarx-settings-credential-custom-card-desfire.png": {
     "width": 800,
-    "height": 284
+    "height": 343
   },
   "/img/en/biostarx-settings-credential-custom-card-felica.png": {
     "width": 800,
-    "height": 209
+    "height": 245
   },
   "/img/en/biostarx-settings-credential-custom-card-mifare.png": {
     "width": 800,
-    "height": 258
+    "height": 315
   },
   "/img/en/biostarx-settings-credential-irface-group-match.png": {
     "width": 1200,
     "height": 398
   },
+  "/img/en/biostarx-settings-credential-key-diversification-finished.png": {
+    "width": 1367,
+    "height": 751
+  },
+  "/img/en/biostarx-settings-credential-key-diversification-migration-off-secondary-on.png": {
+    "width": 1137,
+    "height": 472
+  },
+  "/img/en/biostarx-settings-credential-key-diversification-migration-on.png": {
+    "width": 1135,
+    "height": 419
+  },
+  "/img/en/biostarx-settings-credential-key-diversification-migration.png": {
+    "width": 480,
+    "height": 272
+  },
+  "/img/en/biostarx-settings-credential-key-diversification-on.png": {
+    "width": 480,
+    "height": 256
+  },
+  "/img/en/biostarx-settings-credential-key-diversification-options.png": {
+    "width": 1134,
+    "height": 421
+  },
+  "/img/en/biostarx-settings-credential-smart-card-desfire-key-sync.png": {
+    "width": 1249,
+    "height": 401
+  },
   "/img/en/biostarx-settings-credential-smart-card-desfire.png": {
     "width": 800,
-    "height": 300
+    "height": 334
   },
   "/img/en/biostarx-settings-credential-smart-card-iclass.png": {
     "width": 800,
-    "height": 249
+    "height": 260
   },
   "/img/en/biostarx-settings-credential-smart-card-iclassseos.png": {
     "width": 800,
-    "height": 252
+    "height": 260
+  },
+  "/img/en/biostarx-settings-credential-smart-card-key-options.png": {
+    "width": 499,
+    "height": 166
   },
   "/img/en/biostarx-settings-credential-smart-card-mifare.png": {
     "width": 800,
-    "height": 244
+    "height": 287
   },
   "/img/en/biostarx-settings-credential-wiegand-format.png": {
     "width": 1200,
@@ -15650,6 +15854,10 @@
   "/img/en/biostarx-settings-system-restore-check-ver.png": {
     "width": 1200,
     "height": 539
+  },
+  "/img/en/biostarx-settings-system-security-advanced-device-hash-key.png": {
+    "width": 1259,
+    "height": 92
   },
   "/img/en/biostarx-settings-system-security-advanced-with-device.png": {
     "width": 1200,
