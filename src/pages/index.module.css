@@ -156,15 +156,20 @@
   max-width: 100%;
 }
 
+.platformHeadline {
+  margin: 4px 0 6px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--sd-text);
+}
+
 .platformDesc {
-  margin: 0 0 8px;
-  font-size: 14px;
+  margin: 0 0 10px;
+  font-size: 15px;
   line-height: 1.7;
-  color: var(--sd-text-3);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  color: var(--sd-text-2);
 }
 
 .features {
@@ -429,18 +434,62 @@
   color: var(--sd-accent-text);
 }
 
-/* ---------- 4. 새 소식: 날짜 | 제품 | 바뀐 내용 목록 ---------- */
+/* ---------- 4·5. 제품 사진 칸 ---------- */
+.thumb {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 10px;
+  background: var(--sd-photo-bg);
+  color: var(--sd-text-3);
+  overflow: hidden;
+}
+
+.thumb img {
+  max-width: 80%;
+  max-height: 82%;
+  object-fit: contain;
+}
+
+.thumb .thumbMark {
+  max-width: 56%;
+}
+
+.thumbCompare {
+  gap: 5px;
+}
+
+.thumbCompare img {
+  max-width: 32%;
+  max-height: 70%;
+}
+
+/* ---------- 4. 새 소식: 월 | 제품 사진 | 제품 | 바뀐 내용 ---------- */
 .newsGroup {
   display: grid;
   grid-template-columns: 140px minmax(0, 1fr);
-  border-top: 1px solid var(--sd-border-strong);
+  border-top: 2px solid var(--sd-text);
 }
 
 .newsDate {
   margin: 0;
-  padding: 12px 0;
-  font-size: 14px;
-  line-height: 1.6;
+  padding-top: 14px;
+}
+
+.newsMonth {
+  display: block;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--sd-text);
+}
+
+.newsYear {
+  font-size: 13px;
   color: var(--sd-text-3);
 }
 
@@ -450,26 +499,34 @@
   list-style: none;
 }
 
-.newsList li + li {
-  border-top: 1px solid var(--sd-border);
+.newsList li {
+  border-bottom: 1px solid var(--sd-border);
 }
 
 .newsItem {
   display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  gap: 16px;
-  padding: 12px 0;
-  font-size: 15px;
-  line-height: 1.5;
+  grid-template-columns: 52px 150px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding: 10px 0;
   text-decoration: none;
 }
 
-.newsItem:hover {
+.newsItem:hover,
+.popularItem:hover {
   text-decoration: none;
+}
+
+.newsThumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
 }
 
 .newsProduct {
+  font-size: 14px;
   font-weight: 600;
+  line-height: 1.4;
   color: var(--sd-info-text);
 }
 
@@ -478,8 +535,10 @@
 }
 
 .newsTitle {
-  margin-right: 12px;
+  display: block;
+  font-size: 15px;
   font-weight: 700;
+  line-height: 1.5;
   color: var(--sd-text);
 }
 
@@ -489,42 +548,60 @@
 }
 
 .newsSummary {
+  display: block;
   font-size: 14px;
+  line-height: 1.6;
   color: var(--sd-text-3);
 }
 
-/* ---------- 5. 자주 찾는 문서: 테두리 없는 두 줄 링크 ---------- */
+/* ---------- 5. 자주 찾는 문서: 제품 사진과 문서 이름 ---------- */
 .popularList {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px 24px;
+  gap: 20px 24px;
   margin: 0;
-  padding: 16px 0 0;
-  border-top: 1px solid var(--sd-border-strong);
+  padding: 8px 0 0;
   list-style: none;
 }
 
 .popularItem {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  gap: 14px;
   text-decoration: none;
 }
 
-.popularItem:hover {
-  text-decoration: none;
+.popularText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.popularType {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--sd-text-3);
+}
+
+.typeInstall {
+  color: var(--sd-accent-text);
+}
+
+.typeGuide {
+  color: var(--sd-info-text);
 }
 
 .popularTitle {
   font-size: 15px;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.4;
   color: var(--sd-text);
 }
 
 .popularMeta {
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.6;
   color: var(--sd-text-3);
 }
 
@@ -711,22 +788,40 @@
 }
 
 @media (max-width: 760px) {
+  .platformHeadline {
+    font-size: 19px;
+  }
   .newsGroup {
     grid-template-columns: 1fr;
   }
   .newsDate {
-    padding-bottom: 0;
-    font-size: 13px;
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
   }
+  .newsMonth {
+    font-size: 22px;
+  }
+  /* 휴대폰: 사진 옆에 제품명과 내용을 위아래로 */
   .newsItem {
-    grid-template-columns: 1fr;
-    gap: 2px;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 0 14px;
   }
-  .newsSummary {
-    display: block;
+  .newsThumb {
+    grid-row: 1 / span 2;
+  }
+  .newsProduct {
+    align-self: end;
+  }
+  .newsText {
+    align-self: start;
   }
   .popularList {
     gap: 14px;
+  }
+  .popularItem .thumb {
+    width: 68px;
+    height: 68px;
   }
   .quickLinks {
     grid-template-columns: repeat(2, minmax(0, 1fr));

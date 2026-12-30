@@ -22,6 +22,21 @@ function readIfExists(file) {
   }
 }
 
+/**
+ * 파일 이름(2026-11-changelog.md)에서 월과 연도 글자를 만듭니다.
+ * 브라우저마다 월 줄임말이 달라 화면이 어긋날 수 있어, 빌드할 때 한 번만 만듭니다.
+ */
+function monthLabels(file, locale) {
+  const [, y, m] = path.basename(file).match(/^(\d{4})-(\d{2})/);
+  const month = Number(m);
+  if (locale === 'ko') return { ym: `${y}-${m}`, month: `${month}월`, year: `${y}년` };
+  if (locale === 'ja') return { ym: `${y}-${m}`, month: `${month}月`, year: `${y}年` };
+  const name = new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' })
+    .format(new Date(Date.UTC(Number(y), month - 1, 1)))
+    .replace('.', '');
+  return { ym: `${y}-${m}`, month: name.charAt(0).toUpperCase() + name.slice(1), year: y };
+}
+
 /** 업데이트 내역 파일 목록 (최신순). 현재 언어 파일이 없으면 한국어 파일을 씁니다. */
 function listChangelogFiles(siteDir, locale) {
   const koDir = path.join(siteDir, 'changelog');
@@ -55,7 +70,7 @@ async function parseNews(siteDir, locale) {
     const addEntry = (product, item) => {
       if (news.length >= NEWS_COUNT || !product || seenProducts.has(product)) return;
       seenProducts.add(product);
-      news.push({ date: String(data.title || ''), post: `/changelog/${postSlug}`, product, ...item });
+      news.push({ ...monthLabels(file, locale), post: `/changelog/${postSlug}`, product, ...item });
     };
 
     const handleListItem = (li, product) => {

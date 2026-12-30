@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import clsx from 'clsx';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
@@ -12,6 +12,7 @@ import { translate } from '@docusaurus/Translate';
 import SearchBar from '@theme/SearchBar';
 import HomeShell from '@site/src/components/HomeShell';
 import AiIcon from '@site/src/components/AiIcon';
+import { useProductCatalog } from '@site/src/components/ProductCatalog';
 import bsxImage from './biostarx-home.webp';
 import airImage from './biostarair-home.webp';
 import bannerDirectoryImage from './banner-directory.webp';
@@ -90,7 +91,8 @@ function usePlatforms() {
       title: 'BioStar X',
       // 로고 속 BioStar 글자 높이가 Air 로고와 같아지도록 높이를 정함 (X 마크 때문에 글자가 그림 높이의 약 60%)
       logo: { light: '/img/logo/platform-biostar-x.svg', dark: '/img/logo/platform-biostar-x-dark.svg', height: 42 },
-      desc: t('home.platform.x.desc', '영상 관제와 생체 인증 출입 통제를 한 화면에서 운영하는 통합 보안 플랫폼입니다.'),
+      headline: t('home.platform.x.headline', '통합된 보안, 신뢰의 완성'),
+      desc: t('home.platform.x.desc', 'BioStar X는 최고 수준의 생체 인증 출입 통제와 영상 관제를 결합한 슈프리마의 통합 보안 플랫폼입니다. 대형 엔터프라이즈 환경에 필요한 확장성, 가용성, 보안성을 모두 갖췄습니다.'),
       features: [
         t('home.platform.x.feature1', '하나의 화면에서 통합 관제 및 대응'),
         t('home.platform.x.feature2', '확장될수록, 더 강력해지는 인프라'),
@@ -113,7 +115,8 @@ function usePlatforms() {
       tab: t('home.platform.tab.cloud', '클라우드 · BioStar Air'),
       title: 'BioStar Air',
       logo: { light: '/img/logo/platform-biostar-air.svg', dark: '/img/logo/platform-biostar-air-dark.svg', height: 26 },
-      desc: t('home.platform.air.desc', '서버를 두지 않고 클라우드에서 장치와 출입 권한을 관리하는 출입 통제 솔루션입니다.'),
+      headline: t('home.platform.air.headline', 'Zero on-prem, 클라우드로 완성하는 출입 통제'),
+      desc: t('home.platform.air.desc', 'BioStar Air는 세계에서 가장 진보된 생체 인증 장치를 클라우드와 연결하는 유일한 출입 통제 솔루션입니다. 사용자 등록부터 출입 권한 설정, 이벤트 모니터링까지 클라우드에서 처리하세요.'),
       features: [
         t('home.platform.air.feature1', '서버 없이 클라우드로 운영'),
         t('home.platform.air.feature2', '어디서나 장치와 권한을 원격 관리'),
@@ -207,6 +210,7 @@ function PlatformSection() {
                   style={{ height: x.logo.height }}
                 />
               </Heading>
+              <p className={styles.platformHeadline}>{x.headline}</p>
               <p className={styles.platformDesc}>{x.desc}</p>
               <ul className={styles.features}>
                 {x.features.map((f) => <li key={f}>{f}</li>)}
@@ -292,18 +296,74 @@ function EntryBanners() {
   );
 }
 
+/* ---------- 새 소식·자주 찾는 문서에 쓰는 제품 사진 ---------- */
+/*
+ * 문서 주소(/device/corestation_20/...)로 제품 목록(ProductCatalog)에서 제품을 찾아 사진이나 로고를 보여 줍니다.
+ * 제품 목록에 사진을 추가하면 여기에도 자동으로 나타나고, 사진이 없는 제품은 문서 아이콘을 보여 줍니다.
+ */
+const X_MARK = '/img/logo/mark-biostar-x.svg';
+
+function useProductLookup() {
+  const catalog = useProductCatalog();
+  return useMemo(() => {
+    const map = new Map();
+    Object.values(catalog).flat().forEach((p) => {
+      const m = p.url.match(/^\/(\w+)\/([^/?#]+)/);
+      if (m) map.set(`${m[1]}/${m[2]}`, p);
+    });
+    return (url) => {
+      const m = url.match(/\/(platform|device|integration|developer)\/([^/?#]+)/);
+      return m ? map.get(`${m[1]}/${m[2]}`) : undefined;
+    };
+  }, [catalog]);
+}
+
+function ProductThumb({ product, compare, className }) {
+  const { withBaseUrl } = useBaseUrlUtils();
+  const catalog = useProductCatalog();
+  let content;
+  if (compare) {
+    // 제품 비교 문서: 두 장치를 나란히 표시
+    content = ['biostation_3', 'bioentry_w3'].map((key) => {
+      const p = catalog.biometric.find((d) => d.key === key);
+      return p && <img key={key} src={p.photo} alt='' loading='lazy' decoding='async' />;
+    });
+  } else if (product?.photo) {
+    content = <img src={product.photo} alt='' loading='lazy' decoding='async' />;
+  } else if (product?.key.startsWith('biostar_x')) {
+    content = <img className={styles.thumbMark} src={withBaseUrl(X_MARK)} alt='' loading='lazy' decoding='async' />;
+  } else if (product?.logo) {
+    content = (
+      <ThemedImage alt='' sources={{ light: withBaseUrl(product.logo.light), dark: withBaseUrl(product.logo.dark) }} />
+    );
+  } else {
+    content = (
+      <svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.6' strokeLinecap='round' strokeLinejoin='round'>
+        <path d='M6 3h8l4 4v14H6z' />
+        <path d='M14 3v4h4M9 12h6M9 16h6' />
+      </svg>
+    );
+  }
+  return (
+    <span className={clsx(styles.thumb, compare && styles.thumbCompare, className)} aria-hidden='true'>
+      {content}
+    </span>
+  );
+}
+
 /* ---------- 4. 새 소식 (업데이트 내역에서 자동): 같은 달끼리 묶은 목록 ---------- */
-function groupByDate(items) {
+function groupByMonth(items) {
   const groups = [];
   items.forEach((n) => {
     const last = groups[groups.length - 1];
-    if (last && last.date === n.date) last.items.push(n);
-    else groups.push({ date: n.date, items: [n] });
+    if (last && last.ym === n.ym) last.items.push(n);
+    else groups.push({ ym: n.ym, month: n.month, year: n.year, items: [n] });
   });
   return groups;
 }
 
 function News({ items }) {
+  const findProduct = useProductLookup();
   if (!items || items.length === 0) return null;
   return (
     <section className={styles.section}>
@@ -311,13 +371,17 @@ function News({ items }) {
         <Heading as='h2' className={styles.sectionTitle}>{t('home.news.title', '새 소식')}</Heading>
         <Link className={styles.sectionMore} to='/changelog'>{t('home.news.more', '업데이트 내역 전체 보기 →')}</Link>
       </div>
-      {groupByDate(items).map((g) => (
-        <div key={g.date} className={styles.newsGroup}>
-          <p className={styles.newsDate}>{g.date}</p>
+      {groupByMonth(items).map((g) => (
+        <div key={g.ym} className={styles.newsGroup}>
+          <p className={styles.newsDate}>
+            <span className={styles.newsMonth}>{g.month}</span>{' '}
+            <span className={styles.newsYear}>{g.year}</span>
+          </p>
           <ul className={styles.newsList}>
             {g.items.map((n) => (
               <li key={`${n.product}-${n.href}`}>
                 <Link className={styles.newsItem} to={n.href}>
+                  <ProductThumb className={styles.newsThumb} product={findProduct(n.href)} />
                   <span className={styles.newsProduct}>{n.product}</span>
                   <span className={styles.newsText}>
                     <span className={styles.newsTitle}>{n.title}</span>
@@ -346,8 +410,17 @@ function useDocTypeLabels() {
   };
 }
 
+/* 문서 유형 글자색: 설치 가이드는 버건디, 사용자 가이드류는 파란색, 나머지는 회색 */
+const TYPE_COLOR = {
+  install: styles.typeInstall,
+  guide: styles.typeGuide,
+  howto: styles.typeGuide,
+  api: styles.typeGuide,
+};
+
 function PopularDocs({ items }) {
   const typeLabels = useDocTypeLabels();
+  const findProduct = useProductLookup();
   if (!items || items.length === 0) return null;
   return (
     <section className={styles.section}>
@@ -358,11 +431,13 @@ function PopularDocs({ items }) {
         {items.map((d) => (
           <li key={d.path}>
             <Link className={styles.popularItem} to={d.path}>
-              <span className={styles.popularTitle}>{d.title}</span>
-              <span className={styles.popularMeta}>
-                {d.product && typeLabels[d.type]
-                  ? translate({ id: 'home.popular.badge', message: '{product} {type}' }, { product: d.product, type: typeLabels[d.type] })
-                  : d.product || typeLabels[d.type]}
+              <ProductThumb product={findProduct(d.path)} compare={d.path.startsWith('/reference/compares')} />
+              <span className={styles.popularText}>
+                {typeLabels[d.type] && (
+                  <span className={clsx(styles.popularType, TYPE_COLOR[d.type])}>{typeLabels[d.type]}</span>
+                )}
+                <span className={styles.popularTitle}>{d.title}</span>
+                {d.product && <span className={styles.popularMeta}>{d.product}</span>}
               </span>
             </Link>
           </li>
