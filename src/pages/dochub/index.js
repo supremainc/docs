@@ -9,7 +9,10 @@ import {
 } from "@tanstack/react-table";
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
+import { HomeMobileMenu } from '@site/src/components/HomeShell';
 import Head from '@docusaurus/Head';
+import Link from '@docusaurus/Link';
+import { translate } from '@docusaurus/Translate';
 import Resources from "./resource.json";
 import Pdficon from "@site/static/img/menus/ico-pdf.svg";
 import Wordicon from "@site/static/img/menus/ico-word.svg";
@@ -318,6 +321,12 @@ function DocHub({ data }) {
 
   return (
     <div className="dochub-page">
+      {/* 홈으로 돌아가는 경로 표시 */}
+      <nav className="dochub-breadcrumb" aria-label={translate({ id: 'directory.breadcrumb.aria', message: '현재 위치' })}>
+        <Link to="/">{translate({ id: 'homeNav.group.home', message: '홈' })}</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Document Hub</span>
+      </nav>
       {/* 헤더 */}
       <div className="dochub-header">
         <div className="dochub-header-left">
@@ -450,6 +459,7 @@ function DocHub({ data }) {
 export default function Main() {
   return (
     <Layout>
+      <HomeMobileMenu />
       <Head>
         <title>DocHub | Suprema Docs</title>
         <meta name="description" content="Access the latest product documentation, manuals, release notes, and quick guides for Suprema's range of products through DocHub." />

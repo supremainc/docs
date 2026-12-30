@@ -1591,7 +1591,8 @@ function createSidebars(preview) {
   cookie: [
     'cookie'
   ],
-  reference: [
+  // 참고 문서 첫 페이지(reference/index)용 사이드바. 각 항목은 아래 사이드바로 옮겨졌고 여기서는 링크로만 안내합니다.
+  referenceHub: [
     {
       type: 'category',
       label: '참조 문서',
@@ -1603,10 +1604,35 @@ function createSidebars(preview) {
         id: 'reference/index',
       },
       items: [
-        'reference/glossary',
+        {
+          type: 'link',
+          label: '용어집',
+          href: '/reference/glossary',
+        },
+        {
+          type: 'link',
+          label: '제품 기능 및 사양 비교',
+          href: '/reference/compares',
+        },
+        {
+          type: 'link',
+          label: '슈프리마 스마트 카드 발급 안내',
+          href: '/reference/smartcardissue',
+        },
+      ]
+    }
+  ],
+  glossary: [
+    'reference/glossary'
+  ],
+  // 제품 기능 및 사양 비교 (홈 왼쪽 메뉴의 '제품 기능 및 사양 비교'와 연결)
+  reference: [
         {
           type: "category",
           label: "제품 기능 및 사양 비교",
+          collapsed: false,
+          collapsible: false,
+          className: 'p-title',
           link: {
             type: 'doc',
             id: 'reference/compares/index',
@@ -1653,10 +1679,7 @@ function createSidebars(preview) {
               ]
             }
           ]
-        },
-        'reference/smartcardissue'
-      ]
-    }
+        }
   ],
   howto: [
     {
@@ -1700,7 +1723,8 @@ function createSidebars(preview) {
             'how-to/common_technical_resources/rs485-wiring-guide',
             'how-to/common_technical_resources/relay-usage-guide',
           ]
-        }
+        },
+        'reference/smartcardissue'
       ]
     }
   ],
