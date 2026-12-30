@@ -310,7 +310,8 @@
   transform: scale(var(--photo-scale, 1)); /* 제품 크기 비율(ProductCatalog의 photoScale) */
 }
 
-@media (max-width: 996px) {
+/* 본문 영역(HomeShell의 .main) 너비 기준 */
+@container (max-width: 760px) {
   .layout {
     grid-template-columns: 1fr;
   }

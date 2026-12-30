@@ -708,8 +708,13 @@
 }
 
 /* ---------- 반응형 ---------- */
+/*
+ * 브라우저 너비가 아니라 본문 영역(HomeShell의 .main) 너비를 기준으로 배치합니다.
+ * 오른쪽에 AI 질문 창이 열려 본문이 좁아져도 배치가 알맞게 바뀝니다.
+ * 왼쪽 메뉴가 있는 화면에서 본문 너비 = 브라우저 너비 - 약 396px
+ */
 /* 노트북 너비: 글이 카드 전체 너비를 쓰고 그림은 버튼 오른쪽 아래에 작게 표시 */
-@media (min-width: 1321px) and (max-width: 1700px) {
+@container (min-width: 925px) and (max-width: 1304px) {
   .banner {
     padding: 18px 22px;
   }
@@ -727,31 +732,31 @@
 }
 
 /* 카드가 더 좁은 노트북에서는 버튼과 겹치지 않도록 그림을 숨김 */
-@media (min-width: 1321px) and (max-width: 1400px) {
+@container (min-width: 925px) and (max-width: 1004px) {
   .banner .bannerImage {
     display: none;
   }
 }
 
-@media (max-width: 1320px) {
+@container (max-width: 924px) {
   .banners {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 1400px) {
+@container (max-width: 1004px) {
   .popularList {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 1200px) {
+@container (max-width: 804px) {
   .heroRow {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 1100px) {
+@container (max-width: 704px) {
   .platformCard {
     grid-template-columns: 1fr;
   }
@@ -761,7 +766,7 @@
   }
 }
 
-@media (max-width: 640px) {
+@container (max-width: 608px) {
   .page {
     gap: 40px;
   }
@@ -787,7 +792,7 @@
   }
 }
 
-@media (max-width: 760px) {
+@container (max-width: 660px) {
   .platformHeadline {
     font-size: 19px;
   }
