@@ -5,13 +5,14 @@ import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import Link from '@docusaurus/Link';
 import Head from '@docusaurus/Head';
-import useBaseUrl, { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import ThemedImage from '@theme/ThemedImage';
 import { usePluginData } from '@docusaurus/useGlobalData';
 import { translate } from '@docusaurus/Translate';
 import SearchBar from '@theme/SearchBar';
 import HomeShell from '@site/src/components/HomeShell';
 import AiIcon from '@site/src/components/AiIcon';
+import useStaticImage from '@site/src/utils/useStaticImage';
 import { useProductCatalog } from '@site/src/components/ProductCatalog';
 import bsxImage from './biostarx-home.webp';
 import airImage from './biostarair-home.webp';
@@ -166,7 +167,7 @@ function useSavedPlatform(keys) {
 
 function PlatformSection() {
   const platforms = usePlatforms();
-  const { withBaseUrl } = useBaseUrlUtils();
+  const staticImage = useStaticImage();
   const [active, setActive] = useSavedPlatform(platforms.map((x) => x.key));
 
   return (
@@ -206,7 +207,7 @@ function PlatformSection() {
               <Heading as='h2' className={styles.platformTitle}>
                 <ThemedImage
                   alt={x.title}
-                  sources={{ light: withBaseUrl(x.logo.light), dark: withBaseUrl(x.logo.dark) }}
+                  sources={{ light: staticImage(x.logo.light), dark: staticImage(x.logo.dark) }}
                   style={{ height: x.logo.height }}
                 />
               </Heading>
@@ -319,7 +320,7 @@ function useProductLookup() {
 }
 
 function ProductThumb({ product, compare, className }) {
-  const { withBaseUrl } = useBaseUrlUtils();
+  const staticImage = useStaticImage();
   const catalog = useProductCatalog();
   let content;
   if (compare) {
@@ -331,10 +332,10 @@ function ProductThumb({ product, compare, className }) {
   } else if (product?.photo) {
     content = <img src={product.photo} alt='' loading='lazy' decoding='async' />;
   } else if (product?.key.startsWith('biostar_x')) {
-    content = <img className={styles.thumbMark} src={withBaseUrl(X_MARK)} alt='' loading='lazy' decoding='async' />;
+    content = <img className={styles.thumbMark} src={staticImage(X_MARK)} alt='' loading='lazy' decoding='async' />;
   } else if (product?.logo) {
     content = (
-      <ThemedImage alt='' sources={{ light: withBaseUrl(product.logo.light), dark: withBaseUrl(product.logo.dark) }} />
+      <ThemedImage alt='' sources={{ light: staticImage(product.logo.light), dark: staticImage(product.logo.dark) }} />
     );
   } else {
     content = (

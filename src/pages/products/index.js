@@ -5,10 +5,12 @@ import Heading from '@theme/Heading';
 import ThemedImage from '@theme/ThemedImage';
 import Link from '@docusaurus/Link';
 import { Redirect, useLocation } from '@docusaurus/router';
-import useBaseUrl, { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { translate } from '@docusaurus/Translate';
 import HomeShell from '@site/src/components/HomeShell';
-import { useProductCatalog, useDeviceCategories, useOtherCategories } from '@site/src/components/ProductCatalog';
+import useStaticImage from '@site/src/utils/useStaticImage';
+import { useProductCatalog, useDeviceCategories, useDocExists, useOtherCategories } from '@site/src/components/ProductCatalog';
 import styles from './styles.module.css';
 
 const t = (id, message) => translate({ id, message });
@@ -39,6 +41,7 @@ const SHORT_NAMES = {
   fs2: '/device/facestation_2/',
   fsf2: '/device/facestation_f2/',
   xps2: '/device/xpass_s2/',
+  xp2a: '/device/xpass_2a/',
 };
 
 /* 인증 방식 필터: 제품 태그 기준 */
@@ -49,7 +52,7 @@ const AUTH_FILTERS = [
 ];
 
 function ProductCard({ product }) {
-  const { withBaseUrl } = useBaseUrlUtils();
+  const staticImage = useStaticImage();
   const external = /^https?:\/\//.test(product.url);
   const linkProps = external ? { href: product.url, target: '_blank', rel: 'noopener noreferrer' } : { to: product.url };
   return (
@@ -59,7 +62,7 @@ function ProductCard({ product }) {
           <span className={styles.cardLogo}>
             <ThemedImage
               alt={product.logo.suffix ? `${product.title.replace(` ${product.logo.suffix}`, '')}` : product.title}
-              sources={{ light: withBaseUrl(product.logo.light), dark: withBaseUrl(product.logo.dark) }}
+              sources={{ light: staticImage(product.logo.light), dark: staticImage(product.logo.dark) }}
               style={{ height: product.logo.height }}
             />
             {product.logo.suffix && <span className={styles.cardLogoSuffix}>{product.logo.suffix}</span>}
@@ -239,7 +242,12 @@ function ProductDirectory() {
 export default function Products() {
   const { search } = useLocation();
   const name = search ? new URLSearchParams(search).get('name') : null;
-  const target = useBaseUrl(SHORT_NAMES[name] || '/');
+  const { siteConfig } = useDocusaurusContext();
+  const docExists = useDocExists();
+  // 문서가 아직 없는 제품(예: main의 XPass 2a)이나 모르는 이름이면 홈으로
+  const path = SHORT_NAMES[name] && docExists(SHORT_NAMES[name]) ? SHORT_NAMES[name] : '/';
+  // 주소 끝 '/' 여부는 사이트 설정(trailingSlash)을 따름
+  const target = useBaseUrl(siteConfig.trailingSlash === false && path !== '/' ? path.replace(/\/$/, '') : path);
 
   // 짧은 주소로 들어온 경우: 해당 제품 문서로 이동 (모르는 이름이면 홈으로)
   if (name) return <Redirect to={target} />;

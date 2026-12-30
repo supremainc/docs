@@ -8,6 +8,7 @@ import { translate } from '@docusaurus/Translate';
 import { NavbarSecondaryMenuFiller } from '@docusaurus/theme-common';
 import { useNavbarMobileSidebar } from '@docusaurus/theme-common/internal';
 import { useProductCatalog, useDeviceCategories, useDocExists } from '@site/src/components/ProductCatalog';
+import useStaticImage from '@site/src/utils/useStaticImage';
 import styles from './styles.module.css';
 
 /* ---------- 아이콘 (24px, 선 아이콘) ---------- */
@@ -98,7 +99,8 @@ function useHomeNav() {
           // 펼치면 보이는 하위 문서 (onlyIfDoc: 문서가 있을 때만 표시)
           children: [
             { label: t('homeNav.howto.hardening', 'BioStar X 보안 강화'), to: '/how-to/bsx_hardening/' },
-            { label: t('homeNav.howto.bs2', 'BioStar 2 시스템 구성'), to: '/how-to/bs2_system_configuration/', onlyIfDoc: true },
+            { label: t('homeNav.howto.bs2', 'BioStar 2 기술 자료'), to: '/how-to/bs2_technical_resources/', onlyIfDoc: true },
+            { label: t('homeNav.howto.common', '공통 기술 자료'), to: '/how-to/common_technical_resources/', onlyIfDoc: true },
           ].filter((c) => !c.onlyIfDoc || docExists(c.to)),
         },
         { label: 'Document Hub', to: '/dochub', icon: 'download' },
@@ -132,12 +134,12 @@ function useIsActive() {
 const NAV_LOGO_SCALE = 0.56;
 
 function NavLogo({ logo, label }) {
-  const { withBaseUrl } = useBaseUrlUtils();
+  const staticImage = useStaticImage();
   return (
     <span className={clsx(styles.navLogo, logo.suffix && styles.navLogoSuffixed)}>
       <ThemedImage
         alt={logo.suffix ? label.replace(` ${logo.suffix}`, '') : label}
-        sources={{ light: withBaseUrl(logo.light), dark: withBaseUrl(logo.dark) }}
+        sources={{ light: staticImage(logo.light), dark: staticImage(logo.dark) }}
         style={{ height: Math.round(logo.height * NAV_LOGO_SCALE) }}
       />
       {logo.suffix && <span className={styles.navLogoSuffix}>{logo.suffix}</span>}
