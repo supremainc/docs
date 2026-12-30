@@ -1,0 +1,108 @@
+---
+id: operator-permissions
+title: 관리자 등급별 사용 범위
+description: 관리자 등급과 메뉴 권한에 따라 BioStar X 모바일 앱에서 사용할 수 있는 메뉴와 기능을 안내합니다.
+---
+
+BioStar X 모바일 앱의 메뉴와 버튼은 로그인한 계정의 관리자 등급에 따라 다르게 표시됩니다. 원하는 메뉴나 버튼이 보이지 않거나 관리자에게 모바일 앱 사용 권한을 부여해야 할 때 이 문서를 참고하세요.
+
+모바일 앱 1.0.7 이상에서는 기본 관리자 등급뿐만 아니라 커스텀 권한 계정으로도 로그인할 수 있습니다. 커스텀 권한은 BioStar X 웹에서 설정하며, 모바일 앱에도 같은 권한이 적용됩니다. 커스텀 권한을 추가하는 방법은 **BioStar X** 관리자 가이드의 <DocLink docId='platform/biostar_x/settings-adding-custom-account' />를 참고하세요.
+
+## 로그인 조건 {/* #loginRequirements */}
+
+다음 중 하나 이상에 해당하는 계정으로 모바일 앱에 로그인할 수 있습니다.
+
+* <Cmd sid='shell.header.user' />, <Cmd sid='shell.header.arena' />, <Cmd sid='shell.header.data' /> 메뉴 중 하나 이상의 권한이 있는 계정
+
+* 관리자 등급에 퀵 액션이 배정된 계정
+
+두 조건에 모두 해당하지 않으면 <Cmd>Permission Denied</Cmd> 메시지가 나타나며 로그인할 수 없습니다. 예를 들어, <Cmd sid='shell.header.dashboard' />나 <Cmd sid='shell.header.setting' />처럼 모바일 앱에서 제공하지 않는 메뉴의 권한만 있으면 로그인할 수 없습니다.
+
+## 기능별 필요 권한 {/* #requiredPermissions */}
+
+각 기능을 사용하려면 다음 권한이 필요합니다. <Cmd sid='settings.account.menu.fullAccess' product='2' />에는 <Cmd sid='settings.account.menu.readOnly' product='2' /> 권한이 포함됩니다.
+
+| 메뉴 | 기능 | 필요한 권한 |
+| -- | -- | -- |
+| 사이드 메뉴 | 본인 프로필 사진 변경 | <Cmd sid='shell.header.user' />: <Cmd sid='settings.account.menu.fullAccess' product='2' /> |
+| <Cmd>USER</Cmd> | 사용자 목록 및 상세 정보 확인 | <Cmd sid='shell.header.user' />: <Cmd sid='settings.account.menu.readOnly' product='2' /> |
+| ^ | 사용자 추가, 수정, 삭제 | <Cmd sid='shell.header.user' />: <Cmd sid='settings.account.menu.fullAccess' product='2' /> |
+| <Cmd>DOOR</Cmd> | 출입문 목록 및 상태 확인 | <Cmd sid='shell.header.arena' />: <Cmd sid='settings.account.menu.readOnly' product='2' /> |
+| ^ | 출입문 제어, 경보 및 안티패스백 해제, 출입문 로그 이벤트 조회 | <Cmd sid='shell.header.arena' />: <Cmd sid='settings.account.menu.fullAccess' product='2' /> |
+| <Cmd>DEVICE</Cmd> | 장치 목록 및 상태 확인 | <Cmd sid='shell.header.arena' />: <Cmd sid='settings.account.menu.readOnly' product='2' /> |
+| ^ | 인증 실패 잠금 해제 | <Cmd sid='shell.header.arena' />: <Cmd sid='settings.account.menu.fullAccess' product='2' /> |
+| <Cmd>REAL-TIME LOG</Cmd> | 실시간 로그 확인 | <Cmd sid='shell.header.arena' />: <Cmd sid='settings.account.menu.readOnly' product='2' /> |
+| <Cmd>ALL EVENTS</Cmd> | 과거 로그 및 사용자 로그 이벤트 조회 | <Cmd sid='shell.header.data' />: <Cmd sid='settings.account.menu.readOnly' product='2' /> |
+| <Cmd>Roll Call</Cmd> | 인원 점검 목록, 현황, 세부 정보 확인 | <Cmd sid='shell.header.arena' />: <Cmd sid='settings.account.menu.readOnly' product='2' /> |
+| ^ | 인원 점검 시작, 초기화, 종료, 대상자 상태 변경, 메모 저장 | <Cmd sid='shell.header.arena' />: <Cmd sid='settings.account.menu.fullAccess' product='2' /> |
+| <Cmd>ALERT</Cmd> | 확인하지 않은 경보 알람 확인 | <Cmd sid='shell.header.arena' />: <Cmd sid='settings.account.menu.readOnly' product='2' /> |
+| ^ | 경보 알람 해제 | <Cmd sid='shell.header.arena' />: <Cmd sid='settings.account.menu.fullAccess' product='2' /> |
+| <Cmd>ALERT HISTORY</Cmd> | 경보 알람 내역 조회 | <Cmd sid='shell.header.data' />: <Cmd sid='settings.account.menu.readOnly' product='2' /> |
+| <Cmd>QUICK ACTION</Cmd> | 퀵 액션 목록 확인 및 실행 | 관리자 등급에 퀵 액션 배정 |
+| ^ | 퀵 액션 상세 정보 확인 | 관리자 등급에 퀵 액션 배정, <Cmd sid='setting.menu.triggerAndAction.root' />: <Cmd sid='settings.account.menu.readOnly' product='2' /> |
+
+:::info
+
+* <Cmd sid='settings.account.menu.readOnly' product='2' /> 권한만 있으면 추가, 수정, 삭제, 제어 버튼이 표시되지 않습니다.
+
+* <Cmd>ALL EVENTS</Cmd>의 로그 상세 정보에서 출입문을 제어하려면 <Cmd sid='shell.header.arena' /> 메뉴의 <Cmd sid='settings.account.menu.fullAccess' product='2' />도 필요합니다.
+
+* 앱 설정(<IcSet title='Setting icon' width={20} height={20} />)은 권한과 관계없이 사용할 수 있습니다. <Cmd>Change Password</Cmd>도 권한과 관계없이 표시되지만, 디렉토리 연동(AD) 계정에는 표시되지 않습니다.
+
+* **BioStar X v1.0.2** 이하 서버에서 퀵 액션 상세 정보를 확인하려면 <Cmd sid='shell.header.setting' /> 메뉴의 <Cmd sid='settings.account.menu.readOnly' product='2' /> 권한이 필요합니다.
+
+:::
+
+## 기본 관리자 등급의 사용 범위 {/* #defaultLevels */}
+
+기본 관리자 등급으로 로그인하면 다음 메뉴를 사용할 수 있습니다.
+
+<div className='table-fixed'>
+
+| 관리자 등급 | <Cmd>USER</Cmd> | <Cmd>MONITORING</Cmd> | <Cmd>DATA</Cmd> | <Cmd>QUICK ACTION</Cmd> |
+| -- | :--: | :--: | :--: | -- |
+| <Cmd sid='setting.account.administrator' product='2' /> | 확인, 추가, 수정, 삭제 | 확인, 제어 | 조회 | 배정 시 사용 |
+| <Cmd sid='setting.account.userOperator' product='2' /> | 확인, 추가, 수정, 삭제 | \- | \- | 배정 시 사용 |
+| <Cmd sid='setting.account.monitoringOperator' product='2' /> | \- | 확인, 제어 | 조회 | 배정 시 사용 |
+| <Cmd sid='setting.account.taOperator' product='2' /> | 확인 | \- | \- | 근태 관리(T&A) 라이선스가 있고 배정 시 사용 |
+| <Cmd sid='setting.account.visitorOperator' product='2' /> | \- | \- | \- | 방문자 관리(Visitor) 라이선스가 있고 배정 시 사용 |
+
+</div>
+
+표의 <Cmd>MONITORING</Cmd>과 <Cmd>DATA</Cmd>에는 사이드 메뉴의 다음 항목이 포함됩니다.
+
+* <Cmd>MONITORING</Cmd>: <Cmd>Real-time Log</Cmd>, <Cmd>Door</Cmd>, <Cmd>Device</Cmd>, <Cmd>Roll Call</Cmd>, <Cmd>Alert</Cmd>
+
+* <Cmd>DATA</Cmd>: <Cmd>All Events</Cmd>, <Cmd>Alert History</Cmd>
+
+:::info
+
+* <Cmd sid='setting.account.visitorOperator' product='2' />는 라이선스가 있고 퀵 액션이 배정되어 있을 때만 로그인할 수 있습니다.
+
+* 이름에 `video`가 포함된 관리자 등급은 비디오(Video) 라이선스가 있어야 퀵 액션을 사용할 수 있습니다.
+
+* **BioStar X v1.0.1** 이하 서버에서는 퀵 액션을 사용할 때 위 라이선스를 확인하지 않습니다.
+
+:::
+
+## 그룹 및 구역별 조회 범위 {/* #itemScope */}
+
+커스텀 권한의 <Cmd sid='settings.account.menu.detailSetting' product='2' />에서 사용자 그룹, 장치 그룹, 출입문 그룹 등을 제한하면 모바일 앱에서도 허용된 범위의 항목만 표시됩니다. 필터와 사용자 등록 화면의 그룹 목록에도 허용된 그룹만 표시됩니다.
+
+인원 점검(Roll Call)은 <Cmd sid='settings.account.menu.detailSetting' product='2' />의 <Cmd sid='setting.account.item.advAC' product='2' />에서 선택한 구역만 목록에 표시됩니다. 구역을 선택해도 <Cmd sid='shell.header.arena' /> 메뉴 권한이 없으면 <Cmd>Roll Call</Cmd> 메뉴가 표시되지 않습니다.
+
+:::info
+
+* 커스텀 권한 설정에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-adding-custom-account' />를 참고하세요.
+
+* 인원 점검의 조회 범위에 대한 자세한 내용은 <DocLink docId='platform/biostar_x_mobile/start-rollcall#rollCallPermission' />를 참고하세요.
+
+:::
+
+## 로그인 중 권한이 변경되었을 때 {/* #permissionChange */}
+
+* **메뉴 권한이 추가되었을 때**: 앱을 다시 실행하거나 다시 로그인하면 새 메뉴와 버튼이 표시됩니다.
+
+* **메뉴 권한이 제외되었을 때**: 다시 로그인하기 전까지 버튼이 남아 있을 수 있습니다. 버튼을 탭하면 권한이 없다는 메시지가 나타나며 기능이 실행되지 않습니다.
+
+* **그룹 등 조회 범위가 변경되었을 때**: 다음 조회부터 변경된 범위가 적용됩니다. 새로 추가된 그룹이 그룹 목록에 표시되지 않으면 앱을 다시 실행하거나 다시 로그인하세요.

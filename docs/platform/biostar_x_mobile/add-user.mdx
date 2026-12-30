@@ -18,13 +18,19 @@ description: BioStar X 모바일 앱을 통해서 사용자를 등록하는 방�
 
    :::note
 
-   사이드 메뉴를 통해 진입할 수도 있습니다. <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>User</Cmd>를 탭하세요.
+   사이드 메뉴를 통해 진입할 수도 있습니다. <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>User</Cmd> → <Cmd>User</Cmd>를 탭하세요.
 
    :::
 
 1. 화면 오른쪽 상단의 <IcAdd title='Add user' />를 탭하세요.
 
 1. 등록할 사용자의 기본 정보를 입력하고 크리덴셜을 설정하세요.
+
+:::info
+
+사용자를 등록하려면 <Cmd sid='shell.header.user' /> 메뉴의 <Cmd sid='settings.account.menu.fullAccess' product='2' />이 필요합니다. 자세한 내용은 <DocLink docId='platform/biostar_x_mobile/operator-permissions' />를 참고하세요.
+
+:::
 
 </Column>
 </Columns>
@@ -70,14 +76,20 @@ description: BioStar X 모바일 앱을 통해서 사용자를 등록하는 방�
 
 * <Cmd>Account Level</Cmd>: 사용자의 관리자 등급을 선택할 수 있습니다.
 
+   <div className='table-fixed'>
+
    | 관리자 등급 | > | 메뉴별 권한 |
    | --- | --- | --- |
    | <Cmd>None</Cmd> | \- | 없음 |
    | <Cmd>Administrator</Cmd> | 모든 메뉴 | 모든 권한 |
    | <Cmd>User Operator</Cmd> | <Cmd sid='shell.header.user' /> | 읽기, 쓰기 |
-   | <Cmd>Monitoring Operator</Cmd> | <Cmd sid='shell.header.arena' />, <Cmd sid='shell.header.data' />, <Cmd sid='shell.header.dashboard' /> | 읽기, 쓰기 |
+   | <Cmd>Monitoring Operator</Cmd> | <Cmd sid='shell.header.arena' />, <Cmd sid='shell.header.data' /> | 읽기, 쓰기 |
+   | ^ | <Cmd sid='shell.header.dashboard' /> | 읽기 |
    | <Cmd>T&A Operator</Cmd> | <Cmd sid='common.gnb.time_attendance' product='2' /> | 읽기, 쓰기 |
+   | ^ | <Cmd sid='shell.header.user' /> | 읽기 |
    | <Cmd>Visitor Operator</Cmd> | <Cmd sid='common.gnb.visitor' product='2' /> | 읽기, 쓰기 |
+
+   </div>
 
    :::note
 
@@ -87,7 +99,7 @@ description: BioStar X 모바일 앱을 통해서 사용자를 등록하는 방�
 
    :::
 
-* <Cmd>User Group</Cmd>: 사용자가 속한 그룹을 선택하세요.
+* <Cmd>User Group</Cmd>: 사용자가 속한 그룹을 선택하세요. 사용자 그룹 권한이 제한된 관리자에게는 허용된 그룹만 표시되며, 새 사용자를 등록할 때 목록의 첫 번째 그룹이 기본으로 선택됩니다.
 
 * <Cmd>Email</Cmd>: 사용자의 이메일 주소를 입력하세요.
 
@@ -365,7 +377,7 @@ import UserNameIDrule from '../../common/_bsx-user-id-name-rule.mdx';
 
 * 저장하지 않은 얼굴이 중복일 때 <Cmd>Cancel</Cmd>을 탭하거나, 다른 사람으로 판정되어 <Cmd>OK</Cmd>를 탭하면 해당 항목은 얼굴을 추가하기 전 상태로 돌아갑니다.
 
-* 여러 사용자의 얼굴을 한 번에 검사하려면 **BioStar X** 웹을 사용하세요. 자세한 내용은 **BioStar X** 문서의 <DocLink docId='platform/biostar_x/face-duplicate-check#manual-check' target='_blank' />를 참고하세요.
+* 여러 사용자의 얼굴을 한 번에 검사하려면 **BioStar X** 웹을 사용하세요. 자세한 내용은 **BioStar X** 관리자 가이드의 <DocLink docId='platform/biostar_x/face-duplicate-check#manual-check' target='_blank' />를 참고하세요.
 
 :::
 
@@ -377,7 +389,7 @@ import UserNameIDrule from '../../common/_bsx-user-id-name-rule.mdx';
 
 * FaceStation 2, FaceLite와 같이 IR 페이스를 지원하는 장치에서 등록해 가져온 얼굴: 얼굴을 다시 등록하면 검사할 수 있습니다.
 
-* 모바일 앱 1.0.6 이하에서 <Cmd>Take photo</Cmd> 또는 <Cmd>From Gallery</Cmd>로 등록한 얼굴: 얼굴을 다시 등록하거나 **BioStar X** 웹에서 얼굴 마이그레이션을 진행하면 검사할 수 있습니다. 자세한 내용은 **BioStar X** 문서의 <DocLink docId='platform/biostar_x/migration-face' target='_blank' />을 참고하세요.
+* 모바일 앱 1.0.6 이하에서 <Cmd>Take photo</Cmd> 또는 <Cmd>From Gallery</Cmd>로 등록한 얼굴: 얼굴을 다시 등록하거나 **BioStar X** 웹에서 얼굴 마이그레이션을 진행하면 검사할 수 있습니다. 자세한 내용은 **BioStar X** 관리자 가이드의 <DocLink docId='platform/biostar_x/migration-face' target='_blank' />을 참고하세요.
 
 IR 페이스 크리덴셜은 얼굴 중복 검사를 지원하지 않습니다.
 
