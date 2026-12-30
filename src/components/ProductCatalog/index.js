@@ -74,13 +74,13 @@ export function useProductCatalog() {
         url: '/platform/clue/',
         desc: translate({ id: 'catalog.platform.clue.desc', message: '클라우드 출입인증 매니지드 서비스' }),
       },
-      // BioStar 2: 제품 활용 가이드의 'BioStar 2 시스템 구성' 문서로 연결 (문서가 있을 때만 표시)
+      // BioStar 2: How-to Articles의 'BioStar 2 기술 자료' 문서로 연결 (문서가 있을 때만 표시)
       {
         key: 'biostar_2',
         title: 'BioStar 2',
-        url: '/how-to/bs2_system_configuration/',
+        url: '/how-to/bs2_technical_resources/',
         onlyIfDoc: true,
-        desc: translate({ id: 'catalog.platform.biostar2.desc', message: 'BioStar 2 시스템 구성과 기능별 설정 방법 안내' }),
+        desc: translate({ id: 'catalog.platform.biostar2.desc', message: 'BioStar 2 기능별 사용 방법과 기술 자료' }),
       },
     ];
 

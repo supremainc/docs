@@ -12,6 +12,7 @@
   display: flex;
   align-items: stretch;
   min-height: calc(100vh - var(--ifm-navbar-height));
+  container-type: inline-size;
 }
 
 .aside {
@@ -25,6 +26,14 @@
   flex: 1 1 auto;
   min-width: 0;
   padding: 28px 48px 72px;
+  container-type: inline-size; /* 안쪽 화면들이 이 너비를 기준으로 배치를 바꿈 */
+}
+
+/* AI 질문 창이 열려 자리가 부족하면 왼쪽 메뉴를 숨김 */
+@container (max-width: 760px) {
+  .aside {
+    display: none;
+  }
 }
 
 @media (max-width: 996px) {
