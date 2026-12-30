@@ -960,6 +960,7 @@ function createSidebars(preview) {
                 'platform/biostar_x/settings-credential-card-manage',
                 'platform/biostar_x/settings-credential-wiegand-format',
                 'platform/biostar_x/settings-credential-smart-format',
+                'platform/biostar_x/settings-credential-key-diversification',
                 'platform/biostar_x/settings-card-printer',
                 'platform/biostar_x/settings-credential-mobile-access-card',
                 'platform/biostar_x/settings-credential-ir-face-group-matching'

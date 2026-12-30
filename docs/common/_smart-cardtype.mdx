@@ -1,6 +1,6 @@
 <Include type={props.type} ref='mifare,custom-mifare'>
 
-* <Cmd sid='setting.cardFormat.securityLevel' product='2' />: 보안 수준을 <Cmd>SL1</Cmd> 또는 <Cmd>SL3</Cmd>로 설정할 수 있습니다.
+* <Cmd sid='setting.cardFormat.securityLevel' />: 보안 레벨을 <Cmd>SL1</Cmd> 또는 <Cmd>SL3</Cmd>로 설정할 수 있습니다.
 
 </Include>
 
@@ -10,11 +10,49 @@
 
 </Include>
 
-<Include type={props.type} ref='mifare,custom-mifare,iclass,desfire,custom-desfire,iclassseos'>
+<Include type={props.type} ref='custom-desfire'>
+
+  이 옵션을 <Cmd sid='common.use' product='2' />으로 설정하면 <Cmd sid='setting.cardFormat.primaryKey' product='2' />와 <Cmd sid='setting.cardFormat.secondaryKey' product='2' /> 대신 다음 항목을 설정할 수 있습니다.
+
+  * <Cmd sid='setting.cardFormat.appMasterKey' product='2' />: 카드의 애플리케이션을 관리하는 키를 입력하세요. <Cmd sid='audit.field.app_master_key_index' />는 0으로 고정되어 있습니다.
+
+  * <Cmd sid='setting.cardFormat.fileReadAccessKey' product='2' />: 카드의 파일을 읽을 때 사용하는 키를 입력하세요. <Cmd sid='audit.field.file_read_access_key_index' />에는 카드에 설정된 해당 키의 번호를 입력하세요.
+
+  <Image src='/img/biostarx-settings-credential-custom-card-desfire-advanced.png' />
+
+</Include>
+
+<Include type={props.type} ref='mifare,custom-mifare,iclass,custom-desfire,iclassseos'>
 
 * <Cmd sid='setting.cardFormat.primaryKey' product='2' />: 스마트 카드와 카드 리더 사이의 통신을 암호화하는 키입니다.
 
 * <Cmd sid='setting.cardFormat.secondaryKey' product='2' />: 카드의 기본 사이트 키가 일치하지 않을 때 사용하여 인증을 수행할 수 있습니다. 보조 사이트 키는 섹션 상단의 <Cmd sid='setting.cardFormat.secondaryKey' product='2' /> 옵션을 활성화해야만 입력할 수 있습니다.
+
+</Include>
+
+<Include type={props.type} ref='desfire'>
+
+* <Cmd sid='setting.cardFormat.piccMasterKey' />: 카드 전체를 관리하는 키입니다. 카드를 발급하거나 포맷할 때 사용합니다.
+
+* <Cmd sid='setting.cardFormat.piccSecondaryKey' />: 카드의 PICC 키가 <Cmd sid='setting.cardFormat.piccMasterKey' />와 일치하지 않을 때 사용하는 키입니다. <Cmd sid='setting.cardFormat.piccMasterKey' />를 변경할 때 이전 키를 입력하세요.
+
+* <Cmd sid='setting.cardFormat.appPrimaryKey' />: 카드에 저장된 출입 인증 데이터를 보호하는 키입니다. 입력하지 않으면 DESFire 설정이 저장되지 않으며 키 다변화도 사용할 수 없습니다.
+
+* <Cmd sid='setting.cardFormat.appSecondaryKey' />: 카드의 앱 키가 <Cmd sid='setting.cardFormat.appPrimaryKey' />와 일치하지 않을 때 사용하는 키입니다. <Cmd sid='setting.cardFormat.appPrimaryKey' />를 변경할 때 이전 키를 입력하면 이미 발급한 카드도 계속 인증할 수 있습니다.
+
+  :::info
+
+  * <Cmd sid='setting.cardFormat.piccSecondaryKey' />와 <Cmd sid='setting.cardFormat.appSecondaryKey' />는 필수 항목이 아닙니다. 섹션 상단의 <Cmd sid='setting.cardFormat.secondaryKey' product='2' /> 옵션을 활성화해야만 입력할 수 있습니다.
+
+  * **BioStar X v1.0.3** 이하에서 업그레이드하면 기존의 기본 사이트 키와 보조 사이트 키가 각각 PICC 키와 앱 키에 같은 값으로 적용됩니다.
+
+  * PICC 키와 앱 키는 <Cmd sid='setting.cardFormat.encryptionType' product='2' />가 <Cmd sid='setting.cardFormat.securityLevelAes128' />일 때만 서로 다르게 설정할 수 있습니다.
+
+  * 레이아웃을 사용하는 구 펌웨어 장치가 있으면 <Cmd sid='setting.cardFormat.piccMasterKey' />와 <Cmd sid='setting.cardFormat.appPrimaryKey' />, <Cmd sid='setting.cardFormat.piccSecondaryKey' />와 <Cmd sid='setting.cardFormat.appSecondaryKey' />가 각각 같아야 합니다. <Cmd sid='setting.cardFormat.keySyncOldFwList' />를 클릭하면 해당 장치를 확인하고 펌웨어를 업그레이드할 수 있습니다. PICC 키와 앱 키를 다르게 설정할 수 있는 장치는 <DocLink docId='platform/biostar_x/settings-credential-key-diversification#supported-devices' />를 참고하세요.
+
+  :::
+
+* <Cmd sid='setting.cardFormat.keyDiversification' />: 카드마다 서로 다른 키를 사용하도록 설정합니다. <Cmd sid='common.use' product='2' />으로 설정하면 <Cmd sid='setting.cardFormat.kdMigrationMode' /> 옵션이 표시됩니다. 자세한 내용은 <DocLink docId='platform/biostar_x/settings-credential-key-diversification' />를 참고하세요.
 
 </Include>
 
@@ -36,15 +74,23 @@
 
 * <Cmd sid='setting.cardFormat.fileId' product='2' />: 파일 아이디를 설정하세요.
 
-* <Cmd sid='setting.cardFormat.encryptionType' product='2' />: 암호화 종류를 <Cmd>DES/3DES</Cmd> 또는 <Cmd>AES</Cmd>로 설정할 수 있습니다.
+* <Cmd sid='setting.cardFormat.encryptionType' product='2' />: 암호화 종류를 <Cmd>DES/3DES</Cmd> 또는 <Cmd sid='setting.cardFormat.securityLevelAes128' />로 설정할 수 있습니다.
 
   :::info
 
-  암호화 종류가 <Cmd>AES</Cmd>로 저장되어 있는 카드 레이아웃을 <Cmd>DES/3DES</Cmd>로 변경하면 다음 경고 팝업이 나타납니다.
+  암호화 종류가 <Cmd sid='setting.cardFormat.securityLevelAes128' />로 저장되어 있는 카드 레이아웃을 <Cmd>DES/3DES</Cmd>로 변경하면 해당 카드 레이아웃을 사용하는 장치에서 <Cmd sid='device.card.secureMessaging.enforce' product='2' />를 설정할 수 없으며, 근접 검사를 사용할 수 없습니다. <Cmd sid='device.card.secureMessaging.enforce' product='2' />와 <Cmd sid='device.card.proximityCheck' /> 옵션에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-device-details-auth' />를 참고하세요.
 
-  > <Cmd sid='setting.cardFormat.secureMessaging.disableWarn' product='2' />
+  :::
 
-  <Cmd sid='button.ok' product='2' /> 버튼을 클릭하면 변경한 내용이 저장되며, 이 카드 레이아웃을 사용하는 장치의 <Cmd sid='device.card.secureMessaging.enforce' product='2' /> 옵션은 자동으로 꺼집니다. <Cmd sid='device.card.secureMessaging.enforce' product='2' /> 옵션에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-device-details-auth' />를 참고하세요.
+</Include>
+
+<Include type={props.type} ref='desfire'>
+
+  :::info
+
+  암호화 종류가 <Cmd>DES/3DES</Cmd>이면 PICC 키와 앱 키가 동기화되며 키 다변화를 사용할 수 없습니다. PICC 키와 앱 키가 서로 다르면 같은 값으로 입력한 뒤 암호화 종류를 변경하세요.
+
+  <Image src='/img/biostarx-settings-credential-smart-card-desfire-key-sync.png' />
 
   :::
 
