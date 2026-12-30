@@ -2,7 +2,6 @@
 id: edit-delete-user
 title: 사용자 수정 및 삭제하기
 description: 등록된 사용자의 정보와 권한, 크리덴셜을 수정하거나 삭제하는 방법을 안내합니다.
-keywords: [사용자, 수정, 삭제, 크리덴셜]
 ---
 
 사용자의 소속이 변경되거나 권한을 조정해야 할 때는 정보를 수정할 수 있습니다. 퇴사나 계약 종료 시 사용자를 삭제하여 보안을 강화하는 방법도 알아보세요.
@@ -23,7 +22,7 @@ keywords: [사용자, 수정, 삭제, 크리덴셜]
 
    :::note
 
-   사이드 메뉴를 통해 진입할 수도 있습니다. <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>User</Cmd>를 탭하세요.
+   사이드 메뉴를 통해 진입할 수도 있습니다. <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>User</Cmd> → <Cmd>User</Cmd>를 탭하세요.
 
    :::
 
@@ -37,7 +36,13 @@ keywords: [사용자, 수정, 삭제, 크리덴셜]
 
 :::info
 
+* 사용자를 수정하려면 <Cmd sid='shell.header.user' /> 메뉴의 <Cmd sid='settings.account.menu.fullAccess' product='2' />이 필요합니다. 자세한 내용은 <DocLink docId='platform/biostar_x_mobile/operator-permissions' />를 참고하세요.
+
 * 사용자 정보 및 권한, 크리덴셜 항목에 대한 자세한 내용은 <DocLink docId='platform/biostar_x_mobile/add-user' />를 참고하세요.
+
+* 저장된 얼굴이 다른 사용자와 중복되는지 검사할 수 있습니다. 자세한 내용은 <DocLink docId='platform/biostar_x_mobile/add-user#manual-face-check' />를 참고하세요.
+
+* 협박 PIN 설정을 변경하려면 PIN을 다시 입력해야 합니다. PIN을 다시 입력하면 <Cmd>Duress PIN</Cmd>이 자동으로 꺼지므로, 협박 PIN을 계속 사용하려면 다시 켜세요. 자세한 내용은 <DocLink docId='platform/biostar_x_mobile/add-user#duress-pin' />를 참고하세요.
 
 * 사용자를 일시적으로 비활성화하려면 <Cmd>Status</Cmd>에서 토글 스위치를 탭하여  <Cmd>Inactive</Cmd>로 설정하세요. 비활성화된 사용자는 출입이 차단됩니다.
 
@@ -67,7 +72,7 @@ keywords: [사용자, 수정, 삭제, 크리덴셜]
 
    :::note
 
-   사이드 메뉴를 통해 진입할 수도 있습니다. <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>User</Cmd>를 탭하세요.
+   사이드 메뉴를 통해 진입할 수도 있습니다. <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>User</Cmd> → <Cmd>User</Cmd>를 탭하세요.
 
    :::
 
@@ -83,7 +88,11 @@ keywords: [사용자, 수정, 삭제, 크리덴셜]
 
 :::info
 
-아이디가 `1`인 관리자 계정은 삭제할 수 없습니다.
+* 사용자를 삭제하려면 <Cmd sid='shell.header.user' /> 메뉴의 <Cmd sid='settings.account.menu.fullAccess' product='2' />이 필요합니다.
+
+* 아이디가 `1`인 관리자 계정과 현재 로그인한 본인 계정은 삭제할 수 없습니다.
+
+* 사용자 그룹 권한이 제한된 관리자가 전체 사용자를 선택해 삭제하면 조회 권한이 있는 사용자만 삭제됩니다.
 
 :::
 

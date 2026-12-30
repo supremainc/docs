@@ -2,7 +2,6 @@
 id: transfer-user-info-to-device
 title: 장치로 사용자 정보 전송하기
 description: 사용자 정보를 등록된 장치로 전송하는 방법을 안내합니다.
-keywords: [ 사용자, 장치 ]
 ---
 
 출입 통제를 위해 **BioStar X** 서버에 등록한 사용자 정보를 장치로 전송하는 기능을 제공합니다. 장치로 사용자 정보를 전송하면, 장치는 사용자 데이터를 활용하여 출입 권한을 판단하고, 오프라인 환경에서도 인증을 수행할 수 있습니다.
@@ -34,5 +33,7 @@ keywords: [ 사용자, 장치 ]
 * 장치에 이미 등록된 사용자의 정보를 변경한 경우, 변경 사항을 장치에 반영하려면 사용자 정보를 다시 전송해야 합니다. 사용자 정보를 장치와 동기화하는 <Cmd sid='setting.server.automaticUserSync' product='2' /> 옵션을 이용하려면 <DocLink docId='platform/biostar_x/settings-server-server#user-sync' />를 참고하세요.
 
 * 장치마다 등록할 수 있는 사용자 수에 제한이 있습니다. 장치에 등록할 수 있는 사용자 수를 확인하세요.
+
+* 출입 그룹이 16개를 넘는 사용자를 <Cmd sid="setting.server.limitExpansion" product='2' />을 지원하지 않는 장치로 전송하거나, 장치에 저장된 사용자들의 출입 그룹 수 합계가 장치 한도를 넘으면 해당 사용자는 장치에 저장되지 않습니다. 이때 전송 결과에서 해당 장치는 실패로 표시되며, 실패 상세 리포트에서 사유를 확인할 수 있습니다. 동기화 실패를 해결하는 방법은 <DocLink docId='platform/biostar_x/settings-device-using-functions#sync-failure' />를 참고하세요.
 
 :::

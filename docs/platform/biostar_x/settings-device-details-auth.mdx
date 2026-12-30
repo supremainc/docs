@@ -2,10 +2,10 @@
 id: settings-device-details-auth
 title: 인증 설정하기
 description: 장치의 사용자 인증과 관련된 다양한 설정 방법을 안내합니다.
-keywords: [장치, 인증]
 ---
 
 import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-force.mdx';
+import ProximityCheck from '../../common/_bsx-proximity-check.mdx';
 
 장치의 사용자 인증과 관련된 다양한 설정 방법을 안내합니다. <Cmd sid='device.info.authentication' product='2' /> 섹션에서는 인증 방식과 장치에서 지원하는 주요 인증 옵션을 단계별로 확인할 수 있습니다. 설정을 변경하면 실제 장치에 적용되는 점을 유의하고, 각 옵션의 기능과 주의 사항을 참고하여 환경에 맞는 인증 정책을 구성하세요.
 
@@ -61,6 +61,8 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
   * X-Station 2 펌웨어 1.0.0 이상
 
   * FaceStation F2 펌웨어 1.0.0 이상
+
+  * XPass 2a 펌웨어 1.0.0 이상
 
   * XPass 2 펌웨어 1.0.0 이상
 
@@ -173,7 +175,7 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
 
 <Image src='/img/biostarx-setting-device-detail-fingerprint.png' />
 
-* <Cmd sid='device.info.securityLevel' product='2' />: 지문을 인증할 때 사용할 보안 등급을 설정하세요. 보안 등급이 높을수록 [본인 거부율(FRR)](../../reference/glossary#frr)이 높아지지만 [타인 수락율(FAR)](../../reference/glossary#far)이 낮아집니다.
+* <Cmd sid='device.info.securityLevel' product='2' />: 지문을 인증할 때 사용할 보안 등급을 설정하세요. 보안 등급이 높을수록 [본인 거부율(FRR)](../../reference/glossary#frr)이 높아지지만 [타인 수락률(FAR)](../../reference/glossary#far)이 낮아집니다.
 
 * <Cmd sid='device.info.scanTimeout' product='2' />: 지문 스캔 대기 시간을 설정하세요. 설정한 시간 동안 지문을 스캔하지 못하면 인증을 실패합니다.
 
@@ -218,11 +220,13 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
 
 <Image src='/img/biostarx-setting-device-detail-face.png' />
 
-* <Cmd sid='device.info.securityLevel' product='2' />: 얼굴을 인증할 때 사용할 보안 등급을 설정하세요. 보안 등급이 높을수록 [본인 거부율(FRR)](../../reference/glossary#frr)이 높아지지만 [타인 수락율(FAR)](../../reference/glossary#far)이 낮아집니다.
+* <Cmd sid='device.info.securityLevel' product='2' />: 얼굴을 인증할 때 사용할 보안 등급을 설정하세요. 보안 등급이 높을수록 [본인 거부율(FRR)](../../reference/glossary#frr)이 높아지지만 [타인 수락률(FAR)](../../reference/glossary#far)이 낮아집니다.
 
 * <Cmd sid='face.operationMode.enrollTime' product='2' />: 사용자 얼굴을 등록할 때 설정한 시간 동안 얼굴을 등록하지 못하면 얼굴 등록이 취소됩니다.
 
 * <Cmd sid='device.info.motionSensor' product='2' />: 장치 주변의 움직임을 감지하는 감도를 설정하세요.
+
+* <Cmd sid='device.info.duplicateCheck' product='2' />: 얼굴을 등록할 때 중복 등록 여부를 검사할 수 있습니다. 이 옵션은 해당 장치에 등록된 사용자끼리만 비교합니다. 장치에서 등록한 사용자를 서버로 가져온 뒤 다른 장치나 서버의 사용자와 중복인지 확인하려면 <DocLink docId='platform/biostar_x/face-duplicate-check#manual-check' />를 참고하세요.
 
 * <Cmd sid='device.authmode.settings.ambientBrightness' product='2' />: 장치 주변의 밝기를 감지하여 IR LED 세기를 조절할 수 있습니다.
 
@@ -236,9 +240,7 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
 
   * <Cmd sid='device.info.disabled' product='2' />: 얼굴 등록 절차를 3단계로 설정합니다. 고품질의 얼굴 템플릿을 등록하려면 <Cmd sid='device.info.disabled' product='2' />으로 설정하세요.
 
-* <Cmd sid='device.info.duplicateCheck' product='2' />: 얼굴을 등록할 때 중복 등록 여부를 검사할 수 있습니다.
-
-* <Cmd sid='device.info.faceDetectSetting' product='2' />: 얼굴을 인증할 때 사용자의 얼굴을 인식하는 환경을 설정하세요.
+* <Cmd sid='device.info.faceDetectSetting' product='2' />: 얼굴을 인증할 때 사용자의 얼굴을 인식하는 환경을 설정하세요. <Cmd sid='device.info.faceFakeDetection' product='2' />이 <Cmd sid='device.face.fushionMatchingLevel4' product='2' />이면 이 옵션은 고정된 값으로 동작합니다. 자세한 내용은 <DocLink inner='#most-secure-level-2-fixed' />을 참고하세요.
 
   - <Cmd sid='device.info.faceMaxRotation' product='2' />: 허용 가능한 얼굴의 최대 회전 각도를 설정하세요.
 
@@ -252,7 +254,11 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
 
   * <Cmd sid='device.info.face.operation_mode.disable' product='2' />: 장치의 인증 범위 안에서 사용자가 걸어가면서도 얼굴을 인증할 수 있도록 빠르게 인증을 수행할 수 있습니다.
 
-* <Cmd sid='device.info.faceFakeDetection' product='2' />: 사진 등의 위조 얼굴을 이용한 사용자 인증을 방지할 수 있습니다. <Cmd sid='device.info.faceOperationMode' product='2' /> 옵션을 <Cmd sid='device.info.face.operation_mode.enable' product='2' />로 설정하면 활성화됩니다.
+* <Cmd sid='device.info.faceFakeDetection' product='2' />: 사진 등의 위조 얼굴을 이용한 사용자 인증을 방지할 수 있습니다. <Cmd sid='device.info.faceOperationMode' product='2' /> 옵션을 <Cmd sid='device.info.face.operation_mode.enable' product='2' />로 설정하면 표시됩니다. 단계가 높을수록 위조 얼굴을 엄격하게 검출하지만, 실제 얼굴에 대한 거부율도 높아질 수 있습니다.
+
+  * <Cmd sid='device.face.fushionMatchingLevel0' product='2' /> / <Cmd sid='device.face.fushionMatchingLevel1' product='2' /> / <Cmd sid='device.face.fushionMatchingLevel2' product='2' /> / <Cmd sid='device.face.fushionMatchingLevel3' product='2' />
+
+  * <Cmd sid='device.face.fushionMatchingLevel4' product='2' />: 3D 마스크를 이용한 위조 공격까지 방어하는 최고 단계입니다. [지원 장치](#level4supportedDevice)에서만 표시됩니다. 자세한 내용은 <DocLink inner='#most-secure-level-2' />을 참고하세요.
 
 * <Cmd sid='device.info.storeVisualFaceImage' product='2' />: 얼굴의 실제 이미지와 특징 정보만 추출한 템플릿을 저장합니다. 실제 이미지를 저장하지 않으려면 이 설정을 비활성화하세요.
 
@@ -302,7 +308,76 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
 
   * BioStation 3 펌웨어 1.5.0 이상
 
+* <Cmd sid='device.face.fushionMatchingLevel4' product='2' /> 단계를 지원하는 장치와 펌웨어 버전은 다음을 참고하세요. 그 외 장치에서는 <Cmd sid='device.face.fushionMatchingLevel3' product='2' />까지만 표시됩니다. <Anchor id='level4supportedDevice' />
+
+  * BioStation 3 펌웨어 1.6.0 이상
+
+  * BioStation 3 Max 펌웨어 1.2.0 이상
+
+  * BioEntry W3 펌웨어 1.0.6 이상
+
 :::
+
+### 위조 얼굴 검출 최고 단계 사용 {/* #most-secure-level-2 */}
+
+<Cmd sid='device.face.fushionMatchingLevel4' product='2' />은 사진이나 영상뿐 아니라 3D 마스크를 이용한 위조 공격까지 방어하는 <Cmd sid='device.info.faceFakeDetection' product='2' />의 최고 단계입니다. 높은 보안 수준이 필요한 출입구에 사용하세요. 이 단계는 얼굴을 인식하는 조건이 엄격하므로 아래 제약 사항을 먼저 확인하세요.
+
+:::caution
+
+다음 환경에서는 얼굴 인증이나 등록에 실패할 수 있습니다.
+
+* 장치와 얼굴 사이의 거리가 100cm보다 멀 때
+
+* 사용자가 마스크를 착용했을 때
+
+* 어둡거나 역광인 곳에서 인증할 때
+
+:::
+
+1. <Cmd sid='device.info.faceOperationMode' product='2' /> 옵션을 <Cmd sid='device.info.face.operation_mode.enable' product='2' />로 설정하세요.
+
+1. <Cmd sid='device.info.faceFakeDetection' product='2' /> 옵션에서 <Cmd sid='device.face.fushionMatchingLevel4' product='2' />을 선택하세요.
+
+   <Image src='/img/biostarx-setting-device-detail-face-level4.png' />
+
+1. <Cmd sid='device.info.ultraSecureConfirmTitle' product='2' /> 창이 나타나면 고정되는 값과 제약 사항을 확인하고 <Cmd sid='device.info.ultraSecureSet' product='2' /> 버튼을 클릭하세요. 창을 취소하거나 닫으면 이전 단계가 유지됩니다.
+
+   <Image src='/img/biostarx-setting-device-detail-face-level4-confirm.png' />
+
+1. 설정을 저장하려면 화면 하단의 <Cmd sid='button.apply' product='2' /> 버튼을 클릭하세요.
+
+#### 고정 설정 {/* #most-secure-level-2-fixed */}
+
+<Cmd sid='device.face.fushionMatchingLevel4' product='2' />을 사용하는 동안 아래 옵션은 변경할 수 없으며, 화면에는 장치가 실제로 동작하는 값이 표시됩니다.
+
+<div className='table-fixed'>
+
+| > | 옵션 | 고정 값 |
+|---|---|---|
+| <Cmd sid='user.credential.face' product='2' /> | <Cmd sid='device.info.faceMaxRotation' product='2' /> | 25° |
+| ^ | <Cmd sid='device.info.faceDetectDist' product='2' /> | 30\~100cm |
+| ^  | <Cmd sid='device.info.faceWideSearch' product='2' /> | <Cmd sid='common.off' product='2' /> |
+| <Cmd sid='device.mask.title' product='2' /> | <Cmd sid='device.mask.useMask' product='2' /> | <Cmd sid='common.notUse' product='2' /> |
+
+</div>
+
+:::info
+
+* 고정되기 전에 저장한 값은 삭제되지 않습니다. 다른 단계로 변경하면 저장한 값으로 돌아가며 다시 편집할 수 있습니다.
+
+* <Cmd sid='device.info.faceOperationMode' product='2' />를 <Cmd sid='device.info.face.operation_mode.disable' product='2' />로 저장한 뒤 다시 <Cmd sid='device.info.face.operation_mode.enable' product='2' />로 변경하면 <Cmd sid='device.info.faceFakeDetection' product='2' />은 <Cmd sid='device.face.fushionMatchingLevel1' product='2' />으로 표시됩니다. 최고 단계를 사용하려면 다시 선택하세요.
+
+:::
+
+#### 다중 얼굴 인증 사용 시 {/* #level4Limitation */}
+
+<Cmd sid='device.face.fushionMatchingLevel4' product='2' />과 <Cmd sid='device.info.multiFaceAuth.label' product='2' />은 동시에 사용할 수 없습니다.
+
+* <Cmd sid='device.face.fushionMatchingLevel4' product='2' /> 상태에서 <Cmd sid='device.info.multiFaceAuth.label' product='2' />을 <Cmd sid='common.use' product='2' />으로 설정하면 설정된 인증 모드와 관계없이 얼굴 인증 모드로 동작한다는 안내 창이 나타난 뒤 <Cmd sid='device.info.multiFaceAuth.ultraSecureConfirmTitle' product='2' /> 창이 나타납니다. <Cmd sid='device.info.multiFaceAuth.ultraSecureConfirmUse' product='2' /> 버튼을 클릭하면 <Cmd sid='device.info.faceFakeDetection' product='2' />이 <Cmd sid='device.face.fushionMatchingLevel1' product='2' />으로 변경됩니다. 창을 취소하거나 닫으면 두 설정 모두 변경되지 않습니다.
+
+* <Cmd sid='device.info.multiFaceAuth.label' product='2' />을 사용 중일 때는 <Cmd sid='device.face.fushionMatchingLevel4' product='2' />을 선택할 수 없습니다.
+
+이 제약은 <Cmd sid='device.info.multiFaceAuth.label' product='2' />을 지원하는 장치에만 해당합니다.
 
 
 ## QR/바코드 설정
@@ -398,7 +473,19 @@ Wiegand 카드 종류를 선택하고 Wiegand 형식을 설정할 수 있습니�
 
 <EV2EV3SecurityMessage type='suprema' />
 
+<ProximityCheck type='suprema' />
+
 * <Cmd sid='device.batch.supremaSmartCardLayout' product='2' />: 슈프리마 스마트 카드 레이아웃을 선택하세요. 새로운 스마트 카드 레이아웃을 설정하려면 <DocLink docId='platform/biostar_x/settings-credential-smart-format' />를 참고하세요.
+
+  :::info
+
+  장치가 <Cmd sid='setting.cardFormat.keyDiversification' />를 지원하지 않으면 다음 레이아웃을 선택할 수 없습니다. 지원 장치와 펌웨어 버전은 <DocLink docId='platform/biostar_x/settings-credential-key-diversification#supported-devices' />를 참고하세요.
+
+  * <Cmd sid='setting.cardFormat.keyDiversification' />를 사용하는 레이아웃
+
+  * PICC 키와 앱 키가 서로 다른 레이아웃
+
+  :::
 
 * <Cmd sid='device.info.supremaSmartCardByteOrder' product='2' />
 
@@ -414,6 +501,8 @@ Wiegand 카드 종류를 선택하고 Wiegand 형식을 설정할 수 있습니�
 <Image src='/img/biostarx-setting-device-detail-card-custom.png' />
 
 <EV2EV3SecurityMessage type='custom' />
+
+<ProximityCheck type='custom' />
 
 * <Cmd sid='device.batch.customSmartCardLayout' product='2' />: 커스텀 스마트 카드 레이아웃을 선택하세요. 새로운 스마트 카드 레이아웃을 설정하려면 <DocLink docId='platform/biostar_x/settings-credential-smart-format' />를 참고하세요.
 
@@ -457,7 +546,7 @@ Wiegand 카드 종류를 선택하고 Wiegand 형식을 설정할 수 있습니�
 
 * <Cmd>NFC</Cmd>: 모바일 기기에서 NFC 통신을 통해 모바일 카드를 인식합니다.
 
-* <Cmd>BLE</Cmd>: 저전력 블루투스(Bluetooth Low Energy, BLE) 통신를 통해 모바일 카드를 인식합니다.
+* <Cmd>BLE</Cmd>: 저전력 블루투스(Bluetooth Low Energy, BLE) 통신을 통해 모바일 카드를 인식합니다.
 
 ### <Cmd sid='device.info.templateOnMobile' product='2' className='normal' /> {/* #deviceInfotemplateOnMobile */}
 

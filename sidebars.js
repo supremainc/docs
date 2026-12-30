@@ -230,6 +230,7 @@ function createSidebars(preview) {
       items: [
         'platform/biostar_x_mobile/before-you-start',
         'platform/biostar_x_mobile/getting-started',
+        'platform/biostar_x_mobile/operator-permissions',
         'platform/biostar_x_mobile/app-settings',
         {
           type: 'category',
@@ -1186,6 +1187,7 @@ function createSidebars(preview) {
               },
               items: [
                 'platform/biostar_x/edit-user',
+                'platform/biostar_x/change-login-password',
                 'platform/biostar_x/delete-user',
                 'platform/biostar_x/transfer-user-info-to-device',
                 // 'platform/biostar_x/delete-user-info-from-device',
@@ -1197,6 +1199,7 @@ function createSidebars(preview) {
             'platform/biostar_x/view-user-by-access',
             'platform/biostar_x/login-with-mfa',
             'platform/biostar_x/batch-import-face',
+            'platform/biostar_x/face-duplicate-check',
             'platform/biostar_x/migration-face',
             'platform/biostar_x/lockoverride'
           ]
@@ -1315,6 +1318,7 @@ function createSidebars(preview) {
                 'platform/biostar_x/settings-door-add',
                 'platform/biostar_x/settings-door-edit-info',
                 'platform/biostar_x/settings-door-auth-control',
+                'platform/biostar_x/settings-door-pre-alarm',
                 'platform/biostar_x/settings-door-delete'
               ]
             },
@@ -1361,6 +1365,7 @@ function createSidebars(preview) {
                 'platform/biostar_x/settings-credential-card-manage',
                 'platform/biostar_x/settings-credential-wiegand-format',
                 'platform/biostar_x/settings-credential-smart-format',
+                'platform/biostar_x/settings-credential-key-diversification',
                 'platform/biostar_x/settings-card-printer',
                 'platform/biostar_x/settings-credential-mobile-access-card',
                 'platform/biostar_x/settings-credential-ir-face-group-matching'

@@ -12,7 +12,7 @@ description: 장치 목록에서 장치 상태를 확인하고, 원격 제어를
 
 * 모바일 앱에서는 장치를 등록하거나 수정할 수 없습니다.
 
-* 사이드 메뉴를 통해 진입할 수도 있습니다. <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>Device</Cmd>를 탭하세요.
+* 사이드 메뉴를 통해 진입할 수도 있습니다. <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>Monitoring</Cmd> → <Cmd>Device</Cmd>를 탭하세요.
 
 :::
 
@@ -58,7 +58,9 @@ description: 장치 목록에서 장치 상태를 확인하고, 원격 제어를
 
 :::info
 
-**BioStar X**에서 인증 실패 잠금 설정에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-device-details-auth#howToAuth' />를 참고하세요.
+* 인증 실패 잠금을 해제하려면 <Cmd sid='shell.header.arena' /> 메뉴의 <Cmd sid='settings.account.menu.fullAccess' product='2' />이 필요합니다. 자세한 내용은 <DocLink docId='platform/biostar_x_mobile/operator-permissions' />를 참고하세요.
+
+* **BioStar X**에서 인증 실패 잠금 설정에 대한 자세한 내용은 **BioStar X** 관리자 가이드의 <DocLink docId='platform/biostar_x/settings-device-details-auth#howToAuth' />를 참고하세요.
 
 :::
 
@@ -138,9 +140,9 @@ description: 장치 목록에서 장치 상태를 확인하고, 원격 제어를
 
 1. 장치 목록 상단의 <IcAppFilter title='Filter' width='20px' height='20px' />를 탭하세요.
 
-1. <Cmd>All Devices</Cmd>를 탭하세요.
+1. <Cmd>Select</Cmd>를 탭하세요.
 
-1. 장치 그룹 목록에서 원하는 그룹을 선택하세요.
+1. <Cmd>Device Group</Cmd> 팝업에서 원하는 그룹을 선택하세요.
 
    <Image src='/img/mobile/bsx-mobile-device-filter-device-group.png' width='252px' alone />
 
@@ -152,7 +154,9 @@ description: 장치 목록에서 장치 상태를 확인하고, 원격 제어를
 
 :::info
 
-필터링 조건을 초기화하려면 화면 오른쪽 상단의 <IcAppLogFiltered title='Filtered' width='20px' height='20px' /> → <IcAppReset title='Reset' width='20px' height='20px' />을 탭하세요.
+* 장치 그룹 목록에는 조회 권한이 있는 그룹만 표시됩니다.
+
+* 필터링 조건을 초기화하려면 화면 오른쪽 상단의 <IcAppLogFiltered title='Filtered' width='20px' height='20px' /> → <IcAppReset title='Reset' width='20px' height='20px' />을 탭하세요. <Cmd>Apply</Cmd>를 탭하지 않아도 바로 초기화됩니다.
 
 :::
 

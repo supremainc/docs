@@ -2,7 +2,6 @@
 id: settings-door-add
 title: 출입문 등록하기
 description: 출입 통제에 사용할 출입문을 설정하세요. 출입문에 따른 입실/퇴실 장치를 선택하거나 안티패스백을 설정하여 보안을 강화할 수 있으며 알람을 구성할 수 있습니다.
-keywords: [출입문, 보안, 출입 통제]
 ---
 
 출입문을 등록하고 설정하는 방법을 안내합니다. 출입문별로 입실·퇴실 장치를 연결하고, 안티패스백과 이중 인증 등 보안 기능을 설정하여 체계적인 출입 관리 환경을 구축할 수 있습니다. 또한 출입문 상태에 따른 알람 설정으로 보안 사고를 사전에 예방할 수 있습니다.
@@ -42,7 +41,7 @@ keywords: [출입문, 보안, 출입 통제]
 
     * <Cmd sid='timedAPB.title' product='2' />: 안티패스백 기능의 초기화 시간을 설정할 수 있습니다. 자세한 내용은 <DocLink inner='#timed-apb' />을 참고하세요.
 
-    * <Cmd sid='door.alarm' product='2' />: 안티패스백 위반이 발생했을 때 경보를 울리거나 장치를 사용하지 못하도록 설정할 수 있습니다. 자세한 내용은 <DocLink inner='#alarm' />을 참고하세요.
+    * <Cmd sid='door.alarm' product='2' />: 출입문이 강제로 열리거나 열린 채로 방치되었을 때, 안티패스백 위반이 발생했을 때 경보를 울리거나 장치를 사용하지 못하도록 설정할 수 있습니다. 자세한 내용은 <DocLink inner='#alarm' />을 참고하세요.
 
 1. 설정을 모두 완료했다면 화면 가장 아래에 있는 <Cmd sid='button.apply' product='2' /> 버튼을 클릭하세요.
 
@@ -139,11 +138,13 @@ keywords: [출입문, 보안, 출입 통제]
     
     * <Cmd sid='door.dualAuthentication.approvalType.last' product='2' />: 일반 사용자가 인증하고 설정된 인증 그룹에 포함된 사용자가 인증해야 합니다.
 
-  * <Cmd sid='door.approvalGroup' product='2' />: 관리자가 속한 그룹을 설정하세요. 이 옵션은 <Cmd sid='door.dualAuthentication.approvalType' product='2' />을 <Cmd sid='door.dualAuthentication.approvalType.last' product='2' />으로 선택했을 때 사용할 수 있습니다.
+  * <Cmd sid='door.approvalGroup' product='2' />: 관리자가 속한 그룹을 설정하세요. 이 옵션은 <Cmd sid='door.dualAuthentication.approvalType' product='2' />을 <Cmd sid='door.dualAuthentication.approvalType.last' product='2' />으로 선택했을 때 사용할 수 있습니다. <Cmd sid='accessGroup.authenticateOnly' /> 유형의 출입 그룹은 선택 목록에 표시되지 않습니다.
 
   * <Cmd sid='door.authenticationTimeout' product='2' />: 첫 번째 인증 후 두 번째 인증까지의 대기 시간을 설정하세요. 설정된 시간 내에 두 번째 인증이 완료되지 않으면 출입문이 열리지 않습니다.
 
   :::note
+
+  * <Cmd sid='door.dualAuthentication' product='2' />을 껐다가 다시 켤 때, 이전에 선택한 <Cmd sid='door.approvalGroup' product='2' />의 유형이 그사이 <Cmd sid='accessGroup.authenticateOnly' /> 유형으로 변경되면 저장되지 않습니다. <Cmd sid='door.approvalGroup' product='2' />을 <Cmd sid='accessGroup.authenticateAndOpen' /> 유형의 출입 그룹으로 변경한 후 다시 저장하세요. 출입 그룹 유형에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group#access-group-type' />를 참고하세요.
 
   * 재실 인원 제한 설정에 구성된 장치의 이중 인증을 변경하려면 다음 메뉴에서 설정을 수정하세요. <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.advancedAc.root' /> → <Cmd sid='zone.occupancy.title' product='2' />
 
@@ -157,7 +158,7 @@ keywords: [출입문, 보안, 출입 통제]
 
   * <Cmd sid='common.sensor' product='2' />: 테일게이팅을 감지할 센서를 선택하세요.
 
-* <Cmd sid='door.authDoorControl.title' product='2' />: 권한이 있는 사용자가 더블 배지(Double Badge)하면 출입문을 상시 개방 상태로 전환하도록 설정할 수 있습니다. 자세한 내용은 <DocLink docId='platform/biostar_x/settings-door-auth-control' />를 참고하세요.
+* <Cmd sid='door.authDoorControl.title' product='2' />: 권한이 있는 사용자가 더블 배지(Double Badge)하면 출입문을 상시 개방 상태로 전환하도록 설정할 수 있습니다. 이 옵션은 입실 장치와 퇴실 장치가 이 기능을 사용할 수 있는 구성일 때만 표시됩니다. 자세한 내용은 <DocLink docId='platform/biostar_x/settings-door-auth-control' />를 참고하세요.
 
   :::note
 
@@ -202,7 +203,13 @@ keywords: [출입문, 보안, 출입 통제]
 
 * <Cmd sid='door.resetTime' product='2' />: 안티패스백 기능이 초기화될 때까지의 시간을 설정하세요. 입력 단위는 분(min)이며 기본값은 10분입니다. 최대 60분까지 설정할 수 있습니다.
 
-* <Cmd sid='zone.apb.bypassGroup' product='2' />: 시간 제한 안티패스백 기능을 제한받지 않고 항상 통과할 수 있는 출입 그룹을 선택할 수 있습니다.
+* <Cmd sid='zone.apb.bypassGroup' product='2' />: 시간 제한 안티패스백 기능을 제한받지 않고 항상 통과할 수 있는 출입 그룹을 선택할 수 있습니다. <Cmd sid='accessGroup.authenticateOnly' /> 유형의 출입 그룹은 선택 목록에 표시되지 않습니다.
+
+:::info
+
+출입 그룹 유형에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />를 참고하세요.
+
+:::
 
 ### 알람 설정 {/* #alarm */}
 
@@ -212,7 +219,17 @@ keywords: [출입문, 보안, 출입 통제]
 
 * <Cmd sid='door.heldOpen' product='2' />: 출입문이 열린 채로 방치되었을 때 알람 동작을 설정하세요.
 
-* <Cmd sid='door.heldOpenTime' product='2' />: 장시간 출입문이 열렸을 경우 경보를 울리는 시간을 설정하세요. 출입문이 열려 있을 수 있는 최대 시간을 설정하세요.
+* <Cmd sid='door.heldOpenTime' product='2' />: 출입문이 열려 있을 수 있는 최대 시간을 입력하세요. 출입문이 이 시간보다 오래 열려 있으면 장시간 열림 알람이 발생합니다. 1초 단위로 1\~900초까지 입력할 수 있으며 기본값은 10초입니다.
+
+* <Cmd sid='setting.door.preAlarm.title' />: 장시간 열림 알람이 발생하기 전에 출입문의 입실 및 퇴실 장치에서 경고를 출력하도록 설정할 수 있습니다. 경고 중에 출입문을 닫으면 알람이 발생하지 않습니다. 자세한 내용은 <DocLink docId='platform/biostar_x/settings-door-pre-alarm' />를 참고하세요.
+
+  <Image src='/img/biostarx-setting-door-adding-pre-alarm.png' />
+
+  :::note
+
+  <Cmd sid='setting.door.preAlarm.title' /> 옵션은 <Cmd sid='common.doorRelay' product='2' />와 <Cmd sid='door.doorSensor' product='2' />가 설정되어 있고, 사전 알람을 지원하는 장치로 출입문을 구성했을 때만 표시됩니다. 자세한 조건은 <DocLink docId='platform/biostar_x/settings-door-pre-alarm' />를 참고하세요.
+
+  :::
 
 * <Cmd sid='door.forcedOpen' product='2' />: 강제로 출입문이 열렸을 때 알람 동작을 설정하세요.
 
