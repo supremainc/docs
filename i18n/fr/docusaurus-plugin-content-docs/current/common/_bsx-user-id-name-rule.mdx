@@ -1,19 +1,19 @@
 :::note
 
-**Règles de saisie de l’ID utilisateur et du nom** <Anchor id='ruleUseridName'/>
+**Règles de saisie de l’ID utilisateur et du nom d’utilisateur** <Anchor id='ruleUseridName'/>
 
-* Les espaces ne peuvent pas être inclus dans la valeur de <Cmd sid='team.user.table.id' />.
+* La valeur <Cmd sid='team.user.table.id' /> ne peut pas contenir d’espaces.
 
 * <Cmd sid='team.user.table.id' /> peut inclure un point (`.`), mais il ne peut pas être composé d’un seul point (`.`) ni de deux points (`..`).
 
-* Le nom d’utilisateur peut comporter jusqu’à 48 caractères, y compris des caractères spéciaux.
+* Un nom d’utilisateur peut comporter jusqu’à 48 caractères, y compris des caractères spéciaux.
 
   > Caractères spéciaux : `~` `!` `@` `#` `$` `%` `^` `&` `(` `)` `-` `_` `=` `+` `[` `]` `{` `}` `;` `.` `'`
 
-* Les ID utilisateur et les noms d’utilisateur ne peuvent pas inclure les caractères suivants. `₩` `/` `:` `*` `?` `"` `<` `>` `|` `` ` ``
+* Les ID utilisateur et les noms d’utilisateur ne peuvent pas contenir les caractères suivants. `₩` `/` `:` `*` `?` `"` `<` `>` `|` `` ` ``
 
-* Les ID utilisateur ne peuvent pas non plus contenir une apostrophe (`'`).
+* Un ID utilisateur ne peut pas non plus contenir d’apostrophe (`'`).
 
-* Un nom d’utilisateur ne peut pas commencer par `&@~` consécutivement en début de chaîne. Cependant, un nom d’utilisateur peut commencer par `&`, `@` ou `~` seuls.
+* Un nom d’utilisateur ne peut pas commencer par la séquence `&@~`. Cependant, un nom d’utilisateur peut commencer par `&`, `@` ou `~` pris séparément.
 
 :::

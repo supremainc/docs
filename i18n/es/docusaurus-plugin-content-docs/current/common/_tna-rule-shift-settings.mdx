@@ -2,7 +2,7 @@
 
 * <Cmd sid='shift.dayStartTime' product='2' />: Establece la hora de inicio de la jornada laboral.
 
-  <Cmd sid='shift.dayStartTimeExcessTime' product='2' /> permite definir reglas de trabajo para las horas trabajadas en exceso de 24 horas según la hora de inicio del día establecida. Se puede configurar por un máximo de 6 horas.
+  <Cmd sid='shift.dayStartTimeExcessTime' product='2' /> permite configurar reglas de turno para las horas trabajadas que excedan las 24 horas a partir de la hora de inicio del día establecida. Se puede configurar por un máximo de 6 horas.
 
   <Image src='/img/biostarx-tna-shift-day-adding-fixed-before-after-time.png' />
 
@@ -30,7 +30,7 @@
 
 <Include type={props.type} ref='fixed,floating'>
 
-* <Cmd sid='shift.timeSegment' product='2' />: Después de seleccionar los elementos configurados en la columna <Cmd sid='shift.payCode' product='2' /> para los registros de asistencia, establece <Cmd sid='shift.startTime' product='2' />, <Cmd sid='shift.endTime' product='2' /> y <Cmd sid='shift.minDuration' product='2' />.
+* <Cmd sid='shift.timeSegment' product='2' />: En la columna <Cmd sid='shift.payCode' product='2' />, seleccione un código de tiempo para registrar en las tarjetas de tiempo y luego configure <Cmd sid='shift.startTime' product='2' />, <Cmd sid='shift.endTime' product='2' /> y <Cmd sid='shift.minDuration' product='2' />.
 
   <Include type={props.type} ref='floating'>
 
@@ -70,7 +70,7 @@
 
 <Include type={props.type} ref='flexible'>
 
-* <Cmd sid='shift.payCode' product='2' />: Selecciona los elementos para los registros de asistencia.
+* <Cmd sid='shift.payCode' product='2' />: Seleccione el código de tiempo para registrar en las tarjetas de tiempo.
 
 * <Cmd sid='shift.punchInTimeLimit' product='2' /> / <Cmd sid='shift.punchOutTimeLimit' product='2' />: Configura el rango de tiempo en el que los usuarios pueden autenticar sus horas de entrada y salida.
 

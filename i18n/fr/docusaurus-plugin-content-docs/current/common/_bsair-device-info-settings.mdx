@@ -40,15 +40,17 @@ Modifiez les paramètres de base de l’appareil.
 
 </Xclude>
 
-<Include type={props.type} ref='xpass2'>
+<Include type={props.type} ref='xpass2,xpassd2'>
 
 * <Cmd sid='keypad_use_rf_card_number' product='air' />: Permet aux utilisateurs de saisir un numéro de carte RF sur le clavier.
 
   :::note
 
-  Cette fonctionnalité est prise en charge uniquement sur le modèle **XP2-GKDPB**, qui dispose d’un pavé numérique.
+  Cette fonctionnalité est prise en charge uniquement sur les modèles **XP2-GKDPB** et **XPD2-GKDB**, qui disposent d’un clavier.
 
   :::
+
+  Pour savoir comment accéder en utilisant uniquement un code PIN sans carte, consultez [Configurer l’authentification par code PIN via le clavier](troubleshooting-keypad-pin-authentication#configurePinAuthentication).
 
 </Include>
 
@@ -286,15 +288,19 @@ Vous pouvez configurer le port d’entrée supervisée pour qu’il fonctionne c
 
 * <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' /> : Ajoutez des méthodes d’authentification. Cliquez sur <Cmd sid='add_btn' product='air' /> pour ajouter une méthode d’authentification.
 
-  * **XP2-MDPB** / **XP2-GDPB**: Vous pouvez sélectionner uniquement des cartes RF comme méthode d’authentification.
+  * **XP2-MDPB** / **XP2-GDPB**: Vous pouvez sélectionner uniquement <Cmd sid='card_type_rf' product='air' /> comme méthode d’authentification.
 
-  * **XP2-GKDPB** : Vous pouvez utiliser une combinaison d’une carte RF et d’un PIN comme méthode d’authentification.
+  * **XP2-GKDPB**: Vous pouvez combiner <Cmd sid='card_type_rf' product='air' /> et <Cmd sid='device_authentication_2fa_pin' product='air' /> comme méthode d’authentification.
 
 </Include>
 
 <Include type={props.type} ref='xpassd2'>
 
-* <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />: Ajoutez des méthodes d’authentification. Cliquez sur <Cmd sid='add_btn' product='air' /> pour ajouter une méthode d’authentification. Vous pouvez sélectionner uniquement des cartes RF comme méthode d’authentification.
+* <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' /> : Ajoutez des méthodes d’authentification. Cliquez sur <Cmd sid='add_btn' product='air' /> pour ajouter une méthode d’authentification.
+
+  * **XPD2-MDB** / **XPD2-GDB**: Vous pouvez sélectionner uniquement <Cmd sid='card_type_rf' product='air' /> comme méthode d’authentification.
+
+  * **XPD2-GKDB**: Vous pouvez combiner <Cmd sid='card_type_rf' product='air' /> et <Cmd sid='device_authentication_2fa_pin' product='air' /> comme méthode d’authentification.
 
 </Include>
 
@@ -436,7 +442,7 @@ Lorsque cette fonctionnalité est activée, <Cmd sid='device_edit_tna_event_labe
 
   <Include type={props.type} ref='ae-mc,xpass2,bew3,bs3,xs2,xpassd2'>
 
-  * <Cmd sid="device_edit_tna_mode_option3" product="air" /> : Les événements de pointage changent automatiquement selon l’horaire défini. Vous pouvez sélectionner un horaire à appliquer aux événements de pointage.
+  * <Cmd sid="device_edit_tna_mode_option3" product="air" />: Les événements de présence changent automatiquement selon l’horaire défini. Vous pouvez sélectionner un horaire à appliquer aux événements de T&A.
 
   </Include>
 

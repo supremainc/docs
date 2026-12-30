@@ -249,7 +249,7 @@
   },
   "sidebar.biostarx.category.방문 신청 및 관리하기": {
     "message": "Demander et gérer des visites",
-    "description": "Libellé de la catégorie « 방문 신청 및 관리하기 » dans la barre latérale « biostarx »"
+    "description": "Le libellé de la catégorie '방문 신청 및 관리하기' dans la barre latérale 'biostarx'"
   },
   "sidebar.biostation3.category.Release Notes": {
     "message": "Notes de version",
@@ -668,8 +668,8 @@
     "description": "Libellé de la catégorie « 개발자 » dans la barre latérale « clueportal »"
   },
   "sidebar.clueportal.category.브랜치 관리자 가이드": {
-    "message": "Guide de l’administrateur d’agence",
-    "description": "The label for category '브랜치 관리자 가이드' in sidebar 'clueportal'"
+    "message": "Guide d’administration de la branche",
+    "description": "Le libellé de la catégorie '브랜치 관리자 가이드' dans la barre latérale 'clueportal'"
   },
   "sidebar.clueportal.link.CLUe API": {
     "message": "CLUe API",
@@ -677,7 +677,7 @@
   },
   "sidebar.xpass_2a.category.XPass 2a": {
     "message": "XPass 2a",
-    "description": "The label for category 'XPass 2a' in sidebar 'xpass_2a'"
+    "description": "Le libellé de la catégorie 'XPass 2a' dans la barre latérale 'xpass_2a'"
   },
   "sidebar.xpassq2.category.릴리스 노트": {
     "message": "Notes de version",
@@ -728,7 +728,7 @@
     "description": "Libellé de la catégorie « 출입문 » dans la barre latérale « bs2_technical_resources »"
   },
   "sidebar.bs2_technical_resources.category.출입통제": {
-    "message": "Contrôle d’accès",
+    "message": "Contrôle d'Accès",
     "description": "Libellé de la catégorie « 출입통제 » dans la barre latérale « bs2_technical_resources »"
   },
   "sidebar.bs2_technical_resources.category.구역": {
@@ -770,38 +770,6 @@
   "sidebar.milestone.category.Milestone": {
     "message": "Milestone",
     "description": "Libellé de la catégorie « Milestone » dans la barre latérale « milestone »"
-  },
-  "sidebar.software_house.category.Software House": {
-    "message": "Software House",
-    "description": "Libellé de la catégorie « Software House » dans la barre latérale « software_house »"
-  },
-  "sidebar.software_house.link.C•CURE Middleware": {
-    "message": "C•CURE Middleware",
-    "description": "Libellé du lien « C•CURE Middleware » dans la barre latérale « software_house », menant à « /integration/ccure/ »"
-  },
-  "sidebar.software_house.link.Suprema Device Hub (C•CURE Connector)": {
-    "message": "Suprema Device Hub (C•CURE Connector)",
-    "description": "Libellé du lien « Suprema Device Hub (C•CURE Connector) » dans la barre latérale « software_house », menant à « /integration/ccure/device_hub/ »"
-  },
-  "sidebar.ccure.category.C•CURE Middleware": {
-    "message": "C•CURE Middleware",
-    "description": "Libellé de la catégorie « C•CURE Middleware » dans la barre latérale « ccure »"
-  },
-  "sidebar.device_hub.category.Suprema Device Hub (C•CURE Connector)": {
-    "message": "Suprema Device Hub (C•CURE Connector)",
-    "description": "Libellé de la catégorie « Suprema Device Hub (C•CURE Connector) » dans la barre latérale « device_hub »"
-  },
-  "sidebar.device_hub.category.Admin Guide (Desktop Client)": {
-    "message": "Guide d’administration (client de bureau)",
-    "description": "Libellé de la catégorie « Guide d’administration (client de bureau) » dans la barre latérale « device_hub »"
-  },
-  "sidebar.device_hub.category.Installation Guide": {
-    "message": "Guide d’installation",
-    "description": "Libellé de la catégorie « Guide d’installation » dans la barre latérale « device_hub »"
-  },
-  "sidebar.device_hub.category.User Manual": {
-    "message": "Manuel de l’utilisateur",
-    "description": "Libellé de la catégorie « Manuel de l’utilisateur » dans la barre latérale « device_hub »"
   },
   "sidebar.bs2_technical_resources.category.기초 과정": {
     "message": "Notions de base",
@@ -846,5 +814,37 @@
   "sidebar.howto.category.공통 기술 자료": {
     "message": "Ressources techniques communes",
     "description": "Libellé de la catégorie '공통 기술 자료' dans la barre latérale 'howto'"
+  },
+  "sidebar.software_house.category.Software House": {
+    "message": "Software House",
+    "description": "Le libellé de la catégorie 'Software House' dans la barre latérale 'software_house'"
+  },
+  "sidebar.software_house.link.C•CURE Middleware": {
+    "message": "C•CURE Middleware",
+    "description": "Le libellé du lien 'C•CURE Middleware' dans la barre latérale 'software_house', menant vers '/integration/ccure/'"
+  },
+  "sidebar.software_house.link.Suprema Device Hub (C•CURE Connector)": {
+    "message": "Suprema Device Hub (C•CURE Connector)",
+    "description": "Le libellé du lien 'Suprema Device Hub (C•CURE Connector)' dans la barre latérale 'software_house', menant vers '/integration/ccure/device_hub/'"
+  },
+  "sidebar.ccure.category.C•CURE Middleware": {
+    "message": "C•CURE Middleware",
+    "description": "Le libellé de la catégorie 'C•CURE Middleware' dans la barre latérale 'ccure'"
+  },
+  "sidebar.device_hub.category.Suprema Device Hub (C•CURE Connector)": {
+    "message": "Suprema Device Hub (C•CURE Connector)",
+    "description": "Le libellé de la catégorie 'Suprema Device Hub (C•CURE Connector)' dans la barre latérale 'device_hub'"
+  },
+  "sidebar.device_hub.category.Admin Guide (Desktop Client)": {
+    "message": "Guide d’administration (client de bureau)",
+    "description": "Le libellé de la catégorie 'Admin Guide (Desktop Client)' dans la barre latérale 'device_hub'"
+  },
+  "sidebar.device_hub.category.Installation Guide": {
+    "message": "Guide d'installation",
+    "description": "Le libellé de la catégorie 'Installation Guide' dans la barre latérale 'device_hub'"
+  },
+  "sidebar.device_hub.category.User Manual": {
+    "message": "Manuel de l’utilisateur",
+    "description": "Le libellé de la catégorie 'User Manual' dans la barre latérale 'device_hub'"
   }
 }

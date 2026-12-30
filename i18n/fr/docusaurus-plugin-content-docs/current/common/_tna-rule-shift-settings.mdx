@@ -2,7 +2,7 @@
 
 * <Cmd sid='shift.dayStartTime' product='2' /> : Définissez l’heure de début de la journée de travail.
 
-  <Cmd sid='shift.dayStartTimeExcessTime' product='2' /> permet de définir des règles de travail pour les heures travaillées au-delà de 24 heures, en fonction de l’heure de début de journée définie. Il peut être défini sur un maximum de 6 heures.
+  <Cmd sid='shift.dayStartTimeExcessTime' product='2' /> permet de définir des règles de quart pour les heures travaillées au-delà de 24 heures à partir de l’heure de début de journée définie. Il peut être défini sur un maximum de 6 heures.
 
   <Image src='/img/biostarx-tna-shift-day-adding-fixed-before-after-time.png' />
 
@@ -30,7 +30,7 @@
 
 <Include type={props.type} ref='fixed,floating'>
 
-* <Cmd sid='shift.timeSegment' product='2' /> : Après avoir sélectionné, dans la colonne <Cmd sid='shift.payCode' product='2' />, les éléments des enregistrements de présence, définissez <Cmd sid='shift.startTime' product='2' />, <Cmd sid='shift.endTime' product='2' />, <Cmd sid='shift.minDuration' product='2' />.
+* <Cmd sid='shift.timeSegment' product='2' /> : Dans la colonne <Cmd sid='shift.payCode' product='2' />, sélectionnez un code de temps à enregistrer sur les cartes de pointage, puis définissez <Cmd sid='shift.startTime' product='2' />, <Cmd sid='shift.endTime' product='2' /> et <Cmd sid='shift.minDuration' product='2' />.
 
   <Include type={props.type} ref='floating'>
 
@@ -70,7 +70,7 @@
 
 <Include type={props.type} ref='flexible'>
 
-* <Cmd sid='shift.payCode' product='2' /> : Sélectionnez les éléments pour les enregistrements de présence.
+* <Cmd sid='shift.payCode' product='2' /> : Sélectionnez le code de temps à enregistrer sur les cartes de pointage.
 
 * <Cmd sid='shift.punchInTimeLimit' product='2' /> / <Cmd sid='shift.punchOutTimeLimit' product='2' /> : Définissez la plage horaire pendant laquelle les utilisateurs peuvent s’authentifier pour leurs pointages d’entrée et de sortie.
 
