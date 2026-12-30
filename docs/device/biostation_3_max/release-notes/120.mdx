@@ -13,6 +13,10 @@ title: 펌웨어 버전 1.2.0
 
 - 장치의 펌웨어 다운그레이드 가능 여부 및 신규 BLE 칩 적용 여부는 장치의 시리얼 번호를 확인한 뒤 [슈프리마 홈페이지](https://supremainc.com)에 문의하세요.
 
+- FIPS 140-3 적용에 따라 v1.2.0 이상에서 SIP 전송 방식을 SSL로 사용하려면 SIP 서버가 TLS 1.2 및 EMS(Extended Master Secret)를 지원해야 합니다. EMS를 지원하지 않는 서버에는 연결할 수 없으므로 업그레이드하기 전에 확인하세요.
+
+    - OpenSSL 기반 SIP 서버는 OpenSSL 1.1.0 이상이어야 합니다.
+
 :::
 
 ## 신규 기능 및 개선
@@ -68,11 +72,6 @@ title: 펌웨어 버전 1.2.0
 1. 장치 화면에 일본 인증(JATE) 정보 표시 추가
 
 1. FIPS 140-3 인증 OpenSSL FIPS Provider 적용
-    :::caution
-    SIP 전송 방식을 SSL로 사용하려면 SIP 서버가 TLS 1.2 및 EMS(Extended Master Secret)를 지원해야 합니다. EMS를 지원하지 않는 서버에는 연결할 수 없으므로 업그레이드하기 전에 확인하세요.
-
-    * OpenSSL 기반 SIP 서버는 OpenSSL 1.1.0 이상이어야 합니다.
-    :::
 
 1. 보안 취약점 개선
 
