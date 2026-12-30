@@ -72,51 +72,35 @@ L’authentification par empreinte digitale est disponible uniquement sur BS3M-O
 
 4. Pour supprimer l’élément sélectionné, appuyez sur <Cmd sid='ui_037' product='dev' />.
 
-<PageBreak />
+## Fonctionnement {/* #operation */}
 
-## Opération {/* #operation */}
-
-### Appariement du serveur
-
-Vous pouvez configurer la correspondance côté serveur.
+Vous pouvez définir des options liées à l’authentification, telles que <Cmd sid='ui_185' product='dev' /> et <Cmd sid='ui_041' product='dev' />.
 
 1. Appuyez sur <Image src='/img/common/ico-menu.svg' ico alone /> et authentifiez-vous avec des identifiants de niveau administrateur.
 
-2. Après avoir appuyé sur <Cmd sid='ui_256' product='dev' />, activez <Cmd sid='ui_265' product='dev' /> dans <Cmd sid='ui_187' product='dev' />.
+2. Appuyez sur <Cmd sid='ui_256' product='dev' />, puis activez les options souhaitées dans <Cmd sid='ui_265' product='dev' />.
 
    <Image src='/img/device/bs3m-operation.png' />
 
-   * <Cmd sid='ui_187' product='dev' /> : Lorsque la correspondance serveur est définie, l’authentification de l’utilisateur est effectuée par BioStar X sans que l’appareil n’effectue l’authentification de l’utilisateur. Cette option peut être utilisée lorsque l’appareil contient trop d’informations sur les utilisateurs ou lorsqu’il est installé à l’extérieur.
+   * <Cmd sid='ui_186' product='dev' />: Avec la mise en correspondance côté serveur, BioStar X authentifie les utilisateurs à la place de l’appareil. C’est utile lorsque l’appareil stocke de grandes quantités d’informations sur les utilisateurs. Cela permet également d’éviter qu’un appareil qui stocke des informations d’identification soit exposé à l’extérieur.
 
-:::info
+      :::info
 
-* <Cmd sid='ui_185' product='dev' /> ne peut utiliser que des cartes et des identifiants.
+      * <Cmd sid='ui_185' product='dev' /> ne peut utiliser que l’empreinte digitale, la carte et l’ID.
 
-* Si vous utilisez <Cmd sid='ui_185' product='dev' />, vous devez activer la correspondance serveur à la fois sur l’appareil et dans BioStar X. Pour plus d’informations sur les paramètres de correspondance serveur de BioStar X, veuillez consulter le <Linkto to='platform/biostar_x/settings-server-server#servermatching'>Guide de l’administrateur BioStar X</Linkto>.
+      * Si vous utilisez <Cmd sid='ui_185' product='dev' />, vous devez activer la correspondance serveur à la fois sur l’appareil et dans BioStar X. Pour plus d’informations sur les paramètres de correspondance serveur de BioStar X, veuillez consulter le <Linkto to='platform/biostar_x/settings-server-server#servermatching'>Guide de l’administrateur BioStar X</Linkto>.
 
-:::
-
-<PageBreak />
-
-### Authentification QR
-
-Vous pouvez activer l’authentification par code QR.
-
-1. Appuyez sur <Image src='/img/common/ico-menu.svg' ico alone /> et authentifiez-vous avec des identifiants de niveau administrateur.
-
-2. Après avoir appuyé sur <Cmd sid='ui_256' product='dev' />, activez <Cmd sid='ui_265' product='dev' /> pour <Cmd sid='ui_041' product='dev' />.
-
-   <Image src='/img/device/bs3m-operation.png' />
+      :::
 
    * <Cmd sid='ui_041' product='dev' />: Définissez si l’authentification par code QR via la caméra de l’appareil doit être utilisée.
 
+      :::info
+
+      Une licence d’appareil distincte est requise pour utiliser <Cmd sid='ui_041' product='dev' />. Pour plus d’informations, reportez-vous à [Licence](settings#license).
+
+      :::
+
    * <Cmd sid='ui_329' product='dev' /> : Vous pouvez configurer l’authentification avec un code QR contenant les mêmes données que la carte CSN ou la carte Wiegand délivrée à l’utilisateur. Ce paramètre ne peut être défini que lorsque <Cmd sid='ui_041' product='dev' /> est activé.
-
-   :::info
-
-   Une licence d’appareil distincte est requise pour utiliser <Cmd sid='ui_041' product='dev' />. Pour plus d’informations, reportez-vous à [Licence](settings#license).
-
-   :::
 
 ## PIN
 
@@ -194,11 +178,11 @@ Vous pouvez modifier la configuration de l’authentification faciale.
 
       Pour des performances optimales, il est recommandé d’utiliser les paramètres par défaut pour les sous-options de <Cmd sid='ui_229' product='dev' />. Les valeurs par défaut de chaque option sont les suivantes :
 
-     * Angle maximum de rotation de la tête : 15
+      * Angle maximum de rotation de la tête : 15
 
-     * Distance de détection : min. 30 cm, max. 100 cm
+      * Distance de détection : min. 30 cm, max. 100 cm
 
-     * Recherche étendue : désactivée
+      * Recherche étendue : désactivée
 
       :::
 
@@ -236,19 +220,19 @@ Vous pouvez modifier la configuration de l’authentification faciale.
 
    * <Cmd sid='ui_070' product='dev' /> : Vous pouvez modifier les paramètres avancés de l’authentification faciale, tels que la détection du masque.
 
-     * <Cmd sid='ui_123' product='dev' /> : Vous pouvez définir s’il faut utiliser la détection du masque.
+      * <Cmd sid='ui_123' product='dev' /> : Vous pouvez définir s’il faut utiliser la détection du masque.
 
-     * <Cmd sid='ui_067' product='dev' /> : Vous pouvez définir la méthode permettant de vérifier si un masque est porté. Cette option est activée lorsque <Cmd sid='ui_123' product='dev' /> est défini sur <Cmd sid='ui_161' product='dev' />.
+      * <Cmd sid='ui_067' product='dev' /> : Vous pouvez définir la méthode permettant de vérifier si un masque est porté. Cette option est activée lorsque <Cmd sid='ui_123' product='dev' /> est défini sur <Cmd sid='ui_161' product='dev' />.
 
-        :::info
+         :::info
 
-       * <Cmd sid='ui_127' product='dev' /> : Les utilisateurs ne portant pas de masque se verront refuser l’authentification et un événement de non-conformité du masque sera consigné dans le journal.
+         * <Cmd sid='ui_127' product='dev' /> : Les utilisateurs ne portant pas de masque se verront refuser l’authentification et un événement de non-conformité du masque sera consigné dans le journal.
 
-       * <Cmd sid='ui_126' product='dev' /> : Les utilisateurs ne portant pas de masque peuvent être authentifiés, mais un événement de non-conformité du masque est consigné dans le journal.
+         * <Cmd sid='ui_126' product='dev' /> : Les utilisateurs ne portant pas de masque peuvent être authentifiés, mais un événement de non-conformité du masque est consigné dans le journal.
 
-       * <Cmd sid='ui_125' product='dev' /> : Seuls les utilisateurs ne portant pas de masque peuvent être authentifiés et, lorsque ce mode est utilisé, le mode de vérification du masque est fixé sur <Cmd sid='ui_369' product='dev' />.
+         * <Cmd sid='ui_125' product='dev' /> : Seuls les utilisateurs ne portant pas de masque peuvent être authentifiés et, lorsque ce mode est utilisé, le mode de vérification du masque est fixé sur <Cmd sid='ui_369' product='dev' />.
 
-        :::
+         :::
 
      * <Cmd sid='ui_124' product='dev' /> : Définissez la sensibilité de détection du port du masque. Cette option est activée lorsque <Cmd sid='ui_123' product='dev' /> est défini sur <Cmd sid='ui_161' product='dev' />.
 
@@ -263,8 +247,6 @@ Vous pouvez modifier la configuration de l’authentification faciale.
        * <Cmd sid='ui_370' product='dev' /> : Le terminal peut uniquement être utilisé pour vérifier si un masque est porté. Lorsque ce mode est activé, tout utilisateur portant un masque peut y accéder, quelle que soit l’authentification.
 
         :::
-
-<PageBreak />
 
 ### Empreinte digitale <Badge only>BS3M-ODB, BS3M-OAPB</Badge> {/* #fingerprint */}
 
