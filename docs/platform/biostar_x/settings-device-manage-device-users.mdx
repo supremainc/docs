@@ -36,6 +36,14 @@ description: 장치에 등록한 사용자를 관리하는 방법을 안내합�
 
 * <Cmd sid='button.upload' product='2' /> 버튼을 클릭할 때 **BioStar X** 서버에 동일한 ID를 가진 사용자가 있다면 장치의 정보로 업데이트할 수 있습니다.
 
+* 사용자 정보를 **BioStar X** 서버로 전송하면 사용자의 출입 그룹은 장치에 저장된 출입 그룹으로 덮어씁니다. <Cmd sid="setting.server.limitExpansion" product='2' />을 지원하지 않는 장치에서 전송하면 출입 그룹이 16개 이하로 줄어들 수 있으니 주의하세요.
+
+* 출입 그룹은 사용자별로 최대 16개까지 할당할 수 있으며, <Cmd sid="setting.server.limitExpansion" product='2' /> 옵션을 활성화하면 최대 2,048개까지 할당할 수 있습니다. 출입 그룹 수가 최대 개수를 넘는 사용자는 서버로 전송되지 않고, 나머지 사용자만 전송됩니다. 결과 팝업에서 <Cmd sid='device.manageUsers.downloadFailureDetails' product='2' /> 버튼을 클릭하면 실패한 사용자와 사유를 CSV 파일로 확인할 수 있습니다. 옵션에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-server-server#limit-expansion' />를 참고하세요.
+
+* <Cmd sid='button.upload' product='2' /> 버튼으로 전송한 사용자의 얼굴은 서버에서 얼굴 중복 검사를 하지 않고 등록됩니다. 다른 사용자와 같은 얼굴인지 확인하려면 사용자 목록에서 얼굴 중복 검사를 실행하세요. 자세한 내용은 <DocLink docId='platform/biostar_x/face-duplicate-check#manual-check' />를 참고하세요.
+
+* PIN이 등록된 사용자를 <Cmd sid='button.upload' product='2' /> 버튼으로 전송하면 서버의 <Cmd sid='user.duressPin.label' /> 사용 여부도 장치에 저장된 상태로 변경됩니다. 협박 PIN을 지원하지 않는 장치에서 전송하여 서버의 PIN을 덮어쓰면 기존 협박 PIN 설정이 해제되니 주의하세요. 지원 장치는 <DocLink docId='platform/biostar_x/enroll-credential-pin#duress-pin-devices' />를 참고하세요.
+
 * 삭제한 사용자 정보는 장치에서만 삭제되며 **BioStar X** 서버에서는 유지됩니다.
 
 * 장치의 세부 설정에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-device-details' />를 참고하세요.

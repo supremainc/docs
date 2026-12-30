@@ -1,25 +1,26 @@
 ---
 id: view-user-by-access
-title: 출입 그룹 관리하기
-description: 출입 그룹별로 사용자를 조회하고 출입 권한 구조를 탐색하는 방법을 안내합니다.
-keywords: [ 사용자, 출입 권한 ]
+title: 액세스 탐색기 사용하기
+description: 사용자 메뉴의 액세스 탐색기에서 출입 그룹별로 사용자를 조회하고, 출입 그룹에 속한 출입 등급과 층 등급을 트리 구조로 확인하는 방법을 안내합니다.
 ---
 
-출입 그룹을 기준으로 사용자를 조회 및 관리 방법을 안내합니다. <Cmd sid='team.tree.accessExplorer' />를 사용하여 출입 그룹별로 등록된 사용자를 확인하고, 트리 구조를 통해 출입 권한 계층을 탐색할 수 있습니다.
+<Cmd sid='shell.header.user' /> 화면의 <Cmd sid='team.tree.accessExplorer' />를 사용하면 출입 그룹별로 사용자를 조회할 수 있습니다. 특정 출입 그룹에 어떤 사용자가 속해 있는지 확인하거나, 출입 그룹에 연결된 출입 등급과 층 등급을 트리 구조로 살펴볼 때 사용하세요.
 
 :::info
 
-<Cmd sid='team.tree.accessExplorer' />에서 출입 그룹에 속한 출입문이나 층을 확인하려면 출입 통제 기능을 미리 설정해야 합니다. 자세한 내용은 <DocLink docId='platform/biostar_x/settings-access-control' />를 참고하세요.
+* <Cmd sid='team.tree.accessExplorer' />에서 출입 그룹에 속한 출입문이나 층을 확인하려면 출입 통제 기능을 미리 설정해야 합니다. 자세한 내용은 <DocLink docId='platform/biostar_x/settings-access-control' />를 참고하세요.
+
+* 출입 그룹을 등록하거나 수정하려면 <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />를 참고하세요.
 
 :::
 
-## 출입 그룹별 사용자 확인하기 {/* #view-user-by-access */}
+## 출입 그룹별 사용자 조회 {/* #view-user-by-access */}
 
 1. <Cmd sid='shell.header.launcher' /> 페이지에서 <Cmd sid='shell.header.user' />를 클릭하세요.
 
 1. 트리 구조 메뉴에서 <Cmd sid='team.tree.accessExplorer' /> 탭을 클릭하세요.
 
-    <Image src='/img/biostarx-user-access-explorer.png' />
+   <Image src='/img/biostarx-user-access-explorer.png' />
 
 1. <Cmd sid='team.user.tree.accessExplorerRootName' />에서 원하는 출입 그룹을 클릭하세요.
 
@@ -27,7 +28,11 @@ keywords: [ 사용자, 출입 권한 ]
 
 :::info
 
-출입 그룹 하위의 출입 등급 또는 층 등급을 확장하거나 축소하려면 <IcAdd /> 또는 <IcMinus /> 버튼을 클릭하세요.
+* 출입 그룹 하위의 출입 등급 또는 층 등급을 확장하거나 축소하려면 <IcAdd /> 또는 <IcMinus /> 버튼을 클릭하세요.
+
+* 출입 그룹 유형이 <Cmd sid='accessGroup.authenticateOnly' />인 출입 그룹에는 <Cmd sid='accessGroup.authenticateOnlyShort' /> 배지가 표시됩니다. 이 출입 그룹의 권한만으로는 인증에 성공해도 출입문이 열리지 않습니다. 자세한 내용은 <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group#access-group-type' />를 참고하세요.
+
+  <Image src='/img/biostarx-user-access-explorer-badge.png' />
 
 :::
 

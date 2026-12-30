@@ -16,6 +16,46 @@ BioStar X 모바일 앱은 다음 링크를 통해 설치할 수 있습니다.
 
 </Include>
 
+### 모바일 앱의 권한별 사용 범위 {/* #rollCallPermission */}
+
+모바일 앱에서는 로그인한 계정의 권한에 따라 인원 점검 기능의 사용 범위가 달라집니다.
+
+* 인원 점검을 시작, 초기화, 종료하거나 대상자의 상태를 변경하고 메모를 저장하려면 <Cmd sid='shell.header.arena' /> 메뉴의 <Cmd sid='settings.account.menu.fullAccess' product='2' />이 필요합니다.
+
+* <Cmd sid='settings.account.menu.readOnly' product='2' /> 권한으로는 인원 점검 현황과 메모만 확인할 수 있습니다. 확인된 대상자에게는 원이 없는 체크 표시가 나타나며, 미확인 대상자에게는 아무 표시도 나타나지 않습니다.
+
+<Include pages='start-rollcall'>
+
+* 목록에는 커스텀 권한의 <Cmd sid='setting.account.item.advAC' product='2' />에서 선택한 구역만 표시됩니다. 커스텀 권한에 대한 자세한 내용은 BioStar X 관리자 가이드의 <DocLink docId='platform/biostar_x/settings-adding-custom-account' />를 참고하세요.
+
+</Include>
+
+<Include pages='settings-advanced-ac-roll-call'>
+
+* 목록에는 커스텀 권한의 <Cmd sid='setting.account.item.advAC' product='2' />에서 선택한 구역만 표시됩니다. 커스텀 권한에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-adding-custom-account' />를 참고하세요.
+
+</Include>
+
+* 구역에 설정된 장치의 장치 그룹이나 대상 사용자 그룹에 대한 권한이 없으면 <Cmd>Permission Denied</Cmd> 메시지가 나타나며 구역을 열 수 없습니다.
+
+:::info
+
+**BioStar X v1.0.4** 이상 서버에서는 다음과 같이 권한 범위를 확인합니다.
+
+* <Cmd sid='zone.rollCall.onSiteOnly' product='2' /> 옵션을 사용하는 구역은 현장 입실 및 퇴실 장치에 대한 권한도 있어야 열 수 있습니다.
+
+* 열 수 없는 구역에서는 <Cmd sid='shell.header.arena' /> 메뉴의 <Cmd sid='settings.account.menu.fullAccess' product='2' />이 있어도 인원 점검을 시작하거나 종료할 수 없으며, 대상자의 상태도 변경할 수 없습니다.
+
+* 대상자가 마지막으로 인증한 장치가 권한 범위 밖이면 장치 이름과 시각 대신 <Cmd>No Permission to View</Cmd>가 표시됩니다.
+
+* 대상자의 상태를 변경한 관리자가 권한 범위 밖이면 관리자 이름 대신 <Cmd>Admin (No Permission to View)</Cmd>가 표시됩니다. 상태를 변경한 시각은 그대로 표시됩니다.
+
+* 장치 그룹과 사용자 그룹의 권한은 따로 확인합니다. 예를 들어 장치 그룹만 제한된 계정에서는 장치 이름만 가려지고 관리자 이름은 표시됩니다.
+
+* 장치 그룹에 속하지 않은 RS-485 슬레이브 장치에는 연결된 마스터 장치의 그룹 권한이 적용됩니다.
+
+:::
+
 ### 인원 점검 시작 {/* #useRollCallMobileApp */}
 
 모바일 앱에서 인원 점검 기능을 시작하려면 다음 단계를 따르세요.
@@ -59,7 +99,7 @@ BioStar X 모바일 앱은 다음 링크를 통해 설치할 수 있습니다.
 
 <Include pages='settings-advanced-ac-roll-call'>
 
-* 인원 점검을 완료한 후 <Cmd sid='shell.header.data' /> → <Cmd sid='data.mainMenu.generate' /> → <Cmd sid='data.sidebar.rollCall' />에서 관련 보고서를 확인할 수 있습니다. 자세한 내용은 <DocLink inner='#viewRollCallReport' />을 참고하세요.
+* 인원 점검을 완료한 후 <Cmd sid='shell.header.data' /> → <Cmd sid='data.mainMenu.generate' /> → <Cmd sid='data.sidebar.events' /> → <Cmd sid='data.sidebar.rollCall' />에서 관련 보고서를 확인할 수 있습니다. 자세한 내용은 <DocLink inner='#viewRollCallReport' />을 참고하세요.
 
 </Include>
 

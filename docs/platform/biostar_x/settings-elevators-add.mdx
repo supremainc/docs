@@ -2,7 +2,6 @@
 id: settings-elevators-add
 title: 엘리베이터 등록하기
 description: 층 제어에 사용할 엘리베이터를 등록하는 방법을 안내합니다.
-keywords: [엘리베이터, 층 제어]
 ---
 
 엘리베이터를 등록하고 설정하는 방법을 안내합니다. 엘리베이터는 층 제어에 사용되며, 출입문과 함께 출입 통제 시스템을 구성합니다. 엘리베이터를 등록하면 특정 층에 대한 출입 권한을 제어할 수 있습니다.
@@ -116,15 +115,17 @@ keywords: [엘리베이터, 층 제어]
 
   * <Cmd sid='door.dualAuthentication.approvalType.last' product='2' />: 일반 사용자가 인증하고 설정된 인증 그룹에 포함된 사용자가 인증해야 합니다.
 
-  * <Cmd sid='door.approvalGroup' product='2' />: 관리자가 속한 그룹을 설정하세요. 이 옵션은 <Cmd sid='door.dualAuthentication.approvalType' product='2' />을 <Cmd sid='door.dualAuthentication.approvalType.last' product='2' />으로 선택했을 때 사용할 수 있습니다.
+  * <Cmd sid='door.approvalGroup' product='2' />: 관리자가 속한 그룹을 설정하세요. 이 옵션은 <Cmd sid='door.dualAuthentication.approvalType' product='2' />을 <Cmd sid='door.dualAuthentication.approvalType.last' product='2' />으로 선택했을 때 사용할 수 있습니다. <Cmd sid='accessGroup.authenticateOnly' /> 유형의 출입 그룹은 선택 목록에 표시되지 않습니다.
 
   * <Cmd sid='door.authenticationTimeout' product='2' />: 첫 번째 인증 후 두 번째 인증까지의 대기 시간을 설정하세요. 설정된 시간 내에 두 번째 인증이 완료되지 않으면 층 버튼이 활성화되지 않습니다.
 
   :::info
 
+  * <Cmd sid='door.dualAuthentication' product='2' />을 껐다가 다시 켤 때, 이전에 선택한 <Cmd sid='door.approvalGroup' product='2' />의 유형이 그사이 <Cmd sid='accessGroup.authenticateOnly' /> 유형으로 변경되면 저장되지 않습니다. <Cmd sid='door.approvalGroup' product='2' />을 <Cmd sid='accessGroup.authenticateAndOpen' /> 유형의 출입 그룹으로 변경한 후 다시 저장하세요. 출입 그룹 유형에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group#access-group-type' />를 참고하세요.
+
   * 재실 인원 제한 설정에 구성된 장치의 이중 인증을 변경하려면 다음 메뉴에서 설정을 수정하세요. <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.advancedAc.root' /> → <Cmd sid='zone.occupancy.title' product='2' />
 
-     <Cmd sid='zone.occupancy.title' product='2' /> 설정에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-advanced-ac' />를 참고하세요.
+    <Cmd sid='zone.occupancy.title' product='2' /> 설정에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-advanced-ac' />를 참고하세요.
 
   * 스케줄 설정에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-schedule' />를 참고하세요.
 

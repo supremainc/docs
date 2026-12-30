@@ -2,7 +2,6 @@
 id: settings-advanced-ac-occupancy
 title: 재실 인원 제한
 description: 재실 인원 제한 설정 방법을 안내합니다. 특정 장소의 최대 입실 인원을 제한하고 재실 현황을 모니터링합니다.
-keywords: [고급 출입 통제, 재실 인원 제한]
 ---
 
 재실 인원 제한은 공간의 안전성과 효율성을 보장하기 위한 핵심적인 출입 통제 기능입니다. 이 기능을 통해 관리자는 각 장소별로 동시에 입실할 수 있는 최대 인원 수를 미리 설정하여 과밀 상황을 예방하고, 보다 체계적인 공간 관리를 실현할 수 있습니다.
@@ -107,11 +106,13 @@ keywords: [고급 출입 통제, 재실 인원 제한]
 
 ## 항시 통과 인원 설정 {/* #countByPass */}
 
-재실 인원 제한 설정을 항상 통과할 수 있는 출입 그룹을 선택할 수 있습니다. 항시 통과 그룹에 속한 사용자는 재실 인원에 관계없이 출입할 수 있으며, 재실 인원 수로 세어지지 않습니다. 실제로 재실 중인 항시 통과 인원은 재실 인원 제한 설정 목록의 항시 통과 인원 열에서 확인할 수 있습니다.
+재실 인원 제한 설정을 항상 통과할 수 있는 출입 그룹을 선택할 수 있습니다. 항시 통과 그룹에 속한 사용자는 재실 인원에 관계없이 출입할 수 있으며, 재실 인원 수로 계산되지 않습니다. 실제로 재실 중인 항시 통과 인원은 재실 인원 제한 설정 목록의 항시 통과 인원 열에서 확인할 수 있습니다.
 
 :::info
 
 * 장치를 열화상 카메라와 연결하여 사용할 때 <Cmd sid='device.thermal.mode' product='2' />을 <Cmd sid='device.thermal.authTemperatureOnlyMode' product='2' />으로 설정할 경우 항시 통과 인원을 설정하더라도 동작하지 않습니다.
+
+* <Cmd sid='accessGroup.authenticateOnly' /> 유형의 출입 그룹은 선택 목록에 표시되지 않습니다. 출입 그룹 유형에 대한 자세한 내용은 <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />를 참고하세요.
 
 * <Cmd sid='zone.occupancy.bypassGroup' product='2' />은 최대 16개까지 설정할 수 있습니다.
 
