@@ -74,45 +74,33 @@ Définissez le mode d’authentification. Vous pouvez combiner <Cmd sid='ui_228'
 
 ## Opération
 
-### Appariement du serveur
-
-Vous pouvez configurer la correspondance côté serveur.
+Vous pouvez définir des options liées à l’authentification, telles que <Cmd sid='ui_185' product='dev' /> et <Cmd sid='ui_041' product='dev' />.
 
 1. Appuyez sur <Image src='/img/common/ico-menu.svg' ico alone /> et authentifiez-vous avec des identifiants de niveau administrateur.
 
-2. Après avoir appuyé sur <Cmd sid='ui_256' product='dev' />, activez <Cmd sid='ui_265' product='dev' /> dans <Cmd sid='ui_187' product='dev' />.
+2. Appuyez sur <Cmd sid='ui_256' product='dev' />, puis activez les options souhaitées dans <Cmd sid='ui_265' product='dev' />.
 
    <Image src='/img/device/bs3-auth-option.png' />
 
-   * <Cmd sid='ui_187' product='dev' /> : Lorsque la correspondance serveur est définie, l’authentification de l’utilisateur est effectuée par BioStar X sans que l’appareil n’effectue l’authentification de l’utilisateur. Cette option peut être utilisée lorsque l’appareil contient trop d’informations sur les utilisateurs ou lorsqu’il est installé à l’extérieur.
+   * <Cmd sid='ui_187' product='dev' />: L’utilisation de la mise en correspondance côté serveur signifie que BioStar X authentifie les utilisateurs, et non l’appareil. C’est utile lorsque l’appareil stocke de grandes quantités d’informations sur les utilisateurs. Cela permet également d’éviter qu’un appareil qui stocke des informations d’identification soit exposé à l’extérieur.
 
-:::info
+      :::info
 
-* <Cmd sid='ui_185' product='dev' /> ne peut utiliser que des cartes et des identifiants.
+      * <Cmd sid='ui_185' product='dev' /> ne peut utiliser que des cartes et des identifiants.
 
-* Si vous utilisez <Cmd sid='ui_185' product='dev' />, vous devez activer la correspondance serveur à la fois sur l’appareil et dans BioStar X. Pour plus d’informations sur les paramètres de correspondance serveur de BioStar X, veuillez consulter le <Linkto to='platform/biostar_x/settings-server-server#servermatching'>Guide de l’administrateur BioStar X</Linkto>.
+      * Si vous utilisez <Cmd sid='ui_185' product='dev' />, vous devez activer la correspondance serveur à la fois sur l’appareil et dans BioStar X. Pour plus d’informations sur les paramètres de correspondance serveur de BioStar X, veuillez consulter le <Linkto to='platform/biostar_x/settings-server-server#servermatching'>Guide de l’administrateur BioStar X</Linkto>.
 
-:::
-
-### Authentification QR
-
-Vous pouvez activer l’authentification par code QR.
-
-1. Appuyez sur <Image src='/img/common/ico-menu.svg' ico alone /> et authentifiez-vous avec des identifiants de niveau administrateur.
-
-2. Après avoir appuyé sur <Cmd sid='ui_256' product='dev' />, activez <Cmd sid='ui_265' product='dev' /> pour <Cmd sid='ui_041' product='dev' />.
-
-   <Image src='/img/device/bs3-auth-option.png' />
+      :::
 
    * <Cmd sid='ui_041' product='dev' />: Définissez si l’authentification par code QR via la caméra de l’appareil doit être utilisée.
 
+      :::info
+
+      Une licence d’appareil distincte est requise pour utiliser <Cmd sid='ui_041' product='dev' />. Pour plus d’informations, reportez-vous à [Licence](settings#license).
+
+      :::
+
    * <Cmd sid='ui_329' product='dev' /> : Vous pouvez configurer l’authentification avec un code QR contenant les mêmes données que la carte CSN ou la carte Wiegand délivrée à l’utilisateur. Ce paramètre ne peut être défini que lorsque <Cmd sid='ui_041' product='dev' /> est activé.
-
-   :::info
-
-   Une licence d’appareil distincte est requise pour utiliser <Cmd sid='ui_041' product='dev' />. Pour plus d’informations, reportez-vous à [Licence](settings#license).
-
-   :::
 
 ## PIN
 
