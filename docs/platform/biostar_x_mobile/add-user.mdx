@@ -2,7 +2,6 @@
 id: add-user
 title: 사용자 등록하기
 description: BioStar X 모바일 앱을 통해서 사용자를 등록하는 방법을 안내합니다.
-keywords: [BioStar X, 모바일, 사용자 등록, 추가]
 ---
 
 새로운 사용자나 임시 방문자를 시스템에 추가해야 할 때, 기본 정보와 권한, 인증 수단을 함께 등록할 수 있습니다.
@@ -291,13 +290,15 @@ import UserNameIDrule from '../../common/_bsx-user-id-name-rule.mdx';
 
    * <Cmd>Device Scan</Cmd>:  <Cmd>Device</Cmd> 항목에서 선택한 장치를 통해 얼굴을 스캔할 수 있습니다.
 
-1. 얼굴이 인식되면 팝업에 얼굴 이미지가 나타납니다.
+1. 얼굴이 인식되면 얼굴 중복 검사를 자동으로 수행하고, 팝업에 얼굴 이미지와 결과가 나타납니다.
 
    <Image src='/img/mobile/bsx-mobile-app-add-user-credential-face-success.png' width='30%' alone />
 
-1. 얼굴 등록을 완료하려면 <Cmd>OK</Cmd>를 탭하세요.
+1. <Cmd>Scan Successful</Cmd>이 나타나면 <Cmd>OK</Cmd>를 탭하세요. 다른 결과가 나타나면 <DocLink inner='#face-duplicate-check' />을 참고하세요.
 
 :::info
+
+* 얼굴은 최대 2개까지 등록할 수 있습니다.
 
 * 등록한 얼굴 이미지를 프로필 이미지로 사용하려면 <Cmd>Use as Profile Image</Cmd> 옵션을 활성화하세요.
 
@@ -309,6 +310,82 @@ import UserNameIDrule from '../../common/_bsx-user-id-name-rule.mdx';
 
 </Column>
 </Columns>
+
+
+#### 얼굴 중복 검사 결과 확인 {/* #face-duplicate-check */}
+
+얼굴을 등록하면 사용자의 다른 얼굴과 같은 사람인지 확인한 뒤(동일인 검사), 다른 사용자에게 이미 등록된 얼굴인지(중복 검사) 확인합니다. 결과에 따라 다음과 같이 진행하세요.
+
+<div className='table-fixed overflow-x'>
+
+| 결과 | 의미 | 진행 방법 |
+| :--: | --- | --- |
+| <Image src='/img/mobile/bsx-mobile-app-add-user-credential-face-success.png' alone /> | <Cmd>Scan Successful</Cmd>: 등록할 수 있는 얼굴입니다. | <Cmd>OK</Cmd>를 탭하세요. |
+| <Image src='/img/mobile/bsx-mobile-app-add-user-credential-face-duplicate.png' alone /> | <Cmd>Duplicate Face Detected (N)</Cmd>: 다른 사용자 N명에게 이미 등록된 얼굴입니다. | 등록하지 않으려면 <Cmd>Cancel</Cmd>을 탭하세요. 중복을 무시하고 등록하려면 <Cmd>Enroll Anyway</Cmd>를 탭하세요. |
+| <Image src='/img/mobile/bsx-mobile-app-add-user-credential-face-different.png' alone /> | <Cmd>1st Face and 2nd Face belong to different people.</Cmd>: 사용자의 다른 얼굴과 다른 사람으로 판정되어 등록할 수 없습니다. | <Cmd>OK</Cmd>를 탭한 후 얼굴을 다시 등록하거나, 잘못 등록된 다른 얼굴을 삭제하세요. |
+| - | <Cmd>Face Duplicate Check Failed</Cmd>: 검사를 완료하지 못해 얼굴이 등록되지 않습니다. | <Cmd>OK</Cmd>를 탭하고 잠시 후 얼굴을 다시 등록하세요. |
+
+</div>
+
+:::info
+
+* 얼굴 중복 검사는 **모바일 앱 1.0.7** 이상을 **BioStar X v1.0.4** 이상 서버에 연결했을 때 사용할 수 있습니다.
+
+* 중복 사용자는 **ID(이름)** 목록으로 표시됩니다. 조회 권한이 없는 사용자는 <Cmd>No Permission to View</Cmd>로 표시됩니다.
+
+* 앱에서는 중복 사용자의 상세 화면으로 이동할 수 없습니다. 중복된 얼굴은 **BioStar X** 웹에서 정리하세요.
+
+* <Cmd>Enroll Anyway</Cmd>를 탭하면 추가 확인 없이 얼굴이 목록에 추가됩니다. 사용자를 저장할 때 서버가 다시 검사하며, 중복이 확인되면 감사 로그에 기록됩니다. 자세한 내용은 **BioStar X** 문서의 <DocLink docId='platform/biostar_x/face-duplicate-check#audit' target='_blank' />를 참고하세요.
+
+:::
+
+<Columns className='mt--50'>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-add-user-credential-face-check-duplicate.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+#### 추가한 얼굴 직접 검사 {/* #manual-face-check */}
+
+저장된 얼굴이나 아직 저장하지 않은 얼굴을 하나씩 검사할 수 있습니다. 사용자를 저장할 때는 앱이 중복 여부를 다시 검사하지 않으므로, 얼굴을 추가한 뒤 시간이 지났다면 저장하기 전에 직접 검사하세요.
+
+1. <Cmd>Credential</Cmd> → <Cmd>Face</Cmd>를 탭하세요.
+
+1. 얼굴이 등록된 항목을 탭하세요.
+
+1. 팝업에서 <Cmd>Face Duplicate Check</Cmd>를 탭하고 결과를 확인하세요.
+
+:::info
+
+* 중복된 얼굴이 없으면 <Cmd>No duplicate faces found.</Cmd> 메시지가 나타납니다.
+
+* 저장된 얼굴은 결과만 표시하며 변경하지 않습니다. 저장하지 않은 얼굴이 중복이면 <Cmd>Cancel</Cmd> 또는 <Cmd>Enroll Anyway</Cmd>를 선택할 수 있습니다.
+
+* 저장하지 않은 얼굴이 중복일 때 <Cmd>Cancel</Cmd>을 탭하거나, 다른 사람으로 판정되어 <Cmd>OK</Cmd>를 탭하면 해당 항목은 얼굴을 추가하기 전 상태로 돌아갑니다.
+
+* 여러 사용자의 얼굴을 한 번에 검사하려면 **BioStar X** 웹을 사용하세요. 자세한 내용은 **BioStar X** 문서의 <DocLink docId='platform/biostar_x/face-duplicate-check#manual-check' target='_blank' />를 참고하세요.
+
+:::
+
+:::note
+
+**검사 대상이 아닌 얼굴**
+
+다음 얼굴은 검사 대상이 아닙니다. 직접 검사하면 <Cmd>There are no faces to check.</Cmd> 메시지가 나타납니다.
+
+* FaceStation 2, FaceLite와 같이 IR 페이스를 지원하는 장치에서 등록해 가져온 얼굴: 얼굴을 다시 등록하면 검사할 수 있습니다.
+
+* 모바일 앱 1.0.6 이하에서 <Cmd>Take photo</Cmd> 또는 <Cmd>From Gallery</Cmd>로 등록한 얼굴: 얼굴을 다시 등록하거나 **BioStar X** 웹에서 얼굴 마이그레이션을 진행하면 검사할 수 있습니다. 자세한 내용은 **BioStar X** 문서의 <DocLink docId='platform/biostar_x/migration-face' target='_blank' />을 참고하세요.
+
+IR 페이스 크리덴셜은 얼굴 중복 검사를 지원하지 않습니다.
+
+:::
+
+</Column>
+</Columns>
+
 
 
 ### 출입 카드 등록
