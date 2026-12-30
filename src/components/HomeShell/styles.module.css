@@ -300,6 +300,8 @@
 }
 
 .count {
+  flex: none;
+  margin-left: 10px; /* 긴 분류 이름(스페인어 등)과 숫자가 붙지 않게 함 */
   font-size: 12.5px;
   font-weight: 500;
 }
