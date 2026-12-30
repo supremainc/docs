@@ -1366,5 +1366,356 @@
   },
   "askAi.limit.reached": {
     "message": "Puede hacer hasta {max} preguntas en un chat. Para continuar, inicie un nuevo chat."
+  },
+  "home.hero.title": {
+    "message": "¿Qué documentación busca?"
+  },
+  "home.hero.lead1": {
+    "message": "Encuentre en un solo lugar la documentación de plataformas, dispositivos, integraciones, API y SDK."
+  },
+  "home.hero.searchPlaceholder": {
+    "message": "Buscar por nombre de producto o palabra clave"
+  },
+  "home.platform.tab.onprem": {
+    "message": "Local · BioStar X"
+  },
+  "home.platform.tab.cloud": {
+    "message": "Nube · BioStar Air"
+  },
+  "home.platform.x.link.install": {
+    "message": "Guía de instalación"
+  },
+  "home.platform.x.link.requirements": {
+    "message": "Requisitos del sistema"
+  },
+  "home.platform.x.link.license": {
+    "message": "Calculadora de licencias"
+  },
+  "home.platform.x.link.addDevice": {
+    "message": "Agregar dispositivos"
+  },
+  "home.platform.x.link.users": {
+    "message": "Administrar usuarios"
+  },
+  "home.platform.x.headline": {
+    "message": "Una Plataforma. Confianza Total."
+  },
+  "home.platform.x.desc": {
+    "message": "BioStar X es la plataforma de seguridad unificada de Suprema, que incluye acceso biométrico de primer nivel, monitoreo integrado y una base resiliente diseñada para la escala, el tiempo de actividad y el cumplimiento."
+  },
+  "home.platform.x.feature1": {
+    "message": "Supervisión y respuesta unificadas en una sola pantalla"
+  },
+  "home.platform.x.feature2": {
+    "message": "Una infraestructura que se fortalece al crecer"
+  },
+  "home.platform.x.primary": {
+    "message": "Ver documentos de BioStar X"
+  },
+  "home.platform.air.link.start": {
+    "message": "Primeros pasos"
+  },
+  "home.platform.air.link.hardware": {
+    "message": "Instalar el hardware"
+  },
+  "home.platform.air.link.addDevice": {
+    "message": "Registrar dispositivos"
+  },
+  "home.platform.air.link.access": {
+    "message": "Configurar permisos de acceso"
+  },
+  "home.platform.air.headline": {
+    "message": "Sin servidores locales. Control de acceso completo en la nube."
+  },
+  "home.platform.air.desc": {
+    "message": "La única solución de control de acceso que conecta de forma nativa a la nube los lectores biométricos más avanzados del mundo. Registre usuarios, configure permisos de acceso y supervise eventos en la nube."
+  },
+  "home.platform.air.feature1": {
+    "message": "Funcione en la nube sin servidores"
+  },
+  "home.platform.air.feature2": {
+    "message": "Administre dispositivos y permisos de forma remota desde cualquier lugar"
+  },
+  "home.platform.air.feature3": {
+    "message": "Administre y acceda con la aplicación móvil"
+  },
+  "home.platform.air.primary": {
+    "message": "Ver documentos de BioStar Air"
+  },
+  "home.platform.ariaLabel": {
+    "message": "Descripción de las plataformas"
+  },
+  "home.platform.quickLabel": {
+    "message": "Accesos directos"
+  },
+  "home.banner.directory.eyebrow": {
+    "message": "Directorio de productos"
+  },
+  "home.banner.directory.title": {
+    "message": "Todos los documentos de dispositivos en un solo lugar"
+  },
+  "home.banner.directory.desc": {
+    "message": "Desde cámaras con IA hasta controladores, encuentre cada documento de dispositivo por categoría y método de autenticación."
+  },
+  "home.banner.directory.button": {
+    "message": "Ir al directorio de productos"
+  },
+  "home.banner.howto.eyebrow": {
+    "message": "Guías de uso"
+  },
+  "home.banner.howto.title": {
+    "message": "Instrucciones paso a paso"
+  },
+  "home.banner.howto.desc": {
+    "message": "Consulte guías de uso y documentos técnicos orientados al usuario."
+  },
+  "home.banner.howto.button": {
+    "message": "Ir a las guías de uso"
+  },
+  "home.banner.hub.title": {
+    "message": "Biblioteca de documentos de productos"
+  },
+  "home.banner.hub.desc": {
+    "message": "Descargue al instante la documentación del producto que busca."
+  },
+  "home.banner.hub.type.manual": {
+    "message": "Manuales"
+  },
+  "home.banner.hub.type.releaseNote": {
+    "message": "Notas de la versión"
+  },
+  "home.banner.hub.type.drilling": {
+    "message": "Plantillas de perforación"
+  },
+  "home.banner.hub.type.ae": {
+    "message": "A&E"
+  },
+  "home.banner.hub.button": {
+    "message": "Ir a Document Hub"
+  },
+  "home.news.title": {
+    "message": "Novedades"
+  },
+  "home.news.more": {
+    "message": "Ver todo el registro de cambios →"
+  },
+  "home.popular.title": {
+    "message": "Documentos más consultados"
+  },
+  "home.popular.type.install": {
+    "message": "Guía de instalación"
+  },
+  "home.popular.type.guide": {
+    "message": "Guía del usuario"
+  },
+  "home.popular.type.spec": {
+    "message": "Especificaciones"
+  },
+  "home.popular.type.release": {
+    "message": "Notas de la versión"
+  },
+  "home.popular.type.api": {
+    "message": "Documentación de API"
+  },
+  "home.popular.type.howto": {
+    "message": "Guía práctica"
+  },
+  "home.popular.type.reference": {
+    "message": "Referencia"
+  },
+  "home.ai.title": {
+    "message": "Úselo con un asistente de IA"
+  },
+  "home.ai.copied": {
+    "message": "Copiado"
+  },
+  "homeNav.ariaLabel": {
+    "message": "Menú de documentación"
+  },
+  "homeNav.group.home": {
+    "message": "Inicio"
+  },
+  "homeNav.directory": {
+    "message": "Directorio de productos"
+  },
+  "homeNav.compares": {
+    "message": "Comparar Funciones y Especificaciones del Producto"
+  },
+  "homeNav.howto": {
+    "message": "Guías de uso"
+  },
+  "homeNav.changelog": {
+    "message": "Registro de cambios"
+  },
+  "homeNav.glossary": {
+    "message": "Glosario"
+  },
+  "homeNav.group.platform": {
+    "message": "Plataformas"
+  },
+  "homeNav.group.device": {
+    "message": "Dispositivos"
+  },
+  "homeNav.group.integration": {
+    "message": "Integraciones"
+  },
+  "homeNav.group.developer": {
+    "message": "Centro para desarrolladores"
+  },
+  "homeNav.group.apps": {
+    "message": "Aplicaciones y herramientas"
+  },
+  "catalog.category.platform": {
+    "message": "Plataformas"
+  },
+  "catalog.category.aiCamera": {
+    "message": "Cámaras con IA"
+  },
+  "catalog.category.biometric": {
+    "message": "Dispositivos Biométricos"
+  },
+  "catalog.category.rfMobile": {
+    "message": "Dispositivos RF/Móviles"
+  },
+  "catalog.category.controller": {
+    "message": "Controladores inteligentes"
+  },
+  "catalog.category.peripheral": {
+    "message": "Periféricos"
+  },
+  "catalog.platform.biostarx.desc": {
+    "message": "Plataforma de seguridad que unifica la gestión de video (VMS) y el control de acceso biométrico"
+  },
+  "catalog.platform.biostarxmobile.desc": {
+    "message": "Aplicación para administrar BioStar X desde el móvil"
+  },
+  "catalog.platform.biostarair.desc": {
+    "message": "Solución de control de acceso que conecta dispositivos biométricos a la nube"
+  },
+  "catalog.platform.clue.desc": {
+    "message": "Servicio gestionado de autenticación de acceso en la nube"
+  },
+  "catalog.device.vionyxwebserver.desc": {
+    "message": "Servidor de administración web integrado en las cámaras ViOnyx"
+  },
+  "externalLinks.BioentryR2.desc": {
+    "message": "Lector compacto de huella dactilar"
+  },
+  "externalLinks.XPassD2.desc": {
+    "message": "Lector RFID compacto para exteriores"
+  },
+  "directory.breadcrumb.aria": {
+    "message": "Ruta de navegación"
+  },
+  "directory.lead": {
+    "message": "Encuentre en un solo lugar la documentación de plataformas y dispositivos de Suprema. Filtre por categoría y método de autenticación."
+  },
+  "directory.search.placeholder": {
+    "message": "Buscar por nombre de producto"
+  },
+  "directory.total": {
+    "message": "{count} productos"
+  },
+  "directory.sort.aria": {
+    "message": "Ordenar"
+  },
+  "directory.sort.default": {
+    "message": "Orden predeterminado"
+  },
+  "directory.sort.name": {
+    "message": "Nombre"
+  },
+  "directory.filters.aria": {
+    "message": "Filtros"
+  },
+  "directory.filters.category": {
+    "message": "Categoría"
+  },
+  "directory.filters.auth": {
+    "message": "Método de autenticación"
+  },
+  "directory.filters.reset": {
+    "message": "Restablecer filtros"
+  },
+  "directory.auth.face": {
+    "message": "Rostro"
+  },
+  "directory.auth.fingerprint": {
+    "message": "Huella dactilar"
+  },
+  "directory.auth.qr": {
+    "message": "QR/código de barras"
+  },
+  "directory.card.link": {
+    "message": "Ver documentos →"
+  },
+  "directory.empty": {
+    "message": "Ningún producto coincide con los filtros. Pruebe a cambiarlos."
+  },
+  "catalog.integration.genetec.desc": {
+    "message": "Guía para integrar dispositivos Suprema con Genetec Security Center"
+  },
+  "catalog.integration.gallagher.desc": {
+    "message": "Guía para integrar dispositivos Suprema con Gallagher Command Centre"
+  },
+  "catalog.integration.ccure.desc2": {
+    "message": "Dos formas de integrar dispositivos Suprema con C•CURE 9000: C•CURE Middleware y Suprema Device Hub"
+  },
+  "catalog.integration.milestone.desc": {
+    "message": "Guía para integrar BioStar X con Milestone XProtect"
+  },
+  "catalog.developer.bsxapi.desc": {
+    "message": "API para integrar BioStar X con sistemas externos"
+  },
+  "catalog.developer.clueapi.desc": {
+    "message": "API para integrar CLUe con sistemas externos"
+  },
+  "catalog.developer.vionyxapi.desc": {
+    "message": "API para integrar las cámaras ViOnyx con sistemas externos"
+  },
+  "catalog.developer.devicesdk.desc": {
+    "message": "Kit de desarrollo para crear aplicaciones que controlan directamente los dispositivos Suprema"
+  },
+  "catalog.developer.gsdk.desc": {
+    "message": "SDK de puerta de enlace basado en gRPC para controlar dispositivos Suprema"
+  },
+  "catalog.developer.bs2api.desc": {
+    "message": "API para integrar BioStar 2 con sistemas externos"
+  },
+  "catalog.developer.airdev.desc": {
+    "message": "API para integrar BioStar Air con sistemas externos"
+  },
+  "catalog.apps.devicemanager.desc": {
+    "message": "Aplicación móvil para configurar XPass D2, XPass 2, BioEntry W3 y XPass Q2 mediante BLE"
+  },
+  "catalog.apps.cssetupmanager.desc": {
+    "message": "Servidor web para comprobar en el sitio el estado de la red y del cableado de CoreStation"
+  },
+  "directory.card.linkExternal": {
+    "message": "Abrir sitio ↗"
+  },
+  "catalog.platform.biostar2.desc": {
+    "message": "Configuración del sistema BioStar 2 y ajustes de cada función"
+  },
+  "homeNav.howto.hardening": {
+    "message": "Guía de Endurecimiento de BioStar X"
+  },
+  "homeNav.howto.bs2": {
+    "message": "Recursos técnicos de BioStar 2"
+  },
+  "homeNav.howto.common": {
+    "message": "Recursos técnicos comunes"
+  },
+  "homeNav.expand": {
+    "message": "Expandir el submenú de {label}"
+  },
+  "home.ai.prompt": {
+    "message": "Usa la siguiente documentación para responder mis preguntas sobre los productos de Suprema: {url}"
+  },
+  "home.ai.desc2": {
+    "message": "Abra un asistente de IA que responde con base en la documentación de Suprema."
+  },
+  "home.ai.copyAddress": {
+    "message": "Copiar la dirección de llms.txt para otras herramientas de IA"
   }
 }

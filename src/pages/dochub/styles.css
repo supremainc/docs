@@ -19,6 +19,18 @@
 }
 
 /* ── Header ──────────────────────────────────────────── */
+.dochub-breadcrumb {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.dochub-breadcrumb a {
+  color: var(--ifm-color-emphasis-600);
+}
+
 .dochub-header {
   display: flex;
   align-items: flex-start;

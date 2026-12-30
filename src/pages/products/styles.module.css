@@ -1,0 +1,332 @@
+/* 제품 디렉터리. 색상 값(--sd-*)은 src/css/custom.scss에 정의되어 있습니다. */
+
+.page {
+  max-width: 1440px;
+  margin-inline: auto; /* 넓은 화면에서 가운데 배치 */
+}
+
+.breadcrumb {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+  color: var(--sd-text-3);
+}
+
+.breadcrumb a {
+  color: var(--sd-text-3);
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--sd-text);
+}
+
+.lead {
+  margin: 0 0 24px;
+  font-size: 15px;
+  color: var(--sd-text-3);
+}
+
+/* ---------- 검색·정렬 ---------- */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 480px;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--sd-border-strong);
+  border-radius: 10px;
+  background: var(--sd-bg);
+  color: var(--sd-text-3);
+}
+
+.search:focus-within {
+  border-color: var(--sd-info);
+  box-shadow: 0 0 0 3px var(--sd-info-soft);
+}
+
+.search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: var(--sd-text);
+}
+
+.toolbarRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+
+.total {
+  font-size: 14px;
+  color: var(--sd-text-3);
+}
+
+.sort {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--sd-border-strong);
+  border-radius: 8px;
+  background: var(--sd-bg);
+  color: var(--sd-text);
+  font: inherit;
+  font-size: 14px;
+}
+
+/* ---------- 필터 + 결과 ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.filters {
+  position: sticky;
+  top: calc(var(--ifm-navbar-height) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.filters fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filters legend {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sd-text-2);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 14px;
+  color: var(--sd-text-2);
+  cursor: pointer;
+}
+
+.check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--sd-accent);
+}
+
+.checkLabel {
+  flex: 1 1 auto;
+}
+
+.checkCount {
+  font-size: 12px;
+  color: var(--sd-text-3);
+}
+
+.reset {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sd-accent-text);
+  cursor: pointer;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.empty {
+  padding: 40px;
+  border: 1px dashed var(--sd-border-strong);
+  border-radius: 12px;
+  text-align: center;
+  color: var(--sd-text-3);
+}
+
+.category {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.categoryTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--sd-text);
+}
+
+.categoryCount {
+  margin-left: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sd-text-3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* ---------- 제품 카드: 왼쪽 글, 오른쪽 세로 이미지 칸(이미지가 있을 때만) ---------- */
+.card {
+  display: flex;
+  min-height: 180px;
+  border: 1px solid var(--sd-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--sd-bg);
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+  border-color: var(--sd-border-hover);
+  box-shadow: var(--sd-shadow);
+  text-decoration: none;
+}
+
+.cardContent {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+}
+
+.cardName {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--sd-text);
+}
+
+.cardLogo {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  margin-bottom: 2px;
+}
+
+/* 로고 + 글자(예: BioStar X 로고 + Mobile): 로고 속 BioStar 글자와 Mobile 글자의 밑선을 맞춤 */
+.cardLogo:has(.cardLogoSuffix) {
+  align-items: flex-end;
+}
+
+.cardLogoSuffix {
+  margin: 0 0 4.5px 6px;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sd-text);
+  white-space: nowrap;
+}
+
+.cardLogo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+}
+
+.cardDesc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--sd-text-3);
+}
+
+.cardLink {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sd-accent-text);
+}
+
+.card:hover .cardLink {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cardImage {
+  position: relative;
+  flex: 0 0 104px;
+  background: var(--sd-media-bg);
+}
+
+.cardImage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 정면 제품 사진(배경 투명): 제품 전체가 보이도록 여백을 두고 맞춤 */
+.cardPhoto {
+  flex-basis: 116px;
+  background: var(--sd-photo-bg);
+}
+
+.cardPhoto img {
+  inset: 14px 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 28px);
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(16, 24, 40, 0.16));
+  transform: scale(var(--photo-scale, 1)); /* 제품 크기 비율(ProductCatalog의 photoScale) */
+}
+
+@media (max-width: 996px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .filters {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search {
+    max-width: none;
+  }
+  .toolbarRight {
+    justify-content: space-between;
+  }
+}
