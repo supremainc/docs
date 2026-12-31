@@ -1,5 +1,5 @@
 /**
- * Docusaurus 기본 BlogSidebar/Desktop을 복사해 맨 위에 '홈' 링크와 구분선을 추가했습니다.
+ * Docusaurus 기본 BlogSidebar/Desktop을 복사해 맨 위에 '홈' 링크와 구분선을 추가하고, 홈 왼쪽 메뉴와 같은 모양으로 바꿨습니다.
  * (업데이트 내역은 홈 메뉴에서만 들어오므로 홈으로 돌아가는 길을 둡니다)
  * 원본: @docusaurus/theme-classic/lib/theme/BlogSidebar/Desktop
  */
@@ -29,7 +29,7 @@ const ListComponent = ({ items }) => {
 function BlogSidebarDesktop({ sidebar }) {
   const items = useVisibleBlogSidebarItems(sidebar.items);
   return (
-    <aside className='col col--3'>
+    <aside className={styles.aside}>
       <nav
         className={clsx(styles.sidebar, 'thin-scrollbar')}
         aria-label={translate({
@@ -47,7 +47,7 @@ function BlogSidebarDesktop({ sidebar }) {
           {translate({ id: 'homeNav.group.home', message: '홈' })}
         </Link>
         <hr className={styles.divider} />
-        <div className={clsx(styles.sidebarItemTitle, 'margin-bottom--md')}>{sidebar.title}</div>
+        <div className={styles.sidebarItemTitle}>{translate({ id: 'homeNav.changelog', message: '업데이트 내역' })}</div>
         <BlogSidebarContent
           items={items}
           ListComponent={ListComponent}

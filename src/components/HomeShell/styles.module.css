@@ -86,10 +86,20 @@
 }
 
 .groupTitle {
-  padding: 4px 10px 8px;
+  display: block;
+  margin-bottom: 2px;
+  padding: 5px 10px 6px;
+  border-radius: 8px;
   font-size: 16px;
   font-weight: 700;
   color: var(--sd-accent-text);
+  text-decoration: none;
+}
+
+.groupTitle:hover {
+  background: var(--sd-bg-muted);
+  color: var(--sd-accent-text);
+  text-decoration: none;
 }
 
 .navItem {
@@ -115,7 +125,7 @@
   font-size: 14.5px;
 }
 
-/* 로고로 표시하는 메뉴(플랫폼): 글자 메뉴보다 위아래 여백을 넉넉하게 */
+/* 로고로 표시하는 메뉴(플랫폼, 인테그레이션): 글자 메뉴보다 위아래 여백을 넉넉하게 */
 .navItem:has(.navLogo) {
   padding-top: 10px;
   padding-bottom: 10px;
@@ -325,7 +335,8 @@
 
 .sectionToggle:focus-visible,
 .subToggle:focus-visible,
-.navItem:focus-visible {
+.navItem:focus-visible,
+.groupTitle:focus-visible {
   outline: 2px solid var(--sd-info);
   outline-offset: 2px;
 }

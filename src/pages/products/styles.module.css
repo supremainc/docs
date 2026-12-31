@@ -5,18 +5,6 @@
   margin-inline: auto; /* 넓은 화면에서 가운데 배치 */
 }
 
-.breadcrumb {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-  font-size: 13.5px;
-  color: var(--sd-text-3);
-}
-
-.breadcrumb a {
-  color: var(--sd-text-3);
-}
-
 .title {
   margin: 0 0 8px;
   font-size: 30px;

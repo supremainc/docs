@@ -13,6 +13,8 @@ const matter = require('gray-matter');
 
 const NEWS_COUNT = 4;
 const RELEASE_HEADING = /릴리스 노트|release notes?|notas de (la )?versi|リリースノート/i;
+// "장치 업데이트"처럼 제품 이름이 아닌 소제목
+const UPDATE_HEADING = /업데이트$|updates?$|^actualizaciones|アップデート$|更新$|^mises? à jour/i;
 
 function readIfExists(file) {
   try {
@@ -86,7 +88,10 @@ async function parseNews(siteDir, locale) {
         if (RELEASE_HEADING.test(h3)) {
           addEntry(linkText, { title: summary || linkText, href: first.url });
         } else {
-          addEntry(product, { title: linkText, summary, href: first.url });
+          // "* [ViOnyx 웹 서버](…)" 아래에 하위 목록이 있으면 링크 글자가 제품 이름입니다.
+          const nested = !summary && UPDATE_HEADING.test(product) && li.children.find((c) => c.type === 'list');
+          if (nested) nested.children.forEach((child) => handleListItem(child, linkText));
+          else addEntry(product, { title: linkText, summary, href: first.url });
         }
         return;
       }
