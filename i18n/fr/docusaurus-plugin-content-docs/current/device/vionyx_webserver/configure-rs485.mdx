@@ -1,0 +1,229 @@
+---
+id: configure-rs485
+title: Configurer l’interface RS-485
+description: Configurez la caméra pour fonctionner en tant que maître RS-485. Recherchez et ajoutez des périphériques esclaves E/S Suprema, puis gérez les noms et le firmware des périphériques, ou supprimez des périphériques.
+---
+
+Dans les paramètres RS-485, ajoutez et gérez les périphériques E/S Suprema connectés au port RS-485 de la caméra en tant que périphériques esclaves. La caméra agit en tant que maître du port RS-485. Associez les relais des périphériques esclaves enregistrés à des règles d’IA afin de piloter des dispositifs externes, par exemple l’ouverture de portes ou l’allumage de l’éclairage d’urgence.
+
+Vérifiez les paramètres <Cmd sid='rs485' product='cam' /> dans les situations suivantes.
+
+* Lors de l’ajout d’un périphérique E/S à la caméra afin d’augmenter le nombre de sorties de relais ou de ports d’entrée
+
+* Lorsqu’un événement d’IA se produit et que vous devez piloter des dispositifs externes via le relais d’un périphérique esclave
+
+* Lors de la vérification de l’état de connexion du périphérique esclave ou de la mise à jour du firmware
+
+* Lors de la suppression d’un périphérique esclave qui n’est plus utilisé
+
+:::info
+
+* La version 1.1.0 du firmware ne prend en charge que le mode maître. La caméra ne prend pas en charge le mode esclave pour la connexion à un autre périphérique en tant qu’esclave.
+
+* Ajoutez jusqu’à 8 périphériques esclaves.
+
+* Les périphériques E/S Suprema sont les seuls périphériques esclaves pris en charge. Les périphériques d’authentification par empreinte digitale et d’authentification faciale ne peuvent pas se connecter en tant que périphériques esclaves.
+
+  * [Secure I/O 2](/device/securemodule) (SIO2)
+
+  * [Door Module](/device/doormodule) (DM-20)
+
+  * [Door Interface](/device/doorinterface) (DI-24)
+
+  * [Output Module](/device/outputmodule) (OM-120)
+
+  * [Input Module](/device/inputmodule) (IM-120)
+
+:::
+
+## Avant de commencer
+
+Vérifiez les éléments suivants avant d’ajouter des périphériques esclaves.
+
+* Vérifiez que le périphérique esclave est correctement câblé au port RS-485 de la caméra.
+
+* Vérifiez qu’un ID OSDP est attribué au périphérique esclave. Les périphériques avec un ID OSDP de 0 (non attribué) ne peuvent pas être ajoutés.
+
+* Vérifiez que les périphériques sur le même bus RS-485 ont des ID OSDP uniques.
+
+* Si le périphérique esclave a été ajouté à un autre périphérique maître, initialisez le périphérique.
+
+## Ajouter des périphériques esclaves
+
+Recherchez les périphériques esclaves connectés au port RS-485 et ajoutez-les à la caméra.
+
+1. Cliquez sur <Cmd sid='settings' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='network' product='cam' /> → <Cmd sid='rs485' product='cam' /> dans la barre latérale gauche.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-rs485.png' />
+
+3. Dans <Cmd sid='slave_device' product='cam' />, cliquez sur <Cmd sid='add_button' product='cam' />.
+
+4. La fenêtre contextuelle <Cmd sid='add_slave_devices' product='cam' /> s’affiche, et la recherche d’appareils démarre automatiquement. Attendez la fin de la recherche.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-rs485-scanning.png' />
+
+5. Dans les résultats de recherche, cochez la case de l’appareil à ajouter. Sélectionnez plusieurs appareils.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-rs485-select.png' />
+
+   Les appareils détectés comprennent les informations suivantes.
+
+   * <Cmd sid='serial_number_short' product='cam' /> : Numéro de série de l’appareil
+
+   * <Cmd sid='device' product='cam' /> : Modèle de l’appareil
+
+   * <Cmd sid='input' product='cam' /> : Nombre de ports d’entrée
+
+   * <Cmd sid='relay' product='cam' /> : Nombre de ports de relais
+
+   * <Cmd sid='osdp_id' product='cam' /> : ID OSDP attribué à l’appareil
+
+6. Cliquez sur <Cmd sid='save' product='cam' /> pour ajouter l’appareil sélectionné. Sélectionnez au moins un appareil pour activer le bouton.
+
+Une fois l’appareil ajouté avec succès, un message de réussite s’affiche dans l’angle supérieur droit. La liste <Cmd sid='slave_device' product='cam' /> affiche les appareils par ordre d’ID OSDP. Le nom de l’appareil est, par défaut, son numéro de série. Modifiez-le dans [Modifier le périphérique esclave](#edit-slave-device).
+
+### Lorsqu’aucun appareil n’est trouvé
+
+Si le message <Cmd sid='rs485_scan_no_device' product='cam' /> s’affiche dans les résultats de recherche, vérifiez les points suivants, puis cliquez sur <Cmd sid='search_again' product='cam' />.
+
+<ProdImg src='/img/cam-server/cam-webserver-settings-rs485-no-device.png' />
+
+* Vérifiez que le câblage RS-485 du périphérique esclave est correctement connecté.
+
+* Si le périphérique esclave est ajouté à un autre appareil maître, initialisez-le.
+
+* Vérifiez qu’un ID OSDP est attribué au périphérique esclave.
+
+## Vérifier l’état du périphérique esclave
+
+Vérifiez les informations sur l’appareil et l’état de connexion dans la liste <Cmd sid='slave_device' product='cam' />.
+
+<ProdImg src='/img/cam-server/cam-webserver-settings-rs485-registered.png' />
+
+Lorsque la communication entre l’appareil et la caméra est interrompue, la carte de l’appareil affiche <Cmd sid='disconnected' product='cam' /> ainsi que l’heure de la déconnexion. Vérifiez l’alimentation de l’appareil et le câblage RS-485. L’indicateur disparaît lorsque l’appareil se reconnecte.
+
+<ProdImg src='/img/cam-server/cam-webserver-settings-rs485-connection-status.png' />
+
+:::info
+
+Consultez les enregistrements de connexion et de déconnexion des appareils esclaves dans le journal système. Pour plus d’informations, reportez-vous à [Afficher les journaux système](view-system-logs).
+
+:::
+
+## Modifier un appareil esclave {/* #edit-slave-device */}
+
+Modifiez le nom d’un appareil esclave ajouté.
+
+1. Cliquez sur <Cmd sid='settings' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='network' product='cam' /> → <Cmd sid='rs485' product='cam' /> dans la barre latérale gauche.
+
+3. Survolez la carte de l’appareil à modifier, puis cliquez sur le bouton <IcCamEdit title='Edit' /> en haut à droite.
+
+4. Dans la fenêtre contextuelle <Cmd sid='slave_settings' product='cam' />, saisissez un nouveau nom dans le champ de saisie <Cmd sid='name' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-rs485-edit.png' />
+
+5. Cliquez sur <Cmd sid='apply' product='cam' /> pour enregistrer les modifications.
+
+Lorsque les modifications sont enregistrées avec succès, un message de réussite s’affiche dans le coin supérieur droit de l’écran.
+
+:::info
+
+Dans la fenêtre contextuelle <Cmd sid='slave_settings' product='cam' />, affichez uniquement l’ID OSDP. Ne le modifiez pas.
+
+:::
+
+## Mettre à jour le micrologiciel d’un appareil esclave
+
+Dans la fenêtre contextuelle <Cmd sid='slave_settings' product='cam' />, vérifiez la version actuelle du micrologiciel et mettez à jour l’appareil esclave.
+
+1. Cliquez sur <Cmd sid='settings' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='network' product='cam' /> → <Cmd sid='rs485' product='cam' /> dans la barre latérale gauche.
+
+3. Survolez la carte de l’appareil à mettre à jour, puis cliquez sur le bouton <IcCamEdit title='Edit' /> en haut à droite.
+
+4. Dans la fenêtre contextuelle <Cmd sid='slave_settings' product='cam' />, vérifiez la version actuelle dans <Cmd sid='fw_version' product='cam' />, puis cliquez sur le bouton <Cmd sid='update' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-rs485-edit.png' />
+
+5. Glissez-déposez le fichier du micrologiciel, ou cliquez sur <Cmd sid='choose_file' product='cam' /> pour sélectionner un fichier.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-rs485-fw-update.png' />
+
+6. Lisez l’avis d’interruption de service, puis cochez la case <Cmd sid='rs485_fw_consent' product='cam' />.
+
+7. Cliquez sur <Cmd sid='firmware_upload' product='cam' /> pour démarrer la mise à jour.
+
+L’état et la progression s’affichent pendant la mise à jour. Consultez le journal système pour voir les enregistrements des mises à jour du micrologiciel des appareils esclaves réussies et échouées.
+
+:::caution
+
+* La mise à jour interrompt le relais et les entrées de l’appareil cible, interrompt toutes les entrées des appareils esclaves et désactive temporairement le canal sécurisé. Effectuez la mise à jour lorsque l’appareil n’est pas utilisé.
+
+* Ne mettez pas l’appareil hors tension et ne déconnectez pas le câblage RS-485 pendant la mise à jour.
+
+* Le système bloque la mise à jour lorsqu’une autre mise à jour du micrologiciel est en cours. Réessayez une fois la mise à jour en cours terminée.
+
+:::
+
+## Supprimer un appareil esclave
+
+Supprimez les appareils esclaves qui ne sont plus utilisés. Supprimez les appareils un par un, ou sélectionnez plusieurs appareils à supprimer en une seule fois.
+
+:::caution
+
+Les appareils utilisés dans les règles d’IA ne peuvent pas être supprimés. Lorsque vous essayez de supprimer un appareil, le nom de la règle qui l’utilise s’affiche. Commencez par retirer de la règle le paramètre de relais de l’appareil, puis réessayez. Pour modifier une règle, voir <DocLink docId='device/vionyx_webserver/set-ai-rule#setRelayAction' />.
+
+:::
+
+### Supprimer les appareils un par un
+
+1. Cliquez sur <Cmd sid='settings' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='network' product='cam' /> → <Cmd sid='rs485' product='cam' /> dans la barre latérale gauche.
+
+3. Survolez la carte de l’appareil à supprimer, puis cliquez sur le bouton <IcCamTrash title='Delete' /> en haut à droite.
+
+   * Vous pouvez aussi cliquer sur le bouton <IcCamEdit title='Edit' />, puis sur <Cmd sid='remove' product='cam' /> dans la fenêtre contextuelle <Cmd sid='slave_settings' product='cam' />.
+
+4. Lorsque la fenêtre contextuelle <Cmd sid='remove_device' product='cam' /> s’affiche, cliquez sur <Cmd sid='apply' product='cam' />.
+
+### Supprimer plusieurs appareils en une seule fois
+
+1. Cliquez sur <Cmd sid='settings' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='network' product='cam' /> → <Cmd sid='rs485' product='cam' /> dans la barre latérale gauche.
+
+3. Cochez la case sur chaque carte d’appareil à supprimer. Le nombre d’appareils sélectionnés s’affiche à côté de <Cmd sid='select_device' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-settings-rs485-multi-delete.png' />
+
+4. Cliquez sur <Cmd sid='delete' product='cam' />.
+
+5. Lorsque la fenêtre contextuelle <Cmd sid='remove_device' product='cam' /> s’affiche, cliquez sur <Cmd sid='apply' product='cam' />.
+
+Lorsque la suppression aboutit, un message de réussite s’affiche en haut à droite de l’écran.
+
+## Dépannage
+
+Les messages d’erreur suivants peuvent s’afficher lors de l’ajout, de la modification ou de la suppression d’un appareil esclave.
+
+<div className='table-fixed'>
+
+| Message | Cause et solution |
+| --- | --- |
+| <Cmd sid='rs485_err_add_failed' product='cam' /> | Impossible de communiquer avec l’appareil. Vérifiez le câblage RS-485 et réessayez. |
+| <Cmd sid='rs485_err_slave_limit' product='cam' /> | 8 appareils ont déjà été enregistrés. Supprimez les appareils inutilisés, puis ajoutez de nouveau l’appareil. |
+| <Cmd sid='rs485_err_duplicate_serial' product='cam' /> | Un appareil portant le même numéro de série figure déjà dans la liste. Vérifiez la liste. |
+| <Cmd sid='rs485_err_osdp_duplicate' product='cam' /> | Un autre appareil utilise le même ID OSDP. Modifiez l’ID OSDP du périphérique esclave, puis lancez une nouvelle recherche. |
+| <Cmd sid='rs485_err_address_collision' product='cam' /> | L’ID OSDP est en conflit avec un autre périphérique sur le bus RS-485. Modifiez l’ID OSDP du périphérique esclave, puis lancez une nouvelle recherche. |
+| <Cmd sid='rs485_osdp_park_hint' product='cam' /> | Ce périphérique a un ID OSDP de 0 (non attribué). Attribuez un ID OSDP au périphérique, puis lancez une nouvelle recherche. |
+| <Cmd sid='rs485_scan_timeout' product='cam' /> | Le périphérique n’a pas répondu dans le délai de recherche imparti. Vérifiez le câblage, puis lancez une nouvelle recherche. |
+| <Cmd sid='rs485_err_slave_in_use' product='cam' /> | Une règle d’IA utilise ce périphérique. Supprimez de la règle le paramètre de relais du périphérique, puis réessayez. |
+| <Cmd sid='rs485_initializing' product='cam' /> | La caméra initialise le port RS-485. Réessayez dans un instant. |
+
+</div>

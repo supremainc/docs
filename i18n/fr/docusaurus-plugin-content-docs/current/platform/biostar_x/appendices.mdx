@@ -1,0 +1,98 @@
+---
+id: appendices
+title: Annexes
+description: Comprend les mentions légales incluses dans le produit.
+keywords:
+  - Avis de non-responsabilité
+  - Droits d’auteur
+  - Licence open source
+  - OSS
+toc_max_heading_level: 3
+pagination_next: null
+---
+
+Comprend les mentions légales incluses dans le produit.
+
+{/*면책 조항*/}
+import DocumentA from '../../common/_disclaimers.mdx'
+
+<DocumentA />
+
+<PageBreak />
+
+{/*저작권 공지, 오픈 소스 라이선스*/}
+import DocumentB from '../../common/_disclaimers-copyright-notice.mdx'
+
+<DocumentB />
+
+Ce produit contient des logiciels open source. Le code source soumis à la GPL, la LGPL, la MPL et d’autres licences open source exigeant la distribution du code source peut être demandé auprès du <Support />.
+
+Le code source de ce produit peut être demandé auprès du <Support /> pendant 3 ans à compter de la date de livraison finale du produit.
+
+Si vous souhaitez obtenir le code source sur un support physique, les frais liés à cette distribution peuvent être facturés. Cette offre est valable pour toute personne ayant reçu ces informations.
+
+Les licences open source et les conditions de licence correspondantes applicables aux logiciels open source contenus dans ce produit sont les suivantes : [link](/opensource/opensourcelicenses.txt)
+
+### ffmpeg
+
+**BioStar X** inclut ffmpeg ([https://ffmpeg.org](https://ffmpeg.org)) pour la conversion et l’analyse des fichiers vidéo. Il est livré avec deux exécutables ffmpeg en ligne de commande, *ffmpeg.exe* et *ffprobe.exe* ; tous deux sont compilés à partir de la seule archive tar des sources ffmpeg ci-dessous (ffprobe fait partie du projet ffmpeg, et n’est pas un composant distinct).
+
+* Component: ffmpeg (ffmpeg.exe, ffprobe.exe)
+
+* Version: 8.1
+
+* License: GNU Lesser General Public License v2.1
+
+   Texte intégral : voir [COPYING.LGPLv2.1](/opensource/opensourcelicenses.txt)
+
+* Source code: ffmpeg-8.1.tar.xz
+
+* Upstream URL: [ffmpeg-8.1.tar.xz](https://supremadocs.blob.core.windows.net/opensource/ffmpeg-8.1.tar.xz)
+
+* SHA-256: b072aed6871998cce9b36e7774033105ca29e33632be5b6347f3206898e0756a
+
+```txt title="Build configuration:"
+./configure \
+    --arch=x86_64 \
+    --target-os=mingw64 \
+    --disable-gpl \
+    --disable-nonfree \
+    --disable-libx264 \
+    --disable-libx265 \
+    --disable-libxvid \
+    --enable-mediafoundation \
+    --enable-libmp3lame \
+    --disable-doc \
+    --disable-debug \
+    --enable-small \
+    --pkg-config-flags=--static \
+    --extra-ldflags="-static" 
+```
+
+Modifications : aucune. Binaire compilé à partir de l’archive tar des sources amont vanilla.
+
+Encodeurs utilisés par **BioStar X** :
+
+* h264_mf (H.264 via Windows Media Foundation)
+
+* libmp3lame (MP3 audio, LGPL)
+
+### libmp3lame
+
+**BioStar X** utilise libmp3lame pour l’encodage audio MP3.
+
+* Component: libmp3lame (LAME MP3 Encoder)
+
+* Version: 3.100
+
+* License: GNU Lesser General Public License v2.1
+
+   Texte intégral : voir [COPYING.LGPLv2.1](/opensource/opensourcelicenses.txt) (même version LGPL v2.1 que ffmpeg)
+
+* Source code: lame-3.100.tar.gz
+
+* Upstream URL: [lame-3.100.tar.gz](https://supremadocs.blob.core.windows.net/opensource/lame-3.100.tar.gz)
+
+* SHA-256: ddfe36cab873794038ae2c1210557ad34857a4b6bdc515785d1da9e175b1da1e
+
+Modifications : aucune. Archive tar des sources amont vanilla, liée statiquement à la fois à *ffmpeg.exe* et à *ffprobe.exe* via `--enable-libmp3lame` lors de la compilation.

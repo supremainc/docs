@@ -1,0 +1,53 @@
+# Modo RS485 (Maestro, Predeterminado, Esclavo)
+
+Este documento le guiará para comprender el concepto del cambio de modo RS485 en BioStar 2.
+
+## Modo RS-485
+
+Se admiten tres modos RS485 diferentes, como se indica a continuación.
+
+* **Predeterminado**: Estado predeterminado de fábrica para la configuración de un dispositivo.
+
+* <Cmd sid='device.rs485.master' product='2' />: Los dispositivos pueden buscar y agregar dispositivos esclavos a través de RS485.
+
+* <Cmd sid='device.rs485.slave' product='2' />: Los dispositivos pueden buscarse y agregarse a un dispositivo <Cmd sid='device.rs485.master' product='2' /> a través de RS485.
+
+<div className='overflow-x'>
+
+| Modo | Conexión TCP/IP | Búsqueda de dispositivos esclavos RS485 | Comparación en el dispositivo |
+| :-: | :-: | :-: | :-: |
+| **Predeterminado** | O | X | O |
+| <Cmd sid='device.rs485.master' product='2' /> | O | O | O |
+| <Cmd sid='device.rs485.slave' product='2' /> | O | X | X |
+
+</div>
+
+:::info
+
+El dispositivo esclavo no realiza la comparación en el dispositivo; solo envía la entrada de credenciales al dispositivo maestro, recibe el resultado y lo muestra mediante el indicador o la pantalla LCD.
+
+:::
+
+## Agregar dispositivos esclavos
+
+1. Cambie el modo RS485 a <Cmd sid='device.rs485.master' product='2' />.
+
+   <Image src='/img/how-to/102_01.png' width='800' alone />
+
+2. Verifique el modo del dispositivo. La marca **M** se muestra antes de la dirección IP del dispositivo.
+
+   <Image src='/img/how-to/102_02.png' width='200' alone />
+
+3. Mueva el cursor del mouse hasta el dispositivo maestro y haga clic con el botón derecho.
+
+   <Image src='/img/how-to/102_04.png' width='300' alone />
+
+4. Se buscan los dispositivos esclavos y se muestran en la lista; marque una casilla de verificación y haga clic en el botón <Cmd sid='common.add' product='2' />.
+
+   <Image src='/img/how-to/102_05.png' width='500' alone />
+
+:::info
+
+Un dispositivo maestro puede conectar hasta 31 dispositivos, pero solo se pueden conectar hasta 8 dispositivos de huella dactilar mediante RS485. Recomendamos conectar la menor cantidad posible de dispositivos de huella dactilar por RS485, considerando la cantidad de usuarios y de dispositivos conectados. Esto se debe a que puede provocar una velocidad de comparación más lenta, según el dispositivo que se use como dispositivo <Cmd sid='device.rs485.master' product='2' />.
+
+:::

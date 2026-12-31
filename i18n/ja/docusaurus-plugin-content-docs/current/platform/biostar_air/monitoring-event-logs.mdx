@@ -8,7 +8,7 @@ keywords:
   - BioStar Air
 ---
 
-クラウド出入管理プラットフォームの主な利点の一つは、いつでもどこでもサイト活動を監視できることです。 このドキュメントでは、BioStar Airでイベントログを監視および分析する方法について説明します。
+クラウド出入管理プラットフォームの主な利点の一つは、いつでもどこでもサイト活動を監視できることです。このドキュメントでは、BioStar Airでイベントログを監視および分析する方法について説明します。
 
 :::tip
 
@@ -23,7 +23,7 @@ keywords:
 <Tabs groupId='platform'>
 <TabItem value='web' label='Web'>
 
-イベントログを確認するには、<Cmd sid='event_logs_submenu' product='air' /> に移動します。 画面左のサイドバーで <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='event_logs_submenu' product='air' /> をクリックします。 
+イベントログを確認するには、<Cmd sid='event_logs_submenu' product='air' /> に移動します。画面左のサイドバーで <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='event_logs_submenu' product='air' /> をクリックします。 
 
 <Image src='/img/air/bsair-monitoring-eventlog-list.png' />
 
@@ -50,7 +50,7 @@ keywords:
 
 * <IcSearch width='20' height='20' title='Search' />：特定のキーワードを検索できます。 RFカードID、ユーザーID、メールアドレス、氏名のいずれかを入力します。
 
-* <IcAirReportApp width='20' height='20' title='Report' />：レポートを作成できます。 レポート作成に関する詳細については、<DocLink inner='#generatingReports' />を参照してください。
+* <IcAirReportApp width='20' height='20' title='Report' />：レポートを作成できます。レポート作成に関する詳細については、<DocLink inner='#generatingReports' />を参照してください。
 
 * <IcAirDown width='20' height='20' title='Download' />：レポートをCSVまたはPDF形式でダウンロードできます。
 
@@ -63,7 +63,7 @@ keywords:
 
 ## <Cmd sid='column_filter_modal_title' product='air' className='normal' />
 
-テーブルの列をカスタマイズして、表示または非表示にする情報を選択できます。 順序を変更して、よく使う列を前方に配置することもできます。 イベントログ一覧の上部にある <IcAirColumn title='Customize' /> をクリックしてください。 <Cmd sid='column_filter_modal_title' product='air' /> ウィンドウが表示されます。
+テーブルの列をカスタマイズして、表示または非表示にする情報を選択できます。順序を変更して、よく使う列を前方に配置することもできます。イベントログ一覧の上部にある <IcAirColumn title='Customize' /> をクリックしてください。 <Cmd sid='column_filter_modal_title' product='air' /> ウィンドウが表示されます。
 
 <Image src='/img/air/bsair-monitoring-eventlog-list-custom-table.png' />
 
@@ -101,13 +101,13 @@ keywords:
 
 :::info
 
-イベントログに表示されるRFカード番号は、ユーザーに割り当てられたカードが1枚の場合のみ表示されます。 ユーザーが複数のRFカードを持っている場合、カード番号は表示されません。
+イベントログに表示されるRFカード番号は、ユーザーに割り当てられたカードが1枚の場合のみ表示されます。ユーザーが複数のRFカードを持っている場合、カード番号は表示されません。
 
 :::
 
 ## ログのフィルタリング {/* #filtering-event-logs */}
 
-ログをフィルタリングして、目的の情報を素早く見つけることができます。 ログ一覧の上部にある <IcAirLogfilter width='20' height='20' title='Filters' /> をクリックしてください。 <Cmd sid='logs_filters_action_btn' product='air' /> ウィンドウが表示されたら、各項目で希望の値を選択します。
+ログをフィルタリングして、目的の情報を素早く見つけることができます。ログ一覧の上部にある <IcAirLogfilter width='20' height='20' title='Filters' /> をクリックしてください。 <Cmd sid='logs_filters_action_btn' product='air' /> ウィンドウが表示されたら、各項目で希望の値を選択します。
 
 <Image src='/img/air/bsair-monitoring-eventlog-list-filter.png' />
 
@@ -116,6 +116,8 @@ keywords:
 * <Cmd sid='column_filter_modal_save_btn' product='air' /> または <Cmd sid='filters_action2' product='air' /> をクリックすると設定が保存され、他のメニューに移動しても保持されます。 <Cmd sid='column_filter_modal_apply_btn' product='air' /> または <Cmd sid='filters_action3' product='air' /> をクリックすると変更は現在の一覧にのみ適用され、他のメニューに移動すると以前の設定に戻ります。
 
 * <Cmd sid='column_filter_modal_reset_btn' product='air' /> または <Cmd sid='filters_action1' product='air' /> をクリックして変更を取り消し、初期状態に戻します。
+
+* 侵入ゾーンを使用すると、警備の設定および解除、認証の成功および失敗、侵入検知および解除、強制切り替えなどの侵入ゾーンイベントがイベントログに記録されます。警備中に保護出入口で認証すると、アクセスが拒否され、<Cmd sid='event_alarm_option_access_denied' product='air' />として記録されます。この機能は BioStar Air バージョン 2.14 以降でサポートされています。侵入ゾーンの詳細については <DocLink docId='platform/biostar_air/manage-intrusion-zone' />を参照してください。
 
 :::
 
@@ -153,9 +155,9 @@ keywords:
 
 ## 個人情報のマスキング {/* #dataMasking */}
 
-ログ内の個人情報をマスキングして、機密情報を保護できます。 個人情報のマスキングを有効にすると、ユーザー名、メールアドレス、電話番号などの情報が部分的に隠されます。
+ログ内の個人情報をマスキングして、機密情報を保護できます。個人情報のマスキングを有効にすると、ユーザー名、メールアドレス、電話番号などの情報が部分的に隠されます。
 
-個人情報のマスキングを有効にするには、ログ一覧の上部にある <IcAirMask width='20' height='20' title='Apply Masking' /> をクリックします。 ポップアップメニューで <Cmd sid='apply_masking_title' product='air' /> オプションを有効にし、<Cmd sid='save_btn' product='air' /> をクリックします。
+個人情報のマスキングを有効にするには、ログ一覧の上部にある <IcAirMask width='20' height='20' title='Apply Masking' /> をクリックします。ポップアップメニューで <Cmd sid='apply_masking_title' product='air' /> オプションを有効にし、<Cmd sid='save_btn' product='air' /> をクリックします。
 
 <Image src='/img/air/bsair-monitoring-eventlog-apply-masking.png' />
 
@@ -163,7 +165,7 @@ keywords:
 
 ログ一覧の上部にあるツールバーを使用して、ログをより効率的に管理できます。
 
-* ログを日付で並べ替えるには、日付と時間の範囲を選択してから <Cmd sid='column_filter_modal_apply_btn' product='air' /> をクリックします。 日付をリセットするには、<Cmd sid='column_filter_modal_reset_btn' product='air' /> をクリックします。
+* ログを日付で並べ替えるには、日付と時間の範囲を選択してから <Cmd sid='column_filter_modal_apply_btn' product='air' /> をクリックします。日付をリセットするには、<Cmd sid='column_filter_modal_reset_btn' product='air' /> をクリックします。
 
   <Image src='/img/air/bsair-monitoring-eventlog-set-datetime.png' />
 

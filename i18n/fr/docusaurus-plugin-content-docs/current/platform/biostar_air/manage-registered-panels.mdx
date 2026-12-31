@@ -1,0 +1,186 @@
+---
+id: manage-registered-panels
+title: Gérer les panneaux enregistrés
+description: Ce guide explique comment afficher les informations des panneaux enregistrés, modifier les détails, affecter des panneaux à des groupes et mettre à jour le firmware.
+keywords:
+  - Panneaux
+  - Gestion
+  - Editer
+  - Supprimer
+---
+
+Gérez tous les panneaux enregistrés dans BioStar Air depuis un emplacement unique. Surveillez l’état de chaque panneau, modifiez les informations selon les besoins, organisez les panneaux en groupes et mettez à jour le firmware. Ce document couvre toutes les fonctionnalités nécessaires, de l’affichage de la liste des panneaux à la gestion des groupes.
+
+import DeviceInfo from '../../common/_bsair-device-info-settings.mdx';
+
+:::info
+
+Dans BioStar Air, les appareils sont classés en appareils primaires qui agissent comme contrôleurs et en appareils secondaires qui se connectent aux contrôleurs. Certains systèmes utilisent les termes Master/Slave pour ce concept, mais la documentation BioStar Air n’emploie pas ces termes.
+
+:::
+
+## Afficher la liste des panneaux
+
+Gérez les panneaux enregistrés depuis l’onglet <Cmd sid='device_slaves_panels' product='air' />. La liste des panneaux fournit en un coup d’œil des informations clés, notamment le type et l’état de chaque panneau ou appareil secondaire, le nom, l’ID, le groupe, le firmware et le fuseau horaire.
+
+<Image src='/img/air/bsair-device-panel-list-view.png' />
+
+### Statut des panneaux et des appareils
+
+Vérifiez l’état de connexion de chaque panneau ou appareil secondaire à partir des icônes d’état dans la liste des panneaux.
+
+* <StatusOK/> **Vert** : Le panneau ou l’appareil secondaire est en ligne, peut être contrôlé à distance et peut être mis à jour.
+
+* <StatusFail/> **Rouge** : Le panneau ou l’appareil secondaire est hors ligne.
+
+* <StatusUpdating /> **Orange**: Le micrologiciel est en cours de mise à jour.
+
+* <IcAirWarn /> **Avertissement** : Une synchronisation est requise entre le serveur et le panneau ou l’appareil secondaire. Voir <DocLink inner='#resyncing-offline-devices' /> pour les instructions de resynchronisation.
+
+### Informations sur les panneaux et les appareils
+
+Chaque colonne de la liste des panneaux contient les informations suivantes.
+
+* <Cmd sid='rs485_type' product='air' /> : Indique les panneaux ou appareils secondaires qui prennent en charge la communication RS-485. Indique si l’appareil est primaire ou secondaire.
+
+* <Cmd sid='device_product_column' product='air' /> : Nom, modèle et état du panneau ou de l’appareil secondaire, récupérés depuis la base de données Suprema.
+
+* <Cmd sid="device_nickname_column" product="air" />: Un champ modifiable par l’utilisateur pour faciliter l’identification. Vous pouvez modifier ces informations dans la fenêtre qui s’affiche lorsque vous cliquez sur un panneau ou un sous-appareil dans la liste.
+
+* <Cmd sid="device_id_column" product="air" />: L’identifiant unique attribué au panneau ou au sous-appareil.
+
+* <Cmd sid="device_group_column" product="air" />: Le groupe auquel appartient le panneau.
+
+* <Cmd sid="device_fw_column" product="air" /> : La version du micrologiciel actuellement installée.
+
+* <Cmd sid="device_timezone_column" product="air" />: Le fuseau horaire défini sur le panneau ou le sous-appareil.
+
+### Filtrer {/* #deviceFiltering */}
+
+Utilisez le filtre dans l’en-tête de la liste des panneaux. Cliquez sur <IcAirFilter title='Filter' /> dans l’en-tête pour définir les conditions souhaitées.
+
+<Image src='/img/air/bsair-device-mng-list-filter.png' />
+
+:::info
+
+Pour réinitialiser les filtres appliqués, cliquez sur <IcAirFilter title='Filter' /> et sélectionnez <Cmd sid='column_filter_modal_reset_btn' product='air' />.
+
+:::
+
+## Modifier les informations du panneau
+
+1. Cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur l’onglet <Cmd sid='device_slaves_panels' product='air' />.
+
+3. Dans la liste, cliquez sur le panneau dont vous souhaitez modifier les informations pour ouvrir la fenêtre <Cmd sid='device_cs20_edit_panels' product='air' />.
+
+   <Image src='/img/air/bsair-device-panel-edit-info.png' />
+
+4. Modifiez les détails ou les paramètres du panneau.
+
+5. Cliquez sur <Cmd sid="save_btn" product="air" /> en bas pour enregistrer les modifications.
+
+:::info
+
+Pour plus d’informations sur la modification des champs et le paramétrage des options de chaque section, voir <DocLink docId='platform/biostar_air/device-info-settings#cs-20' />.
+
+:::
+
+## Fonctionnalités de gestion des panneaux
+
+Sélectionnez un panneau dans la liste pour utiliser les fonctionnalités de gestion situées en haut.
+
+<Image src='/img/air/bsair-device-panel-management-tool.png' />
+
+* <IcAirRef width="24px" height="24px" title="Refresh" />: Actualiser la liste.
+
+* <IcAirRemove width="24px" height="24px" title="Delete" />: Supprimer les panneaux ou sous-appareils enregistrés.
+
+* <IcAirFw width="24px" height="24px" title="Update Firmware" />: Mettre à jour le micrologiciel des panneaux ou sous-appareils sélectionnés dans la liste. Pour plus d’informations sur les mises à jour du micrologiciel, consultez <DocLink docId='platform/biostar_air/how-to-upgrade-firmware' />.
+
+   :::note
+
+  * Les sous-appareils connectés à un CS-20 peuvent être mis à jour un par un.
+
+  * Pour plus d’informations sur la mise à jour des appareils XPass D2, consultez <DocLink docId='platform/biostar_air/how-to-upgrade-firmware#upgradeFirmwareForXPassD2' />.
+
+   :::
+
+* <IcAirCloud width="24px" height="24px" title="Sync with Server" />: Synchroniser les gabarits biométriques des panneaux sélectionnés vers le serveur.
+
+* <IcAirGroup width="24px" height="24px" title="Manage Groups" />: Assigner les panneaux sélectionnés à un groupe. Pour plus d’informations sur la gestion des groupes, consultez <DocLink inner="#device_group_in_device_list" />.
+
+* <IcAirByte width="24px" height="24px" title="RF Card Byte Order" />: Changer l’ordre des octets de la carte RF du panneau sélectionné dans la liste en <Cmd>MSB</Cmd> ou <Cmd>LSB</Cmd>.
+
+  * <Cmd>MSB</Cmd> : traite les données de carte de l’octet de poids fort à l’octet de poids faible et stocke le numéro de série de la carte (CSN) séquentiellement de gauche à droite.
+
+  * <Cmd>LSB</Cmd>: Traite les données de la carte de l’octet de poids faible à l’octet de poids fort et enregistre le numéro de série de la carte (CSN).
+
+* <IcAirDset width="24px" height="24px" title="Load Device Setting" />: Importer les paramètres initialement configurés en mode autonome.
+
+* <IcAirUpd width="24px" height="24px" title="Update Status" />: Mettre à jour le statut des panneaux sélectionnés.
+
+:::info
+
+Les sous-appareils connectés à un CS-20 ne prennent en charge que les fonctions d’actualisation (<IcAirRef width='24px' height='24px' title='Refresh' />), de suppression (<IcAirRemove width='24px' height='24px' title='Delete' />) et de mise à jour du firmware (<IcAirFw width='24px' height='24px' title='Update Firmware' />).
+
+:::
+
+## Resynchroniser les panneaux hors ligne et les périphériques secondaires {/* #resyncing-offline-devices */}
+
+Si un panneau ou un périphérique auxiliaire est resté hors ligne pendant longtemps, ses informations peuvent ne plus être synchronisées avec le serveur et nécessiter une resynchronisation manuelle.
+
+1. Cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur l’onglet <Cmd sid='device_slaves_panels' product='air' />.
+
+3. Dans la liste, cochez le panneau ou le périphérique auxiliaire avec l’icône <IcAirWarn /> dans la colonne <Cmd sid='device_product_column' product='air' />.
+
+4. Cochez la case du panneau ou du périphérique auxiliaire.
+
+5. Dans la barre d’outils en haut de la liste, cliquez sur le bouton <IcAirCloud width='24px' height='24px' title='Sync with Server' />.
+
+:::info
+
+Les panneaux ou périphériques auxiliaires restés hors ligne pendant moins de 7 jours se synchronisent automatiquement lorsqu’ils se reconnectent ; aucune action n’est donc nécessaire.
+
+:::
+
+## Gérer les groupes de panneaux {/* #device_group_in_device_list */}
+
+Sélectionnez des panneaux individuels dans la liste des panneaux pour les ajouter à un groupe ou les en retirer.
+
+1. Cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur l’onglet <Cmd sid='device_slaves_panels' product='air' />.
+
+3. Dans la liste des panneaux, cochez la case du panneau que vous souhaitez ajouter à un groupe ou en retirer.
+
+4. Cliquez sur <IcAirGroup width="24px" height="24px" title="Manage Groups" /> en haut de la liste des panneaux.
+
+5. Lorsque la fenêtre <Cmd sid="manage_device_group_title" product="air" /> s’affiche, ajoutez les panneaux sélectionnés à un groupe ou retirez-les de celui-ci.
+
+   <Image src='/img/air/bsair-device-panel-management-group.png' />
+
+   Les cases à cocher <Cmd sid="manage_device_group_title_two" product="air" /> ont les significations suivantes :
+
+   * <Cmd sid="manage_device_group_checkbox_state_one" product="air" /> : Retire les panneaux sélectionnés du groupe.
+
+   * <Cmd sid="manage_device_group_checkbox_state_two" product="air" /> : Certains des panneaux sélectionnés appartiennent au groupe.
+
+   * <Cmd sid="manage_device_group_checkbox_state_three" product="air" /> : Ajoute les panneaux sélectionnés au groupe.
+
+6. Cliquez sur <Cmd sid="btn_ok" product="air" /> pour enregistrer les modifications.
+
+:::info
+
+* Le fait de sélectionner un autre groupe dans la fenêtre <Cmd sid="manage_device_group_title" product="air" /> déplace les panneaux sélectionnés vers ce groupe.
+
+* Un panneau peut appartenir à plusieurs groupes. Un même panneau peut être affecté à plusieurs groupes.
+
+* Les appareils secondaires dans la liste des panneaux ne prennent en charge que les mises à jour du firmware.
+
+* Cliquez sur <Cmd sid="device_btn_reset" product="air" /> pour réinitialiser les modifications.
+
+:::

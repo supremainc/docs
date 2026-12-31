@@ -1,0 +1,117 @@
+# デバイス言語を変更する（カスタム）
+
+**英語設定時は英語で表示／カスタム言語設定時はスペイン語で表示**
+
+<Image src='/img/how-to/changing_text_custom_14.png' width='900' alone />
+
+デバイスのリソースファイルを設定することで、言語をカスタマイズしたり、デバイスに表示されるメッセージを変更したりできます。以下の手順に従い、デバイス（FaceStation F2）に表示されるテキストを変更してください。
+
+## どのように設定しますか？
+
+1. [Changing the Device Language (Translation)](https://support.supremainc.com/en/support/solutions/articles/24000015061--biostar-2-changing-the-device-language-translation-) ドキュメントから、デバイスに合ったリソースファイルのzipフォルダをダウンロードし、解凍してください。
+
+   <Image src='/img/how-to/changing_text_english_1.png' width='500' alone />
+
+   <Image src='/img/how-to/changing_text_english_2.png' width='600' alone />
+
+2. Resource Toolをダウンロードしてください。 Resource Toolは最新のリソースファイル内にあります。
+
+3. `ResourceTool_IncludeFSF2.exe`を開き、管理者権限で実行してください。
+
+   <Image src='/img/how-to/changing_text_english_3.png' width='700' alone />
+
+4. **Open**をクリックし、リソースファイル内からデバイスに合ったリソースを選択してください。リソースファイルを参照するには、**All file**を選択してください。デバイスのファームウェアとリソースファイルのファームウェアが一致していることを確認してください。
+
+   <Image src='/img/how-to/changing_text_english_4.png' width='500' alone />
+
+   <Image src='/img/how-to/changing_text_english_5.png' width='900' alone />
+
+5. **TagWrite**に情報（ファームウェアバージョン、デバイスタイプ、カードタイプ）を入力してください。
+
+   :::info
+
+   BioStar 2でリソースを読み込むには、**DeviceType**が一致している必要があります。
+
+   :::
+
+   <Image src='/img/how-to/changing_text_english_6.png' width='500' alone />
+
+6. デバイスに表示されるテキストをカスタマイズするには、**Resource Table**の下にあるテキストを直接編集してください。
+
+   <Image src='/img/how-to/changing_text_english_7.png' width='500' alone />
+
+7. **Save**をクリックして、編集した情報を保存してください。ファイルは必ずリソースファイル形式（.rc）で保存してください。
+
+   <Image src='/img/how-to/changing_text_english_8.png' width='500' alone />
+
+   <Image src='/img/how-to/changing_text_english_9.png' width='900' alone />
+
+## カスタム設定で言語表示を変更する
+
+以下は、デバイスにカスタム言語を適用する例です。言語を<Cmd sid='device.language.option.custom' product='2' />に設定し、<Cmd sid='device.triggeraction.action.function.accessGranted' product='2' />ウィンドウがスペイン語の**Acceso Permitido**と表示されるように変更します。
+
+:::info
+
+特殊フォントが必要な言語を使用する場合は、.rcファイル末尾のリストから該当フォントを見つけてコメントアウトを解除し、該当部分を削除してください（例：Latin : 削除）。次に、**60000**を追加してフォントを適用してください。
+
+:::
+
+<Image src='/img/how-to/changing_text_custom_1.png' width='500' alone />
+
+<Image src='/img/how-to/changing_text_custom_2.png' width='500' alone />
+
+**例：ユーザー名やテキストをラテン文字で表示するには Latin フォントを選択**
+
+1. **Resource Table**で **Custom** セクションを探してください。
+
+   <Image src='/img/how-to/changing_text_custom_3.png' width='500' alone />
+
+2. **Access Granted**を探し、ダブルクリックして編集してください。 **Acceso Permitido**に変更してください。
+
+   <Image src='/img/how-to/changing_text_custom_4.png' width='500' alone />
+
+   <Image src='/img/how-to/changing_text_custom_5.png' width='500' alone />
+
+3. **Build**を押してください。 Resource Toolがある場所に `.bin` ファイルが生成されます。ここでは、ファイル名を `FSF2_RES_Spanish` に変更します。
+
+   <Image src='/img/how-to/changing_text_custom_6.png' width='500' alone />
+
+   <Image src='/img/how-to/changing_text_custom_7.png' width='900' alone />
+
+4. 新しい `.bin` ファイルを **Program Files** → **BioStar 2(x64)** → **resource**にコピーしてください。管理者権限で続行してください。
+
+   <Image src='/img/how-to/changing_text_custom_8.png' width='600' alone />
+
+   <Image src='/img/how-to/changing_text_custom_9.png' width='800' alone />
+
+5. BioStar 2にログインしてください。
+
+6. デバイスに移動し、カスタマイズするデバイスを選択してください。
+
+   <Image src='/img/how-to/changing_text_english_17.png' width='1000' alone />
+
+7. <Cmd sid='device.info.advanced' product='2' /> → <Cmd sid='device.info.displaySound' product='2' />に移動してください。<Cmd sid='device.updateResource' product='2' />を押してください。
+
+   <Image src='/img/how-to/changing_text_custom_10.png' width='1000' alone />
+
+8. リソースフォルダーに配置した `.bin` ファイルが表示されます。 `.bin` ファイルを押して、<Cmd sid='button.apply' product='2' />を押してください。
+
+   <Image src='/img/how-to/changing_text_custom_11.png' width='800' alone />
+
+   成功すると、次のメッセージが表示されます。
+
+   <Image src='/img/how-to/changing_text_english_19.png' width='300' alone />
+
+9. リソースファイルを適用すると、デバイスが再起動します。<Cmd sid='device.info.displaySound' product='2' />設定に戻り、<Cmd sid='common.language' product='2' />を<Cmd sid='device.language.option.custom' product='2' />に変更してください。<Cmd sid='button.apply' product='2' />を押してください。
+
+   <Image src='/img/how-to/changing_text_custom_12.png' width='1000' alone />
+
+   <Image src='/img/how-to/changing_text_custom_13.png' width='1000' alone />
+
+10. デバイスで認証し、カスタマイズ内容が適用されていることを確認してください。
+
+## 動画デモ
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/changing_the_device_language_or_device_text_message_custom_.mp4" type="video/mp4" />
+</video>

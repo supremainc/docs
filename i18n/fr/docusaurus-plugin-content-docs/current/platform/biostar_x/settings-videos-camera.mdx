@@ -1,0 +1,246 @@
+---
+id: settings-videos-camera
+title: Configurer la caméra
+description: Découvrez comment ajouter des caméras à BioStar X après l’intégration VMS et les gérer efficacement en les regroupant. Ce document couvre les paramètres des caméras pour la surveillance en temps réel et la recherche vidéo.
+keywords:
+  - Caméra
+  - Paramétrage
+  - Gestion
+  - Groupe
+---
+
+Une fois l’intégration VMS terminée, vous devez sélectionner et configurer les caméras à utiliser dans BioStar X. Des paramètres de caméra appropriés permettent d’activer les fonctionnalités de gestion de la sécurité suivantes.
+
+* **Surveillance sélective** : ajoutez uniquement les caméras dont vous avez besoin parmi toutes les caméras du VMS à **BioStar X**.
+
+* **Gestion efficace** : regroupez les caméras afin de les gérer systématiquement par emplacement ou par usage.
+
+:::info
+
+* Pour plus d’informations sur l’intégration au serveur VMS, consultez <DocLink docId='platform/biostar_x/settings-video-integration' />.
+
+* Des autorisations de groupe de caméras sont requises pour ajouter des caméras ou configurer des groupes. Pour plus d’informations sur les autorisations des groupes de caméras, consultez <DocLink inner='#addCameraPermission' />.
+
+:::
+
+## Configurer et gérer les caméras
+
+Après l’intégration du VMS, vous pouvez configurer et gérer les caméras dans le menu <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.video.root' /> → <Cmd sid='setting.menu.video.video' />.
+
+### Ajouter Camera
+
+Si le VMS est intégré, vous pouvez ajouter à **BioStar X** des caméras connectées au serveur VMS et lire des vidéos en direct et enregistrées sur la page <Cmd sid='shell.header.arena' />.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.video.root' /> → <Cmd sid='setting.menu.video.video' />.
+
+3. Cliquez sur <Cmd sid='video.addCamera.button' product='2' />.
+
+4. Lorsque la fenêtre <Cmd sid='video.addCamera' product='2' /> s’affiche, sélectionnez les caméras à exclure de la liste des caméras.
+
+   Si une caméra n’apparaît pas, cliquez sur <Cmd sid='video.addCamera.refresh' product='2' /> pour actualiser la liste des caméras.
+
+5. Une fois les caméras sélectionnées, cliquez sur <Cmd sid='button.add' product='2' /> dans l’angle inférieur droit de l’écran.
+
+La liste des caméras affiche les caméras que vous avez ajoutées.
+
+<Image src='/img/biostarx-settings-video-add-camera.png' />
+
+### Modifier les informations de la caméra
+
+Modifiez les informations des caméras que vous avez ajoutées. Modifiez le nom, le groupe et la description de la caméra.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.video.root' /> → <Cmd sid='setting.menu.video.video' />.
+
+3. Cliquez sur l’onglet <Cmd sid='video.table.th.camera' product='2' /> dans l’angle supérieur gauche de l’écran.
+
+4. Dans la liste des caméras, cliquez sur la caméra à modifier.
+
+5. Lorsque l’écran affichant les informations de la caméra apparaît, modifiez les champs.
+
+   <Image src='/img/biostarx-settings-video-edit-camera-info.png' />
+
+6. Après avoir modifié toutes les informations de la caméra, cliquez sur <Cmd sid='button.apply' product='2' /> dans l’angle inférieur droit de l’écran.
+
+:::info
+
+L’ID de la caméra et l’adresse IP ne peuvent pas être modifiés.
+
+:::
+
+### Supprimer une caméra
+
+Supprimez les caméras que vous avez ajoutées.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.video.root' /> → <Cmd sid='setting.menu.video.video' />.
+
+3. Dans la liste des caméras, cochez la case située tout à gauche de la caméra à supprimer. Vous pouvez sélectionner une ou plusieurs caméras.
+
+4. Cliquez sur <IcTrash /> <Cmd sid='video.camera.delete' product='2' /> dans l’angle supérieur droit de l’écran.
+
+5. Vérifiez le message et cliquez sur <Cmd sid='button.yes' product='2' />.
+
+<Image src='/img/biostarx-settings-video-delete-camera.png' />
+
+:::info
+
+Si la caméra que vous supprimez est incluse dans une règle, vous ne pouvez pas la supprimer. Retirez la caméra de la règle, puis réessayez. Pour plus d’informations sur la création et la gestion des règles, consultez <DocLink docId='platform/biostar_x/settings-videos-rule' />.
+
+:::
+
+## Configurer et gérer les groupes de caméras
+
+Regroupez plusieurs caméras afin de les gérer systématiquement par emplacement ou par usage. Suivez les étapes ci-dessous pour créer et gérer des groupes de caméras.
+
+### Définir les autorisations de groupe de caméras {/* #addCameraPermission */}
+
+Un administrateur doit disposer des autorisations de groupe de caméras pour ajouter des caméras ou configurer des groupes. Les administrateurs, les administrateurs d’utilisateurs et les administrateurs de surveillance disposent d’autorisations pour tous les groupes de caméras. Si vous avez besoin de paramètres d’autorisation distincts, ajoutez une autorisation personnalisée pour définir les autorisations des groupes de caméras.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.account' /> dans la barre latérale gauche.
+
+3. Cliquez sur <Cmd sid='setting.account.addCustomOperator' product='2' />.
+
+   <Image src='/img/biostarx-settings-account-add-custom-permission.png' />
+
+4. Saisissez un nom et une description pour la nouvelle autorisation.
+
+   <Image src='/img/biostarx-settings-account-add-custom-permission-details.png' />
+
+5. Dans <Cmd sid='settings.account.menu.detailSetting' product='2' />, sous <Cmd sid='common.permission.module.cameraGroup' product='2' />, sélectionnez le groupe de caméras auquel attribuer des autorisations.
+
+   <Image src='/img/biostarx-settings-video-camera-add-custom-camera-group.png' />
+
+   * Pour accorder des autorisations pour tous les groupes de caméras, sélectionnez <Cmd sid='setting.account.group.allCameraGroups' product='2' />.
+
+   * Pour accorder des autorisations à un groupe de caméras spécifique, sélectionnez un groupe affiché dans la liste des groupes de caméras. Vous pouvez sélectionner un ou plusieurs groupes.
+
+6. Dans <Cmd sid='settings.account.addUser' product='2' />, cliquez sur <Cmd sid='button.plusAdd' product='2' /> et sélectionnez les utilisateurs auxquels accorder des autorisations.
+
+7. Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+:::info
+
+Si vous n’avez pas d’autorisation pour un groupe de caméras, vous ne pouvez pas afficher les caméras de ce groupe.
+
+:::
+
+### Ajouter un groupe de caméras
+
+Ajoutez un groupe de caméras pour gérer plusieurs caméras comme un groupe.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.video.root' /> → <Cmd sid='setting.menu.video.video' />.
+
+3. Cliquez sur l’onglet <Cmd sid='video.table.th.camera' product='2' /> dans l’angle supérieur gauche de l’écran.
+
+4. Cliquez avec le bouton droit sur <Cmd sid='video.camera.all.group' product='2' />.
+
+   <Image src='/img/biostarx-settings-video-add-camera-group.png' />
+
+5. Cliquez sur <Cmd sid='video.contextMenu.add.group' product='2' /> dans le menu contextuel.
+
+6. Saisissez un nom de groupe, puis appuyez sur <Kbd>Entrée</Kbd>.
+
+:::info
+
+* Les groupes de caméras peuvent comporter jusqu’à huit niveaux de sous-groupes.
+
+* Les noms des groupes de caméras peuvent comporter jusqu’à 48 caractères.
+
+* Lorsque vous sélectionnez un groupe de caméras dans la liste des caméras, seules les caméras de ce groupe s’affichent dans la liste.
+
+:::
+
+### Ajouter plusieurs caméras à un groupe
+
+Vous pouvez ajouter une ou plusieurs caméras au groupe que vous avez ajouté.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.video.root' /> → <Cmd sid='setting.menu.video.video' />.
+
+3. Dans la liste des caméras, cochez la case à l’extrême gauche de chaque caméra à ajouter au groupe. Vous pouvez sélectionner une ou plusieurs caméras.
+
+4. Si vous sélectionnez plusieurs caméras, <IcEditUL /> <Cmd sid='button.batchEdit' product='2' /> sera activé dans l’angle supérieur droit de l’écran. Cliquez sur <Cmd sid='button.batchEdit' product='2' />.
+
+   <Image src='/img/biostarx-settings-video-batch-edit-camera.png' />
+
+5. Lorsque la fenêtre <Cmd sid='button.batchEdit' product='2' /> s’affiche, cliquez sur <Cmd sid='common.group' product='2' /> dans l’élément <IcEdit />.
+
+6. Sélectionnez un groupe dans la liste des groupes.
+
+7. Cliquez sur <Cmd sid='button.apply' product='2' />.
+
+:::info
+
+Dans la liste des caméras de l’onglet <Cmd sid='video.table.th.camera' product='2' />, vous pouvez aussi ajouter des caméras à un groupe par glisser-déposer.
+
+<Image src='/img/biostarx-settings-video-move-camera-group.png' alone />
+
+:::
+
+### Modifier le nom d’un groupe de caméras
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.video.root' /> → <Cmd sid='setting.menu.video.video' />.
+
+3. Cliquez sur <Cmd sid='video.table.th.camera' product='2' />.
+
+4. Cliquez avec le bouton droit sur le groupe à renommer.
+
+5. Cliquez sur <Cmd sid='video.contextMenu.rename.group' product='2' /> dans le menu contextuel.
+
+   <Image src='/img/biostarx-settings-video-rename-camera-group.png' />
+
+6. Saisissez un nom de groupe, puis appuyez sur <Kbd>Entrée</Kbd>.
+
+### Supprimer un groupe de caméras
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.video.root' /> → <Cmd sid='setting.menu.video.video' />.
+
+3. Cliquez sur <Cmd sid='video.table.th.camera' product='2' />.
+
+4. Cliquez avec le bouton droit sur le groupe à supprimer.
+
+5. Cliquez sur <Cmd sid='video.contextMenu.delete.group' product='2' /> dans le menu contextuel.
+
+6. Vérifiez le message d’avertissement, puis cliquez sur <Cmd sid='button.yes' product='2' />.
+
+:::info
+
+Si le groupe de caméras contient des caméras, vous ne pouvez pas supprimer le groupe. Déplacez les caméras du groupe vers un autre groupe ou retirez-les du groupe, puis réessayez.
+
+:::
+
+## Paramètres des colonnes de la liste
+
+Vous pouvez ajouter, réorganiser ou masquer les colonnes affichées dans la liste.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.video.root' /> → <Cmd sid='setting.menu.video.video' />.
+
+3. Dans l’angle supérieur droit de la liste <Cmd sid='video.header.all.camera' product='2' />, cliquez sur <IcMoreW /> → <Cmd sid='columnSetting.dialog.header' product='2' />.
+
+4. Lorsque la fenêtre <Cmd sid='columnSetting.dialog.header' product='2' /> s’affiche, cochez ou décochez la case correspondante pour chaque colonne afin de l’afficher ou de la masquer. Pour modifier l’ordre des colonnes, faites glisser-déposer les colonnes.
+
+   <Image src='/img/biostarx-settings-video-column-layout.png' />
+
+5. Après avoir modifié tous les paramètres des colonnes, cliquez sur <Cmd sid='button.ok' product='2' />.
+
+:::info
+
+Pour rétablir les paramètres des colonnes par défaut, cliquez sur <Cmd sid='columnSetting.button.defaultColumn' product='2' />.
+
+:::

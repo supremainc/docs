@@ -1,0 +1,153 @@
+---
+id: getting-started
+title: Premiers pas
+description: Présente les procédures initiales pour commencer à utiliser l’appareil.
+keywords:
+  - Composants
+  - Nom
+  - Fonctionnalité
+  - Câble
+  - Connecteur
+---
+
+Présente les procédures initiales pour commencer à utiliser l’appareil.
+
+## Composants
+
+<Table className='component'>
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-device-bep2.svg' className='none' height={250} alone /></Td>
+
+<Td><Image src='/img/device/component-wall-bracket-bep2.svg' className='none' height={250} alone /></Td>
+
+<Td><Image src='/img/device/component-drilling-template-bep2.svg' className='none' height={250} alone /></Td>
+
+<Td><Image src='/img/device/component-connection-cables-bep2.svg' className='none' width='80%' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>BioEntry P2</Td>
+
+<Td>Support mural</Td>
+
+<Td>Gabarit de perçage</Td>
+
+<Td>Câbles de connexion</Td>
+
+</Row>
+</Tbody>
+
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-diode1.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-resistor.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-pvc-anchors2.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-fixing-screws2.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Diode</Td>
+
+<Td>Résistance de 120 Ω</Td>
+
+<Td>Chevilles PVC x2</Td>
+
+<Td>Vis de fixation x2</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+<Table className='component'>
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-bracket-fixing-screw.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-quick-guide.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-oss-guide.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Vis de fixation du support (empreinte étoile)</Td>
+
+<Td>Guide de démarrage rapide</Td>
+
+<Td>Guide des logiciels open source</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+{/* 구성품 노트 */}
+import Componentsnote from '../../common/_getting-started-components-note.mdx'
+
+<Componentsnote />
+
+## Nom et fonction de chaque élément
+
+<Image src='/img/device/name-function-each-part-bep2.png' className='none' width='60%' />
+
+* **Voyant LED** : indique l'état de fonctionnement de l'appareil via la couleur de la LED.
+
+  * Vert : authentification réussie.
+
+  * Rouge : authentification échouée.
+
+  * Clignotement bleu/cyan : fonctionnement normal.
+
+  * Clignotement bleu/vert :
+
+    * Lors de la configuration de <Cmd sid='ui_012' product='dev' />, impossible de récupérer l’adresse IP.
+
+    * En mode <Cmd sid='ui_205' product='dev' />, la connexion à l’appareil maître est interrompue.
+
+    * Lors de l'initialisation des paramètres réseau.
+
+  * Clignotement vert : en attente de saisie.
+
+* **Partie de reconnaissance des cartes RF** : Il s’agit de la partie qui reconnaît les cartes RF pour l’accès.
+
+* **Module de reconnaissance des empreintes digitales** : la partie qui reconnaît l’empreinte digitale pour l’accès.
+
+* **Alimentation (2 broches)** : Connecte le câble d’alimentation.
+
+* **Relais (3 broches)** : Connectez le câble de relais.
+
+* **Ethernet (4 broches)**: Connectez le câble Ethernet.
+
+* **RS-485 (4 broches)** : Connectez le câble RS-485.
+
+* **Entrée (4 broches)** : Connectez le câble d’entrée.
+
+* **Entrée/sortie Wiegand (4 broches)** : Connectez le câble d’entrée/sortie Wiegand.
+
+* **Bouton de réinitialisation**
+
+  * Initialise les paramètres réseau. Pour plus d’informations sur l’initialisation des paramètres réseau, reportez-vous à [Initialiser les paramètres réseau](installation#reset-network-settings).
+
+  * Supprime toutes les informations et tous les certificats stockés sur l’appareil et initialise les paramètres. Pour plus d’informations sur l’initialisation d’usine, reportez-vous à [Réinitialisation d’usine](installation#factory-reset).
+
+<PageBreak />
+
+{/* 케이블 및 커넥터 */}
+import CablesandConnectors from '../../common/_getting-started-cables-and-connectors.mdx'
+
+<CablesandConnectors />
+
+<PageBreak />
+
+{/* 올바른 지문 입력 방법 */}
+import Enrollfingerprint from '../../common/_enroll-fingerprint.mdx'
+
+<Enrollfingerprint />

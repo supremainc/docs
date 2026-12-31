@@ -1,0 +1,60 @@
+---
+id: tna-rule-shift-paycode
+title: Configurer les codes de temps
+description: Découvrez comment configurer les codes de temps utilisés pour les calculs du temps de travail.
+keywords:
+  - Heures de travail
+  - pay code
+---
+
+Découvrez comment configurer le <Cmd sid='tab.payCode' product='2' className='normal' /> utilisé pour les calculs du temps de travail. Vous pouvez définir des codes de temps pour le travail normal, les heures supplémentaires et les absences. Chaque <Cmd sid='tab.payCode' product='2' className='normal' /> peut utiliser une pondération horaire différente.
+
+## <Cmd sid='payCode.addPayCode' product='2' className='bold' />
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.tna' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.payCode' product='2' />.
+
+3. Cliquez sur <Cmd sid='payCode.addPayCode' product='2' />.
+
+   <Image src='/img/biostarx-tna-shift-paycode.png' />
+
+4. Lorsque l’écran <Cmd sid='payCode.addPayCode' product='2' /> s’affiche, renseignez chaque champ.
+
+:::info
+
+* Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+* Pour ajouter ensuite un <Cmd sid='tab.shift' product='2' className='normal' />, cliquez sur <Cmd sid='payCode.applyAndAddShift' product='2' />.
+
+* Pour ajouter un autre <Cmd sid='tab.payCode' product='2' /> après avoir enregistré les paramètres, cliquez sur <Cmd sid='ta.apply_add_another' product='2' />.
+
+:::
+
+## Options du planning
+
+<Image src='/img/biostarx-tna-shift-paycode-adding.png' />
+
+* <Cmd sid='form.name' product='2' /> : Saisissez le nom du <Cmd sid='tab.payCode' product='2' className='normal' />.
+
+* <Cmd sid='form.description' product='2' /> : Saisissez une description pour le <Cmd sid='tab.payCode' product='2' className='normal' />.
+
+* <Cmd sid='form.type' product='2' /> : Sélectionnez le type de <Cmd sid='tab.payCode' product='2' className='normal' />.
+
+  * <Cmd sid='payCode.countAsAttendance' product='2' /> : Définit le <Cmd sid='tab.payCode' product='2' className='normal' /> utilisé pour le travail normal.
+
+  * <Cmd sid='payCode.accumulateTowardOvertime' product='2' /> : Définit le <Cmd sid='tab.payCode' product='2' className='normal' /> utilisé pour les heures supplémentaires.
+
+  * <Cmd sid='payCode.trackOnLeaveManagement' product='2' /> : Définit le <Cmd sid='tab.payCode' product='2' className='normal' /> utilisé pour les sorties, le travail hors site, les déplacements professionnels et les congés.
+
+* <Cmd sid='payCode.timeRate' product='2' /> : Définissez la pondération horaire pour le <Cmd sid='tab.payCode' product='2' className='normal' />. La valeur **1** est la pondération de base et, si vous la définissez sur **2**, le temps de travail est calculé à 2 fois le taux horaire lorsque le <Cmd sid='tab.payCode' product='2' className='normal' /> configuré s’applique.
+
+* <Cmd sid='payCode.color' product='2' /> : Définissez la couleur pour distinguer le <Cmd sid='tab.payCode' product='2' className='normal' />.
+
+<NextStep>
+<NextItem to='tna-rule-shift-day'>
+
+Vous pouvez définir un quart de travail sur une base quotidienne (24 heures). Un quart de travail comprend des paramètres de codes de temps par plage horaire, des paramètres d’heure de début de journée et des règles d’arrondi du temps.
+
+</NextItem>
+</NextStep>

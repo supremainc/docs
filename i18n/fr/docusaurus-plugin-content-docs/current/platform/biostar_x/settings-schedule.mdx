@@ -1,0 +1,93 @@
+---
+id: settings-schedule
+title: Configurer les plannings
+description: Configurez les planifications d’accès et de jours fériés pour gérer efficacement le contrôle d’accès ainsi que les temps et présences.
+---
+
+Découvrez comment gérer efficacement le contrôle d’accès et les temps et présences en configurant des planifications d’accès et de jours fériés. Vous pouvez appliquer des planifications au contrôle d’accès afin de gérer les horaires d’accès des utilisateurs et les jours fériés.
+
+## Enregistrer une planification {/* #addSchedule */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.schedule.root' />.
+
+3. Cliquez sur <Cmd sid='button.func.addSchedule' product='2' /> dans le coin supérieur gauche de l’écran.
+
+   <Image src='/img/biostarx-settings-schedule-add-btn.png' />
+
+4. Sur l’écran <Cmd sid='schedule.addNewSchedule' product='2' />, configurez chaque option.
+
+   <Image src='/img/biostarx-settings-schedule-add.png' />
+
+5. Une fois tous les paramètres configurés, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+:::info
+
+Pour plus d’informations sur chaque option de l’écran <Cmd sid='schedule.addNewSchedule' product='2' />, consultez <DocLink inner='#addScheduleOptions' />.
+
+:::
+
+### Options d’ajout d’une nouvelle planification {/* #addScheduleOptions */}
+
+Configurez les options suivantes sur l’écran <Cmd sid='schedule.addNewSchedule' product='2' />.
+
+<Image src='/img/biostarx-settings-schedule-add-extend.png' />
+
+* <Cmd sid='common.name' product='2' /> : Saisissez le nom de la planification.
+
+* <Cmd sid='common.description' product='2' /> : Saisissez une brève description de la planification.
+
+* <Cmd sid='common.type' product='2' /> : Sélectionnez une planification hebdomadaire ou quotidienne. Lorsque vous sélectionnez <Cmd sid='schedule.daily' product='2' />, vous pouvez sélectionner <Cmd sid='schedule.cycle' product='2' /> et <Cmd sid='schedule.start_date' product='2' />.
+
+  <Image src='/img/biostarx-settings-schedule-add-type-daily.png' />
+
+* Pour définir une heure, cliquez sur <Cmd sid='shift.timeSegment' product='2' /> dans la zone centrale. Une fois terminé, cliquez sur <Cmd sid='button.apply' product='2' />.
+
+  <Image src='/img/biostarx-settings-schedule-input-time-slot.png' />
+
+  * Chaque jour de la semaine ou chaque date peut comporter jusqu’à cinq créneaux horaires.
+
+  * Pour copier le créneau horaire défini juste au-dessus, cliquez sur <IcTslot />.
+
+  * Pour modifier un créneau horaire, cliquez sur <IcEditUL />. Pour supprimer un créneau horaire, cliquez sur <IcEraser />.
+
+* <Cmd sid='schedule.holidaySchedule' product='2' /> : Sélectionnez si vous souhaitez appliquer des planifications de jours fériés. Lorsque vous sélectionnez cette option, vous pouvez définir les détails.
+
+  * Sélectionnez un jour férié prédéfini dans la liste <Cmd sid='common.none' product='2' />.  Pour ajouter d’autres jours fériés, cliquez sur <Cmd sid='button.plusAdd' product='2' /> et définissez les jours fériés.
+
+  * **Créneaux horaires des jours fériés** : Pour définir les créneaux horaires des jours fériés, cliquez sur un créneau horaire.
+
+  :::info
+
+  * Pour modifier un créneau horaire, cliquez sur <IcEditUL />. Pour supprimer un créneau horaire, cliquez sur <IcEraser />.
+
+  * Pour supprimer un jour férié ajouté, cliquez sur <IcTrash2 />.
+
+  * Pour plus d’informations sur l’ajout de calendriers des jours fériés, consultez <DocLink inner='#addHolidaySchedule' />.
+
+  :::
+
+## Ajouter un calendrier des jours fériés {/* #addHolidaySchedule */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.schedule.root' />.
+
+3. Cliquez sur <Cmd sid='button.func.addHoliday' product='2' /> dans l’angle supérieur gauche de l’écran.
+
+4. Sur l’écran <Cmd sid='schedule.addNewHoliday' product='2' />, saisissez <Cmd sid='common.name' product='2' /> et <Cmd sid='common.description' product='2' />.
+
+   <Image src='/img/biostarx-settings-schedule-add-holiday.png' />
+
+5. Dans la section <Cmd sid='common.detail' product='2' />, cliquez sur <Cmd sid='button.addplus' product='2' />.
+
+6. Cliquez sur <IcCalc />, sélectionnez une date, puis définissez le nombre de répétitions et la période.
+
+7. Pour enregistrer le calendrier des jours fériés, cliquez sur <Cmd sid='button.apply' product='2' />.
+
+:::info
+
+Pour supprimer une planification de jours fériés, cliquez sur <IcTrash2 />.
+
+:::

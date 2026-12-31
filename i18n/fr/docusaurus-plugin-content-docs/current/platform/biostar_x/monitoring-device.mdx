@@ -1,0 +1,249 @@
+---
+id: monitoring-device
+title: Surveiller les appareils
+description: Surveillez en temps réel les appareils et les caméras connectés à toutes les zones et à toutes les portes. Gérez efficacement les appareils et les caméras en vérifiant leur état, en affichant les détails et en visionnant la vidéo des caméras.
+---
+
+Découvrez comment utiliser les fonctionnalités de surveillance des appareils et des caméras. Vérifiez l’état des appareils et des caméras, affichez les détails et visionnez la vidéo des caméras en temps réel. Découvrez également comment consulter les événements récents afin de gérer efficacement l’état des appareils et des caméras.
+
+Pour accéder à la page <Cmd sid='arena.title' />, cliquez sur <Cmd sid='arena.title' /> dans <Cmd sid='shell.header.launcher' /> ou sélectionnez <Cmd sid='arena.title' /> dans le menu situé dans l’angle supérieur gauche de l’écran.
+
+## Vérifier l’état des appareils et des caméras
+
+Cliquez sur l’onglet <Cmd sid='arena.tree.device.title' /> dans la barre latérale gauche. Vérifiez l’état de tous les appareils et de toutes les caméras. Vous trouverez ci-dessous l’état des appareils et des caméras.
+
+<div className='col2--20-80 overflow-x'>
+
+| Icône d’état | Description |
+| :-: | --- |
+| <IcDeviceOn width='35px' height='35px'/> | L’appareil est correctement connecté. |
+| <IcDeviceOff width='35px' height='35px' /> | L’appareil est éteint ou déconnecté. |
+| <IcCamOk width='auto' height='35px'/> | La caméra est connectée. |
+| <IcCamFail width='auto' height='35px'/> | La caméra est éteinte ou déconnectée. |
+
+</div>
+
+### Afficher les appareils qui nécessitent une action {/* #checkAttentionFilter */}
+
+Les administrateurs peuvent afficher uniquement les appareils nécessitant une action dans une seule liste. Cliquez sur <Cmd sid='arena.tree.door.entitiesNeedAttention' /> dans la barre latérale gauche. Vous pouvez vérifier l’état des appareils et intervenir sur les appareils présentant des problèmes.
+
+<Image src='/img/biostarx-monitoring-device-attention-filter.png' />
+
+### Critères pour les appareils nécessitant une action {/* #attention-criteria */}
+
+Dans l’arborescence des appareils, le système marque les appareils anormaux comme nécessitant une action.
+
+| Type de statut anormal | Indicateur d’état | Description |
+| --- | --- | --- |
+| Déconnecté | <Cmd sid='arena.tree.disconnected' /> | L’appareil est déconnecté du réseau |
+| Erreur de synchronisation | <Cmd sid='arena.tree.syncError' /> | Connecté, mais les données ne sont pas synchronisées |
+| Erreur du Multi Communications Server | <Cmd sid='arena.tree.communicationError' /> | Une erreur s’est produite sur le Multi Communications Server de l’appareil |
+| Verrouiller l’appareil | <Cmd sid='arena.tree.deviceLocked' /> | L’appareil est verrouillé en raison des conditions de déclenchement et des actions |
+| Verrouillage en cas d’échec d’authentification | <Cmd sid='arena.preview.device.authFailLockout.title' /> | L’appareil est verrouillé après un nombre d’échecs d’authentification au moins égal au nombre spécifié |
+
+:::info
+
+* L’état <Cmd sid='arena.tree.deviceLocked' /> est déterminé par les conditions de déclenchement et les actions définies dans <DocLink docId='platform/biostar_x/settings-triger-and-action' />. Pour savoir comment vérifier et effacer cet état, consultez <DocLink inner='#deviceLockRelease' />.
+
+* Vous pouvez définir la condition <Cmd sid='arena.preview.device.authFailLockout.title' /> dans les paramètres de l’appareil. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-device-details-auth#howToAuth' />. Pour savoir comment vérifier et effacer cet état, consultez <DocLink inner='#authFailLockout' />.
+
+:::
+
+## Contrôle des appareils
+
+Sélectionnez l’appareil souhaité dans la liste de la barre latérale gauche, puis cliquez avec le bouton droit. Sélectionnez une fonctionnalité dans le menu contextuel.
+
+<Image src='/img/biostarx-monitoring-device-popup.png' />
+
+Les fonctions de contrôle affichées peuvent varier selon le type d’appareil.
+
+| Type d’équipement | Fonction de contrôle |
+| --- | --- |
+| [Appareil maître](../../reference/glossary#master_device), un appareil qui se connecte directement au serveur sans appareils esclaves | <Cmd sid='arena.tree.contextMenu.stopAction' />, <Cmd sid='arena.tree.contextMenu.reboot' />, <Cmd sid='arena.tree.contextMenu.deviceUnlock' />, <Cmd sid='arena.batchResult.action.clearLockout' />, <Cmd sid='arena.tree.contextMenu.reconnect' /> (uniquement lorsque le serveur se connecte à l’appareil) |
+| [Appareil esclave](../../reference/glossary#slave_device) | <Cmd sid='arena.tree.contextMenu.stopAction' />, <Cmd sid='arena.tree.contextMenu.reboot' />, <Cmd sid='arena.tree.contextMenu.deviceUnlock' />, <Cmd sid='arena.batchResult.action.clearLockout' /> |
+| Appareil de communication OSDP | <Cmd sid='arena.tree.contextMenu.deviceUnlock' />, <Cmd sid='arena.tree.contextMenu.reconnect' /> (selon la méthode de connexion) |
+| Appareil Wiegand | <Cmd sid='arena.tree.contextMenu.deviceUnlock' /> |
+| Modules d’extension (Secure I/O 2, DM-20, OM-120, IM-120) | <Cmd sid='arena.tree.contextMenu.stopAction' /> |
+| Appareils utilisant des connexions appareil-serveur | <Cmd sid='arena.tree.contextMenu.stopAction' />, <Cmd sid='arena.tree.contextMenu.reboot' />, <Cmd sid='arena.tree.contextMenu.deviceUnlock' />, <Cmd sid='arena.batchResult.action.clearLockout' /> |
+| Module d’antenne sans fil | Jamais |
+
+### Reconnecter un appareil
+
+Quel que soit l’état de connexion de l’appareil, cliquez sur <Cmd sid='arena.tree.contextMenu.reconnect' /> dans le menu contextuel. Utilisez cette fonction pour reconnecter les appareils déconnectés ou pour renvoyer les paramètres et effacer les états anormaux des appareils connectés. Lorsque l’appareil se reconnecte, l’icône d’état passe à l’état normal (<IcDeviceOn />).
+
+:::info
+
+La fonction <Cmd sid='arena.tree.contextMenu.reconnect' /> ne prend pas en charge les appareils configurés sur l’option <Cmd sid='device.info.deviceToServerConnection' product='2' />. Pour plus d’informations sur l’enregistrement des appareils, consultez <DocLink docId='platform/biostar_x/settings-adding-devices#setipaddress' />.
+
+:::
+
+### Redémarrer l’appareil
+
+Pour redémarrer l’appareil, cliquez sur <Cmd sid='arena.tree.contextMenu.reboot' /> dans le menu contextuel. Lorsque la fenêtre de message d’avertissement apparaît, cliquez sur <Cmd sid='common.button.ok' />.
+
+### Déverrouiller l’appareil {/* #deviceLockRelease */}
+
+Lorsque l’appareil se verrouille en raison de conditions et d’actions définies par l’administrateur, <Cmd sid='arena.tree.deviceLocked' /> s’affiche sous le nom de l’appareil dans la barre latérale gauche. Lorsque vous sélectionnez l’appareil, la même bannière s’affiche en haut du panneau d’aperçu dans le volet de droite.
+
+<Image src='/img/biostarx-monitoring-device-lock.png' />
+
+* Le menu contextuel affiche <Cmd sid='arena.tree.contextMenu.deviceUnlock' /> uniquement lorsque l’appareil est verrouillé. Sélectionnez l’appareil verrouillé, puis cliquez sur <Cmd sid='arena.tree.contextMenu.deviceUnlock' /> dans le menu contextuel.
+
+* Pour déverrouiller l’appareil, sélectionnez l’appareil verrouillé et cliquez sur <Cmd sid='arena.preview.banner.unlock' /> dans la bannière en haut du panneau d’aperçu dans le volet de droite.
+
+:::info
+
+La fonctionnalité <Cmd sid='arena.tree.contextMenu.deviceUnlock' /> s’affiche uniquement pour les utilisateurs disposant des privilèges <Cmd sid='setting.account.administrator' /> ou <Cmd sid='setting.account.monitoringOperator' />.
+
+:::
+
+### Lever le verrouillage dû à un échec d’authentification {/* #authFailLockout */}
+
+Si l’authentification échoue au moins autant de fois que défini dans <Cmd sid='device.info.authFailLockout.label' product='2' />, l’appareil passe à l’état verrouillé. Lorsque l’appareil est verrouillé, <Cmd sid='arena.preview.device.authFailLockout.title' /> s’affiche sous le nom de l’appareil dans la barre latérale gauche et, lorsque vous sélectionnez l’appareil, la même bannière s’affiche en haut du panneau d’aperçu à droite de l’écran, avec l’heure de l’événement et les informations sur l’appareil.
+
+Le menu contextuel affiche <Cmd sid='arena.batchResult.action.clearLockout' /> uniquement lorsque l’appareil est en verrouillage suite à des échecs d’authentification. Sélectionnez l’appareil verrouillé, puis cliquez sur <Cmd sid='arena.batchResult.action.clearLockout' /> dans le menu contextuel.
+
+<Image src='/img/biostarx-monitoring-device-auth-fail-lock.png' />
+
+:::info
+
+* Seuls les utilisateurs disposant des privilèges <Cmd sid='setting.account.administrator' /> ou <Cmd sid='setting.account.monitoringOperator' /> voient le menu <Cmd sid='arena.batchResult.action.clearLockout' />.
+
+* Après l’écoulement du délai de verrouillage défini (<Cmd sid='device.info.authFailLockout.firstLockout' product='2' />/<Cmd sid='device.info.authFailLockout.secondLockout' product='2' />), l’appareil se déverrouille automatiquement. Le verrouillage est levé sans action supplémentaire. Pour en savoir plus sur les conditions de verrouillage et les paramètres de durée de verrouillage, consultez <DocLink docId='platform/biostar_x/settings-device-details-auth#howToAuth' />.
+
+:::
+
+### Arrêter une action
+
+Pour arrêter toutes les actions basées sur des alarmes et sur des déclencheurs en cours d’exécution sur l’appareil, cliquez sur <Cmd sid='arena.tree.contextMenu.stopAction' /> dans le menu contextuel. Un message de réussite confirmant l’arrêt de l’action s’affiche en haut de l’écran.
+
+### Afficher les détails de l’appareil
+
+Pour afficher des informations détaillées sur l’appareil, cliquez sur <Cmd sid='arena.tree.contextMenu.viewDetail' /> dans le menu contextuel. Vous pouvez également double-cliquer sur l’appareil. Les détails de l’appareil s’affichent dans le volet de droite.
+
+<Image src='/img/biostarx-monitoring-device-details.png' />
+
+* **Contrôle de l’appareil**: Arrête les tâches de l’appareil, redémarre l’appareil ou le reconnecte.
+
+* **Détails de l’appareil**: Affiche l’ID de l’appareil, le groupe, le nom du modèle, la durée de fonctionnement et l’adresse IP.
+
+* <Cmd sid='arena.recentEvent' />: Affiche la liste des événements récents sur l’appareil sélectionné.
+
+## Contrôler plusieurs appareils à la fois {/* #batch-control */}
+
+Découvrez comment sélectionner plusieurs appareils et exécuter des commandes telles que reconnecter, redémarrer ou déverrouiller. Sélectionnez au moins deux appareils dans l’onglet <Cmd sid='arena.tree.device.title' /> du volet latéral gauche. Le panneau de contrôle par lot s’affiche à droite.
+
+<Image src='/img/biostarx-monitoring-device-multi-select.png' />
+
+:::info
+
+Les caméras ne sont pas incluses dans le contrôle par lots. Pour plus d’informations sur le contrôle des caméras, consultez <DocLink inner='#controlCamera' />.
+
+:::
+
+### Sélectionner plusieurs appareils {/* #select-multiple-devices */}
+
+Utilisez les méthodes suivantes pour sélectionner des appareils dans l’onglet <Cmd sid='arena.tree.device.title' /> du volet latéral gauche.
+
+* **<Kbd>Ctrl</Kbd> + clic**: Ajoute l’appareil sur lequel vous avez cliqué à la liste de sélection ou l’en retire. Cette action conserve la sélection restante.
+
+* **<Kbd>Shift</Kbd> + clic**: Sélectionne une plage allant du dernier appareil sélectionné à l’appareil sur lequel vous avez cliqué. Les groupes d’appareils sont exclus de la sélection par plage.
+
+* **Cliquez sur un groupe (<IcGroup />)**: Cliquez sur le nom du groupe pour ajouter tous les appareils qu’il contient à la liste de sélection. Les appareils actuellement sélectionnés restent sélectionnés.
+
+:::info
+
+* Si vous sélectionnez uniquement un groupe vide sans appareil, le volet droit se ferme.
+
+* Si vous sélectionnez un seul appareil, le panneau des détails de l’appareil s’affiche ; si vous en sélectionnez deux ou plus, il bascule vers le panneau de contrôle par lot.
+
+:::
+
+<Columns className='mt--50'>
+<Column className='width--20'>
+
+<Image src='/img/biostarx-monitoring-device-batch-control-panel.png' />
+
+</Column>
+<Column className='padding--l40'>
+
+### Disposition du panneau de contrôle par lot {/* #batch-panel-layout */}
+
+* <Cmd sid='monitoring.multiControl.unlockDevice' />, <Cmd sid='monitoring.multiControl.clearLockout' /> : S’active lorsque les appareils sélectionnés incluent des appareils verrouillés ou des appareils en verrouillage suite à des échecs d’authentification, et affiche le nombre d’appareils cibles à côté de chaque bouton.
+
+* <Cmd sid='monitoring.multiControl.stopAction' />, <Cmd sid='monitoring.multiControl.reconnect' />, <Cmd sid='monitoring.multiControl.reboot' /> : S’active lorsque les appareils sélectionnés incluent au moins un appareil prenant en charge la commande, et n’affiche pas le nombre d’appareils cibles.
+
+* **Contrôle des appareils** : Comprend des boutons pour exécuter les fonctionnalités <Cmd sid='monitoring.multiControl.unlockDevice' />, <Cmd sid='monitoring.multiControl.clearLockout' />, <Cmd sid='monitoring.multiControl.stopAction' />, <Cmd sid='monitoring.multiControl.reconnect' /> et <Cmd sid='monitoring.multiControl.reboot' />.
+
+* **Séparateur** : Faites glisser le séparateur entre la zone de contrôle des appareils et <Cmd sid='common.selectedItems' /> vers le haut ou vers le bas pour ajuster la hauteur de chaque zone.
+
+* <Cmd sid='common.selectedItems' /> : Affiche l’état de connexion, le nom et l’état anormal des appareils sélectionnés. Pour plus d’informations sur les types d’états anormaux, consultez <DocLink inner='#attention-criteria' />.
+
+Lorsque vous cliquez sur chaque bouton, la boîte de dialogue de confirmation s’affiche. Dans la boîte de dialogue de confirmation, cliquez sur <Cmd sid='common.cancel' /> pour annuler, ou cliquez sur le bouton de la fonctionnalité pour l’exécuter sur tous les appareils sélectionnés.
+
+:::info
+
+Si les appareils sélectionnés incluent différents types d’appareils, le système affiche la liste combinée des commandes prises en charge. Les boutons n’apparaissent que pour les commandes prises en charge par au moins un appareil sélectionné ; si aucune n’est prise en charge, seuls le texte d’instructions et le tableau de la liste des appareils s’affichent.
+
+:::
+
+</Column>
+</Columns>
+
+### Vérifier les résultats d’exécution {/* #batch-result */}
+
+* Si l’opération réussit sur tous les appareils sélectionnés, seul un message de réussite s’affiche.
+
+  <Image src='/img/biostarx-monitoring-device-batch-action-success.png' caption />
+
+* Si l’opération échoue sur l’un des appareils, un message d’échec s’affiche, ainsi que le bouton <Cmd sid='arena.batchResult.showDetails' />. 
+
+  <Image src='/img/biostarx-monitoring-device-batch-action-fail-toast.png' caption />
+
+  Cliquez sur <Cmd sid='arena.batchResult.showDetails' /> pour afficher les résultats regroupés en <Cmd sid='arena.batchResult.successChip' />, <Cmd sid='arena.batchResult.failChip' /> et <Cmd sid='arena.batchResult.skippedChip' />. Pour copier dans le presse-papiers les noms et les raisons des entrées ayant échoué, cliquez sur <Cmd sid='arena.batchResult.copyFailList' />.
+
+  <Image src='/img/biostarx-monitoring-device-batch-action-fail-detail.png' caption />
+
+:::info
+
+* Le bouton <Cmd sid='monitoring.multiControl.reconnect' /> est une exception. Une fois la demande acceptée par le système, seul un message de réussite s’affiche, et aucun statut d’échec ni fenêtre de résultats détaillés n’est fourni. Vérifiez l’arborescence d’état pour confirmer si la connexion a réussi.
+
+* <Cmd sid='monitoring.multiControl.unlockDevice' /> et <Cmd sid='monitoring.multiControl.clearLockout' /> sont traités séparément, et des fenêtres de résultats distinctes s’affichent.
+
+:::
+
+## Contrôler la caméra {/* #controlCamera */}
+
+Sélectionnez la caméra souhaitée dans la liste du volet latéral gauche, puis cliquez avec le bouton droit. Sélectionnez une fonctionnalité dans le menu contextuel.
+
+<Image src='/img/biostarx-monitoring-camera-popup.png' />
+
+### Lire la vidéo de la caméra
+
+Pour afficher la vidéo de la caméra dans la tuile vidéo et surveiller en temps réel, cliquez sur <Cmd sid='arena.tree.contextMenu.openVideo' /> dans le menu contextuel.
+
+:::note
+
+Vous pouvez également ajouter la vidéo de la caméra aux tuiles vidéo de l’une des manières suivantes.
+
+* Double-cliquez sur la caméra dans le volet latéral gauche pour visionner la vidéo de cette caméra. 
+
+* Vous pouvez aussi glisser-déposer la caméra dans la zone des tuiles vidéo pour ajouter la vidéo.
+
+:::
+
+:::info
+
+* Les vidéos sont ajoutées aux tuiles vidéo dans l'ordre, en commençant par le coin supérieur gauche de l'écran ; si l'écran actuel ne dispose pas d'espace, un message d'erreur s'affiche.
+
+* Pour en savoir plus sur les commandes vidéo et les outils affichés sur la vidéo, consultez <DocLink docId='platform/biostar_x/monitoring-video' />.
+
+* Si vous ne voyez pas de caméra dans la liste <Cmd sid='arena.tree.device.allCameraGroups' />, vérifiez les autorisations du groupe de caméras. Si un administrateur disposant d’autorisations personnalisées n’a pas défini les autorisations de groupe de caméras, il est possible que les caméras n’apparaissent pas. Pour plus d’informations sur la définition des autorisations de groupe de caméras, consultez <DocLink docId='platform/biostar_x/settings-videos-camera#addCameraPermission' />.
+
+:::
+
+### Afficher les détails de la caméra
+
+Pour afficher les détails de la caméra, cliquez sur <Cmd sid='arena.tree.contextMenu.viewDetail' /> dans le menu contextuel. Vérifiez le groupe de caméras, la description, l’ID et l’adresse IP.
+
+<Image src='/img/biostarx-monitoring-camera-details.png' />

@@ -1,0 +1,31 @@
+# Cómo usar QR de terceros
+
+**Productos y versiones afectados**
+
+* <Cmd sid='common.device' product='2' />: X-Station 2 v1.0.1_20210329 o superior
+
+* **BioStar 2**: BioStar v2.8.11 o superior
+
+El dispositivo QR X-Station 2 puede almacenar los datos en un QR de terceros como credencial de usuario si los datos del QR de terceros se basan en caracteres ASCII imprimibles. Se pueden usar hasta 32 caracteres como datos del QR/código de barras en BioStar 2.
+
+En este caso, el administrador del sistema de BioStar 2 debe agregar manualmente los datos del QR/código de barras.
+
+Además, se puede importar el archivo CSV para registrar los datos de QR/código de barras de varios usuarios a la vez.
+
+## Cómo agregar QR/código de barras de terceros
+
+1. **Actualización manual**
+
+   Verifique si el sistema de QR existente genera el código QR como ASCII imprimible. Agregue un nuevo <Cmd sid='common.user' product='2' /> → <Cmd sid='common.credential' product='2' /> → seleccione <Cmd sid='user.credential.barcode' product='2' /> en la lista Tipo de QR/código de barras. Haz clic en <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/3rdpartyqr_1.png' width='500' alone />
+
+2. **Importación de CSV de usuarios**
+
+   La importación de CSV en el menú Usuario está disponible para que los usuarios actualicen los datos de QR/código de barras existentes.
+
+   <Image src='/img/how-to/3rdpartyqr_2.png' width='1000' alone />
+
+   <Image src='/img/how-to/3rdpartyqr_3.png' width='500' alone />
+
+   <Image src='/img/how-to/3rdpartyqr_4.png' width='1000' alone />

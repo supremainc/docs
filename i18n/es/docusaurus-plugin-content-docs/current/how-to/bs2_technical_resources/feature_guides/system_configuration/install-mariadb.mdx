@@ -1,0 +1,91 @@
+# Cómo instalar BioStar 2 con MariaDB
+
+BioStar 2 es una plataforma de seguridad basada en web, abierta e integrada, que ofrece funcionalidades integrales para el control de acceso y el control de asistencia y horarios. Hay dos tipos de bases de datos que se pueden usar en BioStar 2 (MariaDB y MSSQL). Cada base de datos tiene métodos diferentes para instalar BioStar 2. Aquí explicaremos paso a paso cómo instalar BioStar 2 con MariaDB.
+
+Antes de instalar BioStar 2, consulte la Guía de instalación de BioStar 2 en [BioStar 2 Package](https://www.supremainc.com/en/support/biostar-2-package.asp) para verificar los requisitos del sistema de su computadora.
+
+**Requisitos Mínimos del Sistema**
+
+| > | Opción | Pequeña | Medio | Corporativa |
+| --- | --- | --- | --- | --- |
+| Entorno | Total Dispositivos | 1 a 50 | 51 a 100 | 101 a 1,000 |
+| Requisitos del sistema (servidor) | OS | > | > | Windows 10, Windows 11, Windows Server 2016, Windows Server 2019, Windows Server 2022<br/>- No se admiten entornos virtuales de Windows en Mac Boot Camp. |
+| ^ | Base de datos | > | > | MariaDB 11.4.4, MS SQL Server 2012 SP3, MS SQL Server 2014 SP2, MS SQL Server 2016 SP1, MS SQL Server 2017, MS SQL Server 2019, MS SQL Server 2022<br/>- Se admite TLS 1.2 para la comunicación segura de MS SQL.<br/>- Para entornos empresariales, se recomienda instalar una base de datos de MS SQL.<br/>- MariaDB 11.4.4 no es compatible con el sistema operativo Windows Server 2012, por lo que BioStar 2 no se puede actualizar a la versión 2.9.10 o posterior. |
+| ^ | CPU | Dual Core de 2 GHz | Quad Core de 4 GHz | 16 núcleos de 4 GHz |
+| ^ | RAM | 8 GB | 16 GB | 32 GB |
+| ^ | SSD | 512 GB | 1 TB | 1 TB |
+| Requisitos del sistema (cliente) | CPU | 1 GHz | 1 GHz | 1 GHz |
+| ^ | RAM | 4 GB | 4 GB | 4 GB |
+| ^ | Navegador web | > | > | Google Chrome versión 100 o posterior |
+
+## Instalación de BioStar 2
+
+1. Descargue el archivo de instalación más reciente de BioStar 2 en BioStar 2 Package. Puede elegir la instalación (x64) o (x86) según los requisitos del sistema de su equipo.
+
+2. Después de descargar el archivo de instalación de BioStar 2, haga clic con el botón derecho y seleccione **Extraer todo...**.
+
+3. Haga clic con el botón derecho en BioStar 2 Setup y ejecútelo como administrador.
+
+4. Seleccione el idioma de instalación.
+
+5. Después de leer detenidamente el acuerdo de licencia, seleccione **I accept the agreement** y haga clic en **Next** para continuar.
+
+   <Image src='/img/how-to/mariadb_installation_2.png' width='500' alone />
+
+6. La primera cuenta que se usará para iniciar sesión en BioStar 2 será la de admin. Personalice la contraseña de admin según los requisitos de contraseña que se muestran en el instalador. Tenga en cuenta que es difícil recuperar la contraseña de admin, así que asegúrese de no olvidarla una vez que la haya establecido. Haga clic en **Next** para continuar.
+
+   <Image src='/img/how-to/mariadb_installation_3.png' width='500' alone />
+
+7. Elija **Express installation** como el tipo de instalación de la base de datos.
+
+   <Image src='/img/how-to/mariadb_installation_4.png' width='500' alone />
+
+8. Establezca la contraseña para la cuenta root de MariaDB. El procedimiento es muy similar a la configuración de la contraseña de administrador.
+
+9. Seleccione la ubicación de destino para la instalación.
+
+10. Seleccione la carpeta para el directorio de almacenamiento de la clave de cifrado. La clave de cifrado es fundamental para operar BioStar 2; no modifique ni la ubicación del archivo ni el archivo en sí una vez que haya establecido la ubicación. Haga clic en **Next** para continuar.
+
+    <Image src='/img/how-to/mariadb_installation_5.png' width='500' alone />
+
+11. Lea la sección Responsibility for protecting personal information.
+
+    <Image src='/img/how-to/mariadb_installation_6.png' width='500' alone />
+
+12. Aquí puede personalizar la configuración del puerto. Cambie la configuración del puerto predeterminado si ese puerto ya está en uso.
+
+    <Image src='/img/how-to/mariadb_installation_7.png' width='500' alone />
+
+13. Seleccione los componentes que se instalarán en BioStar 2. Elija el USB Device Agent si se requiere la instalación del Lector de huellas digitales USB (BioMini Plus 2) o del Lector de tarjetas USB (DE620). Si instala el USB Device Agent, deberá reiniciar la computadora para completar el proceso de instalación.
+
+    <Image src='/img/how-to/mariadb_installation_8.png' width='500' alone />
+
+    1. Si BioMini Plus 2 está conectado actualmente a su PC, retírelo del puerto USB antes de la instalación.
+
+    2. Instale el certificado para el Thumbprint.
+
+    3. Instale Suprema Fingerprint Scanner Driver y el InstallDriver para el USB Card Reader(DE620).
+
+14. Una vez completado el proceso de instalación, abra BioStar 2 Settings para confirmar el estado del sistema. Verifique Service Status y HTTPS Port.
+
+    <Image src='/img/how-to/mariadb_installation_9.png' width='500' alone />
+
+## Cómo instalar un certificado para BioStar 2
+
+Si intenta abrir BioStar 2 justo después de la instalación, verá el siguiente mensaje de error de privacidad. Actualmente, no hay ningún certificado instalado en BioStar 2. Por ello, el protocolo web muestra **No es seguro**. Consulte [Cómo configurar el protocolo HTTP o HTTPS](http-https-protocol) para ver los pasos para instalar el certificado de BioStar 2. Luego, se mostrará como **La conexión es segura**.
+
+<Image src='/img/how-to/mariadb_installation_10.png' width='300' alone />
+
+<Image src='/img/how-to/mariadb_installation_11.png' width='300' alone />
+
+:::info
+
+Para obtener la mejor experiencia en BioStar 2, use Google Chrome como navegador para acceder a BioStar 2.
+
+:::
+
+## Demostración en video
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/how_to_install_biostar_2_with_maria_db.mp4" type="video/mp4" />
+</video>

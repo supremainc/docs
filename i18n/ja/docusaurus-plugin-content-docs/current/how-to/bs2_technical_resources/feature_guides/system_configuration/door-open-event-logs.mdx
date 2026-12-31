@@ -1,0 +1,55 @@
+# ドア開放関連イベントログの改善事項
+
+:::info
+
+以前のバージョンのBioStar 2では、監視メニューの<Cmd sid='audit.menu.event_log' product='2' />と<Cmd sid='monitoring.realTimeEvent' product='2' />の両方で、ドア開放ログが<Cmd sid='eventType.20480' product='2' />のみに制限されていました。
+
+:::
+
+<Image src='/img/how-to/improved_door_open_logs_1.png' width='1000' alone />
+
+BioStar 2 バージョン2.9.0で新たに追加されたドア開放ログは次のとおりです。
+
+:::info
+
+* 退室ボタンによるドア開放要求
+
+* 管理者によるドア開放要求
+
+* 退室ボタンによるドア開放要求（リレー動作なし）
+
+:::
+
+BioStar 2 バージョン2.9.0では、ドア開放ログをより詳細に提供します。詳細なドア開放ログは、監視メニューのイベントログとリアルタイムログの両方で確認できます。また、これらの詳細なドア開放ログは、作業条件および動作、画像ログにも追加できます。
+
+* <Cmd sid='common.device' product='2' /> → <Cmd sid='device.info.triggerNAction' product='2' />
+
+  <Image src='/img/how-to/improved_door_open_logs_2.png' width='1000' alone />
+
+* **デバイス画像ログ**
+
+  <Image src='/img/how-to/improved_door_open_logs_3.png' width='1000' alone />
+
+新たに追加されたログは、監視メニューの<Cmd sid='audit.menu.event_log' product='2' />と<Cmd sid='monitoring.realTimeEvent' product='2' />の両方で確認できます。
+
+* 退室ボタンによるドア開放要求
+
+* 管理者によるドア開放要求
+
+  * 管理者がBioStar 2のドア状態メニューで［開放］ボタンをクリックすると、ドア開放時間はドア開放時間設定と同じ値が使用されます。
+
+:::info
+
+例：管理者が［監視 → ドア状態］メニューを使用してドアを開放する場合
+
+:::
+
+<Image src='/img/how-to/apbdoorsensor_04.png' width='1000' alone />
+
+BioStar 2 バージョン2.9.0（新たに追加されたログに **管理者手動開放要求** が表示される）
+
+<Image src='/img/how-to/door_open_log_image_5.png' width='1000' alone />
+
+* <Cmd sid='eventType.18945' product='2' />
+
+  * リレーを動作させない退室ボタンに該当します。

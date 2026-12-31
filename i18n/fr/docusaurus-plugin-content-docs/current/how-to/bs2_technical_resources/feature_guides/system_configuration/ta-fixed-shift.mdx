@@ -1,0 +1,143 @@
+# Comment créer des paramètres de T&A pour des organisations à poste fixe
+
+Un poste fixe est un poste où l’employé travaille un nombre d’heures défini selon un planning précis.
+
+:::note
+
+**Exemple de planification des employés : entreprise A**
+
+* <Cmd sid='shift.dayStartTime' product='2' />: 05:00
+
+* <Cmd sid='timeCard.workTime' product='2' /> : du lundi au vendredi, de 08:00 à 17:00.
+
+* <Cmd sid='rule.overtime' product='2' /> : de 17:00 à 23:59 (le temps de travail sera le temps de travail normal multiplié par 2).
+
+* **Pause déjeuner** : de 12:00 à 13:00 (Déduit automatiquement une (1) heure du temps de travail).
+
+* <Cmd sid='shift.breakTime' product='2' />: Les employés doivent pointer IN/OUT pour enregistrer leur temps de pause.
+
+* <Cmd sid='shift.grace' product='2' /> : les employés disposent d’une tolérance de 15 minutes lors du pointage à l’entrée et à la sortie.
+
+* <Cmd sid='shift.rounding' product='2' /> : Tous les temps de travail sont arrondis à 1 min.
+
+* <Cmd sid='reportHeader.punchType' product='2' /> : Le temps de travail sera calculé sur la base du premier et du dernier pointage.
+
+:::
+
+## Exemple de planification des employés : entreprise A
+
+1. Accédez à <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → **Pay code** et créez un code de paie.
+
+   :::info
+
+   Le terme **Pay Code** a été remplacé par <Cmd sid='tab.payCode' product='2' /> dans les versions récentes de BioStar 2. 
+
+   :::
+
+   Avant de commencer à concevoir un planning pour cet horaire de travail, nous devons vérifier quels types de codes de paie créer. Les codes de paie sont utilisés dans la gestion des présences et la gestion des heures supplémentaires pour préciser à quel taux le temps de travail des employés doit être calculé selon les différentes catégories de temps travaillé. Si vous définissez le taux horaire sur 2, BioStar doublera le temps de travail ; si vous définissez le taux horaire sur 3, le temps de travail sera le temps de travail normal multiplié par 3.
+
+   Pour l’entreprise A, l’administrateur doit créer et attribuer les codes de paie suivants ;
+
+   | Nom du code de temps | Type de code de temps | Taux Horaire | Couleur | Option |
+   | --- | --- | --- | --- | --- |
+   | Normal | Gestion des présences | 1 | Rouge | \- |
+   | Heures supplémentaires doubles | Heures Supplémentaires | 2 | Jaune | \- |
+   | Congé maladie | Gestion des congés | 1 | \- | Travaillé |
+
+   <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_1.png' width='1000' alone />
+
+   :::info
+
+   Il existe deux options pour la gestion des congés : Worked et Not Worked.
+
+   * Le congé Worked correspond à une absence que les employés peuvent utiliser sans perdre de temps de travail. 
+
+   * Non travaillé correspond à une période d’absence que les employés peuvent utiliser, tout en réduisant leur temps de travail. 
+
+   :::
+
+2. Accédez à <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.shift' product='2' /> et créez un shift.
+
+   :::info
+
+   Les types de shift servent à distinguer si le temps de travail est fixe ou si les employés sont autorisés à modifier les heures de début et de fin de la journée de travail.
+
+   :::
+
+3. Définissez le type sur <Cmd sid='shift.type.fixed' product='2' />, l’heure de début de journée sur **05:00** et activez l’option <Cmd sid='rule.firstInLastOut' product='2' />.
+
+   <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_2.jpg' width='800' alone />
+
+   :::info
+
+   * L’entreprise A a des modalités de travail traditionnelles, avec un horaire fixe de 8am à 5pm.
+
+   * Le cycle quotidien de 24 heures du planning démarre à partir de cette heure de début de journée.
+
+   * Le premier et le dernier événement de la journée seront considérés comme <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' /> et <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' />. Cette option est utile pour les appareils dépourvus de touches T&A.
+
+   :::
+
+4. Accédez à <Cmd sid='shift.timeSegment' product='2' /> et cliquez sur <Cmd sid='common.add' product='2' /> pour ajouter un horaire de travail.
+
+5. Sélectionnez un code de paie <Cmd sid='report.regular' product='2' /> dans une liste déroulante et définissez <Cmd sid='shift.startTime' product='2' /> sur 08:00 et <Cmd sid='shift.endTime' product='2' /> sur 17:00. Définissez **Min Duration** sur 04:00 et <Cmd sid='shift.mealDeduction' product='2' /> sur 01:00.
+
+   <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_3.jpg' width='1000' alone />
+
+   :::info
+
+   * Cliquez sur le bouton **Select** pour afficher la liste des codes de paie pouvant être attribués à l’horaire de travail. BioStar 2 vous permet de sélectionner un seul type de code de paie <Cmd sid='payCode.countAsAttendance' product='2' /> par poste. 
+
+   * La tolérance permet à l’employé d’être en retard de 15 minutes tout en étant tout de même crédité comme ayant travaillé le poste complet.
+
+   * Lorsque les employés n’atteignent pas la durée minimale, leur résultat de présence sera <Cmd sid='TA_EXCEPTION_2' product='2' />.
+
+   * La durée minimale du repas est de 1 heure (60 minutes), automatiquement déduite du temps de travail total, que l’heure complète d’1 heure (60 minutes) soit prise ou non.
+
+   :::
+
+6. Accédez à <Cmd sid='shift.timeSegment' product='2' /> et cliquez sur <Cmd sid='common.add' product='2' /> pour ajouter un horaire de travail.
+
+7. Sélectionnez un code de paie **Overtime double** dans une liste déroulante et définissez <Cmd sid='shift.startTime' product='2' /> sur 17:00 et <Cmd sid='shift.endTime' product='2' /> sur 23:59.
+
+   <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_4.jpg' width='1000' alone />
+
+8. Accédez à <Cmd sid='shift.rounding' product='2' /> et définissez l’unité du shift (min) sur **1**.
+
+   * L’arrondi signifie que le temps de travail est arrondi à des intervalles de minutes spécifiques. Nous recommandons vivement d’utiliser une unité correspondant à une fraction régulière d’une heure, comme ½ heure (30 minutes) ou ¼ heure (15 minutes).
+
+   * Le point d’arrondi définit le seuil à partir duquel l’arrondi se fait à la hausse plutôt qu’à la baisse.
+
+9. Accédez à <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.scheduleTemplate' product='2' /> et définissez le type sur <Cmd sid='scheduleTemplate.type.weekly' product='2' />.
+
+   * Le modèle de planning vous permet d’attribuer un cycle de planning permanent.
+
+   * <Cmd sid='scheduleTemplate.type.daily' product='2' /> : À utiliser pour attribuer un planning pour un nombre de jours déterminé (maximum 31 jours).
+
+10. Faites glisser le planning jusqu’au lundi, puis cliquez sur le bouton <Cmd sid='scheduleTemplate.copyAll' product='2' /> pour copier les plannings. Supprimez le planning du samedi et du dimanche.
+
+    <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_5.png' width='1000' alone />
+
+11. Accédez à <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='ta.schedule' product='2' /> et créez un nouvel horaire.
+
+12. Sélectionnez un <Cmd sid='tab.scheduleTemplate' product='2' /> dans une liste déroulante, puis cliquez sur la date du calendrier à laquelle vous souhaitez que le changement d’horaire commence et se termine. L’horaire prendra effet à partir de la date sélectionnée.
+
+13. Assignez des employés à l’horaire. Assignez les utilisateurs individuellement ou par groupe d’utilisateurs.
+
+    <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_6.png' width='1000' alone />
+
+    :::info
+
+    * Les jours fériés doivent être créés depuis <Cmd sid='setting.setting' product='2' /> → <Cmd sid='schedule.schedule' product='2' /> → <Cmd sid='schedule.holiday' product='2' />. Tous les jours fériés créés ici seront automatiquement synchronisés avec Time Attendance.
+
+    * L’employé restera dans le cycle de l’horaire jusqu’à ce que vous modifiiez ou supprimiez l’horaire.
+
+    :::
+
+14. Accédez à **Time Attendance setting** et configurez les appareils T&A.
+
+    * BioStar 2 ne synchronisera que les journaux d'événements des appareils sélectionnés.
+
+    * Reportez-vous à [Comment configurer un appareil T&A](ta-device-settings) pour configurer les touches T&A de l'appareil.
+
+    <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_7.png' width='1000' alone />

@@ -1,0 +1,29 @@
+# Ingresar y modificar el PIN al usar la importación de usuarios por CSV
+
+**Productos y versiones afectados**
+
+* **BioStar 2**: BioStar v2.8.14 o superior
+
+En BioStar 2.8.14, mejoramos la función de importación de CSV para permitir el ingreso y la modificación de credenciales de PIN.
+
+:::caution
+
+Los datos de PIN registrados NO se pueden exportar a un archivo CSV.
+
+:::
+
+1. Agregue la columna 'pin' al archivo CSV que se importará.
+
+   Puede usar 'PIN', 'pin' o cualquier otro nombre de columna para esto.
+
+   <Image src='/img/how-to/2.8.14-1.png' width='700' alone />
+
+2. Ingrese el PIN del usuario en la columna 'pin' y guarde el archivo.
+
+   <Image src='/img/how-to/2.8.14-2.png' width='900' alone />
+
+3. Importe en BioStar 2 el archivo CSV al que se le agregaron códigos PIN.
+
+   La columna 'pin' estará al final de la lista de columnas de importación de CSV.
+
+   <Image src='/img/how-to/2.8.14-3.png' width='400' alone />

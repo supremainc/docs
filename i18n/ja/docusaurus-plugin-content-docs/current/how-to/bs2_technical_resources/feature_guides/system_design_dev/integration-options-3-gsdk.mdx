@@ -1,0 +1,117 @@
+# 利用可能な連携オプション 3: G-SDK
+
+BioStar 2 SW APIやBioStar 2 Device SDKを使用する連携方式に加え、デバイス管理、ユーザー管理、ログ管理のための新しい連携オプションとして、最近G-SDKがリリースされました。
+
+## G-SDKとは？
+
+G-SDKは、BioStar 2デバイスと通信するための連携オプションの一つです。軽量で拡張性の高いクロスプラットフォームソリューションであり、開発スピードを向上させます。
+
+## G-SDKはどのように動作しますか？
+
+<Image src='/img/how-to/gsdk_gsdkarchitecture.png' width='600' className='none' alone />
+
+*図 1。 G-SDKアーキテクチャ*
+
+G-SDKは、gRPCサーバーであるDevice GatewayとgRPCクライアントライブラリで構成されます。
+
+G-SDKはgRPC（gRPC Remote Procedure Calls、2015年にGoogleが最初に開発したオープンソースのリモートプロシージャコール（RPC）システム）ベースであるため、Java、C#、Python、Node.js、Goなど、さまざまなプログラミング言語をサポートします。
+
+**多言語対応**
+
+* 言語中立なIDL
+
+* ネイティブクライアントライブラリ
+
+BioStar 2デバイスと通信する**Device Gateway**は、サーバーまたはクラウドで実行できます。**コアモジュール**はBioStar 2プロトコルを使用し、Go言語で作成されています。
+
+<Image src='/img/how-to/gsdk_structure.png' width='600' className='none' alone />
+
+*図 2。 Device Gateway構造*
+
+## BioStar 2 Device SDKと何が違いますか？
+
+従来のBioStar 2 Device SDKは、C++ライブラリとC#を提供します。 G-SDKは、以下の要件を満たしたいユーザーに柔軟な開発環境を提供するためにリリースされました。
+
+BioStar 2 Device SDKとG-SDKを簡単に比較してみましょう。
+
+<Image src='/img/how-to/gsdk_comparison.png' width='1000' className='none' alone />
+
+*図 3。 BioStar 2 Device SDKとG-SDKの比較*
+
+Device SDKと比較したG-SDKの最大の利点の一つは、さまざまな言語をサポートしていることです。ここ数年、Device SDKユーザーは、サンプルコードとして提供されるC++やC#以外の開発言語を使用することに困難を感じていました。
+
+BioStar 2 Device SDKはC++ライブラリで通信するため、C++言語を使用するか、ライブラリ内のすべてのAPIと構造体を別の言語へマーシャリングする必要があります。現在、BioStar 2 Device SDKはC#のマーシャリングサンプルのみを提供しています。
+
+これは、設計上BioStar 2 Device SDKが抱える限界です。
+
+<Image src='/img/how-to/gsdk_devicesdkstructure.png' width='1000' className='none' alone />
+
+*図 4。 BioStar 2 Device SDK アーキテクチャ*
+
+### G-SDKはどのようにしてこれほど多くの言語をサポートしているのですか？
+
+G-SDKがgRPCをベースとしているためです。 gRPCはGoogleが開発した、複数言語に対応するオープンなRPCフレームワークです。
+
+基本的に、BioStar 2デバイスと通信するのはDevice Gatewayです。クライアントアプリケーションは、gRPCクライアントライブラリを使用してDevice Gatewayに接続できます。
+
+<Image src='/img/how-to/gsdk_gsdkstructure.png' width='1000' className='none' alone />
+
+*図 5。 G-SDK アーキテクチャ*
+
+## 今後追加される機能は何ですか？
+
+1. **Master Gateway**
+
+   G-SDKは、単一のDevice Gatewayで最大1,000台のデバイス接続をサポートします。
+
+   現在、最大100,000台のデバイス接続をサポートするMaster Gatewayを開発しています。
+
+   Master Gatewayを使用すると、複数のDevice Gatewayを管理でき、クラウドサーバーへデプロイしたり、モバイルから直接アクセスしたりすることもできます。
+
+   <Image src='/img/how-to/gsdk_mastergateway.png' width='800' className='none' alone />
+
+   *図 6。 Device GatewayとMaster Gatewayの比較*
+
+2. **Advanced AC API**
+
+   G-SDKは、ゾーン、Wiegand、RS485などの高度な入退室管理機能はサポートせず、簡単な設定と機能のみをサポートします。
+
+   今後、G-SDKはBioStar 2 Device SDKでサポートされているすべてのAPIをサポートする予定です：ゾーン、Wiegand、RS485など
+
+3. **追加言語対応サンプル**
+
+   G-SDKはC#、Java、Python、Go、Nodeのサンプルを提供します。また、Android、iOS、Rubyのサンプルもサポートする予定です。
+
+## G-SDKの概要
+
+* **対応OS**
+
+   Windows、x86/Arm Linux、Mac OS
+
+* **推奨要件**
+
+   2.0GHz CPU、4GB（32ビット）または8GB（64ビット）RAM
+
+* **最小要件**
+
+   1.0GHz CPU、1GB（32ビット）または2GB（64ビット）RAM
+
+* **最大デバイス数**
+
+   最大1,000台
+
+* **対応言語**
+
+   C++, Java, Python, Go, Ruby, C#, Node.js, Android Java, Objective-C, PHP, Web
+
+* **対応API**
+
+   ゾーン、Wiegand、RS485などの高度な機能を除く、基本的な入退室管理API（入退室管理、ユーザー管理、イベントログなど）をサポートします。
+
+* **対応デバイス**
+
+   すべてのBioStar 2デバイス
+
+* **ダウンロードおよびマニュアル**
+
+   Supremaの営業担当者または技術サポートチームにお問い合わせください。

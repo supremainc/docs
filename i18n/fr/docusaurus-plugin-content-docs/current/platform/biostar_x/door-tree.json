@@ -1,0 +1,59 @@
+[
+  {
+    "name": "Tous les groupes de portes",
+    "children": [
+      {
+        "name": "Groupe de portes A",
+        "type": "door-group",
+        "children": [
+          {
+            "name": "Porte",
+            "type": "door-device",
+            "children": [
+              {
+                "name": "Caméra",
+                "type": "door-camera"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Tous les groupes d’ascenseurs",
+    "type": "ascenseur",
+    "children": [
+      {
+        "name": "Groupe d’ascenseurs B",
+        "type": "elevator-group",
+        "children": [
+          {
+            "name": "Ascenseur 1",
+            "type": "elevator-device",
+            "children": [
+              {
+                "name": "Ascenseur 1 - 1er étage",
+                "type": "elevator-floor"
+              },
+              {
+                "name": "Ascenseur 1 - 2e étage",
+                "type": "elevator-floor"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Tous les AC avancés",
+    "type": "access-control",
+    "children": [
+      {
+        "name": "Paramètres de contrôle d’accès",
+        "type": "access-zone"
+      }
+    ]
+  }
+]

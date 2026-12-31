@@ -1,0 +1,39 @@
+# 인증 모드별 Wiegand 출력 이해하기
+
+Suprema 장치는 그 자체로 출입 통제 장치로 사용할 수 있지만, 지문이나 얼굴 인증을 제공하는 지능형 리더로서 Wiegand를 통해 타사 출입 컨트롤러에 연결해야 할 때도 있습니다. 이때는 인증에 성공한 후 Wiegand 신호를 내보내야 합니다. BioStar 2에서는 사용자가 보유하고 사용한 크리덴셜에 따라 특정 Wiegand 값을 내보내도록 설계되었습니다.
+
+## 동작 방식
+
+인증에 성공했을 때 Wiegand 신호를 내보내도록 장치를 설정하면 인증에 사용한 크리덴셜에 따라 동작 방식이 달라집니다.
+
+### 카드 인증
+
+BioStar 2에서는 사용자 한 명에게 카드를 최대 8장까지 할당할 수 있습니다.
+
+<Image src='/img/how-to/wieg1.png' width='600' alone />
+
+Wiegand 신호를 내보내도록 장치를 설정했을 때 카드를 사용하면 동작이 간단합니다. 장치가 해석한 카드 데이터를 내보냅니다. 예를 들어 ID가 '1512-368214'인 HID Corporate 1000 카드로 인증하면 카드 데이터가 HID Corporate 1000 형식으로 Wiegand를 통해 전송됩니다.
+
+<Image src='/img/how-to/wieg2.png' width='600' alone />
+
+### 지문/얼굴 인증
+
+앞서 설명한 것처럼 카드 인증은 사용한 카드에 따라 카드 데이터를 전송합니다.
+
+지문이나 얼굴로 인증하면 어떻게 될까요? 여전히 카드 ID를 전송합니다. 단, 이때는 사용자에게 등록된 첫 번째 카드 ID를 전송합니다.
+
+카드가 8장인 사용자가 지문/얼굴로 인증하면 가장 먼저 등록된 카드 ID가 Wiegand를 통해 전송됩니다. 예를 들어 사용자가 지문/얼굴로 인증하면 카드 데이터 56-41252가 26-bit SIA Standard 형식으로 Wiegand를 통해 전송됩니다.
+
+<Image src='/img/how-to/wieg3.png' width='600' alone />
+
+### 카드 없이 지문/얼굴로 Wiegand 신호 보내기
+
+사용자가 카드를 사용하지 않지만 Wiegand를 통해 특정 값을 내보내야 할 때가 있습니다. 이때는 사용자에게 카드 ID를 직접 등록해야 합니다.
+
+1. <Cmd sid='common.registrationOption' product='2' />을 <Cmd sid='common.enterManually' product='2' />으로 설정해 카드를 등록하세요.
+
+   <Image src='/img/how-to/wieg4.png' width='600' alone />
+
+1. <Cmd sid='common.useUserId' product='2' /> 버튼을 클릭하면 사용자 ID를 카드 ID로 간편하게 사용할 수도 있습니다.
+
+   <Image src='/img/how-to/wieg5.png' width='600' alone />

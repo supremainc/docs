@@ -1,0 +1,166 @@
+---
+id: settings-adding-devices
+title: Enregistrer un périphérique
+description: Découvrez comment enregistrer un périphérique dans BioStar X.
+keywords:
+  - Equipement
+  - Ajouter un périphérique
+---
+
+Découvrez comment enregistrer un périphérique dans **BioStar X**. Lorsque vous enregistrez un périphérique, vous pouvez surveiller et gérer son état dans **BioStar X**. Assurez-vous que le périphérique est correctement connecté avant de le rechercher. Lorsque vous ajoutez plusieurs périphériques à la fois, il est utile de connaître à l’avance l’emplacement, l’ID et l’adresse IP de chaque périphérique.
+
+:::info
+
+* Lorsque vous enregistrez un nouvel appareil, BioStar X remplace la clé de l’appareil par la clé de chiffrement des données du serveur. Toutes les données utilisateur de l’appareil sont supprimées lors de la conversion de la clé.
+
+* Pour supprimer tous les paramètres et informations utilisateur stockés sur l’appareil et les envoyer à nouveau, cliquez sur <Cmd sid='device.sync_all' product='2' />. Pour trouver l’option <Cmd sid='device.sync_all' product='2' />, sélectionnez un appareil dans la liste des appareils, puis cliquez sur <IcMoreW />.
+
+* Pour enregistrer tous les périphériques du groupe <Cmd sid='menu.device.waitingDevice' product='2' />, cliquez avec le bouton droit sur le nom du groupe, puis cliquez sur <Cmd sid='device.menu.addAllWaitingDevices' product='2' />. Pour enregistrer les appareils individuellement, cliquez avec le bouton droit sur le nom de l’appareil, puis cliquez sur <Cmd sid='device.menu.addWaitingDevice' product='2' />.
+
+* Si le type d’ID utilisateur est défini différemment dans **BioStar X** et sur l’appareil, modifiez les paramètres de l’appareil pour qu’ils correspondent aux paramètres d’ID utilisateur dans **BioStar X**.
+
+* Si le type d’ID utilisateur dans **BioStar X** est défini sur alphanumérique, certains appareils peuvent être indisponibles ou soumis à des restrictions. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-server-server#userid-type' />.
+
+* Pour enregistrer un appareil et configurer ses informations, consultez <DocLink docId='platform/biostar_x/settings-device-details' />.
+
+* Jusqu’à 1 000 appareils peuvent se connecter via Ethernet (TCP/IP).
+
+* Vous avez besoin d’une licence **Device Manager** ou supérieure pour enregistrer des appareils. Pour plus d'informations sur la politique de licence, consultez <DocLink docId='platform/biostar_x/licensing' />.
+
+:::
+
+## Avant de commencer {/* #before-start */}
+
+Vérifiez les points suivants avant d’enregistrer un appareil.
+
+* Définissez les niveaux d’accès, les groupes d’accès et les niveaux d’étage pour le contrôle d’accès. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-access-control' />.
+
+* Créez un groupe pour gérer efficacement les périphériques. Pour en savoir plus, consultez <DocLink docId='platform/biostar_x/settings-manage-device-group' />.
+
+## Enregistrer rapidement un appareil {/* #quickadd-device */}
+
+Vous pouvez rechercher et enregistrer automatiquement des appareils sur le même réseau que **BioStar X**.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+3. Cliquez sur <Cmd sid='device.searchDevice' product='2' /> dans la liste des périphériques.
+
+   <Image src='/img/biostarx-setting-device-search-device.png' />
+
+4. Lorsque la fenêtre <Cmd sid='device.searchDevice' product='2' /> s’affiche, elle présente une liste de tous les appareils disponibles pour l’enregistrement. Si l’appareil ne figure pas dans la liste, cliquez sur <Cmd sid='button.search' product='2' /> dans le coin supérieur droit.
+
+   <Image src='/img/biostarx-setting-add-device.png' />
+
+5. Sélectionnez les appareils à enregistrer dans la liste des appareils, ou désélectionnez ceux à ne pas enregistrer.
+
+6. Pour modifier le nom d’un appareil à enregistrer, dans la colonne <Cmd sid='device.info.name' product='2' />, cliquez sur <IcEdit />, puis effectuez la modification.
+
+   <Image src='/img/biostarx-setting-add-device-rename.png' />
+
+7. Pour définir le groupe d’un appareil à enregistrer, sélectionnez-le dans la colonne <Cmd sid='device.info.group' product='2' />.
+
+   <Image src='/img/biostarx-setting-add-device-group.png' />
+
+8. Une fois tous les paramètres définis pour les appareils sélectionnés, cliquez sur <Cmd sid='button.add' product='2' />.
+
+Les appareils ajoutés apparaissent dans la liste des appareils. Sélectionnez l’appareil ajouté, puis cliquez sur <Cmd sid='button.syncDevice' product='2' />.
+
+<Image src='/img/biostarx-setting-device-sync-device.png' />
+
+:::info
+
+Si une adresse IP de l’appareil est indisponible ou doit être modifiée, cliquez sur <Cmd sid='button.setIp' product='2' /> pour la modifier. Pour en savoir plus, consultez <DocLink inner='#setipaddress' />.
+
+:::
+
+### Définir une adresse IP {/* #setipaddress */}
+
+Vous pouvez modifier l’adresse IP de l’appareil à enregistrer. Cliquez sur <Cmd sid='button.setIp' product='2' /> dans le coin inférieur gauche de la fenêtre <Cmd sid='device.searchDevice' product='2' />. Lorsque la fenêtre <Cmd sid='button.setIp' product='2' /> s’affiche, sélectionnez, dans la liste des appareils, l’appareil dont vous souhaitez modifier l’adresse IP.
+
+<Image src='/img/biostarx-setting-device-set-ip.png' />
+
+* <Cmd sid='device.info.useDhcp' product='2' />: Activez pour que l’appareil obtienne automatiquement une adresse IP via DHCP. Si vous activez cette option, l’adresse IP peut changer à chaque connexion de l’appareil au réseau.
+
+  :::note
+
+  Pour saisir manuellement l’adresse IP, le masque de sous-réseau et la passerelle, désactivez cette option.
+
+  :::
+
+* <Cmd sid='device.info.deviceToServerConnection' product='2' /> : activez cette option pour configurer l’appareil afin qu’il se connecte au serveur **BioStar X**. Saisissez l’adresse IP et le numéro de port du serveur sur lequel **BioStar X** est installé.
+
+:::info
+
+Pour terminer tous les paramètres IP et enregistrer les modifications, cliquez sur <Cmd sid='button.apply' product='2' />. Pour annuler les modifications, cliquez sur <Cmd sid='button.cancel' product='2' />.
+
+:::
+
+### Options de recherche de périphériques {/* #devicesearchoptions */}
+
+Pour définir les options de recherche d’appareils, dans la fenêtre <Cmd sid='device.searchDevice' product='2' />, cliquez sur <IcSet /> dans le coin supérieur droit.
+
+<Image src='/img/biostarx-setting-add-device-option.png' />
+
+* <Cmd sid='device.showNewDevicesOnly' product='2' /> : activez cette option pour afficher uniquement les appareils récemment découverts dans la liste de recherche.
+
+* <Cmd sid='device.timeout' product='2' /> : définissez le délai au-delà duquel les appareils qui ne répondent pas sont exclus de la liste de recherche. Définissez ce délai en secondes ; la valeur par défaut est de 3 secondes.
+
+## Recherche avancée {/* #advancedsearch */}
+
+Vous pouvez enregistrer un appareil en saisissant son adresse IP et son numéro de port.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+3. Cliquez sur <Cmd sid='button.func.advancedSearch' product='2' /> dans la liste des périphériques.
+
+   <Image src='/img/biostarx-setting-device-adv-search-device.png' />
+
+4. Lorsque la fenêtre <Cmd sid='button.func.advancedSearch' product='2' /> s’affiche, saisissez l’adresse IP et le numéro de port de l’appareil à enregistrer.
+
+   <Image src='/img/biostarx-setting-device-advanced-search.png' />
+
+5. Cliquez sur <Cmd sid='button.search' product='2' /> pour afficher dans la liste les appareils correspondant aux critères saisis.
+
+   <Image src='/img/biostarx-setting-device-advanced-search-result.png' />
+
+6. Pour enregistrer le périphérique, cliquez sur <Cmd sid='button.add' product='2' />.
+
+Les appareils ajoutés apparaissent dans la liste des appareils. Sélectionnez l’appareil ajouté, puis cliquez sur <Cmd sid='button.syncDevice' product='2' />.
+
+## Enregistrer les périphériques en attente {/* #addingWaitingDevices */}
+
+Les appareils configurés avec l’option <Cmd sid='ui_283' product='dev' /> tentent de se connecter au serveur **BioStar X** à l’aide de l’adresse IP et du numéro de port du serveur. Les appareils connectés de cette manière ne sont pas automatiquement ajoutés à la liste des appareils actifs. Ces périphériques apparaissent dans le groupe <Cmd sid='menu.device.waitingDevice' product='2' />, et un administrateur autorisé doit les enregistrer manuellement.
+
+1. Dans l’option <Cmd sid='ui_283' product='dev' /> de l’appareil, définissez l’adresse IP et le numéro de port de **BioStar X**.
+
+2. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+3. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+4. Sélectionnez les appareils qui apparaissent dans le groupe <Cmd sid='menu.device.waitingDevice' product='2' />.
+
+   <Image src='/img/biostarx-settings-device-waiting-list.png' />
+
+5. Pour enregistrer un périphérique individuel, cliquez avec le bouton droit sur le nom du périphérique dans le groupe <Cmd sid='menu.device.waitingDevice' product='2' />.
+
+   Pour enregistrer tous les périphériques du groupe <Cmd sid='menu.device.waitingDevice' product='2' />, cliquez avec le bouton droit sur le groupe <Cmd sid='menu.device.waitingDevice' product='2' />.
+
+   <Image src='/img/biostarx-settings-device-waiting-list-add.png' />
+
+6. Dans le menu contextuel, cliquez sur <Cmd sid='device.menu.addWaitingDevice' product='2' />(périphérique individuel) ou <Cmd sid='device.menu.addAllWaitingDevices' product='2' />(tous les périphériques).
+
+Lorsqu’un appareil du groupe <Cmd sid='menu.device.waitingDevice' product='2' /> est enregistré, il est déplacé vers la liste <Cmd sid='menu.device.allDeviceGroups' product='2' />.
+
+:::info
+
+* Configurez l’option <Cmd sid='ui_283' product='dev' /> de l’appareil dans <Cmd sid='ui_193' product='dev' /> → <Cmd sid='ui_344' product='dev' /> → <Cmd sid='ui_180' product='dev' />. Les chemins de menu peuvent varier selon le périphérique.
+
+* Sinon, dans **BioStar X**, configurez-la dans <Cmd sid='button.setIp' product='2' /> → <Cmd sid='device.info.deviceToServerConnection' product='2' /> (<DocLink inner='#setipaddress' />).
+
+* Les appareils du groupe <Cmd sid='menu.device.waitingDevice' product='2' /> ne sont pas synchronisés. Les données utilisateur, les niveaux d’accès, les groupes d’accès et les paramètres de l’appareil ne sont pas envoyés à l’appareil tant que vous ne l’avez pas enregistré et que la synchronisation de l’appareil n’a pas été exécutée.
+
+:::

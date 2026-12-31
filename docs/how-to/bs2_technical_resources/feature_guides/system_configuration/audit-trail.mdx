@@ -1,0 +1,79 @@
+# 감사 추적 사용 방법
+
+감사 추적은 BioStar 2 버전 2.5.0의 새로운 기능 중 하나입니다. 이 기능을 사용하면 시스템 관리자가 BioStar 2에서 수행된 모든 작업을 확인할 수 있습니다. 관리자 수준의 사용자는 이 기능으로 BioStar 2에 로그인한 시스템 관리자가 생성, 수정, 삭제한 특정 데이터를 확인할 수 있습니다.
+
+:::note
+
+**편집 전에 저장된 정보는 표시되지 않습니다:**
+
+감사 추적은 어떤 항목이 편집되었는지 보여 주지만, 변경 전의 원래 값은 보여 주지 않습니다.
+
+예를 들어 사용자의 이메일 주소를 변경하면 로그의 수정 항목 열에 Email이 기록됩니다. 하지만 원래 `ethan@gmail.com`이 `james@gmail.com`으로 변경되었다는 식의 이메일 주소 정보는 표시하지 **않**습니다.
+
+:::
+
+## 감사 추적은 어디에서 볼 수 있나요?
+
+<Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.auditTrail' product='2' />으로 이동하면 감사 추적 메뉴를 볼 수 있습니다.
+
+<Image src='/img/how-to/2x_sc_audit_1.png' width='1000' alone />
+
+## 주요 필터 상세 정보
+
+* <Cmd sid='common.datetime' product='2' />
+
+   최근 1개월 또는 3개월을 클릭해 감사 추적 기록을 쉽게 확인할 수 있습니다.
+
+   <Image src='/img/how-to/2x_sc_audit_2.png' width='1000' alone />
+
+   <Cmd sid='common.datetime' product='2' /> 필터에서 확인할 특정 기간을 설정할 수도 있습니다.
+
+   <Image src='/img/how-to/2x_sc_audit_3.png' width='1000' alone />
+
+* <Cmd sid='common.user' product='2' />
+
+   사용자 이름이나 사용자 ID로 사용자를 검색할 수 있습니다. 사용자 정보를 입력한 뒤 **Enter** 키를 누르세요. 그러면 항목 목록을 볼 수 있습니다.
+
+* **오퍼레이터 레벨**
+
+   감사 추적에 표시된 오퍼레이터 레벨을 검색할 수 있습니다. 오퍼레이터 레벨 정보를 입력한 뒤 **Enter** 키를 누르세요. 그러면 항목 목록을 볼 수 있습니다.
+
+* <Cmd sid='common.ip' product='2' />
+
+   IP를 검색할 수 있습니다. IP 정보를 입력한 뒤 **Enter** 키를 누르세요. 그러면 항목 목록을 볼 수 있습니다.
+
+* <Cmd sid='auditTrail.menu' product='2' />
+
+   여러 분류를 선택할 수 있습니다.
+
+* <Cmd sid='auditTrail.target' product='2' />
+
+   장치, 사용자 같은 특정 대상을 선택할 수 있습니다.
+
+* <Cmd sid='common.action' product='2' />
+
+   여러 분류를 선택할 수 있습니다.
+
+* <Cmd sid='monitoring.saveFilter' product='2' />
+
+   여러 필터를 조합해 사용자 지정 필터로 저장할 수 있습니다.
+
+   <Image src='/img/how-to/2x_sc_audit_4.png' width='1000' alone />
+
+   :::info
+
+   BioStar 2.5.0에서는 사용자 지정 필터를 하나만 만들 수 있습니다. 즉, 사용자 지정 필터를 여러 개 저장할 수 없습니다. 이 부분은 향후 BioStar 버전에서 개선될 예정입니다. 
+
+   :::
+
+* <Cmd sid='button.downloadToCsv' product='2' />
+
+   `*.csv` 파일로 내보낼 수 있습니다.
+
+   <Image src='/img/how-to/2x_sc_audit_5.png' width='1000' alone />
+
+* <Cmd sid='menu.columnSetting' product='2' />
+
+   열 목록에서 표시할 열을 선택할 수 있습니다.
+
+   <Image src='/img/how-to/2x_sc_audit_6.png' width='1000' alone />

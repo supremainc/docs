@@ -1,0 +1,125 @@
+# Comment utiliser la surveillance
+
+Dans la surveillance, six types de sous-surveillance différents sont pris en charge afin de faciliter la détection et l’identification des événements par catégorie.
+
+## Journaux d’événements
+
+Tous les événements sont répertoriés, mais la liste ne se met pas à jour automatiquement et doit être actualisée pour afficher les nouveaux événements.
+
+:::info
+
+**Quand l’utiliser** : le journal des événements est conçu pour rechercher facilement et rapidement des événements passés spécifiques. Définissez le filtre et enregistrez-le pour faciliter les recherches et l’affichage des événements sélectionnés 
+
+:::
+
+1. Cliquez sur l’icône en forme d’entonnoir dans chaque colonne, puis cochez les types d’événements à filtrer et à rechercher.
+
+   <Image src='/img/how-to/44.png' width='1000' alone />
+
+2. La combinaison de filtres peut être enregistrée et utilisée comme option de recherche fixe.
+
+   <Image src='/img/how-to/45.png' width='1000' alone />
+
+## Journal en temps réel
+
+Met à jour et affiche les événements en temps réel. Cependant, comme l’affichage des événements est limité par pages, seuls les événements les plus récents sont conservés.
+
+:::info
+
+**Quand l’utiliser** : pour consulter les événements du système en temps réel à des fins de surveillance des événements en cours.
+
+Notez que l’actualisation du navigateur efface les données d’événements affichées. 
+
+:::
+
+<Image src='/img/how-to/46.png' width='900' alone />
+
+## Statut du périphérique
+
+Affiche l’état de l’appareil, avec les événements d’alarme associés à l’appareil et une option d’effacement.
+
+:::info
+
+**Quand l’utiliser** : vérifier l’état de l’appareil, par exemple la connexion de l’appareil et les événements d’alarme au niveau de l’appareil.
+
+**Alarme appareil** : Supervised Input, Tamper, RS485_Disconnected, System Reset 
+
+:::
+
+<Image src='/img/how-to/48.png' width='1000' alone />
+
+## État des portes
+
+Affiche l’état de la porte, avec l’état du relais et des options de contrôle de la porte.
+
+:::info
+
+**Quand l’utiliser** : vérifier l’état du relais et gérer les portes manuellement depuis le navigateur client afin d’ouvrir ou de verrouiller les portes.
+
+**Boutons de contrôle de porte**
+
+* <Cmd sid='button.lock' product='2' /> : verrouille le relais de porte et empêche l’ouverture jusqu’à ce que l’on appuie sur <Cmd sid='button.unlock' product='2' /> ou <Cmd sid='button.open' product='2' /> dans le client BioStar 2.
+
+* <Cmd sid='button.unlock' product='2' /> : déverrouille le relais de porte et empêche le verrouillage ou le retour à l’état normal jusqu’à ce que l’on appuie sur <Cmd sid='button.lock' product='2' /> ou <Cmd sid='button.open' product='2' /> dans le client BioStar 2.
+
+* <Cmd sid='button.open' product='2' /> : ouvre le relais de porte pendant la durée prédéfinie.
+
+* <Cmd sid='reportApp.doorControl.actions.clearAlarm' product='2' /> : acquitte et efface les événements d’alarme liés à la porte, tels que l’alarme d’ouverture forcée/de porte maintenue ouverte et l’APB d’une porte.
+
+* <Cmd sid='monitoring.apbpopup' product='2' /> : efface une violation d’APB d’une porte et l’état Entrée/Sortie des utilisateurs, puis rétablit l’état par défaut ; cela signifie que les utilisateurs peuvent franchir la porte quel que soit leur événement Entrée/Sortie précédent.
+
+:::
+
+<Image src='/img/how-to/49.png' width='1000' alone />
+
+## Statut des Zones
+
+Affiche l’état de la zone et ses options d’activation/désactivation d’alarme.
+
+:::info
+
+* **Quand l’utiliser** : vérifier l’état de la zone et lever les alarmes liées à la zone.
+
+* **Alarmes de zone** : Local APB, FireAlarm
+
+* Pour pouvoir utiliser **Zone**, la licence de l’édition Standard doit être activée. Et si vous actualisez la page ou passez à un autre onglet, le dernier événement est effacé du navigateur.
+
+:::
+
+1. Lorsqu’un événement de violation APB se produit, la zone affiche le dernier événement avec le nom de l’utilisateur qui enfreint une règle APB.
+
+   <Image src='/img/how-to/52.png' width='1000' alone />
+
+2. Cliquez sur la zone APB, puis cliquez sur <Cmd sid='monitoring.apbpopup' product='2' /> si vous devez réinitialiser l’état APB.
+
+   Notez que l’effacement de l’APB remet la zone à l’état par défaut, qui autorise tous les utilisateurs à entrer par la porte, quel que soit leur état précédent. Et la réinitialisation APB individuelle sera prise en charge dans une prochaine version.
+
+   <Image src='/img/how-to/51.png' width='1000' alone />
+
+## Historique des Alertes
+
+BioStar 2 prend en charge les options d’accusé de réception avec mémo, afin de recevoir les événements d’alerte sélectionnés et de saisir un mémo pour référence ultérieure.
+
+:::info
+
+**Quand l’utiliser** : consultez l’historique des alertes passées et les actions entreprises pour traiter les événements d’alarme.
+
+Pour recevoir des alertes, les événements doivent être configurés pour générer une alerte dans les paramètres globaux. 
+
+:::
+
+1. Accédez aux paramètres globaux et cliquez sur <Cmd sid='setting.preference.sound.alert' product='2' />.
+
+   <Image src='/img/how-to/53.png' width='900' alone />
+
+2. Sélectionnez les événements pour lesquels une alerte doit être générée, puis cliquez sur <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/54.png' width='1000' alone />
+
+3. Cochez la case du message d’alerte et saisissez les actions entreprises dans la section mémo.
+
+   <Image src='/img/how-to/55.png' width='400' alone />
+
+4. Accédez à <Cmd sid='common.gnb.monitoring' product='2' />, puis à <Cmd sid='monitoring.alertHistory' product='2' /> et cliquez sur l’icône mémo dans la section Statut. Vous pouvez voir le mémo saisi pour traiter cet événement.
+
+   <Image src='/img/how-to/56.png' width='1000' alone />

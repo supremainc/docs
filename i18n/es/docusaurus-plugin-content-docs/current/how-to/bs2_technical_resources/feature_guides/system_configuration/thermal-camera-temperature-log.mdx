@@ -1,0 +1,25 @@
+# Estabilización de la función de cámara térmica y cambio de la columna de temperatura para los registros de eventos y los registros en tiempo real
+
+Suprema ha mejorado algunas funciones térmicas en BioStar 2.8.8 para mejorar la comodidad del usuario.
+
+1. Al enviar notificaciones por correo electrónico en Trigger & Action para el caso de medir una temperatura superior a la de referencia, **la temperatura medida del usuario se incluye en el cuerpo del correo**.
+
+   <Image src='/img/how-to/286-1.png' width='600' alone />
+
+2. Se ha agregado un elemento llamado <Cmd sid='monitoring.thermal' product='2' /> al menú **BioStar 2 Monitoring**, por lo que es posible recopilar y ver por separado solo los registros que confirman los valores de medición de temperatura.
+
+   Este informe admite <Cmd sid='reportApp.print' product='2' /> y <Cmd sid='button.downloadToCsv' product='2' />.
+
+   <Image src='/img/how-to/286-2.png' width='1000' alone />
+
+3. Se eliminó el elemento <Cmd sid='common.temperature' product='2' /> que se admitía como configuración de columna predeterminada en el **BioStar 2 Monitoring Event Log** y <Cmd sid='monitoring.realTimeEvent' product='2' />.
+
+   Los usuarios que utilizan la función térmica de Suprema **pueden agregarla manualmente seleccionando el elemento "Temperature" en "Column Setting"**.
+
+   <Image src='/img/how-to/286-3.png' width='300' alone />
+
+## Demostración en video
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/temperature_column_for_event_logs_and_real-time_logs.mp4" type="video/mp4" />
+</video>

@@ -16,7 +16,7 @@ Vea el siguiente video para aprender a registrar y administrar puertas.
 
 ## Explorar la lista de puertas
 
-La lista de puertas muestra todas las puertas registradas en BioStar Air de un vistazo. Consulte la información clave de cada puerta, como su nombre, los dispositivos asignados, el grupo y los niveles de acceso. Haga clic en una puerta de la lista para ver los detalles y modificar los ajustes.
+La lista de puertas muestra todas las puertas registradas en BioStar Air. Vea información clave de cada puerta, como su nombre, los dispositivos asignados, el grupo y los niveles de acceso. Haga clic en una puerta de la lista para ver los detalles y modificar la configuración.
 
 Haga clic en <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_submenu" product="air" /> en la barra lateral izquierda para ver las puertas registradas.
 
@@ -34,15 +34,25 @@ La lista de puertas muestra la siguiente información.
 
 * <Cmd sid="door_product_column4" product="air" />: Nombre del grupo asignado a la puerta.
 
-* <Cmd sid='dcal.web.doors.alColumnHeader' product='air' />: El nivel de acceso que el sistema asigna a la puerta. Para obtener más información sobre la asignación de niveles de acceso, consulte <DocLink inner='#batchDoorAccessLevels' />.
+* <Cmd sid='dcal.web.doors.alColumnHeader' product='air' />: Niveles de acceso asignados a la puerta. Para obtener más información sobre la asignación de niveles de acceso, consulte <DocLink inner='#batchDoorAccessLevels' />.
 
 * <Cmd sid='door_product_column5' product='air' />: Descripción de la puerta.
 
-* <Cmd sid='door_product_column6' product='air' />: Muestra la información de la cámara asociada a la puerta. La columna <Cmd sid='door_product_column6' product='air' /> aparece solo después de habilitar la función <Cmd sid='site_setting_video_management' product='air' /> en <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> → <Cmd sid='site_setting_qr_reader_tab' product='air' />.
+* <Cmd sid='door_product_column6' product='air' />: Información de la cámara vinculada a la puerta. La columna <Cmd sid='door_product_column6' product='air' /> aparece solo después de habilitar la función <Cmd sid='site_setting_video_management' product='air' /> en <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> → <Cmd sid='site_setting_qr_reader_tab' product='air' />.
+
+:::info
+
+Para obtener más información sobre cómo integrar puertas con cámaras, consulte los siguientes documentos.
+
+* Use un dispositivo BioStar Air como puerta de enlace para integrar cámaras IP compatibles con ONVIF. Para obtener más información, consulte <DocLink docId='platform/biostar_air/ip-camera-support-and-configuration' />.
+
+* La integración con OpenEye Web Services (OWS) le permite reproducir video grabado de eventos de acceso en OpenEye. Para obtener más información, consulte <DocLink docId='platform/biostar_air/openeye-vms-integration' />.
+
+:::
 
 ### Funciones adicionales
 
-Cuando se selecciona una o más puertas en la lista, los administradores pueden gestionarlas mediante las siguientes herramientas.
+Seleccione una o más puertas en la lista para administrarlas con las siguientes funciones.
 
 * <IcAirRef width='24px' height='24px' title='Refresh' />: Actualizar la lista de puertas.
 
@@ -50,7 +60,7 @@ Cuando se selecciona una o más puertas en la lista, los administradores pueden 
 
 * <IcAirLock width='24px' height='24px' title='Set Access' />: Establecer niveles de acceso para las puertas seleccionadas. Para más información, consulte <DocLink inner='#batchDoorAccessLevels' />.
 
-* <IcAirSchedule width='24px' height='24px' title='Schedule Settings' />: Establecer un horario para los estados de apertura y bloqueo de la puerta. Para obtener más información sobre cómo gestionar los horarios de las puertas, consulte <DocLink docId='platform/biostar_air/managing-door-schedules' />.
+* <IcAirSchedule width='24px' height='24px' title='Schedule Settings' />: Establezca un horario para los estados de puerta desbloqueada y bloqueada. Para obtener más información sobre cómo gestionar los horarios de las puertas, consulte <DocLink docId='platform/biostar_air/managing-door-schedules' />.
 
 * <IcAirGroup width='24px' height='24px' title='Manage Groups' />: Agrupar las puertas seleccionadas. Para obtener más información sobre cómo gestionar los grupos de puertas, consulte <DocLink docId='platform/biostar_air/managing-door-groups' />.
 
@@ -64,7 +74,7 @@ Filtre la lista de puertas por grupo. Haga clic en la columna <Cmd sid='door_pro
 
 :::info
 
-Para restablecer los filtros aplicados, haga clic en <IcAirFilter title='Filter' /> y seleccione <Cmd sid='column_filter_modal_reset_btn' product='air' />.
+Para borrar los filtros aplicados, haga clic en <IcAirFilter title='Filter' /> y seleccione <Cmd sid='column_filter_modal_reset_btn' product='air' />.
 
 :::
 
@@ -90,7 +100,7 @@ Siga los pasos a continuación para agregar una nueva puerta en el portal BioSta
 
 4. Seleccione <Cmd sid="door_product_column2" product="air" /> y <Cmd sid="door_product_column3" product="air" />.
 
-5. Haga clic en <Cmd sid="save_btn" product="air" /> para guardar y agregar la configuración de la puerta.
+5. Haga clic en <Cmd sid="save_btn" product="air" /> para guardar la configuración y agregar la puerta.
 
 :::note
 
@@ -106,31 +116,29 @@ Siga los pasos a continuación para agregar una nueva puerta en el portal BioSta
 
 :::note
 
-Puertas que usan dispositivos primario/secundario
+**Puertas que usan dispositivos primario/secundario**
 
-* Un dispositivo primario controla la puerta (XPass 2 o CoreStation 20).
+* Un dispositivo principal (BioStation 3, BioEntry W3, X-Station 2, XPass 2 o CoreStation 20) controla la puerta. Para obtener más información sobre la configuración de dispositivos principales y secundarios, consulte <DocLink docId='platform/biostar_air/add-secondary-device-to-reader#supported-combinations' />.
 
-* Un XPass 2 configurado como primario puede asignarse a una sola puerta, sin importar cuántos dispositivos o módulos secundarios tenga asignados.
+* Un dispositivo configurado como dispositivo principal solo puede asignarse a una puerta, sin importar cuántos dispositivos o módulos secundarios se asignen.
 
-* Un XPass 2 configurado como primario puede tener hasta 31 dispositivos secundarios asignados. Puede agregar una nueva puerta cuyo relé controla un módulo Secure I/O 2 (SIO2) secundario.
+* Un dispositivo principal puede tener asignados hasta 31 dispositivos secundarios, y puede agregar una nueva puerta cuyo relé sea controlado por un Secure I/O 2 (SIO2) secundario.
 
-* No se pueden crear puertas que usen una CoreStation 20 (CS-20) junto con un módulo Secure I/O 2 (SIO2).
+* No puede crear puertas que utilicen un CoreStation 20 (CS-20) con un Secure I/O 2 (SIO2).
 
 :::
 
 ### Limitaciones de configuración de puertas
 
-Las siguientes limitaciones aplican a la configuración de puertas.
+Existen limitaciones cuando configura dispositivos de entrada y salida para las puertas. Para obtener más información, consulte <DocLink docId='platform/biostar_air/add-secondary-device-to-reader#supported-combinations' />.
 
-* 1 XPass D2 + SIO2 (relé controlado por SIO2)
-
-* 1 XPass 2 + XPass D2 (relé controlado por XPass 2)
-
-* 2 XPass D2 (relé controlado por XPass 2)
+:::info
 
 * 1 o 2 dispositivos OSDP/Wiegand (relé controlado por CS-20)
 
-* Solo se permite un SIO2 por puerta (relé para I/O): debe estar cableado al mismo XPass 2 que el XPass D2.
+* Solo se permite un SIO2 por puerta (relé para E/S)
+
+:::
 
 ## Editar puertas {/* #editingDoors */}
 
@@ -138,13 +146,13 @@ Siga estos pasos para editar los detalles y la configuración de la puerta.
 
 1. Haga clic en <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_submenu" product="air" /> en la barra lateral izquierda.
 
-2. Haga clic en la puerta que desea editar en la lista. O seleccione la casilla a la izquierda de la puerta y haga clic en <IcAirEdit /> en la barra lateral superior izquierda.
+2. Haga clic en la puerta que desea editar en la lista.
 
 3. Cuando aparezca el panel <Cmd sid="edit_door.title" product="air" />, edite <Cmd sid="add_doors.door_name" product="air" /> y <Cmd sid="door_product_column5" product="air" />.
 
    <Image src='/img/air/bsair-door-mng-registered-door-edit.png' />
 
-4. Seleccione el dispositivo para la autenticación de entrada de la puerta en la sección <Cmd sid="door_entry_and_exit" product="air" />.
+4. Seleccione los dispositivos que autentican a los usuarios en la puerta en la sección <Cmd sid="door_entry_and_exit" product="air" />.
 
    * <Cmd sid="door_product_column2" product="air" />: Seleccione el dispositivo que autentica a los usuarios al entrar por la puerta.
 
@@ -160,15 +168,15 @@ Siga estos pasos para editar los detalles y la configuración de la puerta.
 
    :::note
 
-   Para usar la cámara, habilite la función <Cmd sid='site_setting_video_management' product='air' /> en <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> → <Cmd sid='site_setting_qr_reader_tab' product='air' />.
+   Para usar cámaras, habilite la función <Cmd sid='site_setting_video_management' product='air' /> en <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> → <Cmd sid='site_setting_qr_reader_tab' product='air' />.
 
    :::
 
 6. Configure los ajustes adicionales.
 
-   * Si está instalado, seleccione el puerto para configurarlo como <Cmd sid="device_editable_fields_exit_btn" product="air" />.
+   * Si hay un botón de salida instalado, seleccione el puerto que se usará para <Cmd sid="device_editable_fields_exit_btn" product="air" />.
 
-   * Seleccione el puerto para configurarlo como <Cmd sid="device_editable_fields_door_sensor" product="air" />.
+   * Seleccione el puerto que se usará para <Cmd sid="device_editable_fields_door_sensor" product="air" />.
 
    * Establezca el tiempo que la puerta permanece abierta en <Cmd sid="add_doors.open_time" product="air" />. (Predeterminado: 3 segundos)
 
@@ -180,7 +188,7 @@ Siga estos pasos para editar los detalles y la configuración de la puerta.
 
 :::info
 
-* Por seguridad, el relé debe conectarse siempre al dispositivo en el lado seguro de la puerta. Use el relé del dispositivo de salida o un módulo SIO2.
+* Por seguridad, el relé debe conectarse siempre al dispositivo en el lado seguro de la puerta. Recomendamos usar el relé del dispositivo de salida o un módulo SIO2.
 
 * Cuando está configurado para conexión directa a la nube, tanto el dispositivo de entrada como el de salida requieren cables de red separados.
 
@@ -196,7 +204,7 @@ Asigne o anule la asignación de un nivel de acceso a varias puertas a la vez. E
 
 1. Haga clic en <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_submenu" product="air" /> en la barra lateral izquierda.
 
-2. Seleccione la casilla de al menos una puerta para establecer niveles de acceso.
+2. Seleccione las casillas de verificación de las puertas cuyos niveles de acceso desea establecer.
 
 3. Haga clic en <IcAirLock width='24px' height='24px' title='Set Access' /> en la parte superior de la lista de puertas.
 
@@ -208,7 +216,7 @@ Asigne o anule la asignación de un nivel de acceso a varias puertas a la vez. E
 
    * <Cmd sid='dcal.web.setAccess.legendNone' product='air' />: El sistema quita el nivel de acceso de las puertas seleccionadas.
 
-   * <Cmd sid='manage_device_group_checkbox_state_two' product='air' />: Solo ciertas puertas seleccionadas tienen asignado el nivel de acceso.
+   * <Cmd sid='manage_device_group_checkbox_state_two' product='air' />: Solo algunas de las puertas seleccionadas tienen asignado el nivel de acceso.
 
    * <Cmd sid='dcal.web.setAccess.legendAll' product='air' />: Todas las puertas seleccionadas tienen asignado el nivel de acceso.
 
@@ -218,15 +226,15 @@ Asigne o anule la asignación de un nivel de acceso a varias puertas a la vez. E
 
 * Si una o más puertas están sin conexión, el sistema aplica los cambios cuando se reconecten.
 
-* El nivel de acceso <Cmd sid='full_access' product='air' /> lo administra automáticamente el sistema, por lo que no se puede cambiar.
+* El sistema administra automáticamente el nivel de acceso <Cmd sid='full_access' product='air' />, por lo que no puede cambiarlo.
 
-* Los errores en ciertas puertas pueden impedir que el sistema aplique niveles de acceso. Un cuadro de diálogo muestra las puertas donde falló el cambio de nivel de acceso. Para volver a intentarlo, haga clic en <Cmd sid='dcal.web.setAccess.partialRetry' product='air' />.
+* Los errores en algunas puertas pueden impedir que el sistema aplique niveles de acceso. Un cuadro de diálogo muestra las puertas donde falló el cambio de nivel de acceso. Para volver a intentarlo, haga clic en <Cmd sid='dcal.web.setAccess.partialRetry' product='air' />.
 
 :::
 
 ## Generar informes de puertas {/* #generatingDoorReports */}
 
-Genere informes de puertas y envíelos al correo electrónico del administrador. Un informe de puerta proporciona información sobre los usuarios que ingresaron por esa puerta.
+Genere informes de puertas y envíelos al correo electrónico del administrador. Un informe de puertas proporciona información sobre los usuarios que pasaron por la puerta.
 
 1. Haga clic en <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_submenu" product="air" /> en la barra lateral izquierda.
 
@@ -236,11 +244,11 @@ Genere informes de puertas y envíelos al correo electrónico del administrador.
 
    <Image src='/img/air/bsair-door-mng-registered-door-report.png' />
 
-4. Seleccione los elementos que desea incluir en el informe.
+4. Seleccione los datos que desea incluir en el informe.
 
 5. Haga clic en <Cmd sid="report_form_text_add" product="air" /> para guardar el informe.
 
-6. Se crea un <Cmd sid="report_form_text_title" product="air" /> y se envía un enlace de descarga al correo electrónico del administrador.
+6. El informe aparece en <Cmd sid="report_form_text_title" product="air" />, y se envía un enlace de descarga al correo electrónico del administrador.
 
 <Image src='/img/air/bsair-door-mng-registered-door-report-list.png' />
 

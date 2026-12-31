@@ -1,0 +1,140 @@
+---
+id: licensing
+title: Politique de licence
+description: Ce guide fournit des informations détaillées sur la politique de licence de BioStar X, conçue selon une structure modulaire.
+keywords:
+  - Licence
+---
+
+**BioStar X** est le logiciel de contrôle d’accès de nouvelle génération développé comme successeur de **BioStar 2**. Il prend en charge divers environnements de déploiement actuels et futurs grâce à une architecture système améliorée, des fonctionnalités étendues et un modèle de licence plus flexible.
+
+**BioStar X** propose cinq niveaux de licence évolutifs, de **Starter** à **Elite**, vous permettant de choisir selon différents environnements, des petites entreprises aux grandes structures. Grâce à sa structure modulaire, il est possible d’ajouter diverses fonctionnalités optionnelles, telles que l’intégration vidéo, l’accès mobile et la prise en charge multi-serveur. 
+
+<NextStep notitle>
+<NextItem to='/bsx-license-calculator' target='_blank'>
+
+Utilisez le **BioStar X License Calculator** pour répondre à des exigences de licence complexes. Cet outil aide à déterminer le type et le nombre de licences requis.
+
+</NextItem>
+</NextStep>
+
+## Licence de base {/* #base-license */}
+
+**La licence de base** est un élément essentiel pour activer et exploiter le système. Cette licence sert de base pour appliquer des fonctionnalités supplémentaires ou des mises à niveau.
+
+<div className='table--licensing overflow-x'>
+
+| &nbsp; | Device Manager | Starter | Essential | Advanced | Enterprise | Elite |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: |
+| **Nombre maximal de portes** | 0 | 5 | 32 | 128 | 500 | 2000 |
+| **Nombre maximal d'utilisateurs** | 200 | 100 | 1,000 | 50,000 | 100,000 | 500,000 |
+| **Nombre maximal d’opérateurs** | 1 | 1 | 10 | 20 | 40 | 100 |
+| **Nombre maximal d’appareils IP connectés** | 1,000 | 1,000 | 1,000 | 1,000 | 1,000 | 1,000 |
+| **Cartes** | ❌ | ❌ | ✔️ | ✔️ | ✔️ | ✔️ |
+| **Vidéo** | ❌ | ❌ | Module complémentaire | Module complémentaire | Module complémentaire | Module complémentaire |
+| [**Contrôle d’accès avancé**](#advanced-access-control)<br/>*(Anti-passback, Alarme incendie, Alarme d’intrusion, Rassemblement, Limite d’occupation, Ascenseur, Interverrouillage)* | ❌ | ❌ | Module complémentaire | Module complémentaire | ✔️ | ✔️ |
+| [**Mise à niveau de capacité**](#capacity-upgrade)<br/>*(Portes/Utilisateurs/Opérateurs)* | Utilisateurs et opérateurs uniquement | ❌ | Module complémentaire | Module complémentaire | Module complémentaire | Module complémentaire |
+
+</div>
+
+:::note
+
+* La licence **Device Manager** est requise pour les clients qui utilisent des logiciels ou des systèmes tiers et qui souhaitent gérer efficacement les appareils Suprema via **BioStar X**.
+
+* Le **nombre maximal d’opérateurs** correspond au nombre d’utilisateurs auxquels des autorisations d’accès au système sont accordées.
+
+* Si le nombre maximal d’appareils IP connectés dépasse 1,000, il est recommandé d’utiliser le serveur **Multi Communications**.
+
+:::
+
+## Extension de capacité {/* #capacity-upgrade */}
+
+Des mises à niveau de licence sont disponibles pour les détenteurs de licences **Essential**, **Advanced**, **Enterprise** et **Elite**. Les détenteurs de la licence **Device Manager** ne peuvent acheter que des mises à niveau d’utilisateurs et d’opérateurs.
+
+| &nbsp; | Nombre |
+| :-: | :-: |
+| Portes | 32 |
+| Utilisateur | 5,000 |
+| Opérateurs | 10 |
+
+## Modules complémentaires de fonctionnalités {/* #features-add-ons */}
+
+Les options suivantes sont disponibles à l’achat à l’unité et peuvent être ajoutées aux niveaux de licence **Essential**, **Advanced**, **Enterprise** et **Elite**.
+
+<div className='cols3--20-20-60 overflow-x'>
+
+| Fonctionnalité | Type de Licence | Remarques |
+| --- | --- | --- |
+| **Multi Communications Server Init** | Licence de base | Inclut 1 Multi Communications Server. Prend en charge jusqu’à 1 000 appareils IP. |
+| **Multi Communications Server Add-on** | Serveur supplémentaire | Requis pour ajouter 1 Multi Communications Server supplémentaire. Augmente la capacité d’appareils IP de 1 000 par module complémentaire. |
+| **GIS Map** | Système | Vous pouvez utiliser la carte GIS pour configurer des zones, des installations et des étages. |
+| **Video** | Caméra | Requis lors de l’intégration d’un VMS tiers. Prend en charge jusqu’à 1 000 caméras intégrées par système. |
+| **Server Matching** | ID, carte, empreinte digitale, visage IR | La méthode de correspondance côté serveur compare l’ID, la carte, l’empreinte digitale et le visage IR stockés sur l’appareil avec les identifiants stockés dans la base de données du serveur. |
+| **Visitor** | Système | Les administrateurs et les opérateurs peuvent suivre ou contrôler l’accès des visiteurs. |
+| **Directory Integration** | Système | Prend en charge l’intégration avec des services d’annuaire pour une gestion centralisée des utilisateurs. |
+| **Roll Call** | Système | - |
+
+</div>
+
+:::note
+
+Toutes les caméras connectées au VMS n’ont pas besoin d’être intégrées à BioStar X. Par exemple, même si le VMS prend en charge 32 caméras, les utilisateurs n’ont besoin d’acheter une licence que pour la caméra spécifique qu’ils souhaitent intégrer à **BioStar X**, et il n’est pas nécessaire d’acheter une licence pour toutes les caméras.
+
+:::
+
+Les éléments suivants peuvent être achetés individuellement et peuvent être ajoutés quelle que soit la licence de base.
+
+| Fonctionnalité | Type de Licence | Remarques |
+| --- | --- | --- |
+| **Application mobile** | Système | - |
+| **Event log API** | Système | Le système peut recevoir et enregistrer des journaux d’événements via une API externe. Cela permet à des applications ou services tiers d’insérer des données d’événements directement dans le système de contrôle d’accès pour une journalisation et des rapports centralisés. |
+| **Remote Access** | Système (facturé annuellement) | Fournit une fonctionnalité de tunnel sécurisé permettant d’accéder au serveur **BioStar X** depuis un réseau externe. **BioStar X** sert également de passerelle pour l’accès depuis un réseau externe aux fonctionnalités mobiles et à l’API.<br/>Requis pour utiliser la fonctionnalité <Cmd sid='team.menu.sendFaceMobileEnrollLink' />. |
+| **BioStar X Plugin** | Système | Prend en charge l’intégration de plugins externes. Un maximum de 10 plugins personnalisés peuvent être utilisés par système. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/plugins' />. |
+| **Attendance Management** (T&amp;A) | Standard | Prend en charge jusqu’à 500 utilisateurs. |
+| ^ | Entreprise | Il n’y a aucune limite au nombre d’utilisateurs. |
+
+:::info
+
+Les utilisateurs de **gestion des temps et des présences** (T&amp;A) sont soumis à la limite de la licence de base et sont autorisés jusqu’au nombre maximal d’utilisateurs permis par l’édition **gestion des temps et des présences**. (p. ex., 500 utilisateurs pour l’édition Standard)
+
+:::
+
+{/* | **사용자 리모트 액세스** | 시스템 | 사용자의 ngrok 서비스 계정을 사용해 **BioStar X**를 터널링합니다. Cela permet d’accéder à **BioStar X** depuis un réseau externe. | */}
+
+## Contrôle d’accès avancé {/* #advanced-access-control */}
+
+Le **contrôle d’accès avancé** se compose des 7 fonctionnalités individuelles suivantes, et vous pouvez sélectionner et acheter uniquement celles dont vous avez besoin. Les niveaux de licence **Essential** et **Advanced** les proposent en tant qu’options de modules complémentaires, tandis que les niveaux de licence **Enterprise** et **Elite** incluent les 7 fonctionnalités par défaut.
+
+<div className='table-fixed overflow-x'>
+
+| Fonctionnalité | Type de Licence | Remarques |
+| --- | :-: | --- |
+| **APB**(Anti-passback) | Système | - |
+| **Fire Alarm** | Système | - |
+| **Intrusion Alarm** | Système | - |
+| **Muster** | Système | - |
+| **Occupancy Limit** | Système | - |
+| **Elevator** | Système | - |
+| **Interlock** | Système | - |
+
+</div>
+
+:::note
+
+* Scheduled Lock(Scheduled Lock) et Scheduled Unlock(Scheduled Unlock) sont des fonctionnalités de base de contrôle d’accès qui ne nécessitent pas de licence et sont toujours disponibles séparément des 7 fonctionnalités ci-dessus.
+
+* Les clients ayant précédemment acheté le pack Advanced Access Control peuvent continuer à l’utiliser. Pour tout nouvel achat, les 7 fonctionnalités peuvent être sélectionnées et achetées individuellement.
+
+:::
+
+## Licence d’appareil {/* #deviceLicense */}
+
+Les licences d’appareils peuvent être achetées individuellement et peuvent être ajoutées quelle que soit la licence de base. Les licences d’appareils sont délivrées en fonction du numéro de série (S/N). Cette fonctionnalité ne peut être activée que sur les appareils nécessitant une licence.
+
+| Fonctionnalité | Type de Licence | Modèles pris en charge | Remarques |
+| --- | --- | --- | --- |
+| **Camera QR** | Equipement | BioStation 3 Max, XPass Q2, BioStation 3, X-Station 2 | - |
+| <Cmd sid='device.info.multiFaceAuth.label' product='2' className='bold' /> | Equipement | BioStation 3 | - |
+| **Wireless Door Lock** | Equipement | CoreStation 40 | - |
+
+{/* | **얼굴 서버 매칭** | 장치 | - | 고급 지원을 위해 유지보수 계약이 필요합니다. | */}

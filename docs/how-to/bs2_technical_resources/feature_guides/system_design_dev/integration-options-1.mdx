@@ -1,0 +1,77 @@
+# 가능한 연동 옵션
+
+슈프리마 리더를 타사 시스템과 연동하는 방법에는 프로토콜, BioStar Device SDK, BioStar API를 사용하는 세 가지가 있습니다.
+
+* **BioStar Device SDK**: 슈프리마가 제공하는 API를 사용해 자체 애플리케이션을 개발하는 방식입니다. 서버(예: BioStar Server)와는 통신할 수 없습니다. 개발자가 장치를 관리하고 제어하는 기능을 직접 구현해야 합니다. BioStar Device SDK는 Windows DLL 형태로 제공되므로 개발하는 애플리케이션은 Windows 기반이어야 합니다.
+
+* **BioStar Local API**: BioStar 2가 제공하는 RESTful API를 사용해 자체 애플리케이션을 개발하는 방식입니다. BioStar Local API를 사용하면 로컬 BioStar 2 서버와 통신합니다.
+
+* **데이터베이스 연동**: 연동하려는 두 시스템의 데이터베이스에 직접 접근하는 자체 애플리케이션을 개발하는 방식입니다. 이 방식에서는 BioStar 전용 API나 라이브러리를 사용하지 않아도 됩니다. 대신 애플리케이션이 데이터베이스 수준에서 두 시스템을 동기화합니다.
+
+## BioStar Device SDK
+
+다음 시스템 다이어그램은 BioStar Device SDK의 기본 사용 방식을 보여줍니다.
+
+자체 근태 애플리케이션을 운영하고 있다고 가정해 보겠습니다. 근태 애플리케이션에서 생성한 사용자를 실시간으로 슈프리마 리더에 자동 전송하고, 리더의 이벤트 데이터를 근태 애플리케이션으로 전송하려고 합니다.
+
+<Image src='/img/how-to/001.png' width='800' className='none' alone />
+
+*그림 1. 사용자 자동 전송*
+
+<Image src='/img/how-to/002.png' width='800' className='none' alone />
+
+*그림 2. 이벤트 자동 전송*
+
+그림 1에서 볼 수 있듯이 SDK 기반 애플리케이션은 새로 생성된 사용자 목록을 주기적으로 가져오고, 새 사용자가 있으면 자체 데이터베이스에 추가합니다. 근태 소프트웨어에서는 사용자 정보만 가져오므로, 이후 사용자에게서 지문 템플릿을 받아야 합니다. 그런 다음 사용자를 장치로 전송할 수 있습니다.
+
+그림 2는 리더에서 근태 소프트웨어로 이벤트가 전송되는 방식을 설명합니다. 사용자가 리더에서 인증하면 인증 이벤트가 장치에 저장됩니다. BioStar SDK 기반 애플리케이션은 일정한 간격으로 장치에서 이벤트를 가져옵니다. 새로 저장된 인증 이벤트가 있으면 애플리케이션이 해당 이벤트를 근태 소프트웨어의 데이터베이스에 추가합니다. 근태 소프트웨어가 서버 수준 API를 제공하면 SDK 기반 애플리케이션은 데이터베이스에 직접 접근하는 대신 해당 API를 호출합니다.
+
+## BioStar 2 Local API
+
+지금까지 BioStar Device SDK를 살펴보았습니다. BioStar 1 시스템에서는 BioStar Device SDK만 제공되었기 때문에 BioStar 1 서버에 데이터를 요청하거나 서버에 명령을 보내 서버에 연결된 장치를 제어할 수 없었습니다. 항상 장치를 직접 다뤄야 했습니다. 사용자와 장치 관리 기능을 직접 구현해야 하므로 장치를 직접 다루는 일은 쉽지 않습니다. 출입 그룹 같은 고급 출입 통제 규칙을 사용해야 하면 작업이 더욱 복잡해집니다.
+
+이러한 어려움을 덜기 위해 슈프리마는 BioStar 2 서버와 통신할 수 있는 서버 수준 RESTful API인 BioStar 2 Local API를 제공합니다. 따라서 서버에서 데이터를 가져오고, 사용자와 출입 그룹, 시간 스케줄 같은 출입 통제 속성을 생성할 수 있습니다. BioStar 2 Local API로 장치를 제어할 수도 있습니다. RESTful API 자체는 이 문서의 범위를 벗어나므로 다루지 않습니다. RESTful API에 대한 자세한 내용은 [Wikipedia](https://en.wikipedia.org/wiki/Representational_state_transfer) 페이지를 참고하세요.
+
+서버 수준 API를 사용하면 사용자, 장치, 출입 통제 관리 같은 복잡한 작업은 모두 BioStar 2 서버에 맡기고 자체 로직에 집중할 수 있습니다. 이를 통해 개발 기간을 크게 단축할 수 있습니다.
+
+BioStar 2 Local API를 사용하기 위해 별도로 설치할 것은 없습니다. BioStar 2 Server를 설치하면 Local API Server를 추가로 설치하지 않아도 바로 사용할 수 있습니다. 또한 별도의 라이선스 활성화가 필요하지 않으며 모든 사용자에게 무료로 제공됩니다.
+
+<Image src='/img/how-to/003.png' width='800' className='none' alone />
+
+*그림 3. 사용자 자동 전송*
+
+<Image src='/img/how-to/004.png' width='800' className='none' alone />
+
+*그림 4. 이벤트 자동 전송*
+
+그림 3을 보면 미들웨어가 장치를 직접 다루지 않고 BioStar 2 Server와 통신하는 것을 알 수 있습니다. 즉, 상당히 까다로운 작업인 사용자 및 장치 관리 기능을 구현하지 않아도 됩니다. 따라서 근태 소프트웨어에서 새로 생성된 사용자를 가져와 BioStar 사용자 등록 API를 호출해 BioStar 2에 추가하는 기능만 구현하면 됩니다.
+
+그림 4는 BioStar 2에서 근태 소프트웨어로 인증 이벤트를 전송하는 방식을 설명합니다. 사용자가 인증하면 인증 이벤트는 기본적으로 BioStar 2로 자동 전송됩니다. 미들웨어는 일정 시간이 지난 후 BioStar 2 Server에 이벤트 전송을 요청할 수 있습니다. 그런 다음 미들웨어가 해당 이벤트를 근태 소프트웨어의 데이터베이스에 추가합니다.
+
+## BioStar Device SDK와 BioStar 2 Local API 비교
+
+지금까지 BioStar Device SDK와 BioStar 2 Local API를 자세히 살펴보았으니, 이제 각 옵션의 장단점을 알아보겠습니다.
+
+| | BioStar Device SDK | BioStar API |
+|---|:---:|:---:|
+| 간편한 설치 | 3 | 1 |
+| 개발 용이성 | 1 | 5 |
+| 다중 운영 체제 지원 | 3 | 5 |
+| 다중 프로그래밍 언어 지원 | 3 | 5 |
+| 일관된 사용자 인터페이스 | 5 | 2 |
+
+* **간편한 설치**: BioStar Device SDK를 사용하면 프로젝트에 필요한 기능만 구현할 수 있으므로 간단하고 가벼운 슈프리마 리더 및 사용자 관리 도구를 만들 수 있습니다. <a href='/img/how-to/biostar_2_api_server_2.5.0_ig_en_v1.0.pdf' target='_blank'>BioStar 2 API Server 설치 가이드</a>
+
+* **개발 용이성**: 앞서 설명한 것처럼 BioStar 2를 출입 통제 시스템으로 사용하고 BioStar 2와 타사 시스템을 잇는 브리지만 개발하면 되므로, BioStar API로 애플리케이션을 개발하는 것이 훨씬 쉽습니다.
+
+* **다중 운영 체제 지원**: BioStar 2 Server는 Windows만 지원하지만, HTTP 통신을 지원하는 운영 체제라면 어떤 운영 체제에서든 애플리케이션을 만들 수 있습니다. 예를 들어 Windows PC에 설치된 BioStar 서버와 통신하는 Android 모바일 애플리케이션을 만들 수 있습니다. 반면 BioStar Device SDK는 Windows DLL과 Linux 라이브러리 형태로 제공되므로 BioStar Device SDK로는 모바일 애플리케이션을 만들 수 없습니다.
+
+* **다중 프로그래밍 언어 지원**: BioStar Device SDK는 Windows DLL과 Linux 라이브러리 형태로 제공되므로 C, C++, C#, Visual Basic 등으로 자체 애플리케이션을 구현할 수 있습니다. BioStar API는 웹 서비스 API며, URL과 HTTP 메서드를 사용해 원하는 결과를 얻습니다. 따라서 HTTP 메서드를 지원하는 언어라면 어떤 언어로든 자체 애플리케이션을 개발할 수 있습니다.
+
+* **일관된 사용자 인터페이스**: BioStar Device SDK로 자체 애플리케이션을 개발하면 사용자에게 일관된 사용자 인터페이스를 제공할 수 있습니다. 특히 근태 애플리케이션 같은 타사 애플리케이션을 수정할 수 있으면 슈프리마 장치와 통신하는 기능을 타사 애플리케이션에 직접 포함할 수 있습니다. 이렇게 하면 서로 다른 두 시스템을 관리할 때보다 더 매끄럽고 일관된 사용자 경험을 제공할 수 있습니다.
+
+## 새로운 연동 옵션
+
+현재 SVP Android SDK를 통한 또 다른 연동 옵션도 제공합니다. 아래 링크에서 새로운 연동 옵션을 확인하세요.
+
+* [가능한 연동 옵션 2](integration-options-2)

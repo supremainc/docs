@@ -1,0 +1,53 @@
+---
+id: clue-dynamic-qr-code
+title: Intégrer le code QR dynamique
+description: Découvrez le fonctionnement de CLUe Dynamic QR Code et comment l’intégrer aux systèmes clients.
+---
+
+**CLUe Dynamic QR** est une solution QR intégrée qui prend en charge l’ensemble du processus, de la génération à la vérification. Si vous êtes un développeur intégrant CLUe Dynamic QR Code à votre propre système, découvrez les étapes, de l’émission d’une clé API à la configuration du service.
+
+## Qu’est-ce que CLUe Dynamic QR Code
+
+CLUe Dynamic QR Code est une solution intégrée qui prend en charge l’ensemble du processus, de la génération à la vérification. Elle est conçue pour permettre aux clients d’intégrer facilement des fonctionnalités de code QR à leurs propres systèmes, sans avoir à les développer à partir de zéro.
+
+<Image src='/img/clue/clue-dynamic-qr-code-architecture.png' alone />
+
+:::info
+
+Vous pouvez utiliser CLUe Dynamic QR Code avec la méthode de service **Vendor**. Pour plus d’informations sur le paramètre **Vendor**, consultez <DocLink docId='platform/clue/service-settings' />.
+
+:::
+
+## Avant de commencer
+
+CLUe Dynamic QR Code est conçu pour l’intégration ; il nécessite donc une clé API du groupe Place et un code fournisseur pour les tests.
+
+<Image src='/img/clue/clue-qr-code-workflow.png' alone />
+
+import IssueAPI from './_clue-issue-api.mdx';
+
+<IssueAPI />
+
+## Configurer le service
+
+Dans <Cmd sid='service' product='clue' /> du groupe Place, définissez <Cmd sid='access_type' product='clue' /> sur <Cmd sid='vendor' product='clue' />, puis sélectionnez <Cmd sid='clue_qr' product='clue' />.
+
+<ProdImg src='/img/clue/clue-place-group-settings-service-setting.png' />
+
+Obtenez le code de vérification client auprès de l’équipe Suprema CLUe via la procédure d’intégration QR, puis définissez-le.
+
+:::note
+
+**Puis-je tester sans code de vérification du client ?**
+
+Oui. Cependant, vous devez définir un **code de vérification client de test** dans le système. Contactez votre représentant Suprema et demandez une assistance. Le code de vérification client de test permet l’accès sans vérifier les droits d’accès ni la période de validité.
+
+:::
+
+<NextStep>
+<NextItem to='pathname:///developer/clue?api=dynamic-qr-code'>
+
+Voir plus de détails sur l’utilisation de l’API CLUe Dynamic QR.
+
+</NextItem>
+</NextStep>

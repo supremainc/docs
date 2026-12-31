@@ -1,0 +1,183 @@
+---
+id: configure-intrusion
+title: Configurer les événements de détection d’intrusion
+description: Détecte en temps réel les événements d’entrée et de sortie dans les zones configurées et utilise l’authentification faciale pour distinguer automatiquement le personnel enrôlé des personnes non autorisées.
+---
+
+Un événement de détection d’intrusion génère un événement en temps réel chaque fois qu’une personne entre ou sort d’une zone définie par l’administrateur. Ajoutez éventuellement des zones faciales pour prioriser le suivi des visages dans ces zones ; les utilisateurs enrôlés sont automatiquement authentifiés. Recevez des alertes en temps réel lorsque des personnes non autorisées entrent dans des zones à surveiller.
+
+## Quand l’utiliser ?
+
+* Détection d’intrusion en temps réel de personnes non autorisées dans des zones nécessitant une surveillance de sécurité
+
+* Recevez des alertes en temps réel lorsqu’une personne entre en dehors des heures d’ouverture ou dans une zone à surveiller
+
+* Détectez l’entrée de personnes non enregistrées dans une zone de surveillance
+
+* Enregistrez et suivez les accès aux zones à haut risque.
+
+:::info
+
+Utilisez cette fonctionnalité à des fins autres que le contrôle d’accès, et la caméra ne détermine pas si l’accès est restreint.
+
+:::
+
+## Créer un événement de détection d’intrusion
+
+La création d’un événement de détection d’intrusion permet au menu <Cmd sid='live' product='cam' /> de détecter lorsqu’une personne entre dans une zone spécifique et de générer des événements. De plus, définir une zone de visage donne la priorité au suivi des visages dans cette zone ; les utilisateurs enregistrés sont automatiquement identifiés.
+
+<Steps>
+<Step>
+
+### Démarrer la création de l’événement
+
+1. Cliquez sur le menu <Cmd sid='ai_and_rule_short' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='ai_analysis' product='cam' /> dans la barre latérale gauche.
+
+   <ProdImg src='/img/cam-server/ai-analysis-events.png' />
+
+3. Cliquez sur <Cmd sid='add_button' product='cam' /> en haut à droite de l’écran.
+
+4. Cliquez sur <Cmd sid='ai_analysis_intrusion' product='cam' /> dans la fenêtre <Cmd sid='select_ai_analysis_type' product='cam' />.
+
+   <ProdImg src='/img/cam-server/ai-analysis-events-add-intrusion.png' />
+
+5. Lorsque la fenêtre contextuelle <Cmd sid='face_analytics_consent_title' product='cam' /> s’affiche, consultez les informations, cochez la case de consentement, puis cliquez sur <Cmd sid='face_analytics_consent_agree' product='cam' />.
+
+   <ProdImg src='/img/cam-server/ai-analysis-notice-face-auth.png' width='50%' />
+
+   :::note
+
+   * Pour utiliser la fonctionnalité d’authentification faciale, respectez la réglementation locale. Impossible de continuer sans consentement.
+
+   * La fenêtre contextuelle <Cmd sid='face_analytics_consent_title' product='cam' /> ne s’affiche qu’une seule fois. Les créations d’événements IA ultérieures supposent le consentement.
+
+   :::
+
+6. Renseignez les paramètres requis dans le panneau <Cmd sid='ai_analysis_intrusion' product='cam' /> à droite.
+
+   <ProdImg src='/img/cam-server/ai-analysis-events-add-intrusion-settings.png' />
+
+</Step>
+<Step>
+
+### Définir le nom de l’événement
+
+Saisissez le nom de l’événement IA dans le champ de saisie <Cmd sid='name' product='cam' />. Le nom peut comporter jusqu’à 64 caractères.
+
+</Step>
+<Step>
+
+### Paramètres de la zone d’intrusion
+
+Définissez la zone d’intrusion. La caméra détecte les entrées et les sorties dans la zone configurée. Définissez au moins une ligne virtuelle. Cliquez sur <Cmd sid='add_button' product='cam' /> pour en ajouter jusqu’à 10. Un cadre orange apparaît dans la vue en direct ; faites glisser ses coins ou ses points avec la souris pour l’ajuster à la forme souhaitée. Faites glisser le centre pour déplacer la ligne.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-add-intrusion-settings-entry-area.png' />
+
+* <Cmd sid='name' product='cam' /> : Modifiez le nom de la zone d’intrusion. Attribuez un nom clair et descriptif. Le nom de la zone d’intrusion s’affiche au survol dans la vue en direct.
+
+:::info
+
+* Pour réinitialiser la forme et la taille d’une zone d’intrusion configurée, cliquez sur <IcCamReset title='reset' />.
+
+* Pour supprimer une zone d’intrusion ajoutée, cliquez sur <IcCamTrash title='delete' />.
+
+:::
+
+</Step>
+<Step>
+
+### Paramètres de la zone du visage (facultatifs)
+
+Définissez la zone de détection des visages. Une fois définie, le système privilégie le suivi des visages dans cette zone. Classez les personnes détectées dans les zones faciales comme utilisateurs authentifiés ou personnes non autorisées afin d’identifier clairement les personnes autorisées à entrer et les intrus. Les zones faciales et les zones d’intrusion peuvent se chevaucher. Cliquez sur <Cmd sid='add_button' product='cam' /> pour ajouter jusqu’à 10 zones du visage. Un cadre bleu apparaît dans Live View ; faites glisser les coins ou les points pour ajuster la forme. Faites glisser le centre pour déplacer la ligne.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-add-intrusion-settings-face-area.png' />
+
+* <Cmd sid='name' product='cam' /> : Modifiez le nom de la zone du visage. Attribuez un nom clair et descriptif. Le nom de la zone faciale s’affiche au survol dans la Vue en direct.
+
+:::info
+
+* Les utilisateurs enrôlés sont automatiquement identifiés dans le menu <Cmd sid='live' product='cam' /> et leurs noms sont affichés. Les utilisateurs non enrôlés apparaissent comme <Cmd sid='unknown_face' product='cam' />.
+
+* Cliquez sur <IcCamReset title='reset' /> pour réinitialiser la forme et la taille de la zone faciale configurée.
+
+* Cliquez sur <IcCamTrash title='delete' /> pour supprimer une zone faciale ajoutée.
+
+* Dans les paramètres de la caméra, si vous utilisez l’option <Cmd sid='adaptive_ae_mode' product='cam' />, configurez-la de sorte que la zone du visage inclue l’emplacement où une personne se tiendrait ou passerait réellement et que son visage soit clairement visible.
+
+:::
+
+</Step>
+<Step>
+
+import DetectPeople from './_ai-event-detect-people.mdx';
+
+<DetectPeople />
+
+</Step>
+<Step>
+
+### Définir les conditions de déclenchement de l’événement et les paramètres de comptage des événements
+
+Dans la section <Cmd sid='option' product='cam' />, définissez les conditions de déclenchement de l’événement et le comptage des événements.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-add-people-tracking-settings-option.png' />
+
+* <Cmd sid='event_condition' product='cam' /> : Sélectionnez l’action qui déclenche un événement. Vous pouvez aussi sélectionner à la fois <Cmd sid='entry' product='cam' /> et <Cmd sid='exit' product='cam' />.
+
+* <Cmd sid='every_delay' product='cam' /> : Définissez la durée minimale à considérer comme un événement. Un événement se produit uniquement lorsque l’état de détection dure plus longtemps que le temps défini. La durée peut être définie jusqu’à 60 secondes maximum.
+
+   :::note
+
+   Si trop d’événements se produisent, augmentez la valeur <Cmd sid='every_delay' product='cam' />. Un mouvement détecté pendant une durée inférieure au temps défini n’est pas considéré comme un événement, ce qui réduit les événements inutiles.
+
+   :::
+
+* <Cmd sid='event_count' product='cam' />: Réglez sur <Cmd sid='on' product='cam' /> pour compter les entrées et les sorties d’une zone d’intrusion. Le système compte séparément les entrées et les sorties pour chaque zone d’intrusion.
+
+   :::note
+
+   Le système ne compte que les options sélectionnées sous <Cmd sid='event_condition' product='cam' />. Par exemple, si seul <Cmd sid='entry' product='cam' /> est sélectionné, seules les entrées apparaissent comme des événements, et le système les enregistre dans les journaux.
+
+   :::
+
+* <Cmd sid='all_event_count_reset' product='cam' />: Réglez sur <Cmd sid='on' product='cam' /> pour initialiser chaque jour, à l’heure spécifiée, les compteurs d’événements de toutes les zones d’intrusion. Le système initialise les compteurs d’événements de toutes les zones d’intrusion à l’heure définie dans <Cmd sid='reset_time' product='cam' />.
+
+:::info
+
+* Si <Cmd sid='event_count' product='cam' /> est réglé sur <Cmd sid='on' product='cam' />, dans le menu <Cmd sid='live' product='cam' />, <Cmd sid='count' product='cam' /> <Cmd>: N</Cmd> s’affiche pour chaque zone d’intrusion au-dessus de la vidéo. Cliquez sur le bouton <IcMoreB title='More' /> et sélectionnez <Cmd sid='count_reset' product='cam' /> pour initialiser manuellement le comptage des événements.
+
+  <ProdImg src='/img/cam-server/ai-analysis-events-live-reset-counts.png' />
+
+* La prise en charge des options de comptage des événements est incluse dans la version 1.1.0 du firmware ou ultérieure.
+
+:::
+
+</Step>
+<Step>
+
+### Enregistrer les paramètres
+
+Après avoir terminé tous les réglages, cliquez sur <Cmd sid='create' product='cam' /> en haut à droite. L’interface revient à l’écran précédent et le nouvel événement IA est ajouté à la liste.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-add-intrusion-settings-complete.png' />
+
+</Step>
+</Steps>
+
+## Vérifier dans la Vue en direct
+
+Cliquez sur le menu <Cmd sid='live' product='cam' /> en haut à gauche de l’écran. Vérifiez que l’icône <Image src='/img/cam-server/ico-content-ai-show.svg' alt='AI On' alone ico /> en haut à droite du flux de la caméra est activée. Les zones d’intrusion et les zones faciales configurées sont superposées à la vidéo. Un événement se produit chaque fois qu’une personne entre dans une zone d’intrusion ou en sort. Si des zones faciales sont définies, la caméra y détecte des visages ; les utilisateurs enrôlés sont automatiquement identifiés et leurs noms sont affichés.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-intrusion-result.png' />
+
+:::info
+
+* Les utilisateurs non enrôlés apparaissent comme <Cmd sid='unknown_face' product='cam' />. Les utilisateurs enrôlés s’affichent avec leur nom.
+
+* Un éclairage insuffisant ou un contre-jour peut empêcher la caméra de détecter les visages. Améliorez l’éclairage de la zone ou ajustez la position et l’angle de la caméra afin que les visages soient clairement visibles.
+
+* Les visages doivent être face à la caméra pour être détectés. Les visages de profil ou de dos peuvent ne pas être détectés.
+
+:::

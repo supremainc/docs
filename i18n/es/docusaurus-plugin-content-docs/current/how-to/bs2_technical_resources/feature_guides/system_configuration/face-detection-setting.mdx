@@ -1,0 +1,27 @@
+# Ajuste mejorado de detección facial
+
+* **Versión afectada**: BioStar 2.9.1 o superior
+
+* **Productos y versiones afectadas**:
+
+  * Versión de firmware de BioStation 3 1.0.0 o superior
+
+  * Versión de firmware de FaceStation F2 2.1.1 o superior
+
+Para los clientes nuevos, ciertas palabras usadas para describir el ajuste de detección facial podrían ser más claras. Para resolver esto y mejorar la comprensión del cliente, el ajuste de detección facial recientemente incorporado que se usa en BioStation 3 se usará, de ahora en adelante, como modelo estándar. El menú de ajuste de detección facial ya se aplicó en BioStation 3 versión de firmware 1.0.0 o superior y en FaceStation F2 versión de firmware 2.1.1 o superior. BioStar versión 2.9.1 ofrece una opción de menú de ajuste de detección facial exactamente igual a la de BioStation 3 versión de firmware 1.0.0 o superior, así como a la de FaceStation F2 versión de firmware 2.1.1 o superior.
+
+**BioStar 2** → <Cmd sid='common.device' product='2' /> → <Cmd sid='user.credential.visualface' product='2' /> → <Cmd sid='device.info.faceDetectSetting' product='2' />
+
+<Image src='/img/how-to/improved_face_detection_setting.png' width='1000' alone />
+
+* <Cmd sid='device.info.faceMaxRotation' product='2' />: Configure el ángulo máximo de rotación de la cabeza (movimiento de rotación horizontal, vertical e incluso inclinada de la cabeza).
+
+* <Cmd sid='device.info.faceDetectDist' product='2' />: Configure la distancia mínima y máxima de detección entre el dispositivo y el usuario.
+
+   :::info
+
+   El valor máximo de distancia de detección debe ser mayor que el valor mínimo. No se pueden establecer con el mismo valor.
+
+   :::
+
+* **Búsqueda exhaustiva**: Esta función se puede usar para configurar el rango del área de detección desde el dispositivo. Cuando el modo de búsqueda amplia está activado, no se mostrará en pantalla un mensaje para el usuario indicando que se mueva al centro; mientras el usuario esté dentro del rango de búsqueda amplia, podrá completar el proceso de autenticación. Cuando el modo de búsqueda amplia está desactivado (ajuste predeterminado en BioStar 2 versión 2.9.1), el dispositivo de reconocimiento facial mostrará un mensaje que guía al cliente para que se mueva al centro del dispositivo, a fin de continuar con el proceso de autenticación.

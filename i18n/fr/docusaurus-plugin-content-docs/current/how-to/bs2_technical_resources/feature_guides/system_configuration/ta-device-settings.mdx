@@ -1,0 +1,109 @@
+# Comment configurer un appareil T&A
+
+Vous devez configurer les appareils T&A ainsi que le mode T&A des appareils afin que leurs journaux apparaissent dans le rapport T&A.
+
+## Configuration d’un appareil T&A
+
+1. Accédez au menu <Cmd sid='setting.server.license.ta' product='2' />.
+
+2. Cliquez sur l’icône des paramètres (engrenage).
+
+   <Image src='/img/how-to/2x_sc_configure_t&a_device001.jpg' width='300' alone />
+
+3. Cochez les appareils que vous souhaitez utiliser comme appareils T&A.
+
+4. Cliquez sur **+ Register**.
+
+   <Image src='/img/how-to/2x_sc_configure_t&a_device002.png' width='1000' alone />
+
+Les appareils apparaîtront alors dans la liste <Cmd sid='setting.registerDevices' product='2' />.
+
+## Configuration du mode T&A
+
+Les appareils avec écran tactile/clavier et les appareils qui n’en disposent pas proposent des options différentes pour les modes T&A.
+
+:::note
+
+* **Modes T&A disponibles selon le type d’appareil**
+
+  * Avec écran tactile/clavier : Not Use, By User, By Schedule, Last Choice, Fixed
+
+  * Sans écran tactile/clavier : Not Use, By Schedule, Fixed
+
+* **Avis relatif au type d’appareil**
+
+   La configuration ci-dessous s’applique aux appareils **avec écran tactile/clavier** (p. ex., BioStation 3, BioStation 2a, X-Station 2, FaceStation F2, BioLite N2, FaceStation 2).
+
+   Pour les appareils **sans écran tactile/clavier** (p. ex., XPass 2, BioEntry W2, BioEntry W3) :
+
+  * N’attribuez PAS plusieurs codes dans la même configuration d’appareil.
+
+  * Chaque fonction T&A (Check In, Check Out, Break Start, etc.) doit être attribuée à un appareil physique DISTINCT en utilisant le mode Fixed.
+
+  * Voir : [Comment calculer précisément le temps de travail/temps de pause pour les appareils sans touche T&A ?](ta-worktime-without-ta-key)
+
+:::
+
+Vous trouverez ci-dessous un exemple de configuration dans lequel l’utilisateur sélectionne un événement T&A après l’authentification.
+
+1. Sélectionnez <Cmd sid='device.tna.mode.byUser' product='2' /> pour <Cmd sid='device.info.mode' product='2' />.
+
+2. Définissez <Cmd sid='device.info.tnaRequired' product='2' /> sur **Yes**.
+
+3. Pour <Cmd sid='device.tna.eventKey.f1' product='2' />, définissez <Cmd sid='device.tna.label' product='2' /> sur Checking In.
+
+4. Pour <Cmd sid='device.tna.eventKey.f1' product='2' />, définissez le <Cmd sid='setting.typeCode' product='2' /> sur Check In.
+
+5. Pour <Cmd sid='device.tna.eventKey.f2' product='2' />, définissez <Cmd sid='device.tna.label' product='2' /> sur Checking Out.
+
+6. Pour <Cmd sid='device.tna.eventKey.f2' product='2' />, définissez <Cmd sid='setting.typeCode' product='2' /> sur Check Out.
+
+7. Cliquez sur <Cmd sid='tna.settings.apply' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_configure_t&a_device003.png' width='1000' alone />
+
+Lorsqu’un utilisateur est authentifié avec succès, l’écran de l’appareil affiche les options (Check In ou Check Out) et l’utilisateur en sélectionne une pour enregistrer l’événement T&A.
+
+:::note
+
+**Types de journaux de pointage T&A**
+
+* Il existe 6 types de journaux de pointage T&A : Check In, Check Out, Break Start, Break End, Meal Time Start, Meal Time End.
+
+* BioStar 2 prend en charge jusqu’à 16 codes T&A par appareil. Pour les appareils avec écran tactile/clavier, vous pouvez attribuer plusieurs codes à différents types T&A, et les utilisateurs sélectionneront le type approprié sur l’appareil. 
+
+:::
+
+## Options du mode T&A
+
+La signification des modes T&A disponibles est la suivante :
+
+* <Cmd sid='device.tna.mode.byUser' product='2' /> : l’utilisateur devra sélectionner son type d’événement T&A. Si <Cmd sid='device.info.tnaRequired' product='2' /> est coché, l’authentification ne se terminera pas tant que l’utilisateur n’aura pas sélectionné son type d’événement T&A.
+
+* <Cmd sid='device.tna.mode.bySchedule' product='2' /> : le type T&A changera automatiquement en fonction du planning configuré. Vous pouvez créer un nouveau planning dans <Cmd sid='setting.setting' product='2' /> → <Cmd sid='schedule.schedule' product='2' /> → <Cmd sid='button.addSchedule' product='2' />.
+
+  <Image src='/img/how-to/2x_sc_configure_t_a_device005.png' width='1000' alone />
+
+  <Image src='/img/how-to/2x_sc_configure_t&a_device004.png' width='1000' alone />
+
+* <Cmd sid='device.tna.mode.lastChoice' product='2' /> : le type T&A restera sur le dernier choix effectué par l’utilisateur. Par exemple, si un utilisateur est entré en utilisant le type T&A Check In, le type T&A de l’appareil restera sur Check In jusqu’à ce que quelqu’un d’autre le change.
+
+* <Cmd sid='device.tna.mode.fixed' product='2' /> : le type T&A sera toujours un seul type T&A fixe. L’utilisateur n’aura pas à appuyer sur une touche T&A.
+
+* <Cmd sid='device.tna.mode.unused' product='2' /> : le type T&A n’est pas enregistré. Cela peut être une option si vous ne calculez pas les temps de pause et que vous utilisez uniquement l’option First Check-in & Last Check-out dans votre quart de travail.
+
+## Foire aux questions
+
+<details className='faqs'>
+<summary>**Le Code 1 doit-il être « Check In » et le Code 2 « Check Out » ?**</summary>
+
+Pour les appareils avec touches de fonction, le numéro de code n’a pas d’importance. Le système utilise le champ Label (Caption) pour déterminer le type T&A. Cependant, il est recommandé, par souci de cohérence, d’utiliser le Code 1 pour <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' /> et le Code 2 pour <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' />.
+
+</details>
+
+<details className='faqs'>
+<summary>**À quoi le système se réfère-t-il : au Caption ou au numéro de code ?**</summary>
+
+Le système se réfère principalement au champ Caption (Label), et non au numéro de code. Le numéro de code est un identifiant, mais c’est le Caption qui détermine la fonction T&A dans le journal.
+
+</details>

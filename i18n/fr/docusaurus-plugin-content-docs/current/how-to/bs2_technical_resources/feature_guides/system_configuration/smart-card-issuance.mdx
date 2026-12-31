@@ -1,0 +1,105 @@
+# Comment émettre des cartes à puce
+
+Le système BioStar 2 est conçu pour authentifier les utilisateurs en comparant les modèles d’authentification stockés dans l’appareil avec leurs modèles d’empreintes digitales. Cependant, il est nécessaire de sécuriser des informations personnelles telles que les modèles d’empreintes digitales. Dans BioStar 2, l’administrateur peut utiliser un concept appelé carte à puce, qui permet d’émettre des cartes pour y stocker les modèles d’empreintes digitales des utilisateurs afin qu’ils les transportent sur eux pour l’authentification. Cela renforcera la sécurité, car les appareils n’ont pas besoin de conserver les informations des utilisateurs en leur sein.
+
+Pour émettre une carte à puce, telle que l’Access on Card ou la Secure Credential Card, vous devez d’abord configurer le format de carte à puce, puis l’appliquer à l’appareil.
+
+:::info
+
+* Alors qu’Access on Card ne nécessite aucun transfert d’informations utilisateur vers l’appareil, Secure Credential Card requiert que des informations utilisateur de base soient stockées dans l’appareil.
+
+   La Secure Credential Card est utilisée uniquement pour stocker le modèle d’empreinte digitale dans la carte. 
+
+* Pour supprimer de la base de données BioStar 2 les informations de modèle d’empreinte digitale utilisateur après l’écriture d’Access on Card, activez **Delete personal & credential data when issuing an AoC**.
+
+  * Chemin : <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.server' product='2' /> → **Delete personal & credential data when issuing an AoC**
+
+* De plus, veuillez désactiver <Cmd sid='audit.setting.server.user_sync_method' product='2' />. Sinon, le serveur BioStar 2 synchronisera automatiquement les informations utilisateur avec les appareils connectés.
+
+* Pour comprendre les avantages et les différences entre les deux cartes à puce, reportez-vous au lien suivant : [FAQ](http://support.supremainc.com/solution/articles/24000015986--biostar-2-difference-between-secure-credential-and-access-on-card-smart-card-).
+
+:::
+
+## Configuration d’un format de carte à puce
+
+1. Accédez à <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.cardFormat' product='2' /> → <Cmd sid='setting.cardFormat.addSmartCard' product='2' />.
+
+   <Image src='/img/how-to/sc001.png' width='600' alone />
+
+2. Saisissez le nom du format de carte à puce. 4 types de cartes sont pris en charge pour la carte AoC et la carte SC : MIFARE, iCLASS, DESFire et iCLASS Seos (ajouté dans BioStar 2.6). Sélectionnez la carte qui sera utilisée pour la carte à puce.
+
+   <Image src='/img/how-to/2x_sc_seos_support_01.png' width='1000' alone />
+
+   :::info
+
+   * Vous pouvez utiliser des clés hexadécimales à partir de BioStar 2.6. Reportez-vous à [Comment configurer une clé de carte hexadécimale](hexadecimal-card-key).
+
+   * La carte DESFire prend en charge l’une des deux méthodes de chiffrement.
+
+     * DES/3DES(Default)
+
+     * AES (optionnel)
+
+   * Reportez-vous à [Les appareils Suprema prennent-ils en charge les cartes Elite Key / SEOS ?](http://support.supremainc.com/solution/articles/24000016523--biostar-2-do-suprema-devices-support-elite-key-seos-cards-) pour vérifier quels appareils/versions de micrologiciel prennent en charge les cartes SEOS. 
+
+   :::
+
+3. Vous pouvez choisir d’utiliser jusqu’à 2 clés de carte. Pour utiliser la clé secondaire, vous devez d’abord l’activer. Cochez la case si vous devez utiliser la clé.
+
+   :::info
+
+   Si vous essayez d’écrire une clé sur une carte vierge sans clé, configurez la clé primaire et activez la clé secondaire, mais laissez la clé secondaire vide.
+
+   <Image src='/img/how-to/2x_sc_smart_card_blank.png' width='1000' alone />
+
+   :::
+
+4. Vous pouvez configurer le nombre de modèles que vous souhaitez stocker dans la carte et le bloc à partir duquel commencer à stocker les informations. Vous pouvez également configurer la taille du modèle si vous n’avez pas assez d’espace sur la carte pour y loger le modèle.
+
+   <Image src='/img/how-to/sc004.png' width='1000' alone />
+
+## Application du format de carte à puce configuré sur les appareils
+
+Pour que l’appareil lise les cartes à puce, vous devez définir le format de carte à puce sur l’appareil.
+
+1. Accédez à <Cmd sid='common.device' product='2' /> → **Sélectionnez l’appareil** → **Onglet Authentification** → <Cmd sid='device.info.cardIdFormat' product='2' />.
+
+2. Vous trouverez le menu de disposition du format de carte à puce. Sélectionnez la disposition que vous souhaitez appliquer.
+
+<Image src='/img/how-to/sc005.png' width='500' alone />
+
+## Formatage d’une carte
+
+La carte doit être formatée avant d’être utilisée comme carte à puce. Les informations de la carte stockées dans les blocs seront supprimées.
+
+1. Accédez à <Cmd sid='common.user' product='2' /> → **Sélectionnez un utilisateur** → <Cmd sid='button.addCard' product='2' />.
+
+   <Image src='/img/how-to/sc006.png' width='500' alone />
+
+2. Sélectionnez <Cmd sid='common.readCard' product='2' /> dans le menu <Cmd sid='user.cardType' product='2' />.
+
+   <Image src='/img/how-to/sc007.png' width='700' alone />
+
+3. Sélectionnez l’appareil pour formater la carte.
+
+4. Cliquez sur <Cmd sid='button.formatCard' product='2' /> et placez la carte sur l’appareil. Si le formatage s’est déroulé avec succès, vous entendrez un son émis par l’appareil.
+
+## Délivrance d’une carte à puce
+
+1. Sur le même écran, modifiez <Cmd sid='user.cardType' product='2' /> en <Cmd sid='user.enrollSmartCard' product='2' />.
+
+   <Image src='/img/how-to/sc009.png' width='700' alone />
+
+2. Sélectionnez l’appareil sur lequel inscrire la carte à puce.
+
+3. Sélectionnez le type de carte à puce. Access on Card et Secure Credential Card sont pris en charge.
+
+   1. Access on Card utilisera le même ID utilisateur comme ID sécurisé.
+
+   2. L’ID sécurisé de Secure Credential Card peut être modifié.
+
+4. Sélectionnez le modèle d’empreinte digitale à écrire sur la carte. Par exemple, cliquez sur le **1er** bouton pour sélectionner le 1er modèle à écrire sur la carte. Le modèle sera mis en surbrillance. Une empreinte digitale doit d’abord être ajoutée pour utiliser le modèle.
+
+   <Image src='/img/how-to/sc010.png' width='700' alone />
+
+5. Cliquez sur <Cmd sid='button.writeCard' product='2' />.

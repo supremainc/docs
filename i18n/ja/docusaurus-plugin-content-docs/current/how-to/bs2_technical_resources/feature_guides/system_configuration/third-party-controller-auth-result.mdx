@@ -1,0 +1,71 @@
+# 他社コントローラで認証結果を制御する方法
+
+Supremaデバイスを使用してコントローラへWiegand信号を送信すると、コントローラ側での認証成功／失敗に関係なく、カードを読み取るたびに常に一種類のLED／サウンドしか動作しません。
+
+BioStar 2.4以降では、デバイス入力を使用してコントローラからデバイスのLED／サウンドを制御できます。
+
+## デバイス設定
+
+デバイスのファームウェアをBioStar 2.4と互換性のあるバージョンに更新する必要があります。
+
+:::info
+
+互換性のあるファームウェアバージョンは、管理者ガイドの **BioStar 2 Overview** → **Versions** メニューを参照してください。
+
+<Cmd sid='common.help' product='2' /> ボタンを押して管理者ガイドにアクセスできます。
+
+:::
+
+ポップアップ／サウンド制御機能を使用できるデバイス（LCDあり）は次のとおりです:
+
+* 認証成功、認証失敗
+
+* BioStation L2, BioStation 2, BioStation A2, BioLite N2, FaceStation 2, FaceLite, FaceStation F2
+
+LED／サウンド制御機能を使用できるデバイス（LCDなし）は次のとおりです:
+
+* 認証成功、認証失敗、赤色LED、緑色LED、デバイスサウンド
+
+* 第1世代デバイス: XPass S2、XPass、BioEntry Plus、BioEntry W
+
+* 第2世代デバイス: BioEntry W2、XPass 2
+
+<br/>
+
+1. BioStar 2にログインしてください。
+
+2. <Cmd sid='common.gnb.device' product='2' /> メニューに移動してください。
+
+3. 目的のデバイスをクリックしてください。
+
+4. <Cmd sid='device.info.advanced' product='2' /> → <Cmd sid='device.info.triggerNAction' product='2' />に移動してください。
+
+5. <Cmd sid='button.addplus' product='2' />をクリックしてください。
+
+6. <Cmd sid='common.trigger' product='2' /> で <Cmd sid='triggerAction.input' product='2' /> を選択してください。
+
+7. この機能で使用する入力 <Cmd sid='device.info.rtsp.port' product='2' /> を選択してください。
+
+8. 入力信号の <Cmd sid='door.switchType' product='2' />、<Cmd sid='devce.info.osdp.ledBuzzer.duration' product='2' /> を設定し、必要に応じて使用する <Cmd sid='schedule.schedule' product='2' /> を設定してください。
+
+9. <Cmd sid='common.action' product='2' /> で <Cmd sid='device.triggeraction.action.function' product='2' /> を選択してください。
+
+10. <Cmd sid='device.info.configuration' product='2' /> オプションで希望の動作を選択してください。
+
+    * **LCDがあるデバイスの設定オプション**
+
+      <Image src='/img/how-to/2x_sc_led_control_1.png' width='1000' alone />
+
+    * **LCDがないデバイスの設定オプション**
+
+      <Image src='/img/how-to/2x_sc_led_control_2.png' width='1000' alone />
+
+## 設定例
+
+* <Cmd sid='device.info.configuration' product='2' />: BioStation 2の入力0を認証成功、BioStation 2の入力1を認証失敗に設定しました。
+
+* **結果**: 入力0に信号を送ると、デバイスに認証成功アイコンが表示され、認証成功サウンドが鳴ります。
+
+* 入力 1に信号を送ると、デバイスに認証失敗アイコンが表示され、認証失敗の音が鳴ります。
+
+<Image src='/img/how-to/2x_sc_led_control_3.png' width='1000' alone />

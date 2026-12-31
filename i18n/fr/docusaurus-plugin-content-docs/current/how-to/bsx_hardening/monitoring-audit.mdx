@@ -1,0 +1,107 @@
+---
+id: monitoring-audit
+title: Surveillance et audit
+description: Explique comment maintenir une visibilité continue sur la posture de sécurité du serveur BioStar X grâce à la journalisation et à l’audit aux niveaux du système d’exploitation, de l’application et de la base de données.
+---
+
+La surveillance et l’audit garantissent la visibilité sur la posture de sécurité de BioStar X. Pour qu’un audit soit efficace, il faut activer les journaux aux niveaux du **système d’exploitation**, de l’**application** et de la **base de données**, les centraliser et les examiner régulièrement.
+
+## Définir la politique de journalisation
+
+Établissez une politique de journalisation précisant quels événements doivent être consignés, les durées de conservation et qui est responsable de l’examen.
+
+Vous devez consigner au minimum les types d’événements suivants :
+
+* Tentatives d’authentification (réussite/échec)
+
+* Modifications de privilèges
+
+* Modifications de configuration
+
+* Accès à la base de données
+
+* Activité du pare-feu
+
+:::info
+
+**Conservation** : généralement 90 à 180 jours en local, et plus longtemps dans les systèmes centralisés.
+
+:::
+
+## Activer la journalisation et la surveillance des événements Windows
+
+* Ouvrez l’Observateur d’événements et vérifiez que la journalisation est activée pour : Sécurité, Application, Système.
+
+* Configurez la taille des journaux. Il est recommandé de définir le journal de sécurité à au moins 1 Go.
+
+* Configurez l’audit pour les stratégies suivantes dans la **Stratégie de sécurité locale** (`secpol.msc`) → **Stratégies locales** → **Stratégie d’audit**.
+
+  > Événements d’ouverture de session, utilisation des privilèges, modification de stratégie, ouverture de session de compte, accès aux objets.
+
+## Transfert centralisé des journaux et intégration SIEM
+
+* Transférez les journaux vers un SIEM central ou un système de gestion des journaux.
+
+* Options prises en charge : Splunk, Elastic Stack, Microsoft Sentinel ou Windows Event Forwarding (WEF).
+
+:::note
+
+**Bonne pratique**
+
+Chiffrez les journaux en transit (TLS) pour éviter toute interception ou altération.
+
+:::
+
+## Activer l’audit au niveau de l’application
+
+* Dans BioStar X → <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.server.root' />, recherchez <Cmd sid='setting.server.logLevelManagement' product='2' />.
+
+* Emplacement du fichier journal : `[BioStar X Install Path]\logs\acs.log`
+
+* Définissez des autorisations afin que seuls le compte de service BioStar X et les administrateurs puissent y accéder.
+
+* Transférez les journaux vers une solution SIEM ou une solution de journalisation centralisée.
+
+## Activer l’audit de la base de données
+
+* **MariaDB** : utilisez le plug-in d’audit (`server_audit`).
+
+* **SQL Server** : utilisez SQL Server Audit (journalisation dans un fichier ou dans le journal des événements).
+
+* Transférez vers un système central de journalisation.
+
+:::info
+
+Pour plus d’informations sur l’activation de l’audit de base de données, voir <DocLink docId='how-to/bsx_hardening/protect-database-data#enableDatabaseAudit' />.
+
+:::
+
+## Surveiller le pare-feu et l’activité réseau
+
+* Dans **Windows Defender Firewall with Advanced Security** (`wf.msc`) → **Properties** → **Logging**, activez la journalisation des paquets rejetés.
+
+* Stockez les journaux dans `%systemroot%\system32\LogFiles\Firewall\pfirewall.log`.
+
+* Transférez les journaux vers un SIEM.
+
+* Déployez un IDS/IPS (Snort, Suricata, Zeek) pour détecter les anomalies.
+
+:::caution
+
+Les journaux de pare-feu augmentent rapidement — mettez en place une rotation des journaux et un stockage sécurisé.
+
+:::
+
+## Revue et alertes
+
+Mettez en place des alertes automatisées pour les événements critiques :
+
+* Échecs de connexion multiples
+
+* Élévation de privilèges
+
+* Démarrage/arrêt inattendu du service
+
+* Modifications du schéma de la base de données
+
+Effectuez des revues manuelles des journaux de manière périodique.

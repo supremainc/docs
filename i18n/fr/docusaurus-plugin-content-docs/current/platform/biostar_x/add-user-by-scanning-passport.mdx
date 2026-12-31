@@ -1,0 +1,123 @@
+---
+id: add-user-by-scanning-passport
+title: Enregistrer et modifier des utilisateurs en numérisant une pièce d’identité
+description: Découvrez comment numériser une pièce d’identité pour récupérer automatiquement les informations utilisateur et enregistrer ou modifier un utilisateur.
+---
+
+Au lieu de saisir les informations utilisateur, numérisez une pièce d’identité pour obtenir automatiquement le nom et la photo, puis enregistrez un utilisateur ou modifiez les informations d’un utilisateur existant.
+
+## Avant de commencer
+
+* Pour numériser une pièce d’identité, connectez le scanner DESKO au PC client.
+
+* Avant d’enregistrer un utilisateur en numérisant une pièce d’identité, assurez-vous de sélectionner les données à extraire de la pièce d’identité. Pour plus d’informations sur les paramètres de Scan ID, consultez <DocLink docId='platform/biostar_x/settings-account-scan-passport' />.
+
+:::info
+
+La fonctionnalité <Cmd sid='button.passportScan' product='2' /> ne prend actuellement en charge que la numérisation de passeports.
+
+:::
+
+## Enregistrer un utilisateur en numérisant une pièce d’identité
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.user' />.
+
+2. Cliquez sur <Cmd sid='team.user.newUser' /> dans le coin supérieur droit de la page <Cmd sid='shell.header.user' />.
+
+   <Image src='/img/biostarx-user-add-user-01.png' />
+
+3. Cliquez sur <Cmd sid='button.passportScan' product='2' /> dans le coin supérieur droit de l’écran <Cmd sid='user.addNewUser' product='2' />.
+
+   <Image src='/img/biostarx-user-add-by-scanning-passport-btn.png' />
+
+4. Lorsque la fenêtre <Cmd sid='user.passportScan.dialog.title' product='2' /> s’affiche, placez la pièce d’identité sur le scanner.
+
+   <Image src='/img/biostarx-user-add-import-passport-data.png' />
+
+5. Après l’affichage du message de réussite de la numérisation de la pièce d’identité, sélectionnez si vous souhaitez enrôler la photo de la pièce d’identité en tant qu’identifiant facial.
+
+   <Image src='/img/biostarx-user-add-face-credential-confirm.png' />
+
+   :::note
+
+   Ce message s’affiche lorsque <Cmd sid='setting.passportScan.face' /> est défini sur <Cmd sid='setting.passportScan.faceAlwaysConfirm' /> sous <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.passportScan' />. Si vous définissez l’option <Cmd sid='setting.passportScan.faceDoNotAsk' />, le message ne s’affiche pas et un identifiant facial est enrôlé immédiatement.
+
+   :::
+
+6. Vérifiez les informations issues de la numérisation de la pièce d’identité et modifiez-les si nécessaire.
+
+7. Pour enregistrer l’utilisateur, cliquez sur <Cmd sid='user.save' product='2' /> dans le coin supérieur droit de l’écran.
+
+## Modifier un utilisateur par numérisation de pièce d’identité
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.user' />.
+
+2. Pour modifier un utilisateur en numérisant une pièce d’identité, double-cliquez sur l’utilisateur dans la liste des utilisateurs.
+
+3. Cliquez sur <Cmd sid='button.passportScan' product='2' /> dans le coin supérieur droit de l’écran Modifier les informations utilisateur.
+
+   <Image src='/img/biostarx-user-edit-by-scanning-passport-btn.png' />
+
+4. Lorsque la fenêtre <Cmd sid='user.passportScan.dialog.title' product='2' /> s’affiche, placez la pièce d’identité sur le scanner.
+
+   <Image src='/img/biostarx-user-add-import-passport-data.png' />
+
+5. Après l’affichage du message de réussite de la numérisation de la pièce d’identité, sélectionnez si vous souhaitez enrôler la photo de la pièce d’identité en tant qu’identifiant facial.
+
+   <Image src='/img/biostarx-user-add-face-credential-confirm.png' />
+
+   :::note
+
+   Ce message s’affiche lorsque <Cmd sid='setting.passportScan.face' /> est défini sur <Cmd sid='setting.passportScan.faceAlwaysConfirm' /> sous <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.passportScan' />. Si vous définissez l’option <Cmd sid='setting.passportScan.faceDoNotAsk' />, le message ne s’affiche pas et un identifiant facial est enrôlé immédiatement.
+
+   :::
+
+6. Vérifiez les informations issues de la numérisation de la pièce d’identité et modifiez-les si nécessaire.
+
+7. Pour enregistrer les mises à jour issues de la numérisation, cliquez sur <Cmd sid='user.save' product='2' /> dans le coin supérieur droit de l’écran.
+
+:::info
+
+Si l’utilisateur a deux identifiants faciaux enrôlés ou plus, la modification de l’utilisateur par numérisation d’une pièce d’identité écrase le premier identifiant facial enrôlé.
+
+:::
+
+## Messages d’erreur
+
+Si un problème survient lors de la numérisation d’une pièce d’identité, un message s’affiche avec la cause et la solution. Utilisez les informations ci-dessous pour résoudre l’erreur.
+
+### Échec de la numérisation
+
+Si un problème survient lorsque le système reconnaît automatiquement la pièce d’identité sur le scanner, l’un des messages suivants s’affiche.
+
+| Cause | Message d’erreur |
+| --- | --- |
+| Échec de la vérification des éléments de sécurité de la pièce d’identité (par exemple, motifs UV) | <Cmd sid='user.passportScan.error.invalidPassport' product='2' /> |
+| La pièce d’identité n’a pas été reconnue dans le délai spécifié | <Cmd sid='user.passportScan.error.timeout' product='2' /> |
+| Autres erreurs de numérisation, par exemple si la pièce d’identité bouge pendant la numérisation ou en cas d’échec de la reconnaissance de page | <Cmd sid='user.passportScan.error.cannotScan' product='2' /> |
+
+Si le message ci-dessus s’affiche, cliquez sur <Cmd sid='button.recognizePassport' product='2' /> affiché à l’écran, puis numérisez de nouveau. Assurez-vous que la pièce d’identité est correctement placée sur le scanner, puis réessayez.
+
+:::info
+
+Lorsque vous cliquez sur <Cmd sid='button.recognizePassport' product='2' />, la reconnaissance automatique redémarre au message <Cmd sid='user.passportScan.scanning.title' product='2' />.
+
+:::
+
+### Erreur de connexion du scanner
+
+En cas de problème avec la connexion du scanner, le message suivant s’affiche. Cette erreur n’a pas de bouton Réessayer. Suivez donc les instructions, puis cliquez de nouveau sur <Cmd sid='button.passportScan' product='2' /> pour recommencer la numérisation depuis le début.
+
+| Scénario | Message d’erreur | Solution |
+| --- | --- | --- |
+| Le scanner n’est pas connecté au PC client | <Cmd sid='user.passportScan.scannerNotFound.description' product='2' /> | Vérifiez la connexion entre le scanner de pièces d’identité et le PC client. |
+
+### USB Agent requis
+
+Pour utiliser le scanner de pièces d’identité, la dernière version d’USB Agent doit être installée. Si USB Agent n’est pas installé ou n’est pas à jour, une boîte de dialogue d’erreur s’affiche lorsque vous cliquez sur <Cmd sid='button.passportScan' product='2' />.
+
+<Image src='/img/biostarx-user-scan-passport-error-usb-agent.png' />
+
+* <Cmd sid='button.cancel' product='2' />: Ferme la fenêtre d’erreur et ne poursuit pas la numérisation.
+
+* <Cmd sid='button.goToUsbAgentSettings' product='2' />: Accède à l’écran <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.usbAgent' />. Sur cet écran, mettez à niveau USB Agent vers la dernière version, puis essayez de numériser à nouveau.

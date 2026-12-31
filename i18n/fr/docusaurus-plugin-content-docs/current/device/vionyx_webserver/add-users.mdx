@@ -1,0 +1,167 @@
+---
+id: add-users
+title: Ajouter des utilisateurs
+description: Guide d’enrôlement des utilisateurs à l’authentification faciale et d’enrôlement des images de visage.
+---
+
+Enrôlez les utilisateurs pour l’authentification faciale par IA. Lors de l’ajout d’un utilisateur, saisissez les informations de base et enrôlez un visage à l’aide de l’une des trois méthodes.
+
+Ajoutez des utilisateurs dans les situations suivantes.
+
+* Lors de l’enrôlement d’un nouvel employé au sein de l’organisation
+
+* Lors de l’enrôlement de la photo du visage d’un utilisateur dans la base de données d’authentification faciale
+
+* Lors de l’ajout en masse de plusieurs utilisateurs
+
+* Lors de l’enrôlement d’utilisateurs pour l’intégration à des systèmes externes (ERP, système de gestion des ressources humaines)
+
+:::info
+
+* Pour utiliser la fonctionnalité d’authentification faciale, respectez la réglementation locale.
+
+* Lors de l’ajout du premier utilisateur, une fenêtre pop-up de consentement à l’authentification faciale s’affiche. Le journal système stocke les enregistrements de consentement ; la fenêtre pop-up ne réapparaît pas après le consentement.
+
+* Si le consentement a été donné auparavant dans les paramètres des événements IA, aucune fenêtre pop-up ne s’affiche lors de l’ajout d’utilisateurs.
+
+:::
+
+## Saisissez les informations de base de l’utilisateur
+
+Si la fenêtre pop-up de consentement à l’authentification faciale s’affiche lors de l’ajout du premier utilisateur, examinez-la et poursuivez. Après avoir donné votre consentement, saisissez les informations de base dans la boîte de dialogue Ajouter un utilisateur.
+
+1. Cliquez sur le menu <Cmd sid='people' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='add' product='cam' /> en haut à droite de l’écran.
+
+   <ProdImg src='/img/cam-server/cam-webserver-people-list-add.png' />
+
+3. Lors de l’ajout du premier utilisateur, si la fenêtre pop-up <Cmd sid='face_analytics_consent_title' product='cam' /> s’affiche, examinez le contenu, cochez la case de consentement, puis cliquez sur <Cmd sid='face_analytics_consent_agree' product='cam' />.
+
+   <ProdImg src='/img/cam-server/ai-analysis-notice-face-auth.png' width='50%' />
+
+   :::note
+
+   * Pour utiliser la fonctionnalité d’authentification faciale, respectez la réglementation locale. Impossible de continuer sans consentement.
+
+   * La fenêtre contextuelle <Cmd sid='face_analytics_consent_title' product='cam' /> ne s’affiche qu’une seule fois.
+
+   :::
+
+4. Lorsque la fenêtre pop-up <Cmd sid='add_new_face_user' product='cam' /> s’affiche, saisissez les informations de base de l’utilisateur.
+
+   <ProdImg src='/img/cam-server/cam-webserver-people-list-add-pop-profile.png' />
+
+5. Saisissez l’identifiant unique de l’utilisateur dans le champ de saisie <Cmd sid='user_id' product='cam' />. L’identifiant utilisateur doit être unique.
+
+6. Saisissez le nom de l’utilisateur dans le champ de saisie <Cmd sid='name' product='cam' />.
+
+   * Jusqu’à 64 caractères.
+
+   * Il peut inclure du coréen, du japonais, des lettres anglaises majuscules et minuscules, des chiffres, des caractères spéciaux (`#`, `-`, `_`, `.`, `(`, `)`), ainsi que des espaces à l’intérieur d’un mot.
+
+7. Saisissez une description de l’utilisateur dans le champ de saisie <Cmd sid='description' product='cam' />. Saisissez jusqu’à 256 caractères.
+
+8. Le champ de saisie <Cmd sid='custom_field' product='cam' /> vous permet de saisir jusqu’à 64 caractères d’informations supplémentaires spécifiques à l’utilisateur. Par exemple, saisissez des notes en anglais, telles que le service, le poste ou le groupe d’utilisateurs.
+
+9. Cliquez sur <Cmd sid='apply' product='cam' /> pour enregistrer les informations de base de l’utilisateur.
+
+:::info
+
+Créez de nouveaux utilisateurs sans photo du visage. Ajoutez une photo du visage ultérieurement depuis la page de détails de l’utilisateur.
+
+:::
+
+## Enrôlement du visage
+
+Enrôlez un visage lors de l’ajout d’un nouvel utilisateur ou depuis la page de détails de l’utilisateur. Trois méthodes sont disponibles.
+
+1. Cliquez sur le menu <Cmd sid='people' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='add' product='cam' /> en haut à droite de l’écran, ou cliquez sur un utilisateur existant dans la liste des utilisateurs pour ouvrir la page de détails.
+
+3. Enrôlez un visage dans la section <Cmd sid='face_credentials' product='cam' /> de la fenêtre contextuelle Ajouter un utilisateur ou Détails de l’utilisateur.
+
+   <ProdImg src='/img/cam-server/cam-webserver-people-list-face-credential.png' />
+
+4. Survolez <Cmd sid='first_face' product='cam' /> pour afficher les options d’enrôlement.
+
+   <ProdImg src='/img/cam-server/cam-webserver-people-list-face-credential-upload.png' />
+
+   * <IcUpload width='24px' height='24px' title='Upload' />: Importez un fichier image enregistré localement pour enrôler une photo du visage.
+
+   * <IcCapture width='24px' height='24px' title='Web Cam' />: Capturez une photo du visage avec une webcam pour l’enrôler.
+
+   * <IcCamAi width='24px' height='24px' title='AI Recommend' />: Sélectionnez un visage correspondant à l’utilisateur dans la liste des visages non reconnus détectés via des événements IA, puis enrôlez-le.
+
+:::info
+
+Sélectionnez d’abord l’emplacement de visage 1. L’emplacement de visage 2 est facultatif.
+
+:::
+
+### Importer une photo du visage
+
+Importez un fichier image enregistré localement pour enrôler une photo du visage.
+
+<ProdImg src='/img/cam-server/cam-webserver-people-list-face-credential-upload.png' />
+
+1. Importez la photo du visage à l’aide de l’une des méthodes suivantes.
+
+   * Glissez-déposez un fichier image enregistré localement sur la zone du visage.
+
+   * Pour sélectionner un fichier image enregistré localement, cliquez sur <IcUpload title='Upload' /> et choisissez le fichier image souhaité.
+
+2. Lorsque le visage est détecté, la photo s’affiche.
+
+   <ProdImg src='/img/cam-server/cam-webserver-people-list-face-credential-upload-complete.png' />
+
+3. Pour appliquer la photo importée à l’utilisateur, cliquez sur <Cmd sid='apply' product='cam' /> en bas.
+
+:::info
+
+* Les formats d’image pris en charge sont PNG, JPEG et JPG.
+
+* La taille maximale des fichiers image pris en charge est de 10 Mo.
+
+:::
+
+### Enrôler un visage avec une webcam
+
+Utilisez une webcam pour capturer et enrôler une photo du visage.
+
+1. Cliquez sur <IcCamera title='Webcam' />.
+
+2. Lorsque l’écran de capture par webcam s’affiche, placez votre visage à l’intérieur du cercle central.
+
+   <ProdImg src='/img/cam-server/cam-webserver-people-list-face-credential-webcam-2.png' />
+
+3. Cliquez sur <Cmd sid='capture' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-people-list-face-credential-upload-complete.png' />
+
+4. Pour appliquer la photo capturée à l’utilisateur, cliquez sur <Cmd sid='apply' product='cam' />.
+
+:::info
+
+Pour capturer à nouveau, cliquez sur la photo du visage et relancez la capture.
+
+:::
+
+### Inscrire un visage recommandé par l’IA
+
+Dans la liste des visages non inscrits détectés par l’analyse de l’IA, sélectionnez et inscrivez un visage correspondant à l’utilisateur.
+
+1. Cliquez sur <IcCamAi title='AI Recommend' />.
+
+2. La fenêtre contextuelle <Cmd sid='ai_shot' product='cam' /> affiche la liste des visages non inscrits récemment authentifiés.
+
+   <ProdImg src='/img/cam-server/cam-webserver-people-ai-matching.png' />
+
+   Si la liste <Cmd sid='ai_shot_view_enrollable' product='cam' /> ne s’affiche pas, cliquez sur <Cmd sid='ai_shot_view_all' product='cam' />. Afficher tous les visages non inscrits.
+
+3. Sélectionnez le visage correspondant à l’utilisateur. Un seul visage peut être sélectionné à la fois.
+
+4. Cliquez sur <Cmd sid='save' product='cam' />.
+
+5. Cliquez sur <Cmd sid='apply' product='cam' /> pour appliquer le visage sélectionné à l’utilisateur.

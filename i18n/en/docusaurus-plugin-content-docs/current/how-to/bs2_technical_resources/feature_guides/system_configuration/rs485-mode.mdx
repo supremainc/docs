@@ -1,0 +1,53 @@
+# RS485 Mode (Master, Default, Slave)
+
+This document will guide you to understand the concept of the changed RS485 mode with BioStar 2.
+
+## RS-485 Mode
+
+Three different RS485 modes are supported as below.
+
+* **Default**: Factory default status for a device configuration.
+
+* <Cmd sid='device.rs485.master' product='2' />: Devices can search and add slave devices through RS485.
+
+* <Cmd sid='device.rs485.slave' product='2' />: Devices can be searched and added to a <Cmd sid='device.rs485.master' product='2' /> device through RS485.
+
+<div className='overflow-x'>
+
+| Mode | TCP/IP Connection | RS485 Slave Device Search | Device Matching |
+| :-: | :-: | :-: | :-: |
+| **Default** | O | X | O |
+| <Cmd sid='device.rs485.master' product='2' /> | O | O | O |
+| <Cmd sid='device.rs485.slave' product='2' /> | O | X | X |
+
+</div>
+
+:::info
+
+Slave device is not making a device matching, and is just sending the credential input to a master device, and receiving the result and showing it from the indicator or LCD display.
+
+:::
+
+## Add slave devices
+
+1. Change the RS485 mode to <Cmd sid='device.rs485.master' product='2' />.
+
+   <Image src='/img/how-to/102_01.png' width='800' alone />
+
+2. Check the device mode. The **M** mark is shown before device IP address.
+
+   <Image src='/img/how-to/102_02.png' width='200' alone />
+
+3. Move a mouse cursor to the master device, and do a right click.
+
+   <Image src='/img/how-to/102_04.png' width='300' alone />
+
+4. Slave devices are searched and shown on the list, and mark a check-box and click <Cmd sid='common.add' product='2' /> button.
+
+   <Image src='/img/how-to/102_05.png' width='500' alone />
+
+:::info
+
+One master device can connect up to 31 devices, but up to 8 fingerprint devices are able to be connectable through RS485. We recommend minimum number of RS485 connected fingerprint devices considering the number of users and connected devices. This is because it can lead to slow matching speed depending on the device which is used for <Cmd sid='device.rs485.master' product='2' /> device.
+
+:::

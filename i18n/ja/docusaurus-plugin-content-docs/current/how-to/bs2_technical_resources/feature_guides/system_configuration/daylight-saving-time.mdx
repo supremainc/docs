@@ -1,0 +1,103 @@
+# サマータイムを設定する
+
+夏時間は、BioStar 2サーバー、BioStar 2クライアント、デバイスの三つの部分で設定する必要があります。夏時間を使用するには、BioStar 2クライアントとデバイスに同じ夏時間を設定する必要があります。
+
+* **適用バージョン**: BioStar 2.6.0以上
+
+* **対応デバイス**:
+
+  <Image src='/img/how-to/biostar2_dst_7.png' className='none' width='500' alone />
+
+:::note
+
+**本機能をサポートする新しいデバイス**:
+
+* FaceLite 2 V1.0.0 以上
+
+* XPass 2 V1.0.0 以上
+
+* FaceStation F2 V1.0.0 以上
+
+* X-Station 2 V1.0.0 以上
+
+:::
+
+## BioStar 2サーバー
+
+1. <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.dst' product='2' />に移動してください。
+
+   <Image src='/img/how-to/biostar2_dst_1.png' width='1000' alone />
+
+2. <Cmd sid='button.addplus' product='2' /> ボタンをクリックして、新しい夏時間を作成してください。
+
+   <Image src='/img/how-to/biostar2_dst_2.png' width='1000' alone />
+
+   <Image src='/img/how-to/biostar2_dst_3.png' width='700' alone />
+
+   * 作成できる夏時間の最大数: 200件
+
+   * 夏時間名の最大長: 48文字
+
+## BioStar 2クライアント
+
+1. <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.preference' product='2' />に移動してください。
+
+   <Image src='/img/how-to/biostar2_dst_4.png' width='1000' alone />
+
+2. 設定する夏時間を選択してください。夏時間は最大2つの期間まで選択できます。**期間が重複する夏時間は2つ以上設定できません**。
+
+   <Image src='/img/how-to/biostar2_dst_5.png' width='900' alone />
+
+   :::info
+
+   * BioStar 2にログインしているすべてのユーザーは、<Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.preference' product='2' />で<Cmd sid='common.dst' product='2' />を設定できます。つまり、モニタリング権限がないユーザーでも設定できます。
+
+   * BioStar 2クライアント（<Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.preference' product='2' />）で<Cmd sid='common.dst' product='2' />を設定すると、修正または削除できません。 <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.dst' product='2' />に移動すると、選択した夏時間のアイコンは無効化されています。
+
+   :::
+
+3. <Cmd sid='common.dst' product='2' />期間中は、夏時間とタイムゾーンを考慮してイベントログ（モニタリングおよびリアルタイムログ）の時刻に1時間が加算されます。
+
+## デバイス
+
+BioStar 2で夏時間を設定する方法です。
+
+1. BioStar 2で<Cmd sid='common.device' product='2' />設定に移動してください。
+
+2. <Cmd sid='common.dst' product='2' />を選択してください。夏時間は最大2つまで選択できます。期間が重複する<Cmd sid='common.dst' product='2' />は2つ以上設定できません。
+
+   <Image src='/img/how-to/biostar2_dst_6.png' width='1000' alone />
+
+:::info
+
+* デバイスメニューで設定した夏時間は、BioStar 2クライアントとは異なり、修正または削除できます。 <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.dst' product='2' />に移動すると、選択した夏時間のアイコンは有効化されています。
+
+* マスター機器（または基本機器）は、<Cmd sid='common.dst' product='2' />を最大2つまで選択できます。
+
+* スレーブ機器はサマータイムを直接選択できず、マスター機器に設定された<Cmd sid='common.dst' product='2' />に従って時刻が表示されます。
+
+* イベントログはUTC-0を基準に管理されます。ただし、UTC、タイムゾーン、DST（<Cmd sid='common.dst' product='2' />）の適用有無の情報も併せて管理されます。
+
+:::
+
+機器でサマータイムを直接設定する方法です。
+
+1. 機器でデバイスメニューに移動してください。
+
+2. <Cmd sid='common.gnb.device' product='2' /> → <Cmd sid='common.dst' product='2' />に移動してください。
+
+3. 新しい<Cmd sid='common.dst' product='2' />を作成すると、DST 1（サマータイム1）、DST 2（サマータイム2）の順に名前が自動的に付けられます。サマータイムの名前は、機器モデルによって異なります。
+
+4. DST 1（サマータイム1）を削除すると、DST 2（サマータイム2）がDST 1（サマータイム1）に変わります。
+
+:::info
+
+* ネットワーク設定を除いて機器を初期化しても、<Cmd sid='common.dst' product='2' />は初期化されず維持されます。 
+
+* 訪問者の開始時刻と満了時刻は、サーバーPCのWindowsタイムゾーンに従います。
+
+* 訪問者情報の更新は、サマータイムが適用されたBioStar 2のタイムゾーンに従います。
+
+* 訪問者の認証時刻は機器時刻に従い、機器時刻はサマータイムが適用されていてもBioStar 2のタイムゾーンに従います。 
+
+:::

@@ -1,0 +1,31 @@
+# Solución de problemas: No se puede acceder al servidor de "Time Attendance" mediante el nombre de host desde la v2.9.9
+
+## Resúmen
+
+A partir de BioStar 2 v2.9.9, se han corregido varias vulnerabilidades de seguridad en el módulo Time Attendance, especialmente en lo referente a las interacciones con servicios externos mediante HTTP.
+
+Debido a estas mejoras, acceder al servidor de Time Attendance de BioStar 2 mediante un **nombre de host** (en lugar de la dirección IP del servidor de BioStar 2) puede generar un **error 403 Forbidden**.
+
+Para conocer los detalles y la solución alternativa, consulte el siguiente contenido.
+
+## Escenario del problema
+
+Si accede al servidor de BioStar 2 mediante el **nombre de host** e intenta abrir la función **BioStar 2 Time Attendance**, encontrará el **error 403 Forbidden**, como se muestra en la imagen a continuación.
+
+* Ejemplo: se produce un error Forbidden
+
+<Image src='/img/how-to/forb1.png' width='400' alone />
+
+## Solución
+
+Debe incluir correctamente los nombres de host en la lista blanca en el archivo server_url para que se pueda acceder al servicio de TA mediante hostname:port(TA), según los siguientes pasos.
+
+1. Abra el archivo **server_url** ubicado en `C:\Program Files\BioStar 2(x64)`.
+
+2. Agregue la línea para el **hostname:TA_port** debajo de la dirección IP de BioStar 2 y guarde el archivo.
+
+   Por ejemplo, si el nombre de host utilizado es **ABC** y el puerto de TA se configuró como **3002**, debe ingresar **ABC:3002** en el archivo **server_url** y guardar el archivo.
+
+   <Image src='/img/how-to/forb2.png' width='300' alone />
+
+3. **Reinicie** el servicio de BioStar 2 Time Attendance. Después de esto, la función de BioStar 2 Time Attendance debería funcionar con normalidad, incluso si accede a BioStar 2 mediante el nombre de host.

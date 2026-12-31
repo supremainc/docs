@@ -1,0 +1,253 @@
+---
+id: add-secondary-device-to-reader
+title: 인텔리전트 장치에 슬레이브 장치 추가하기
+description: 인텔리전트 장치를 마스터 장치로 설정하고 RS-485로 슬레이브 장치를 연결하는 방법을 안내합니다.
+---
+
+인텔리전트 장치를 마스터 장치로 설정하면 다른 장치를 RS-485로 연결해 슬레이브 장치로 사용할 수 있습니다. 컨트롤러 없이 인텔리전트 장치 한 대가 출입문을 제어하며, 네트워크 연결은 마스터 장치에만 필요합니다.
+
+다음과 같은 상황에서 이 구성을 사용하세요.
+
+* 출입문에 입구 장치와 출구 장치를 함께 설치할 때
+
+* 출입문마다 네트워크 케이블과 포트를 따로 마련하기 어려울 때
+
+* 컨트롤러 없이 장치만으로 출입문을 구성하려고 할 때
+
+:::info
+
+BioStar Air 2.14 버전부터 **BioStation 3**, **BioEntry W3**, **X-Station 2**, **XPass 2**를 마스터 장치로 사용할 수 있습니다. 마스터 장치에는 다른 인텔리전트 장치, **XPass D2**, I/O 모듈(**Secure I/O 2 (SIO2)**, **OM-120**)을 슬레이브 장치로 연결할 수 있습니다.
+
+:::
+
+## 지원하는 장치 조합 {/* #supported-combinations */}
+
+마스터 장치에 따라 연결할 수 있는 슬레이브 장치가 다릅니다. 장치를 설치하기 전에 다음 표에서 사용하려는 조합을 확인하세요.
+
+<Table className='compatibility--table'>
+<Thead>
+<Row>
+<Th rowspan='2'>
+
+<p>슬레이브</p>
+<p>마스터</p>
+
+</Th>
+<Th>더미 장치</Th>
+<Th colspan='2'>I/O 모듈</Th>
+<Th colspan='4'>인텔리전트 장치</Th>
+</Row>
+
+<Row>
+<Th>XPass D2</Th>
+<Th>SIO2</Th>
+<Th>OM-120</Th>
+<Th>XPass 2</Th>
+<Th>BioStation 3</Th>
+<Th>BioEntry W3</Th>
+<Th>X-Station 2</Th>
+</Row>
+
+</Thead>
+<Tbody>
+
+<Row>
+<Td>**BioStation 3**</Td>
+<Td>v2.14</Td>
+<Td>지원</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+</Row>
+
+<Row>
+<Td>**BioEntry W3**</Td>
+<Td>v2.14</Td>
+<Td>지원</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+</Row>
+
+<Row>
+<Td>**XPass 2**</Td>
+<Td>지원</Td>
+<Td>지원</Td>
+<Td>지원</Td>
+<Td>v2.14</Td>
+<Td>—</Td>
+<Td>—</Td>
+<Td>v2.14</Td>
+</Row>
+
+<Row>
+<Td>**X-Station 2**</Td>
+<Td>v2.14</Td>
+<Td>지원</Td>
+<Td>지원</Td>
+<Td>v2.14</Td>
+<Td>—</Td>
+<Td>—</Td>
+<Td>v2.14</Td>
+</Row>
+
+<Row>
+<Td>**CoreStation 20**</Td>
+<Td>지원</Td>
+<Td>—</Td>
+<Td>지원</Td>
+<Td>v2.14</Td>
+<Td>—</Td>
+<Td>—</Td>
+<Td>v2.14</Td>
+</Row>
+
+</Tbody>
+</Table>
+
+:::note
+
+* **지원**: v2.14 이전 버전부터 지원
+
+* **v2.14**: v2.14부터 지원
+
+* **—**: 지원하지 않는 조합
+
+:::
+
+:::tip
+
+성능이 더 높은 장치를 마스터 장치로 지정하세요. 예를 들어, 얼굴 인식 장치(BioStation 3, BioEntry W3)와 XPass 2를 함께 사용할 때는 얼굴 인식 장치를 마스터 장치로 지정해야 합니다.
+
+:::
+
+:::info
+
+CoreStation 20에 슬레이브 장치를 연결하는 방법은 <DocLink docId='platform/biostar_air/add-manage-device-to-panel' />를 참고하세요.
+
+:::
+
+## 시작하기 전에 {/* #before-you-start */}
+
+다음 사항을 확인하세요.
+
+* **펌웨어 버전**: 마스터 장치와 슬레이브 장치로 사용할 인텔리전트 장치의 펌웨어를 **2.14** 이상으로 업그레이드하세요. 펌웨어 업그레이드에 대한 자세한 내용은 <DocLink docId='platform/biostar_air/how-to-upgrade-firmware' />를 참고하세요.
+
+* **RS-485 배선**: 마스터 장치와 슬레이브 장치가 RS-485로 올바르게 연결되어 있는지 확인하세요. 배선 방법은 각 장치의 설치 가이드를 참고하세요.
+
+* **전송 속도(Baud rate)**: RS-485로 연결된 모든 장치의 전송 속도를 같은 값으로 설정하세요. 전송 속도가 다르면 장치 검색 결과에 슬레이브 장치가 나타나지 않습니다.
+
+* **XPass D2 초기화**: 다른 마스터 장치에 연결했던 XPass D2는 기존 보안 키(SCB 키)를 유지하므로 검색되지 않습니다. 장치를 검색하기 전에 XPass D2의 **INIT** 버튼으로 공장 초기화하세요.
+
+## 마스터/슬레이브 장치 구성 {/* #configureMasterSlave */}
+
+<Steps>
+<Step>
+
+### 마스터 장치 설정 {/* #configureMaster */}
+
+1. 화면 왼쪽 사이드바에서 <Cmd sid='device_menu' product='air' /> → <Cmd sid='device_submenu' product='air' />를 클릭하세요.
+
+1. 장치 목록에서 마스터 장치로 사용할 장치를 클릭하세요.
+
+1. <Cmd sid='device_edit_title' product='air' /> 창이 나타나면 <Cmd sid='new_layout_nav_title_network' product='air' /> → <Cmd sid='cameras_list_column_serial' product='air' />로 이동하세요.
+
+   <Image src='/img/air/bsair-device-edit-device-serial.png' />
+
+1. <Cmd sid='device_xpass2_rs485' product='air' /> 옵션을 <Cmd sid='device_xpass2_rs485_master' product='air' />로 변경하세요.
+
+1. <Cmd sid='device_xpass2_rs485_baudrate' product='air' /> 옵션에서 슬레이브 장치와 같은 값을 선택하세요.
+
+1. 변경 사항을 저장하려면 하단의 <Cmd sid='save_btn' product='air' /> 버튼을 클릭하세요.
+
+:::info
+
+장치별 권장 전송 속도(Baud rate)는 각 장치의 설치 가이드를 참고하세요.
+
+:::
+
+</Step>
+<Step>
+
+### 슬레이브 장치 추가 {/* #addSlave */}
+
+1. 장치 목록에서 마스터 장치로 설정한 장치의 가장 오른쪽에 있는 <IcAirMore title='More' /> 버튼을 클릭하세요.
+
+   <Image src='/img/air/bsair-device-master-add-slave.png' />
+
+1. 팝업 메뉴에서 <Cmd sid='add_slave_devices' product='air' />를 클릭하면 <Cmd sid='add_slave_devices' product='air' /> 창이 나타납니다.
+
+   <Image src='/img/air/bsair-device-master-find-slave.png' />
+
+1. <Cmd sid='find_devices' product='air' /> 버튼을 클릭해 마스터 장치와 연결된 장치를 검색하세요.
+
+1. 검색된 장치가 목록에 나타나면 장치 옆의 체크박스를 클릭해 추가할 장치를 선택하세요.
+
+1. 선택을 완료하면 <Cmd sid='add_btn' product='air' /> 버튼을 클릭하세요.
+
+추가한 슬레이브 장치는 장치 목록에서 마스터 장치 아래에 계층적으로 표시됩니다.
+
+<Image src='/img/air/bsair-device-list-master-with-slave.png' />
+
+:::info
+
+검색 결과에는 RS-485로 올바르게 연결되고 설정된 장치만 나타납니다. 슬레이브 장치가 나타나지 않으면 <DocLink inner='#troubleshooting' />를 참고하세요.
+
+:::
+
+</Step>
+<Step>
+
+### 슬레이브 장치 구성 {/* #configureSlave */}
+
+슬레이브 장치를 사용하려면 출입문 할당 등 필요한 설정을 직접 구성해야 합니다.
+
+* 출입문에 장치를 할당하는 방법은 <DocLink docId='platform/biostar_air/manage-door' />를 참고하세요.
+
+* 장치 정보와 설정 옵션은 <DocLink docId='platform/biostar_air/device-info-settings' />를 참고하세요.
+
+* 등록된 장치를 수정하거나 삭제하는 방법은 <DocLink docId='platform/biostar_air/managing-registered-devices' />를 참고하세요.
+
+:::info
+
+마스터 장치당 최대 31대의 슬레이브 장치를 연결할 수 있습니다. 자세한 내용은 각 장치의 설치 가이드를 참고하세요.
+
+:::
+
+</Step>
+</Steps>
+
+## 제한 사항 {/* #limitation */}
+
+* 얼굴 인식 장치(**BioStation 3**, **BioEntry W3**)는 **XPass 2**, **X-Station 2**, **CoreStation 20**의 슬레이브 장치로 사용할 수 없습니다. **SIO2**는 **CoreStation 20**의 슬레이브 장치로 사용할 수 없습니다. 자세한 내용은 <DocLink inner='#supported-combinations' />을 참고하세요.
+
+* 펌웨어 2.14 버전에서 새로 지원하는 조합은 펌웨어 2.14 버전 이상에서만 사용할 수 있습니다.
+
+* 장치를 검색하기 전에 RS-485로 연결된 모든 장치의 전송 속도(Baud rate)가 같아야 합니다.
+
+* 슬레이브 장치를 추가해도 출입문 할당 등의 설정은 자동으로 적용되지 않습니다.
+
+## 슬레이브 장치가 검색되지 않을 때 {/* #troubleshooting */}
+
+<Cmd sid='find_devices' product='air' /> 버튼을 클릭해도 슬레이브 장치가 나타나지 않으면 다음 사항을 확인하세요.
+
+| 확인 항목 | 조치 방법 |
+| -- | -- |
+| RS-485 배선 | 배선과 연결 포트가 올바른지 확인하세요. |
+| 전송 속도(Baud rate) | 마스터 장치와 슬레이브 장치의 전송 속도를 같은 값으로 설정하세요. |
+| 마스터 장치 설정 | 마스터 장치의 RS-485 설정이 <Cmd sid='device_xpass2_rs485_master' product='air' /> 인지 확인하세요. |
+| 펌웨어 버전 | 마스터 장치와 슬레이브 장치의 펌웨어가 2.14 버전 이상인지 확인하세요. |
+| 지원 조합 | <DocLink inner='#supported-combinations' />에서 사용하려는 조합을 지원하는지 확인하세요. |
+| 이전에 연결했던 XPass D2 | **INIT** 버튼을 눌러 공장 초기화한 후 다시 검색하세요. |
+
+:::info
+
+* XPass D2에 대한 자세한 내용은 [XPass D2 설치 가이드](../../device/xpass_d2)를 참고하세요.
+
+* Secure I/O 2 (SIO2)에 대한 자세한 내용은 [Secure I/O 2 설치 가이드](../../device/securemodule)를 참고하세요.
+
+:::

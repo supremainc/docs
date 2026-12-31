@@ -1,0 +1,13 @@
+# 工場出荷時リセット時にネットワーク設定を保持する
+
+BioStar 2.6以前は、一部のデバイスでネットワーク設定を変更しない限り、デフォルトに復元できませんでした。
+
+DHCPではなく固定IPを使用している状態で<Cmd sid='audit.device.factory_reset' product='2' />を実行すると、デバイスのネットワークを再設定する必要があります。しかし、すべてのサイトにデバイスを管理できる担当者がいるとは限りません。そのようなサイトでは、設置業者が直接訪問する必要があります。
+
+こうした不便を解消するため、BioStar 2.6以降では、すべてのデバイスに<Cmd sid='device.info.reset.withoutNetwork' product='2' />オプションを提供しています。
+
+<Image src='/img/how-to/facotry_default_without_network.png' width='1000' alone />
+
+このオプションを使用すると、デバイスのネットワーク設定を変更せずに、<Cmd sid='audit.device.factory_reset' product='2' />でデバイスを工場出荷時の状態に戻すことができます。
+
+* この機能は、特定のファームウェアバージョンを使用している第2世代デバイスからサポートされています。

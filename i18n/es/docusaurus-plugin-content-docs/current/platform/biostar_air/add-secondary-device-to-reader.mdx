@@ -1,0 +1,253 @@
+---
+id: add-secondary-device-to-reader
+title: Agregar dispositivos secundarios a un dispositivo inteligente
+description: Aprenda a configurar un dispositivo inteligente como dispositivo principal y a conectar dispositivos secundarios mediante RS-485.
+---
+
+Cuando configura un dispositivo inteligente como dispositivo principal, puede conectar otros dispositivos mediante RS-485 y usarlos como dispositivos secundarios. Sin un controlador, un dispositivo inteligente controla la puerta y la conectividad de red solo se requiere para el dispositivo principal.
+
+Use esta configuración en las siguientes situaciones.
+
+* Cuando instala un dispositivo de entrada y un dispositivo de salida en la misma puerta
+
+* Cuando es difícil proporcionar un cable de red y un puerto independientes para cada puerta
+
+* Cuando planea configurar una puerta usando solo dispositivos sin un controlador
+
+:::info
+
+A partir de BioStar Air 2.14, puede usar **BioStation 3**, **BioEntry W3**, **X-Station 2** y **XPass 2** como dispositivos principales. Puede conectar otros dispositivos inteligentes, **XPass D2** y módulos de E/S (**Secure I/O 2 (SIO2)**, **OM-120**) al dispositivo principal como dispositivos secundarios.
+
+:::
+
+## Combinaciones de dispositivos compatibles {/* #supported-combinations */}
+
+Los dispositivos secundarios que puede conectar varían según el dispositivo principal. Antes de instalar los dispositivos, verifique que la siguiente tabla sea compatible con la combinación que planea usar.
+
+<Table className='compatibility--table'>
+<Thead>
+<Row>
+<Th rowspan='2'>
+
+<p>Slave</p>
+<p>Master</p>
+
+</Th>
+<Th>Dispositivo ficticio</Th>
+<Th colspan='2'>Módulos de E/S</Th>
+<Th colspan='4'>Dispositivos inteligentes</Th>
+</Row>
+
+<Row>
+<Th>XPass D2</Th>
+<Th>SIO2</Th>
+<Th>OM-120</Th>
+<Th>XPass 2</Th>
+<Th>BioStation 3</Th>
+<Th>BioEntry W3</Th>
+<Th>X-Station 2</Th>
+</Row>
+
+</Thead>
+<Tbody>
+
+<Row>
+<Td>**BioStation 3**</Td>
+<Td>v2.14</Td>
+<Td>Soportado</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+</Row>
+
+<Row>
+<Td>**BioEntry W3**</Td>
+<Td>v2.14</Td>
+<Td>Soportado</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+</Row>
+
+<Row>
+<Td>**XPass 2**</Td>
+<Td>Soportado</Td>
+<Td>Soportado</Td>
+<Td>Soportado</Td>
+<Td>v2.14</Td>
+<Td>—</Td>
+<Td>—</Td>
+<Td>v2.14</Td>
+</Row>
+
+<Row>
+<Td>**X-Station 2**</Td>
+<Td>v2.14</Td>
+<Td>Soportado</Td>
+<Td>Soportado</Td>
+<Td>v2.14</Td>
+<Td>—</Td>
+<Td>—</Td>
+<Td>v2.14</Td>
+</Row>
+
+<Row>
+<Td>**CoreStation 20**</Td>
+<Td>Soportado</Td>
+<Td>—</Td>
+<Td>Soportado</Td>
+<Td>v2.14</Td>
+<Td>—</Td>
+<Td>—</Td>
+<Td>v2.14</Td>
+</Row>
+
+</Tbody>
+</Table>
+
+:::note
+
+* **Compatible**: Compatible en versiones anteriores a la v2.14
+
+* **v2.14**: Compatible a partir de la v2.14
+
+* **—**: Combinación no compatible
+
+:::
+
+:::tip
+
+Configure el dispositivo de mayor rendimiento como dispositivo principal. Por ejemplo, cuando usa un dispositivo de autenticación facial (BioStation 3, BioEntry W3) y XPass 2 juntos, configure el dispositivo de autenticación facial como dispositivo principal.
+
+:::
+
+:::info
+
+Para obtener más información sobre cómo conectar dispositivos secundarios a CoreStation 20, consulta <DocLink docId='platform/biostar_air/add-manage-device-to-panel' />.
+
+:::
+
+## Antes de comenzar {/* #before-you-start */}
+
+Verifique lo siguiente.
+
+* **Versión de firmware**: Actualice el firmware de los dispositivos inteligentes que use como dispositivos principales y secundarios a la **v2.14** o posterior. Para obtener más información sobre las actualizaciones de firmware, consulta <DocLink docId='platform/biostar_air/how-to-upgrade-firmware' />.
+
+* **Cableado RS-485**: Asegúrese de que el dispositivo principal y los dispositivos secundarios estén conectados correctamente mediante RS-485. Para obtener instrucciones de cableado, consulte la guía de instalación de cada dispositivo.
+
+* **Velocidad en baudios**: Establezca la misma velocidad en baudios en todos los dispositivos conectados a través de RS-485. Si las velocidades en baudios difieren, los dispositivos secundarios no aparecen en los resultados de búsqueda de dispositivos.
+
+* **Inicializar XPass D2**: XPass D2, previamente conectado a otro dispositivo primario, conserva su clave de seguridad existente (clave SCB), por lo que no aparece en los resultados de búsqueda. Antes de buscar dispositivos, presione el botón **INIT** para restaurar XPass D2 a los valores de fábrica.
+
+## Configurar dispositivos primarios y secundarios {/* #configureMasterSlave */}
+
+<Steps>
+<Step>
+
+### Configurar el dispositivo primario {/* #configureMaster */}
+
+1. Haz clic en <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> en la barra lateral izquierda.
+
+2. Haga clic en el dispositivo que desea establecer como dispositivo primario en la lista de dispositivos.
+
+3. Cuando aparezca la ventana <Cmd sid='device_edit_title' product='air' />, vaya a <Cmd sid='new_layout_nav_title_network' product='air' /> → <Cmd sid='cameras_list_column_serial' product='air' />.
+
+   <Image src='/img/air/bsair-device-edit-device-serial.png' />
+
+4. Establece la opción <Cmd sid='device_xpass2_rs485' product='air' /> en <Cmd sid='device_xpass2_rs485_master' product='air' />.
+
+5. En la opción <Cmd sid='device_xpass2_rs485_baudrate' product='air' />, seleccione el mismo valor que el del dispositivo secundario.
+
+6. Haz clic en <Cmd sid="save_btn" product="air" /> en la parte inferior para guardar los cambios.
+
+:::info
+
+Para conocer la velocidad en baudios recomendada para cada dispositivo, consulte la guía de instalación de ese dispositivo.
+
+:::
+
+</Step>
+<Step>
+
+### Agregar dispositivos secundarios {/* #addSlave */}
+
+1. Haga clic en <IcAirMore title='More' /> en el extremo derecho del dispositivo configurado como primario en la lista de dispositivos.
+
+   <Image src='/img/air/bsair-device-master-add-slave.png' />
+
+2. En el menú emergente, haga clic en <Cmd sid='add_slave_devices' product='air' />. Aparece la ventana <Cmd sid='add_slave_devices' product='air' />.
+
+   <Image src='/img/air/bsair-device-master-find-slave.png' />
+
+3. Para buscar dispositivos conectados al dispositivo primario, haga clic en <Cmd sid='find_devices' product='air' />.
+
+4. Cuando los dispositivos aparezcan en los resultados de búsqueda, marque la casilla junto a cada dispositivo que desea agregar.
+
+5. Una vez completadas las selecciones, haga clic en <Cmd sid='add_btn' product='air' />.
+
+Los dispositivos secundarios agregados aparecen anidados bajo el dispositivo primario en la lista de dispositivos.
+
+<Image src='/img/air/bsair-device-list-master-with-slave.png' />
+
+:::info
+
+Los resultados de búsqueda solo muestran los dispositivos que están correctamente conectados y configurados a través de RS-485. Si los dispositivos secundarios no aparecen, consulte <DocLink inner='#troubleshooting' />.
+
+:::
+
+</Step>
+<Step>
+
+### Configurar dispositivos secundarios {/* #configureSlave */}
+
+Para usar un dispositivo secundario, debe configurar manualmente los ajustes requeridos, como la asignación de puertas.
+
+* Para obtener más información sobre cómo asignar un dispositivo a una puerta, consulte <DocLink docId='platform/biostar_air/manage-door' />.
+
+* Para obtener más información sobre la información del dispositivo y las opciones de configuración, consulte <DocLink docId='platform/biostar_air/device-info-settings' />.
+
+* Para obtener más información sobre cómo editar o eliminar dispositivos registrados, consulte <DocLink docId='platform/biostar_air/managing-registered-devices' />.
+
+:::info
+
+Cada dispositivo primario admite hasta 31 dispositivos secundarios. Para obtener más información, consulte la guía de instalación de cada dispositivo.
+
+:::
+
+</Step>
+</Steps>
+
+## Limitaciones {/* #limitation */}
+
+* Los dispositivos de autenticación facial (**BioStation 3**, **BioEntry W3**) no se pueden utilizar como dispositivos secundarios para **XPass 2**, **X-Station 2** o **CoreStation 20**. **SIO2** no se puede usar como dispositivo secundario para **CoreStation 20**. Para más información, consulte <DocLink inner='#supported-combinations' />.
+
+* Las combinaciones nuevas admitidas en el firmware v2.14 están disponibles solo en el firmware v2.14 o posterior.
+
+* Antes de buscar dispositivos, todos los dispositivos conectados por RS-485 deben usar la misma velocidad en baudios.
+
+* Al agregar un dispositivo secundario, no se aplican automáticamente configuraciones como la asignación de puertas.
+
+## Si los dispositivos secundarios no aparecen {/* #troubleshooting */}
+
+Si el dispositivo secundario no aparece después de hacer clic en <Cmd sid='find_devices' product='air' />, verifique lo siguiente.
+
+| Qué revisar | Cómo solucionarlo |
+| --- | --- |
+| Cableado RS-485 | Asegúrese de que el cableado y los puertos de conexión sean correctos. |
+| Velocidad en baudios | Configure la velocidad en baudios del dispositivo principal y del dispositivo secundario al mismo valor. |
+| Configuración del dispositivo principal | Asegúrese de que la configuración RS-485 del dispositivo principal sea <Cmd sid='device_xpass2_rs485_master' product='air' />. |
+| Versión de firmware | Asegúrese de que el firmware del dispositivo principal y del dispositivo secundario sea v2.14 o posterior. |
+| Combinaciones compatibles | En <DocLink inner='#supported-combinations' />, asegúrese de que la combinación que planea usar sea compatible. |
+| XPass D2 conectado anteriormente | Presione el botón **INIT** para restablecerlo a la configuración de fábrica y luego vuelva a buscar. |
+
+:::info
+
+* Para obtener más información sobre XPass D2, consulte la [guía de instalación de XPass D2](../../device/xpass_d2).
+
+* Para más información sobre Secure I/O 2 (SIO2), consulte la [guía de instalación de Secure I/O 2](../../device/securemodule).
+
+:::

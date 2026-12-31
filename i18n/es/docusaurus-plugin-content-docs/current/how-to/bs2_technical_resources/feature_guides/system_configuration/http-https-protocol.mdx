@@ -1,0 +1,73 @@
+# Cómo configurar el protocolo HTTP o HTTPS
+
+A partir de BioStar 2.5, el protocolo predeterminado que usa el servidor web de BioStar 2 es HTTPS para garantizar mayor seguridad en la comunicación entre el servidor y el cliente.
+
+Aun así puede cambiar a HTTP, pero no se cifrará ninguna información en ese protocolo de comunicación.
+
+A continuación se muestra la configuración de puertos para HTTPS que verá durante la instalación.
+
+Use un puerto distinto de 443 si ya está en uso.
+
+<Image src='/img/how-to/2x_sysconfig_https_default_001.jpg' width='500' alone />
+
+No se alarme cuando la conexión a su cliente de BioStar 2 aparezca como no segura.
+
+Esto se debe a que primero se debe instalar el certificado del servidor en la PC cliente.
+
+Siga la guía a continuación para resolver el mensaje de error.
+
+<Image src='/img/how-to/2x_sysconfig_https_default_002.png' width='800' alone />
+
+:::caution
+
+Si va a usar el protocolo HTTPS, debe instalar el certificado siguiendo el procedimiento en [Configuración de HTTPS](#https-settings) a continuación. Si el certificado no está instalado, experimentará lentitud y otros comportamientos erráticos en el cliente web, como que no responda a los clics. 
+
+:::
+
+## Configuración de HTTPS {/* #https-settings */}
+
+1. Abra **BioStar Setting**.
+
+   Si otro servicio utiliza el puerto HTTPS predeterminado (443), cámbielo por otro valor.
+
+   <Image src='/img/how-to/2x_faq_bs2_https_004.png' width='500' alone />
+
+2. Abra el navegador web de BioStar 2 en Chrome con `https://<server IP>:<port number>`.
+
+   Aparecerá una página de advertencia como la siguiente:
+
+   <Image src='/img/how-to/2x_faq_bs2_https_005.png' width='400' alone />
+
+   <Image src='/img/how-to/2x_faq_bs2_https_007.png' width='700' alone />
+
+3. Haga clic en Continuar a **XXX.XXX.XX.XX (no seguro)**.
+
+4. Inicie sesión con una cuenta de administrador de BioStar 2.
+
+   <Image src='/img/how-to/2x_faq_bs2_https_001.png' width='500' alone />
+
+5. Vaya a <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.https.https' product='2' />.
+
+   <Image src='/img/how-to/2x_faq_bs2_https_009.png' width='1000' alone />
+
+6. Haga clic en el botón <Cmd sid='button.certDownload' product='2' /> para obtener un archivo llamado `cert-register.zip`.
+
+   <Image src='/img/how-to/2x_faq_bs2_https_010.png' width='800' alone />
+
+7. Descomprima `cert-register.zip` y ejecute el archivo `cert-register.exe`.
+
+   <Image src='/img/how-to/2x_faq_bs2_https_011.png' width='600' alone />
+
+8. En la ventana **Enrollment Certification**, ingrese la dirección IP del servidor de BioStar 2 junto con el puerto HTTPS que asignó en **BioStar Setting** y luego haga clic en el botón **Enrollment**.
+
+   <Image src='/img/how-to/2x_faq_bs2_https_012.png' width='300' alone />
+
+9. Lea el mensaje de **Advertencia de seguridad** y haga clic en **Sí**.
+
+   <Image src='/img/how-to/2x_faq_bs2_https_013.png' width='500' alone />
+
+10. Una vez que la herramienta haya instalado correctamente el certificado, verá la siguiente ventana para completar el proceso. Haga clic en **Aceptar** para confirmarlo.
+
+    <Image src='/img/how-to/2x_faq_bs2_https_014.png' width='150' alone />
+
+11. Para verificar la instalación, reinicie el navegador web e intente abrir la página web de BioStar 2. Asegúrese de que el mensaje de error que encontró la primera vez que accedió a la página web de BioStar 2 ya no aparezca.

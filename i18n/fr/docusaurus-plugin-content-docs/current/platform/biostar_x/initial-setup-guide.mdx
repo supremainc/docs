@@ -1,0 +1,114 @@
+---
+id: initial-setup-guide
+title: Guide de configuration initiale
+description: Découvrez comment configurer et exploiter le système de contrôle d’accès BioStar X, étape par étape.
+keywords:
+  - Configuration initiale
+  - Enregistrement des appareils
+  - Paramètres des portes
+  - Enregistrement des utilisateurs
+---
+
+Découvrez comment configurer **BioStar X** pour un fonctionnement normal après l’installation initiale, étape par étape. Suivez chaque étape dans l’ordre afin de mettre en place un environnement de contrôle d’accès efficace.
+
+<Steps>
+<Step>
+
+## Enregistrer les appareils
+
+Enregistrez les appareils pour les connecter à **BioStar X**. Configurez des modes d’authentification distincts par appareil, ou attribuez un administrateur à chaque appareil.
+
+Vous pouvez définir des actions pour divers événements qui se produisent sur l’appareil (par exemple, des échecs d’authentification, l’authentification par empreinte digitale en mode duress et des violations anti-passback).
+
+* <DocLink docId='platform/biostar_x/settings-manage-device-group' />
+
+* <DocLink docId='platform/biostar_x/settings-adding-devices' />
+
+* <DocLink docId='platform/biostar_x/settings-adding-wiegand' />
+
+* <DocLink docId='platform/biostar_x/settings-adding-slave-device' />
+
+* <DocLink docId='platform/biostar_x/settings-device-details' />
+
+:::info
+
+Vous avez besoin d’une licence **Device Manager** ou supérieure pour enregistrer des appareils. Pour plus d'informations sur la politique de licence, consultez <DocLink docId='platform/biostar_x/licensing' />.
+
+:::
+
+</Step>
+<Step>
+
+## Enregistrer et configurer les portes
+
+Enregistrez les informations des portes sur lesquelles les appareils sont installés. Vous pouvez configurer le relais, l’anti-passback, l’authentification double, les alarmes, etc.
+
+* <DocLink docId='platform/biostar_x/settings-manage-door-group' />
+
+* <DocLink docId='platform/biostar_x/settings-door-add' />
+
+</Step>
+<Step>
+
+## Configurer les niveaux d’accès
+
+Créez des niveaux d’accès en combinant les informations de portes et d’horaires, et associez plusieurs portes et horaires à un même niveau d’accès.
+
+<DocLink docId='platform/biostar_x/settings-access-control-manage-access-level' />
+
+</Step>
+<Step>
+
+## Configurer les groupes d’accès
+
+Créez des groupes d’accès en combinant les niveaux d’accès (portes, horaires) et les informations utilisateur, et associez plusieurs niveaux d’accès et utilisateurs à un même groupe d’accès.
+
+<DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />
+
+</Step>
+<Step>
+
+## Enregistrer des utilisateurs
+
+Enregistrez les informations utilisateur et enrôlez les identifiants pour le contrôle d’accès. Enregistrez les informations utilisateur directement sur l’appareil ou dans **BioStar X**. De plus, vous pouvez importer dans **BioStar X** les informations utilisateur enregistrées sur l’appareil, ou envoyer vers l’appareil les informations utilisateur enregistrées dans **BioStar X**.
+
+* <DocLink docId='platform/biostar_x/user-group-manage' />
+
+* <DocLink docId='platform/biostar_x/user-manage' />
+
+* <DocLink docId='platform/biostar_x/add-user' />
+
+* <DocLink docId='platform/biostar_x/enroll-credential' />
+
+</Step>
+<Step>
+
+## Configurer le contrôle d’accès avancé
+
+Les fonctions anti-passback et les alarmes incendie sont prises en charge, et vous pouvez configurer les alarmes incendie en mode local ou global.
+
+* <DocLink docId='platform/biostar_x/settings-advanced-ac' />
+
+* <DocLink docId='platform/biostar_x/monitoring-map' />
+
+:::info
+
+Disponible uniquement avec une licence **Essential** (ou supérieure). Pour plus d'informations sur la politique de licence, consultez <DocLink docId='platform/biostar_x/licensing' />.
+
+:::
+
+</Step>
+<Step>
+
+## Surveiller le système
+
+Utilisez les fonctionnalités de surveillance des portes, des périphériques, des événements et bien plus encore pour gérer le système de contrôle d’accès en temps réel.
+
+* <DocLink docId='platform/biostar_x/monitoring-door' />
+
+* <DocLink docId='platform/biostar_x/monitoring-device' />
+
+* <DocLink docId='platform/biostar_x/monitoring-event' />
+
+</Step>
+</Steps>

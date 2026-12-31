@@ -1,0 +1,31 @@
+## Gérer les administrateurs, utilisateurs et groupes synchronisés
+
+Avec le provisionnement activé, BioStar Air indique si chaque administrateur, utilisateur et groupe est local ou synchronisé depuis le fournisseur d’identité.
+
+* Dans <Cmd sid='settings_menu' product='air' /> → <Cmd sid='title_techincians_settings' product='air' />, vérifiez la colonne <Cmd sid='sso_scim.identity_source.title' product='air' /> dans la liste des administrateurs.
+
+  <Image src='/img/air/bsair-admin-list-with-idp.png' />
+
+* Dans <Cmd sid='user_menu' product='air' /> → <Cmd sid='user_submenu' product='air' />, vérifiez la colonne <Cmd sid='sso_scim.identity_source.title' product='air' /> dans la liste des utilisateurs.
+
+  <Image src='/img/air/bsair-user-management-list-with-idp.png' />
+
+* Dans <Cmd sid='user_menu' product='air' /> → <Cmd sid='user_groups_submenu' product='air' />, vérifiez la colonne <Cmd sid='sso_scim.identity_source.title' product='air' /> dans la liste des groupes d’utilisateurs.
+
+  <Image src='/img/air/bsair-user-group-list-with-idp.png' />
+
+:::note
+
+**Fonctionnement des entrées synchronisées via SCIM**
+
+* Les utilisateurs et les administrateurs créés manuellement restent gérés manuellement.
+
+* BioStar Air empêche la suppression manuelle des entrées synchronisées via SCIM.
+
+* BioStar Air empêche d’ajouter ou de retirer manuellement des utilisateurs des groupes synchronisés via SCIM.
+
+* La modification manuelle, en local, d’une entrée synchronisée fait passer l’état à <Cmd sid='sso_scim.identity_source.override' product='air' />. Exécutez <Cmd sid='sso_scim.override.release_override' product='air' /> pour annuler les modifications locales et rétablir la gestion de l’entrée par SCIM.
+
+  <Image src='/img/air/bsair-user-list-with-idp-override.png' />
+
+:::

@@ -1,0 +1,125 @@
+# Cómo usar el monitoreo
+
+En el monitoreo, se admiten seis tipos diferentes de submonitoreo para que cada categoría de eventos se detecte y se identifique más fácilmente.
+
+## Registros de eventos
+
+Se enumeran todos los eventos, pero la lista no se actualiza automáticamente y es necesario actualizarla para mostrar eventos nuevos.
+
+:::info
+
+**Cuándo usarlo**: El registro de eventos está diseñado para buscar eventos específicos del pasado de forma rápida y sencilla. Configure el filtro y guárdelo para facilitar la búsqueda y la visualización de eventos seleccionados 
+
+:::
+
+1. Haga clic en el ícono con forma de embudo en cada columna y marque los tipos de eventos que se filtrarán y buscarán.
+
+   <Image src='/img/how-to/44.png' width='1000' alone />
+
+2. La combinación de filtros se puede guardar y usar como una opción de búsqueda fija.
+
+   <Image src='/img/how-to/45.png' width='1000' alone />
+
+## Registro Tiempo Real
+
+Actualice y muestre los eventos en tiempo real. Sin embargo, como hay un límite de páginas para mostrar eventos, solo se mantienen visibles los eventos más recientes.
+
+:::info
+
+**Cuándo usarlo**: Para verificar los eventos del sistema en tiempo real con fines de monitoreo de eventos actuales.
+
+Tenga en cuenta que al actualizar el navegador se borran los datos de eventos mostrados. 
+
+:::
+
+<Image src='/img/how-to/46.png' width='900' alone />
+
+## Estado de Dispositivo
+
+Muestra el estado del dispositivo junto con los eventos de alarma relacionados con el dispositivo y una opción para borrarlos.
+
+:::info
+
+**Cuándo usarlo**: Verifique el estado del dispositivo, como la conexión del dispositivo y los eventos de alarma a nivel de dispositivo.
+
+**Alarma del dispositivo**: Supervised Input, Tamper, RS485_Disconnected, System Reset 
+
+:::
+
+<Image src='/img/how-to/48.png' width='1000' alone />
+
+## Estado de la puerta
+
+Muestra el estado de la puerta junto con el estado del relé y las opciones de control de la puerta.
+
+:::info
+
+**Cuándo usarlo**: Revise el estado del relé y administre las puertas manualmente desde el navegador del cliente para abrirlas o bloquearlas.
+
+**Botones de control de puerta**
+
+* <Cmd sid='button.lock' product='2' />: Bloquea el relé de la puerta y no permite abrirla hasta que se pulse el botón <Cmd sid='button.unlock' product='2' /> o <Cmd sid='button.open' product='2' /> en el cliente de BioStar 2.
+
+* <Cmd sid='button.unlock' product='2' />: Desbloquea el relé de la puerta y no permite que se bloquee ni vuelva al modo normal hasta que se pulse el botón <Cmd sid='button.lock' product='2' /> o <Cmd sid='button.open' product='2' /> en el cliente de BioStar 2.
+
+* <Cmd sid='button.open' product='2' />: Abre el relé de la puerta durante el período de tiempo predefinido.
+
+* <Cmd sid='reportApp.doorControl.actions.clearAlarm' product='2' />: Reconoce y borra los eventos de alarma relacionados con la puerta, como alarmas de apertura forzada/puerta sostenida abierta y APB de una puerta.
+
+* <Cmd sid='monitoring.apbpopup' product='2' />: Borra la infracción APB de una puerta y el estado Entrada/Salida de los usuarios, y lo restablece al estado predeterminado, lo que significa que los usuarios pueden entrar por la puerta independientemente de su evento previo de Entrada/Salida.
+
+:::
+
+<Image src='/img/how-to/49.png' width='1000' alone />
+
+## Estado Zona
+
+Muestra el estado de la zona y sus opciones para activar/desactivar la alarma.
+
+:::info
+
+* **Cuándo usarlo**: Revise el estado de la zona y libere las alarmas relacionadas con la zona.
+
+* **Alarmas de zona**: Local APB, FireAlarm
+
+* Para usar **Zona**, es necesario activar la licencia de edición estándar. Y si actualiza la página o cambia a otra pestaña, el último evento se borra del navegador.
+
+:::
+
+1. Cuando ocurre un evento de violación de APB, la zona muestra el último evento con el nombre del usuario que infringe una regla de APB.
+
+   <Image src='/img/how-to/52.png' width='1000' alone />
+
+2. Haga clic en la zona de APB y haga clic en <Cmd sid='monitoring.apbpopup' product='2' /> si es necesario restablecer el estado de APB.
+
+   Tenga en cuenta que la opción Borrar APB establece la zona en el estado predeterminado, que permite que todos los usuarios ingresen por la puerta independientemente de su estado anterior. Además, el restablecimiento individual de APB se admitirá en una versión futura.
+
+   <Image src='/img/how-to/51.png' width='1000' alone />
+
+## Historial Alertas
+
+BioStar 2 admite las opciones de confirmación y memo para recibir los eventos de alerta seleccionados y registrar un memo para referencia futura.
+
+:::info
+
+**Cuándo usarlo**: Revise el historial de alertas anteriores y las acciones tomadas para gestionar los eventos de alarma.
+
+Para recibir alertas, los eventos deben configurarse para generar una alerta desde la configuración global. 
+
+:::
+
+1. Vaya a la configuración global y haga clic en <Cmd sid='setting.preference.sound.alert' product='2' />.
+
+   <Image src='/img/how-to/53.png' width='900' alone />
+
+2. Marque los eventos para los que desea recibir alertas y haga clic en <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/54.png' width='1000' alone />
+
+3. Marque la casilla de mensaje de alerta y escriba las acciones tomadas en la sección de memo.
+
+   <Image src='/img/how-to/55.png' width='400' alone />
+
+4. Vaya a <Cmd sid='common.gnb.monitoring' product='2' />, luego vaya a <Cmd sid='monitoring.alertHistory' product='2' /> y haga clic en el ícono de memo en la sección de estado. Puede ver la nota registrada para gestionar este evento.
+
+   <Image src='/img/how-to/56.png' width='1000' alone />

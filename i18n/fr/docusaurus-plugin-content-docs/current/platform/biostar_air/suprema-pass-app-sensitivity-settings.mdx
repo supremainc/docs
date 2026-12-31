@@ -1,0 +1,50 @@
+---
+id: suprema-pass-app-sensitivity-settings
+title: Régler la sensibilité Bluetooth
+description: Découvrez comment ajuster la sensibilité de détection Bluetooth dans l’application Suprema Pass afin d’éviter les authentifications involontaires, d’améliorer la portée de détection et de résoudre les problèmes d’interférence avec Apple Pay.
+keywords:
+  - paramètres de sensibilité
+  - Bluetooth
+---
+
+Avec la fonctionnalité **Sensitivity Settings**, ajustez la sensibilité Bluetooth entre l’appareil mobile et le lecteur compatible avec BioStar Air. Cette fonctionnalité contribue à garantir une authentification fluide et à réduire les tentatives d’accès non autorisées ainsi que les échecs d’authentification.
+
+:::info
+
+Comme la puissance du signal Bluetooth varie selon le modèle d’appareil mobile, les utilisateurs peuvent constater des portées de détection différentes. Des facteurs environnementaux, tels que les murs, les interférences ou l’emplacement des lecteurs compatibles avec BioStar Air, peuvent également affecter la détection Bluetooth.
+
+:::
+
+## Ajuster le paramètre de sensibilité {/* #how-to-adjust-the-sensitivity-setting */}
+
+Les utilisateurs peuvent affiner la sensibilité d’authentification Bluetooth en fonction de la puissance Bluetooth de l’appareil mobile et de leurs préférences.
+
+<Image src='/img/air/bsair-sp-app-set-advanced-sensitivity.png' className='none' />
+
+1. Sur l’écran d’accueil de l’application Suprema Pass, appuyez sur <IcHamberg title='Hamburger menu' /> dans le coin supérieur droit.
+
+2. Appuyez sur <Cmd>More</Cmd>.
+
+3. Appuyez sur <Cmd>Advanced Settings</Cmd>.
+
+4. Appuyez sur <Cmd>Sensitivity Settings</Cmd>, puis déplacez le curseur pour ajuster la sensibilité.
+
+:::info
+
+* Faites glisser le curseur vers <IcMinus /> pour réduire la sensibilité et empêcher les authentifications involontaires.
+
+  > Par exemple, lorsque l’appareil mobile est posé sur un bureau 
+
+* Si l’authentification échoue, faites glisser le curseur vers <IcAdd /> pour augmenter la sensibilité. Toutefois, l’appareil mobile doit être très proche d’un lecteur compatible avec BioStar Air.
+
+:::
+
+:::tip
+
+**Conseils pour les utilisateurs iOS**
+
+Si vous approchez un iPhone avec Apple Pay d’un lecteur compatible avec BioStar Air, Apple Pay se lance. Cela se produit parce que la zone NFC de l’appareil mobile est détectée en même temps que l’authentification par carte mobile.
+
+**Solution**: Ajustez le paramètre de sensibilité vers <IcAdd /> afin qu’un lecteur compatible avec BioStar Air détecte plus tôt le signal Bluetooth de l’appareil mobile, supprimant ainsi la nécessité d’un contact physique avec l’appareil. Cela permet un accès fluide tout en évitant le déclenchement d’Apple Pay.
+
+:::

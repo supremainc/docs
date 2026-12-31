@@ -1,0 +1,441 @@
+---
+id: add-sub-db
+title: Ajouter une base de données secondaire
+description: Découvrez comment ajouter et connecter une base de données secondaire qui fonctionne avec le Multi Communications Server afin de réduire la charge sur le serveur principal.
+keywords:
+  - Base de données
+  - Ajouter
+  - Connecter
+---
+
+import DbQueryCreate from "../../common/_bsx-sub-db-create-table-query-mariadb.mdx";
+import DbQueryCreateSQL from "../../common/_bsx-sub-db-create-table-query-mssql.mdx";
+
+Découvrez comment ajouter et connecter une base de données secondaire qui fonctionne avec le Multi Communications Server afin de réduire la charge sur le serveur principal.
+
+:::info
+
+* Pour ajouter une base de données secondaire, vous avez besoin d’une licence **Multi Communications Server**. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+
+* Pour plus d’informations sur l’installation de Multi Communications Server, consultez <DocLink docId='platform/biostar_x/install-communication-server' />.
+
+:::
+
+## Avant de commencer
+
+Si vous utilisez un domaine ou un nom d’hôte au lieu d’une adresse IP pour la communication de la base de données dans MariaDB, veillez à consulter les recommandations ci-dessous.
+
+* Si vous n’utilisez pas d’adresse IP, il se peut que vous ne puissiez pas exécuter `Create user` ou `Grant`.
+
+* Si vous communiquez à l’aide d’un domaine ou d’un nom d’hôte, assurez-vous qu’un utilisateur et des autorisations sont enregistrés pour localhost.
+
+* Si vous avez installé BioStar X à l’aide de l’installation Express, le compte root est enregistré uniquement pour localhost. Enregistrez également l’utilisateur et les autorisations pour l’adresse IP du serveur ou *127.0.0.1*.
+
+### Comment enregistrer
+
+Vérifiez si l’utilisateur root avec Host *127.0.0.1* a un mot de passe ; si ce n’est pas le cas, définissez-en un et accordez des autorisations.
+
+1. Vérifiez si l’utilisateur root dont la valeur Host est *127.0.0.1* a un mot de passe. 
+
+   ```sql
+   SELECT * FROM mysql.user;
+   ```
+
+   <Image src='/img/common/biostarx-subdb-mariadb-specific.png' alone />
+
+   S’il est vide, aucun mot de passe n’est défini. Veillez donc à exécuter la requête de l’entrée suivante pour ajouter un mot de passe et accorder les autorisations.
+
+2. Définissez un mot de passe et accordez les autorisations à l’utilisateur root dont la valeur Host est *127.0.0.1*.
+
+   ```sql
+   ALTER USER 'root'@'127.0.0.1' IDENTIFIED BY '<Main DB AC Schema Password>';
+   GRANT ALL PRIVILEGES ON *.* TO 'root'@'127.0.0.1';
+     
+   CREATE USER '<Main DB AC User>'@'127.0.0.1' IDENTIFIED BY '<Main DB AC Schema Password>';
+   GRANT ALL PRIVILEGES ON *.* TO '<Main DB AC User>'@'127.0.0.1';
+   CREATE USER '<Main DB AC User>'@'::1' IDENTIFIED BY '<Main DB AC Schema Password>';
+   GRANT ALL PRIVILEGES ON *.* TO '<Main DB AC User>'@'::1';
+     
+   CREATE USER '<Main DB TA User>'@'127.0.0.1' IDENTIFIED BY '<Main DB AC Schema Password>';
+   GRANT ALL PRIVILEGES ON *.* TO '<Main DB TA User>'@'127.0.0.1';
+   CREATE USER '<Main DB TA User>'@'::1' IDENTIFIED BY '<Main DB AC Schema Password>';
+   GRANT ALL PRIVILEGES ON *.* TO '<Main DB TA User>'@'::1';
+     
+   CREATE USER '<Main DB VE User>'@'127.0.0.1' IDENTIFIED BY '<Main DB AC Schema Password>';
+   GRANT ALL PRIVILEGES ON *.* TO '<Main DB VE User>'@'127.0.0.1';
+   CREATE USER '<Main DB VE User>'@'::1' IDENTIFIED BY '<Main DB AC Schema Password>';
+   GRANT ALL PRIVILEGES ON *.* TO '<Main DB VE User>'@'::1';
+     
+   FLUSH PRIVILEGES;
+   ```
+
+   ```sql title='Example'
+   ALTER USER 'root'@'127.0.0.1' IDENTIFIED BY 'admin1234!';
+   GRANT ALL PRIVILEGES ON *.* TO 'root'@'127.0.0.1';
+   FLUSH PRIVILEGES;
+   ```
+
+### Configurer la communication par adresse IP
+
+Utilisez les paramètres ci-dessous pour forcer la communication par adresse IP.
+
+1. Après avoir installé **BioStar X**, accédez au chemin suivant.
+
+   >  C:\Program Files\BioStar X\ta\mariadb-11.4.4-winx64
+
+2. Ouvrez le fichier *my.cnf* avec des privilèges d’administrateur et ajoutez l’option `skip-name-resolve` à la section [mysqld].
+
+   ```ini
+   [mysqld]
+   port = 3312
+   character-set-server=utf8
+   collation-server=utf8_unicode_ci
+   socket = /tmp/mysql.sock
+   skip-external-locking
+   key_buffer_size = 32M
+   max_allowed_packet = 64M
+   ...
+   skip-name-resolve
+   ```
+
+3. Redémarrez le service MariaDB.
+
+## Ajouter une base de données secondaire {/* #add-sub-db */}
+
+Découvrez comment ajouter une base de données secondaire. Selon votre type de base de données, utilisez l’une des deux méthodes : MariaDB ou SQL Server.
+
+### MariaDB {/* #mariadb */}
+
+<Steps>
+<Step>
+
+#### Base de données principale
+
+Créez un compte et accordez des autorisations afin que la nouvelle base de données secondaire puisse accéder à la base de données principale.
+
+```sql
+CREATE USER '<Main DB AC Schema User>'@'<Sub DB IP>' IDENTIFIED BY '<Main DB AC Schema Password>';
+
+GRANT ALL PRIVILEGES ON <Main DB AC Schema>.* TO '<Main DB AC Schema User>'@'<Sub DB IP>';
+FLUSH PRIVILEGES;
+```
+
+```sql title='Example'
+CREATE USER 'biostarx_ac_user'@'192.168.12.42' IDENTIFIED BY 'password';
+
+GRANT ALL PRIVILEGES ON biostar2_ac.* TO 'biostarx_ac_user'@'192.168.12.42';
+FLUSH PRIVILEGES;
+```
+
+</Step>
+<Step>
+
+#### Base de données secondaire
+
+Créez un compte et accordez des autorisations afin que la base de données principale puisse accéder à la nouvelle base de données secondaire.
+
+```sql
+CREATE USER '<Sub DB AC Schema User>'@'<Main DB IP>' IDENTIFIED BY '<Sub DB AC Schema Password>';
+
+GRANT ALL PRIVILEGES ON <Sub DB AC Schema>.* TO '<Sub DB AC Schema User>'@'<Main DB IP>';
+FLUSH PRIVILEGES;
+```
+
+```sql title='Example'
+CREATE USER 'biostarx_ac_user'@'192.168.12.161' IDENTIFIED BY 'password';
+
+GRANT ALL PRIVILEGES ON biostar2_ac.* TO 'biostarx_ac_user'@'192.168.12.161';
+FLUSH PRIVILEGES;
+```
+
+</Step>
+<Step>
+
+#### Vérifier si FederatedX est activé
+
+Dans les bases de données principale et secondaire, exécutez la commande ci-dessous pour vérifier si le moteur de stockage FederatedX est activé.
+
+```sql
+SHOW ENGINES;
+```
+
+Si le résultat de la requête affiche `Engine : FEDERATED, Support : YES`, c’est qu’il est déjà installé. Si le moteur de stockage FederatedX n’est pas installé, exécutez la requête ci-dessous.
+
+```sql
+INSTALL PLUGIN federated SONAME 'ha_federatedx';
+```
+
+:::info
+
+Vérifiez si le fichier *ha_federatedx.dll* existe dans le dossier *lib/plugin* du répertoire d’installation de MariaDB. En général, le fichier dll se trouve dans *C:\Program Files\MariaDB \{version}\lib\plugin*.
+
+:::
+
+</Step>
+<Step>
+
+#### Enregistrer un alias de serveur
+
+Enregistrez un alias de serveur afin que la table FederatedX créée dans la base de données secondaire puisse accéder à la table source dans la base de données principale.
+
+```sql
+CREATE SERVER 'default' FOREIGN DATA WRAPPER mysql OPTIONS (HOST '<Main DB IP>', PORT <Main DB PORT>, DATABASE '<Main DB AC Schema>', USER '<Main DB AC USER>', PASSWORD '<Main DB AC USER Password>');
+
+-- Confirm registration
+SELECT * FROM mysql.servers;
+```
+
+Pour modifier les informations Host, Port, DB, User ou Password d’un nom de serveur enregistré, utilisez une instruction `Alter`. Vous pouvez également ne modifier qu’une partie des informations.
+
+```sql
+ALTER SERVER 'default' OPTIONS (HOST '<Main DB IP>', PORT <Main DB PORT>, DATABASE '<Main DB AC Schema>', USER '<Main DB AC USER>', PASSWORD '<Main DB AC USER Password>');
+```
+
+```sql title='Example'
+CREATE SERVER 'default' FOREIGN DATA WRAPPER mysql OPTIONS (HOST '192.168.12.161', PORT 3312, DATABASE 'biostar2_ac', USER 'biostarx_ac_user', PASSWORD 'password');
+  
+ALTER SERVER 'default' OPTIONS (HOST '192.168.12.161', PORT 3312, DATABASE 'biostar2_ac', USER 'biostarx_ac_usermt__fttid__', PASSWORD 'password');
+```
+
+</Step>
+<Step>
+
+#### Configurer les liens de table
+
+Suivez les étapes ci-dessous pour lier les tables requises dans la base de données secondaire aux tables de la base de données principale.
+
+* La requête suivante génère des instructions `CREATE TABLE` dans la base de données principale.
+
+  ```sql
+  select
+    concat(
+        'CREATE TABLE IF NOT EXISTS <SubDB_AC_Database_Schema>.', table_name,
+        ' ENGINE=FEDERATED ',
+        'CONNECTION=''default/', table_name, ''';'
+    ) as create_table_sql
+  from information_schema.TABLES
+  where TABLE_SCHEMA = '<MainDB_AC_Database_Schema>'
+      AND TABLE_TYPE = 'BASE TABLE'
+      AND NOT TABLE_NAME REGEXP '^t_lg[0-9]{6}$'
+      AND NOT TABLE_NAME REGEXP '^t_almevt[0-9]{6}$'
+      AND NOT TABLE_NAME REGEXP '^t_lgalmtrstrc[0-9]{6}$'
+  ORDER BY TABLE_NAME;
+  ```
+
+  :::info
+
+  En raison de la nature de FederatedX, définissez `Table_type` sur 'BASE TABLE'. `VIEW type` fonctionne également, mais n’est pas recommandé.
+
+  :::
+
+<div className='print--invisible'>
+
+* Assurez-vous de saisir l’instruction `CREATE` générée par la requête ci-dessus dans la base de données secondaire.
+
+  <DbQueryCreate />
+
+</div>
+
+</Step>
+<Step>
+
+#### Configurer Service Manager
+
+1. Lancez **BioStar X Service Manager**. (<Start/> → **BioStar X** → **BioStar X Service Manager**)
+
+2. Cliquez sur le menu <Cmd>DATABASE</Cmd> dans la barre latérale gauche.
+
+3. Cliquez sur <Cmd>+ Add Database</Cmd> dans l’angle supérieur droit de l’écran.
+
+4. Dans l’écran Add Database, renseignez chaque champ.
+
+   <Image src='/img/common/biostarx-subdb-sm-add-database.png' alone />
+
+   * <Cmd>Name</Cmd>: Saisissez le nom de la base de données.
+
+   * <Cmd>Description</Cmd>: Saisissez la description de la base de données.
+
+   * <Cmd>DB Type</Cmd>: Sélectionnez le type de base de données. (Maria, MS SQL)
+
+   * <Cmd>Host</Cmd>: Saisissez le nom d’hôte ou l’adresse IP du serveur de base de données.
+
+   * <Cmd>Port</Cmd>: Saisissez le numéro de port du serveur de base de données.
+
+   * <Cmd>AC</Cmd> / <Cmd>TA</Cmd> : Saisissez le nom, l’utilisateur et le mot de passe des bases de données AC et TA.
+
+5. Cliquez sur <Cmd>Test Connection</Cmd> dans l’angle supérieur droit pour vérifier que la base de données est correctement connectée.
+
+6. Pour enregistrer les paramètres, cliquez sur <Cmd>Save</Cmd> dans l’angle supérieur droit de l’écran.
+
+</Step>
+</Steps>
+
+### SQL Server {/* #sqlserver */}
+
+<Steps>
+<Step>
+
+#### Accorder les autorisations pour la base de données principale
+
+À l’aide d’un compte disposant de privilèges sysadmin, accordez les autorisations suivantes sur la base de données principale.
+
+```sql
+GRANT ALTER ANY LINKED SERVER TO [<MAIN DATABASE AC USER>];
+GRANT ALTER ANY LOGIN TO [<MAIN DATABASE AC USER>];
+```
+
+```sql title='Example'
+GRANT ALTER ANY LINKED SERVER TO [biostar_x_user];
+GRANT ALTER ANY LOGIN TO [biostar_x_user];
+```
+
+</Step>
+<Step>
+
+#### Accorder des autorisations pour la base de données secondaire
+
+1. des privilèges sysadmin sont requis pour configurer le User Mapping des tables et des utilisateurs dans la base de données secondaire. Ajoutez ensuite le rôle `db_owner`.
+
+   <Image src='/img/common/biostarx-subdb-user-mapping.png' alone />
+
+2. Accordez les autorisations suivantes à la base de données que vous ajoutez.
+
+   ```sql
+   GRANT ALTER ANY LINKED SERVER TO [<SUB DATABASE AC USER>];
+   GRANT ALTER ANY LOGIN TO [<SUB DATABASE AC USER>];
+   ```
+
+   ```sql title='Example'
+   GRANT ALTER ANY LINKED SERVER TO [biostar_x_user_sub];
+   GRANT ALTER ANY LOGIN TO [biostar_x_user_sub];
+   ```
+
+</Step>
+<Step>
+
+#### Configurer Service Manager
+
+Pour ajouter une base de données secondaire, utilisez **BioStar X Service Manager**.
+
+1. Lancez **BioStar X Service Manager**. (<Start/> → **BioStar X** → **BioStar X Service Manager**)
+
+2. Cliquez sur le menu <Cmd>DATABASE</Cmd> dans la barre latérale gauche.
+
+3. Cliquez sur <Cmd>+ Add Database</Cmd> dans l’angle supérieur droit de l’écran.
+
+4. Dans l’écran Add Database, renseignez chaque champ.
+
+   <Image src='/img/common/biostarx-subdb-sm-add-database.png' alone />
+
+   * <Cmd>Name</Cmd>: Saisissez le nom de la base de données.
+
+   * <Cmd>Description</Cmd>: Saisissez la description de la base de données.
+
+   * <Cmd>DB Type</Cmd>: Sélectionnez le type de base de données. (Maria, MS SQL)
+
+   * <Cmd>Host</Cmd>: Saisissez le nom d’hôte ou l’adresse IP du serveur de base de données.
+
+   * <Cmd>Port</Cmd>: Saisissez le numéro de port du serveur de base de données.
+
+   * <Cmd>AC</Cmd> / <Cmd>TA</Cmd> : Saisissez le nom, l’utilisateur et le mot de passe des bases de données AC et TA.
+
+5. Cliquez sur <Cmd>Test Connection</Cmd> dans l’angle supérieur droit pour vérifier que la base de données est correctement connectée.
+
+6. Pour enregistrer les paramètres, cliquez sur <Cmd>Save</Cmd> dans l’angle supérieur droit de l’écran.
+
+:::info
+
+* Une fois la configuration terminée, les paramètres Linked Server sont appliqués automatiquement aux bases de données principale et secondaire.
+
+* Lorsque vous modifiez les informations de la base de données, les paramètres Linked Server changent automatiquement. Lorsque vous modifiez la base de données principale, les informations mises à jour sont appliquées aux paramètres Linked Server de toutes les bases de données secondaires enregistrées. Lorsque vous modifiez une base de données secondaire, les informations mises à jour sont appliquées uniquement à la base de données principale et à cette base de données secondaire.
+
+:::
+
+</Step>
+<Step>
+
+#### Générer une requête Linked Temp Table
+
+Exécutez la requête ci-dessous dans la base de données principale pour générer une requête Linked Temp Table à exécuter dans la base de données secondaire.
+
+```sql
+USE [<AC Schema>];
+GO
+DECLARE @LinkedServer  sysname = N'default';
+DECLARE @SourceSchema  sysname = N'dbo';
+DECLARE @TargetSchema  sysname = N'dbo';
+ 
+SELECT
+    'IF OBJECT_ID(N''' + QUOTENAME(@TargetSchema,'') + '.' + QUOTENAME(t.name,'') + ''', ''SN'') IS NOT NULL '
+  + 'DROP SYNONYM ' + QUOTENAME(@TargetSchema) + '.' + QUOTENAME(t.name) + ';'
+  + 'CREATE SYNONYM ' + QUOTENAME(@TargetSchema) + '.' + QUOTENAME(t.name)
+  + ' FOR ' + QUOTENAME(@LinkedServer) + '.' + QUOTENAME(DB_NAME()) + '.' + QUOTENAME(s.name) + '.' + QUOTENAME(t.name) + ';'
+  AS recreate_synonym_sql
+FROM sys.tables AS t
+JOIN sys.schemas AS s
+  ON s.schema_id = t.schema_id
+WHERE s.name = @SourceSchema
+  AND t.is_ms_shipped = 0
+  AND t.name NOT LIKE 't_lg[0-9][0-9][0-9][0-9][0-9][0-9]'
+  AND t.name NOT LIKE 't_almevt[0-9][0-9][0-9][0-9][0-9][0-9]'
+  AND t.name NOT LIKE 't_lgalmtrstrc[0-9][0-9][0-9][0-9][0-9][0-9]'
+ORDER BY t.name;
+```
+
+```sql title='Example'
+-- Example
+USE [main_ac_x_215];
+GO
+DECLARE @LinkedServer  sysname = N'default';  -- Linked Server name set in the sub DB
+DECLARE @SourceSchema  sysname = N'dbo';      -- Schema to target in the main DB
+DECLARE @TargetSchema  sysname = N'dbo';      -- Schema to create synonyms in the sub DB (reflected in the output string)
+
+SELECT
+    'IF OBJECT_ID(N''' + QUOTENAME(@TargetSchema,'') + '.' + QUOTENAME(t.name,'') + ''', ''SN'') IS NOT NULL '
+  + 'DROP SYNONYM ' + QUOTENAME(@TargetSchema) + '.' + QUOTENAME(t.name) + ';'
+  + 'CREATE SYNONYM ' + QUOTENAME(@TargetSchema) + '.' + QUOTENAME(t.name)
+  + ' FOR ' + QUOTENAME(@LinkedServer) + '.' + QUOTENAME(DB_NAME()) + '.' + QUOTENAME(s.name) + '.' + QUOTENAME(t.name) + ';'
+  AS recreate_synonym_sql
+FROM sys.tables AS t
+JOIN sys.schemas AS s
+  ON s.schema_id = t.schema_id
+WHERE s.name = @SourceSchema
+  AND t.is_ms_shipped = 0
+  AND t.name NOT LIKE 't_lg[0-9][0-9][0-9][0-9][0-9][0-9]'
+  AND t.name NOT LIKE 't_almevt[0-9][0-9][0-9][0-9][0-9][0-9]'
+  AND t.name NOT LIKE 't_lgalmtrstrc[0-9][0-9][0-9][0-9][0-9][0-9]'
+ORDER BY t.name;
+```
+
+<div className='print--invisible'>
+
+:::info
+
+Voici un exemple d’instruction `CREATE` générée par la requête ci-dessus.
+
+<DbQueryCreateSQL />
+
+:::
+
+</div>
+
+</Step>
+<Step>
+
+#### Exécuter la requête dans la base de données secondaire
+
+Copiez l’intégralité de la requête `CREATE SYNONYM` que vous avez générée précédemment. Connectez-vous au serveur de base de données secondaire que vous ajoutez, puis rédigez et exécutez la requête comme indiqué ci-dessous. Ils sont stockés dans Synonyms sous le schéma AC de la base de données secondaire.
+
+```sql
+use [<Sub DB AC Database>];
+
+IF OBJECT_ID(N'[dbo].[T_ACSGR]', 'SN') IS NOT NULL DROP SYNONYM [dbo].[T_ACSGR];CREATE SYNONYM [dbo].[T_ACSGR] FOR [default].[main_ac_x_215].[dbo].[T_ACSGR];
+IF OBJECT_ID(N'[dbo].[T_ACSGRLVLS]', 'SN') IS NOT NULL DROP SYNONYM [dbo].[T_ACSGRLVLS];CREATE SYNONYM [dbo].[T_ACSGRLVLS] FOR [default].[main_ac_x_215].[dbo].[T_ACSGRLVLS];
+IF OBJECT_ID(N'[dbo].[T_ACSGRSENT]', 'SN') IS NOT NULL DROP SYNONYM [dbo].[T_ACSGRSENT];CREATE SYNONYM [dbo].[T_ACSGRSENT] FOR [default].[main_ac_x_215].[dbo].[T_ACSGRSENT];
+IF OBJECT_ID(N'[dbo].[T_ACSGRUSS]', 'SN') IS NOT NULL DROP SYNONYM [dbo].[T_ACSGRUSS];CREATE SYNONYM [dbo].[T_ACSGRUSS] FOR [default].[main_ac_x_215].[dbo].[T_ACSGRUSS];
+...
+```
+
+</Step>
+
+</Steps>

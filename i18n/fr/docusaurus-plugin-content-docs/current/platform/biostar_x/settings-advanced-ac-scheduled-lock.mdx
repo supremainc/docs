@@ -1,0 +1,61 @@
+---
+id: settings-advanced-ac-scheduled-lock
+title: Fermeture Plannifiée
+description: Découvrez comment configurer le verrouillage programmé. Le verrouillage programmé verrouille les portes à des heures précises.
+---
+
+Découvrez comment configurer le verrouillage programmé. Le verrouillage programmé verrouille les portes à des heures précises. Cette fonctionnalité renforce le contrôle d’accès et contribue à restreindre l’accès pendant des périodes spécifiques.
+
+:::info
+
+Les paramètres de verrouillage programmé sont pris en charge uniquement en mode <Cmd sid='zone.globalZone.local' product='2' />.
+
+:::
+
+## Enregistrer un verrouillage programmé {/* #addScheduledLockZone */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.advancedAc.root' />.
+
+3. Cliquez sur <Cmd sid='button.func.addZone' product='2' />.
+
+4. Sélectionnez <Cmd sid='zone.scheduledLock' product='2' /> et cliquez sur <Cmd sid='button.apply' product='2' />.
+
+5. Dans la section <Cmd sid='common.information' product='2' />, saisissez le nom du verrouillage programmé à ajouter.
+
+   <Image src='/img/biostarx-settings-adv-ac-add-schedule-lock.png' />
+
+6. Dans la section <Cmd sid='common.setting' product='2' />, définissez les détails du verrouillage programmé. Pour plus d’informations, voir <DocLink inner='#setting' />.
+
+7. Dans la section <Cmd sid='common.alarm' product='2' />, définissez l’action à exécuter en cas de violation du verrouillage programmé.
+
+8. Dans la section <Cmd sid='zone.forcedLock.bypass' product='2' />, sélectionnez le groupe d’accès pouvant contourner le verrouillage programmé. Les utilisateurs de ce groupe peuvent contourner le verrouillage programmé.
+
+9. Une fois tous les paramètres configurés, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+:::info
+
+La section <Cmd sid='common.alarm' product='2' /> n’est disponible que lorsque <Cmd sid='zone.pause.doorselected' product='2' /> est défini.
+
+:::
+
+## Options de configuration {/* #setting */}
+
+Les paramètres détaillés du verrouillage programmé sont les suivants.
+
+* <Cmd sid='zone.pause.activatedAndDeactivated' product='2' /> : Activez le paramètre ou désactivez-le temporairement.
+
+* <Cmd sid='zone.forcedLock.doorLockType' product='2' /> : Définissez s’il faut verrouiller uniquement les dispositifs d’entrée ou à la fois les dispositifs d’entrée et de sortie.
+
+* <Cmd sid='zone.pause.doorselected' product='2' /> : Sélectionnez les portes auxquelles appliquer les règles de verrouillage programmé.
+
+* <Cmd sid='common.schedule' product='2' /> : Sélectionnez un planning. Si l’horaire dont vous avez besoin ne figure pas dans la liste, cliquez sur <Cmd sid='button.plusAddSchedule' product='2' /> pour l’ajouter.
+
+:::info
+
+* En mode <Cmd sid='zone.globalZone.local' product='2' />, vous pouvez sélectionner plusieurs portes pour configurer le verrouillage programmé.
+
+* Pour plus d’informations sur les paramètres d’horaire, voir <DocLink docId='platform/biostar_x/settings-schedule' />.
+
+:::

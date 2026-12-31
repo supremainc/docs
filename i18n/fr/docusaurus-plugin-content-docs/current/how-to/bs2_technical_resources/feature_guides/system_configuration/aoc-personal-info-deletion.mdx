@@ -1,0 +1,17 @@
+# Comment supprimer les informations personnelles lors de l’émission d’une carte Access on Card
+
+AoC (Access on Card) permet aux utilisateurs de stocker des informations biométriques et des informations d’accès sur la carte.
+
+Cependant, un point critique des cartes à puce AoC est que des informations personnelles peuvent rester sur le serveur.
+
+Pour résoudre ce problème, à partir de BioStar 2 version 2.6.0, une nouvelle option a été ajoutée : elle supprime automatiquement les informations personnelles du serveur lors de l’émission d’une AoC, afin d’éliminer cet inconvénient.
+
+<Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' /> → **Activer Supprimer les données personnelles et d’identification lors de l’émission d’une AoC**
+
+Lorsque vous activez (mettez sur Activé) l’option ci-dessus, toutes les informations personnelles sont automatiquement supprimées lors de l’émission d’une carte Access on Card.
+
+<Image src='/img/how-to/how_to_delete_personal_information_when_issuing_access_on_card_01.png' width='1000' alone />
+
+Désormais, contrairement aux versions précédentes de BioStar 2, les utilisateurs n’ont plus besoin de supprimer manuellement les informations personnelles dans la DB pour les projets majeurs.
+
+Les informations personnelles suivantes sont supprimées : code PIN, empreinte digitale, visage, e-mail, téléphone, date de naissance, sexe (la date de naissance et le sexe sont des données présentes uniquement dans la DB).

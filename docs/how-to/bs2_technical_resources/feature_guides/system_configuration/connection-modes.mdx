@@ -1,0 +1,79 @@
+# BioStar 2의 연결 모드
+
+BioStar 2의 장치 연결 개념은 BioStar 1의 서버 모드, 다이렉트 모드와 다릅니다.
+
+1. <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />에서 <Cmd sid='setting.server.logUploadType' product='2' />를 자동으로 설정하면 연결 유형과 관계없이 로그가 자동으로 업로드됩니다.
+
+   <Image src='/img/how-to/2x_connection_mode_001.png' width='1000' alone />
+
+1. 장치 연결이 끊어지면 연결 유형과 관계없이 자동으로 다시 연결됩니다.
+
+1. 연결 유형을 다이렉트 모드나 서버 모드로 부르지 않습니다.
+
+   * 연결 유형은 <Cmd sid='common.server' product='2' /> → 장치 연결(기본값) 또는 장치 → <Cmd sid='common.server' product='2' /> 연결 중 하나입니다.
+
+   * 기본 연결 모드에서 장치 연결이 자주 끊어지면 <Cmd sid='common.device' product='2' /> → 서버 모드를 사용하세요.
+
+## 장치 → 서버 연결 설정하기
+
+1. <Cmd sid='common.gnb.device' product='2' /> 메뉴의 장치 트리에서 장치를 선택하세요.
+
+   <Image src='/img/how-to/2x_connection_mode_003.png' width='300' alone />
+
+1. <Cmd sid='device.info.network' product='2' /> → <Cmd sid='settings.deviceConnectionManager.followerSelectLabel' product='2' /> 탭에서 <Cmd sid='common.device' product='2' /> → **서버 연결**을 선택하세요.
+
+1. **IP 주소 입력** 후 <Cmd sid='device.info.serverPort' product='2' />를 입력하세요.
+
+   <Image src='/img/how-to/2x_connection_mode_004.png' width='1000' alone />
+
+1. <Cmd sid='button.apply' product='2' />을 클릭하세요.
+
+1. 장치 트리에서 장치를 삭제하세요.
+
+1. 장치가 <Cmd sid='menu.device.waitingDevice' product='2' />로 나타납니다.
+
+1. 마우스 오른쪽 버튼을 클릭하고 <Cmd sid='device.menu.addWaitingDevice' product='2' />를 클릭하세요.
+
+   <Image src='/img/how-to/2x_connection_mode_005.png' width='400' alone />
+
+## 연결 변경 문제 해결
+
+서버 모드로 변경한 후 장치가 장치 트리나 대기 장치에 나타나지 않으면 아래 방법을 시도하세요:
+
+1. 장치가 다이렉트 모드로 연결 끊김 상태로 나타나면 장치를 삭제하세요.
+
+1. <Kbd>F5</Kbd> 키를 눌러 브라우저를 새로 고치세요.
+
+1. 새로 고친 후에도 장치가 나타나지 않으면 장치에 ping을 보낼 수 있는지 확인하세요.
+
+   <Image src='/img/how-to/2x_connection_mode_006.jpg' width='500' alone />
+
+1. ping이 실패하면 장치가 네트워크에 연결되어 있지 않은 것입니다. 네트워크 연결을 확인하세요.
+
+1. 서버 포트를 올바르게 설정했는지 확인하세요. 서버 포트는 <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />에서 확인할 수 있습니다.
+
+   :::info
+
+   기본 서버 포트는 51212입니다.
+
+   :::
+
+   <Image src='/img/how-to/2x_connection_mode_007.png' width='700' alone />
+
+1. 장치에 파란색/노란색 LED가 표시되면 장치가 IP를 받지 못한 것입니다. DHCP 서버를 확인하세요.
+
+   <Image src='/img/how-to/1x_connection_mode_008..png' width='300' alone />
+
+1. 장치에 ping을 보낼 수 있는데도 장치가 나타나지 않으면 장치를 공장 초기화하거나 네트워크 설정을 초기화해 보세요.
+
+   장치별 방법은 장치 매뉴얼에 나와 있습니다.
+
+   * [Download BioStar 2 Device Manuals](https://download.supremainc.com/) 
+
+   :::info
+
+   * BioStar 1.91\~ 서버와 BioStar 2 서버가 동시에 실행 중이면 장치는 서버 모드로 BioStar 1에 연결됩니다.
+
+   * BioStar 1.91\~ 서버를 종료하세요.
+
+   :::

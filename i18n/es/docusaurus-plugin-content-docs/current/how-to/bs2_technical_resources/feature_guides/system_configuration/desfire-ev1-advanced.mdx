@@ -1,0 +1,53 @@
+# Cómo habilitar la opción avanzada de DESFire EV1
+
+Algunos usuarios quieren leer una tarjeta DESFire emitida por un programa de 3rd party en el dispositivo Suprema. Si la tarjeta se emite con cada clave configurada con un valor distinto del predeterminado, entonces toda la configuración de claves también debe hacerse en el dispositivo Suprema.
+
+<Image src='/img/how-to/how_to_enable_desfire_ev1_advanced_option_01.png' className='none' width='1000' alone />
+
+Antes de BioStar 2.7.0, solo se puede configurar la clave maestra PICC, pero en BioStar 2.7.0 y versiones posteriores puede configurar la clave maestra de la aplicación, la clave de acceso de lectura de archivo, la clave de acceso de escritura de archivo y el índice. Además, se agrega el tipo de cifrado AES.
+
+**Firmware compatible**
+
+* BioStation 2: 1.7.0 o posterior
+
+* BioStation A2: 1.6.0 o posterior
+
+* BioStation L2: 1.4.0 o posterior
+
+* BioEntry W2: 1.3.0 o posterior
+
+* FaceStation 2: 1.2.0 o posterior
+
+* CoreStation: 1.2.0 o posterior
+
+* BioEntry P2: 1.2.0 o posterior
+
+* BioLite N2: 1.1.0 o posterior
+
+:::info
+
+Los dispositivos de entrada con versión de firmware V2.x no son compatibles.
+
+:::
+
+A partir de BioStar 2.7.0, puede configurar ajustes detallados de claves habilitando la opción avanzada de DESFire.
+
+:::caution
+
+Tenga en cuenta que, cuando la opción avanzada está habilitada, no se admiten las tarjetas móviles. También se agrega el tipo de cifrado AES.
+
+:::
+
+<Image src='/img/how-to/how_to_enable_desfire_ev1_advanced_option_02.png' width='1000' alone />
+
+:::info
+
+Solo se puede aplicar un tipo de cifrado a toda la clave.
+
+:::
+
+Sin embargo, el problema es que no verá la opción para la clave PICC con la opción habilitada. Para configurar la clave PICC, deshabilite la opción avanzada de DESFire y primero configure la clave PICC en el dispositivo mediante la configuración Primary/Secondary.
+
+<Image src='/img/how-to/how_to_enable_desfire_ev1_advanced_option_03.png' width='1000' alone />
+
+Es decir, para configurar la opción avanzada de DESFire con una clave PICC que tenga un valor distinto del predeterminado, debe configurarla dos veces: deshabilitando la opción y volviéndola a habilitar.

@@ -1,0 +1,251 @@
+---
+id: manage-presence
+title: Vérifier la présence
+description: Vérifiez les utilisateurs actuellement sur site dans BioStar Air et modifiez manuellement leur statut de présence.
+---
+
+Le menu <Cmd sid='safety_menu' product='air' /> → <Cmd sid='presence_submenu' product='air' /> affiche en temps réel les utilisateurs actuellement sur site. Le statut de présence est calculé à partir des journaux d’authentification des périphériques d’entrée et de sortie définis dans <Cmd sid='apb.zoneList.perimetterZone' product='air' className='bold' />. Si <Cmd sid='apb.zoneList.perimetterZone' product='air' className='normal' /> n’est pas encore défini, consultez d’abord <DocLink docId='platform/biostar_air/manage-zone' />.
+
+## Comment le statut de présence est déterminé {/* #howPresenceIsDetermined */}
+
+Lorsque les utilisateurs s’authentifient sur un périphérique d’entrée dans la zone périmétrique, leur statut passe à <Cmd sid='presence_on_site' product='air' />. Lorsqu’ils s’authentifient sur un périphérique de sortie, il passe à <Cmd sid='presence_off_site' product='air' />.
+
+* Pour les sites sans périphérique de sortie dans la zone périmétrique, définissez toujours <Cmd sid='apb.zoneForm.offsite.label' product='air' />. Si les utilisateurs sont inactifs pendant la durée définie, leur statut passe automatiquement à <Cmd sid='presence_off_site' product='air' />.
+
+* Pour savoir comment définir les périphériques d’entrée et de sortie pour la zone périmétrique et le paramètre <Cmd sid='apb.zoneForm.offsite.label' product='air' />, consultez <DocLink docId='platform/biostar_air/manage-zone#addingZone' />.
+
+* Les administrateurs peuvent consulter la liste et le nombre de personnes sur site à partir de plusieurs menus :
+
+  * <Cmd sid='dashboard_menu' product='air' /> widget
+
+  * <Cmd sid='safety_menu' product='air' /> → <Cmd sid='presence_submenu' product='air' />
+
+  * <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zones_menu' product='air' /> → <Cmd sid='zones_col_people_inside' product='air' /> (<Cmd sid='apb.zoneList.perimetterZone' product='air' className='normal' />)
+
+## Vérifier sur le tableau de bord {/* #checkingFromDashboard */}
+
+Le menu <Cmd sid='dashboard_menu' product='air' /> affiche également le nombre d’utilisateurs actuellement sur site dans la carte <Cmd sid='user_tagged_today' product='air' />.
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+<Image src='/img/air/bsair-safety-presence-show-dashboard.png' />
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Image src='/img/air/bsair-app-safety-presence-show-dashboard.png' width='250px' />
+
+</TabItem>
+</Tabs>
+
+## Explorer la liste de présence {/* #presenceListOverview */}
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+Dans la barre latérale gauche, cliquez sur <Cmd sid='safety_menu' product='air' /> → <Cmd sid='presence_submenu' product='air' />.
+
+<Image src='/img/air/bsair-safety-presence-list.png' />
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--40'>
+
+<Image src='/img/air/bsair-app-safety-presence-list.png' className='none' />
+
+</Column>
+<Column className='padding--l40'>
+
+1. Ouvrez l’application BioStar Air sur votre appareil mobile et connectez-vous.
+
+2. Appuyez sur <Cmd en='All Menu'>All Menu</Cmd> → <Cmd sid='presence_submenu' product='air' /> en bas de l’écran.
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>
+
+Par défaut, la liste de présence affiche uniquement les utilisateurs ayant le statut <Cmd sid='presence_on_site' product='air' />.
+
+* <Cmd sid='presence_user_column' product='air' /> : La photo de profil et le nom de l’utilisateur.
+
+* <Cmd sid='presence_entered_through_column' product='air' /> : Le périphérique d’entrée et l’heure à laquelle l’utilisateur s’est authentifié pour entrer sur le site.
+
+* <Cmd sid='presence_last_door_used_column' product='air' /> : La porte la plus récemment utilisée et l’heure.
+
+* <Cmd sid='presence_status_column' product='air' /> : Le statut de présence actuel de l’utilisateur (<Cmd sid='presence_on_site' product='air' /> / <Cmd sid='presence_off_site' product='air' />).
+
+* <Cmd sid='presence_action_column' product='air' /> : Modifier le statut de présence de l’utilisateur.
+
+## Gestion de la liste de présence {/* #managePresence */}
+
+Utilisez les options de gestion en haut et en bas de la liste pour effectuer les tâches suivantes.
+
+<Image src='/img/air/bsair-safety-presence-mng-tools.png' />
+
+* <Cmd sid='presence_mark_on_site' product='air' /> / <Cmd sid='presence_mark_off_site' product='air' /> : Modifier le statut de présence de l’utilisateur pour qu’il passe à sur site ou hors site. Pour en savoir plus, consultez <DocLink inner='#manualOverride' />.
+
+* <Cmd sid='presence_mask_names' product='air' /> / <Cmd sid='presence_unmask_names' product='air' /> (<IcAirMask width='25px' height='25px' />) : Masquer ou afficher les noms des utilisateurs. Utile lors du partage de l’écran dans des environnements sensibles.
+
+  <Tabs groupId='platform'>
+   <TabItem value='web' label='Web'>
+   
+   <Image src='/img/air/bsair-safety-presence-mng-tools-masking.png' />
+   
+   </TabItem>
+   <TabItem value='mobile' label='Mobile'>
+
+  <Image src='/img/air/bsair-app-safety-presence-mng-tools-masking.png' width='250px' />
+   
+   </TabItem>
+   </Tabs>
+
+* <Cmd sid='presence_refresh' product='air' />: Actualiser immédiatement la liste pour afficher le dernier état. Dans <Cmd sid='auto_refresh_btn' product='air' /> en bas de la liste, sélectionnez un intervalle d’actualisation automatique (<Cmd sid='auto_refresh_option1' product='air' /> / <Cmd sid='auto_refresh_option2' product='air' /> / <Cmd sid='auto_refresh_option3' product='air' />). La liste s’actualise automatiquement à l’intervalle défini.
+
+* <Cmd sid='presence_search_placeholder' product='air' />: Recherchez dans la liste par nom d’utilisateur.
+
+### Filtrer la liste de présence
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+Dans la colonne <Cmd sid='presence_status_column' product='air' />, cliquez sur le bouton <IcAirFilter title='Filter' /> pour filtrer la liste par <Cmd sid='presence_on_site' product='air' />, <Cmd sid='presence_off_site' product='air' /> ou tous les utilisateurs. Filtrez également selon les critères sélectionnés dans les colonnes <Cmd sid='presence_entered_through_column' product='air' /> et <Cmd sid='presence_last_door_used_column' product='air' />.
+
+<Image src='/img/air/bsair-safety-presence-list-filtering.png' />
+
+:::info
+
+Cliquez sur <Cmd sid='new_button_reset' product='air' /> pour effacer le filtre.
+
+:::
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/air/bsair-app-safety-presence-list-filtering.png' />
+
+</Column>
+<Column className='padding--l40'>
+
+1. Appuyez sur <Cmd sid='logs_filters_action_btn' product='air' /> en haut à droite de la liste de présence. 
+
+2. Sélectionnez <Cmd sid='presence_on_site' product='air' /> ou <Cmd sid='presence_off_site' product='air' />, ou sélectionnez les deux.
+
+3. Sélectionnez des critères dans <Cmd en='Entered Through'>Entré par</Cmd> et <Cmd en='Last Door Used'>Dernière porte utilisée</Cmd>.
+
+4. Appuyez sur <Cmd sid='save_btn' product='air' /> pour filtrer la liste selon les critères sélectionnés.
+
+:::info
+
+Appuyez sur <Cmd sid='new_button_reset' product='air' /> pour effacer le filtre.
+
+:::
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>
+
+:::info
+
+* Pour afficher tous les utilisateurs, sélectionnez à la fois <Cmd sid='presence_on_site' product='air' /> et <Cmd sid='presence_off_site' product='air' /> dans la colonne <Cmd sid='presence_status_column' product='air' />.
+
+* Par défaut, la liste de présence affiche les utilisateurs avec le statut <Cmd sid='presence_on_site' product='air' />.
+
+:::
+
+## Modifier manuellement le statut de présence {/* #manualOverride */}
+
+Lorsque les conditions réelles diffèrent du statut de présence enregistré dans le système, un administrateur peut modifier le statut.
+
+* La précision de la présence varie selon la configuration des appareils d’entrée et de sortie du site. Les sites dont les appareils d’entrée et de sortie sont clairement définis fournissent des informations de présence plus fiables.
+
+* Si un appareil passe hors ligne ou si la transmission des événements est retardée, le statut de présence peut se mettre à jour une fois la synchronisation terminée.
+
+* Le statut de présence est différent des autorisations d’accès. Les utilisateurs affichés comme <Cmd sid='presence_on_site' product='air' /> ne peuvent pas nécessairement accéder à toutes les portes.
+
+* Les utilisateurs dont le compte est expiré, inactif ou suspendu ne peuvent pas modifier le statut de présence tant que le compte n’est pas actif.
+
+:::info
+
+Les modifications manuelles ne mettent à jour que le statut enregistré dans le système. Elles ne vérifient pas physiquement l’emplacement d’un utilisateur. Consultez l’historique des modifications dans <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='audit_logs_submenu' product='air' />.
+
+:::
+
+### Modifier le statut de présence d’un utilisateur
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+1. Dans la colonne <Cmd sid='presence_action_column' product='air' /> de l’utilisateur, cliquez sur <Cmd sid='presence_mark_on_site' product='air' /> ou <Cmd sid='presence_mark_off_site' product='air' />.
+
+   <Image src='/img/air/bsair-safety-presence-action.png' />
+
+2. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='btn_yes' product='air' />.
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/air/bsair-app-safety-presence-action.png' />
+
+</Column>
+<Column className='padding--l40'>
+
+1. Dans la liste, appuyez sur <IcAirOff width='20' height='20' title='Off Site' /> ou <IcAirOn width='20' height='20' title='On Site' /> à côté de l’utilisateur pour modifier le statut.
+
+2. Lorsque le message de confirmation s’affiche, appuyez sur <Cmd sid='btn_yes' product='air' />.
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>
+
+### Modifier le statut de présence pour plusieurs utilisateurs
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+1. Cliquez sur la case à cocher de chaque utilisateur pour modifier le statut de présence. Sélectionnez un ou plusieurs utilisateurs.
+
+2. Cliquez sur <Cmd sid='presence_mark_on_site' product='air' /> ou <Cmd sid='presence_mark_off_site' product='air' /> en haut de la liste.
+
+   <Image src='/img/air/bsair-safety-presence-action-multi-users.png' />
+
+3. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='btn_yes' product='air' />.
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/air/bsair-app-safety-presence-action-multi-users.png' />
+
+</Column>
+<Column className='padding--l40'>
+
+1. Touchez et maintenez appuyé l’utilisateur dans la liste pour modifier son statut.
+
+2. Sélectionnez l’utilisateur pour modifier le statut. Sélectionnez un ou plusieurs utilisateurs.
+
+3. Appuyez sur <Cmd en='Mark On Site'>Mark On Site</Cmd>(<IcAirOn width='20' height='20' />) ou <Cmd en='Mark Off Site'>Mark Off Site</Cmd>(<IcAirOff width='20' height='20' />) en bas de l’écran.
+
+4. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='btn_yes' product='air' />.
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>

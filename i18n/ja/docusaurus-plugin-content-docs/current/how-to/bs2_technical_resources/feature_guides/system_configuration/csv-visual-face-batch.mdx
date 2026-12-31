@@ -1,0 +1,55 @@
+# CSVインポートでビジュアルフェイスを一括登録する
+
+ユーザー数の多いサイトでは、管理者が既に保有しているユーザーの顔写真をアップロードして、FaceStation F2で使用するビジュアルフェイスのクレデンシャルを一度に登録したい場合があります。 Supremaはこのようなお客様の要望を反映し、BioStar 2.8.8からCSVインポートによるユーザーのビジュアルフェイスクレデンシャルの一括登録をサポートしています。
+
+:::caution
+
+* CSVインポートでは、ビジュアルフェイスの画像ファイルを最大2つまでアップロードできます。
+
+* CSVファイルとインポートするビジュアルフェイス画像ファイルは、同じパスに配置することを推奨します。
+
+* 画像ファイルの推奨最小サイズは250 x 250で、最大サイズは10 MBです。
+
+* 対応する画像ファイル形式はJPG、JPEG、PNGです。
+
+:::
+
+1. ユーザーのビジュアルフェイス画像として登録する写真をすべて一つのフォルダーに移動してください。
+
+   :::info
+
+   <Cmd sid='menu.csvUpload' product='2' />で一括登録する場合、複数のフォルダーを参照して画像を登録することはできません。
+
+   :::
+
+   <Image src='/img/how-to/286-4.png' width='600' alone />
+
+2. CSVエディターまたはテキストエディターを開き、BioStar 2にインポートするCSVファイルを作成してください。
+
+   :::info
+
+   ビジュアルフェイス画像は最大2枚までインポートできます。
+
+   :::
+
+   <Image src='/img/how-to/286-5.png' width='1000' alone />
+
+3. **BioStar 2** → <Cmd sid='common.users' product='2' />で <Cmd sid='menu.csvUpload' product='2' />を選択してください。
+
+   <Image src='/img/how-to/286-6.png' width='1000' alone />
+
+4. 作成したCSVファイルの列名が正しく一致していることを確認してください。ビジュアルフェイスのテンプレートは最下部にあります。
+
+   <Image src='/img/how-to/286-7.png' width='400' alone />
+
+5. <Cmd sid='menu.csvUpload' product='2' />を実行すると、ビジュアルフェイス画像をアップロードするディレクトリ設定画面が表示されます。
+
+6. ディレクトリの設定を完了すると、<Cmd sid='button.nextPage' product='2' /> ボタンが有効になります。
+
+7. <Cmd sid='button.nextPage' product='2' /> ボタンをクリックして、<Cmd sid='menu.csvUpload' product='2' /> の結果を確認してください。
+
+   <Image src='/img/how-to/286-8.png' className='none' width='1000' alone />
+
+8. ビジュアルフェイス画像の登録が完了すると、以下のように写真の下のクレデンシャル情報が変更されたことを確認できます。
+
+   <Image src='/img/how-to/286-9.png' width='1000' alone />

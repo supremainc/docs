@@ -1,0 +1,33 @@
+# 사용자 이메일 계정 필드에 추가 기호(-, _) 허용
+
+BioStar 2.8.12까지는 사용자 정보에 사용할 수 있는 기호에 제한이 있었습니다. 이메일 주소의 맨 앞이나 `@` 기호 바로 앞에 '하이픈(`-`)'이나 '밑줄(`_`)'을 넣으면 잘못된 값으로 간주되었습니다. 따라서 이러한 값으로는 새 사용자를 등록하거나 사용자 정보를 업데이트할 수 없었습니다.
+
+기업마다 이메일 정책이 다르기 때문에 일부 고객은 적절한 정보로 사용자를 등록할 수 없었고 일부 사용자는 Suprema Mobile Access를 사용할 수 없었습니다. 이러한 불편을 해소하기 위해 슈프리마는 BioStar의 이메일 주소 정책을 개선했습니다.
+
+1. '하이픈'과 '밑줄'은 `@` 기호 앞 어디에나 넣을 수 있습니다.
+
+1. '점'은 맨 앞이나 `@` 기호 바로 앞에 넣을 수 없습니다.
+
+1. 이메일 주소에 그 밖의 특수 기호는 넣을 수 없습니다.
+
+:::info
+
+* 등록 가능: `Karina@suprema.com`, `K.rina@suprema.com`, `-Karina@suprema.com`, `Karina-@suprema.com`, `_Karina@suprema.com`, `Karina_@suprema.com`
+
+* 등록 불가: `.Karina@suprema.com`, `Karina.@suprema.com`, `Kari#na@suprema.com `
+
+:::
+
+## BioStar 2.7.12와 2.7.14의 차이
+
+1. BioStar 2.7.12까지
+
+   하이픈 기호의 위치 때문에 이메일 주소가 `-laney.test@email.com`인 사용자를 등록할 수 없습니다.
+
+   <Image src='/img/how-to/2.7.14-email_1.png' width='1000' alone />
+
+1. BioStar 2.7.14
+
+   이메일 주소가 `-laney.test@email.com`인 사용자를 등록할 수 있습니다.
+
+   <Image src='/img/how-to/2.7.14-email_2.png' width='1000' alone />

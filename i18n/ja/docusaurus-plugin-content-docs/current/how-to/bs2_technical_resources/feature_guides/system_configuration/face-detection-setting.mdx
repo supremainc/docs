@@ -1,0 +1,27 @@
+# 顔検出設定の改善
+
+* **影響を受けるバージョン**: BioStar 2.9.1 以上
+
+* **影響を受ける製品およびバージョン**:
+
+  * BioStation 3 ファームウェア バージョン 1.0.0 以上
+
+  * FaceStation F2 ファームウェア バージョン 2.1.1 以上
+
+新規のお客様に対しては、顔設定を説明する一部の用語をより明確にする必要がありました。お客様の理解を助けるため、今後は BioStation 3 に新たに搭載された顔検出設定を標準モデルとして使用します。顔検出設定メニューは、すでに BioStation 3 ファームウェア バージョン 1.0.0 以上および FaceStation F2 ファームウェア バージョン 2.1.1 以上に適用されています。 BioStar バージョン 2.9.1 では、BioStation 3 ファームウェア バージョン 1.0.0 以上および FaceStation F2 ファームウェア バージョン 2.1.1 以上と同じ顔検出設定メニューオプションが提供されます。
+
+**BioStar 2** → <Cmd sid='common.device' product='2' /> → <Cmd sid='user.credential.visualface' product='2' /> → <Cmd sid='device.info.faceDetectSetting' product='2' />
+
+<Image src='/img/how-to/improved_face_detection_setting.png' width='1000' alone />
+
+* <Cmd sid='device.info.faceMaxRotation' product='2' />: 頭部回転の最大角度（頭部の左右・上下・傾きの回転動作）を設定します。
+
+* <Cmd sid='device.info.faceDetectDist' product='2' />: デバイスとユーザー間の最小および最大認識距離を設定します。
+
+   :::info
+
+   認識距離の最大値は最小値より大きくなければなりません。両方の値を同じに設定することはできません。
+
+   :::
+
+* **広域検索**: デバイスの検出領域の範囲を設定する機能です。広域検索モードをオンにすると、画面にユーザーに中央へ移動するよう促すメッセージは表示されず、ユーザーが広域検索範囲内にいるだけで認証を進めることができます。広域検索モードをオフにすると（BioStar 2 バージョン 2.9.1 のデフォルト設定）、顔認識デバイスが認証を実行できるよう、ユーザーにデバイスの中央へ移動するよう案内メッセージを表示します。

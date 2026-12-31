@@ -1,0 +1,231 @@
+# Comment utiliser la fonctionnalité « Backup & Restore » avec BioStar 2
+
+À partir de la v2.9.3 de BioStar 2, la fonctionnalité **Backup & Restore** a été introduite. Grâce à cette nouvelle fonctionnalité, les utilisateurs peuvent sauvegarder plus facilement et plus efficacement les données nécessaires sur BioStar 2.
+
+:::info
+
+Si vous rencontrez un problème avec cette fonctionnalité dans BioStar 2 v2.9.4 ou v2.9.5, veuillez consulter l’article lié ci-dessous.
+
+* [Database Restore Failure at the BioStar 2 Restore Tool (Upgraded from V2.9.3)](https://support.supremainc.com/en/support/solutions/articles/24000088219)
+
+:::
+
+## Arrière plan
+
+Jusqu’à la v2.9.2 ou les versions antérieures, les utilisateurs devaient sauvegarder manuellement les fichiers nécessaires, tels qu’une base de données ou le fichier enckey, afin de se préparer à d’éventuels problèmes inattendus. Cependant, cela doit être fait manuellement, ce qui peut être contraignant, et il existe un risque de problèmes pendant la sauvegarde, par exemple l’oubli de certains fichiers obligatoires.
+
+:::info
+
+* Si la base de données MSSQL et BioStar 2 sont installés sur des PC différents, la fonction de sauvegarde et de restauration du système BioStar 2 ne peut PAS être utilisée.
+
+* Si la version de BioStar 2 au moment de la sauvegarde est différente de la version actuelle, la restauration ne pourra pas être effectuée.
+
+:::
+
+## Synthèse
+
+### Sauvegarde
+
+Les utilisateurs peuvent sauvegarder automatiquement et régulièrement les données nécessaires en utilisant la nouvelle fonctionnalité SYSTEM BACKUP dans les paramètres de BioStar 2.
+
+<Image src='/img/how-to/backup_icon.png' width='100' alone />
+
+:::info
+
+Les données ci-dessous sont sauvegardées dans votre BioStar 2 actuel lorsque vous utilisez cette fonctionnalité.
+
+:::
+
+1. Base de données
+
+   * AC
+
+   * TA
+
+   * VIDEO
+
+2. Dossiers
+
+   * cert
+
+   * lic
+
+   * util
+
+      :::info
+
+      Le chemin référencé dans `system.conf`.
+
+      :::
+
+   * imagelog
+
+   * upload (situé dans `C:\Program Files\BioStar 2(x64)\nginx\html`) → **Ce dossier ne sera inclus dans les données de sauvegarde que s’il contient des fichiers**. **Le fichier n’est généré que si vous configurez la vue Graphic Map View dans MONITORING de BioStar 2**.
+
+   * conf (situé dans `C:\Program Files\BioStar 2(x64)\nginx`)
+
+   * records (situé dans `C:\Program Files\BioStar 2(x64)\ve`)
+
+   * db (`C:\Program Files\BioStar 2(x64)\ve`)
+
+3. Fichiers CONF
+
+   * setting.conf
+
+   * system.conf
+
+   * server_url.conf
+
+   * log.conf
+
+   * sysbackup.conf
+
+### Restauration
+
+Les utilisateurs peuvent restaurer les données de sauvegarde à l’aide d’une application supplémentaire nommée **biostar-restore**, située dans `C:\Program Files\BioStar 2(x64)`.
+
+<Image src='/img/how-to/restore_icon.png' width='100' alone />
+
+## Fonctionnalités clés
+
+### Définir la périodicité de sauvegarde des données
+
+Les utilisateurs peuvent sauvegarder les fichiers dans BioStar 2 automatiquement et périodiquement selon l’option sélectionnée dans <Cmd sid='common.backup.frequency' product='2' /> de <Cmd sid='common.backup.autoBackup' product='2' />.
+
+<Image src='/img/how-to/pic1.png' width='1000' alone />
+
+:::info
+
+Il y a au total quatre options (<Cmd sid='backup.notuse' product='2' /> / <Cmd sid='backup.daily' product='2' /> / <Cmd sid='backup.weekly' product='2' /> / <Cmd sid='backup.monthly' product='2' />) dans <Cmd sid='common.backup.frequency' product='2' />.
+
+:::
+
+* <Cmd sid='backup.notuse' product='2' /> : si vous sélectionnez cette option, les données ne seront pas sauvegardées régulièrement et automatiquement. À la place, vous pouvez sauvegarder les données en cliquant sur <Cmd sid='backup.backupNow' product='2' /> dans <Cmd sid='common.backup.general' product='2' />.
+
+  <Image src='/img/how-to/pic2.png' width='1000' alone />
+
+* <Cmd sid='backup.daily' product='2' /> : si vous le sélectionnez, les données seront sauvegardées tous les jours à l’heure définie.
+
+  <Image src='/img/how-to/pic3.png' width='1000' alone />
+
+* <Cmd sid='backup.weekly' product='2' /> : si vous le sélectionnez, les données seront sauvegardées chaque semaine à l’heure et au jour définis.
+
+  <Image src='/img/how-to/pic4.png' width='1000' alone />
+
+* <Cmd sid='backup.monthly' product='2' />: Si cette option est sélectionnée, les données seront sauvegardées chaque mois à la date et à l’heure définies.
+
+  <Image src='/img/how-to/pic5.png' width='1000' alone />
+
+   :::info
+
+   Les utilisateurs peuvent voir la dernière date/heure de sauvegarde des données, indiquée par la ligne rouge ci-dessous dans la section Général.
+
+   :::
+
+* Exemple
+
+  <Image src='/img/how-to/pic6.png' width='900' alone />
+
+### Définir le nombre de fichiers à conserver
+
+Les utilisateurs peuvent définir le nombre maximal de fichiers de sauvegarde à conserver en configurant <Cmd>Number of Backup Files to Keep</Cmd> dans la section Général de BioStar 2. Une fois une valeur définie, les données de sauvegarde les plus anciennes seront supprimées lorsque le nombre de fichiers de sauvegarde dépasse cette limite.
+
+:::info
+
+La plage de valeurs autorisée est **de 1 à 100**.
+
+:::
+
+* Exemple
+
+  <Image src='/img/how-to/pic7.png' width='1000' alone />
+
+### Utiliser l’application supplémentaire pour restaurer
+
+La restauration des données s’effectue à l’aide de l’outil supplémentaire nommé **biostar-restore**. L’outil est installé automatiquement lors de l’installation de BioStar 2 v.2.9.3 et se trouve dans `C:\Program Files\BioStar 2(x64)`. Comme l’outil dédié à la restauration des données est distinct de BioStar 2, les utilisateurs peuvent tenter de restaurer les données lorsque BioStar 2 ne fonctionne pas correctement en raison de problèmes de configuration ou de base de données.
+
+### Restauration possible selon la version des données de sauvegarde
+
+Si les données de sauvegarde ont été générées avec une version antérieure à la version actuelle, elles ne peuvent pas être restaurées via cette nouvelle fonctionnalité.
+
+* Exemple :
+
+   Si les données de sauvegarde sont générées en v.2.9.3, elles NE PEUVENT PAS être restaurées dans BioStar 2 v.2.9.4 ou une version ultérieure.
+
+   :::info
+
+   Suprema prévoit d’assouplir la restriction ci-dessus, mais le plan précis n’est pas encore arrêté.
+
+   :::
+
+## Attention
+
+Dans le cas d’une utilisation de **MSSQL**, vous rencontrerez les deux types de fenêtres contextuelles d’avertissement ci-dessous, et chaque fonction NE PEUT PAS fonctionner normalement si vous n’attribuez pas le **sysadmin** du **Server Role** à l’utilisateur de la base de données.
+
+Dans ce cas, vérifiez d’abord si le rôle sysadmin a déjà été attribué à l’utilisateur.
+
+<Image src='/img/how-to/pic8.png' width='900' alone />
+
+* Cas d’erreur 1
+
+  <Image src='/img/how-to/pic9.png' width='300' alone />
+
+* Cas d’erreur 2
+
+  <Image src='/img/how-to/pic10.png' width='500' alone />
+
+## Procédure d’exécution
+
+### Sauvegarde (dans le cas d’une utilisation manuelle de la fonction)
+
+1. Après vous être connecté à BioStar 2, accédez à <Cmd sid='common.backup' product='2' /> dans <Cmd sid='common.permission.module.setting' product='2' />.
+
+   <Image src='/img/how-to/pic11.png' width='700' alone />
+
+2. Cliquez sur <Cmd sid='backup.backupNow' product='2' />.
+
+   <Image src='/img/how-to/pic12.png' width='1000' alone />
+
+   :::info
+
+   Backup File Path: définissez le chemin d’enregistrement du fichier de sauvegarde. Le chemin d’enregistrement doit pointer vers un répertoire déjà créé.
+
+   :::
+
+3. Accédez au dossier `C:\Program Files\BioStar 2(x64)\Backup`, généré correctement, et vérifiez que le fichier est bien celui qui a été créé lorsque vous avez essayé de le générer.
+
+   <Image src='/img/how-to/pic13.png' width='500' alone />
+
+### Restauration
+
+1. Exécutez l’application nommée **biostar-restore**, située dans `C:\Program Files\BioStar 2(x64)`.
+
+   <Image src='/img/how-to/pic14.png' width='400' alone />
+
+2. Restaurez le fichier de sauvegarde en fonction de la base de données que vous utilisez.
+
+   1. Si vous utilisez MariaDB,
+
+      Sélectionnez le fichier, puis appliquez-le après avoir cliqué sur le bouton **Select File**. Ensuite, saisissez le **mot de passe root** de votre **MariaDB**, puis cliquez sur le bouton **Restore**.
+
+      <Image src='/img/how-to/pic15.png' width='500' alone />
+
+   2. Si vous utilisez MSSQL,
+
+      Sélectionnez le fichier, puis appliquez-le après avoir cliqué sur le bouton **Select File**. Ensuite, cliquez sur le bouton **Restore**.
+
+      <Image src='/img/how-to/pic16.png' width='500' alone />
+
+3. Ensuite, une fenêtre pop-up supplémentaire s’affiche ci-dessous. Ensuite, cliquez sur <Cmd sid='button.yes' product='2' />.
+
+   <Image src='/img/how-to/pic17.png' width='350' alone />
+
+4. Enfin, la restauration est terminée normalement si la fenêtre pop-up ci-dessous s’affiche.
+
+   Cependant, veuillez noter que la fenêtre pop-up ne disparaît pas, même lorsque la restauration est terminée normalement.
+
+   <Image src='/img/how-to/pic18.png' width='500' alone />
+
+5. Vous devez vous reconnecter à BioStar 2 une fois la restauration terminée.
+
+   Après vous être reconnecté à BioStar 2, veuillez vérifier que la restauration s’est terminée normalement.

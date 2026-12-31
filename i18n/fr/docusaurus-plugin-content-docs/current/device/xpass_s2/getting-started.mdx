@@ -1,0 +1,152 @@
+---
+id: getting-started
+title: Premiers pas
+description: Présente les procédures initiales pour commencer à utiliser l’appareil.
+keywords:
+  - Composants
+  - Nom
+  - Fonctionnalité
+  - Câble
+  - Connecteur
+---
+
+Présente les procédures initiales pour commencer à utiliser l’appareil.
+
+## Composants
+
+<Table className='component'>
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-device-xps2.png' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-wall-bracket-xps2.png' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-drilling-template-xps2.png' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-fixing-screws2.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-pvc-anchors2.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>XPass S2</Td>
+
+<Td>Support mural</Td>
+
+<Td>Gabarit de perçage</Td>
+
+<Td>Vis de fixation x2</Td>
+
+<Td>Chevilles PVC x2</Td>
+
+</Row>
+</Tbody>
+
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-shrink-tube.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-diode1.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-resistor.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-bracket-fixing-screw.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-quick-guide.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Gaine thermorétractable</Td>
+
+<Td>Diode</Td>
+
+<Td>Résistance de 120 Ω</Td>
+
+<Td>Vis de fixation du support (empreinte étoile)</Td>
+
+<Td>Guide de démarrage rapide</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+{/* 구성품 노트 */}
+import Componentsnote from '../../common/_getting-started-components-note.mdx'
+
+<Componentsnote />
+
+## Nom et fonction de chaque élément
+
+<Image src='/img/device/name-function-each-part-xps2.png' className='none' width="70%" />
+
+* **Voyant LED** : indique l'état de fonctionnement de l'appareil via la couleur de la LED.
+
+  * Vert : authentification réussie.
+
+  * Rouge : authentification échouée.
+
+  * Pink: Traitement en cours
+
+  * Clignotement bleu/cyan : fonctionnement normal.
+
+  * Red/Pink clignotant : terminal verrouillé
+
+  * Blue/Red clignotant : état d'initialisation de l'heure, réinitialisation de l'heure requise
+
+  * Blue/Yellow clignotant :
+
+    * Lors de la configuration de <Cmd sid='ui_012' product='dev' />, impossible de récupérer l’adresse IP.
+
+    * En mode <Cmd sid='ui_205' product='dev' />, la connexion à l’appareil maître est interrompue.
+
+  * Red clignotant : erreur d'initialisation du produit, contactez le fabricant
+
+  * Clignotement jaune : en attente de saisie.
+
+* **Partie de reconnaissance des cartes RF** : Il s’agit de la partie qui reconnaît les cartes RF pour l’accès.
+
+* **Bouton de réinitialisation**
+
+  * Initialise les paramètres réseau. Pour plus d’informations sur l’initialisation des paramètres réseau, reportez-vous à [Initialiser les paramètres réseau](installation#reset-network-settings).
+
+  * Supprime toutes les informations et tous les certificats stockés sur l’appareil et initialise les paramètres. Pour plus d’informations sur l’initialisation d’usine, reportez-vous à [Réinitialisation d’usine](installation#factory-reset).
+
+* **LED d'état du réseau** : indique l'état de la connexion réseau.
+
+### Câble
+
+<Columns>
+<Column>
+
+<Image src='/img/device/cables-layout-xps2.png' width={550} className='none' alone />
+
+</Column>
+<Column className='padding--l10'>
+
+| Broche | Nom | Couleur |
+| :-: | :-: | :-: |
+| 1 | WG GND | Noir |
+| 2 | INPUT GND | Gris |
+| 3 | 485 GND | White (with black stripe) |
+| 4 | WG D0 | Vert |
+| 5 | WG D1 | Blanc |
+| 6 | INPUT0 | Violet |
+| 7 | INPUT1 | Marron |
+| 8 | 485 TRXP | Blue (with white stripe) |
+| 9 | 485 TRXN | Yellow (with black stripe) |
+| 10 | ENET TXN | Rouge |
+| 11 | ENET TXP | Noir |
+| 12 | ENET RXN | Jaune |
+| 13 | ENET RXP | Vert |
+| 14 | PWR GND | Noir (liseré blanc) |
+| 15 | RLY NO | Gray (with white stripe) |
+| 16 | RLY COM | Green (with white stripe) |
+| 17 | RLY NC | Orange (with white stripe) |
+| 18 | PWR +VDC | Rouge |
+
+</Column>
+</Columns>

@@ -1,0 +1,77 @@
+# Prend en charge l’importation de visages visuels : enrôler un visage visuel lorsque le nom de fichier de l’image correspond à l’ID utilisateur
+
+* **Version concernée** : BioStar 2.9.0 ou version ultérieure
+
+Dans les versions précédentes de BioStar 2, pour ajouter un modèle de visage visuel aux utilisateurs via la fonction d’importation CSV, il fallait renseigner, dans le tableau des colonnes du fichier CSV, le nom du fichier image.
+
+Cependant, avec BioStar 2 version 2.9.0, le processus a été simplifié grâce au menu **Visual Face Import** : il est possible d’enrôler un modèle de visage visuel en faisant simplement correspondre le nom de fichier de l’image à un ID utilisateur.
+
+:::info
+
+* Vous ne pouvez téléverser QU’un seul fichier image de visage visuel par utilisateur via **Visual Face Import**.
+
+* L’ID utilisateur DOIT correspondre au nom de fichier de l’image de visage visuel.
+
+  * Assurez-vous de vérifier que le paramètre d’ID utilisateur est défini sur Numérique ou Alphanumérique. [Comment utiliser les ID alphanumériques](alphanumeric-user-id)
+
+* Il est recommandé d’utiliser des fichiers image d’au moins 250 x 250, et la taille maximale de l’image est de 10 Mo.
+
+* Les formats de fichiers image pris en charge sont JPG, JPEG et PNG.
+
+* **Visual Face Import** ne fonctionne pas lors d’un accès via le domaine cloud.
+
+:::
+
+Avec BioStar 2 version 2.9.0, vous pouvez désormais enrôler le visage visuel d’un utilisateur lorsque le nom de fichier de l’image correspond à l’ID utilisateur.
+
+1. Créez un dossier distinct et placez-y tous les fichiers image à utiliser comme modèles de visage visuel.
+
+   :::info
+
+   Si vous prévoyez de créer un nouvel utilisateur à partir du fichier image, notez que l’ID utilisateur sera créé à partir du nom de fichier de l’image.
+
+   <Image src='/img/how-to/supports_visual_face_1.png' width='700' alone />
+
+   :::
+
+2. **BioStar 2** → <Cmd sid='common.user' product='2' /> → <IcMoreW/> → **Visual Face Import**
+
+   <Image src='/img/how-to/supports_visual_face_2.png' width='200' alone />
+
+3. **Visual Face Import** → <Cmd sid='user.list.csvImport.visualFaceImageFolder' product='2' /> → Browse: cliquez sur le dossier créé séparément pour les modèles visuels à l’étape 1
+
+   <Image src='/img/how-to/supports_visual_face_3.png' width='400' alone />
+
+## Nouveau menu Visual Face Import
+
+Lorsqu’un utilisateur dispose déjà d’un visage visuel.
+
+* Importer des fichiers image dont le nom correspond à l'ID utilisateur.
+
+* Importer des fichiers image dont le nom correspond à l’ID utilisateur + Ajouter un nouvel utilisateur en utilisant le nom de fichier comme ID utilisateur.
+
+  * S’il n’existe aucun ID utilisateur correspondant au nom de fichier du modèle de visage visuel, BioStar 2 créera automatiquement un nouvel ID utilisateur en utilisant le nom de fichier du modèle de visage visuel.
+
+* <Cmd sid='user.list.visualFaceImport.preserve' product='2' />: Si l’utilisateur est déjà ajouté dans BioStar 2, le fichier de modèle de visage visuel sera ajouté à l’ID utilisateur existant. Cependant, si l’ID utilisateur possède déjà un modèle de visage visuel, le système passera simplement à l’utilisateur suivant.
+
+* <Cmd sid='user.list.csvImport.duplicateUser.overwrite' product='2' />: Cette option supprimera le modèle de visage visuel ajouté précédemment pour tous les utilisateurs concernés, puis ajoutera le nouveau modèle de visage visuel.
+
+* <Cmd sid='userCredential.enroll.useProfile' product='2' />: lorsque "Add new user by using file name as user ID" et "Use as profile Image" sont tous deux cochés.
+
+  * Le nouveau compte utilisateur utilisera la même image pour la photo de profil et le modèle de visage visuel.
+
+  * Lorsque l’option <Cmd sid='user.imageRegistration.useProfile' product='2' /> est cochée pour les utilisateurs existants, le modèle de visage visuel nouvellement ajouté sera également utilisé comme photo de profil de l’utilisateur.
+
+:::info
+
+Si la détection du modèle de visage visuel à partir des fichiers échoue, le système BioStar 2 considérera qu’il ne s’agit pas d’une mise à jour valide et ne créera pas de nouvel utilisateur, ni n’ajoutera ou ne supprimera le modèle de visage visuel.
+
+Le message d’avertissement s’affichera comme ci-dessous. En téléchargeant le fichier, vous pourrez connaître la raison de chaque erreur.
+
+<Image src='/img/how-to/supports_visual_face_4.png' width='300' alone />
+
+Cliquez sur <Cmd sid='button.download' product='2' /> pour voir la raison de l’échec des modèles de visage Visual Face.
+
+<Image src='/img/how-to/supports_visual_face_5.png' width='600' alone />
+
+:::

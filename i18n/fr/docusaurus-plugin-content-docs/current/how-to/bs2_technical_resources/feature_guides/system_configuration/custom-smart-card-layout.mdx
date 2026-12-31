@@ -1,0 +1,103 @@
+# Comment configurer la mise en page de carte à puce personnalisée
+
+* **Version concernée** : BioStar 2.9.4 ou version ultérieure
+
+* **Produits et versions concernés** :
+
+  * Version du micrologiciel XPass D2 v1.7.1 (publiée en avril 2023) ou ultérieure
+
+  * Device Manager App v1.1.8 (Android, publiée en janvier 2023) ou ultérieure
+
+Utilisez-vous le logiciel BioStar 2 et des appareils Suprema via une intégration avec une 3e partie, et avez-vous besoin de moyens pour lire des cartes à puce émises par la 3e partie ? BioStar 2 version 2.9.4 prend désormais en charge la fonctionnalité de mise en page de carte à puce personnalisée, permettant de lire des cartes à puce émises par une 3e partie.
+
+:::caution
+
+Veuillez noter que la fonctionnalité <Cmd sid='device.batch.customSmartCardLayout' product='2' /> prend uniquement en charge la lecture de cartes à puce personnalisées ; l’émission (impression) de cartes à puce personnalisées n’est actuellement pas prise en charge. En outre, pour un appareil maître RS-485 ne disposant pas de la fonctionnalité de mise en page de carte à puce personnalisée, la fonctionnalité de lecture de carte à puce personnalisée ne fonctionnera pas non plus sur l’appareil esclave connecté.
+
+:::
+
+Dans BioStar 2 version 2.9.4, les cartes à puce sont classées en deux types principaux. <Cmd sid='common.supremaSmartCard' product='2' /> et <Cmd sid='common.customSmartCard' product='2' />.
+
+1. <Cmd sid='device.card.supremaSmartCard' product='2' />
+
+   Les cartes à puce Suprema sont émises spécifiquement à l’aide d’un appareil Suprema ou via le logiciel BioStar 2, et contiennent les informations biométriques de chaque utilisateur.
+
+2. <Cmd sid='device.card.customSmartCard' product='2' />
+
+   Les cartes à puce personnalisées, quant à elles, sont des cartes émises par des produits ou systèmes tiers, sans données biométriques.
+
+   Il est important de noter que, bien que BioStar 2 prenne en charge la lecture des cartes à puce personnalisées, il ne prend pas en charge leur émission, comme indiqué ci-dessus dans le préambule. 
+
+   :::info
+
+   La fonctionnalité de mise en page de carte à puce personnalisée prend en charge deux formats de cartes : MIFARE et DESFire.
+
+   :::
+
+Fonctionnalités notables de la mise en page de carte à puce personnalisée.
+
+* Prend en charge le type de données de carte RAW.
+
+* Prend en charge l’ordre des octets de la carte à puce.
+
+* Possibilité d’ignorer des octets lors de la lecture des données grâce aux paramètres de saut d’octets.
+
+La prise en charge de l’ordre des octets des cartes à puce est disponible depuis BioStar 2 version 2.8.16. Cette fonctionnalité garantit que les données de la carte à puce sont lues et traitées correctement, quel que soit l’ordre des octets utilisé dans la structure de données de la carte. Cette fonctionnalité de compatibilité élimine les problèmes potentiels liés aux incohérences d’ordre des octets, ce qui facilite un fonctionnement fiable.
+
+Possibilité d’ignorer des octets lors de la lecture des données grâce aux paramètres de saut d’octets. Cette fonctionnalité est particulièrement utile lorsque des données spécifiques de carte sont stockées dans un bloc de données plus volumineux. En définissant le nombre d’octets à ignorer, vous pouvez récupérer les informations nécessaires depuis la carte, ce qui améliore l’efficacité de la récupération des données.
+
+<Image src='/img/how-to/how_to_setup_custom_smart_card_layout_1.png' width='700' alone />
+
+[\[Vidéo du tutoriel\] Comment configurer la mise en page de carte intelligente personnalisée](https://suprema5-my.sharepoint.com/personal/phit_ahn_suprema_co_kr/_layouts/15/stream.aspx?id=%2Fpersonal%2Fphit%5Fahn%5Fsuprema%5Fco%5Fkr%2FDocuments%2FArticles%2F%5BTutorial%20Video%5D%20How%20to%20Configure%20Custom%20Smart%20Card%20Layout%2Emp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0RpcmVjdCJ9fQ&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview)
+
+La mise en page de carte intelligente personnalisée définie dans la vidéo peut être appliquée à de nombreux appareils connectés à BioStar 2 version 2.9.4 grâce à la fonctionnalité <Cmd sid='device.batchEdit' product='2' />.
+
+Connectez-vous à BioStar 2 version 2.9.4 et ultérieure → Périphériques → Sélectionnez plusieurs périphériques avec la fonctionnalité de mise en page <Cmd sid='common.customSmartCard' product='2' />, activez <Cmd sid='common.customSmartCard' product='2' /> et sélectionnez la mise en page spécifique que vous avez créée précédemment.
+
+<Image src='/img/how-to/how_to_setup_custom_smart_card_layout_2.png' className='none' width='1000' alone />
+
+## \[Carte intelligente personnalisée\] Configuration des fonctionnalités dans « Logiciel BioStar 2 → Périphériques »
+
+1. Connectez-vous à BioStar 2.
+
+2. Accédez à Périphériques.
+
+3. Sélectionnez l’appareil prenant en charge la fonctionnalité <Cmd sid='common.customSmartCard' product='2' />.
+
+4. <Cmd sid='common.authentication' product='2' /> → <Cmd sid='user.cardType' product='2' />
+
+5. Activez la carte intelligente personnalisée.
+
+:::info
+
+La fonctionnalité de carte intelligente personnalisée est définie sur « désactivé » par défaut.
+
+:::
+
+<Image src='/img/how-to/how_to_setup_custom_smart_card_layout_3.png' width='1000' alone />
+
+## Comment enrôler des cartes intelligentes personnalisées pour des utilisateurs dans BioStar 2 version 2.9.4 et ultérieure
+
+1. Connectez-vous à BioStar 2.
+
+2. Accédez à Utilisateur.
+
+3. Cliquez sur l’un des utilisateurs pour ajouter un identifiant de carte personnalisée, ou cliquez sur <Cmd sid='button.func.addUser' product='2' /> pour créer un nouvel utilisateur avec un identifiant de carte personnalisée.
+
+4. <Cmd sid='common.credential' product='2' /> → <Cmd sid='common.card' product='2' /> → <Cmd sid='user.cardType' product='2' /> → <Cmd sid='user.cardEnrol.cardTypeSmart' product='2' />
+
+5. Sélectionnez l’appareil prenant en charge la fonctionnalité de carte intelligente personnalisée.
+
+   <Image src='/img/how-to/how_to_setup_custom_smart_card_layout_4.png' className='none' width='1000' alone />
+
+6. L’option d’enregistrement de la carte intelligente personnalisée fonctionne de la même manière que l’enrôlement d’une carte CSN dans le logiciel BioStar 2.
+
+   :::info
+
+   <Cmd sid='common.credential' product='2' /> → <Cmd sid='common.card' product='2' /> → <Cmd sid='user.cardType' product='2' /> → <Cmd sid='user.cardEnrol.cardTypeRead' product='2' />
+
+   La fonctionnalité de lecture de carte dans BioStar 2 peut également s’appliquer aux cartes intelligentes personnalisées.
+
+   * [How to Use Custom Smart Card Layout](https://support.supremainc.com/en/support/solutions/articles/24000087590)
+
+   :::

@@ -1,0 +1,33 @@
+# ユーザーのメールアカウントフィールドで追加記号（-, _）を許可
+
+BioStar 2.8.12までは、ユーザー情報に使用できる記号に制限がありました。メールアドレスの先頭、または`@`記号の直前に「ハイフン（`-`）」や「アンダースコア（`_`）」を入れると、不正な値と見なされました。そのため、これらの値では新規ユーザーを登録したり、ユーザー情報を更新したりできませんでした。
+
+企業ごとにメールポリシーが異なるため、一部のお客様は適切な情報でユーザーを登録できず、一部のユーザーはSuprema Mobile Accessを使用できませんでした。こうした不便を解消するため、SupremaはBioStarのメールアドレスポリシーを改善しました。
+
+1. 「ハイフン」と「アンダースコア」は、`@`記号の前であればどこにでも入れられます。
+
+2. 「ドット」は、先頭または`@`記号の直前には入れられません。
+
+3. メールアドレスには、それ以外の特殊記号は入れられません。
+
+:::info
+
+* 登録可能: `Karina@suprema.com`, `K.rina@suprema.com`, `-Karina@suprema.com`, `Karina-@suprema.com`, `_Karina@suprema.com`, `Karina_@suprema.com`
+
+* 登録不可: `.Karina@suprema.com`, `Karina.@suprema.com`, `Kari#na@suprema.com `
+
+:::
+
+## BioStar 2.7.12と2.7.14の違い
+
+1. BioStar 2.7.12まで
+
+   ハイフン記号の位置により、メールアドレスが`-laney.test@email.com`のユーザーを登録できません。
+
+   <Image src='/img/how-to/2.7.14-email_1.png' width='1000' alone />
+
+2. BioStar 2.7.14
+
+   メールアドレスが`-laney.test@email.com`のユーザーを登録できます。
+
+   <Image src='/img/how-to/2.7.14-email_2.png' width='1000' alone />

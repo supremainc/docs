@@ -1,0 +1,137 @@
+# Comment configurer le SMTP et tester l’adresse du destinataire
+
+Pour envoyer directement, depuis l’interface BioStar 2, des liens par e-mail aux destinataires pour l’inscription mobile Visual Face et les clés d’accès QR, il est important de configurer le paramètre SMTP. Après avoir configuré le paramètre SMTP, vous pouvez vérifier que l’e-mail est bien envoyé en envoyant un e-mail de test à l’adresse du destinataire. Cette page explique comment configurer les paramètres SMTP, y compris la validation en 2 étapes dans Gmail et Outlook Office 365.
+
+**Emplacement**
+
+1. Paramétrage
+
+2. Paramètres e-mail
+
+3. Réglage du contenu des e-mails
+
+4. Cliquez sur l’onglet SMTP Settings
+
+## Comment configurer le SMTP via Gmail
+
+Depuis mai 2022, Google ne prend plus en charge l’utilisation de SMTP par des applications tierces en saisissant directement le nom d’utilisateur et le mot de passe requis pour se connecter à Gmail. Par conséquent, pour utiliser Gmail pour configurer le SMTP, l’utilisateur doit activer la validation en 2 étapes et créer un mot de passe d’application distinct, généré via le processus ci-dessous.
+
+### Validation en 2 étapes via Gmail
+
+:::info
+
+[Lien](https://evermap.com/Tutorial_AMM_UseAppPasswords.asp) vers la procédure d’utilisation de Google avec l’authentification à deux facteurs.
+
+:::
+
+1. Connectez-vous à votre compte Gmail et accédez à l’onglet Sécurité.
+
+   <Image src='/img/how-to/smtp_settings_1.png' width='1000' alone />
+
+2. Sous Sécurité, sélectionnez **Validation en 2 étapes** et activez-la.
+
+   <Image src='/img/how-to/smtp_settings_2.png' width='800' alone />
+
+3. Pour configurer la validation en 2 étapes, reconnectez-vous à votre compte.
+
+   <Image src='/img/how-to/smtp_settings_3.png' width='1000' alone />
+
+4. Utilisez votre téléphone pour terminer la configuration.
+
+   <Image src='/img/how-to/smtp_settings_4.png' width='500' alone />
+
+5. Créez des **mots de passe d’application**.
+
+   <Image src='/img/how-to/smtp_settings_5.png' width='600' alone />
+
+6. Ajoutez un nouveau nom d’application (p. ex. nom personnalisé : Suprema) et cliquez sur Générer.
+
+   <Image src='/img/how-to/smtp_settings_6.png' width='600' alone />
+
+   <Image src='/img/how-to/smtp_settings_7.png' width='500' alone />
+
+   :::info
+
+   Ce mot de passe sera utilisé pour vous connecter à votre serveur SMTP. Veuillez noter ce mot de passe, car il ne s’affichera plus après avoir cliqué sur **TERMINÉ**.
+
+   :::
+
+7. Cliquez sur l’onglet <Cmd sid='common.emailContent.smtp' product='2' />.
+
+   (<Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.emailSetting' product='2' /> → <Cmd sid='common.emailContent.information' product='2' /> → onglet <Cmd sid='common.emailContent.smtp' product='2' />)
+
+8. Renseignez les informations ci-dessous.
+
+   <Image src='/img/how-to/smtp_settings_8.png' width='400' alone />
+
+   * <Cmd sid='setting.triggerAction.smtpServer' product='2' /> : Saisissez la valeur dans le champ vide selon vos préférences.
+
+   * <Cmd sid='common.description' product='2' /> : Saisissez la valeur dans le champ vide selon vos préférences.
+
+   * <Cmd sid='device.info.serverIP' product='2' />: smtp.gmail.com
+
+   * <Cmd sid='setting.mobileCredential.mobileCredentialPort' product='2' />: 587
+
+   * <Cmd sid='settings.activeDirectory.UserName' product='2' /> : Adresse Gmail de l’utilisateur.
+
+   * <Cmd sid='common.password' product='2' /> : mot de passe d’application généré à l’étape 6.
+
+   * <Cmd sid='setting.triggerAction.securityType' product='2' />: TLS
+
+   * <Cmd sid='setting.triggerAction.sender' product='2' /> : adresse Gmail de l’utilisateur.
+
+9. Après avoir cliqué sur <Cmd sid='button.apply' product='2' />, renseignez le champ Test Mail Recipient Address, puis cliquez sur Send Mail.
+
+   <Image src='/img/how-to/smtp_settings_9.png' width='700' alone />
+
+10. Vérifiez la bonne réception de l’e-mail de test à l’adresse du destinataire.
+
+    <Image src='/img/how-to/smtp_settings_10.png' width='300' alone />
+
+    <Image src='/img/how-to/smtp_settings_11.png' width='700' alone />
+
+## Comment configurer SMTP via Office365
+
+Contrairement à Google, la messagerie d’Office365 n’est pas bloquée. Par conséquent, le nom d’utilisateur et le mot de passe utilisés pour se connecter à la messagerie peuvent être utilisés directement pour configurer les paramètres SMTP dans BioStar 2.
+
+1. Ouvrez l’onglet <Cmd sid='common.emailContent.smtp' product='2' />.
+
+   (<Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.emailSetting' product='2' /> → <Cmd sid='common.emailContent.information' product='2' /> → onglet <Cmd sid='common.emailContent.smtp' product='2' />)
+
+2. Renseignez les informations ci-dessous.
+
+   <Image src='/img/how-to/smtp_settings_12.png' width='400' alone />
+
+   * <Cmd sid='setting.triggerAction.smtpServer' product='2' /> : Saisissez la valeur dans le champ vide selon vos préférences.
+
+   * <Cmd sid='common.description' product='2' /> : Saisissez la valeur dans le champ vide selon vos préférences.
+
+   * <Cmd sid='device.info.serverIP' product='2' />: smtp.office365.com
+
+   * <Cmd sid='setting.mobileCredential.mobileCredentialPort' product='2' />: 587
+
+   * <Cmd sid='settings.activeDirectory.UserName' product='2' /> : nom Office365 de l’utilisateur.
+
+   * <Cmd sid='common.password' product='2' /> : mot de passe Office365 de l’utilisateur.
+
+   * <Cmd sid='setting.triggerAction.securityType' product='2' />: TLS
+
+   * <Cmd sid='setting.triggerAction.sender' product='2' /> : adresse e-mail Office365 de l’utilisateur.
+
+3. Après avoir cliqué sur <Cmd sid='button.apply' product='2' />, saisissez <Cmd sid='common.emailContent.smtpTestMail' product='2' /> et cliquez sur <Cmd sid='setting.triggerAction.transferEmail' product='2' />.
+
+4. Vérifiez la bonne réception de l’e-mail de test à l’adresse du destinataire.
+
+   <Image src='/img/how-to/smtp_settings_10.png' width='300' alone />
+
+   <Image src='/img/how-to/smtp_settings_14.png' width='1000' alone />
+
+### Vérification en 2 étapes via Office365
+
+Bien que la vérification en 2 étapes ne soit pas obligatoire pour configurer les paramètres SMTP dans Office365, elle peut tout de même être configurée. La procédure est très similaire à la vérification en 2 étapes avec Gmail, et vous pouvez suivre les étapes indiquées dans ce lien pour configurer la vérification en 2 étapes.
+
+* [How to use two-step verification with your Microsoft account](https://support.microsoft.com/en-us/accounts-billing/security/how-to-use-two-step-verification-with-your-microsoft-account#:-:text=To%20turn%20two-step%20verification,verification%20to%20turn%20it%20off)
+
+<Image src='/img/how-to/smtp_settings_15.png' width='400' alone />
+
+Une fois la vérification en 2 étapes activée, le seul élément à modifier par rapport au format d’origine des paramètres SMTP d’Office365 est le <Cmd sid='common.password' product='2' />. Ajoutez le mot de passe d’application généré lors de la configuration de la vérification en 2 étapes dans Office365 pour configurer les paramètres SMTP.

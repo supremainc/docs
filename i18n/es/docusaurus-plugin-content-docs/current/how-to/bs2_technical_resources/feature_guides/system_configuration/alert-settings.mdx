@@ -1,0 +1,101 @@
+# Cómo configurar alertas
+
+La función de alertas se utiliza para notificar al administrador de BioStar cuando se produce un evento específico de dispositivo/puerta/zona/autenticación.
+
+Se puede acceder al historial de alertas a través de **BioStar 2** → <Cmd sid='common.monitoring' product='2' /> → <Cmd sid='monitoring.alertHistory' product='2' />.
+
+O haciendo clic en el contador de alertas ubicado en la esquina inferior derecha del cliente web de BioStar.
+
+<Image src='/img/how-to/2xtraining_alert001.png' width='1000' alone />
+
+Los mensajes de alerta de BioStar 2 se muestran para usuarios de nivel administrativo de tres formas.
+
+1. **BioStar 2** → <Cmd sid='common.monitoring' product='2' /> → <Cmd sid='monitoring.realTimeEvent' product='2' />
+
+   El evento especificado se mostrará en rojo en el registro en tiempo real.
+
+   :::info
+
+   No se puede personalizar el color del mensaje de alerta.
+
+   :::
+
+   <Image src='/img/how-to/2xtraining_alert002.png' width='1000' alone />
+
+2. Un mensaje emergente en la pantalla de BioStar 2.
+
+   Aparece un mensaje emergente de alerta y, luego, el administrador puede hacer clic en Acknowledge o Ignore.
+
+   :::info
+
+   El mensaje de alerta se puede personalizar: siga **Configuración del mensaje emergente** al final de este artículo.
+
+   :::
+
+   <Image src='/img/how-to/2xtraining_alert003.png' width='400' alone />
+
+3. Un sonido de alerta: se reproducirá un sonido de alerta específico cuando ocurra el evento.
+
+   :::info
+
+   La función de sonido solo está disponible en BioStar 2 versión 2.3 o posterior.
+
+   :::
+
+## Configuración del mensaje de evento del registro en tiempo real
+
+1. Haga clic en <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.preference.sound.alert' product='2' />.
+
+   <Image src='/img/how-to/2xtraining_alert004.png' width='700' alone />
+
+2. Haga clic en la casilla de verificación de los eventos para los que desea recibir alertas y haga clic en <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/2xtraining_alert005.png' width='1000' alone />
+
+3. Ahora el evento seleccionado aparecerá en rojo en <Cmd sid='monitoring.realTimeEvent' product='2' /> cuando ocurra el evento.
+
+   <Image src='/img/how-to/2xtraining_alert006.png' width='1000' alone />
+
+## Configuración del mensaje emergente
+
+1. Haga clic en <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.preference.sound.alert' product='2' /> para acceder al menú <Cmd sid='setting.preference.sound.alert' product='2' />.
+
+2. Haga clic en el ícono de documento a la derecha del mensaje de alerta específico que desea personalizar.
+
+   <Image src='/img/how-to/2xtraining_alert007.png' width='350' alone />
+
+3. Ingrese su mensaje y haga clic en <Cmd sid='button.apply' product='2' /> para guardar la configuración.
+
+   <Image src='/img/how-to/2xtraining_alert008.png' width='500' alone />
+
+## Configuración de la alerta sonora
+
+1. Haga clic en <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.preference' product='2' />.
+
+2. Haga clic en el botón <Cmd sid='button.addplus' product='2' /> en la pestaña <Cmd sid='device.info.sound' product='2' />.
+
+   <Image src='/img/how-to/2xtraining_alert009.png' width='1000' alone />
+
+3. Busque en su PC y agregue un archivo de sonido.
+
+   <Image src='/img/how-to/2xtraining_alert010.png' width='600' alone />
+
+4. Haga clic en <Cmd sid='common.add' product='2' /> y luego haga clic en <Cmd sid='button.apply' product='2' />.
+
+5. Haga clic en <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.preference.sound.alert' product='2' />.
+
+6. Haga clic en el ícono de documento del evento deseado.
+
+7. En la lista desplegable Sound Name, seleccione el sonido que cargó en el menú de preferencias.
+
+8. Seleccione su opción de reproducción.
+
+:::info
+
+Opciones de reproducción <Cmd sid='setting.alert.config.playOption.once' product='2' /> ejecutará el archivo de sonido una vez.
+
+La opción <Cmd sid='setting.alert.config.playOption.loop' product='2' /> de Opciones de reproducción reproducirá el sonido hasta que el usuario haga clic en Reconocer en el menú emergente que aparece cuando ocurre el evento.
+
+:::
+
+<Image src='/img/how-to/2xtraining_alert011.png' width='500' alone />

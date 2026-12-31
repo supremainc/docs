@@ -1,0 +1,97 @@
+# Comment activer et utiliser l’authentification multifacteur pour la connexion
+
+* **Version concernée** : BioStar 2 v2.9.7 ou supérieure
+
+* **Produits pris en charge** : BioMini, BioMini Plus 2
+
+Dans la version 2.9.7, Suprema a introduit une nouvelle fonctionnalité appelée <Cmd sid='audit.user.fingerprint_login' product='2' />. Cela permet aux utilisateurs de renforcer la sécurité de leurs comptes en ajoutant une étape d’authentification par empreinte digitale, à l’aide d’un lecteur d’empreintes, à la méthode de connexion existante par ID et mot de passe dans BioStar 2.
+
+## Concepts de base
+
+Le concept de base de cette nouvelle fonctionnalité est le suivant.
+
+<Image src='/img/how-to/1m.png' className='none' width='1000' alone />
+
+## Attention
+
+1. Pour utiliser cette nouvelle fonctionnalité, les lecteurs d’empreintes Suprema suivants doivent déjà être connectés au serveur ou au client BioStar 2.
+
+   * BioMini
+
+   * BioMini Plus 2
+
+2. Lorsqu’un utilisateur pour lequel Multi-Factor Auth for Login est activé accède à BioStar 2 via BioStar 2 Cloud, l’authentification par empreinte digitale pour la connexion n’est PAS prise en charge ; Multi-Factor Auth for Login NE PEUT DONC PAS être utilisé.
+
+3. Multi-Factor Auth for Login NE PEUT PAS être utilisé si l’option Use for BioStar 2 Login est activée pour un compte de serveur Active Directory.
+
+4. Les utilisateurs pour lesquels Multi-Factor Auth for Login est activé NE PEUVENT PAS être enregistrés pour des services BioStar 2 autres que BioStar 2 AC.
+
+## Procédure d’exécution
+
+:::info
+
+Avant d’ajouter le lecteur d’empreintes, vous devez installer au préalable un agent USB sur le serveur BioStar 2. Pour installer un agent USB, suivez les étapes ci-dessous.
+
+<Image src='/img/how-to/2m.png' className='none' width='1000' alone />
+
+:::
+
+1. Ajoutez un lecteur d’empreintes Suprema dans BioStar 2 (BioMini ou BioMini Plus 2).
+
+   Connectez votre lecteur d’empreintes Suprema à BioStar 2 et vérifiez que l’icône du lecteur USB s’affiche correctement.
+
+   <Image src='/img/how-to/3m.png' width='500' alone />
+
+2. Appliquez la fonctionnalité <Cmd sid='audit.user.fingerprint_login' product='2' /> à un utilisateur.
+
+   1. Accédez à la section <Cmd sid='common.gnb.user' product='2' /> et sélectionnez l’utilisateur auquel vous allez appliquer la nouvelle fonctionnalité. Tout d’abord, enregistrez l’empreinte digitale de l’utilisateur à l’aide du lecteur d’empreintes Suprema connecté.
+
+      <Image src='/img/how-to/4m.png' width='1000' alone />
+
+   2. Sélectionnez une option autre que None dans le champ Operator Level et définissez l’option Multi-Factor Auth for Login sur Use. Ensuite, saisissez le Login ID et le Password.
+
+      <Image src='/img/how-to/5m.png' width='1000' alone />
+
+      :::info
+
+      Si vous sélectionnez None comme option dans Operator Level, la fonctionnalité Multi-Factor Authentication for Login ne sera PAS visible, comme illustré dans l’image ci-dessous.
+
+      <Image src='/img/how-to/6m.png' width='900' alone />
+
+      :::
+
+3. Connectez-vous à BioStar 2 à l’aide de la fonctionnalité <Cmd sid='audit.user.fingerprint_login' product='2' />.
+
+   1. Accédez à la page de connexion de BioStar 2. Saisissez le Login ID et le Password définis à l’étape 2-2, puis cliquez sur <Cmd sid='button.login' product='2' />.
+
+      <Image src='/img/how-to/7m.png' width='300' alone />
+
+   2. Un écran s’affiche alors pour vous demander de vous authentifier à l’aide de votre empreinte digitale. À ce stade, scannez votre empreinte digitale à l’aide du lecteur d’empreintes Suprema connecté.
+
+      <Image src='/img/how-to/8m.png' width='300' alone />
+
+      :::note
+
+      **Veuillez tenir compte des mises en garde suivantes lors de l’authentification par empreinte digitale :**
+
+      1. La limite de temps de numérisation est fixée à 18 secondes et ne peut pas être modifiée.
+
+      2. Vous pouvez tenter de numériser votre empreinte digitale jusqu’à trois fois de suite. Si l’empreinte digitale n’est pas correctement numérisée au cours de ces trois tentatives, l’authentification échouera.
+
+      3. En cas d’échec de l’authentification, cliquez sur le bouton Retry pour tenter à nouveau l’authentification par empreinte digitale. Cependant, veuillez noter que seules deux tentatives de réessai sont autorisées.
+
+         <Image src='/img/how-to/9m.png' width='300' alone />
+
+      4. Si l’authentification par empreinte digitale échoue après un total de 3 tentatives, dont 2 tentatives de réessai, le processus de connexion reviendra à l’étape de saisie de l’ID et du mot de passe.
+
+         <Image src='/img/how-to/10m.png' width='300' alone />
+
+      :::
+
+   3. Si l’authentification réussit, vous serez connecté à BioStar 2 normalement.
+
+      <Image src='/img/how-to/11m.png' width='1000' alone />
+
+## Démonstration vidéo
+
+<YouTube className='fit--content' videoId="YpuhBSbxMNI" />

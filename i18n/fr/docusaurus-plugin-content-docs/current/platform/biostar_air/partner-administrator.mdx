@@ -1,0 +1,210 @@
+---
+id: partner-administrator
+title: Inviter des administrateurs partenaires
+description: Ce guide explique comment inviter des comptes d’administrateurs partenaires, attribuer des rôles et gérer les autorisations dans le Partner Portal.
+keywords:
+  - Partenaire
+  - Administrateur
+  - rôles
+  - Autorisations
+---
+
+Guide sur l’invitation de comptes d’administrateurs partenaires, l’attribution de rôles et la gestion des autorisations dans le Partner Portal. Les administrateurs partenaires contrôlent l’accès aux sites clients afin de renforcer la sécurité et l’efficacité opérationnelle.
+
+Les administrateurs partenaires se voient attribuer l’un des 4 rôles — Observer, Operator, Administrator ou Master — chacun disposant d’autorisations d’accès différentes. Ce document compare les autorisations de chaque rôle et fournit des instructions pas à pas, de l’invitation de comptes d’administrateurs à la gestion des autorisations, au verrouillage/déverrouillage des comptes et à la suppression des comptes.
+
+## Comprendre les rôles et les autorisations des administrateurs {/* #adminRoles */}
+
+Les administrateurs du Partner Portal peuvent se voir attribuer l’un des 4 rôles suivants.
+
+* <Cmd sid="observer_role" product="air" className="bold" />: Peut consulter les informations du site, mais ne peut pas effectuer de modifications.
+
+* <Cmd sid="operator_role" product="air" className="bold" />: Peut configurer de nouveaux sites et allouer des crédits, mais ne peut pas modifier les autorisations des administrateurs ni inviter de nouveaux administrateurs.
+
+* <Cmd sid="admin_role" product="air" className="bold" />: Peut inviter et gérer d’autres administrateurs, mais ne peut pas supprimer les utilisateurs de niveau master.
+
+* <Cmd sid="master_role" product="air" className="bold" />: Dispose d’un contrôle total du portail, y compris la gestion des utilisateurs, la création de sites et l’allocation de crédits. Seuls les utilisateurs de niveau master peuvent activer initialement le compte Partner Portal.
+
+:::info
+
+Configurer et activer un compte master avant que les utilisateurs disposant d’autres niveaux d’autorisation puissent accéder au portail.
+
+:::
+
+## Inviter des administrateurs
+
+Suivez les étapes ci-dessous pour inviter des administrateurs.
+
+1. Connectez-vous au [Partner Portal](https://partner.biostarair.com) avec un compte auquel le rôle <Cmd sid='admin_role' product='air' className='bold' /> ou un rôle supérieur est attribué.
+
+2. Cliquez sur <Cmd sid='site.admin_technicans.title' product='pn' /> dans la barre latérale gauche.
+
+3. Cliquez sur <Cmd sid='common.button.invite' product='pn' /> en haut à droite de l’écran.
+
+4. Lorsque la fenêtre <Cmd sid='inviteAdminsModal.title' product='pn' /> s’affiche, sélectionnez le rôle d’administrateur à inviter dans le champ <Cmd sid='siteListPage.placeholder.adminType' product='pn' />.
+
+   <Image src='/img/air/bsair-partner-admin-invite.png' />
+
+5. Saisissez l’adresse e-mail de l’administrateur à inviter.
+
+6. Cliquez sur <Cmd sid='common.button.add' product='pn' /> lorsqu’il devient actif.
+
+   <Image src='/img/air/bsair-partner-admin-invite-input-email.png' width='60%' />
+
+7. Les administrateurs ajoutés apparaissent sous le champ de l’adresse e-mail. Répétez les étapes 4–6 pour inviter d’autres administrateurs.
+
+   <Image src='/img/air/bsair-partner-admin-invited-list.png' />
+
+8. Après avoir ajouté tous les administrateurs, cliquez sur <Cmd sid='common.button.ok' product='pn' />.
+
+9. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='common.button.confirm' product='pn' />.
+
+:::info
+
+Inviter des administrateurs dans le Partner Portal n’accorde pas l’accès aux sites ; invitez-les pour chaque site séparément.
+
+:::
+
+### Statut d’invitation
+
+Après avoir invité des administrateurs, vérifiez le statut de l’invitation de chaque compte invité dans la liste des administrateurs.
+
+#### Inscription en attente
+
+Les administrateurs invités restent au statut <Cmd sid='adminLCM.pending_status' product='pn' /> jusqu’à ce qu’ils acceptent l’invitation par e-mail et activent leur compte. Les administrateurs invités peuvent cliquer sur le lien dans l’e-mail pour enregistrer leur compte ou se connecter au Partner Portal.
+
+<Image src='/img/air/bsair-partner-admin-list-pending-status.png' />
+
+:::info
+
+Les administrateurs invités ont jusqu’à 7 jours pour accepter l’invitation ; après 7 jours, l’invitation expire et le statut passe à <Cmd sid='adminLCM.user_status_expired' product='pn' />. Si l’invitation expire, vous pouvez renvoyer le lien d’invitation afin que le compte invité puisse s’inscrire à nouveau. Pour plus d’informations sur le renvoi des liens d’invitation, consultez <DocLink inner='#resendInvitation' />.
+
+:::
+
+#### Inscription terminée
+
+Lorsqu’un administrateur invité accepte l’invitation par e-mail et termine l’inscription, le statut de l’invitation passe à <Cmd sid='adminLCM.user_status_accepted' product='pn' />.
+
+<Image src='/img/air/bsair-partner-admin-list-accepted-status.png' />
+
+#### Invitation révoquée
+
+Vous pouvez annuler l’invitation si l’adresse e-mail de l’administrateur invité est incorrecte ou si l’invitation n’est plus nécessaire. Si vous annulez l’invitation, son statut passera à <Cmd sid='adminLCM.user_status_revoked' product='pn' />. Pour plus d’informations sur la révocation des invitations d’administrateur, consultez <DocLink inner='#revokeInvite' />.
+
+<Image src='/img/air/bsair-partner-admin-list-revoked-status.png' />
+
+### Invitation révoquée {/* #revokeInvite */}
+
+Vous pouvez annuler une invitation si un partenaire a saisi l’adresse e-mail d’un administrateur de manière incorrecte ou si l’invitation n’est plus nécessaire. Après avoir annulé une invitation, l’utilisateur ne pourra pas utiliser le lien d’invitation pour s’inscrire.
+
+1. Dans la liste des administrateurs, cliquez sur la case à cocher à côté de l’administrateur dont le statut de l’invitation est <Cmd sid='adminLCM.pending_status' product='pn' />. Vous pouvez sélectionner 1 ou plusieurs administrateurs.
+
+2. Cliquez sur <IcAirRevoke title='Revoke Invitation' /> en haut à gauche de la liste des administrateurs.
+
+   <Image src='/img/air/bsair-partner-admin-list-revoke-invitation.png' />
+
+   :::note
+
+   Seuls les administrateurs au statut <Cmd sid='adminLCM.pending_status' product='pn' /> peuvent voir leur invitation annulée.
+
+   :::
+
+3. Si un message contextuel s’affiche, vérifiez le message puis cliquez sur <Cmd sid='common.button.yes' product='pn' />.
+
+4. Lorsque le message de réussite de l’annulation de l’invitation s’affiche, cliquez sur <Cmd sid='common.button.close' product='pn' />.
+
+Dans la liste des administrateurs, le statut de l’invitation d’un administrateur dont l’invitation a été annulée passe à <Cmd sid='adminLCM.user_status_revoked' product='pn' />.
+
+<Image src='/img/air/bsair-partner-admin-list-revoked-status.png' />
+
+### Renvoyer le lien d’invitation {/* #resendInvitation */}
+
+Renvoyez le lien d’invitation si un administrateur invité n’a pas reçu l’e-mail d’invitation, l’a perdu ou si le lien d’invitation a expiré.
+
+1. Dans la liste des administrateurs, cliquez sur la case à cocher à côté de tout administrateur dont le statut de l’invitation est <Cmd sid='adminLCM.pending_status' product='pn' />, <Cmd sid='adminLCM.user_status_expired' product='pn' />, ou <Cmd sid='adminLCM.user_status_revoked' product='pn' />. Vous pouvez sélectionner 1 ou plusieurs administrateurs.
+
+2. Cliquez sur <IcAirResend title='Resend Invitation' /> en haut à gauche de la liste des administrateurs.
+
+   <Image src='/img/air/bsair-partner-admin-list-resend-invitation.png' />
+
+3. Si un message contextuel s’affiche, vérifiez le message puis cliquez sur <Cmd sid='common.button.yes' product='pn' />.
+
+4. Lorsque le message de réussite du renvoi du lien d’invitation s’affiche, cliquez sur <Cmd sid='common.button.close' product='pn' />.
+
+Dans la liste des administrateurs, le statut de l’invitation d’un administrateur dont le lien d’invitation a été renvoyé passe à <Cmd sid='adminLCM.pending_status' product='pn' />.
+
+<Image src='/img/air/bsair-partner-admin-list-pending-status.png' />
+
+## Gestion des administrateurs
+
+Une fois qu’un administrateur invité accepte l’invitation par e-mail et termine l’inscription, vous pouvez gérer cet administrateur dans la liste des administrateurs. Verrouillez ou déverrouillez le compte d’un administrateur, ou modifiez son rôle. Si un administrateur n’est plus nécessaire, vous pouvez supprimer son compte.
+
+### Verrouiller ou déverrouiller un compte administrateur
+
+Verrouillez ou déverrouillez un compte à l’aide de l’option <Cmd sid='adminLCM.column_admin_account_status' product='pn' /> pour les administrateurs qui ont accepté l’invitation par e-mail et terminé l’inscription. Lorsqu’un compte est verrouillé, l’administrateur ne peut pas se connecter au portail partenaire. Les informations du compte sont conservées afin que le compte puisse être réactivé ultérieurement si nécessaire.
+
+Pour les administrateurs verrouillés, la colonne <Cmd sid='adminLCM.column_admin_account_status' product='pn' /> affiche <Cmd sid='common.label.locked' product='pn' /> ; pour les administrateurs déverrouillés, elle affiche <Cmd sid='common.label.unlocked' product='pn' />.
+
+<Image src='/img/air/bsair-partner-admin-list-lock-unlock.png' />
+
+:::info
+
+* Les comptes des administrateurs ayant terminé l’inscription sont déverrouillés par défaut.
+
+* Les comptes avec le rôle <Cmd sid='admin_role' product='air' className='bold' /> ou supérieur ne peuvent pas être verrouillés ou déverrouillés.
+
+:::
+
+#### Verrouiller ou déverrouiller un administrateur individuel
+
+Cliquez sur le commutateur dans la colonne <Cmd sid='adminLCM.column_admin_account_status' product='pn' /> de la liste des administrateurs pour verrouiller ou déverrouiller individuellement les comptes d’administrateur.
+
+1. Cliquez sur le commutateur dans la colonne <Cmd sid='adminLCM.column_admin_account_status' product='pn' /> de la liste des administrateurs.
+
+   <Image src='/img/air/bsair-partner-admin-list-lock-unlock-toggle.png' />
+
+2. Si un message contextuel s’affiche, consultez-le puis cliquez sur <Cmd sid='common.button.confirm' product='pn' />.
+
+#### Verrouiller ou déverrouiller plusieurs administrateurs
+
+Pour verrouiller ou déverrouiller plusieurs comptes administrateur à la fois, sélectionnez-les dans la liste des administrateurs.
+
+1. Dans la liste des administrateurs, cliquez sur la case à cocher de l’administrateur que vous souhaitez verrouiller ou déverrouiller. Vous pouvez sélectionner 1 ou plusieurs administrateurs.
+
+2. Cliquez sur <IcAirPlock title='Lock Account' /> ou <IcAirPunlock title='Unlock Account' /> dans le coin supérieur gauche de l'écran.
+
+   <Image src='/img/air/bsair-partner-admin-list-batch-lock-unlock.png' />
+
+3. Si un message contextuel s’affiche, vérifiez le message puis cliquez sur <Cmd sid='common.button.yes' product='pn' />.
+
+4. Lorsque le message de réussite confirmant le verrouillage ou le déverrouillage du compte apparaît, cliquez sur <Cmd sid='common.button.close' product='pn' />.
+
+### Modifier le rôle d’un administrateur
+
+Modifiez le rôle d’un administrateur. Pour plus d’informations sur les rôles d’administrateur, voir <DocLink inner='#adminRoles' />.
+
+1. Dans la liste des administrateurs, cliquez sur la colonne <Cmd sid='common.label.administrator' product='pn' /> pour l’administrateur dont vous souhaitez modifier le rôle.
+
+   <Image src='/img/air/bsair-partner-admin-list-change-role.png' />
+
+2. Sélectionnez dans la liste l’autorisation que vous souhaitez modifier.
+
+3. Lorsqu’un message contextuel apparaît, cliquez sur <Cmd sid='common.button.confirm' product='pn' />.
+
+Les autorisations de l’utilisateur sont mises à jour dans la liste des administrateurs.
+
+### Supprimer un compte administrateur
+
+Vous pouvez supprimer un compte administrateur lorsqu’il n’est plus nécessaire. La suppression d’un compte administrateur empêche l’administrateur de se connecter au portail partenaire, et les informations du compte sont supprimées définitivement et ne peuvent pas être restaurées.
+
+1. Dans la liste des administrateurs, cliquez sur la case à cocher de l’administrateur que vous souhaitez supprimer. Vous pouvez sélectionner 1 ou plusieurs administrateurs.
+
+2. Cliquez sur <IcAirRemove title='Delete' /> dans le coin supérieur gauche de l'écran.
+
+   <Image src='/img/air/bsair-partner-admin-list-delete.png' />
+
+3. Si un message contextuel s’affiche, consultez-le puis cliquez sur <Cmd sid='common.button.confirm' product='pn' />.
+
+4. Lorsque le message de réussite de suppression du compte apparaît, cliquez sur <Cmd sid='common.button.close' product='pn' />.
+
+Les comptes administrateur supprimés n’apparaissent plus dans la liste des administrateurs.

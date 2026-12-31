@@ -1,0 +1,41 @@
+# Active Directoryでユーザーグループ同期を有効にする方法
+
+Active Directory機能は、BioStar 2 バージョン 2.7.5 からサポートされています。
+
+また、BioStar 2 バージョン 2.7.8 からは、以前のバージョンと異なり <Cmd sid='common.permission.module.userGroup' product='2' /> 項目でユーザー情報を選択的に同期できます。
+
+<Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.activeDirectory' product='2' /> に移動すると、以下の画面で <Cmd sid='common.activeDirectory' product='2' /> の設定を行えます。
+
+赤色の四角形の領域にある <Cmd sid='common.permission.module.userGroup' product='2' /> は、BioStar 2 バージョン 2.7.8 で新たに追加されました。
+
+<Image src='/img/how-to/active_directory_01.png' width='1000' alone />
+
+初期値は **無効** で、この場合はすべてのユーザーを同期します。
+
+スイッチを **有効** に切り替えると、BioStar 2 は <Cmd sid='settings.activeDirectory.userGroupBaseDN' product='2' /> と <Cmd sid='common.permission.module.userGroup' product='2' /> の設定に従ってユーザーを同期します。
+
+<Image src='/img/how-to/active_directory_02.png' width='1000' alone />
+
+## ユーザーグループのベース DN
+
+値を入力してから <Cmd sid='settings.activeDirectory.pullUserGroup' product='2' /> ボタンをクリックすると、AD サーバーのユーザーグループ情報を取得します。
+
+:::info
+
+ボタンをクリックする前の初期値は <Cmd sid='common.none' product='2' /> です。
+
+:::
+
+## ユーザーグループ
+
+* <Cmd sid='common.permission.module.userGroup' product='2' /> を選択すると、<Cmd sid='button.update' product='2' /> ボタンが有効になります。
+
+* <Cmd sid='button.update' product='2' /> をクリックすると、情報が保存されます。ユーザーグループ情報を一度も更新していない場合、同期を試みるとエラーポップアップが表示されます。
+
+* <Cmd sid='settings.activeDirectory.pullUserGroup' product='2' /> を再度選択すると、既存のユーザーグループ設定が初期化されます。
+
+:::info
+
+AD のユーザーグループ情報は BioStar に表示されません。
+
+:::

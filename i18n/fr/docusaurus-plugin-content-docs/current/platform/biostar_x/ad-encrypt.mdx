@@ -1,0 +1,63 @@
+---
+id: ad-encrypt
+title: Configurer le chiffrement d’Active Directory
+description: Le chiffrement est disponible pour la communication avec un serveur Windows Active Directory.
+---
+
+Le chiffrement est disponible pour la communication avec un serveur Windows Active Directory. Lorsque vous utilisez pour la première fois le chiffrement d’Active Directory, configurez-le dans l’ordre suivant.
+
+## Étape 1. Installer Active Directory Certificate Services
+
+Pour utiliser une communication chiffrée avec un serveur Windows Active Directory, vous devez installer Active Directory Certificate Services. Pour installer Active Directory Certificate Services, procédez comme suit.
+
+1. Sur le PC sur lequel le serveur Windows Active Directory est installé, exécutez **Server Manager**, puis cliquez sur **Manage** → **Add Roles and Features**.
+
+2. Dans **Before You Begin**, cliquez sur **Next**.
+
+3. Dans **Select Installation Type**, sélectionnez **Role-based or feature-based installation**, puis cliquez sur **Next**.
+
+4. Dans **Select destination server**, sélectionnez **Select a server from the server pool**, confirmez le serveur, puis cliquez sur **Next**.
+
+5. Dans **Select Server Roles**, sélectionnez **Active Directory Certificate Services**, puis cliquez sur **Next**.
+
+6. Lorsqu’une fenêtre contextuelle apparaît, examinez les détails, cliquez sur **Add Features**, puis cliquez sur **Next**.
+
+7. Examinez les détails de **Active Directory Certificate Services**, puis cliquez sur **Next**.
+
+8. Dans **Confirm installation selections**, cliquez sur **Install**. Une fois l’installation terminée, cliquez sur **Configure Active Directory Certificate Services on the destination server**.
+
+9. Lorsque la fenêtre **AD CS Configuration** apparaît, examinez les paramètres, puis cliquez sur **Next**.
+
+10. Dans **Role Services**, sélectionnez **Certification Authority**, puis cliquez sur **Next**.
+
+11. Dans **Setup Type**, sélectionnez **Enterprise CA**, puis cliquez sur **Next**.
+
+12. Dans **Specify the type of the CA**, sélectionnez **Root CA**, puis cliquez sur **Next**.
+
+13. Dans **Specify the type of the private key**, sélectionnez **Create a new private key**, puis cliquez sur **Next**.
+
+14. Définissez **Cryptographie**, **CA Name** et **Validity Period**, puis cliquez sur **Next**.
+
+15. Dans **CA Database**, définissez **Certificate database location** et **Certificate database log location**, puis cliquez sur **Next**.
+
+16. Dans **Confirmation**, vérifiez les détails des paramètres des Services de certificats Active Directory, puis cliquez sur **Configure**.
+
+## Étape 2. Connexion LDAPS (LDAP sur SSL/TLS)
+
+1. Cliquez sur **Start** → **Run** dans Windows.
+
+2. Saisissez **ldp** dans le champ de saisie.
+
+3. Lorsque la fenêtre **Ldp-disconnected** s’affiche, cliquez sur **Connection**.
+
+4. Saisissez des valeurs dans les champs **Server** et **Port**, sélectionnez **SSL**, puis cliquez sur **OK**.
+
+## Étape 3. Copier le certificat racine
+
+1. Ouvrez Command Prompt sur le PC sur lequel le serveur Windows Active Directory est installé.
+
+2. Saisissez `certutil -ca.cert client.crt` pour copier le certificat racine.
+
+3. Saisissez `keytool -import -keystore ad.jks -file client.crt` pour convertir le certificat de serveur au format *.jks*.
+
+4. Enregistrez le certificat de serveur au format *.jks* dans le chemin d’installation de **BioStar X**.

@@ -1,0 +1,43 @@
+# 新しいカードを作成した後にカードを割り当てる
+
+## ステップ1：新しいカードを作成する
+
+BioStar 2 APIで新しいカードを作成するには、以下のいずれかのAPIを使用する必要があります。
+
+<Image src='/img/how-to/new_card_1.png' width='1000' alone />
+
+### 例1：新しいCSNカードを作成する
+
+[POST] /cards/csn_card
+
+:::info
+
+**card_id**は、BioStar 2の画面に表示されるカード番号を指します。
+
+:::
+
+### 例2：新しいWiegandカードを作成する
+
+[POST] /cards/wiegand_card
+
+:::info
+
+* **card_id**は、BioStar 2の画面に表示されるカード番号を指します。
+
+* **wiegand_format_id**は、Wiegandフォーマットの固有IDを指します。 [GET] /cards/wiegand_cards/formats APIを呼び出して、Wiegandフォーマットのオプションを確認できます。
+
+:::
+
+## ステップ2：特定のユーザーにカードを割り当てる
+
+特定のユーザーにカードを割り当てるには、以下のAPIを呼び出す必要があります。
+
+<Image src='/img/how-to/new_card_2.png' width='1000' alone />
+
+:::info
+
+* **card_id**は、BioStar 2の画面に表示されるカード番号を指します。
+
+* **id**は、カードがBioStar 2のDBに保存される際に割り当てられる固有番号を指します。画面には表示されないため、[GET] /cards/unassigned APIを呼び出して確認できます。
+
+:::

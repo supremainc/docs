@@ -1,0 +1,127 @@
+# Cómo configurar un nivel personalizado (ejemplo para 2.6.3)
+
+A continuación se muestra un ejemplo de cómo puede implementar las funciones que cambiaron en 2.4.0.
+
+:::info
+
+* Nombre del empleado: Max
+
+* Cargo del empleado: Subgerente asistente de TI
+
+* Grupo del empleado (Grupo de usuarios): TI
+
+* Dispositivo usado al ingresar por la entrada principal (Grupo de dispositivos): BioStation L2
+
+* Espacio de trabajo (Grupo de puertas): IT Main Office A1
+
+* Departamento (Grupo de acceso): IT Department
+
+* Empleado junior:
+
+  * Nombre: Kantakana
+
+  * Cargo: Especialista de TI
+
+:::
+
+La configuración de elementos de administración y la configuración del menú de administración pueden configurarse correctamente para reflejar el ejemplo anterior.
+
+Este usuario es un subgerente asistente; puede <Cmd sid='button.edit' product='2' /> o <Cmd sid='common.read' product='2' /> registros de <Cmd sid='common.device' product='2' />, <Cmd sid='common.door' product='2' /> y **Tiempo y asistencia** para gestionar a sus trabajadores subordinados.
+
+Pero solo puede <Cmd sid='common.read' product='2' /> la información de <Cmd sid='common.user' product='2' /> y no puede editar la **Configuración de la cuenta** general del sistema, ni quién tiene acceso a ciertas áreas (<Cmd sid='common.permission.module.accessGroup' product='2' />).
+
+En el paso 7, cuando configure el **Nivel personalizado**, podrá ver cómo se puede implementar.
+
+1. Como Max pertenece a IT Department, podemos configurar el Grupo de acceso y el Nivel de acceso desde el menú Access Control.
+
+   <Image src='/img/how-to/custom_level_-_1.png' width='600' alone />
+
+2. Al crear un Grupo de acceso, se le solicitará crear un Nivel de acceso.
+
+   * No será necesario asignar un usuario, ya que asignaremos un usuario a un grupo de usuarios específico, lo cual se hará más adelante en este material.
+
+   * También crearemos un Grupo de puertas en el siguiente paso; puede volver a este paso más adelante para asignar el Grupo de usuarios adecuado para el Grupo de acceso y el Grupo de puertas para el Nivel de acceso.
+
+   <Image src='/img/how-to/custome_level_-_2.png' width='1000' alone />
+
+3. Vayamos al menú Door para configurar el Grupo de puertas; haga clic con el botón derecho en All Doors y haga clic en <Cmd sid='door.addDoorGroup' product='2' /> para agregar un Grupo de puertas.
+
+   * Puede ver el Grupo de puertas creado debajo; aquí se le asignó el nombre IT Main Office A1.
+
+   * Puede asignar esta puerta al Grupo de acceso **IT Main Office A1** que creamos anteriormente.
+
+   <Image src='/img/how-to/custom_level_-_3.png' width='700' alone />
+
+   <Image src='/img/how-to/custom_level_-_4.png' width='1000' alone />
+
+4. Ahora pase a la pestaña Device y, tal como lo hicimos, haga clic con el botón derecho en All Devices y haga clic en <Cmd sid='device.menu.addDeviceGroup' product='2' />.
+
+   * Puede ver el Grupo de dispositivos creado debajo; aquí se le asignó el nombre BioStation L2 (IT).
+
+   <Image src='/img/how-to/custome_level_-_5.png' width='500' alone />
+
+5. Haga clic en el dispositivo y luego asígnelo al Grupo de dispositivos **BioStation L2 (IT)** que acabamos de crear.
+
+   <Image src='/img/how-to/custome_level_-_6.png' width='1000' alone />
+
+6. Vaya a <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.account' product='2' /> → <Cmd sid='setting.account.addCustomOperator' product='2' />.
+
+   <Image src='/img/how-to/custom_level_-_it_assist.png' width='600' alone />
+
+7. Aquí se llamará **IT Assistant Manager**, y configuraremos todos los Admin Item Settings que creamos anteriormente.
+
+   * En el siguiente paso crearemos un User Group, y luego podrá volver a este menú para asignar el User Group creado.
+
+   * Este usuario solo tendrá permisos de <Cmd sid='common.read' product='2' /> para todas las opciones de <Cmd sid='settings.account.menu.setting' product='2' />.
+
+   <Image src='/img/how-to/it_assit.png' width='1000' alone />
+
+8. Por último, creemos un usuario yendo al menú User.
+
+   * Del mismo modo, haga clic con el botón derecho en All Users y seleccione <Cmd sid='user.addUserGroup' product='2' />; aquí se llama **IT**.
+
+   <Image src='/img/how-to/user_group_it.png' width='300' alone />
+
+9. Agregue un nuevo usuario y configure el Group (User Group), el Operator Level y el Access Group que acabamos de crear.
+
+   * Configure el ID de inicio de sesión y la contraseña que pueda recordar fácilmente.
+
+     * En este punto, puede volver al paso 7 y asignar el nivel personalizado creado al grupo de usuarios que este usuario tiene configurado → esto hará que el usuario Max se contabilice automáticamente para el nivel personalizado.
+
+   * También intente registrar una huella digital con uno de sus dedos para este usuario.
+
+     <Image src='/img/how-to/max_-_it_assist.png' width='1000' alone />
+
+     * En este punto, por favor vuelva al paso 2 para asignar el grupo de usuarios y el grupo de puertas adecuados que creamos para el grupo de acceso y el nivel de acceso.
+
+10. Ahora, cuando cierre sesión y vuelva a iniciar sesión como Max, podrá ver que el privilegio de este usuario está limitado.
+
+    * A continuación se muestra el ejemplo de que este usuario no puede agregar ningún usuario en el menú User ni editar los menús Access Group, Monitoring y Time Attendance.
+
+    * Pero, como se mencionó anteriormente, este usuario tiene permisos para editar/leer Device y Door.
+
+    <Image src='/img/how-to/custom_level_-_11.png' width='1000' alone />
+
+    <Image src='/img/how-to/device.png' width='1000' alone />
+
+11. Ahora, para probar esto, crearé un usuario llamado Kantakana, que es un especialista de TI que trabaja bajo Max en el Departamento de TI y que también pertenece al grupo de usuarios **IT**.
+
+    Este usuario tendrá un nivel de operador de solo <Cmd sid='common.user' product='2' />, que está configurado de forma predeterminada y que solo puede leer su propia información, así como sus propios registros de Time Attendance.
+
+    * Para hacer esto, cierre sesión en la cuenta de Max y luego vuelva a iniciar sesión como el administrador predeterminado (User ID = 1).
+
+    * Vaya al menú User y haga clic en <Cmd sid='button.func.addUser' product='2' /> y luego cree un usuario como se muestra a continuación.
+
+    * Intente registrar la huella digital de este usuario con su dispositivo usando uno de sus dedos.
+
+    <Image src='/img/how-to/kantakana.png' width='1000' alone />
+
+12. Ahora cierre sesión y vuelva a iniciar sesión como Max; luego vaya al menú Monitoring → Real-time log. Ponga el dedo que registró para Kantakana en el dispositivo. Podrá ver que Max puede monitorear cuándo su empleado a su cargo, Kantakana, llegó al trabajo revisando el momento en que se autenticó. Cuando autentique la huella digital registrada para Max en el dispositivo, también podrá ver que Max tiene el privilegio de monitorear sus propios registros.
+
+    <Image src='/img/how-to/max_kantakana_monitoring.png' width='1000' alone />
+
+13. En cambio, inicie sesión como Kantakana. Puede ver que solo puede leer su propia información de usuario, así como sus registros de Time Attendance, pero no puede editar nada, ya que sus privilegios son limitados.
+
+    * Por lo tanto, si quiere ver sus propios registros de monitoreo, así como corregirlos en caso de que llegue tarde al trabajo o se tome una licencia, o si el sistema está fuera de servicio y no logró registrar su asistencia correctamente, debe ponerse en contacto con su gerente, Max, para editar esta información.
+
+    <Image src='/img/how-to/kantakana_login.png' width='1000' alone />

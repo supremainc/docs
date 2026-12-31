@@ -1,0 +1,67 @@
+# BioStar 2 サーバーおよびデバイスのポート使用状況
+
+BioStar 2は、デバイス通信とデータ通信のために複数のポートを使用します。
+
+WANやVPNを使用するリモートネットワークにデバイスを設置する場合、この情報は非常に重要です。
+
+接続モードの詳細については、[BioStar 2の接続モード](connection-modes)を参照してください。
+
+BioStar 2のサーバーポートはデフォルトで51212ですが、<Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />で別のポートに変更できます。
+
+:::info
+
+* **MariaDB**は3312ポートを使用します。
+
+* **勤怠モジュール**は3000、3002ポートを使用します。
+
+* **Nginx**は9000ポートを使用します。
+
+すべてのポート使用一覧については、[Server and Device Port Usage](https://support.supremainc.com/en/support/solutions/articles/24000005909--biostar-2-server-and-device-port-usage)ドキュメントを参照してください。
+
+:::
+
+## サーバーからデバイス
+
+サーバーからデバイスモードでは、BioStarクライアントでデバイス接続を開始し、クライアントがサーバーに接続します。そのため、デバイスがすでに特定のクライアントに接続されている場合、別のクライアントからは該当デバイスを確認できません。この場合のポート番号は次のとおりです。
+
+<Image src='/img/how-to/server1.jpg' width='1000' alone />
+
+リモートネットワークにデバイスを設置する場合は、デバイス→サーバーモードを使用することを推奨します。これにより、デバイスの接続が切れてもサーバーに自動的に再接続されます。
+
+ファイアウォールとルーターで開放およびポートフォワーディングが必要なポートは、下の画像を参照してください。
+
+## サーバーからデバイスモード
+
+<Image src='/img/how-to/server2.jpg' className='none' width='600' alone />
+
+## デバイスからサーバーモード
+
+<Image src='/img/how-to/server3.jpg' className='none' width='600' alone />
+
+## Webサーバーポートの変更
+
+クライアントとの通信に使用するサーバーのHTTPポートまたはHTTPSポートは、BioStar Settingで変更できます。
+
+BioStar Settingは、BioStarのインストール時に一緒にインストールされます。スタートメニューでこのアプリケーションを検索できます。
+
+ポートを変更するには、サービスを停止する必要があります。
+
+<Image src='/img/how-to/server4.jpg' width='600' alone />
+
+## サーバーポートの変更
+
+サーバーポートは、BioStar 2メニューの<Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />で変更できます。
+
+<Image src='/img/how-to/server1.jpg' width='1000' alone />
+
+## デバイスポートの変更
+
+デバイスを選択した後、デバイスメニューでデバイスポートを変更できます。「ネットワーク」タブにあります。
+
+<Image src='/img/how-to/2xfaq_server_and_device_port_use_006.png' width='1000' alone />
+
+以下はBioStation 2デバイスマニュアルのスクリーンショットです。
+
+LCDを搭載したデバイスは、デバイス側でも設定できます。
+
+<Image src='/img/how-to/2xfaq_server_and_device_port_use_007.png' width='300' alone />

@@ -1,0 +1,119 @@
+# Cómo usar la nueva función "Enroll Profile Photo & Visual Face Using a Webcam"
+
+* **Versión afectada**: BioStar v2.9.5 o superior
+
+A partir de la v.2.9.5 de BioStar 2, se ha incorporado la función **Enroll Profile Photo & Visual Face Using a Webcam**.
+
+Con esta nueva función, el usuario puede agregar una foto tomada con una cámara web conectada a una PC para usarla como perfil del usuario o como credencial de rostro visual.
+
+:::info
+
+Las credenciales de rostro visual creadas con fotos tomadas con una cámara web de PC solo son compatibles con los dispositivos FaceStation F2 y BioStation 3. 
+
+:::
+
+## Eficacia esperada
+
+Se espera que esta nueva función sea útil en sitios donde sea difícil registrar la credencial de rostro visual a través de los dispositivos.
+
+## Funciones clave
+
+1. Para usar esta nueva función, primero necesita una PC con una cámara web instalada. Luego, cuando reciba la solicitud de permiso para acceder a la cámara del navegador, debe concederlo.
+
+   :::info
+
+   * Según el navegador, el proceso para conceder permiso para usar la cámara puede variar.
+
+   * BioStar 2 recomienda usar Google Chrome versión 75 o superior.
+
+   * Esta función solo se puede usar con <Cmd sid='setting.https.https' product='2' />, y no es compatible con HTTP. Asegúrese de que BioStar 2 Setting esté habilitado con HTTPS.
+
+   :::
+
+2. También puede cargar una foto desde su PC para registrar haciendo clic en Upload photo. Sin embargo, debe tener cuidado con los siguientes elementos.
+
+   :::info
+
+   * El tamaño de archivo de imagen admitido es de hasta 10 MB.
+
+   * Los formatos de archivo de imagen admitidos son JPG, JPEG y PNG.
+
+   * Después de hacer clic en Take Photo, puede tardar unos segundos en tomarse la foto.
+
+   :::
+
+## Alerta
+
+Debe tener cuidado con los siguientes elementos al registrar un rostro visual usando una cámara web.
+
+* Mantén una distancia adecuada de la webcam.
+
+* Registra tu rostro de frente sin moverte.
+
+* No cambie la expresión facial del usuario.
+
+* No registre un rostro mientras el usuario use mascarillas, sombreros o parches en los ojos.
+
+* No registre un rostro con el usuario levantando la cabeza o inclinándola hacia abajo.
+
+* No use maquillaje pesado.
+
+* Los usuarios no deben registrar su rostro con los ojos cerrados.
+
+* Asegúrese de que ambos hombros del usuario aparezcan correctamente en la pantalla.
+
+* Asegúrate de que no aparezcan dos rostros en la pantalla. Enrola a una persona a la vez.
+
+## Cómo registrar el rostro visual y el perfil del usuario usando una cámara web
+
+1. Primero conecte una cámara web a su PC e inicie sesión en BioStar 2.
+
+2. Haz clic en <Cmd sid='common.gnb.user' product='2' /> y luego haz clic en <Cmd sid='button.func.addUser' product='2' />. Luego, selecciona un usuario para el cual deseas registrar la foto de perfil con una cámara web.
+
+   <Image src='/img/how-to/1w.png' width='300' alone />
+
+3. Haz clic en **Agregar foto**. Luego, haz clic en **Permitir** si aparece la ventana emergente que solicita permiso para acceder a la cámara del navegador.
+
+   <Image src='/img/how-to/3w.png' width='1000' alone />
+
+   :::info
+
+   Si la cámara web se ha activado correctamente, después de hacer clic en <Cmd sid='button.addPhoto' product='2' />, podrás ver el ícono rojo de la captura de pantalla de abajo en la pestaña de BioStar 2 del navegador.
+
+   <Image src='/img/how-to/2w.png' width='400' alone />
+
+   :::
+
+4. Puedes ver la imagen captada por la cámara web activada en la ventana emergente <Cmd sid='user.header.imageRegistration' product='2' />. Luego, acerca tu rostro a la cámara web y haz clic en <Cmd sid='button.takePhoto' product='2' />.
+
+   <Image src='/img/how-to/4w.png' width='600' alone />
+
+   :::info
+
+   * Después de hacer clic en <Cmd sid='button.takePhoto' product='2' />, puede tardar unos segundos en tomarse la foto.
+
+   * Debes usar la opción <Cmd sid='button.uploadPhoto' product='2' /> para usar la foto ya almacenada en tu PC en lugar de tomar una foto.
+
+   :::
+
+   Ten en cuenta que los siguientes pasos son para registrar la credencial de rostro visual con la foto tomada.
+
+5. <Badge only>Opcional</Badge> Marca la opción **Usar como credencial de rostro visual** de la foto capturada por la cámara web y haz clic en <Cmd sid='button.ok' product='2' />.
+
+   <Image src='/img/how-to/5w.png' width='600' alone />
+
+   :::info
+
+   * <Cmd sid='user.imageRegistration.useProfile' product='2' />: Si marcas esta opción y haces clic en OK, la foto capturada por la cámara web o la foto cargada desde tu PC se registrará como imagen de perfil del usuario.
+
+   * **Usar como credencial de rostro visual**: Si marcas esta opción y haces clic en OK, la foto capturada por la cámara web o la foto cargada desde tu PC se registrará como la credencial de rostro visual del usuario. Después, podrás autenticarte en dispositivos que admitan rostro visual.
+
+   :::
+
+6. <Badge only>Opcional</Badge> Luego, la foto se registrará automáticamente tanto como imagen de perfil del usuario como credencial de rostro visual. Para completar el registro, haz clic en <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/6w.png' width='1000' alone />
+
+## Demo
+
+<YouTube className='fit--content' videoId="loIYBHMJ4m8" />

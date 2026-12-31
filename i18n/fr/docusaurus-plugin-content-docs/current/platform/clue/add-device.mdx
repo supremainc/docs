@@ -1,0 +1,321 @@
+---
+id: add-device
+title: Ajouter les équipements
+description: Découvrez comment un installateur procède à l’auto-enregistrement d’un appareil sur site dans une Place, et comment affecter un appareil à une Place dans le portail lorsque l’auto-enregistrement n’est pas disponible.
+---
+
+Pour utiliser un appareil CLUe, vous devez enregistrer l’appareil dans une Place. Un installateur peut enregistrer un appareil dans une Place en utilisant uniquement les informations préparées à l’avance par l’administrateur, sans se connecter au portail CLUe. Cette fonctionnalité s’appelle l’auto-enregistrement de l’appareil et se compose d’une étape de préparation de l’administrateur effectuée à l’avance et d’une étape d’enregistrement sur site effectuée par l’installateur.
+
+:::info
+
+Si l’appareil ne prend pas en charge l’auto-enregistrement, ou si l’enregistrement échoue même après avoir suivi les instructions à l’écran, consultez <DocLink inner='#cannotSelfRegister' />.
+
+:::
+
+## Appareils et versions de firmware pris en charge
+
+| Modèle d’appareil | Version du micrologiciel prise en charge |
+| --- | --- |
+| X-Station 2 | 2026.06.01 ou version ultérieure |
+| BioStation 3 | 2026.05.26 ou version ultérieure |
+| BioLite N2 | 2026.06.01 ou version ultérieure |
+| XPass 2 | 2026.06.01 ou version ultérieure |
+| BioEntry W3 | Non pris en charge |
+| BioEntry W2 | Non pris en charge |
+
+## Étape de préparation de l’administrateur
+
+Avant de commencer l’enregistrement sur site, le Place Admin doit vérifier l’ID de la Place dans le portail CLUe et définir l’adresse e-mail d’affectation de l’appareil. Si vous ne la définissez pas, vous ne pourrez pas recevoir le code d’allocation sur site. Seuls les administrateurs invités avec des autorisations Place Admin ou supérieures peuvent y accéder.
+
+1. Connectez-vous au [portail web CLUe](https://clue.moon.supremainc.com).
+
+2. Accédez à la Place où vous allouerez l’appareil.
+
+3. Dans la barre latérale gauche, cliquez sur <Cmd sid='settings' product='clue' /> → <Cmd sid='basic' product='clue' />.
+
+4. Cliquez sur la section <Cmd sid='device_self_allocation' product='clue' />.
+
+   <ProdImg src='/img/clue/clue-place-setting-basic-self-registration.png' />
+
+Les champs <Cmd sid='place' product='clue' /> <Cmd sid='id' product='clue' /> (en lecture seule) et le champ d’adresse e-mail <Cmd sid='device_self_allocation' product='clue' /> s’affichent.
+
+### Vérifier l’ID de la Place
+
+<Cmd sid='place' product='clue' /> <Cmd sid='id' product='clue' /> est en lecture seule. Communiquez ce numéro à l’installateur sur site. L’installateur peut saisir le Place ID sur l’appareil pour terminer l’enregistrement. La saisie d’un Place ID incorrect est la cause la plus fréquente d’échec de l’enregistrement ; communiquez-le donc avec précision.
+
+<ProdImg src='/img/clue/clue-place-self-registration-space-id.png' />
+
+### Définir l’adresse e-mail d’allocation de l’appareil
+
+Définissez l’adresse e-mail d’allocation de l’appareil à l’aide de l’une des deux méthodes.
+
+<ProdImg src='/img/clue/clue-place-self-registration-email.png' />
+
+* <Cmd sid='use_admin_account_email' product='clue' /> : Renseigne automatiquement l’adresse e-mail du compte administrateur actuellement connecté.
+
+* <Cmd sid='enter_manually' product='clue' /> : Saisissez manuellement n’importe quelle adresse e-mail. Saisissez-la au format habituel d’une adresse e-mail, jusqu’à 254 caractères.
+
+Dans les deux méthodes, l’adresse e-mail saisie est stockée sur le serveur telle quelle. Le système ne distingue pas si le destinataire est un administrateur, un installateur sur site ou un tiers. Vous ne pouvez définir qu’une seule adresse e-mail d’allocation par Place. Lorsque vous créez une nouvelle Place, l’adresse e-mail d’allocation n’est pas définie ; définissez donc d’abord l’adresse e-mail pour utiliser la fonctionnalité d’auto-enregistrement.
+
+:::note
+
+**Que se passe-t-il si vous ne définissez pas d’adresse e-mail ?**
+
+Si un installateur exécute **Send Allocation Code** dans une Place sans adresse e-mail d’allocation définie, l’erreur « The admin must set the allocation email address first. » s’affiche.
+
+:::
+
+## Étape d’enregistrement sur site
+
+Le processus d’enregistrement pour les appareils avec écran LCD (<DocLink inner='#lcdSelfRegistration' />) et les appareils sans écran LCD (<DocLink inner='#nonelcdSelfRegistration' />) repose sur le même principe, mais les écrans diffèrent. Le tableau suivant décrit les concepts qui s’appliquent aux deux.
+
+| Étape | ⁪Action⁪⁪ | Résultat |
+| --- | --- | --- |
+| Send Allocation Code | Saisissez le Place ID, puis exécutez **Send Allocation Code**. | Le serveur génère un code d’allocation à 6 chiffres et l’envoie à l’adresse e-mail d’allocation de la Place. |
+| Saisissez le code d’allocation | Saisissez le code que vous avez reçu par e-mail dans le délai indiqué. | Si le code correspond, l’appareil s’enregistre dans cette Place. |
+
+### Auto-enregistrement d’un appareil LCD {/* #lcdSelfRegistration */}
+
+Les écrans ci-dessous sont des exemples. Les dispositions d’écran et les noms des boutons peuvent varier selon le modèle de l’appareil et la version du firmware. Procédez en vous basant sur les instructions affichées à l’écran.
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/clue/clue-place-self-reg-lcd-device.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+#### <Num num='1' /> Accédez à l’enregistrement de la Place
+
+Dans le menu des paramètres de l’appareil, sélectionnez **DEVICE** → **CLUe Place Allocation**. L’écran d’enregistrement de la Place s’affiche.
+
+:::info
+
+* Les noms et emplacements des menus peuvent varier selon le modèle de l’appareil et la version du firmware.
+
+* Si l’appareil appartient déjà à une Place, un Place group, un Distributor ou une Branch spécifique, vous ne pouvez pas accéder à l’écran d’enregistrement, et un message indique qu’il est déjà enregistré.
+
+:::
+
+</Column>
+</Columns>
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/clue/clue-place-self-reg-lcd-device-place-allocation.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+#### <Num num='2' /> Saisissez l’ID de la Place
+
+Saisissez, à l’aide du clavier numérique, l’ID de la Place que vous avez reçu de l’administrateur. Si vous saisissez un ID qui n’existe pas, ou un ID de Branch, de Distributor ou de Place group à la place d’un ID de Place, un message d’erreur s’affiche. Vérifiez à nouveau l’ID de la Place, puis saisissez-le.
+
+</Column>
+</Columns>
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/clue/clue-place-self-reg-lcd-device-issue-code.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+#### <Num num='3' /> Envoyez le code d’allocation
+
+Saisissez l’ID de la Place, puis sélectionnez **Issue Code**. Le serveur génère un code d’allocation à 6 chiffres et l’envoie à l’adresse e-mail d’allocation de cette Place. L’appareil bascule vers l’écran de saisie du code d’allocation.
+
+:::info
+
+Si aucun e-mail d’allocation n’est défini, un message d’erreur s’affiche. Dans ce cas, demandez à l’administrateur de définir l’adresse e-mail d’allocation.
+
+:::
+
+</Column>
+</Columns>
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/clue/clue-place-self-reg-lcd-device-enter-code.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+#### <Num num='4' /> Saisissez le code d’allocation
+
+Saisissez le code à 6 chiffres reçu par e-mail dans un délai de 30 minutes. Si le code expire ou ne correspond pas, un message d’erreur s’affiche.
+
+:::info
+
+* Pour ressaisir le code ou en demander un nouveau, appuyez sur **Reissue Code**.
+
+* Si vous saisissez un code incorrect cinq fois au total, le code émis est annulé. Revenez à l’étape précédente et demandez un nouveau code.
+
+:::
+
+#### <Num num='5' /> Enregistrement terminé
+
+Appuyez sur **Allocate Space**. Si le code correspond, l’appareil s’enregistre dans cette Place et un message indiquant la fin de l’enregistrement s’affiche. Ensuite, l’appareil bascule vers l’écran normal de fonctionnement du contrôle d’accès.
+
+Un appareil enregistré ne peut pas changer de Place sur site. Si vous devez changer de Place, faites-le dans le portail CLUe.
+
+</Column>
+</Columns>
+
+### Auto-enregistrement de l’appareil sans LCD (serveur web) {/* #nonelcdSelfRegistration */}
+
+Vous ne pouvez pas enregistrer un appareil sans LCD dans une Place directement depuis l’appareil. Utilisez un navigateur web sur un PC ou un appareil mobile connecté au même réseau que l’appareil pour accéder au serveur web de l’appareil et terminer l’enregistrement.
+
+#### Accéder au serveur web de l’appareil
+
+Saisissez l’adresse suivante dans la barre d’adresse du navigateur web, sur un appareil connecté au même réseau que l’appareil cible.
+
+> https://`{device_IP_address}`:`{port}` — par exemple : https://192.168.0.27:8443
+
+* Pour vérifier l’adresse IP et le port de l’appareil, consultez le guide d’installation de chaque appareil.
+
+* Si vous utilisez un certificat auto-signé, le navigateur peut afficher un avertissement de sécurité : « Not Secure. ». Poursuivez pour ouvrir l’écran d’enregistrement.
+
+Si l’appareil n’est pas encore enregistré dans une Place, l’écran d’enregistrement de la Place (**CLUe Device Web Panel**) s’affiche. Si l’appareil appartient à une Place spécifique, un message indique qu’il est déjà enregistré et vous ne pouvez pas accéder à l’écran d’enregistrement.
+
+#### S’enregistrer sur le web
+
+Suivez les instructions ci-dessous pour terminer l’auto-enregistrement de l’appareil.
+
+<Image src='/img/clue/clue-place-self-reg-device-web-panel.png' alone />
+
+##### <Num num='1' /> Saisir l’ID de la Place
+
+Saisissez l’ID de la Place que vous avez reçu de l’administrateur dans le champ de saisie **Place ID**. Si vous saisissez un ID qui n’existe pas ou qui ne correspond pas à une Place terminale, un message d’erreur s’affiche. Vérifiez à nouveau l’ID de la Place, puis saisissez-le.
+
+##### <Num num='2' /> Envoyer le code d’allocation
+
+Saisissez l’ID de la Place, puis cliquez sur **Issue Code**. Le serveur génère un code d’allocation à 6 chiffres et l’envoie à l’adresse e-mail d’allocation de cette Place.
+
+:::info
+
+Si aucun e-mail d’allocation n’est défini, un message d’erreur s’affiche. Dans ce cas, demandez à l’administrateur de définir l’adresse e-mail d’allocation.
+
+:::
+
+##### <Num num='3' /> Saisir le code d’allocation
+
+Saisissez le code à 6 chiffres reçu par e-mail dans un délai de 30 minutes. Si le code expire ou ne correspond pas, un message d’erreur s’affiche.
+
+:::info
+
+* Pour vérifier le statut d’enregistrement actuel, cliquez sur **Check Status**.
+
+* Pour recevoir à nouveau le code, cliquez sur **Reissue Code**. Cependant, le même appareil doit attendre 60 secondes après l’envoi du code précédent avant de pouvoir en envoyer un nouveau.
+
+* Si vous saisissez un code incorrect cinq fois au total, le code émis est annulé. Revenez à l’étape précédente et demandez un nouveau code.
+
+:::
+
+##### <Num num='4' /> Enregistrement terminé
+
+Cliquez sur **Allocate Space**. Si le code correspond, l’appareil est enregistré dans cette Place et un message de confirmation s’affiche. Une fois l’enregistrement terminé, le serveur Web fonctionne encore pendant environ 3 minutes, puis s’arrête automatiquement. Après cela, les tentatives d’accès à la même adresse n’aboutissent plus. Il s’agit d’un comportement normal visant à éviter une utilisation inutile des ressources et à renforcer la sécurité. Pour modifier la Place après l’enregistrement, effectuez l’opération dans le portail CLUe.
+
+## Remarques
+
+### Vérifier l’e-mail contenant le code d’allocation
+
+Lorsque vous lancez **Send Allocation Code** (**Issue Code**), le système envoie un e-mail avec un code d’allocation à l’adresse e-mail d’allocation définie pour la Place. Avant de saisir le code d’allocation, le destinataire doit vérifier le contenu de l’e-mail afin de confirmer que la cible de l’enregistrement est correcte.
+
+<Image src='/img/clue/clue-place-self-reg-device-email-code.png' alone />
+
+L’objet de l’e-mail inclut le numéro de série de l’appareil (deviceSn). Dans la liste de la boîte de réception, l’objet suffit à identifier à quel appareil appartient le code. Lors de l’installation de plusieurs appareils en même temps, utilisez le numéro de série figurant dans l’objet pour distinguer l’e-mail de chaque appareil.
+
+### Appareil déjà enregistré (réenregistrement non autorisé)
+
+Un appareil qui appartient déjà à une Place, un groupe de Place, un distributeur ou une agence spécifique ne peut pas être enregistré à nouveau sur site. Si vous ouvrez le menu d’enregistrement (**CLUe Place Allocation**) sur un appareil avec écran LCD, ou si vous accédez au serveur web d’un appareil sans écran LCD, le message suivant s’affiche et l’accès à l’écran d’enregistrement est bloqué.
+
+> Cet appareil est déjà enregistré. Les modifications peuvent être effectuées depuis le portail CLUe.
+
+Vous pouvez modifier ou annuler l’affectation d’une Place uniquement dans le portail CLUe, pas sur site. Dans de rares cas, l’appareil peut sembler ne dépendre d’aucune Place spécifique, mais le serveur l’a déjà enregistré, par exemple lorsqu’il a été préenregistré dans le portail. Dans ce cas, l’exécution de **Send Allocation Code** affiche également le même message d’erreur indiquant qu’il est déjà enregistré. Dans ce cas aussi, effectuez la modification dans le portail.
+
+## Quand l’auto-enregistrement est impossible {/* #cannotSelfRegister */}
+
+Si l’appareil ne prend pas en charge l’auto-enregistrement ou si l’auto-enregistrement échoue, assurez-vous que le firmware et le certificat CLUe sont appliqués à l’appareil, puis demandez à une agence Suprema (Branch Admin) d’enregistrer l’appareil. Lorsque vous faites la demande, fournissez également le numéro de série de l’appareil ainsi que la Place à laquelle l’appareil doit être affecté. Recherchez le numéro de série sur l’autocollant fixé à l’arrière de l’appareil.
+
+Si le Branch Admin enregistre l’appareil et l’affecte immédiatement à la Place, l’appareil est prêt à l’emploi sans étapes supplémentaires. Si l’appareil est affecté à un distributeur ou à un groupe de Place, le Distributor Admin ou le Place Group Admin doit affecter l’appareil à une Place comme suit.
+
+### Distributor Admin
+
+Le Distributor Admin peut affecter les appareils qui lui sont affectés à un groupe de Place de niveau inférieur ou à une Place individuelle. Si l’appareil à enregistrer n’apparaît pas dans la liste, contactez l’agence Suprema concernée ou le siège.
+
+1. Connectez-vous au [portail web CLUe](https://clue.moon.supremainc.com).
+
+2. Sur l’écran initial, sélectionnez le distributeur auquel affecter l’appareil.
+
+3. Dans le coin supérieur droit de l’écran, cliquez sur <IcAirMore title='more' /> → <Cmd sid='settings_2' product='clue' />.
+
+   <ProdImg src='/img/clue/assign-device-settings.png' />
+
+4. Cliquez sur <Cmd sid='device' product='clue' /> dans la barre latérale gauche.
+
+   <ProdImg src='/img/clue/assign-device-device-list.png' />
+
+5. Pour activer le mode d’édition, cliquez sur le champ <Cmd sid='none_2' product='clue' /> et sélectionnez <IcCLEdit title='edit' />.
+
+   <ProdImg src='/img/clue/assign-device-device-list-edit.png' />
+
+6. Sélectionnez <Cmd sid='place_group' product='clue' className='normal' /> ou <Cmd sid='place' product='clue' className='normal' /> pour y affecter l’appareil.
+
+   <ProdImg src='/img/clue/assign-device-device-list-assign-place.png' />
+
+7. Pour appliquer l’option sélectionnée, cliquez sur <IcCLCheck title='confirm' />.
+
+Un message confirmant l’affectation de l’appareil s’affiche en haut de l’écran. Lorsque vous cliquez sur chaque champ, le bouton <IcCLMove title='move' /> s’active et vous pouvez accéder au <Cmd sid='place_group' product='clue' className='normal' /> ou à la <Cmd sid='place' product='clue' className='normal' /> correspondante. Nous vous recommandons d’aller à la Place et d’ajouter une porte après l’affectation.
+
+<ProdImg src='/img/clue/assign-device-device-list-move.png' />
+
+:::info
+
+* Par défaut, le Distributor Admin ne peut pas afficher les onglets Users et Monitoring dans la section Privacy Policy. Si un accès est nécessaire, demandez une invitation à l’administrateur du <Cmd sid='place_group' product='clue' className='normal' /> ou de la <Cmd sid='place' product='clue' className='normal' />.
+
+* Lorsque vous supprimez un appareil, il revient automatiquement dans la liste des appareils au niveau de la branche et n’est plus affecté. Si vous avez supprimé un appareil par erreur, demandez à l’administrateur de la succursale de le réaffecter.
+
+:::
+
+### Administrateur du groupe de lieux
+
+L’administrateur du groupe de lieux peut attribuer à un lieu de niveau inférieur les appareils qui lui ont été attribués.
+
+1. Connectez-vous au [portail web CLUe](https://clue.moon.supremainc.com).
+
+2. Sur l’écran initial, sélectionnez le groupe de Places auquel affecter l’appareil.
+
+3. Dans le coin supérieur droit de l’écran, cliquez sur <IcAirMore title='more' /> → <Cmd sid='settings_2' product='clue' />.
+
+   <ProdImg src='/img/clue/place-group-settings.png' />
+
+4. Cliquez sur <Cmd sid='device' product='clue' /> dans la barre latérale gauche.
+
+   <ProdImg src='/img/clue/place-group-settings-device.png' />
+
+5. Pour activer le mode d’édition, cliquez sur le champ <Cmd sid='none_2' product='clue' /> et sélectionnez <IcCLEdit title='edit' />.
+
+   <ProdImg src='/img/clue/place-group-settings-device-list-edit.png' />
+
+6. Sélectionnez la <Cmd sid='place' product='clue' className='normal' /> à laquelle affecter l’appareil.
+
+   <ProdImg src='/img/clue/place-group-settings-device-list-select-place.png' />
+
+7. Pour appliquer l’option sélectionnée, cliquez sur <IcCLCheck title='confirm' />.
+
+Un message confirmant l’affectation de l’appareil s’affiche en haut de l’écran. Nous vous recommandons d’aller à la <Cmd sid='place' product='clue' className='normal' /> correspondante et d’ajouter une porte après l’affectation de l’appareil.
+
+<ProdImg src='/img/clue/place-group-settings-device-list-move.png' />
+
+<NextStep>
+<NextItem to='add-door'>
+
+Ajoutez une porte à la Place.
+
+</NextItem>
+</NextStep>

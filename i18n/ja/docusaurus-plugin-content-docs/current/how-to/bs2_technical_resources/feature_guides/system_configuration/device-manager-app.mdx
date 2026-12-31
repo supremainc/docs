@@ -1,0 +1,103 @@
+# Suprema Device Managerアプリの使用方法
+
+## Suprema Device Managerアプリとは何ですか？
+
+BLE通信でXPass D2を設定するアプリです。
+
+<Image src='/img/how-to/dm1.jpg' className='none' width='1000' alone />
+
+:::caution
+
+Device Managerアプリは、XPass D2ファームウェア1.1.0以降で使用できます。 Device Managerアプリは、すべてのXPass D2モデル（MDB、GDB、GKDB）と互換性があります。
+
+:::
+
+## Suprema Device Managerアプリはどの設定に対応していますか？
+
+ファームウェアアップグレードを含む、必要なXPass D2の設定すべてに対応しています。
+
+<Image src='/img/how-to/dm2.jpg' width='1000' alone />
+
+## 使用方法は？
+
+1. Suprema Device Managerアプリをダウンロードして起動してください。
+
+   <Image src='/img/how-to/dm7.jpg' width='100' alone />
+
+   :::caution
+
+   Device Managerアプリを使用するには、必須権限として**位置情報の権限**が必要です。
+
+   権限を許可しないと、アプリケーションは正常に動作しません。 
+
+   :::
+
+2. **テンプレート管理**を押してテンプレートを作成してください。
+
+   <Image src='/img/how-to/img_8020_1_.png' width='300' alone />
+
+3. デバイス管理者パスワードを設定し、必要な設定を変更してテンプレートを保存してください。デバイス管理者パスワードは、アクセス権限を制御するためのものです。管理者パスワードを設定すると、アクセスが制限されます。パスワードが一致しないアプリは、デバイスを工場出荷時設定に初期化するまでデバイスにアクセスできません。
+
+   <Image src='/img/how-to/img_8022.png' width='300' alone />
+
+4. テンプレートを選択し、<Cmd sid='button.start' product='2' />ボタンを押した後、アプリをデバイスの近くに持っていってください。
+
+   <div className='grid-container'>
+
+   <Image src='/img/how-to/img_8024.png' width='300' alone />
+
+   <Image src='/img/how-to/img_8025.png' width='300' alone />
+
+   </div>
+
+5. 設定が完了すると、アプリに成功メッセージが表示されます。
+
+   <Image src='/img/how-to/img_8027.png' width='300' alone />
+
+## 追加機能
+
+1. **デバイス検索**を押してください。
+
+   <Image src='/img/how-to/img_8020_1_.png' width='300' alone />
+
+2. 接続するデバイスを選択するか、アプリをデバイスの近くに持っていってください。
+
+   <Image src='/img/how-to/img_8033.png' width='300' alone />
+
+3. アクセスするにはパスワードを入力してください。
+
+   <Image src='/img/how-to/img_8028.png' width='300' alone />
+
+4. 右上のアイコンを押し、メニュー項目を選択してください。
+
+   <Image src='/img/how-to/img_8030.png' width='300' alone />
+
+5. ファームウェアアップグレード、デバイス再起動、カードスキャン、パスワード変更に対応しています。
+
+   :::info
+
+   ファームウェアをアップグレードするには、ファームウェアファイルがモバイル端末のメモリに保存されている必要があります。
+
+   :::
+
+## Device Managerアプリはいつ接続できますか？
+
+誰でもアプリをダウンロードして、すでに使用中のリーダーに接続し、設定を変更できてしまうと、セキュリティ上の問題が発生する可能性があります。そのため、以下のように既存の接続を保護する方法があります。
+
+* デバイスを初めて開封した状態です。この場合、デフォルトキーが設定されています。 Device Managerアプリは、デバイス管理者パスワードとして入力した個人キーを使用してアクセスできます。接続されると、デバイスのデフォルトキーの値が入力した個人キーの値に変更されます。
+
+  <Image src='/img/how-to/dm4.jpg' className='none' width='1000' alone />
+
+* 簡単に言うと、デバイスがすでに使用中の状態です。 Device Managerアプリはデフォルトキーでは接続できません。デバイスがマスターデバイスからRS485キーを受け取ったか、またはデバイスのWiegand出力設定が変更されたかどうかで、使用中かどうかを確認します。
+
+  <Image src='/img/how-to/dm5.jpg' className='none' width='1000' alone />
+
+* デフォルトキーに戻すには、デバイス背面のリセットボタンを連続で4回押して工場出荷時設定に初期化する必要があります。すると、デバイスは以前の接続をすべて削除し、デフォルトキーに戻ります。セキュリティ面ではデバイスの接続が切断され、タンパーイベントが発生するため、管理者は状況を確認したうえで必要な措置を点検する必要があります。
+
+  <Image src='/img/how-to/dm6.jpg' className='none' width='1000' alone />
+
+## 動画デモ
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/device_mp_24.mp4" type="video/mp4" />
+</video>

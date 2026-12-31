@@ -268,7 +268,7 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
 
 * <Cmd sid='device.info.antiTailgating.label' product='2' />: 장치 카메라 촬영 범위 안에서 2명 이상의 얼굴이 동시에 감지되면 동반 출입으로 판단하여 인증을 중단합니다.
 
-* <Cmd sid='device.info.multiFaceAuth.label' product='2' />: 장치 카메라 촬영 범위 안에 있는 여러 사용자의 얼굴을 순서대로 인증합니다.
+* <Cmd sid='device.info.multiFaceAuth.label' product='2' />: 장치 카메라 촬영 범위 안에 있는 여러 사용자의 얼굴을 순서대로 인증합니다. <Anchor id='multiFaceAuth' />
 
   :::note
 
@@ -276,7 +276,11 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
 
   * 이 옵션을 <Cmd sid='common.use' product='2' />으로 설정하면 장치에 설정된 <Cmd sid='device.info.authenticationMode' product='2' />와 관계없이 얼굴 인증 전용으로 동작합니다.
 
-  * 이 옵션을 사용하는 장치에서는 <Cmd sid='device.info.tna' product='2' />와 <Cmd sid='device.info.serverPrivateMsg' product='2' /> 기능을 사용할 수 없습니다.
+  * 이 옵션을 <Cmd sid='common.use' product='2' />으로 설정하면 장치에서 근태 이벤트를 등록할 수 없습니다. 장치 홈 화면에 근태 키가 표시되지 않습니다. BioStar X나 장치 화면에서 <Cmd sid='device.info.tnaMode' product='2' />를 변경할 수는 있지만, 어떤 모드를 선택해도 인증 이벤트에 근태 이벤트가 포함되지 않습니다.
+
+    인증 및 출입 이벤트는 정상 기록되므로 일일 근무 규칙에서 <Cmd sid='shift.firstInLastOut' product='2' /> 옵션을 활성화하면 출퇴근 시간을 관리할 수 있습니다. 자세한 내용은 <DocLink docId='platform/biostar_x/tna-rule-shift-day#fixed' />를 참고하세요.
+
+  * 이 옵션을 사용하는 장치에서는 <Cmd sid='device.info.serverPrivateMsg' product='2' /> 기능을 사용할 수 없습니다.
 
   :::
 
@@ -288,7 +292,7 @@ import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-fo
 
 * <Cmd sid='device.authmode.settings.lightBrightness' product='2' /> 옵션은 FaceStation F2 펌웨어 1.1.0 이상 모델에서 지원합니다.
 
-* <Cmd sid='device.info.faceDetectSetting' product='2' />, <Cmd sid='device.info.faceOperationMode' product='2' /> 옵션은 BioStation 3 Max, BioStation 3, FaceStation F2 모델에서 지원합니다.
+* <Cmd sid='device.info.faceDetectSetting' product='2' />, <Cmd sid='device.info.faceOperationMode' product='2' /> 옵션은 BioStation 3 Max, BioStation 3, BioEntry W3, FaceStation F2 모델에서 지원합니다.
 
 * <Cmd sid='device.info.antiTailgating.label' product='2' />과 <Cmd sid='device.info.multiFaceAuth.label' product='2' />은 동시에 <Cmd sid='common.use' product='2' />으로 설정할 수 없습니다. 한 옵션을 <Cmd sid='common.use' product='2' />으로 설정하면 다른 옵션은 자동으로 <Cmd sid='common.notUse' product='2' />으로 전환됩니다.
 

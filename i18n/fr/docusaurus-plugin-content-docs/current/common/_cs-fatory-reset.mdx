@@ -1,0 +1,63 @@
+## Réinitialisation d’usine {/* #factory-default */}
+
+Supprimez toutes les informations stockées sur l’appareil et réinitialisez les paramètres.
+
+:::info
+
+* Vous ne pouvez utiliser Factory Default que lorsque le certificat racine est stocké sur l’appareil.
+
+* Pour plus d’informations sur la façon d’initialiser le produit, contactez <Support />.
+
+:::
+
+### Initialiser sur l’appareil
+
+1. Raccordez l’appareil à l’alimentation.
+
+2. Appuyez rapidement trois fois sur le bouton **INIT**.
+
+   <Include product='corestation_40'><Image src='/img/device/factory-reset-cs40.png' className='none' alone /></Include>
+
+   <Include product='corestation_20'><Image src='/img/device/factory-reset-cs20.png' className='none' alone /></Include>
+
+3. Lorsque le **voyant STATUS** clignote en jaune, maintenez enfoncé le bouton **INIT**.
+
+<PageBreak />
+
+### Initialiser dans CoreStation Setup Manager
+
+1. Connectez le produit au PC à l’aide d’un câble Ethernet.
+
+2. Saisissez `https://169.254.0.1:3001` dans le champ d’adresse du navigateur Web, puis ouvrez CoreStation Setup Manager.
+
+   :::info
+
+   Utilisez le navigateur Web Chrome version 75 ou ultérieure.
+
+   :::
+
+3. Cliquez sur **CONFIGURE**.
+
+4. Dans **Information**, cliquez sur **Factory Default**.
+
+:::info
+
+* Vous pouvez afficher ou gérer les paramètres réseau de CoreStation et surveiller l’état des appareils esclaves, des ports d’entrée et de sortie, ainsi que des ports Wiegand, en accédant à CoreStation Setup Manager.
+
+<Include product='corestation_20'>
+
+* CoreStation Setup Manager est pris en charge à partir de la version de micrologiciel 1.0.0.
+
+</Include>
+
+<Include product='corestation_40'>
+
+* CoreStation Setup Manager est pris en charge à partir de la version de micrologiciel 1.3.1. Connectez-vous à BioStar X pour mettre à niveau vers la dernière version du micrologiciel si vous utilisez une version antérieure à 1.3.1.
+
+</Include>
+
+* Pour plus d’informations sur CoreStation Setup Manager, consultez <Linkto to='device/corestation_setup_manager'>CoreStation Setup Manager</Linkto>.
+
+* La dernière version de BioStar X peut être vérifiée lorsque l’appareil est connecté au réseau et peut être réinitialisé.
+
+:::

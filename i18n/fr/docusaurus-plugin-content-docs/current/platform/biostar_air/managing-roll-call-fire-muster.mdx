@@ -1,0 +1,250 @@
+---
+id: managing-roll-call-fire-muster
+title: Appel de Rappel
+description: Découvrez comment définir des points de rassemblement, démarrer des Roll Calls à partir des informations de présence, suivre le statut de sécurité des utilisateurs et consulter l’historique des Roll Calls dans BioStar Air.
+---
+
+Grâce à la fonction Roll Call de BioStar Air, les organisations peuvent suivre quels utilisateurs ont évacué en toute sécurité lors d’une urgence. Définissez des points de rassemblement et exécutez un Roll Call dans l’application mobile BioStar Air. Les administrateurs peuvent rapidement identifier les utilisateurs sur site à partir des informations de présence et confirmer leur sécurité.
+
+:::note
+
+**Listes de rassemblement précises basées sur Presence**
+
+* L’appel de présence ne suppose pas que tous les utilisateurs sont sur site. En utilisant la logique Presence, n’incluez comme cibles de l’appel de présence que les utilisateurs confirmés sur site au moment de l’urgence.
+
+* Affectez des groupes d’utilisateurs aux points de rassemblement et désignez des administrateurs dédiés. Les responsables de la sécurité peuvent ainsi se concentrer sur les utilisateurs qui leur sont attribués.
+
+* L’application Suprema Pass guide les utilisateurs d’identifiants mobiles présents sur site vers le point de rassemblement approprié et avertit les utilisateurs hors site de ne pas entrer dans l’établissement en cas d’urgence.
+
+:::
+
+:::info
+
+* Assurez-vous que les points de rassemblement sont correctement attribués aux groupes d’utilisateurs afin d’éviter toute confusion.
+
+* Testez régulièrement la fonctionnalité d’appel de présence afin d’assurer un fonctionnement fluide en cas d’urgence réelle.
+
+* Utilisez les événements d’accès pour vérifier la présence afin de respecter les exigences de sécurité.
+
+:::
+
+:::tip
+
+Visionnez la vidéo suivante pour un guide sur le Roll Call et les points de rassemblement.
+
+<YouTube className='fit--content' videoId="F0dnR7VmfAo" />
+
+:::
+
+## Avant de commencer {/* #beforeStart */}
+
+* La précision de l’appel de présence dépend de la détection de présence. Si <Cmd sid='apb.zoneList.perimetterZone' product='air' /> n’est pas correctement configuré, la liste d’appel de présence peut différer du nombre réel de personnes présentes sur site.
+
+* Les notifications mobiles nécessitent l’application Suprema Pass. Les utilisateurs qui utilisent uniquement des cartes RF ou des identifiants biométriques ne peuvent pas recevoir de notifications mobiles d’appel de présence.
+
+* Les utilisateurs sur site non affectés à un point de rassemblement peuvent ne pas recevoir d’instructions.
+
+* Si le paramètre <Cmd sid='fm.musterForm.assignedAdmins.title' product='air' /> est incorrect, l’écran d’appel de présence attendu peut ne pas s’afficher pour les administrateurs.
+
+* Si un appareil se déconnecte ou si la transmission des événements est retardée, cela peut affecter les informations de présence et la précision de l’appel de présence.
+
+* Les utilisateurs inactifs ne reçoivent pas de notifications d’appel de présence.
+
+:::info
+
+Les utilisateurs et les administrateurs qui utilisent des versions antérieures des applications Suprema Pass ou BioStar Air peuvent continuer à utiliser l’ancienne méthode d’appel de présence. Mettez à jour vers la dernière version pour utiliser les nouvelles fonctionnalités.
+
+:::
+
+## Définir des points de rassemblement {/* #settingMusterPoints */}
+
+Un point de rassemblement est un emplacement désigné où les utilisateurs s’authentifient avec leur identifiant pour indiquer qu’ils sont en sécurité pendant une urgence.
+
+1. Cliquez sur <Cmd sid='safety_menu' product='air' /> → <Cmd sid='roll_call_submenu' product='air' /> dans la barre latérale gauche.
+
+2. Cliquez sur <Cmd sid="add_muster_point_btn" product="air" /> en haut à droite de l’écran.
+
+   <Image src='/img/air/bsair-adv-rollcall.png' />
+
+3. Saisissez le nom et la description (facultatif) du point de rassemblement lorsque le panneau <Cmd sid='add_muster_point_title' product='air' /> apparaît.
+
+   <Image src='/img/air/bsair-adv-rollcall-add.png' />
+
+4. Dans la section <Cmd sid="add_muster_point_devices_title" product="air" />, ajoutez le groupe d’appareils ou l’appareil à affecter au point de rassemblement. Cochez la case correspondant au groupe d’appareils ou à l’appareil, puis cliquez sur <Cmd sid="add_btn" product="air" />.
+
+   <Image src='/img/air/bsair-adv-rollcall-add-device-group.png' />
+
+5. Dans la section <Cmd sid="add_muster_point_user_groups_title" product="air" />, sélectionnez les groupes d’utilisateurs qui doivent se signaler à leur arrivée au point de rassemblement.
+
+   <Image src='/img/air/bsair-adv-rollcall-add-user-group.png' />
+
+   * Cochez la case du groupe, puis cliquez sur <Cmd sid='add_btn' product='air' />.
+
+   * <Cmd sid='fm.musterForm.allUsers.name' product='air' /> : Affecte tous les utilisateurs actuellement actifs sur le site BioStar Air à un point de rassemblement sélectionné. L’exécution d’un Roll Call ne suppose pas que tous les utilisateurs actifs soient sur site. Il cible uniquement les utilisateurs dont le statut sur site est confirmé sur la base de la détection de présence. L’activation de cette option désactive la possibilité de choisir des groupes d’utilisateurs individuels. Désactivez d’abord cette option pour ne sélectionner que certains groupes d’utilisateurs.
+
+6. Dans la section <Cmd sid='fm.musterForm.assignedAdmins.title' product='air' />, cochez la case de l’administrateur qui exécutera le Roll Call au point de rassemblement, puis cliquez sur <Cmd sid='add_btn' product='air' />.
+
+   <Image src='/img/air/bsair-adv-rollcall-add-assign-admin.png' />
+
+   :::note
+
+   * Si vous sélectionnez <Cmd sid='fm.musterForm.assignedAdmins.title' product='air' />, seuls les administrateurs sélectionnés peuvent démarrer le Roll Call. Pendant un Roll Call en cours, ils peuvent afficher et gérer uniquement les utilisateurs de leurs points de rassemblement attribués.
+
+   * Si vous n’attribuez pas <Cmd sid='fm.musterForm.assignedAdmins.title' product='air' />, les utilisateurs ayant le rôle <Cmd sid='master_role' product='air' />, <Cmd sid='admin_role' product='air' /> ou <Cmd sid='operator_role' product='air' /> peuvent démarrer le Roll Call.
+
+   * Un administrateur ne peut pas être affecté comme administrateur désigné pour plusieurs points de rassemblement en même temps.
+
+   :::
+
+7. Cliquez sur <Cmd sid="save_btn" product="air" /> pour enregistrer les paramètres du point de rassemblement.
+
+:::note
+
+**Bonnes pratiques pour les points de rassemblement**
+
+* Rendez le nom et la description du point de rassemblement clairs et faciles à comprendre. Par exemple, utilisez des noms tels que « Parking Est » ou « Hall du bâtiment principal ».
+
+* Lorsque vous ajoutez plusieurs appareils à un point de rassemblement, sélectionnez un groupe d’appareils plutôt que des appareils individuels. Les groupes d’appareils vous permettent de gérer plusieurs appareils à la fois. Pour plus d’informations sur la gestion des groupes d’appareils, consultez <DocLink docId='platform/biostar_air/manage-device-group' />.
+
+* Dans un grand campus avec plusieurs bâtiments, affectez **uniquement les utilisateurs concernés** à un point de rassemblement spécifique.
+
+* Les dispositifs de contrôle d’accès filaires prennent en charge l’authentification mobile et par carte, tandis que Airfob Tag et Airfob Patch ne prennent en charge que les identifiants mobiles.
+
+:::
+
+## Démarrer un Roll Call {/* #startingRollcallonMobile */}
+
+### Démarrer sur mobile
+
+Démarrez un appel de présence et vérifiez la présence dans l’application mobile BioStar Air.
+
+<Image src='/img/air/bsair-mobile-adv-rollcall.png' className='none' />
+
+1. Ouvrez l’application BioStar Air sur votre appareil mobile et connectez-vous.
+
+2. Appuyez sur <Cmd en="All Menu">All Menu</Cmd> → <Cmd sid="roll_call_submenu" product="air" /> en bas de l’écran.
+
+3. Appuyez sur <Cmd en='Start Roll Call'>Start Roll Call</Cmd>.
+
+4. Sélectionnez le point de rassemblement pour démarrer le Roll Call, puis appuyez sur <Cmd en='Continue'>Continue</Cmd>.
+
+   Pour exécuter le Roll Call dans tous les points de rassemblement, sélectionnez <Cmd en='Site-wide'>Site-wide</Cmd>, puis appuyez sur <Cmd en='Continue'>Continue</Cmd>.
+
+5. Sélectionnez un point de rassemblement dans la liste des Roll Calls en cours.
+
+6. Une liste de tous les utilisateurs qui doivent se rendre au point de rassemblement s’affiche.
+
+:::note
+
+**Différences selon le rôle de l’administrateur**
+
+* Les utilisateurs <Cmd sid='master_role' product='air' />, <Cmd sid='admin_role' product='air' /> et <Cmd sid='operator_role' product='air' /> peuvent afficher la liste des Roll Calls. Cela s’applique lorsqu’ils ne sont pas affectés en tant que <Cmd sid='fm.musterForm.assignedAdmins.title' product='air' /> pour le point de rassemblement. Ils démarrent de nouveaux Roll Calls dans l’ordre indiqué ci-dessus.
+
+* <Cmd sid='fm.musterForm.assignedAdmins.title' product='air' /> reçoit une notification lorsque le Roll Call démarre dans le point de rassemblement attribué. Appuyez sur la notification pour accéder directement à l’écran de progression du point de rassemblement attribué.
+
+:::
+
+### Explorer l’écran Roll Call actif {/* #activeRollCallScreen */}
+
+Au démarrage de Roll Call, le statut de progression s’affiche avec le nom du point de rassemblement.
+
+<Columns>
+<Column className='width--50'>
+
+<Image src='/img/air/bsair-mobile-rollcall-start-screen.png' className='none' />
+
+</Column>
+<Column className='padding--l20'>
+
+* En haut de l’écran, vérifiez le nombre de <Cmd en='Unaccounted Users'>Unaccounted Users</Cmd> et de <Cmd en='All Activated Users'>All Activated Users</Cmd>.
+
+   Sous l’effectif, **personnes marquées Safe**/**total de personnes** et **l’heure de début du Roll Call** s’affichent. Appuyez sur le bouton d’actualisation (<IcAirRef />) pour vérifier le dernier statut.
+
+* Modifiez la plage d’utilisateurs affichée dans la liste.
+
+  * <Cmd en='On Site'>On Site</Cmd> : Affiche uniquement les utilisateurs dont le statut de présence est On Site.
+
+  * <Cmd en='All assigned'>All assigned</Cmd> : Affiche tous les utilisateurs affectés à ce point de rassemblement, quel que soit leur statut de présence. Les utilisateurs marqués comme étant en sécurité sont placés en bas de la liste.
+
+* Utilisez la recherche pour trouver un utilisateur spécifique.
+
+* À droite de chaque utilisateur dans la liste, vérifiez le statut de présence (<Cmd sid='presence_on_site' product='air' /> / <Cmd sid='presence_off_site' product='air' />).
+
+</Column>
+</Columns>
+
+### Marquer les utilisateurs comme Safe {/* #marking-users-safe */}
+
+<Columns>
+<Column className='width--20'>
+
+<Image src='/img/air/bsair-mobile-adv-rollcall-start.png' />
+
+</Column>
+<Column className='padding--l20'>
+
+Les administrateurs ou les utilisateurs peuvent se déclarer en sécurité de la manière suivante.
+
+* Un administrateur peut appuyer longuement sur la **coche** à côté du nom d’un utilisateur dans l’application mobile pour marquer l’utilisateur comme Safe.
+
+* Les utilisateurs présentent leur badge sur un appareil au point de rassemblement assigné.
+
+</Column>
+</Columns>
+
+### Terminer le Roll Call {/* #completingRollCall */}
+
+<Columns>
+<Column className='width--20'>
+
+<Image src='/img/air/bsair-mobile-adv-rollcall-complete.png' />
+
+</Column>
+<Column className='padding--l20'>
+
+Terminez l’appel de présence lorsque l’une des conditions suivantes est remplie.
+
+* Lorsque la fenêtre de message de fin apparaît parce que le nombre d’utilisateurs <Cmd sid='presence_on_site' product='air' className='normal' />—c’est-à-dire <Cmd en='Unaccounted Users'>Unaccounted Users</Cmd>—inclus dans le périmètre du Roll Call devient 0, appuyez sur le bouton <Cmd en='Yes'>Yes</Cmd>
+
+* Lorsque l’administrateur marque manuellement tous les utilisateurs comme Safe et appuie sur le bouton <Cmd en='Finish Roll Call'>Finish Roll Call</Cmd>
+
+* 24 heures se sont écoulées
+
+</Column>
+</Columns>
+
+:::note
+
+**Périmètre de fin selon le rôle**
+
+* Le site master peut terminer les Roll Calls individuellement un par un, sélectionner plusieurs Roll Calls pour les terminer en une seule fois, ou terminer tous les Roll Calls en cours sur le site en une seule fois.
+
+* Les <Cmd sid='admin_role' product='air' className='normal' /> ou <Cmd sid='operator_role' product='air' className='normal' /> sélectionnés dans <Cmd sid='fm.musterForm.assignedAdmins.title' product='air' /> ne peuvent terminer que les Roll Calls des zones qu’ils gèrent.
+
+:::
+
+:::info
+
+Marquez manuellement comme Safe les utilisateurs dont le statut est <Cmd sid='presence_off_site' product='air' />. Par exemple, marquez à l’avance comme Safe les utilisateurs qui travaillent depuis leur domicile ce jour-là.
+
+:::
+
+## Afficher l’historique des Roll Calls {/* #viewingRollCallHistory */}
+
+Affichez l’historique des appels de présence précédents.
+
+1. Cliquez sur <Cmd sid='safety_menu' product='air' /> → <Cmd sid='roll_call_submenu' product='air' /> dans la barre latérale gauche.
+
+2. Cliquez sur l’onglet <Cmd sid="roll_call_history_tab" product="air" />.
+
+   <Image src='/img/air/bsair-adv-rollcall-history.png' />
+
+3. Cliquez sur une entrée d’appel de présence terminée pour afficher ses détails.
+
+<Image src='/img/air/bsair-adv-rollcall-history-details.png' />
+
+* Affichez la liste de tous les événements d’accès enregistrés pendant l’appel de présence.
+
+* Vérifiez si chaque utilisateur a été marqué comme étant en sécurité ou non confirmé.
+
+* Vérifiez les heures de début et de fin de l’appel de présence.

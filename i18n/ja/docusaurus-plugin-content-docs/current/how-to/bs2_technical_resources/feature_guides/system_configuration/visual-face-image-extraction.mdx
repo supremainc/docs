@@ -1,0 +1,41 @@
+# ビジュアルフェイスクレデンシャルの画像抽出の改善
+
+* **影響を受けるバージョン**: BioStar 2.9.0 以上
+
+本ドキュメントでは、BioStar 2で改善されたビジュアルフェイスクレデンシャルの画像抽出方法とアルゴリズム比較について説明します。
+
+Supremaは、お客様が向上したビジュアルフェイスの性能を体験できるよう、FaceStation F2 v2.x.xとBioStation 3に改善されたアルゴリズムを適用しました。あわせて、お客様の利便性向上のため、BioStar 2サーバー v2.9.0でビジュアルフェイスクレデンシャル用画像を抽出する方式を改善しました。
+
+## BioStar 2のビジュアルフェイスクレデンシャル画像抽出の改善
+
+### BioStar 2 v2.9.0以上：新規
+
+1. ビジュアルフェイスクレデンシャル用のユーザー写真をBioStar 2にアップロードします。
+
+2. BioStar 2のアルゴリズムに従って、ビジュアルフェイスクレデンシャルとして使用する顔の部分を抽出し、元の写真をWarped Imageとして切り出します。
+
+3. BioStar 2で切り出したWarped Imageから、デバイスがビジュアルフェイステンプレートを抽出できるか確認します。
+
+<Image src='/img/how-to/2.9.0_l1-1.png' className='none' width='1000' alone />
+
+### BioStar 2 v2.8.6 - v2.8.17：旧
+
+1. ビジュアルフェイスクレデンシャル用のユーザー写真をBioStar 2にアップロードします。
+
+2. BioStar 2のアルゴリズムに従って、ビジュアルフェイスクレデンシャルとして使用する顔の部分を抽出し、元の写真をWarped Imageとして切り出します。
+
+3. Warped ImageをFaceStation F2デバイスに転送します。
+
+4. FaceStation F2デバイスが受信したWarped Imageから、ビジュアルフェイステンプレートを抽出できるか確認します。
+
+   * そのため、以前はビジュアルフェイス用の元の写真をBioStar 2に登録できても、デバイスに転送できない場合がありました。
+
+<Image src='/img/how-to/2.9.0_l1-2.png' className='none' width='1000' alone />
+
+## ビジュアルフェイスのアルゴリズム比較表
+
+<Image src='/img/how-to/2.9.0_l1-3.png' width='600' alone />
+
+* 旧アルゴリズム(FaceStation F2 v1.x.x)と新アルゴリズム(BioStar 2.9.0以上、FaceStation F2 v2.x.x、BioStation 3)の「TEMPLATES」は相互に互換性がありません。
+
+* BioStar 2.9.0以上、FaceStation F2、BioStation 3の「WARPED IMAGES」は相互に互換性があります。

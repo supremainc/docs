@@ -1,0 +1,33 @@
+# SIP認証IDの設定方法
+
+BioStar 2.6以前では、インターホン機能の<Cmd sid='device.intercom.account' product='2' />と<Cmd sid='device.intercom.extension' product='2' />を数値のみで設定できました。
+
+<Image src='/img/how-to/2x_sc_sip_auth_id_01.png' width='800' alone />
+
+BioStar 2.6以降では、<Cmd sid='device.intercom.account' product='2' />と<Cmd sid='device.intercom.extension' product='2' />を英字、数字、特殊文字を組み合わせて最大32文字まで設定できます。
+
+A2およびFaceStation 2のインターホン機能を使用するには、SIPサーバーが必要です。
+
+SIPサーバーを設定するには、次のドキュメントを参照してください: [BioStation A2およびFaceStation 2用のSIPベースVoIPサーバー](sip-voip-server)
+
+## 認証IDでインターホンを設定する
+
+1. <Cmd sid='common.gnb.device' product='2' />の設定権限がある管理者アカウントでBioStar 2にログインしてください。
+
+2. デバイスをクリックしてデバイス設定ページを開きます。
+
+3. <Cmd sid='device.info.advanced' product='2' /> → <Cmd sid='device.intercom.title' product='2' />を開きます。
+
+4. <Cmd sid='common.use' product='2' />を選択します。
+
+5. 必要に応じてすべてのフィールドを設定します。
+
+<Image src='/img/how-to/2x_sc_sip_auth_id_02.png' width='700' alone />
+
+:::info
+
+* **ドアを開くボタン (DTMF)**は、SIPクライアントで出入口を開くためのボタンです。
+
+* <Cmd sid='device.intercom.port' product='2' />は**5060**に設定する必要があります。
+
+:::

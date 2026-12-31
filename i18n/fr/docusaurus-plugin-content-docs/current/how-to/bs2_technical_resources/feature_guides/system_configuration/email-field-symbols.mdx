@@ -1,0 +1,33 @@
+# Symboles supplémentaires autorisés (-, _) dans le champ d’adresse e-mail de l’utilisateur
+
+Jusqu’à BioStar 2.8.12, les informations utilisateur imposaient des restrictions concernant les symboles. Mettre un « tiret (`-`) » ou un « trait de soulignement (`_`) » en première position ou juste avant le signe `@` dans l’adresse e-mail était considéré comme une valeur invalide. Par conséquent, les utilisateurs ne pouvaient pas enregistrer de nouveaux utilisateurs ni mettre à jour les informations utilisateur avec de telles valeurs.
+
+Comme les politiques de messagerie varient selon les entreprises, certains clients ne pouvaient pas enregistrer des utilisateurs avec leurs informations correctes et ne pouvaient pas utiliser Suprema Mobile Access pour certains utilisateurs. Pour répondre à leurs besoins, Suprema a amélioré la politique des adresses e-mail de BioStar.
+
+1. Le « tiret » et le « trait de soulignement » peuvent être placés n’importe où avant le signe `@`.
+
+2. Le « point » ne peut pas être placé en première position ni juste avant le signe `@`.
+
+3. Aucun autre symbole spécial ne peut être utilisé dans l’adresse e-mail.
+
+:::info
+
+* Peuvent être enregistrées : `Karina@suprema.com`, `K.rina@suprema.com`, `-Karina@suprema.com`, `Karina-@suprema.com`, `_Karina@suprema.com`, `Karina_@suprema.com`
+
+* Ne peuvent pas être enregistrées : `.Karina@suprema.com`, `Karina.@suprema.com`, `Kari#na@suprema.com `
+
+:::
+
+## Différence entre BioStar 2.7.12 et 2.7.14
+
+1. Jusqu’à BioStar 2.7.12
+
+   Impossible d’enregistrer un utilisateur avec l’adresse e-mail `-laney.test@email.com` en raison de la position du tiret.
+
+   <Image src='/img/how-to/2.7.14-email_1.png' width='1000' alone />
+
+2. BioStar 2.7.14
+
+   Peut enregistrer un utilisateur avec l’adresse e-mail `-laney.test@email.com`.
+
+   <Image src='/img/how-to/2.7.14-email_2.png' width='1000' alone />

@@ -1,0 +1,45 @@
+# XPass D2 を設定する
+
+XPass D2はBioStar 2.6とともにリリースされた新しいデバイスです。
+
+XPass D2はカードを読み取るダミーリーダーで、デバイス自体ではデータ照合を行いません。
+
+このデバイスはスレーブデバイスとして、またはWiegand出力を送信するWiegandリーダーとして使用できます。
+
+このデバイスは標準の26ビットフォーマットでWiegand信号を出力し、Wiegandの設定は別ツールのDevice Managerで行います。
+
+次のドキュメントを参照してください: [Suprema Device Managerアプリの使用方法](device-manager-app)
+
+## スレーブデバイスとして追加する
+
+スレーブD2デバイスを追加するには、マスターデバイスが必要です。
+
+スレーブデバイスを検索する方法は、以下のドキュメントを参照してください。
+
+[RS485モード（マスター、基本、スレーブ）](rs485-mode)
+
+<Image src='/img/how-to/2x_sc_xpass_d2_01.png' width='300' alone />
+
+## Wiegandリーダーとしてデバイスを使用する
+
+デバイスをスレーブデバイスとして使用したことがある場合は、Wiegandリーダー（Wiegand出力の送信）として使用する前にデバイスを初期化する必要があります。
+
+1. BioStar 2クライアントでデバイス（スレーブデバイス）を削除してください。
+
+   <Image src='/img/how-to/2x_sc_xpass_d2_02.png' width='300' alone />
+
+2. デバイスから金属ブラケットを取り外してください。
+
+3. リセットボタンを押してください。
+
+   <Image src='/img/how-to/2x_sc_xpass_d2_03.png' className='none' width='400' alone />
+
+4. マスターデバイスに**Wiegandデバイス**として追加し、Wiegandリーダーとして使用してください。
+
+   <Image src='/img/how-to/2x_sc_xpass_d2_04.png' width='300' alone />
+
+:::info
+
+デバイスをスレーブデバイスとして使用しながら、同時にWiegand出力を使用することはできません。
+
+:::

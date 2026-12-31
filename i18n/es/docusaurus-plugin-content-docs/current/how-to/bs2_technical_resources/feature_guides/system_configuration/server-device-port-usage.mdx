@@ -1,0 +1,67 @@
+# Uso de puertos del servidor y del dispositivo en BioStar 2
+
+BioStar 2 usa varios puertos para establecer la comunicación de dispositivos y datos.
+
+Esta información es crucial si va a instalar los dispositivos en redes remotas con WAN o VPN.
+
+Si necesita más información sobre los modos de conexión, consulte [Modos de conexión en BioStar 2](connection-modes).
+
+El puerto del servidor de BioStar 2 es 51212 de forma predeterminada, pero se puede configurar a otro puerto desde <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />.
+
+:::info
+
+* **MariaDB** usa el puerto 3312.
+
+* El **módulo de T&A** usa los puertos 3000 y 3002.
+
+* **Nginx** usa el puerto 9000.
+
+Para consultar la lista completa del uso de puertos, consulte [Uso de puertos del servidor y del dispositivo](https://support.supremainc.com/en/support/solutions/articles/24000005909--biostar-2-server-and-device-port-usage).
+
+:::
+
+## Servidor a dispositivo
+
+En el modo servidor a dispositivo, la conexión del dispositivo se inicia desde BioStar Client y el cliente se conecta al servidor. Por eso, no puede ver el dispositivo desde otro cliente cuando ya está conectado a un cliente en particular. En este caso, el número de puerto es como se muestra a continuación.
+
+<Image src='/img/how-to/server1.jpg' width='1000' alone />
+
+Si va a instalar dispositivos en una red remota, se recomienda usar el modo dispositivo a servidor. Entonces, el dispositivo se reconectará automáticamente al servidor si pierde la conexión.
+
+Consulte las imágenes a continuación para ver qué puertos deben estar abiertos y reenviados según sea necesario en su firewall y router.
+
+## Modo de servidor a dispositivo
+
+<Image src='/img/how-to/server2.jpg' className='none' width='600' alone />
+
+## Modo de dispositivo a servidor
+
+<Image src='/img/how-to/server3.jpg' className='none' width='600' alone />
+
+## Cambiar el puerto del servidor web
+
+El puerto HTTP o HTTPS del servidor que se usa para comunicarse con el cliente se puede cambiar en BioStar Setting.
+
+BioStar Setting se incluye en la instalación de BioStar. Puede buscar la aplicación en el menú Inicio.
+
+Deberá detener los servicios para cambiar el puerto.
+
+<Image src='/img/how-to/server4.jpg' width='600' alone />
+
+## Cambiar el puerto del servidor
+
+El puerto del servidor se puede cambiar en <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' /> en el menú de BioStar 2.
+
+<Image src='/img/how-to/server1.jpg' width='1000' alone />
+
+## Cambiar el puerto del dispositivo
+
+Puede cambiar el puerto del dispositivo en el menú del dispositivo después de seleccionarlo. Se encuentra en la pestaña Red.
+
+<Image src='/img/how-to/2xfaq_server_and_device_port_use_006.png' width='1000' alone />
+
+A continuación se muestra una captura de pantalla del manual del dispositivo BioStation 2.
+
+En el caso de dispositivos con pantallas LCD, también puede configurarlo en el dispositivo.
+
+<Image src='/img/how-to/2xfaq_server_and_device_port_use_007.png' width='300' alone />

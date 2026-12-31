@@ -1,0 +1,71 @@
+---
+id: tna-rule-shift-schedule
+title: Configurer les modèles de planning
+description: Découvrez comment créer un modèle de planning basé sur les shifts que vous avez configurés.
+keywords:
+  - Template Planning
+---
+
+Découvrez comment créer un modèle de planning basé sur les <Cmd sid='tab.shift' product='2' className='normal' /> que vous avez configurés.
+
+## <Cmd sid='scheduleTemplate.addScheduleTemplate' product='2' className='bold' />
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.tna' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.scheduleTemplate' product='2' />.
+
+3. Cliquez sur <Cmd sid='scheduleTemplate.addScheduleTemplate' product='2' />.
+
+   <Image src='/img/biostarx-tna-shift-schedule.png' />
+
+4. Lorsque l’écran <Cmd sid='scheduleTemplate.addScheduleTemplate' product='2' /> s’affiche, renseignez chaque champ.
+
+:::info
+
+* Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+* Pour ajouter ensuite un horaire de travail, cliquez sur <Cmd sid='payCode.applyAndAddShift' product='2' />.
+
+* Pour enregistrer les paramètres puis ajouter un autre <Cmd sid='tab.scheduleTemplate' product='2' />, cliquez sur <Cmd sid='ta.apply_add_another' product='2' />.
+
+:::
+
+## Options du planning
+
+<Image src='/img/biostarx-tna-shift-schedule-adding.png' />
+
+* <Cmd sid='form.name' product='2' /> : Saisissez le nom du <Cmd sid='tab.scheduleTemplate' product='2' className='normal' />.
+
+* <Cmd sid='form.description' product='2' /> : Saisissez une description pour le <Cmd sid='tab.scheduleTemplate' product='2' className='normal' />.
+
+* <Cmd sid='form.type' product='2' /> : Sélectionnez <Cmd sid='scheduleTemplate.type.weekly' product='2' /> ou <Cmd sid='scheduleTemplate.type.daily' product='2' /> pour le <Cmd sid='tab.scheduleTemplate' product='2' className='normal' />.
+
+  Lorsque vous sélectionnez <Cmd sid='scheduleTemplate.type.daily' product='2' />, vous pouvez définir la période de répétition (<Cmd sid='scheduleTemplate.cycle' product='2' />).
+
+  <Image src='/img/biostarx-tna-shift-schedule-adding-daily.png' />
+
+* <Cmd sid='scheduleTemplate.weekendSetting' product='2' /> : Définissez les jours à considérer comme des week-ends.
+
+* <Cmd sid='scheduleTemplate.shift' product='2' /> : Affiche la liste des <Cmd sid='tab.shift' product='2' className='normal' /> configurés.
+
+* Planning hebdomadaire/quotidien : faites glisser-déposer les <Cmd sid='tab.shift' product='2' className='normal' /> que vous avez configurés. 
+
+  <Image src='/img/biostarx-tna-shift-schedule-adding-drag-shift.png' />
+
+  :::info
+
+  * Pour appliquer du lundi au dimanche, cliquez sur <Cmd sid='scheduleTemplate.copyAll' product='2' />.
+
+  * Pour supprimer le <Cmd sid='tab.shift' product='2' className='normal' /> appliqué, cliquez sur <IcTrash2 />.
+
+  * Si vous appliquez un <Cmd sid='tab.shift' product='2' className='normal' /> avec <Cmd sid='shift.dayStartTimeExcessTime' product='2' /> défini, vous ne pouvez pas définir le temps de dépassement du jour précédent à plus de 24 heures avant l’heure de début de journée du shift de la veille.
+
+  :::
+
+<NextStep>
+<NextItem to='tna-rule-shift-overtime'>
+
+Découvrez comment ajouter des codes de temps supplémentaire aux shifts afin de créer des règles plus flexibles.
+
+</NextItem>
+</NextStep>

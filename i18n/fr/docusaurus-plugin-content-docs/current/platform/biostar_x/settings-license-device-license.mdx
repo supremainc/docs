@@ -1,0 +1,139 @@
+---
+id: settings-license-device-license
+title: Licence de l'appareil
+description: L’activation d’une licence d’appareil délivrée par Suprema vous permet d’utiliser des fonctionnalités spécifiques incluses dans la licence.
+keywords:
+  - Licence
+---
+
+Activez la <Cmd sid="setting.server.license.device" product='2' /> délivrée par Suprema pour utiliser les fonctionnalités spécifiques incluses dans la licence.
+
+<Cmd sid="setting.server.license.device" product='2' /> vous permet d’activer une licence d’appareil à l’aide de **BioStar X** et d’une clé USB.
+
+:::info
+
+import DocumentA from '../../common/_device-license-info.mdx'
+
+<DocumentA />
+
+* Pour vérifier les codes d’erreur de licence, consultez [le lien suivant](https://reprisesoftware.com/docs/isv/appendix/appendix-b-rlm-status-values.html).
+
+:::
+
+## Avant de commencer {/* #before-start */}
+
+Avant d’activer la licence d’appareil, vérifiez les éléments suivants.
+
+* Préparez un fichier de licence d’appareil valide. Contactez le revendeur pour obtenir le fichier de licence d’appareil.
+
+* Assurez-vous que l’appareil cible est enregistré dans **BioStar X**. Pour plus d’informations sur l’ajout d’appareils, consultez <DocLink docId='platform/biostar_x/settings-adding-devices' />.
+
+## Appliquer une licence d’appareil {/* #apply-device-license */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.license.root' /> → <Cmd sid="setting.server.license.device" product='2' />.
+
+3. Cliquez sur <Cmd sid="user.list.csvImport.browse" product='2' />.
+
+   <Image src='/img/biostarx-settings-license-device-license.png' className='none' />
+
+4. Récupérez le fichier de licence d’appareil à l’emplacement où il est enregistré.
+
+5. Les informations relatives à la licence chargée s’affichent dans les champs <Cmd sid="setting.server.license.name" product='2' />, <Cmd sid="setting.server.license.device.count" product='2' /> et <Cmd sid="setting.server.license.device.list" product='2' />.
+
+   <Image src='/img/biostarx-settings-license-device-license-loaded.png' />
+
+6. Vérifiez <Cmd sid="setting.server.license.device.list" product='2' />, puis cliquez sur <Cmd sid="setting.server.license.button.activate" product='2' /> pour activer la licence d’appareil.
+
+:::info
+
+Si l’activation de la licence échoue, un message d’erreur s’affiche. Réessayez d’activer la licence.
+
+:::
+
+## Informations sur la licence d’appareil {/* #device-license-info */}
+
+Lorsque vous chargez un fichier de licence d’appareil, les informations suivantes s’affichent.
+
+* <Cmd sid="setting.server.license.name" product='2' /> : Affiche le type de licence inclus dans le fichier de licence d’appareil.
+
+  * **Caméra QR**
+
+    :::note
+
+    Les appareils prenant en charge **Camera QR** sont les suivants.
+
+    * BioStation 3 Max firmware v1.0.0 ou version ultérieure
+
+    * XPass Q2 firmware v1.0.0 ou version ultérieure
+
+    * Micrologiciel X-Station 2 (XS2-ODPB, XS2-OAPB, XS2-DPB, XS2-APB) v1.2.0 ou ultérieur
+
+    * Micrologiciel X-Station 2 (XS2-QDPB, XS2-QAPB) v1.4.1 ou ultérieur
+
+    * Micrologiciel BioStation 3 v1.1.0 ou ultérieur
+
+    :::
+
+  * <Cmd sid='device.info.multiFaceAuth.label' product='2' className='bold' />
+
+    :::note
+
+    Les appareils suivants peuvent utiliser la licence <Cmd sid='device.info.multiFaceAuth.label' product='2' className='bold' />.
+
+    * Micrologiciel BioStation 3 v1.5.0 ou ultérieur
+
+    Pour définir l’option <Cmd sid='device.info.multiFaceAuth.label' product='2' /> sur les appareils dont cette licence est activée, voir <DocLink docId='platform/biostar_x/settings-device-details-auth#faceDetectionSettings' />.
+
+    :::
+
+  * **Wireless Door Lock**
+
+    :::note
+
+    * Les antennes OSDP et les serrures de porte sans fil prises en charge sont les suivantes.
+
+      * Antenne OSDP U&Z : CX8936
+
+      * Serrure de porte sans fil U&Z : CX217x (poignée), CX212x (pommeau)
+
+    * Vous pouvez obtenir des licences de périphérique pour jusqu’à 12 périphériques, selon le nombre de serrures de porte sans fil que vous connectez.
+
+    * Le nombre maximal de serrures de porte sans fil pouvant être connectées avec une licence d’appareil est de 12. Même si vous activez plusieurs licences d’appareil, vous ne pouvez pas dépasser 12 appareils.
+
+    :::
+
+* <Cmd sid="setting.server.license.device.count" product='2' /> : Affiche le nombre d’appareils inclus dans le fichier de licence d’appareil.
+
+* <Cmd sid="setting.server.license.device.licenseCount" product='2' /> : Affiche le nombre de serrures de porte sans fil qu’une licence d’appareil peut activer.
+
+* <Cmd sid="setting.server.license.device.list" product='2' /> : Affiche des informations détaillées sur les appareils inclus dans le fichier de licence d’appareil.
+
+  * <Cmd sid="setting.server.license.device.id" product='2' /> : Affiche l’ID unique de l’appareil.
+
+  * <Cmd sid="setting.server.license.device.name" product='2' /> : Affiche le nom de l’appareil.
+
+  * <Cmd sid="setting.server.license.device.product" product='2' /> : Affiche le nom du modèle de l’appareil.
+
+  * <Cmd sid="setting.server.license.device.status" product='2' /> : Affiche l’état actuel de l’appareil. Vous pouvez activer une licence uniquement sur les appareils à l’état <Cmd sid="setting.server.license.device.list.normal" product='2' />.
+
+    * <Cmd sid="setting.server.license.device.list.normal" product='2' />, <Cmd sid="setting.server.license.device.list.disconnected" product='2' />, <Cmd sid="setting.server.license.device.list.notSupported" product='2' />, <Cmd sid="setting.server.license.device.list.unregistered" product='2' />
+
+    :::note
+
+    <Cmd sid='setting.server.license.device.status' product='2' /> affiche <Cmd sid='setting.server.license.device.list.notSupported' product='2' /> si le modèle de l’appareil ne prend pas en charge la fonctionnalité de licence ou si la version du firmware est trop ancienne. Vérifiez les modèles et les versions de firmware pris en charge pour cette fonctionnalité.
+
+    :::
+
+  * <Cmd sid="setting.server.license.status" product='2' /> : Indique si la licence est activée. Vous pouvez activer une licence uniquement sur les appareils à l’état <Cmd sid="setting.server.license.device.list.notActivated" product='2' />.
+
+    * <Cmd sid="setting.server.license.device.list.notActivated" product='2' />, <Cmd sid="setting.server.license.device.list.activated" product='2' />, <Cmd sid="setting.server.license.device.list.na" product='2' />
+
+  * <Cmd sid="setting.server.license.device.activatedCount" product='2' /> : Affiche l’état de connexion des serrures de porte sans fil.
+
+:::info
+
+* Les valeurs de <Cmd sid="setting.server.license.device.licenseCount" product='2' /> et <Cmd sid="setting.server.license.device.activatedCount" product='2' /> s’affichent uniquement lorsqu’une licence d’appareil pour serrures de porte sans fil est chargée.
+
+:::

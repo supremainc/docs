@@ -1,0 +1,37 @@
+# Paramètres de mise en page de la carte à puce améliorés
+
+* **Version concernée** : BioStar 2.9.4 ou version ultérieure
+
+Avec la nouvelle fonctionnalité de mise en page <Cmd sid='common.customSmartCard' product='2' /> ajoutée dans BioStar 2 Version 2.9.4, quelques modifications et améliorations ont également été apportées à la mise en page <Cmd sid='common.smartCard' product='2' />.
+
+Les paramètres de mise en page de la carte à puce pour BioStar 2 Version 2.9.3 et les versions antérieures n’affichaient pas séparément (ne marquaient pas) le champ requis pour la mise en page de la carte à puce.
+
+Avec BioStar 2 Version 2.9.4, la mise en page des paramètres de carte à puce affiche les champs requis (obligatoires).
+
+**\[Avant\] BioStar 2 Version 2.9.3 et versions antérieures**
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_1.png' width='1000' alone />
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_2.png' width='1000' alone />
+
+**\[Actuel\] BioStar 2 Version 2.9.4**
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_3.png' width='1000' alone />
+
+Affichez les champs obligatoires (requis) avec un marquage rouge à l’avant, comme illustré dans l’image ci-dessus, pour la mise en page de la carte à puce lorsqu’une carte de type MIFARE et iCLASS est requise : Name of the smart card, Start Block Index, Template Count et Template size.
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_4.png' width='1000' alone />
+
+Lorsque la carte DESFire Advanced est activée, File Read Access Key, File Read Access Key Index, App ID, File ID, Encryption Type, Template Count et Template Size sont les champs obligatoires (requis).
+
+:::info
+
+Lorsque les valeurs de File Read Access Key Index et File Write Access Key Index sont identiques, le champ de données File Write Access Key est grisé et affiche un message indiquant : <Cmd sid='validate.sameAsFileReadIndex' product='2' />.
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_5.png' width='1000' alone />
+
+:::
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_6.png' width='1000' alone />
+
+Pour la mise en page de la carte à puce iCLASS Seos, ADF Address Value, Template Count et Template Size sont des valeurs obligatoires (requises).

@@ -1,0 +1,77 @@
+# Cómo leer la tarjeta estándar FeliCa codificada mediante el diseño de tarjeta inteligente personalizado
+
+* **Versión afectada**: BioStar 2 v2.9.6 o superior
+
+* **Productos y versiones afectados**: BioStation 3 v1.3.0 o superior
+
+En la v2.9.6, Suprema agregó el estándar FeliCa a la función de tarjeta inteligente personalizada, una función que se introdujo por primera vez en BioStar 2 v2.9.4. Así, a partir de la v2.9.6, puede inscribir y usar en BioStar 2 la tarjeta estándar FeliCa emitida por un sistema de terceros con algunos dispositivos de Suprema.
+
+Sobre la función de tarjeta inteligente personalizada, consulte el siguiente artículo: [Cómo configurar el diseño de tarjeta inteligente personalizado](custom-smart-card-layout)
+
+## Fondo
+
+La función de tarjeta inteligente personalizada existente solo admite MIFARE y DESFire. Para satisfacer las solicitudes de los clientes, Suprema actualizó la función en la v2.9.6 al agregar el estándar FeliCa.
+
+## Conceptos básicos
+
+La función de tarjeta inteligente personalizada permite que BioStar 2 y algunos dispositivos de Suprema lean la tarjeta inteligente emitida por un sistema de terceros. En resumen, significa que la tarjeta inteligente emitida por un sistema de terceros puede inscribirse y usarse en BioStar 2.
+
+La actualización de la función de tarjeta inteligente personalizada en la v2.9.6 permite no solo usar tarjetas MIFARE/DESFire en BioStar 2, sino también inscribir una tarjeta inteligente estándar FeliCa y usarla con algunos dispositivos de Suprema.
+
+<Image src='/img/how-to/1f.png' width='1000' alone />
+
+:::info
+
+Tenga en cuenta que esto NO significa que pueda emitir y usar en BioStar 2 una tarjeta inteligente del estándar FeliCa mediante esta nueva función añadida. 
+
+:::
+
+## Procedimiento de ejecución
+
+### Agregue el diseño para usar la tarjeta inteligente estándar FeliCa
+
+1. Vaya a <Cmd sid='common.permission.module.setting' product='2' /> y haga clic en <Cmd sid='setting.cardFormat' product='2' />.
+
+   <Image src='/img/how-to/2f.png' width='900' alone />
+
+2. Haga clic en <Cmd sid='common.smartCard' product='2' /> y <Cmd sid='button.func.addSmartCard' product='2' />.
+
+   <Image src='/img/how-to/3f.png' width='900' alone />
+
+3. Seleccione la opción <Cmd sid='common.customSmartCard' product='2' /> en <Cmd sid='setting.cardFormat.smartCardType' product='2' /> y luego seleccione FeliCa entre los 3 tipos de tarjeta. Luego, ingrese la información de la tarjeta, como <Cmd sid='setting.cardFormat.systemCode' product='2' />, <Cmd sid='setting.cardFormat.serviceCode' product='2' /> y <Cmd sid='setting.cardFormat.idField' product='2' />. Después de eso, haga clic en <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/4f.png' width='1000' alone />
+
+### Aplique el diseño del Paso 1 al dispositivo
+
+1. Vaya a <Cmd sid='common.gnb.device' product='2' /> y seleccione el dispositivo que se utilizará.
+
+   <Image src='/img/how-to/5f.png' width='700' alone />
+
+2. Vaya a <Cmd sid='user.cardType' product='2' /> y habilite la opción <Cmd sid='common.customSmartCard' product='2' />. Además, marque la casilla de FeliCa Standard en FeliCa y seleccione una de las plantillas generadas en <Cmd sid='device.batch.customSmartCardLayout' product='2' />.
+
+   Siga los procedimientos en la imagen de abajo en orden.
+
+   <Image src='/img/how-to/6f.png' width='1000' alone />
+
+### Inscriba la tarjeta inteligente estándar FeliCa en el dispositivo
+
+1. Vaya a <Cmd sid='common.gnb.user' product='2' /> y seleccione un usuario.
+
+   <Image src='/img/how-to/7f.png' width='700' alone />
+
+2. Seleccione la opción <Cmd sid='common.card' product='2' /> en Credential.
+
+   <Image src='/img/how-to/8f.png' width='900' alone />
+
+3. En la ventana emergente que aparece, seleccione una <Cmd sid='common.smartCard' product='2' /> en <Cmd sid='user.cardType' product='2' /> y el dispositivo que se usará en <Cmd sid='common.device' product='2' />. Y luego, seleccione <Cmd sid='common.customSmartCard' product='2' /> en <Cmd sid='setting.cardFormat.smartCardType' product='2' />. Luego, registre la tarjeta estándar FeliCa que se usará seleccionando una de las 3 opciones en <Cmd sid='common.registrationOption' product='2' />.
+
+   :::info
+
+   Si es la primera vez que registra la tarjeta estándar FeliCa como tipo de tarjeta inteligente, debe seleccionar <Cmd sid='common.registerByCardReader' product='2' /> o <Cmd sid='common.enterManually' product='2' />.
+
+   :::
+
+   Siga los procedimientos en la imagen de abajo en orden.
+
+   <Image src='/img/how-to/9f.png' width='1000' alone />

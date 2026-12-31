@@ -1,0 +1,22 @@
+[
+  {
+    "question": "Vérifier la prise en charge du profil ONVIF G",
+    "answer": "Vérifiez si la caméra prend en charge le profil ONVIF G en recherchant le nom du modèle sur la <a href='https://www.onvif.org' target='_blank'>page des produits conformes d’ONVIF</a>. Le profil ONVIF G est requis pour la lecture des vidéos enregistrées."
+  },
+  {
+    "question": "Tester la lecture vidéo dans les paramètres de la caméra",
+    "answer": "<ul><li>Connectez-vous aux paramètres de la caméra via son interface web.</li><li>Assurez-vous de pouvoir afficher le flux vidéo en direct et les vidéos enregistrées.</li><li>Notez que certaines caméras peuvent limiter la lecture simultanée des vidéos enregistrées à la fois dans le portail et dans le menu des paramètres. Si la lecture fonctionne dans les paramètres de la caméra mais pas dans BioStar Air, essayez de fermer l’interface des paramètres et de tester à nouveau.</li></ul>"
+  },
+  {
+    "question": "Vérifier la compatibilité du codec vidéo",
+    "answer": "Assurez-vous que la vidéo enregistrée utilise le codec <b>H.264</b>, car BioStar Air ne prend pas en charge le <b>H.265</b>."
+  },
+  {
+    "question": "Formater la carte SD si le codec a été modifié",
+    "answer": "Si le codec vidéo a été modifié à un moment donné, les enregistrements existants peuvent ne pas être lus correctement. Il peut être nécessaire de formater la carte SD pour que les nouveaux paramètres prennent effet. Il a été confirmé que cette solution résout les problèmes de lecture sur certains modèles de caméra."
+  },
+  {
+    "question": "Consulter la liste des produits conformes d’ONVIF",
+    "answer": "Si vous n’êtes pas sûr que votre caméra respecte les normes ONVIF, consultez le <a href='https://www.onvif.org' target='_blank'>site web d’ONVIF</a> pour vérifier la compatibilité."
+  }
+]

@@ -1,0 +1,71 @@
+# Cómo agregar dispositivos
+
+BioStar 2 admite dos modos de conexión, como se muestra en la siguiente imagen. Consulte el contenido del curso fundamental para obtener más información.
+
+<Image src='/img/how-to/direction.png' className='none' width='1000' alone />
+
+## Agregar dispositivos al servidor de BioStar 2
+
+1. Vaya a <Cmd sid='common.device' product='2' /> y haga clic en <Cmd sid='device.searchDevice' product='2' />.
+
+   <Image src='/img/how-to/12.png' width='1000' alone />
+
+2. Seleccione los dispositivos que desea agregar a su servidor.
+
+   BioStar 2 tiene dos modos de comunicación: <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' /> y <Cmd sid='common.server' product='2' /> → <Cmd sid='common.device' product='2' />.
+
+   No hay diferencia funcional entre ambos. Sin embargo, la dirección <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' /> puede evitar que la conexión del dispositivo se cambie o se desconecte del servidor designado.
+
+   <Image src='/img/how-to/14.png' width='1000' alone />
+
+   Si desea cambiar la dirección IP del dispositivo o sus modos de comunicación a <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' />, haga clic en <Cmd sid='button.setIp' product='2' /> en lugar del botón <Cmd sid='common.add' product='2' />.
+
+   <Image src='/img/how-to/15.png' width='1000' alone />
+
+3. Configure la dirección IP del servidor y haga clic en <Cmd sid='button.apply' product='2' />. Luego, el dispositivo intentará establecer una conexión automáticamente.
+
+   <Image src='/img/how-to/16.png' width='600' alone />
+
+4. Con la dirección <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' />, el dispositivo se mostrará en la lista <Cmd sid='menu.device.waitingDevice' product='2' />. Actualice el navegador para comprobar la conexión. Una vez que encuentre el dispositivo, puede confirmarlo y agregarlo al servidor haciendo clic con el botón derecho en el árbol de dispositivos y luego en el botón <Cmd sid='device.menu.addWaitingDevice' product='2' />.
+
+   <Image src='/img/how-to/17.png' width='700' alone />
+
+   <Image src='/img/how-to/18.png' width='1000' alone />
+
+## Agregar dispositivos esclavos conectados mediante la interfaz RS-485
+
+1. Verifique la conexión física del dispositivo y cambie la configuración del dispositivo para establecerlo como dispositivo maestro.
+
+   <Image src='/img/how-to/19.png' width='600' alone />
+
+   :::info
+
+   * <Cmd sid='device.rs485.master' product='2' />: Tomar decisiones lógicas y controlar la zona local.
+
+   * <Cmd sid='device.rs485.slave' product='2' />: Actuar como un lector ficticio para enviar la entrada de credenciales al dispositivo maestro.
+
+   * **decisiones lógicas**: El dispositivo maestro compara la información biométrica del usuario y la información del usuario recibida del dispositivo esclavo, abre la puerta según el resultado y entrega el resultado al dispositivo esclavo. También controla la zona local.
+
+   :::
+
+2. Cambie el dispositivo a **Modo esclavo** para que el dispositivo maestro pueda buscarlo. Conéctese al dispositivo maestro mediante un cable RS-485, verifique la conexión del cableado físico y vaya a BioStar 2 y a la pestaña <Cmd sid='common.gnb.device' product='2' />, haga clic con el botón derecho en el árbol de dispositivos y luego haga clic en <Cmd sid='device.menu.searchSlaveDevice' product='2' />.
+
+   <Image src='/img/how-to/20.png' width='1000' alone />
+
+   <Image src='/img/how-to/22.png' width='1000' alone />
+
+3. Verifique el resultado de la búsqueda y haga clic en el botón <Cmd sid='common.add' product='2' />.
+
+   Se pueden conectar hasta 31 dispositivos esclavos en cadena tipo daisy chain y, del total, se pueden conectar hasta 8 dispositivos de huella digital.
+
+   Sin embargo, si es necesario realizar múltiples coincidencias de huellas digitales con varios dispositivos al mismo tiempo, se recomienda usar un número limitado de dispositivos esclavos de huellas digitales para obtener un rendimiento de coincidencia óptimo.
+
+   <Image src='/img/how-to/23.png' width='500' alone />
+
+   <Image src='/img/how-to/25.png' width='1000' alone />
+
+## Demostración en video
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/devices.mp4" type="video/mp4" />
+</video>

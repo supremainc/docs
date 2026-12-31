@@ -1,0 +1,74 @@
+---
+id: tna-rule-shift-overtime
+title: Configurer les règles
+description: Découvrez comment ajouter une règle utile lorsque vous n’ajoutez pas de time codes d’heures supplémentaires à un quart de travail.
+keywords:
+  - Règle
+  - Heures Supplémentaires
+---
+
+Cela est utile lorsque vous n’ajoutez pas de time codes d’heures supplémentaires dans <Cmd sid='tab.shift' product='2' className='normal' />. Les heures supplémentaires définies dans <Cmd sid='tab.shift' product='2' className='normal' /> ont des heures de début et de fin, mais <Cmd sid='rule.rule' product='2' className='normal' /> calcule le temps total au-delà des heures normales de travail. <Cmd sid='rule.rule' product='2' className='normal' /> est utile pour gérer le total des heures supplémentaires quotidiennement, hebdomadairement ou mensuellement. Lorsque vous définissez <Cmd sid='rule.rule' product='2' className='normal' />, elle s’applique à la place des time codes d’heures supplémentaires ajoutés dans <Cmd sid='tab.shift' product='2' className='normal' />.
+
+## <Cmd sid='rule.addRule' product='2' className='bold' />
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.tna' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='tab.shift' product='2' /> → <Cmd sid='rule.rule' product='2' />.
+
+3. Cliquez sur <Cmd sid='rule.addRule' product='2' />.
+
+   <Image src='/img/biostarx-tna-shift-overtime.png' />
+
+4. Lorsque l’écran <Cmd sid='rule.addRule' product='2' /> s’affiche, renseignez chaque champ.
+
+:::info
+
+* Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+* Pour ajouter ensuite un horaire de travail, cliquez sur <Cmd sid='payCode.applyAndAddShift' product='2' />.
+
+* Pour ajouter une autre <Cmd sid='rule.rule' product='2' /> après avoir enregistré les paramètres, cliquez sur <Cmd sid='ta.apply_add_another' product='2' />.
+
+:::
+
+## Options du planning
+
+Définissez <Cmd sid='rule.rule' product='2' className='normal' />. Vous pouvez configurer des règles d’heures supplémentaires pour qu’elles s’appliquent quotidiennement, hebdomadairement ou mensuellement.
+
+<Image src='/img/biostarx-tna-shift-overtime-adding.png' />
+
+* <Cmd sid='form.name' product='2' />: Saisissez le nom de <Cmd sid='rule.rule' product='2' className='normal' />.
+
+* <Cmd sid='form.description' product='2' />: Saisissez une description pour <Cmd sid='rule.rule' product='2' className='normal' />.
+
+* <Cmd sid='rule.overtime' product='2' />: Sélectionnez les règles d’heures supplémentaires à appliquer quotidiennement, hebdomadairement ou mensuellement après les heures normales de travail. Une règle d’heures supplémentaires différente peut s’appliquer après une durée définie. Vous pouvez également définir une limite maximale d’heures supplémentaires afin de restreindre le nombre d’heures supplémentaires qu’un employé peut effectuer.
+
+  :::tip
+
+  Avec les paramètres suivants, lorsque les heures de travail normales vont de 8:00 a.m. à 5:00 p.m., le time code **Overtime(1.5)** s’applique à partir de 5:00 p.m. jusqu’à 11:00 p.m. Le time code **Overtime(2)** s’applique à partir de 11:00 p.m. jusqu’à 2 h 00. De plus, le maximum quotidien d’heures supplémentaires est limité à 9 heures, le système n’utilise donc que les enregistrements jusqu’à 2:00 a.m. pour calculer la paie quotidienne.
+
+  <Image src='/img/biostarx-tna-shift-overtime-example.png' />
+
+  :::
+
+  :::info
+
+  Le total des heures de travail n’inclut pas les pauses ni les temps de repas.
+
+  :::
+
+* <Cmd sid='rule.weekendOvertime' product='2' /> / <Cmd sid='rule.holidayOvertime' product='2' />: Définissez les règles à appliquer les week-ends ou les jours fériés.
+
+  * <Cmd sid='payCode.payCode' product='2' />: Sélectionnez <Cmd sid='tab.payCode' product='2' className='normal' /> à appliquer.
+
+  * <Cmd sid='shift.dayStartTime' product='2' />: Définissez l’heure de début du travail.
+
+  * <Cmd sid='rule.firstInLastOut' product='2' />: Enregistre la première fois qu’un utilisateur s’authentifie comme heure de pointage d’entrée et la dernière fois qu’il s’authentifie comme heure de pointage de sortie.
+
+<NextStep>
+<NextItem to='tna-rule-schedule'>
+
+Découvrez comment configurer un horaire de travail en définissant la période, les utilisateurs, les règles et les calendriers de congés.
+
+</NextItem>
+</NextStep>

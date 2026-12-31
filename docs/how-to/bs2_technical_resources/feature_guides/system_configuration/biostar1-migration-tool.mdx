@@ -1,0 +1,53 @@
+# BioStar 1.x에서 BioStar 2.x로 마이그레이션 도구
+
+:::caution
+
+BioStar 1은 판매, 버그 수정, 기술 지원이 모두 종료되었습니다. 아직 BioStar 1을 사용하고 있다면 BioStar 2로 전환하세요. BioStar 1.x to BioStar 2.x Migration Tool을 사용하여 사용자 데이터와 로그를 이전할 수 있습니다.
+
+* [판매 종료 안내](https://www.supremainc.com/en/hardware/eol_notice-detail.asp?iBOARD_CONT_NO=7915&iPage=1&)
+
+* [버그 수정 종료 안내](https://support.supremainc.com/en/support/solutions/articles/24000038939-biostar-1-x-support-discontinuance-notice)
+
+* [기술 지원 종료 안내](https://support.supremainc.com/en/support/solutions/articles/24000064776--announcement-suprema-plans-to-terminate-biostar-1-x-technical-support-on-july-1st-2021-)
+
+:::
+
+BioStar 2는 버전 2.7.6부터 BioStar 1.x to BioStar 2.x Migration Tool을 제공합니다.
+
+<Image src='/img/how-to/migrationtool_top_01.png' className='none' width='1000' alone />
+
+BioStar 1 데이터베이스에 저장된 사용자 정보와 로그를 BioStar 2로 쉽게 옮겨 그대로 사용할 수 있습니다. 기존에 BioStar 1 시스템을 사용하다가 내외부 출입을 더 효과적으로 통제하고 직원 근태를 관리하기 위해 BioStar 2를 선택했다면 BioStar 1.x to BioStar 2.x Migration Tool을 사용해 사용자 데이터를 옮기세요.
+
+:::info
+
+1. BioStar 1.x to BioStar 2.x Migration Tool은 BioStar 2를 처음 설치할 때 한 번만 사용하세요. BioStar 1.x to BioStar 2.x Migration Tool은 BioStar 1과 BioStar 2 간의 자유로운 데이터 호환을 위한 도구가 아니라, 기존에 BioStar 1을 사용하던 조직이 BioStar 2를 도입할 때 기존 사용자 데이터를 편리하게 옮길 수 있도록 돕는 도구입니다. BioStar 2에 이미 사용자 데이터가 생성된 상태에서 이 도구로 마이그레이션하면 BioStar 2에 저장된 기존 사용자가 사용자 1을 제외하고 모두 삭제됩니다.
+
+1. BioStar 1.x to BioStar 2.x Migration Tool을 실행하기 전에 운영 환경을 확인하세요.
+
+   * BioStar 1과 BioStar 2가 모두 설치된 관리자 PC에서 직접 마이그레이션을 진행하세요.
+
+   * BioStar 2 서버가 실행 중인 상태에서 마이그레이션을 진행하세요.
+
+   * BioStar 1 데이터베이스에 접근할 수 있는 환경에서 마이그레이션을 진행하세요.
+
+:::
+
+BioStar 1.x to BioStar 2.x Migration Tool은 버전 2.7.6 이상의 BioStar 2 설치 패키지에 포함되어 있습니다.
+
+:::info
+
+설치 패키지에는 BioStar 1.x to BioStar 2.x Migration Tool 퀵 가이드의 한국어판과 영어판이 포함되어 있습니다. BioStar 1.x to BioStar 2.x Migration Tool 사용 방법에 대한 자세한 내용은 퀵 가이드를 참고하세요.
+
+:::
+
+BioStar 1.x to BioStar 2.x Migration Tool을 사용해 사용자 데이터와 로그 데이터를 마이그레이션할 수 있습니다. 사용자를 마이그레이션할 때는 사용자, 사용자 그룹, 사용자 프로필, 카드(CSN만 해당) 데이터를 옮길 수 있습니다. 로그를 마이그레이션할 때는 전체 또는 기간을 설정해 사용자 로그를 옮길 수 있습니다.
+
+데이터 전송이 완료되면 마이그레이션 결과 값이 표시된 팝업이 나타납니다.
+
+:::info
+
+* 데이터 전송 중에 마이그레이션이 중단되면 전송된 시점까지의 데이터만 저장됩니다. 마이그레이션을 다시 시도하면 사용자는 처음부터 전체 데이터를 다시 마이그레이션하고, 로그는 중단된 부분부터 이어서 마이그레이션합니다.
+
+* 사용자 마이그레이션 중에 사용자 중복이나 전송 실패가 발생하면 오류 보고서에서 사용자 ID 목록을 확인할 수 있습니다. 보고서 팝업에서 오류 보고서를 클릭하면 migrationResult.txt 파일이 생성됩니다. migrationResult.txt 파일은 `C:\Program Files\BioStar 2(x64)\biostar-migration`에서 찾을 수 있습니다.
+
+:::

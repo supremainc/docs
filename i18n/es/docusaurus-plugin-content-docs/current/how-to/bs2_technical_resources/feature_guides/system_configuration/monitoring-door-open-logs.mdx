@@ -1,0 +1,55 @@
+# Registros mejorados de apertura de puerta
+
+* **Versión afectada**: BioStar 2.9.0 o superior
+
+* **Productos y versiones afectadas**:
+
+  * BioStation 3 versión 1.0.0
+
+  * FaceStation F2 versión 2.1.0 (por publicarse)
+
+  * BioLite N2 versión 1.5.0
+
+En versiones anteriores de BioStar 2, los registros de apertura de puerta estaban limitados a <Cmd sid='eventType.20480' product='2' /> en el menú Supervisión, tanto en el Registro de eventos como en el Registro en tiempo real.
+
+<Image src='/img/how-to/improved_door_open_logs_1.png' width='1000' alone />
+
+## BioStar 2 versión 2.9.0
+
+**Registros de apertura de puerta recién agregados**
+
+* <Cmd sid='eventType.18944' product='2' />
+
+* <Cmd sid='eventType.19200' product='2' />
+
+* <Cmd sid='eventType.18945' product='2' />
+
+Ahora, BioStar 2 versión 2.9.0 incluye registros detallados de apertura de puerta. Los registros detallados de apertura de puerta se pueden encontrar en el menú Supervisión, tanto en el Registro de eventos como en el Registro en tiempo real. Además, estas funciones detalladas de desbloqueo de puerta se pueden agregar a Trigger & Action y al Image Log.
+
+* <Cmd sid='common.device' product='2' /> → <Cmd sid='device.info.triggerNAction' product='2' />
+
+  <Image src='/img/how-to/improved_door_open_logs_2.png' width='1000' alone />
+
+* **Registro de imágenes del dispositivo**
+
+  <Image src='/img/how-to/improved_door_open_logs_3.png' width='1000' alone />
+
+### Los registros recién agregados se pueden encontrar en el menú Supervisión, tanto en el Registro de eventos como en el Registro en tiempo real
+
+* <Cmd sid='eventType.18944' product='2' />
+
+* <Cmd sid='eventType.19200' product='2' />
+
+   Cuando el operador hace clic en el botón Abrir desde el menú Estado de la puerta de BioStar 2, el tiempo de apertura de la puerta utilizará la misma configuración que el Tiempo de apertura de puerta.
+
+   Caso de ejemplo: el operador usa el menú <Cmd sid='common.monitoring' product='2' /> → <Cmd sid='common.doorStatus' product='2' /> para desbloquear la puerta.
+
+  <Image src='/img/how-to/improved_door_open_logs_4.png' width='1000' alone />
+
+   BioStar 2 versión 2.9.0 (se muestra el nuevo registro agregado: <Cmd sid='eventType.24068' product='2' />)
+
+  <Image src='/img/how-to/improved_door_open_logs_5.png' width='600' alone />
+
+* <Cmd sid='eventType.18945' product='2' />
+
+   Caso para el botón de salida que NO activa el relé.

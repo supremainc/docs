@@ -1,0 +1,148 @@
+# 유연 근무 조직의 근태 설정 방법
+
+유연 근무는 직원이 하루 근무를 시작하고 마치는 시간을 직접 선택하는 근무 형태입니다.
+
+:::note
+
+**직원 근무 일정 예시: B사**
+
+* <Cmd sid='shift.dayStartTime' product='2' />: 05:00
+
+* <Cmd sid='reportHeader.punchType' product='2' />: 근무 시간은 첫 번째 인증과 마지막 인증을 기준으로 계산됩니다.
+
+* <Cmd sid='timeCard.workTime' product='2' />: 하루 총 근무 시간을 기준으로 합니다. 직원은 6:00에서 10:00 사이에 언제든지 근무를 시작할 수 있습니다.
+
+* <Cmd sid='rule.overtime' product='2' />: 주 40시간 미만은 정상 근무 시급의 1배, 40시간에서 45시간 사이는 1.5배, 주 45시간 초과는 2배를 적용하며 최대 연장 근무는 60시간입니다.
+
+* **점심시간**: 근무 시간에서 1시간을 자동으로 공제합니다.
+
+* <Cmd sid='shift.breakTime' product='2' />: 직원은 휴식 시간을 기록하기 위해 IN/OUT을 인증해야 합니다.
+
+* <Cmd sid='shift.rounding' product='2' />: 모든 근무 시간을 1분 단위로 반올림
+
+:::
+
+## 직원 근무 일정 예시: B사
+
+1. <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.payCode' product='2' />으로 이동해 시간 규칙을 만드세요. 
+
+   :::info
+
+   최신 버전의 BioStar 2에서는 **Pay Code**라는 용어가 <Cmd sid='tab.payCode' product='2' />으로 변경되었습니다.
+
+   :::
+
+   이 근무 일정에 맞는 스케줄을 설계하기 전에 어떤 유형의 시간 규칙을 만들어야 하는지 확인해야 합니다. 시간 규칙은 정상 근무 관리와 연장 근무 관리에서 근무 시간 범주별로 직원의 근무 시간을 어떤 비율로 계산할지 지정하는 데 사용합니다. 시간당 가중치를 2로 설정하면 BioStar가 근무 시간을 2배로 계산하고, 3으로 설정하면 일반 근무 시간의 3배로 계산합니다.
+
+   B사의 관리자는 다음 시간 규칙을 만들어 할당해야 합니다:
+
+   | 시간 규칙 이름 | 시간 규칙 유형 | 시간당 가중치 | 색 | 옵션 |
+   | --- | --- | --- | --- | --- |
+   | Regular | 정상 근무 | 1 | 빨간색 | \- |
+   | Overtime 1.5x | 연장 근무 | 1.5 | 초록색 | \- |
+   | Overtime Double | 연장 근무 | 2 | 노란색 | \- |
+   | Sick Leave | 부재 | 1 | \- | 근무 |
+
+   <Image src='/img/how-to/flex_shift_1.png' width='1000' alone />
+
+   :::info
+
+   부재 관리에는 근무와 비근무 두 가지 옵션이 있습니다.
+
+   * 근무 부재는 직원이 근무 시간을 잃지 않고 사용할 수 있는 휴가입니다.
+
+   * 비근무 부재는 직원이 사용하면 근무 시간을 잃는 휴가입니다. 
+
+   :::
+
+1. <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.shift' product='2' />으로 이동해 일일 근무 규칙을 만드세요.
+
+   :::info
+
+   일일 근무 규칙 유형은 근무 시간이 고정인지, 직원이 근무 시작 및 종료 시간을 바꿀 수 있는지를 구분하는 데 사용합니다.
+
+   :::
+
+1. 유형을 <Cmd sid='shift.type.flexible' product='2' />로, 하루 시작 시간을 **05:00**으로 설정하고 <Cmd sid='rule.firstInLastOut' product='2' /> 옵션을 허용하세요.
+
+   <Image src='/img/how-to/flex_shift_2.png' width='400' alone />
+
+   :::info
+
+   * B사는 직원이 실제 출근 및 퇴근 시간을 더 유연하게 선택할 수 있도록 허용합니다.
+
+   * 하루 24시간 스케줄은 이 하루 시작 시간부터 반복됩니다.
+
+   * 하루의 첫 번째 이벤트와 마지막 이벤트가 <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' />과 <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' />으로 간주됩니다. 이 옵션은 근태 키가 없는 장치에 유용합니다.
+
+   * 직원은 보통 오전 6:00에서 10:00 사이에 시작해 오후 3:00에서 6:00 사이에 끝나는 8시간 근무를 합니다.
+
+   :::
+
+1. <Cmd sid='shift.options' product='2' />으로 이동해 드롭다운 목록에서 <Cmd sid='report.regular' product='2' /> 시간 규칙을 선택하세요.
+
+1. <Cmd sid='shift.punchInTimeLimit' product='2' />을 오전 10:00으로 설정하세요. <Cmd sid='shift.punchInTimeLimit' product='2' />은 직원이 예정된 근무 시간보다 늦게 출근을 등록하지 못하게 합니다.
+
+   <Image src='/img/how-to/flex_shift_3.png' width='900' alone />
+
+   :::info
+
+   * 식사 최소 시간은 1시간(60분)이며, 실제로 1시간(60분)을 모두 사용했는지와 관계없이 총 근무 시간에서 자동으로 공제됩니다.
+
+   * 직원은 휴식 시간을 기록하기 위해 IN/OUT을 인증할 수 있습니다.
+
+   :::
+
+1. <Cmd sid='shift.rounding' product='2' />으로 이동해 단위(분)를 **1**로 설정하세요.
+
+   * 시간 반올림은 근무 시간을 특정 분 단위로 반올림하는 것을 의미합니다. ½시간(30분)이나 ¼시간(15분)처럼 1시간을 균등하게 나누는 단위를 사용하는 것을 적극 권장합니다.
+
+   * 기준은 올림과 내림을 결정하는 임곗값을 지정합니다.
+
+1. <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='tab.scheduleTemplate' product='2' />으로 이동해 유형을 <Cmd sid='scheduleTemplate.type.weekly' product='2' />로 설정하세요.
+
+   * 주간 근무 규칙을 사용하면 반복되는 고정 스케줄 주기를 할당할 수 있습니다.
+
+   * <Cmd sid='scheduleTemplate.type.daily' product='2' />: 특정 일수(최대 31일) 동안의 스케줄을 할당할 때 사용합니다.
+
+1. 스케줄을 월요일로 끌어 놓고 <Cmd sid='scheduleTemplate.copyAll' product='2' /> 버튼을 클릭해 스케줄을 복사하세요. 토요일과 일요일의 스케줄은 삭제하세요.
+
+   <Image src='/img/how-to/flex_shift_4.png' width='1000' alone />
+
+1. <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='tab.shift' product='2' /> → <Cmd sid='rule.rule' product='2' />으로 이동해 새 규칙을 만드세요.
+
+1. <Cmd sid='rule.weeklyOvertime' product='2' />를 선택하고 다음과 같이 규칙을 적용하세요:
+
+   * **40**시간 이후에는 **Overtime 1.5x**를 적용합니다.
+
+   * **Overtime 1.5x**를 **5**시간 적용한 후에는 **Overtime Double**을 적용합니다.
+
+   * 최대 연장 근무는 **60**시간입니다.
+
+   * <Cmd sid='rule.overtime' product='2' />: 주 40시간 미만은 정상 근무 시급의 1배, 40시간에서 45시간 사이는 1.5배, 주 45시간 초과는 2배를 적용하며 최대 연장 근무는 60시간입니다.
+
+   <Image src='/img/how-to/flex_shift_5.png' width='700' alone />
+
+1. <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='ta.schedule' product='2' />로 이동해 새 스케줄을 만드세요.
+
+1. 드롭다운 목록에서 <Cmd sid='tab.scheduleTemplate' product='2' />을 선택하고 달력에서 스케줄 변경을 시작하고 끝낼 날짜를 클릭하세요. 스케줄은 선택한 날짜부터 적용됩니다.
+
+1. 스케줄에 직원을 할당하세요. 사용자를 개별로 또는 사용자 그룹별로 할당하세요.
+
+   <Image src='/img/how-to/flex_shift_6.png' width='1000' alone />
+
+   :::info
+
+   * 휴일은 <Cmd sid='setting.setting' product='2' /> → <Cmd sid='schedule.schedule' product='2' /> → <Cmd sid='schedule.holiday' product='2' />에서 만들어야 합니다. 여기에서 만든 모든 휴일은 근태 관리에 자동으로 동기화됩니다.
+
+   * 스케줄을 변경하거나 제거할 때까지 직원은 해당 스케줄 주기를 유지합니다.
+
+   :::
+
+1. **근태 설정**으로 이동해 근태 장치를 설정하세요.
+
+   * BioStar 2는 선택한 장치의 이벤트 로그만 동기화합니다.
+
+   * 장치의 근태 키를 설정하려면 [근태 장치 설정 방법](ta-device-settings)을 참고하세요.
+
+   <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_7.png' width='1000' alone />

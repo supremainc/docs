@@ -1,0 +1,71 @@
+# Cómo configurar una zona de interbloqueo
+
+Para proporcionar un área de interbloqueo segura, una de las puertas debe permanecer bloqueada cuando la entrada externa, como el sensor de estado de la puerta, indique que la otra puerta está abierta. Esta función suele considerarse importante en laboratorios o quirófanos donde es fundamental evitar la entrada de polvo.
+
+<Image src='/img/how-to/interlock.png' className='none' width='400' alone />
+
+* **Versión aplicable**: BioStar 2 v2.6
+
+:::note
+
+**Caso compatible:**
+
+Para la zona de interbloqueo, solo se admite la zona local.
+
+CoreStation debe ser el maestro RS485 de la zona local.
+
+* FW: v1.1.0 o superior
+
+La zona de interbloqueo es compatible con el firmware de CoreStation. Esto significa que puede usar cualquier dispositivo para la configuración de la zona de interbloqueo como dispositivo esclavo de CoreStation.
+
+Tenga en cuenta que CoreStation no admite FaceStation F2 ni BioStation 3 como dispositivos esclavos.
+
+:::
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/interlock_zone.mp4" type="video/mp4" />
+</video>
+
+1. Active la licencia BioStar 2 AC de nivel estándar o superior. Para consultas sobre licencias, comuníquese con nuestro representante de ventas.
+
+2. Verifique el menú **Zone**.
+
+3. Vaya al menú <Cmd sid='common.device' product='2' />.
+
+4. Agregue CoreStation y sus dispositivos esclavos.
+
+   <Image src='/img/how-to/interlock_device.png' width='500' alone />
+
+5. Verifique que la versión de firmware de CoreStation sea 1.1.0 o superior.
+
+6. Vaya al menú <Cmd sid='common.door' product='2' /> y cree dos puertas.
+
+7. Verifique si cada puerta está configurada para <Cmd sid='door.doorSensor' product='2' />.
+
+   <Image src='/img/how-to/interlock_door.png' width='1000' alone />
+
+8. Haga clic en **Zone**.
+
+9. Agregue una zona de interbloqueo.
+
+10. Configure la puerta de la zona de interbloqueo.
+
+    :::info
+
+    Puede seleccionar hasta 4 puertas. 
+
+    :::
+
+    <Image src='/img/how-to/interlock_door2.png' width='1000' alone />
+
+11. Si desea emitir un sonido de alerta o una señal de salida, configure una alarma de la zona de interbloqueo.
+
+    <Image src='/img/how-to/interlock_alert.png' width='900' alone />
+
+12. Para confirmar la configuración del interbloqueo, vaya a <Cmd sid='common.monitoring' product='2' />.
+
+13. Abra una de las puertas y manténgala abierta; luego intente autenticarse en la misma puerta.
+
+14. Confirme el <Cmd sid='eventType.41472' product='2' /> como se indica a continuación.
+
+    <Image src='/img/how-to/interlock_log.png' width='1000' alone />

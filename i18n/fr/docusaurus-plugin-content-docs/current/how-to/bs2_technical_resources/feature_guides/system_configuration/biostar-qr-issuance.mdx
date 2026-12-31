@@ -1,0 +1,109 @@
+# Comment délivrer un code QR BioStar 2
+
+**Produits et versions concernés**
+
+* <Cmd sid='common.device' product='2' /> : X-Station 2 v1.0.1_20210329 ou version ultérieure
+
+* **BioStar 2** : BioStar v2.8.11 ou version ultérieure
+
+À partir de BioStar 2.8.11, les codes QR et codes-barres peuvent être utilisés comme identifiants d’utilisateur BioStar 2.
+
+Les modèles X-Station 2 QR (XS2-QDPB et XS2-QAPB) peuvent lire un code QR ou un code-barres et authentifier l’utilisateur. Le serveur peut envoyer aux utilisateurs un e-mail contenant les informations relatives au code QR, et les utilisateurs peuvent télécharger des codes QR sur leur mobile ou leur PC.
+
+Les utilisateurs peuvent disposer d’un code QR BioStar 2 ou même de données de code QR/code-barres tierces et les utiliser comme identifiant utilisateur.
+
+:::caution
+
+* Ce document explique comment délivrer un code QR BioStar 2.
+
+* BioStar 2 QR est uniquement disponible avec les produits X-Station 2 QR.
+
+:::
+
+:::info
+
+Pour plus de détails sur X-Station 2, veuillez consulter [New Product Introduction: X-Station 2](https://support.supremainc.com/en/support/solutions/articles/24000068113).
+
+:::
+
+## Comment délivrer un code QR BioStar 2
+
+Vous pouvez générer des codes QR dans le système BioStar 2 et les utiliser comme identifiants utilisateur. Les étapes pour délivrer un code QR sont les suivantes.
+
+* Étape 1 : Configurez les paramètres e-mail dans BioStar 2 et activez l’option <Cmd sid='common.emailContent.qrInformation' product='2' /> pour envoyer les codes QR aux adresses e-mail des utilisateurs.
+
+* Étape 2 : Ajoutez un appareil X-Station 2 QR à BioStar 2.
+
+* Étape 3 : Accédez au menu USER et ajoutez un nouvel utilisateur, puis mettez à jour les informations BioStar 2 QR avec l’e-mail de l’utilisateur.
+
+* Étape 4 : Confirmez l’e-mail, téléchargez le code QR joint à l’e-mail ou imprimez le code QR.
+
+### Étape 1 : Configurez les paramètres e-mail dans BioStar 2 et activez l’option « QR » pour envoyer le code QR aux adresses e-mail des utilisateurs
+
+1. Navigation : <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.emailContent' product='2' /> → <Cmd sid='common.emailContent.information' product='2' />
+
+   * Le paramétrage du contenu des e-mails est uniquement destiné à Visual Face Enrollment et à QR Enrollment.
+
+2. Cliquez sur <Cmd sid='common.emailContent.smtp' product='2' />.
+
+   <Image src='/img/how-to/biostar2qr_1.png' width='800' alone />
+
+3. Reportez-vous aux paramètres SMTP utilisés par votre système de messagerie et mettez à jour correctement les informations.
+
+   * Veuillez vérifier « Security Type » et mettre à jour les informations de port conformément au type de sécurité.
+
+   * Le nom d’utilisateur et le mot de passe doivent correspondre.
+
+   <Image src='/img/how-to/biostar2qr_2.png' width='500' alone />
+
+4. Activez l’option « QR » et renseignez les autres éléments.
+
+   <Image src='/img/how-to/biostar2qr_3.png' width='1000' alone />
+
+### Étape 2 : Ajouter un appareil X-Station 2 QR à BioStar 2
+
+Les XS2-QDPB et XS2-QAPB peuvent scanner des codes QR ou des codes-barres. Veuillez vérifier le nom du produit et ajouter l’appareil à BioStar 2.8.11 ou version ultérieure.
+
+<Image src='/img/how-to/biostar2qr_4.png' width='500' alone />
+
+### Étape 3 : Accédez au menu USER et ajoutez un code QR
+
+1. Pour générer le code QR BioStar 2, accédez à USER. Ajoutez un nouvel utilisateur et ajoutez une adresse e-mail à l’utilisateur.
+
+   <Image src='/img/how-to/biostar2qr_5.png' width='1000' alone />
+
+2. Cliquez sur <Cmd sid='user.credential.barcode' product='2' /> dans Credential.
+
+   <Image src='/img/how-to/biostar2qr_6.png' width='1000' alone />
+
+3. Sélectionnez BioStar 2 QR, puis cliquez sur <Cmd sid='button.enroll' product='2' />.
+
+   * Vous pouvez sélectionner le type d’entrée : ID de carte aléatoire ou saisie manuelle de l’ID.
+
+   <Image src='/img/how-to/biostar2qr_7.png' width='500' alone />
+
+4. Cliquez sur <Cmd sid='button.apply' product='2' /> pour enregistrer les données de l’utilisateur.
+
+   * L’utilisateur reçoit alors l’e-mail de BioStar 2 et BioStar 2 synchronise les données de l’utilisateur avec les appareils connectés.
+
+5. Vérifiez le message de réussite.
+
+   <Image src='/img/how-to/biostar2qr_8.png' width='400' alone />
+
+### Étape 4 : Vérifiez votre boîte de réception. Téléchargez le code QR en pièce jointe à l’e-mail, ou imprimez le code QR
+
+L’utilisateur peut consulter ses e-mails sur mobile ou sur PC.
+
+Le code QR en pièce jointe est désormais prêt à être utilisé.
+
+<Image src='/img/how-to/biostar2qr_9.png' width='800' alone />
+
+:::info
+
+* Pour BioStar 2 QR, le mode de fonctionnement de l’appareil est identique au mode d’authentification par carte. 
+
+* Si l’utilisateur ne trouve pas le code QR dans sa boîte de réception, il peut cliquer sur <Cmd sid='user.qrCard' product='2' /> pour renvoyer l’e-mail.
+
+  <Image src='/img/how-to/biostar2qr_10.png' width='1000' alone />
+
+:::

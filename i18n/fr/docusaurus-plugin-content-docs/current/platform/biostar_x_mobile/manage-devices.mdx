@@ -1,0 +1,159 @@
+---
+id: manage-devices
+title: Gérer les appareils
+description: Vérifiez l’état des appareils dans la liste des appareils et gérez-les à distance.
+---
+
+Dans la liste des appareils, vérifiez l’état de chaque appareil et levez à distance le verrouillage des appareils verrouillés. Depuis l’écran d’accueil de l’application, appuyez sur <Cmd>DEVICE</Cmd>.
+
+<Image src='/img/mobile/bsx-mobile-app-device.png' width='500px' className='none' alone />
+
+:::info
+
+* L’application mobile ne permet pas d’ajouter ni de modifier des appareils.
+
+* Vous pouvez également y accéder via le menu latéral. Appuyez sur <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>Device</Cmd>.
+
+:::
+
+## Vérifier les informations de l’appareil
+
+<Columns>
+<Column className='width--40'>
+
+<Image src='/img/mobile/bsx-mobile-app-device-info.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+Chaque appareil de la liste des appareils comprend les informations suivantes.
+
+* Nom de l’appareil
+
+* Nom du groupe d’appareils (s’affiche sous la forme <Cmd>All Devices</Cmd> si l’appareil n’appartient à aucun groupe)
+
+* Adresse IP de l’appareil
+
+</Column>
+</Columns>
+
+## Vérifier l’état des appareils
+
+Vérifiez l’état de chaque appareil à partir des icônes d’état dans la liste des appareils.
+
+| Icône d’état | Description |
+| :-: | --- |
+| <Image src='/img/mobile/bsx-mobile-app-device-ok.png' className='none' ico alone /> | L’appareil est correctement connecté. |
+| <Image src='/img/mobile/bsx-mobile-app-device-fail.png' className='none' ico alone /> | L’appareil est éteint ou déconnecté. |
+
+:::info
+
+Faites glisser la liste des appareils vers le bas pour actualiser l’état des appareils.
+
+:::
+
+## Lever le verrouillage suite à des échecs d’authentification
+
+Si des échecs d’authentification consécutifs verrouillent un appareil, utilisez l’application mobile pour lever le verrouillage.
+
+:::info
+
+Pour plus d’informations sur le paramètre de verrouillage suite à des échecs d’authentification dans **BioStar X**, consultez <DocLink docId='platform/biostar_x/settings-device-details-auth#howToAuth' />.
+
+:::
+
+### Lever le verrouillage pour un appareil
+
+Levez le verrouillage suite à des échecs d’authentification pour les appareils dans la liste des appareils.
+
+<Image src='/img/mobile/bsx-mobile-device-auth-fail-lock.png' className='none' width='750px' alone />
+
+1. Dans la liste des appareils, recherchez les appareils portant l’étiquette <Cmd>AUTH FAILURE LOCKOUT</Cmd>.
+
+2. Appuyez sur <Cmd>RELEASE AUTH FAILURE LOCKOUT</Cmd> pour lever le verrouillage.
+
+3. Lorsque le message de confirmation s’affiche, appuyez sur <Cmd>Yes</Cmd>.
+
+4. Lorsque le message confirmant la réussite de la levée du verrouillage s’affiche, appuyez sur <Cmd>OK</Cmd>.
+
+### Lever le verrouillage pour plusieurs appareils
+
+Levez les verrouillages de plusieurs appareils portant l’étiquette <Cmd>AUTH FAILURE LOCKOUT</Cmd> en même temps.
+
+<Image src='/img/mobile/bsx-mobile-device-auth-fail-lock-multi-release.png' className='none' width='750px' alone />
+
+1. Appuyez sur <IcAppCheck title='Check box' /> en haut à droite de la liste des appareils.
+
+2. Sélectionnez au moins un appareil portant l’étiquette <Cmd>AUTH FAILURE LOCKOUT</Cmd>.
+
+3. Appuyez sur <Cmd>RELEASE</Cmd> en haut à droite.
+
+4. Lorsque le message de confirmation s’affiche, appuyez sur <Cmd>Yes</Cmd>.
+
+5. Lorsque le message confirmant la réussite de la levée du verrouillage s’affiche, appuyez sur <Cmd>OK</Cmd>.
+
+## Recherche d’appareil
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-device-search.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+Recherchez par nom d’appareil, groupe ou adresse IP.
+
+1. Appuyez sur <IcSearch title='Search' width='20px' height='20px' /> en haut de la liste des appareils.
+
+2. Saisissez un terme de recherche dans le champ de recherche. Recherchez par nom d’appareil, nom de groupe ou adresse IP.
+
+3. Après avoir saisi le terme de recherche, appuyez sur <IcSearch title='Recherche' width='20px' height='20px' />.
+
+Les appareils correspondant au terme recherché s’affichent dans les résultats.
+
+:::info
+
+* L’historique des recherches récentes s’affiche sous le champ de recherche. Appuyez sur une entrée de recherche récente pour relancer la recherche avec ce terme.
+
+* Pour fermer le champ de recherche, appuyez sur <IcClose title='Fermer' width='20px' height='20px' />.
+
+:::
+
+</Column>
+</Columns>
+
+## Filtrer la liste des appareils
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-device-filter.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+Filtrez la liste des appareils par groupe d’appareils.
+
+1. Appuyez sur <IcAppFilter title='Filter' width='20px' height='20px' /> en haut de la liste des appareils.
+
+2. Appuyez sur <Cmd>All Devices</Cmd>.
+
+3. Sélectionnez le groupe souhaité dans la liste des groupes d’appareils.
+
+   <Image src='/img/mobile/bsx-mobile-device-filter-device-group.png' width='252px' alone />
+
+4. Après avoir sélectionné un groupe d’appareils, appuyez sur <Cmd>Yes</Cmd>.
+
+5. Appuyez sur <Cmd>Apply</Cmd> pour filtrer la liste des appareils selon les critères sélectionnés.
+
+La liste affiche les appareils du groupe d’appareils sélectionné.
+
+:::info
+
+Pour réinitialiser les conditions de filtrage, appuyez sur <IcAppLogFiltered title='Filtré' width='20px' height='20px' /> → <IcAppReset title='Réinitialiser' width='20px' height='20px' /> dans le coin supérieur droit de l’écran.
+
+:::
+
+</Column>
+</Columns>

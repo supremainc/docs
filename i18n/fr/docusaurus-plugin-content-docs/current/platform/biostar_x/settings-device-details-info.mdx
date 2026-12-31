@@ -1,0 +1,100 @@
+---
+id: settings-device-details-info
+title: Configurer les informations de base
+description: Découvrez comment afficher et définir le nom et le groupe de l’appareil, le fuseau horaire, ainsi que les versions du matériel et du micrologiciel.
+keywords:
+  - Equipement
+  - Info
+---
+
+Dans la section <Cmd sid='device.info.information' product='2' />, vous pouvez définir les informations de base de l’appareil. Affiche le nom et le groupe de l’appareil, le fuseau horaire, ainsi que les versions du matériel et du micrologiciel. Vous pouvez modifier le nom et le groupe de l’appareil, ou mettre à jour le micrologiciel de l’appareil.
+
+<Image src='/img/biostarx-setting-device-edit-info.png' />
+
+Les informations de base suivantes sont définies sur l’appareil et vous ne pouvez pas les modifier.
+
+* <Cmd sid='device.info.deviceId' product='2' /> : Affiche l’identifiant de l’appareil.
+
+* <Cmd sid='device.info.deviceType' product='2' /> : Affiche le type de l’appareil.
+
+* <Cmd sid='device.info.productName' product='2' /> : Affiche le nom du modèle de l’appareil.
+
+* <Cmd sid='device.info.kernelVersion' product='2' /> : Affiche la version du [noyau](../../reference/glossary#kernel) de l’appareil.
+
+* <Cmd sid='device.info.hwVersion' product='2' /> : Affiche la version matérielle de l’appareil.
+
+:::info
+
+Si vous avez effectué des modifications, cliquez sur <Cmd sid='button.apply' product='2' />. Les modifications non enregistrées ne sont pas appliquées à l’appareil.
+
+:::
+
+## Modifier le nom de l’appareil
+
+Vous pouvez modifier le nom par défaut de l’appareil. Saisissez le nom de l’appareil dans le champ <Cmd sid='device.info.name' product='2' />. Le nom de l’appareil peut comporter jusqu’à 48 caractères. Le nom de l’appareil sert à identifier l’appareil dans la liste des appareils.
+
+## Modifier le groupe de l’appareil
+
+Vous pouvez modifier le groupe auquel appartient l’appareil. Sélectionnez le groupe d’appareils dans le champ <Cmd sid='device.info.group' product='2' />.
+
+:::info
+
+Pour plus d’informations sur la création, le renommage ou la suppression de groupes d’appareils, voir <DocLink docId='platform/biostar_x/settings-manage-device-group' />.
+
+:::
+
+## Mise à jour du micrologiciel
+
+Pour afficher la version du micrologiciel de l’appareil, consultez le champ <Cmd sid='device.info.firmwareVersion' product='2' />. Pour mettre à jour le micrologiciel, cliquez sur <Cmd sid='button.firmwareUpgrade' product='2' />.
+
+:::info
+
+Pour plus d’informations sur la mise à jour du micrologiciel de l’appareil, voir <DocLink docId='platform/biostar_x/settings-device-upgrade-firmware' />.
+
+:::
+
+## Définir la date et l’heure de l’appareil
+
+Vous pouvez définir la date et l’heure de l’appareil à l’aide des options ci-dessous. 
+
+* <Cmd sid='device.info.timeZone' product='2' />: Sélectionnez le fuseau horaire où se trouve l’appareil.
+
+* <Cmd sid='device.info.timeSync' product='2' />: Synchronisez l’heure de l’appareil avec l’heure du serveur **BioStar X**.
+
+* <Cmd sid='common.dst' product='2' />: Sélectionnez l’heure d’été à appliquer à l’appareil. Pour ajouter une nouvelle règle d’heure d’été, voir <DocLink docId='platform/biostar_x/settings-system-daylight-saving-time' />.
+
+* <Cmd sid='device.info.date' product='2' />: Définissez manuellement la date et l’heure de l’appareil. Après avoir défini la date et l’heure, cliquez sur <Cmd sid='device.info.setTime' product='2' />.
+
+  :::note
+
+  Cette fonctionnalité est disponible lorsque l’option <Cmd sid='device.info.timeSync' product='2' /> n’est pas sélectionnée.
+
+  :::
+
+* <Cmd sid='common.dateFormat' product='2' />: Sélectionnez le format de date affiché sur l’appareil.
+
+* <Cmd sid='device.info.getTime' product='2' />: Récupère l’heure définie sur l’appareil.
+
+:::caution
+
+La date et l’heure que vous définissez sont enregistrées dans le journal des événements et le journal en temps réel. Si la date et l’heure de l’appareil sont incorrectes, les journaux peuvent être enregistrés de manière incorrecte.
+
+:::
+
+## Déverrouiller l’appareil
+
+Lorsque l’appareil est verrouillé par des déclencheurs et des actions, cliquez sur <Cmd sid='device.info.unlock' product='2' /> dans le champ <Cmd sid='device.info.locked' product='2' />. L’appareil est déverrouillé.
+
+:::info
+
+Pour plus d’informations sur les conditions de déclenchement et les paramètres d’action, voir <DocLink docId='platform/biostar_x/settings-triger-and-action' />.
+
+:::
+
+## Initialiser l’appareil
+
+Pour initialiser les paramètres de l’appareil, sélectionnez l’une des fonctionnalités suivantes dans le champ <Cmd sid='device.info.factoryDefault' product='2' />.
+
+* <Cmd sid='device.info.reset' product='2' />: Initialise tous les paramètres de l’appareil.
+
+* <Cmd sid='device.info.reset.withoutNetwork' product='2' />: Conserve les paramètres réseau et initialise les autres paramètres.

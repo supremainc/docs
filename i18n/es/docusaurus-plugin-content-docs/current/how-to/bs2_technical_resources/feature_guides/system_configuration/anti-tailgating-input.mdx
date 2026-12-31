@@ -1,0 +1,49 @@
+# Anti-tailgating en puertas con señales de entrada
+
+La función anti-tailgating es compatible a partir de BioStar 2.7.8 y del firmware más reciente de los dispositivos Suprema. Para usar esta función, debe actualizar tanto BioStar 2 como el firmware de los dispositivos a las versiones que se indican a continuación o superiores.
+
+<Image src='/img/how-to/v8_6.png' className='none' width='700' alone />
+
+Cuando las versiones del servidor BioStar 2 y del firmware del dispositivo coinciden, puede configurar la función anti-tailgating en <Cmd sid='common.door' product='2' /> y <Cmd sid='common.device' product='2' />.
+
+<Image src='/img/how-to/v8_7.png' className='none' width='500' alone />
+
+## Anti-tailgating en la puerta
+
+En la página de configuración de la puerta, puede ver la función anti-tailgating como se muestra a continuación.
+
+Puede configurar la función anti-tailgating como un botón de salida o un sensor de puerta.
+
+<Image src='/img/how-to/v8_8.png' className='none' width='1000' alone />
+
+Si hay una señal de entrada y la función anti-tailgating está en 'ON', puede ver Access Denied (Anti-Tailgating) en el Event Log.
+
+:::info
+
+La función anti-tailgating es compatible cuando la entrada está activada; sin embargo, no hay un registro 'Input Detected'.
+
+:::
+
+<Image src='/img/how-to/v8_9.png' width='1000' alone />
+
+:::caution
+
+Los eventos de Alarm y Trigger & Action para puertas no son compatibles con la función anti-tailgating.
+
+:::
+
+<Image src='/img/how-to/v8_10.png' width='1000' alone />
+
+## Anti-tailgating en el dispositivo
+
+Con la versión de firmware compatible, puede configurar Trigger & Action en los dispositivos con la función anti-tailgating.
+
+* **BioStar 2** → <Cmd sid='common.device' product='2' /> → (Elija su dispositivo) → <Cmd sid='device.info.advanced' product='2' /> → <Cmd sid='device.info.triggerNAction' product='2' />
+
+  <Image src='/img/how-to/v8_11.png' width='1000' alone />
+
+   :::caution
+
+   Si intenta volver a agregar en una versión anterior de BioStar 2 un dispositivo configurado con la función anti-tailgating, debe restablecer el dispositivo a valores de fábrica.
+
+   :::

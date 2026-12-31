@@ -1,0 +1,17 @@
+# Compatibilidad con la función de respaldo automático para el archivo "setting.conf"
+
+Cuando el archivo setting.conf se corrompe, BioStar 2 Administrator no puede acceder a la página de inicio de sesión de BioStar 2.
+
+La corrupción del archivo setting.conf puede ocurrir durante un proceso de actualización o por un apagado inesperado del equipo servidor. A partir de BioStar 2.7.10, se agregó la función de respaldo automático del archivo setting.conf para evitar la corrupción del archivo **setting.conf**.
+
+El archivo de respaldo del archivo **setting.conf** se ubicará en `C:\Program Files\BioStar 2(x64)\logs`.
+
+<Image src='/img/how-to/v9_6.png' width='900' alone />
+
+Hay dos tipos de archivos de respaldo del archivo **setting.conf**.
+
+* Caso normal del proceso de respaldo → En este caso, se respalda con nombres como `setting.conf.[timestamp].c` o `setting.conf.[timestamp].s`.
+
+* Caso anormal del proceso de respaldo → En este caso, se respalda con nombres como `setting.conf.[timestamp].err`. (**setting.conf** corrupto)
+
+Si **setting.conf** se corrompe mientras se ejecuta el servidor BioStar 2, el servidor BioStar 2 restaurará automáticamente el archivo **setting.conf** a la marca de tiempo más reciente.

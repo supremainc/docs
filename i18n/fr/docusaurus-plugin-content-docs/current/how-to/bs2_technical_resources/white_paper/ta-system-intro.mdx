@@ -1,0 +1,167 @@
+# Présentation du système de gestion du temps et des présences de BioStar 2
+
+## Qu’est-ce qu’un système de gestion du temps et des présences ?
+
+Le système de gestion du temps et des présences (T&A) est un processus qui permet de suivre et de gérer les heures d’entrée et de sortie des employés, les temps de repas, les congés et les absences. Les systèmes traditionnels de gestion du temps et des présences reposaient sur un processus d’enregistrement manuel, dans lequel les employés consignaient leurs informations de temps et d’horaires sur divers supports, tels que le papier, les cartes de pointage ou des ordinateurs. Les données collectées à partir de ces enregistrements étaient ensuite traitées par les responsables, et les salaires étaient calculés sur la base de ces informations. Ce processus est considéré comme très inefficace en raison du temps important nécessaire à un responsable pour traiter ces données. De plus, ces processus souffrent d’inexactitudes et d’un manque de fiabilité dus aux erreurs de saisie, aux erreurs de calcul ou aux activités frauduleuses liées au facteur humain.
+
+La mise en place d’un système automatisé de gestion du temps et des présences résoudra les problèmes mentionnés précédemment en réduisant fortement les erreurs susceptibles de survenir aux étapes de collecte et de calcul. Le système automatisé de gestion du temps et des présences simplifie la gestion des effectifs, car les employés peuvent être regroupés facilement, et des règles de présence telles que les heures de travail, les pauses, les absences, le temps de repas, etc. peuvent être appliquées en conséquence. En outre, des rapports peuvent être générés à la demande, puisque ces données sont traitées et calculées automatiquement.
+
+<Image src='/img/how-to/ta_system.png' className='none' width='1000' alone />
+
+### J’ai 8 minutes de retard. Tu peux pointer à ma place ?
+
+La plus grande menace pour un système T&A est le « pointage de complaisance », c’est-à-dire lorsqu’une autre personne enregistre l’heure à la place du salarié concerné. Partout dans le monde, les pertes de productivité, les salaires surpayés et la fraude au pointage augmentent chaque année à cause du pointage de complaisance. Le pointage de complaisance consiste à ce qu’un collègue enregistre le temps à la place du salarié concerné ; un système de gestion du temps et des présences classique utilisant des identifiants tels que des badges, des PIN ou des mots de passe ne peut pas l’empêcher, car ces identifiants peuvent être partagés. Par exemple, supposons que Tom et John soient de bons amis au travail. John peut enregistrer une heure d’entrée pour Tom, qui arrive en retard, ou enregistrer une heure de sortie pour Tom, qui est parti plus tôt sans respecter les heures de travail réglementaires.
+
+Lorsqu’un système T&A combiné à la biométrie est utilisé, une gestion efficace devient possible, avec l’avantage d’empêcher le pointage de complaisance et de réduire davantage les coûts. En outre, il offre une sécurité supérieure à celle des badges, des FoB, des codes PIN et des mots de passe. BioStar 2, associé aux tout derniers dispositifs de reconnaissance d’empreintes digitales de Suprema, vous permet de gérer les ressources humaines d’une organisation de manière efficace et professionnelle. Vous pouvez également empêcher l’authentification au moyen d’empreintes digitales falsifiées si vous utilisez la fonctionnalité Live Finger Detection (LFD) intégrée aux tout derniers dispositifs de reconnaissance d’empreintes digitales de Suprema.
+
+## Le système de gestion du temps et des présences BioStar 2 repensé
+
+Le système de gestion du temps et des présences de BioStar 2 se compose d’éléments tels que le code horaire (anciennement code de paie), le poste, l’horaire, le modèle d’horaire et la règle des heures supplémentaires. Les fonctionnalités de fiche de temps et de rapport peuvent être utilisées pour modifier ou imprimer des enregistrements individuels de gestion du temps et des présences sous forme de rapports.
+
+Sur le plan structurel, la solution T&A de BioStar 2 et celle de BioStar 1 peuvent sembler similaires. Cependant, BioStar 2 T&A a simplifié la configuration complexe de BioStar 1 T&A et a renforcé la flexibilité des fonctions afin de permettre des configurations variées.
+
+<Image src='/img/how-to/bs2_strucrue-1.png' className='none' width='1000' alone />
+
+*Structure du système BioStar 2 T&A*
+
+### Concepts de BioStar 2 T&A
+
+#### Pay Code
+
+Le code horaire (autrefois appelé Pay Code) correspond au paramétrage du type et du coefficient de temps. 
+
+Les types de codes horaires disponibles sont la gestion des présences, la gestion des heures supplémentaires et la gestion des absences. Le coefficient de temps peut être configuré entre 0 et 10. Voici des exemples d’utilisation du type et du coefficient de temps :
+
+* **Configurer le type sur la gestion des présences et le coefficient de temps sur 1** : ce code horaire sera utilisé pour calculer le temps de travail normal. Comme le coefficient de temps a été défini sur 1, le temps de travail sera calculé comme une heure si un employé travaille une heure.
+
+* **Configurer le type sur la gestion des heures supplémentaires et le coefficient de temps sur 2** : ce code horaire sera utilisé pour calculer les heures supplémentaires. Comme le coefficient de temps a été défini sur 2, le temps de travail sera calculé comme deux heures si un employé travaille une heure.
+
+* **Configurer le type sur la gestion des absences, l’option « Worked » et le coefficient de temps sur 0,5** : ce code horaire sera utilisé pour calculer la gestion des absences dans les cas de congés, de travail hors du bureau, d’arrêts maladie, etc. Comme le coefficient de temps a été défini sur 0,5, le temps de travail sera calculé comme 0,5 heure si un employé travaille une heure.
+
+De plus, vous pouvez sélectionner des couleurs pour distinguer facilement les codes horaires. 
+
+:::info
+
+**Avantages et comparaison avec BioStar 1**
+
+Le code horaire est similaire à la catégorie de temps de BioStar 1. Dans BioStar 2, les codes horaires sont classés en trois types (présence, heures supplémentaires et absence), et ils ne disposent pas de règles d’arrondi individuelles. Le système BioStar 2 T&A gère les règles d’arrondi dans le menu Shift et, grâce à cette structure, les règles d’arrondi peuvent être facilement appliquées lors de la création de quarts de travail avec différents codes horaires. 
+
+:::
+
+#### Quart (Shift)
+
+Le quart de travail consiste à configurer les règles de travail d’une journée (24 heures). Vous pouvez configurer des détails spécifiques des règles, tels que le type de travail (fixe / flexible), l’heure de début du travail, le segment de temps du code horaire, l’arrondi (quart de travail, pointage d’entrée, pointage de sortie), la tolérance et la déduction du repas. Le code horaire doit être configuré avant de configurer le quart de travail.
+
+* **Type de travail (fixe, flexible)** : BioStar 2 prend en charge deux types de travail. Si le type de travail est configuré comme fixe, les employés doivent pointer à l’arrivée et au départ aux heures établies. Si le type de travail est configuré comme flexible, les employés sont libres de choisir leurs propres heures d’arrivée et de départ chaque jour, et ce type de travail peut être modifié en un seul clic.
+
+* <Cmd sid='shift.automaticMealDeduction' product='2' /> : Grâce à cette fonction, une conception complexe reposant sur un autre code horaire ou un autre segment de temps n’est pas nécessaire pour le temps de repas. Si l’option Automatic Meal Deduction est cochée, la configuration d’un temps de repas peut être effectuée en quelques clics.
+
+* <Cmd sid='shift.breakByPunch' product='2' /> : Vous pouvez suivre, chaque jour, comment les employés utilisent l’intégralité de leur temps de pause. Les employés doivent enregistrer, sur un terminal T&A, les événements de début et de fin de pause, et l’administrateur peut consulter cet enregistrement en un seul coup d’œil via la Time Card ou le Report.
+
+:::info
+
+**Avantages et comparaison avec BioStar 1**
+
+Le Shift est similaire au Daily Schedule de BioStar 1. Le Shift de BioStar 2 prend en charge, en plus, le Work Type (Fixed / Flexible), Automatic Meal Deduction et Break by Punch. 
+
+:::
+
+#### Template Planning
+
+Le Schedule Template correspond à la configuration de cycles de Shift répétés. Les cycles peuvent être configurés quotidiennement ou hebdomadairement. Le Shift doit être configuré au préalable pour pouvoir configurer le Schedule Template. 
+
+:::info
+
+**Avantages et comparaison avec BioStar 1**
+
+Le Schedule Template est similaire au Shift de BioStar 1. BioStar 1 obligeait les utilisateurs à acheter la licence BioStar SE pour créer des shifts quotidiens, mais le Schedule Template de BioStar 2 ne nécessite pas l’achat d’une licence supplémentaire pour cette fonctionnalité. En outre, le Shift configuré peut être facilement ajusté par glisser-déposer. 
+
+:::
+
+#### Règle
+
+La fonction Rule peut être utile pour configurer des Shifts lorsqu’aucune heure supplémentaire n’est appliquée. Normalement, il faut d’abord configurer le Time Code d’heures supplémentaires, puis configurer individuellement les segments de temps pour chaque Time Code d’heures supplémentaires afin de mettre en place les heures supplémentaires. Cependant, cette méthode ne permet pas une configuration complexe des heures supplémentaires. Les règles permettent de configurer les heures supplémentaires avec une visibilité contextuelle via le paramétrage de règles de temps, ce qui facilite la mise en œuvre de shifts complexes. Par exemple, si deux Time Codes d’heures supplémentaires A et B doivent être mis en œuvre, vous pouvez configurer un flux tel que **Après 8 heures, appliquer → heures supplémentaires A pendant 3 heures, puis appliquer les heures supplémentaires B → limiter à un maximum de 5 heures supplémentaires**.
+
+:::info
+
+**Avantages et comparaison avec BioStar 1**
+
+Rule est une nouvelle fonction ajoutée dans BioStar 2. Rule permet de mettre en œuvre facilement des règles d’heures supplémentaires et assure également une gestion aisée des heures supplémentaires le week-end et les jours fériés. 
+
+:::
+
+#### Horaire de travail
+
+La fonction Schedule permet de structurer un planning de travail en définissant le Schedule Template, la période, les jours fériés et les utilisateurs. Pour configurer un Schedule, le Time Code, le Shift et le Schedule Template doivent être configurés au préalable, et les informations utilisateur et jours fériés configurées dans le module BioStar 2 AC sont également requises. 
+
+:::info
+
+**Avantages et comparaison avec BioStar 1**
+
+Schedule est similaire à l’Individual Shift et à la Holiday Management de BioStar 1. Le Schedule de BioStar 2 dispose de la fonctionnalité Calendar view, qui permet de visualiser le Shift d’un seul coup d’œil, et il est également possible d’enregistrer un Temporary Schedule et des Leave. Un Temporary Schedule est particulièrement utile lorsqu’il s’agit d’affecter temporairement un Shift à des utilisateurs, car il remplace le planning normal pendant une période donnée. Par exemple, le Schedule Template doit être reconfiguré si un utilisateur soumis à une règle de travail fixe doit passer sur un shift flexible pendant une période spécifique, mais si un Temporary Schedule est enregistré, cela peut être configuré en quelques clics. Temporary Schedule est similaire au Shift Override Management de BioStar 1, mais cette fonction dans BioStar 1 nécessite une mise à niveau vers la version SE. 
+
+:::
+
+#### Rapports T&A
+
+Cette fonction permet d’obtenir une vue d’ensemble détaillée et de modifier les enregistrements individuels de temps et de présence. 
+
+:::info
+
+**Avantages et comparaison avec BioStar 1**
+
+La carte de pointage est similaire à certaines fonctionnalités de la fonction Rapport de BioStar 1. La carte de pointage de BioStar 2 permet d’afficher en un coup d’œil les enregistrements de temps et de présence des utilisateurs via la vue Calendrier ou la vue Liste. Elle permet également de modifier ces enregistrements et d’enregistrer des congés. Contrairement à BioStar 1, le temps peut être affiché avec le taux horaire appliqué, et le rapport est généré dans la fonction Rapport. 
+
+:::
+
+#### Rapport
+
+Cette fonction peut générer des rapports sur les événements de temps et de présence des utilisateurs, capturés par le système de gestion des temps et des présences. 
+
+:::info
+
+**Avantages et comparaison avec BioStar 1**
+
+Rapport est similaire au Rapport de BioStar 1. Cependant, le Rapport de BioStar 2 propose une plus grande variété de types de rapports que la fonction Rapport de BioStar 1. Des rapports Quotidien, Résumé quotidien, Individuel, Résumé individuel, Congés, Exceptions et Historique du journal des pointages modifiés peuvent être générés, et chaque rapport peut être exporté au format CSV. 
+
+:::
+
+## Fonctionnalités clés
+
+### Suivi de tous les problèmes de T&A
+
+Le système T&A de BioStar 2 n’est pas seulement un système de suivi des pointages d’entrée et de sortie des employés. Le travail, les pauses, les repas, les types de congés ainsi que les temps liés à la paie des employés peuvent également être suivis. De plus, les enregistrements de temps et de présence modifiés par l’administrateur peuvent être consultés en un seul coup d’œil.
+
+### Code de temps personnalisable
+
+Le code de temps (autrefois appelé code de paie), qui est l’élément central du shift, peut être créé en nombre illimité dans le système T&A de BioStar 2. Toutes les politiques de l’entreprise peuvent être prises en charge en combinant le type de code de temps, le taux horaire et l’option (Travaillé, Non travaillé).
+
+<Image src='/img/how-to/bs2_paycode_001.png' width='800' alone />
+
+<Image src='/img/how-to/bs2_rule_001.png' width='500' alone />
+
+### Règle d’heures supplémentaires intuitive
+
+Les politiques relatives aux heures supplémentaires diffèrent selon les entreprises ; l’administrateur peut donc rencontrer des difficultés lors de la configuration du shift. Une règle d’heures supplémentaires s’applique à un shift, et non à un code de temps, ce qui offre la flexibilité nécessaire pour appliquer diverses règles d’heures supplémentaires propres à l’entreprise. La règle d’heures supplémentaires peut être générée en fonction de l’écoulement du temps à l’aide du code de paie des heures supplémentaires, et des règles quotidiennes, hebdomadaires, mensuelles, de week-end et de jours fériés peuvent être configurées et gérées sans effort.
+
+<Image src='/img/how-to/bs2_shift_flexible_001.png' width='400' alone />
+
+### Prise en charge des shifts de travail flexibles
+
+Le système T&A de BioStar 2 prend en charge une configuration simple du travail flexible. Les shifts de travail flexibles peuvent être appliqués aux utilisateurs ou aux groupes d’utilisateurs en quelques clics après la configuration des codes de temps avec un type de présence.
+
+### Tout voir en un seul coup d’œil - Vue Calendrier de la carte de pointage
+
+Avec la carte de pointage du système T&A de BioStar 2, les heures de travail quotidiennes, les noms des shifts utilisés, les heures normales de travail, les exceptions, les absences et les statuts de jours fériés qui affectent le planning et le salaire des employés peuvent être consultés en un coup d’œil. Cela aide l’administrateur à gérer efficacement les employés. De plus, les enregistrements de pointage de chaque utilisateur peuvent être modifiés, et les absences peuvent être enregistrées afin de permettre un traitement simple des exceptions.
+
+<Image src='/img/how-to/bs2_timecard_001.png' width='800' alone />
+
+<Image src='/img/how-to/bs2_module_001.png' width='200' alone />
+
+### Deux modules partagent les mêmes informations de base
+
+Les fonctions de BioStar 2 peuvent être divisées entre le contrôle d’accès et la gestion des temps et des présences, respectivement gérés par les modules AC et T&A. Ces deux modules disposent de leurs propres informations de configuration, mais les informations relatives à l’utilisateur, au groupe d’utilisateurs et au périphérique peuvent être partagées avec les modules AC et T&A. En outre, les paramètres du groupe d’utilisateurs et du planning peuvent être consultés dans Time Card et s’affichent dans la même structure hiérarchique que celle configurée dans le module AC, fournissant ainsi des informations cohérentes à l’administrateur.
+
+### Fonctionnalité des périphériques selon le module
+
+Les informations de périphérique enregistrées dans BioStar 2 sont partagées et peuvent être utilisées par les modules AC et T&A. Cela peut influencer la fonctionnalité du périphérique au-delà du simple partage des informations de périphérique. Le module T&A peut désigner comme périphérique de gestion des temps et des présences un périphérique du module AC ; par conséquent, le périphérique peut exécuter différentes fonctions selon le module enregistré. Par exemple, si un périphérique est enregistré uniquement dans le module AC, il peut être utilisé comme périphérique de contrôle d’accès ; s’il est défini comme périphérique d’enregistrement des temps et des présences dans le module T&A, il peut être utilisé comme périphérique de contrôle d’accès + gestion des temps et des présences. Cette fonctionnalité par module permet à l’administrateur de gérer plus facilement le périphérique.

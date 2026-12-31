@@ -1,0 +1,304 @@
+---
+id: devices
+title: Dispositifs
+description: Décrit comment rechercher et accepter des appareils, ouvrir la page de détails de l'appareil, modifier les paramètres réseau, SSL et Wiegand, et exécuter des commandes sur l'appareil telles que le redémarrage, la resynchronisation, la mise à niveau du firmware, la réinitialisation et la suppression.
+keywords:
+  - Dispositifs
+  - Rechercher des appareils
+  - Device-to-Server
+  - Détails de l'appareil
+  - Wiegand
+  - Mise à jour logiciel
+  - Réinitialiser
+  - Supprimer
+---
+
+Utilisez **Devices** pour rechercher sur le réseau, accepter les appareils qui se connectent automatiquement, les activer, et ouvrir chaque appareil pour la configuration et la maintenance.
+
+<Image src='/img/integration/ccure/admin-guide/devices-list.png' className='none' width={800} alone />
+
+_Figure 3 — Liste des appareils_
+
+## Comment les appareils se connectent
+
+<Table>
+<Thead>
+<Row>
+<Th>Mode</Th>
+<Th>Ce qui se passe</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Serveur vers appareil**</Td>
+<Td>Device Hub recherche sur le LAN. Vous sélectionnez les appareils inactifs et vous les activez.</Td>
+</Row>
+<Row>
+<Td>**Appareil vers serveur**</Td>
+<Td>L'appareil se connecte automatiquement. Les appareils en attente apparaissent sous **Device-to-Server** jusqu'à ce que vous les acceptiez.</Td>
+</Row>
+</Tbody>
+</Table>
+
+Utilisez les onglets **All Devices** et **Device-to-Server** pour changer de vue. L'onglet Device-to-Server affiche un badge de compteur lorsque des appareils attendent d'être acceptés.
+
+## Rechercher des appareils (serveur vers appareil)
+
+La vue All Devices répertorie tous les appareils actifs (découverts sur le LAN et ceux déjà acceptés en Device-to-Server). Utilisez la recherche LAN pour découvrir les appareils sur le sous-réseau, puis activez les appareils sélectionnés.
+
+1. Ouvrez **Devices**.
+
+2. Cliquez sur **Search devices** (le bouton affiche **Scanning…** pendant la détection).
+
+3. Lorsque l'analyse se termine, les appareils nouveaux ou mis à jour apparaissent dans la liste. Les appareils nouvellement détectés sont inactifs jusqu'à ce que vous les activiez.
+
+4. Sélectionnez un ou plusieurs appareils inactifs, puis cliquez sur **Activate selected**. Le bouton peut inclure un compteur lorsque des lignes sont sélectionnées.
+
+La liste Devices ne propose pas d'action **Deactivate**. Pour mettre un appareil hors service, ouvrez-le et utilisez **Reset** ou **Delete**.
+
+:::tip
+
+Lorsque vous restez sur la page Devices, Device Hub relance périodiquement une recherche afin de détecter les appareils hors ligne qui avaient été activés précédemment.
+
+:::
+
+### Colonnes de la liste
+
+Le tableau inclut Device ID, Model, Address, Status, Capabilities, Firmware et **Sync**. La colonne Sync récapitule les utilisateurs, les cartes, les données biométriques, le nombre d’utilisateurs restants à synchroniser et les utilisateurs en échec.
+
+Si deux appareils **Server to device** partagent la même adresse IP, un badge **IP conflict** apparaît sur ces lignes. Ouvrez un appareil et modifiez **Network** afin que chaque appareil ait une adresse unique. Les appareils **Device to server** ne sont pas signalés : ils se connectent à Device Hub ; il est donc normal qu’ils partagent la même adresse IP déclarée.
+
+## Accepter les appareils en attente (device to server)
+
+1. Ouvrez **Devices** et ouvrez l’onglet **Device-to-Server**.
+
+2. Notez la bannière d’adresse **Gateway**. C’est l’adresse à laquelle les appareils doivent se connecter (port non-SSL et port SSL). La même adresse et les mêmes ports sont listés sous l’en-tête **Servers**.
+
+3. Cliquez sur **Refresh pending** pour actualiser la liste.
+
+4. Sous **Pending acceptance**, sélectionnez un ou plusieurs appareils en attente, puis cliquez sur **Accept selected**, ou cliquez sur **Accept all**.
+
+5. Les appareils acceptés quittent la liste des appareils en attente, apparaissent sous **Accepted** et deviennent actifs.
+
+La liste des appareils en attente indique si chaque appareil est **On gateway** ou **Not on gateway**. Un appareil doit s’être connecté récemment à la passerelle avant que vous puissiez l’accepter.
+
+## Ouvrir un appareil
+
+1. Dans la liste, cliquez sur l’ID ou le nom de l’appareil.
+
+2. La page des détails de l’appareil s’ouvre.
+
+<Image src='/img/integration/ccure/admin-guide/device-detail.png' className='none' width={800} alone />
+
+_Figure 4 — Détails de l’appareil. Le menu Jump to inclut Authentication, Card, Smart Card et Wiegand. BioStar Card Type (CSN / EM4100 / NFC / BLE) n’est pas un écran de Device Hub._
+
+## Détails de l’appareil
+
+Utilisez **Jump to** (ou faites défiler la page) pour passer d’une section à l’autre :
+
+<Table>
+<Thead>
+<Row>
+<Th>Libellé de raccourci</Th>
+<Th>Ce que vous pouvez faire</Th>
+</Row>
+</Thead>
+<Tbody>
+<Row>
+<Td>**Information**</Td>
+<Td>Afficher les champs d’identité. Modifiez **Name** et enregistrez. Sur les appareils RGB (Face + Extended Auth), activez/désactivez **Face extractor** pour autoriser l’extraction photo → modèle facial. Si ce champ est absent de la base de données, il affiche **On** jusqu’à ce que vous enregistriez. **Auth / Card / Wiegand configured** affichent **Per-device** lorsque cet appareil a sa propre dérogation ; sinon, ils correspondent au dernier Settings Apply global.</Td>
+</Row>
+<Row>
+<Td>**Network**</Td>
+<Td>IP, subnet mask, gateway, port, DHCP, Use DNS, DNS server. Modifiez les valeurs, puis cliquez sur **Apply**.</Td>
+</Row>
+<Row>
+<Td>**Connection Mode**</Td>
+<Td>Device → Server vs Server → Device. Saisissez l’adresse du hub, puis cliquez sur **Apply**. Activez ou désactivez TLS sur l’appareil avec **Enable SSL** / **Disable SSL**.</Td>
+</Row>
+<Row>
+<Td>**RS-485**</Td>
+<Td>Mode et débit en bauds. Modifiez les valeurs, puis cliquez sur **Apply**.</Td>
+</Row>
+<Row>
+<Td>**Time**</Td>
+<Td>Fuseau horaire (par défaut : fuseau horaire du serveur Device Hub) et synchronisation avec le serveur. **Apply** pour enregistrer, ou **Cancel** pour abandonner.</Td>
+</Row>
+<Row>
+<Td>**Authentication**</Td>
+<Td>Server matching, private auth, full access, timeouts et Auth Mode. **Apply** enregistre une configuration par appareil (Settings → Authentication → Apply to devices ignorera cet appareil). **Use global configuration** rétablit les Settings. L’appareil doit être en ligne pour pouvoir utiliser Apply.</Td>
+</Row>
+<Row>
+<Td>**Card**</Td>
+<Td>CSN byte order, data type et Use Wiegand format pour cet appareil (mêmes champs que Settings → Card). **Apply** enregistre une configuration Card par appareil (Settings → Card / Smart Card → Apply to devices ignorera cet appareil). **Use global configuration** rétablit les Settings. Le format de sortie Wiegand reste dans la section Wiegand. L’ordre des octets et le format de la smart card restent dans **Smart Card**. L’appareil doit être en ligne pour pouvoir utiliser Apply.</Td>
+</Row>
+<Row>
+<Td>**Smart Card**</Td>
+<Td>**Smart card byte order**, **Format ID** et les clés MIFARE pour cet appareil (mêmes champs que Settings → Smart Card). **Format ID** est **MIFARE**. Le layout reste dans Settings. **Apply** utilise le même verrouillage de carte par appareil que dans Card et envoie ce formulaire, y compris l’ordre des octets. Les clés sont accessibles en écriture uniquement. L’appareil doit être en ligne pour pouvoir utiliser Apply.</Td>
+</Row>
+<Row>
+<Td>**Wiegand**</Td>
+<Td>Options de ligne (mode, bypass, fail code, pulse, output source), le **Wiegand out format** de cet appareil (copié depuis ses formats de carte) et les appareils sur port Wiegand. **Apply** enregistre une configuration par appareil (Settings → Wiegand → Apply to devices ignorera cet appareil). **Use global configuration** revient à la bibliothèque Settings. **Search Wiegand devices** recherche des appareils tiers sur ce port ; **Add** / **Remove** les enregistre. Pour l’utilisateur, **Enroll Card** scanne l’ID de l’appareil Wiegand, pas celui du parent. La boîte de dialogue d’enrôlement ne demande pas **Card Data Format** — l’appareil indique le format à partir du passage de la carte. Les formats et `card_config` sur cet appareil sont utilisés pour le décodage lorsqu’ils sont présents.</Td>
+</Row>
+<Row>
+<Td>**Status**</Td>
+<Td>Titre de section **Status & Sync** : connexion (Online/Offline), état de fonctionnement de Biosync (Idle, Syncing, Paused, etc.), si l’appareil est activé, et ses capacités.</Td>
+</Row>
+<Row>
+<Td>**Sync State**</Td>
+<Td>Statistiques de synchronisation (utilisateurs/cartes/biométrie sur l’appareil) et **Failed users**. La colonne Reason est un bref message pour l’opérateur (survolez la ligne pour voir l’erreur brute du service). Si l’appareil ne peut pas stocker davantage de personnes, la raison est que l’appareil est plein — et non une panne de communication.</Td>
+</Row>
+<Row>
+<Td>**Recent Events**</Td>
+<Td>Événements récents provenant de cet appareil. Filtrez ou recherchez dans la liste.</Td>
+</Row>
+</Tbody>
+</Table>
+
+Certaines versions affichent également **Display & Sound**. Si cette section est absente, elle est désactivée pour ce site.
+
+La section **Doors & Access Groups** de la page de l’appareil est masquée dans la version par défaut (comme dans la barre latérale Doors / Access Groups). Sync State n’affiche pas les lignes d’envoi push des portes ou des groupes d’accès dans cette version.
+
+### Conseils réseau
+
+- Pour définir une IP statique, désactivez d’abord **DHCP**.
+
+- Le masque de sous-réseau et la passerelle sont facultatifs. Laissez-les vides pour conserver les valeurs déjà présentes sur l’appareil.
+
+- **Use DNS** et **DNS server** sont distincts de l’IP. Renseigner l’adresse DNS n’active pas le DNS. Activez **Use DNS**, puis **Apply**.
+
+- Le DNS peut être modifié lorsque DHCP est activé.
+
+- Le mode de connexion et l’adresse du serveur sont importants pour les configurations appareil-serveur.
+
+- Activez l’appareil ou acceptez-le depuis la liste Devices — pas depuis la section Network.
+
+- Cliquez sur **Apply** pour envoyer les modifications réseau. L’appareil doit être en ligne.
+
+### Tester le DNS
+
+1. Vérifiez que Settings → Biosync Service affiche une version du service qui inclut le DNS de l’appareil. Les versions plus anciennes refusent l’action Apply et affichent un message demandant d’installer la dernière version de Biosync Service.
+
+2. Ouvrez un appareil **en ligne** → **Network**.
+
+3. Saisissez un DNS IPv4 (par exemple **8.8.8.8**). Activez **Use DNS**. Cliquez sur **Apply**.
+
+4. Ouvrez **Monitoring**. **Set device DNS server** et **Enable device DNS** doivent afficher **Done**.
+
+5. Si Apply échoue parce que le service ne prend pas en charge le DNS, installez cette version de Biosync Service sur le PC Device Hub, redémarrez le service, puis réessayez. N’utilisez pas la fonction CouchDB `set_values` pour ces champs.
+
+### Tester la connexion SSL
+
+1. Ouvrez **Devices** → **Device-to-Server** et notez **Port** et **SSL port** (même format ; les valeurs proviennent de Biosync Service `system.get_ports`).
+
+2. Ouvrez un appareil en ligne → **Connection Mode**. **Use SSL** affiche l’état actuel de l’appareil.
+
+3. Cliquez sur **Enable SSL**. L’appareil doit être en ligne. Attendez que le bouton affiche Applied (ou une erreur si l’échange G-SDK échoue).
+
+4. Sur l’appareil, configurez Device → Server avec l’adresse du hub et le **SSL port**. L’appareil doit passer **en ligne**.
+
+5. Cliquez sur **Disable SSL** pour revenir en arrière, puis utilisez à nouveau le **Port** non SSL.
+
+L’UI n’écrit pas elle-même `use_ssl` dans CouchDB. Biosync Service le met à jour uniquement après la réussite de `device.enable_ssl` / `device.disable_ssl`.
+
+### Wiegand (cette page)
+
+1. Ouvrez l’appareil → **Wiegand**. Le badge affiche **Global** ou **Per-device**.
+
+2. Modifiez les options de ligne, puis cliquez sur **Apply**. La largeur/intervalle de l’impulsion de sortie affiche **40 µs** et **10 000 µs** lorsque l’appareil a encore les valeurs d’usine **100 / 1000**. Apply écrit ces valeurs sur l’appareil ; l’ouverture de la page ne le fait pas. L’appareil doit être en ligne. Après avoir cliqué sur Apply, Settings → Wiegand → Apply to devices ignore cet appareil.
+
+3. Choisissez **Wiegand out format** parmi les formats de carte de cet appareil (le même ID est copié), puis cliquez sur **Apply**. Il s’agit de la seule disposition que la sortie Wiegand envoie à un contrôleur. BioStar 2 l’appelle **Single Format**. S’il n’est pas défini, le contrôleur ne reçoit pas l’événement de carte. Cancel annule la sélection. Cette écriture utilise `wiegand.set_config` et est indépendante de Settings → Card.
+
+4. Cliquez sur **Use global configuration** pour revenir à la bibliothèque des paramètres dans Settings. Cette demande fonctionne lorsque l’appareil est hors ligne ; la configuration globale est envoyée lors du prochain cycle de configuration.
+
+5. Cliquez sur **Search Wiegand devices** pour trouver des appareils tiers sur le port Wiegand de cet appareil, puis cliquez sur **Add**. **Remove** désenregistre un périphérique esclave.
+
+Les clés de carte à l’échelle du site et la bibliothèque de formats par défaut restent dans Settings. Après avoir cliqué sur Apply, Biosync Service relit `device.card_config` et `device.wiegand_config`. Enroll Card sur un appareil utilise la copie propre à cet appareil lorsqu’elle est présente :
+
+- **Settings** → **Card** : ordre des octets CSN, type de données et **Use Wiegand format** (utilise le Wiegand out format copié depuis **Settings** → **Wiegand**). Vous ne pouvez pas activer Use Wiegand format tant qu’un format de carte n’a pas été sélectionné comme Wiegand out format. Cela ne définit pas l’**Format ID** de la carte à puce. Cliquez sur **Apply to devices**.
+
+- **Settings** → **Smart Card** : ordre des octets de la carte à puce, **Format ID** (**MIFARE**), clés MIFARE (principale, et secondaire sous la clé principale) et disposition d’enrôlement. Cliquez sur **Apply to devices** pour déployer les clés et l’ordre des octets de la carte à puce. La disposition est utilisée uniquement lors de l’écriture de cartes Secure dans **Users** ; elle n’est pas déployée par Apply. Le lecteur n’utilise pas l’index **Format ID**.
+
+- **Settings** → **Wiegand** : bibliothèque de formats, Wiegand out format et options de ligne Wiegand globales. Cliquez sur **Apply to devices**. Les appareils avec un remplacement Wiegand spécifique à l’appareil sont ignorés.
+
+Device Hub ne dispose pas d’un panneau **Card Type** par appareil, de type BioStar 2 (interrupteurs CSN / EM4100 / NFC / BLE). Les paramètres de lecture du CSN spécifiques à chaque équipement se trouvent dans **Card**. L’ordre des octets, le format et les clés des cartes à puce se trouvent dans **Smart Card**. Le **Wiegand out format** spécifique à chaque équipement se trouve dans cette section Wiegand. L’ordre des octets du CSN sur l’équipement est affiché à partir de `device.card_config` lorsque Service l’a relu.
+
+Pour enregistrer une carte pour une personne, utilisez **Users** → cet utilisateur → **Credential** → **+ Card**. Register by Device ne demande pas **Card Data Format** — l’équipement indique le format à partir du passage de la carte. Cela associe l’identifiant à l’utilisateur, et non à la stratégie de l’équipement.
+
+## Commandes de l’équipement
+
+Les commandes courantes restent dans l’en-tête de la page de détails de l’équipement : **Reboot** et **Pause** / **Sync**. **Resync Users** se trouve dans **Sync State**. **Firmware Upgrade**, **Reset** et **Delete** se trouvent dans **Caution Zone**, en bas de la page. Faites défiler la page jusqu’à cet endroit volontairement. Utilisez **Reset** ou **Delete** depuis cette page pour mettre un équipement hors service. La liste Devices n’active que les équipements.
+
+### Redémarrer
+
+1. Ouvrez l’équipement.
+
+2. Assurez-vous qu’il est **online**.
+
+3. Cliquez sur **Reboot**, puis confirmez.
+
+4. Attendez la fin de l’opération. L’équipement passe brièvement hors ligne, puis revient.
+
+### Pause / Sync
+
+Utilisez **Pause** pour ignorer le prochain cycle de synchronisation pour le débogage. L’équipement reste connecté et le statut affiche **Paused**. Le bouton devient alors **Sync** ; cliquez dessus pour reprendre la synchronisation automatique.
+
+Le bouton **Pause** est désactivé pendant l’initialisation, la mise à niveau ou la suppression de l’équipement.
+
+### Resync Users
+
+**Failed users** répertorie les personnes dont le dernier envoi vers cet appareil a échoué. Utilisez **Refresh** pour recharger la liste.
+
+Si Reason indique que l’appareil est plein et ne peut pas stocker davantage d’utilisateurs, l’appareil a atteint sa capacité d’utilisateurs. La communication avec l’appareil a été établie avec succès. Supprimez les utilisateurs inutilisés de l’appareil (ou lancez **Resync Users** après avoir réduit les personnes qui doivent y figurer), puis attendez la synchronisation ou réessayez l’envoi. Survolez la cellule Reason si vous avez besoin du message d’erreur d’origine du service.
+
+Utilisez **Resync Users** dans **Sync State** lorsque la liste des utilisateurs de l’appareil est incorrecte et qu’une synchronisation normale ne suffit pas. Device Hub met l’appareil en pause, supprime tous les utilisateurs de l’appareil, puis réinscrit les utilisateurs admissibles. Les enregistrements d’utilisateurs dans Device Hub ne sont pas supprimés.
+
+1. Ouvrez l’appareil et accédez à **Sync State**.
+
+2. Assurez-vous qu’il est actif et en ligne (et qu’il n’est pas en cours d’initialisation, de mise à niveau ou de suppression). Les appareils en cours de synchronisation peuvent quand même relancer une resynchronisation.
+
+3. Cliquez sur **Resync Users**, puis confirmez.
+
+4. Attendez que la synchronisation termine la réinscription des utilisateurs. Si l’effacement de l’appareil échoue, le statut reste **Paused** — relancez **Resync Users**.
+
+### Mettre à jour le micrologiciel
+
+1. Ouvrez l’appareil, faites défiler jusqu’à **Caution Zone**, puis cliquez sur **Firmware Upgrade**.
+
+2. Téléversez ou confirmez un paquet de micrologiciel pour ce modèle d’appareil (vous pouvez aussi téléverser des paquets dans **Settings** → **Firmware**).
+
+3. Confirmez la mise à niveau et attendez qu’elle se termine.
+
+Si l’en-tête indique que l’appareil nécessite une mise à niveau du micrologiciel, effectuez cette étape avant de vous appuyer sur des fonctionnalités plus récentes.
+
+Si le statut reste **Error** après la mise à niveau, l’appareil a eu une erreur de connexion et rien depuis n’a permis de la résoudre. Ouvrez l’appareil et cliquez sur **Reboot**. Il passe brièvement hors ligne, puis revient **Online**.
+
+### Réinitialiser
+
+:::caution
+
+Reset efface les utilisateurs et la configuration de l’appareil et le prépare à une nouvelle initialisation. Les paramètres réseau et les journaux de l’appareil sont conservés.
+
+:::
+
+1. Ouvrez l’appareil et faites défiler jusqu’à **Caution Zone**.
+
+2. Assurez-vous qu’il est actif et en ligne (et qu’il n’est pas en cours de mise à niveau, en cours de synchronisation ou en cours de suppression).
+
+3. Cliquez sur **Reset**, puis confirmez.
+
+4. Attendez que l’appareil ait terminé sa réinitialisation.
+
+### Supprimer
+
+:::caution
+
+Delete déconnecte l’appareil, supprime ses utilisateurs et journaux synchronisés, puis supprime l’enregistrement de l’appareil de Device Hub. Vous devrez peut-être le rechercher ou l’accepter de nouveau plus tard. Vous ne pouvez pas annuler cette opération depuis l’application.
+
+:::
+
+1. Ouvrez l’appareil et faites défiler jusqu’à **Caution Zone**.
+
+2. Cliquez sur **Delete**, puis confirmez.
+
+3. Le statut passe à **Deleting** pendant l’exécution du nettoyage. Vous revenez à la liste des appareils.

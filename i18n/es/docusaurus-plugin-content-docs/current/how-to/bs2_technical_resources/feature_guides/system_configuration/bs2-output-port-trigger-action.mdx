@@ -1,0 +1,37 @@
+# Trigger & Action mejorados para poder usar el puerto de salida del BioStation 2
+
+Como sabe, BioStation 2 es el único dispositivo de Suprema que tiene un puerto de salida TTL independiente. Para admitir diversos entornos de instalación de los clientes, Suprema mejoró su función para configurar Trigger & Action mediante el puerto de salida TTL del BioStation 2.
+
+Antes de usar esta función, debe **hacer coincidir las versiones del software BioStar 2 y del firmware del BioStation 2** como se indica a continuación.
+
+:::note
+
+* **BioStar 2 SW**: v2.8.3 o superior
+
+* **Firmware del BioStation 2**: v1.9.0 o superior
+
+:::
+
+1. Configure en Trigger & Action del dispositivo.
+
+   **BioStar 2** → <Cmd sid='common.device' product='2' /> → BioStation 2 → <Cmd sid='device.info.advanced' product='2' /> → <Cmd sid='device.info.triggerNAction' product='2' />
+
+   <Image src='/img/how-to/2.8.3_2_1_.png' width='1000' alone />
+
+2. Configure en Trigger & Action global de BioStar 2.
+
+   **BioStar 2** → <Cmd sid='settings.expertSettings.detail.optionTitle' product='2' /> → <Cmd sid='settings.customInterface.quickAction.triggerAction' product='2' />
+
+   <Image src='/img/how-to/2.8.3_2_2_.png' width='1000' alone />
+
+3. Configure en Alarma de puerta de BioStar 2.
+
+   **BioStar 2** → <Cmd sid='common.door' product='2' /> → <Cmd sid='common.alarm' product='2' />
+
+   <Image src='/img/how-to/2.8.3_2_3_.png' width='1000' alone />
+
+4. Configure en Alarma de zona de BioStar 2.
+
+   **BioStar 2** → **Zone** → <Cmd sid='common.alarm' product='2' />
+
+   <Image src='/img/how-to/2.8.3_2_4_.png' width='1000' alone />

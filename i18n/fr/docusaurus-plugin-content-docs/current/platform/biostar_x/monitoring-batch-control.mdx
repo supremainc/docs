@@ -1,0 +1,186 @@
+---
+id: monitoring-batch-control
+title: Contrôle par lots
+description: Sélectionnez plusieurs portes, ascenseurs et paramètres de contrôle d’accès avancé, puis contrôlez-les en une seule action.
+---
+
+Découvrez comment sélectionner plusieurs portes, ascenseurs et paramètres de contrôle d’accès avancé et exécuter des commandes telles que déverrouiller, verrouiller ou effacer une alarme.
+
+* Si vous sélectionnez au moins deux entrées dans l’arborescence d’état, le panneau de contrôle par lots apparaît sur le côté droit de l’écran. Les commandes s’exécutent en une seule action, et vous n’avez donc pas besoin de contrôler chaque entrée individuellement.
+
+* Cela vous permet de réagir rapidement en cas d’urgence ou lorsque vous devez contrôler plusieurs entrées en même temps.
+
+* Le contrôle par lots prend en charge les portes, les ascenseurs (étages) et les paramètres de contrôle d’accès avancé. Le contrôle par lots n’est pas disponible lorsque vous sélectionnez des types mixtes.
+
+Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.arena' />, ou sélectionnez <Cmd sid='shell.header.arena' /> dans la liste des raccourcis située dans le coin supérieur gauche de l’écran. Si vous sélectionnez au moins deux entrées dans l’arborescence d’état de la barre latérale gauche, le panneau de contrôle par lots apparaît sur le côté droit de l’écran.
+
+<Image src='/img/biostarx-monitoring-batch-main.png' />
+
+:::info
+
+* Les caméras ne sont pas incluses dans le contrôle par lots. Même si vous les sélectionnez avec d’autres entrées, elles sont retirées de la liste de sélection.
+
+* Cette page explique comment contrôler plusieurs entrées à la fois. Pour contrôler une seule porte, un seul ascenseur ou un seul paramètre de contrôle d’accès avancé, consultez le document suivant.
+
+  * <DocLink docId='platform/biostar_x/control-door' />
+
+  * <DocLink docId='platform/biostar_x/control-elevator' />
+
+  * <DocLink docId='platform/biostar_x/control-zone' />
+
+:::
+
+## Sélectionnez plusieurs entrées {/* #select-multiple */}
+
+Pour sélectionner des portes, des ascenseurs, des étages ou des paramètres de contrôle d’accès avancé dans l’arborescence d’état de la barre latérale gauche, procédez comme suit. Cela fonctionne de la même manière que la sélection de plusieurs fichiers dans l’Explorateur de fichiers Windows.
+
+* **Clic**: Sélectionne une entrée. Cette action efface la sélection précédente.
+
+* **<Kbd>Ctrl</Kbd> + clic**: Ajoute l’entrée cliquée à la liste de sélection ou la retire de la liste. Cette action conserve la sélection restante.
+
+* **<Kbd>Shift</Kbd> + clic**: Sélectionne la plage visible, de la dernière entrée cliquée à l’entrée actuelle. Cela remplace la sélection actuelle par cette plage.
+
+* **<Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + clic** : ajoute une plage sans effacer la sélection actuelle. Utilisez ceci pour sélectionner plusieurs entrées non adjacentes.
+
+* **Cliquez sur un groupe** : cliquez sur le nom d’un groupe (<IcGroup />) pour sélectionner en une seule fois toutes les portes, tous les ascenseurs, tous les étages et tous les paramètres avancés de contrôle d’accès qu’il contient. Pour développer ou réduire un groupe, cliquez sur la flèche (<IcBw />) devant le nom du groupe.
+
+:::info
+
+Le panneau de contrôle en lot ne s’ouvre pas lorsqu’aucun élément n’est sélectionné ou lorsqu’un seul élément est sélectionné. Lorsqu’il ne reste qu’un seul élément sélectionné, la vue détaillée de cet élément s’affiche, et lorsque toutes les sélections sont effacées, le volet de droite disparaît.
+
+:::
+
+## Disposition du panneau de contrôle en lot {/* #panel-layout */}
+
+Sélectionnez plusieurs entrées dans l’arborescence d’état de la barre latérale gauche. Le panneau de contrôle en lot s’affiche à droite comme suit.
+
+* **Nombre et types de sélections** : par exemple, si vous sélectionnez quatre portes, deux ascenseurs et quatre étages, les éléments suivants s’affichent.
+
+  > <Cmd sid='monitoring.multiControl.selectedCount' replace='10' /> / <Cmd>4</Cmd> <Cmd sid='monitoring.multiControl.typeLabel.door' /> <Cmd>2</Cmd> <Cmd sid='monitoring.multiControl.typeLabel.elevator' /> <Cmd>4</Cmd> <Cmd sid='monitoring.multiControl.typeLabel.floor' />
+
+  <Image src='/img/biostarx-monitoring-select-multi-items.png' />
+
+   :::note
+
+   Lorsque vous sélectionnez différents types ensemble, les fonctionnalités de contrôle ne sont pas disponibles.
+
+   :::
+
+* **Contrôle des portes/ascenseurs** : affiche les fonctionnalités de contrôle disponibles pour les portes et les ascenseurs.
+
+  <Image src='/img/biostarx-monitoring-doors-batch-control.png' />
+
+  <Image src='/img/biostarx-monitoring-elevators-batch-control.png' />
+
+* **Contrôle d’accès avancé** : affiche les fonctions de contrôle disponibles pour les paramètres de contrôle d’accès avancé.
+
+  <Image src='/img/biostarx-monitoring-acs-batch-control.png' />
+
+* **Tableau récapitulatif des éléments sélectionnés** : la partie inférieure du volet de droite affiche le nom et l’état de chaque élément sélectionné. Faites glisser le séparateur entre la zone de contrôle et le tableau récapitulatif vers le haut ou vers le bas pour ajuster leurs hauteurs. Si de nombreuses entrées sont sélectionnées, faites glisser le séparateur pour agrandir la zone du tableau récapitulatif.
+
+  <Image src='/img/biostarx-monitoring-select-multi-summary.png' />
+
+## Contrôle des portes en lot {/* #bulk-door */}
+
+Lorsque vous sélectionnez au moins deux portes, les mêmes contrôles de base et avancés que pour le contrôle d’une seule porte sont disponibles.
+
+<Columns>
+<Column className='width--30'>
+
+<Image src='/img/biostarx-monitoring-doors-control-list.png' />
+
+<Image src='/img/biostarx-monitoring-doors-control-intrusion.png' />
+
+</Column>
+<Column className='padding--l40'>
+
+**Contrôle de base**
+
+* <Cmd sid='monitoring.multiControl.once3sec' /> : applique l’état déverrouillé une fois.
+
+* <Cmd sid='monitoring.multiControl.timed' /> : maintient l’état verrouillé ou déverrouillé pendant la durée saisie.
+
+* <Cmd sid='monitoring.multiControl.permanent' /> : définit l’état verrouillé ou déverrouillé, quelle que soit la durée.
+
+Sélectionnez la commande à appliquer, puis cliquez sur <Cmd sid='common.apply' />.
+
+**Contrôle avancé**
+
+Les boutons suivants sont disponibles lorsqu’au moins un élément sélectionné remplit les conditions ci-dessous.
+
+* <Cmd sid='monitoring.multiControl.clearAlarm' />: Disponible lorsqu’au moins une porte sélectionnée a une alarme active.
+
+* <Cmd sid='monitoring.multiControl.clearApb' />: Disponible lorsqu’au moins une porte sélectionnée a l’anti-passback activé. Pour plus d’informations, voir <DocLink docId='platform/biostar_x/control-door#apb-reset' />.
+
+* <Cmd sid='monitoring.multiControl.normalizeOverrides' /> : disponible lorsqu’au moins une porte sélectionnée a été verrouillée ou déverrouillée manuellement par un administrateur. Cela exclut les états modifiés par des plannings ou des situations d’urgence.
+
+* <Cmd sid='monitoring.multiControl.arm' />/<Cmd sid='monitoring.multiControl.disarm' /> : s’affiche uniquement lorsqu’au moins une porte est configurée pour l’alarme d’intrusion, un paramètre avancé de contrôle d’accès.
+
+</Column>
+</Columns>
+
+:::info
+
+* Lorsque vous cliquez sur <Cmd sid='monitoring.multiControl.clearAlarm' /> ou <Cmd sid='monitoring.multiControl.normalizeOverrides' />, une fenêtre contextuelle s’affiche. Pour l’effacer, vous devez cliquer sur <Cmd sid='monitoring.multiControl.clearAlarm' /> ou <Cmd sid='monitoring.multiControl.normalizeOverrides' /> dans la fenêtre contextuelle. À l’inverse, <Cmd sid='monitoring.multiControl.arm' />/<Cmd sid='monitoring.multiControl.disarm' /> bascule l’état sans boîte de dialogue de confirmation.
+
+* Les paramètres de contrôle d’accès avancé sont disponibles en achetant un module complémentaire avec une licence **Essential**, ou avec une licence **Enterprise** ou supérieure. Pour plus d'informations sur la politique de licence, consultez <DocLink docId='platform/biostar_x/licensing' />.
+
+:::
+
+## Contrôle en lot des ascenseurs et des étages {/* #bulk-elevator */}
+
+Sélectionnez un ascenseur pour contrôler ensemble tous les étages configurés. Pour contrôler uniquement certains étages, sélectionnez directement les étages.
+
+Les différences par rapport aux portes sont les suivantes.
+
+| Fonction de contrôle | Porte | Ascenseur, étage |
+| --- | --- | --- |
+| <Cmd sid='monitoring.multiControl.unlock' /> | <Cmd sid='monitoring.multiControl.once3sec' />, <Cmd sid='monitoring.multiControl.timed' />, <Cmd sid='monitoring.multiControl.permanent' /> | <Cmd sid='monitoring.multiControl.once3sec' />, <Cmd sid='monitoring.multiControl.permanent' /> |
+| <Cmd sid='monitoring.multiControl.lock' /> | <Cmd sid='monitoring.multiControl.timed' />, <Cmd sid='monitoring.multiControl.permanent' /> | <Cmd sid='monitoring.multiControl.permanent' /> |
+| <Cmd sid='monitoring.multiControl.normalizeOverrides' /> | Pris en charge | Pris en charge |
+| <Cmd sid='monitoring.multiControl.clearAlarm' /> | Pris en charge | Apparaît lorsque la sélection inclut un ascenseur ; n’apparaît pas lorsque seuls des étages sont sélectionnés |
+| <Cmd sid='monitoring.multiControl.clearApb' /> | Pris en charge | Non pris en charge |
+
+:::info
+
+Si vous sélectionnez un ascenseur et ses étages, puis que vous les déverrouillez ou les verrouillez, le système envoie une commande par ascenseur, et non une commande par étage.
+
+:::
+
+## Contrôle par lots des paramètres avancés de contrôle d’accès {/* #bulk-acs */}
+
+Sélectionnez plusieurs paramètres de contrôle d’accès avancé pour les contrôler simultanément. Lorsque vous en sélectionnez deux ou plus, le volet de droite passe au panneau de contrôle par lots. Les actions de sélection, de plage et de filtrage sont les mêmes que pour les portes et les ascenseurs.
+
+Les paramètres avancés de contrôle d’accès n’ont ni relais de verrouillage ni notion de verrouillage/déverrouillage administrateur ; leurs options de contrôle diffèrent donc de celles des portes et des ascenseurs. Les boutons de contrôle suivants s’affichent selon le type de paramètre sélectionné.
+
+<Image src='/img/biostarx-monitoring-acs-batch-control.png' />
+
+* <Cmd sid='arena.tree.contextMenu.enable' />/<Cmd sid='arena.tree.contextMenu.disable' /> : apparaît pour tous les paramètres de contrôle d’accès avancé.
+
+* <Cmd sid='monitoring.multiControl.arm' />/<Cmd sid='monitoring.multiControl.disarm' /> : n’apparaît que lorsque la sélection inclut un paramètre d’alarme d’intrusion.
+
+* <Cmd sid='monitoring.multiControl.clearAlarm' />: N’apparaît que lorsque la sélection inclut des paramètres déclenchant une alarme (anti-passback, alarme incendie, verrouillage planifié, alarme d’intrusion, interverrouillage ou muster). N’apparaît pas lorsque seuls des paramètres sans alarme sont sélectionnés, tels que Limite d’occupation ou Contrôle des effectifs.
+
+* <Cmd sid='monitoring.multiControl.clearApb' />: N’apparaît que lorsque la sélection inclut le paramètre anti-passback. Lorsque vous cliquez sur ce bouton, une fenêtre de sélection d’utilisateurs s’ouvre, dans laquelle vous pouvez effacer l’alarme APB pour les utilisateurs ayant enfreint l’anti-passback. Pour plus d’informations, voir <DocLink docId='platform/biostar_x/control-zone#apb-release' />.
+
+:::info
+
+* Le contrôle par lots n’inclut pas <Cmd sid='monitoring.multiControl.lock' />, <Cmd sid='monitoring.multiControl.unlock' /> ni <Cmd sid='monitoring.multiControl.normalizeOverrides' />. Le panneau de contrôle par lots ne propose pas non plus de fonctionnalités qui ouvrent d’autres écrans, comme la consultation des rapports de rassemblement ou la surveillance des limites d’occupation. Ces fonctionnalités sont disponibles sur l’écran de détails lorsqu’un seul paramètre est sélectionné.
+
+* Pour plus d’informations sur le contrôle d’accès avancé, voir <DocLink docId='platform/biostar_x/control-zone' />.
+
+:::
+
+## Vérifiez les résultats d’exécution {/* #result */}
+
+* Si toutes les entrées sélectionnées sont traitées avec succès, un message de réussite s’affiche en haut de l’écran.
+
+  <Image src='/img/biostarx-monitoring-doors-control-success.png' caption />
+
+* Si une entrée échoue, un message d’échec s’affiche avec le bouton <Cmd sid='arena.batchResult.showDetails' />.
+
+  <Image src='/img/biostarx-monitoring-doors-control-fail.png' caption />
+
+  Cliquez sur <Cmd sid='arena.batchResult.showDetails' /> pour afficher les résultats regroupés en <Cmd sid='arena.batchResult.successChip' />, <Cmd sid='arena.batchResult.failChip' /> et <Cmd sid='arena.batchResult.skippedChip' />. Pour copier dans le presse-papiers les noms et les raisons des entrées ayant échoué, cliquez sur <Cmd sid='arena.batchResult.copyFailList' />.
+
+  <Image src='/img/biostarx-monitoring-doors-control-fail-details.png' caption />

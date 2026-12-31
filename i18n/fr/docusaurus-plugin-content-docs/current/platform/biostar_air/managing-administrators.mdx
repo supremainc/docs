@@ -1,0 +1,307 @@
+---
+id: managing-administrators
+title: Gérer les comptes d’administrateur et les rôles
+description: Ce guide explique comment inviter des comptes administrateur dans BioStar Air, attribuer les 4 rôles (Observer, Operator, Administrator et Master) et gérer les autorisations.
+keywords:
+  - Administrateur
+  - rôles
+  - Paramètres de contrôle d’accès
+---
+
+Utilisez les fonctionnalités de gestion des administrateurs et des rôles de BioStar Air pour contrôler efficacement l’accès au site. Attribuez les 4 rôles — Observer, Operator, Administrator et Master — afin d’accorder à chaque personne uniquement les autorisations dont elle a besoin, en garantissant à la fois la sécurité et l’efficacité opérationnelle.
+
+Ce document couvre l’ensemble du cycle de vie des comptes administrateur, depuis l’invitation des administrateurs jusqu’à l’attribution des rôles, la gestion des autorisations et le verrouillage des comptes.
+
+:::tip
+
+Regardez la vidéo suivante pour savoir comment gérer les administrateurs.
+
+<YouTube className='fit--content' videoId="pUyNLeTfGRI" />
+
+:::
+
+## Afficher les administrateurs {/* #viewAdmin */}
+
+Dans la barre latérale gauche, cliquez sur <Cmd sid='settings_menu' product='air' /> → <Cmd sid='title_techincians_settings' product='air' />.
+
+<Image src='/img/air/bsair-settings-admin.png' />
+
+:::info
+
+L’activation de l’option <Cmd sid='site_security_input7' product='air' /> remplace le menu <Cmd sid='settings_menu' product='air' /> → <Cmd sid='admin_text' product='air' /> par le menu <Cmd sid='title_techincians_settings' product='air' />. Les onglets <Cmd sid='admin_text' product='air' /> et <Cmd sid='technicians_text' product='air' /> vous permettent de gérer séparément les comptes d’administrateurs et de techniciens.
+
+Pour plus d’informations sur l’activation de <Cmd sid='site_security_input7' product='air' />, voir <DocLink docId='platform/biostar_air/managing-technician' />.
+
+:::
+
+### Liste des administrateurs
+
+Le menu <Cmd sid='title_techincians_settings' product='air' /> affiche la liste de tous les administrateurs. La liste des administrateurs inclut les informations suivantes.
+
+* <Cmd sid='admin_table_name_column' product='air' /> : Le nom de l’administrateur.
+
+* <Cmd sid='column_email' product='air' /> : L’adresse e-mail de l’administrateur.
+
+* <Cmd sid='mobile_card' product='air' /> : Le numéro de téléphone de l’administrateur.
+
+* <Cmd sid='column_admin_invite_by' product='air' /> : L’adresse e-mail de la personne qui a invité l’administrateur.
+
+* <Cmd sid='column_admin_date' product='air' /> : La date à laquelle l’administrateur a été invité.
+
+* <Cmd sid='column_admin_level' product='air' /> : Le niveau d’autorisation de l’administrateur. Pour plus d’informations, voir <DocLink inner='#administrator-levels' />.
+
+* <Cmd sid='invitation_status' product='air' /> : Le statut de l’invitation du compte administrateur. Pour plus d’informations, voir <DocLink inner='#invitationStatus' />.
+
+* <Cmd sid='column_admin_account_status' product='air' /> : Le statut de verrouillage du compte administrateur. Vous pouvez verrouiller ou déverrouiller un compte. Pour plus d’informations, voir <DocLink inner='#deactiveAdmin' />.
+
+### Statut de l’invitation {/* #invitationStatus */}
+
+La liste des administrateurs affiche le statut d’invitation de chaque administrateur.
+
+#### Inscription en attente
+
+Le statut d’un administrateur invité apparaît sous la forme <Cmd sid='pending_status' product='air' /> jusqu’à ce qu’il accepte l’invitation par e-mail et termine l’inscription. Un administrateur invité peut accepter l’invitation en cliquant sur le lien dans l’e-mail afin de s’inscrire ou de se connecter pour accéder au site.
+
+<Image src='/img/air/bsair-settings-admin-invite-resend-link-pending-status.png' />
+
+:::info
+
+Un administrateur invité dispose de 7 jours maximum pour accepter l’invitation. Passé 7 jours, l’invitation expire et le statut passe à <Cmd sid='user_status_expired' product='air' />. Si l’invitation expire, vous pouvez renvoyer le lien d’invitation afin que le compte invité puisse s’inscrire à nouveau. Pour plus d’informations sur le renvoi des liens d’invitation, voir <DocLink inner='#resendInvitation' />.
+
+:::
+
+#### Inscription terminée
+
+Lorsqu’un administrateur invité accepte l’invitation par e-mail et termine l’inscription, le statut de l’invitation passe à <Cmd sid='user_status_accepted' product='air' />. Une fois l’inscription terminée, l’administrateur se connecte au site et accède aux menus et aux fonctionnalités en fonction du rôle qui lui est attribué.
+
+<Image src='/img/air/bsair-settings-admin-list-signup-complete.png' />
+
+#### Invitation révoquée
+
+Vous pouvez annuler l’invitation si l’adresse e-mail de l’administrateur invité est incorrecte ou si l’invitation n’est plus nécessaire. Si vous annulez l’invitation, son statut passe à <Cmd sid='user_status_revoked' product='air' />. Pour plus d’informations sur l’annulation des invitations d’administrateur, consultez <DocLink inner='#cancelInvitation' />.
+
+<Image src='/img/air/bsair-settings-admin-invite-revoke-status.png' />
+
+### Niveaux d’administrateur {/* #administrator-levels */}
+
+Chaque niveau d’administrateur dans BioStar Air dispose d’autorisations spécifiques, et les niveaux supérieurs héritent des autorisations des niveaux inférieurs.
+
+:::info
+
+Chaque rôle d’administrateur dispose d’autorisations différentes dans BioStar Air. <Cmd sid="observer_role" product="air" className="bold" /> bénéficie de l’accès le plus restreint et certains menus sont masqués.
+
+:::
+
+#### Comparer les autorisations
+
+<div className='table-fixed'>
+
+| Fonctionnalité | Observer | Operateur | Administrateur | Maître |
+| --- | :-: | :-: | :-: | :-: |
+| Afficher le tableau de bord/les journaux | ✔️ | ✔️ | ✔️ | ✔️ |
+| Exporter les journaux et générer des rapports | ✔️ | ✔️ | ✔️ | ✔️ |
+| Gestion d'utilisateurs | ❌ | ✔️ | ✔️ | ✔️ |
+| Gérer les groupes d’utilisateurs | ❌ | ✔️ | ✔️ | ✔️ |
+| Gérer les niveaux d'accès | ❌ | ✔️ | ✔️ | ✔️ |
+| Gérer les plannings | ❌ | ✔️ | ✔️ | ✔️ |
+| Gérer les groupes de jours fériés | ❌ | ✔️ | ✔️ | ✔️ |
+| Contrôler et configurer les appareils | ❌ | ❌ | ✔️ | ✔️ |
+| Inviter des administrateurs | ❌ | ❌ | ✔️ | ✔️ |
+| Attribuer le rôle Master | ❌ | ❌ | ❌ | ✔️ |
+| Modifier ou supprimer des administrateurs Master | ❌ | ❌ | ❌ | ✔️ |
+| Créer des sous-sites | ❌ | ❌ | ❌ | ✔️ |
+| Configurer les paramètres du site | ❌ | ❌ | ❌ | ✔️ |
+
+</div>
+
+#### <Cmd sid="observer_role" product="air" className="normal" /> (Niveau le plus bas) {/* #observer */}
+
+* Le <Cmd sid='dashboard_menu' product='air' /> et les journaux **peuvent être consultés**.
+
+* **Exporter** les journaux et générer des rapports.
+
+* **Ne peut pas modifier** les paramètres, les utilisateurs ou les appareils.
+
+* L’accès aux menus est restreint. La plupart des menus n’apparaissent pas à l’écran.
+
+#### <Cmd sid='operator_role' product='air' className='normal' /> {/* #operator */}
+
+* Peut gérer <Cmd sid="user_submenu" product="air" />, <Cmd sid="user_groups_submenu" product="air" />, <Cmd sid="access_levels_submenu" product="air" />, <Cmd sid="schedules_submenu" product="air" /> et <Cmd sid="holiday_groups_submenu" product="air" />.
+
+* **Aucun accès** au contrôle des appareils ni aux paramètres de gestion.
+
+* Adapté à la gestion des configurations quotidiennes des utilisateurs et des accès.
+
+#### <Cmd sid='admin_role' product='air' className='normal' /> {/* #administrator */}
+
+* **Peut inviter** de nouveaux administrateurs. Cependant, ne peut pas attribuer le rôle <Cmd sid="master_role" product="air" className="bold" />.
+
+* Dispose d’une autorité de **contrôle total des appareils** lui permettant de modifier les paramètres et de gérer les appareils connectés.
+
+* Ne peut pas supprimer ni modifier les administrateurs ayant le rôle <Cmd sid="master_role" product="air" className="bold" />.
+
+* Ce rôle est généralement recommandé pour le personnel informatique chargé de l’administration du système.
+
+#### <Cmd sid='master_role' product='air' className='normal' /> (Niveau le plus élevé) {/* #master */}
+
+* Dispose d’un **accès complet** à tous les paramètres et fonctionnalités.
+
+* Ne peut pas être supprimé ni modifié par les **administrateurs**.
+
+* Peut créer des **sous-sites** pour gérer différents emplacements ou organisations.
+
+* Peut configurer les **paramètres du site**, y compris des configurations critiques à l’échelle du système.
+
+* Responsable d’accepter les **conditions** avant que les autres administrateurs ne se connectent.
+
+* Généralement attribué au propriétaire de l’entreprise ou à un cadre dirigeant hautement digne de confiance.
+
+## Inviter de nouveaux administrateurs {/* #inviteNewAdmin */}
+
+Ajoutez de nouveaux administrateurs.
+
+1. Dans la barre latérale gauche, cliquez sur <Cmd sid='settings_menu' product='air' /> → <Cmd sid='title_techincians_settings' product='air' />.
+
+2. Cliquez sur <Cmd sid="btn_invite" product="air" /> en haut à droite de l’écran.
+
+3. Lorsque la fenêtre <Cmd sid="admin_invitation_title" product="air" /> s’affiche, saisissez l’adresse e-mail.
+
+   <Image src='/img/air/bsair-settings-admin-invite.png' />
+
+4. Dans <Cmd sid="admin_invitation_input2" product="air" />, sélectionnez le rôle à attribuer au nouvel administrateur.
+
+5. Cliquez sur <Cmd sid="send_btn" product="air" /> pour envoyer l’invitation.
+
+Les comptes invités apparaissent dans la liste des administrateurs avec <Cmd sid='invitation_status' product='air' /> défini sur <Cmd sid='pending_status' product='air' />. Lorsqu’un compte invité accepte l’invitation par e-mail, son <Cmd sid='invitation_status' product='air' /> passe à <Cmd sid='user_status_accepted' product='air' />.
+
+<Image src='/img/air/bsair-settings-admin-invite-pending-status.png' />
+
+:::note
+
+* Un compte invité peut accepter l’invitation pendant 7 jours maximum. Si 7 jours s’écoulent, l’invitation expire et le statut du compte passe à <Cmd sid='user_status_expired' product='air' />.
+
+* Chaque administrateur doit avoir une adresse e-mail unique. Si nécessaire, utilisez une adresse alias (par exemple, erik+training@example.com).
+
+* Cliquez sur le lien dans l’e-mail d’invitation. Inscrivez-vous si l’administrateur n’a pas de compte. Si l’administrateur possède déjà un compte, connectez-vous pour accéder directement au **site**.
+
+:::
+
+## Invitation révoquée {/* #cancelInvitation */}
+
+Si un compte invité n’a pas encore accepté l’invitation, vous pouvez l’annuler. L’annulation de l’invitation empêche les comptes dont l’inscription est en attente de s’inscrire en utilisant le lien d’invitation dans l’e-mail.
+
+1. Cochez la case des comptes dont le statut d’invitation est <Cmd sid='pending_status' product='air' /> dans la liste des administrateurs. Sélectionnez 1 compte ou plus.
+
+2. Cliquez sur <IcAirRevoke title='Revoke Invitation' /> en haut à gauche de la liste des administrateurs.
+
+   <Image src='/img/air/bsair-settings-admin-invite-pending-status-revoke.png' />
+
+3. Lorsqu’une fenêtre contextuelle s’affiche, vérifiez le message et cliquez sur <Cmd sid='btn_yes' product='air' />.
+
+Les comptes de la liste des administrateurs dont les invitations ont été révoquées passent à <Cmd sid='user_status_revoked' product='air' />.
+
+<Image src='/img/air/bsair-settings-admin-invite-revoke-status.png' />
+
+## Renvoyer le lien d’invitation {/* #resendInvitation */}
+
+Vous pouvez renvoyer le lien d’invitation si un compte invité n’a pas reçu l’e-mail d’invitation ou l’a perdu, ou si le lien d’invitation a expiré. Le renvoi du lien d’invitation permet à l’utilisateur de s’inscrire à l’aide du nouveau lien.
+
+1. Cochez la case des comptes dont le statut d’invitation est <Cmd sid='pending_status' product='air' />, <Cmd sid='user_status_expired' product='air' /> ou <Cmd sid='user_status_revoked' product='air' /> dans la liste des administrateurs. Sélectionnez 1 compte ou plus.
+
+2. Cliquez sur <IcAirResend title='Resend Invitation' /> en haut à gauche de la liste des administrateurs.
+
+   <Image src='/img/air/bsair-settings-admin-invite-resend-link.png' />
+
+3. Lorsqu’une fenêtre contextuelle s’affiche, vérifiez le message et cliquez sur <Cmd sid='btn_yes' product='air' />.
+
+Les comptes dont le lien d’invitation est renvoyé passeront à <Cmd sid='pending_status' product='air' />.
+
+<Image src='/img/air/bsair-settings-admin-invite-resend-link-pending-status.png' />
+
+## Verrouiller ou déverrouiller les administrateurs {/* #deactiveAdmin */}
+
+Utilisez l’option <Cmd sid='column_admin_account_status' product='air' /> pour verrouiller ou déverrouiller les administrateurs qui ont terminé l’inscription en acceptant une invitation par e-mail. Le verrouillage d’un compte empêche l’administrateur de se connecter. Les informations du compte sont conservées afin que le compte puisse être réactivé ultérieurement si nécessaire.
+
+Dans la colonne <Cmd sid='column_admin_account_status' product='air' />, les administrateurs verrouillés apparaissent comme <Cmd sid='admin_status_disabled' product='air' />, et les administrateurs déverrouillés apparaissent comme <Cmd sid='admin_status_active' product='air' />.
+
+<Image src='/img/air/bsair-settings-admin-list-lock-unlock.png' />
+
+:::info
+
+* Seuls les comptes administrateur ayant terminé l’inscription peuvent être verrouillés ou déverrouillés.
+
+* L’option <Cmd sid='column_admin_account_status' product='air' /> peut être limitée selon le rôle de l’administrateur. Les administrateurs ayant le rôle <Cmd sid='master_role' product='air' className='bold' /> ne peuvent pas verrouiller d’autres administrateurs ayant le rôle <Cmd sid='master_role' product='air' className='bold' />.
+
+:::
+
+### Verrouiller ou déverrouiller un administrateur individuel
+
+1. Dans la liste, recherchez l’administrateur à verrouiller ou déverrouiller.
+
+2. Cliquez sur le commutateur dans la colonne <Cmd sid="column_admin_account_status" product="air" />.
+
+   <Image src='/img/air/bsair-settings-admin-deactive.png' />
+
+3. Lorsque la fenêtre de message s’affiche, cliquez sur le bouton <Cmd sid='admin_status_change_confirm_btn' product='air' />.
+
+### Verrouiller ou déverrouiller plusieurs administrateurs
+
+1. Dans la liste des administrateurs, cliquez sur la case à cocher de l’administrateur que vous souhaitez verrouiller ou déverrouiller. Vous pouvez sélectionner 1 ou plusieurs administrateurs.
+
+2. Cliquez sur <IcAirPlock title='Lock Account' /> ou <IcAirPunlock title='Unlock Account' /> dans le coin supérieur gauche de l'écran.
+
+   <Image src='/img/air/bsair-settings-admin-list-batch-lock-unlock.png' />
+
+3. Lorsqu’une fenêtre contextuelle s’affiche, vérifiez le message et cliquez sur <Cmd sid='btn_yes' product='air' />.
+
+## Modifier le rôle d’un administrateur {/* #changing-an-administrators-role */}
+
+Les administrateurs peuvent modifier les rôles des administrateurs d’un niveau inférieur. Ajustez les rôles lorsque les missions des employés changent, lorsque leurs responsabilités s’élargissent ou se réduisent, ou lors d’une restructuration organisationnelle. Abaisser un rôle supprime l’accès d’un administrateur aux fonctionnalités dont il disposait auparavant.
+
+1. Dans la liste, recherchez l’administrateur dont vous souhaitez modifier le rôle.
+
+2. Sélectionnez le nouveau niveau d’administrateur dans la colonne <Cmd sid="column_admin_level" product="air" />.
+
+   <Image src='/img/air/bsair-settings-admin-change-role.png' />
+
+3. Lorsque la fenêtre de message s’affiche, cliquez sur le bouton <Cmd sid='admin_status_change_confirm_btn' product='air' />.
+
+:::note
+
+Seuls les administrateurs <Cmd sid="master_role" product="air" className="bold" /> peuvent attribuer ou modifier le rôle <Cmd sid="master_role" product="air" className="bold" /> pour d’autres administrateurs.
+
+:::
+
+## Lever l’état de dérogation
+
+La modification manuelle des autorisations ou de l’état de verrouillage d’un administrateur synchronisé via SCIM définit localement <Cmd sid='sso_scim.identity_source.override' product='air' />. Annulez les modifications locales et rétablissez la gestion par SCIM.
+
+1. Dans la liste des administrateurs, cliquez sur la case à cocher à côté de l’administrateur dont l’état est <Cmd sid='sso_scim.identity_source.override' product='air' />. Vous pouvez sélectionner 1 ou plusieurs administrateurs.
+
+2. Cliquez sur <IcAirOver title='Release Override' /> dans l’angle supérieur gauche de l’écran.
+
+   <Image src='/img/air/bsair-settings-admin-relase-override.png' />
+
+3. Lorsqu’une fenêtre contextuelle s’affiche, vérifiez le message et cliquez sur <Cmd sid='btn_yes' product='air' />.
+
+Le système efface l’état <Cmd sid='sso_scim.identity_source.override' product='air' /> du compte administrateur sélectionné et le remplace par <Cmd sid='sso_scim.identity_source.scim_synced' product='air' />.
+
+:::info
+
+Pour plus d’informations sur les paramètres SSO et SCIM, consultez <DocLink docId='platform/biostar_air/site-sso-scim-settings' />.
+
+:::
+
+## Supprimer un compte administrateur {/* #deleteAdmin */}
+
+Si vous supprimez un compte administrateur, cet administrateur ne pourra pas se connecter au site et les informations du compte supprimé ne pourront pas être récupérées.
+
+1. Dans la liste des administrateurs, cliquez sur la case à cocher de l’administrateur que vous souhaitez supprimer. Vous pouvez sélectionner 1 ou plusieurs administrateurs.
+
+2. Cliquez sur <IcAirRemove title='Delete' /> dans le coin supérieur gauche de l'écran.
+
+   <Image src='/img/air/bsair-settings-admin-list-delete.png' />
+
+3. Lorsqu’une fenêtre contextuelle s’affiche, vérifiez le message et cliquez sur <Cmd sid='btn_yes' product='air' />.
+
+Les comptes administrateur supprimés n’apparaissent plus dans la liste des administrateurs.

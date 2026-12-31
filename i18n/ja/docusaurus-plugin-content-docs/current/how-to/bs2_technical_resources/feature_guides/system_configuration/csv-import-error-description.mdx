@@ -1,0 +1,25 @@
+# CSVインポートに失敗したユーザー一覧ファイル（User_Import_Error）に Error_Description 列を追加
+
+**影響を受ける製品およびバージョン**
+
+* **BioStar 2**: BioStar v2.8.16以降
+
+多くのお客様は、BioStar 2で多数のユーザーを登録または編集する際に <Cmd sid='menu.csvUpload' product='2' /> 機能を使用します。しかし、CSVでユーザーの登録または編集に失敗すると、失敗したユーザー一覧しか確認できず、失敗の原因を特定しにくい状況でした。
+
+Supremaは、お客様が <Cmd sid='menu.csvUpload' product='2' /> 機能をより便利に利用できるよう、BioStar 2.8.16から、<Cmd sid='menu.csvUpload' product='2' /> の実行に失敗した場合でもユーザーごとの失敗の原因を確認できるように改善しました。
+
+## 例 - ユーザーの有効期限がBioStar 2の仕様を超える場合
+
+1. CSVインポートでユーザー3を新規登録します。このファイルでは、このユーザーの有効期限が2050年に設定されています。
+
+   * BioStar 2.8.16の最大ユーザー有効期限の仕様：2030年12月31日 23:59:59。
+
+     <Image src='/img/how-to/2.8.16-2-1.png' width='1000' alone />
+
+2. <Cmd sid='menu.csvUpload' product='2' />を実行すると、エラーのポップアップが表示されます。このとき <Cmd sid='button.download' product='2' /> アイコンをクリックしてください。
+
+   <Image src='/img/how-to/2.8.16-2-2.png' width='300' alone />
+
+3. ダウンロードしたCSVファイルを開くと、**Error_Description**列で失敗したユーザーの名前と失敗の原因を確認できます。
+
+   <Image src='/img/how-to/2.8.16-2-3.png' width='1000' alone />

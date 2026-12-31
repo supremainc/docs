@@ -1,0 +1,117 @@
+# Comment configurer CoreStation avec un dispositif Wiegand externe
+
+:::info
+
+Si vous souhaitez obtenir des informations de base sur la configuration de CoreStation, veuillez consulter [Comment configurer CoreStation](corestation-settings).
+
+:::
+
+Dans cet article, vous apprendrez à connecter un dispositif Wiegand externe à des appareils CoreStation. Et à l’utiliser pour certaines opérations, telles que l’authentification et la gestion des entrées avec une porte.
+
+:::note
+
+**Matériel utilisé dans cet exemple** :
+
+* HID Proximity Reader 5355
+
+* CoreStation
+
+* HID Prox Card 125 kHz
+
+:::
+
+1. Lorsque vous consultez le [manuel CoreStation (CS-40)](/device/corestation_40), vous pouvez voir un schéma de câblage du produit.
+
+   <Image src='/img/how-to/wiegand_in.png' width='900' alone />
+
+2. Dans cet exemple, nous utiliserons l’entrée **Wiegand 2** ainsi qu’une alimentation de ce côté.
+
+3. Lorsque vous trouvez le manuel approprié pour le lecteur Wiegand que vous utilisez, vous pouvez également y trouver son schéma de câblage. Câblez correctement votre lecteur Wiegand à CoreStation.
+
+4. Une fois le câblage correctement réalisé, vous devriez obtenir le montage ci-dessous.
+
+   :::info
+
+   Les ports de sortie TTL 4&5 seront utilisés pour la LED et le buzzer.
+
+   :::
+
+   <Image src='/img/how-to/final_picture.png' width='800' alone />
+
+5. Maintenant, allez dans BioStar 2, accédez au menu Device, puis cliquez sur Search Device pour ajouter l’appareil CoreStation.
+
+   <Image src='/img/how-to/corestation_device.png' width='900' alone />
+
+6. Faites un clic droit sur le CoreStation 40 ajouté, puis cliquez sur <Cmd sid='device.menu.addWiegandDevice' product='2' /> ; dans la nouvelle fenêtre contextuelle <Cmd sid='device.menu.addWiegandDevice' product='2' />, ajoutez **Wiegand Reader 2**.
+
+   <Image src='/img/how-to/add_wiegand_device.png' width='1000' alone />
+
+7. Cliquez sur le Wiegand Reader 2 ajouté et définissez les paramètres comme vous le souhaitez. Si vous souhaitez piloter la LED/le buzzer, vous pouvez les affecter à une sortie spécifique.
+
+   :::info
+
+   Dans cet exemple, comme Output 4 & Output 5 sont proches de Wiegand 2 Input, nous les affecterons à ces ports de sortie.
+
+   :::
+
+   <Image src='/img/how-to/led_buzzer.png' width='1000' alone />
+
+8. Allez maintenant dans l’onglet User et sélectionnez un utilisateur ; dans cet exemple, l’administrateur par défaut est sélectionné. Cliquez sur le bouton <Cmd sid='button.addCard' product='2' /> dans la section Credential pour attribuer une carte à cet utilisateur.
+
+   <Image src='/img/how-to/credential.png' width='900' alone />
+
+9. Dans la fenêtre contextuelle <Cmd sid='user.header.card' product='2' />, veuillez définir les paramètres Wiegand appropriés en fonction du type de carte que vous utiliserez. L’appareil analysera la carte afin d’obtenir automatiquement l’ID de la carte. Dans notre cas, le format de carte utilisé sera le 26-bit SIA Standard.
+
+   1. Définissez l’option Registration Option sur <Cmd sid='common.registerByCardReader' product='2' />.
+
+   2. Définissez Device sur **Wiegand Reader 2**.
+
+   3. Cliquez sur <Cmd sid='common.readCard' product='2' /> puis présentez la carte au lecteur.
+
+   4. Cliquez sur <Cmd sid='button.enroll' product='2' />.
+
+      <Image src='/img/how-to/wiegand_card.png' width='500' alone />
+
+      :::info
+
+      N’oubliez pas d’appuyer sur le bouton <Cmd sid='button.apply' product='2' /> dans tous les menus principaux pour appliquer les modifications.
+
+      <Image src='/img/how-to/apply.png' width='1000' alone />
+
+      :::
+
+10. Accédez au menu Surveillance et cliquez sur le journal en temps réel. Lorsque vous scannez des cartes sur le lecteur Wiegand, vous pourrez voir que le lecteur Wiegand envoie les informations de la carte à CoreStation pour l’authentification, et que l’authentification réussit avec l’ID de carte que nous avons enregistré pour l’utilisateur. Vous pourrez également entendre le buzzer et voir les voyants LED passer au vert lors du scan de la carte.
+
+    <Image src='/img/how-to/real_time_wiegand.png' width='1000' alone />
+
+11. Allons un peu plus loin. Accédez au menu Porte et cliquez sur le bouton <Cmd sid='button.func.addDoor' product='2' />. Définissez un nom approprié (dans cet exemple, nous l’appellerons <Cmd sid='setting.server.fingerprintTemplateOption.suprema' product='2' />).
+
+    1. Définissez le dispositif d’entrée sur Lecteur Wiegand.
+
+    2. Définissez le relais de porte sur Relais 2.
+
+    3. Définissez le bouton <Cmd sid='zone.intrusion.exit' product='2' /> et le capteur de porte sur les entrées supervisées 4&5.
+
+    4. Définissez l’option Open Time, qui déterminera la durée entre le verrouillage et le déverrouillage lorsque le relais passe à l’état ON puis OFF.
+
+       <Image src='/img/how-to/door_config.png' width='1000' alone />
+
+12. Retournez dans Appareils et cliquez sur CoreStation. Faites défiler vers le bas, développez l’onglet Avancé et activez les entrées supervisées 4&5 comme nous les avions configurées pour le bouton de sortie et le capteur de porte. La résistance peut rester à 2.2K Ohms, car il s’agit de la valeur par défaut. Lorsque vous cliquez sur Appliquer, vous pouvez voir que les entrées supervisées 4&5 allument leurs LED vertes.
+
+    :::info
+
+    Pour plus d’informations sur la raison pour laquelle <Cmd sid='device.info.supervisedInput' product='2' /> nécessite une **résistance de fin de ligne** de 2,2 kΩ, voir [Exemples de câblage DM-20](../../application_note/dm-20-wiring-examples).
+
+    :::
+
+    <Image src='/img/how-to/supervised_inputs.png' width='1000' alone />
+
+13. Revenez maintenant au menu Surveillance → journal en temps réel. Scannez la carte sur le lecteur Wiegand. Vous verrez maintenant que non seulement l’authentification réussit, mais que le relais de porte passe également à l’état ON puis OFF, indiquant que la porte est en cours de déverrouillage et de verrouillage. Vous pouvez également le constater en voyant la LED rouge s’allumer et s’éteindre sur le Relais 2, ainsi qu’au clic émis par celui-ci. Le délai entre le déverrouillage et le verrouillage dépendra de l’option Open Time définie à l’étape 11.
+
+    <Image src='/img/how-to/door_lock.png' width='1000' alone />
+
+## Vidéo de fonctionnement du relais
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/lxio6068.mp4" type="video/mp4" />
+</video>

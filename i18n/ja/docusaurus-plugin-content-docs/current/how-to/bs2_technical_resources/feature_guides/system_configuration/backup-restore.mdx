@@ -1,0 +1,231 @@
+# BioStar 2で「バックアップと復元」機能を使用する
+
+BioStar 2 v.2.9.3から **バックアップと復元** 機能が新たに追加されました。この機能を使用すると、BioStar 2に必要なデータをより簡単かつ便利にバックアップできます。
+
+:::info
+
+BioStar 2 v2.9.4またはv2.9.5でこの機能に問題がある場合は、以下のリンク先のドキュメントを参照してください。
+
+* [Database Restore Failure at the BioStar 2 Restore Tool (Upgraded from V2.9.3)](https://support.supremainc.com/en/support/solutions/articles/24000088219)
+
+:::
+
+## 背景
+
+v.2.9.2以下のバージョンでは、予期しない問題に備えて、データベースやenckeyファイルなど必要なファイルを手動でバックアップする必要がありました。しかし、手動でバックアップする作業は煩雑で、必須ファイルの漏れなどバックアップ中に問題が発生する可能性があります。
+
+:::info
+
+* MSSQLデータベースとBioStar 2が別々のPCにインストールされている場合、BioStar 2のシステムバックアップおよび復元は使用できません。
+
+* バックアップ時のBioStar 2バージョンと現在のバージョンが異なる場合、復元は実行されません。
+
+:::
+
+## 概要
+
+### バックアップ
+
+BioStar 2設定の新機能であるシステムバックアップを使用すると、必要なデータを自動的に、定期的にバックアップできます。
+
+<Image src='/img/how-to/backup_icon.png' width='100' alone />
+
+:::info
+
+この機能を使用すると、現在のBioStar 2で以下のデータがバックアップされます。
+
+:::
+
+1. データベース
+
+   * AC
+
+   * TA
+
+   * VIDEO
+
+2. フォルダ
+
+   * cert
+
+   * lic
+
+   * util
+
+      :::info
+
+      `system.conf`を基準としたパスです。
+
+      :::
+
+   * imagelog
+
+   * upload（`C:\Program Files\BioStar 2(x64)\nginx\html`に配置） → **ファイルがある場合のみ、このフォルダがバックアップデータに含まれます**。 **BioStar 2モニタリングでグラフィックマップ表示を設定した場合にのみ、ファイルが生成されます**。
+
+   * conf（`C:\Program Files\BioStar 2(x64)\nginx`に配置）
+
+   * records（`C:\Program Files\BioStar 2(x64)\ve`に配置）
+
+   * db（`C:\Program Files\BioStar 2(x64)\ve`）
+
+3. CONFファイル
+
+   * setting.conf
+
+   * system.conf
+
+   * server_url.conf
+
+   * log.conf
+
+   * sysbackup.conf
+
+### 復元
+
+`C:\Program Files\BioStar 2(x64)` にある別アプリケーションの **biostar-restore** を使用して、バックアップデータを復元できます。
+
+<Image src='/img/how-to/restore_icon.png' width='100' alone />
+
+## 主な機能
+
+### データバックアップ周期の設定
+
+<Cmd sid='common.backup.autoBackup' product='2' /> の <Cmd sid='common.backup.frequency' product='2' /> で選択したオプションに応じて、BioStar 2 のファイルを自動的に、定期的にバックアップできます。
+
+<Image src='/img/how-to/pic1.png' width='1000' alone />
+
+:::info
+
+<Cmd sid='common.backup.frequency' product='2' /> には、合計4つのオプション（<Cmd sid='backup.notuse' product='2' /> / <Cmd sid='backup.daily' product='2' /> / <Cmd sid='backup.weekly' product='2' /> / <Cmd sid='backup.monthly' product='2' />）があります。
+
+:::
+
+* <Cmd sid='backup.notuse' product='2' />：このオプションを選択すると、データは定期的に自動バックアップされません。代わりに <Cmd sid='common.backup.general' product='2' /> で <Cmd sid='backup.backupNow' product='2' /> をクリックして、データをバックアップできます。
+
+  <Image src='/img/how-to/pic2.png' width='1000' alone />
+
+* <Cmd sid='backup.daily' product='2' />：このオプションを選択すると、毎日、設定した時刻にデータがバックアップされます。
+
+  <Image src='/img/how-to/pic3.png' width='1000' alone />
+
+* <Cmd sid='backup.weekly' product='2' />：このオプションを選択すると、毎週、設定した曜日と時刻にデータがバックアップされます。
+
+  <Image src='/img/how-to/pic4.png' width='1000' alone />
+
+* <Cmd sid='backup.monthly' product='2' />：このオプションを選択すると、毎月、設定した日付と時刻にデータがバックアップされます。
+
+  <Image src='/img/how-to/pic5.png' width='1000' alone />
+
+   :::info
+
+   一般領域の、下の赤い線で示した部分で、最後にデータをバックアップした時刻を確認できます。
+
+   :::
+
+* 例
+
+  <Image src='/img/how-to/pic6.png' width='900' alone />
+
+### 保管するファイル数の設定
+
+BioStar 2 の一般領域で <Cmd>Number of Backup Files to Keep</Cmd> を設定し、保管するバックアップファイルの最大数を指定できます。数を設定すると、バックアップファイル数がこの上限を超えたとき、最も古いバックアップデータが削除されます。
+
+:::info
+
+設定できる範囲は **1～100** です。
+
+:::
+
+* 例
+
+  <Image src='/img/how-to/pic7.png' width='1000' alone />
+
+### 別アプリケーションによる復元
+
+データの復元は、**biostar-restore** という別ツールで行います。このツールは BioStar 2 v.2.9.3 のインストール時に自動的にインストールされ、`C:\Program Files\BioStar 2(x64)` にあります。データ復元ツールは BioStar 2 とは分離されているため、設定やデータベースの問題で BioStar 2 が正常に実行できない場合でも、データの復元を試みることができます。
+
+### バックアップデータのバージョンによる復元可否
+
+現在のバージョンより低いバージョンで作成したバックアップデータは、この機能では復元できません。
+
+* 例:
+
+   v.2.9.3で作成したバックアップデータは、BioStar 2 v.2.9.4以降のバージョンでは復元できません。
+
+   :::info
+
+   Supremaは上記の制限事項を改善する予定ですが、具体的な日程は決まっていません。
+
+   :::
+
+## 注意事項
+
+**MSSQL**を使用する場合、データベースユーザーに **Server Role** の **sysadmin** を割り当てないと、以下の二つの警告ポップアップが表示され、各機能が正常に動作しません。
+
+このような場合は、まずユーザーにsysadminが割り当てられているか確認してください。
+
+<Image src='/img/how-to/pic8.png' width='900' alone />
+
+* エラー事例 1
+
+  <Image src='/img/how-to/pic9.png' width='300' alone />
+
+* エラー事例 2
+
+  <Image src='/img/how-to/pic10.png' width='500' alone />
+
+## 実行手順
+
+### バックアップ（手動で機能を実行する場合）
+
+1. BioStar 2にログインした後、<Cmd sid='common.permission.module.setting' product='2' />の<Cmd sid='common.backup' product='2' />に移動してください。
+
+   <Image src='/img/how-to/pic11.png' width='700' alone />
+
+2. <Cmd sid='backup.backupNow' product='2' />をクリックします。
+
+   <Image src='/img/how-to/pic12.png' width='1000' alone />
+
+   :::info
+
+   バックアップファイルパス：バックアップファイルを保存するパスを設定してください。保存パスは、事前に作成済みのディレクトリに設定する必要があります。
+
+   :::
+
+3. `C:\Program Files\BioStar 2(x64)\Backup`フォルダーに移動し、バックアップを実行した時点で作成された正しいファイルか確認してください。
+
+   <Image src='/img/how-to/pic13.png' width='500' alone />
+
+### 復元
+
+1. `C:\Program Files\BioStar 2(x64)`にある**biostar-restore**アプリケーションを実行してください。
+
+   <Image src='/img/how-to/pic14.png' width='400' alone />
+
+2. 使用しているデータベースに応じてバックアップファイルを復元してください。
+
+   1. MariaDBを使用する場合
+
+      **Select File**ボタンをクリックしてファイルを選択し、適用してください。次に、**MariaDB**の**rootパスワード**を入力し、**Restore**ボタンをクリックしてください。
+
+      <Image src='/img/how-to/pic15.png' width='500' alone />
+
+   2. MSSQLを使用する場合
+
+      **Select File**ボタンをクリックしてファイルを選択し、適用してください。次に、**Restore**ボタンをクリックしてください。
+
+      <Image src='/img/how-to/pic16.png' width='500' alone />
+
+3. すると、以下のようなポップアップが追加で表示されます。 <Cmd sid='button.yes' product='2' /> をクリックします。
+
+   <Image src='/img/how-to/pic17.png' width='350' alone />
+
+4. 以下のポップアップが表示されれば、復元は正常に完了しています。
+
+   ただし、復元が正常に完了してもポップアップは消えません。
+
+   <Image src='/img/how-to/pic18.png' width='500' alone />
+
+5. 復元が完了したら、BioStar 2に再度ログインする必要があります。
+
+   BioStar 2にログインした後、復元が正常に完了したことを確認してください。

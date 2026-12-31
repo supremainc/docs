@@ -1,0 +1,62 @@
+---
+id: e200-qr-scanner
+title: Câblage et configuration du scanner QR E200
+description: Câblez et configurez les appareils BioStar Air pour des performances optimales.
+keywords:
+  - câblage
+  - paramètres
+  - BioStar Air
+---
+
+## Étape 1 : Câblage {/* #wiring */}
+
+Connectez le scanner QR de la série E200 à l’aide du câble adaptateur fourni, comme indiqué ci-dessous.
+
+* Le bornier vert comporte des broches numérotées de **1 à 4**, disposées de **droite à gauche** lorsque vous faites face à l’avant du connecteur.
+
+  | Broche | Couleur du fil | Fonctionnalité |
+  | :-: | --- | --- |
+  | 1 | Noir | Négatif / Masse |
+  | 2 | Rouge | Positif (V+) |
+  | 3 | Jaune (bande blanche) | RS-485 TRXN |
+  | 4 | Bleu (bande blanche) | RS-485 TRXP |
+
+   :::info
+
+   Le sens du câblage est exactement l’inverse de celui de nombreux autres connecteurs. Vérifiez à nouveau l’orientation avant de câbler.
+
+   :::
+
+* Branchez le connecteur à 4 broches sur le port CON situé sous le scanner QR. Comme le connecteur est **détrompé** (claveté), il ne s’insère que dans un seul sens.
+
+  <Image src='/img/air/air-hardware-qr-reader-diagram.png' width='80%' alone />
+
+## Étape 2 : Activer le lecteur QR {/* #enable-qr-reader */}
+
+1. Connectez-vous au [BioStar Air portal](https://admin.biostarair.com) (web ou application).
+
+2. Cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> dans la barre latérale gauche.
+
+3. Cliquez sur l’appareil auquel est connecté le scanner QR E200.
+
+4. Activez l’option <Cmd sid='device_editable_fields_qr_reader' product='air' /> dans la section <Cmd sid='new_layout_nav_title_detail' product='air' />.
+
+   <Image src='/img/air/bsair-device-details-qr-reader.png' />
+
+5. Cliquez sur <Cmd sid="save_btn" product="air" /> pour enregistrer les modifications.
+
+:::info
+
+L’activation du lecteur QR vous empêche d’utiliser d’autres appareils RS-485 (par exemple, un SIO2) sur le même lecteur.
+
+:::
+
+## Étape 3 : Configurer le scanner QR {/* #configure-qr-scanner */}
+
+Par défaut, le **scanner QR E200** est réglé sur un débit en bauds de **115,200**. Changez le débit en bauds à **9,600** pour l’utiliser avec des appareils Suprema.
+
+Connectez le scanner QR à l’appareil et **scannez le code-barres ci-dessous** pour appliquer le nouveau débit en bauds.
+
+<Image src='/img/air/air-hardware-qr-reader-barcode.png' alone />
+
+Lorsque le câblage est correct et que l’appareil Suprema est connecté au réseau, utilisez les **identifiants QR dynamiques** fournis via BioStar Air.

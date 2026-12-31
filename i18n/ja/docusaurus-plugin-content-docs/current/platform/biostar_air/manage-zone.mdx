@@ -4,13 +4,13 @@ title: ゾーン管理
 description: BioStar Airでゾーンを作成し、アンチパスバック（APB）ルールを設定して、ユーザーの入退室フローを管理する方法を説明します。
 ---
 
-BioStar Airの**ゾーン**(Zone)機能を使用すると、出入口を論理的なゾーンに分け、必要に応じて**アンチパスバック**(Anti-Passback, APB)ルールを適用し、ユーザーが正しい順序で入室・退室するように強制します。 アンチパスバックルールはゾーンごとに任意で適用でき、適用しないゾーンでも在席者の確認など、他のゾーン機能はそのまま使用できます。 **ゾーン**は、サイト全体を対象にする境界ゾーンから、建物内の特定エリアまで自由に構成できます。
+BioStar Airの**ゾーン**(Zone)機能を使用すると、出入口を論理的なゾーンに分け、必要に応じて**アンチパスバック**(Anti-Passback, APB)ルールを適用し、ユーザーが正しい順序で入室・退室するように強制します。アンチパスバックルールはゾーンごとに任意で適用でき、適用しないゾーンでも在席者の確認など、他のゾーン機能はそのまま使用できます。**ゾーン**は、サイト全体を対象にする境界ゾーンから、建物内の特定エリアまで自由に構成できます。
 
 ## 開始前に {/* #beforeStart */}
 
 ゾーンを作成する前に、次の事項を確認してください。
 
-* ゾーンに割り当てるドアを先に登録する必要があります。 ドアの登録方法については、<DocLink docId='platform/biostar_air/managing-registered-doors' />をご参照ください。
+* ゾーンに割り当てるドアを先に登録する必要があります。ドアの登録方法については、<DocLink docId='platform/biostar_air/managing-registered-doors' />をご参照ください。
 
 * 一台のデバイスは、一度に一つのゾーンでしか使用できません。
 
@@ -18,11 +18,11 @@ BioStar Airの**ゾーン**(Zone)機能を使用すると、出入口を論理�
 
 * ゾーンの入室/退室デバイスを正しく設定しないと、APBの動作と在席人数が実際の移動と異なって表示される場合があります。
 
-* オフラインデバイスは、オンラインデバイスより変更内容の反映が遅れる場合があります。 変更内容はオンラインデバイスに先に適用され、オフラインデバイスはオンラインに再接続した後に適用されます。
+* オフラインデバイスは、オンラインデバイスより変更内容の反映が遅れる場合があります。変更内容はオンラインデバイスに先に適用され、オフラインデバイスはオンラインに再接続した後に適用されます。
 
-* ファームウェアが **v2.13** 以上のデバイスのみ、ゾーンに割り当てできます。 ゾーンに割り当てるデバイスが最新ファームウェアであることを確認してください。
+* ファームウェアが **v2.13** 以上のデバイスのみ、ゾーンに割り当てできます。ゾーンに割り当てるデバイスが最新ファームウェアであることを確認してください。
 
-* APBゾーンで使用中のドアは、設定の競合を防ぐために保護されます。 ドア設定でAPBの動作に影響する内容を変更する前に、該当ドアをゾーンから除外してください。
+* APBゾーンで使用中のドアは、設定の競合を防ぐために保護されます。ドア設定でAPBの動作に影響する内容を変更する前に、該当ドアをゾーンから除外してください。
 
 ## ゾーン一覧の概要 {/* #zoneListOverview */}
 
@@ -60,7 +60,7 @@ BioStar Airの**ゾーン**(Zone)機能を使用すると、出入口を論理�
 
 * <Cmd sid='zone_name' product='air' />：ゾーン名です。 <Cmd sid='apb.zoneList.perimetterZone' product='air' /> では、名前の横に <Cmd sid='zones_tag_pinned' product='air' /> バッジが表示されます。
 
-* <Cmd sid='zones_col_people_inside' product='air' />：現在、そのゾーン内に在席していると記録されたユーザー数です。 詳細については、<DocLink inner='#checkingPeopleInside' />をご参照ください。
+* <Cmd sid='zones_col_people_inside' product='air' />：現在、そのゾーン内に在席していると記録されたユーザー数です。詳細については、<DocLink inner='#checkingPeopleInside' />をご参照ください。
 
 * <Cmd sid='zones_col_apb_mode' product='air' />：ゾーンに適用したAPBモード（<Cmd sid='zones_badge_hard' product='air' />/<Cmd sid='zones_badge_soft' product='air' />/<Cmd sid='zones_badge_none' product='air' />）です。
 
@@ -74,7 +74,7 @@ BioStar Airの**ゾーン**(Zone)機能を使用すると、出入口を論理�
 
 **境界と内部ゾーン**
 
-サイトを最初に設定すると、<Cmd sid='apb.zoneList.perimetterZone' product='air' />(Perimeter Zone)がデフォルトで提供されます。 <Cmd sid='apb.zoneList.perimetterZone' product='air' />はサイトの正門のようなゾーンです。名前の変更や削除はできず、一覧では<Cmd sid='zones_tag_pinned' product='air' />バッジで表示されます。 
+サイトを最初に設定すると、<Cmd sid='apb.zoneList.perimetterZone' product='air' />(Perimeter Zone)がデフォルトで提供されます。<Cmd sid='apb.zoneList.perimetterZone' product='air' />はサイトの正門のようなゾーンです。名前の変更や削除はできず、一覧では<Cmd sid='zones_tag_pinned' product='air' />バッジで表示されます。 
 
 * <Cmd sid='apb.zoneList.perimetterZone' product='air' />で使用する入室・退室デバイスは、<Cmd sid='dashboard_menu' product='air' />メニューの<Cmd sid='user_tagged_today' product='air' />と、<Cmd sid='safety_menu' product='air' /> → <Cmd sid='presence_submenu' product='air' />メニューで在席状態を算出する基準にもなります。
 
@@ -101,7 +101,7 @@ BioStar Airの**ゾーン**(Zone)機能を使用すると、出入口を論理�
 </TabItem>
 </Tabs>
 
-* この数値は、ゾーンに設定した入室・退室デバイスの認証記録を基に算出します。 入室デバイスで認証すると人数が増え、退室デバイスで認証すると人数が減ります。
+* この数値は、ゾーンに設定した入室・退室デバイスの認証記録を基に算出します。入室デバイスで認証すると人数が増え、退室デバイスで認証すると人数が減ります。
 
 * APB例外グループに属するユーザーはAPBルールの適用対象外ですが、在席人数には引き続き含めます。
 
@@ -117,11 +117,11 @@ BioStar Airの**ゾーン**(Zone)機能を使用すると、出入口を論理�
 
 * <Cmd sid='zones_enable_btn' product='air' /> / <Cmd sid='zones_disable_btn' product='air' />: 選択したゾーンを有効化または無効化します。
 
-* <Cmd sid='zones_delete_btn' product='air' />：選択したゾーンを削除します。 <Cmd sid='apb.zoneList.perimetterZone' product='air' />は削除できません。
+* <Cmd sid='zones_delete_btn' product='air' />：選択したゾーンを削除します。<Cmd sid='apb.zoneList.perimetterZone' product='air' />は削除できません。
 
 * <Cmd sid='zones_pause_btn' product='air' />：境界を含むサイトのすべてのゾーンで、APBの適用を一括で停止します。
 
-* <Cmd sid='presence_refresh' product='air' />：一覧をすぐに更新し、最新状態にします。 一覧下部の<Cmd sid='auto_refresh_btn' product='air' />で自動更新間隔(<Cmd sid='auto_refresh_option1' product='air' />/<Cmd sid='auto_refresh_option2' product='air' />/<Cmd sid='auto_refresh_option3' product='air' />)を選択すると、設定した周期で一覧を自動更新します。
+* <Cmd sid='presence_refresh' product='air' />：一覧をすぐに更新し、最新状態にします。一覧下部の<Cmd sid='auto_refresh_btn' product='air' />で自動更新間隔(<Cmd sid='auto_refresh_option1' product='air' />/<Cmd sid='auto_refresh_option2' product='air' />/<Cmd sid='auto_refresh_option3' product='air' />)を選択すると、設定した周期で一覧を自動更新します。
 
 * <Cmd sid='zones_search_placeholder' product='air' />：ゾーン名で一覧を検索します。
 
@@ -174,7 +174,7 @@ BioStar Airの**ゾーン**(Zone)機能を使用すると、出入口を論理�
 <Tabs groupId='platform'>
 <TabItem value='web' label='Web'>
 
-画面左側のサイドバーで <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zones_menu' product='air' /> をクリックしてください。 画面右上の<Cmd sid='zones_add_btn' product='air' />ボタンをクリックしてください。
+画面左側のサイドバーで <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zones_menu' product='air' /> をクリックしてください。画面右上の<Cmd sid='zones_add_btn' product='air' />ボタンをクリックしてください。
 
 <Image src='/img/air/bsair-zone-mng-add-zone.png' />
 
@@ -221,11 +221,11 @@ BioStar Airの**ゾーン**(Zone)機能を使用すると、出入口を論理�
 </TabItem>
 </Tabs>
 
-* <Cmd sid='apb.zones.col.zoneStatus' product='air' />：ゾーンをすぐに有効化するか選択します。 設定を保持したまま、後で有効化または無効化できます。
+* <Cmd sid='apb.zones.col.zoneStatus' product='air' />：ゾーンをすぐに有効化するか選択します。設定を保持したまま、後で有効化または無効化できます。
 
-* <Cmd sid='apb.zones.col.zoneName' product='air' />：32文字以内で入力してください。 複数の建物があるサイトでは、場所がすぐ分かる名前の使用を推奨します。
+* <Cmd sid='apb.zones.col.zoneName' product='air' />：32文字以内で入力してください。複数の建物があるサイトでは、場所がすぐ分かる名前の使用を推奨します。
 
-* <Cmd sid='apb.zoneForm.offsite.label' product='air' />: 設定した時間、アクティビティがなく、退室デバイスも使用しないユーザーは <Cmd sid='presence_off_site' product='air' /> 状態に自動的に切り替わります。 境界に退室デバイスを指定していない場合は、必ず設定してください。
+* <Cmd sid='apb.zoneForm.offsite.label' product='air' />: 設定した時間、アクティビティがなく、退室デバイスも使用しないユーザーは <Cmd sid='presence_off_site' product='air' /> 状態に自動的に切り替わります。境界に退室デバイスを指定していない場合は、必ず設定してください。
 
 :::info
 
@@ -253,13 +253,13 @@ BioStar Airの**ゾーン**(Zone)機能を使用すると、出入口を論理�
 </TabItem>
 </Tabs>
 
-* <Cmd sid='door_label' product='air' />：ゾーンに含めるドアを選択します。 1つ以上のドアを選択できます。 ドアを選択すると、システムはそのドアのデバイスを <Cmd sid='apb.zoneForm.board.label' product='air' /> に表示します。
+* <Cmd sid='door_label' product='air' />：ゾーンに含めるドアを選択します。 1つ以上のドアを選択できます。ドアを選択すると、システムはそのドアのデバイスを <Cmd sid='apb.zoneForm.board.label' product='air' /> に表示します。
 
-* <Cmd sid='apb.zoneForm.board.label' product='air' />：各デバイスを <Cmd sid='apb.zoneForm.board.entryLabel' product='air' /> または <Cmd sid='apb.zoneForm.board.exitLabel' product='air' /> に指定します。 装置は<Cmd sid='device_id_column' product='air' />で区別して表示します。 「移動（⇄）」ボタンをクリックして、装置を入室装置または退室装置に移動します。
+* <Cmd sid='apb.zoneForm.board.label' product='air' />：各デバイスを <Cmd sid='apb.zoneForm.board.entryLabel' product='air' /> または <Cmd sid='apb.zoneForm.board.exitLabel' product='air' /> に指定します。装置は<Cmd sid='device_id_column' product='air' />で区別して表示します。「移動（⇄）」ボタンをクリックして、装置を入室装置または退室装置に移動します。
 
 :::info
 
-* システムは、ファームウェアがv2.13以降の装置のみを<Cmd sid='apb.zoneForm.board.label' product='air' />に表示します。 ゾーンに割り当てるデバイスのファームウェアが最新であることを必ず確認してください。
+* システムは、ファームウェアがv2.13以降の装置のみを<Cmd sid='apb.zoneForm.board.label' product='air' />に表示します。ゾーンに割り当てるデバイスのファームウェアが最新であることを必ず確認してください。
 
 * 装置管理の詳細は、<DocLink docId='platform/biostar_air/manage-device-group' />をご参照ください。
 
@@ -272,7 +272,7 @@ BioStar Airの**ゾーン**(Zone)機能を使用すると、出入口を論理�
 
 ### APBモードの設定 {/* #setAPBmode */}
 
-<Cmd sid='apb.zoneForm.nav.apb' product='air' /> セクションでアンチパスバックルールを設定してください。 アンチパスバックルールの適用は任意のため、ゾーン内の移動を厳格に管理する必要がなければ <Cmd sid='apb.zoneForm.mode.none' product='air' /> モードを選択し、在席者の確認にのみゾーンを使用します。
+<Cmd sid='apb.zoneForm.nav.apb' product='air' /> セクションでアンチパスバックルールを設定してください。アンチパスバックルールの適用は任意のため、ゾーン内の移動を厳格に管理する必要がなければ <Cmd sid='apb.zoneForm.mode.none' product='air' /> モードを選択し、在席者の確認にのみゾーンを使用します。
 
 <Tabs>
 <TabItem value='hard' label='Hard'>
@@ -358,7 +358,7 @@ BioStar Airの**ゾーン**(Zone)機能を使用すると、出入口を論理�
 
 * 同じ名前のゾーンは作成できません。
 
-* ゾーン設定で <Cmd sid='apb.zoneForm.mode.label' product='air' /> を <Cmd sid='apb.zoneForm.mode.none' product='air' /> に変更すると、そのゾーンの詳細設定(<Cmd sid='apb.zoneForm.mode.label' product='air' />, <Cmd sid='apb.zoneForm.timer.sectionLabel' product='air' />, <Cmd sid='apb.zoneForm.exceptions.label' product='air' />)がすべて初期化されます。 設定を保持したままAPBの適用だけを一時停止するには、[ゾーンの無効化](#enableDisableZone)または[APBの一時無効化](#zonePause)を使用してください。
+* ゾーン設定で <Cmd sid='apb.zoneForm.mode.label' product='air' /> を <Cmd sid='apb.zoneForm.mode.none' product='air' /> に変更すると、そのゾーンの詳細設定(<Cmd sid='apb.zoneForm.mode.label' product='air' />, <Cmd sid='apb.zoneForm.timer.sectionLabel' product='air' />, <Cmd sid='apb.zoneForm.exceptions.label' product='air' />)がすべて初期化されます。設定を保持したままAPBの適用だけを一時停止するには、[ゾーンの無効化](#enableDisableZone)または[APBの一時無効化](#zonePause)を使用してください。
 
 :::
 
@@ -367,12 +367,12 @@ BioStar Airの**ゾーン**(Zone)機能を使用すると、出入口を論理�
 
 ## ゾーンの有効化/無効化 {/* #enableDisableZone */}
 
-ゾーンを有効化または無効化できます。 設定値は削除されず、そのまま保持されます。 ゾーンを無効化すると、そのゾーンの在席人数が0に初期化されます。 ただし、すでに発生したAPB違反は残り、<DocLink docId='platform/biostar_air/manage-violation' /> メニューで解除できます。
+ゾーンを有効化または無効化できます。設定値は削除されず、そのまま保持されます。ゾーンを無効化すると、そのゾーンの在席人数が0に初期化されます。ただし、すでに発生したAPB違反は残り、<DocLink docId='platform/biostar_air/manage-violation' /> メニューで解除できます。
 
 <Tabs groupId='platform'>
 <TabItem value='web' label='Web'>
 
-1. 一覧で有効化または無効化するゾーンのチェックボックスをクリックします。 一つ以上のゾーンを選択できます。
+1. 一覧で有効化または無効化するゾーンのチェックボックスをクリックします。一つ以上のゾーンを選択できます。
 
 2. 一覧上部の <Cmd sid='zones_enable_btn' product='air' /> または <Cmd sid='zones_disable_btn' product='air' /> ボタンをクリックします。
 
@@ -395,7 +395,7 @@ BioStar Airの**ゾーン**(Zone)機能を使用すると、出入口を論理�
 
 1. 一覧で有効化または無効化するゾーンを長押しします。
 
-2. 有効化または無効化するゾーンを選択します。 一つ以上のゾーンを選択できます。
+2. 有効化または無効化するゾーンを選択します。一つ以上のゾーンを選択できます。
 
 3. 画面下部の <Cmd sid='zones_enable_btn' product='air' /> または <Cmd sid='zones_disable_btn' product='air' /> ボタンをタップします。
 
@@ -457,7 +457,7 @@ BioStar Airの**ゾーン**(Zone)機能を使用すると、出入口を論理�
 
 ## <Cmd sid='zones_pause_btn' product='air' className='normal' /> {/* #zonePause */}
 
-サイト全体へのAPB適用を一時停止する場合（例: 特別行事、大規模な移動が予想される時間帯）は、一覧上部の<Cmd sid='zones_pause_btn' product='air' />(<IcAirPause />) ボタンをクリックしてください。 境界を含むすべてのゾーンのAPB適用を停止します。再開すると、各ゾーンは一時無効化前の有効化/無効化状態に復元されます。 一時無効化中はゾーン一覧がロックされ、変更できません。
+サイト全体へのAPB適用を一時停止する場合（例: 特別行事、大規模な移動が予想される時間帯）は、一覧上部の<Cmd sid='zones_pause_btn' product='air' />(<IcAirPause />) ボタンをクリックしてください。境界を含むすべてのゾーンのAPB適用を停止します。再開すると、各ゾーンは一時無効化前の有効化/無効化状態に復元されます。一時無効化中はゾーン一覧がロックされ、変更できません。
 
 ゾーンに設定したAPBモードを再開するには、<Cmd sid='zones_pause_resume_btn' product='air' />(<IcAirResume />) ボタンをクリックしてください。
 
@@ -476,7 +476,7 @@ BioStar Airの**ゾーン**(Zone)機能を使用すると、出入口を論理�
 
 :::note
 
-点呼(Roll Call)の実施中は、アンチパスバックゾーンを有効化できません。 点呼が終了したら、再試行してください。 点呼の詳細については、<DocLink docId='platform/biostar_air/managing-roll-call-fire-muster' />をご参照ください。
+点呼(Roll Call)の実施中は、アンチパスバックゾーンを有効化できません。点呼が終了したら、再試行してください。点呼の詳細については、<DocLink docId='platform/biostar_air/managing-roll-call-fire-muster' />をご参照ください。
 
 :::
 
@@ -485,7 +485,7 @@ BioStar Airの**ゾーン**(Zone)機能を使用すると、出入口を論理�
 <Tabs groupId='platform'>
 <TabItem value='web' label='Web'>
 
-1. 一覧で削除するゾーンのチェックボックスをクリックします。 一つ以上のゾーンを選択できます。
+1. 一覧で削除するゾーンのチェックボックスをクリックします。一つ以上のゾーンを選択できます。
 
 2. 一覧上部の<Cmd sid='zone_delete_btn' product='air' /> ボタンをクリックしてください。
 
@@ -506,7 +506,7 @@ BioStar Airの**ゾーン**(Zone)機能を使用すると、出入口を論理�
 
 1. 一覧で削除するゾーンを長押しします。
 
-2. 削除するゾーンを選択してください。 一つ以上のゾーンを選択できます。
+2. 削除するゾーンを選択してください。一つ以上のゾーンを選択できます。
 
 3. 画面下部の <Cmd sid='zone_delete_btn' product='air' /> ボタンをタップします。
 
@@ -522,8 +522,8 @@ BioStar Airの**ゾーン**(Zone)機能を使用すると、出入口を論理�
 
 * <Cmd sid='apb.zoneList.perimetterZone' product='air' />は削除できません。
 
-* 選択したゾーンのみ削除され、ゾーンに割り当てられたドアとデバイスは削除されません。 削除操作は取り消せません。
+* 選択したゾーンのみ削除され、ゾーンに割り当てられたドアとデバイスは削除されません。削除操作は取り消せません。
 
-* ゾーンに割り当てたデバイスがオフライン、同期中、またはファームウェアアップグレード中の場合、ゾーンを削除できません。 デバイスが再接続されるまで待つか、ゾーンから該当デバイスを先に削除してから再試行してください。
+* ゾーンに割り当てたデバイスがオフライン、同期中、またはファームウェアアップグレード中の場合、ゾーンを削除できません。デバイスが再接続されるまで待つか、ゾーンから該当デバイスを先に削除してから再試行してください。
 
 :::

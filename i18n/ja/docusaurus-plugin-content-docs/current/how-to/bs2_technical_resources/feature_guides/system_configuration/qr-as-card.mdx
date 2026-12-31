@@ -1,0 +1,85 @@
+# QRをカードとして使用するオプションの追加
+
+**影響を受ける製品およびバージョン**
+
+* **BioStar 2**: BioStar v2.8.16以降
+
+* **デバイスおよびファームウェア**: X-Station 2 v1.2.0以上
+
+:::caution
+
+* QRハードウェアセンサーを搭載したX-Station 2モデル（XS2-QAPB、XS2-QDPB）は、ファームウェアをアップグレードすると標準でサポートされます。
+
+* その他のX-Station 2モデル（XS2-DPB、XS2-ODPB、XS2-APB、XS2-OAPB）では、カメラQR機能を使用するにはライセンスを有効化する必要があります。 （[supremainc.com](https://www.supremainc.com/en/about/contact-us.asp) ページからお問い合わせください）
+
+:::
+
+従来のBioStar 2では、CSNカードを使用しているお客様がCSNと同じ値を持つQRコードでユーザー認証を行おうとしても、QRとCSNで認証ロジックが異なるため使用できませんでした。 Supremaは市場の要望を反映し、発行されたCSNカードまたはWiegandカードと同じデータを持つQRコードで認証できるようにしました。
+
+:::caution
+
+この機能を使用するには、BioStar 2とX-Station 2のファームウェアバージョンが対応している必要があります。
+
+:::
+
+<Cmd sid='common.device' product='2' /> → X-Station 2の詳細ページ → <Cmd sid='common.authentication' product='2' /> → <Cmd sid='user.credential.barcode' product='2' />
+
+<Image src='/img/how-to/2.8.16-6-1.png' width='900' alone />
+
+:::note
+
+<Cmd sid='device.info.background' product='2' />
+
+* この機能は、ビジター管理システムとQRコードを連携させたいお客様に有用です。サードパーティのビジター管理システムで、来訪者向けQRコードを生成できます。ただし、このデータはSupremaシステムでは使用できません。
+
+* 従来のBioStar 2およびX-Station 2ファームウェアでは、X-Station 2で使用できるQRのデータタイプがBioStar 2 QRまたはASCII QRに限られていたため、このデータをSuprema X-Station 2に同期できませんでした。
+
+* 2.8.16以降では、10進数QRコードをX-Station 2のユーザークレデンシャルとして使用できます。
+
+**動作方式**
+
+Supremaは、BioStar 2サーバーと通信できるサーバーレベルのRESTful APIを提供しています（[Introduction to the New BioStar 2 Local API](https://support.supremainc.com/en/support/solutions/articles/24000073033) のドキュメントを参照）。このAPIを使用すると、サーバー側でBioStar 2ユーザーのCSNカード情報にQRコードの10進数データを入力して、BioStar 2ユーザーを更新できます。サードパーティのビジター管理システムからQRの生データを受け取れば、BioStar 2サーバーと連携できます。
+
+:::
+
+## 機能案内
+
+1. <Cmd sid='device.info.normalize' product='2' /> は、<Cmd sid='device.info.useBarcode' product='2' /> が有効になっている場合にのみ使用できます。
+
+2. この機能はBioStar 2 QRをサポートしていません。
+
+3. この機能はスマートカードをサポートしていません。
+
+## ユーザーシナリオ例
+
+1. ユーザー（ユーザーID 2、Tom）にCSNカードが割り当てられています。
+
+   <Image src='/img/how-to/2.8.16-6-2.png' width='1000' alone />
+
+2. X-Station 2のQRモデルのデバイスを準備します。
+
+   <Image src='/img/how-to/2.8.16-6-3.png' width='900' alone />
+
+   :::info
+
+   比較のため、<Cmd sid='device.info.normalize' product='2' /> 機能に対応する装置1台と、対応しない装置1台を用意しました。
+
+   :::
+
+3. ユーザーTomが所持しているCSNカード（RFカード）をX-Station 2にかざします。このとき、二台のX-Station 2はいずれもユーザーTomに対して <Cmd sid='device.triggeraction.action.function.accessGranted' product='2' />を返します。
+
+   <Image src='/img/how-to/2.8.16-6-4.png' width='1000' alone />
+
+4. Tomが持つCSNと同じ値でQRコードを生成します。
+
+   * **QR タイプ**: Free Text
+
+   * **QR 値**: 1251686652985216
+
+   * **QR サンプル**:
+
+     <Image src='/img/how-to/2.8.16-6-5.png' width='200' alone />
+
+5. ユーザーTomが上記のQRコードを使用してX-Station 2で認証を試みます。 <Cmd sid='device.info.normalize' product='2' /> 機能を有効にした装置のみ <Cmd sid='device.triggeraction.action.function.accessGranted' product='2' /> を返します。
+
+   <Image src='/img/how-to/2.8.16-6-6.png' width='1000' alone />

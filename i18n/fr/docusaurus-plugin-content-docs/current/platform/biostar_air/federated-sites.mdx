@@ -1,0 +1,105 @@
+---
+id: federated-sites
+title: Gérer les sites fédérés
+description: Configurez et gérez des sites fédérés dans BioStar Air pour les immeubles multi-locataires et les organisations multi-succursales grâce à un contrôle centralisé.
+keywords:
+  - fédéré
+  - sites
+  - BioStar Air
+---
+
+BioStar Air fournit des **sites fédérés**, permettant à un site principal de gérer en toute fluidité plusieurs sous-sites. Cette fonctionnalité est idéale pour les immeubles multi-locataires ou les organisations disposant de plusieurs succursales et offre un contrôle centralisé grâce à une gestion des accès distribuée.
+
+En exploitant la fonctionnalité des sites fédérés dans BioStar Air, les administrateurs gèrent efficacement les accès dans des environnements complexes et offrent une expérience sécurisée, évolutive et simplifiée à toutes les parties prenantes.
+
+## Qu’est-ce qu’un site fédéré ? {/* #whatFederatedSites */}
+
+Les **sites fédérés** prennent en charge une structure hiérarchique dans laquelle un **site principal** gère un ou plusieurs **sous-sites**. Un administrateur du site principal — appelé **administrateur de la fédération** — peut accéder directement aux sous-sites et les gérer depuis l’interface BioStar Air.
+
+Les sites fédérés sont utiles dans les situations suivantes.
+
+### Immeuble multi-locataires
+
+Par exemple, dans un immeuble commercial où chaque étage est occupé par une entreprise différente, configurez le système comme suit.
+
+* **Compte maître** pour l’immeuble
+
+* **Sous-compte** pour chaque entreprise locataire
+
+Cette configuration autorise uniquement les employés ayant accès à un étage spécifique, ce qui simplifie la gestion de l’immeuble.
+
+### Organisation multi-succursales
+
+Une entreprise disposant de bureaux dans plusieurs lieux peut configurer le système comme suit.
+
+* Gérer les paramètres globaux via un **compte maître**
+
+* Créer un **sous-compte** pour chaque succursale
+
+Par exemple, une entreprise comptant dix bureaux dans le monde peut utiliser une structure fédérée pour simplifier la gestion.
+
+## Configurer des sites fédérés {/* #setFederatedSites */}
+
+<Steps>
+<Step>
+
+### Accéder au Partner Portal
+
+URL : [https://partner.biostarair.com](https://partner.biostarair.com)
+
+* Seuls les partenaires et les installateurs peuvent utiliser le Partner Portal de BioStar Air.
+
+* Les clients finaux doivent contacter un installateur pour configurer cette fonctionnalité.
+
+</Step>
+<Step>
+
+### Créer le site principal
+
+1. Connectez-vous au [Partner Portal](https://partner.biostarair.com).
+
+2. Cliquez sur <Cmd sid='siteListPage.button.createSite' product='pn' />, puis sélectionnez <Cmd sid='siteListPage.label.isFederationSite' product='pn' /> dans <Cmd sid='siteListPage.label.name' product='pn' />.
+
+   * Cette étape **doit** être réalisée lors de la configuration initiale du site.
+
+   * Un site standard ne peut pas être converti ultérieurement en site fédéré.
+
+3. Ajoutez un administrateur de site de fédération sur le même écran.
+
+   * Un **administrateur de site de fédération** ajouté dans le Partner Portal peut accéder au site principal et à tous les sous-sites.
+
+   * Un **administrateur général** ajouté dans BioStar Air peut gérer uniquement des sites individuels.
+
+</Step>
+<Step>
+
+### Ajouter des sous-sites
+
+1. Lorsque le site principal est défini comme site fédéré, la page <Cmd sid='siteListPage.title' product='pn' /> affichera une option permettant de créer des sous-sites.
+
+2. Cliquez sur <Cmd sid='siteListPage.button.createSubSite' product='pn' /> et configurez-le comme n’importe quel autre site.
+
+</Step>
+</Steps>
+
+## Points importants à prendre en compte {/* #important-considerations */}
+
+### Gestion des utilisateurs et des appareils {/* #user-and-reader-management */}
+
+* Ajoutez séparément les utilisateurs et les appareils à chaque sous-site.
+
+* Un appareil ne peut être enregistré que sur un seul site à la fois. Sélectionnez soit le site principal, soit un sous-site.
+
+### Utilisation du site principal {/* #primary-site-usage */}
+
+* Certains clients utilisent le site principal uniquement comme point d’accès à la gestion des sous-sites et n’enregistrent aucun utilisateur ni aucun appareil sur le site principal.
+
+* **Exemple 1** : Une entreprise disposant de trois succursales configure un site principal sans appareils et crée un sous-site pour chaque succursale.
+
+* **Exemple 2** : Une entreprise avec un siège et trois succursales enregistre les utilisateurs et les appareils au siège (le site principal) et configure des sous-sites pour les succursales.
+
+### Facturation {/* #billing */}
+
+* La facturation est calculée en fonction du nombre d’appareils (lecteurs) enregistrés par site.
+
+* La création d’un site principal sans appareils enregistrés n’entraîne aucun coût supplémentaire.

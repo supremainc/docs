@@ -1,0 +1,33 @@
+# Símbolos adicionales permitidos (-, _) en el campo de correo electrónico de la cuenta de usuario
+
+Hasta BioStar 2.8.12, la información del usuario tenía limitaciones con los símbolos. Colocar un "guion (`-`)" o un "guion bajo (`_`)" al inicio o justo antes del signo `@` en la dirección de correo electrónico se consideraba un valor no válido. Por lo tanto, no se podían registrar nuevos usuarios ni actualizar la información del usuario con esos valores.
+
+Como las políticas de correo electrónico varían según la empresa, algunos clientes no podían registrar a los usuarios con la información adecuada ni usar Suprema Mobile Access para algunos usuarios. Para mayor comodidad, Suprema mejoró la política de direcciones de correo electrónico de BioStar.
+
+1. El "guion" y el "guion bajo" se pueden colocar en cualquier posición antes del signo `@`.
+
+2. El "punto" no se puede colocar al inicio ni justo antes del signo `@`.
+
+3. NO se pueden colocar otros símbolos especiales en la dirección de correo electrónico.
+
+:::info
+
+* Se pueden registrar: `Karina@suprema.com`, `K.rina@suprema.com`, `-Karina@suprema.com`, `Karina-@suprema.com`, `_Karina@suprema.com`, `Karina_@suprema.com`
+
+* No se pueden registrar: `.Karina@suprema.com`, `Karina.@suprema.com`, `Kari#na@suprema.com `
+
+:::
+
+## Diferencia entre BioStar 2.7.12 y 2.7.14
+
+1. Hasta BioStar 2.7.12
+
+   NO se puede registrar a un usuario con la dirección de correo electrónico `-laney.test@email.com` debido a la posición del guion.
+
+   <Image src='/img/how-to/2.7.14-email_1.png' width='1000' alone />
+
+2. BioStar 2.7.14
+
+   SÍ se puede registrar a un usuario con la dirección de correo electrónico `-laney.test@email.com`.
+
+   <Image src='/img/how-to/2.7.14-email_2.png' width='1000' alone />

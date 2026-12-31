@@ -2,13 +2,9 @@
 id: ip-camera-support-and-configuration
 title: IPカメラのサポートおよび設定
 description: BioStar AirでONVIF互換のIPカメラの設定、ライブおよび録画ビデオストリームの構成、カメラ映像を入退室イベントと統合する方法を案内します。
-keywords:
-  - IPカメラ
-  - BioStar Air
-  - カメラ構成
 ---
 
-BioStar Airは、互換デバイスと同じネットワークに接続されたIPカメラを自動的に検出します。 カメラはデバイスをゲートウェイとして使用するため、ネットワークビデオレコーダー（Network Video Recorder, NVR）は不要です。 代わりにカメラは内蔵SDカードストレージを使用します。
+BioStar Airは、互換デバイスと同じネットワークに接続されたIPカメラを自動的に検出します。カメラはデバイスをゲートウェイとして使用するため、ネットワークビデオレコーダー（Network Video Recorder, NVR）は不要です。代わりにカメラは内蔵SDカードストレージを使用します。
 
 互換機器を設置している場合、BioStar Airは以下のような同時ライブビューを表示できます。
 
@@ -42,7 +38,7 @@ BioStar Airにカメラを登録した後、録画されたビデオが再生さ
 
 * **エンコーディング**：カメラはH.264(AVC)をサポートし、有効なコーデックとして設定されている必要があります。 BioStar Airは現在H.265をサポートしていません。
 
-* **推奨ブランド**：Hanwhavision、Hikvision、Dahuaのカメラとの互換性が高いです。 他ブランドとの互換性はOnvifプロファイルの準拠状況によって異なる場合があります。 テスト済みおよび検証済みデバイスの一覧の詳細については、<DocLink inner='#tested-devices' />を参照してください。
+* **推奨ブランド**：Hanwhavision、Hikvision、Dahuaのカメラとの互換性が高いです。他ブランドとの互換性はOnvifプロファイルの準拠状況によって異なる場合があります。テスト済みおよび検証済みデバイスの一覧の詳細については、<DocLink inner='#tested-devices' />を参照してください。
 
 * テストしたい別のカメラブランドがある場合は、サービスチームにお問い合わせください。
 
@@ -54,7 +50,7 @@ BioStar Airポータルまたはモバイルアプリで以下の操作を行え
 
 * 録画されたカメラ映像を表示できます。
 
-* 出勤イベントに関連するカメラ映像にアクセスできます。
+* 入退室イベントに関連するカメラ映像にアクセスできます。
 
 ## 使用方法 {/* #instructions */}
 
@@ -88,6 +84,10 @@ BioStar Airポータルまたはモバイルアプリで以下の操作を行え
 3. <Cmd sid='site_setting_video_management' product='air' /> オプションを有効にします。
 
 <Image src='/img/air/bsair-settings-site-addtional-feature-video-mangement.png' />
+
+イベントログの再生時間を設定するには、<Cmd sid='setting_label' product='air' /> ボタンをクリックしてください。
+
+<Image src='/img/air/bsair-settings-site-addtional-video-log-play-time.png' />
 
 :::info
 
@@ -179,7 +179,7 @@ BioStar Airポータルまたはモバイルアプリで以下の操作を行え
 
 ### リアルタイムカメラ映像の表示
 
-追加したカメラの映像をリアルタイムで確認できます。 画面左のサイドバーで <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='realtime_video_submenu' product='air' /> をクリックします。
+追加したカメラの映像をリアルタイムで確認できます。画面左のサイドバーで <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='realtime_video_submenu' product='air' /> をクリックします。
 
 <Image src='/img/air/bsair-monitoring-realtime-camera.png' caption />
 
@@ -194,7 +194,7 @@ BioStar Airポータルまたはモバイルアプリで以下の操作を行え
 
 ### 録画済みカメラ映像の表示
 
-録画されたビデオストリームを表示できます。 画面左のサイドバーで <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='recorded_video_submenu' product='air' /> をクリックします。
+録画されたビデオストリームを表示できます。画面左のサイドバーで <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='recorded_video_submenu' product='air' /> をクリックします。
 
 <Image src='/img/air/bsair-monitoring-recorded-camera.png' caption />
 
@@ -203,7 +203,7 @@ BioStar Airポータルまたはモバイルアプリで以下の操作を行え
 
 ### イベント映像の表示
 
-画面左のサイドバーで <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='event_logs_submenu' product='air' /> をクリックします。 関連するビデオクリップがあるイベントログを見つけ、再生ボタンをクリックすると映像を視聴できます。
+画面左のサイドバーで <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='event_logs_submenu' product='air' /> をクリックします。関連するビデオクリップがあるイベントログを見つけ、再生ボタンをクリックすると映像を視聴できます。
 
 </Step>
 </Steps>

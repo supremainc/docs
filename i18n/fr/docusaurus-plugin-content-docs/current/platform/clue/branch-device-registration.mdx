@@ -1,0 +1,79 @@
+---
+id: branch-device-registration
+title: Enregistrer un périphérique
+description: Découvrez comment les Branch Admins enregistrent des appareils dans le portail CLUe, les affectent à des Places et désignent des Places de test.
+---
+
+Les tâches décrites sur cette page sont destinées aux Branch Admins des succursales Suprema. Si un appareil ne prend pas en charge l’auto-enregistrement ou si un client ne peut pas procéder à l’auto-enregistrement, les Branch Admins l’enregistrent dans le portail CLUe et l’affectent à une Place.
+
+:::info
+
+Pour plus d’informations sur la façon dont les clients enregistrent des appareils sur site, consultez <DocLink docId='platform/clue/add-device' />.
+
+:::
+
+## Enregistrer un appareil
+
+Seul le Branch Admin peut enregistrer des appareils. Vérifiez le numéro de série de l’appareil avant de l’enregistrer. Recherchez le numéro de série sur l’autocollant fixé à l’arrière de l’appareil.
+
+1. Connectez-vous au [portail web CLUe](https://clue.moon.supremainc.com).
+
+2. Sur l’écran initial, sélectionnez la succursale dans laquelle enregistrer l’appareil.
+
+3. Dans le coin supérieur droit de l’écran, cliquez sur <IcAirMore title='more' /> → <Cmd sid='settings_2' product='clue' />.
+
+   <ProdImg src='/img/clue/add-device-settings.png' />
+
+4. Cliquez sur <Cmd sid='device' product='clue' /> dans la barre latérale gauche.
+
+   <ProdImg src='/img/clue/add-device-go-device-tap.png' />
+
+5. Dans la section <Cmd sid='add_4' product='clue' />, saisissez le numéro de série de l’appareil dans le champ de saisie <Cmd sid='device_id_s_n' product='clue' />, puis cliquez sur <Cmd sid='add' product='clue' />.
+
+   <ProdImg src='/img/clue/add-device-enter-id.png' />
+
+6. L’appareil ajouté apparaît dans <Cmd sid='device_list' product='clue' />.
+
+   <ProdImg src='/img/clue/add-device-list.png' />
+
+7. Pour activer le mode d’édition, cliquez sur le champ <Cmd sid='none_2' product='clue' /> et sélectionnez <IcCLEdit title='edit' />.
+
+   <ProdImg src='/img/clue/add-device-list-enable-edit-mode.png' />
+
+8. Sélectionnez <Cmd sid='distributor' product='clue' className='normal' />, <Cmd sid='place_group' product='clue' className='normal' /> ou <Cmd sid='place' product='clue' className='normal' /> pour affecter l’appareil.
+
+   <ProdImg src='/img/clue/add-device-list-set-place.png' />
+
+9. Pour appliquer l’option sélectionnée, cliquez sur <IcCLCheck title='confirm' />.
+
+Un message confirmant l’affectation de l’appareil s’affiche en haut de l’écran. Lorsque vous cliquez sur chaque champ, le bouton <IcCLMove title='move' /> s’active et vous pouvez accéder au <Cmd sid='distributor' product='clue' className='normal' />, au <Cmd sid='place_group' product='clue' className='normal' /> ou au <Cmd sid='place' product='clue' className='normal' /> correspondants. Cliquez sur le bouton pour accéder à l’emplacement, puis définissez l’appareil et la porte.
+
+<ProdImg src='/img/clue/add-device-complete.png' />
+
+Si vous affectez un appareil à un Distributor ou à un Place group, le Distributor Admin ou le Place Group Admin doit affecter l’appareil à une Place. Pour plus d’informations sur l’affectation des appareils, consultez <DocLink docId='platform/clue/add-device' />.
+
+## Définir un site de test
+
+Étant donné que les abonnements sont basés sur le nombre d’appareils, séparez les appareils de test et excluez-les du total. Pour ce faire, les utilisateurs ayant le rôle Branch Admin peuvent désigner des Places spécifiques comme Places de test dans les paramètres de la Place.
+
+1. Connectez-vous au [portail web CLUe](https://clue.moon.supremainc.com).
+
+2. Sélectionnez le site à désigner comme site de test.
+
+3. Dans la barre latérale gauche, cliquez sur <Cmd sid='settings' product='clue' /> → <Cmd sid='basic' product='clue' />.
+
+   <ProdImg src='/img/clue/place-setting-basic-set-test-period.png' />
+
+4. Cliquez sur <Cmd sid='setting_of_test_date' product='clue' /> dans l’angle supérieur droit de l’écran.
+
+5. Lorsque la fenêtre contextuelle <Cmd sid='test_period' product='clue' /> s’affiche, définissez la période de test.
+
+   <ProdImg src='/img/clue/place-setting-set-test-period-pop.png' />
+
+   Pour l’utiliser sans limite de temps, définissez la date de fin sur **9999.12.31 23:59**.
+
+6. Pour terminer, cliquez sur <Cmd sid='ok' product='clue' />.
+
+Tous les appareils de la Place apparaissent en rouge dans la liste des appareils, ce qui permet de les identifier comme des appareils de test. Vous pouvez également consulter les informations sur la quantité totale.
+
+<ProdImg src='/img/clue/test-period-set-device-list.png' />

@@ -1,0 +1,25 @@
+# CSV 불러오기에 실패한 사용자 목록 파일(User_Import_Error)에 Error_Description 열 추가
+
+**영향받는 제품 및 버전**
+
+* **BioStar 2**: BioStar v2.8.16 이상
+
+많은 고객이 BioStar 2에서 많은 사용자를 등록하거나 편집할 때 <Cmd sid='menu.csvUpload' product='2' /> 기능을 사용합니다. 하지만 CSV로 사용자를 등록하거나 편집하는 데 실패하면 실패한 사용자 목록만 확인할 수 있어 실패 원인을 찾기 어려웠습니다.
+
+슈프리마는 고객이 <Cmd sid='menu.csvUpload' product='2' /> 기능을 더 편리하게 사용할 수 있도록 BioStar 2.8.16부터 <Cmd sid='menu.csvUpload' product='2' /> 기능이 실패하면 사용자별로 실패 원인을 확인할 수 있게 기능을 개선했습니다.
+
+## 예시 - 사용자 만료일이 BioStar 2 사양을 초과할 때
+
+1. CSV 불러오기로 사용자 3을 새로 등록합니다. 이 파일에서 이 사용자의 만료일은 2050년으로 설정되어 있습니다.
+
+   * BioStar 2.8.16의 최대 사용자 만료일 사양: 2030년 12월 31일 23:59:59.
+
+      <Image src='/img/how-to/2.8.16-2-1.png' width='1000' alone />
+
+1. <Cmd sid='menu.csvUpload' product='2' />를 실행하면 실패 팝업이 나타납니다. 이때 <Cmd sid='button.download' product='2' /> 아이콘을 클릭하세요.
+
+   <Image src='/img/how-to/2.8.16-2-2.png' width='300' alone />
+
+1. 다운로드한 CSV 파일을 열면 **Error_Description** 열에서 실패한 사용자의 이름과 실패 원인을 확인할 수 있습니다.
+
+   <Image src='/img/how-to/2.8.16-2-3.png' width='1000' alone />

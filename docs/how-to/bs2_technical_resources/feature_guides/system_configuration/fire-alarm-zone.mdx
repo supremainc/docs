@@ -1,0 +1,49 @@
+# 화재 경보 구역은 어떻게 설정합니까?
+
+시작하기 전에 라이선스 활성화 상태를 확인하세요. Standard 에디션이 활성화되어 있으면 아래와 같이 왼쪽 메뉴 버튼에 **구역** 탭이 표시됩니다. 또한 **글로벌 구역**과 **로컬 구역**의 차이를 이해하려면 기본 과정을 확인하세요.
+
+1. **구역**으로 이동해 **구역 추가** 버튼을 클릭하세요.
+
+   <Image src='/img/how-to/71.png' width='800' alone />
+
+1. 구역 이름을 입력하고 <Cmd sid='zone.globalZone.local' product='2' />과 <Cmd sid='zone.globalZone.global' product='2' /> 중에서 선택하세요. 
+
+   :::info
+
+   * **로컬 구역**: RS-485로 연결된 마스터 장치와 슬레이브 장치로 구성되며, 마스터 장치가 **구역 마스터**가 됩니다.
+
+   * **글로벌 구역**: TCP/IP와 RS-485로 연결된 장치로 구성되며, BioStar 2 서버가 **구역 마스터**가 됩니다.
+
+   :::
+
+   <Image src='/img/how-to/73.png' width='900' alone />
+
+1. 화재 경보 구역에 포함할 출입문을 선택하고 화재 경보 신호를 받을 장치 입력을 선택하세요.
+
+   <Image src='/img/how-to/72.png' width='1000' alone />
+
+1. 필요하면 출력 신호를 내보내는 동작을 추가하세요.
+
+   <Image src='/img/how-to/74.png' width='500' alone />
+
+1. **글로벌 구역**을 사용하도록 설정하면 안정적인 서버 상태의 중요성을 알리는 경고 메시지가 나타납니다.
+
+   <Image src='/img/how-to/75.png' width='300' alone />
+
+1. 설정을 마치면 <Cmd sid='common.gnb.monitoring' product='2' />의 **구역 상태**로 이동해 테스트 입력을 하고 경고와 출입문 릴레이 반응을 확인하세요.
+
+   <Image src='/img/how-to/76.png' width='350' alone />
+
+   <Image src='/img/how-to/77.png' width='1000' alone />
+
+1. 구역을 선택하고 <Cmd sid='button.clearAlarm' product='2' /> 버튼을 클릭하세요. 그러면 출입문이 원래 상태로 돌아갑니다.
+
+   <Image src='/img/how-to/79.png' width='1000' alone />
+
+   <Image src='/img/how-to/80.png' width='1000' alone />
+
+## 동영상 데모
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/fire.mp4" type="video/mp4" />
+</video>

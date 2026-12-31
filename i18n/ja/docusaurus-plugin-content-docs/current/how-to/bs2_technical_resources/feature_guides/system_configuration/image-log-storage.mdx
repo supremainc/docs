@@ -1,0 +1,77 @@
+# 画像ログの保存パスと自動保存
+
+BioStar 2 バージョン 2.7.2 以降では、モニタリングメニューでログを閲覧または確認しなくても、画像ログの保存パスと自動保存を事前に設定できます。
+
+1. 画像ログの保存パスを設定してください。
+
+   * **BioStar 2**にログインした後、<Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.imageLog' product='2' /> → <Cmd sid='setting.imageLog.storagePath' product='2' />に移動してください。
+
+     <Image src='/img/how-to/2-1.png' width='1000' alone />
+
+   * 以下のとおり、画像ログファイルのパスを設定してください。デフォルト値は `.\imagelog\` です。
+
+   :::caution
+
+   一部の記号(`/` `*` `?` `"` `<` `>` `|`)は、画像ログファイルのパスに使用できません。
+
+   :::
+
+   <Image src='/img/how-to/2-2.png' width='600' alone />
+
+2. デバイスで画像ログ機能を有効化してください。
+
+   * デバイス一覧にデバイスを登録してください。
+
+   * <Cmd sid='common.device' product='2' /> → （選択したデバイス） → <Cmd sid='device.info.advanced' product='2' /> → <Cmd sid='common.imageLog' product='2' />に移動した後 → <Cmd sid='common.imageLog' product='2' />を有効化し → 画面下部の <Cmd sid='button.apply' product='2' /> ボタンをクリックしてください。
+
+   <Image src='/img/how-to/2-3.png' width='1000' alone />
+
+   :::info
+
+   画像ログは写真撮影が必要なため、すべてのSupremaデバイスが画像ログ機能に対応しているわけではありません。デバイスに顔認証用カメラが搭載されている場合は、以下の案内に従って画像ログ機能を使用できます。
+
+   :::
+
+3. 画像ログが正しく保存されていることを確認してください。
+
+   * <Cmd sid='common.monitoring' product='2' /> → <Cmd sid='monitoring.realTimeEvent' product='2' />に移動してください。
+
+   * 以下の例は、1:1認証の成功時に画像ログを保存するよう設定したものです。
+
+   カード認証を実施した後、左下に保存された画像ログを確認してください。
+
+   <Image src='/img/how-to/2-4.png' width='1000' alone />
+
+   * 画像ログがキャプチャされると、画像は <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.imageLog' product='2' /> → <Cmd sid='setting.imageLog.storagePath' product='2' /> で設定した画像ログファイルのパスに自動的に保存されます。
+
+   * 次の例は `.\imagelog\` に設定されています。画像ファイルは「(デバイスID) フォルダー」の下に保存されます。
+
+     <Image src='/img/how-to/2-5.png' width='600' alone />
+
+4. モニタリングでログを閲覧または確認しなくても、画像ログは自動的に保存されます。
+
+   * デバイスがBioStar 2サーバーに接続されていない場合や、モニタリングページですべての画像ログを確認していない場合でも、画像ログは自動的に保存されます。
+
+   * ケース1（画像ログを確認しない、ログが画像ログファイルのパスに保存される）: デバイスがBioStar 2に接続されているが画像ログを確認していない場合、<Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.imageLog' product='2' /> → <Cmd sid='setting.imageLog.storagePath' product='2' />で設定した画像ログファイルのパスにログが保存されます。
+
+   * ケース2: デバイスがBioStar 2に接続されていない場合、画像ログはデバイスに保存された後、画像ログファイルのパスに自動的に保存されます。
+
+   1. デバイスが画像ログを保存するイベント: 1:1認証成功、1:N認証成功など 
+
+   2. デバイスツリーにデバイスを追加する必要があります。 
+
+      <Image src='/img/how-to/2-6.png' width='1000' alone />
+
+   3. デバイスをBioStar 2 サーバーと同期してください。デバイスが同期されない場合は、以下の手順で手動で同期してください。 
+
+      <Image src='/img/how-to/2-7.png' width='1000' alone />
+
+   4. デバイスが同期されたら、以下のように保存された画像ログを確認してください。（青い枠の画像ログは以前のログで、赤い枠の画像ログは新しいログです。） 
+
+      <Image src='/img/how-to/2-8.png' width='600' alone />
+
+   :::info
+
+   保存できる画像ログの容量上限はデバイスごとに異なります。ユーザーガイドでデバイスの制限事項を再確認してください。
+
+   :::

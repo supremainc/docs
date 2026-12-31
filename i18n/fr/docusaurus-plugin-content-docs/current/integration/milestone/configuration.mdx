@@ -1,0 +1,153 @@
+---
+id: configuration
+title: Paramètres
+description: Décrit comment configurer le plug-in MIPAccessControl dans XProtect Management Client, activer la licence du plug-in en ligne ou hors ligne, et associer des caméras à des points d’accès.
+keywords:
+  - MIPAccessControl
+  - Activation de la licence
+  - Association des caméras
+---
+
+## Procédure de configuration
+
+<Image src='/img/integration/milestone/configuration-procedure.png' className='none' alone />
+
+## Configuration du plug-in MIPAccessControl
+
+1. Les paramètres de contrôle d’accès doivent d’abord être configurés dans BioStar X.
+
+2. Lancez « Milestone XProtect Professional+ 2025 R3 Management Client ».
+
+   Vérifiez également que la licence de porte Access Control est incluse afin d’activer le plug-in Suprema.
+
+   <Image src='/img/integration/milestone/plugin-setup-license.png' alone />
+
+3. Accédez au nœud **Access Control – system**. Cliquez dessus avec le bouton droit, puis cliquez sur **Create new**.
+
+   <Image src='/img/integration/milestone/plugin-setup-create-new.png' alone />
+
+4. Saisissez le nom du plug-in. Sélectionnez **MIPAccessControl** comme **Integration plug-in**, puis saisissez **BioStar X Server Address**, **Username** et **Password**.
+
+   <Image src='/img/integration/milestone/plugin-setup-create-integration.png' alone />
+
+5. Le plug-in se déclenche pour récupérer les paramètres de BioStar X, puis l’opération se termine.
+
+   <div className='grid-container'>
+
+   <Image src='/img/integration/milestone/plugin-setup-connecting.png' width={500} alone />
+
+   <Image src='/img/integration/milestone/plugin-setup-associate-cameras.png' width={500} alone />
+
+   </div>
+
+6. Cliquez sur le plug-in, puis sur l’onglet **General settings**. Vous pouvez mettre à jour le nom du système de contrôle d’accès, les paramètres réseau et les informations de connexion.
+
+   Si vous modifiez un paramètre dans BioStar X, appuyez à chaque fois sur le bouton **Refresh Configuration** et n’oubliez pas de cliquer sur le bouton Save.
+
+   1. BioStar X Server Address: 192.168.16.103:5002
+
+      :::info
+
+      Pour HTTPS, vous pouvez utiliser (your_BioStar X_IP):(HTTPS_PORT).
+
+      :::
+
+   2. **Username** / **Password** : BioStar X ID / PW
+
+   3. **Connection Timeout (ms)**: 30000
+
+      - **Event polling interval (ms)**: 5000 (par défaut) → 3000 (recommandé)
+
+      - **Event polling max count**: 100
+
+   4. [Accès au portail de licences du plug-in](#milestone-suprema-plugin-license-portal)
+
+      Utilisez le **License Portal Port** (localhost:8088) pour accéder au portail de licences.
+
+      > https://localhost:8088
+
+   <Image src='/img/integration/milestone/plugin-setup-general-settings.png' alone />
+
+   <div className='overflow-x'>
+   | Paramètre | Description | Valeur par défaut | Plage |
+   | -- | -- | -- | -- |
+   | **Connection Timeout** | Délai d’expiration de connexion pour les appels d’API, en millisecondes. | 30000 | 5000–120000 |
+   | **Intervalle d’interrogation des événements (ms)** | Intervalle en millisecondes entre les requêtes d’interrogation des événements. | 5000 (5 secondes) | 100–7200000 |
+   | **Nombre maximal d’événements par interrogation** | Nombre maximal d’événements récupérés par cycle d’interrogation. | 100 | 10, 50, 100, 200, 500 |
+   | **Remplacement de l’image du titulaire de carte activé** | Permet de remplacer les images des titulaires de carte à partir de sources externes lorsque cela est pris en charge. | true | true/false |
+   | **Utiliser la capture comme photo de profil** | Utilise les images capturées du contrôle d’accès comme photos de profil lorsqu’elles sont disponibles. | true | true/false |
+   </div>
+
+   - **Portes et caméras associées** : vous pouvez associer les caméras à des points d’accès. Voir [Association de la caméra](#associating-the-camera).
+
+   - **Événements de contrôle d’accès** : vous pouvez activer ou désactiver les événements de contrôle d’accès depuis BioStar X, ainsi que créer et attribuer les catégories définies par l’utilisateur.
+
+   - **Actions de contrôle d’accès** : vous pouvez créer une action ou une commande de contrôle d’accès exécutée par l’opérateur sur les points d’accès associés. Par exemple, lorsqu’un titulaire de carte demande l’ouverture de la porte, XProtect affiche une notification, puis l’opérateur envoie une commande d’ouverture de porte.
+
+   - **Titulaires de carte** : vous pouvez afficher ou rechercher les informations du titulaire de carte. Les informations du titulaire de carte sont synchronisées avec les informations utilisateur de BioStar X. Dans BioStar X, les informations utilisateur incluent le nom d’utilisateur, le groupe d’accès, le numéro de carte RFID, le modèle d’empreinte digitale, le modèle facial et le code PIN.
+
+      Vous pouvez consulter et récupérer les paramètres BioStar X associés aux utilisateurs, aux portes et aux appareils.
+
+7. Onglet **Portes et caméras associées**. Vous pouvez également associer les caméras aux points d’accès. Voir [Association de la caméra](#associating-the-camera).
+
+   <Image src='/img/integration/milestone/plugin-setup-doors-cameras.png' alone />
+
+8. Onglet **Événements de contrôle d’accès** qui affiche tous les événements de contrôle d’accès provenant de BioStar X.
+
+   Vous pouvez activer ou désactiver les événements de contrôle d’accès depuis BioStar X, ainsi que créer et attribuer les catégories définies par l’utilisateur.
+
+   <Image src='/img/integration/milestone/plugin-setup-access-control-events.png' alone />
+
+9. Onglet **Titulaires de carte**. Affichez les informations utilisateur (titulaire de carte) actuelles provenant de BioStar X.
+
+   Vous pouvez afficher ou rechercher les informations du titulaire de carte. Les informations du titulaire de carte sont synchronisées avec les informations utilisateur de BioStar X. Dans BioStar X, les informations utilisateur incluent le nom d’utilisateur, le groupe d’accès, le numéro de carte RFID, le modèle d’empreinte digitale, le modèle facial et le code PIN.
+
+   <Image src='/img/integration/milestone/plugin-setup-cardholders.png' alone />
+
+## Portail de licences du plug-in Milestone x Suprema {/* #milestone-suprema-plugin-license-portal */}
+
+Activez à l’aide d’une clé de licence via le service de licences Suprema ; les données de licence sont vérifiées et stockées de manière sécurisée. Enregistrez la licence depuis le serveur de licences Suprema afin que le plugin soit opérationnel.
+
+### Activation en ligne
+
+1. Accédez au portail de licences à `localhost:8088` pour l’activation en ligne (si votre serveur est connecté à Internet). Demandez au responsable des licences Suprema ([int@suprema.co.kr](mailto:int@suprema.co.kr)) d’obtenir une clé de licence unique (16 caractères) et le nom du projet.
+
+   <Image src='/img/integration/milestone/license-online1.png' alone />
+
+2. Si vous avez la clé de licence et le nom du projet, vous pouvez procéder à l’activation avec **Activate Online**.
+
+   <Image src='/img/integration/milestone/license-online2.png' alone />
+
+### Activation Hors Ligne
+
+1. Accédez au portail de licences, `localhost:8088`, en mode hors ligne (même si votre serveur est hors ligne (impossible d’accéder à Internet), le portail de licences est accessible via « localhost »). Demandez au responsable des licences Suprema ([int@suprema.co.kr](mailto:int@suprema.co.kr)) d’obtenir une clé de licence unique (16 caractères) et le nom du projet.
+
+   <Image src='/img/integration/milestone/license-offline1.png' alone />
+
+2. Si vous obtenez la clé de licence et le nom du projet, vous pouvez l’appliquer en générant `Token.lic` dans le dossier de téléchargement (par défaut). Vous envoyez le fichier de jeton au License Manager.
+
+   <Image src='/img/integration/milestone/license-offline2.png' alone />
+
+3. Le License Manager fournira le fichier **.suprema**, résultat de la synchronisation des données de configuration de votre système, contenues dans votre jeton, avec le serveur de licences. Appliquez le « jeton d’activation » avec le fichier **.suprema**.
+
+   <Image src='/img/integration/milestone/license-offline3.png' alone />
+
+4. Activation de la licence hors ligne réussie.
+
+   <Image src='/img/integration/milestone/license-offline4.png' alone />
+
+## Association de la caméra {/* #associating-the-camera */}
+
+Si BioStar X est correctement connecté, l’écran **Associate cameras** s’affiche. À cette étape, vous pouvez associer les caméras à des points d’accès dans Milestone XProtect Management Client.
+
+1. Recherchez la caméra dans le volet **Cameras** et faites-la glisser vers les points d’accès associés.
+
+   <Image src='/img/integration/milestone/associate-cameras1.png' alone />
+
+2. Une fois que tous les points d’accès sont associés à des caméras, cliquez sur **Next** pour terminer les paramètres.
+
+   <Image src='/img/integration/milestone/associate-cameras2.png' alone />
+
+3. Lorsque la fenêtre de confirmation de réussite apparaît, cliquez sur **Close**.
+
+   <Image src='/img/integration/milestone/associate-cameras3.png' alone />

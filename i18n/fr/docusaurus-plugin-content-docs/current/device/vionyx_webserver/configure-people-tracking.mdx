@@ -1,0 +1,179 @@
+---
+id: configure-people-tracking
+title: Configurer les événements de suivi des utilisateurs
+description: Détecte et suit les personnes se déplaçant dans les zones d’entrée définies par l’administrateur. La définition de zones faciales donne la priorité au suivi des visages dans ces zones et identifie automatiquement les utilisateurs enregistrés.
+---
+
+Créez des événements de suivi des utilisateurs pour détecter l’entrée dans des zones restreintes. Ajoutez éventuellement des zones faciales pour prioriser le suivi des visages dans des zones spécifiques ; les utilisateurs enregistrés sont automatiquement identifiés.
+
+## Quand l’utiliser ?
+
+* Surveillez l’entrée et la sortie des employés ou des clients enregistrés pour la zone d’entrée.
+
+* Surveillez l’accès aux zones sécurisées (salles de réunion, locaux de stockage).
+
+* Suivez le flux de clients vers des coins spécifiques du magasin (nouveaux produits, zones événementielles).
+
+## Créer des événements de suivi des personnes
+
+Créez des événements de suivi des utilisateurs pour suivre les déplacements des personnes en temps réel dans Live View. De plus, la définition de zones faciales reconnaît les utilisateurs enregistrés et identifie qui s’est déplacé.
+
+<Steps>
+<Step>
+
+### Démarrer la création de l’événement
+
+1. Cliquez sur le menu <Cmd sid='ai_and_rule_short' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='ai_analysis' product='cam' /> dans la barre latérale gauche.
+
+   <ProdImg src='/img/cam-server/ai-analysis-events.png' />
+
+3. Cliquez sur <Cmd sid='add_button' product='cam' /> en haut à droite de l’écran.
+
+4. Cliquez sur <Cmd sid='ai_analysis_people_tracking' product='cam' /> dans la fenêtre <Cmd sid='select_ai_analysis_type' product='cam' />.
+
+   <ProdImg src='/img/cam-server/ai-analysis-events-add-people-tracking.png' />
+
+5. Lorsque la fenêtre contextuelle <Cmd sid='face_analytics_consent_title' product='cam' /> s’affiche, consultez les informations, cochez la case de consentement, puis cliquez sur <Cmd sid='face_analytics_consent_agree' product='cam' />.
+
+   <ProdImg src='/img/cam-server/ai-analysis-notice-face-auth.png' width='50%' />
+
+   :::note
+
+   * Pour utiliser la fonctionnalité d’authentification faciale, respectez la réglementation locale. Impossible de continuer sans consentement.
+
+   * La fenêtre contextuelle <Cmd sid='face_analytics_consent_title' product='cam' /> ne s’affiche qu’une seule fois. Les créations d’événements IA ultérieures supposent le consentement.
+
+   :::
+
+6. Effectuez les réglages nécessaires dans le panneau <Cmd sid='ai_analysis_people_tracking' product='cam' /> situé à droite.
+
+   <ProdImg src='/img/cam-server/ai-analysis-events-add-people-tracking-settings.png' />
+
+</Step>
+<Step>
+
+### Définir le nom de l’événement
+
+Saisissez le nom de l’événement IA dans le champ de saisie <Cmd sid='name' product='cam' />. Le nom peut comporter jusqu’à 64 caractères.
+
+</Step>
+<Step>
+
+### Paramètres de la zone d’entrée
+
+Définissez la zone d’entrée à suivre. La caméra détecte les entrées et les sorties dans la zone configurée. Définissez au moins une ligne virtuelle. Cliquez sur <Cmd sid='add_button' product='cam' /> pour en ajouter jusqu’à 10. Un cadre jaune apparaît dans Live view. Faites glisser les coins ou les points avec la souris pour ajuster la forme. Faites glisser le centre pour déplacer la ligne.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-add-people-tracking-settings-entry-area.png' />
+
+* <Cmd sid='name' product='cam' />: Modifiez le nom de la zone d’entrée. Attribuez un nom clair et descriptif. Le nom de la zone d’entrée s’affiche au survol de la souris dans Live view.
+
+:::info
+
+* Cliquez sur <IcCamReset title='reset' /> pour réinitialiser la forme et la taille de la zone d’entrée configurée.
+
+* Cliquez sur <IcCamTrash title='delete' /> pour supprimer une zone d’entrée ajoutée.
+
+:::
+
+</Step>
+<Step>
+
+### Paramètres de la zone du visage (facultatifs)
+
+Définissez la zone de détection des visages. Une fois définie, le système privilégie le suivi des visages dans cette zone. Définissez la zone faciale de manière à inclure la zone d’entrée. Si la zone faciale n’inclut pas la zone d’entrée, la caméra ne peut pas reconnaître les visages. Cliquez sur <Cmd sid='add_button' product='cam' /> pour ajouter jusqu’à 10 zones du visage. Un cadre bleu apparaît dans Live View ; faites glisser les coins ou les points pour ajuster la forme. Faites glisser le centre pour déplacer la ligne.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-add-people-tracking-settings-face-area.png' />
+
+* <Cmd sid='name' product='cam' /> : Modifiez le nom de la zone du visage. Attribuez un nom clair et descriptif. Le nom de la zone faciale s’affiche au survol dans la Vue en direct.
+
+:::info
+
+* Les utilisateurs enrôlés sont automatiquement identifiés dans le menu <Cmd sid='live' product='cam' /> et leurs noms sont affichés. Les utilisateurs non enrôlés apparaissent comme <Cmd sid='unknown_face' product='cam' />.
+
+* Cliquez sur <IcCamReset title='reset' /> pour réinitialiser la forme et la taille de la zone faciale configurée.
+
+* Cliquez sur <IcCamTrash title='delete' /> pour supprimer une zone faciale ajoutée.
+
+* Dans les paramètres de la caméra, si vous utilisez l’option <Cmd sid='adaptive_ae_mode' product='cam' />, configurez-la de sorte que la zone du visage inclue l’emplacement où une personne se tiendrait ou passerait réellement et que son visage soit clairement visible.
+
+:::
+
+</Step>
+<Step>
+
+import DetectPeople from './_ai-event-detect-people.mdx';
+
+<DetectPeople />
+
+</Step>
+<Step>
+
+### Définir les conditions de déclenchement de l’événement et les paramètres de comptage des événements
+
+Dans la section <Cmd sid='option' product='cam' />, définissez les conditions de déclenchement de l’événement et le comptage des événements.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-add-people-tracking-settings-option.png' />
+
+* <Cmd sid='event_condition' product='cam' /> : Sélectionnez l’action qui déclenche un événement. Vous pouvez aussi sélectionner à la fois <Cmd sid='entry' product='cam' /> et <Cmd sid='exit' product='cam' />.
+
+* <Cmd sid='every_delay' product='cam' /> : Définissez la durée minimale à considérer comme un événement. Un événement se produit uniquement lorsque l’état de détection dure plus longtemps que le temps défini. La durée peut être définie jusqu’à 60 secondes maximum.
+
+   :::note
+
+   Si trop d’événements se produisent, augmentez la valeur <Cmd sid='every_delay' product='cam' />. Un mouvement détecté pendant une durée inférieure au temps défini n’est pas considéré comme un événement, ce qui réduit les événements inutiles.
+
+   :::
+
+* <Cmd sid='event_count' product='cam' /> : Définissez sur <Cmd sid='on' product='cam' /> pour compter le nombre de fois que des personnes entrent dans la zone d’entrée ou en sortent. Le système compte les entrées et les sorties séparément. S’il existe plusieurs zones d’entrée, le système compte chaque zone séparément.
+
+   :::note
+
+   Le système ne compte que les options sélectionnées sous <Cmd sid='event_condition' product='cam' />. Par exemple, si seul <Cmd sid='entry' product='cam' /> est sélectionné, seules les entrées apparaissent comme des événements, et le système les enregistre dans les journaux.
+
+   :::
+
+* <Cmd sid='all_event_count_reset' product='cam' /> : Définissez sur <Cmd sid='on' product='cam' /> pour initialiser quotidiennement, à l’heure spécifiée, le comptage des événements pour toutes les zones d’entrée. Le système initialise le comptage des événements pour toutes les zones d’entrée à l’heure définie dans <Cmd sid='reset_time' product='cam' />.
+
+:::info
+
+* Si vous définissez <Cmd sid='event_count' product='cam' /> sur <Cmd sid='on' product='cam' />, le menu <Cmd sid='live' product='cam' /> affiche <Cmd sid='count' product='cam' /> <Cmd>: N</Cmd> pour chaque zone d’entrée sur la vidéo. Cliquez sur le bouton <IcMoreB title='More' /> et sélectionnez <Cmd sid='count_reset' product='cam' /> pour initialiser manuellement le comptage des événements.
+
+  <ProdImg src='/img/cam-server/ai-analysis-events-live-reset-counts.png' />
+
+* La prise en charge des options de comptage des événements est incluse dans la version 1.1.0 du firmware ou ultérieure.
+
+:::
+
+</Step>
+<Step>
+
+### Enregistrer les paramètres
+
+Après avoir terminé tous les réglages, cliquez sur <Cmd sid='create' product='cam' /> en haut à droite. L’interface revient à l’écran précédent et le nouvel événement IA est ajouté à la liste.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-add-people-tracking-settings-complete.png' />
+
+</Step>
+</Steps>
+
+## Vérifier dans la Vue en direct
+
+Cliquez sur le menu <Cmd sid='live' product='cam' /> en haut à gauche de l’écran. Vérifiez que l’icône <Image src='/img/cam-server/ico-content-ai-show.svg' alt='AI On' alone ico /> en haut à droite du flux de la caméra est activée. Les zones d’entrée et faciales configurées apparaissent en superposition sur la vidéo. Un événement se déclenche chaque fois qu’une personne entre dans une zone d’entrée ou en sort. Si des zones de détection des visages sont configurées, la caméra y détecte les visages ; les utilisateurs enregistrés sont automatiquement identifiés et leurs noms s’affichent.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-add-people-tracking-result.png' />
+
+:::info
+
+* Les utilisateurs non enrôlés apparaissent comme <Cmd sid='unknown_face' product='cam' />. Les utilisateurs enregistrés s’affichent avec leur nom.
+
+* Si la caméra ne parvient pas à reconnaître les visages, activez l’option <Cmd sid='min_face_size_visualize' product='cam' />. Vous pouvez également agrandir la zone de détection des visages ou ajuster la position de la caméra.
+
+* Un éclairage insuffisant ou un contre-jour peut empêcher la caméra de détecter les visages. Améliorez l’éclairage de la zone ou ajustez la position et l’angle de la caméra afin que les visages soient clairement visibles.
+
+* Les visages doivent être face à la caméra pour être détectés. Les visages de profil ou de dos peuvent ne pas être détectés.
+
+* Si aucun événement ne se produit dans la zone d’entrée, vérifiez que la zone de détection des visages l’inclut.
+
+:::

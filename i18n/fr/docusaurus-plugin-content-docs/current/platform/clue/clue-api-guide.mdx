@@ -1,0 +1,90 @@
+---
+id: clue-api-guide
+title: Guide de l’API CLUe
+description: Apprenez les bases de l’utilisation de l’API CLUe, notamment comment émettre des clés API, les formats de requête et de réponse, les codes d’erreur et les limites de débit.
+---
+
+Découvrez comment intégrer rapidement et facilement l’API Suprema CLUe. Trouvez les informations de base dont vous avez besoin pour utiliser l’API CLUe, de l’émission des clés API aux formats de requête et de réponse, en passant par les codes d’erreur et les limites de débit. L’API CLUe fonctionne avec les paramètres du portail web Suprema CLUe. Si vous n’avez pas de compte sur le portail web CLUe, demandez-en d’abord un.
+
+<NextStep notitle>
+<NextItem to='pathname:///developer/clue'>
+
+En savoir plus sur l’utilisation de l’API CLUe.
+
+</NextItem>
+</NextStep>
+
+## Qu’est-ce qu’une clé d’API
+
+Une clé d’API est requise pour appeler l’API CLUe. Vous pouvez en émettre une depuis le menu administrateur du Place group. L’API CLUe requiert une clé API comme jeton Bearer dans l’en-tête de la requête. Vous pouvez émettre et gérer des clés API dans le [portail web CLUe](https://clue.moon.supremainc.com/login).
+
+Pour vous inscrire, obtenez une invitation d’un administrateur de niveau supérieur ou d’un administrateur du même Place group.
+
+:::note
+
+**Qu’est-ce qu’une Place et un Place group ?**
+
+Comme CLUe prend en charge un système multi-locataire, une **Place** désigne une unité indépendante telle qu’une entreprise ou une succursale, et un **Place group** est une unité de niveau supérieur qui regroupe plusieurs Places.
+
+:::
+
+import IssueAPI from './_clue-issue-api.mdx';
+
+<IssueAPI />
+
+## Notions de base de l’API CLUe
+
+### URL de base
+
+L’URL de base pour toutes les requêtes d’API est `https://api.moon.supremainc.com/v1`. Envoyez toutes les requêtes d’API via HTTPS.
+
+L’API CLUe suit autant que possible les principes RESTful et utilise des requêtes `GET`, `POST`, `PATCH` et `DELETE` pour la plupart des opérations sur les pages et les ressources de base de données. Le corps de la requête et le corps de la réponse sont tous deux encodés en JSON.
+
+### Réponse de succès de l’API
+
+Lorsqu’une requête aboutit, l’API renvoie le code d’état suivant.
+
+Code d’état HTTP : `200`
+
+| Champ | Description | Facultatif |
+| :-: | --- | :-: |
+| `code` | Code de réponse de l’API |  |
+| `status` | Statut de réponse de l’API |  |
+| `message` | Message de réponse de l’API | true |
+| `data` | Données de réponse de l’API | true |
+
+### Réponse d’échec de l’API
+
+Lorsqu’une requête échoue, l’API renvoie l’un des codes d’état suivants.
+
+Code d’état HTTP : `400` / `500`
+
+| Champ | Description | Facultatif |
+| :-: | --- | :-: |
+| `errors` | Réponse d’échec de l’API |  |
+| `errors.code` | Code d’erreur d’échec |  |
+| `errors.message` | Message de référence d’échec |  |
+| `errors.details` | Détails de l’échec | true |
+
+### Codes d’erreur courants
+
+| **Code** | **Description** |
+| :-: | --- |
+| `e1000` | Erreur interne du serveur |
+| `e1001` | Permission refusée |
+| `e1002` | Non pris en charge |
+| `e1003` | Format invalide |
+| `e1004` | Erreur d’analyse JSON |
+| `e1005` | Argument de méthode invalide |
+| `e1006` | Requête incorrecte |
+| `e1007` | Ressource non trouvée |
+| `e1008` | Incompatibilité de type de l’argument de méthode |
+| `e1009` | En-tête de requête manquant |
+
+## Limites de débit de l’API
+
+:::caution
+
+CLUe limite chaque API à 300 appels toutes les 5 minutes, et cette limite s’applique par source d’appel. Cependant, les API qui ajoutent des images faciales incluent des tâches de traitement telles que l’extraction et la génération de modèles ; nous recommandons donc d’attendre un court moment entre les appels.
+
+:::

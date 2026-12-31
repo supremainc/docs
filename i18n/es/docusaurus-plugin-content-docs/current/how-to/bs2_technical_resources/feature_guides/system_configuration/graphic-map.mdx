@@ -1,0 +1,45 @@
+# Cómo activar el mapa gráfico y cómo configurarlo
+
+El mapa gráfico, que es similar al mapa visual compatible con BioStar 1, es compatible a partir de **BioStar 2.7**. Esta es una función que permite verificar visualmente el estado de cada puerta.
+
+:::info
+
+* El mapa gráfico es compatible con **BioStar 2.7.0** o superior.
+
+* Se requiere una licencia AC Advanced o superior.
+
+:::
+
+<Image src='/img/how-to/graphicmap_01.png' className='none' width='1000' alone />
+
+Si activa la licencia Advanced o superior, se habilitará un menú llamado Graphic Map View.
+
+Vaya a <Num num='1' /> <Cmd sid='common.monitoring' product='2' />, <Num num='2' /> <Cmd sid='monitoring.view.map' product='2' />, <Num num='3' /> <Cmd sid='graphicMap.addGraphicMap' product='2' /> y aparecerá una página de configuración.
+
+<Num num='4' /> Aquí puede definir el nombre, el fondo que se creará en el mapa gráfico y las puertas que desea agregar a este mapa.
+
+:::info
+
+**Archivo de fondo**: Se admiten cinco formatos de archivo (JPG, JPEG, PNG, BMP y GIF), con un máximo de 5 megabytes. 
+
+:::
+
+## Entonces, ¿cómo muestra el mapa gráfico el estado de cada puerta?
+
+1. **Registro**
+
+   Se muestran los registros de cada puerta. La barra de título varía según la longitud del nombre y, si supera el ancho máximo (200), se muestra con puntos suspensivos (...).
+
+   <Image src='/img/how-to/graphicmap_02.png' className='none' width='200' alone />
+
+2. <Cmd sid='reportApp.widgetTypes.doorControl' product='2' />
+
+   En el mapa gráfico, puede controlar la puerta. Cuando hace clic en la puerta aquí, verá que el estado del relé se muestra como abierto. ¿Puede ver el estado del relé? Cuando está abierto, se muestra en color menta. Si el relé está en estado manual, cambia a un candado amarillo y la puerta queda bloqueada o desbloqueada hasta que libere la puerta.
+
+   <Image src='/img/how-to/graphicmap_04.png' className='none' width='200' alone />
+
+3. <Cmd sid='common.alarm' product='2' />
+
+   Cuando suena la alarma en la puerta, este mensaje de estado y el botón para borrar la alarma se muestran en el mapa gráfico. Sin embargo, esta alarma no puede mostrar ni borrar el estado de Trigger & Action; solo se muestra la alarma (puerta mantenida abierta / puerta forzada abierta / APB) configurada en la opción de puerta y se puede borrar. También es un punto por mejorar en el futuro.
+
+   <Image src='/img/how-to/graphicmap_03.png' className='none' width='300' alone />

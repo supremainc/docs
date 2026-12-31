@@ -1,0 +1,107 @@
+---
+id: modify-delete-users
+title: Modifier et supprimer des utilisateurs
+description: Explique comment modifier les informations des utilisateurs enregistrés, supprimer des utilisateurs et consulter les journaux d’événements des utilisateurs.
+---
+
+Modifiez les informations d’un utilisateur enregistré ou ajoutez/modifiez un visage. Supprimez les utilisateurs dont vous n’avez plus besoin et consultez l’historique d’activité d’un utilisateur dans le journal des événements.
+
+Modifiez ou supprimez des utilisateurs dans les situations suivantes.
+
+* Lorsque vous devez modifier le nom, le service ou d’autres informations d’un utilisateur
+
+* Lorsque vous devez mettre à jour la photo du visage d’un utilisateur ou ajouter un nouveau visage
+
+* Lorsqu’un utilisateur part ou doit être retiré du système
+
+* Lorsque vous devez consulter les enregistrements d’authentification d’un utilisateur et l’historique des modifications
+
+* Lorsque des authentifications erronées se produisent pour un utilisateur enregistré
+
+:::info
+
+* Même si vous téléchargez une photo de haute qualité lors de la modification des informations de l’utilisateur, des données de modèle antérieures peuvent subsister. Supprimez l’utilisateur et enregistrez-le à nouveau.
+
+* La suppression est irréversible. Sauvegardez toutes les données requises et vérifiez soigneusement avant de supprimer un utilisateur.
+
+:::
+
+## Modifier les informations de l’utilisateur
+
+Modifiez les informations d’un utilisateur enregistré ou ajoutez/modifiez un visage.
+
+1. Cliquez sur le menu <Cmd sid='people' product='cam' /> en haut à gauche de l’écran.
+
+2. Dans la liste des utilisateurs, cliquez sur le bouton <IcCamEdit title='Edit' /> dans la colonne <Cmd sid='edit' product='cam' /> de l’utilisateur que vous souhaitez modifier.
+
+   <ProdImg src='/img/cam-server/cam-webserver-people-list-edit.png' />
+
+3. Lorsque la fenêtre <Cmd sid='edit_face_user' product='cam' /> s’affiche, modifiez les informations requises.
+
+   <ProdImg src='/img/cam-server/cam-webserver-people-edit-detail-face-edit.png' />
+
+4. Après avoir modifié les informations de l’utilisateur, cliquez sur <Cmd sid='apply' product='cam' />.
+
+Après l’enregistrement des modifications, un message de réussite s’affiche en haut à droite et l’affichage revient à la liste des utilisateurs.
+
+:::info
+
+* Pour plus d’informations sur les détails de l’utilisateur, consultez <DocLink docId='device/vionyx_webserver/add-users' />. 
+
+* Le <Cmd sid='user_id' product='cam' /> ne peut pas être modifié.
+
+* Les photos du visage peuvent être supprimées individuellement. Cliquez sur <IcCamTrash title='delete' /> dans le coin supérieur droit de cette photo du visage.
+
+:::
+
+## Supprimer des utilisateurs
+
+Supprimez les utilisateurs dont vous n’avez plus besoin.
+
+### Supprimer un utilisateur
+
+1. Cliquez sur le menu <Cmd sid='people' product='cam' /> en haut à gauche de l’écran.
+
+2. Dans la liste des utilisateurs, cliquez sur <IcCamTrash title='delete' /> tout à droite de l’utilisateur à supprimer.
+
+   <ProdImg src='/img/cam-server/cam-webserver-people-list-delete.png' />
+
+3. Lorsque le message de confirmation de suppression s’affiche, cliquez sur <Cmd sid='ok' product='cam' />.
+
+Un message de confirmation de suppression s’affiche en haut à droite et l’utilisateur est supprimé de la liste des utilisateurs.
+
+### Supprimer plusieurs utilisateurs
+
+1. Cliquez sur le menu <Cmd sid='people' product='cam' /> en haut à gauche de l’écran.
+
+2. Dans la liste des utilisateurs, cliquez sur la case à cocher tout à gauche de l’utilisateur à supprimer. Sélectionnez plusieurs utilisateurs.
+
+   <ProdImg src='/img/cam-server/cam-webserver-people-list-batch-delete.png' />
+
+3. Lorsque le bouton de suppression apparaît en haut à droite de l’écran, cliquez sur <Cmd sid='delete' product='cam' />.
+
+4. Lorsque le message de confirmation de suppression s’affiche, cliquez sur <Cmd sid='ok' product='cam' />.
+
+Un message de confirmation de suppression s’affiche en haut à droite et l’utilisateur est supprimé de la liste des utilisateurs.
+
+## Consulter les journaux d’événements des utilisateurs
+
+Affichez l’historique d’activité des utilisateurs enregistrés dans le journal des événements.
+
+1. Cliquez sur le menu <Cmd sid='people' product='cam' /> en haut à gauche de l’écran.
+
+2. Dans la liste des utilisateurs, cliquez sur l’utilisateur pour afficher le journal des événements.
+
+3. Lorsque la fenêtre contextuelle des détails de l’utilisateur s’affiche, consultez la liste des événements à droite, sous <Cmd sid='event_logs' product='cam' />.
+
+<ProdImg src='/img/cam-server/cam-webserver-people-edit-detail.png' />
+
+:::note
+
+* Utilisez l’icône de calendrier en haut à droite pour afficher les événements d’une date précise.
+
+  <ProdImg src='/img/cam-server/cam-webserver-people-event-log-date.png' />
+
+* Les journaux des événements sont enregistrés automatiquement et consignent toutes les activités importantes des utilisateurs.
+
+:::

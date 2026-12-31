@@ -1,0 +1,125 @@
+# 모니터링 사용하기
+
+모니터링에서는 각 카테고리의 이벤트를 더 쉽게 감지하고 확인할 수 있도록 6가지 하위 모니터링 유형을 지원합니다.
+
+## 이벤트 로그
+
+모든 이벤트가 목록으로 표시되지만 자동으로 업데이트되지 않으므로 새 이벤트를 표시하려면 새로 고침해야 합니다.
+
+:::info
+
+**사용 시점**: 이벤트 로그는 특정 과거 이벤트를 빠르고 쉽게 검색하도록 설계되었습니다. 필터를 설정하고 저장해 두면 쉽게 검색하고 선택한 이벤트를 표시할 수 있음 
+
+:::
+
+1. 각 열의 깔때기 모양 아이콘을 클릭하고 필터링해 검색할 이벤트 유형을 선택하세요.
+
+   <Image src='/img/how-to/44.png' width='1000' alone />
+
+1. 필터 조합을 저장해 고정 검색 옵션으로 사용할 수 있습니다.
+
+   <Image src='/img/how-to/45.png' width='1000' alone />
+
+## 실시간 로그
+
+이벤트를 실시간으로 업데이트해 표시합니다. 단, 이벤트 표시에 페이지 제한이 있으므로 최신 이벤트만 표시됩니다.
+
+:::info
+
+**사용 시점**: 현재 이벤트를 모니터링하기 위해 시스템 이벤트를 실시간으로 확인할 때 사용합니다.
+
+브라우저를 새로 고침하면 화면에 표시된 이벤트 데이터가 지워집니다. 
+
+:::
+
+<Image src='/img/how-to/46.png' width='900' alone />
+
+## 장치 상태
+
+장치 관련 알람 이벤트 및 해제 옵션과 함께 장치 상태를 표시합니다.
+
+:::info
+
+**사용 시점**: 장치 연결, 장치 수준 알람 이벤트 등 장치 상태를 확인할 때 사용합니다.
+
+**장치 알람**: Supervised Input, Tamper, RS485_Disconnected, System Reset 
+
+:::
+
+<Image src='/img/how-to/48.png' width='1000' alone />
+
+## 출입문 상태
+
+릴레이 상태 및 출입문 제어 옵션과 함께 출입문 상태를 표시합니다.
+
+:::info
+
+**사용 시점**: 릴레이 상태를 확인하고 클라이언트 브라우저에서 출입문을 직접 관리해 열거나 잠글 때 사용합니다.
+
+**출입문 제어 버튼**
+
+* <Cmd sid='button.lock' product='2' />: 출입문 릴레이를 잠그고 BioStar 2 클라이언트에서 <Cmd sid='button.unlock' product='2' /> 또는 <Cmd sid='button.open' product='2' /> 버튼을 누를 때까지 열리지 않게 합니다.
+
+* <Cmd sid='button.unlock' product='2' />: 출입문 릴레이의 잠금을 해제하고 BioStar 2 클라이언트에서 <Cmd sid='button.lock' product='2' /> 또는 <Cmd sid='button.open' product='2' /> 버튼을 누를 때까지 잠기거나 일반 상태로 돌아가지 않게 합니다.
+
+* <Cmd sid='button.open' product='2' />: 미리 정의된 시간 동안 출입문 릴레이를 엽니다.
+
+* <Cmd sid='reportApp.doorControl.actions.clearAlarm' product='2' />: 강제 열림/장시간 열림 알람, 단일 출입문 APB 등 출입문 관련 알람 이벤트를 확인하고 해제합니다.
+
+* <Cmd sid='monitoring.apbpopup' product='2' />: 단일 출입문 APB 위반과 사용자의 입실/퇴실 상태를 해제해 기본 상태로 되돌리므로 사용자는 이전 입실/퇴실 이벤트와 관계없이 출입문에 들어갈 수 있습니다.
+
+:::
+
+<Image src='/img/how-to/49.png' width='1000' alone />
+
+## 구역 상태
+
+구역 상태와 구역 알람 켜기/끄기 옵션을 표시합니다.
+
+:::info
+
+* **사용 시점**: 구역 상태를 확인하고 구역 관련 알람을 해제할 때 사용합니다.
+
+* **구역 알람**: Local APB, FireAlarm
+
+* **구역**을 사용하려면 Standard 에디션 라이선스를 활성화해야 합니다. 또한 새로 고침하거나 다른 탭으로 이동하면 브라우저에서 마지막 이벤트가 지워집니다.
+
+:::
+
+1. APB 위반 이벤트가 발생하면 구역에 APB 규칙을 위반한 사용자 이름과 함께 마지막 이벤트가 표시됩니다.
+
+   <Image src='/img/how-to/52.png' width='1000' alone />
+
+1. APB 상태를 초기화해야 하면 APB 구역을 클릭하고 <Cmd sid='monitoring.apbpopup' product='2' />를 클릭하세요.
+
+   APB를 초기화하면 구역이 기본 상태가 되어 모든 사용자가 이전 상태와 관계없이 출입문에 들어갈 수 있습니다. 개별 APB 초기화는 향후 업데이트 버전에서 지원할 예정입니다.
+
+   <Image src='/img/how-to/51.png' width='1000' alone />
+
+## 경보 이력
+
+BioStar 2는 선택한 경보 이벤트를 받고 나중에 참고할 수 있도록 메모를 남기는 경보 확인 메모 옵션을 지원합니다.
+
+:::info
+
+**사용 시점**: 과거 경보 이력과 알람 이벤트를 처리하기 위해 취한 조치를 확인할 때 사용합니다.
+
+경보를 받으려면 전체 설정에서 해당 이벤트에 경보가 발생하도록 설정해야 합니다. 
+
+:::
+
+1. 전체 설정으로 이동해 <Cmd sid='setting.preference.sound.alert' product='2' />를 클릭하세요.
+
+   <Image src='/img/how-to/53.png' width='900' alone />
+
+1. 경보를 받을 이벤트를 선택하고 <Cmd sid='button.apply' product='2' />을 클릭하세요.
+
+   <Image src='/img/how-to/54.png' width='1000' alone />
+
+1. 경보 메시지 상자를 확인하고 메모 영역에 취한 조치를 입력하세요.
+
+   <Image src='/img/how-to/55.png' width='400' alone />
+
+1. <Cmd sid='common.gnb.monitoring' product='2' />으로 이동한 다음 <Cmd sid='monitoring.alertHistory' product='2' />으로 이동해 상태 영역의 메모 아이콘을 클릭하세요. 이 이벤트를 처리하기 위해 남긴 메모를 확인할 수 있습니다.
+
+   <Image src='/img/how-to/56.png' width='1000' alone />

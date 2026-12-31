@@ -1,0 +1,47 @@
+## Mappage des groupes {/* #groupMapping */}
+
+Après avoir connecté SSO et SCIM et transféré les groupes IdP, l’administrateur du site doit les mapper aux groupes BioStar Air.
+
+### Règles de mappage {/* #mappingRule */}
+
+* Vous pouvez mapper plusieurs groupes IdP à un seul groupe d’utilisateurs BioStar Air.
+
+* Un groupe d’utilisateurs BioStar Air doit être vide avant le mappage.
+
+* Les groupes BioStar Air ayant des membres ne peuvent pas servir de cibles de mappage.
+
+* Seul l’administrateur maître du site peut gérer le mappage des groupes IdP.
+
+* Le système verrouille le rôle après avoir mappé un groupe IdP au rôle maître.
+
+### Mapper les rôles d’administrateur et les groupes d’utilisateurs
+
+1. Dans la barre latérale gauche de BioStar Air, cliquez sur <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' />.
+
+2. Cliquez sur l’onglet <Cmd>SSO & SCIM</Cmd>.
+
+3. Accédez à la section <Cmd sid='sso_scim.group_mapping.title' product='air' /> et cliquez sur <Cmd sid='add_btn' product='air' />.
+
+   <Image src='/img/air/bsair-settings-site-idp-okta-group-mapping.png' />
+
+4. Dans <Cmd sid='sso_scim.group_mapping.idp_group' product='air' />, sélectionnez un groupe IdP.
+
+5. Dans <Cmd sid='sso_scim.group_mapping.mapping_target' product='air' />, sélectionnez <Cmd sid='sso_scim.group_mapping.admin_role' product='air' /> ou <Cmd sid='sso_scim.group_mapping.local_user_group' product='air' /> en fonction du groupe IdP sélectionné.
+
+6. Selon la cible de mappage, attribuez un rôle d’administrateur ou sélectionnez un groupe d’utilisateurs.
+
+   <Image src='/img/air/bsair-settings-site-idp-okta-group-mapping-add.png' className='none' />
+
+7. Cliquez sur <Cmd sid='save_btn' product='air' /> pour enregistrer le mappage.
+
+La section <Cmd sid='sso_scim.group_mapping.title' product='air' /> affiche les groupes IdP et les groupes BioStar Air auxquels ils sont mappés.
+
+<Image src='/img/air/bsair-settings-site-idp-okta-mappinged-groups.png' />
+
+:::info
+
+* Pour plus d’informations sur les rôles d’administrateur, consultez <DocLink docId='platform/biostar_air/managing-administrators' />.
+
+* Pour plus d’informations sur les groupes d’utilisateurs, consultez <DocLink docId='platform/biostar_air/managing-user-groups' />.
+
+:::

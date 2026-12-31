@@ -1,0 +1,193 @@
+---
+id: getting-started
+title: Premiers pas
+description: Présente les procédures initiales pour commencer à utiliser l’appareil.
+keywords:
+  - Composants
+  - Nom
+  - Fonctionnalité
+  - Câble
+  - Connecteur
+---
+
+Présente les procédures initiales pour commencer à utiliser l’appareil.
+
+## Composants
+
+<Table className='component'>
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/bew3-component-device.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/bew3-component-bracket.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-fixing-screws2.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>BioEntry W3</Td>
+
+<Td>Support mural</Td>
+
+<Td>Vis de fixation x2</Td>
+
+</Row>
+</Tbody>
+
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-bracket-fixing-screw.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-diode1.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-resistor2.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Vis de fixation du support (empreinte étoile)</Td>
+
+<Td>Diode</Td>
+
+<Td>Résistances 120 Ω x2</Td>
+
+</Row>
+</Tbody>
+
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-shrink-tube.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-quick-guide.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-oss-guide.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Gaine thermorétractable</Td>
+
+<Td>Guide de démarrage rapide</Td>
+
+<Td>Guide des logiciels open source</Td>
+
+</Row>
+</Tbody>
+
+</Table>
+
+{/* 구성품 노트 */}
+import Componentsnote from '../../common/_getting-started-components-note.mdx'
+
+<Componentsnote />
+
+## Nom et fonction de chaque élément
+
+<Image src='/img/device/name-function-each-part-bew3.svg' className='none' />
+
+* **Caméra visuelle**: Capture une image réelle du visage.
+
+* **Caméra infrarouge**: Capture l’image infrarouge du visage.
+
+* **Écran** : indique le résultat de l’authentification de l’utilisateur.
+
+* **Unité d’authentification par carte RF et carte d’accès mobile**: Élément permettant de lire une carte RFID ou une carte d’accès mobile pour l’accès.
+
+* **Voyant LED** : indique l'état de fonctionnement de l'appareil via la couleur de la LED.
+
+  * Vert : authentification réussie.
+
+  * Rouge : authentification échouée.
+
+  * Clignotement bleu/cyan : fonctionnement normal.
+
+  * Clignotement bleu/vert :
+
+    * Lors de la configuration de <Cmd sid='ui_012' product='dev' />, impossible de récupérer l’adresse IP.
+
+    * En mode <Cmd sid='ui_205' product='dev' />, la connexion à l’appareil maître est interrompue.
+
+  * Clignotement rouge/violet : l’appareil est verrouillé.
+
+  * Clignotement vert : en attente de saisie.
+
+* **Câble**
+
+   Alimentation / Ethernet / RS-485 / Entrée/sortie Wiegand / Entrée / Relais
+
+* **Haut-parleur**: Diffuse le son.
+
+* **Bouton de réinitialisation**
+
+  * Initialise les paramètres réseau. Pour plus d’informations sur l’initialisation des paramètres réseau, reportez-vous à [Initialiser les paramètres réseau](installation#reset-network-settings).
+
+  * Supprime toutes les informations et tous les certificats stockés sur l’appareil et initialise les paramètres. Pour plus d’informations sur l’initialisation d’usine, reportez-vous à [Réinitialisation d’usine](installation#factory-reset).
+
+* **Emplacement mémoire USB (Type-C)** : connecte la mémoire USB.
+
+### Câble {/* #cable */}
+
+<Columns>
+<Column>
+
+<Image src='/img/device/bew3-cables-layout.png' alone width={450} className='none' />
+
+</Column>
+<Column className='padding--l10'>
+
+| Broche | Nom | Couleur |
+| :-: | :-: | :-: |
+| 1 | INPUT2 | Orange |
+| 2 | INPUT1 | Marron |
+| 3 | INPUT0 | Violet |
+| 4 | ETX+ | Blanc |
+| 5 | ETX- | Orange |
+| 6 | ERX+ | Noir |
+| 7 | ERX- | Jaune |
+| 8 | RS485_0 TRXN | Jaune (bande noire) |
+| 9 | RS485_0 TRXP | Bleu (bande blanche) |
+| 10 | RS485_1 TRXN <sup id='note1_dest'><a href='#note1'></a></sup> | Jaune |
+| 11 | RS485_1 TRXP <sup id='dupl'><a href='#note1'></a></sup> | Bleu |
+| 12 | PWR GND | Noir (bande blanche) |
+| 13 | PWR +VDC | Rouge |
+| 14 | VB2 | Marron |
+| 15 | VB2 | Bleu |
+| 16 | VB1 | Vert |
+| 17 | VB1 | Rouge |
+| 18 | GND | Noir |
+| 19 | RELAY NO | Gris (bande blanche) |
+| 20 | RELAY NC | Orange (bande blanche) |
+| 21 | RELAY COM | Vert (bande blanche) |
+| 22 | GND | Noir |
+| 23 | WGD OUT1 | Blanc (bande noire) |
+| 24 | WGD OUT0 | Vert (bande noire) |
+| 25 | WGD IN1 | Blanc |
+| 26 | WGD IN0 | Vert |
+
+</Column>
+</Columns>
+
+<AnchorCollect anchor="note1_dest" />
+
+:::info
+
+Il existe différents conducteurs de calibre AWG 26, qui doivent être protégés par une gaine standard ou un matériau équivalent lors du câblage. Assurez-vous également que le fil ne soit pas en contact avec des conducteurs de calibre supérieur à 18 AWG (0.82 mm2).
+
+:::
+
+:::note
+
+<Anno id='note1'>1)</Anno> Avec le **firmware standard**, **seul RS485_0 (broches 8 et 9)** est pris en charge. **RS485_1 (broches 10 et 11) ne peut être utilisé qu’avec un firmware personnalisé**. Si vous devez utiliser à la fois RS485_0 et RS485_1, contactez <Support />.
+
+:::
+
+<PageBreak />
+
+{/* 올바른 얼굴 등록 및 인증 방법 */}
+import FaceEnrollCaution from '../../common/_face-enrollment-authentication-method.mdx'
+
+<FaceEnrollCaution name='60~100 cm' />

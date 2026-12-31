@@ -1,0 +1,41 @@
+# 定期的にログを削除する（システムログレベルの設定）
+
+:::info
+
+この機能はACシステムログにのみ適用されます。
+
+:::
+
+ログデータは問題が発生した際、技術サポートチームにとって重要な手がかりとなります。ログデータの内容が詳細であるほど、問題をより容易かつ迅速に解決できます。
+
+BioStar 2.6.0では、このログのレベルを調整できるため、重要な問題が発生した際にレベルを変更して、より詳細なエラーメッセージをログに残せます。またBioStar 2.6.0では、ドライブ容量が不足しないようにログを定期的に削除できます。
+
+<Image src='/img/how-to/how_to_automatically_delete_logs_periodically.jpg' width='1000' alone />
+
+* **システムログ保存期間**：保存期間は0～120日で、デフォルト値は60日です。
+
+* ログカテゴリは<Cmd sid='common.system' product='2' />、<Cmd sid='setting.server.logCategory.debug' product='2' />、<Cmd sid='device.info.network' product='2' />、<Cmd sid='setting.server.logCategory.web' product='2' />、<Cmd sid='setting.server.logCategory.sql' product='2' />、<Cmd sid='setting.server.logCategory.websocket' product='2' />の6種類に分かれます。
+
+* ログレベルは0～5に設定でき、5に設定するとシステムログは記録されません。
+
+   :::note
+
+   **ログレベル：**
+
+   0 = Trace（ログが大量に記録される）
+
+   1 = Debug
+
+   2 = Info
+
+   3 = Warning
+
+   4 = Error
+
+   5 = No message（ログを記録しない）
+
+   :::
+
+BioStar 2.6.0より前のバージョンでは、log.confファイルでログカテゴリが6種類（SYS、DBG、NET、WEB、SQL、WSS）に分かれます。
+
+log.confファイルでログレベルを直接変更すると、サーバーを再起動したときに適用され、UIで設定を確認できます。

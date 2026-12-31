@@ -1,0 +1,43 @@
+# BioStar 2 APIとエコシステム
+
+近年のIT市場ではスマートデバイスが普及し、マルチプラットフォームに対する需要が高まっています。同時に、こうしたスマートデバイスをサポートするアプリケーションやAPIの重要性が、これまでになく増しています。
+
+入退室管理ソフトウェアであるBioStar 2は、従来のWindowsデスクトップアプリケーションの枠を超えたWebベースのアプリケーションです。 Webベースのアプリケーションであるため、サーバーに接続するために別途クライアントアプリケーションをインストールする必要はなく、Webブラウザからサーバーへ接続できます。つまり、標準的なWebブラウザをサポートするOSであれば、どこからでもサーバーに接続できます。
+
+BioStar 2 APIはオープンAPIであり、顧客やパートナーがアプリケーションやサービスを容易に開発できるよう支援し、より良いビジネスモデルの構築を可能にします。 BioStar CloudとBioStar 2を併用することで、BioStar 2のマルチプラットフォーム性をより有効に活用できます。このようなマルチプラットフォーム対応とモジュール化されたアーキテクチャにより、サードパーティシステムと容易に連携できます。
+
+## BioStar 2 API
+
+BioStar 2 APIは、一般にWebサービスAPIまたはWeb APIと呼ばれるもので、誰でも利用できるオープンAPIです。オープンAPIとは、他者がネットワークを通じて自社のデータやアプリケーションを利用できるように、APIの集合を公開することを指します。多くのインターネットポータル（例：Google、Amazon）やSNSサービス（例：Instagram、Facebook）は、パートナーや開発者が新たなビジネス機会を創出できるよう、すでにオープンAPIを提供しています。
+
+BioStar 2 APIはREST API[^1]とJSON[^2]を使用するため、誰でもBioStar 2をサードパーティシステムと容易に連携できます。
+
+## BioStar 2 APIの使用
+
+BioStar 2 APIを使用するとは、REST APIとデータ形式であるJSONを用いてBioStar 2サーバーと通信することを意味します。
+
+<Image src='/img/how-to/biostar_structure_en_1.png' className='none' width='400' alone />
+
+*BioStar 2 全体アーキテクチャ*
+
+このアーキテクチャはOSやプログラミング言語に依存しないため、開発者は新しいアプリケーションを開発し、サードパーティシステムと容易に連携できます。 Supremaは、BioStar 2 APIを使用して開発したBioStar 2 Mobileをユーザーに提供しています。 BioStar 2 MobileはAndroidとiOSに対応しており、ユーザー管理、出入口管理、モニタリング、イベント通知など、物理入退室管理機能を提供します。以前は、ユーザー登録や特定ユーザーの入退室権限の変更といった入退室管理関連の作業を行うには、PCを使用する必要がありました。しかしBioStar 2 Mobileを使用すれば、いつでもどこでもこれらの作業を行えます。
+
+<Image src='/img/how-to/mobile_app.png' width='1000' alone />
+
+*BioStar 2 Mobile*
+
+<Image src='/img/how-to/cloud.png' width='700' alone />
+
+*BioStar 2 Mobile 全体アーキテクチャ*
+
+## BioStar 2 エコシステム
+
+SupremaはBioStar 2 APIを通じて、パートナーや顧客にBioStar 2の中核機能を提供し、より良いビジネスモデルを構築できるよう支援します。 BioStar 2 APIを使用すると、BioStar 2の機能を既存のセキュリティソリューションと容易に連携させたり、新しいセキュリティソリューションを構築したりできます。 BioStar 2 APIは、連携およびアプリケーション開発に必要なすべてを提供します。 BioStar 2はモジュール化されたアーキテクチャです。したがって、BioStar 2の各機能は個別のモジュールです。このモジュール化アーキテクチャにより、サードパーティ製システムとの連携が容易になり、独自機能も拡張できます。
+
+<Image src='/img/how-to/ecosystem.png' className='none' width='400' alone />
+
+*BioStar 2 エコシステム*
+
+[^1]: 2000年、ロイ・フィールドング（Roy Fielding）は博士論文で、ソフトウェアアーキテクチャスタイルとしてREST（Representational State Transfer）を提案しました。その後、RESTは世界中でますます多くの開発者に受け入れられました。 SOAPがサービス指向アーキテクチャであるのに対し、RESTはWebサイトのコンテンツ（テキスト、画像、動画）やデータをリソースとして識別し、それらのリソースにURIを付与するリソース指向アーキテクチャ（ROA）です。そして、基本的なHTTPメソッド（POST、GET、PUT、DELETE）を使用して、CRUD（Create, Read, Update, Delete）操作を実行します。
+
+[^2]: JSONはJavaScript Object Notationの略で、軽量なテキストベースで言語非依存のデータ交換形式です。文字、括弧、記号だけで、オブジェクト間の複雑な関係を表現できます。 JSONはPHP、C#、Pythonなど多くの言語で使用されています。

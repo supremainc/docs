@@ -1,0 +1,19 @@
+# Agregar administradores mediante la edición por lotes de dispositivos
+
+A partir de BioStar 2 v2.7.3, cambia la forma en que se aplican las nuevas configuraciones al agregar administradores mediante la edición por lotes de dispositivos.
+
+Para obtener más información sobre la edición por lotes en BioStar 2, consulta el siguiente artículo. [User Batch Edit](https://support.supremainc.com/en/support/solutions/articles/24000029847--biostar-2-user-batch-edit-)
+
+1. Independientemente de la versión del firmware del dispositivo, se almacenará en modo "append".
+
+   * Antes de BioStar 2 v2.7.3, al usar la edición por lotes se almacenaba en modo de sobrescritura.
+
+2. Si hay un administrador en un dispositivo nuevo y agregas un nuevo administrador mediante la edición por lotes desde la pestaña Device, se almacenará como "administrador original + nuevo administrador agregado por lotes".
+
+3. Si hay un administrador en un dispositivo nuevo y editas, mediante la edición por lotes, un administrador que ya está guardado para cambiarlo a otro nivel de operador, el administrador se almacenará con el nivel de operador modificado.
+
+4. Si se supera el número máximo de administradores después de agregar nuevos administradores mediante la edición por lotes, no habrá ningún mensaje de error y los administradores excedentes no se guardarán.
+
+   * No se pueden seleccionar ni administrar los administradores como se desee.
+
+5. Después de ejecutar la edición por lotes en modo "append", ya no será posible eliminar administradores mediante la edición por lotes.

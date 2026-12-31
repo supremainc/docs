@@ -1,0 +1,133 @@
+# レポートの編集方法
+
+BioStar 2.4.1以降、臨時スケジュール、打刻記録、欠勤を編集できます。
+
+## 臨時スケジュールの編集
+
+1. <Cmd sid='setting.server.license.ta' product='2' /> メニューで <Cmd sid='ta.schedule' product='2' /> タブをクリックしてください。
+
+2. スケジュールの左側にある **+** 記号をクリックしてください。
+
+3. ユーザーを選択してください。
+
+4. カレンダーで日付をマウスの左ボタンでクリックしてください。
+
+5. <Cmd sid='schedule.addTemporarySchedule' product='2' /> をクリックしてください。
+
+   <Image src='/img/how-to/2x_sc_editing_ta_report_002.jpg' width='700' alone />
+
+6. この臨時スケジュールで使用する <Cmd sid='common.name' product='2' /> を入力してください。
+
+7. 事前に設定した <Cmd sid='tab.shift' product='2' /> を選択してください。
+
+8. 適用する期間を選択してください。
+
+9. 複数のユーザーに適用するには、**他のユーザーに適用** オプションを使用してください。
+
+   <Image src='/img/how-to/2x_sc_editing_ta_report_003.jpg' width='600' alone />
+
+## 打刻記録の編集
+
+### 方法 1
+
+1. **勤怠メニュー**で <Cmd sid='ta.report.title' product='2' /> 列をクリックしてください。
+
+2. <Cmd sid='common.period' product='2' />、<Cmd sid='ta.report.condition.reportType' product='2' />、**ユーザーグループ/ユーザー**を選択し、<Cmd sid='button.updateReport' product='2' /> をクリックしてレポートを生成してください。
+
+3. レポートの行をクリックしてください。
+
+   <Image src='/img/how-to/2x_sc_editing_ta_report_006.jpg' width='700' alone />
+
+4. **出勤 / 退勤** 列の下の項目をクリックしてください。
+
+   <Image src='/img/how-to/2x_sc_editing_ta_report_007.jpg' width='700' alone />
+
+5. <IcEdit/> をクリックして打刻記録を編集してください。
+
+   <Image src='/img/how-to/2x_sc_editing_ta_report_008.jpg' width='700' alone />
+
+   :::info
+
+   レポートが最新でないようであれば、<Cmd sid='button.rebuildTimeCard' product='2' /> を選択してから <Cmd sid='button.updateReport' product='2' /> をクリックしてみてください。
+
+   :::
+
+### 方法 2
+
+1. **勤怠メニュー**で <Cmd sid='ta.report.title' product='2' /> タブをクリックしてください。
+
+2. <Cmd sid='common.period' product='2' />、<Cmd sid='ta.report.condition.reportType' product='2' />、**ユーザーグループ/ユーザー**を選択し、<Cmd sid='button.updateReport' product='2' /> をクリックしてレポートを生成してください。
+
+3. レポートの行をクリックしてください。
+
+4. 右上の <IcCalc/> アイコンをクリックしてください。
+
+5. 該当日の <Cmd sid='timeCard.workTime' product='2' />(薄いグレー) 項目をクリックしてください。
+
+6. 鉛筆アイコンをクリックして打刻記録を編集してください。
+
+## 不在の編集
+
+### 方法 1
+
+1. **勤怠メニュー**で <Cmd sid='ta.report.title' product='2' /> 列をクリックしてください。
+
+2. <Cmd sid='common.period' product='2' />、<Cmd sid='ta.report.condition.reportType' product='2' />、**ユーザーグループ/ユーザー**を選択し、<Cmd sid='button.updateReport' product='2' /> をクリックしてレポートを生成してください。
+
+3. <IcEdit/> アイコンをクリックしてください。
+
+4. **不在時間ルール**を選択してください。
+
+5. 不在として適用する時間数が決まっている場合にのみ <Cmd sid='leave.useTime' product='2' /> を選択してください。
+
+   :::info
+
+   例えば半休は4時間です。
+
+   :::
+
+6. 不在が数日にわたる場合は <Cmd sid='schedule.start_date' product='2' /> と <Cmd sid='leave.endDate' product='2' /> を設定してください。
+
+7. 同じ設定を複数のユーザーに適用するには **他のユーザーに適用** を使用してください。
+
+8. 必要に応じて <Cmd sid='leave.acceptedComment' product='2' /> にコメントを残してください。
+
+   <Image src='/img/how-to/2x_sc_editing_ta_report_012.jpg' width='700' alone />
+
+   :::info
+
+   不在時間を選択する機能（<Cmd sid='leave.useTime' product='2' />）は BioStar 2.4.1 で導入されました。 
+
+   :::
+
+### 方法 2
+
+1. **勤怠メニュー**で <Cmd sid='ta.report.title' product='2' /> タブをクリックしてください。
+
+2. <Cmd sid='common.period' product='2' />、<Cmd sid='ta.report.condition.reportType' product='2' />、**ユーザーグループ/ユーザー**を選択し、<Cmd sid='button.updateReport' product='2' /> をクリックしてレポートを生成してください。
+
+3. レポートの行をクリックしてください。
+
+4. 右上の <IcCalc/> アイコンをクリックしてください。
+
+5. 該当日の <Cmd sid='tab.shift' product='2' />(灰色) 項目をクリックしてください。
+
+   <Image src='/img/how-to/2x_sc_editing_ta_report_013.jpg' width='700' alone />
+
+6. **不在時間ルール**を選択してください。
+
+7. 不在として適用する時間数が決まっている場合にのみ <Cmd sid='leave.useTime' product='2' /> を選択してください。
+
+   :::info
+
+   例えば半休は4時間です。
+
+   :::
+
+8. 不在が数日にわたる場合は <Cmd sid='schedule.start_date' product='2' /> と <Cmd sid='leave.endDate' product='2' /> を設定してください。
+
+9. 同じ設定を複数のユーザーに適用するには **他のユーザーに適用** を使用してください。
+
+10. 必要に応じて <Cmd sid='leave.acceptedComment' product='2' /> にコメントを残してください。
+
+    <Image src='/img/how-to/2x_sc_editing_ta_report_012.jpg' width='700' alone />

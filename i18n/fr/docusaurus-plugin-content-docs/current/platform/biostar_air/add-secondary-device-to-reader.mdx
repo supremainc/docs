@@ -1,0 +1,253 @@
+---
+id: add-secondary-device-to-reader
+title: Ajouter des appareils secondaires à un appareil intelligent
+description: Découvrez comment définir un appareil intelligent comme appareil principal et connecter des appareils secondaires via RS-485.
+---
+
+Lorsque vous définissez un appareil intelligent comme appareil principal, vous pouvez connecter d’autres appareils via RS-485 et les utiliser comme appareils secondaires. Sans contrôleur, un appareil intelligent contrôle la porte, et la connectivité réseau n’est requise que pour l’appareil principal.
+
+Utilisez cette configuration dans les situations suivantes.
+
+* Lorsque vous installez un appareil d’entrée et un appareil de sortie sur la même porte
+
+* Lorsqu’il est difficile de fournir un câble réseau et un port distincts pour chaque porte
+
+* Lorsque vous prévoyez de configurer une porte uniquement avec des appareils, sans contrôleur
+
+:::info
+
+À partir de BioStar Air 2.14, vous pouvez utiliser **BioStation 3**, **BioEntry W3**, **X-Station 2** et **XPass 2** comme appareils principaux. Vous pouvez connecter d’autres appareils intelligents, **XPass D2** et des modules E/S (**Secure I/O 2 (SIO2)**, **OM-120**) à l’appareil principal en tant qu’appareils secondaires.
+
+:::
+
+## Combinaisons d’appareils prises en charge {/* #supported-combinations */}
+
+Les appareils secondaires que vous pouvez connecter varient selon l’appareil principal. Avant d’installer les appareils, vérifiez que le tableau ci-dessous prend en charge la combinaison que vous prévoyez d’utiliser.
+
+<Table className='compatibility--table'>
+<Thead>
+<Row>
+<Th rowspan='2'>
+
+<p>Secondaire</p>
+<p>Principal</p>
+
+</Th>
+<Th>Périphérique factice</Th>
+<Th colspan='2'>Modules E/S</Th>
+<Th colspan='4'>Appareils intelligents</Th>
+</Row>
+
+<Row>
+<Th>XPass D2</Th>
+<Th>SIO2</Th>
+<Th>OM-120</Th>
+<Th>XPass 2</Th>
+<Th>BioStation 3</Th>
+<Th>BioEntry W3</Th>
+<Th>X-Station 2</Th>
+</Row>
+
+</Thead>
+<Tbody>
+
+<Row>
+<Td>**BioStation 3**</Td>
+<Td>v2.14</Td>
+<Td>Pris en charge</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+</Row>
+
+<Row>
+<Td>**BioEntry W3**</Td>
+<Td>v2.14</Td>
+<Td>Pris en charge</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+<Td>v2.14</Td>
+</Row>
+
+<Row>
+<Td>**XPass 2**</Td>
+<Td>Pris en charge</Td>
+<Td>Pris en charge</Td>
+<Td>Pris en charge</Td>
+<Td>v2.14</Td>
+<Td>—</Td>
+<Td>—</Td>
+<Td>v2.14</Td>
+</Row>
+
+<Row>
+<Td>**X-Station 2**</Td>
+<Td>v2.14</Td>
+<Td>Pris en charge</Td>
+<Td>Pris en charge</Td>
+<Td>v2.14</Td>
+<Td>—</Td>
+<Td>—</Td>
+<Td>v2.14</Td>
+</Row>
+
+<Row>
+<Td>**CoreStation 20**</Td>
+<Td>Pris en charge</Td>
+<Td>—</Td>
+<Td>Pris en charge</Td>
+<Td>v2.14</Td>
+<Td>—</Td>
+<Td>—</Td>
+<Td>v2.14</Td>
+</Row>
+
+</Tbody>
+</Table>
+
+:::note
+
+* **Pris en charge** : pris en charge dans les versions antérieures à v2.14
+
+* **v2.14** : pris en charge à partir de v2.14
+
+* **—** : combinaison non prise en charge
+
+:::
+
+:::tip
+
+Définissez l’appareil le plus performant comme appareil principal. Par exemple, lorsque vous utilisez ensemble un appareil d’authentification faciale (BioStation 3, BioEntry W3) et XPass 2, définissez l’appareil d’authentification faciale comme appareil principal.
+
+:::
+
+:::info
+
+Pour plus d’informations sur la connexion de périphériques secondaires à CoreStation 20, consultez <DocLink docId='platform/biostar_air/add-manage-device-to-panel' />.
+
+:::
+
+## Avant de commencer {/* #before-you-start */}
+
+Vérifiez les points suivants.
+
+* **Version du firmware** : mettez à niveau le firmware des périphériques intelligents que vous utilisez comme périphériques principaux et secondaires vers **v2.14** ou une version ultérieure. Pour plus d’informations sur les mises à niveau du firmware, consultez <DocLink docId='platform/biostar_air/how-to-upgrade-firmware' />.
+
+* **Câblage RS-485** : assurez-vous que le périphérique principal et les périphériques secondaires sont correctement connectés via RS-485. Pour les instructions de câblage, consultez le guide d’installation de chaque périphérique.
+
+* **Débit en bauds** : définissez le débit en bauds sur la même valeur sur tous les périphériques connectés via RS-485. Si les débits en bauds diffèrent, les périphériques secondaires n’apparaissent pas dans les résultats de recherche.
+
+* **Initialiser XPass D2** : un XPass D2 précédemment connecté à un autre périphérique principal conserve sa clé de sécurité existante (clé SCB) ; il n’apparaît donc pas dans les résultats de recherche. Avant de rechercher des périphériques, appuyez sur le bouton **INIT** pour restaurer les paramètres d’usine de XPass D2.
+
+## Configurer les appareils principaux et secondaires {/* #configureMasterSlave */}
+
+<Steps>
+<Step>
+
+### Configurer l’appareil principal {/* #configureMaster */}
+
+1. Cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur le périphérique à définir comme périphérique principal dans la liste des périphériques.
+
+3. Lorsque la fenêtre <Cmd sid='device_edit_title' product='air' /> s’affiche, accédez à <Cmd sid='new_layout_nav_title_network' product='air' /> → <Cmd sid='cameras_list_column_serial' product='air' />.
+
+   <Image src='/img/air/bsair-device-edit-device-serial.png' />
+
+4. Définissez l’option <Cmd sid='device_xpass2_rs485' product='air' /> sur <Cmd sid='device_xpass2_rs485_master' product='air' />.
+
+5. Dans l’option <Cmd sid='device_xpass2_rs485_baudrate' product='air' />, sélectionnez la même valeur que celle du périphérique secondaire.
+
+6. Cliquez sur <Cmd sid="save_btn" product="air" /> en bas pour enregistrer les modifications.
+
+:::info
+
+Pour le débit en bauds recommandé pour chaque périphérique, consultez le guide d’installation de ce périphérique.
+
+:::
+
+</Step>
+<Step>
+
+### Ajouter des appareils secondaires {/* #addSlave */}
+
+1. Cliquez sur <IcAirMore title='More' /> tout à droite du périphérique défini comme périphérique principal dans la liste des périphériques.
+
+   <Image src='/img/air/bsair-device-master-add-slave.png' />
+
+2. Dans le menu contextuel, cliquez sur <Cmd sid='add_slave_devices' product='air' />. La fenêtre <Cmd sid='add_slave_devices' product='air' /> s’affiche.
+
+   <Image src='/img/air/bsair-device-master-find-slave.png' />
+
+3. Pour rechercher des périphériques connectés au périphérique principal, cliquez sur <Cmd sid='find_devices' product='air' />.
+
+4. Lorsque les périphériques apparaissent dans les résultats de recherche, cochez la case à côté de chaque périphérique à ajouter.
+
+5. Une fois vos sélections terminées, cliquez sur <Cmd sid='add_btn' product='air' />.
+
+Les périphériques secondaires ajoutés apparaissent imbriqués sous le périphérique principal dans la liste des périphériques.
+
+<Image src='/img/air/bsair-device-list-master-with-slave.png' />
+
+:::info
+
+Les résultats de recherche n’affichent que les périphériques correctement connectés et configurés via RS-485. Si les périphériques secondaires n’apparaissent pas, voir <DocLink inner='#troubleshooting' />.
+
+:::
+
+</Step>
+<Step>
+
+### Configurer les appareils secondaires {/* #configureSlave */}
+
+Pour utiliser un périphérique secondaire, vous devez configurer manuellement les paramètres requis, tels que l’affectation des portes.
+
+* Pour plus d’informations sur l’affectation d’un périphérique à une porte, voir <DocLink docId='platform/biostar_air/manage-door' />.
+
+* Pour plus d’informations sur les informations du périphérique et les options de configuration, voir <DocLink docId='platform/biostar_air/device-info-settings' />.
+
+* Pour plus d’informations sur la modification ou la suppression des périphériques enregistrés, voir <DocLink docId='platform/biostar_air/managing-registered-devices' />.
+
+:::info
+
+Chaque périphérique principal prend en charge jusqu’à 31 périphériques secondaires. Pour plus d’informations, voir le guide d’installation de chaque périphérique.
+
+:::
+
+</Step>
+</Steps>
+
+## Limitations {/* #limitation */}
+
+* Les périphériques d’authentification faciale (**BioStation 3**, **BioEntry W3**) ne peuvent pas être utilisés comme périphériques secondaires pour **XPass 2**, **X-Station 2** ou **CoreStation 20**. **SIO2** ne peut pas être utilisé comme périphérique secondaire pour **CoreStation 20**. Pour plus d’informations, voir <DocLink inner='#supported-combinations' />.
+
+* Les combinaisons nouvellement prises en charge dans le firmware v2.14 sont disponibles uniquement avec le firmware v2.14 ou une version ultérieure.
+
+* Avant de rechercher des périphériques, tous les périphériques connectés via RS-485 doivent utiliser le même débit en bauds.
+
+* L’ajout d’un périphérique secondaire n’applique pas automatiquement des paramètres tels que l’affectation des portes.
+
+## Si les périphériques secondaires n’apparaissent pas {/* #troubleshooting */}
+
+Si le périphérique secondaire n’apparaît pas après avoir cliqué sur <Cmd sid='find_devices' product='air' />, vérifiez les points suivants.
+
+| Points à vérifier | Comment corriger |
+| --- | --- |
+| Câblage RS-485 | Assurez-vous que le câblage et les ports de connexion sont corrects. |
+| Débit en bauds | Réglez le débit en bauds du périphérique principal et du périphérique secondaire sur la même valeur. |
+| Paramètre du périphérique principal | Assurez-vous que le paramètre RS-485 du périphérique principal est <Cmd sid='device_xpass2_rs485_master' product='air' />. |
+| Version du firmware | Assurez-vous que le firmware du périphérique principal et du périphérique secondaire est en version v2.14 ou ultérieure. |
+| Combinaisons prises en charge | Dans <DocLink inner='#supported-combinations' />, assurez-vous que la combinaison que vous prévoyez d’utiliser est prise en charge. |
+| XPass D2 précédemment connecté | Appuyez sur le bouton **INIT** pour le réinitialiser aux paramètres d’usine, puis relancez la recherche. |
+
+:::info
+
+* Pour plus d’informations sur XPass D2, consultez le [guide d’installation XPass D2](../../device/xpass_d2).
+
+* Pour plus d’informations sur Secure I/O 2 (SIO2), consultez le [guide d’installation Secure I/O 2](../../device/securemodule).
+
+:::

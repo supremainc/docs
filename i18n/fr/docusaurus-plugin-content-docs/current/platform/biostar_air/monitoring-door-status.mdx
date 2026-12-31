@@ -1,0 +1,190 @@
+---
+id: monitoring-door-status
+title: Surveiller l’état des portes
+description: Surveillez l’état des portes en temps réel, contrôlez les serrures à distance et gérez l’accès aux portes à l’aide du portail web et de l’application mobile BioStar Air.
+keywords:
+  - Surveillance
+  - État des portes
+  - BioStar Air
+---
+
+Surveillez en temps réel l’état des portes connectées à BioStar Air. Vérifiez si une porte est verrouillée ou déverrouillée ainsi que l’état de son capteur de relais, puis verrouillez-la ou déverrouillez-la à distance pour contrôler l’accès.
+
+:::tip
+
+Reportez-vous à la vidéo suivante pour visionner le guide vidéo sur la surveillance de l’état des portes.
+
+<YouTube className='fit--content' videoId="_nxSRwst480" />
+
+:::
+
+## Surveillance de l’état des portes {/* #monitoringWebPortal */}
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+Surveillez l’état des portes dans le portail web BioStar Air. Dans la barre latérale gauche, cliquez sur <Cmd sid="monitoring_menu" product="air" /> → <Cmd sid="door_status_submenu" product="air" />. Affichez la liste des portes enregistrées dans BioStar Air.
+
+<Image src='/img/air/bsair-monitoring-door-status.png' />
+
+Vérifiez les éléments suivants pour chaque porte.
+
+* <Cmd sid="door_status_column2" product="air" />: Indique si la porte est verrouillée ou déverrouillée.
+
+* <Cmd sid="door_status_column3" product="air" />: Indique si la porte est physiquement ouverte ou fermée.
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+Surveillez l’état des portes à l’aide de l’application BioStar Air sur un appareil mobile.
+
+<Image src='/img/air/bsair-mobile-monitoring-door-status.png' className='none' />
+
+1. Ouvrez l’application BioStar Air sur votre appareil mobile et connectez-vous.
+
+2. Appuyez sur <Cmd sid='monitoring_menu' product='air' /> en bas de l’écran d’accueil.
+
+3. Appuyez sur la carte <Cmd sid="door_status_submenu" product="air" />.
+
+4. Affichez la liste des portes enregistrées dans BioStar Air.
+
+</TabItem>
+</Tabs>
+
+:::info
+
+Pour plus d’informations sur l’enregistrement et la gestion des portes, reportez-vous à <DocLink docId='platform/biostar_air/managing-registered-doors' />.
+
+:::
+
+### Déverrouiller une porte {/* #remotely-unlocking-a-door */}
+
+Déverrouillez la porte à distance lorsqu’elle est en ligne et connectée à BioStar Air. 
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+1. Dans la colonne <Cmd sid="door_status_column4" product="air" />, cliquez sur <Cmd sid="door_open_btn" product="air" />.
+
+2. Le statut dans la colonne <Cmd sid='door_status_column2' product='air' /> passe à déverrouillé, et un message de confirmation s’affiche.
+
+   <Image src='/img/air/bsair-monitoring-door-status-open-door.png' />
+
+3. Une fois la durée configurée écoulée, la porte se reverrouille.
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--30'>
+
+<Image src='/img/air/bsair-mobile-monitoring-door-open.png' />
+
+</Column>
+<Column className='padding--l20'>
+
+1. Appuyez sur <Cmd sid='door_open_btn' product='air' /> pour déverrouiller la porte à distance. 
+
+2. Un message de confirmation s’affichera en bas de l’écran. 
+
+3. Une fois la durée configurée écoulée, la porte se reverrouille.
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>
+
+:::info
+
+Pour plus d’informations sur la définition de la durée pendant laquelle la porte reste ouverte, reportez-vous à <DocLink docId='platform/biostar_air/managing-registered-doors#editingDoors' />.
+
+:::
+
+### Définir le mode toujours ouvert {/* #alwaysOpenMode */}
+
+Maintenez une porte déverrouillée indéfiniment. Utilisez cette option lorsqu’un accès temporaire ou pour les visiteurs est nécessaire.
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+1. Dans la liste des portes, cliquez sur <IcAirMore title="Control" /> tout à droite de la porte à maintenir déverrouillée.
+
+   <Image src='/img/air/bsair-monitoring-door-status-more-func.png' />
+
+2. Cliquez sur <Cmd sid="event_log_unlock_mode" product="air" /> dans le menu contextuel.
+
+3. Le statut dans la colonne <Cmd sid="door_status_column4" product="air" /> passe à <Cmd sid="door_control_unlocked_description" product="air" />.
+
+<Image src='/img/air/bsair-monitoring-door-status-control-always-open.png' />
+
+Cliquez sur <IcAirMore title="Control" /> → <Cmd sid="release_icon_tooltip" product="air" /> pour revenir au fonctionnement normal.
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--30'>
+
+<Image src='/img/air/bsair-mobile-monitoring-door-status-control.png' />
+
+</Column>
+<Column className='padding--l20'>
+
+1. Appuyez sur <IcAirMore title="Control" /> tout à droite de la porte. 
+
+2. Lorsque l’option <Cmd en='Door Info and Control'>Infos et contrôle de la porte</Cmd> apparaît, appuyez sur <Cmd en='Unlock'>Déverrouiller</Cmd>.
+
+3. Un message de confirmation s’affichera en bas de l’écran.
+
+Appuyez sur <IcAirMore title="Control" /> → <Cmd sid="release_icon_tooltip" product="air" /> pour revenir au fonctionnement normal.
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>
+
+### Définir le mode de verrouillage {/* #lockMode */}
+
+Maintenez une porte verrouillée, quel que soit l’horaire en cours. Utilisez cette option lorsque la sécurité renforcée est requise.
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+1. Dans la liste des portes, cliquez sur <IcAirMore title="Control" /> tout à droite de la porte à maintenir verrouillée.
+
+   <Image src='/img/air/bsair-monitoring-door-status-more-func.png' />
+
+2. Cliquez sur <Cmd sid="event_log_lock_mode" product="air" /> dans le menu contextuel.
+
+3. L’état dans la colonne <Cmd sid="door_status_column4" product="air" /> passe à <Cmd sid="door_control_locked_description" product="air" />.
+
+<Image src='/img/air/bsair-monitoring-door-status-control-lock-mode.png' />
+
+Cliquez sur <IcAirMore title="Control" /> → <Cmd sid="release_icon_tooltip" product="air" /> pour revenir au fonctionnement normal.
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--30'>
+
+<Image src='/img/air/bsair-mobile-monitoring-door-lock-mode.png' />
+
+</Column>
+<Column className='padding--l20'>
+
+1. Appuyez sur <IcAirMore title="Control" /> tout à droite de la porte. 
+
+2. Lorsque l’option <Cmd en='Door Info and Control'>Infos et contrôle de la porte</Cmd> apparaît, appuyez sur <Cmd sid='event_log_lock_mode' product='air' />.
+
+3. Un message de confirmation s’affichera en bas de l’écran.
+
+Appuyez sur <IcAirMore title="Control" /> → <Cmd sid="release_icon_tooltip" product="air" /> pour revenir au fonctionnement normal.
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>

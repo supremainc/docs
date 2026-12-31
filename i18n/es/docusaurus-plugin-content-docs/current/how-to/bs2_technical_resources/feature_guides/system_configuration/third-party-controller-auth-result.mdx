@@ -1,0 +1,71 @@
+# Cómo controlar el resultado de autenticación con un controlador de terceros
+
+Cuando utiliza un dispositivo Suprema para enviar señales Wiegand a un controlador, siempre tendrá un tipo de LED/sonido que se muestra al leer la tarjeta, independientemente de si la autenticación se realizó correctamente o falló del lado del controlador.
+
+En la versión 2.4 de BioStar y posteriores, puede controlar el LED/el sonido del dispositivo con el controlador mediante la entrada del dispositivo.
+
+## Configuración del dispositivo
+
+Debe actualizar el firmware de los dispositivos a versiones compatibles con BioStar 2.4.
+
+:::info
+
+Consulte el menú **BioStar 2 Overview** → **Versions** en la guía del administrador para ver las versiones de firmware compatibles.
+
+Puede acceder a él presionando el botón <Cmd sid='common.help' product='2' />.
+
+:::
+
+Los dispositivos (con LCD) que pueden usar las funciones de control de ventana emergente/sonido son los siguientes:
+
+* Acceso concedido y Acceso denegado
+
+* BioStation L2, BioStation 2, BioStation A2, BioLite N2, FaceStation 2, FaceLite, FaceStation F2
+
+Los dispositivos (sin LCD) que pueden usar las funciones de control de LED/sonido son los siguientes:
+
+* Acceso concedido, Acceso denegado, LED rojo, LED verde, sonido del dispositivo
+
+* Dispositivos de generación 1: XPass S2, XPass, BioEntry Plus, BioEntry W
+
+* Dispositivos de generación 2: BioEntry W2, XPass 2
+
+<br/>
+
+1. Inicie sesión en BioStar 2.
+
+2. Vaya al menú <Cmd sid='common.gnb.device' product='2' />.
+
+3. Haga clic en el dispositivo deseado.
+
+4. Vaya a <Cmd sid='device.info.advanced' product='2' /> → <Cmd sid='device.info.triggerNAction' product='2' />.
+
+5. Haz clic en <Cmd sid='button.addplus' product='2' />.
+
+6. En <Cmd sid='common.trigger' product='2' /> seleccione <Cmd sid='triggerAction.input' product='2' />.
+
+7. Elija qué entrada <Cmd sid='device.info.rtsp.port' product='2' /> se utilizará para esta función.
+
+8. Configure <Cmd sid='door.switchType' product='2' />, <Cmd sid='devce.info.osdp.ledBuzzer.duration' product='2' /> de la señal de entrada y use <Cmd sid='schedule.schedule' product='2' /> según sea necesario.
+
+9. En <Cmd sid='common.action' product='2' /> seleccione <Cmd sid='device.triggeraction.action.function' product='2' />.
+
+10. En la opción <Cmd sid='device.info.configuration' product='2' /> elija la acción deseada.
+
+    * **Opciones de configuración de dispositivos con LCD**
+
+      <Image src='/img/how-to/2x_sc_led_control_1.png' width='1000' alone />
+
+    * **Opciones de configuración de dispositivos sin LCD**
+
+      <Image src='/img/how-to/2x_sc_led_control_2.png' width='1000' alone />
+
+## Configuración de ejemplo
+
+* <Cmd sid='device.info.configuration' product='2' />: Entrada 0 de BioStation 2 configurada como Acceso concedido y entrada 1 de BioStation 2 configurada como Acceso denegado.
+
+* **Resultado**: Al enviar una señal a la entrada 0, el dispositivo mostrará un icono de acceso concedido y emitirá un sonido de acceso concedido.
+
+* Al enviar una señal a la entrada 1, el dispositivo mostrará un icono de acceso denegado y emitirá un sonido de acceso denegado.
+
+<Image src='/img/how-to/2x_sc_led_control_3.png' width='1000' alone />

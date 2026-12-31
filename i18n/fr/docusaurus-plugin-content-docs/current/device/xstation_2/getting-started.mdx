@@ -1,0 +1,256 @@
+---
+id: getting-started
+title: Premiers pas
+description: Présente les procédures initiales pour commencer à utiliser l’appareil.
+keywords:
+  - Composants
+  - Nom
+  - Fonctionnalité
+  - Câble
+  - Connecteur
+---
+
+Présente les procédures initiales pour commencer à utiliser l’appareil.
+
+## Composants
+
+<Table className='component'>
+<Tbody>
+
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-device-xs2.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-wall-bracket-xs2.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-device-xs2-q.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-wall-bracket-xs2-q.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-drilling-template-xs2.svg' className='none' alone /></Td>
+
+</Row>
+
+<Row className='center'>
+
+<Td>X-Station 2<br/>(XS2-DPB, XS2-APB)</Td>
+
+<Td>Support mural<br/>(XS2-DPB, XS2-APB)</Td>
+
+<Td>X-Station 2<br/>(XS2-QDPB, XS2-QAPB)</Td>
+
+<Td>Support mural<br/>(XS2-QDPB, XS2-QAPB)</Td>
+
+<Td>Gabarit de perçage<br/>(XS2-DPB, XS2-APB,<br/>XS2-QDPB, XS2-QAPB)</Td>
+
+</Row>
+
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-device-xs2-finger.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-wall-bracket-xs2-finger.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-drilling-template-xs2-finger.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-quick-guide.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-oss-guide.svg' className='none' alone /></Td>
+
+</Row>
+
+<Row className='center'>
+
+<Td>X-Station 2<br/>(XS2-ODPB, XS2-OAPB)</Td>
+
+<Td>Support mural<br/>(XS2-ODPB, XS2-OAPB)</Td>
+
+<Td>Gabarit de perçage<br/>(XS2-ODPB, XS2-OAPB)</Td>
+
+<Td>Guide de démarrage rapide</Td>
+
+<Td>Guide des logiciels open source</Td>
+
+</Row>
+
+</Tbody>
+</Table>
+
+<Table className='component'>
+<Tbody>
+
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-connection-cables-xs2.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-cable-cover-xs2.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-resistor.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-diode1.svg' className='none' alone /></Td>
+
+</Row>
+
+<Row className='center'>
+
+<Td>Câbles de connexion</Td>
+
+<Td>Cache-câble</Td>
+
+<Td>Résistance de 120 Ω</Td>
+
+<Td>Diode</Td>
+
+</Row>
+
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-shrink-tube.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-pvc-anchors2.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-fixing-screws2.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-bracket-fixing-screw.svg' className='none' alone /></Td>
+
+</Row>
+
+<Row className='center'>
+
+<Td>Gaine thermorétractable</Td>
+
+<Td>Chevilles PVC x2</Td>
+
+<Td>Vis de fixation x2</Td>
+
+<Td>Vis de fixation du support (empreinte étoile)</Td>
+
+</Row>
+
+</Tbody>
+</Table>
+
+{/* 구성품 노트 */}
+import Componentsnote from '../../common/_getting-started-components-note.mdx'
+
+<Componentsnote />
+
+## Nom et fonction de chaque élément
+
+<Image src='/img/device/name-function-each-part-xs2.png' className='none' width='60%' />
+
+* **Caméra** : Vous pouvez enregistrer votre photo ou conserver un journal d’images.
+
+* **Écran**: Fournit une interface utilisateur pour le fonctionnement.
+
+* **Unité d’authentification par carte RF et carte d’accès mobile**: Élément permettant de lire une carte RFID ou une carte d’accès mobile pour l’accès.
+
+* **Unité de reconnaissance QR/code-barres** : <Badge only>XS2-QDPB, XS2-QAPB</Badge> Scanne les identifiants QR/code-barres pour l’accès.
+
+* **Unité de reconnaissance d’empreintes digitales** : <Badge only>XS2-ODPB, XS2-OAPB</Badge> La partie qui reconnaît l’empreinte digitale pour l’accès.
+
+* **Connecteur de câble** : Connecte le câble.
+
+  Alimentation / RS-485 / Ethernet + PoE / relais / entrée/sortie Wiegand / entrée
+
+* **Haut-parleur**: Diffuse le son.
+
+* **Emplacement mémoire USB (Type-C)** : connecte la mémoire USB.
+
+### Câbles et connecteurs
+
+<Columns>
+<Column>
+
+<Image src='/img/device/xs2-cables-layout.svg' className='none' alone />
+
+</Column>
+<Column className='padding--l10'>
+
+| Câble | Broche | Nom | Couleur |
+| :-: | :-: | :-: | :-: |
+| RJ-45<br/>(Ethernet + PoE) | 1 | ENET TXP | Blanc |
+| ^ | 3 | ENET TXN | Orange |
+| ^ | 5 | ENET RXP | Noir |
+| ^ | 7 | ENET RXN | Jaune |
+| Entrée | 9 | INPUT GND | Gris |
+| ^ | 11 | INPUT0 | Violet |
+| ^ | 13 | INPUT1 | Marron |
+| RS-485 | 15 | 485 GND | Blanc (bande noire) |
+| ^ | 17 | 485 TRXN | Jaune (bande noire) |
+| ^ | 19 | 485 TRXP | Bleu (bande blanche) |
+| Wiegand | 21 | WG D1 | Blanc |
+| ^ | 22 | WG D0 | Vert |
+| ^ | 20 | WG GND | Noir |
+| Relai | 18 | RLY NO | Gris (bande blanche) |
+| ^ | 16 | RLY NC | Orange (bande blanche) |
+| ^ | 14 | RLY COM | Vert (bande blanche) |
+| Alimentation | 12 | PWR +VDC | Rouge |
+| ^ | 10 | PWR GND | Noir (bande blanche) |
+| RJ-45<br/>(Ethernet + PoE) | 8 | VB2 | Marron |
+| ^ | 6 | VB2 | Bleu |
+| ^ | 4 | VB1 | Vert |
+| ^ | 2 | VB1 | Rouge |
+
+</Column>
+</Columns>
+
+<PageBreak />
+
+{/* 마스터 관리자 설정하기 */}
+import Masteradminsettings from '../../common/_device-master-admin-settings.mdx'
+
+<Masteradminsettings />
+
+<PageBreak />
+
+{/* 올바른 지문 입력 방법 */}
+import DocumentA from '../../common/_enroll-fingerprint.mdx'
+
+<DocumentA />
+
+<PageBreak />
+
+## Remarques sur le QR/code-barres et la licence de l’appareil
+
+### Méthode correcte d’authentification par QR/code-barres {/* #how-to-scan-qrbarcode */}
+
+Vous pouvez délivrer un QR/code-barres à l’utilisateur comme moyen d’authentification. Pour améliorer le taux de reconnaissance, scannez correctement le QR/code-barres conformément aux instructions affichées à l’écran.
+
+#### Caméra
+
+<div className='grid-container'>
+
+<Image src='/img/device/qr-scanning-xs2.svg' className='none' alone />
+<Image src='/img/device/qr-scanning-xs2-q-camera.svg' className='none' alone />
+<Image src='/img/device/qr-scanning-xs2-finger.svg' className='none' alone />
+
+</div>
+
+* Maintenez une distance de 5 à 20 cm entre la caméra de l’appareil et le QR/code-barres.
+
+* Positionnez le QR/code-barres de manière à ce qu’il soit centré sur l’écran de numérisation de l’appareil.
+
+* Si vous vous authentifiez avec un QR/code-barres téléchargé sur un appareil mobile, ajustez la luminosité de l’appareil mobile afin que l’écran soit clairement visible.
+
+* Le non-respect des instructions affichées à l’écran peut entraîner une reconnaissance lente ou l’échec du QR/code-barres.
+
+#### Scanner QR/code-barres <Badge only>XS2-QDPB, XS2-QAPB</Badge>
+
+<Image src='/img/device/qr-scanning-xs2-q.svg' className='none' alone />
+
+* Maintenez une distance de 5 à 20 cm entre l’unité de reconnaissance QR/code-barres de l’appareil et le QR/code-barres.
+
+* Assurez-vous que l’unité de reconnaissance QR/code-barres de l’appareil est horizontale par rapport au QR/code-barres scanné, et positionnez le faisceau de guidage au centre du QR/code-barres.
+
+* Si vous vous authentifiez avec un QR/code-barres téléchargé sur un appareil mobile, ajustez la luminosité de l’appareil mobile afin que l’écran soit clairement visible.
+
+* Le non-respect des instructions affichées à l’écran peut entraîner une reconnaissance lente ou l’échec du QR/code-barres.
+
+### Notes relatives à la licence de l’appareil
+
+* L’utilisation de méthodes d’authentification supplémentaires par QR/code-barres nécessite une licence d’appareil distincte. Contactez le point de vente afin d’obtenir une licence d’appareil.
+
+* Le fichier de licence de l’appareil est un fichier chiffré et ne peut pas être modifié arbitrairement.
+
+* Les licences de l’appareil sont délivrées sur la base de l’identifiant de l’appareil. Si l’identifiant de l’appareil est modifié de manière inhabituelle, aucun service de garantie n’est fourni pour la licence.

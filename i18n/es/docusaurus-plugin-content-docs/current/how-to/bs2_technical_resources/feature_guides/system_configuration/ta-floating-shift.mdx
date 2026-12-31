@@ -1,0 +1,73 @@
+# Cómo crear configuraciones de T&A para organizaciones con turnos flotantes
+
+:::info
+
+* El turno flotante es compatible con BioStar 2.7.0 y versiones posteriores.
+
+* Se requiere una licencia de TA.
+
+:::
+
+Un turno flotante es un turno en el que el empleado tiene cambios de turno irregulares todos los días. BioStar asigna automáticamente cada turno y calcula el tiempo de trabajo con el turno flotante.
+
+<Image src='/img/how-to/floatingshift_01.png' width='600' alone />
+
+En este ejemplo en pantalla, puede ver los turnos irregulares de Kate y YJ que cambian todos los días. Veamos cómo se pueden aplicar estos turnos irregulares en BioStar Time Attendance.
+
+1. Cree un código de tiempo. Para 3 turnos diferentes, puede usar un solo código de tiempo si la tarifa horaria es la misma para todos los turnos. Sin embargo, en este ejemplo usamos códigos de tiempo diferentes para distinguirlos visualmente.
+
+   <Image src='/img/how-to/floatingshift_07.png' width='1000' alone />
+
+2. En Time Attendance-Shift, haga clic en Shift. Si hace clic en el tipo Floating, se pueden agregar hasta 5 segmentos de tiempo.
+
+   :::info
+
+   Para ver opciones detalladas como Redondeo, deducción de comida, etc., consulte el artículo de turno fijo. [Cómo crear configuraciones de T&A para organizaciones con turnos fijos](ta-fixed-shift) 
+
+   :::
+
+   <Image src='/img/how-to/floatingshift_02.png' width='1000' alone />
+
+   En este ejemplo, agregaremos 3 segmentos de tiempo diferentes en este turno.
+
+   1. 00:00-08:00 (Rango permitido de marcación de entrada 00:00-00:30)
+
+      <Image src='/img/how-to/floatingshift_03.png' width='1000' alone />
+
+   2. 08:00-17:00 (Rango permitido de marcación de entrada 07:00-08:30)
+
+      <Image src='/img/how-to/floatingshift_04.png' width='1000' alone />
+
+   3. 17:00-23:59 (Rango permitido de marcación de entrada 15:00-17:30)
+
+      <Image src='/img/how-to/floatingshift_05.png' width='1000' alone />
+
+   :::info
+
+   El tiempo puede superponerse entre segmentos de tiempo, siempre que el rango permitido de marcación de entrada no se superponga.
+
+   :::
+
+   :::caution
+
+   * El rango permitido de marcación de entrada no debe superponerse.
+
+   * Para el segmento de tiempo que incluye la hora de inicio del día, el rango permitido de marcación de entrada no puede ser anterior a esta.
+
+   :::
+
+3. Si terminó de configurar Shift, vuelva al menú principal de Time Attendance y haga clic en Schedule Template. Aplique el turno flotante que creó a todos los días.
+
+   <Image src='/img/how-to/floatingshift_06.png' width='1000' alone />
+
+4. Vuelva al menú principal de Time Attendance y vaya a la pestaña Schedules; luego haga clic en <Cmd sid='button.addSchedule' product='2' />. Seleccione la plantilla de horario, el período y el usuario correspondiente.
+
+   <Image src='/img/how-to/floatingshift_08.png' width='1000' alone />
+
+5. Vaya a **Time Attendance setting** y configure los dispositivos de T&A.
+
+   * BioStar 2 sincronizará los registros de eventos solo de los dispositivos seleccionados.
+
+   * Consulta [Cómo configurar un dispositivo de T&A](ta-device-settings) para configurar las teclas de T&A del dispositivo.
+
+   <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_7.png' width='1000' alone />

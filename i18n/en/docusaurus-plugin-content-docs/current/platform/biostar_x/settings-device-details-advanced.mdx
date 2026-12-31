@@ -158,23 +158,23 @@ If the device administrators include a user already deleted from **BioStar X**, 
 
 ## Attendance management {/* #attendance-management */}
 
-In the <Cmd sid='device.info.tna' product='2' /> group, change the names of the device's attendance events or set the attendance mode.
+In the <Cmd sid='device.info.tna' product='2' /> group, change the names of the device's T&A events or set the T&A mode.
 
 <Image src='/img/biostarx-setting-device-edit-advanced-tna.png' />
 
-* <Cmd sid='device.info.tnaMode' product='2' />: Set how attendance events are recorded.
+* <Cmd sid='device.info.tnaMode' product='2' />: Set how T&A events are recorded.
 
-  * <Cmd sid='device.tna.mode.unused' product='2' />: Attendance events are not recorded.
+  * <Cmd sid='device.tna.mode.unused' product='2' />: T&A events are not recorded.
 
-  * <Cmd sid='device.tna.mode.byUser' product='2' />: The user can select an attendance event when authenticating.
+  * <Cmd sid='device.tna.mode.byUser' product='2' />: The user can select a T&A event when authenticating.
 
-  * <Cmd sid='device.tna.mode.bySchedule' product='2' />: Attendance events automatically change based on the schedule you set. Select a schedule to apply to attendance events.
+  * <Cmd sid='device.tna.mode.bySchedule' product='2' />: T&A events automatically change based on the schedule you set. Select a schedule to apply to T&A events.
 
-  * <Cmd sid='device.tna.mode.lastChoice' product='2' />: Users can continue using the last attendance event they used.
+  * <Cmd sid='device.tna.mode.lastChoice' product='2' />: Users can continue using the last T&A event they used.
 
-  * <Cmd sid='device.tna.mode.fixed' product='2' />: Only the selected attendance event can be used. Select the fixed attendance event to use.
+  * <Cmd sid='device.tna.mode.fixed' product='2' />: Only the selected T&A event can be used. Select the fixed T&A event to use.
 
-* <Cmd sid='device.info.tnaRequired' product='2' />: Set this to require the user to record an attendance event when authenticating.
+* <Cmd sid='device.info.tnaRequired' product='2' />: Set this to require the user to record a T&A event when authenticating.
 
    :::note
 
@@ -182,11 +182,11 @@ In the <Cmd sid='device.info.tna' product='2' /> group, change the names of the 
 
    :::
 
-* <Cmd sid='device.info.tnaEvent' product='2' />: Edit attendance event names or add schedules used when the <Cmd sid='device.info.tnaMode' product='2' /> option is set to <Cmd sid='device.tna.mode.bySchedule' product='2' />.
+* <Cmd sid='device.info.tnaEvent' product='2' />: Edit T&A event names or add schedules used when the <Cmd sid='device.info.tnaMode' product='2' /> option is set to <Cmd sid='device.tna.mode.bySchedule' product='2' />.
 
   * <Cmd sid='device.tna.eventKey' product='2' />: Shows a list of keys you can use to log attendance.
 
-  * <Cmd sid='device.tna.label' product='2' />: Change the attendance event name based on <Cmd sid='device.tna.eventKey' product='2' />.
+  * <Cmd sid='device.tna.label' product='2' />: Change the T&A event name based on <Cmd sid='device.tna.eventKey' product='2' />.
 
   * <Cmd sid='device.tna.schedule' product='2' />: Set the schedule for automatic changes when the <Cmd sid='device.info.tnaMode' product='2' /> option is set to <Cmd sid='device.tna.mode.bySchedule' product='2' />.
 
@@ -194,11 +194,11 @@ In the <Cmd sid='device.info.tna' product='2' /> group, change the names of the 
 
 :::info
 
-* Devices without an LCD screen can use <Cmd sid='device.tna.mode.fixed' product='2' /> or <Cmd sid='device.tna.mode.bySchedule' product='2' /> mode and record a fixed attendance event or a schedule-based one. Supported devices are XPass Q2, XPass 2, XPass D2, BioEntry P2, and BioEntry W2.
+* Devices without an LCD screen can use <Cmd sid='device.tna.mode.fixed' product='2' /> or <Cmd sid='device.tna.mode.bySchedule' product='2' /> mode and record a fixed T&A event or a schedule-based one. Supported devices are XPass Q2, XPass 2, XPass D2, BioEntry P2, and BioEntry W2.
 
 * For more information about setting up a new schedule, see <DocLink docId='platform/biostar_x/settings-schedule' />.
 
-* If <Cmd sid='device.info.multiFaceAuth.label' product='2' /> is set to <Cmd sid='common.use' product='2' /> on the device, this device cannot be used for time and attendance management. For more information about <Cmd sid='device.info.multiFaceAuth.label' product='2' />, see <DocLink docId='platform/biostar_x/settings-device-details-auth#faceDetectionSettings' />.
+* If you set the <Cmd sid='device.info.multiFaceAuth.label' product='2' /> option to <Cmd sid='common.use' product='2' /> on the device, the device does not record T&A events, regardless of the T&A mode setting. For more information about <Cmd sid='device.info.multiFaceAuth.label' product='2' />, see <DocLink docId='platform/biostar_x/settings-device-details-auth#multiFaceAuth' />.
 
 :::
 

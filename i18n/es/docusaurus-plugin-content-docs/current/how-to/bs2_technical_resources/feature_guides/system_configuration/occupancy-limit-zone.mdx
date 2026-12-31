@@ -1,0 +1,71 @@
+# Cómo configurar una Zona de límite de ocupación
+
+**Productos y versiones afectados**
+
+* <Cmd sid='common.device' product='2' />:
+
+  * FaceStation 2 v1.5.0 o posterior
+
+  * FaceStation F2 v1.1.0 o posterior
+
+* **BioStar 2**: BioStar v2.8.11 o superior
+
+La Zona de límite de ocupación permite que un administrador gestione y controle la densidad de población de un lugar para evitar aglomeraciones y supervisar el estado de la zona. Puede usar esta función para gestionar el espacio interior y evitar aglomeraciones según las políticas de COVID-19. La Zona de límite de ocupación de Suprema permite que solo ingrese una cantidad limitada de personas según el registro de autenticación del dispositivo de entrada/salida, y restringe el ingreso una vez superado ese número, lo que permite supervisar a los ocupantes de la zona.
+
+:::caution
+
+* Se requiere una licencia de BioStar 2 AC para usar la función Zona de límite de ocupación.
+
+* Para obtener más información sobre las licencias, visite [Especificación de licencia del servidor](https://support.supremainc.com/en/support/solutions/articles/24000017584).
+
+:::
+
+## Cómo configurar una Zona de límite de ocupación
+
+Puede configurar la Zona de límite de ocupación siguiendo los pasos a continuación.
+
+1. Vaya a **Zone** y haga clic en **Add Zone**.
+
+2. Seleccione <Cmd sid='zone.occupancy.title' product='2' /> para crear una nueva zona.
+
+   <Image src='/img/how-to/olzone_1.png' width='1000' alone />
+
+3. Ingrese un nombre para la zona y seleccione los dispositivos para configurarla.
+
+   * Tenga en cuenta que la Zona de límite de ocupación solo admite FaceStation 2 y FaceStation F2.
+
+     <Image src='/img/how-to/olzone_2.png' width='1000' alone />
+
+   * La Zona de límite de ocupación solo admite el modo Global.
+
+     <Image src='/img/how-to/olzone_3.png' width='1000' alone />
+
+4. En Limit, ingrese la cantidad de personas que pueden entrar a esta zona al mismo tiempo.
+
+   Puede ingresar números del 0 al 10,000.
+
+   * **Limit 0**: las personas pueden ingresar a la zona sin límite.
+
+     <Image src='/img/how-to/olzone_4.png' width='1000' alone />
+
+   * <Cmd sid='zone.occupancy.almostFull' product='2' />: Configure una alerta para un administrador o configure el guardado de registros de eventos antes de que Count alcance el límite de ocupación.
+
+     * Puede configurar dos alertas y debe ingresar números menores que el valor de Limit. Los valores de las alertas deben ser diferentes.
+
+     <Image src='/img/how-to/olzone_5.png' width='1000' alone />
+
+   * <Cmd sid='zone.occupancy.autoCountReset' product='2' />: Configure la hora para inicializar automáticamente Count. Count se inicializará todos los días a la hora que configure.
+
+     <Image src='/img/how-to/olzone_6.png' width='1000' alone />
+
+   * <Cmd sid='zone.occupancy.networkFailureAction' product='2' />: Configure si se permite a los usuarios entrar o salir cuando ocurre un error de red en el dispositivo configurado en la zona. Si lo configura en Allow Entry and Exit, se detienen las restricciones de entrada cuando el dispositivo pierde la conexión de red, por lo que las personas pueden entrar a la zona incluso si Count en la zona supera el límite de ocupación.
+
+     <Image src='/img/how-to/olzone_7.png' width='1000' alone />
+
+5. Si hay usuarios que deben poder acceder a esta zona independientemente de las reglas, configure Bypass Group.
+
+   <Image src='/img/how-to/olzone_8.png' width='1000' alone />
+
+## Demostración en video
+
+<YouTube className='fit--content' videoId="wwkZZ2L53a4" />

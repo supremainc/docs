@@ -1,0 +1,85 @@
+# Comment utiliser une disposition personnalisée de carte à puce dans l’application Suprema Device Manager
+
+* Suprema Device Manager : v1.1.8 ou version ultérieure (système d’exploitation Android)
+
+* XPass D2 : v1.7.1 ou version ultérieure
+
+## Qu’est-ce que Suprema Device Manager ?
+
+* Cette application vous permet de vérifier ou de modifier les paramètres de XPass 2 et de XPass D2, et de mettre à niveau le micrologiciel. Cette application peut être installée et utilisée sur les appareils mobiles des utilisateurs.
+
+* [Comment utiliser l’application Suprema Device Manager](device-manager-app)
+
+## Qu’est-ce qu’une carte à puce personnalisée, et pourquoi avez-vous besoin de cette fonctionnalité ?
+
+* Dans certains cas d’intégration d’un système tiers avec BioStar 2 et des appareils Suprema, l’appareil Suprema doit lire une carte à puce émise par un système tiers autre que BioStar 2. Nous avons ajouté la fonction de disposition personnalisée de carte à puce dans BioStar 2 et dans Suprema Device Manager pour prendre en charge certains de ces cas.
+
+* Cet article explique l’utilisation de l’application Suprema Device Manager et le cas de XPass D2.
+
+:::info
+
+* Pour une introduction à la fonction de disposition personnalisée de carte à puce de BioStar 2, veuillez consulter l’article suivant.
+
+* Article connexe : [Comment configurer une disposition personnalisée de carte à puce](https://support.supremainc.com/en/support/solutions/articles/24000087955)
+
+:::
+
+## Cas où la disposition personnalisée de carte à puce doit être configurée via Suprema Device Manager
+
+1. Lorsque XPass D2 est utilisé comme lecteur factice pour un appareil de 3e partie.
+
+2. Lorsqu’il est difficile de modifier les paramètres de XPass D2 via BioStar 2.
+
+## Préparatifs
+
+* Application Suprema Device Manager (prise en charge sous Android)
+
+* XPass D2 avec micrologiciel v1.7.1
+
+:::info
+
+* Si le micrologiciel de votre appareil n’est pas en version v1.7.1, vous pouvez également le mettre à niveau via l’application Suprema Device Manager (cependant, vous devez enregistrer le micrologiciel sur votre appareil mobile).
+
+* Reportez-vous au document lié pour comprendre comment mettre à niveau le micrologiciel de XPass D2 via l’application Suprema Device Manager. [Comment utiliser l’application Suprema Device Manager](device-manager-app)
+
+:::
+
+## Attention
+
+* La fonction de cartes à puce personnalisées ne prend en charge que deux types : MIFARE et DESFire.
+
+* Pour les types de cartes autres que ceux mentionnés ci-dessus, le client doit contacter l’équipe Suprema afin d’obtenir une consultation.
+
+   :::info
+
+  * [Contacter les ventes Suprema](https://www.supremainc.com/en/about/contact-us.asp)
+
+  * [Contacter l’équipe technique Suprema](https://www.supremainc.com/en/support/main.asp)
+
+   :::
+
+* Ne prend en charge que le type de données binaire.
+
+* Le client doit contacter l’équipe Suprema pour obtenir une consultation, sauf pour le type de données ci-dessus. Veuillez vous reporter aux coordonnées ci-dessus.
+
+* Il est possible de configurer l’ordre des octets : MSB ou LSB.
+
+   :::caution
+
+  * Il ne s’agit PAS de la carte avec BIOMETRIC.
+
+  * Le nom d’origine de la fonction Smart Card Layout a été remplacé par <Cmd sid='device.batch.supremaSmartCardLayout' product='2' />.
+
+   :::
+
+### Les étapes 1 à 4 sont identiques pour les cas MIFARE et DESFire
+
+<Image src='/img/how-to/devicemanagercustomsmart1.png' className='none' width='1000' alone />
+
+1. MIFARE
+
+   <Image src='/img/how-to/devicemanagercustomsmart2.png' className='none' width='1000' alone />
+
+2. DESFire & DESFire avancé
+
+   <Image src='/img/how-to/devicemanagercustomsmart3.png' className='none' width='1000' alone />

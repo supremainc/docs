@@ -1,0 +1,67 @@
+# BioStar 2 서버 및 장치 포트 사용
+
+BioStar 2는 장치 통신과 데이터 통신을 위해 여러 포트를 사용합니다.
+
+WAN이나 VPN을 사용하는 원격 네트워크에 장치를 설치할 때 이 정보가 매우 중요합니다.
+
+연결 모드에 대한 자세한 정보는 [BioStar 2의 연결 모드](connection-modes)를 참고하세요.
+
+BioStar 2의 서버 포트는 기본적으로 51212이지만, <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />에서 다른 포트로 변경할 수 있습니다.
+
+:::info
+
+* **MariaDB**는 3312 포트를 사용합니다.
+
+* **근태 모듈**은 3000, 3002 포트를 사용합니다.
+
+* **Nginx**는 9000 포트를 사용합니다.
+
+전체 포트 사용 목록은 [Server and Device Port Usage](https://support.supremainc.com/en/support/solutions/articles/24000005909--biostar-2-server-and-device-port-usage) 문서를 참고하세요.
+
+:::
+
+## 서버에서 장치
+
+서버에서 장치 모드에서는 BioStar 클라이언트에서 장치 연결을 시작하고 클라이언트가 서버에 연결합니다. 그래서 장치가 이미 특정 클라이언트에 연결되어 있으면 다른 클라이언트에서 해당 장치를 볼 수 없습니다. 이때 포트 번호는 아래와 같습니다.
+
+<Image src='/img/how-to/server1.jpg' width='1000' alone />
+
+원격 네트워크에 장치를 설치한다면 장치에서 서버 모드를 사용하는 것이 좋습니다. 그러면 장치의 연결이 끊겨도 서버에 자동으로 다시 연결됩니다.
+
+방화벽과 라우터에서 열고 포워딩해야 하는 포트는 아래 이미지를 참고하세요.
+
+## 서버에서 장치 모드
+
+<Image src='/img/how-to/server2.jpg' className='none' width='600' alone />
+
+## 장치에서 서버 모드
+
+<Image src='/img/how-to/server3.jpg' className='none' width='600' alone />
+
+## 웹 서버 포트 변경
+
+클라이언트와 통신하는 데 사용하는 서버 HTTP 포트 또는 HTTPS 포트는 BioStar Setting에서 변경할 수 있습니다.
+
+BioStar Setting은 BioStar를 설치할 때 함께 설치됩니다. 시작 메뉴에서 이 애플리케이션을 검색할 수 있습니다.
+
+포트를 변경하려면 서비스를 중지해야 합니다.
+
+<Image src='/img/how-to/server4.jpg' width='600' alone />
+
+## 서버 포트 변경
+
+서버 포트는 BioStar 2 메뉴의 <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />에서 변경할 수 있습니다.
+
+<Image src='/img/how-to/server1.jpg' width='1000' alone />
+
+## 장치 포트 변경
+
+장치를 선택한 후 장치 메뉴에서 장치 포트를 변경할 수 있습니다. 네트워크 탭에 있습니다.
+
+<Image src='/img/how-to/2xfaq_server_and_device_port_use_006.png' width='1000' alone />
+
+아래는 BioStation 2 장치 설명서의 스크린샷입니다.
+
+LCD가 있는 장치는 장치에서도 설정할 수 있습니다.
+
+<Image src='/img/how-to/2xfaq_server_and_device_port_use_007.png' width='300' alone />

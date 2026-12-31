@@ -1,0 +1,119 @@
+---
+id: configuring-ta
+title: Gestion du temps et des présences (T&A)
+description: Ce guide explique comment configurer les paramètres T&A dans BioStar Air, activer le suivi T&A mobile, attribuer le suivi T&A aux appareils et exporter les journaux T&A.
+keywords:
+  - Gestion des Temps
+  - T&A (gestion des temps et des présences)
+  - BioStar Air
+---
+
+BioStar Air enregistre les heures de début et de fin de poste, ainsi que les temps de pause, afin d’assurer un suivi **T&A** de base et de s’intégrer à des systèmes T&A externes ou d’exporter les données. BioStar Air n’est pas un système T&A complet, mais il prend en charge la journalisation des événements et l’intégration via API avec les systèmes de paie et de T&A. Il génère également des rapports de base sur les **heures de travail**.
+
+:::tip
+
+Consultez la vidéo suivante pour regarder un guide vidéo sur la configuration du suivi T&A.
+
+<YouTube className='fit--content' videoId="Que_LV25W04" />
+
+:::
+
+## Événements T&A {/* #tna_events */}
+
+Les événements T&A suivants peuvent être enregistrés. Les événements T&A sont consignés et peuvent être exportés sous forme de fichier CSV ou récupérés via l’API.
+
+* **Début de poste**
+
+* **Fin de poste**
+
+* **Début de pause**
+
+* **Fin de pause**
+
+## Configurer le T&A {/* #settingTna */}
+
+Suivez ces étapes pour activer et configurer les paramètres T&A.
+
+1. Cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="site_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur <Cmd sid="site_setting_tab_setting" product="air" /> en haut de l’écran.
+
+   <Image src='/img/air/bsair-settings-site-tab-settings.png' />
+
+3. Activez <Cmd sid="site_profile_input8" product="air" />.
+
+4. Lorsque la fenêtre de message s’affiche, cliquez sur le bouton <Cmd sid='site_settings_confirm_btn' product='air' />.
+
+5. Dans <Cmd sid="site_profile_input8" product="air" />, cliquez sur <Cmd sid="tna_setting" product="air" />.
+
+   <Image src='/img/air/bsair-settings-site-tab-settings-enable-tna.png' />
+
+6. Lorsque la fenêtre <Cmd sid="site_profile_input8" product="air" /> s’affiche, définissez le libellé de <Cmd sid="device_edit_table_head1" product="air" />.
+
+   > Par exemple, Début de poste, Fin de poste, Début de pause, Fin de pause
+
+   <Image src='/img/air/bsair-settings-site-tab-settings-tna-mng.png' />
+
+7. Sélectionnez si le type d’événement pour <Cmd sid="device_edit_table_head1" product="air" /> est **Pointage d’entrée** ou **Pointage de sortie**.
+
+8. Cliquez sur <Cmd sid="save_btn" product="air" /> pour enregistrer les paramètres.
+
+## Configurer le T&A sur les dispositifs {/* #configuringTnaDevices */}
+
+Après avoir activé <Cmd sid="site_profile_input8" product="air" />, spécifiez les appareils qui l’utiliseront.
+
+1. Cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> dans la barre latérale gauche. 
+
+2. Dans la liste des appareils, cliquez sur l’appareil à configurer pour le suivi T&A.
+
+3. Lorsque la fenêtre <Cmd sid="device_edit_title" product="air" /> s’affiche, accédez à la section <Cmd sid="new_device_edit_tna_title" product="air" />.
+
+   <Image src='/img/air/bsair-device-mng-device-set-tna.png' caption />
+
+4. Cliquez sur le bouton bascule de <Cmd sid="new_device_edit_tna_toogle" product="air" /> pour activer le suivi T&A.
+
+5. Cliquez sur <Cmd sid="save_btn" product="air" /> pour enregistrer les paramètres.
+
+:::note
+
+* Lorsque <Cmd sid='device_edit_tna_mode_label' product='air' /> est défini sur <Cmd sid='device_edit_tna_mode_option6' product='air' />, l’option <Cmd sid='device_edit_tna_mobile_required_label' product='air' /> est disponible pour rendre la sélection T&A obligatoire lors de l’authentification d’accès.
+
+* Les libellés des événements T&A sont gérés au niveau du **site** et ne peuvent pas être modifiés par appareil.
+
+:::
+
+### <Cmd sid='device_edit_tna_mode_label' product='air' className='normal' /> {/* #device_edit_tna_title */}
+
+Un appareil enregistre les événements T&A de plusieurs manières. Sélectionnez le mode de présence souhaité dans <Cmd sid='device_edit_tna_mode_label' product='air' />.
+
+* <Cmd sid='device_edit_tna_mode_option2' product='air' />: Lorsque la touche de présence apparaît à l’écran, l’utilisateur sélectionne l’événement de présence pendant l’authentification.
+
+* <Cmd sid="device_edit_tna_mode_option3" product="air" />: Enregistre les heures de pointage d’entrée et de pointage de sortie en fonction du planning défini. Par exemple, les événements entre 8:00 AM et 12:00 PM sont enregistrés comme **Pointage d’entrée**, tandis que les événements entre 1:00 PM et 5:00 PM sont enregistrés comme **Pointage de sortie**.
+
+* <Cmd sid="device_edit_tna_mode_option4" product="air" /> : L’utilisateur continue d’utiliser le dernier événement de présence sélectionné.
+
+* <Cmd sid="device_edit_tna_mode_option5" product="air" /> : Attribue un code T&A fixe au dispositif. Chaque authentification sur ce dispositif enregistre le même événement T&A. Utilisez cette option pour affecter le dispositif au pointage d’entrée ou au pointage de sortie.
+
+* <Cmd sid="device_edit_tna_mode_option6" product="air" /> : Oblige l’utilisateur à sélectionner un code T&A avant l’authentification. L’événement T&A sélectionné est enregistré dans le journal d’accès.
+
+:::info
+
+Les modes de gestion de la présence pris en charge peuvent varier selon le modèle de dispositif. Pour plus d’informations, reportez-vous aux modes T&A spécifiques au dispositif dans <DocLink docId='platform/biostar_air/device-info-settings' />.
+
+:::
+
+## Afficher et exporter les journaux T&A {/* #viewing-and-exporting-t-and-a-logs */}
+
+Les événements T&A sont enregistrés dans le journal des événements et peuvent être consultés ou exportés vers un fichier CSV.
+
+1. Cliquez sur <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='event_logs_submenu' product='air' /> dans la barre latérale gauche.
+
+2. Repérez la colonne **T&A** dans le tableau des journaux.
+
+   <Image src='/img/air/bsair-monitoring-event-log-list.png' />
+
+3. Cliquez sur <IcAirColumn title='Customize' /> en haut du tableau des journaux pour personnaliser l’affichage et déplacer la colonne **T&A** afin d’améliorer sa visibilité.
+
+   <Image src='/img/air/bsair-monitoring-event-log-list-column-set.png' />
+
+4. Cliquez sur <IcAirDown title='Download' /> et sélectionnez <Cmd sid='report_download_csv' product='air' /> pour télécharger les données au format CSV.

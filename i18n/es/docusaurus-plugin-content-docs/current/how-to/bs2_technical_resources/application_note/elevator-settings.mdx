@@ -1,0 +1,85 @@
+# Configuración del elevador
+
+BioStar 2.4.0 incorpora una función para autorizar y controlar un elevador integrado para que se detenga en diferentes pisos. Este documento explicará el método de integración física y los componentes necesarios para la configuración del elevador.
+
+## Módulo de salidas múltiples, OM-120
+
+<Image src='/img/how-to/om-120_no_back.png' className='none' width='200' alone />
+
+El OM-120 es un módulo de control de salidas de 12 relés. Cuando se utiliza junto con BioStar 2, puede controlar el acceso a pisos seleccionados desde el elevador.
+
+Para un controlador, se pueden conectar como máximo 16 dispositivos OM-120 mediante una topología en cadena RS-485, y también admite entrada AUX. Además, se puede utilizar junto con otras funciones, como las zonas anti-passback y las zonas de incendio.
+
+### Función
+
+* Cada módulo admite 12 relés.
+
+* Cada configuración de elevador en BioStar 2 puede controlar hasta 192 pisos (12 relés x 16 OM-120).
+
+* Cuando se activa una alarma anti-passback, se puede configurar para enviar una señal determinada.
+
+* Los grupos de elevadores seleccionados se pueden agregar y administrar en zonas de alarma contra incendios.
+
+* Cuenta internamente con resistencias de terminación para permitir conexiones RS-485.
+
+### Configuración de conexión del elevador
+
+<Image src='/img/how-to/om120_topology_en.png' className='none' width='1000' alone />
+
+## Configuración física y ajustes
+
+Al configurar un elevador con BioStar 2, los tres elementos obligatorios son <Cmd sid='elevator.list.column.controller' product='2' />, <Cmd sid='elevator.list.column.reader' product='2' />, <Cmd sid='elevator.list.column.module' product='2' />.
+
+* <Cmd sid='elevator.list.column.controller' product='2' /> se utiliza para verificar y relacionar las credenciales que se escanean en el lector con los grupos de acceso, y también para controlar el relé del dispositivo esclavo. Solo se puede seleccionar un dispositivo maestro.
+
+* <Cmd sid='elevator.list.column.reader' product='2' /> se instala dentro del elevador y se utiliza para escanear las credenciales. Puede seleccionar varios dispositivos entre un dispositivo maestro, un dispositivo esclavo y/o un dispositivo Wiegand.
+
+* <Cmd sid='elevator.list.column.module' product='2' /> se utiliza para enviar una señal de control a los botones del elevador como resultado de la autenticación en el controlador. Solo se puede configurar con el OM-120, y se pueden seleccionar varios módulos.
+
+<Image src='/img/how-to/om120_option_en_01.png' width='1000' alone />
+
+*Pantalla de configuración del elevador de BioStar 2*
+
+Las conexiones físicas y las funciones de cada dispositivo en la configuración de control del elevador son las siguientes.
+
+<Image src='/img/how-to/om120_physical_diagram_en.png' className='none' width='800' alone />
+
+:::info
+
+* Para configurar el control del elevador, se debe activar la licencia **AC Advanced**.
+
+* En la configuración por piso, se pueden seleccionar hasta 4 lectores en <Cmd sid='elevator.list.column.reader' product='2' />.
+
+* BioEntry Plus, BioLite Net y BioEntry W no son compatibles con OM-120.
+
+:::
+
+### Control de 4 ascensores en un edificio de 36 pisos
+
+Con BioStar 2.4.0 se necesita un controlador por ascensor; por lo tanto, para cuatro ascensores se requieren 4 controladores. La configuración física se puede conectar como se muestra en la siguiente imagen.
+
+<Image src='/img/how-to/case_36f_4elevators_en.png' className='none' width='1000' alone />
+
+## Configuración de privilegios de piso
+
+Una vez finalizada la conexión física, en BioStar 2 se deben completar los privilegios para cada piso y la configuración de los grupos de acceso para que los botones del ascensor se activen correctamente.
+
+Haga clic en <Cmd sid='ac.al.main.addFloorlevel.button' product='2' /> en el menú <Cmd sid='setting.server.license.ac' product='2' />. Seleccione el ascensor registrado y, luego, seleccione el nombre de cada piso para el que desee configurar privilegios de acceso. Esta acción sirve para configurar los niveles de piso en los que operará cada ascensor.
+
+:::info
+
+Se pueden crear hasta 128 niveles de piso en BioStar 2. 
+
+:::
+
+La configuración del ascensor que se muestra a continuación es un ejemplo de *Elevator 1*, que opera hasta el 6º piso.
+
+<Image src='/img/how-to/om120_fl_setting_en.png' width='1000' alone />
+
+*Pantalla de configuración de niveles de piso*
+
+Después de configurar correctamente el nivel de piso, haga clic en <Cmd sid='button.func.addAccessGroup' product='2' /> en el menú <Cmd sid='setting.server.license.ac' product='2' /> y seleccione los usuarios a los que se les asignarán niveles de piso.
+
+<Image src='/img/how-to/om120_agforfl_en.png' width='700' alone />
+
+Si se configura como en la imagen anterior, se habilitarán los botones para acceder del 1er al 6º piso para *User 000*, *User 001* y *User 002* al usar *Elevator 1*.

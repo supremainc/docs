@@ -1,0 +1,49 @@
+---
+id: settings-device-details
+title: Paramètres de l’appareil
+description: Découvrez comment configurer et gérer les fonctionnalités détaillées des appareils enregistrés.
+keywords:
+  - Paramétrage
+  - Equipement
+  - Informations sur l’appareil
+---
+
+Découvrez comment configurer et gérer les fonctionnalités détaillées des appareils enregistrés. Vous pouvez définir des détails tels que les informations de l’appareil, le réseau, l’authentification et les paramètres avancés. Les détails peuvent varier selon la méthode de connexion RS-485 ou le type d’appareil.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+3. Dans la liste des appareils, cliquez sur l’appareil pour lequel vous souhaitez définir les détails.
+
+4. Configurez les informations de l’appareil en vous référant aux détails de chaque section.
+
+   * <Cmd sid='device.info.information' product='2' /> : vous permet d’afficher et de modifier le nom de l’appareil, le groupe, le fuseau horaire, ainsi que les versions matérielle et du micrologiciel. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-device-details-info' />.
+
+   * <Cmd sid='device.info.network' product='2' /> : vous permet de configurer le réseau de l’appareil, notamment TCP/IP, RS-485 et la communication avec le serveur. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-device-details-network' />.
+
+   * <Cmd sid='device.info.authentication' product='2' /> : vous permet de configurer les options liées à l’authentification des utilisateurs pour l’appareil. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-device-details-auth' />.
+
+   * <Cmd sid='device.info.advanced' product='2' /> : vous permet de configurer l’administrateur principal, les administrateurs de l’appareil, l’affichage/le son, les déclencheurs et les actions, etc. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-device-details-advanced' />.
+
+   * <Cmd sid='device.info.temperMask' product='2' /> / <Cmd sid='device.info.mask' product='2' /> : vous permet de configurer les détails d’utilisation d’une caméra thermique et la détection du port du masque. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-device-details-thermal-mask' />.
+
+   * <Cmd sid='device.info.interphone' product='2' /> : vous permet de configurer les détails d’utilisation de l’interphone. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-device-details-interphone' />.
+
+   * <Cmd sid='device.info.rtsp' product='2' /> : vous permet de configurer les détails de la diffusion en streaming **Real Time Streaming Protocol** (RTSP). Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-device-details-rtsp' />.
+
+5. Une fois tous les paramètres configurés, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+:::info
+
+* Vous pouvez également modifier les informations de plusieurs appareils à la fois. Sélectionnez deux appareils ou plus, puis cliquez sur <Cmd sid='button.batchEdit' product='2' /> dans le coin supérieur droit de l’écran.
+
+  <Image src='/img/biostarx-setting-device-batch-edit.png' />
+
+* Selon le type d’appareil sélectionné, les détails affichés dans la fenêtre <Cmd sid='device.batchEdit' product='2' /> peuvent varier.
+
+* Si vous sélectionnez en même temps un appareil maître et des appareils esclaves, puis cliquez sur Batch Edit, vous ne pouvez modifier que certaines options dans <Cmd sid='device.info.authentication' product='2' /> et <Cmd sid='device.info.displaySound' product='2' />.
+
+* <Cmd sid='device.info.authenticationMode' product='2' /> ne peut être modifié en lot que lorsque vous sélectionnez des appareils portant le même nom de modèle.
+
+:::

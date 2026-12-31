@@ -1,0 +1,31 @@
+# Cómo enviar un correo electrónico cuando un dispositivo se desconecta
+
+A partir de BioStar 2.5.0, puede configurar un correo electrónico cuando se detecte la desconexión de un dispositivo. Cuando un dispositivo se desconecte, el correo electrónico se enviará al destinatario que configure.
+
+Vaya a <Cmd sid='setting.setting' product='2' /> → <Cmd sid='device.info.triggerNAction' product='2' />.
+
+<Image src='/img/how-to/2x_sc_email_1.png' width='900' alone />
+
+Seleccione el dispositivo específico. Luego, marque la casilla llamada <Cmd sid='eventType.4095' product='2' /> y **BioStar**.
+
+<Image src='/img/how-to/2x_sc_email_2.png' width='1000' alone />
+
+Haga clic en <IcSet2/> para configurar la información del servidor de correo electrónico. Luego, introduzca la información de su servidor de correo electrónico.
+
+<Image src='/img/how-to/2x_sc_email_3.png' width='1000' alone />
+
+Para configurar la opción SMTP, consulte la siguiente captura de pantalla.
+
+Configure su SMTP. Si no está seguro de cuáles son los ajustes, siga este artículo.
+
+[How to Configure SMTP and Test the Recipient Address](https://support.supremainc.com/en/support/solutions/articles/24000081661--biostar-2-how-to-configure-smtp-and-test-the-recipient-address)
+
+<Image src='/img/how-to/device_disconnection_alert_smtp_setting.jpg' width='500' alone />
+
+Agregue un destinatario y haga clic en el botón <Cmd sid='button.apply' product='2' />.
+
+<Image src='/img/how-to/device_disconnection_email_setting.jpg' width='400' alone />
+
+Cuando el dispositivo se desconecte, se enviará al destinatario que agregue un correo electrónico titulado **\[BioStar Alert\] Device Disconnection Detected**.
+
+<Image src='/img/how-to/device_disconnection_alert.jpg' width='400' alone />

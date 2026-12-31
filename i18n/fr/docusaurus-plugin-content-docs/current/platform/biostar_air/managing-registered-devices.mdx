@@ -1,0 +1,187 @@
+---
+id: managing-registered-devices
+title: Gérer les périphériques Edge enregistrés
+description: Dans le portail BioStar Air, vérifiez l’état de connexion des appareils, modifiez les paramètres biométriques et de carte, et mettez à jour le micrologiciel. Gérez efficacement le système de sécurité à l’aide d’opérations individuelles ou groupées.
+keywords:
+  - Gestion d'équipements
+  - Paramètres de l’appareil
+  - BioStar Air
+  - Biométrique
+  - Paramètre de carte
+  - Mise à jour logiciel
+  - Paramètres réseau
+---
+
+Consultez en un coup d’œil l’état de connexion des appareils enregistrés, modifiez les paramètres biométriques et de carte, ou mettez à jour le micrologiciel. Gérez quelques appareils individuellement et un grand nombre d’appareils par lots afin d’exploiter efficacement votre système de sécurité.
+
+:::info
+
+* Les appareils ne peuvent être enregistrés que dans l’**application mobile BioStar Air** pour iOS ou Android. Vous ne pouvez pas enregistrer d’appareils depuis le portail web. Pour des instructions détaillées sur l’enregistrement des appareils avec l’application mobile, reportez-vous à <DocLink docId='platform/biostar_air/manage-device-with-app' />.
+
+* Un accès Internet est requis pour utiliser certaines fonctionnalités, telles que **l’accès à distance**, **l’authentification biométrique**, **l’accès par code QR** et **les mises à jour du micrologiciel**.
+
+:::
+
+:::tip
+
+Reportez-vous à la vidéo suivante pour consulter le guide d’enregistrement et de gestion des appareils.
+
+<YouTube className='fit--content' videoId="lpMPkMyjr-c" />
+
+:::
+
+## Afficher la liste des périphériques {/* #viewing-device-information */}
+
+La liste des appareils vous permet de voir en un coup d’œil tous les appareils enregistrés dans BioStar Air. Consultez en un coup d’œil les informations clés de chaque appareil, telles que l’état de connexion, le nom du modèle et la version du micrologiciel. Cliquez sur un appareil pour afficher les détails et modifier les paramètres.
+
+<Image src='/img/air/bsair-device-mng-list.png' />
+
+Cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> dans la barre latérale gauche.
+
+### État de connexion du périphérique {/* #device-connection-status */}
+
+Vérifiez l’état de connexion de chaque appareil à partir des icônes d’état dans la liste des appareils.
+
+| Icône | Statut | Description |
+| :-: | --- | --- |
+| <StatusOK /> | <Cmd sid='device_online_tooltip' product='air' className='bold' /> | L’appareil est en ligne. Les journaux et les règles d’accès sont mis à jour en temps réel. Le contrôle à distance est possible. |
+| <StatusFail /> | <Cmd sid='device_offline_tooltip' product='air' className='bold' /> | L’appareil est hors ligne. |
+| <StatusUpdating /> | <Cmd sid='device_fw_updating_tooltip' product='air' className='bold' /> | Une mise à jour du firmware est en cours. |
+| <IcAirResync width='20px' height='20px' /> | <Cmd sid='devices_status_syncing_with_server' product='air' className='bold' /> | L’appareil se synchronise avec le serveur. |
+| <IcAirWarn width='20px' height='20px' /> | <Cmd sid='devices_status_not_synced' product='air' className='bold' /> | La synchronisation automatique entre l’appareil et le serveur a échoué. Pour plus d’informations sur la resynchronisation, consultez <DocLink inner='#resyncing-offline-devices' />. |
+| <IcAirFailed width='20px' height='20px' /> | <Cmd sid='device_status_sync_failed' product='air' className='bold' /> | La synchronisation avec le serveur a échoué. |
+| Jamais | **Non connecté** | L’appareil n’a pas de connexion réseau. (p. ex., Airfob Patch) |
+
+### Informations sur le périphérique {/* #device-information */}
+
+Chaque colonne de la liste des appareils contient les informations suivantes.
+
+<Image src='/img/air/bsair-device-mng-list-info.png' />
+
+* <Cmd sid="rs485_type" product="air" /> : Disponible sur les périphériques qui prennent en charge la communication RS-485. Vous pouvez vérifier si le périphérique est primaire ou secondaire. Les périphériques non définis comme primaire ou secondaire apparaissent comme <Cmd sid='device_type_default' product='air' />.
+
+* <Cmd sid="device_product_column" product="air" /> : Le nom et le modèle de l’appareil récupérés depuis la base de données Suprema.
+
+* <Cmd sid="device_nickname_column" product="air" /> : Un champ modifiable par l’utilisateur pour faciliter l’identification. Modifiez-le dans la fenêtre <Cmd sid="device_edit_title" product="air" /> qui s’affiche après avoir cliqué sur l’appareil dans la liste.
+
+* <Cmd sid="device_id_column" product="air" /> : L’identifiant unique attribué à l’appareil.
+
+* <Cmd sid="device_group_column" product="air" /> : Le groupe auquel appartient l’appareil.
+
+* <Cmd sid='device_battery_column' product='air' /> : Disponible uniquement sur les périphériques alimentés par batterie. Pris en charge uniquement par les périphériques Airfob Tag.
+
+* <Cmd sid="device_fw_column" product="air" /> : La version du micrologiciel actuellement installée.
+
+* <Cmd sid="device_timezone_column" product="air" /> : Le fuseau horaire défini sur l’appareil.
+
+### Filtrer {/* #deviceFiltering */}
+
+Vous pouvez utiliser la fonctionnalité de filtre dans l’en-tête supérieur de la liste des appareils. Cliquez sur <IcAirFilter title='Filter' /> dans l’en-tête pour définir les conditions souhaitées.
+
+<Image src='/img/air/bsair-device-mng-list-filter.png' />
+
+:::info
+
+Pour réinitialiser les filtres appliqués, cliquez sur <IcAirFilter title='Filter' /> et sélectionnez <Cmd sid='column_filter_modal_reset_btn' product='air' />.
+
+:::
+
+## Modifier les informations et les paramètres d’un appareil individuel {/* #editing-individual-device */}
+
+1. Cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur l’appareil que vous souhaitez modifier dans la liste.
+
+3. La fenêtre <Cmd sid="device_edit_title" product="air" /> s’affiche.
+
+   <Image src='/img/air/bsair-device-mng-list-edit-details.png' caption />
+
+4. Modifiez les informations ou les paramètres de l’appareil.
+
+5. Cliquez sur <Cmd sid="save_btn" product="air" /> en bas pour enregistrer les modifications.
+
+Pour plus d’informations sur la modification des champs et la configuration des options pour chaque section, consultez <DocLink docId='platform/biostar_air/device-info-settings' />.
+
+## Actions groupées sur les appareils {/* #bulkDeviceActions */}
+
+Utilisez les commandes en haut de la liste des appareils pour gérer plusieurs appareils à la fois.
+
+<Image src='/img/air/bsair-device-mng-list-tools.png' />
+
+* <IcAirRef width='24px' height='24px' title='Refresh' />: Actualiser la liste des périphériques.
+
+* <IcAirRemove width='24px' height='24px' title='Delete' /> : Supprimer les appareils enregistrés sur le site.
+
+   :::warning
+
+   Seuls les appareils en ligne peuvent être supprimés définitivement. Si l’appareil est hors ligne, supprimez-le d’abord dans l’application mobile BioStar Air avant de l’ajouter à un autre site. Pour plus d’informations sur la suppression d’appareils avec l’application mobile, consultez <DocLink docId='platform/biostar_air/manage-device-with-app#removingDevice' />.
+
+   :::
+
+* <IcAirFw width='24px' height='24px' title='Update Firmware' />: Mettre à jour le firmware des périphériques sélectionnés. Pour plus d’informations sur les mises à niveau du firmware, consultez <DocLink docId='platform/biostar_air/how-to-upgrade-firmware' />.
+
+* <IcAirCloud width='24px' height='24px' title='Sync with Server' />: Synchroniser les modèles biométriques des périphériques sélectionnés vers le serveur.
+
+* <IcAirGroup width='24px' height='24px' title='Manage Groups' />: Affecter les périphériques sélectionnés à un groupe. Pour plus d’informations sur la gestion des groupes de périphériques, consultez <DocLink inner='#device_group_in_device_list' />.
+
+* <IcAirByte width='24px' height='24px' title='RF Card Byte Order' />: Basculer l’ordre des octets de la carte RF du périphérique sélectionné dans la liste vers <Cmd>MSB</Cmd> ou <Cmd>LSB</Cmd>.
+
+  * <Cmd>MSB</Cmd> : traite les données de carte de l’octet de poids fort à l’octet de poids faible et stocke le numéro de série de la carte (CSN) séquentiellement de gauche à droite.
+
+  * <Cmd>LSB</Cmd>: Traite les données de la carte de l’octet de poids faible à l’octet de poids fort et enregistre le numéro de série de la carte (CSN).
+
+* <IcAirDset width='24px' height='24px' title='Load Device Setting' />: Importer les paramètres du périphérique initialement configurés en mode autonome.
+
+* <IcAirUpd width='24px' height='24px' title='Update Status' />: Mettre à jour l’état des périphériques sélectionnés dans la liste des périphériques.
+
+## Resynchroniser les appareils hors ligne {/* #resyncing-offline-devices */}
+
+Si un appareil est hors ligne depuis longtemps, ses informations peuvent ne plus correspondre à celles du serveur et vous devrez peut-être le resynchroniser manuellement.
+
+1. Cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Recherchez les appareils portant l’icône <IcAirWarn /> dans la colonne <Cmd sid='device_product_column' product='air' /> de la liste des appareils.
+
+3. Cochez la case de l’appareil.
+
+4. Dans la barre d’outils en haut de la liste, cliquez sur le bouton <IcAirCloud width='24px' height='24px' title='Sync with Server' />.
+
+:::info
+
+Les appareils qui ont été hors ligne pendant moins de 7 jours se synchronisent automatiquement lorsqu’ils se reconnectent, de sorte qu’aucune action supplémentaire n’est requise.
+
+:::
+
+## Gestion des groupes d’appareils {/* #device_group_in_device_list */}
+
+Dans la liste des périphériques, sélectionnez des périphériques individuels pour les ajouter à un groupe de périphériques ou les retirer d’un groupe existant.
+
+1. Cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Dans la liste des périphériques, cliquez sur la case à cocher du périphérique que vous souhaitez ajouter à un groupe ou retirer d’un groupe.
+
+3. Cliquez sur <IcAirGroup width='24px' height='24px' title='Manage Groups' /> en haut de la liste des périphériques.
+
+4. Lorsque la fenêtre <Cmd sid="manage_device_group_title" product="air" /> apparaît, ajoutez ou supprimez les périphériques sélectionnés du groupe.
+
+   <Image src='/img/air/bsair-device-mng-list-group-mng.png' />
+
+   Les cases à cocher <Cmd sid="manage_device_group_title_two" product="air" /> ont les significations suivantes :
+
+   * <Cmd sid="manage_device_group_checkbox_state_one" product="air" /> : Supprime les périphériques sélectionnés du groupe.
+
+   * <Cmd sid="manage_device_group_checkbox_state_two" product="air" /> : Certains des périphériques sélectionnés sont actuellement dans le groupe.
+
+   * <Cmd sid="manage_device_group_checkbox_state_three" product="air" /> : Ajoute les périphériques sélectionnés au groupe.
+
+5. Cliquez sur <Cmd sid="btn_ok" product="air" /> pour enregistrer les modifications.
+
+:::info
+
+* La sélection d’un autre groupe dans la fenêtre <Cmd sid="manage_device_group_title" product="air" /> déplace les périphériques sélectionnés vers ce groupe.
+
+* Un périphérique peut appartenir à plusieurs groupes. Un même périphérique peut être affecté à plusieurs groupes.
+
+* Cliquez sur <Cmd sid="device_btn_reset" product="air" /> pour réinitialiser les modifications.
+
+:::

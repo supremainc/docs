@@ -1,0 +1,49 @@
+---
+id: site-additional-settings
+title: Paramètres des fonctionnalités supplémentaires
+description: Découvrez comment activer et configurer des fonctionnalités supplémentaires dans BioStar Air, telles que l’intégration de caméras IP, l’intégration de la gestion vidéo OpenEye et les webhooks.
+---
+
+Vous pouvez activer ou désactiver des fonctionnalités supplémentaires requises pour le fonctionnement du site, telles que l’intégration de caméras ONVIF, l’intégration d’OpenEye pour la gestion vidéo, ainsi que le transfert d’événements vers des systèmes externes (webhooks).
+
+Cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="site_submenu" product="air" /> dans la barre latérale gauche. Utilisez l’onglet <Cmd sid='site_setting_qr_reader_tab' product='air' /> pour activer ou désactiver des fonctionnalités supplémentaires.
+
+<Image src='/img/air/bsair-settings-site-additional-feature.png' />
+
+* <Cmd sid='site_setting_video_management' product='air' /> : Intègre la vidéosurveillance à BioStar Air. Après avoir activé cette fonctionnalité, sélectionnez dans la liste déroulante un service vidéo à utiliser pour le site.
+
+  <Image src='/img/air/bsair-settings-site-additional-video.png' />
+
+  * <Cmd sid='site_setting_video_service_biostar' product='air' /> (bêta) : Intègre des caméras IP connectées au même réseau que des appareils compatibles avec BioStar Air. Pour définir la durée de lecture des vidéos du journal des événements, cliquez sur <Cmd sid='setting_label' product='air' />. Pour plus d’informations, consultez <DocLink docId='platform/biostar_air/ip-camera-support-and-configuration' />.
+
+  * <Cmd sid='site_setting_video_service_openeye' product='air' /> : S’intègre à OpenEye Web Services (OWS) afin de pouvoir lire dans OpenEye les vidéos enregistrées des événements d’accès. Cliquez sur <Cmd sid='link_ows_account' product='air' /> pour associer un compte OpenEye. Pour plus d’informations, consultez <DocLink docId='platform/biostar_air/openeye-vms-integration' />.
+
+  :::note
+
+  Un seul service vidéo est disponible par site.
+
+  :::
+
+* <Cmd sid='site_setting_webhook_title' product='air' /> : Permet d’activer les webhooks pour envoyer les événements BioStar Air à des systèmes externes. Après avoir activé cette fonctionnalité, configurez les champs ci-dessous.
+
+  <Image src='/img/air/bsair-settings-site-additional-feature-webhook.png' />
+
+  * <Cmd sid='site_setting_webhook_url' product='air' /> : Saisissez l’adresse du point de terminaison du serveur externe qui recevra les événements. Exemple : `https://example.com/webhook-endpoint`
+
+  * <Cmd sid='site_setting_webhook_secret' product='air' /> : Jeton de sécurité utilisé pour vérifier que la requête de webhook provient d’un serveur de confiance. Le serveur émetteur chiffre la charge utile avec la clé de sécurité à l’aide de SHA-256 et l’envoie dans l’en-tête `X-Signature`.
+
+  * <Cmd sid='site_setting_webhook_form_send_text' product='air' /> : Vérifiez que le webhook fonctionne correctement. Envoyez un message de test pour confirmer que le serveur externe reçoit la requête et y répond.
+
+  :::note
+
+  * Après avoir saisi toutes les informations requises, cliquez sur <Cmd sid='save_btn' product='air' />.
+
+  * Cliquez sur <Cmd sid='new_button_reset' product='air' /> pour initialiser les informations saisies.
+
+  :::
+
+:::info
+
+Dans BioStar Air version 2.14 ou ultérieure, l’option <Cmd sid='site_setting_qr_label' product='air' /> est configurable sur chaque appareil. Pour plus d’informations, consultez <DocLink docId='platform/biostar_air/device-info-settings' />.
+
+:::

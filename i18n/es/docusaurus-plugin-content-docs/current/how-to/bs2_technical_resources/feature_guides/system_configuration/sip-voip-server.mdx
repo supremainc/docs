@@ -1,0 +1,125 @@
+# Servidor VoIP basado en SIP para BioStation A2 y FaceStation 2
+
+## Guía de configuración
+
+La función de videoteléfono de BioStation A2 ahora está disponible con el lanzamiento de BioStar 2.3.
+
+Para usar el videoteléfono, necesita una versión de firmware 1.2 o posterior y un servidor VoIP basado en SIP.
+
+Consulte el documento adjunto sobre la instalación y configuración de un servidor VoIP basado en SIP.
+
+La función VoIP también es posible con FaceStation 2, que se introdujo con BioStar 2.4.1.
+
+<a href='/img/how-to/sip_server_configuration_guide_for_a2.pdf' target='_blank'>SIP Server Configuration Guide</a>
+
+:::info
+
+* Oficialmente, solo se admite un servidor VoIP Asterisk local. Actualmente no garantizamos su funcionamiento con otros servicios. 
+
+* Se utilizan los siguientes códecs:
+
+  * Video: VP8, H264 con resoluciones de hasta 1080P, MPEG4
+
+  * Optimizado para el códec H.264
+
+* La videollamada es posible cuando el usuario llama desde el dispositivo. Necesitará un cliente SIP que admita la función. 
+
+:::
+
+## Protocolos utilizados
+
+Se realizaron pruebas internas con las aplicaciones para PC de Linphone y MicroSIP.
+
+No podemos garantizar que la función funcione en teléfonos SIP (hardware) porque los teléfonos SIP no admiten todas las versiones de SIP.
+
+Si desea usar un teléfono SIP físico, asegúrese de que se admitan los protocolos que se indican a continuación.
+
+* Session Initiation Protocol, RFC 3261
+
+  * 8 General User Agent behaviour
+
+  * 9 Cancelling a request
+
+  * 10 Registrations
+
+  * 12 Dialogs
+
+  * 13 Initiating a session
+
+  * 14 Modifying an existing session
+
+  * 15 Terminating a session
+
+  * 17 Transactions
+
+  * 18 Transports
+
+  * 22.4 The Digest Authentication Scheme
+
+* Session Initiation Protocol (SIP): Locating SIP Servers, RFC 3263
+
+* Session Description Protocol, RFC 4566
+
+* An Offer/Answer Model with the Session Description Protocol (SDP), RFC 3264
+
+* An Extension to the Session Initiation Protocol (SIP), RFC 3581 (use of rport parameter)
+
+* Session Initiation Protocol (SIP) INFO Method and Package Framework, RFC 6086
+
+  * 4 The INFO Method
+
+* The Session Initiation Protocol (SIP) Refer Method, RFC 3515
+
+  * 2 The REFER Method
+
+* Session Description Protocol (SDP) Security Descriptions for Media Streams, RFC 4568
+
+* Managing Client-Initiated Connections in the Session Initiation Protocol (+sip.instance parameter), RFC 5626
+
+* Connection reuse in the Session Initiation Protocol (alias parameter), RFC 5923
+
+* Correct Transaction Handling for 2xx Response to Session Initiation Protocol (SIP) INVITE Requests, RFC 6026
+
+* A privacy mechanism for the Session Initiation Protocol, RFC 3323
+
+* Private Extensions to the Session Initiation Protocol (SIP) for Asserted Identity within Trusted Networks, RFC 3325
+
+* Interactive Connectivity Establishment (ICE), RFC 5245
+
+* Traversal Using Relays around NAT (TURN): Relay Extensions to Session Traversal Utilities for NAT (STUN), RFC 5766
+
+* Session Traversal Utilities for NAT (STUN), RFC 5389
+
+* Traversal Using Relays around NAT (TURN) Resolution Mechanism, RFC 5928
+
+* Re-INVITE and Target-Refresh Request Handling, RFC 6141, chpt. 5 only
+
+* Reliability of Provisional Responses in the Session Initiation Protocol (SIP), RFC 3262
+
+## Comparación de opciones de interfono
+
+Si está familiarizado con la funcionalidad de videoteléfono de BioStation T2, consulte los detalles a continuación para comprender la diferencia entre el videoteléfono de BioStation T2 y el de BioStation A2.
+
+**Con BioStation T2, tiene tres opciones diferentes para usar el videoteléfono:**
+
+1. Videoteléfono BioStar
+
+   Es una aplicación de software independiente desarrollada por Suprema y se comunica con BioStation T2 mediante el protocolo propietario de Suprema. Aunque no puede usar BioStation T2 con otros teléfonos de terceros, como teléfonos basados en SIP o teléfonos analógicos, es una buena opción para empresas pequeñas solo para comunicación simple y control de puertas.
+
+2. VoIP
+
+   También puede usar BioStation T2 con un servidor VoIP basado en SIP. Es una buena opción para empresas medianas y grandes, ya que puede aprovechar la infraestructura VoIP existente. Aunque el protocolo SIP admite transmisión de video, BioStation T2 no admite transmisión de video y solo admite audio. La principal dificultad de usar VoIP es que debe instalar un servidor VoIP si no cuenta con una infraestructura VoIP existente. Uno de los servidores VoIP basados en SIP más populares es Asterisk `http://www.asterisk.org/`.
+
+3. Videoteléfono analógico
+
+   Puede usar el videoteléfono analógico de Commax con BioStation T2.
+
+**Con BioStation A2, solo tiene una opción para usar el videoteléfono:**
+
+1. VoIP
+
+   Puede usar BioStation A2 con un servidor VoIP basado en SIP. A diferencia de BioStation T2, BioStation A2 también admite transmisión de video. Hemos probado BioStation A2 con el servidor Asterisk y clientes SIP móviles y para Windows.
+
+**Consulte la imagen a continuación para comprender las diferentes opciones de interfonos:**
+
+<Image src='/img/how-to/tc_appnote_setting_up_a_voip_server_for_a2_interphone_options.png' width='600' alone />

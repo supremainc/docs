@@ -1,0 +1,39 @@
+# Cómo sincronizar datos de usuario registrados/editados desde el dispositivo
+
+## ¿Qué es la sincronización de datos de usuario registrados/editados en el dispositivo?
+
+La sincronización de datos de usuario solo era compatible desde el lado del servidor hasta la versión 2.7.0.
+
+**Desde BioStar 2 v2.7.1**, los datos de usuario registrados/editados en el dispositivo pueden sincronizarse automáticamente con los demás dispositivos.
+
+Esta funcionalidad opera al verificar los registros de usuarios registrados/editados desde el servidor. Cuando los registros de usuarios registrados/editados se cargan en el servidor, el servidor extrae los datos del usuario desde el dispositivo, los actualiza y los sincroniza con los demás dispositivos.
+
+<Image src='/img/how-to/device_sync.jpg' className='none' width='700' alone />
+
+En caso de que existan los mismos datos de usuario en el servidor, los datos de usuario del lado del dispositivo se combinan en la BD del servidor. En otras palabras, los campos de usuario ya existentes en el lado del servidor no se verán afectados y solo se actualizarán los campos de usuario vacíos, como se indica a continuación.
+
+<Image src='/img/how-to/device_sync_2.jpg' className='none' width='600' alone />
+
+Tenga en cuenta que la “eliminación de datos de usuario” desde el dispositivo no afectará los datos de usuario del lado del servidor.
+
+## Cómo usar
+
+1. Vaya a la configuración del servidor, seleccione <Cmd sid='setting.server.syncOption.deviceSync' product='2' /> y aplique.
+
+   <Image src='/img/how-to/server_setting.png' width='1000' alone />
+
+2. Registre o edite usuarios desde el dispositivo. Los registros de actualización de usuarios exitosa se pueden ver en los registros de monitoreo, como se muestra a continuación.
+
+   * <Cmd sid='eventType.8704' product='2' /> (BioStar): se refiere al evento de actualización de usuario al sincronizar datos del servidor al dispositivo.
+
+   * <Cmd sid='eventType.8704' product='2' /> (Dispositivo): se refiere al evento de actualización de usuario ocurrido del lado del dispositivo.
+
+   <Image src='/img/how-to/device_enrolled.jpg' width='1000' alone />
+
+:::info
+
+* Tenga en cuenta que puede haber eventos <Cmd sid='eventType.49152' product='2' /> cuando el servidor no logra actualizar la BD. En este caso, los datos de usuario actualizados solo se reflejan del lado del dispositivo.
+
+* Tenga en cuenta que esto puede afectar la velocidad de respuesta del servidor cuando se generan masivamente registros de actualización de usuarios al usar esta función de forma intensiva.
+
+:::

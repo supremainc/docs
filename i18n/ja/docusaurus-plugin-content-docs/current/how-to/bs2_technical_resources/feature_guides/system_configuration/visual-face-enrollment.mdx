@@ -1,0 +1,107 @@
+# ビジュアルフェイス・クレデンシャルを登録する
+
+Supremaは、BioStar 2.8.6からビジュアルフェイス・クレデンシャルをサポートする初のモデルであるFaceStation F2をサポートしています。 FaceStation F2の詳細については、[linked page](https://www.supremainc.com/en/hardware/fusion-multimodal-terminal-facestation-f2.asp)ページをご確認ください。
+
+ビジュアルフェイス・クレデンシャルは、BioStar 2で登録する方法、デバイスメニューでユーザーのクレデンシャルを直接登録する方法、モバイルデバイスで登録する方法の三つの方法で登録できます。本ドキュメントでは、ユーザーのクレデンシャル登録の基本であるBioStar 2での登録方法と、Supremaが新たにサポートする方式である非接触で簡単に登録する方法について説明します。
+
+* 対応するビジュアルフェイスのポーズ数：ユーザーあたり最大2つ
+
+## BioStar 2でビジュアルフェイス・クレデンシャルを登録する
+
+1. BioStar 2.8.6以降では、既定で**ビジュアルフェイス**・クレデンシャルをサポートしています。
+
+2. BioStar 2にFaceStation F2デバイスを追加してください。
+
+3. BioStar 2のユーザーメニューで、**ビジュアルフェイス**・クレデンシャルを登録するユーザーを選択してください。
+
+4. クレデンシャル一覧で**ビジュアルフェイス**を選択してください。
+
+   <Image src='/img/how-to/2.8.6_visual_1.png' width='800' alone />
+
+5. FaceStation F2デバイスを選択し、左側の<Cmd sid='button.addplus' product='2' />ボタンをクリックして、登録するN番目のクレデンシャルとして設定してください。
+
+6. <Cmd sid='button.scan' product='2' />ボタンをクリックした後、FaceStation F2デバイスの前に顔を位置させてください。
+
+   <Image src='/img/how-to/2.8.6_visual_2.png' width='500' alone />
+
+7. スキャンが完了すると、画面で顔を確認できます。
+
+8. この画像はユーザーのプロフィール画像として使用できます。
+
+   <Image src='/img/how-to/2.8.6_visual_3.png' width='500' alone />
+
+9. ユーザーの顔をスキャンせずに写真で登録するには、<Cmd sid='button.uploadImage' product='2' />ボタンを押してください。
+
+10. ユーザーの写真を選択して登録してください。
+
+    * 対応する画像ファイル形式はJPG、JPEG、PNGです。
+
+    * 対応する画像ファイル：解像度は最小250 x 250、ファイルサイズは最大10 MB。
+
+    * BioStar 2.8.10から最小サイズの制限がなくなりました。
+
+    <Image src='/img/how-to/2.8.6_visual_4.png' width='500' alone />
+
+## ビジュアルフェイスのモバイル登録でビジュアルフェイスを登録する
+
+:::caution
+
+この機能を使用するには、BioStar 2 Cloudサービスを使用する必要があります。 Cloudサービスを使用するには、BioStar 2ライセンスが必要です。ライセンスを購入するには、購入先またはSupremaの営業担当者にお問い合わせください。 [Contacts](https://www.supremainc.com/en/wheretobuy/list.asp) 
+
+:::
+
+1. BioStar 2 Cloudサービスを有効化してください。
+
+   <Image src='/img/how-to/2.8.6_visual_5.png' className='none' width='100' alone />
+
+2. **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.emailContent' product='2' />に移動し、ユーザーがビジュアルフェイスのモバイル登録リンクを受け取るためのメールアドレスを設定してください。
+
+   <Image src='/img/how-to/2.8.6_visual_6.png' className='none' width='100' alone />
+
+   Supremaは、メール内容を作成する際のユーザー利便性を高めるため、BioStar 2.8.8から次の機能を改善しました。
+
+   * メール本文に記載する項目を個別に設定する必要はありません。
+
+     <Image src='/img/how-to/288-10.png' width='800' alone />
+
+3. この機能はSMTP設定で行います。 SMTP設定は、タスク条件および動作のメール通知設定と同じです。
+
+   <Image src='/img/how-to/2.8.6_visual_7.png' width='500' alone />
+
+4. 設定が完了したら、テストメール受信先にテストメールを受け取るアドレスを入力し、メール送信をクリックしてください。 SMTP設定が正しければ、入力したアドレスにテストメールが送信されます。
+
+   <Image src='/img/how-to/2.8.6_visual_8.png' width='500' alone />
+
+5. テストメールが正常に送信されたら、確認ボタンをクリックして設定を保存してください。
+
+6. BioStar 2にユーザーを追加してください。このとき、ユーザー情報にメールアドレスを必ず入力する必要があります。
+
+   <Image src='/img/how-to/2.8.6_visual_9.png' width='1000' alone />
+
+7. ユーザーを作成したら、ユーザー一覧でメールを送信するユーザーを選択してください。
+
+8. 右上の <IcMoreW/> ボタンをクリックし、**ビジュアルフェイス モバイル登録リンク送信**をクリックしてください。メールが正常に送信されると、'Success' ポップアップが表示されます。
+
+   <Image src='/img/how-to/2.8.6_visual_10.png' width='1000' alone />
+
+9. 携帯電話やタブレットのようなカメラ付きのモバイルデバイスで、ユーザーの写真を撮影してください。
+
+10. 写真が保存されているモバイルデバイスで、メールで受け取ったリンクをクリックしてください。
+
+    * BioStar 2.8.6とは異なり、BioStar 2.8.8以降ではビジュアルフェイス登録メールの本文を共通フォーマットで送信します。
+
+      <Image src='/img/how-to/288-11.png' className='none' width='700' alone />
+
+11. 画面に表示される案内に従って、顔写真を登録してください。
+
+    * 対応する画像ファイル形式はJPG、JPEG、PNGです。
+
+    * 対応する画像ファイルのサイズは最小 250 x 250、最大 10 MB です。
+
+    * BioStar 2.8.10から最小サイズの制限がなくなりました。
+
+    * ビジュアルフェイス登録リンクは24時間後に失効します。
+
+12. **ビジュアルフェイス** クレデンシャルが正常に登録されると、最後の画面でリンクがすでに無効であることを示す案内を確認できます。
+
+    <Image src='/img/how-to/2.8.6_visual_12.png' width='1000' alone />

@@ -1,0 +1,41 @@
+# Webクライアントに接続する
+
+BioStar 2 は Web ベースのクライアントを使用します。接続するPCにクライアントをインストールする必要はありません！
+
+Webクライアントに接続する方法は次のとおりです。
+
+## 同一ネットワークから接続する
+
+同一ネットワークからクライアントに接続するには、WebサーバーのHTTPSポートを把握しておく必要があります。
+
+この設定は BioStar Setting で確認できます。
+
+<Image src='/img/how-to/2xtraining_how_to_connect_to_the_web_client_001.png' width='500' alone />
+
+ポートを確認したら、サーバーPCでは次の方法でクライアントに接続できます:
+
+* localhost:\[포트 번호\]
+
+   例 - `localhost:443`
+
+* 127.0.0.1:\[포트 번호\]
+
+   例 - `127.0.0.1:443`
+
+* BioStar 2 アイコンをクリックします。
+
+  <Image src='/img/how-to/2xtraining_how_to_connect_to_the_web_client_002.png' width='83' alone />
+
+:::caution
+
+HTTPSで BioStar 2 に接続する際は、「localhost」を使用しないでください。（セキュリティ上の理由）
+
+BioStar 2.6 以降では、HTTP では「localhost」オプションは動作しません。以下のように完全なIPアドレスを入力する必要があります。
+
+:::
+
+ネットワーク上の別のPCからクライアントに接続するには、サーバーPCのIPアドレスとポート番号を入力する必要があります:
+
+* \[서버 PC IP\]:\[HTTP 포트 번호\]
+
+   例 - `192.168.0.14:443`

@@ -1,0 +1,29 @@
+# 사용자 지정 입력 이벤트 이름 사용하기
+
+**BioStar 2 v2.7.1부터** 입력 이벤트에 사용자 지정 이름을 지정할 수 있어 지정한 이름으로 입력 이벤트를 더 쉽게 검색하고 감지할 수 있습니다.
+
+이 기능은 주로 비상 유리 파손(break-glass) 이벤트를 표시하고, 알림을 받고, 지정한 이벤트 이름으로 이벤트를 검색할 때 사용합니다.
+
+<Image src='/img/how-to/break_glass_event.jpg' className='none' width='800' alone />
+
+## 어떻게 설정하나요?
+
+1. 장치 고급 설정 페이지로 이동해 <Cmd sid='device.info.triggerNAction' product='2' />을 설정하세요.
+
+1. <Cmd sid='triggerAction.break_glass' product='2' />을 선택한 뒤 작업 조건을 설정하고 이벤트 이름을 추가하세요.
+
+   <Image src='/img/how-to/event_name1.jpg' width='1000' alone />
+
+1. 릴레이 신호를 출력할 필요가 없으면 동작으로 <Cmd sid='common.none' product='2' />을 선택하세요.
+
+   <Image src='/img/how-to/none_action.jpg' width='1000' alone />
+
+1. 모니터링 탭에서 사용자 지정 이벤트 이름으로 표시되는 이벤트와 알림을 확인하세요.
+
+   <div className='grid-container'>
+
+   <Image src='/img/how-to/device_event_12f.jpg' width='400' alone />
+
+   <Image src='/img/how-to/12f.jpg' width='400' alone />
+
+   </div>

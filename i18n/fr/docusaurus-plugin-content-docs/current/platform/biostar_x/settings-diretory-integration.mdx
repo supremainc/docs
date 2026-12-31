@@ -1,0 +1,347 @@
+---
+id: settings-diretory-integration
+title: Configurer l’intégration d’annuaire
+description: Découvrez comment synchroniser et gérer les utilisateurs en intégrant Microsoft Entra ID à BioStar X.
+toc_max_heading_level: 2
+---
+
+import UserGroupFilter from '../../common/_usergroupfilter.mdx';
+import UserCustomField from '../../common/_usercustomfield.mdx';
+import SyncIntegration from '../../common/_sync-with-integ.mdx';
+
+Découvrez comment synchroniser et gérer les utilisateurs en intégrant **Microsoft Entra ID** (ci-après **Entra ID**) ou **Active Directory** à **BioStar X**. 
+
+L’intégration à **Entra ID** ou **Active Directory** offre les fonctionnalités pratiques suivantes. Cela améliore la sécurité et la praticité.
+
+* Vous pouvez vous connecter à **BioStar X** avec votre compte **Entra ID** via la fonctionnalité d’authentification unique (SSO) fournie par **Entra ID**.
+
+* Vous pouvez vous connecter à **BioStar X** à l’aide de l’authentification LDAP (Lightweight Directory Access Protocol) fournie par **Active Directory**.
+
+* Vous pouvez synchroniser les utilisateurs et les groupes configurés dans **Entra ID** ou **Active Directory** avec **BioStar X**.
+
+* Vous pouvez mapper des informations utilisateur telles que l’intitulé de poste, le service et le groupe utilisés dans **Entra ID** ou **Active Directory** vers les champs personnalisés de **BioStar X**.
+
+:::info
+
+La fonctionnalité de paramètres d’**Entra ID** ou d’**Active Directory** est disponible en option additionnelle avec une licence **Essential** ou supérieure. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+
+:::
+
+## Configurer l’intégration de l’annuaire {/* #intergratewithentraid */}
+
+<Tabs>
+<TabItem label='Entra ID' value='entraid'>
+
+1. Connectez-vous à **BioStar X** avec un compte administrateur.
+
+2. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+3. Cliquez sur <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.directoryIntegration.root' /> dans la barre latérale gauche.
+
+4. Dans <Cmd sid='settings.activeDirectory.title' product='2' />, sélectionnez <Cmd sid='settings.activeDirectory.AdServerNew' product='2' />.
+
+   <Image src='/img/biostarx-setting-directory-integ-entraid.png' />
+
+5. Configurez chaque champ comme indiqué ci-dessous.
+
+:::info
+
+Pour intégrer Entra ID, accédez à <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.server' product='2' /> et définissez <Cmd sid='setting.userDevice.useridType' product='2' /> sur <Cmd sid='setting.userDevice.useridType.alphanumeric' product='2' />.
+
+:::
+
+<Steps>
+<Step>
+
+### <Cmd sid='settings.activeDirectory.ADServerConfiguration' product='2' /> {/* #EntraidServer */}
+
+Dans la section <Cmd sid='settings.activeDirectory.ADServerConfiguration' product='2' />, saisissez les informations du serveur pour **Entra ID**, puis cliquez sur <Cmd sid='settings.activeDirectory.Connect' product='2' />.
+
+<Image src='/img/biostarx-setting-directory-server.png' />
+
+* <Cmd sid='settings.activeDirectory.ClientID' product='2' /> : saisissez le **Client ID** de l’application enregistrée dans **Entra ID**.
+
+* <Cmd sid='settings.activeDirectory.ClientSecret' product='2' />: Saisissez le secret client ajouté sous **Client secrets** dans **Certificates & secrets** pour l’application enregistrée dans **Entra ID**.
+
+* <Cmd sid='settings.activeDirectory.PrimaryDomain' product='2' />: Saisissez le nom de domaine principal que vous avez renseigné lors de la création de votre organisation dans **Entra ID**.
+
+:::info
+
+* Pour plus d’informations sur l’enregistrement d’une application dans **Entra ID**, consultez [le lien suivant](https://learn.microsoft.com/entra/identity-platform/quickstart-register-app).
+
+* Pour plus d’informations sur la configuration de **Certificates & secrets** dans **Entra ID**, consultez [le lien suivant](https://learn.microsoft.com/entra/identity-platform/how-to-add-credentials?tabs=client-secret).
+
+* Recherchez le **Tenant ID** dans **Overview** de l’application enregistrée dans **Entra ID**.
+
+* Recherchez les informations <Cmd sid='settings.activeDirectory.PrimaryDomain' product='2' /> dans **Overview** d’**Entra ID**.
+
+  <Image src='/img/biostarx-setting-directory-primary-domain.png' />
+
+:::
+
+</Step>
+
+<Step>
+
+<UserGroupFilter hashid='usergroupfilterEntraid' name='Entra ID' />
+
+</Step>
+
+<Step>
+
+<UserCustomField hashid='userfieldEntraid' name='Entra ID' img01='biostarx-setting-directory-userfield.png' />
+
+:::info
+
+Par défaut, chaque champ utilisateur dans **BioStar X** est associé à un champ d’informations utilisateur correspondant dans <strong>Entra ID</strong>. Pour sélectionner une valeur de champ autre que celle par défaut, cliquez sur une entrée dans la colonne <Cmd sid='settings.activeDirectory.FieldNameEI' product='2' /> et sélectionnez une autre valeur de champ.
+
+<Image src='/img/biostarx-setting-directory-userfield-select-other.png' />
+
+:::
+
+:::caution
+
+Le champ <Cmd sid='common.userId' product='2' /> ne peut pas être mappé lors de l’intégration avec **Entra ID**. **BioStar X** génère et applique automatiquement <Cmd sid='common.userId' product='2' />.
+
+:::
+
+</Step>
+
+<Step>
+
+### <Cmd sid='settings.activeDirectory.LogintitleEI' product='2' /> {/* #setssoEntraid */}
+
+Pour activer la connexion à **BioStar X** via **Entra ID SSO**, définissez <Cmd sid='settings.activeDirectory.LogintitleEI' product='2' /> sur <Cmd sid='device.info.enabled' product='2' />.
+
+<Image src='/img/biostarx-setting-directory-login-with-entraid.png' />
+
+Copiez l’URI de redirection dans <Cmd sid='settings.activeDirectory.RedirectionUri' product='2' /> (<IcCopy2 />), puis collez-le dans les paramètres de redirection SSO du portail **Entra ID**. Lorsqu’un utilisateur se connecte avec succès à l’aide de **Entra ID**, il est redirigé vers cette adresse.
+
+:::info
+
+* Pour plus d’informations sur l’enregistrement d’une application dans **Entra ID** et l’ajout d’un URI de redirection, consultez les liens suivants.
+
+  * [Enregistrer une application dans Microsoft Entra ID](https://learn.microsoft.com/entra/identity-platform/quickstart-register-app)
+
+  * [Ajouter un URI de redirection à une application](https://learn.microsoft.com/entra/identity-platform/how-to-add-redirect-uri)
+
+* Recherchez l’URI de redirection dans **Overview** de l’application enregistrée dans **Entra ID**.
+
+:::
+
+</Step>
+
+<Step>
+
+<SyncIntegration hashid='syncdatafromEntraid' name='Entra ID' type='entraId' />
+
+</Step>
+<Step>
+
+### Enregistrer les paramètres
+
+Après avoir terminé tous les paramètres pour <Cmd sid='setting.menu.directoryIntegration.root' />, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran pour enregistrer. Pour vérifier les résultats de la configuration, consultez <DocLink inner='#checksettings' />.
+
+</Step>
+
+</Steps>
+
+</TabItem>
+
+<TabItem label='Active Directory' value='activedirectory'>
+
+1. Connectez-vous à **BioStar X** avec un compte administrateur.
+
+2. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+3. Cliquez sur <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.directoryIntegration.root' /> dans la barre latérale gauche.
+
+4. Dans <Cmd sid='settings.activeDirectory.title' product='2' />, sélectionnez <Cmd sid='settings.activeDirectory.AdServerOld' product='2' />.
+
+   <Image src='/img/biostarx-setting-directory-integ-ad.png' />
+
+5. Configurez chaque champ comme indiqué ci-dessous.
+
+:::info
+
+* Active Directory est disponible sur les systèmes exécutant Windows Server 2008 R2 ou version ultérieure.
+
+* Pour intégrer Active Directory, cliquez sur <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.server' product='2' />, puis définissez <Cmd sid='setting.userDevice.useridType' product='2' /> sur <Cmd sid='setting.userDevice.useridType.alphanumeric' product='2' />.
+
+:::
+
+<Steps>
+
+<Step>
+
+### <Cmd sid='settings.activeDirectory.ADServerConfiguration' product='2' /> {/* #ADserver */}
+
+Dans la section <Cmd sid='settings.activeDirectory.ADServerConfiguration' product='2' />, saisissez les informations du serveur pour **Active Directory**, puis cliquez sur <Cmd sid='settings.activeDirectory.Connect' product='2' />.
+
+<Image src='/img/biostarx-setting-directory-ad-server.png' />
+
+* <Cmd sid='settings.activeDirectory.ServerAddress' product='2' /> : Saisissez l’adresse du serveur Windows Active Directory.
+
+* <Cmd sid='settings.activeDirectory.UserName' product='2' /> : Saisissez l’ID de connexion Windows Active Directory.
+
+* <Cmd sid='settings.activeDirectory.Password' product='2' /> : Saisissez le mot de passe de connexion Windows Active Directory.
+
+* <Cmd sid='settings.activeDirectory.DomainNode' product='2' /> : Saisissez le nom de domaine par défaut pour Windows Active Directory. Pour trouver le nom de domaine par défaut, procédez comme suit.
+
+  1. Lancez **Active Directory Administrative Center**.
+
+  2. Cliquez avec le bouton droit sur le nœud où sont stockées les données utilisateur, puis sélectionnez **Properties**.
+
+  3. Dans la fenêtre **Properties**, sélectionnez **Extensions**, puis cliquez sur **Attribute Editor**.
+
+  4. Vérifiez la valeur **distinguishedName**.
+
+* <Cmd sid='settings.activeDirectory.secureTransfer' product='2' /> : Activez le chiffrement lors de la communication avec le serveur Windows Active Directory. Pour installer Active Directory Certificate Services et définir <Cmd sid='settings.activeDirectory.keystorePassword' product='2' />, consultez <DocLink docId='platform/biostar_x/ad-encrypt' />.
+
+  * <Cmd sid='settings.activeDirectory.keystorePassword' product='2' /> : Saisissez le mot de passe du magasin de clés de chiffrement sur le serveur Windows Active Directory. Ce champ est disponible lorsque <Cmd sid='settings.activeDirectory.secureTransfer' product='2' /> est défini sur <Cmd sid='device.info.enabled' product='2' />.
+
+</Step>
+
+<Step>
+
+<UserGroupFilter hashid='usergroupfilterAD' name='Active Directory' />
+
+</Step>
+
+<Step>
+
+<UserCustomField hashid='userfieldAD' name='Active Directory' img01='biostarx-setting-directory-userfield-ad.png' />
+
+:::info
+
+Par défaut, chaque champ utilisateur dans **BioStar X** est mis en correspondance avec le champ d’informations utilisateur correspondant dans <strong>Active Directory</strong>. Pour sélectionner une valeur de champ autre que la valeur par défaut, cliquez sur une entrée dans la colonne <Cmd sid='settings.activeDirectory.FieldNameAD' product='2' /> et sélectionnez une autre valeur de champ.
+
+<Image src='/img/biostarx-setting-directory-userfield-select-other-ad.png' />
+
+:::
+
+</Step>
+
+<Step>
+
+### <Cmd sid='settings.activeDirectory.LogintitleAD' product='2' /> {/* #setssoAD */}
+
+Pour configurer la connexion avec l’ID utilisateur du serveur Active Directory, définissez <Cmd sid='settings.activeDirectory.LogintitleAD' product='2' /> sur <Cmd sid='device.info.enabled' product='2' />. La valeur du champ `sAMAccountName` du serveur Active Directory est mise en correspondance avec l’ID de connexion **BioStar X**.
+
+:::caution
+
+Les caractères spéciaux ne sont pas autorisés dans le champ `sAMAccountName`. Si la valeur ne respecte pas la stratégie d’ID de connexion **BioStar X**, la connexion peut échouer.
+
+:::
+
+<Image src='/img/biostarx-setting-directory-login-with-ad.png' />
+
+</Step>
+
+<Step>
+
+<SyncIntegration hashid='syncdatafromAd' name='Active Directory' type='active_directory' />
+
+</Step>
+<Step>
+
+### Enregistrer les paramètres
+
+Après avoir terminé tous les paramètres pour <Cmd sid='setting.menu.directoryIntegration.root' />, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran pour enregistrer. Pour vérifier les résultats de la configuration, consultez <DocLink inner='#checksettings' />.
+
+</Step>
+</Steps>
+
+</TabItem>
+</Tabs>
+
+## Vérifier les résultats des paramètres {/* #checksettings */}
+
+Après avoir terminé les paramètres d’intégration pour **Entra ID** ou **Active Directory**, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran. Vérifiez les paramètres synchronisés comme suit.
+
+* Dans le menu <Cmd sid='common.user' product='2' />, vérifiez la liste des utilisateurs synchronisés.
+
+* Après avoir terminé les paramètres de connexion avec **Entra ID** ou **Active Directory**, <Cmd sid='login.entraidLoginBtn' product='2' /> s’affiche lorsque vous vous connectez à **BioStar X**.
+
+  <Image src='/img/biostarx-setting-directory-entraid-login.png' />
+
+## Gérer les caractères non pris en charge {/* #unsupportedcharacter */}
+
+Si un ID utilisateur ou un nom d’utilisateur dans **Entra ID** ou **Active Directory** contient des caractères non pris en charge, le système synchronise l’utilisateur après avoir supprimé uniquement les caractères non pris en charge.
+
+> Par exemple, si l’ID utilisateur d’un service d’annuaire est `john/doe` et le nom d’utilisateur est `John<Doe>`, **BioStar X** les enregistre sous `johndoe` et `JohnDoe`.
+
+:::info
+
+* Les points (`.`) et les apostrophes (`'`) dans les noms d’utilisateur ne sont pas considérés comme des caractères non pris en charge. Le système enregistre donc les valeurs du service d’annuaire telles quelles. 
+
+  > Exemple : `O'Brien`, `John.Doe` → enregistrés avec les valeurs du service d’annuaire telles quelles
+
+* Les points (`.`) dans les ID utilisateur sont exclus des caractères non pris en charge et sont enregistrés tels quels, mais les apostrophes (`'`) sont supprimées, car les ID utilisateur ne peuvent pas en contenir. 
+
+  > Exemples d’ID utilisateur du service d’annuaire :
+  >
+  > * `O'Brien` → enregistré sous `OBrien` 
+  > * `john.doe` → enregistré sous `john.doe`
+
+* Pour plus d’informations sur les règles de saisie de l’ID utilisateur et du nom, consultez <DocLink docId='platform/biostar_x/add-user-basic-info' />.
+
+:::
+
+## Exclure de l’intégration d’annuaire {/* #excludeintegration */}
+
+Lors de l’intégration avec **Entra ID** ou **Active Directory** via la fonctionnalité <Cmd sid='setting.menu.directoryIntegration.root' />, les utilisateurs qui n’existent pas dans le service d’annuaire peuvent être supprimés de **BioStar X**. Si certains utilisateurs ne doivent pas être supprimés, excluez-les de l’intégration en utilisant la méthode suivante.
+
+1. Connectez-vous à **BioStar X** avec un compte administrateur.
+
+2. Accédez au menu <Cmd sid='common.user' product='2' />.
+
+3. Dans la liste <Cmd sid='menu.user.allUserGroups' product='2' />, cliquez sur l’utilisateur à exclure de l’intégration.
+
+4. Lorsque l’écran des détails de l’utilisateur sélectionné s’affiche, activez l’option <Cmd sid='user.adsync.exclude' product='2' /> dans la section <Cmd sid='common.advanced' product='2' />.
+
+   <Image src='/img/biostarx-user-advance-exclude-sync.png' />
+
+5. Cliquez sur <Cmd sid='button.apply' product='2' />.
+
+Les utilisateurs sélectionnés seront exclus de l’intégration lors de l’utilisation de la fonctionnalité <Cmd sid='setting.menu.directoryIntegration.root' />.
+
+:::info
+
+Le système exclut automatiquement ces utilisateurs de l’intégration d’annuaire.
+
+* Lorsqu’un nom d’utilisateur commence par `&@~`
+
+* Lorsque l’ID utilisateur ou le nom d’utilisateur est vide
+
+* Lorsque l’ID utilisateur (jusqu’à 32 caractères) ou le nom d’utilisateur (jusqu’à 48 caractères) dépasse la limite de longueur
+
+* Lorsque l’ID utilisateur correspond à une valeur réservée par le système, telle que `admin`
+
+* Lorsque l’ID utilisateur est un seul point (`.`) ou deux points (`..`)
+
+:::
+
+## Désactiver l’intégration d’annuaire {/* #disableIntegration */}
+
+Pour désactiver la fonctionnalité <Cmd sid='settings.activeDirectory.title' product='2' />, suivez ces étapes.
+
+1. Connectez-vous à **BioStar X** avec un compte administrateur.
+
+2. Cliquez sur <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.directoryIntegration.root' />.
+
+3. Dans <Cmd sid='settings.activeDirectory.title' product='2' />, sélectionnez <Cmd sid='settings.activeDirectory.notUse' product='2' />.
+
+   <Image src='/img/biostarx-setting-directory-unset.png' />
+
+4. Lorsque le message <Cmd sid='alert.warning' product='2' /> s’affiche, cliquez sur <Cmd sid='button.continue' product='2' />.
+
+   <Image src='/img/biostarx-setting-directory-unset-warn-message.png' />
+
+5. Cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+:::caution
+
+Lorsque <Cmd sid='settings.activeDirectory.title' product='2' /> est défini sur <Cmd sid='settings.activeDirectory.notUse' product='2' />, tous les paramètres d’intégration avec **Entra ID** ou **Active Directory** dans **BioStar X** sont désactivés. Les informations utilisateur et groupe intégrées ne sont pas supprimées, mais elles ne sont plus synchronisées. Assurez-vous d’effectuer les vérifications nécessaires avant de désactiver l’intégration.
+
+:::

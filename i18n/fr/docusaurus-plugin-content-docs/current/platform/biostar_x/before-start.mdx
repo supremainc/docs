@@ -1,0 +1,239 @@
+---
+id: before-start
+title: Avant de commencer
+description: Découvrez ce que vous devez savoir avant de commencer avec BioStar X.
+keywords:
+  - Guide d'installation
+  - MariaDB
+  - SQL Server
+  - Base de données
+---
+
+:::tip
+
+Découvrez ce que vous devez savoir avant de commencer avec **BioStar X**. **BioStar X** prend en charge les systèmes d’exploitation 64 bits. Vérifiez la configuration requise du PC avant d’installer **BioStar X**, puis installez-le.
+
+:::
+
+## Notes de préinstallation {/* #before */}
+
+Avant d’installer **BioStar X**, vérifiez les points suivants et procédez à l’installation.
+
+* **BioStar X** ne peut être installé que sur un système d’exploitation 64 bits.
+
+* Si vous utilisez MS SQL 2012 Express, installez le [Service Pack 3](https://www.microsoft.com/download/details.aspx?id=49996).
+
+* Si vous utilisez MS SQL 2014 Express, installez le [Service Pack 2](https://www.microsoft.com/en-us/download/details.aspx?id=53168).
+
+* Si vous utilisez MS SQL Server, définissez l’option `Collation` pour le serveur et pour chaque table sur CI (insensible à la casse).
+
+* Lorsque vous sauvegardez une base de données d’une version antérieure de **BioStar X**, désactivez tous les services avant de continuer. De même, sauvegardez et restaurez la base de données AC et la base de données TA ensemble, sinon vous ne pourrez pas utiliser la base de données TA.
+
+* Pour sauvegarder la base de données **BioStar X**, sauvegardez également le fichier *enckey* dans le dossier *\Program Files\BioStar X\util*, ainsi que les fichiers *system.conf* et *setting.conf* dans le dossier *\Program Files\BioStar X*. Sinon, vous ne pourrez pas utiliser la base de données.
+
+* Pour les valeurs par défaut des ports utilisés par **BioStar X**, voir <DocLink docId='platform/biostar_x/service-settings' />. Si un autre programme utilise le même port, **BioStar X** risque de ne pas fonctionner correctement.
+
+## Vérifier la base de données {/* #checkdb */}
+
+Si vous utilisez une base de données que vous avez configurée vous-même, vérifiez ce qui suit avant d’installer **BioStar X**.
+
+### MariaDB {/* #mariadb */}
+
+1. Dans le fichier *my.cnf*, modifiez les options de la section `[mysql]` comme suit.
+
+   ```ini title='my.cnf'
+   character-set-server=utf8
+   collation-server=utf8_unicode_ci
+   max_connections = 600
+   ```
+
+2. Dans le fichier *my.cnf*, ajoutez les options suivantes dans la section `[mysql]`.
+
+   ```ini title='my.cnf'
+   log_bin_trust_function_creators = 1
+   group_concat_max_len = 102400
+   ```
+
+3. Connectez-vous à MariaDB avec des privilèges root et exécutez la commande ci-dessous.
+
+   ```sql title='SQL'
+   GRANT SUPER ON . TO user_id@'localhost' IDENTIFIED BY "password";
+   GRANT SUPER ON . TO user_id@'%' IDENTIFIED BY "password";
+   ```
+
+### MS SQL Server {/* #ms-sql-server */}
+
+:::info
+
+* Définissez l’option `Collation` pour toutes les bases de données et tables sur CI (insensible à la casse).
+
+* Les noms de base de données ne peuvent contenir que des chiffres, des lettres anglaises (sensibles à la casse) et les symboles spéciaux `-` et `_`.
+
+:::
+
+#### Configurer les ports {/* #port-setting */}
+
+* Après avoir exécuté **SQL Server Configuration Manager**, définissez **TCP/IP Protocol** sous **Protocols for SQLEXPRESS** sur le numéro de port à utiliser.
+
+* Redémarrez le service SQL Server pour appliquer les paramètres.
+
+#### Créer un utilisateur et une base de données {/* #create-a-user-and-database */}
+
+1. Connectez-vous à **SQL Server Management Studio** avec le compte **sa** en utilisant **SQL Server Authentication**.
+
+2. Cliquez avec le bouton droit sur **Security**, puis cliquez sur **New Login**.
+
+3. Saisissez un nom dans le champ **Login name**, puis sélectionnez **SQL Server Authentication**.
+
+4. Saisissez le mot de passe à utiliser dans les champs **Password** et **Confirm password**, puis décochez **Enforce password policy**.
+
+5. Cliquez sur **OK**.
+
+6. Cliquez avec le bouton droit sur **Databases**, puis cliquez sur **New Database**.
+
+7. Saisissez un nom dans le champ **Database name**.
+
+8. Saisissez le nom de connexion défini à l’étape **3** dans le champ **Owner**.
+
+:::tip
+
+Dans la section **Database Files**, définissez les valeurs recommandées suivantes. Définissez **Autogrowth** sur une taille fixe (MB/GB) plutôt que sur un pourcentage, et évitez des incréments très faibles qui entraînent des événements de croissance fréquents.
+
+<Image src='/img/biostarx-before-start-new-database.png' caption />
+
+#### Petites organisations (10 Go ou moins)
+
+* Données : **Initial Size** de 1 à 5 GB, **Autogrowth** de 100 à 512 MB
+
+* Journal : **Initial Size** de 512 MB à 2 GB, **Autogrowth** de 100 à 512 MB
+
+* TempDB : **Initial Size** de 512 MB à 1 GB
+
+> Par exemple : Données 2 GB (**Autogrowth** 256 MB) / Journal 1 GB (**Autogrowth** 128 MB) / TempDB 512 MB
+
+#### Organisations de taille moyenne (de 10 à 500 GB)
+
+* Données : **Initial Size** de 10 à 50 GB, **Autogrowth** de 512 MB à 1 GB
+
+* Journal : **Initial Size** de 5 à 10 GB, **Autogrowth** de 512 MB à 1 GB
+
+* TempDB : **Initial Size** de 2 à 8 GB
+
+> Par exemple : Données 20 GB (**Autogrowth** 1 GB) / Journal 5 GB (**Autogrowth** 512 MB) / TempDB 4 GB
+
+#### Grandes organisations (500 GB ou plus)
+
+* Données : **Initial Size** d’au moins 100 GB, **Autogrowth** de 1 à 4 GB
+
+* Journal : **Initial Size** de 20 à 100 GB, **Autogrowth** de 1 à 4 GB
+
+* TempDB : **Initial Size** de 8 à 32 GB
+
+> Par exemple : Données 100 GB (**Autogrowth** 2 GB) / Journal 50 GB (**Autogrowth** 2 GB) / TempDB 16 GB
+
+:::
+
+:::caution
+
+* Ne définissez pas **Autogrowth** sur des incréments trop faibles et ne définissez pas **Maxsize** sur **Unlimited** ; fixez des limites appropriées en fonction de la croissance attendue ou surveillez l’évolution.
+
+* Dans les environnements à fort volume de transactions, sauvegardez régulièrement le journal afin d’empêcher l’augmentation de la taille du fichier journal.
+
+:::
+
+#### Configurer la base de données d’authentification Windows {/* #windows-authentication-database-settings */}
+
+<Steps>
+<Step>
+
+##### Paramètres préliminaires {/* #preliminary-setting */}
+
+Si vous utilisez **Microsoft Windows Active Directory**, remplissez les prérequis ci-dessous avant de configurer la base de données d’authentification Windows.
+
+1. Connectez-vous à **SQL Server Management Studio** avec un compte administrateur.
+
+2. Cliquez avec le bouton droit sur **Security**, puis cliquez sur **New Login**.
+
+3. Sélectionnez **Windows Authentication**, puis cliquez sur **Search**.
+
+4. Cliquez sur l’emplacement dans la fenêtre **Select a user or group**, sélectionnez le chemin d’Active Directory, puis cliquez sur **OK**.
+
+5. Saisissez le nom d’utilisateur dans le champ **Enter object name to select**, puis cliquez sur **Check Names** \> **OK**.
+
+6. Sous **Select a page**, cliquez sur **Server Roles**.
+
+7. Sélectionnez **sysadmin**, puis cliquez sur **OK**.
+
+8. Sous **Select a page**, cliquez sur **User Mapping**.
+
+9. Sélectionnez **ac**, **master**, **ta** et **ve**, puis définissez **Default Schema** sur **dbo**.
+
+10. Pour enregistrer les paramètres, cliquez sur **OK**.
+
+</Step>
+<Step>
+
+##### Configurer l’authentification Windows de MS SQL avec un compte Active Directory {/* #settingsforusingmssql */}
+
+1. Exécutez *services.msc*.
+
+2. Dans la fenêtre **Properties** \> **Log On** de la base de données SQL Server, sélectionnez **Specify account**, puis connectez-vous avec un compte utilisateur de domaine.
+
+3. Ajoutez le port 1433 comme exception dans le Pare-feu Windows.
+
+4. Créez des bases de données vides **ac**, **ta** et **ve** dans SQL Server à l’aide de l’authentification **sysadmin**.
+
+5. Configurez l’utilisateur du domaine pour utiliser l’authentification Windows pour SQL Server, puis attribuez toutes les autorisations, à l’exception de **sysadmin**, aux bases de données **ac**, **ta** et **ve**.
+
+6. Dans *services.msc*, connectez-vous à tous les services à l’exception de l’Ordinateur local.
+
+7. Définissez l’utilisateur du domaine comme administrateur sur l’ordinateur local du service.
+
+8. Connectez-vous à MS SQL ODBC.
+
+</Step>
+<Step>
+
+##### Configurer la base de données {/* #database-setting */}
+
+1. Exécutez le **Gestionnaire de configuration SQL Server**, puis cliquez sur **Protocoles clients** sous **SQL Native Client**.
+
+2. Sélectionnez **TCP/IP**, puis vérifiez le port par défaut.
+
+3. Sous **Configuration réseau SQL Server**, cliquez sur **Protocoles pour SQL EXPRESS**.
+
+4. Vérifiez que le port ODBC dans **TCP/IP** est défini sur la même valeur que le port par défaut.
+
+5. Connectez-vous à **SQL Server Management Studio** avec un compte administrateur.
+
+6. Cliquez sur **Sécurité** \> **Connexions**, puis double-cliquez sur **NT AUTHORITY\SYSTEM**.
+
+7. Sous **Select a page**, cliquez sur **Server Roles**.
+
+8. Sélectionnez **public** et **sysadmin**, puis cliquez sur **OK**.
+
+9. Sous **Select a page**, cliquez sur **User Mapping**.
+
+10. Sélectionnez les bases de données **ac**, **ta**, **ve**, puis cliquez sur **OK** pour enregistrer.
+
+</Step>
+
+</Steps>
+
+<NextStep>
+<NextItem to='system-requirements'>
+
+Découvrez la configuration système minimale requise pour installer **BioStar X**.
+
+</NextItem>
+<NextItem to='express-install'>
+
+Découvrez comment utiliser **Express Installation** pour les nouveaux utilisateurs.
+
+</NextItem>
+<NextItem to='custom-install'>
+
+Apprenez comment effectuer une installation personnalisée qui utilise une base de données que vous avez déjà installée.
+
+</NextItem>
+</NextStep>

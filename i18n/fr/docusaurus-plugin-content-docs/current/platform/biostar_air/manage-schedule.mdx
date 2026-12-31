@@ -1,0 +1,67 @@
+---
+id: manage-schedule
+title: Gérer les plannings
+description: Créez et gérez des plannings pour contrôler l’accès aux portes et aux ascenseurs dans BioStar Air.
+keywords:
+  - Planning
+  - Gestion
+  - BioStar Air
+---
+
+Créez des plannings pour autoriser ou restreindre l’accès aux portes ou aux ascenseurs à des jours et sur des plages horaires spécifiques. Utilisez-les avec des groupes de jours fériés pour affiner les règles d’accès.
+
+:::info
+
+* Les groupes de jours fériés ont la priorité sur les plannings. Accordez un accès sans restriction aux utilisateurs qui doivent toujours avoir accès.
+
+* Pour plus d’informations sur les paramètres des groupes de jours fériés, voir <DocLink docId='platform/biostar_air/manage-holiday-group' />.
+
+* Pour plus d’informations sur l’application des plannings aux portes, voir <DocLink docId='platform/biostar_air/managing-door-schedules' />.
+
+* Pour plus d’informations sur la configuration des plannings afin de contrôler l’accès à chaque étage de l’ascenseur, voir <DocLink docId='platform/biostar_air/manage-elevator' />.
+
+:::
+
+## Ajouter un planning {/* #addSchedule */}
+
+import AddScheduleItem from '../../common/_add-schedule-item.mdx';
+
+<AddScheduleItem />
+
+:::info
+
+* Ajoutez des plannings ouverts pour autoriser l’accès et des plannings verrouillés pour le restreindre, puis appliquez-les aux portes. Pour plus d’informations sur l’application des plannings aux portes, voir <DocLink docId='platform/biostar_air/managing-door-schedules' />.
+
+* Un seul groupe de jours fériés peut être attribué à un planning.
+
+* Pour plus d’informations sur la configuration des plannings afin de contrôler l’accès à chaque étage de l’ascenseur, voir <DocLink docId='platform/biostar_air/manage-elevator' />.
+
+:::
+
+## Modifier un planning {/* #editSchedule */}
+
+1. Cliquez sur <Cmd sid="access_menu" product="air" /> → <Cmd sid="schedules_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur le planning à modifier dans la liste. Vous pouvez aussi cocher la case du planning, puis cliquer sur <IcAirEdit title='Edit' /> en haut de la liste.
+
+3. Lorsque le panneau <Cmd sid="schedule_edit_title" product="air" /> s’affiche, mettez à jour les informations requises ou modifiez le planning.
+
+   <Image src='/img/air/bsair-access-mng-schedule-edit.png' />
+
+4. Cliquez sur <Cmd sid='save_btn' product='air' /> pour enregistrer les modifications.
+
+## Supprimer un planning {/* #deleteSchedule */}
+
+1. Cliquez sur <Cmd sid="access_menu" product="air" /> → <Cmd sid="schedules_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Dans la liste, cochez la case du planning à supprimer. Vous pouvez sélectionner un ou plusieurs plannings.
+
+3. Cliquez sur <IcAirRemove title='Delete' /> en haut de la liste.
+
+4. Lorsqu’un message d’avertissement s’affiche, cliquez sur <Cmd sid='btn_yes' product='air' />.
+
+:::info
+
+La suppression d’un planning le retire de toutes les sections associées. Par exemple, si un planning appliqué à une porte ou à un ascenseur est supprimé, il n’est plus appliqué à cette porte ou à cet ascenseur.
+
+:::

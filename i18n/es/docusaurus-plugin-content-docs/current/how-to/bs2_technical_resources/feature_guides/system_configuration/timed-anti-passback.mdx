@@ -1,0 +1,143 @@
+# Cómo usar la nueva función "Anti-passback temporizado"
+
+* **Versión afectada**: BioStar v2.9.5 o superior
+
+A partir de la v2.9.5 de BioStar 2, se ha introducido la función **Anti-passback temporizado (APB temporizado)**. Con esta nueva función, el usuario puede configurar el tiempo de restablecimiento del anti-passback para una puerta específica, a fin de limitar intentos de acceso frecuentes a esa puerta. Con esta función, una vez que el usuario se autentica en el dispositivo de entrada, el usuario no puede volver a autenticarse en el mismo dispositivo de entrada ni en el dispositivo de salida conectado con el dispositivo de entrada hasta que haya transcurrido el <Cmd sid='door.resetTime' product='2' /> definido.
+
+:::info
+
+Para usar esta nueva función, no es necesario utilizar las versiones de pago de la licencia de BioStar 2, ya que esta opción se puede configurar directamente en la puerta configurada en DOOR, y no en la zona de Anti-passback de **ZONE** en BioStar 2. 
+
+:::
+
+## Eficacia esperada
+
+Se espera que esta función evite que personas no autorizadas usen el método de autenticación de una persona autorizada para pasar por la puerta sin permiso. Para entenderlo a profundidad, consulte el siguiente caso de ejemplo.
+
+* Caso de ejemplo: un caso de uso de la nueva función <Cmd sid='timedAPB.title' product='2' />.
+
+Supongamos que hay dos personas, la persona A y la persona B. La persona A trajo su tarjeta para la autenticación, pero la persona B la olvidó; por lo tanto, la persona A entra por la puerta usando la tarjeta de la persona A y le lanza (le pasa) la tarjeta a la persona B. Cuando esta nueva función <Cmd sid='timedAPB.title' product='2' /> no se aplicaba, la persona B aún podía acceder por la puerta. Sin embargo, ahora, debido a la función de tiempo específico configurada en <Cmd sid='door.resetTime' product='2' />, la persona no autorizada ya no puede entrar por la puerta usando la misma tarjeta de la persona A hasta que haya transcurrido el <Cmd sid='door.resetTime' product='2' /> definido.
+
+## Funciones clave
+
+1. En BioStar 2 v2.9.7 o versiones anteriores, esta nueva función se puede aplicar a la puerta que consta de <Cmd sid='door.dualAuthentication.device.entryDeviceOnly' product='2' /> o de <Cmd sid='door.entryDevice' product='2' /> + <Cmd sid='door.exitDevice' product='2' />.
+
+   <Image src='/img/how-to/1_t.png' width='1000' alone />
+
+   Sin embargo, a partir de BioStar 2 v2.9.8 o versiones posteriores, esta nueva función se puede aplicar al dispositivo en sí, como <Cmd sid='door.entryDevice' product='2' />, <Cmd sid='door.exitDevice' product='2' /> o <Cmd sid='door.entryDevice' product='2' /> + <Cmd sid='door.exitDevice' product='2' />, NO a la puerta.
+
+   <Image src='/img/how-to/2t.png' width='1000' alone />
+
+2. El código de evento de <Cmd sid='timedAPB.title' product='2' /> se admite en Event Log de Monitoring en BioStar 2.
+
+   <Image src='/img/how-to/3t.png' width='1000' alone />
+
+3. En BioStar 2 v2.9.7 o versiones anteriores, a diferencia de Anti-passback dentro del menú **Zone**, <Cmd sid='timedAPB.title' product='2' /> NO admite la función <Cmd sid='zone.apb.bypassGroup' product='2' />.
+
+   :::info
+
+   Ejemplo: función de grupo de omisión de Anti-passback en ZONE.
+
+   <Image src='/img/how-to/4t.png' width='800' alone />
+
+   :::
+
+   Sin embargo, a partir de BioStar 2 v2.9.8 o versiones posteriores, la función <Cmd sid='timedAPB.title' product='2' /> también admite la función <Cmd sid='zone.apb.bypassGroup' product='2' />.
+
+   <Image src='/img/how-to/5t.png' width='1000' alone />
+
+4. La unidad de entrada es minutos (min.), con una configuración predeterminada de 10 minutos. Los usuarios pueden introducir un tiempo entre 0 y 60 minutos.
+
+## Alerta
+
+1. No se puede usar esta nueva función al mismo tiempo que la función existente <Cmd sid='zone.antiPassback' product='2' />. Por lo tanto, debe tener cuidado con los 2 casos excepcionales a continuación al usar la función <Cmd sid='timedAPB.title' product='2' />.
+
+   * **Caso 1. Un caso en el que ya usa "anti-passback" en ZONE**
+
+      Si intenta configurar <Cmd sid='timedAPB.title' product='2' /> después de configurar la zona de Anti-passback, verá la ventana emergente de error que se muestra a continuación. Por el contrario, cuando intenta configurar la zona de Anti-passback después de haber configurado <Cmd sid='timedAPB.title' product='2' />, también verá la ventana emergente de error que se muestra a continuación.
+
+     <Image src='/img/how-to/6t.png' width='1000' alone />
+
+   * **Caso 2. En caso de que desee configurar "anti-passback" en PUERTA**
+
+      Si se configura Soft APB o Hard APB en Anti PassBack, la opción <Cmd sid='timedAPB.field' product='2' /> se desactivará automáticamente. Anti PassBack temporizado NO SE PUEDE USAR con Anti PassBack Soft APB o Hard APB.
+
+     <Image src='/img/how-to/7t.png' width='1000' alone />
+
+2. Admite la función de alarma.
+
+   * **Si usa BioStar 2 v2.9.7 o una versión anterior:**
+
+      La función de alarma aún no admite <Cmd sid='timedAPB.title' product='2' />, y solo admite <Cmd sid='door.antiPassBack' product='2' /> en la puerta configurada.
+
+     <Image src='/img/how-to/8t.png' width='700' alone />
+
+   * **Si usa BioStar 2 v2.9.8 o una versión posterior:**
+
+      La función de alarma admite tanto <Cmd sid='timedAPB.title' product='2' /> como <Cmd sid='door.antiPassBack' product='2' /> para la puerta configurada.
+
+     <Image src='/img/how-to/9t.png' width='700' alone />
+
+3. Si la puerta está configurada con una cerradura inalámbrica, NO se puede usar <Cmd sid='timedAPB.title' product='2' />.
+
+4. No se pueden usar simultáneamente <Cmd sid='timedAPB.title' product='2' /> y las funciones que se habilitan al activar **Use sensor when Entry Confirmed APB**.
+
+   <Image src='/img/how-to/10t.png' width='1000' alone />
+
+## Procedimiento de ejecución
+
+1. Haga clic en <Cmd sid='common.gnb.door' product='2' /> en BioStar 2.
+
+   <Image src='/img/how-to/11t.png' width='400' alone />
+
+2. Haga clic en <Cmd sid='button.func.addDoor' product='2' />.
+
+   <Image src='/img/how-to/12t.png' width='300' alone />
+
+3. Establezca la configuración que desea usar.
+
+   <Image src='/img/how-to/13t.png' width='1000' alone />
+
+   :::info
+
+   Puede seleccionar <Cmd sid='door.dualAuthentication.device.entryDeviceOnly' product='2' /> o <Cmd sid='door.entryDevice' product='2' /> + <Cmd sid='door.exitDevice' product='2' /> según su entorno.
+
+   <Image src='/img/how-to/14t.png' width='1000' alone />
+
+   :::
+
+4. Si usa BioStar 2 v2.9.7 o una versión anterior.
+
+   Habilite <Cmd sid='timedAPB.field' product='2' /> y configure el <Cmd sid='door.resetTime' product='2' /> correspondiente en Anti PassBack temporizado. Después de completarlo, haga clic en <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/15t.png' width='1000' alone />
+
+   Después de completarlo, si desea configurar <Cmd sid='zone.apb.bypassGroup' product='2' />, seleccione algunos grupos de acceso específicos en <Cmd sid='zone.apb.bypassGroup' product='2' />.
+
+   <Image src='/img/how-to/16t.png' width='900' alone />
+
+   Y luego, si desea configurar la alarma para <Cmd sid='timedAPB.title' product='2' />, configúrela haciendo clic en el botón <Cmd sid='common.add' product='2' />. Después de completar todos los ajustes, haga clic en <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/17t.png' width='1000' alone />
+
+5. Después de completar el Paso 4, podrá pasar por la puerta configurada (si usa BioStar 2 v2.9.7 o una versión anterior) o por el dispositivo configurado (si usa BioStar 2 v2.9.8 o una versión posterior) solo después de que haya transcurrido el <Cmd sid='door.resetTime' product='2' /> configurado.
+
+   Por ejemplo, si configura el <Cmd sid='door.resetTime' product='2' /> en 1 minuto, podrá pasar por la puerta configurada solo después de 1 minuto de haber pasado.
+
+   :::info
+
+   Si desea deshabilitar el <Cmd sid='timedAPB.title' product='2' /> configurado, siga la guía a continuación según la versión de BioStar 2 utilizada.
+
+   1. Si usa BioStar 2 v2.9.7 o una versión anterior:
+
+      Deshabilite <Cmd sid='timedAPB.field' product='2' /> y haga clic en <Cmd sid='button.apply' product='2' />.
+
+      <Image src='/img/how-to/18t.png' width='1000' alone />
+
+   2. Si usa BioStar 2 v2.9.8 o una versión posterior:
+
+      Seleccione <Cmd sid='door.dualAuthentication.device.noDevice' product='2' /> y haga clic en <Cmd sid='button.apply' product='2' />.
+
+      <Image src='/img/how-to/19t.png' width='1000' alone />
+
+   :::

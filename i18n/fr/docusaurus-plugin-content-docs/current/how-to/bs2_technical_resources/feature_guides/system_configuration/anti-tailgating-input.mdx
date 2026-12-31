@@ -1,0 +1,49 @@
+# Anti-tailgating aux portes avec des signaux d’entrée
+
+La fonction anti-tailgating est prise en charge à partir de BioStar 2.7.8 et des derniers micrologiciels des appareils Suprema. Pour utiliser cette fonction, vous devez mettre à niveau BioStar 2 ainsi que les micrologiciels des appareils vers les versions indiquées ci-dessous ou supérieures.
+
+<Image src='/img/how-to/v8_6.png' className='none' width='700' alone />
+
+Lorsque les versions du serveur BioStar 2 et du micrologiciel de l’appareil correspondent, vous pouvez configurer la fonction anti-tailgating dans <Cmd sid='common.door' product='2' /> et <Cmd sid='common.device' product='2' />.
+
+<Image src='/img/how-to/v8_7.png' className='none' width='500' alone />
+
+## Anti-tailgating à la porte
+
+Dans la page de configuration de la porte, vous pouvez voir la fonction anti-tailgating comme ci-dessous.
+
+Vous pouvez configurer l’anti-tailgating comme bouton de sortie ou comme capteur de porte.
+
+<Image src='/img/how-to/v8_8.png' className='none' width='1000' alone />
+
+S’il y a un signal d’entrée et que la fonction anti-tailgating est sur « ON », vous pouvez voir « Access Denied (Anti-Tailgating) » dans le journal des événements.
+
+:::info
+
+La fonction anti-tailgating est prise en charge lorsque l’entrée est activée, toutefois aucune entrée de journal « Input Detected » n’est enregistrée.
+
+:::
+
+<Image src='/img/how-to/v8_9.png' width='1000' alone />
+
+:::caution
+
+Les événements Alarm et Trigger & Action pour les portes ne sont pas pris en charge par la fonction anti-tailgating.
+
+:::
+
+<Image src='/img/how-to/v8_10.png' width='1000' alone />
+
+## Anti-tailgating sur l’appareil
+
+Avec une version de micrologiciel prise en charge, vous pouvez configurer Trigger & Action pour les appareils avec la fonction anti-tailgating.
+
+* **BioStar 2** → <Cmd sid='common.device' product='2' /> → (Choisissez votre appareil) → <Cmd sid='device.info.advanced' product='2' /> → <Cmd sid='device.info.triggerNAction' product='2' />
+
+  <Image src='/img/how-to/v8_11.png' width='1000' alone />
+
+   :::caution
+
+   Si vous essayez de réajouter, dans une version de BioStar 2 antérieure, un appareil sur lequel la fonction anti-tailgating est configurée, vous devez réinitialiser l’appareil aux paramètres d’usine.
+
+   :::

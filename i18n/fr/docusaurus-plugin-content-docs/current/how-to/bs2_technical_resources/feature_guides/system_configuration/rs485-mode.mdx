@@ -1,0 +1,53 @@
+# Mode RS485 (Maître, Par défaut, Esclave)
+
+Ce document vous aidera à comprendre le concept de modification du mode RS485 avec BioStar 2.
+
+## Mode RS-485
+
+Trois modes RS485 différents sont pris en charge, comme indiqué ci-dessous.
+
+* **Par défaut** : état par défaut en usine pour la configuration d’un appareil.
+
+* <Cmd sid='device.rs485.master' product='2' /> : Les appareils peuvent rechercher et ajouter des appareils esclaves via RS485.
+
+* <Cmd sid='device.rs485.slave' product='2' /> : Les appareils peuvent être recherchés et ajoutés à un appareil <Cmd sid='device.rs485.master' product='2' /> via RS485.
+
+<div className='overflow-x'>
+
+| Mode | Connexion TCP/IP | Recherche d’appareils esclaves RS485 | Appariement des appareils |
+| :-: | :-: | :-: | :-: |
+| **Par défaut** | O | X | O |
+| <Cmd sid='device.rs485.master' product='2' /> | O | O | O |
+| <Cmd sid='device.rs485.slave' product='2' /> | O | X | X |
+
+</div>
+
+:::info
+
+L’appareil esclave n’effectue pas d’appariement et se contente d’envoyer la saisie des identifiants à un appareil maître, puis de recevoir le résultat et de l’afficher via le voyant ou l’écran LCD.
+
+:::
+
+## Ajouter des périphériques esclaves
+
+1. Changez le mode RS485 en <Cmd sid='device.rs485.master' product='2' />.
+
+   <Image src='/img/how-to/102_01.png' width='800' alone />
+
+2. Vérifiez le mode de l’appareil. La marque **M** s’affiche devant l’adresse IP de l’appareil.
+
+   <Image src='/img/how-to/102_02.png' width='200' alone />
+
+3. Placez le curseur de la souris sur l’appareil maître, puis cliquez avec le bouton droit.
+
+   <Image src='/img/how-to/102_04.png' width='300' alone />
+
+4. Les appareils esclaves sont recherchés et affichés dans la liste ; cochez la case correspondante puis cliquez sur le bouton <Cmd sid='common.add' product='2' />.
+
+   <Image src='/img/how-to/102_05.png' width='500' alone />
+
+:::info
+
+Un appareil maître peut connecter jusqu’à 31 appareils, mais seuls 8 appareils à empreintes digitales peuvent être connectés via RS485. Nous recommandons de limiter au minimum le nombre d’appareils à empreintes digitales connectés en RS485, en tenant compte du nombre d’utilisateurs et d’appareils connectés. En effet, cela peut ralentir la vitesse d’appariement selon l’appareil utilisé comme appareil <Cmd sid='device.rs485.master' product='2' />.
+
+:::

@@ -1,0 +1,103 @@
+# Configurar el Horario de Verano
+
+Debe configurar el horario de verano en tres partes: BioStar 2 Server, BioStar 2 Client y el dispositivo. Para utilizar el horario de verano, debe configurar el mismo horario de verano tanto para BioStar 2 Client como para el dispositivo.
+
+* **Versión aplicada**: BioStar 2.6.0 o superior
+
+* **Dispositivo compatible**:
+
+  <Image src='/img/how-to/biostar2_dst_7.png' className='none' width='500' alone />
+
+:::note
+
+**Nuevos dispositivos compatibles con esta función**:
+
+* FaceLite 2 V1.0.0 o superior
+
+* XPass 2 V1.0.0 o superior
+
+* FaceStation F2 V1.0.0 o superior
+
+* X-Station 2 V1.0.0 o superior
+
+:::
+
+## BioStar 2 Server
+
+1. Vaya a <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.dst' product='2' />.
+
+   <Image src='/img/how-to/biostar2_dst_1.png' width='1000' alone />
+
+2. Cree un nuevo horario de verano haciendo clic en el botón <Cmd sid='button.addplus' product='2' />.
+
+   <Image src='/img/how-to/biostar2_dst_2.png' width='1000' alone />
+
+   <Image src='/img/how-to/biostar2_dst_3.png' width='700' alone />
+
+   * Cantidad máxima de horarios de verano que puede crear: hasta 200
+
+   * Longitud máxima del nombre del horario de verano: 48 caracteres
+
+## BioStar 2 Client
+
+1. Vaya a <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.preference' product='2' />.
+
+   <Image src='/img/how-to/biostar2_dst_4.png' width='1000' alone />
+
+2. Seleccione el horario de verano que desea configurar. Puede elegir un máximo de dos períodos para el horario de verano. **Tenga en cuenta que no puede configurar dos horarios de verano cuyos períodos se superpongan**.
+
+   <Image src='/img/how-to/biostar2_dst_5.png' width='900' alone />
+
+   :::info
+
+   * Todos los usuarios que inicien sesión en BioStar 2 pueden configurar <Cmd sid='common.dst' product='2' /> en <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.preference' product='2' />. En otras palabras, un usuario sin el privilegio de monitoreo también puede configurarlo.
+
+   * Si <Cmd sid='common.dst' product='2' /> se configura en BioStar 2 Client (<Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.preference' product='2' />), no se puede modificar ni eliminar. Si va a <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.dst' product='2' />, el ícono del horario de verano seleccionado se desactiva.
+
+   :::
+
+3. Durante el <Cmd sid='common.dst' product='2' />, la hora de los registros de eventos (Monitoreo y registro en tiempo real) se aplicará con +1 hora, considerando el horario de verano y la zona horaria.
+
+## Dispositivo
+
+Si desea configurar el horario de verano DST en BioStar 2.
+
+1. Vaya a la configuración de <Cmd sid='common.device' product='2' /> en BioStar 2.
+
+2. Selecciona <Cmd sid='common.dst' product='2' />. Puede seleccionar un máximo de dos horarios de verano. Tenga en cuenta que no puede configurar dos <Cmd sid='common.dst' product='2' /> cuyos períodos se superpongan.
+
+   <Image src='/img/how-to/biostar2_dst_6.png' width='1000' alone />
+
+:::info
+
+* Si el horario de verano se configura en el menú del dispositivo, se puede modificar o eliminar, a diferencia de BioStar 2 Client. Si va a <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.dst' product='2' />, el ícono del horario de verano seleccionado se activa.
+
+* El dispositivo maestro (o dispositivo predeterminado) puede seleccionar un máximo de dos <Cmd sid='common.dst' product='2' />.
+
+* El dispositivo esclavo no puede seleccionar el horario de verano por sí mismo, pero su hora se mostrará en función de <Cmd sid='common.dst' product='2' />, que está configurado en el dispositivo maestro.
+
+* El registro de eventos se gestiona con base en UTC-0. Sin embargo, la información sobre UTC, zona horaria y si se aplica o no DST (<Cmd sid='common.dst' product='2' />) se gestiona en conjunto.
+
+:::
+
+Si desea configurar DST directamente en el dispositivo.
+
+1. Vaya al menú Device en el dispositivo.
+
+2. Vaya a <Cmd sid='common.gnb.device' product='2' /> → <Cmd sid='common.dst' product='2' />.
+
+3. Si crea un nuevo <Cmd sid='common.dst' product='2' />, el DST se nombrará automáticamente como DST 1 (Horario de verano 1), DST 2 (Horario de verano 2), y así sucesivamente. El nombre de DST varía según el modelo del dispositivo.
+
+4. Si elimina DST 1 (Horario de verano 1), DST 2 (Horario de verano 2) cambiará a DST 1 (Horario de verano 1).
+
+:::info
+
+* Si restablece el dispositivo sin configuración de red, <Cmd sid='common.dst' product='2' /> permanecerá sin inicializar. 
+
+* La hora de inicio y caducidad del visitante depende de la zona horaria de Windows del PC del servidor.
+
+* La actualización del visitante sigue la zona horaria de BioStar 2, con DST aplicado.
+
+* La hora de autenticación del visitante sigue la hora del dispositivo, que sigue la zona horaria de BioStar 2 incluso con DST aplicado. 
+
+:::

@@ -1,0 +1,65 @@
+# Ejemplo de configuración de turno de T&A para trabajar más de 24 horas
+
+Antes de BioStar 2.7.2, no se puede calcular T&A para un turno de trabajo de 24 horas o más. Esto se debe a que BioStar 2 se procesa en función de 'Day start time', por lo que antes de 'Day start time' corresponde al día anterior y después de 'Day start time' corresponde al día siguiente.
+
+A partir de BioStar 2.7.2, se agregó la opción 'Allowed a day before/after time' para que pueda calcular T&A para turnos de trabajo de 24 horas o más, permitiendo un tiempo del día anterior/posterior. Esto permite ampliar el día de 24 horas hasta 36 horas para un turno.
+
+:::info
+
+Puede configurar hasta 6 horas para cada 'A day before' y 'A day after' - en total, 12 horas. 
+
+:::
+
+En este ejemplo, usaremos la opción 'Allowed a day before / after time' para explicar cómo podemos aplicar un turno de trabajo de más de 24 horas.
+
+A continuación se muestran tres turnos diferentes.
+
+:::note
+
+**Ejemplo de programación de empleados: Empresa D**
+
+* Se requiere que un empleado trabaje de noche una vez cada 4 días.
+
+* Día 1: 09:00 - 18:00
+
+* Día 2: 09:00 - 09:00 (00:00-09:00 horas extra)
+
+* Día 3: 13:00 - 22:00
+
+* Día 4: Día de descanso
+
+* Día 5: 09:00 - 18:00
+
+* Día 6: 09:00 - 09:00
+
+* ...
+
+* ...
+
+:::
+
+## Turno 1 - Para el día 1, día 5, día 9 ...
+
+<Image src='/img/how-to/24ta_02.png' width='1000' alone />
+
+## Turno 2 - Para el día 2, día 6, día 10...
+
+<Image src='/img/how-to/24ta_03.png' width='1000' alone />
+
+## Turno 3 - Para el día 3, día 7, día 11...
+
+<Image src='/img/how-to/24ta_04.png' width='1000' alone />
+
+## Día 4, día 8, día 12... son días de descanso
+
+Debe configurar 'Day start time' después del 'Day start time' del día anterior; de lo contrario, el turno se superpone. 
+
+## Plantilla programa
+
+<Image src='/img/how-to/24ta_05.png' width='1000' alone />
+
+## Reporte diario
+
+<Image src='/img/how-to/24ta_06.png' width='1000' alone />
+
+El 2 de abril, puede ver que el total de horas trabajadas es 26.

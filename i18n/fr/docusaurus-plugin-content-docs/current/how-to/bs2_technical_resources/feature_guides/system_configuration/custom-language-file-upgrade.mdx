@@ -1,0 +1,19 @@
+# Impossible de conserver le fichier de ressources linguistiques personnalisé lors de la mise à niveau de BioStar 2
+
+Le fichier de ressources BioStar 2 se trouve dans `BioStar 2 installed folder\nginx\html\resources`, comme indiqué dans l’image ci-dessous. Cet article s’adresse aux utilisateurs qui rencontrent un problème après la mise à niveau du serveur BioStar 2 lorsque l’utilisateur dispose d’un fichier de ressources linguistiques BioStar 2 « personnalisé » ou « modifié ». L’image d’exemple suivante présente la liste des fichiers de ressources linguistiques pris en charge par défaut dans BioStar 2.
+
+<Image src='/img/how-to/v9_5.png' width='600' alone />
+
+Pour toute question concernant les fichiers de ressources linguistiques BioStar 2, veuillez contacter votre représentant commercial régional ou laisser un message via le site Web officiel de Suprema.
+
+* [Lien vers les coordonnées directes des représentants commerciaux régionaux](https://www.supremainc.com/en/about/contact-us.asp)
+
+Avant BioStar 2.7.10, si vous aviez créé et utilisé un fichier de ressources personnalisé pour le serveur BioStar 2, tous les fichiers de ressources, y compris le fichier de ressources personnalisé, étaient supprimés et n’étaient pas conservés après la mise à niveau de BioStar 2. Ainsi, après la mise à niveau, vous ne pouviez pas vous connecter à BioStar 2, car la configuration du logiciel est toujours définie dans votre langue personnalisée, mais aucun fichier de ressources correspondant n’est disponible pour le serveur BioStar 2.
+
+À partir de BioStar 2.7.10, l’existence du fichier de ressources personnalisé est vérifiée pendant le processus de mise à niveau. Si le fichier de ressources personnalisé existe, il sera conservé, même si les autres fichiers de ressources par défaut sont supprimés puis nouvellement installés. De plus, si le fichier de ressources est supprimé par inadvertance ou volontairement, vous pouvez vous connecter à votre serveur BioStar 2 avec la configuration en anglais au lieu de bloquer la connexion de l’utilisateur.
+
+:::caution
+
+Si vous cliquez sur <Cmd sid='button.delete' product='2' /> pour supprimer le serveur BioStar 2 avec toutes les données, alors tous les fichiers de ressources, y compris les fichiers de ressources personnalisés, seront supprimés comme prévu.
+
+:::

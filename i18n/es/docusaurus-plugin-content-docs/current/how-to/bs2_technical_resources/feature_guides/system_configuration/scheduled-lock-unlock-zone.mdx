@@ -1,0 +1,55 @@
+# Cómo configurar una zona de bloqueo/desbloqueo programado
+
+Al usar un sistema de control de acceso, hay ocasiones en las que necesita desbloquear entradas o puertas para que pasen invitados y empleados. Por otro lado, hay ocasiones en las que necesita bloquear las puertas para que nadie pueda ingresar a un edificio o a una instalación. En BioStar 2, puede usar la **zona de bloqueo/desbloqueo programado** para satisfacer estas necesidades.
+
+Para usar la **zona de bloqueo/desbloqueo programado**, se debe activar una licencia BioStar 2 AC Standard.
+
+[Cómo activar la licencia de BioStar 2](license-activation)
+
+La **zona de bloqueo/desbloqueo programado** es una función basada en las puertas, no en los dispositivos. Para crear una puerta usando el dispositivo, consulte el siguiente enlace.
+
+[Cómo agregar y configurar puertas](door-settings)
+
+## Cómo configurar una zona de bloqueo programado
+
+1. Vaya a **Zone** → **Add Zone** → seleccione <Cmd sid='zone.scheduledLock' product='2' /> → <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/scheduled_lock_001.png' width='600' alone />
+
+2. Configure los ajustes detallados de la zona de bloqueo programado.
+
+   <Image src='/img/how-to/scheduled_lock_002.png' width='900' alone />
+
+   1. Si <Cmd sid='zone.forcedLock.doorLockType' product='2' /> se configura como Exit Allowed, los usuarios podrán salir usando el dispositivo de salida de la puerta. También se puede configurar como Access not allowed.
+
+   2. Seleccione un horario predefinido o cree un horario para la zona de bloqueo programado.
+
+   3. En la pestaña Alarm, puede seleccionar la acción que se realizará cuando alguien intente autenticarse durante el horario de bloqueo programado.
+
+   4. Puede configurar un Bypass Group, que es un grupo de acceso al que se le permite pasar por la puerta incluso cuando el bloqueo programado está activado en el horario configurado.
+
+3. Haz clic en <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/scheduled_lock_003.png' width='800' alone />
+
+## Cómo configurar una zona de desbloqueo programado
+
+1. Vaya a **Zone** → **Add Zone** → seleccione <Cmd sid='zone.scheduledUnlock' product='2' /> → <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/scheduled_lock_004.png' width='600' alone />
+
+2. Configure los ajustes detallados de la zona de desbloqueo programado.
+
+   <Image src='/img/how-to/scheduled_lock_005.png' width='900' alone />
+
+   La zona de desbloqueo programado incluye una función que permite configurarla para que se inicie mediante la autenticación de un usuario. Si configura esta opción como activa, un usuario que pertenezca al grupo de acceso configurado en Scheduled Unlock Authentication debe autenticarse dentro del horario configurado para iniciar el desbloqueo programado. Esto evita que la puerta se abra cuando no hay nadie encargado en el sitio.
+
+3. Haz clic en <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/scheduled_lock_006.png' width='800' alone />
+
+## Demostración en video
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/how_to_configure_a_scheduled_lock_unlock_zone.mp4" type="video/mp4" />
+</video>

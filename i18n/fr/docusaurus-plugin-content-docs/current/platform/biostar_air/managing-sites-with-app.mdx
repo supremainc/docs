@@ -1,0 +1,147 @@
+---
+id: managing-sites-with-app
+title: Premiers pas avec l’application BioStar Air
+description: Découvrez comment gérer les utilisateurs, surveiller les événements, et contrôler et gérer les périphériques depuis un appareil mobile avec l’application BioStar Air.
+---
+
+L’application BioStar Air offre toutes les mêmes fonctionnalités que le portail web BioStar Air. Les utilisateurs peuvent gérer le contrôle d’accès, surveiller les journaux d’événements, contrôler les appareils et effectuer des tâches d’administration directement depuis un appareil mobile.
+
+## Télécharger l’application mobile
+
+Téléchargez l’application BioStar Air sur votre appareil mobile et connectez-vous.
+
+* Téléchargez et installez l’application BioStar Air sur votre appareil mobile.
+
+  * [iOS](https://apps.apple.com/us/app/airfob-pro/id1659959609)
+
+  * [Android](https://play.google.com/store/apps/details?id=com.mocainc.afs2pro)
+
+* Connectez-vous avec le même identifiant et le même mot de passe que ceux que vous utilisez pour le [portail web BioStar Air](https://admin.biostarair.com/).
+
+:::info
+
+* Vérifiez que vous vous êtes connecté avec les mêmes identifiants que sur la version web.
+
+* Restez près de l’appareil pour le mettre à jour en mode BLE.
+
+* Certaines fonctionnalités, comme la surveillance vidéo en temps réel, nécessitent une caméra connectée.
+
+:::
+
+<Columns className='mt--50'>
+<Column className='width--23'>
+
+<Image src='/img/air/bsair-using-app-dashboard.png' />
+
+</Column>
+<Column className='padding--l20'>
+
+### Tableau de bord {/* #dashboard-overview */}
+
+Après vous être connecté à l’application mobile, <Cmd sid="dashboard_menu" product="air" /> sur l’écran d’accueil fournit les informations suivantes.
+
+* Nombre d’accès quotidiens des utilisateurs
+
+* Nombre total d’utilisateurs actifs enregistrés
+
+* Nombre de périphériques connectés
+
+* Statut du crédit
+
+</Column>
+</Columns>
+
+<Columns className='mt-50'>
+<Column className='width--23'>
+
+<Image src='/img/air/bsair-using-app-users.png' />
+
+</Column>
+<Column className='padding--l20'>
+
+### Gestion des utilisateurs {/* #user-management */}
+
+Appuyez sur la carte <Cmd sid="users_card" product="air" /> sur l’écran d’accueil, ou appuyez successivement sur <Cmd sid="site_setting_tab_management" product="air" /> → <Cmd sid="user_submenu" product="air" />.
+
+* Sélectionnez un utilisateur et consultez les détails.
+
+* Modifiez l’état de l’utilisateur (réémettre, suspendre, supprimer ou activer).
+
+* Appuyez sur le bouton <IcAdd /> et saisissez les informations requises pour ajouter un nouvel utilisateur.
+
+:::info
+
+* Pour savoir comment ajouter des utilisateurs à l’aide de l’application mobile, consultez <DocLink docId='platform/biostar_air/adding-individual-users' />.
+
+* Pour savoir comment ajouter des utilisateurs via le portail BioStar Air, consultez <DocLink docId='platform/biostar_air/adding-individual-users' />.
+
+* Pour plus d’informations sur la gestion des utilisateurs, consultez <DocLink docId='platform/biostar_air/user-management-user-list' />.
+
+:::
+
+</Column>
+</Columns>
+
+<Columns className='mt-50'>
+<Column className='width--23'>
+
+<Image src='/img/air/bsair-using-app-monitoring.png' />
+
+</Column>
+<Column className='padding--l20'>
+
+### Surveillance {/* #monitoring */}
+
+<Cmd sid="monitoring_menu" product="air" /> fournit les informations suivantes.
+
+* <Cmd sid="event_logs_submenu" product="air" /> : Surveillez et analysez les journaux d’événements et les journaux d’audit. Pour plus d’informations, consultez <DocLink docId='platform/biostar_air/monitoring-event-logs' /> et <DocLink docId='platform/biostar_air/monitoring-audit-logs' />.
+
+* <Cmd sid="alerts_history.alerts_history_submenu" product="air" /> : Affichez les alertes passées et l’historique des rapports générés via le portail web et l’application mobile. Pour plus d’informations, consultez <DocLink docId='platform/biostar_air/monitoring-alert-report-history' />.
+
+* <Cmd sid="door_status_submenu" product="air" /> : Surveillez l’état en temps réel des portes connectées au site. Pour plus d’informations, consultez <DocLink docId='platform/biostar_air/monitoring-door-status' />.
+
+  * Vérifiez l’état des portes et contrôlez-les à distance.
+
+  * Appuyez une fois sur une porte pour la modifier, ou maintenez votre doigt appuyé pour sélectionner plusieurs portes et effectuer des actions groupées.
+
+  * Définir une porte sur <Cmd sid="event_log_unlock_mode" product="air" /> ou <Cmd sid="event_log_lock_mode" product="air" /> remplace les paramètres de relais ou les horaires.
+
+  * Supprimez les portes inutilisées si nécessaire.
+
+* Vidéo en temps réel (si une caméra est connectée)
+
+</Column>
+</Columns>
+
+<Columns className='mt-50'>
+<Column className='width--23'>
+
+<Image src='/img/air/bsair-using-app-devices.png' />
+
+</Column>
+<Column className='padding--l20'>
+
+### Périphériques {/* #devices */}
+
+Appuyez sur la carte <Cmd sid="devices_card" product="air" /> sur l’écran d’accueil, ou appuyez successivement sur <Cmd sid="site_setting_tab_management" product="air" /> → <Cmd sid="devices_card" product="air" />.
+
+* Affichez tous les appareils enregistrés.
+
+* Sélectionnez un périphérique pour le modifier, mettre à jour son micrologiciel ou le redémarrer.
+
+* Si le périphérique n’est pas connecté au réseau, mettez à jour son micrologiciel en **mode BLE** en plaçant votre appareil mobile à proximité du périphérique.
+
+* Appuyez sur le bouton <IcAdd /> pour ajouter un nouveau périphérique.
+
+:::info
+
+Pour plus d’informations sur la gestion des périphériques, consultez les documents suivants.
+
+* Application BioStar Air : <DocLink docId='platform/biostar_air/manage-device-with-app' />
+
+* Portail BioStar Air : <DocLink docId='platform/biostar_air/manage-device' />
+
+:::
+
+</Column>
+</Columns>

@@ -1,0 +1,123 @@
+# 근태 키가 없는 장치에서 정확한 근무 시간/휴식 시간을 계산하려면 어떻게 하나요?
+
+:::note
+
+**이 가이드는 기능 키가 없는 장치 전용입니다**
+
+이 설정 방법은 **XPass 2**, **BioEntry W2**, **BioEntry W3**처럼 근태 키를 선택할 터치스크린이나 키패드가 없는 장치에 적용됩니다.
+
+기능 키가 있는 장치(BioStation 3, BioStation 2a, X-Station 2, FaceStation F2, BioLite N2, FaceStation 2)는 다음 문서를 참고하세요: [근태 장치 설정 방법](ta-device-settings)
+
+:::
+
+## 개요
+
+**기능 키가 있는** 장치(BioStation 3, BioStation 2a, X-Station 2, FaceStation F2, BioLite N2, FaceStation 2와 같이 터치스크린/키패드가 있는 장치)는 [근태 장치 설정 방법](ta-device-settings)에 나온 것처럼 하나의 장치에 여러 근태 코드(코드 1, 코드 2)를 설정할 수 있습니다. 사용자는 인증할 때 장치에서 출근/퇴근을 선택하고, BioStar는 사용자가 선택한 값을 기준으로 근무 시간과 휴식 시간을 계산합니다.
+
+하지만 **기능 키가 없는** 장치(예: XPass 2, BioEntry W2, BioEntry W3)에서는 이 방법을 사용할 수 없습니다. 이러한 장치는 사용자가 선택할 근태 옵션을 표시할 수 없으므로 하나의 장치에 여러 코드를 지정할 수 없습니다. 대신 각 근태 기능(출근, 퇴근, 휴식 시작, 휴식 종료)을 별도의 물리적 장치나 출입문 위치에 지정해야 합니다.
+
+:::note
+
+**흔한 실수**
+
+XPass 2 또는 BioEntry W2 장치 하나에 <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' />(코드 1)과 <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' />(코드 2)을 모두 지정하면 근태 결과가 잘못되고 시간 기록이 누락됩니다. 
+
+:::
+
+다음은 근태 기능 키가 없는 장치에서 출근과 퇴근 기능을 설정하는 방법입니다.
+
+## 설정 단계
+
+:::note
+
+**핵심 원칙**
+
+기능 키가 없는 장치를 사용할 때는 각 근태 기능(출근, 퇴근, 휴식 시작, 휴식 종료)을 **별도의 물리적 장치**나 **별도의 출입문 위치**에 지정해야 합니다.
+
+:::
+
+1. 장치 두 대를 준비하세요. 한 대는 출근용, 다른 한 대는 퇴근용입니다.
+
+1. <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='setting.setting' product='2' />으로 이동해 장치 두 대를 근태 장치로 등록하세요.
+
+1. <Cmd sid='timeCard.in' product='2' /> 장치를 선택하고 <Cmd sid='PUNCH_TYPE_BREAK_END' product='2' />와 함께 <Cmd sid='device.tna.mode.fixed' product='2' /> 옵션으로 모드를 설정하세요.
+
+   <Image src='/img/how-to/fixed_1.png' width='900' alone />
+
+1. <Cmd sid='timeCard.out' product='2' /> 장치를 선택하고 <Cmd sid='PUNCH_TYPE_BREAK_START' product='2' />과 함께 <Cmd sid='device.tna.mode.fixed' product='2' /> 옵션으로 모드를 설정하세요.
+
+   <Image src='/img/how-to/fixed_2.png' width='900' alone /> 
+
+## 근태 계산 결과
+
+BioStar는 근태 키를 누르지 않아도 시간 기록을 기준으로 근무 시간과 휴식 시간을 계산합니다. 하지만 BioStar 2.4 이전 버전에서는 결과가 항상 **휴식 시작 누락, 휴식 종료 누락**으로 표시됩니다.
+
+<Image src='/img/how-to/fixed_3.png' width='700' alone />
+
+버전 2.4부터는 <Cmd sid='shift.breakByPunch' product='2' />과 함께 <Cmd sid='rule.firstInLastOut' product='2' />을 사용할 때 <Cmd sid='ta.shift.options.exceptionhandle' product='2' />를 선택하세요. 그러면 보고서 결과가 정상적으로 표시됩니다.
+
+<Image src='/img/how-to/2x_ta_work_time_calculation_001.png' width='900' alone />
+
+## 장치 유형별 빠른 참조
+
+<div className='overflow-x col4--25-20-30'>
+
+| 장치 유형 | 예시 | 근태 설정 방법 | 참고 |
+| --- | --- | --- | --- |
+| **기능 키가 있는** 장치(터치스크린 / 키패드) | BioStation 3<br/>BioStation 2a<br/>X-Station 2<br/>FaceStation F2<br/>BioLite N2<br/>FaceStation 2 | **하나의 장치에 여러 코드** (최대 16개 코드)<br/>사용자가 장치에서 근태 유형 선택 | 여러 근태 시간 기록 유형(출근, 퇴근, 휴식 시작, 휴식 종료, 식사 시작, 식사 종료) 지정 가능 |
+| **기능 키가 없는** 장치 | XPass 2<br/>BioEntry W2<br/>BioEntry W3 | **장치당 근태 유형 1개**<br/>고정 모드 또는 자동 변경 모드 사용 | 여러 코드 지정 불가<br/>각 장치는 하나의 근태 기능만 수행 |
+
+</div>
+
+:::info
+
+BioStar 2는 장치당 최대 16개의 근태 코드를 지원합니다. 하지만 근태 시간 기록 유형은 출근, 퇴근, 휴식 시작, 휴식 종료, 식사 시작, 식사 종료의 6가지입니다.
+
+:::
+
+**기능 키가 있는** 장치에서는 여러 코드를 설정하고 각각 다른 근태 유형에 지정할 수 있습니다. 사용자는 인증할 때 장치에서 알맞은 유형을 선택합니다.
+
+**기능 키가 없는** 장치에서는 고정 모드(예: 이 장치는 항상 <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' />)나 자동 변경 모드(예: 오전에는 <Cmd sid='PUNCH_TYPE_CHECK_IN' product='2' />, 저녁에는 <Cmd sid='PUNCH_TYPE_CHECK_OUT' product='2' />으로 자동 변경)를 사용해 장치당 근태 유형을 하나만 지정할 수 있습니다.
+
+## 자주 묻는 질문
+
+<details className='faqs'>
+<summary>**XPass 2 장치 하나에 출근과 퇴근을 모두 지정할 수 있나요?**</summary>
+
+**아니요**. XPass 2에는 기능 키가 없어 사용자가 출근/퇴근을 선택할 수 없습니다. **별도의 물리적 장치**를 사용하거나 각 장치를 **고정 모드**로 설정해 하나의 근태 기능만 수행하도록 하세요.
+
+</details>
+
+<details className='faqs'>
+<summary>**"근태 장치 설정 방법"의 예시처럼 같은 XPass 2 장치에 코드 1과 코드 2를 설정하면 어떻게 되나요?**</summary>
+
+근태 로그가 잘못 기록되어 다음과 같은 문제가 발생합니다:
+
+* 근무 시간 계산 오류
+
+* 시간 기록 이벤트 누락
+
+* 중복 기록
+
+* 근태 결과를 조사하고 수정하는 데 드는 시간
+
+</details>
+
+<details className='faqs'>
+<summary>**XPass 2 또는 BioEntry W2 장치가 하나뿐입니다. 어떻게 해야 하나요?**</summary>
+
+두 가지 방법이 있습니다:
+
+* <Cmd sid='device.tna.mode.bySchedule' product='2' /> 모드 사용: 장치가 시간에 따라 근태 유형을 자동으로 변경합니다(고정 근무 직원에게 적합).
+
+* 퇴근용으로 퇴실 위치에 두 번째 장치를 설치하세요.
+
+</details>
+
+## 문제 해결
+
+| 문제 | 원인 | 해결 방법 |
+| --- | --- | --- |
+| 근태 결과에 출근/퇴근 시간이 잘못 표시됨 | 기능 키가 없는 장치 하나에 코드 1과 코드 2를 모두 지정함 | 다시 설정: 고정 모드로 별도의 장치 사용 |
+| **휴식 시작/종료 누락** 메시지 | 휴식 장치가 설정되지 않음 | 필요하면 휴식 시작/종료용 장치를 추가로 설정 |
+| 사용자가 장치에서 근태 유형을 선택할 수 없음 | 장치에 기능 키가 없음(정상 동작) | 고정 모드 또는 자동 변경 모드 사용 |

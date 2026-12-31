@@ -1,0 +1,83 @@
+## Paramètres de la politique de conservation
+
+<Include type={props.type} ref='accesscontrol'>
+
+La section <Cmd sid='audit.retention.sectionAccessControl' /> se compose des deux groupes suivants.
+
+</Include>
+
+<Include type={props.type} ref='timeattendance'>
+
+La section <Cmd sid='audit.retention.sectionTimeAttendance' /> se compose des deux groupes suivants.
+
+</Include>
+
+* <Cmd sid='audit.retention.groupChanges' /> : Journaux de création, de mise à jour et de suppression. Les journaux sont toujours enregistrés et vous ne pouvez pas activer ni désactiver la journalisation.
+
+* <Cmd sid='audit.retention.groupAccess' /> : Enregistrements de l’activité de consultation. Vous pouvez définir si les journaux sont enregistrés.
+
+:::info
+
+* Saisissez <Cmd sid='audit.retention.retentionPeriod' /> sous la forme d’un entier compris entre 1 et 2 147 483 647 jours.
+
+<Include type={props.type} ref='accesscontrol'>
+
+* Cochez <Cmd sid='setting.menu.auditTrail.acAuditLog' /> pour les journaux d’audit des changements de paramètres dans la section <Cmd sid='audit.retention.sectionAccessControl' />.
+
+</Include>
+
+<Include type={props.type} ref='timeattendance'>
+
+* Cochez <Cmd sid='setting.menu.auditTrail.taAuditLog' /> pour les journaux <Cmd sid='action.update' /> des changements de paramètres dans la section <Cmd sid='audit.retention.sectionTimeAttendance' />.
+
+</Include>
+
+:::
+
+### Journaux de modification
+
+Étant donné que le groupe <Cmd sid='audit.retention.groupChanges' /> est toujours enregistré, sélectionnez une option <Cmd sid='audit.retention.labelRetention' />.
+
+* <Cmd sid='audit.retention.optionEndless' /> : Conserver les journaux de manière permanente, sans suppression automatique.
+
+* <Cmd sid='audit.retention.optionCustom' /> : Sélectionnez cette option pour limiter la durée de conservation à des fins de conformité ou selon la politique interne. Lorsque le champ <Cmd sid='audit.retention.retentionPeriod' /> devient actif, saisissez la durée de conservation en jours.
+
+### Afficher les journaux
+
+Dans le groupe <Cmd sid='audit.retention.groupAccess' />, définissez si les journaux de consultation doivent être enregistrés.
+
+* <Cmd sid='audit.retention.labelLogging' /> : Pour enregistrer les journaux de consultation, définissez sur <Cmd sid='audit.retention.loggingOn' />. Si ce n’est pas nécessaire, définissez-le sur <Cmd sid='audit.retention.loggingOff' />.
+
+* <Cmd sid='audit.retention.labelRetention' /> : Sélectionnez une méthode de conservation.
+
+  * <Cmd sid='audit.retention.optionEndless' /> : Conserver les journaux de consultation de manière permanente, sans suppression automatique.
+
+  * <Cmd sid='audit.retention.optionCustom' /> : Active le champ <Cmd sid='audit.retention.retentionPeriod' />. Saisissez la durée de conservation en jours.
+
+:::info
+
+Lorsque <Cmd sid='audit.retention.labelLogging' /> est défini sur <Cmd sid='audit.retention.loggingOff' />, les événements de consultation ne sont pas consignés. Vous ne pouvez pas consulter les enregistrements de la période antérieure, même si vous le définissez ensuite sur <Cmd sid='audit.retention.loggingOn' />.
+
+:::
+
+### Enregistrer les paramètres
+
+<Include type={props.type} ref='accesscontrol'>
+
+Après avoir configuré <Cmd sid='audit.retention.groupChanges' /> et <Cmd sid='audit.retention.groupAccess' />, cliquez sur <Cmd sid='common.apply' /> en bas de la section <Cmd sid='audit.retention.sectionAccessControl' />. Enregistre les paramètres des deux groupes en même temps.
+
+</Include>
+
+<Include type={props.type} ref='timeattendance'>
+
+Après avoir configuré <Cmd sid='audit.retention.groupChanges' /> et <Cmd sid='audit.retention.groupAccess' />, cliquez sur <Cmd sid='common.apply' /> en bas de la section <Cmd sid='audit.retention.sectionTimeAttendance' />. Enregistre les paramètres des deux groupes en même temps.
+
+</Include>
+
+## Fonctionnement de la suppression automatique
+
+Le serveur supprime automatiquement les enregistrements qui dépassent la période de conservation définie dans <Cmd sid='audit.retention.optionCustom' /> lors de la tâche exécutée chaque jour à 1 h du matin, indépendamment des actions de l’utilisateur. L’évaluation et la suppression ont lieu conjointement lors de la même tâche, et cette évaluation n’est effectuée qu’une fois par jour.
+
+> Par exemple, si vous définissez les enregistrements <Cmd sid='audit.retention.groupAccess' /> sur 30 jours dans <Cmd sid='audit.retention.optionCustom' />, la tâche exécutée à 1 h du matin. supprime immédiatement les enregistrements datant de plus de 30 jours. Les enregistrements qui viennent de dépasser la période de conservation restent présents jusqu’à 1 h du matin le jour suivant. de la tâche, car celle-ci ne s’exécute qu’une fois par jour.
+
+Lorsque <Cmd sid='audit.retention.labelRetention' /> est défini sur <Cmd sid='audit.retention.optionEndless' />, la tâche de suppression automatique ne s’exécute pas et les enregistrements sont conservés de manière permanente.

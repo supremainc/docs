@@ -1,0 +1,107 @@
+# Cómo inscribir la credencial Visual Face
+
+A partir de BioStar 2.8.6, Suprema comenzó a ofrecer compatibilidad con FaceStation F2, que es nuestro primer modelo compatible con la credencial Visual Face. Si desea consultar más información sobre FaceStation F2, visite la [página vinculada](https://www.supremainc.com/en/hardware/fusion-multimodal-terminal-facestation-f2.asp).
+
+Hay tres formas de registrar sus credenciales Visual Face: registrarlas a través de BioStar 2, registrar credenciales de usuario directamente desde el menú del dispositivo o registrarlas a través de un dispositivo móvil. En este artículo veremos cómo registrar credenciales a través de BioStar 2, que es la base del registro de credenciales de usuario, y cómo registrar fácilmente sin contacto, que es un método recientemente incorporado por Suprema.
+
+* Cantidad admitida de poses de Visual Face: máximo 2 por usuario
+
+## Inscribir la credencial Visual Face mediante BioStar 2
+
+1. BioStar 2.8.6 o superior admite credenciales **Visual Face** de forma predeterminada.
+
+2. Agregue un dispositivo FaceStation F2 a su BioStar 2.
+
+3. En el menú de usuarios de BioStar 2, seleccione un usuario al que desee registrar credenciales **Visual Face**.
+
+4. Seleccione **Visual Face** en la lista de credenciales.
+
+   <Image src='/img/how-to/2.8.6_visual_1.png' width='800' alone />
+
+5. Seleccione su dispositivo FaceStation F2 y haga clic en el botón <Cmd sid='button.addplus' product='2' /> de la izquierda para configurarlo como la N.ª credencial que se registrará.
+
+6. Después de hacer clic en el botón <Cmd sid='button.scan' product='2' />, coloque su rostro frente al dispositivo FaceStation F2.
+
+   <Image src='/img/how-to/2.8.6_visual_2.png' width='500' alone />
+
+7. Cuando finaliza el escaneo, su rostro se verifica en la pantalla.
+
+8. Puede usar esto como imagen de perfil del usuario.
+
+   <Image src='/img/how-to/2.8.6_visual_3.png' width='500' alone />
+
+9. Si desea registrar una foto sin escanear el rostro del usuario, presione el botón <Cmd sid='button.uploadImage' product='2' />.
+
+10. Seleccione la foto de un usuario y regístrela.
+
+    * Los formatos de archivo de imagen admitidos son JPG, JPEG y PNG.
+
+    * Tamaño de archivo de imagen compatible: mínimo 250 x 250, máximo 10 MB.
+
+    * A partir de BioStar 2.8.10, se elimina el límite de tamaño mínimo.
+
+    <Image src='/img/how-to/2.8.6_visual_4.png' width='500' alone />
+
+## Inscribir Visual Face mediante Visual Face Mobile Enrollment
+
+:::caution
+
+Esta función requiere el uso del servicio BioStar 2 Cloud. Se requiere una licencia de BioStar 2 para usar el servicio Cloud. Para adquirir una licencia, comuníquese con el lugar donde realizó su compra o con su representante de ventas de Suprema. [Contactos](https://www.supremainc.com/en/wheretobuy/list.asp) 
+
+:::
+
+1. Habilite el servicio de BioStar 2 Cloud.
+
+   <Image src='/img/how-to/2.8.6_visual_5.png' className='none' width='100' alone />
+
+2. Vaya a **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.emailContent' product='2' /> y configure el correo electrónico desde el cual el cliente recibirá el enlace de inscripción móvil de Visual Face.
+
+   <Image src='/img/how-to/2.8.6_visual_6.png' className='none' width='100' alone />
+
+   Para mejorar la comodidad del usuario al redactar el contenido del correo electrónico, Suprema mejoró las siguientes funciones a partir de BioStar 2.8.8.
+
+   * No es necesario configurar nada para que se escriba en el contenido del correo electrónico.
+
+     <Image src='/img/how-to/288-10.png' width='800' alone />
+
+3. Esta función se realiza a través de la configuración de SMTP. La configuración de SMTP es la misma que en Email Alert de Trigger & Action.
+
+   <Image src='/img/how-to/2.8.6_visual_7.png' width='500' alone />
+
+4. Cuando la configuración esté completa, ingrese la dirección que recibirá el correo de prueba en Test Mail Recipient Address y haga clic en Send Mail. Si la configuración de SMTP es correcta, recibirá un correo de prueba en la dirección que ingresó.
+
+   <Image src='/img/how-to/2.8.6_visual_8.png' width='500' alone />
+
+5. Si el correo electrónico de prueba se envió correctamente, haga clic en el botón Apply para guardar la configuración.
+
+6. Agregue usuarios a BioStar 2. En este momento, debe completar la información de correo electrónico en el perfil de este usuario.
+
+   <Image src='/img/how-to/2.8.6_visual_9.png' width='1000' alone />
+
+7. Después de crear un usuario, seleccione en la lista de usuarios al usuario al que enviará el correo electrónico.
+
+8. Haga clic en el botón <IcMoreW/> en la esquina superior derecha y luego haga clic en **Send Visual Face Mobile Enrollment Link**. Si el correo electrónico se envió correctamente, aparecerá una ventana emergente con el mensaje 'Success'.
+
+   <Image src='/img/how-to/2.8.6_visual_10.png' width='1000' alone />
+
+9. Tome una foto del usuario en un dispositivo móvil con cámara, como un teléfono móvil o una tableta.
+
+10. En el dispositivo móvil donde tomó la foto, haga clic en el enlace recibido por correo electrónico.
+
+    * A diferencia de BioStar 2.8.6, BioStar 2.8.8 o posterior entrega el cuerpo del correo electrónico de registro de Visual Face en un formato común.
+
+      <Image src='/img/how-to/288-11.png' className='none' width='700' alone />
+
+11. Siga la guía que se muestra en la pantalla para registrar su foto facial.
+
+    * Los formatos de archivo de imagen admitidos son JPG, JPEG y PNG.
+
+    * El tamaño de archivo de imagen compatible es de un mínimo de 250 x 250 y un máximo de 10 MB.
+
+    * A partir de BioStar 2.8.10, se elimina el límite de tamaño mínimo.
+
+    * El enlace de inscripción de Visual Face caducará después de 24 horas.
+
+12. Si las credenciales de **Visual Face** se registran correctamente, en la pantalla final se confirma que el enlace ya no es válido.
+
+    <Image src='/img/how-to/2.8.6_visual_12.png' width='1000' alone />

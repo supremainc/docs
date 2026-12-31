@@ -1,0 +1,39 @@
+# Cómo usar la función térmica con FaceStation F2
+
+A partir de BioStar 2.8.6, BioStar 2 es compatible con FaceStation F2. FaceStation F2 es compatible con el producto de cámara térmica de Suprema TCM10-FSF2 desde el primer firmware (1.0.0). Será más fácil para los clientes que ya hayan usado TCM10-FS2 en FaceStation 2 anteriormente.
+
+1. Conecte el producto TCM10-FSF2 a FaceStation F2. Consulte la foto a continuación para ver un ejemplo del soporte y el producto de cámara térmica.
+
+   <Image src='/img/how-to/2.8.6_thermalf2_1.png' className='none' width='400' alone />
+
+   :::caution
+
+   * Los tipos de puertos USB de FaceStation F2 y FaceStation 2 son diferentes. (FaceStation F2: USB tipo C, FaceStation 2: USB tipo A)
+
+   * El cable de TCM10-FS2 es de un tipo diferente al cable de TCM10-FSF2.
+
+   * Los productos FaceStation F2 compatibles son FSF2-DB, FSF2-AB o FSF2-ODB.
+
+   :::
+
+2. Agregue el producto FaceStation F2 a su BioStar 2. Verifique que sea BioStar 2.8.6 o superior.
+
+3. Active la función de cámara térmica en el producto FaceStation F2.
+
+   1. Cómo verificar en el menú del dispositivo FaceStation F2.
+
+      * <Cmd sid='common.device' product='2' /> menú → <Cmd sid='common.authentication' product='2' /> → <Cmd sid='user.credential.visualface' product='2' /> → **Configuración avanzada**
+
+      * Descargue la guía del usuario del dispositivo desde el enlace a continuación y revise los detalles. [Enlace de descarga](https://www.supremainc.com/en/hardware/fusion-multimodal-terminal-facestation-f2.asp)
+
+   2. Cómo verificar en BioStar 2.
+
+      * **BioStar 2** → <Cmd sid='common.device' product='2' /> → (Seleccione su dispositivo) → <Cmd sid='device.info.temperMask' product='2' />
+
+        <Image src='/img/how-to/2.8.6_thermalf2_2.png' width='1000' alone />
+
+4. Si FaceStation F2 y TCM10-FSF2 están bien conectados, la temperatura se mostrará en la pantalla durante la autenticación del usuario, como se muestra en el ejemplo a continuación.
+
+   <Image src='/img/how-to/2.8.6_thermalf2_3.png' className='none' width='150' alone />
+
+   <Image src='/img/how-to/2.8.6_thermalf2_4.png' width='1000' alone />

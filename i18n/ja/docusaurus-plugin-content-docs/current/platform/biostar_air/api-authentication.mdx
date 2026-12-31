@@ -1,17 +1,25 @@
 ---
 id: api-authentication
 title: API認証
-description: BioStar Air Cloud APIの認証フロー、APIベースURLの一覧、Bearerトークンの発行方法、およびウェブブラウザでBearerトークンを取得する方法について説明します。
-keywords:
-  - API認証
-  - Bearerトークン
-  - APIベースURL
-  - BioStar Air
+description: BioStar Air Cloud APIの認証方法を案内します。サイトAPIキーでアクセストークンを発行する方法、トークンの有効期間と更新、エラー処理、管理者アカウントでログインしてBearerトークンを発行する方法を説明します。
 ---
 
-BioStar Air Cloud APIはBearerトークン（JWT）ベースの認証を使用します。 APIを呼び出す前にログインしてトークンを取得し、すべてのリクエストのAuthorizationヘッダーにトークンを含める必要があります。
+BioStar Air Cloud APIはBearerトークン（JWT）ベースの認証を使用します。 APIを呼び出す前にトークンを発行し、すべてのリクエストの`Authorization`ヘッダーにトークンを含めてください。
+
+トークンは次の二つの方法で発行できます。
+
+<div className='cols3--20-20-60'>
+
+| 認証方法 | 必要な情報 | 推奨用途 |
+| --- | --- | --- |
+| <DocLink inner='#api-key-authentication' />（推奨） | APIアクセスキー、セキュリティキー | VMS、人事管理システム、自動化スクリプトなど、人の介在なしに実行される連携 |
+| <DocLink inner='#api-login-flow' /> | 管理者メールアドレス、パスワード | APIテスト、開発中の簡易確認 |
+
+</div>
 
 ## APIベースURL {/* #api-base-urls */}
+
+<div className='cols3--20-20-60'>
 
 | 環境 | Base URL | 説明 |
 | --- | --- | --- |
@@ -20,15 +28,334 @@ BioStar Air Cloud APIはBearerトークン（JWT）ベースの認証を使用�
 | ^ | [https://sp-a-api.airfob.com/v1](https://sp-a-api.airfob.com/v1) | （**グローバル専用**）グローバルサーバー環境に接続されます。 |
 | ^ | [https://sp-e-api.airfob.com/v1](https://sp-e-api.airfob.com/v1) | （**EU専用**）EUサーバー環境に接続されます。 |
 
+</div>
+
 :::note
 
-**自動ルーティング**環境では、地域検出により予期しないルーティング（routing）が発生することがあります。
+**自動ルーティング**環境では、地域検出により予期しないルーティング（routing）が発生することがあります。想定と異なる地域に接続される場合は、**グローバル専用**または**EU専用**URLを使用してください。
 
 :::
 
-## APIログイン手順 {/* #api-login-flow */}
+## APIキーによる認証 {/* #api-key-authentication */}
 
-[Postman](https://www.postman.com/) またはプログラムからAPI呼び出しを行うことができる。
+サイト管理者が発行したAPIキーでアクセストークンを取得する方法です。管理者アカウントでログインしないため、管理者のWebポータルやモバイルアプリのセッションに影響せず、連携ごとに権限と利用期間を個別に管理できます。
+
+### 開始前に {/* #before-you-begin */}
+
+サイト管理者から次の情報を受け取ってください。管理者はBioStar Airの<Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> → <Cmd sid='api_credentials_tab' product='air' />タブでAPIキーを発行できます。詳しくは、<DocLink docId='platform/biostar_air/site-api-credentials' />を参照してください。
+
+<div className='cols3--20-20-60'>
+
+| BioStar Air画面項目 | APIリクエストフィールド | 説明 |
+| --- | --- | --- |
+| <Cmd sid='api_credentials_api_host' product='air' /> | - | APIを呼び出すサーバーアドレスです。例：`https://sp-api.airfob.com/v1` |
+| <Cmd sid='api_credentials_access_key' product='air' /> | `client_id` | APIキーを識別する値です。 `bsa_ac_`で始まります。 |
+| <Cmd sid='api_credentials_secret_key' product='air' /> | `client_secret` | APIキーを作成する際、またはセキュリティキーを再発行する際に一度だけ表示されるシークレット値です。 |
+
+</div>
+
+:::caution
+
+* セキュリティキーはパスワード同様に扱ってください。ソースコードに直接書き込んだり、バージョン管理システムに登録したりせず、環境変数またはシークレット管理ツールに保管してください。
+
+* [開発者ポータル](https://developers.biostarair.com/login)(**API** → **Management**)で発行するAPIキーとは別のキーです。
+
+:::
+
+### 認証フロー {/* #api-key-flow */}
+
+```mermaid
+sequenceDiagram
+    participant C as Integration (machine)
+    participant T as BioStar Air<br/>Token endpoint
+    participant A as Any API
+    C->>T: 1. POST /oauth/token<br/>{ client_id, client_secret, expires_in? }
+    T-->>C: 200 OK<br/>{ access_token, token_type: "Bearer", expires_in, role }
+    C->>A: 2. Send the Bearer token<br/>Authorization: Bearer <access_token>
+    A-->>C: Response
+    Note over C: 3. Cache the token, re-exchange before it expires.
+```
+
+1. APIアクセスキーとセキュリティキーを使用してアクセストークンを取得します。
+
+2. APIを呼び出す際、`Authorization`ヘッダーにアクセストークンを含めます。
+
+3. トークンを保存して再利用します。トークンの有効期限が切れる前に手順1を繰り返し、新しいトークンを取得します。
+
+:::info
+
+* リフレッシュトークン（refresh token）は提供されません。トークンの有効期限が切れたら、APIアクセスキーとセキュリティキーを使用して再度取得してください。
+
+* アクセストークンを使用すると、APIキーに設定された権限範囲（ロール）でAPIを呼び出せます。該当ロールより高い権限が必要なエンドポイントを呼び出すと、`403`エラーが返されます。
+
+:::
+
+### アクセストークンの発行 {/* #request-access-token */}
+
+* **Method**: `POST`
+
+* **Endpoint**: `{api_host}/oauth/token`
+
+* **Content-Type**: `application/json`
+
+* **Authorization**：不要
+
+#### Request body
+
+<div className='col4--10--70'>
+
+| フィールド | タイプ | 必須 | 説明 |
+| --- | :-: | :-: | --- |
+| `client_id` | string | ✔️ | APIアクセスキー（`bsa_ac_…`）です。最大64文字です。 |
+| `client_secret` | string | ✔️ | セキュリティキーです。最大256文字です。 |
+| `expires_in` | integer | ❌ | 要求するトークン有効期間（秒）です。 60以上、APIキーの最大有効期間以下の整数を入力してください。範囲外の場合、`400`エラーが返されます。省略した場合は、APIキーの最大有効期間（デフォルト：3600秒）が適用されます。詳細については、<DocLink inner='#token-lifetime' />をご参照ください。 |
+
+</div>
+
+```json title='Request example'
+{
+  "client_id": "bsa_ac_…",
+  "client_secret": "…",
+  "expires_in": 600
+}
+```
+
+#### Responses
+
+<div className='cols3--20-20-60'>
+
+| フィールド | タイプ | 説明 |
+| --- | :-: | --- |
+| `access_token` | string | API呼び出し時に使用するアクセストークンです。 |
+| `token_type` | string | トークンタイプです。常に`Bearer`です。 |
+| `expires_in` | integer | 実際に付与されたトークンの有効時間（秒）です。要求した値より短い場合があるため、必ずこの値を基準にトークンを更新してください。 |
+| `role` | string | APIキーに設定されたサイトロールです。 `site_master`、`site_admin`、`site_operator`、`site_observer`のいずれかです。 |
+
+</div>
+
+```json title='Response example 200 OK'
+{
+  "access_token": "eyJ…",
+  "token_type": "Bearer",
+  "expires_in": 600,
+  "role": "site_admin"
+}
+```
+
+#### 地域別トークンエンドポイント
+
+トークンエンドポイントは、連携システムがAPIを呼び出すホストと同じホストを使用してください。 Base URLが`/v1`で終わる場合は、後ろに`/oauth/token`を付けてください。
+
+<div className='table-fixed'>
+
+| ルーティング | トークンエンドポイント |
+| --- | --- |
+| 自動ルーティング（グローバルまたはEU） | `POST https://sp-api.airfob.com/v1/oauth/token` |
+| グローバル専用 | `POST https://sp-a-api.airfob.com/v1/oauth/token` |
+| EU専用 | `POST https://sp-e-api.airfob.com/v1/oauth/token` |
+
+</div>
+
+:::caution
+
+トークンの発行とAPI呼び出しには、同じリージョンのホストを使用してください。あるリージョン（グローバルまたはEU）で発行されたトークンは、別のリージョンのAPIでは拒否されます。
+
+:::
+
+### APIの呼び出し {/* #call-api-with-token */}
+
+発行したアクセストークンを`Authorization`ヘッダーに含めてAPIを呼び出してください。
+
+```http
+Authorization: Bearer <access_token>
+```
+
+以下は、有効期限が10分のトークンを発行した後にユーザー一覧を取得する例です。
+
+```bash title='1. Exchange the client credentials'
+curl -s -X POST 'https://sp-api.airfob.com/v1/oauth/token' \
+  -H 'Content-Type: application/json' \
+  -d '{"client_id":"bsa_ac_…","client_secret":"…","expires_in":600}'
+```
+
+```bash title='2. Call the API with the returned access_token'
+curl -s 'https://sp-api.airfob.com/v1/users' \
+  -H 'Authorization: Bearer <access_token>'
+```
+
+:::caution
+
+APIを呼び出すたびにトークンを新規発行しないでください。トークンエンドポイントはリクエスト回数に制限があり、処理負荷が大きいです。トークンを保存しておき、有効期限が切れるまで再利用してください。
+
+:::
+
+### トークンの有効期間と更新 {/* #token-lifetime */}
+
+トークンの有効期間は、次のルールに従って決まります。
+
+<div className='col2-2-8'>
+
+| ルール | 動作 |
+| --- | --- |
+| 要求した有効期間 | リクエスト本文の`expires_in`値を使用します。省略した場合は、APIキーの最大有効期間（デフォルト：3600秒）を使用します。 |
+| 最大有効期間 | APIキーの最大有効時間より長い値を要求すると、`400` エラーが返されます。 |
+| APIキーの残り有効期間 | APIキーが要求した有効時間より先に失効する場合、トークンの有効時間はAPIキーの失効時刻までに自動的に短縮されます。この場合はエラーが返されないため、応答の `expires_in` 値を確認してください。 |
+
+</div>
+
+最大有効時間が3600秒の場合の例は次のとおりです。
+
+<div className='col2-2-8'>
+
+| 要求した `expires_in` | 結果 |
+| --- | --- |
+| `600` | 最大600秒間有効なトークンが発行されます。 |
+| `86400`（24時間） | 最大有効時間を超えるため、`400` エラーが返されます。 |
+| `600`（APIキーが300秒後に失効） | 300秒間有効なトークンが発行されます。 |
+
+</div>
+
+### トークン更新の推奨事項 {/* #token-renewal */}
+
+* トークンを再利用し、有効期限の約60秒前に新しいトークンを発行してください。
+
+* 短時間で完了する作業では300秒のトークンを要求し、作業完了後に破棄してください。
+
+* 新しいトークンを発行しても、以前に発行されたトークンはそれぞれの失効時刻まで有効です。
+
+次は、トークンを保存しておき、有効期限の60秒前に更新するPythonの例です。
+
+```python title='Python'
+import os
+import time
+import requests
+
+API_HOST = "https://sp-api.airfob.com/v1"
+CLIENT_ID = os.environ["BSA_CLIENT_ID"]          # API Access Key
+CLIENT_SECRET = os.environ["BSA_CLIENT_SECRET"]  # Secret Key
+
+_token = None
+_expires_at = 0
+
+
+def get_access_token():
+    """Returns the stored token, or fetches a new one if it is within 60 seconds of expiration."""
+    global _token, _expires_at
+    if _token and time.time() < _expires_at - 60:
+        return _token
+
+    response = requests.post(
+        f"{API_HOST}/oauth/token",
+        json={"client_id": CLIENT_ID, "client_secret": CLIENT_SECRET},
+        timeout=10,
+    )
+    response.raise_for_status()
+    data = response.json()
+
+    _token = data["access_token"]
+    _expires_at = time.time() + data["expires_in"]  # Based on expires_in of response
+    return _token
+
+
+def get_users():
+    response = requests.get(
+        f"{API_HOST}/users",
+        headers={"Authorization": f"Bearer {get_access_token()}"},
+        timeout=10,
+    )
+    response.raise_for_status()
+    return response.json()
+```
+
+### APIキーの変更がトークンに与える影響 {/* #credential-changes */}
+
+サイト管理者がAPIキー設定を変更すると、すでに発行されたトークンには次のような影響があります。
+
+| 管理者の操作 | すでに発行されたトークン |
+| --- | --- |
+| APIキーの無効化または取り消し | 直ちに使用できなくなります。すべてのリクエストに `401` エラーが返されます。 |
+| 有効期間またはIP許可リストの変更 | リクエストのたびに、変更後の条件が確認されます。条件を満たさないリクエストには `401` エラーが返されます。 |
+| セキュリティキーの再発行 | トークン自体の有効期限まで有効です。直ちに遮断するには、APIキーを無効化するか取り消す必要があります。 |
+
+:::tip
+
+API呼び出しで `401` エラーが返された場合は、トークンを一度だけ再発行してみてください。トークン発行でも `401` エラーが返される場合は、繰り返し再試行せず、サイト管理者にAPIキーの状態、有効期限、IP許可リストを確認するよう依頼してください。
+
+:::
+
+### エラー処理 {/* #api-key-errors */}
+
+<div className='cols3--20-20-60'>
+
+| HTTPステータス | 原因 | 解決方法 |
+| :-: | --- | --- |
+| `401` | 認証情報が誤っているか、APIキーを使用できない状態です。 | APIアクセスキーとセキュリティキーを確認してください。問題がなければ、サイト管理者にAPIキーの状態、有効期限、IP許可リストを確認するよう依頼してください。繰り返し再試行しないでください。 |
+| `400` | 要求した有効期間が最大有効期間を超えています。 | `expires_in` の値は最大有効期間以下でリクエストしてください。より長い有効期間が必要な場合は、サイト管理者にお問い合わせください。 |
+| `400` | `expires_in` の値が正しくありません。 | 60以上の整数を入力してください。 |
+| `429` | 同一のIPアドレスから過剰なリクエストが送信されました。 | `Retry-After` ヘッダーに表示された時間（秒）だけ待ってから、再試行してください。トークンを保存して再利用してください。 |
+| `503` | トークンエンドポイントにリクエストが集中しています。 | `Retry-After` ヘッダーに表示された時間（秒）だけ待ってから、再試行の間隔を徐々に延ばしつつ再度試行してください。 |
+| `503` | トークンエンドポイントが無効化されています。 | `The API client token endpoint is not enabled.` メッセージが返された場合、現在の環境ではAPIキー認証を使用できません。 |
+
+</div>
+
+:::info
+
+セキュリティ上の理由から、`401` エラー応答には具体的な原因は表示されません。認証情報が誤っている場合と、APIキーが無効化されている場合は、同じメッセージが返されます。サイト管理者は、BioStar Airの<Cmd sid='audit_logs_submenu' product='air' />で認証が失敗した原因を確認できます。
+
+:::
+
+### 管理者アカウント認証からの移行 {/* #migrate-from-login */}
+
+管理者アカウントログイン（`login`）で実装した連携は、トークン発行リクエストだけを変更すればAPIキー認証に切り替えられます。従来のv1 APIのURLと`Authorization: Bearer`ヘッダーはそのまま使用します。
+
+1. サイトマスターまたは管理者にAPIキーの発行を依頼してください。
+
+   連携に必要な権限範囲もあわせて伝えてください。発行されたAPIアクセスキーとセキュリティキーは、シークレット管理ツールに保管してください。
+
+2. ログインリクエストをトークン発行リクエストに変更してください。
+
+   従来方式と同様に、リクエスト本文はJSON（`Content-Type: application/json`）で送り、`Authorization`ヘッダーは含めないでください。
+
+   | 区分 | 従来方式 | APIキー方式 |
+   | --- | --- | --- |
+   | エンドポイント | `POST /v1/login` | `POST /v1/oauth/token` |
+   | リクエスト本文 | `username`, `password` | `client_id`, `client_secret` |
+
+   ```json title='Legacy request'
+   {
+     "username": "<USERNAME>",
+     "password": "<PASSWORD>"
+   }
+   ```
+
+   ```json title='New request'
+   {
+     "client_id": "<CLIENT_ID>",
+     "client_secret": "<CLIENT_SECRET>"
+   }
+   ```
+
+3. 従来のログインレスポンスからサイトIDやアカウントIDを読み取って使用していた場合は、この値を設定ファイルなどで別途提供してください。
+
+   APIキーで発行されたトークンは、すでに該当サイトに紐づいているため、`getSelfAccounts`、`loginAccount`リクエストは不要です。
+
+4. 従来のトークン更新リクエストを、トークン再発行リクエスト（`POST /v1/oauth/token`）に変更してください。
+
+   レスポンスの`expires_in`値を基準に、有効期限が切れる直前に再発行してください。詳細については、<DocLink inner='#token-lifetime' />をご参照ください。
+
+5. 切り替える前に、対象サイトで連携に使用する主要APIを呼び出してみてください。 
+
+   トークンはAPIキーに設定されたロールで動作するため、そのロールで必要な作業をすべて実行できるか確認してください。
+
+## 管理者アカウントで認証 {/* #api-login-flow */}
+
+管理者のメールアドレスとパスワードでログインし、Bearerトークンを発行する方法です。 [Postman](https://www.postman.com/) またはプログラムからAPI呼び出しを行うことができる。
+
+:::tip
+
+この方法では管理者アカウント情報が必要です。人の介入なしで実行される連携には、<DocLink inner='#api-key-authentication' />を使用してください。
+
+:::
 
 ### ログイン {/* #login */}
 
@@ -103,6 +430,6 @@ Postmanを使わずに、ブラウザの開発者ツールで直接Bearerトー�
 
 :::info
 
-ブラウザからコピーしたBearerトークンはPostmanで再利用できる。 常に最新のBearerトークンを使用してください。
+ブラウザからコピーしたBearerトークンはPostmanで再利用できる。常に最新のBearerトークンを使用してください。
 
 :::

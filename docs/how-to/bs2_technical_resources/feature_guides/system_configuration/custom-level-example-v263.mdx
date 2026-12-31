@@ -1,0 +1,127 @@
+# 커스텀 권한 설정하기(2.6.3 예시)
+
+아래는 2.4.0에서 변경된 기능을 구현하는 방법의 예시입니다.
+
+:::info
+
+* 직원 이름: Max
+
+* 직원 직책: IT 대리
+
+* 직원 그룹(사용자 그룹): IT
+
+* 정문으로 출입할 때 사용하는 장치(장치 그룹): BioStation L2
+
+* 업무 공간(출입문 그룹): IT Main Office A1
+
+* 부서(출입 그룹): IT Department
+
+* 하위 직원:
+
+   * 이름: Kantakana
+
+   * 직책: IT 전문가
+
+:::
+
+아이템 상세 권한과 메뉴 별 권한을 적절히 구성해 위 예시를 반영할 수 있습니다.
+
+이 사용자는 대리이므로 부하 직원을 관리하기 위해 <Cmd sid='common.device' product='2' />, <Cmd sid='common.door' product='2' />, **근태** 기록을 <Cmd sid='button.edit' product='2' />하거나 <Cmd sid='common.read' product='2' />할 수 있습니다.
+
+하지만 <Cmd sid='common.user' product='2' /> 정보는 <Cmd sid='common.read' product='2' />만 할 수 있으며, 시스템의 일반 **계정 설정**과 특정 구역에 출입할 수 있는 사람(<Cmd sid='common.permission.module.accessGroup' product='2' />)은 편집할 수 없습니다.
+
+7단계에서 **커스텀 권한**을 설정할 때 이를 어떻게 구현하는지 확인할 수 있습니다.
+
+1. Max는 IT 부서에 속해 있으므로 출입 통제 메뉴에서 출입 그룹과 출입 등급을 설정할 수 있습니다.
+
+   <Image src='/img/how-to/custom_level_-_1.png' width='600' alone />
+
+1. 출입 그룹을 만들 때 출입 등급을 만들라는 메시지가 나타납니다.
+
+   * 이 문서의 뒷부분에서 사용자를 특정 사용자 그룹에 할당할 것이므로 여기서는 사용자를 할당하지 않아도 됩니다.
+
+   * 다음 단계에서 출입문 그룹도 만들 것이므로, 나중에 이 단계로 돌아와 출입 그룹에 적절한 사용자 그룹을, 출입 등급에 출입문 그룹을 할당할 수 있습니다.
+
+   <Image src='/img/how-to/custome_level_-_2.png' width='1000' alone />
+
+1. 출입문 그룹을 설정하려면 출입문 메뉴로 이동해 모든 출입문을 마우스 오른쪽 버튼으로 클릭한 다음 <Cmd sid='door.addDoorGroup' product='2' />를 클릭하세요.
+
+   * 그 아래에 출입문 그룹이 생성된 것을 확인할 수 있으며, 여기서는 이름을 IT Main Office A1으로 지정했습니다.
+
+   * 이 출입문을 앞에서 만든 출입 그룹 **IT Main Office A1**에 할당할 수 있습니다.
+
+   <Image src='/img/how-to/custom_level_-_3.png' width='700' alone />
+
+   <Image src='/img/how-to/custom_level_-_4.png' width='1000' alone />
+
+1. 이제 장치 탭으로 이동해 앞에서와 같이 모든 장치를 마우스 오른쪽 버튼으로 클릭한 다음 <Cmd sid='device.menu.addDeviceGroup' product='2' />를 클릭하세요.
+
+   * 그 아래에 장치 그룹이 생성된 것을 확인할 수 있으며, 여기서는 이름을 BioStation L2 (IT)로 지정했습니다.
+
+   <Image src='/img/how-to/custome_level_-_5.png' width='500' alone />
+
+1. 장치를 클릭한 다음 방금 만든 장치 그룹 **BioStation L2 (IT)**에 할당하세요.
+
+   <Image src='/img/how-to/custome_level_-_6.png' width='1000' alone />
+
+1. <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.account' product='2' /> → <Cmd sid='setting.account.addCustomOperator' product='2' />로 이동하세요.
+
+   <Image src='/img/how-to/custom_level_-_it_assist.png' width='600' alone />
+
+1. 여기서는 이름을 **IT Assistant Manager**로 지정하고, 앞에서 만든 아이템 상세 권한을 모두 설정합니다.
+
+   * 다음 단계에서 사용자 그룹을 만든 다음 이 메뉴로 돌아와 생성한 사용자 그룹을 할당할 수 있습니다.
+
+   * 이 사용자는 모든 <Cmd sid='settings.account.menu.setting' product='2' />에 대해 <Cmd sid='common.read' product='2' /> 권한만 갖습니다.
+
+   <Image src='/img/how-to/it_assit.png' width='1000' alone />
+
+1. 마지막으로 사용자 메뉴로 이동해 사용자를 만드세요.
+
+   * 마찬가지로 모든 사용자를 마우스 오른쪽 버튼으로 클릭한 다음 <Cmd sid='user.addUserGroup' product='2' />를 클릭하고, 여기서는 이름을 **IT**로 지정합니다.
+
+   <Image src='/img/how-to/user_group_it.png' width='300' alone />
+
+1. 새 사용자를 추가하고 방금 만든 그룹(사용자 그룹), 오퍼레이터 레벨, 출입 그룹을 적절히 설정하세요.
+
+   * 기억하기 쉬운 로그인 ID와 비밀번호를 설정하세요.
+
+      * 이때 7단계로 돌아가 이 사용자에게 설정한 사용자 그룹에 생성한 커스텀 권한을 할당할 수 있습니다 → 그러면 사용자 Max에게 커스텀 권한이 자동으로 적용됩니다.
+
+   * 이 사용자의 지문도 손가락 하나로 등록해 보세요.
+
+      <Image src='/img/how-to/max_-_it_assist.png' width='1000' alone />
+
+      * 이때 2단계로 돌아가 출입 그룹과 출입 등급에 앞에서 만든 적절한 사용자 그룹과 출입문 그룹을 할당하세요.
+
+1. 이제 로그아웃한 다음 Max로 로그인하면 이 사용자의 권한이 제한된 것을 확인할 수 있습니다.
+
+   * 아래는 이 사용자가 사용자 메뉴에서 사용자를 추가하거나 출입 그룹, 모니터링, 근태 메뉴를 편집할 수 없는 예시입니다.
+
+   * 하지만 앞에서 설명한 것처럼 이 사용자는 장치와 출입문을 편집하거나 볼 수 있는 권한이 있습니다.
+
+   <Image src='/img/how-to/custom_level_-_11.png' width='1000' alone />
+
+   <Image src='/img/how-to/device.png' width='1000' alone />
+
+1. 이제 이를 테스트하기 위해 IT 부서에서 Max의 하위 직원으로 일하는 IT 전문가 Kantakana라는 사용자를 만들고, 이 사용자도 사용자 그룹 **IT**에 속하게 합니다.
+
+   이 사용자의 오퍼레이터 레벨은 기본값인 <Cmd sid='common.user' product='2' /> 레벨이며, 자신의 정보와 근태 기록만 볼 수 있습니다.
+
+   * 이를 위해 Max 계정에서 로그아웃한 다음 기본 관리자(사용자 ID = 1)로 다시 로그인하세요.
+
+   * 사용자 메뉴로 이동해 <Cmd sid='button.func.addUser' product='2' />를 클릭한 다음 아래와 같이 사용자를 만드세요.
+
+   * 손가락 하나로 이 사용자의 지문을 장치에 등록해 보세요.
+
+   <Image src='/img/how-to/kantakana.png' width='1000' alone />
+
+1. 이제 로그아웃한 다음 Max로 다시 로그인하고 모니터링 메뉴 → 실시간 로그로 이동하세요. Kantakana로 등록한 손가락을 장치에 올려놓으세요. Max는 하위 직원 Kantakana가 인증한 시각을 보고 출근 시간을 모니터링할 수 있습니다. Max로 등록한 지문을 장치에서 인증하면 Max가 자신의 로그를 모니터링할 권한이 있는 것도 확인할 수 있습니다.
+
+   <Image src='/img/how-to/max_kantakana_monitoring.png' width='1000' alone />
+
+1. 반대로 Kantakana로 로그인해 보세요. 권한이 제한되어 있으므로 자신의 사용자 정보와 근태 기록을 볼 수만 있고 아무것도 편집할 수 없는 것을 확인할 수 있습니다.
+
+   * 따라서 Kantakana가 지각이나 휴가, 또는 시스템 장애로 출근 기록이 제대로 남지 않아 자신의 모니터링 기록을 보고 수정하려면 관리자인 Max에게 연락해 정보를 편집해야 합니다.
+
+   <Image src='/img/how-to/kantakana_login.png' width='1000' alone />

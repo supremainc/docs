@@ -1,0 +1,249 @@
+---
+id: cardholder-management
+title: Gestion des titulaires de cartes
+description: Fournit des instructions pour gérer les titulaires de cartes dans Genetec Security Center, notamment l’enrôlement des cartes et des identifiants faciaux, le téléversement en masse de modèles faciaux et la recherche d’utilisateurs dont les données biométriques sont enrôlées.
+keywords:
+  - Gestion des titulaires de cartes
+  - Enrôlement facial
+  - Téléversement en masse
+---
+
+## Enrôlement d’une carte
+
+1. Dans l’**Outil de configuration**, cliquez sur **Gestion des titulaires de cartes** sous **Tâches**.
+
+   <Image src='/img/integration/genetec/card-enrollment.png' width={800} alone />
+
+2. Cliquez sur le bouton **Nouveau** en bas.
+
+   <Image src='/img/integration/genetec/new-ico.png' alone />
+
+3. Saisissez le **Prénom** et le **Nom**, puis cliquez sur le bouton **Ajouter un identifiant**. Dans la fenêtre contextuelle qui s’affiche, cliquez sur **Saisie automatique**.
+
+   <Image src='/img/integration/genetec/card-enrollment-add-credential1.png' width={800} alone />
+
+4. Sélectionnez la **Porte** attribuée au dispositif Suprema en tant que lecteur, puis présentez une carte au dispositif.
+
+   <Image src='/img/integration/genetec/card-enrollment-add-credential2.png' width={800} alone />
+
+5. La carte est automatiquement associée à l’identifiant.
+
+   <Image src='/img/integration/genetec/card-enrollment-add-credential3.png' width={800} alone />
+
+## Enrôlement facial
+
+### Précautions lors de l’enrôlement du visage
+
+Lors de l’enrôlement de votre visage pour l’authentification, reportez-vous à l’image ci-dessous pour enrôler correctement votre visage.
+
+Si vous ne suivez pas les instructions à l’écran, l’enrôlement du visage peut prendre beaucoup de temps ou l’authentification peut échouer.
+
+- Lors de l’enrôlement d’un visage, maintenez une distance de 60 à 100 cm entre le dispositif et le visage.
+
+- Assurez-vous que votre expression ne change pas.
+
+- Ne portez pas de masque, de chapeau, de lunettes de soleil ni de cache-œil.
+
+- Ne levez pas la tête et ne baissez pas la tête.
+
+- Ne portez pas de maquillage épais.
+
+- Ne fermez pas les yeux.
+
+- Assurez-vous que vos deux épaules apparaissent correctement à l’écran.
+
+- N’utilisez pas une image retouchée.
+
+- Restez immobile et enrôlez votre visage en regardant l’écran.
+
+- Veillez à ne pas faire apparaître deux visages à l’écran. Assurez-vous d’enrôler un seul visage à la fois.
+
+- N’enrôlez pas votre visage dans des endroits sombres.
+
+<Image src='/img/integration/genetec/face-enrollment.png' width={800} alone />
+
+:::info
+
+- **Résolution** : supérieure à 250 x 250 pixels
+
+- **Taille de l’image** : jusqu’à 10 Mo
+
+- **Format pris en charge** : JPG, JPEG ou PNG uniquement
+
+:::
+
+### Enrôler depuis l’appareil
+
+1. Dans la fenêtre des détails du titulaire de carte, cliquez sur **Suprema Enrollment**.
+
+   <Image src='/img/integration/genetec/enroll-from-device1.png' width={800} alone />
+
+2. Cliquez sur **Face-Scan**.
+
+   <Image src='/img/integration/genetec/enroll-from-device2.png' width={800} alone />
+
+3. Sélectionnez le dispositif d’authentification faciale Suprema afin d’enrôler l’identifiant facial.
+
+   <Image src='/img/integration/genetec/enroll-from-device3.png' alone />
+
+4. Cliquez sur le bouton **+Add** pour créer un gabarit facial, puis cliquez sur le bouton **Scan** et scannez le visage sur l’appareil.
+
+   <Image src='/img/integration/genetec/enroll-from-device4.png' alone />
+
+5. Vérifiez que le visage a été correctement scanné, puis cliquez sur le bouton **Enroll** pour enrôler le visage.
+
+### Enrôler un gabarit facial avec la photo de profil Genetec
+
+1. Dans la fenêtre des détails du titulaire de carte, cliquez sur **Suprema Enrollment**.
+
+   <Image src='/img/integration/genetec/enroll-from-device1.png' width={800} alone />
+
+2. Cliquez sur **Face-Scan**.
+
+   <Image src='/img/integration/genetec/enroll-from-device2.png' width={800} alone />
+
+3. Sélectionnez le dispositif d’authentification faciale Suprema afin d’enrôler l’identifiant facial.
+
+   <Image src='/img/integration/genetec/enroll-from-device3.png' alone />
+
+4. Cliquez sur le bouton **+Add** pour créer un gabarit facial, puis cochez **Use Genetec Photo** pour charger automatiquement la photo de profil de l’utilisateur. L’appareil Suprema extrait des gabarits faciaux à partir des photos de profil des utilisateurs.
+
+   <Image src='/img/integration/genetec/enroll-from-device5.png' alone />
+
+5. Vérifiez la photo chargée, puis cliquez sur le bouton **Enroll** pour enrôler le visage.
+
+## Enrôlement en masse
+
+1. Accédez à **Suprema Device Plugin** → **Global Settings**.
+
+   <Image src='/img/integration/genetec/global-settings1.png' alone />
+
+2. Cliquez sur le bouton **Bulk Face Upload**. Vous pouvez suivre la progression de l’extraction faciale.
+
+   <Image src='/img/integration/genetec/global-settings2.png' alone />
+
+   :::info
+
+   L’extraction des gabarits faciaux est effectuée uniquement pour les titulaires de carte GSC disposant d’une image de profil.
+
+   :::
+
+3. Une fois le processus terminé, vous pouvez consulter les résultats.
+
+   - Show Failed Users: Afficher la liste des utilisateurs pour lesquels l’extraction faciale a échoué.
+
+   - Face Template Extraction Report: Afficher le rapport relatif à l’extraction des gabarits faciaux.
+
+## Comment rechercher un titulaire de carte avec un gabarit facial
+
+1. Cliquez sur **Advanced search** sur la page **Cardholder management**.
+
+   <Image src='/img/integration/genetec/advanced-search.png' width={500} alone />
+
+2. Cliquez sur **Custom fields**, basculez-le sur **On**, puis cliquez sur **Add criterion**. Ensuite, sélectionnez le **BiometricsTimestamp**.
+
+   <Image src='/img/integration/genetec/advanced-search-custom-fields1.png' width={500} alone />
+
+3. Sélectionnez **Specific range** et définissez la période de recherche.
+
+   :::note
+
+   **Exemple**
+
+   - **From**: Date d’installation du plugin
+
+   - **To**: Aujourd’hui
+
+   :::
+
+   Pour effectuer une recherche à une heure précise, cliquez sur **Set time** et saisissez l’heure.
+
+   <Image src='/img/integration/genetec/advanced-search-custom-fields2.png' alone />
+
+4. Cliquez sur le bouton **Search**.
+
+5. Tous les titulaires de cartes qui ont des gabarits faciaux s’affichent.
+
+## Mode d’authentification privée {/* #private-authentication-mode */}
+
+Définissez un mode d’authentification différent pour chaque utilisateur, en plus du mode d’authentification par défaut de l’appareil ou à la place de celui-ci.
+
+1. Dans la fenêtre **Enrolment Credentials**, cliquez sur **Private Auth**.
+
+   <Image src='/img/integration/genetec/enrolment-credentials-private-auth.png' width={800} alone />
+
+2. Dans la fenêtre **Private Auth Mode**, activez **Private Mode**.
+
+   <Image src='/img/integration/genetec/private-auth-mode1.png' width={900} alone />
+
+3. Cliquez sur **+ Add**. La fenêtre **Add New Auth Mode** s’affiche.
+
+4. Définissez **Extended Auth Mode** si nécessaire.
+
+   <Image src='/img/integration/genetec/private-auth-mode2.png' width={900} alone />
+
+   - **Not Use**: la **Biometrics** (empreinte digitale ou visage) est utilisée comme un seul identifiant.
+
+   - **Use**: **Fingerprint** et **Face / Visual Face** peuvent être combinés en tant qu’identifiants distincts.
+
+5. Faites glisser les identifiants souhaités (**Biometrics**, **Fingerprint**, **Face / Visual Face**, **Card**, **ID**, **PIN**) vers la zone centrale pour créer un mode d’authentification, puis cliquez sur **OK**.
+
+6. Définissez **Include Device Default Authentication Mode**.
+
+   - ON: Les modes d’authentification par défaut de l’appareil et les modes d’authentification privés sont utilisés.
+
+   - OFF: Seuls les modes d’authentification privés sont utilisés.
+
+7. Cochez les modes ajoutés dans la liste **Auth Mode**, puis cliquez sur **Save**.
+
+:::info
+
+Le **Extended Auth Mode** n’est pris en charge que par FaceStation F2, BioStation 3 et BioEntry W3.
+
+:::
+
+## Enrôlement AoC (Access On Card)
+
+Sélectionnez Access On Card pour stocker les informations utilisateur sur la carte. Cela inclut l’ID de carte, le code PIN, le groupe d’accès, la période, le modèle d’empreinte digitale, le modèle facial et le mode d’authentification privé.
+
+Avant la délivrance, configurez le format de carte à puce (Smart Card Setting) et appliquez-le au dispositif utilisé pour l’enrôlement.
+
+1. Dans la fenêtre **Enrolment Credentials**, cliquez sur **AoC Enrollment**.
+
+   <Image src='/img/integration/genetec/enrolment-credentials-aoc-enrollment.png' width={800} alone />
+
+2. Lorsque la fenêtre **Enroll Card** s’affiche, sélectionnez Smart Card dans les options **Card Type**.
+
+   <Image src='/img/integration/genetec/aoc-enroll-card.png' width={900} alone />
+
+3. Sélectionnez le dispositif pour l’enrôlement de carte dans le champ **Device**.
+
+4. Une fois sélectionné, le format de mise en page de la carte défini sur le dispositif s’affiche dans le champ **Card Layout Format**.
+
+5. Sélectionnez **Access On Card** dans les options **Smart Card Type**.
+
+6. Sélectionnez un modèle d’empreinte digitale ou un modèle facial si disponible. Si aucun modèle n’est disponible, passez cette étape.
+
+   - **Fingerprint Template on Card**: Cochez **Use**, puis cochez **Select** pour chaque doigt à inscrire. Cochez **Duress** pour une empreinte digitale de contrainte.
+
+     <Image src='/img/integration/genetec/aoc-enroll-card1.png' width={900} alone />
+
+   - **Face Template on Card**: Cochez **Use**, puis cochez _Select_ pour le modèle facial à inscrire.
+
+     <Image src='/img/integration/genetec/aoc-enroll-card2.png' width={900} alone />
+
+7. (Facultatif) **Private Authentication Mode**: Cliquez sur **+ Add** pour ajouter des règles d’authentification qui seront inscrites sur la carte à puce.
+
+   <Image src='/img/integration/genetec/aoc-enroll-card3.png' width={900} alone />
+
+8. Cliquez sur le bouton **Write Smart Card**.
+
+:::info
+
+- Le titulaire de carte doit avoir une règle d’accès et des données biométriques (empreinte digitale ou visage) enrôlées avant qu’une **Access On Card** puisse être délivrée.
+
+- **Access On Card** ne permet pas de définir l’ID de carte manuellement.
+
+- Les sections **Fingerprint Template on Card** et **Face Template on Card** suivent la mise en page de la carte (**Template Count**, **Use Face Template**).
+
+:::

@@ -11,6 +11,7 @@ import glossary_ko from '@site/i18n/ko/glossary.json';
 import glossary_en from '@site/i18n/en/glossary.json';
 import glossary_es from '@site/i18n/es/glossary.json';
 import glossary_ja from '@site/i18n/ja/glossary.json';
+import glossary_fr from '@site/i18n/fr/glossary.json';
 import DimenW from '@site/static/img/common/ico-w.svg';
 import DimenH from '@site/static/img/common/ico-h.svg';
 import DimenD from '@site/static/img/common/ico-d.svg';
@@ -22,6 +23,7 @@ const glossaryMap = {
   en: glossary_en,
   es: glossary_es,
   ja: glossary_ja,
+  fr: glossary_fr,
 };
 
 // 어노테이션 렌더링 유틸

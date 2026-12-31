@@ -1,0 +1,150 @@
+---
+id: configuring-reports
+title: Créer et planifier des rapports
+description: Ce guide explique comment créer, filtrer et planifier des rapports d’utilisateurs, de journaux d’événements et de journaux d’audit via l’envoi automatique d’e-mails dans BioStar Air.
+keywords:
+  - Rapport
+  - BioStar Air
+---
+
+import ReportNotes from '../../common/_bsair-report-config-note.mdx';
+
+Les rapports dans BioStar Air peuvent être configurés depuis différentes pages selon le type de rapport. Cet article explique comment créer et planifier des rapports utilisateur, des rapports de journaux d’événements et des rapports de journaux d’audit.
+
+## Accéder à la configuration des rapports {/* #accessing-report-configuration */}
+
+Le chemin d’accès varie selon le type de rapport.
+
+* Rapport utilisateur : <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_submenu" product="air" />
+
+* Rapport des journaux d’événements : <Cmd sid="monitoring_menu" product="air" /> → <Cmd sid="event_logs_submenu" product="air" />
+
+* Rapport des journaux d’audit : <Cmd sid="monitoring_menu" product="air" /> → <Cmd sid="audit_logs_submenu" product="air" />
+
+Cliquez sur <IcAirReport width="20" height="20" title="Report" /> dans la barre d’outils en haut de la liste. La page des paramètres du rapport s’affiche.
+
+## Configurer les rapports utilisateur {/* #configuring-user-reports */}
+
+Configurez un rapport utilisateur pour afficher l’état actuel des utilisateurs enregistrés sur le site.
+
+1. Accédez à <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Dans la barre d’outils en haut de la liste des utilisateurs, cliquez sur <IcAirReport width="20" height="20" title="Report" />.
+
+3. Lorsque la fenêtre <Cmd sid="report_popup_title" product="air" /> s’affiche, saisissez un nom de rapport.
+
+   <Image src='/img/air/bsair-user-report-setting.png' />
+
+4. Sélectionnez les éléments à inclure dans le rapport pour chaque option de filtre.
+
+5. Cliquez sur <Cmd sid="report_form_text_add" product="air" /> pour enregistrer le rapport.
+
+6. Un <Cmd sid="report_form_text_title" product="air" /> est créé en bas, et un lien de téléchargement est envoyé à l’adresse e-mail de l’administrateur.
+
+<Image src='/img/air/bsair-user-report-setting-list.png' />
+
+:::info
+
+<ReportNotes />
+
+* Pour plus d’informations sur la gestion des utilisateurs, reportez-vous à <DocLink docId='platform/biostar_air/managing-users' />.
+
+:::
+
+## Configurer les rapports du journal des événements {/* #configuring-event-log-reports */}
+
+Configurez un rapport sur les journaux d’événements générés sur le site.
+
+1. Accédez à <Cmd sid="monitoring_menu" product="air" /> → <Cmd sid="event_logs_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Dans la barre d’outils en haut de la liste des journaux, cliquez sur <IcAirReport width="20" height="20" title="Report" />.
+
+3. Lorsque la fenêtre <Cmd sid="report_popup_title" product="air" /> s’affiche, saisissez un nom de rapport.
+
+   <Image src='/img/air/bsair-report-eventlog-report-setting.png' />
+
+4. Sélectionnez les éléments à inclure dans le rapport pour chaque option de filtre.
+
+5. Cliquez sur <Cmd sid="report_form_text_add" product="air" /> pour enregistrer le rapport.
+
+6. Un <Cmd sid="report_form_text_title" product="air" /> est créé en bas, et un lien de téléchargement est envoyé à l’adresse e-mail de l’administrateur.
+
+<Image src='/img/air/bsair-report-eventlog-report-setting-result.png' />
+
+:::info
+
+<ReportNotes />
+
+* Pour plus d’informations sur les journaux d’événements, reportez-vous à <DocLink docId='platform/biostar_air/monitoring-event-logs' />.
+
+:::
+
+## Configurer les rapports du journal d’audit {/* #configuring-audit-log-reports */}
+
+Configurez un rapport des journaux d’audit sur les modifications effectuées par les administrateurs.
+
+1. Accédez à <Cmd sid="monitoring_menu" product="air" /> → <Cmd sid="audit_logs_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Dans la barre d’outils en haut de la liste des journaux, cliquez sur <IcAirReport width="20" height="20" title="Report" />.
+
+3. Lorsque la fenêtre <Cmd sid="report_popup_title" product="air" /> s’affiche, saisissez un nom de rapport.
+
+   <Image src='/img/air/bsair-report-audit-trail-report-setting.png' />
+
+4. Sélectionnez les éléments à inclure dans le rapport pour chaque option de filtre.
+
+5. Cliquez sur <Cmd sid="report_form_text_add" product="air" /> pour enregistrer le rapport.
+
+6. Un <Cmd sid="report_form_text_title" product="air" /> est créé en bas, et un lien de téléchargement est envoyé à l’adresse e-mail de l’administrateur.
+
+<Image src='/img/air/bsair-report-audit-trail-report-setting-result.png' />
+
+:::info
+
+<ReportNotes />
+
+* Pour plus d’informations sur les journaux d’audit, reportez-vous à <DocLink docId='platform/biostar_air/monitoring-audit-logs' />.
+
+:::
+
+## Planifier les rapports {/* #scheduling-reports */}
+
+Générez automatiquement des rapports à des intervalles définis et envoyez-les aux administrateurs.
+
+1. Accédez à <Cmd sid="settings_menu" product="air" /> → <Cmd sid="alerts.alert_sub_menu_title" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur <Cmd sid="alerts.add_alert_btn" product="air" /> en haut à droite de l’écran.
+
+3. Lorsque le panneau <Cmd sid="alerts.add_alert_btn" product="air" /> s’affiche, sélectionnez l’onglet <Cmd sid="alerts.report_type" product="air" />.
+
+   <Image src='/img/air/bsair-settings-alert-add-report.png' />
+
+4. Dans la section <Cmd sid="alerts.alert_condition" product="air" />, sélectionnez le type de rapport à générer dans la colonne <Cmd sid="name_column" product="air" />.
+
+5. Sélectionnez la planification du rapport dans <Cmd sid="schedules_label" product="air" />.
+
+   * Sélectionnez <Cmd sid="weekly_option" product="air" /> ou <Cmd sid="monthly_option" product="air" />.
+
+   * Sélectionnez la date précise à laquelle envoyer le rapport.
+
+   * Tous les rapports sont envoyés à minuit le jour sélectionné.
+
+6. Sélectionnez les destinataires dans <Cmd sid="alerts.alert_target" product="air" />.
+
+   * Tous les administrateurs d’un niveau donné
+
+   * Administrateur individuel
+
+7. Choisissez le mode d’envoi dans <Cmd sid="alerts.alert_send_by" product="air" />.
+
+   * Les rapports ne peuvent être envoyés que par e-mail.
+
+   * Ils ne sont pas envoyés par SMS ni par notification push de l’application.
+
+8. Après avoir configuré chaque élément, cliquez sur <Cmd sid="save_btn" product="air" /> pour enregistrer.
+
+:::info
+
+Pour plus d’informations sur la planification de la génération des rapports, reportez-vous à <DocLink docId='platform/biostar_air/settings-alert-report#reportGeneration' />.
+
+:::

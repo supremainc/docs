@@ -1,0 +1,58 @@
+# Qu’est-ce qui change avec BioStar 2 ?
+
+## Aperçu comparatif des fonctionnalités : BioStar 2 vs BioStar 1
+
+BioStar 2 a été conçu avec des changements conceptuels fondamentaux afin de surmonter les limites structurelles de BioStar 1.x et de fournir des performances constantes. Il est donc important de connaître précisément les changements et les différences, et de concevoir un système capable d’exploiter pleinement chaque fonctionnalité.
+
+| Categorie | Sous-catégorie | Sujet | BioStar 1.x | BioStar 2.x |
+| --- | --- | --- | --- | --- |
+| <Cmd sid='common.device' product='2' /> | Connecter | Mode serveur/Direct | Pas de mise à jour automatique ni de reconnexion en mode Direct | Aucune différence fonctionnelle entre les modes Serveur et Direct |
+| ^ | Mode RS-485 | Mode maître/esclave | Appariement indépendant et gestion des données utilisateur | Mode « appareil factice » pour le mode esclave |
+| ^ | Entrée supervisée | Entrée supervisée DM-20 | - | Pris en charge avec le DM-20 |
+| <Cmd sid='common.user' product='2' /> | Identifiants | Nombre d’empreintes digitales et de cartes par utilisateur | Une seule carte et un nombre d’empreintes dépendant de l’appareil | Uniformisé |
+| ^ | Synchronisation automatique | Synchronisation automatique des données utilisateur | Gestion manuelle | Synchronisation automatique |
+| ^ | Administrateur | Administrateur/Opérateur | Administrateur et utilisateur de l’appareil | Droits d’administration de l’appareil à plusieurs niveaux |
+| <Cmd sid='setting.server.license.ac' product='2' /> | Groupe d'utilisateur | Niveau d'accès | Aucun niveau d’accès | Niveau d’accès et combinaisons supplémentaires |
+| **Zone** | \> | Zone globale et zone locale | Aucune différence | Utiliser le serveur comme maître |
+| <Cmd sid='common.server' product='2' /> | Mise à jour automatique | Mise à jour automatique du serveur | Gestion manuelle | Mise à jour et téléchargement automatiques |
+
+## Connexion de l’appareil - mode serveur/direct
+
+Avec BioStar 1.x, il existe des différences fonctionnelles selon le mode direct ou le mode serveur. Afin d’utiliser la mise à jour des journaux en temps réel et la reconnexion automatique des appareils, il est nécessaire d’utiliser le mode serveur, et non le mode direct. Ainsi, les nouveaux utilisateurs se trompent souvent sur le mode de connexion et risquent de commettre une erreur. Avec BioStar 2, il n’y a pas de différence fonctionnelle entre le mode serveur et le mode direct, seule la direction diffère. Les utilisateurs peuvent donc choisir une connexion d’appareil entre Appareil → Serveur et Serveur → Appareil. Ainsi, les utilisateurs peuvent laisser l’appareil rechercher un serveur et tenter de se connecter, ou rechercher l’appareil et établir la connexion depuis le serveur. Le mode par défaut est Serveur → Appareil.
+
+<Image src='/img/how-to/direction.png' width='800' className='none' alone />
+
+:::info
+
+Afin d’empêcher toute tentative de modification de l’adresse IP de l’appareil, il est nécessaire et recommandé d’utiliser le mode directionnel Appareil → Serveur. 
+
+:::
+
+## Appareil maître/esclave
+
+Avec BioStar 1.x, les appareils maîtres et esclaves contiennent des données utilisateur et prennent une décision d’authentification. Cette structure s’est avérée entraîner une mise à jour lente des données utilisateur et de faibles vitesses de transfert entre les appareils connectés via la communication série RS485. Par conséquent, les utilisateurs doivent souvent attendre longtemps pour transférer le grand nombre de données utilisateur vers tous les appareils connectés. Pour remédier à cet inconvénient et offrir des performances rapides et constantes, BioStar 2 est conçu pour utiliser les appareils esclaves uniquement comme lecteurs passifs : les appareils esclaves ne contiennent pas de données utilisateur et n’effectuent pas de comparaison, ils se contentent d’envoyer les informations d’identification saisies à l’appareil maître. Avec ce changement, un appareil maître peut prendre en charge jusqu’à 31 appareils esclaves et être utilisé avec jusqu’à huit lecteurs d’empreintes digitales.
+
+<Image src='/img/how-to/master.png' width='800' className='none' alone />
+
+## Groupe d’accès et niveau d’accès
+
+BioStar 2 prend en charge les « niveaux d'accès » pour faciliter la configuration de combinaisons sous forme de groupes porte + plage horaire. Avec cette couche, les utilisateurs peuvent être gérés plus simplement et affectés à des groupes d'accès, et un plus grand nombre de combinaisons peut être créé afin d'exploiter pleinement les capacités du système.
+
+Un utilisateur peut être affecté à 16 groupes d'accès au maximum, et la limitation du nombre de portes pour un groupe d'accès est levée grâce au niveau d'accès.
+
+<Image src='/img/how-to/ag_al_en_01.png' width='700' className='none' alone />
+
+| Categorie | BioStar 1.x | BioStar 2.x |
+| --- | --- | --- |
+| Nombre maximal de groupes d'accès par utilisateur | 4 | 16 |
+| Nombre maximal de groupes d'accès par appareil | 32 | 128 niveaux d'accès |
+
+:::info
+
+Avantage supplémentaire des groupes d'accès.
+
+* En associant un groupe d’utilisateurs à un groupe d’accès, le même groupe d’accès peut être attribué automatiquement aux nouveaux utilisateurs du groupe d’utilisateurs.
+
+* En créant un groupe d'accès dédié aux membres VIP ou à la direction, il est facile de définir ce groupe d'accès en tant que <Cmd sid='zone.apb.bypassGroup' product='2' /> pour des zones telles que l'APB et le verrouillage planifié. Ainsi, les membres du groupe d’accès peuvent entrer et sortir des portes sans limitation.
+
+:::

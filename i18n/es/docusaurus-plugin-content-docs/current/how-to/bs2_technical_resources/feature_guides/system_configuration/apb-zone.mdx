@@ -1,0 +1,91 @@
+# ¿Cómo configurar una zona Anti-Passback (APB)?
+
+## Configuración de una zona Anti-Passback local
+
+Para el anti-passback local, no necesitas una licencia de AC. Sigue los pasos a continuación para configurar un APB local.
+
+1. Agrega un dispositivo maestro a BioStar 2 en el menú <Cmd sid='common.gnb.device' product='2' />.
+
+2. Agrega un dispositivo esclavo al dispositivo maestro en el menú <Cmd sid='common.gnb.device' product='2' /> con una conexión RS485.
+
+   :::info
+
+   Consulta [Cómo agregar dispositivos](add-devices) para saber cómo agregar dispositivos maestros y esclavos. 
+
+   :::
+
+3. Haz clic en el menú <Cmd sid='common.gnb.door' product='2' />.
+
+4. Haga clic en <Cmd sid='button.func.addDoor' product='2' />.
+
+5. Selecciona tu <Cmd sid='door.entryDevice' product='2' />.
+
+6. Selecciona tu <Cmd sid='door.exitDevice' product='2' />.
+
+   :::info
+
+   La pestaña Anti-Passback aparecerá cuando agregues el dispositivo de salida.
+
+   :::
+
+7. Configura <Cmd sid='common.doorRelay' product='2' />, <Cmd sid='door.exitButton' product='2' />, <Cmd sid='door.doorSensor' product='2' /> según sea necesario.
+
+8. En la pestaña <Cmd sid='door.antiPassBack' product='2' />, selecciona el tipo **Hard**.
+
+   :::info
+
+   Soft Anti-Passback registra los eventos, pero permite el acceso del usuario ante una infracción de anti-passback.
+
+   Hard Anti-Passback registra los eventos y no permite el acceso del usuario ante una infracción de anti-passback.
+
+   :::
+
+9. En <Cmd sid='door.resetTime' product='2' />, establece el tiempo tras el cual se restablecerá la infracción de anti-passback (después de \# minutos).
+
+10. Haga clic en <Cmd sid='button.apply' product='2' /> para aplicar los ajustes.
+
+    <Image src='/img/how-to/2xsc_local_anti_passback_zone_001.png' width='1000' alone />
+
+## Configuración de la zona Anti-Passback
+
+Antes de comenzar, verifica el estado de activación de tu licencia. Si está activada una edición estándar, se puede ver la pestaña **Zone** en los botones del menú izquierdo, como se muestra a continuación.
+
+<Image src='/img/how-to/65.png' width='800' alone />
+
+1. Haz clic en **ADD ZONE**, selecciona <Cmd sid='zone.antiPassback' product='2' /> y haz clic en <Cmd sid='button.apply' product='2' />.
+
+   <Image src='/img/how-to/66.png' width='700' alone />
+
+2. Ingresa el nombre de la zona APB y realiza la configuración según sea necesario. Si quieres bloquear a los usuarios que infrinjan la regla de APB, configura el tipo como <Cmd sid='door.apbType.hard' product='2' /> y verifica que <Cmd sid='door.resetTime' product='2' /> no sea menor que la duración esperada del tiempo de bloqueo. Y configura <Cmd sid='zone.entryDevices' product='2' /> y <Cmd sid='zone.exitDevices' product='2' />.
+
+   <Image src='/img/how-to/sc_zone_apb.png' width='900' alone />
+
+   :::info
+
+   * Para una zona basada en Ethernet, selecciona <Cmd sid='zone.globalZone.global' product='2' /> para <Cmd sid='zone.globalZone' product='2' />. El servidor será el dispositivo maestro que tomará las decisiones de anti-passback. 
+
+   * Al elegir el modo <Cmd sid='zone.globalZone.global' product='2' /> tienes la opción de seleccionar una acción ante fallas de red.
+
+     * Si el dispositivo no puede comunicarse con el servidor, funcionará según la acción que hayas configurado.
+
+     * Consulta el manual del administrador (menú de ayuda) para obtener más detalles.
+
+   :::
+
+3. Configura una acción, si es necesario, para activar una alarma sonora mediante el relé del dispositivo.
+
+   <Image src='/img/how-to/68.png' width='500' alone />
+
+4. Define el grupo de omisión de APB que podrá ingresar por las puertas de la zona APB independientemente de la regla de APB. Se recomienda usarlo para los usuarios administradores, para facilitar correcciones y revisiones en sitio.
+
+   <Image src='/img/how-to/69.png' width='600' alone />
+
+5. Después de terminar la configuración, prueba el APB y revisa la alerta y el estado de la zona en el monitoreo.
+
+   <Image src='/img/how-to/70.png' width='800' alone />
+
+## Demostración en video
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/apb.mp4" type="video/mp4" />
+</video>

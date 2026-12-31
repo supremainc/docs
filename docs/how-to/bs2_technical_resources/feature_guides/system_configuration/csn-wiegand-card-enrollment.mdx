@@ -1,0 +1,115 @@
+# CSN 카드와 Wiegand 카드 등록하기
+
+BioStar 2에서 슈프리마 장치나 USB 리더(DE-620)를 사용해 사용자에게 카드를 쉽게 등록할 수 있습니다.
+
+장치 모델에 따라 Wiegand 카드나 CSN 카드를 지원할 수 있습니다.
+
+장치 모델별 지원 카드 종류는 다음 문서를 참고하세요: [Supported Card and Card Formats based on Model Type](http://support.supremainc.com/solution/articles/24000006349--biostar-2-supported-card-and-card-formats-based-on-model-type)
+
+:::info
+
+DE-620은 BioStar 2 v2.4.0 이상에서 지원됩니다. 
+
+:::
+
+## CSN 카드 등록하기
+
+1. BioStar 2의 <Cmd sid='common.gnb.device' product='2' /> 메뉴를 클릭하세요.
+
+1. 장치를 선택하세요.
+
+1. <Cmd sid='common.authentication' product='2' /> 탭의 <Cmd sid='device.cardFormat.csn' product='2' />에서 <Cmd sid='device.info.formatType' product='2' />를 <Cmd sid='device.card.wiegand.out.normal' product='2' />으로 설정하세요.
+
+   <Image src='/img/how-to/2x_sc_csn_wiegand_card_enroll_001.png' width='800' alone />
+
+1. <Cmd sid='button.apply' product='2' />을 클릭하세요.
+
+1. BioStar 2의 <Cmd sid='common.gnb.user' product='2' /> 메뉴를 클릭하세요.
+
+1. <Cmd sid='button.func.addUser' product='2' />를 클릭하세요.
+
+1. 기본 사용자 정보를 입력하세요. (예: <Cmd sid='common.name' product='2' />, <Cmd sid='user.authMode.id' product='2' /> 등)
+
+1. <Cmd sid='button.addCard' product='2' />를 클릭하세요.
+
+1. <Cmd sid='user.cardType' product='2' />를 <Cmd sid='user.cardEnrol.cardTypeCSN' product='2' />으로 설정하세요.
+
+   <Image src='/img/how-to/2x_sc_csn_wiegand_card_enroll_002.png' width='600' alone />
+
+1. <Cmd sid='common.registrationOption' product='2' />으로 <Cmd sid='common.registerByCardReader' product='2' />을 선택하세요.
+
+   :::note
+
+   **기타 등록 옵션:**
+
+   * <Cmd sid='common.assignCard' product='2' />: 이전에 등록했다가 사용자에게서 삭제된 카드를 다시 사용할 수 있습니다.
+
+      할당되지 않은 카드 목록은 <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.card' product='2' /> → <Cmd sid='setting.card.unassignedCard' product='2' /> 목록에서 확인할 수 있습니다.
+
+   * <Cmd sid='common.enterManually' product='2' />: 카드 ID를 직접 입력할 수 있습니다.
+
+   :::
+
+1. <Cmd sid='common.readCard' product='2' />를 클릭하세요.
+
+1. 원하는 장치에 카드를 스캔하세요.
+
+1. 카드를 정상적으로 읽으면 <Cmd sid='button.enroll' product='2' />을 클릭하세요. 
+
+   :::info
+
+   이전에 다른 사용자에게 등록했다가 삭제한 카드이면 오류 메시지가 나타납니다.
+
+   <Image src='/img/how-to/2x_sc_csn_wiegand_card_enroll_003.png' width='300' alone />
+
+   이때는 <Cmd sid='common.registrationOption' product='2' />으로 <Cmd sid='common.assignCard' product='2' />을 사용해 CSN 카드를 검색하고 등록해야 합니다.
+
+   :::
+
+14. <Cmd sid='button.apply' product='2' />을 클릭하세요.
+
+## Wiegand 카드 등록하기
+
+1. <Cmd sid='common.gnb.device' product='2' /> 메뉴를 클릭하세요.
+
+1. 장치를 선택하세요.
+
+1. <Cmd sid='common.authentication' product='2' /> 탭의 <Cmd sid='device.cardFormat.wiegand' product='2' />에서 원하는 <Cmd sid='device.cardFormat.wiegand' product='2' />을 설정하세요.
+
+   <Image src='/img/how-to/2x_sc_csn_wiegand_card_enroll_004.png' width='700' alone />
+
+   :::info
+
+   * 여러 형식을 선택해 여러 Wiegand 형식을 읽도록 설정할 수 있습니다. 
+
+   * 기본 형식 목록에 없는 사용자 지정 Wiegand 형식을 사용한다면 <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.cardFormat' product='2' /> → <Cmd sid='common.wiegand' product='2' />에서 형식을 설정할 수 있습니다.
+
+   :::
+
+1. <Cmd sid='button.apply' product='2' />을 클릭하세요.
+
+1. BioStar 2의 <Cmd sid='common.gnb.user' product='2' /> 메뉴를 클릭하세요.
+
+1. <Cmd sid='button.func.addUser' product='2' />를 클릭하세요.
+
+1. <Cmd sid='common.name' product='2' />, <Cmd sid='user.authMode.id' product='2' /> 등 기본 사용자 정보를 입력하세요
+
+1. <Cmd sid='button.addCard' product='2' />를 클릭하세요.
+
+1. <Cmd sid='user.cardType' product='2' />를 <Cmd sid='common.wiegand' product='2' />로 설정하세요.
+
+   <Image src='/img/how-to/2x_sc_csn_wiegand_card_enroll_005.png' width='600' alone />
+
+1. <Cmd sid='user.cardEnrol.cardFormat' product='2' />을 선택하세요.
+
+1. <Cmd sid='common.registrationOption' product='2' />을 <Cmd sid='common.registerByCardReader' product='2' />으로 선택하세요.
+
+1. <Cmd sid='common.device' product='2' />를 선택하세요.
+
+1. <Cmd sid='common.readCard' product='2' />를 클릭하세요.
+
+1. 장치에 카드를 스캔하세요.
+
+1. <Cmd sid='button.enroll' product='2' />을 클릭하세요.
+
+1. <Cmd sid='button.apply' product='2' />을 클릭하세요.

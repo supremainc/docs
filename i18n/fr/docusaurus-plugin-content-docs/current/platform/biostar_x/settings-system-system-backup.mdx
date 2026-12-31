@@ -1,0 +1,92 @@
+---
+id: settings-system-system-backup
+title: Sauvegarder le système
+description: Avec le menu Sauvegarde du système, vous pouvez sauvegarder des informations clés telles que la base de données BioStar X, divers paramètres et des clés.
+keywords:
+  - Sauvegarde système
+  - sauvegarde
+  - Sauvegarde automatique
+  - Sauvegarde manuelle
+  - Protection des données
+  - Restauration
+---
+
+Vous pouvez sauvegarder des informations clés telles que la base de données **BioStar X**, divers paramètres et des clés. Les fichiers de sauvegarde incluent également des valeurs définies par l’utilisateur, telles que la clé de chiffrement (enc key) et le chemin du journal d’images. Utilisez la fonctionnalité <Cmd sid="common.backup" product='2' /> pour prévenir la perte de données sur le serveur ou lors du déplacement du système vers un nouveau PC.
+
+Les méthodes de sauvegarde prises en charge sont les suivantes.
+
+* **Sauvegarde manuelle** : Vous créez un fichier de sauvegarde manuellement.
+
+* **Sauvegarde automatique** : Le système crée automatiquement des fichiers de sauvegarde à intervalles définis.
+
+:::info
+
+* Si vous restaurez **BioStar X** sur un nouveau PC à l’aide d’un fichier de sauvegarde **BioStar X** créé sur le PC précédent, vous devez faire réémettre la licence.
+
+* Si la base de données SQL Server et **BioStar X** sont installés sur des serveurs différents, vous ne pouvez pas utiliser la sauvegarde et la restauration du système de **BioStar X**.
+
+* Pour plus d’informations sur la restauration du système, voir <DocLink docId='platform/biostar_x/settings-system-system-restore' />.
+
+:::
+
+## Sauvegarde manuelle
+
+Vous pouvez créer un fichier de sauvegarde manuellement.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.system.root' /> → <Cmd sid="common.backup" product='2' />.
+
+3. Dans la section <Cmd sid='common.backup.general' product='2' />, définissez le chemin d’enregistrement des fichiers de sauvegarde et le nombre maximal de fichiers de sauvegarde.
+
+   <Image src='/img/biostarx-settings-system-system-backup-general.png' className='none' />
+
+   * <Cmd sid='backup.filePath' product='2' /> : Saisissez le chemin d’enregistrement des fichiers de sauvegarde. Saisissez un chemin de répertoire qui existe déjà.
+
+   * <Cmd sid='backup.numberFileToKeep' product='2' /> : Définissez le nombre maximal de fichiers de sauvegarde.
+
+4. Pour créer un fichier de sauvegarde, cliquez sur <Cmd sid="backup.backupNow" product='2' />.
+
+5. Lorsqu’un message d’avertissement s’affiche, vérifiez-le puis cliquez sur <Cmd sid='button.continue' product='2' />.
+
+Les fichiers de sauvegarde sont enregistrés au format *zip* à l’emplacement indiqué dans l’option <Cmd sid='backup.filePath' product='2' />. Le nom de fichier est généré au format `BioStar_X_Backup_YYYYMMDD_HHMMSS.zip`. Ici, `YYYYMMDD` représente la date de sauvegarde et `HHMMSS` représente l’heure de sauvegarde.
+
+:::info
+
+* Si le nombre de sauvegardes dépasse le maximum, le système supprime automatiquement d’abord les fichiers de sauvegarde les plus anciens.
+
+* Saisissez un nombre compris entre 1 et 100 dans <Cmd sid="backup.numberFileToKeep" product='2' />.
+
+:::
+
+## Configurer les sauvegardes automatiques
+
+Si vous configurez les sauvegardes automatiques, le système crée des fichiers de sauvegarde à des intervalles définis.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.system.root' /> → <Cmd sid="common.backup" product='2' />.
+
+3. Dans la section <Cmd sid='common.backup.autoBackup' product='2' />, sélectionnez l’option <Cmd sid='common.backup.frequency' product='2' />.
+
+   <Image src='/img/biostarx-settings-system-system-backup-automatic.png' className='none' />
+
+   * <Cmd sid="backup.daily" product='2' /> : effectue automatiquement une sauvegarde chaque jour. Dans l’option <Cmd sid='backup.time' product='2' />, définissez l’heure de la sauvegarde.
+
+   * <Cmd sid="backup.weekly" product='2' /> : effectue automatiquement une sauvegarde chaque semaine. Définissez le jour de la sauvegarde automatique dans l’option <Cmd sid='backup.day' product='2' />, puis l’heure de la sauvegarde dans l’option <Cmd sid='backup.time' product='2' />.
+
+   * <Cmd sid="backup.monthly" product='2' /> : effectue automatiquement une sauvegarde chaque mois. Dans l’option <Cmd sid='backup.date' product='2' />, définissez la date de la sauvegarde automatique, puis dans l’option <Cmd sid='backup.time' product='2' />, définissez l’heure de la sauvegarde.
+
+4. Pour enregistrer les paramètres, cliquez sur <Cmd sid="button.apply" product='2' />.
+
+Après avoir configuré les sauvegardes automatiques, les sauvegardes s’effectuent à des intervalles définis. En cas d’échec d’une sauvegarde automatique, l’échec est enregistré dans le journal des événements et la piste d’audit, et les fichiers journaux fournissent des détails sur la cause de l’échec.
+
+Les fichiers de sauvegarde sont enregistrés sous forme de fichiers *zip* dans le chemin indiqué par l’option <Cmd sid='backup.filePath' product='2' /> de la section <Cmd sid='common.backup.general' product='2' />. Le nom de fichier est généré au format `BioStar_X_Backup_YYYYMMDD_HHMMSS.zip`. Ici, `YYYYMMDD` représente la date de sauvegarde et `HHMMSS` représente l’heure de sauvegarde.
+
+:::info
+
+* Si vous définissez la fréquence des sauvegardes automatiques sur <Cmd sid="backup.monthly" product='2' /> et définissez la date sur 29, 30 ou 31, les sauvegardes automatiques ne s’exécutent pas pendant les mois ne comportant pas cette date.
+
+* L’heure est basée sur le fuseau horaire standard que vous avez défini dans <Cmd sid='setting.menu.preferences.root' />. Pour plus d’informations sur les paramètres de fuseau horaire, voir <DocLink docId='platform/biostar_x/settings-preferences#language-timezone' />.
+
+:::

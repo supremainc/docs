@@ -1,0 +1,29 @@
+<Include pages='master-admin'>
+
+## Informations supplémentaires
+
+</Include>
+
+<Xclude pages='master-admin'>
+
+### Informations supplémentaires
+
+</Xclude>
+
+* **Lors de l’enrôlement d’un PIN via le logiciel BioStar**
+
+  Les produits Global (non CE) qui ne prennent pas en charge l’administrateur principal peuvent enrôler un PIN d’au moins 4 chiffres directement sur l’appareil. Cependant, lors de l’enrôlement des utilisateurs via BioStar X (ou BioStar 2), les versions suivantes exigent un PIN d’au moins 8 chiffres.
+
+  * BioStar 2 v2.9.11 ou ultérieure
+
+  * BioStar X v1.0.0 à v1.0.2
+
+  Les utilisateurs enrôlés avec un PIN à 4 chiffres dans les versions ci-dessus ne peuvent pas être désignés comme administrateurs de l’appareil.
+
+* **Changement manuel de la clé de hachage de l’appareil**
+
+  Lors du changement manuel de la clé de hachage de l’appareil, un message d’avertissement indiquera que les codes PIN du Master Admin seront supprimés. Veuillez confirmer le message avant de poursuivre.
+
+* **Restriction de transmission d’images biométriques via RS-485**
+
+  Les images des identifiants biométriques ne sont pas transmises via la communication RS-485 ; par conséquent, des images de substitution s’affichent lors de la consultation du visage du Master Admin enregistré sur les appareils esclaves.

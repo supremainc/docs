@@ -1,0 +1,33 @@
+# Cómo configurar el ID de autenticación SIP
+
+Antes de BioStar 2.6, solo se podían configurar <Cmd sid='device.intercom.account' product='2' /> y <Cmd sid='device.intercom.extension' product='2' /> con números para la función de intercomunicación.
+
+<Image src='/img/how-to/2x_sc_sip_auth_id_01.png' width='800' alone />
+
+En BioStar 2.6 y versiones posteriores, puede configurar <Cmd sid='device.intercom.account' product='2' /> y <Cmd sid='device.intercom.extension' product='2' /> con una combinación de letras, números y caracteres especiales de hasta 32 caracteres.
+
+Necesitará un servidor SIP para usar la función de intercomunicación de A2 y FaceStation 2.
+
+Si desea configurar un servidor SIP, consulte el artículo: [Servidor VoIP basado en SIP para BioStation A2 y FaceStation 2](sip-voip-server)
+
+## Configuración de la intercomunicación con ID de autenticación
+
+1. Inicie sesión en BioStar 2 con una cuenta de administrador con privilegios de configuración de <Cmd sid='common.gnb.device' product='2' />.
+
+2. Haga clic en su dispositivo para abrir la página de configuración del dispositivo.
+
+3. Abra <Cmd sid='device.info.advanced' product='2' /> → <Cmd sid='device.intercom.title' product='2' />.
+
+4. Marque <Cmd sid='common.use' product='2' />.
+
+5. Configure todos los campos según sea necesario.
+
+<Image src='/img/how-to/2x_sc_sip_auth_id_02.png' width='700' alone />
+
+:::info
+
+* **Open Door Button (DTMF)** es el botón que abrirá la puerta en su cliente SIP.
+
+* <Cmd sid='device.intercom.port' product='2' /> debe configurarse en **5060**.
+
+:::

@@ -1,0 +1,79 @@
+# Modos de conexión en BioStar 2
+
+El concepto de conexión de dispositivos es diferente en BioStar 2 en comparación con el modo servidor y el modo directo de BioStar 1.
+
+1. La carga de registros es automática independientemente del tipo de conexión si configura <Cmd sid='setting.server.logUploadType' product='2' /> en automático en <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />.
+
+   <Image src='/img/how-to/2x_connection_mode_001.png' width='1000' alone />
+
+2. La conexión del dispositivo es automática si el dispositivo se desconecta, independientemente del tipo de conexión.
+
+3. El tipo de conexión no se denomina modo directo ni modo servidor.
+
+   * Puede ser <Cmd sid='common.server' product='2' /> → Conexión del dispositivo (predeterminada) o Dispositivo → <Cmd sid='common.server' product='2' />.
+
+   * Use <Cmd sid='common.device' product='2' /> → Server mode si los dispositivos se desconectan con frecuencia en el modo de conexión predeterminado.
+
+## Configurar la conexión de dispositivo a servidor
+
+1. Seleccione su dispositivo en el árbol de dispositivos en el menú <Cmd sid='common.gnb.device' product='2' />.
+
+   <Image src='/img/how-to/2x_connection_mode_003.png' width='300' alone />
+
+2. En la pestaña <Cmd sid='device.info.network' product='2' /> → <Cmd sid='settings.deviceConnectionManager.followerSelectLabel' product='2' />, marque <Cmd sid='common.device' product='2' /> → **Server Connection**.
+
+3. **Ingrese su IP** y <Cmd sid='device.info.serverPort' product='2' />.
+
+   <Image src='/img/how-to/2x_connection_mode_004.png' width='1000' alone />
+
+4. Haz clic en <Cmd sid='button.apply' product='2' />.
+
+5. Elimine el dispositivo del árbol de dispositivos.
+
+6. El dispositivo aparecerá como <Cmd sid='menu.device.waitingDevice' product='2' />.
+
+7. Haga clic con el botón derecho y luego haga clic en <Cmd sid='device.menu.addWaitingDevice' product='2' />.
+
+   <Image src='/img/how-to/2x_connection_mode_005.png' width='400' alone />
+
+## Solución de problemas de cambio de conexión
+
+Si un dispositivo no aparece en el árbol de dispositivos o en Waiting Device después de cambiarlo a modo servidor, intente el siguiente método:
+
+1. Elimine el dispositivo si aparece desconectado en modo directo.
+
+2. Actualice su navegador presionando <Kbd>F5</Kbd>.
+
+3. Si el dispositivo no aparece después de actualizar, verifique si puede hacer ping al dispositivo.
+
+   <Image src='/img/how-to/2x_connection_mode_006.jpg' width='500' alone />
+
+4. Si el ping falla, significa que su dispositivo no tiene conexión de red. Verifique su conexión de red.
+
+5. Verifique que haya configurado el puerto del servidor correcto. Puede encontrarlo en <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />.
+
+   :::info
+
+   El puerto del servidor predeterminado es 51212.
+
+   :::
+
+   <Image src='/img/how-to/2x_connection_mode_007.png' width='700' alone />
+
+6. Si el dispositivo muestra un LED azul/amarillo, significa que no ha recibido una dirección IP. Verifique su servidor DHCP.
+
+   <Image src='/img/how-to/1x_connection_mode_008..png' width='300' alone />
+
+7. Si el dispositivo no aparece incluso después de poder hacer ping al dispositivo, intente restablecerlo a los valores de fábrica o restablecer la configuración de red.
+
+   Las instrucciones para cada dispositivo están en el manual del dispositivo.
+
+   * [Descargar manuales de dispositivos de BioStar 2](https://download.supremainc.com/) 
+
+   :::info
+
+   * Si tiene BioStar 1.91\~ y el servidor BioStar 2 ejecutándose al mismo tiempo, el dispositivo se conectará a BioStar 1 en modo servidor.
+
+   * Apague su servidor BioStar 1.91\~.
+
+   :::

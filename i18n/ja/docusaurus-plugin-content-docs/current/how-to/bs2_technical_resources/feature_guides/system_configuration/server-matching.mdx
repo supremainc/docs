@@ -1,0 +1,53 @@
+# サーバーマッチングの使用方法
+
+BioStar 2では、10台を超えるデバイスがそれぞれ異なる設定と仕様を持つことがあります。
+
+ユーザーは、各デバイスの総ユーザー数を把握する際に困難や混乱を感じる可能性があり、各デバイスに許容される最大テンプレート数を超えてしまうこともあります。また、一部のユーザーは指紋テンプレートをデバイスに保存することをセキュリティ上の問題と捉える場合があります。
+
+サーバーマッチングモードを使用すると、上記のような問題を解決できます。
+
+サーバーマッチング方式では、デバイスでスキャンした指紋をサーバーデータベースに保存された指紋テンプレートと比較します。
+
+サーバーマッチング方式を使用するには、BioStar 2 AC Advanced以上のライセンスを有効化する必要があります。
+
+[BioStar 2 ライセンスの有効化方法](license-activation)
+
+まずサーバー（BioStar 2サーバー）でサーバーマッチングを有効化し、使用するデバイスでもサーバーマッチングを有効化する必要があります。
+
+## サーバーでサーバーマッチングを有効化
+
+1. <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' /> → <Cmd sid='common.serverMatching' product='2' />に移動してください。
+
+   <Image src='/img/how-to/server_matching_001.png' width='1000' alone />
+
+2. <Cmd sid='device.info.useServerMatching' product='2' /> オプションを有効にしてください。
+
+   <Image src='/img/how-to/activate_server_matching.jpg' width='1000' alone />
+
+3. <Cmd sid='button.apply' product='2' /> ボタンをクリックします。
+
+## デバイスでサーバーマッチングを有効化
+
+1. <Cmd sid='common.device' product='2' /> → サーバーマッチングモードで使用するデバイスをクリック → <Cmd sid='common.authentication' product='2' />に移動してください。
+
+   <Image src='/img/how-to/server_matching_003.png' width='600' alone />
+
+2. <Cmd sid='common.serverMatching' product='2' /> オプションを有効にしてください。
+
+   <Image src='/img/how-to/server_matching_004.png' width='500' alone />
+
+これで、デバイスにユーザー情報がなくても指紋を照合できます。
+
+**BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.server' product='2' /> → **ユーザー/デバイス管理** → <Cmd sid='audit.setting.server.user_sync_method' product='2' />で自動同期が有効になっているか確認してください。有効になっている場合は、このモードを無効にしてください。このモードがオンになっていると、新規登録したユーザー情報がデバイスへ自動送信され、サーバーマッチングモードが解除されるためです。
+
+<Image src='/img/how-to/server_matching_005.png' width='400' alone />
+
+## デバイスのユーザー削除方法
+
+1. <Cmd sid='common.device' product='2' /> → ユーザー情報を削除するデバイスのチェックボックスを選択 → <Cmd sid='button.manageUsersInDevice' product='2' />に移動してください。
+
+   <Image src='/img/how-to/server_matching_006.png' width='500' alone />
+
+2. 削除するユーザーを選択し、<Cmd sid='button.delete' product='2' /> ボタンをクリックしてください。
+
+   <Image src='/img/how-to/server_matching_007.png' width='700' alone />

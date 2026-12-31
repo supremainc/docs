@@ -1,0 +1,77 @@
+---
+id: check-resolve-alerts
+title: Vérifier et résoudre les alertes
+description: Ce guide explique comment vérifier et résoudre les alertes de BioStar X dans l’application mobile.
+keywords:
+  - Vérifier une alerte
+  - Résoudre une alerte
+---
+
+Dans l’application mobile, vérifiez les alertes de BioStar X et résolvez-les si nécessaire. Lorsqu’un événement d’alerte se produit, comme une ouverture forcée de porte, vérifiez l’alerte dans l’application et consignez l’action effectuée.
+
+<Image src='/img/mobile/bsx-mobile-app-alert.png' width='500px' className='none' alone />
+
+:::info
+
+* Pour plus d’informations sur la vérification et la résolution des alertes dans BioStar X, voir <DocLink docId='platform/biostar_x/monitoring-event#acknowledge-alarm-and-record-action' />.
+
+* La date et l’heure affichées dans la liste des alertes suivent les paramètres d’heure du serveur BioStar X. Pour plus d’informations sur les paramètres du format d’affichage de la date et de l’heure dans BioStar X, consultez <DocLink docId='platform/biostar_x/settings-preferences' />.
+
+:::
+
+## Liste des alertes
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-alert-list.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+Touchez <Cmd>ALERT</Cmd> sur l’écran d’accueil de l’application. Affichez <Cmd>Alert List</Cmd>. 
+
+Dans la liste des alertes, consultez les événements d’alerte, tels que les ouvertures forcées de porte, par ordre chronologique inverse. Lorsqu’un nouvel événement d’alerte se produit, il est ajouté à la liste en temps réel.
+
+:::info
+
+Vous pouvez également ouvrir l’écran des alertes en touchant le menu latéral (<IcHamberg title='Hamburger icon' width={20} height={20} />) → <Cmd>Alert</Cmd>.
+
+:::
+
+</Column>
+</Columns>
+
+<Columns className='mt--50'>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-alert-detail.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+### Afficher les détails de l’alerte
+
+Dans la liste des alertes, touchez une alerte spécifique pour afficher ses détails. Les détails de l’alerte affichent le type d’événement, l’utilisateur, l’heure de survenue ainsi que la porte/l’appareil.
+
+* Pour consigner l’action effectuée après avoir vérifié une alerte, saisissez les informations dans le champ <Cmd>Comment (optional)</Cmd>. Les informations saisies sont enregistrées sur le serveur BioStar X et apparaissent dans les détails de l’événement d’alerte.
+
+* Pour saisir l’action effectuée et résoudre l’alerte, touchez <Cmd>ACKNOWLEDGE</Cmd>. L’alerte est résolue et l’événement disparaît de <Cmd>Alert List</Cmd>.
+
+</Column>
+</Columns>
+
+## Historique des alertes
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-alert-history.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+Dans l’historique des alertes, vous pouvez consulter les événements d’alerte acquittés. Consultez des informations telles que le type de chaque événement, l’heure de survenue, la porte/l’appareil et l’utilisateur. Les événements d’alerte acquittés indiquent également qui les a acquittés et à quel moment.
+
+</Column>
+</Columns>

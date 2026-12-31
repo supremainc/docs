@@ -1,0 +1,128 @@
+---
+id: control-zone
+title: Contrôler le contrôle d’accès avancé
+description: Gérez le contrôle d’accès avancé et affichez des informations détaillées.
+keywords:
+  - Surveillance
+  - Contrôle d’accès avancé
+---
+
+Découvrez comment contrôler les portes ou les appareils configurés pour le contrôle d’accès avancé. Ces fonctionnalités vous aident à réagir rapidement aux problèmes et à gérer efficacement.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.arena' />, ou sélectionnez <Cmd sid='shell.header.arena' /> dans la liste des raccourcis située dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur l’onglet <Cmd sid='arena.tree.door.title' /> dans la barre latérale gauche, puis cliquez sur <Cmd sid='arena.tree.door.allZones' />. 
+
+3. Sélectionnez une entrée de contrôle d’accès avancé, puis cliquez avec le bouton droit. Sélectionnez une fonctionnalité dans le menu contextuel.
+
+<Image src='/img/biostarx-monitoring-door-zone-popup.png' />
+
+:::info
+
+* Les fonctionnalités disponibles varient selon le type de contrôle d’accès avancé. Les types de contrôle d’accès avancé sont les suivants.
+
+  * **Anti-passage**
+
+  * Alarme Incendie
+
+  * Verrouillage/déverrouillage programmé
+
+  * Alarme Anti-Intrusion
+
+  * Interlock
+
+  * Muster
+
+  * Limite d'occupation
+
+  * Appel de Rappel
+
+* Pour plus d’informations sur chaque fonctionnalité de contrôle d’accès avancé, consultez <DocLink docId='platform/biostar_x/settings-advanced-ac' />.
+
+* Pour sélectionner et contrôler plusieurs paramètres de contrôle d’accès avancé à la fois, consultez <DocLink docId='platform/biostar_x/monitoring-batch-control' />.
+
+:::
+
+## Effacer l’APB {/* #apb-release */}
+
+Effacez l’alarme APB pour les portes ou les appareils configurés en **Anti-Passback**. Cliquez sur <Cmd sid='arena.tree.contextMenu.clearApb' /> dans le menu contextuel. Un message de confirmation s’affiche en haut de l’écran.
+
+:::info
+
+* La fonctionnalité <Cmd sid='arena.tree.contextMenu.clearApb' /> est disponible uniquement dans **Anti-Passback**.
+
+* Pour plus d’informations sur les paramètres **Anti-Passback**, consultez <DocLink docId='platform/biostar_x/settings-advanced-ac-apb' />.
+
+* Pour plus d’informations sur **Anti-Passback**, consultez <DocLink docId='reference/glossary#apb' />.
+
+:::
+
+## Effacer l’alarme {/* #alarm */}
+
+Effacez les alarmes déclenchées sur une porte ou un appareil. Cliquez sur <Cmd sid='arena.tree.contextMenu.clearAlarm' /> dans le menu contextuel. Un message de confirmation s’affiche en haut de l’écran.
+
+:::info
+
+<Cmd sid='arena.tree.contextMenu.clearAlarm' /> ne peut pas être utilisé dans la fonctionnalité de limite d’occupation.
+
+:::
+
+## Activer/désactiver {/* #zone-revitalizationdisabled */}
+
+Vous pouvez activer des fonctionnalités de contrôle d’accès avancé ou désactiver les fonctionnalités inutilisées. Le contrôle d’accès avancé désactivé apparaît grisé. Cliquez sur <Cmd sid='arena.tree.contextMenu.enable' /> ou <Cmd sid='arena.tree.contextMenu.disable' /> dans le menu contextuel.
+
+<Image src='/img/biostarx-monitoring-door-zone-disabled.png' />
+
+## Armer/désarmer {/* #security-zone-control */}
+
+Armez ou désarmez une porte ou un appareil. Cliquez sur <Cmd sid='arena.tree.contextMenu.arm' /> ou <Cmd sid='arena.tree.contextMenu.disarm' /> dans le menu contextuel.
+
+:::info
+
+* <Cmd sid='arena.tree.contextMenu.arm' /> ou <Cmd sid='arena.tree.contextMenu.disarm' /> ne peuvent être utilisés que pour le contrôle d’accès avancé défini sur « alarme d’intrusion ».
+
+* Pour plus d’informations sur les paramètres d’alarme d’intrusion, consultez <DocLink docId='platform/biostar_x/settings-advanced-ac-intrusion-alarm' />.
+
+:::
+
+## Afficher le rapport de Muster {/* #confirmation-of-muster-reports */}
+
+Pour afficher le rapport muster, cliquez sur <Cmd sid='arena.tree.contextMenu.musterReport' />. Lorsqu’une nouvelle fenêtre s’ouvre, la liste des utilisateurs et les appareils configurés pour le muster affichent les heures d’entrée, les heures de sortie et les dépassements de durée de présence.
+
+:::info
+
+* La fonctionnalité <Cmd sid='arena.tree.contextMenu.musterReport' /> est disponible uniquement en mode muster.
+
+* Pour plus d’informations sur la fonctionnalité muster, consultez <DocLink docId='platform/biostar_x/settings-advanced-ac-muster' />.
+
+:::
+
+## Surveiller les limites d’occupation {/* #monitoring-of-restrictions-on-the-number-of-people */}
+
+Vérifiez l’état des appareils configurés avec la fonctionnalité de limite d’occupation. Cliquez sur <Cmd sid='arena.tree.contextMenu.occupancyMonitoring' /> dans le menu contextuel. Lorsqu’une nouvelle fenêtre s’ouvre, accédez au menu <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.advancedAc.root' />. Vérifiez l’état dans la liste <Cmd sid='zone.occupancy.title' product='2' />.
+
+:::info
+
+* La fonctionnalité <Cmd sid='arena.tree.contextMenu.occupancyMonitoring' /> est disponible uniquement pour les entrées configurées avec la fonctionnalité de limite d’occupation.
+
+* Pour plus d’informations sur les paramètres de limite d’occupation, consultez <DocLink docId='platform/biostar_x/settings-advanced-ac-occupancy' />.
+
+:::
+
+## Afficher les détails {/* #detail-view */}
+
+Affichez des informations détaillées et l’historique des événements pour le contrôle d’accès avancé. Cliquez sur <Cmd sid='arena.tree.contextMenu.viewDetail' /> dans le menu contextuel. Les informations détaillées et l’historique des événements s’affichent dans le volet droit de l’écran.
+
+<Image src='/img/biostarx-monitoring-door-ac-details.png' />
+
+* **Commandes du contrôle d’accès avancé** : fournit des fonctionnalités de contrôle pour le contrôle d’accès avancé sélectionné.
+
+* **Informations détaillées** : affiche le nom et l’état de la fonctionnalité de contrôle d’accès avancé, ainsi que des informations sur l’appareil.
+
+* <Cmd sid='arena.recentEvent' /> : affiche une liste des événements récents survenus dans le contrôle d’accès avancé sélectionné.
+
+:::info
+
+Pour plus d’informations sur chaque élément de la section des détails du contrôle d’accès avancé, consultez <DocLink docId='platform/biostar_x/settings-advanced-ac' />.
+
+:::

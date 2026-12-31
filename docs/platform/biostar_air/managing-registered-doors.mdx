@@ -40,6 +40,16 @@ description: 등록된 출입문에 입출입 장치를 할당하고, 릴레이�
 
 * <Cmd sid='door_product_column6' product='air' />: 출입문과 연결된 카메라 정보가 표시됩니다. <Cmd sid='door_product_column6' product='air' /> 열은 <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> → <Cmd sid='site_setting_qr_reader_tab' product='air' />에서 <Cmd sid='site_setting_video_management' product='air' /> 기능을 활성화해야 표시됩니다.
 
+:::info
+
+출입문과 카메라를 연동하는 방법은 다음 문서를 참고하세요.
+
+* BioStar Air 장치를 게이트웨이로 사용하여 ONVIF 호환 IP 카메라를 연동할 수 있습니다. 자세한 내용은 <DocLink docId='platform/biostar_air/ip-camera-support-and-configuration' />를 참고하세요.
+
+* OpenEye Web Services (OWS)와 연동하여 출입 이벤트의 녹화 영상을 OpenEye에서 재생할 수 있습니다. 자세한 내용은 <DocLink docId='platform/biostar_air/openeye-vms-integration' />를 참고하세요.
+
+:::
+
 
 
 ### 추가 기능
@@ -112,29 +122,27 @@ BioStar Air 포털에서 새 출입문을 추가하려면 다음 단계를 따�
 
 **마스터/슬레이브 장치를 사용하는 출입문**
 
-* 출입문은 마스터 장치(XPass 2, CoreStation 20)가 제어합니다.
+* 출입문은 마스터 장치(BioStation 3, BioEntry W3, X-Station 2, XPass 2, or CoreStation 20)가 제어합니다. 마스터 장치와 슬레이브 장치 구성에 대한 자세한 내용은 <DocLink docId='platform/biostar_air/add-secondary-device-to-reader#supported-combinations' />를 참고하세요.
 
-* 마스터 장치로 설정된 XPass 2는 할당된 보조 장치, 모듈 수에 관계 없이 한 개의 출입문에만 할당할 수 있습니다.
+* 마스터로 설정된 장치는 할당된 보조 장치, 모듈 수에 관계 없이 한 개의 출입문에만 할당할 수 있습니다.
 
-* 마스터 장치로 설정된 XPass 2는 최대 31개의 보조 장치를 할당할 수 있으며, 보조 Secure I/O 2(SIO2)로 릴레이를 제어하는 새로운 출입문을 추가할 수 있습니다.
+* 마스터로 설정된 장치는 최대 31개의 보조 장치를 할당할 수 있으며, 보조 Secure I/O 2(SIO2)로 릴레이를 제어하는 새로운 출입문을 추가할 수 있습니다.
 
-* CoreStation 20(CS-20)과 Secure I/O 2(SIO2)을 사용하는 출입문은 생성할 수 없습니다.
+* CoreStation 20(CS-20)과 Secure I/O 2(SIO2)를 사용하는 출입문은 생성할 수 없습니다.
 
 :::
 
 ### 출입문 구성 제한 사항
 
-출입문 구성에는 아래와 같은 제한 사항이 있습니다.
+출입문의 입구 및 출구 장치 구성에는 제한 사항이 있습니다. 자세한 내용은 <DocLink docId='platform/biostar_air/add-secondary-device-to-reader#supported-combinations' />를 참고하세요.
 
-* XPass D2 1개 + SIO2 (릴레이는 SIO2 소유)
+:::info
 
-* XPass 2 1개 + XPass D2 (릴레이는 XPass 2 소유)
+* 1개 또는 2개의 OSDP/Wiegand 장치(릴레이는 CS-20 소유)
 
-* XPass D2 2개 (릴레이는 XPass 2 소유)
+* 출입문 당 Secure I/O 2(SIO2)는 1개만 허용(릴레이는 I/O 용)
 
-* 1개 또는 2개의 OSDP/Wiegand 장치 (릴레이는 CS-20 소유)
-
-* 출입문 당 SIO2는 1개만 허용 (릴레이는 I/O 용): XPass D2와 동일한 XPass 2에 배선 필요
+:::
 
 
 ## 출입문 수정 {/* #editingDoors */}
@@ -143,7 +151,7 @@ BioStar Air 포털에서 새 출입문을 추가하려면 다음 단계를 따�
 
 1. 화면 왼쪽 사이드바에서 <Cmd sid='door_menu' product='air' /> → <Cmd sid='door_submenu' product='air' />을 클릭하세요.
 
-1. 목록에서 수정할 출입문을 클릭하세요. 또는 출입문 왼쪽의 체크박스를 클릭한 후 상단의 화면 왼쪽 사이드바에서 <IcAirEdit /> 버튼을 클릭하세요.
+1. 목록에서 수정할 출입문을 클릭하세요.
 
 1. <Cmd sid='edit_door.title' product='air' /> 패널이 나타나면 <Cmd sid='add_doors.door_name' product='air' /> 및 <Cmd sid='door_product_column5' product='air' />을 수정하세요.
 

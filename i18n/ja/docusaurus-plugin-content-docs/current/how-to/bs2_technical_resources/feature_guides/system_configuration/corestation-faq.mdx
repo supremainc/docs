@@ -1,0 +1,381 @@
+# CoreStation FAQ：14のトピック
+
+## 1. CoreStationのネットワーク初期化および工場出荷時リセット
+
+<details className='faqs'>
+<summary>**CoreStationのネットワークを初期化するにはどうすればよいですか？**</summary>
+
+CoreStationのinitボタンを3秒以上押してください。
+
+:::info
+
+詳細については、以下のリンクを参照してください。
+
+[Network Reset and Factory Reset for Devices without an LCD Screen](https://support.supremainc.com/en/support/solutions/articles/24000014900)
+
+:::
+
+</details>
+
+<details className='faqs'>
+<summary>**CoreStationを工場出荷時設定に初期化するにはどうすればよいですか？**</summary>
+
+1. BioStar 2で工場出荷時設定に初期化する
+
+   * CoreStationをBioStar 2に接続する
+
+   * <Cmd sid='setting.server' product='2' />に移動し、<Cmd sid='setting.sever.secure.comm.menu' product='2' />を<Cmd sid='common.use' product='2' />に設定して、<Cmd sid='button.apply' product='2' />をクリックします
+
+   * CoreStationがサーバーに接続されるまで待機してください
+
+   * CoreStationのinitボタンを連続で4回押します
+
+2. CoreStation SETUP Managerで工場出荷時設定に初期化する
+
+   * CoreStationをPCに接続する
+
+   * Webブラウザで`https://169.254.0.1:3001`にアクセスします
+
+   * CoreStation SETUP Managerにログインします
+
+   * 設定ページで<Cmd sid='audit.device.factory_reset' product='2' />ボタンをクリックします 
+
+   :::info
+
+   詳細については、以下のリンクを参照してください。
+
+   [How to configure CS-40 IP configuration via SETUP Manager](https://support.supremainc.com/en/support/solutions/articles/24000051368--corestation-how-to-configure-corestation-ip-configuration-via-setup-manager) 
+
+   :::
+
+</details>
+
+## 2. CoreStationのネットワーク設定
+
+<details className='faqs'>
+<summary>**CoreStationのIPを設定するにはどうすればよいですか？**</summary>
+
+1. CoreStationをPCに1:1で接続し、Webブラウザで`https://169.254.0.1:3001`にアクセスした後、CoreStation SETUP Managerにログインしてください。 CoreStationのIPを設定できます。
+
+2. CoreStationをBioStar 2に接続し、デバイス設定でCoreStationのIPを設定してください。 
+
+   :::info
+
+   詳細については、以下のリンクを参照してください。
+
+   [Suprema CS-40 SETUP Manager](https://support.supremainc.com/en/support/solutions/articles/24000052471-suprema-corestation-setup-manager)
+
+   [CS-40 Setup Manager Release](https://support.supremainc.com/en/support/solutions/articles/24000048983--biostar-2-corestation-setup-manager-release) 
+
+   :::
+
+</details>
+
+## 3. CoreStationが制御するドア数
+
+<details className='faqs'>
+<summary>**CoreStationはドアを最大いくつまでサポートしますか？**</summary>
+
+CoreStationには、4つのドアを制御するリレー4個が内蔵されています。 RS485でスレーブデバイスを追加すると最大52ドアまで、Wiegandで追加すると最大132ドアまで制御できます。
+
+</details>
+
+<details className='faqs'>
+<summary>**CoreStationにRS485（OSDP）デバイスを最大何台接続できますか？**</summary>
+
+64チャネルです。各ポートはデイジーチェーンでスレーブデバイスを最大31台までサポートします。
+
+</details>
+
+<details className='faqs'>
+<summary>**CoreStationにWiegandデバイスを最大何台接続できますか？**</summary>
+
+132チャネルです。 CoreStationにはWiegandポートが4つあり、Wiegandポートが2つあるDM-20をRS485でCoreStationに最大64台接続できます。
+
+</details>
+
+<details className='faqs'>
+<summary>**DM-20は最大いくつのドアに対応しますか？**</summary>
+
+DM-20にはリレーが4つあり、RS485デバイスと併用して最大4ドアをサポートします。
+
+:::info
+
+詳細については、以下のリンクを参照してください。
+
+[Maximum Slave Devices with CS-40](https://support.supremainc.com/en/support/solutions/articles/24000024806)
+
+[CS-40 2 Sample Door Configuration](https://support.supremainc.com/en/support/solutions/articles/24000020224--biostar-2-corestation-2-sample-door-configuration) 
+
+:::
+
+</details>
+
+## 4. CoreStationで他社製リーダーを使用する
+
+<details className='faqs'>
+<summary>**CoreStationで他社製カードリーダーを使用できますか？**</summary>
+
+はい。 Wiegand出力をサポートするすべての標準カードリーダーは、CoreStationと併用できます。
+
+</details>
+
+<details className='faqs'>
+<summary>**CoreStationで他社製キーパッドリーダーを使用できますか？**</summary>
+
+いいえ。CoreStationはWiegand信号の単一キー出力をサポートしていないため、他社製キーパッドリーダーと併用できません。
+
+</details>
+
+<details className='faqs'>
+<summary>**CoreStationで他社製指紋リーダーを使用できますか？**</summary>
+
+はい。他社製指紋リーダーは、WiegandでCoreStationに接続できます。 CoreStationには、Supremaテンプレートをサポートするマッチャーが搭載されています。 Supremaの指紋スレーブリーダーであるBER2、またはSupremaのインテリジェント指紋リーダーをRS485（OSDP）で接続して使用できます。
+
+:::info
+
+詳細については、以下のリンクを参照してください。
+
+[OSDP Protocol Support](https://support.supremainc.com/en/support/solutions/articles/24000016700--biostar-2-osdp-protocol-support) 
+
+:::
+
+</details>
+
+## 5. 他社製コントローラでXPD2またはBER2を使用する
+
+<details className='faqs'>
+<summary>**XPD2を他社製コントローラと併用できますか？**</summary>
+
+はい。 XPD2は、WiegandまたはRS485で他社製コントローラに接続できます。スマートフォンのSuprema Device Managerアプリケーションで、XPD2の設定を簡単に構成できます。
+
+</details>
+
+<details className='faqs'>
+<summary>**BER2を他社製コントローラと併用できますか？**</summary>
+
+はい。他社製コントローラが指紋テンプレートを保存できる場合は、BER2をそのACUと併用できます。
+
+:::info
+
+詳細については、以下のリンクを参照してください。
+
+[Suprema Device Manager Mobile App New Features and Configuration Guide](https://support.supremainc.com/en/support/solutions/articles/24000037496--biostar-2-suprema-device-manager-mobile-app-new-features-and-configuration-guide)
+
+[OSDP Protocol Support](https://support.supremainc.com/en/support/solutions/articles/24000016700--biostar-2-osdp-protocol-support) 
+
+:::
+
+</details>
+
+## 6. 他社製コントローラとWiegandリーダーをCoreStation、XPD2、BER2に置き換える
+
+<details className='faqs'>
+<summary>**XPD2とBER2のWiegandケーブルとRS485ケーブルを同時に接続できますか？**</summary>
+
+はい。現場のWiegandケーブルがシールド付きツイストペア2ペアケーブルかどうかを確認してください。シールド付きツイストペア2ペアケーブルであれば、Wiegand 3芯ケーブルをXPD2またはBER2のRS485ケーブル（TRX+、TRX-、GND）に接続できます。
+
+</details>
+
+<details className='faqs'>
+<summary>**RS485ケーブルとWiegandケーブルを併用して接続する場合、CoreStationにXPD2とBER2を最大何台まで接続できますか？**</summary>
+
+最大10台です。
+
+:::info
+
+詳細については、以下のリンクを参照してください。
+
+[How to replace a 3rd party controller and Wiegand RFID readers with Suprema CS-40 controller, BER2 and/or XPD2](https://support.supremainc.com/en/support/solutions/articles/24000051367--corestation-how-to-replace-a-3rd-party-controller-and-wiegand-rfid-readers-with-suprema-corestation) 
+
+:::
+
+</details>
+
+## 7. SupremaプラットフォームとCoreStationの互換性
+
+<details className='faqs'>
+<summary>**CoreStationと併用できるSupremaデバイスは何ですか？**</summary>
+
+1. スレーブRFIDリーダー：XPD2
+
+2. スレーブ生体認証リーダー：BER2
+
+3. すべてのインテリジェント生体認証リーダー
+
+4. すべての周辺機器
+
+</details>
+
+<details className='faqs'>
+<summary>**XPD2はAirfob Passをサポートしていますか？**</summary>
+
+はい。 XPD2はAirfob Pass（Supremaモバイル入退室）をサポートしています
+
+:::info
+
+詳細については、以下のリンクを参照してください。
+
+[Upgraded Hardware Introduction : XPass D2 (Rev 2)](https://support.supremainc.com/en/support/solutions/articles/24000054221--biostar-2-upgraded-hardware-introduction-xpass-d2-rev-2-) 
+
+:::
+
+</details>
+
+## 8. CoreStationに接続可能な生体認証デバイスの最大数
+
+<details className='faqs'>
+<summary>**CoreStationに指紋リーダーを最大何台まで接続できますか？**</summary>
+
+64チャネルです。現場のユーザー数によって性能が変動する場合があります。 CoreStationのマッチング速度は、ユーザーの指紋テンプレートをデバイス内で1:Nマッチングする「Genuine Matching」基準で、毎秒400,000件です。
+
+</details>
+
+<details className='faqs'>
+<summary>**CoreStationに顔認証リーダーを最大何台まで接続できますか？**</summary>
+
+5チャネルです。 CoreStationの各RS-485ポートに、顔認証リーダーを一台ずつ接続できます。
+
+:::info
+
+詳細については、以下のリンクを参照してください。
+
+[Maximum Slave Devices with CS-40](https://support.supremainc.com/en/support/solutions/articles/24000024806) 
+
+:::
+
+</details>
+
+## 9. 連携
+
+<details className='faqs'>
+<summary>**CoreStationと併用できるVMSシステムは何ですか？**</summary>
+
+Milestoneです。 Suprema BioStar 2ソフトウェアはMilestone XProtectと連携します。単一のインターフェースで映像を監視および制御できます。
+
+:::info
+
+詳細については、以下のリンクを参照してください。
+
+[Milestone VMS Integration](https://support.supremainc.com/en/support/solutions/articles/24000018675--biostar-2-milestone-vms-integration)
+
+:::
+
+</details>
+
+<details className='faqs'>
+<summary>**CoreStationを他社ソフトウェアとどのように連携しますか？**</summary>
+
+BioStar 2 Device SDKを使用できます。以下のリンクからダウンロードしてください。 
+
+:::info
+
+詳細については、以下のリンクを参照してください。
+
+[BioStar 2 Device SDKマニュアル](/developer/biostar_sdk/start)
+
+[BioStar 2 Device SDKダウンロードリンク](https://download.supremainc.com/) 
+
+:::
+
+</details>
+
+## 10. 電源
+
+<details className='faqs'>
+<summary>**CoreStationのPower AUX INの仕様は何ですか？**</summary>
+
+12V DC, 3A
+
+</details>
+
+<details className='faqs'>
+<summary>**CoreStationの電源出力はどのくらいですか？**</summary>
+
+12V、最大1.5Aです。スレーブ機器、Wiegand機器、電気錠などに対して、1.5A以内で電源を供給できます。 1.5Aを超える場合は、別途電源供給装置が必要です。
+
+</details>
+
+## 11. インストール
+
+<details className='faqs'>
+<summary>**スレーブ機器をRS485でCoreStationに接続するにはどうすればよいですか？**</summary>
+
+RS485ケーブルには、インピーダンス120Ωで最大長1.2kmのAWG24ツイストペアケーブルを使用してください。必ず並列方式で配線してください。
+
+:::info
+
+詳細については、以下のリンクを参照してください。
+
+[Daisy Chain and RS485 Connection](https://support.supremainc.com/en/support/solutions/articles/24000017277--both-biostar-daisy-chain-and-rs485-connection) 
+
+:::
+
+</details>
+
+## 12. 設定
+
+<details className='faqs'>
+<summary>**XPass D2キーパッドリーダーでPIN専用モードを使用できますか？**</summary>
+
+はい。 BioStar 2のユーザー設定で仮想カード番号を生成し、XPD2認証モードを <Cmd>Input card ID from keypad</Cmd> として使用できるよう有効にしてください。
+
+</details>
+
+<details className='faqs'>
+<summary>**Supervised Inputを設定できますか？**</summary>
+
+はい。 CoreStationの入力番号は0\~7です。この入力は、通常のTTL入力またはSupervised Inputとして使用できます。
+
+</details>
+
+<details className='faqs'>
+<summary>**CoreStationで火災報知盤を使用できますか？**</summary>
+
+はい。 CoreStationの入力を火災報知盤に接続できます。 BioStar 2 Standardライセンスが必要です。
+
+:::info
+
+詳細については、以下のリンクを参照してください。
+
+[Using Card Only or PIN Only Mode with XPass D2](https://support.supremainc.com/en/support/solutions/articles/24000030386--biostar-2-using-card-only-or-pin-only-mode-with-xpass-d2)
+
+[CoreStation 2 Sample Door Configuration](https://support.supremainc.com/en/support/solutions/articles/24000020224--biostar-2-corestation-2-sample-door-configuration)
+
+[火災報知ゾーンはどのように設定しますか？](fire-alarm-zone) 
+
+:::
+
+</details>
+
+## 13. オフライン機能
+
+<details className='faqs'>
+<summary>**ホストコンピューターがオフラインになった場合でも、CoreStationは動作しますか？**</summary>
+
+はい。ローカルゾーンモードで動作します。 CoreStationはログを最大5,000,000件まで保存できます。ネットワークが復旧すると、すべてのログをホストにアップロードします。ただし、グローバルゾーンモードではサポートしていません。
+
+</details>
+
+<details className='faqs'>
+<summary>**スレーブ装置がCoreStationとの接続を失った場合、スレーブ装置は動作しますか？**</summary>
+
+いいえ、サポートしていません。
+
+</details>
+
+<details className='faqs'>
+<summary>**バックアップのために、CoreStationを別のCoreStationにRS485で接続できますか？**</summary>
+
+いいえ、サポートしていません。
+
+</details>
+
+## 14. 交換機能
+
+<details className='faqs'>
+<summary>**CoreStationが故障して交換する必要がある場合、設定をやり直す必要がありますか？**</summary>
+
+はい。現時点では、すべての設定を再構成する必要があります。 SupremaはCoreStationの設定を復元するファームウェアを開発しています。
+
+</details>

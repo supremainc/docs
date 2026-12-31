@@ -1,0 +1,125 @@
+# ダイナミックサイト構成のサポート
+
+Suprema は BioStar 2 バージョン 2.8.9 以降で、Suprema Mobile Access のダイナミックサイトを公式にサポートしています。
+
+<Image src='/img/how-to/d01.png' width='1000' alone />
+
+## ダイナミックサイトのポリシー
+
+* **ダイナミックサイト**を使用すると、モバイル入退室カードの再発行、回収、一時停止や、カードの有効期限の指定ができます。使用期間またはデバイスに応じてクレジットが差し引かれます。ダイナミックサイトは、ジム、図書館、会員制サービスを提供する共有施設などで使用できます。
+
+* ダイナミックカードを発行または削除する場合**のみ**、BioStar 2 サーバーがインターネットに接続され、稼働中である必要があります。
+
+* ダイナミックカードを発行されたモバイル端末は、**常に**インターネットに接続されている必要があります。やむを得ない場合は最大 5 分の例外時間が許容されますが、それ以降はネットワーク接続切断として表示され、入退室カードを使用できません。
+
+* **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.mobileCredential' product='2' /> には、サイトを一つだけ登録できます。単一の BioStar 2 サーバーに、ダイナミックサイトと一般サイトを同時に接続することはできません。
+
+* Airfob Portal でダイナミックサイトを作成すると、ライセンスを購入しなくても **1か月**間、Suprema Mobile Access カードを無料で発行できます。無料トライアル期間が満了したにもかかわらず、ダイナミックサイト用のクレジットを別途購入していない場合、次のように通知が表示されます:
+
+  * **BioStar 2**: 管理者がモバイル入退室カードを発行または削除しようとすると、警告メッセージが表示されます。(現在のサイトは支払いが必要な状態です。 Airfob Portal でサイトクレジットをチャージしてから、もう一度お試しください。)
+
+  * **Airfob Portal**: ダイナミックサイトの管理者アカウント宛に、無料利用期間満了のメールが送信されます。
+
+  * **Airfob Pass**: ダイナミックサイトで発行されたカードが一時停止状態に変更されます。
+
+* ダイナミックサイトのクレジット差し引き方式は、一般サイトとは異なります。
+
+  * **カード発行制限**: 無制限
+
+  * **クレジット差し引きポリシー**: 登録されたデバイス 1 台につき 1 クレジット差し引き
+
+  * **課金方式**: 月別
+
+     :::info
+
+     詳細については営業担当者にお問い合わせください。 [Link](https://www.supremainc.com/en/about/contact-us.asp)
+
+     :::
+
+* ダイナミックサイトと一般サイトの違いに関する詳細な説明: [関連ドキュメント](https://mocasystemen.crunch.help/admin/site-type)
+
+:::info
+
+* ダイナミックサイトが接続されている場合、モバイルアクセスカードを発行する際にクレジット差し引きに関する確認メッセージは表示され**ません**。（ユーザーページで直接発行する場合も、CSVで発行する場合も同じです。）
+
+* ダイナミックサイトが接続されている場合、モバイルアクセスカードの有効期限を必ず入力する必要があります。
+
+* CSVインポートでダイナミックサイト用のモバイルアクセスカードを一括発行する際、**カード有効期間の開始日と終了日**の情報がない場合、インポートに**失敗します**。
+
+  <Image src='/img/how-to/d02.png' width='1000' alone />
+
+* ダイナミックサイトを作成した後は、デバイスを追加してもクレジットが**0**と表示されます。クレジットが0の場合でも、**1か月**間はダイナミックサイト用のモバイルアクセスカードを無料で発行し、有効化**できます**。
+
+  <Image src='/img/how-to/d03.png' width='700' alone />
+
+:::
+
+## ダイナミックカードを発行する
+
+1. Airfob Portalに移動してダイナミックサイトを作成してください。 （Airfob Portal: https://portal.airfob.com/en）
+
+   Airfob Portalサイトの作成方法については、[次のドキュメント](https://mocasystemen.crunch.help/admin/create-site)を参照してください。
+
+   <Image src='/img/how-to/d04.png' width='600' alone />
+
+2. **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → モバイルアクセスに移動し、**手順1**で作成したダイナミックサイトに接続してください。
+
+   <Image src='/img/how-to/d05.png' width='1000' alone />
+
+3. **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → モバイルアクセスに移動し、Suprema Mobile Accessをサポートするデバイスを追加してください。
+
+   <Image src='/img/how-to/d06.png' width='1000' alone />
+
+   * デバイスモデルとファームウェアバージョンが一致していることを確認してください。
+
+   * 関連ドキュメント: [Supported Devices List of Mobile Access](https://support.supremainc.com/en/support/solutions/articles/24000058364)
+
+   * Airfob Portalのデバイスリストは自動的に更新されます。
+
+   <Image src='/img/how-to/d07.png' width='900' alone />
+
+4. **BioStar 2** → <Cmd sid='common.user' product='2' /> メニューでユーザーを追加してください。
+
+   * **必須項目**: 氏名とメールアドレス。
+
+   * **選択項目**: ユーザープロフィール画像、部署、役職情報。
+
+   <Image src='/img/how-to/d08.png' width='1000' alone />
+
+5. モバイルアクセスカードを登録してください。
+
+   * カードIDを直接入力するか、任意のカードIDを使用するように選択できます。
+
+   * プロフィール写真、部署、役職を参照するかどうかを選択できます。（各項目が入力されているユーザーを登録する場合**のみ**選択できます。）
+
+   * ダイナミックサイトでは、モバイルアクセスカードの有効期間を設定する必要があります。
+
+   <Image src='/img/how-to/d09.png' width='600' alone />
+
+6. BioStar 2でカード発行を完了した後、Airfob Portalにアクセスしてカードが正常に発行されたか確認してください。
+
+   * **有効化前**: モバイル入退室カードのダウンロードリンクはユーザーに送信されていますが、まだダウンロードしていない状態です。
+
+   * <Cmd sid='setting.server.license.device.list.activated' product='2' />: ユーザーがモバイル入退室カードを携帯電話にダウンロードした状態です。
+
+   <Image src='/img/how-to/d10.png' width='1000' alone />
+
+7. 携帯電話で受信箱を開き、モバイル入退室カードをダウンロードしてください。ダウンロード方法は二つあります:
+
+   1. メールのダウンロードボタンをクリックしてください。
+
+      * [関連ドキュメント](https://mocasystemen.crunch.help/user/card-download)
+
+   2. 有効化コードを使用してください。
+
+      * [関連ドキュメント](https://mocasystemen.crunch.help/user/activation-code)
+
+      <Image src='/img/how-to/d11.png' width='900' alone />
+
+   * ダイナミックサイトでは、モバイルアクセスカードの有効期間を設定する必要があります。
+
+     <Image src='/img/how-to/d12.png' width='1000' alone />
+
+8. 携帯電話のNFCまたはBLE機能をオンにし、**ステップ3**で登録したデバイスにモバイル入退室カードで認証してください。 **BioStar 2** → <Cmd sid='common.monitoring' product='2' />でユーザー認証ログを確認できます。
+
+   <Image src='/img/how-to/d13.png' width='1000' alone />

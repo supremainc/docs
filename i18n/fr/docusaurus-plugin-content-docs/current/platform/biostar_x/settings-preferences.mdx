@@ -1,0 +1,99 @@
+---
+id: settings-preferences
+title: Configurer les préférences
+description: Découvrez comment définir la langue et le fuseau horaire, le format de date/heure et les sons de notification lors de la première installation de BioStar X ou lorsque vous changez d’environnement.
+keywords:
+  - Préférences
+---
+
+Pour utiliser **BioStar X** efficacement, vous devez définir des préférences adaptées à votre environnement. Découvrez comment configurer les préférences pour les situations suivantes.
+
+* Paramètres initiaux pour un **BioStar X** nouvellement installé
+
+* Modifier la langue de l’interface selon votre langue préférée
+
+* Régler l’heure sur votre fuseau horaire local
+
+* Personnaliser le son de notification des événements
+
+## Accéder aux préférences {/* #preference */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.preferences.root' /> dans la barre latérale gauche.
+
+3. Définissez les options dans chaque section.
+
+   * <Cmd sid='preference.languageTimezone' product='2' />: Langue de l’interface et fuseau horaire, heure d’été
+
+   * <Cmd sid='preference.dateTimeFormat' product='2' />: Format de date et d’heure
+
+   * <Cmd sid='device.info.sound' product='2' />: Son de notification des événements
+
+4. Après avoir terminé tous les réglages, cliquez sur <Cmd sid='button.apply' product='2' /> dans l’angle inférieur droit de l’écran.
+
+## Définir la langue et le fuseau horaire {/* #language-timezone */}
+
+Définissez la langue de l’interface, le fuseau horaire et les règles d’heure d’été pour **BioStar X**.
+
+<Image src='/img/biostarx-settings-preference-language-timezone.png' className='none' />
+
+* <Cmd sid='common.language' product='2' />: Sélectionnez la langue de l’interface à utiliser.
+
+* <Cmd sid='common.timeZone' product='2' />: Sélectionnez le fuseau horaire correspondant à votre emplacement actuel.
+
+* <Cmd sid='common.dst' product='2' />: Sélectionnez les règles d’heure d’été à appliquer au serveur **BioStar X**. Si l’option dont vous avez besoin n’est pas disponible, consultez <DocLink docId='platform/biostar_x/settings-system-daylight-saving-time' /> pour l’ajouter.
+
+Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' /> dans l’angle inférieur droit de l’écran.
+
+## Définir le format d’affichage de la date et de l’heure {/* #date-time-format */}
+
+Définissez les formats d’affichage de la date et de l’heure utilisés dans l’ensemble du système.
+
+<Image src='/img/biostarx-settings-preference-date-time.png' className='none' />
+
+* <Cmd sid='common.dateFormat' product='2' />: Sélectionnez le format de date.
+
+  * **mm/dd/yyyy**: 01/31/2025
+
+  * **yyyy/mm/dd**: 2025/01/31
+
+  * **dd/mm/yyyy**: 31/01/2025
+
+* <Cmd sid='common.timeFormat' product='2' />: Sélectionnez le format d’heure.
+
+  * **hh:mm**: 23:59, format 24 heures
+
+  * **hh:mm a**: 11:59 PM, format 12 heures
+
+  * **a hh:mm**: PM 11:59, format 12 heures
+
+Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' /> dans l’angle inférieur droit de l’écran.
+
+## Définir le son de notification des événements {/* #sound */}
+
+Vous pouvez téléverser un fichier sonore à utiliser lorsqu’un événement se produit.
+
+<Image src='/img/biostarx-settings-preference-sound.png' className='none' />
+
+1. Cliquez sur <Cmd sid='button.plusAdd' product='2' />.
+
+2. Lorsque la fenêtre <Cmd sid='setting.preference.sound.alert.add' product='2' /> s’affiche, cliquez sur <Cmd sid='setting.preference.sound.alert.addSound.browse' product='2' />.
+
+   <Image src='/img/biostarx-settings-preference-add-sound.png' className='none' />
+
+3. Sélectionnez le fichier *.wav* ou *.mp3* à téléverser, puis cliquez sur **Open**.
+
+4. Pour téléverser un fichier sonore, cliquez sur <Cmd sid='button.add' product='2' />.
+
+Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' /> dans l’angle inférieur droit de l’écran.
+
+:::info
+
+* Seuls les fichiers sonores *.wav* ou *.mp3* peuvent être téléversés.
+
+* La taille maximale du fichier que vous pouvez téléverser est de 10 MB.
+
+* Pour plus d’informations sur l’application du fichier sonore téléversé lorsqu’un événement se produit, consultez <DocLink docId='platform/biostar_x/settings-alert#edit-alert-message' />.
+
+:::

@@ -1,0 +1,79 @@
+# Connection Modes in BioStar 2
+
+The concept of device connection is different in BioStar 2 compared to BioStar 1's server mode and direct mode.
+
+1. Log upload is automatic regardless of the connection type if you set the <Cmd sid='setting.server.logUploadType' product='2' /> to automatic in <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />.
+
+   <Image src='/img/how-to/2x_connection_mode_001.png' width='1000' alone />
+
+2. Device connection is automatic if the device gets disconnected regardless of the connection type.
+
+3. Connection type is not called direct mode or server mode.
+
+   * It is either <Cmd sid='common.server' product='2' /> → Device connection (default) or Device → <Cmd sid='common.server' product='2' />.
+
+   * Use <Cmd sid='common.device' product='2' /> → Server mode if the devices remain disconnected often on the default connection mode.
+
+## Configuring Device to Server Connection
+
+1. Select your device in the device tree at the <Cmd sid='common.gnb.device' product='2' /> menu.
+
+   <Image src='/img/how-to/2x_connection_mode_003.png' width='300' alone />
+
+2. On the <Cmd sid='device.info.network' product='2' /> → <Cmd sid='settings.deviceConnectionManager.followerSelectLabel' product='2' /> tab check <Cmd sid='common.device' product='2' /> → **Server Connection**.
+
+3. **Enter your IP** and <Cmd sid='device.info.serverPort' product='2' />.
+
+   <Image src='/img/how-to/2x_connection_mode_004.png' width='1000' alone />
+
+4. Click <Cmd sid='button.apply' product='2' />.
+
+5. Delete the device from the device tree.
+
+6. Device will appear as a <Cmd sid='menu.device.waitingDevice' product='2' />.
+
+7. Right click and click <Cmd sid='device.menu.addWaitingDevice' product='2' />.
+
+   <Image src='/img/how-to/2x_connection_mode_005.png' width='400' alone />
+
+## Troubleshooting Connection Change Issues
+
+If a device does not appear on the device tree or Waiting Device after changing it to server mode, try the method below:
+
+1. Delete the device if it appears disconnected as direct mode.
+
+2. Refresh your browser by pressing <Kbd>F5</Kbd>.
+
+3. If the device fails to appear after refreshing, check if you can ping the device.
+
+   <Image src='/img/how-to/2x_connection_mode_006.jpg' width='500' alone />
+
+4. If the ping is failing, it means that your device has no network connection. Check your network connection.
+
+5. Check that you have set the correct server port. You can find it in <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />.
+
+   :::info
+
+   Default server port is 51212.
+
+   :::
+
+   <Image src='/img/how-to/2x_connection_mode_007.png' width='700' alone />
+
+6. If the device is showing a Blue / Yellow LED, it means that it hasn't received an IP. Check your DHCP server.
+
+   <Image src='/img/how-to/1x_connection_mode_008..png' width='300' alone />
+
+7. If the device does not appear even after you can ping the device, try setting the device to factory default or resetting the network settings.
+
+   Instructions for each device are in the device manual.
+
+   * [Download BioStar 2 Device Manuals](https://download.supremainc.com/) 
+
+   :::info
+
+   * If you have BioStar 1.91\~ and BioStar 2 server running at the same time, the device will connect to BioStar 1 on server mode.
+
+   * Turn off your BioStar 1.91\~ server.
+
+   :::

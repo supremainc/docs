@@ -1,0 +1,31 @@
+# Dépannage : impossible d’accéder au serveur « Time Attendance » via le nom d’hôte depuis la v2.9.9
+
+## Vue d'ensemble
+
+À partir de BioStar 2 v2.9.9, plusieurs vulnérabilités de sécurité du module Time Attendance ont été corrigées, notamment en ce qui concerne les interactions avec des services externes via HTTP.
+
+En raison de ces améliorations, accéder au serveur BioStar 2 Time Attendance à l’aide d’un **nom d’hôte** (au lieu de l’adresse IP du serveur BioStar 2) peut entraîner une **erreur 403 Forbidden**.
+
+Pour plus de détails et pour connaître la solution de contournement, reportez-vous au contenu suivant.
+
+## Scénario du problème
+
+Si vous accédez au serveur BioStar 2 via le **nom d’hôte** et essayez d’ouvrir la fonction **BioStar 2 Time Attendance**, vous rencontrerez l’**erreur 403 Forbidden**, comme illustré sur l’image ci-dessous.
+
+* Exemple : une erreur Forbidden se produit
+
+<Image src='/img/how-to/forb1.png' width='400' alone />
+
+## Solution
+
+Vous devez ajouter correctement les noms d’hôte à la liste blanche dans le fichier server_url afin que le service TA soit accessible via hostname:port(TA), selon les étapes suivantes.
+
+1. Ouvrez le fichier **server_url** situé dans `C:\Program Files\BioStar 2(x64)`.
+
+2. Ajoutez la ligne correspondant à **hostname:TA_port** sous l’adresse IP de BioStar 2, puis enregistrez le fichier.
+
+   Par exemple, si le nom d’hôte utilisé est **ABC** et que le port TA a été défini sur **3002**, vous devez renseigner **ABC:3002** dans le fichier **server_url**, puis enregistrer le fichier.
+
+   <Image src='/img/how-to/forb2.png' width='300' alone />
+
+3. **Redémarrez** le service BioStar 2 Time Attendance. Après cela, la fonction BioStar 2 Time Attendance devrait fonctionner normalement, même lorsque vous accédez à BioStar 2 via le nom d’hôte.

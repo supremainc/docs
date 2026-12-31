@@ -1,34 +1,361 @@
 ---
 id: api-authentication
 title: Autenticación de la API
-description: Este artículo explica el flujo de autenticación de la API de BioStar Air Cloud, enumera las URL base de la API, describe cómo obtener tokens Bearer y muestra cómo obtener un token desde un navegador.
-keywords:
-  - Autenticación de la API
-  - Bearer token
-  - URL base de la API
-  - BioStar Air
+description: Aprenda a autenticarse con la API de BioStar Air Cloud. Se cubre la emisión de tokens de acceso con una clave de API del sitio, la vigencia y renovación del token, el manejo de errores y la emisión de tokens Bearer con un inicio de sesión de administrador.
 ---
 
-La API de BioStar Air Cloud utiliza autenticación basada en tokens Bearer (JWT). Debe obtener un token mediante el proceso de inicio de sesión antes de hacer llamadas a la API e incluirlo en el encabezado Authorization de cada solicitud.
+La API de BioStar Air Cloud usa autenticación basada en tokens Bearer (JWT). Antes de llamar a la API, obtenga un token e inclúyalo en el encabezado `Authorization` de cada solicitud.
+
+Puede obtener tokens de las siguientes dos maneras.
+
+<div className='cols3--20-20-60'>
+
+| Método de autenticación | Información requerida | Uso recomendado |
+| --- | --- | --- |
+| <DocLink inner='#api-key-authentication' /> (Recomendado) | Clave de acceso de API, clave secreta | Integraciones que se ejecutan sin intervención humana, como VMS, sistemas de RR. HH. o scripts de automatización |
+| <DocLink inner='#api-login-flow' /> | Dirección de correo electrónico del administrador, contraseña | Pruebas de la API, comprobaciones rápidas durante el desarrollo |
+
+</div>
 
 ## URLs base de la API {/* #api-base-urls */}
 
+<div className='cols3--20-20-60'>
+
 | Entorno | URL base | Descripción |
 | --- | --- | --- |
-| Demo (prueba) | [https://sp-demo-api.airfob.com/v1](https://sp-demo-api.airfob.com/v1) | Cuando el tipo de aplicación esté registrado como "Demo", puede descargar el sitio del entorno de demostración y la información de la cuenta maestra del sitio en un archivo csv. |
+| Demo (prueba) | [https://sp-demo-api.airfob.com/v1](https://sp-demo-api.airfob.com/v1) | Cuando el tipo de aplicación está registrado como "Demo", puede descargar el sitio del entorno de demostración y la información de la cuenta maestra del sitio como un archivo CSV. |
 | Producción (en vivo) | [https://sp-api.airfob.com/v1](https://sp-api.airfob.com/v1) | (**Auto-Routing**) Selecciona automáticamente el servidor global o el de la UE según la región del cliente. |
-| ^ | [https://sp-a-api.airfob.com/v1](https://sp-a-api.airfob.com/v1) | (**Global Dedicated**) Se conecta al entorno del servidor global. |
-| ^ | [https://sp-e-api.airfob.com/v1](https://sp-e-api.airfob.com/v1) | (**EU Dedicated**) Se conecta al entorno del servidor EU(Europe). |
+| ^ | [https://sp-a-api.airfob.com/v1](https://sp-a-api.airfob.com/v1) | (**Global only**) Se conecta al entorno del servidor global. |
+| ^ | [https://sp-e-api.airfob.com/v1](https://sp-e-api.airfob.com/v1) | (**EU only**) Se conecta al entorno del servidor de la UE. |
+
+</div>
 
 :::note
 
-El entorno **Auto-Routing** puede ocasionar un enrutamiento inesperado según la detección de la región.
+El entorno **Auto-Routing** puede dar lugar a un enrutamiento inesperado según la detección de región. Si se conecta a una región inesperada, use la URL **Global only** o **EU only**.
 
 :::
 
-## Flujo de inicio de sesión de la API {/* #api-login-flow */}
+## Autenticarse con una clave de API {/* #api-key-authentication */}
 
-Realice llamadas a la API con [Postman](https://www.postman.com/) o de forma programática.
+Use una clave de API emitida por el administrador del sitio para obtener un token de acceso. Como no usa un inicio de sesión de administrador, no afecta las sesiones del portal web ni de la app móvil, y puede administrar los permisos y la validez por integración.
+
+### Antes de comenzar {/* #before-you-begin */}
+
+Obtenga la siguiente información del administrador del sitio. En BioStar Air, el administrador puede emitir una clave de API en la pestaña <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> → <Cmd sid='api_credentials_tab' product='air' />. Para obtener más información, consulte <DocLink docId='platform/biostar_air/site-api-credentials' />.
+
+<div className='cols3--20-20-60'>
+
+| Campo de la pantalla de BioStar Air | Campo de solicitud de API | Descripción |
+| --- | --- | --- |
+| <Cmd sid='api_credentials_api_host' product='air' /> | - | La dirección del servidor para llamar a la API. Ejemplo: `https://sp-api.airfob.com/v1` |
+| <Cmd sid='api_credentials_access_key' product='air' /> | `client_id` | El valor que identifica la clave de API. Comienza con `bsa_ac_`. |
+| <Cmd sid='api_credentials_secret_key' product='air' /> | `client_secret` | Un valor secreto que aparece solo una vez cuando crea una clave de API o cuando rota su clave secreta. |
+
+</div>
+
+:::caution
+
+* Trate la clave secreta como una contraseña. No la incruste en su código fuente ni la incluya en un commit en un sistema de control de versiones. En su lugar, guárdela en variables de entorno o en una herramienta de administración de secretos.
+
+* Esto es diferente de la clave de API emitida en el [Developer Portal](https://developers.biostarair.com/login) (**API** → **Management**).
+
+:::
+
+### Flujo de autenticación {/* #api-key-flow */}
+
+```mermaid
+sequenceDiagram
+    participant C as Integration (machine)
+    participant T as BioStar Air<br/>Token endpoint
+    participant A as Any API
+    C->>T: 1. POST /oauth/token<br/>{ client_id, client_secret, expires_in? }
+    T-->>C: 200 OK<br/>{ access_token, token_type: "Bearer", expires_in, role }
+    C->>A: 2. Send the Bearer token<br/>Authorization: Bearer <access_token>
+    A-->>C: Response
+    Note over C: 3. Cache the token, re-exchange before it expires.
+```
+
+1. Solicite un token de acceso usando una clave de acceso de API y una clave secreta.
+
+2. Incluya el token de acceso en el encabezado `Authorization` cuando llame a la API.
+
+3. Almacene el token y reutilícelo. Repita el paso 1 antes de que el token caduque para obtener un nuevo token.
+
+:::info
+
+* No se proporcionan tokens de actualización. Cuando el token caduque, solicite uno nuevo usando la clave de acceso de la API y la clave secreta.
+
+* El token de acceso permite llamar a la API con el alcance de permisos (rol) configurado para la clave de API. Si llama a un endpoint que requiere permisos superiores a los de ese rol, se devuelve un error `403`.
+
+:::
+
+### Solicitar un token de acceso {/* #request-access-token */}
+
+* **Método**: `POST`
+
+* **Endpoint**: `{api_host}/oauth/token`
+
+* **Content-Type**: `application/json`
+
+* **Authorization**: No se requiere
+
+#### Cuerpo de la solicitud
+
+<div className='col4--10--70'>
+
+| Campo | Tipo | Obligatorio | Descripción |
+| --- | :-: | :-: | --- |
+| `client_id` | string | ✔️ | Clave de acceso de la API (`bsa_ac_…`). Hasta 64 caracteres. |
+| `client_secret` | string | ✔️ | Clave secreta. Hasta 256 caracteres. |
+| `expires_in` | integer | ❌ | Tiempo de vida del token solicitado (segundos). Ingrese un número entero entre 60 y el tiempo de vida máximo de la clave de API. Si el valor está fuera de rango, se devuelve un error `400`. Si se omite, se aplica el tiempo de vida máximo de la clave de API (predeterminado: 3600 segundos). Para obtener más información, consulte <DocLink inner='#token-lifetime' />. |
+
+</div>
+
+```json title='Request example'
+{
+  "client_id": "bsa_ac_…",
+  "client_secret": "…",
+  "expires_in": 600
+}
+```
+
+#### Respuestas
+
+<div className='cols3--20-20-60'>
+
+| Campo | Tipo | Descripción |
+| --- | :-: | --- |
+| `access_token` | string | Token de acceso que se usará al llamar a la API. |
+| `token_type` | string | Tipo de token. Siempre `Bearer`. |
+| `expires_in` | integer | Tiempo de vida real del token concedido (segundos). Puede ser más corto que el valor solicitado, así que renueve el token en función de este valor. |
+| `rol` | string | Rol del sitio configurado para la clave de API. Uno de `site_master`, `site_admin`, `site_operator` o `site_observer`. |
+
+</div>
+
+```json title='Response example 200 OK'
+{
+  "access_token": "eyJ…",
+  "token_type": "Bearer",
+  "expires_in": 600,
+  "role": "site_admin"
+}
+```
+
+#### Endpoints de token por región
+
+Use un endpoint de token en el mismo host que usa el sistema de integración para llamar a la API. Si la URL base termina en `/v1`, agregue `/oauth/token`.
+
+<div className='table-fixed'>
+
+| Enrutamiento | Endpoint de token |
+| --- | --- |
+| Enrutamiento automático (Global o EU) | `POST https://sp-api.airfob.com/v1/oauth/token` |
+| Solo Global | `POST https://sp-a-api.airfob.com/v1/oauth/token` |
+| Solo EU | `POST https://sp-e-api.airfob.com/v1/oauth/token` |
+
+</div>
+
+:::caution
+
+Use un host en la misma región para la emisión del token y las llamadas a la API. Un token emitido en una región (Global o EU) es rechazado por las APIs de la otra región.
+
+:::
+
+### Llamar a la API {/* #call-api-with-token */}
+
+Para llamar a la API, incluya el token de acceso que obtuvo en el encabezado `Authorization`.
+
+```http
+Authorization: Bearer <access_token>
+```
+
+El siguiente ejemplo obtiene la lista de usuarios después de obtener un token con una vigencia de 10 minutos.
+
+```bash title='1. Exchange the client credentials'
+curl -s -X POST 'https://sp-api.airfob.com/v1/oauth/token' \
+  -H 'Content-Type: application/json' \
+  -d '{"client_id":"bsa_ac_…","client_secret":"…","expires_in":600}'
+```
+
+```bash title='2. Call the API with the returned access_token'
+curl -s 'https://sp-api.airfob.com/v1/users' \
+  -H 'Authorization: Bearer <access_token>'
+```
+
+:::caution
+
+No emita un token nuevo cada vez que llame a la API. El endpoint del token tiene un límite de tasa de solicitudes y una alta carga de procesamiento. Almacene el token y reutilícelo hasta que caduque.
+
+:::
+
+### Vigencia y renovación del token {/* #token-lifetime */}
+
+La vigencia del token se determina según las siguientes reglas.
+
+<div className='col2-2-8'>
+
+| Regla | Comportamiento |
+| --- | --- |
+| Vigencia solicitada | Usa el valor `expires_in` en el cuerpo de la solicitud. Si se omite, se usa la vigencia máxima de la clave de API (valor predeterminado: 3600 segundos). |
+| Vigencia máxima | Si solicita un valor superior a la vigencia máxima de la clave de API, se devuelve un error `400`. |
+| Vigencia restante de la clave de API | Si la clave de API caduca antes de la vigencia solicitada, la vigencia del token se acorta automáticamente hasta el momento de caducidad de la clave de API. Como en este caso no se devuelve ningún error, verifique el valor `expires_in` en la respuesta. |
+
+</div>
+
+A continuación se muestra un ejemplo cuando la vigencia máxima es de 3600 segundos.
+
+<div className='col2-2-8'>
+
+| `expires_in` solicitado | Resultado |
+| --- | --- |
+| `600` | Se emite un token válido por hasta 600 segundos. |
+| `86400` (24 horas) | Se devuelve un error `400` porque excede la vigencia máxima. |
+| `600` (la clave de API caduca después de 300 segundos) | Se emite un token válido por 300 segundos. |
+
+</div>
+
+### Recomendaciones para la renovación del token {/* #token-renewal */}
+
+* Reutilice los tokens y obtenga un token nuevo aproximadamente 60 segundos antes de que caduque.
+
+* Para tareas de corta duración, solicite un token de 300 segundos y descártelo cuando la tarea termine.
+
+* Incluso si obtiene un token nuevo, los tokens emitidos previamente permanecen válidos hasta sus respectivos momentos de caducidad.
+
+A continuación se muestra un ejemplo en Python que almacena un token y lo renueva 60 segundos antes de que expire.
+
+```python title='Python'
+import os
+import time
+import requests
+
+API_HOST = "https://sp-api.airfob.com/v1"
+CLIENT_ID = os.environ["BSA_CLIENT_ID"]          # API Access Key
+CLIENT_SECRET = os.environ["BSA_CLIENT_SECRET"]  # Secret Key
+
+_token = None
+_expires_at = 0
+
+
+def get_access_token():
+    """Returns the stored token, or fetches a new one if it is within 60 seconds of expiration."""
+    global _token, _expires_at
+    if _token and time.time() < _expires_at - 60:
+        return _token
+
+    response = requests.post(
+        f"{API_HOST}/oauth/token",
+        json={"client_id": CLIENT_ID, "client_secret": CLIENT_SECRET},
+        timeout=10,
+    )
+    response.raise_for_status()
+    data = response.json()
+
+    _token = data["access_token"]
+    _expires_at = time.time() + data["expires_in"]  # Based on expires_in of response
+    return _token
+
+
+def get_users():
+    response = requests.get(
+        f"{API_HOST}/users",
+        headers={"Authorization": f"Bearer {get_access_token()}"},
+        timeout=10,
+    )
+    response.raise_for_status()
+    return response.json()
+```
+
+### Cómo los cambios en la clave de API afectan a los tokens {/* #credential-changes */}
+
+Si el administrador del sitio cambia la configuración de la clave de API, los tokens emitidos previamente se ven afectados de la siguiente manera.
+
+| Acción del administrador | Tokens emitidos previamente |
+| --- | --- |
+| Deshabilitar o revocar la clave de API | Se vuelven inválidos de inmediato. Todas las solicitudes devuelven un error `401`. |
+| Cambiar el período de validez o la lista de IP permitidas | El sistema verifica las condiciones actualizadas en cada solicitud. Las solicitudes que no cumplan las condiciones devuelven un error `401`. |
+| Rotar la clave secreta | Siguen siendo válidos hasta la hora de expiración de cada token. Para bloquear el acceso de inmediato, deshabilite o revoque la clave de API. |
+
+:::tip
+
+Si una llamada a la API devuelve un error `401`, intente volver a emitir el token solo una vez. Si la emisión del token devuelve un error `401`, no reintente repetidamente y pida al administrador del sitio que verifique el estado de la clave de API, el vencimiento y la lista de IP permitidas.
+
+:::
+
+### Manejo de errores {/* #api-key-errors */}
+
+<div className='cols3--20-20-60'>
+
+| Código de estado HTTP | Causa | Solución |
+| :-: | --- | --- |
+| `401` | Las credenciales no son válidas o la clave de API no está disponible. | Verifique la clave de acceso de API y la clave secreta. Si son correctas, pida al administrador del sitio que verifique el estado de la clave de API, el vencimiento y la lista de IP permitidas. No siga reintentando. |
+| `400` | El tiempo de vida solicitado supera el tiempo de vida máximo permitido. | Solicite un valor de `expires_in` que sea menor o igual al tiempo de vida máximo permitido. Si necesita un tiempo de vida mayor, comuníquese con el administrador del sitio. |
+| `400` | El valor de `expires_in` no es válido. | Ingrese un número entero de 60 o superior. |
+| `429` | Se enviaron demasiadas solicitudes desde la misma dirección IP. | Espere el tiempo (en segundos) que se muestra en el encabezado `Retry-After` y luego inténtelo de nuevo. Almacene el token y reutilícelo. |
+| `503` | El endpoint de tokens está recibiendo demasiadas solicitudes. | Espere el tiempo (en segundos) que se muestra en el encabezado `Retry-After` y luego inténtelo de nuevo con intervalos de reintento progresivamente más largos. |
+| `503` | El endpoint de tokens está deshabilitado. | Si se devuelve el mensaje `The API client token endpoint is not enabled.`, la autenticación con clave de API no está disponible en el entorno actual. |
+
+</div>
+
+:::info
+
+Por seguridad, las respuestas de error `401` no muestran la causa específica. Se devuelve el mismo mensaje cuando las credenciales no son válidas y cuando la clave de API está deshabilitada. El administrador del sitio puede verificar la causa del error de autenticación en <Cmd sid='audit_logs_submenu' product='air' />.
+
+:::
+
+### Migrar desde la autenticación con cuenta de administrador {/* #migrate-from-login */}
+
+Si su integración está implementada usando el inicio de sesión de cuenta de administrador (`login`), puede cambiar a la autenticación con clave de API modificando solo la solicitud de emisión de token. La URL de la API v1 existente y el encabezado `Authorization: Bearer` se mantienen iguales.
+
+1. Pida al site master o a un administrador del sitio que emita una clave de API.
+
+   Comparta también el alcance de permisos requerido para la integración. Guarde la clave de acceso de API emitida y la clave secreta en una herramienta de administración de secretos.
+
+2. Cambie la solicitud de inicio de sesión por una solicitud de emisión de token.
+
+   Al igual que en el flujo existente, envíe el cuerpo de la solicitud como JSON (`Content-Type: application/json`) y no incluya el encabezado `Authorization`.
+
+   | Categoría | Flujo existente | Flujo con clave de API |
+   | --- | --- | --- |
+   | Endpoint | `POST /v1/login` | `POST /v1/oauth/token` |
+   | Cuerpo de la solicitud | `username`, `password` | `client_id`, `client_secret` |
+
+   ```json title='Legacy request'
+   {
+     "username": "<USERNAME>",
+     "password": "<PASSWORD>"
+   }
+   ```
+
+   ```json title='New request'
+   {
+     "client_id": "<CLIENT_ID>",
+     "client_secret": "<CLIENT_SECRET>"
+   }
+   ```
+
+3. Si leyó y usó el ID del sitio o el ID de la cuenta de la respuesta de inicio de sesión existente, proporcione estos valores por separado, por ejemplo, en un archivo de configuración.
+
+   Un token emitido con una clave de API ya está vinculado al sitio, por lo que no necesita las solicitudes `getSelfAccounts` ni `loginAccount`.
+
+4. Cambie la solicitud existente de actualización de token por una solicitud de reemisión de token (`POST /v1/oauth/token`).
+
+   Reemítalo justo antes de que expire, según el valor `expires_in` de la respuesta. Para más información, consulte <DocLink inner='#token-lifetime' />.
+
+5. Antes de cambiar, intente llamar a las API principales que usa la integración en el sitio de destino. 
+
+   El token opera con el rol establecido para la clave de API, así que asegúrese de poder realizar todas las tareas requeridas con ese rol.
+
+## Autentíquese con una cuenta de administrador {/* #api-login-flow */}
+
+Este método emite un token Bearer cuando inicia sesión con un correo electrónico de administrador y una contraseña. Realice llamadas a la API con [Postman](https://www.postman.com/) o de forma programática.
+
+:::tip
+
+Este método requiere credenciales de cuenta de administrador. Para integraciones que se ejecutan sin intervención humana, use <DocLink inner='#api-key-authentication' />.
+
+:::
 
 ### Iniciar sesión {/* #login */}
 
@@ -59,7 +386,7 @@ Devuelve una lista de sitios y cuentas a los que puede acceder.
 
 * **Authorization**: token Bearer
 
-Devuelve un token específico del sitio.
+Devuelve un token para un sitio determinado.
 
 ## Cómo obtener un token Bearer desde un navegador web {/* #getYourBearerToken */}
 
@@ -89,7 +416,7 @@ Puede obtener el token Bearer directamente desde el navegador usando las herrami
 
 ### Safari (Mac) {/* #safari */}
 
-1. Active el menú **Developer**. En Safari, vaya a Preferences → Advanced y marque **Show Develop menu**.
+1. Habilite el menú **Develop**. En Safari, vaya a Preferences → Advanced y marque **Show Develop menu**.
 
 2. Vaya a **Develop** → **Show Web Inspector**.
 

@@ -1,0 +1,67 @@
+# Amélioration de la fonction de zone de déverrouillage programmée pour prendre en charge les ascenseurs
+
+Nous souhaitons présenter une fonctionnalité permettant de gérer le contrôle des ascenseurs, non seulement par niveau d’étage et groupe d’accès, mais aussi en autorisant l’utilisateur à accéder à un étage spécifique selon un planning défini. Avec cette fonctionnalité, vous pouvez gérer une zone de déverrouillage programmée pour l’ascenseur, comme vous le feriez pour une zone de déverrouillage programmée pour une porte.
+
+La zone de déverrouillage programmée existante est basée sur les portes, mais nous avons amélioré la fonctionnalité afin qu’elle fonctionne avec les ascenseurs. Cependant, elle ne s’applique pas à l’ensemble de l’ascenseur ; elle fonctionne sur des étages spécifiques.
+
+:::info
+
+* Pour utiliser cette fonctionnalité, la version du serveur BioStar 2 et la version du micrologiciel de l’appareil doivent toutes deux correspondre.
+
+* Version de BioStar 2 : V2.8.3 ou ultérieure
+
+* Certaines versions du micrologiciel ne sont pas encore publiées. **Les versions marquées d’une étoile (\*)** seront publiées au 3e trimestre 2020. (*29 juillet 2020*)
+
+:::
+
+<Image src='/img/how-to/2.8.3_1_.png' width='700' alone />
+
+:::note
+
+**Les nouveaux appareils prennent en charge cette fonctionnalité :**
+
+* FaceStation F2 FW 1.0.0 ou ultérieur avec BioStar V2.8.6 ou ultérieur.
+
+* X-Station 2 FW 1.0.0 ou ultérieur avec BioStar V2.8.11 ou ultérieur.
+
+:::
+
+## Pour configurer la zone de déverrouillage programmée de l’ascenseur
+
+* La configuration par défaut de la zone de déverrouillage programmée est <Cmd sid='common.door' product='2' />. Si vous souhaitez configurer une zone de déverrouillage programmée pour l’ascenseur, vous devez basculer le bouton <Cmd sid='zone.selectoption' product='2' />.
+
+* Après avoir basculé le bouton sur <Cmd sid='common.elevator' product='2' />, les menus ascenseur et étage s’affichent.
+
+<Image src='/img/how-to/2.8.3_2_.png' width='700' alone />
+
+## Sélectionnez l’ascenseur et l’étage
+
+* La liste déroulante des étages s’affiche lorsque vous sélectionnez un ascenseur.
+
+* Vous pouvez sélectionner **un seul ascenseur et plusieurs étages**.
+
+* Vous pouvez sélectionner un ascenseur déjà configuré dans une autre zone de déverrouillage programmée.
+
+  <Image src='/img/how-to/2.8.3_3_.png' width='1000' alone />
+
+* Vous pouvez également configurer la fonctionnalité <Cmd>Started by User Authentication</Cmd>.
+
+  <Image src='/img/how-to/2.8.3_4_.png' width='1000' alone />
+
+## Vérification de l’état de la zone de déverrouillage programmée de l’ascenseur
+
+* Lorsque l’horaire démarre, la zone de déverrouillage programmée de l’ascenseur passe à <Cmd sid='zone.scheduledUnlock' product='2' /> dans la colonne <Cmd sid='common.status' product='2' />.
+
+  <Image src='/img/how-to/2.8.3_5_.png' width='1000' alone />
+
+* Vous pouvez vérifier l’état de chaque étage dans **BioStar 2** → <Cmd sid='common.monitoring' product='2' /> → menu <Cmd sid='monitoring.elevator.tree.title' product='2' />.
+
+  <Image src='/img/how-to/2.8.3_6_.png' width='1000' alone />
+
+* Vous pouvez consulter la zone de déverrouillage programmée de l’ascenseur dans **BioStar 2** → <Cmd sid='common.monitoring' product='2' /> → menu **Zone Status**.
+
+  <Image src='/img/how-to/2.8.3_7_.png' width='1000' alone />
+
+* Vous pouvez trouver l’historique des zones de déverrouillage programmées dans **BioStar 2** → <Cmd sid='common.monitoring' product='2' /> → <Cmd sid='audit.menu.event_log' product='2' /> comme suit.
+
+  <Image src='/img/how-to/2.8.3_8_.png' width='1000' alone />

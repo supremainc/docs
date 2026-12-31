@@ -1,0 +1,244 @@
+---
+id: site-sso-scim-entra-id-setup
+title: Configurer l’intégration Microsoft Entra ID
+description: Cette procédure explique comment connecter le SSO Microsoft Entra ID et le provisionnement SCIM à BioStar Air.
+---
+
+import CopyToken from './_bsair-scim-token-copy.mdx';
+import CheckConnection from './_bsair-scim-connection-check.mdx';
+import GroupMapping from './_site-sso-scim-group-mapping.mdx'
+import SyncManagement from './_site-sso-scim-sync-management.mdx'
+
+Pour vous connecter à BioStar Air avec Microsoft Entra ID, un administrateur Entra ID crée un enregistrement d’application dans Entra ID. Ensuite, l’administrateur l’associe aux paramètres SSO de BioStar Air.
+
+## Connecter le SSO Entra ID
+
+<Steps>
+<Step>
+
+### BioStar Air : Préparer l’URI de redirection {/* #bsairRedirect */}
+
+1. Dans la barre latérale gauche de BioStar Air, cliquez sur <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' />.
+
+2. Cliquez sur l’onglet <Cmd>SSO & SCIM</Cmd>.
+
+3. Sous <Cmd sid='sso_scim.additional_features.sso.identity_provider' product='air' />, sélectionnez <Cmd sid='sso_scim.additional_features.sso.microsoft_entra_id' product='air' />.
+
+4. Copiez la valeur de l’URI affichée dans le champ <Cmd sid='sso_scim.additional_features.sso.redirect_uri' product='air' />.
+
+<Image src='/img/air/bsair-settings-site-idp-entraid.png' />
+
+</Step>
+<Step>
+
+### Microsoft Entra admin center: Enregistrer une application {/* #appRegistration */}
+
+1. Connectez-vous au [Microsoft Entra admin center](https://entra.microsoft.com/).
+
+2. Accédez à **Entra ID** → **App registrations**.
+
+3. Cliquez sur **New registration**.
+
+   <Image src='/img/air/bsair-sso-entra-app-reg.png' alone />
+
+4. Saisissez 'BioStar Air' comme nom de l’application.
+
+5. Sous **Supported account types**, sélectionnez **Single tenant only**.
+
+6. Dans **Redirect URI**, sélectionnez **Web**. Collez l’URI de l’étape <DocLink inner='#bsairRedirect' /> dans le champ.
+
+   <Image src='/img/air/bsair-sso-entra-app-reg-new.png' alone />
+
+7. Cliquez sur **Register**.
+
+8. Dans **Overview** de l’application BioStar Air, copiez les valeurs suivantes.
+
+   <Image src='/img/air/bsair-sso-entra-app-overview.png' alone />
+
+   * **Application (client) ID**
+
+   * **Directory (tenant) ID**
+
+9. Sous **Certificates & secrets** → **Client secrets**, cliquez sur **New client secret**.
+
+   <Image src='/img/air/bsair-sso-entra-app-certificates-secrets.png' alone />
+
+10. Saisissez une description et sélectionnez une période d’expiration.
+
+    <Image src='/img/air/bsair-sso-entra-app-add-client-secret.png' alone />
+
+11. Cliquez sur **Add**.
+
+12. Copiez la **Value** du secret client généré.
+
+    <Image src='/img/air/bsair-sso-entra-app-copy-client-secret.png' alone />
+
+Saisissez l’**Application (client) ID**, le **Directory (tenant) ID** et la **Value** copiés à l’étape suivante.
+
+:::caution
+
+Utilisez **Value**, et non **Secret ID**. La **Value** n’apparaît qu’une seule fois ; copiez-la maintenant.
+
+:::
+
+</Step>
+<Step>
+
+### Microsoft Entra admin center: Affecter des utilisateurs et des groupes
+
+Créez les utilisateurs et les groupes avant de les affecter.
+
+1. Dans **Enterprise apps**, cliquez sur l’application créée précédemment (BioStar Air).
+
+   <Image src='/img/air/bsair-sso-entra-enterprise-apps.png' alone />
+
+2. Cliquez sur **Assign users and groups**.
+
+   <Image src='/img/air/bsair-sso-entra-enterprise-apps-overview.png' alone />
+
+3. Cliquez sur **Add user/group** pour attribuer des utilisateurs et des groupes.
+
+   <Image src='/img/air/bsair-sso-entra-enterprise-apps-users-groups.png' alone />
+
+4. Après avoir attribué des utilisateurs et des groupes, cliquez sur **Assign**.
+
+</Step>
+<Step>
+
+### BioStar Air : Configurer le SSO
+
+1. Revenez à l’écran des paramètres de BioStar Air et saisissez dans chaque champ les valeurs copiées dans <DocLink inner='#appRegistration' />.
+
+   <Image src='/img/air/bsair-settings-site-idp-entraid-sso-config.png' />
+
+   * <Cmd sid='sso_scim.additional_features.sso.client_id' product='air' />: **Application (client) ID**
+
+   * <Cmd sid='sso_scim.additional_features.sso.client_secret' product='air' />: **Value**
+
+   * <Cmd sid='sso_scim.additional_features.sso.tenant_id' product='air' />: **Directory (tenant) ID**
+
+2. Dans le champ <Cmd sid='sso_scim.additional_features.sso.email_domain' product='air' />, saisissez le domaine de messagerie de votre organisation.
+
+3. Cliquez sur <Cmd sid='sso_scim.additional_features.sso.save' product='air' />.
+
+Une fois que le système a enregistré et vérifié avec succès, il génère automatiquement la valeur de <Cmd sid='sso_scim.additional_features.sso.discovery_url' product='air' />.
+
+<Image src='/img/air/bsair-settings-site-idp-entraid-sso-config-success.png' />
+
+</Step>
+</Steps>
+
+## Connecter le provisionnement SCIM d’Entra ID
+
+<Steps>
+<Step>
+
+<CopyToken />
+
+</Step>
+<Step>
+
+### Centre d’administration Microsoft Entra : créer une application de provisionnement SCIM
+
+1. Dans **Enterprise apps**, cliquez sur **New application**.
+
+   <Image src='/img/air/bsair-sso-entra-enterprise-apps-new.png' alone />
+
+2. Cliquez sur **Create your own application**.
+
+   <Image src='/img/air/bsair-sso-entra-enterprise-apps-new-own.png' alone />
+
+3. Saisissez le nom de l’application : 'BioStar Air SCIM'.
+
+4. Sélectionnez **Integrate any other application you don't find in the gallery (Non-gallery)**.
+
+   <Image src='/img/air/bsair-sso-entra-enterprise-apps-new-own-create.png' alone />
+
+5. Cliquez sur **Create**.
+
+6. Dans l’application BioStar Air SCIM, cliquez sur **Manage** → **Provisioning**.
+
+   <Image src='/img/air/bsair-sso-entra-scim-app-overview.png' alone />
+
+</Step>
+<Step>
+
+### Centre d’administration Microsoft Entra : définir les identifiants d’administrateur et démarrer le provisionnement
+
+1. Cliquez sur **New Configuration**.
+
+   <Image src='/img/air/bsair-sso-entra-scim-app-provisioning.png' alone />
+
+2. Dans **Admin credentials**, renseignez dans **Tenant URL** et **Secret token** l’URL du point de terminaison SCIM et le jeton copiés dans <DocLink inner='#copyToken' />.
+
+   <Image src='/img/air/bsair-sso-entra-scim-app-new-config.png' alone />
+
+3. Cliquez sur **Test Connection** pour tester la synchronisation.
+
+4. Cliquez sur **Create**.
+
+5. Dans **Users and groups**, cliquez sur **Add user/group**.
+
+   <Image src='/img/air/bsair-sso-entra-scim-app-users-groups.png' alone />
+
+6. Attribuez les utilisateurs et les groupes de sécurité à provisionner.
+
+7. Cliquez sur **Assign**.
+
+8. Accédez à **Provisioning** → **Mappings** et confirmez que la synchronisation des utilisateurs et des groupes est activée.
+
+   <Image src='/img/air/bsair-sso-entra-scim-app-mapping.png' alone />
+
+9. Examinez les mappages avant de modifier les attributs.
+
+10. Dans **Overview** de l’application SCIM, cliquez sur **Start provisioning**.
+
+    <Image src='/img/air/bsair-sso-entra-scim-app-start-provisioning.png' alone />
+
+:::info
+
+Il est recommandé de commencer avec un petit groupe de test. BioStar Air peut mettre jusqu’à 40 minutes pour prendre en compte les modifications d’appartenance à un groupe.
+
+:::
+
+</Step>
+<Step>
+
+<CheckConnection />
+
+</Step>
+</Steps>
+
+<GroupMapping />
+
+<SyncManagement />
+
+## Se connecter avec Entra ID
+
+Une fois la connexion SSO Entra ID terminée, les utilisateurs se connectent à BioStar Air avec un compte Microsoft sur l’écran de connexion.
+
+1. Sur l’écran de connexion BioStar Air, cliquez sur <Cmd sid='login_with_microsoft_account' product='air' />.
+
+2. Sélectionnez <Cmd sid='sso_scim.login.microsoft_org_dialog.microsoft_entra' product='air' />.
+
+   <Image src='/img/air/bsair-login-with-entra-id.png' />
+
+   :::note
+
+   Si votre organisation utilise déjà Microsoft SSO, sélectionnez <Cmd sid='sso_scim.login.microsoft_org_dialog.microsoft_sso' product='air' /> pour vous connecter sans paramètres supplémentaires.
+
+   :::
+
+3. Saisissez l’adresse e-mail ou le domaine de l’organisation dans le champ <Cmd sid='sso_scim.login.sso_scim_org_dialog.label' product='air' />. (Par exemple, `user@company.com` ou `company`)
+
+4. Cliquez sur <Cmd sid='sso_scim.login.sso_scim_org_dialog.continue' product='air' />.
+
+5. Sur l’écran de connexion Microsoft Entra ID, saisissez l’adresse e-mail et le mot de passe du compte de votre organisation.
+
+6. Une fois l’authentification terminée, vous êtes automatiquement redirigé vers BioStar Air, ce qui finalise le processus de connexion.
+
+:::info
+
+Si le SSO Entra ID n’est pas configuré pour le domaine de messagerie saisi, un message d’erreur s’affiche. Contactez l’administrateur du site.
+
+:::

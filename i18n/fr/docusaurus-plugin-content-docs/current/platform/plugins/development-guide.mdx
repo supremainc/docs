@@ -1,0 +1,205 @@
+---
+id: development-guide
+title: Guide de développement
+description: Fournit des méthodes de développement concrètes et des exemples d’implémentation du plugin BioStar X.
+keywords:
+  - Développement de plugins
+  - Point de terminaison
+  - Passerelle de session
+  - Chiffrement
+---
+
+Présente des méthodes de développement concrètes et des exemples d’implémentation de plugins intégrés à **BioStar X**.
+
+## Implémentation des points de terminaison requis
+
+Pour développer un plugin intégré à **BioStar X**, vous devez implémenter les deux points de terminaison suivants. Ce document utilise `/bsx` comme chemin d’exemple.
+
+### Point de terminaison d’enregistrement du plugin
+
+<Badge className='get' only>GET</Badge> `/bsx`
+
+Il s’agit du point de terminaison appelé par le **BioStar X Service Manager** lors de l’enregistrement du plugin afin de vérifier l’accessibilité du serveur.
+
+#### Format de la requête
+
+```http
+GET /bsx
+Headers:
+    X-BioStar-Ping: <ping_token>
+```
+
+#### Exigences d’implémentation
+
+```python title="Python FastAPI"
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+
+app = FastAPI()
+
+@app.get("/bsx")
+async def bsx_ping(request: Request):
+    """Ping endpoint for BioStar X plugin registration"""
+    ping_token = request.headers.get("x-biostar-ping")
+    # Return ping token in response
+    response_data = {"token": ping_token}
+    response = JSONResponse(content=response_data)
+    return response
+```
+
+#### Format de la réponse
+
+```json title="Success (200 OK)"
+{
+    "token": "<ping_token_value>"
+}
+```
+
+#### Tests
+
+Vous pouvez tester manuellement le point de terminaison à l’aide de la commande `curl`.
+
+```bash
+curl -H "X-BioStar-Ping: test123" http://localhost:8000/bsx
+```
+
+### Point de terminaison de rappel d’authentification utilisateur
+
+<Badge className='post' only>POST</Badge> `/bsx`
+
+Il s’agit du point de terminaison appelé lorsque l’utilisateur clique sur l’icône du plugin dans l’interface Web de **BioStar X**. Dans ce processus, la session de l’utilisateur connecté dans **BioStar X** est demandée et une réponse est reçue. 
+
+:::info
+
+Un certificat est requis pour une communication sécurisée entre **BioStar X** et le plugin. Le certificat peut être téléchargé depuis la page de détails du plugin après l’enregistrement. Pour plus d’informations, reportez-vous à [ce qui suit](registration-guide#register-plugin).
+
+:::
+
+#### Format de la requête
+
+```http
+POST /bsx
+Content-Type: application/x-www-form-urlencoded
+
+user_id={user_id}&plugin_id={plugin_id}
+```
+
+#### Exigences d’implémentation
+
+1. **Validation des paramètres** : vérifiez les valeurs requises pour `user_id` et `plugin_id`
+
+2. **Génération de la clé AES** : générez une clé de 32 octets pour une communication sécurisée
+
+3. **Chiffrement de la clé** : chiffrez la clé AES avec la clé publique RSA (en supposant que le nom de fichier est `public_key.pem` dans l’exemple de code)
+
+4. **Requête de pont de session**: demander une session au serveur **BioStar X**
+
+5. **Déchiffrement de session**: déchiffrer l’ID de session chiffré reçu avec AES
+
+```python
+import uuid
+import requests
+from fastapi import HTTPException, Form
+
+@app.post("/bsx")
+async def bsx_callback(
+    request: Request,
+    user_id: str = Form(None, description="User ID"),
+    plugin_id: str = Form(None, description="Plugin ID")
+):
+    """BioStar X plugin callback processing"""
+    # 1. Validate required parameters
+    if not user_id:
+      raise HTTPException(status_code=400, detail="user_id is required")
+    if not plugin_id:
+      raise HTTPException(status_code=400, detail="plugin_id is required")
+    
+    # 2. Generate AES key for secure communication
+    key = uuid.uuid4().hex # 32-byte key
+    
+    # 3. Encrypt key with RSA public key
+    encrypted_key = encrypt_with_public_key(key, "public_key.pem")
+    
+    # 4. Request session bridge to BioStar server
+    payload = {
+        "user_id": user_id,
+        "plugin_id": plugin_id,
+        "key": encrypted_key
+    }
+
+    response = requests.post(
+        f"https://{BIOSTAR_SERVER}/api/session/bridge",
+        json=payload,
+        verify=False
+    )
+
+    # 5. Process response
+    if response.status_code == 200:
+        data = response.json()
+        if data.get("Response", {}).get("code") == "0":
+            # Decrypt session ID
+            encrypted_session = data.get("bs_session_id")
+            bs_session_id = decrypt_aes256_base64(encrypted_session, key)
+        else:
+            # Handle BioStar X errors
+            error_msg = data.get("Response", {}).get("message", "unknown error")
+            raise HTTPException(status_code=400, detail=f"BioStar X error: {error_msg}")
+    else:
+        raise HTTPException(status_code=500, detail="Failed to connect to BioStar X server")
+```
+
+#### Tests
+
+Vous pouvez tester manuellement le point de terminaison à l’aide de la commande `curl`.
+
+```bash
+curl -X POST http://localhost:8000/bsx \
+    -H "Content-Type: application/x-www-form-urlencoded" \
+    -d "user_id={user_id}&plugin_id={your_plugin_id}"
+```
+
+## Implémentation du chiffrement
+
+Vous devez implémenter les fonctions de chiffrement suivantes.
+
+### Chiffrement à clé publique RSA
+
+```python
+from cryptography.hazmat.primitives import serialization, padding
+import base64
+
+def encrypt_with_public_key(message: str, public_key_path: str) -> str:
+    """Encrypt message with RSA public key"""
+    with open(public_key_path, 'rb') as key_file:
+        public_key = serialization.load_pem_public_key(key_file.read())
+    
+    message_bytes = message.encode('utf-8')
+    encrypted = public_key.encrypt(message_bytes, padding.PKCS1v15())
+    return base64.b64encode(encrypted).decode('utf-8')
+```
+
+### Déchiffrement AES-256
+
+```python
+from Crypto.Cipher import AES
+from Crypto.Util.Padding import unpad
+import base64
+
+def decrypt_aes256_base64(encrypted_data: str, key: str) -> str:
+    """Decrypt base64 data encrypted with AES256"""
+    key_bytes = key.encode('utf-8')
+    
+    # Ensure 32-byte key
+    if len(key_bytes) != 32:
+        if len(key_bytes) < 32:
+            key_bytes = key_bytes.ljust(32, b'\0')
+        else:
+            key_bytes = key_bytes[:32]
+    
+    cipher_text = base64.b64decode(encrypted_data)
+    iv = key_bytes[:16]  # Use first 16 bytes as IV
+    
+    cipher = AES.new(key_bytes, AES.MODE_CBC, iv)
+    decrypted = unpad(cipher.decrypt(cipher_text), AES.block_size)
+    return decrypted.decode('utf-8')
+```

@@ -1,0 +1,151 @@
+---
+id: configure-video-profile
+title: Configurer le profil vidéo
+description: Décrit comment gérer, d’un point de vue opérationnel, les modes d’affichage par canal et les paramètres d’encodage des flux, ainsi que les politiques de miroir et de réinitialisation.
+---
+
+La qualité de l’image en visualisation en direct et la qualité de la vidéo enregistrée dépendent des paramètres du profil vidéo. Dans les paramètres du profil vidéo, ajustez les modes d’affichage par canal et les valeurs d’encodage des flux. Selon l’environnement d’installation, vous pouvez également utiliser les fonctions miroir (inversion gauche-droite) et de réinitialisation du canal.
+
+Définissez le profil vidéo dans les situations suivantes afin d’équilibrer la qualité d’image, le stockage et la bande passante réseau.
+
+* Lors de l’équilibrage entre stockage et qualité d’image
+
+* Lors de la séparation des flux principal et secondaire pour s’adapter à la bande passante réseau
+
+* Lors de l’utilisation des modes d’affichage par canal pour correspondre à l’usage prévu
+
+:::info
+
+Si les événements d’IA sont actifs, la modification du paramètre de miroir ou l’exécution d’une réinitialisation peut supprimer les paramètres des événements d’IA.
+
+:::
+
+## Paramètres du profil vidéo
+
+1. Cliquez sur <Cmd sid='settings' product='cam' /> en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='basic' product='cam' /> → <Cmd sid='video_profile' product='cam' /> dans la barre latérale gauche.
+
+<ProdImg src='/img/cam-server/cam-webserver-settings-video-profile.png' />
+
+:::info
+
+Les modifications du profil vidéo s’appliquent immédiatement à la caméra, sans bouton d’enregistrement distinct.
+
+:::
+
+## Sélection du canal et type d’affichage
+
+La finalité principale de chaque canal est la suivante.
+
+* **CH 1** : ce canal fonctionne selon la vue fisheye d’origine de la caméra physique.
+
+* **CH 2** : ce canal utilise des vues traitées, telles qu’un panorama ou un écran divisé en quatre, afin d’améliorer l’efficacité de la surveillance.
+
+Définissez des paramètres détaillés du profil vidéo pour chaque canal de la caméra.
+
+1. Dans le panneau <Cmd sid='video_profile' product='cam' /> à droite, sélectionnez <Cmd>CH 1</Cmd> ou <Cmd>CH 2</Cmd> dans <Cmd sid='channel' product='cam' />.
+
+2. Dans <Cmd sid='view_type' product='cam' /> → <Cmd sid='type' product='cam' />, sélectionnez le type d’affichage pour le canal sélectionné.
+
+Les politiques de type d’affichage par canal sont les suivantes.
+
+* <Cmd>CH 1</Cmd> : fixé sur fisheye et ne peut pas être modifié.
+
+* <Cmd>CH 2</Cmd> : sélectionnez un mode d’affichage autre que fisheye.
+
+  * <Cmd sid='view_type_single' product='cam' /> : ce mode corrige la vidéo capturée par une caméra fisheye afin que vous puissiez afficher un panorama mural.
+
+  * <Cmd sid='view_type_double' product='cam' /> : ce mode corrige la distorsion de la vidéo capturée sur une zone à 360° afin que vous puissiez afficher un panorama scindé en écrans supérieur et inférieur.
+
+  * <Cmd sid='view_type_quad' product='cam' /> : ce mode corrige la distorsion pour s’adapter à la vision humaine et vous permet d’afficher simultanément 4 vues spécifiques.
+
+## Sélection du type de flux
+
+Dans <Cmd sid='stream' product='cam' />, sélectionnez le flux à configurer. Sélectionnez le flux principal ou secondaire, puis ajustez les valeurs détaillées dans la section <Cmd sid='profile' product='cam' />.
+
+* <Cmd sid='stream_type_main' product='cam' /> : Enregistrement et surveillance de haute qualité
+
+* <Cmd sid='stream_type_sub' product='cam' /> : Surveillance à distance à faible bande passante
+
+:::info
+
+Le canal <Cmd>CH 2</Cmd> ne prend en charge que <Cmd sid='stream_type_main' product='cam' />.
+
+:::
+
+## Paramètres détaillés du profil
+
+Ajustez le codec, la résolution, la fréquence d’images et d’autres paramètres détaillés selon le type de flux sélectionné.
+
+* <Cmd sid='codec' product='cam' /> : Sélectionnez le codec à appliquer au profil. Sélectionnez **H.264**, **H.265** ou **MJPEG**.
+
+   :::note
+
+   La sélection de H.265 requiert Profile T.
+
+   :::
+
+* <Cmd sid='resolution' product='cam' /> : Résolution à appliquer au profil. Les résolutions prises en charge varient selon le canal, le type de vidéo et le type de flux.
+
+  | Canal | Type de vidéo | Type de flux | Résolution prise en charge |
+  | --- | --- | --- | --- |
+  | CH 1 | <Cmd sid='view_type_fisheye' product='cam' className='normal' /> | <Cmd sid='stream_type_main' product='cam' className='normal' /> | 3520 × 3520 |
+  | ^ | ^ | <Cmd sid='stream_type_sub' product='cam' className='normal' /> | 1760 × 1760 |
+  | CH 2 | <Cmd sid='view_type_single' product='cam' className='normal' /> | <Cmd sid='stream_type_main' product='cam' className='normal' /> | 2048 × 512, 1920 × 480, 1280 × 320, 704 × 176 |
+  | ^ | <Cmd sid='view_type_double' product='cam' className='normal' /> | <Cmd sid='stream_type_main' product='cam' className='normal' /> | 2048 × 2048, 1920 × 1920, 1280 × 1280, 704 × 704 |
+  | ^ | <Cmd sid='view_type_quad' product='cam' className='normal' /> | <Cmd sid='stream_type_main' product='cam' className='normal' /> | 2048 × 2048, 1600 × 1600, 1280 × 1280, 1024 × 1024 |
+
+   :::note
+
+  Le canal <Cmd>CH 2</Cmd> ne prend en charge que <Cmd sid='stream_type_main' product='cam' />.
+
+   :::
+
+* <Cmd sid='frame_rate' product='cam' /> : Définissez le nombre d’images par seconde. Sélectionnez 30, 25, 20, 15 ou 10 images par seconde.
+
+* <Cmd sid='max_bitrate' product='cam' /> : Définissez le débit binaire vidéo maximal.
+
+* <Cmd sid='bitrate_control' product='cam' /> : Sélectionnez la méthode de contrôle du débit binaire vidéo.
+
+  * <Cmd>VBR</Cmd> : Le débit binaire variable s’ajuste selon la complexité de la scène, offrant une haute qualité lorsque le réseau est stable. Recommandé lorsque la bande passante du réseau est suffisante.
+
+  * <Cmd>CBR</Cmd> : Le débit binaire fixe assure un flux stable, mais peut réduire la qualité dans les scènes complexes. Recommandé lorsque la bande passante du réseau est limitée ou constante.
+
+* <Cmd sid='gov_length' product='cam' /> : Définissez l’intervalle entre les images I. Sélectionnez une valeur comprise entre 1 et 300. Un GOV plus long réduit la taille des données ; un GOV plus court l’augmente.
+
+:::info
+
+* **Débit binaire variable** (VBR) : cette méthode transmet la vidéo dans la limite du débit binaire maximal, sans fixer la taille des données de chaque image. Le débit binaire varie selon la complexité de la scène. Offre généralement une qualité élevée, mais peut provoquer des interruptions vidéo lorsque la bande passante du réseau est instable.
+
+* **Débit binaire constant** (CBR) : cette méthode transmet la vidéo en fixant la taille des données de chaque image. Assure un streaming stable dans les environnements où la bande passante réseau est constante, mais la qualité peut se dégrader selon la complexité de la scène.
+
+* **GOV** (Group of Video) : en compression H.264/H.265, il s’agit du groupe d’images allant d’une image I à l’image située juste avant l’image I suivante. Un GOV contient des images I (images clés) qui conservent toutes les données de l’image, et des images P qui ne contiennent que les changements par rapport à l’image précédente. Un GOV plus long réduit le nombre d’images I, réduisant ainsi les données vidéo. Un GOV plus court augmente le nombre d’images I, augmentant ainsi les données vidéo.
+
+:::
+
+## Paramètres de miroir
+
+Selon l’emplacement d’installation de la caméra, des paramètres de miroir ou de retournement peuvent être nécessaires. 
+
+* <Cmd sid='mirror' product='cam' /> : activez ou désactivez le paramètre de miroir.
+
+* <Cmd sid='flip' product='cam' /> : activez ou désactivez le paramètre de retournement.
+
+:::info
+
+La modification du miroir peut être restreinte lorsque des événements IA sont configurés. Suivez les instructions de la fenêtre contextuelle pour supprimer les paramètres IA et continuer.
+
+:::
+
+## Initialisation des paramètres du canal
+
+Cliquez sur <Cmd sid='restore_to_default' product='cam' /> dans <Cmd sid='reset' product='cam' /> pour restaurer aux valeurs par défaut d’usine le mode d’affichage et les paramètres de flux du canal sélectionné.
+
+:::info
+
+* Seul le canal sélectionné est restauré aux valeurs par défaut d’usine.
+
+* Si un événement IA est défini en mode fisheye, supprimez le paramètre IA avant de continuer.
+
+:::

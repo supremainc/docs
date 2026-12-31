@@ -1,0 +1,89 @@
+---
+id: settings-manage-account
+title: Gérer les autorisations d’opération
+description: Découvrez comment accorder des autorisations d’opérateur aux utilisateurs enregistrés et ajouter et configurer des autorisations personnalisées.
+keywords:
+  - Compte
+  - Autorisations d’opérateur
+  - Autorisation personnalisée
+---
+
+Découvrez comment accorder des autorisations d’opérateur aux utilisateurs enregistrés et ajouter et configurer des autorisations personnalisées. Les autorisations d’opérateur sont une fonctionnalité qui contrôle ce qu’un utilisateur peut faire dans **BioStar X**. Les **autorisations personnalisées** sont une fonctionnalité qui vous permet de définir des autorisations supplémentaires au-delà des autorisations d’opérateur par défaut.
+
+## Vérifier les types d’autorisation
+
+Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />. Cliquez sur <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.account' /> dans la barre latérale gauche. Consultez les comptes par défaut fournis pour chaque niveau d’autorisation.
+
+import AccountList from '../../common/_account-list.mdx';
+
+<AccountList />
+
+## Accorder des autorisations d’opérateur aux utilisateurs {/* #addUserPermission */}
+
+Découvrez comment accorder des autorisations d’opérateur aux utilisateurs standard.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.account' /> dans la barre latérale gauche.
+
+3. Cliquez sur un type de compte dans la liste des comptes.
+
+4. Dans l’option <Cmd sid='settings.account.addUser' product='2' />, cliquez sur <Cmd sid='button.plusAdd' product='2' />.
+
+   <Image src='/img/biostarx-settings-account-add-permission.png' caption />
+
+5. Dans la liste des utilisateurs, sélectionnez l’utilisateur auquel accorder des autorisations d’opérateur.
+
+6. Après avoir sélectionné les utilisateurs, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+:::info
+
+* S’il est difficile de trouver un utilisateur parce qu’il y en a beaucoup, cliquez sur <IcSearch /> pour rechercher et sélectionner l’utilisateur.
+
+* Vous pouvez également accorder des autorisations d’opérateur lorsque vous ajoutez ou modifiez les informations utilisateur. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/set-permission' />.
+
+* Si des autorisations sont déjà définies lorsque vous ajoutez ou modifiez les informations utilisateur, elles apparaissent dans l’option <Cmd sid='settings.account.addUser' product='2' />.
+
+:::
+
+## Supprimer les autorisations d’opérateur
+
+Découvrez comment supprimer les autorisations d’opérateur accordées à un utilisateur.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.account' /> dans la barre latérale gauche.
+
+3. Cliquez sur un type de compte dans la liste des comptes.
+
+4. Dans l’option <Cmd sid='settings.account.addUser' product='2' />, cliquez sur <IcTrash2 /> à côté de l’utilisateur dont vous souhaitez supprimer les autorisations d’opérateur.
+
+   <Image src='/img/biostarx-settings-account-exclude-permission.png' caption />
+
+5. Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+## Afficher les détails des autorisations d’opérateur
+
+Pour afficher les détails des autorisations d’opérateur d’un compte, cliquez sur le compte dans la liste des comptes du menu <Cmd sid='setting.menu.account.account' />.
+
+<Image src='/img/biostarx-settings-account-detail.png' />
+
+* <Cmd sid='common.name' product='2' />: Affiche le nom de l’autorisation d’opérateur sélectionnée.
+
+* <Cmd sid='settings.accountList.columnDesc' product='2' />: Affiche une brève description de l’autorisation.
+
+* <Cmd sid='settings.account.menu.detailSetting' product='2' />: Affiche les groupes auxquels des autorisations ont été accordées pour chaque entrée.
+
+* <Cmd sid='settings.account.menu.setting' product='2' />: Affiche les autorisations d’accès aux menus.
+
+  * <Cmd sid='settings.account.menu.fullAccess' product='2' />: Accorde l’autorisation d’ajouter, de modifier et de supprimer des entrées dans le menu.
+
+  * <Cmd sid='settings.account.menu.readOnly' product='2' />: Accorde l’autorisation d’accéder au menu et de consulter uniquement les paramètres.
+
+* <Cmd sid='settings.account.addUser' product='2' />: Affiche les utilisateurs auxquels des autorisations ont été accordées.
+
+:::info
+
+Pour plus d’informations sur la manière d’accorder des autorisations à un utilisateur spécifique, consultez <DocLink inner='#addUserPermission' />.
+
+:::

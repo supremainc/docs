@@ -1,0 +1,488 @@
+---
+id: settings-device-details-auth
+title: Configurer l’authentification
+description: Découvrez comment configurer diverses options liées à l’authentification des utilisateurs sur l’appareil.
+keywords:
+  - Equipement
+  - Authentification
+---
+
+import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-force.mdx';
+
+Découvrez comment configurer diverses options liées à l’authentification des utilisateurs sur l’appareil. La section <Cmd sid='device.info.authentication' product='2' /> vous guide à travers les méthodes d’authentification et les principales options d’authentification prises en charge par l’appareil. Notez que les modifications que vous effectuez sont appliquées à l’appareil réel. Passez en revue les fonctionnalités et les précautions de chaque option, puis configurez une politique d’authentification adaptée à votre environnement.
+
+:::info
+
+* Les options réseau disponibles peuvent varier selon le type d'appareil.
+
+* Si vous avez effectué des modifications, cliquez sur <Cmd sid='button.apply' product='2' />. Les modifications non enregistrées ne sont pas appliquées à l’appareil.
+
+:::
+
+## Définir les méthodes d’authentification {/* #howToAuth */}
+
+Définissez le mode d’authentification de l’appareil, les autorisations, la correspondance serveur et le délai d’expiration de l’authentification.
+
+<Image src='/img/biostarx-setting-device-edit-auth-mode.png' />
+
+* <Cmd sid='device.info.authenticationMode' product='2' /> : définissez le mode d’authentification de l’appareil en combinant un ou plusieurs identifiants. Pour plus d’informations, voir <DocLink inner='#added-auth-mode' />.
+
+  * Pour modifier un mode d’authentification ajouté, cliquez sur <IcEdit />.
+
+  * Pour supprimer un mode d’authentification ajouté, cliquez sur <IcTrash2 />.
+
+* <Cmd sid='device.info.usersHaveFullAccess' product='2' /> : accordez toutes les autorisations d’accès aux utilisateurs enregistrés sur l’appareil sans définir de groupes d’accès.
+
+  :::info
+
+  Lorsque cette option est définie sur <Cmd sid='common.use' product='2' />, l’appareil ne peut pas être ajouté à <Cmd sid='common.accessLevel' product='2' /> et <Cmd sid='ag.floorLevel.title' product='2' />.
+
+  :::
+
+* <Cmd sid='device.info.authTimeout' product='2' /> : définissez le délai d’attente pour valider le second moyen d’authentification lorsque vous utilisez plusieurs moyens d’authentification dans l’option <Cmd sid='device.info.authenticationMode' product='2' />. Si l’identifiant n’est pas authentifié dans le délai spécifié, l’authentification échoue.
+
+* <Cmd sid='common.serverMatching' product='2' />
+
+  * <Cmd sid='common.active' product='2' /> : active la fonction de correspondance côté serveur. Configurez la fonction de correspondance côté serveur pour authentifier à l’aide des informations utilisateur stockées sur le serveur sur lequel **BioStar X** est installé.
+
+  * <Cmd sid='common.inactive' product='2' />: Désactive la fonction de correspondance côté serveur. Dans ce cas, l’appareil authentifie l’utilisateur à l’aide des informations utilisateur enregistrées sur l’appareil.
+
+  <details>
+
+  <summary>Afficher les appareils et les versions de firmware compatibles avec <Cmd sid='common.serverMatching' product='2' /></summary>
+
+  * BioStation 3 Max firmware v1.0.0 ou version ultérieure
+
+  * XPass Q2 firmware v1.0.0 ou version ultérieure
+
+  * BioEntry W3 firmware v1.0.0 ou version ultérieure
+
+  * Micrologiciel BioStation 3 v1.0.0 ou ultérieur
+
+  * Micrologiciel X-Station 2 v1.0.0 ou ultérieur
+
+  * Micrologiciel FaceStation F2 v1.0.0 ou ultérieur
+
+  * Firmware XPass 2 v1.0.0 ou version ultérieure
+
+  * Firmware BioLite N2 v1.0.0 ou version ultérieure
+
+  * Firmware XPass D2 v1.0.0 ou version ultérieure
+
+  * Firmware BioEntry P2 v1.0.0 ou version ultérieure
+
+  * Micrologiciel FaceStation 2 v1.4.0 ou ultérieur
+
+  * Firmware BioEntry W2 v1.0.0 ou version ultérieure
+
+  * Firmware BioStation L2 v1.0.0 ou version ultérieure
+
+  * Firmware BioStation A2 v1.0.0 ou version ultérieure
+
+  * BioStation 2 micrologiciel v1.2.0 ou ultérieur
+
+  * CoreStation micrologiciel v1.0.0 ou ultérieur
+
+  * FaceLite ne prend pas en charge la fonctionnalité de mise en correspondance sur serveur.
+
+  * Les appareils BioStation 3, BioEntry W3 et FaceStation F2 ne peuvent pas utiliser la mise en correspondance sur serveur pour l’authentification faciale.
+
+  </details>
+
+* <Cmd sid='device.info.faceDetection' product='2' />: Définissez les étapes de l’algorithme de détection des visages à l’aide de la caméra intégrée de l’appareil lors de l’authentification de l’utilisateur.
+
+  * <Cmd sid='device.faceDetectionLevel.normal' product='2' />: Détecte les visages à environ une longueur de bras.
+
+  * <Cmd sid='device.faceDetectionLevel.strict' product='2' />: Nécessite que l’utilisateur soit à moins d’une longueur de bras pour détecter un visage.
+
+  * <Cmd sid='device.faceDetectionLevel.none' product='2' />: N’utilise pas la détection de visage.
+
+  :::info
+
+  BioStation A2 prend en charge cette option.
+
+  :::
+
+* <Cmd sid='device.info.userIdDisplay' product='2' />: Définissez s’il faut afficher ou masquer l’ID utilisateur qui apparaît sur l’appareil après une authentification réussie.
+
+  * <Cmd sid='device.info.authUserDisplay.displayAll' product='2' /> / <Cmd sid='device.info.authUserDisplay.maskAllButFirstLetter' product='2' /> / <Cmd sid='device.info.authUserDisplay.hideAll' product='2' />
+
+* <Cmd sid='device.info.userNameDisplay' product='2' />: Définissez s’il faut afficher ou masquer le nom d’utilisateur qui apparaît sur l’appareil après une authentification réussie.
+
+  * <Cmd sid='device.info.authUserDisplay.displayAll' product='2' /> / <Cmd sid='device.info.authUserDisplay.maskAllButFirstLetter' product='2' /> / <Cmd sid='device.info.authUserDisplay.hideAll' product='2' />
+
+* <Cmd sid='device.info.authFailLockout.label' product='2' />: Si l’authentification échoue à plusieurs reprises sur une courte période, l’appareil se verrouille pendant une durée définie. Cela bloque les attaques par force brute. Lorsque cette option est définie sur <Cmd sid='device.info.enable' product='2' />, vous pouvez configurer les options suivantes. La valeur par défaut est <Cmd sid='device.info.disable' product='2' />.
+
+  * <Cmd sid='device.info.authFailLockout.maxAttempts' product='2' />: Définissez le nombre d’échecs d’authentification autorisés avant verrouillage, de 3 à 15. La valeur par défaut est de cinq tentatives.
+
+  * <Cmd sid='device.info.authFailLockout.monitoringWindow' product='2' />: Définissez la fenêtre de temps pour compter les échecs d’authentification, de 30 à 300 secondes. La valeur par défaut est de 60 secondes.
+
+  * <Cmd sid='device.info.authFailLockout.firstLockout' product='2' />: Définissez la durée de verrouillage appliquée lorsque les échecs atteignent <Cmd sid='device.info.authFailLockout.maxAttempts' product='2' />, de 30 à 900 secondes. La valeur par défaut est de 60 secondes et une valeur est requise.
+
+  * <Cmd sid='device.info.authFailLockout.secondLockout' product='2' />: Définissez la 2e durée de verrouillage, qui s’applique lorsque les échecs d’authentification se poursuivent après la fin du 1er verrouillage. Lorsque cette option est définie sur <Cmd sid='common.use' product='2' />, vous pouvez saisir une valeur comprise entre 900 et 3 600 secondes. La valeur par défaut est de 900 secondes.
+
+    :::note
+
+    Lorsque cette option est définie sur <Cmd sid='device.info.disable' product='2' />, seul le 1er verrouillage s’applique à répétition, sans 2e verrouillage.
+
+    :::
+
+  * <Cmd sid='device.info.authFailLockout.resetTime.label' product='2' />: Si aucun échec supplémentaire ne survient pendant cette période après le dernier échec d’authentification, l’appareil réinitialise le nombre cumulé d’échecs. Définissez une valeur comprise entre 600 et 3 600 secondes. La valeur par défaut est de 1 800 secondes.
+
+  :::info
+
+  * Si vous modifiez les paramètres suivants alors que l’appareil est verrouillé, l’appareil se comporte comme suit :
+
+    * Si vous définissez <Cmd sid='device.info.authFailLockout.label' product='2' /> sur <Cmd sid='device.info.disable' product='2' /> et que vous enregistrez, le verrouillage est levé immédiatement.
+
+    * Si vous définissez <Cmd sid='device.info.authFailLockout.secondLockout' product='2' /> sur <Cmd sid='device.info.disable' product='2' /> et que vous enregistrez, le résultat dépend de l’étape de verrouillage actuelle.
+
+      * Pendant le premier verrouillage : le premier verrouillage reste en vigueur.
+
+      * Pendant le second verrouillage : le verrouillage est levé immédiatement. Étant donné que le second verrouillage n’est appliqué qu’après la fin du premier verrouillage, vous pouvez utiliser l’appareil immédiatement une fois le second verrouillage levé.
+
+  * BioStation 3 micrologiciel v1.5.0 ou ultérieur prend en charge l’option <Cmd sid='device.info.authFailLockout.label' product='2' />.
+
+  :::
+
+### Ajouter un mode d’authentification {/* #added-auth-mode */}
+
+Définissez le mode d’authentification de l’appareil dans l’option <Cmd sid='device.info.authenticationMode' product='2' />. Combinez des identifiants tels que l’empreinte digitale, l’ID, la carte, le PIN et le visage afin de définir le mode d’authentification.
+
+1. Dans l’option <Cmd sid='device.info.authenticationMode' product='2' />, cliquez sur <IcAdd/> <Cmd sid='button.add' product='2' />.
+
+2. Lorsque la fenêtre <Cmd sid='device.addNewAuthMode' product='2' /> apparaît, faites glisser un mode d’authentification vers la zone centrale.
+
+   <Image src='/img/biostarx-setting-device-edit-auth-mode-adding.png' />
+
+   Jusqu’à cinq modes d’authentification peuvent être ajoutés.
+
+3. Sélectionnez un horaire dans l’option <Cmd sid='schedule.schedule' product='2' />.
+
+4. Une fois tous les paramètres configurés, cliquez sur <Cmd sid='button.apply' product='2' />.
+
+:::info
+
+Si l’horaire dont vous avez besoin ne se trouve pas dans l’option <Cmd sid='schedule.schedule' product='2' />, cliquez sur <IcAdd/> <Cmd sid='schedule.addNewSchedule' product='2' />. Vous pouvez ajouter un nouvel horaire. Pour plus d’informations sur les paramètres d’horaire, voir <DocLink docId='platform/biostar_x/settings-schedule' />.
+
+:::
+
+## Paramètres d'authentification par empreinte digitale
+
+Dans le groupe <Cmd sid='device.info.fingerprint' product='2' />, définissez les détails de l’authentification par empreinte digitale de l’appareil.
+
+<Image src='/img/biostarx-setting-device-detail-fingerprint.png' />
+
+* <Cmd sid='device.info.securityLevel' product='2' />: Définissez le niveau de sécurité utilisé pour l’authentification des empreintes digitales. Des niveaux de sécurité plus élevés augmentent le [taux de faux rejet (FRR)](../../reference/glossary#frr) mais diminuent le [taux de fausse acceptation (FAR)](../../reference/glossary#far).
+
+* <Cmd sid='device.info.scanTimeout' product='2' />: Définissez le délai d’expiration de la numérisation des empreintes digitales. Si l’appareil ne scanne pas une empreinte digitale dans le délai défini, l’authentification échoue.
+
+* <Cmd sid='device.info.sensorSensitivity' product='2' />: Définissez la sensibilité du capteur de reconnaissance d’empreintes digitales. Pour obtenir des informations plus précises sur l’empreinte digitale, définissez une sensibilité plus élevée.
+
+* <Cmd sid='device.info.1NFastMode' product='2' /> : Définissez les performances de l’authentification par empreinte digitale. La sélection de <Cmd sid='common.auto' product='2' /> définit les performances d’authentification en fonction du nombre total de modèles d’empreintes digitales enregistrés sur l’appareil.
+
+* <Cmd sid='device.info.templateFormat' product='2' /> : Affiche le format du modèle d’empreinte digitale configuré.
+
+* <Cmd sid='device.info.matchingTimeout' product='2' />: Définissez le délai d’expiration de la correspondance des empreintes digitales. Si l’authentification ne se termine pas dans le délai défini, l’authentification échoue.
+
+* <Cmd sid='device.info.viewImage' product='2' />: Affiche l’image de l’empreinte digitale à l’écran pendant l’authentification par empreinte digitale.
+
+* <Cmd sid='device.info.sensorMode' product='2' />: Définissez le mode de fonctionnement du capteur d’empreintes digitales.
+
+  * <Cmd sid='device.sensorMode.autoOn' product='2' />: Le capteur d’empreintes digitales s’allume lorsqu’il détecte le doigt d’un utilisateur.
+
+  * <Cmd sid='device.sensorMode.alwaysOn' product='2' /> : Le capteur d’empreintes digitales est toujours activé.
+
+* <Cmd sid='device.info.advancedEnrollment' product='2' />: Vérifie la qualité des empreintes digitales numérisées afin d’enregistrer des informations d’empreintes digitales de haute qualité. Lorsque cette option est définie sur <Cmd sid='common.use' product='2' />, l’appareil avertit l’utilisateur lorsque la qualité de l’empreinte digitale est faible et l’aide à la scanner correctement.
+
+* <Cmd sid='device.info.fingerprintLFD' product='2' />: Définissez le niveau de détection des [fausses empreintes digitales](../../reference/glossary#fake_fp). Des niveaux plus élevés de détection des fausses empreintes digitales peuvent également augmenter le taux de rejet des empreintes digitales réelles.
+
+* <Cmd sid='device.info.duplicateCheck' product='2' /> : Vérifie les enrôlements en double lors de l’enrôlement des empreintes digitales.
+
+:::info
+
+* Les options disponibles peuvent varier selon le type d’appareil.
+
+* Le fait de modifier l’option <Cmd sid='device.info.templateFormat' product='2' /> dans les paramètres d’authentification par empreinte digitale rend toutes les empreintes digitales précédemment enregistrées inutilisables. Veillez à sélectionner un modèle dans l’option <Cmd sid='device.info.templateFormat' product='2' /> avant d’enrôler les empreintes digitales de l’utilisateur.
+
+* L’option <Cmd sid='device.info.viewImage' product='2' /> est prise en charge sur BioStation 3 Max (BS3M-ODB, BS3M-OAPB), X-Station 2 (XS2-ODPB, XS2-OAPB) et FaceStation F2 (FSF2-ODB). Elle est également prise en charge sur BioLite N2, BioStation L2, BioStation A2 et BioStation 2.
+
+* L’option <Cmd sid='device.info.fingerprintLFD' product='2' /> est prise en charge sur BioStation 3 Max (BS3M-ODB, BS3M-OAPB), X-Station 2 (XS2-ODPB, XS2-OAPB) et FaceStation F2 (FSF2-ODB). Elle est également prise en charge sur BioLite N2, BioStation L2, BioStation A2 et BioEntry W2.
+
+:::
+
+## Paramètres d’authentification faciale {/* #faceDetectionSettings */}
+
+Dans le groupe <Cmd sid='user.credential.face' product='2' /> ou <Cmd sid='user.credential.visualface' product='2' />, définissez les détails de l’authentification faciale de l’appareil.
+
+<Image src='/img/biostarx-setting-device-detail-face.png' />
+
+* <Cmd sid='device.info.securityLevel' product='2' /> : Définissez le niveau de sécurité utilisé pour l’authentification faciale. Des niveaux de sécurité plus élevés augmentent le [taux de faux rejet (FRR)](../../reference/glossary#frr) mais diminuent le [taux de fausse acceptation (FAR)](../../reference/glossary#far).
+
+* <Cmd sid='face.operationMode.enrollTime' product='2' /> : Si le visage de l’utilisateur n’est pas enrôlé dans le délai défini, l’enrôlement facial est annulé.
+
+* <Cmd sid='device.info.motionSensor' product='2' />: Définissez la sensibilité de détection des mouvements autour de l’appareil.
+
+* <Cmd sid='device.authmode.settings.ambientBrightness' product='2' />: Détecte la luminosité autour de l’appareil et ajuste l’intensité des LED IR.
+
+* <Cmd sid='device.info.faceLFD' product='2' />: Définissez le niveau de détection des faux visages. L’augmentation du niveau de détection des faux enrôlements de visage peut accroître le taux de rejet des visages réels.
+
+* <Cmd sid='device.authmode.settings.lightBrightness' product='2' />: Ajustez manuellement la luminosité de l’éclairage de l’appareil. Sélectionnez <Cmd sid='device.authmode.settings.ambientBrightness.normal' product='2' /> ou <Cmd sid='device.authmode.settings.ambientBrightness.high' product='2' /> pour régler la luminosité, ou sélectionnez <Cmd sid='device.authmode.settings.lightBrightness.notUse' product='2' /> pour éteindre la lumière.
+
+* <Cmd sid='device.info.faceQuickEnrollment' product='2' />: Définissez s’il faut activer l’enrôlement facial rapide.
+
+  * <Cmd sid='device.info.enable' product='2' /> : Configure la procédure d’enrôlement du visage en une étape.
+
+  * <Cmd sid='device.info.disabled' product='2' /> : Configure la procédure d’enrôlement du visage en trois étapes. Pour enrôler des modèles faciaux de haute qualité, définissez cette option sur <Cmd sid='device.info.disabled' product='2' />.
+
+* <Cmd sid='device.info.duplicateCheck' product='2' /> : Vérifie les enrôlements en double lors de l’enrôlement des visages.
+
+* <Cmd sid='device.info.faceDetectSetting' product='2' /> : Définissez l’environnement de détection du visage de l’utilisateur lors de l’authentification faciale.
+
+  * <Cmd sid='device.info.faceMaxRotation' product='2' />: Définissez l’angle de rotation maximal autorisé du visage.
+
+  * <Cmd sid='device.info.faceDetectDist' product='2' /> : Définissez les distances minimale et maximale de détection des visages.
+
+  * <Cmd sid='device.info.faceWideSearch' product='2' /> : Pour détecter des visages sur l’ensemble du champ de la caméra, définissez cette option sur <Cmd sid='common.on' product='2' />.
+
+* <Cmd sid='device.info.faceOperationMode' product='2' />: Définissez le mode de fonctionnement de l’appareil pour l’authentification faciale.
+
+  * <Cmd sid='device.info.face.operation_mode.enable' product='2' />: Utilise la correspondance visuelle et infrarouge afin d’améliorer la précision de l’authentification faciale.
+
+  * <Cmd sid='device.info.face.operation_mode.disable' product='2' />: Authentifie rapidement les utilisateurs pendant qu’ils marchent dans la plage d’authentification de l’appareil.
+
+* <Cmd sid='device.info.faceFakeDetection' product='2' />: Activez cette option pour empêcher l’authentification des utilisateurs au moyen de faux visages, comme des photos. Cette option est activée lorsque l’option <Cmd sid='device.info.faceOperationMode' product='2' /> est définie sur <Cmd sid='device.info.face.operation_mode.enable' product='2' />.
+
+* <Cmd sid='device.info.storeVisualFaceImage' product='2' />: Stocke à la fois l’image faciale réelle et un gabarit ne contenant que les données de caractéristiques extraites. Pour éviter de stocker l’image réelle, désactivez ce paramètre.
+
+* <Cmd sid='device.info.reauthPrevention' product='2' />: Définissez s’il faut empêcher les authentifications en double lorsque le visage du même utilisateur est détecté à nouveau dans un court laps de temps. Lorsque cette option est définie sur <Cmd sid='device.info.enable' product='2' />, vous pouvez définir <Cmd sid='device.info.reauthPreventionTime' product='2' /> entre 3 et 60 secondes.
+
+  <Image src='/img/biostarx-setting-device-detail-face-block-duplicate-auth.png' />
+
+  :::note
+
+  Ce paramètre s’applique à la fois à <Cmd sid='device.info.antiTailgating.label' product='2' /> et à <Cmd sid='device.info.multiFaceAuth.label' product='2' />, quelle que soit l’option que vous activez.
+
+  :::
+
+* <Cmd sid='device.info.antiTailgating.label' product='2' />: Si la caméra détecte deux visages ou plus en même temps dans la plage de capture de la caméra de l’appareil, elle considère qu’il s’agit d’un talonnage et arrête l’authentification.
+
+* <Cmd sid='device.info.multiFaceAuth.label' product='2' />: Authentifie successivement les visages de plusieurs utilisateurs dans le champ de la caméra.
+
+  :::note
+
+  * Cette option nécessite une licence d’appareil distincte. Les appareils sans licence ne peuvent pas activer cette option. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-license-device-license' />.
+
+  * Lorsque cette option est définie sur <Cmd sid='common.use' product='2' />, l’appareil utilise uniquement l’authentification faciale, quel que soit le paramètre <Cmd sid='device.info.authenticationMode' product='2' />.
+
+  * Les appareils qui utilisent cette option ne peuvent pas utiliser les fonctionnalités <Cmd sid='device.info.tna' product='2' /> ou <Cmd sid='device.info.serverPrivateMsg' product='2' />.
+
+  :::
+
+:::info
+
+* Les options disponibles peuvent varier selon le type d’appareil.
+
+* Les options <Cmd sid='device.authmode.settings.ambientBrightness' product='2' />, <Cmd sid='device.info.faceLFD' product='2' /> et <Cmd sid='device.info.faceQuickEnrollment' product='2' /> sont prises en charge sur les modèles FaceStation 2 et FaceLite.
+
+* L’option <Cmd sid='device.authmode.settings.lightBrightness' product='2' /> est prise en charge sur le micrologiciel FaceStation F2 v1.1.0 ou ultérieur.
+
+* Les options <Cmd sid='device.info.faceDetectSetting' product='2' /> et <Cmd sid='device.info.faceOperationMode' product='2' /> sont prises en charge sur les modèles BioStation 3 Max, BioStation 3 et FaceStation F2.
+
+* Les options <Cmd sid='device.info.antiTailgating.label' product='2' /> et <Cmd sid='device.info.multiFaceAuth.label' product='2' /> ne peuvent pas être toutes deux définies sur <Cmd sid='common.use' product='2' />. Lorsque vous définissez une option sur <Cmd sid='common.use' product='2' />, l’autre bascule automatiquement sur <Cmd sid='common.notUse' product='2' />.
+
+* Les options <Cmd sid='device.info.reauthPrevention' product='2' /> et <Cmd sid='device.info.multiFaceAuth.label' product='2' /> ne peuvent être définies que sur l’appareil maître. L’option <Cmd sid='device.info.antiTailgating.label' product='2' /> peut être définie séparément sur les appareils maître et esclave.
+
+* La prise en charge des options <Cmd sid='device.info.reauthPrevention' product='2' />, <Cmd sid='device.info.antiTailgating.label' product='2' /> et <Cmd sid='device.info.multiFaceAuth.label' product='2' /> peut varier selon le modèle de l’appareil et la version du firmware.
+
+  * Micrologiciel BioStation 3 v1.5.0 ou ultérieur
+
+:::
+
+## Paramètres QR/code-barres
+
+Dans le groupe <Cmd sid='user.credential.barcode' product='2' />, définissez les détails de l’authentification QR/code-barres de l’appareil.
+
+<Image src='/img/biostarx-setting-device-detail-qrbarcode.png' />
+
+* <Cmd sid='device.info.useVisualBarcode' product='2' /> / <Cmd sid='device.info.useBarcode' product='2' />: Définissez s’il faut utiliser l’authentification par QR/code-barres via la caméra de l’appareil.
+
+* <Cmd sid='device.info.qrCameraTimeout' product='2' /> / <Cmd sid='device.info.scanTimeout' product='2' />: Définissez le délai d’expiration du scan de la caméra. Si un code QR/code-barres n’est pas scanné dans le délai défini, l’authentification échoue.
+
+* <Cmd sid='device.info.normalize' product='2' />: Définissez s’il faut autoriser l’authentification avec des codes QR contenant les mêmes données que les cartes CSN ou Wiegand attribuées aux utilisateurs.
+
+* <Cmd sid='device.authmode.settings.motionSensor' product='2' />: Définissez la sensibilité de détection des mouvements qui déclenche le balayage de la caméra.
+
+* <Cmd sid='device.info.useBarcodeScanner' product='2' /> : Définissez si le scanner de l’appareil doit être utilisé pour l’authentification par code QR/code-barres.
+
+* <Cmd sid='device.info.qrScanTimeout' product='2' /> : Définissez le délai d’expiration de la numérisation. Si un code QR/code-barres n’est pas scanné dans le délai défini, l’authentification échoue.
+
+* <Cmd sid='device.info.useQrLed' product='2' />: Définissez s’il faut utiliser l’éclairage LED de l’appareil lors de l’authentification des codes QR.
+
+:::info
+
+* L’option <Cmd sid='device.info.useVisualBarcode' product='2' /> nécessite une licence d’appareil distincte. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-license-device-license' />.
+
+* Les appareils suivants prennent en charge les options <Cmd sid='device.info.useVisualBarcode' product='2' />, <Cmd sid='device.info.qrCameraTimeout' product='2' />, <Cmd sid='device.info.normalize' product='2' /> et <Cmd sid='device.authmode.settings.motionSensor' product='2' />.
+
+  * BioStation 3 Max firmware v1.0.0 ou version ultérieure
+
+  * Micrologiciel BioStation 3 v1.1.0 ou ultérieur
+
+  * Micrologiciel X-Station 2 (XS2-ODPB, XS2-OAPB, XS2-DPB, XS2-APB) v1.2.0 ou ultérieur
+
+  * Micrologiciel X-Station 2 (XS2-QDPB, XS2-QAPB) v1.4.1 ou ultérieur
+
+* Les appareils suivants prennent en charge les options <Cmd sid='device.info.useBarcodeScanner' product='2' /> et <Cmd sid='device.info.qrScanTimeout' product='2' />.
+
+  * X-Station 2 (XS2-QDPB, XS2-QAPB)
+
+* Les appareils suivants prennent en charge les options <Cmd sid='device.info.useBarcode' product='2' />, <Cmd sid='device.info.scanTimeout' product='2' /> et <Cmd sid='device.info.useQrLed' product='2' />.
+
+  * XPass Q2 firmware v1.0.0 ou version ultérieure
+
+:::
+
+## Paramètres d'authentification par carte
+
+Dans le groupe <Cmd sid='setting.card.cardType' product='2' />, définissez les types de carte à utiliser sur l’appareil.
+
+:::info
+
+Seuls les types de carte pris en charge par l’appareil apparaissent dans le groupe <Cmd sid='setting.card.cardType' product='2' />.
+
+:::
+
+### <Cmd sid='device.card.CSN' product='2' className='normal' /> {/* #deviceCardcsn */}
+
+Sélectionnez le type de carte CSN et le type de format, puis définissez l’ordre des octets.
+
+<Image src='/img/biostarx-setting-device-detail-card-csn.png' />
+
+* <Cmd sid='device.info.byteOrder' product='2' />
+
+  * <Cmd>MSB</Cmd> : traite les données de carte de l’octet de poids fort à l’octet de poids faible et stocke le numéro de série de la carte (CSN) séquentiellement de gauche à droite.
+
+  * <Cmd>LSB</Cmd>: Traite les données de la carte de l’octet de poids faible à l’octet de poids fort et enregistre le numéro de série de la carte (CSN).
+
+* <Cmd sid='device.info.formatType' product='2' />
+
+  * <Cmd sid='device.info.cardIdFormat.normal' product='2' /> : lit le numéro de série de la carte (CSN) sans conversion et l’affiche.
+
+  * <Cmd sid='device.info.cardIdFormat.wiegand' product='2' /> : convertit le numéro de série de la carte (CSN) selon un format Wiegand défini par l’utilisateur et l’affiche. Pour définir un nouveau format Wiegand, consultez <DocLink docId='platform/biostar_x/settings-credential-wiegand-format' />.
+
+### <Cmd sid='device.card.Wiegand' product='2' className='normal' /> {/* #deviceCardwiegand */}
+
+Sélectionnez le type de carte Wiegand et définissez le format Wiegand. Dans l’option <Cmd sid='device.cardFormat.wiegand.format' product='2' />, sélectionnez le format Wiegand à utiliser.
+
+<Image src='/img/biostarx-setting-device-detail-card-wiegand.png' />
+
+:::info
+
+Pour définir un nouveau format Wiegand, consultez <DocLink docId='platform/biostar_x/settings-credential-wiegand-format' />.
+
+:::
+
+### <Cmd sid='device.card.supremaSmartCard' product='2' className='normal' /> {/* #deviceCardsupremaSmartCard */}
+
+Sélectionnez les types de cartes à puce Suprema et définissez la mise en page de la carte et l’ordre des octets.
+
+<Image src='/img/biostarx-setting-device-detail-card-smart.png' />
+
+<EV2EV3SecurityMessage type='suprema' />
+
+* <Cmd sid='device.batch.supremaSmartCardLayout' product='2' /> : sélectionnez la mise en page de la carte à puce Suprema. Pour définir une nouvelle mise en page de carte à puce, consultez <DocLink docId='platform/biostar_x/settings-credential-smart-format' />.
+
+* <Cmd sid='device.info.supremaSmartCardByteOrder' product='2' />
+
+  * <Cmd>MSB</Cmd> : Traite les données de la carte de l’octet de poids fort à l’octet de poids faible.
+
+  * <Cmd>LSB</Cmd> : Traite les données de la carte de l’octet de poids faible à l’octet de poids fort.
+
+### <Cmd sid='device.card.customSmartCard' product='2' className='normal' /> {/* #deviceCardcustomSmartCard */}
+
+Sélectionnez le type de carte à puce personnalisée émise par un tiers, puis définissez la mise en page de la carte et l’ordre des octets.
+
+<Image src='/img/biostarx-setting-device-detail-card-custom.png' />
+
+<EV2EV3SecurityMessage type='custom' />
+
+* <Cmd sid='device.batch.customSmartCardLayout' product='2' /> : sélectionnez la mise en page de la carte à puce personnalisée. Pour définir une nouvelle mise en page de carte à puce, consultez <DocLink docId='platform/biostar_x/settings-credential-smart-format' />.
+
+* <Cmd sid='device.info.customSmartCardByteOrder' product='2' />
+
+  * <Cmd>MSB</Cmd> : Traite les données de la carte de l’octet de poids fort à l’octet de poids faible.
+
+  * <Cmd>LSB</Cmd> : Traite les données de la carte de l’octet de poids faible à l’octet de poids fort.
+
+<details>
+
+<summary>Afficher les appareils et les versions du firmware compatibles avec les cartes à puce personnalisées</summary>
+
+* Micrologiciel BioStation 3 Max v1.3.0 ou version ultérieure
+
+* XPass Q2 firmware v1.0.0 ou version ultérieure
+
+* BioEntry W3 firmware v1.0.0 ou version ultérieure
+
+* BioStation 2a micrologiciel v1.1.0 ou ultérieur
+
+* BioStation 3 micrologiciel v1.3.0 ou ultérieur
+
+* X-Station 2 micrologiciel v1.3.0 ou ultérieur
+
+* BioLite N2 micrologiciel v1.6.2 ou ultérieur
+
+* XPass D2 micrologiciel v1.7.1 ou ultérieur
+
+* BioEntry P2 micrologiciel v1.5.1 ou ultérieur
+
+* BioEntry W2 micrologiciel v1.8.0 ou ultérieur
+
+</details>
+
+### <Cmd sid='device.info.csnMobile' product='2' className='normal' /> {/* #deviceCsnMobile */}
+
+Définissez la manière dont les cartes mobiles sont reconnues.
+
+<Image src='/img/biostarx-setting-device-detail-card-csn-mobile.png' />
+
+* <Cmd>NFC</Cmd> : reconnaît les cartes mobiles via une communication NFC avec un appareil mobile.
+
+* <Cmd>BLE</Cmd>: Reconnaît les cartes mobiles via la communication Bluetooth Low Energy (BLE).
+
+### <Cmd sid='device.info.templateOnMobile' product='2' className='normal' /> {/* #deviceInfotemplateOnMobile */}
+
+Définissez la méthode de reconnaissance pour Template on Mobile, spécifiez les données biométriques que l’utilisateur enrôle directement sur l’appareil et définissez l’ordre des octets.
+
+<Image src='/img/biostarx-setting-device-detail-card-tom.png' />
+
+* <Cmd sid='device.info.TomOutputByteOrder' product='2' />
+
+  * <Cmd>MSB</Cmd> : Traite les données de la carte de l’octet de poids fort à l’octet de poids faible.
+
+  * <Cmd>LSB</Cmd> : Traite les données de la carte de l’octet de poids faible à l’octet de poids fort.
+
+<details>
+
+<summary>Afficher les appareils et les versions de micrologiciel compatibles avec Template on Mobile</summary>
+
+* BioStation 3 Max firmware v1.0.0 ou version ultérieure
+
+* BioEntry W3 firmware v1.0.0 ou version ultérieure
+
+* Micrologiciel BioStation 3 v1.2.0 ou ultérieur
+
+</details>
+
+## Paramètres d'authentification par code PIN
+
+Dans le groupe <Cmd sid='device.info.pin' product='2' />, activez ou désactivez l’option <Cmd sid='device.info.scrambleKeypad' product='2' /> pour l’authentification par code PIN de l’appareil.
+
+<Image src='/img/biostarx-setting-device-detail-pin.png' />
+
+:::info
+
+L’option <Cmd sid='device.info.scrambleKeypad' product='2' /> est disponible uniquement sur les produits Suprema dotés d’une interface utilisateur LCD.
+
+:::

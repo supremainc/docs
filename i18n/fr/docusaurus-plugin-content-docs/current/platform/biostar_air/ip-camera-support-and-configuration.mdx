@@ -1,0 +1,254 @@
+---
+id: ip-camera-support-and-configuration
+title: Prise en charge et configuration des caméras IP
+description: Configurer des caméras IP compatibles ONVIF dans BioStar Air, paramétrer les flux vidéo en direct et enregistrés, et intégrer les vidéos des caméras aux événements d’accès.
+---
+
+BioStar Air détecte automatiquement les caméras IP connectées au même réseau que les appareils compatibles avec BioStar Air. Comme les caméras utilisent l’appareil comme passerelle, un enregistreur vidéo en réseau (NVR) n’est pas requis. À la place, les caméras utilisent le stockage sur carte SD intégrée.
+
+Lorsqu’un appareil compatible avec BioStar Air est installé, BioStar Air peut afficher simultanément les flux vidéo en direct suivants.
+
+* Jusqu’à deux caméras en Full HD (1080p)
+
+* Jusqu’à quatre caméras en HD (720p)
+
+Ces spécifications sont doublées lorsque X-Station 2 est utilisé.
+
+:::info
+
+Si une vidéo enregistrée ne se lit pas après avoir enregistré la caméra dans BioStar Air, consultez <DocLink docId='platform/biostar_air/video-troubleshooting' />.
+
+:::
+
+## Compatibilité {/* #compatibility */}
+
+* **Profils ONVIF** : La caméra IP doit être compatible avec un profil ONVIF S ou G.
+
+  * **Profil ONVIF S** : Diffusion vidéo en direct
+
+  * **Profil ONVIF G** : Vidéo enregistrée stockée sur la carte SD
+
+* **Carte SD**: La caméra IP doit disposer d’une carte SD intégrée afin que les séquences enregistrées puissent être lues ultérieurement. 
+
+   :::note
+
+   Nous recommandons SanDisk microSDXC Class10 Max Endurance 256 Go ou 512 Go.
+
+   :::
+
+* **Encodage**: La caméra doit prendre en charge H.264 (AVC) et celui-ci doit être défini comme codec actif. BioStar Air ne prend actuellement pas en charge H.265.
+
+* **Marques recommandées** : Les caméras HanwhaVision, Hikvision et Dahua sont hautement compatibles. La compatibilité avec d’autres marques peut varier selon la conformité au profil ONVIF. Pour plus de détails sur la liste des appareils testés et vérifiés, consultez <DocLink inner='#tested-devices' />.
+
+* Contactez l’équipe d’assistance pour tester d’autres marques de caméras.
+
+## Présentation des fonctionnalités {/* #functionality */}
+
+Vous pouvez effectuer les actions suivantes dans le portail BioStar Air ou l’application mobile.
+
+* Afficher les flux vidéo en direct des caméras.
+
+* Afficher les enregistrements vidéo des caméras.
+
+* Accéder aux séquences vidéo des caméras associées aux événements d’accès.
+
+## Instructions {/* #instructions */}
+
+<Steps>
+<Step>
+
+### Connecter des caméras IP
+
+* **Connexion réseau** : Assurez-vous que la caméra IP se trouve sur le même réseau que l’appareil compatible avec BioStar Air.
+
+* **Activer ONVIF** : Assurez-vous que l’option ONVIF est activée sur la caméra.
+
+* **Enregistrement de l’appareil**: Assurez-vous que l’appareil est enregistré dans le portail BioStar Air.
+
+</Step>
+<Step>
+
+### Se connecter à BioStar Air
+
+Seuls les administrateurs **master** peuvent modifier les paramètres du site, par exemple activer la gestion vidéo. Connectez-vous au [portail BioStar Air](https://admin.biostarair.com/) avec des privilèges **master**.
+
+</Step>
+<Step>
+
+### Activer la gestion vidéo
+
+1. Cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="site_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur l’onglet <Cmd sid="site_setting_qr_reader_tab" product="air" />.
+
+3. Activez <Cmd sid="site_setting_video_management" product="air" />.
+
+<Image src='/img/air/bsair-settings-site-addtional-feature-video-mangement.png' />
+
+Pour définir la durée de lecture des vidéos du journal des événements, cliquez sur <Cmd sid='setting_label' product='air' />.
+
+<Image src='/img/air/bsair-settings-site-addtional-video-log-play-time.png' />
+
+:::info
+
+Seuls les administrateurs de niveau **master** peuvent activer cette fonctionnalité.
+
+:::
+
+</Step>
+<Step>
+
+### Activer le service vidéo
+
+1. Cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> dans la barre latérale gauche.
+
+   <Image src='/img/air/bsair-device-mng-list.png' />
+
+2. Dans la liste, cliquez sur un appareil compatible avec BioStar Air (par exemple, BioStation 3).
+
+3. La fenêtre <Cmd sid="device_edit_title" product="air" /> s’affiche.
+
+4. Activez <Cmd sid='video_gateway' product='air' /> dans la section <Cmd sid='new_layout_nav_title_detail' product='air' />.
+
+   <Image src='/img/air/bsair-device-bs3-video-service.png' />
+
+5. Cliquez sur <Cmd sid="save_btn" product="air" /> en bas pour enregistrer les modifications.
+
+:::info
+
+L’appareil doit exécuter la version 2.5.1 du firmware ou une version ultérieure et se trouver sur le même réseau que la caméra.
+
+:::
+
+</Step>
+<Step>
+
+### Ajouter une caméra
+
+1. Dans la barre latérale gauche, cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="cameras_groups_submenu" product="air" />.
+
+   <Image src='/img/air/bsair-device-camera.png' />
+
+2. Cliquez sur <Cmd sid="cameras_list_title_add_button" product="air" /> en haut à droite de l’écran.
+
+3. Lorsque la fenêtre <Cmd sid="cameras_templ_title_modal" product="air" /> s’affiche, sélectionnez l’appareil qui servira de passerelle.
+
+   <Image src='/img/air/bsair-device-camera-add.png' caption />
+
+4. Renseignez les informations suivantes pour ajouter la caméra.
+
+   * <Cmd sid="cameras_add_camera_input_name" product="air" />: Saisissez le nom de la caméra.
+
+   * <Cmd sid='event_logs_column3' product='air' />: Sélectionnez un nom pour identifier la caméra.
+
+   * <Cmd sid="cameras_add_camera_input_id" product="air" />: Saisissez l’ID pour vous connecter à la caméra.
+
+   * <Cmd sid="cameras_add_camera_input_pass" product="air" />: Saisissez le mot de passe pour vous connecter à la caméra.
+
+5. Cliquez sur <Cmd sid="save_btn" product="air" /> pour ajouter la caméra sélectionnée.
+
+:::info
+
+* L’appareil doit exécuter la version 2.5.1 du firmware ou une version ultérieure et se trouver sur le même réseau que la caméra.
+
+* BioStar Air détecte automatiquement les caméras sur le réseau.
+
+:::
+
+</Step>
+<Step>
+
+### Lier à une porte
+
+Liez la caméra ajoutée à une porte afin d’associer la vidéo aux événements d’accès.
+
+1. Cliquez sur <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Dans la liste, cliquez sur la porte à laquelle vous souhaitez attribuer la caméra.
+
+3. Lorsque le panneau <Cmd sid='edit_door.title' product='air' /> s’affiche, faites défiler jusqu’à <Cmd sid='door_auxiliary_device' product='air' />.
+
+4. Sélectionnez la caméra que vous avez ajoutée dans <Cmd sid="door_product_column6" product="air" />.
+
+   <Image src='/img/air/bsair-door-assign-camera.png' />
+
+5. Cliquez sur <Cmd sid="save_btn" product="air" /> pour enregistrer les modifications.
+
+</Step>
+<Step>
+
+### Afficher la vidéo en direct de la caméra
+
+Affichez la vidéo en direct des caméras ajoutées. Cliquez sur <Cmd sid="monitoring_menu" product="air" /> → <Cmd sid="realtime_video_submenu" product="air" /> dans la barre latérale gauche.
+
+<Image src='/img/air/bsair-monitoring-realtime-camera.png' caption />
+
+* Vous pouvez afficher jusqu’à deux flux vidéo en direct Full HD (1080p) par appareil compatible avec BioStar Air.
+
+* Ajoutez d’autres appareils ou réduisez la résolution des caméras pour afficher davantage de flux en direct. 
+
+  > <Cmd sid="device_menu" product="air" /> → <Cmd sid="cameras_groups_submenu" product="air" /> → Cliquez sur une caméra dans la liste → <Cmd sid="cameras_edit_camera_name_profile" product="air" />
+
+</Step>
+<Step>
+
+### Afficher la vidéo enregistrée de la caméra
+
+Affichez les flux vidéo enregistrés. Cliquez sur <Cmd sid="monitoring_menu" product="air" /> → <Cmd sid="recorded_video_submenu" product="air" /> dans la barre latérale gauche.
+
+<Image src='/img/air/bsair-monitoring-recorded-camera.png' caption />
+
+</Step>
+<Step>
+
+### Afficher la vidéo des événements
+
+Cliquez sur <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='event_logs_submenu' product='air' /> dans la barre latérale gauche. Recherchez un journal d’événements avec un clip vidéo associé, puis cliquez sur le bouton de lecture pour regarder la vidéo.
+
+</Step>
+</Steps>
+
+## Liste des appareils testés et vérifiés {/* #tested-devices */}
+
+<div className='overflow-x'>
+
+| Non | Fabricant | Numéro de modèle | Type d’équipement | Profil ONVIF | Résolution |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Hanwha Techwin | QNV-C8011R | Caméra | S, G, T, M | 2592x1944 |
+| 2 | Hanwha Techwin | QND-6022R | Caméra | S, G, T | 1920x1080 |
+| 3 | Hanwha Techwin | MMI-600R | Caméra | S, T | 1920x1080 |
+| 4 | HIKVISION | DS-2CD2025FWD-I | Caméra | S, G, T | 1920x1080 |
+| 5 | HIKVISION | DS-2CD2166G2-I | Caméra | S, G, T | 3200×1800 |
+| 6 | HIKVISION | DS-2CD1121-I | Caméra | S | 1920x1080 |
+| 7 | Dahua | DHI-NVR2104HS-P-S3 | NVR | S, G, T | 12MP |
+| 8 | Dahua | IPC-HDBW3249E-AS-NI | Caméra | S, G, T | 1920×1080 |
+| 9 | Dahua | SD22204UEN-GN | Caméra | S, G, T | 1920×1080 |
+| 10 | Dahua | DH-IPC-HFW1230DT-STW-VN | Caméra | S, T | 1920×1080 |
+| 11 | Marruy | IPC-A32E-L | Caméra | S, T | 2304×1296 |
+| 12 | TP-Link | Tapo C210 | Caméra | S | 2304×1296 |
+
+</div>
+
+## Activer ONVIF sur une caméra IP
+
+1. Ouvrez un navigateur web et saisissez l’adresse IP de la caméra. 
+
+2. Authentifiez-vous avec les identifiants administrateur et connectez-vous.
+
+3. Accédez à la section **Réseau** ou **Configuration**.
+
+4. Activez ONVIF ou Open Network Video Interface.
+
+5. Créez, si nécessaire, un profil utilisateur dédié à ONVIF uniquement.
+
+6. Enregistrez les paramètres et testez la connexion ONVIF dans BioStar Air.
+
+:::tip
+
+* **Mise à jour du firmware** : mettez à jour la caméra et l’appareil avec la dernière version du firmware.
+
+* **Redirection de port** : Configurez la redirection de port pour ONVIF si nécessaire.
+
+* **Outils tiers** : utilisez ONVIF Device Manager pour vérifier les paramètres et les fonctionnalités de la caméra.
+
+:::

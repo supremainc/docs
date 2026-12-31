@@ -1,0 +1,13 @@
+# Cómo conservar la configuración de red durante el restablecimiento a valores de fábrica
+
+Antes de BioStar 2.6, algunos dispositivos no podían restablecerse a los valores predeterminados sin cambiar la configuración de red.
+
+Si realiza <Cmd sid='audit.device.factory_reset' product='2' /> mientras usa una IP estática en lugar de DHCP, deberá volver a configurar la red del dispositivo. Sin embargo, no en todos los sitios hay alguien que pueda administrar los dispositivos. En este caso, el instalador debe visitar el sitio directamente.
+
+Para resolver este inconveniente, BioStar 2.6 y las versiones posteriores proporcionan la opción <Cmd sid='device.info.reset.withoutNetwork' product='2' /> para todos los dispositivos.
+
+<Image src='/img/how-to/facotry_default_without_network.png' width='1000' alone />
+
+Con esta opción, puede restablecer el dispositivo al estado de <Cmd sid='audit.device.factory_reset' product='2' /> sin cambiar su configuración de red.
+
+* Esta función es compatible con los dispositivos de 2.ª generación con versiones específicas de firmware.

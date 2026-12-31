@@ -1,0 +1,97 @@
+# Cómo habilitar y usar la autenticación multifactor para iniciar sesión
+
+* **Versión afectada**: BioStar 2 v2.9.7 o superior
+
+* **Productos compatibles**: BioMini, BioMini Plus 2
+
+En la versión 2.9.7, Suprema introdujo una nueva función llamada <Cmd sid='audit.user.fingerprint_login' product='2' />. Esto permite a los usuarios mejorar la seguridad de sus cuentas al agregar un paso de autenticación por huella dactilar, mediante un lector de huellas dactilares, al método de inicio de sesión existente con ID y contraseña en BioStar 2.
+
+## Conceptos básicos
+
+El concepto básico de esta nueva función es el siguiente.
+
+<Image src='/img/how-to/1m.png' className='none' width='1000' alone />
+
+## Alerta
+
+1. Para usar esta nueva función, los siguientes lectores de huellas dactilares de Suprema deben estar conectados previamente al servidor o cliente de BioStar 2.
+
+   * BioMini
+
+   * BioMini Plus 2
+
+2. Cuando un usuario con Multi-Factor Auth for Login habilitado accede a BioStar 2 a través de BioStar 2 Cloud, NO se admite la autenticación por huella dactilar para iniciar sesión, por lo que NO se puede usar Multi-Factor Auth for Login.
+
+3. NO se puede usar Multi-Factor Auth for Login si la opción Use for BioStar 2 Login está habilitada para una cuenta de servidor de Active Directory.
+
+4. Los usuarios con Multi-Factor Auth for Login habilitado NO se pueden registrar para servicios de BioStar 2 distintos de BioStar 2 AC.
+
+## Procedimiento de ejecución
+
+:::info
+
+Antes de agregar el lector de huellas dactilares, es necesario instalar previamente un agente USB en el servidor de BioStar 2. Para instalar un agente USB, siga los pasos que se indican a continuación.
+
+<Image src='/img/how-to/2m.png' className='none' width='1000' alone />
+
+:::
+
+1. Agregue un lector de huellas dactilares de Suprema en BioStar 2 (BioMini o BioMini Plus 2).
+
+   Conecte su lector de huellas dactilares de Suprema a BioStar 2 y verifique si aparece correctamente el ícono del escáner USB.
+
+   <Image src='/img/how-to/3m.png' width='500' alone />
+
+2. Aplique la función <Cmd sid='audit.user.fingerprint_login' product='2' /> a un usuario.
+
+   1. Vaya a la sección <Cmd sid='common.gnb.user' product='2' /> y seleccione el usuario al que aplicará la nueva función. Primero, registre la huella dactilar del usuario con el lector de huellas dactilares de Suprema conectado.
+
+      <Image src='/img/how-to/4m.png' width='1000' alone />
+
+   2. Seleccione una opción distinta de None en el campo Operator Level y configure la opción Multi-Factor Auth for Login en Use. A continuación, ingrese el ID de inicio de sesión y la contraseña.
+
+      <Image src='/img/how-to/5m.png' width='1000' alone />
+
+      :::info
+
+      Si selecciona None como opción en Operator Level, la función Multi-Factor Auth for Login NO será visible, como se muestra en la imagen a continuación.
+
+      <Image src='/img/how-to/6m.png' width='900' alone />
+
+      :::
+
+3. Inicie sesión en BioStar 2 usando la función <Cmd sid='audit.user.fingerprint_login' product='2' />.
+
+   1. Vaya a la página de inicio de sesión de BioStar 2. Ingrese el ID y la contraseña configurados en el Paso 2-2 y luego haga clic en <Cmd sid='button.login' product='2' />.
+
+      <Image src='/img/how-to/7m.png' width='300' alone />
+
+   2. A continuación, verá una pantalla que le solicitará autenticarse con su huella dactilar. En este punto, escanee su huella dactilar con el lector de huellas dactilares de Suprema conectado.
+
+      <Image src='/img/how-to/8m.png' width='300' alone />
+
+      :::note
+
+      **Tenga en cuenta las siguientes precauciones al autenticarse con su huella digital:**
+
+      1. El tiempo límite de escaneo está fijado en 18 segundos y no se puede cambiar.
+
+      2. Puede intentar escanear su huella digital hasta tres veces consecutivas. Si la huella digital no se escanea correctamente dentro de estos tres intentos, la autenticación fallará.
+
+      3. En caso de que falle la autenticación, haga clic en el botón Retry para intentar nuevamente la autenticación por huella digital. Sin embargo, tenga en cuenta que solo se permiten dos reintentos.
+
+         <Image src='/img/how-to/9m.png' width='300' alone />
+
+      4. Si la autenticación por huella digital falla después de un total de 3 intentos, incluidos 2 reintentos, el proceso de inicio de sesión volverá al paso de ingreso de ID y contraseña.
+
+         <Image src='/img/how-to/10m.png' width='300' alone />
+
+      :::
+
+   3. Si la autenticación es exitosa, iniciará sesión en BioStar 2 con normalidad.
+
+      <Image src='/img/how-to/11m.png' width='1000' alone />
+
+## Demostración en video
+
+<YouTube className='fit--content' videoId="YpuhBSbxMNI" />

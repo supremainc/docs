@@ -1,0 +1,115 @@
+# Comment enrôler des utilisateurs
+
+Bien qu’il existe différentes façons d’ajouter de nouveaux utilisateurs à votre système, les trois méthodes ci-dessous sont les plus fréquemment utilisées.
+
+1. Ajouter de nouveaux utilisateurs directement sur le serveur BioStar 2, puis synchroniser les données avec les appareils.
+
+2. Ajouter de nouveaux utilisateurs via l’application mobile BioStar 2 directement sur le serveur, puis synchroniser les données avec les appareils.
+
+3. Ajouter des utilisateurs depuis l’appareil et les récupérer sur le serveur, puis les transférer depuis le serveur vers les autres appareils.
+
+* Si l’option <Cmd sid='audit.setting.server.user_sync_method' product='2' /> est activée, les données seront transférées automatiquement. Consultez le lien ci-dessous pour obtenir des informations détaillées. [Comment synchroniser les données utilisateur enrôlées/modifiées depuis l’appareil](device-user-data-sync)
+
+Dans cet article, la méthode \#1 est abordée et expliquée en détail.
+
+## Ajouter de nouveaux utilisateurs via le client BioStar 2
+
+1. Accédez à l’onglet <Cmd sid='common.gnb.user' product='2' /> et cliquez sur le bouton <Cmd sid='button.func.addUser' product='2' />.
+
+   <Image src='/img/how-to/11.png' width='1000' alone />
+
+2. Renseignez les champs obligatoires et facultatifs dans la section d’informations. Les champs obligatoires sont <Cmd sid='common.name' product='2' /> et <Cmd sid='user.authMode.id' product='2' />. Et si vous souhaitez autoriser l’utilisateur à utiliser l’application mobile, vous pouvez attribuer à l’utilisateur l’un des niveaux d’opérateur BioStar, ainsi que son identifiant de connexion et son mot de passe.
+
+   <Image src='/img/how-to/2.png' width='900' alone />
+
+3. Choisissez les identifiants que vous souhaitez attribuer.
+
+   <Image src='/img/how-to/11.jpg' width='600' alone />
+
+   Pour le code PIN, il est nécessaire de saisir quatre chiffres ou plus, et le mode d’authentification indique si vous utilisez le mode d’authentification privé pour cet utilisateur. Et lorsque vous enrôlez des empreintes digitales, veillez à commencer par un score de qualité élevé (80 est recommandé). En effet, une mauvaise qualité d’empreinte digitale peut affecter les performances de correspondance.
+
+   * QR/Code-barres:
+
+      [How To Issue BioStar 2 QR in BioStar 2 SW](https://support.supremainc.com/en/support/solutions/articles/24000068744--biostar-2-how-to-issue-biostar-2-qr-in-biostar-2-sw)
+
+      [How To Use Third party QR in BioStar 2](https://support.supremainc.com/en/support/solutions/articles/24000068745--biostar-2-how-to-use-third-party-qr-in-biostar-2)
+
+   1. Étapes d’enrôlement des empreintes digitales :
+
+      1. Sélection de l’appareil
+
+      2. Définissez le score de qualité sur 80 ou plus
+
+      3. Cliquez sur le bouton <Cmd sid='button.addplus' product='2' /> et sélectionnez le numéro d’empreinte, par exemple 1re et 2e
+
+      4. Cliquez sur le bouton <Cmd sid='button.scan' product='2' /> et scannez votre empreinte digitale sur le capteur
+
+      5. Suivez les instructions et cliquez sur le bouton <Cmd sid='button.enroll' product='2' /> après avoir vérifié l’état de l’empreinte digitale enrôlée
+
+      :::info
+
+      Jusqu’à 10 empreintes digitales différentes peuvent être enrôlées pour un utilisateur. 
+
+      :::
+
+      <Image src='/img/how-to/5.png' width='600' alone />
+
+   2. Étapes d’enrôlement du visage : Appareils disponibles : FaceStation 2, FaceLite
+
+      1. Sélection de l’appareil
+
+      2. Cliquez sur le bouton <Cmd sid='button.addplus' product='2' /> et sélectionnez le numéro de visage, par exemple le 1er et le 2e
+
+      3. Cliquez sur le bouton <Cmd sid='button.scan' product='2' /> et scannez votre visage devant l’appareil
+
+      4. Suivez les instructions et cliquez sur le bouton <Cmd sid='button.enroll' product='2' /> après avoir vérifié l’état du visage enrôlé
+
+      :::info
+
+      FaceStation 2 et FaceLite peuvent enregistrer jusqu’à 5 visages par utilisateur.
+
+      :::
+
+   3. Étapes d’enrôlement du Visage visuel : appareils disponibles : FaceStation F2
+
+      1. Sélection de l’appareil
+
+      2. Cliquez sur le bouton <Cmd sid='button.addplus' product='2' /> et sélectionnez le numéro de visage, par exemple le 1er et le 2e
+
+      3. Cliquez sur le bouton <Cmd sid='button.scan' product='2' /> et scannez votre visage devant l’appareil
+
+         * Cliquez sur <Cmd sid='button.uploadImage' product='2' /> si vous disposez de la photo de l’utilisateur
+
+      4. Suivez les instructions et cliquez sur le bouton <Cmd sid='button.enroll' product='2' /> après avoir vérifié l’état du visage enrôlé
+
+      :::info
+
+      FaceStation F2 peut enregistrer jusqu’à 2 visages par utilisateur. Pour plus de détails, veuillez consulter l’article ci-dessous. [Comment enrôler un identifiant Visage visuel](visual-face-enrollment)
+
+      :::
+
+4. Enrôlez de nouvelles cartes en cliquant sur le bouton <Cmd sid='button.addCard' product='2' />. Au total, 8 cartes peuvent être enrôlées pour un utilisateur.
+
+   Trois méthodes d’enregistrement différentes sont prises en charge :
+
+   * Enregistrer une carte en la présentant au lecteur de l’appareil
+
+   * Attribuer une carte parmi les cartes déjà enregistrées
+
+   * Saisir manuellement le numéro de carte et l’attribuer à l’utilisateur
+
+   <Image src='/img/how-to/7.png' width='600' alone />
+
+5. Vérifiez l’ensemble des données et veillez à cliquer sur <Cmd sid='button.apply' product='2' /> pour l’enregistrer dans la base de données du serveur.
+
+   <Image src='/img/how-to/9.png' width='1000' alone />
+
+6. Si le serveur est configuré pour utiliser la synchronisation automatique des utilisateurs, l’appareil recevra immédiatement les nouvelles données utilisateur et l’utilisateur pourra utiliser l’appareil sans transfert supplémentaire de l’utilisateur vers l’appareil.
+
+   <Image src='/img/how-to/10.png' width='1000' alone />
+
+## Démonstration vidéo
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/addnewuser.mp4" type="video/mp4" />
+</video>

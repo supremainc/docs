@@ -1,0 +1,161 @@
+---
+id: suprema-pass-app-advanced-features
+title: Configurer les fonctionnalités avancées
+description: Ce guide explique comment configurer les modes d’authentification Bluetooth et NFC, activer l’authentification à deux facteurs avec un code PIN ou une option biométrique, consulter les journaux d’accès et utiliser les fonctionnalités d’assistance dans l’application Suprema Pass.
+keywords:
+  - Fonctionnalités avancées
+  - Application Suprema Pass
+  - authentification à deux facteurs
+  - journaux d’accès
+  - options d’assistance
+---
+
+L’application Suprema Pass inclut des paramètres avancés et des options de sécurité pour améliorer l’expérience utilisateur et les fonctionnalités de contrôle d’accès. Les utilisateurs peuvent configurer des méthodes d’authentification, activer l’authentification à deux facteurs, consulter les journaux d’accès, signaler des problèmes et utiliser les fonctionnalités d’assistance.
+
+## Configurer la méthode de connexion {/* #connectingSetting */}
+
+Sélectionnez une méthode de connexion préférée pour communiquer avec le dispositif de contrôle d’accès. Sur l’écran d’accueil de l’application Suprema Pass, appuyez sur <IcHamberg title='Hamburger menu' /> dans le coin supérieur droit, puis sélectionnez le mode souhaité dans <Cmd>Connection Method</Cmd>.
+
+<Image src='/img/air/bsair-sp-app-set-connection-mode.png' width='50%' className='none' />
+
+### Bluetooth {/* #bluetooth */}
+
+Choisissez entre deux modes d’authentification Bluetooth.
+
+* <Cmd>Only while App is on Screen</Cmd>: Authentifiez-vous avec une carte mobile uniquement lorsque l’application est ouverte sur l’appareil mobile. Ce mode économise la batterie, mais nécessite de lancer manuellement l’application avant d’approcher de la porte.
+
+* <Cmd>Background Mode</Cmd>: Authentifiez-vous avec une carte mobile même si l’écran de l’appareil est éteint lorsque l’application s’exécute en arrière-plan. Ce mode est plus pratique, mais consomme davantage de batterie. Si l’application se ferme, relancez-la pour reprendre les fonctions en arrière-plan.
+
+### NFC {/* #nfc */}
+
+L’authentification NFC est disponible uniquement sur les appareils Android. Utilisez la NFC seule ou avec le Bluetooth pour une entrée plus rapide.
+
+:::info
+
+Les utilisateurs Android disposant d’un appareil compatible NFC peuvent utiliser la NFC avec le Bluetooth.
+
+:::
+
+## Authentification à deux facteurs (2FA) {/* #twoFactorAuth */}
+
+Activez l’authentification à deux facteurs avec un **code PIN, un schéma ou une authentification biométrique** (reconnaissance faciale ou empreinte digitale) pour une sécurité renforcée.
+
+<Image src='/img/air/bsair-sp-app-set-twofactor.png' className='none' />
+
+:::info
+
+* Cette fonctionnalité n’est pas prise en charge avec les connexions <Cmd>Background Mode</Cmd>, car l’écran de l’application doit rester ouvert pendant l’authentification d’accès.
+
+* Si le code PIN ou le schéma est oublié, réinstallez l’application et réactivez la carte mobile.
+
+* Les fonctionnalités prises en charge peuvent varier selon l’appareil mobile.
+
+:::
+
+### utilisateurs iOS {/* #ios */}
+
+1. Sur l’écran d’accueil de l’application Suprema Pass, appuyez sur <IcHamberg title='Hamburger menu' /> dans le coin supérieur droit.
+
+2. Définissez la méthode de connexion sur <Cmd>Only while App is on Screen</Cmd>.
+
+3. Appuyez sur <Cmd>Two-Factor Authentication</Cmd>.
+
+4. Appuyez sur <Cmd>Register PIN</Cmd>.
+
+5. Saisissez le code PIN à six chiffres.
+
+6. Lorsque la notification de réussite apparaît, appuyez sur <Cmd>OK</Cmd>.
+
+:::info
+
+* Appuyez sur <Cmd>Change PIN</Cmd>, puis saisissez le nouveau code PIN pour le modifier.
+
+* Activez <Cmd>Biometric Authentication</Cmd> et suivez les instructions de configuration pour utiliser la biométrie.
+
+:::
+
+### Utilisateurs Android {/* #android */}
+
+1. Sur l’écran d’accueil de l’application Suprema Pass, appuyez sur <IcHamberg title='Hamburger menu' /> dans le coin supérieur droit.
+
+2. Définissez la méthode de connexion sur <Cmd>Only while App is on Screen</Cmd> ou <Cmd>NFC</Cmd>.
+
+3. Appuyez sur <Cmd>Two-Factor Authentication</Cmd>.
+
+4. Appuyez sur <Cmd>PIN</Cmd> → <Cmd>Register PIN</Cmd> ou <Cmd>Pattern</Cmd> → <Cmd>Register Pattern</Cmd>.
+
+5. Saisissez le code PIN ou le schéma sélectionné.
+
+6. Lorsque la notification de réussite apparaît, appuyez sur <Cmd>OK</Cmd>.
+
+:::info
+
+* Appuyez sur <Cmd>Change PIN</Cmd>, puis saisissez le nouveau code PIN pour le modifier.
+
+* Appuyez sur <Cmd>Change Pattern</Cmd>, puis saisissez le nouveau schéma pour le modifier.
+
+* Activez <Cmd>Biometric Authentication</Cmd> et suivez les instructions de configuration pour utiliser la biométrie.
+
+:::
+
+## Journaux d’accès {/* #accesslogs */}
+
+Utilisez les enregistrements d’accès pour suivre les tentatives d’entrée et résoudre les problèmes liés à l’entrée.
+
+<Image src='/img/air/bsair-sp-app-set-access-log.png' className='none' />
+
+1. Sur l’écran d’accueil de l’application Suprema Pass, appuyez sur <IcHamberg title='Hamburger menu' /> dans le coin supérieur droit.
+
+2. Appuyez sur <Cmd>Access Logs</Cmd>.
+
+3. Sélectionnez un site, puis définissez les dates de début et de fin.
+
+4. Appuyez sur <Cmd>Search</Cmd>.
+
+## Centre d’assistance {/* #supportCenter */}
+
+Accédez à <Cmd>Support Center</Cmd> pour obtenir une assistance supplémentaire.
+
+<Image src='/img/air/bsair-sp-app-set-support.png' className='none' />
+
+1. Sur l’écran d’accueil de l’application Suprema Pass, appuyez sur <IcHamberg title='Hamburger menu' /> dans le coin supérieur droit.
+
+2. Appuyez sur <Cmd>More</Cmd>.
+
+3. Appuyez sur <Cmd>Support Center</Cmd>.
+
+4. Accédez à la page **Suprema Technical Support**.
+
+:::note
+
+* Recherchez des questions ou consultez la FAQ.
+
+* Si vous avez besoin d’assistance, appuyez sur l’icône de chat en bas à droite pour soumettre un ticket à l’équipe MOCA Systems.
+
+:::
+
+## Paramètres avancés
+
+Appuyez sur <IcHamberg title='Hamburger menu' /> en haut à droite de l’écran d’accueil de l’application Suprema Pass, puis sélectionnez <Cmd>More</Cmd> → <Cmd>Advanced Settings</Cmd> pour utiliser les fonctionnalités supplémentaires suivantes.
+
+<Image src='/img/air/bsair-sp-app-set-advanced.png' className='none' />
+
+* **Paramètre de localisation** : sélectionnez le serveur <Cmd>Global</Cmd> ou <Cmd>EU</Cmd> en fonction de votre localisation. Sélectionnez <Cmd>Auto</Cmd> pour permettre à l’application de détecter votre position et de choisir le serveur approprié.
+
+* <Cmd>Bluetooth Authentication</Cmd> : activez <Cmd>Unwanted door opening prevention</Cmd> pour bloquer l’authentification Bluetooth lorsque l’appareil mobile est immobile.
+
+* <Cmd>Sensitivity Settings</Cmd> : ajustez la sensibilité Bluetooth entre l’appareil mobile et le lecteur compatible avec BioStar Air. Pour plus d’informations, consultez <DocLink docId='platform/biostar_air/suprema-pass-app-sensitivity-settings' />.
+
+## Fonctionnalités supplémentaires {/* #additionalFeatures */}
+
+Appuyez sur <IcHamberg title='Hamburger menu' /> en haut à droite de l’écran d’accueil de l’application Suprema Pass, puis sélectionnez <Cmd>More</Cmd> pour utiliser les fonctionnalités supplémentaires suivantes.
+
+* <Cmd>Theme</Cmd> : définissez le mode de couleur de l’application. Sélectionnez le mode <Cmd>Light</Cmd>, <Cmd>Dark</Cmd> ou <Cmd>System</Cmd>.
+
+* <Cmd>Bug Report</Cmd> : rédigez des informations détaillées, telles que le contexte d’apparition de l’erreur et les étapes de reproduction, afin d’envoyer le rapport de bogue au développeur.
+
+* <Cmd>App Details</Cmd> : vérifiez le nom du modèle, la version du système d’exploitation, la prise en charge BLE et l’état de l’appareil mobile.
+
+* <Cmd>App License</Cmd> : consultez les informations de licence open source utilisées dans l’application Suprema Pass.
+
+* <Cmd>Terms & Conditions</Cmd> : consultez les conditions d’utilisation de la plateforme BioStar Air.

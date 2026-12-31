@@ -1,0 +1,122 @@
+---
+id: settings-server-https
+title: Installer un certificat HTTPS
+description: Pour connecter BioStar X via HTTPS, vous devez enregistrer l’adresse IP du serveur sur lequel BioStar X est installé afin d’installer un certificat.
+keywords:
+  - HTTPS
+  - Certificat
+---
+
+Pour connecter **BioStar X** via HTTPS, vous devez enregistrer l’adresse IP du serveur sur lequel **BioStar X** est installé afin d’installer un certificat.
+
+## Quand l’installation d’un certificat est nécessaire
+
+Si vous accédez à **BioStar X** sans certificat HTTPS installé, un avertissement de sécurité semblable à celui ci-dessous s’affiche dans votre navigateur web.
+
+<Image src='/img/biostarx-settings-server-not-secure.png' />
+
+Ces avertissements s’affichent parce que le navigateur ne peut pas vérifier l’identité du serveur. Une fois le certificat installé, le navigateur fait confiance au serveur **BioStar X** ; vous pouvez donc utiliser une connexion HTTPS sécurisée sans avertissements de sécurité.
+
+## Installer un certificat
+
+Installez le certificat avant d’utiliser **BioStar X** afin d’assurer une connectivité réseau correcte.
+
+1. Accédez à la page de connexion de **BioStar X**.
+
+2. Cliquez sur <Cmd sid='auth.httpsDownload' /> en bas de l’écran.
+
+   <Image src='/img/biostarx-settings-server-login-down-https-cert.png' />
+
+3. Enregistrez le fichier *cert-register.zip* localement.
+
+4. Décompressez le fichier téléchargé, puis exécutez le fichier *cert-register.exe*. Le programme **Enroll Certificate** s’ouvre.
+
+5. Sélectionnez **BioStar X** pour **Target System**, saisissez l’adresse IP du PC sur lequel **BioStar X** est installé dans **Server Address**, puis cliquez sur **Enrollment**.
+
+   <Image src='/img/common/biostarx-settings-server-enrollment-certification.png' className='none' alone />
+
+   :::note
+
+   Le numéro de port par défaut de **BioStar X** est 443. Si vous avez modifié le numéro de port, saisissez le nouveau numéro de port dans **Port**.
+
+   :::
+
+6. Lisez le message d’avertissement de sécurité, puis cliquez sur **Yes**.
+
+Redémarrez le navigateur web, saisissez l’adresse IP enregistrée, puis accédez à la page **BioStar X**. Lorsque vous cliquez sur l’icône à gauche de la barre d’adresse, le message **This connection is secure** s’affiche.
+
+<Image src='/img/biostarx-settings-server-secure.png' />
+
+:::info
+
+L’adresse IP saisie dans **Enroll Certificate** doit correspondre à l’adresse IP définie dans **BioStar X**. Vérifiez-la sous <Cmd sid='setting.server.biostarIPAdress' product='2' /> dans le chemin de menu <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.server.server' />.
+
+:::
+
+## Installer un certificat dans les paramètres du serveur
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.system.root' /> → <Cmd sid="setting.menu.server.https" /> dans la barre latérale gauche.
+
+3. Cliquez sur <Cmd sid="button.certDownload" product='2' />.
+
+   <Image src='/img/biostarx-settings-server-https.png' className='none' />
+
+4. Enregistrez le fichier *cert-register.zip* localement.
+
+5. Extrayez le fichier téléchargé, puis exécutez le fichier **cert-register.exe**. Le programme **Enroll Certificate** s’ouvre.
+
+6. Sélectionnez **BioStar X** pour **Target System**, saisissez l’adresse IP du PC sur lequel **BioStar X** est installé dans **Server Address**, puis cliquez sur **Enrollment**.
+
+   <Image src='/img/common/biostarx-settings-server-enrollment-certification.png' className='none' alone />
+
+   :::note
+
+   Le numéro de port par défaut de **BioStar X** est 443. Si vous avez modifié le numéro de port, saisissez le nouveau numéro de port dans **Port**.
+
+   :::
+
+7. Lisez le message d’avertissement de sécurité, puis cliquez sur **Yes**.
+
+Redémarrez le navigateur web, saisissez l’adresse IP enregistrée, puis accédez à la page **BioStar X**. Lorsque vous cliquez sur l’icône à gauche de la barre d’adresse, le message **This connection is secure** s’affiche.
+
+<Image src='/img/biostarx-settings-server-secure.png' />
+
+## Installer le certificat du serveur VMS {/* #vms-certification */}
+
+Si l’une des situations suivantes se produit, résolvez le problème en installant sur le PC client le certificat du serveur VMS.
+
+* Lorsque vous accédez au **Video Management System** (VMS) via un navigateur et qu’un avertissement « Not secure » s’affiche
+
+* Quand la vidéo en temps réel s’affiche sur la page <Cmd sid='shell.header.arena' /> mais que la vidéo enregistrée ne s’affiche pas
+
+* Lors de l’installation du serveur VMS et de **BioStar X** sur le même serveur
+
+:::info
+
+* Pour plus d’informations sur l’installation du certificat sur le serveur VMS, consultez <DocLink docId='platform/biostar_x/settings-video-integration#install-vms-certification' />.
+
+* La fonctionnalité qui s’intègre au serveur VMS nécessite une option complémentaire achetée séparément. Pour plus d'informations sur la politique de licence, consultez <DocLink docId='platform/biostar_x/licensing' />.
+
+:::
+
+### Installez le certificat sur le PC client {/* #install-client-certification */}
+
+1. Sur un PC client sur lequel **BioStar X** est installé, téléchargez le programme d’installation du certificat HTTPS (*cert-register.zip*) depuis l’écran de connexion ou <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid="setting.menu.server.https" />.
+
+2. Extrayez le fichier téléchargé, puis exécutez le fichier **cert-register.exe**. Le programme **Enroll Certificate** s’ouvre.
+
+3. Sélectionnez **VMS** pour **Target System** et saisissez les informations suivantes.
+
+   <Image src='/img/common/biostarx-settings-server-enrollment-vms-certification.png' alone />
+
+   * **Server Address**: adresse IP du serveur VMS
+
+   * **Port**: numéro de port du serveur VMS
+
+4. Cliquez sur **Enrollment**.
+
+5. Lisez le message d’avertissement de sécurité, puis cliquez sur **Yes**.
+
+Redémarrez le navigateur web, puis vérifiez si la vidéo enregistrée du serveur VMS est lue normalement sur la page <Cmd sid='shell.header.arena' />.

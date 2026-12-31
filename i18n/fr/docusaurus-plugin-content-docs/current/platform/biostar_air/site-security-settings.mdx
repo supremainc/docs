@@ -1,0 +1,47 @@
+---
+id: site-security-settings
+title: Paramètres de sécurité
+description: Découvrez comment renforcer la sécurité du site BioStar Air en verrouillant les comptes d’administrateurs, en activant l’authentification à 2 facteurs par e-mail et en appliquant des politiques de mot de passe, ainsi qu’en définissant les périodes de validité des identifiants mobiles.
+keywords:
+  - Sécurité du site
+  - Paramètres de sécurité
+---
+
+Configurez correctement les politiques de sécurité afin d’empêcher les accès non autorisés et de maintenir le site sécurisé.
+Vous pouvez renforcer la sécurité du site en verrouillant les comptes d’administrateurs inactifs, en activant l’authentification à 2 facteurs par e-mail et en définissant des intervalles de changement de mot de passe.
+
+Cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="site_submenu" product="air" /> dans la barre latérale gauche. Utilisez l’onglet <Cmd sid='site_setting_tab_security' product='air' /> pour configurer les paramètres de sécurité du site.
+
+<Image src='/img/air/bsair-settings-site-security.png' />
+
+* <Cmd sid='site_security_input1' product='air' /> : Verrouillez les comptes d’administrateurs inactifs depuis plus de 90 jours.
+
+* <Cmd sid='site_security_input2' product='air' /> : Exigez l’authentification à deux facteurs par e-mail à chaque connexion d’un administrateur.
+
+* <Cmd sid='site_security_input3' product='air' /> : Accordez par défaut l’« full access » aux nouveaux utilisateurs lorsqu’aucun autre droit d’accès n’est sélectionné. Si ce paramètre est désactivé, attribuez les niveaux d’accès manuellement. Les utilisateurs temporaires ne se voient pas accorder l’« full access » automatiquement, même si le paramètre ci-dessus est activé.
+
+   :::note
+
+   Pour plus d’informations sur les niveaux d’accès, consultez <DocLink docId='platform/biostar_air/manage-access-level' />.
+
+   :::
+
+* <Cmd sid='site_security_input7' product='air' /> : Autorisez les comptes de techniciens à accéder au site. Si ce paramètre est désactivé, les comptes de techniciens ne peuvent pas accéder au site.
+
+   :::note
+
+   Pour plus d’informations sur la gestion de l’accès au site pour les comptes de techniciens, consultez <DocLink docId='platform/biostar_air/assign-technician' />.
+
+   :::
+
+* <Cmd sid='site_security_input4' product='air' /> : Exigez une réinitialisation du mot de passe tous les 30, 60 ou 90 jours.
+
+* <Cmd sid='site_security_input6' product='air' /> : Définissez la durée pendant laquelle les identifiants mobiles restent valides lorsque l’appareil est hors ligne.
+
+   :::note
+
+  * La valeur par défaut est de 5 minutes et peut être définie de 1 minute à 8 jours.
+
+  * Cela permet de trouver un équilibre entre sécurité et confort d’utilisation, en particulier sur les sites distants disposant d’une connectivité réseau limitée.
+
+   :::

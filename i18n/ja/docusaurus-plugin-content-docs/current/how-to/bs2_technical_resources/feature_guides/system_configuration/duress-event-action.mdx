@@ -1,0 +1,55 @@
+# デュレス認証イベントの動作を設定する
+
+* **適用バージョン**: BioStar 2 v2.6以上
+
+BioStar 2 v2.6では、ユーザー認証イベントに対するアクション条件と動作を作成できます。
+
+デュレス認証成功に対するアクション条件と動作は、以下の手順で設定できます。
+
+:::info
+
+デュレス指紋とは、その指紋で認証したときに特定のイベントが発生するように指定した特別な指紋です。ユーザーがデュレス指紋で認証すると、その認証はデュレス指紋認証としてログに記録されます。システム管理者はこのログを使用して、別途アラームを設定できます。
+
+:::
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/duressinput_2_.mp4" type="video/mp4" />
+</video>
+
+1. ユーザーメニューに移動し、指紋テンプレートを2つ登録してください。
+
+2. 指紋のいずれかで <Cmd sid='user.duress' product='2' /> オプションを選択した後、<Cmd sid='button.enroll' product='2' /> ボタンをクリックしてください。
+
+   <Image src='/img/how-to/duress_01.png' width='500' alone />
+
+3. ユーザー情報の <Cmd sid='button.apply' product='2' /> をクリックしてください。
+
+4. <Cmd sid='common.device' product='2' /> メニューに移動し、接続されているデバイスのいずれかをクリックしてください。
+
+5. <Cmd sid='common.advanced' product='2' /> をクリックしてください。
+
+   <Image src='/img/how-to/duress_02.png' width='700' alone />
+
+6. デバイス設定の <Cmd sid='device.info.triggerNAction' product='2' /> に移動し、<Cmd sid='button.addplus' product='2' /> をクリックしてください。
+
+   <Image src='/img/how-to/duress_03.png' width='1000' alone />
+
+7. アクション条件のイベント一覧で、**1:N デュレス** や **1:1 デュレス** などのイベントタイプを探して選択してください。
+
+   <Image src='/img/how-to/duress_04.png' width='700' alone />
+
+8. 選択したポートから出力信号を送出するように、動作の出力を選択してください。
+
+   ドアや他の動作項目にすでに使用中のリレーポートは選択できません。
+
+   信号を設定するには、**信号追加** をクリックして設定してください。
+
+   <Image src='/img/how-to/duress_05.png' width='400' alone />
+
+9. 事前に定義した信号設定を選択し、<Cmd sid='button.apply' product='2' /> をクリックしてください。
+
+   <Image src='/img/how-to/duress_06.png' width='700' alone />
+
+10. モニタリングメニューに移動し、ログイベントと動作を確認してください。
+
+    <Image src='/img/how-to/duress_07.png' width='1000' alone />

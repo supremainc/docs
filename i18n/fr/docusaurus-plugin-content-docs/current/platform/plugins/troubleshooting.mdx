@@ -1,0 +1,45 @@
+---
+id: troubleshooting
+title: Dépannage
+description: Fournit des solutions aux problèmes pouvant survenir lors du développement, de l’enregistrement et de l’exploitation du plugin BioStar X.
+keywords:
+  - Dépannage
+  - Débogage
+  - Dépannage
+---
+
+Fournit des solutions aux problèmes pouvant survenir lors du développement, de l’enregistrement et de l’exploitation du plugin **BioStar X**.
+
+## Échec de l’enregistrement du plugin
+
+* Assurez-vous que le serveur est en cours d’exécution avant d’enregistrer le plugin.
+
+* Assurez-vous que le point de terminaison <Badge className='get' only>GET</Badge> `/bsx` répond correctement. Vous pouvez le tester à l’aide de la commande `curl`.
+
+  ```bash
+  curl -H "X-BioStar-Ping: test123" http://localhost:8000/bsx
+  ```
+
+* Vérifiez si le serveur **BioStar X** peut accéder à l’URL du serveur du plugin.
+
+## Échec du rappel d’authentification
+
+* Vérifiez si le fichier de certificat existe et s’il est valide.
+
+* Vérifiez l’adresse et le port du serveur **BioStar X** dans les <Cmd>SERVICE SETTINGS</Cmd> du **BioStar X Service Manager**.
+
+* Vérifiez que le réseau entre le serveur du plugin et le serveur **BioStar X** est correctement connecté.
+
+## Erreur de déchiffrement
+
+* Vérifiez la génération de la clé AES et le processus de chiffrement.
+
+* Assurez-vous que l’IV est dérivé de la même clé.
+
+## Conseils de débogage
+
+* Activez la journalisation pour vérifier les détails des requêtes et des réponses.
+
+* Testez les points de terminaison individuellement avant l’intégration complète.
+
+* Simulez des requêtes vers le serveur **BioStar X** à l’aide de la commande `curl`.

@@ -1,0 +1,101 @@
+# BioStar 2 API 빠른 시작 가이드
+
+## 소개
+
+BioStar API를 활용하는 방법은 두 가지입니다. 하나는 Web API(BioStar Cloud 서버 경유)이고, 다른 하나는 Local API입니다. **Local API를 사용하는 것을 권장합니다.** BioStar 2 API Server를 설치하면 BioStar API 사용 방법을 더 자세히 설명하는 BioStar API 문서를 확인할 수 있습니다.
+
+이 문서에서는 C#이나 독립 실행형 Windows 애플리케이션에 익숙한 사용자를 위해 만든 샘플 애플리케이션을 자세히 살펴봅니다. BioStar API는 RESTful API이므로 RESTful API에 익숙하지 않은 사용자는 BioStar API로 자체 애플리케이션을 구현하기 어려울 수 있습니다. 따라서 이 문서의 샘플 애플리케이션으로 개발을 빠르게 시작할 수 있도록 안내합니다.
+
+## 기능
+
+이 샘플 애플리케이션은 Visual C# 콘솔 애플리케이션이며 로그인, 사용자 생성, 출입 그룹 조회, 로그 조회의 네 가지 기본 기능을 포함합니다.
+
+<Image src='/img/how-to/web_api_quick_start_-_001.png' width='700' alone />
+
+*그림 1. 샘플 애플리케이션을 실행했을 때*
+
+다른 기능을 사용하려면 먼저 로그인해야 합니다. **1**을 입력하고 Enter 키를 누르면 샘플 애플리케이션이 BioStar API 서버를 통해 로컬 BioStar 서버에 로그인합니다.
+
+<Image src='/img/how-to/web_api_quick_start_-_002.png' width='700' alone />
+
+*그림 2. 로그인한 후*
+
+로그인에 성공하면 로그인에 사용한 사용자의 정보를 받습니다. 그림 2에서 볼 수 있듯이 사용자 데이터는 JSON 형식이며 지문 템플릿을 포함한 매우 상세한 데이터가 들어 있습니다. 이제 로그인했으므로 다른 기능을 사용할 수 있습니다. 출입 그룹을 조회하려면 **2**를 입력하고 Enter 키를 누르세요.
+
+<Image src='/img/how-to/web_api_quick_start_-_003.png' width='700' alone />
+
+*그림 3. 출입 그룹 조회*
+
+스크린샷에서 볼 수 있듯이 BioStar 2 Server에는 출입 그룹이 하나만 있으며 출입 그룹의 이름은 **First Access Group**이고, **user_summary** 속성을 보면 사용자가 두 명 있다는 것을 알 수 있습니다. 이제 **3**을 입력하고 Enter 키를 눌러 새 사용자를 만드세요. 사용자 ID를 입력하라는 메시지가 나타납니다. 이 예에서는 사용자 ID로 **98**을 입력했고 서버로부터 성공 메시지를 받았습니다.
+
+<Image src='/img/how-to/web_api_quick_start_-_004.png' width='700' alone />
+
+*그림 4. 새 사용자 생성*
+
+마지막으로 서버에서 로그 이벤트를 조회해 보겠습니다. **4**를 입력하고 Enter 키를 누르면 아래 스크린샷과 같이 서버로부터 로그 데이터를 받습니다:
+
+<Image src='/img/how-to/web_api_quick_start_-_005.png' width='800' alone />
+
+*그림 5. 로그 목록 가져오기*
+
+## 소스 코드 분석
+
+1. **로그인**
+
+   이 샘플 애플리케이션에서 가장 중요한 부분은 로그인입니다. 아래 함수를 살펴보세요:
+
+   <Image src='/img/how-to/web_api_quick_start_-_006_new.png' width='800' alone />
+
+   * 26번째 줄: 로컬 BioStar 서버에 로그인할 때 사용하는 URL입니다. Local API에서는 `http://127.0.0.1:8795/v2/`가 접두사입니다. 접두사 뒤의 **login**은 수행하려는 동작을 나타냅니다.
+
+   * 27번째 줄: 이 샘플 코드에서는 HttpClient 클래스를 사용해 BioStar Cloud에 요청을 보내고 응답을 받습니다.
+
+   * 30번째 줄: 데이터를 JSON 형식으로 변환하거나 JSON 형식의 데이터를 원하는 형식으로 파싱하려면 JavaScriptSerializer 클래스가 필요합니다.
+
+   * 32-35번째 줄: 문자열 키와 문자열 값으로 구성된 딕셔너리를 만듭니다. 하위 도메인 이름, ID, 비밀번호의 세 가지 매개변수가 필수입니다. **name** 필드는 하위 도메인 이름용이므로 이 필드를 사용자의 하위 도메인 이름으로 설정하세요.
+
+   * 37번째 줄: 딕셔너리를 JSON 형식의 문자열로 변환합니다.
+
+   * 39번째 줄: JSON 형식의 문자열을 HTTP 요청 콘텐츠로, UTF8을 인코딩 옵션으로, JSON을 미디어 유형으로 설정합니다.
+
+   * 40번째 줄: HTTP POST 메서드를 사용해 로그인용 HTTP 요청을 보냅니다.
+
+   * 45-53번째 줄: 디버깅을 위해 HTTP 응답 내용을 출력합니다.
+
+   * 55-65번째 줄: 로그인 정보가 유효하면 서버로부터 세션 정보를 받습니다. API를 호출할 때마다 HTTP 헤더에 이 세션 정보를 넣어야 합니다. 따라서 55-65번째 줄에서는 나중에 사용할 수 있도록 HTTP 응답 헤더에서 세션 정보를 추출합니다.
+
+1. **출입 그룹 조회**
+
+   <Image src='/img/how-to/web_api_quick_start_-_007_new.png' width='800' alone />
+
+   * 205-209번째 줄: 먼저 로그인에 성공했고 세션 ID가 저장되었는지 확인해야 합니다.
+
+   * 211번째 줄: CookieContainer 클래스를 사용해 세션 ID 정보를 BioStar 서버로 보냅니다.
+
+   * 219번째 줄: 쿠키에 세션 ID를 넣을 때는 URI를 지정해야 합니다.
+
+   * 220번째 줄: 출입 그룹은 HTTP GET 메서드로 조회해야 합니다.
+
+1. **이벤트 조회**
+
+   <Image src='/img/how-to/web_api_quick_start_-_008_new.png' width='800' alone />
+
+   <Image src='/img/how-to/web_api_quick_start_-_009.png' width='800' alone />
+
+   * 152번째 줄: For 루프를 사용해 일정한 간격으로 서버에서 이벤트를 반복해서 조회합니다.
+
+   * 154-156번째 줄: 서버에서 이벤트를 조회할 때는 시작 시간과 종료 시간을 지정해야 합니다. 이번에는 시연을 위해 Dictionary 클래스를 사용하지 않고 JSON 형식의 문자열을 직접 만듭니다.
+
+   * 170-188번째 줄: 문자열 키와 dynamic 값을 사용하는 Dictionary 클래스로 JSON 형식의 데이터를 딕셔너리 데이터 구조로 파싱합니다. 이벤트가 배열 형태이므로 딕셔너리에서 dynamic 유형의 값을 사용해야 합니다.
+
+1. **사용자 생성**
+
+   <Image src='/img/how-to/web_api_quick_start_-_010_new.png' width='800' alone />
+
+   * 99-100번째 줄: 새 사용자의 ID를 사용자 입력으로 받습니다.
+
+   * 104-105번째 줄: 새 사용자를 만들 때 반드시 제공해야 하는 속성은 사용자 ID뿐입니다.
+
+## 결론
+
+지금까지 BioStar API를 활용하는 방법을 간단히 살펴보았습니다. 이 문서의 내용은 대부분 BioStar API에만 해당하는 것이 아닙니다. 오히려 HttpClient 클래스의 기본 사용법과 Local API를 사용하기 위해 해야 할 일에 관한 내용입니다. 따라서 BioStar API 사용에 익숙하지 않더라도 이 문서로 BioStar API 사용을 바로 시작할 수 있습니다. BioStar API에 대한 자세한 내용은 BioStar 2 API Server를 설치한 후 Local API 문서를 참고하세요: `http://127.0.0.1:8795/v2/docs/`

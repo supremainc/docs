@@ -1,0 +1,55 @@
+# スケジュールロック/開放ゾーンの設定方法
+
+入退室管理システムを使用していると、来訪者や従業員が通行できるように、出入口やドアを開放しなければならない場合があります。一方で、誰も建物や施設に入れないように、ドアを施錠しなければならない場合もあります。 BioStar 2 では、**スケジュールロック/開放ゾーン**を使用して、これらの要件を満たすことができます。
+
+**スケジュールロック/開放ゾーン**を使用するには、BioStar 2 AC Standard ライセンスを有効化する必要があります。
+
+[BioStar 2 ライセンスの有効化方法](license-activation)
+
+**スケジュールロック/開放ゾーン**は、デバイスではなくドアを基準とする機能です。デバイスを使用してドアを作成するには、以下のリンクを確認してください。
+
+[ドアの追加および設定方法](door-settings)
+
+## スケジュールロックゾーンの設定方法
+
+1. **ゾーン** → **ゾーン追加** → <Cmd sid='zone.scheduledLock' product='2' /> を選択 → <Cmd sid='button.apply' product='2' /> をクリックしてください。
+
+   <Image src='/img/how-to/scheduled_lock_001.png' width='600' alone />
+
+2. スケジュールロックゾーンの詳細設定を行ってください。
+
+   <Image src='/img/how-to/scheduled_lock_002.png' width='900' alone />
+
+   1. <Cmd sid='zone.forcedLock.doorLockType' product='2' /> を「退出許可」に設定すると、ユーザーはドアの退出装置で退出できます。「入退室不可」に設定することもできます。
+
+   2. 定義済みのスケジュールを選択するか、スケジュールロックゾーンで使用するスケジュールを作成してください。
+
+   3. アラームタブでは、スケジュールロック時間に誰かが認証を試みたときに実行する動作を選択できます。
+
+   4. 設定した時間にスケジュールロックが有効になっていてもドアを通過できる入退室グループとして、例外グループを設定できます。
+
+3. <Cmd sid='button.apply' product='2' /> ボタンをクリックします。
+
+   <Image src='/img/how-to/scheduled_lock_003.png' width='800' alone />
+
+## スケジュール開放ゾーンの設定方法
+
+1. **ゾーン** → **ゾーン追加** → <Cmd sid='zone.scheduledUnlock' product='2' /> を選択 → <Cmd sid='button.apply' product='2' /> をクリックしてください。
+
+   <Image src='/img/how-to/scheduled_lock_004.png' width='600' alone />
+
+2. スケジュール開放ゾーンの詳細設定を行ってください。
+
+   <Image src='/img/how-to/scheduled_lock_005.png' width='900' alone />
+
+   スケジュール開放ゾーンには、ユーザー認証で開始するように設定する機能があります。このオプションを有効に設定すると、スケジュール開放認証に設定された入退室グループに属するユーザーが、設定された時間内に認証した場合にスケジュール開放が開始されます。これは、現場に担当者がいないときにドアが開くのを防ぐための機能です。
+
+3. <Cmd sid='button.apply' product='2' /> ボタンをクリックします。
+
+   <Image src='/img/how-to/scheduled_lock_006.png' width='800' alone />
+
+## 動画デモ
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/how_to_configure_a_scheduled_lock_unlock_zone.mp4" type="video/mp4" />
+</video>

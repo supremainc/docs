@@ -1,0 +1,154 @@
+---
+id: troubleshooting-keypad-pin-authentication
+title: La autenticación por PIN del teclado no funciona
+description: Aprenda a configurar el acceso solo con PIN en XPass 2 Keypad (XP2-GKDPB) y XPass D2 Keypad (XPD2-GKDB), y qué revisar cuando falla la autenticación por PIN.
+---
+
+En dispositivos con teclado (XP2-GKDPB, XPD2-GKDB), los usuarios pueden desbloquear la puerta ingresando solo un PIN sin presentar una tarjeta. Si la puerta no se desbloquea después de ingresar un PIN, siga las instrucciones de este documento para revisar la configuración del dispositivo y del usuario.
+
+## Cómo funciona la autenticación por PIN del teclado {/* #howItWorks */}
+
+BioStar Air trata el número ingresado en el teclado como un número de tarjeta RF (CSN). En otras palabras, ingresar un PIN en el teclado es lo mismo que presentar una tarjeta RF con ese número. Por lo tanto, para acceder usando solo un PIN, se deben cumplir todas las condiciones siguientes.
+
+* El dispositivo debe tener activada la opción <Cmd sid='keypad_use_rf_card_number' product='air' />.
+
+* En el dispositivo, <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' /> debe permitir la autenticación <Cmd sid='card_type_rf' product='air' />.
+
+* El usuario debe tener registrada una credencial <Cmd sid='card_type_rf' product='air' /> para usarla como PIN.
+
+:::info
+
+La opción <Cmd sid='device_authentication_2fa_pin' product='air' /> en los métodos de autenticación y en las credenciales de usuario es diferente de esta función. <Cmd sid='device_authentication_2fa_pin' product='air' /> es un PIN que se ingresa como segundo factor de autenticación después de autenticarse con una tarjeta. Para acceder usando solo un PIN sin una tarjeta, consulte las instrucciones de este documento.
+
+:::
+
+## Configurar la autenticación por PIN {/* #configurePinAuthentication */}
+
+### Configurar el lector {/* #configureDevice */}
+
+1. Haz clic en <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> en la barra lateral izquierda.
+
+2. Haga clic en el dispositivo con teclado en la lista. Aparece la ventana <Cmd sid="device_edit_title" product="air" />.
+
+3. En la sección <Cmd sid='new_layout_nav_title_detail' product='air' />, active la opción <Cmd sid='keypad_use_rf_card_number' product='air' />.
+
+   <Image src='/img/air/bsair-troubleshooting-device-edit-rfid-pin.png' />
+
+4. En la sección <Cmd sid='new_layout_nav_title_authentication' product='air' />, bajo <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />, asegúrese de que la autenticación <Cmd sid='card_type_rf' product='air' /> esté permitida durante el horario en el que los usuarios acceden con el teclado.
+
+   <Image src='/img/air/bsair-troubleshooting-device-edit-authentication.png' />
+
+   Para agregar un método de autenticación, haga clic en <Cmd sid='add_btn' product='air' /> y, en la ventana <Cmd sid='new_layout_device_auth_popup_credential_add' product='air' />, seleccione <Cmd sid='card_type_rf' product='air' /> y el horario que se aplicará.
+
+   :::note
+
+   No seleccione <Cmd sid='device_authentication_2fa_pin' product='air' />. Si selecciona <Cmd sid='card_type_rf' product='air' /> con <Cmd sid='device_authentication_2fa_pin' product='air' />, los usuarios deben presentar una tarjeta y luego ingresar un PIN, por lo que el acceso solo con PIN no está disponible.
+
+   :::
+
+5. Haz clic en <Cmd sid="save_btn" product="air" /> en la parte inferior para guardar los cambios.
+
+:::info
+
+Para obtener más información sobre la configuración del dispositivo, consulte las secciones XPass 2 y XPass D2 en <DocLink docId='platform/biostar_air/device-info-settings' />.
+
+:::
+
+### Registrar credenciales del usuario {/* #registerCredential */}
+
+1. Haga clic en <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_submenu" product="air" /> en la barra lateral izquierda.
+
+2. En la lista, haga clic en el usuario al que desea asignar un PIN.
+
+3. En la pantalla de información del usuario, haga clic en <IcAirEdit title='Edit' /> en la esquina superior derecha.
+
+4. Cuando aparezca la ventana <Cmd sid='user_edit_header' product='air' />, active la opción <Cmd sid='card_type_rf' product='air' /> en la sección <Cmd sid='credential_detail' product='air' />.
+
+   <Image src='/img/air/bsair-troubleshooting-user-edit-credential-rfcard.png' />
+
+5. Haga clic en <Cmd sid="add_btn" product="air" />.
+
+6. Seleccione <Cmd sid='rf_card_type_csn' product='air' /> en <Cmd sid='rf_card_type' product='air' /> e ingrese en <Cmd sid='user_form_card_id_label' product='air' /> el PIN que se asignará al usuario.
+
+   <Image src='/img/air/bsair-troubleshooting-user-edit-credential-csn-input-pin.png' />
+
+7. En la ventana <Cmd sid='add_rf_card' product='air' />, haga clic en <Cmd sid='save_btn' product='air' />.
+
+8. Haga clic en <Cmd sid='save_btn' product='air' /> en la parte inferior de la ventana <Cmd sid='user_edit_header' product='air' />.
+
+9. Ingrese el PIN registrado en el teclado del dispositivo y verifique que la puerta se desbloquee.
+
+:::info
+
+Para obtener más información sobre las credenciales de tarjeta RF, consulte <DocLink docId='platform/biostar_air/user-card-types#rfCard' />.
+
+:::
+
+## Guía de solución de problemas paso a paso {/* #troubleshootingSteps */}
+
+Si la autenticación por PIN aún falla después de configurarla, revise lo siguiente en orden.
+
+<Steps>
+<Step>
+
+### ¿Se trata de un dispositivo con teclado compatible?
+
+La función de ingreso de PIN solo funciona en los dispositivos XPass 2 Keypad (XP2-GKDPB) y XPass D2 Keypad (XPD2-GKDB). Esta función no está disponible en modelos sin teclado.
+
+</Step>
+<Step>
+
+### ¿Está activada la opción <Cmd sid='keypad_use_rf_card_number' product='air' />?
+
+Si la opción <Cmd sid='keypad_use_rf_card_number' product='air' /> está desactivada, el dispositivo no procesa la entrada del teclado como un número de tarjeta. Siga <DocLink inner='#configureDevice' /> y active la opción en la sección <Cmd sid='new_layout_nav_title_detail' product='air' /> del dispositivo.
+
+</Step>
+<Step>
+
+### ¿Se permite la autenticación de <Cmd sid='card_type_rf' product='air' /> en la franja horaria actual?
+
+Si el dispositivo aún rechaza el PIN después de activar la opción <Cmd sid='keypad_use_rf_card_number' product='air' />, revise <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />.
+
+* Asegúrese de que la autenticación <Cmd sid='card_type_rf' product='air' /> esté agregada a <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' />.
+
+* Asegúrese de que el horario aplicado a <Cmd sid='new_layout_nav_title_authentication_txt1' product='air' /> esté activo durante la franja horaria en la que se ingresa el PIN. La autenticación falla si el PIN se ingresa fuera del horario.
+
+</Step>
+<Step>
+
+### ¿Seleccionó <Cmd sid='device_authentication_2fa_pin' product='air' />?
+
+Si seleccionó <Cmd sid='device_authentication_2fa_pin' product='air' /> con <Cmd sid='card_type_rf' product='air' /> en la ventana <Cmd sid='new_layout_device_auth_popup_credential_add' product='air' />, el dispositivo solicita primero la tarjeta. Para acceder solo con PIN, use un método de autenticación con solo <Cmd sid='card_type_rf' product='air' /> seleccionado.
+
+<Image src='/img/air/bsair-troubleshooting-auth-no-rf-2fa.png' />
+
+En las credenciales del usuario, <Cmd sid='device_authentication_2fa_pin' product='air' /> es un segundo factor de autenticación que se ingresa después de autenticarse con una tarjeta. No lo necesita para el acceso solo con PIN.
+
+</Step>
+<Step>
+
+### ¿El usuario tiene una tarjeta con el mismo número que el PIN?
+
+Revise la credencial <Cmd sid='card_type_rf' product='air' /> del usuario.
+
+* Asegúrese de que <Cmd sid='rf_card_type' product='air' /> esté configurado en <Cmd sid='rf_card_type_csn' product='air' />.
+
+* Asegúrese de que <Cmd sid='user_form_card_id_label' product='air' /> coincida con el PIN que introduce el usuario.
+
+* Asegúrese de que la credencial <Cmd sid='card_type_rf' product='air' /> esté habilitada.
+
+</Step>
+<Step>
+
+### ¿El usuario tiene permiso de acceso para esta puerta?
+
+La autenticación por PIN sigue los mismos permisos de acceso que la autenticación con tarjeta RF. Asegúrese de que la puerta esté incluida en el nivel de acceso del usuario y de que el período de validez del usuario no haya vencido. Para obtener más información, consulte <DocLink docId='platform/biostar_air/manage-access-level' />.
+
+</Step>
+</Steps>
+
+:::info
+
+Si el problema persiste después de revisar todo lo anterior, revise los eventos de fallo de autenticación en <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='event_logs_submenu' product='air' /> y póngase en contacto con <Support />. Para obtener más información sobre <Cmd sid='event_logs_submenu' product='air' />, consulta <DocLink docId='platform/biostar_air/monitoring-event-logs' />.
+
+:::

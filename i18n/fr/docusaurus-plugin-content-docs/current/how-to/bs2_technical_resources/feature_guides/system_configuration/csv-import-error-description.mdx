@@ -1,0 +1,25 @@
+# Ajout de la colonne Error_Description au fichier de liste des utilisateurs (User_Import_Error) issu d’une importation CSV échouée
+
+**Produits et versions concernés**
+
+* **BioStar 2** : BioStar v2.8.16 ou version ultérieure
+
+De nombreux clients utilisent la fonction <Cmd sid='menu.csvUpload' product='2' /> pour enregistrer ou modifier un grand nombre d’utilisateurs dans BioStar 2. Cependant, lorsque l’enregistrement ou la modification d’utilisateurs via CSV échouait, les clients ne pouvaient consulter que la liste des utilisateurs en échec, et il était difficile d’identifier la cause de l’échec.
+
+Suprema a amélioré la fonction : si la fonction <Cmd sid='menu.csvUpload' product='2' /> échoue à partir de BioStar 2.8.16, la cause de l’échec peut être vérifiée pour chaque utilisateur, afin que les clients puissent utiliser la fonction <Cmd sid='menu.csvUpload' product='2' /> plus facilement.
+
+## Cas d’exemple - la date d’expiration de l’utilisateur dépasse les spécifications de BioStar 2
+
+1. L’utilisateur 3 est nouvellement enregistré via l’importation CSV. Dans ce fichier, la date d’expiration de cet utilisateur est définie sur 2050.
+
+   * Spécification de la date d’expiration maximale des utilisateurs dans BioStar 2.8.16 : 31 décembre 2030, 23:59:59.
+
+     <Image src='/img/how-to/2.8.16-2-1.png' width='1000' alone />
+
+2. Une fenêtre contextuelle d’échec s’affiche lorsque <Cmd sid='menu.csvUpload' product='2' /> est exécutée. À ce moment-là, cliquez sur l’icône <Cmd sid='button.download' product='2' />.
+
+   <Image src='/img/how-to/2.8.16-2-2.png' width='300' alone />
+
+3. Lorsque vous ouvrez le fichier CSV téléchargé, vous pouvez trouver le nom de l’utilisateur en échec et la raison de l’échec dans la colonne **Error_Description**.
+
+   <Image src='/img/how-to/2.8.16-2-3.png' width='1000' alone />

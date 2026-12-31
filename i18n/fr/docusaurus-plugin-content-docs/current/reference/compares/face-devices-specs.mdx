@@ -1,0 +1,18 @@
+---
+id: face-devices-specs
+title: Comparer les spécifications
+hide_table_of_contents: true
+---
+
+# Comparer les spécifications des appareils d’authentification faciale
+
+import fData from '@site/src/components/CompareTable/face-device-specs.json';
+import { RenderTableSpecs } from '@site/src/components/CompareTable';
+
+:::note
+
+\* Si un appareil équipé d’un capteur d’empreintes digitales est connecté en tant qu’esclave, l’appareil esclave peut être utilisé pour l’authentification par empreinte digitale.
+
+:::
+
+<RenderTableSpecs data={fData} />

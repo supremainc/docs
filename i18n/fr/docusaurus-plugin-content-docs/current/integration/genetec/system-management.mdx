@@ -1,0 +1,964 @@
+---
+id: system-management
+title: Gestion du système
+description: Couvre les prérequis système, l’enregistrement et la configuration des périphériques Suprema, l’attribution de Synergis Cloud Link et les paramètres du matériel de porte pour l’intégration Genetec Security Center.
+keywords:
+  - Configuration du système
+  - Enregistrement d'équipements
+  - Configuration des portes
+---
+
+## Configuration du système
+
+### Prérequis
+
+#### Licence
+
+1. Licence logicielle
+
+   1. Genetec 
+
+      - Security Center : 1 unité.
+
+      - Connexion SDK : GSC-1SDK-SUPREMA-READ (Une licence prend en charge 2 connexions.)
+
+        1. Connexion à Config Tool : 2 unités
+
+        2. Connexion à Security Desk : 1 unité
+
+        3. Plugin d’extraction Suprema : 1 unité par **Genetec Security Center Server**
+
+        4. Plugin de périphérique Suprema : 1 unité par **Suprema device plugin**
+
+           :::info
+
+           Un plugin de périphérique prend en charge jusqu’à 4 Synergis Cloud Link (256 périphériques Suprema), et vous pouvez ajouter autant de plugins de périphérique Suprema que nécessaire.
+
+           - Nécessite au total 3 GSC-1SDK-SUPREMA-READ par serveur.
+
+           :::
+
+   2. Suprema
+
+      - Licence de plugin : INT_GEN_GSC
+
+2. Licence de l’appareil
+
+   1. Genetec
+
+      - GSC-Sy-X-1R(E) : 1 unité par périphérique Suprema affecté à une porte en tant que lecteur.
+
+   2. Suprema
+
+      - Seuls les périphériques dont l’ID est enregistré dans la licence du serveur peuvent être enregistrés dans le plugin.
+
+      - SKU : Modèle d’appareil - GEN.
+
+#### Base de données
+
+1. Autorisations pour la base de données SQL
+
+   Pour assurer le bon fonctionnement du plugin (Device Plugin et Extractor DB), veuillez accorder au compte SQL les autorisations suivantes :
+
+   1. Rôles de serveur :
+
+      - db_creator
+
+      - processadmin
+
+      - public
+
+   2. Rôles de base de données :
+
+      - db_backupoperator
+
+      - db_datareader
+
+      - db_datawriter
+
+2. Exigences relatives à la taille de la base de données
+
+   La capacité de stockage requise pour la base de données varie en fonction du nombre d’utilisateurs inscrits avec des données biométriques. Lorsque des modèles faciaux sont enregistrés, le plugin Suprema Extractor génère et stocke les modèles correspondants dans sa base de données.
+
+   :::note
+
+   - Chaque modèle facial nécessite environ 104 Ko d’espace dans la base de données.
+
+   - Assurez-vous d’allouer une capacité de stockage suffisante en fonction du nombre attendu d’utilisateurs biométriques.
+
+   :::
+
+   <Image src='/img/integration/genetec/database-size-requirements.png' alone />
+
+#### Protocole RIO
+
+Pour garantir le bon fonctionnement du plugin, veuillez activer le protocole RIO pour Synergis Cloud Link ou Softwire.
+
+##### Procédure
+
+1. Saisissez l’URL suivante dans votre navigateur.
+
+   > `https://[Unit IP]/Features/DuiRIO/Enabled/Set?value=true`
+
+   <Image src='/img/integration/genetec/rio-protocol-login.png' alone />
+
+2. Connectez-vous à Synergis Cloud Link ou Softwire.
+
+3. Cliquez sur l’URL `http://[IPaddress]/Features/DuiRIO/Enabled/Set?value=true`.
+
+   <Image src='/img/integration/genetec/rio-protocol-login-successful.png' alone />
+
+   :::note
+
+   Lorsque le protocole RIO est activé, l’onglet **RIO** devient disponible sur la page **Hardware**, sous **Config Tool** → **Access control** → **Cloud Link**. 
+
+   <Image src='/img/integration/genetec/rio-protocol-hardware.png' width={800} alone />
+
+   :::
+
+#### Paramètre de qualité d’image du profil
+
+Si vous souhaitez **extraire des modèles faciaux à partir des images de profil des titulaires de carte** dans GSC, ajustez la taille de l’image afin d’assurer une qualité d’image suffisante.
+
+- Chemin : **Config Tool** → **Access control** → **General settings**
+
+  <Image src='/img/integration/genetec/profile-image-quality-setting.png' width={600} alone />
+
+#### Paramètres de l’appareil
+
+1. Supprimer tous les utilisateurs et journaux des appareils.
+
+2. Réinitialiser les appareils aux paramètres d’usine.
+
+3. Définir le type d’ID utilisateur sur alphanumérique.
+
+   :::info
+
+   **IP et PW par défaut pour l’administrateur de l’appareil.**
+
+   - ID: su
+
+   - PW: 1234
+
+   Vous pouvez modifier le PW dans **Config Tool** → **Suprema Plugin Configuration** → la page **Superadmin Credential**.
+
+   :::
+
+4. Paramètres réseau.
+
+   - Prend en charge DHCP.
+
+   - Paramètres réseau requis conformément à la politique du site.
+
+5. Paramètre du type d’ID utilisateur.
+
+   Le type d’ID utilisateur doit être défini sur alphanumérique avant de connecter l’appareil au plugin Suprema.
+
+## Enregistrement d'équipements
+
+1. Dans **Config Tool**, cliquez sur **Plugins** sous **Tasks**.
+
+   <Image src='/img/integration/genetec/config-tool-tasks-plugins.png' width={800} alone />
+
+2. Cliquez sur **Suprema Device Plugin**.
+
+   <Image src='/img/integration/genetec/suprema-device-plugin.png' alone />
+
+3. Accédez à l’onglet **Device Management**.
+
+   <Image src='/img/integration/genetec/device-management1.png' alone />
+
+4. Cliquez sur le bouton **Search Device**. Tous les appareils disponibles s’afficheront.
+
+   Si **Device Communication Mode** est défini sur **Device To Server**, cliquez sur le bouton **Refresh List** dans le volet ci-dessous.
+
+   <Image src='/img/integration/genetec/device-management2.png' width={600} alone />
+
+5. Sélectionnez l’appareil à ajouter en cochant la case **Select**, puis cliquez sur le bouton **Add Devices**. Pour enregistrer tous les appareils, cliquez sur le bouton **Add All Devices**.
+
+   <Image src='/img/integration/genetec/device-management3.png' width={600} alone />
+
+## Modification des paramètres et des informations du périphérique
+
+Les paramètres et les informations des périphériques enregistrés peuvent être modifiés.
+
+1. Dans **Config Tool**, cliquez sur **Plugins** sous **Tasks**.
+
+   <Image src='/img/integration/genetec/config-tool-tasks-plugins.png' width={800} alone />
+
+2. Cliquez sur la flèche à gauche de **Suprema Device Plugin**, puis sélectionnez un périphérique enregistré. La zone **Paramètres du périphérique** s’affiche.
+
+   <Image src='/img/integration/genetec/suprema-device-plugin-settings.png' alone />
+
+3. Définissez les options souhaitées, puis cliquez sur le bouton **Appliquer** en bas pour appliquer les paramètres modifiés.
+
+## Paramètres du périphérique
+
+### Informations
+
+Vous pouvez saisir ou modifier le nom et le groupe d’un périphérique. Si une nouvelle version du micrologiciel est disponible, vous pouvez mettre à niveau le micrologiciel.
+
+<Image src='/img/integration/genetec/device-settings-information.png' width={650} alone />
+
+<div className='overflow-x cols3--10-30-60'>
+| N°. | Élément | Description |
+| :--: | -- | -- |
+| <Num num='1' /> | **Nom** | Saisissez un nom de périphérique. |
+| <Num num='2' /> | **Description** | Consultez le nom du produit, l’ID et l’adresse IP. |
+| <Num num='3' /> | **ID du périphérique** | Consultez l’ID du périphérique. |
+| <Num num='4' /> | **Version du micrologiciel** | Cliquez sur **Mettre à niveau** pour installer une nouvelle version du micrologiciel. |
+| <Num num='5' /> | **Version du noyau** | Consultez la version du noyau. |
+| <Num num='6' /> | **Fuseau horaire** | Définissez le fuseau horaire du périphérique. |
+| <Num num='7' /> | **Device Type** | Afficher le type de l’appareil. |
+| <Num num='8' /> | **Product Name** | Afficher le nom du modèle. |
+| <Num num='9' /> | **Hardware Version** | Afficher la version matérielle. |
+| <Num num='10' /> | **Time Synchronization with Server** | Sélectionnez l’option permettant de synchroniser l’heure de l’appareil avec le serveur. |
+| <Num num='11' /> | **Display Date** | Afficher l’heure affichée. |
+| <Num num='12' /> | **Date Format** | Sélectionnez un format de date. |
+| <Num num='13' /> | **Get Time** | Cliquez sur le bouton pour récupérer l’heure définie sur l’appareil. |
+</div>
+
+### Réseau
+
+Vous pouvez configurer les paramètres de connexion réseau de l’appareil.
+
+<Image src='/img/integration/genetec/device-settings-network.png' width={650} alone />
+
+<Table className='cols3--10-30-60 first--column--center'>
+<Thead>
+<Row>
+
+<Th>N°.</Th>
+<Th>Élément</Th>
+<Th>Description</Th>
+
+</Row>
+</Thead>
+<Tbody>
+<Row>
+
+<Td><Num num='1' /></Td>
+<Td>**TCP/IP**</Td>
+<Td>
+
+Vous pouvez configurer les paramètres de connexion TCP/IP de l’appareil.
+
+- **Use DHCP**: Sélectionnez cette option pour permettre à l’appareil d’utiliser une adresse IP dynamique. Si cette option est sélectionnée, les paramètres réseau ne peuvent pas être saisis.
+
+- **IP Address**, **Subnet Mask**, **Gateway**: Saisissez les paramètres réseau de l’appareil.
+
+- **Device Port**: Saisissez un port à utiliser par l’appareil.
+
+- **DNS Server**: Saisissez l’adresse d’un serveur DNS.
+
+</Td>
+
+</Row>
+
+<Row>
+
+<Td><Num num='2' /></Td>
+<Td>**Server**</Td>
+<Td>
+
+Vous pouvez saisir les paramètres de connexion à utiliser en mode serveur.
+
+- **Device → Server Connection**: Sélectionnez cette option pour configurer les paramètres de connexion aux appareils. Si cette option est sélectionnée, les paramètres réseau du serveur peuvent être saisis.
+
+- **Server Address**: Saisissez l’adresse IP ou le nom de domaine du serveur.
+
+- **Server Port**: Saisissez le numéro de port du serveur.
+
+</Td>
+
+</Row>
+
+<Row>
+
+<Td><Num num='3' /></Td>
+<Td>**Serial**</Td>
+<Td>
+
+Vous pouvez configurer le mode de connexion et le débit en bauds des appareils connectés via RS-485.
+
+- **RS-485**: Définissez un mode RS-485.
+
+- **Baud Rate**: Définissez le débit en bauds de la connexion RS-485.
+
+</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+### Authentification
+
+Vous pouvez configurer les paramètres d’authentification des utilisateurs de l’appareil.
+
+#### Appareil d’authentification faciale
+
+<Image src='/img/integration/genetec/device-settings-authentication1.png' width={850} alone />
+
+<Table className='cols3--10-30-60 first--column--center'>
+<Thead>
+<Row>
+
+<Th>N°.</Th>
+<Th>Élément</Th>
+<Th>Description</Th>
+
+</Row>
+</Thead>
+<Tbody>
+<Row>
+
+<Td><Num num='1' /></Td>
+<Td>**Auth Mode**</Td>
+<Td>
+
+Vous pouvez configurer les modes d’authentification de l’appareil. Utilisez n’importe quelle combinaison d’empreinte digitale, d’ID, de carte, de code PIN et de visage comme modes d’authentification.
+
+Cliquez sur **+Add** et créez un mode d’authentification en faisant glisser-déposer les options disponibles.
+
+</Td>
+
+</Row>
+
+<Row>
+
+<Td><Num num='2' /></Td>
+<Td>**Auth Timeout**</Td>
+<Td>
+
+Lorsque vous utilisez une combinaison de plusieurs identifiants dans **Auth Mode**, le système attend cette durée pour authentifier le second identifiant.
+
+Définissez un délai d’expiration pour authentifier le second identifiant après l’authentification du premier. Si le second identifiant n’est pas authentifié dans ce délai, l’authentification échoue.
+
+</Td>
+
+</Row>
+
+<Row>
+
+<Td><Num num='3' /></Td>
+<Td>**Full Access**</Td>
+<Td>
+
+Vous pouvez accorder un accès complet aux utilisateurs enregistrés dans l’appareil sans définir de groupes d’accès.
+
+</Td>
+
+</Row>
+
+<Row>
+
+<Td><Num num='4' /></Td>
+<Td>**Face**</Td>
+<Td>
+
+Vous pouvez configurer les paramètres détaillés relatifs à l’authentification faciale.
+
+- **1:N Security Level**: Vous pouvez définir un niveau de sécurité à utiliser pour l’authentification faciale. Plus le niveau de sécurité est élevé, plus le taux de faux rejet (FRR) augmente, mais plus le taux de fausse acceptation (FAR) diminue.
+
+- **Enrollment Time**: Si un visage n’est pas enregistré dans le délai défini lors de l’enregistrement du visage d’un utilisateur, l’enregistrement du visage sera annulé.
+
+- **Motion Sensor**: Définissez la sensibilité de détection des mouvements à proximité de l’appareil.
+
+- **Face Detect Setting**: Définissez l’environnement de reconnaissance du visage de l’utilisateur pendant l’authentification faciale.
+
+  - **Maximum Head Pose Angle**: Définissez l’angle maximal de rotation de la tête.
+
+  - **Detection Distance**: Définissez les distances de détection minimale et maximale.
+
+  - **Wide Search**: Réglez sur **ON** pour rechercher un visage dans l’ensemble de l’image de la caméra.
+
+</Td>
+
+</Row>
+
+<Row>
+
+<Td><Num num='5' /></Td>
+<Td>**Use Suprema Handler**</Td>
+<Td>
+
+Cette option active ou désactive la communication RIO entre l’appareil Suprema et le Cloud Link.
+
+- **Enable**: Les événements générés par l’appareil Suprema sont envoyés au Cloud Link via le Plugin.
+
+- **Désactiver** : les événements générés par l’appareil Suprema ne sont pas envoyés au plug-in.
+
+Désactivez cette option lorsque l’**appareil Suprema est utilisé comme lecteur connecté à un contrôleur Mercury**.
+
+</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+#### Dispositif d’authentification par empreinte digitale
+
+<Image src='/img/integration/genetec/device-settings-authentication2.png' width={700} alone />
+
+<Table className='cols3--10-30-60 first--column--center'>
+<Thead>
+<Row>
+
+<Th>N°.</Th>
+<Th>Élément</Th>
+<Th>Description</Th>
+
+</Row>
+</Thead>
+<Tbody>
+<Row>
+
+<Td><Num num='1' /></Td>
+<Td>**Auth Mode**</Td>
+<Td>
+
+Vous pouvez configurer les modes d’authentification de l’appareil. Utilisez n’importe quelle combinaison d’empreinte digitale, d’ID, de carte, de code PIN et de visage comme modes d’authentification.
+
+Cliquez sur **+Add** et créez un mode d’authentification en faisant glisser-déposer les options disponibles.
+
+</Td>
+
+</Row>
+
+<Row>
+
+<Td><Num num='2' /></Td>
+<Td>**Auth Timeout**</Td>
+<Td>
+
+Lorsque vous utilisez une combinaison de plusieurs identifiants dans **Auth Mode**, le système attend cette durée pour authentifier le second identifiant.
+
+Définissez un délai d’expiration pour authentifier le second identifiant après l’authentification du premier. Si le second identifiant n’est pas authentifié dans ce délai, l’authentification échoue.
+
+</Td>
+
+</Row>
+
+<Row>
+
+<Td><Num num='3' /></Td>
+<Td>**Full Access**</Td>
+<Td>
+
+Vous pouvez accorder un accès complet aux utilisateurs enregistrés dans l’appareil sans définir de groupes d’accès.
+
+</Td>
+
+</Row>
+
+<Row>
+
+<Td><Num num='4' /></Td>
+<Td>**Empreinte digitale**</Td>
+<Td>
+
+Vous pouvez configurer les paramètres détaillés de l’authentification par empreinte digitale.
+
+- **Niveau de sécurité 1:N** : vous pouvez définir un niveau de sécurité à utiliser pour l’authentification par empreinte digitale. Plus le niveau de sécurité est élevé, plus le taux de faux rejet (FRR) augmente, mais plus le taux de fausse acceptation (FAR) diminue.
+
+- **Délai d’expiration de la numérisation** : si aucun doigt n’est enregistré dans le délai défini lors de l’enregistrement du doigt d’un utilisateur, l’enregistrement du doigt est annulé.
+
+- **Sensibilité du capteur** : définissez la sensibilité du capteur de reconnaissance d’empreintes digitales. Augmentez la sensibilité pour obtenir des informations d’empreintes digitales plus précises.
+
+- **Mode rapide 1:N** : vous pouvez définir la vitesse de l’authentification par empreinte digitale. La sélection de **Auto** définit la vitesse d’authentification en fonction du nombre total de modèles d’empreintes digitales enregistrés sur l’appareil.
+
+- **Format du modèle** : vous pouvez vérifier le format de modèle d’empreinte digitale configuré.
+
+- **Délai d’expiration de la correspondance** : définissez le délai d’expiration pour la comparaison d’empreintes digitales. Si l’authentification n’est pas terminée dans le délai spécifié, elle échoue.
+
+- **LFD d’empreinte digitale** : définissez le niveau de détection des [fausses empreintes digitales](../../reference/glossary#fake_fp). Des niveaux plus élevés de détection des fausses empreintes digitales peuvent également augmenter les taux de rejet des empreintes digitales de personnes réelles.
+
+- **Mode du capteur** : définissez le mode de fonctionnement du capteur d’empreintes digitales.
+
+  - **Auto On** : le capteur d’empreintes digitales s’allume en détectant le doigt de l’utilisateur.
+
+  - **Always On** : le capteur d’empreintes digitales reste toujours allumé.
+
+</Td>
+
+</Row>
+
+<Row>
+
+<Td><Num num='5' /></Td>
+<Td>**Use Suprema Handler**</Td>
+<Td>
+
+Cette option active ou désactive la communication RIO entre l’appareil Suprema et le Cloud Link.
+
+- **Enable**: Les événements générés par l’appareil Suprema sont envoyés au Cloud Link via le Plugin.
+
+- **Désactiver** : les événements générés par l’appareil Suprema ne sont pas envoyés au plug-in.
+
+Désactivez cette option lorsque l’**appareil Suprema est utilisé comme lecteur connecté à un contrôleur Mercury**.
+
+</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+### Avancée
+
+Vous pouvez configurer l’affichage/le son et Wiegand.
+
+<Image src='/img/integration/genetec/device-settings-advanced.png' width={750} alone />
+
+<div className='overflow-x cols3--10-30-60'>
+| N°. | Élément | Description |
+| :--: | -- | -- |
+| <Num num='1' /> | **Langue** | Définit la langue d’affichage de l’appareil. |
+| <Num num='2' /> | **Volume de l’appareil** | Contrôle le volume par défaut de l’appareil. |
+| <Num num='3' /> | **Délai d’expiration du menu** | Définit le délai d’expiration de l’écran de menu. |
+| <Num num='4' /> | **Volume du haut-parleur de l’interphone** | Définit le volume du haut-parleur lors de l’utilisation de la fonction interphone. |
+| <Num num='5' /> | **Volume du microphone de l’interphone** | Définit le volume du microphone lors de l’utilisation de la fonction interphone. |
+| <Num num='6' /> | **Backlight Timeout** | Définit le délai d’expiration du rétroéclairage. |
+| <Num num='7' /> | **Msg. Timeout** | Définit le délai après lequel divers messages disparaissent automatiquement. |
+| <Num num='8' /> | **Screen Saver** | Active la fonction d’économiseur d’écran. Elle réduit la consommation d’énergie inutile en diminuant la luminosité de l’écran LCD lorsque l’appareil n’est pas utilisé. |
+| <Num num='9' /> | **Use Voice** | Active le guidage vocal. |
+| <Num num='10' /> | **Sound** | Configure l’effet sonore pour les événements de démarrage, de réussite d’authentification et d’échec d’authentification.<br/>Cliquez sur **Find** et sélectionnez un fichier `*.wav` (moins de 500 Ko). |
+| <Num num='11' /> | **Input/Output** | Vous pouvez sélectionner le mode d’entrée/sortie. |
+| <Num num='12' /> | **Wiegand I/p Format** | Vous pouvez définir un format Wiegand. |
+| <Num num='13' /> | **Output Mode** | Vous pouvez définir le mode de sortie du signal Wiegand. S’il est défini sur **Normal**, une carte est lue dans le format Wiegand configuré. S’il est défini sur **ByPass**, le CSN est envoyé quel que soit le résultat de l’authentification Wiegand. **ByPass** doit être défini lors de l’utilisation de l’appareil sans fonction de contrôle de la porte d’entrée.<br/>S’il est défini sur le mode **Normal**, il est possible de configurer **Fail Code** et de sélectionner une valeur à transmettre lorsque l’authentification de carte Wiegand échoue. |
+| <Num num='14' /> | **Pulse Width(μs)** | Vous pouvez définir la largeur d’impulsion du signal Wiegand. |
+| <Num num='15' /> | **Pulse Interval(μs)** | Vous pouvez définir l’intervalle d’impulsions du signal Wiegand. |
+| <Num num='16' /> | **Output Info** | Vous pouvez sélectionner les informations envoyées au périphérique lorsque l’utilisateur s’authentifie. |
+</div>
+
+### Masque
+
+Vous pouvez configurer les paramètres détaillés de la détection de masque.
+
+Les appareils d’authentification faciale peuvent détecter les masques et restreindre l’accès aux utilisateurs qui n’en portent pas.
+
+<Image src='/img/integration/genetec/device-settings-mask.png' width={450} alone />
+
+<Table className='cols3--10-30-60 first--column--center'>
+<Thead>
+<Row>
+
+<Th>N°.</Th>
+<Th>Élément</Th>
+<Th>Description</Th>
+
+</Row>
+</Thead>
+<Tbody>
+<Row>
+
+<Td><Num num='1' /></Td>
+<Td>**Mask Detection**</Td>
+<Td>
+
+Vous pouvez choisir d’utiliser ou non la détection de masque. Si vous sélectionnez **Use (Deny access when failed to detect mask)**, l’appareil refuse l’authentification des utilisateurs ne portant pas de masque et enregistre les journaux d’événements. Si vous sélectionnez **Use (Allow access after leaving log when failed to detect mask)**, les utilisateurs ne portant pas de masque peuvent s’authentifier, mais les journaux d’événements sont tout de même enregistrés.
+
+</Td>
+
+</Row>
+
+<Row>
+
+<Td><Num num='2' /></Td>
+<Td>**Mask Detect Level**</Td>
+<Td>Vous pouvez définir la sensibilité de la détection de masque.</Td>
+
+</Row>
+
+<Row>
+
+<Td><Num num='3' /></Td>
+<Td>**Check Mode**</Td>
+<Td>
+
+- **Check after authentication**: Authentifiez l’utilisateur, puis détectez s’il porte un masque.
+
+- **Check before authentication**: Détectez si l’utilisateur porte un masque, puis authentifiez-le. Ce mode ne tente pas d’authentifier l’identité d’un utilisateur s’il ne porte pas de masque.
+
+- **Check without authentication**: Détectez si l’utilisateur porte un masque, sans authentification. Lorsque ce mode est activé, tout utilisateur portant un masque peut y accéder, sans authentification.
+
+</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+### Interphone
+
+Vous pouvez définir les paramètres détaillés de l’interphone SIP.
+
+<Image src='/img/integration/genetec/device-settings-intercom.png' width={750} alone />
+
+<div className='overflow-x cols3--10-30-60'>
+| N°. | Élément | Description |
+| :--: | -- | -- |
+| <Num num='1' /> | **SIP Server Address** | Saisissez l’adresse du serveur SIP. |
+| <Num num='2' /> | **SIP Server Port** | Saisissez le port du serveur SIP. |
+| <Num num='3' /> | **SIP Username** | Saisissez le nom d’utilisateur de votre compte SIP. |
+| <Num num='4' /> | **Password** | Saisissez le mot de passe de votre compte SIP. |
+| <Num num='5' /> | **Authorization ID** | Saisissez l’identifiant d’autorisation de votre compte SIP. |
+| <Num num='6' /> | **Registration Duration(sec)** | Saisissez la durée d’enregistrement en secondes. L’appareil (point de terminaison SIP) tente de s’enregistrer sur le serveur SIP à chaque durée d’enregistrement définie.<br/>- La durée d’enregistrement peut être définie entre 60 et 600 s. |
+| <Num num='7' /> | **Open Door Button(DTMF)** | Configurez une touche pour ouvrir la porte depuis le téléphone. |
+| <Num num='8' /> | **Outbound Proxy Server** | Si votre service SIP dispose d’un serveur proxy distinct (sortant), définissez cette option sur **Use**. |
+| <Num num='9' /> | **Outbound Proxy Server Address** | Saisissez l’adresse du serveur proxy sortant. |
+| <Num num='10' /> | **Outbound Proxy Server Port** | Saisissez le port du serveur proxy sortant. |
+| <Num num='11' /> | **Display Extension Number** | Si vous ne souhaitez pas que l’appareil affiche les numéros d’extension à l’écran, définissez cette option sur **Not Use**. |
+| <Num num='12' /> | **Extension Number** | Enregistrez jusqu’à 128 numéros d’extension. Cliquez sur **Edit** pour ajouter ou supprimer.<br/>- **Add**: Ajoutez un numéro d’extension.<br/>- **Delete**: Supprimez un numéro d’extension. |
+</div>
+
+## Affecter l’appareil à Cloud Link
+
+1. Dans **Config Tool**, cliquez sur **Access control** sous **Tasks**.
+
+   <Image src='/img/integration/genetec/config-tool-tasks-access-control.png' width={800} alone />
+
+2. Accédez à l’onglet **Manage Suprema Devices** en haut de l’écran.
+
+   <Image src='/img/integration/genetec/access-control-manage-suprema-devices1.png' alone />
+
+3. Saisissez le **Cloud Link Host** (adresse IP), le **Cloud Link Username** (ID) et le **Cloud Link Password**, puis cliquez sur le bouton **Validate Login**.
+
+   <Image src='/img/integration/genetec/manage-suprema-devices2.png' alone />
+
+4. Cliquez sur le bouton **View Devices To Add**.
+
+   <Image src='/img/integration/genetec/manage-suprema-devices3.png' alone />
+
+5. Sélectionnez l’appareil à attribuer en cochant la case **Select**, puis cliquez sur le bouton **Assign** ou **Assign Selected**. Pour attribuer tous les appareils, cliquez sur le bouton **Assign All**.
+
+   <Image src='/img/integration/genetec/manage-suprema-devices4.png' width={400} alone />
+
+## Paramétrage du format de carte {/* #card-format-setting */}
+
+1. Dans le **Config Tool**, cliquez sur **Suprema Plugin Configuration** sous **Tasks**.
+
+   <Image src='/img/integration/genetec/card-format-setting1.png' width={800} alone />
+
+2. Sélectionnez le type de carte et le format.
+
+   <Image src='/img/integration/genetec/card-format-setting2.png' width={800} alone />
+
+   - **Byte Order** : prend en charge **MSB** ou **LSB**.
+
+   - CSN Card\_**Format type** : Après avoir activé le CSN Card\_**Format type** et sélectionné un format Wiegand, **le plugin convertit les données de carte reçues du périphérique au format Wiegand sélectionné et les transmet au Cloud Link**.
+
+   - Paramétrage des cartes Wiegand : les appareils peuvent lire des cartes Wiegand en fonction du **format de carte Wiegand sélectionné**.
+
+   - Identifiant personnalisé : lors de l’utilisation d’un format d’identifiant personnalisé, la compatibilité avec les appareils Suprema doit être vérifiée au préalable.
+
+3. Cliquez sur le bouton **Save** pour appliquer le type de carte et le format sélectionnés à tous les appareils.
+
+### Paramétrage des cartes Wiegand
+
+Ajoutez un format de carte Wiegand pour les périphériques Suprema.
+
+1. Accédez à **Config Tool** → **Tasks** → **Suprema Plugin Configurations** → onglet Wiegand Format.
+
+   <Image src='/img/integration/genetec/card-format-setting.png' width={800} alone />
+
+2. Cliquez sur le bouton **+ Add**.
+
+   <Image src='/img/integration/genetec/card-format-setting-wiegand.png' alone />
+
+   - **Information** : saisissez **Name**, **Description** et **Total Bits**. Pour utiliser un code site, cochez **Facility Code Field** et définissez ses **Start Bit** et **End Bit**.
+
+   - **ID Field** : définissez ses **Start Bit** et **End Bit**. Cliquez sur **+ Add** pour ajouter d’autres champs d’ID.
+
+   - **Parity Bits** : cliquez sur **+ Add** et définissez **Position**, **Type** (**Odd** / **Even**), **Start Bit** et **End Bit**.
+
+   - **Genetec Mapping** : saisissez **Genetec Card Format Name**, puis cliquez sur **+ Add** pour ajouter chaque champ (p. ex., FC, CN, IL) et définir **Start Bit**, **Length**, **Reverse** et **Output Order**.
+
+     - **Output Order** : cochez **Yes** pour utiliser le LSB, ou décochez (**No**) pour utiliser le MSB.
+
+3. Cliquez sur **Apply**.
+
+:::info
+
+- **Genetec Card Format Name** doit être exactement identique au nom du format de carte personnalisé configuré dans **Config Tool** → **Access control** → **General settings**.
+
+- Définissez chaque champ **Genetec Mapping** (**Start Bit**, **Length**, **Reverse**, **Output Order**) de façon identique au champ correspondant de ce format de carte personnalisé. Les noms des champs (FC, CN, IL, etc.) n’ont pas besoin de correspondre.
+
+- **Total Bits** doit être saisi avant d’ajouter **Parity Bits**.
+
+- Jusqu’à 15 formats Wiegand peuvent être utilisés. Les formats prédéfinis ne peuvent pas être modifiés ni supprimés.
+
+:::
+
+### Paramètres des cartes à puce Suprema
+
+Définissez la mise en page des cartes à puce Suprema (**MIFARE**, **iCLASS**, **DESFire**, **iCLASS Seos**).
+
+1. Accédez à **Config Tool** → **Tasks** → **Suprema Plugin Configurations** → onglet Smart Card.
+
+   <Image src='/img/integration/genetec/card-format-setting.png' width={800} alone />
+
+2. Cliquez sur le bouton **+ Add**.
+
+3. Lorsque la fenêtre **Add New Smart Card** s'affiche, définissez **Smart Card Type** sur **Suprema Smart Card**.
+
+   <Image src='/img/integration/genetec/card-format-setting-smart.png' alone />
+
+4. Saisissez **Name**. Pour utiliser une clé de site secondaire, définissez **Secondary Key** sur **Active**.
+
+5. Sélectionnez l'onglet de la carte et configurez les options.
+
+   <details>
+   <summary>MIFARE</summary>
+
+   {/* _ **Encryption Type** : Définissez le type de chiffrement sur **SL1** ou **SL3**. */}
+
+   - **Primary Key**: La clé qui chiffre la communication entre la carte à puce et le lecteur de carte.
+
+   - **Secondary Key**: Utilisée pour l'authentification lorsque la clé de site principale de la carte ne correspond pas.
+
+   - **Start Block Index**: Le bloc de départ où sont enregistrées les informations utilisateur et les gabarits.
+
+   </details>
+
+   <details>
+   <summary>iCLASS</summary>
+
+   - **Primary Key**: La clé qui chiffre la communication entre la carte à puce et le lecteur de carte.
+
+   - **Secondary Key**: Utilisée pour l'authentification lorsque la clé de site principale de la carte ne correspond pas.
+
+   - **Start Block Index**: Le bloc de départ où sont enregistrées les informations utilisateur et les gabarits.
+
+   </details>
+
+   <details>
+   <summary>DESFire</summary>
+
+   - **DESFire Advanced**: Vous pouvez utiliser des cartes DESFire émises par des tiers. Seul DESFire peut être configuré.
+
+   - **Primary Key**: La clé qui chiffre la communication entre la carte à puce et le lecteur de carte.
+
+   - **Secondary Key**: Utilisée pour l'authentification lorsque la clé de site principale de la carte ne correspond pas.
+
+   - **App ID**: Configurez cette option pour lire une zone spécifique sur la carte. Fait office de répertoire contenant **File ID**.
+
+   - **File ID**: Définissez l’ID de fichier.
+
+   - **Encryption Type**: Définissez le type de chiffrement sur **DES/3DES** ou **AES**.
+
+   </details>
+
+   <details>
+   <summary>iClass Seos</summary>
+
+   - **Primary Key**: La clé qui chiffre la communication entre la carte à puce et le lecteur de carte.
+
+   - **Secondary Key**: Utilisée pour l'authentification lorsque la clé de site principale de la carte ne correspond pas.
+
+   - **ADF Address Value**: L'adresse ADF où sont stockés les identifiants numériques.
+
+   </details>
+
+6. Dans **Layout**, définissez le nombre et la taille des gabarits d'empreinte digitale et de visage pouvant être écrits sur une carte Access On Card.
+
+   - **Template Count**: Définissez le nombre de gabarits d'empreinte digitale à inclure dans la mise en page.
+
+   - **Template Size**: Définissez le nombre d'octets utilisés par chaque gabarit d'empreinte digitale.
+
+   - **Use Face Template** : choisissez si vous souhaitez utiliser le gabarit facial.
+
+   - **Face Template Size** : définissez le nombre d’octets utilisés par le gabarit facial.
+
+7. Cliquez sur **Apply**.
+
+:::info
+
+- Les valeurs de clé doivent comporter entre 2 et 96 caractères et être converties en HEX avant application. Saisissez la clé dans le champ de saisie à droite, cliquez sur **Convert to HEX**, puis utilisez le **Converting Result** comme clé.
+
+- **Use Face Template** est disponible sur BioStation 3 Max, BioEntry W3, BioStation 3 et FaceStation F2.
+
+- Pour utiliser **DESFire Advanced**, veuillez saisir avec précision les informations pour **App Master Key**, **App Master Key Index**, **File Read Access Key**, **File Read Access Key Index**, **File Write Access Key**, **File Write Access Key Index**, **App ID**, **File ID**, **Encryption Type**.
+
+:::
+
+### Paramétrage de carte à puce personnalisée
+
+Définissez la mise en page des cartes à puce émises par des tiers. Les cartes à puce personnalisées prennent en charge **MIFARE**, **DESFire** et **FeliCa**.
+
+1. Accédez à **Config Tool** → **Tasks** → **Suprema Plugin Configurations** → onglet Smart Card.
+
+   <Image src='/img/integration/genetec/card-format-setting.png' width={800} alone />
+
+2. Cliquez sur le bouton **+ Add**.
+
+3. Lorsque la fenêtre **Add New Smart Card** s’affiche, définissez **Smart Card Type** sur **Custom Smart Card**.
+
+   <Image src='/img/integration/genetec/card-format-setting-custom.png' alone />
+
+4. Saisissez **Name**. Pour utiliser une clé de site secondaire, définissez **Secondary Key** sur **Active**.
+
+5. Sélectionnez l'onglet de la carte et configurez les options.
+
+   <details>
+   <summary>MIFARE</summary>
+
+   {/* _ **Encryption Type** : Définissez le type de chiffrement sur **SL1** ou **SL3**. */}
+
+   - **Primary Key**: La clé qui chiffre la communication entre la carte à puce et le lecteur de carte.
+
+   - **Secondary Key**: Utilisée pour l'authentification lorsque la clé de site principale de la carte ne correspond pas.
+
+   - **Start Block Index**: Le bloc de départ où sont enregistrées les informations utilisateur et les gabarits.
+
+   - **Skip Bytes** : définissez le point de départ pour la lecture du numéro de carte.
+
+   - **Data Size** : configurez la taille des données de la carte à lire.
+
+   </details>
+
+   <details>
+   <summary>DESFire</summary>
+
+   - **DESFire Advanced**: Vous pouvez utiliser des cartes DESFire émises par des tiers. Seul DESFire peut être configuré.
+
+   - **Primary Key**: La clé qui chiffre la communication entre la carte à puce et le lecteur de carte.
+
+   - **Secondary Key**: Utilisée pour l'authentification lorsque la clé de site principale de la carte ne correspond pas.
+
+   - **App ID**: Configurez cette option pour lire une zone spécifique sur la carte. Fait office de répertoire contenant **File ID**.
+
+   - **File ID**: Définissez l’ID de fichier.
+
+   - **Encryption Type**: Définissez le type de chiffrement sur **DES/3DES** ou **AES**.
+
+   - **Skip Bytes** : définissez le point de départ pour la lecture du numéro de carte.
+
+   - **Data Size** : configurez la taille des données de la carte à lire.
+
+   </details>
+
+   <details>
+   <summary>Felica</summary>
+
+   - **System Code** : saisissez le code système permettant de lire les cartes FeliCa, en hexadécimal, avec un maximum de 4 caractères.
+
+   - **Service Code** : saisissez le code de service permettant de lire les cartes FeliCa, en hexadécimal, avec un maximum de 4 caractères.
+
+   - **ID Field** : définissez les blocs à lire depuis la carte. Cliquez sur **+ Add** pour configurer jusqu’à 8 blocs (**Block Number** 0–150).
+
+   </details>
+
+6. Cliquez sur **Apply**.
+
+:::info
+
+- Les valeurs de clé doivent comporter entre 2 et 96 caractères et être converties en HEX avant application (**Convert to HEX**).
+
+- FeliCa est pris en charge uniquement sur la version de micrologiciel BioStation 3 1.3.0 ou ultérieure.
+
+- Pour utiliser **DESFire Advanced**, veuillez saisir avec précision les informations pour **App Master Key**, **App Master Key Index**, **File Read Access Key**, **File Read Access Key Index**, **File Write Access Key**, **File Write Access Key Index**, **App ID**, **File ID**, **Encryption Type**.
+
+:::
+
+## Configuration des portes
+
+1. Dans le **Config Tool**, cliquez sur **Area view** sous **Tasks**.
+
+   <Image src='/img/integration/genetec/config-tool-tasks-area-view.png' width={800} alone />
+
+2. Sélectionnez la porte et accédez à l’onglet **Hardware**.
+
+3. Attribuez des appareils Suprema à **Reader**, **Request to exit** et **Entry sensor**.
+
+   <Image src='/img/integration/genetec/area-view-hardware.png' width={800} alone />
+
+:::note
+
+**Limitation de configuration des entrées**
+
+Dans l’architecture Suprema, les **types d’entrée (p. ex., REX, Door Contact)** ne peuvent être configurés **qu’après que l’appareil a été associé à une porte**.
+
+Cause principale :
+
+- **Le SDK Suprema exige que les entrées soient attribuées au niveau de la porte**, et non au niveau de l’appareil.
+
+- Par conséquent, il est **impossible de préconfigurer les types d’entrée avant d’associer l’appareil à une porte** dans Genetec.
+
+:::
+
+:::caution
+
+Toute modification des types d’entrée effectuée via :
+
+**Config Tool** → **Access control** → **Cloud Link** → **Peripherals Tab** ne s’applique **pas au périphérique Suprema** directement.
+
+<br/>
+
+**Logique d’attribution automatique du plug-in**
+
+<div className='overflow-x table-fixed'>
+| Numéro d’entrée | Type d’entrée attribué par le plug-in |
+| :--: | :--: |
+| Nombres impairs | NO (normalement ouvert) |
+| Nombres pairs | NC (normalement fermé) |
+</div>
+
+Cette attribution automatique contribue à assurer la compatibilité lors du mappage des entrées après la configuration de la porte.
+
+Après avoir configuré ou mis à jour une porte, cliquez sur **Sync Now** dans **Suprema Device Plugin** → **Device Sync Information** pour appliquer les modifications au périphérique.
+
+<Image src='/img/integration/genetec/area-view-sync-now.png' width={800} alone />
+
+:::
+
+## Afficher les informations de synchronisation de l’appareil
+
+1. Dans **Config Tool**, cliquez sur **Plugins** sous **Tasks**.
+
+   <Image src='/img/integration/genetec/config-tool-tasks-plugins.png' width={800} alone />
+
+2. Cliquez sur **Suprema Device Plugin**.
+
+   <Image src='/img/integration/genetec/suprema-device-plugin.png' alone />
+
+3. Accédez à l’onglet **Device Sync Information**.
+
+   <Image src='/img/integration/genetec/device-sync-information1.png' alone />
+
+4. Vous pouvez consulter les informations de synchronisation des appareils Suprema connectés.
+
+   <Image src='/img/integration/genetec/device-sync-information2.png' width={800} alone />
+
+   <Image src='/img/integration/genetec/device-sync-information3.png' width={800} alone />
+
+   <div className='overflow-x cols3--10-30-60'>
+   | N°. | Élément | Description |
+   | :--: | -- | -- |
+   | 1 | **Device ID** | Affiche l’ID de l’appareil Suprema. |
+   | 2 | **Device Name** | Affiche le nom de l’appareil Suprema. |
+   | 3 | **Online Status** | Affiche l’état réseau de l’appareil.<br/>- **True** / **False** |
+   | 4 | **Sync Status** | Affiche l’état de synchronisation de l’appareil.<br/>-	**Idle** /Cache loading/ Biometric downloading/ **Syncing** |
+   | 5 | **Device Model** | Affiche le modèle de l’appareil Suprema. |
+   | 6 | **IP Address** | Affiche l’adresse IP de l’appareil Suprema. |
+   | 7 | **Device Port** | Affiche le port de l’appareil Suprema. |
+   | 8 | **Device Firmware Version** | Affiche la version du firmware de l’appareil Suprema. |
+   | 9 | **Failed Users** | Permet de vérifier les utilisateurs dont la synchronisation a échoué. |
+   | 10 | **Portes (en cours de synchronisation / échec / total)** | Affiche l’état de synchronisation des portes. |
+   | 11 | **Horaires (en cours de synchronisation / échec / total)** | Affiche l’état de synchronisation des horaires. |
+   | 12 | **Niveaux d’accès (en cours de synchronisation / échec / total)** | Affiche l’état de synchronisation des niveaux d’accès. |
+   | 13 | **Groupes d’accès (en cours de synchronisation / échec / total)** | Affiche l’état de synchronisation des groupes d’accès. |
+   | 14 | **Utilisateurs (en cours de synchronisation / échec / total)** | Affiche l’état de synchronisation des titulaires de carte. |
+   | 15 | **Heure du dernier déclenchement** | Heure à laquelle la synchronisation avec le périphérique a été déclenchée pour la dernière fois. |
+   | 16 | **Heure du dernier succès** | Heure à laquelle la synchronisation avec le périphérique a été effectuée avec succès pour la dernière fois. |
+   </div>
+
+   :::info
+
+   Les valeurs affichées pour chaque état de synchronisation sont les suivantes :
+
+   - **en cours de synchronisation**: Nombre d’éléments actuellement en cours de synchronisation avec le périphérique.
+
+   - **échec**: Nombre d’éléments dont la synchronisation avec le périphérique a échoué.
+
+   - **total**: Nombre d’éléments synchronisés avec succès.
+
+   :::

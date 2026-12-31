@@ -1,0 +1,274 @@
+# Informe
+
+## Cómo generar un informe de control de acceso (AC)
+
+BioStar 2 versión 2.9.3 permite a los usuarios generar informes de control de acceso (AC).
+
+El informe de control de acceso (AC) proporciona información de los usuarios registrados en el software BioStar 2, incluida la información del sitio que se muestra en el software BioStar 2, como los registros de eventos, y genera un informe consultable.
+
+Puede encontrar el menú <Cmd sid='reportApp.report' product='2' /> en la parte inferior izquierda de la barra de menús. El menú <Cmd sid='reportApp.report' product='2' /> consta de <Cmd sid='reportApp.savedReports' product='2' /> → <Cmd sid='reportApp.user' product='2' /> → <Cmd sid='reportApp.event' product='2' />.
+
+<Image src='/img/how-to/generate_access_control_ac_report_1.png' width='1000' alone />
+
+* Reportes guardados
+
+  * Si necesita generar un informe semanal o mensual y no quiere crear plantillas individuales repetidamente, puede usar la función de informes guardados.
+
+  * La función de informes guardados no guardará el informe creado en sí. Solo conservará el formato de la plantilla. Por ejemplo, si desea crear un informe mensual o semanal sobre Usuarios en el dispositivo, puede configurar una plantilla y reutilizarla con la función de informes guardados. Configurará la plantilla del informe el lunes; ese día solo había 50 usuarios en el dispositivo; al usar la misma plantilla el jueves se mostrará la información más actualizada. Si después del lunes se eliminaron o agregaron algunos usuarios, se mostrará el resultado más reciente según la plantilla guardada.
+
+* Usuario: Información del usuario
+
+  * Seleccione usuarios o grupos de usuarios específicos para generar un informe de un vistazo.
+
+  * La configuración de columnas incluye número de lista, ID de usuario, nombre de usuario, correo electrónico, grupo de usuarios, grupo de acceso, estado, periodo, nivel de operador, departamento, cargo y teléfono.
+
+* Usuario: Usuarios en el dispositivo
+
+  * Esta función puede ser útil para quienes tienen diferentes cantidades de dispositivos en el sitio, ya que cada dispositivo tiene usuarios asignados diferentes.
+
+  * Permite ver o comprobar los usuarios asignados a distintos dispositivos.
+
+* Usuario: Detalle del usuario
+
+  * Seleccione determinados usuarios o grupos de usuarios para ver su información simultáneamente.
+
+  * Puede seleccionar si desea incluir o no la imagen de perfil del usuario.
+
+  * La información del informe Detalle del usuario incluye grupo de usuarios / cargo / departamento / correo electrónico / teléfono / estado / periodo / nivel de operador / ID de inicio de sesión / IP del usuario / grupo de acceso.
+
+  * El informe Detalle del usuario se puede exportar en formato de archivo PDF o CSV e imprimirse en esos formatos.
+
+* Usuario: Galería de fotos del usuario
+
+  * Seleccione usuarios o grupos de usuarios para obtener un montaje de fotos de los usuarios y grupos de usuarios seleccionados.
+
+* Usuario: Usuarios sin credencial
+
+  * Supongamos que quiere saber qué usuarios deben agregar determinadas credenciales; puede seleccionar entre tarjeta/huella digital / PIN/rostro para ver cuál no tiene las credenciales seleccionadas. Las credenciales se pueden seleccionar de forma múltiple.
+
+* Usuario: Modo de autenticación privada por usuario
+
+  * Por lo general, no todos los usuarios tienen configurado <Cmd sid='user.authMode.privateMode' product='2' />; en este menú de informes, puede ver a quienes tienen activado <Cmd sid='user.authMode.privateMode' product='2' />.
+
+* Usuario: Número de credenciales por usuario
+
+  * Use esta función cuando necesite un informe completo de usuarios con información de credenciales.
+
+  * El informe muestra si el usuario tiene datos de PIN, el número de tarjeta registrado, el número de huellas digitales y el número de rostros.
+
+* Usuario: Todas las tarjetas
+
+  * Si quiere ver la información de tarjetas de todos los usuarios en BioStar 2, use este menú. Puede buscar entre los tipos de tarjeta CSN / Wiegand / Secure Credential / Access on Card / CSN Mobile / Wiegand Mobile/ QR / BioStar 2 QR.
+
+  * La búsqueda se puede configurar para mostrar solo las tarjetas asignadas o todas las tarjetas de los usuarios del software BioStar 2.
+
+* Usuario: Tarjetas no asignadas
+
+  * Tarjetas registradas en el software BioStar 2, pero que no se han asignado a un usuario en particular.
+
+* Usuario: Tarjetas en lista negra
+
+  * Lista de tarjetas incluidas en la lista negra en BioStar 2.
+
+* Usuario: Usuarios caducados
+
+  * Puede establecer un periodo específico para cada usuario en el software BioStar 2; cuando vence el periodo establecido para los usuarios, estos usuarios se mostrarán en esta parte del informe.
+
+* Usuario: Usuarios que caducarán dentro de X días
+
+  * Puede ser bastante difícil revisar el periodo establecido de cada usuario. Para que esta parte sea más accesible, la función de usuarios que caducarán dentro de X días le permitirá ver y comprobar rápidamente a quienes requieren cambios en la configuración del periodo.
+
+  * Puede configurar el valor de X días. El valor de X no puede ser menor que 0 ni mayor que 365.
+
+* Usuario: Usuarios inactivos durante los últimos X meses 
+
+  * La definición de usuarios inactivos es: aquellos que no se han autenticado en dispositivos conectados al software BioStar 2 en el menú de dispositivos. Si no hay ningún proceso de autenticación en los dispositivos de control de acceso durante X meses, se considerarán usuarios inactivos.
+
+  * Si desea ver a usuarios específicos que no tengan registros de autenticación recientes, utilice esta función para mantenerse al día. 
+
+  * El valor X no puede ser menor que uno ni mayor que 60.
+
+* Usuario: Usuarios inactivos
+
+  * Le permite hacer seguimiento de quienes alguna vez tuvieron acceso a este software BioStar 2 y ahora ya no lo tienen. 
+
+* Evento: Reporte personalizado
+
+  * El reporte personalizado le permite personalizar los reportes según la selección de eventos. Por ejemplo, si prioriza el estado de las zonas y desea obtener un reporte enfocado únicamente en este tema, puede ir a la categoría de zonas y seleccionar APB, Bloqueo/desbloqueo programado, Alarma de intrusión, Interlock, Muster y Límite de ocupación.
+
+  * El reporte personalizado tiene los siguientes eventos para seleccionar.
+
+1. Acceso
+
+   * Concedido
+
+   * Denegado
+
+   * Coacción
+
+   * Puerta
+
+   * Elevador
+
+2. Dispositivo
+
+   * Sincronización de usuario exitosa
+
+   * Sincronización de usuario fallida
+
+   * Estado
+
+   * Red
+
+3. Alarma
+
+   * Alarma
+
+   * Alarma borrada
+
+   * Entrada
+
+   * Relé
+
+   * Tamper
+
+   * Acción
+
+4. Zona
+
+   * APB
+
+   * Bloqueo/desbloqueo programado
+
+   * Alarma de intrusión
+
+   * Interlock, Muster
+
+   * Límite de ocupación
+
+5. Video
+
+   * Video
+
+:::caution
+
+Cada página del reporte tiene <Cmd sid='reportApp.saveReport' product='2' /> → <Cmd sid='reportApp.export' product='2' /> → <Cmd sid='reportApp.print' product='2' /> → <Cmd sid='reportApp.columnSetting' product='2' />.
+
+:::
+
+<Image src='/img/how-to/generate_access_control_ac_report_2.png' width='1000' alone />
+
+* <Cmd sid='menu.columnSetting' product='2' />: incluye número de lista, ID de usuario, nombre de usuario, correo electrónico, grupo de usuarios, grupo de acceso, estado, período, nivel de operador, departamento, cargo y teléfono.
+
+* <Cmd sid='reportApp.saveReport' product='2' />: guarda la plantilla de los usuarios o grupos de usuarios seleccionados con los datos de configuración de columnas.
+
+* <Cmd sid='reportApp.export' product='2' />: puede exportar el reporte en formato PDF o CSV.
+
+<Image src='/img/how-to/generate_access_control_ac_report_3.png' width='600' alone />
+
+Puede configurar una programación para generar automáticamente los reportes personalizados creados al establecer el período <Cmd sid='reportApp.dynamic' product='2' />. Se requiere **el inicio de sesión de administrador de BioStar 2** para usar <Cmd sid='reportApp.schedulePageTitle' product='2' />.
+
+Para generar el reporte automáticamente, debe crear un reporte de tipo <Cmd sid='reportApp.dynamic' product='2' /> y guardar el reporte.
+
+### Crear reporte DYNAMIC
+
+1. Vaya a <Cmd sid='common.gnb.report' product='2' /> → <Cmd sid='common.event' product='2' /> → <Cmd sid='reportApp.customReport' product='2' />.
+
+   <Image src='/img/how-to/generate_access_control_ac_report_4.png' width='250' alone />
+
+2. Al confirmarlo, seleccione los eventos.
+
+   <Image src='/img/how-to/generate_access_control_ac_report_5.png' width='900' alone />
+
+3. Elija <Cmd sid='reportApp.dynamic' product='2' /> y seleccione un período específico.
+
+   <Image src='/img/how-to/generate_access_control_ac_report_6.png' width='450' alone />
+
+4. Configure los filtros y las columnas correctamente.
+
+   <Image src='/img/how-to/generate_access_control_ac_report_7.png' width='800' alone />
+
+5. Confirme el contenido del reporte y haga clic en <Cmd sid='reportApp.saveReport' product='2' /> para guardar el reporte dinámico filtrado, de modo que pueda cargar la información del reporte en **Programación automática**. **Esto es importante para pasar al siguiente paso**.
+
+   <Image src='/img/how-to/generate_access_control_ac_report_8.png' width='1000' alone />
+
+6. Puede verificar el reporte guardado en Reportes guardados de la siguiente manera.
+
+   <Image src='/img/how-to/generate_access_control_ac_report_9.png' width='250' alone />
+
+7. Cambie el nombre del reporte guardado si desea modificar el título del reporte generado automáticamente.
+
+   <Image src='/img/how-to/generate_access_control_ac_report_10.png' width='300' alone />
+
+### Configure la ubicación del archivo y la información de inicio de sesión de BioStar 2
+
+1. Haga clic en <Cmd sid='common.permission.module.setting' product='2' />.
+
+2. Actualiza manualmente la ruta de exportación automática de reportes.
+
+3. Ingresa la información de inicio de sesión del administrador de BioStar 2 en BioStar 2 Admin User ID y Password.
+
+   :::info
+
+   Si no se ingresa, se crea en **Documents\\BioStar 2** de la PC del usuario.
+
+   :::
+
+   <Image src='/img/how-to/generate_access_control_ac_report_11.png' width='1000' alone />
+
+### Configurar la programación y el formato del reporte automático
+
+1. Haz clic en <Cmd sid='reportApp.mainMenu.schedule' product='2' /> en la barra de menú superior de <Cmd sid='common.gnb.report' product='2' />.
+
+2. Haz clic en <Cmd sid='button.addSchedule' product='2' /> para actualizar la configuración del reporte automático.
+
+   <Image src='/img/how-to/generate_access_control_ac_report_12.png' width='1000' alone />
+
+3. Elige el reporte personalizado guardado de los pasos 1 a 6 y configura <Cmd sid='reportApp.frequency' product='2' /> → **Daily with Generate Time**.
+
+   :::info
+
+   Semanal o Mensual no se admite.
+
+   :::
+
+   <Image src='/img/how-to/generate_access_control_ac_report_13.png' width='1000' alone />
+
+4. Revise la lista.
+
+   <Image src='/img/how-to/generate_access_control_ac_report_14.png' width='1000' alone />
+
+:::info
+
+El menú de configuración en BioStar 2 Report se usa principalmente para configurar la función de reporte automático, como se muestra a continuación.
+
+<Image src='/img/how-to/generate_access_control_ac_report_15.png' width='1000' alone />
+
+En **BioStar 2** → <Cmd sid='reportApp.report' product='2' /> → <Cmd sid='setting.setting' product='2' />, para crear un reporte programado automático personalizado, en la configuración debes establecer <Cmd sid='reportApp.exportReportPath' product='2' /> y también configurar **BioStar 2 Admin Login**; si no planeas usar un reporte programado automático personalizado, no es necesario completar los datos ni configurarlo.
+
+<Image src='/img/how-to/2xtraining_custom_user_field_005.png' width='1000' alone />
+
+:::
+
+## Preguntas frecuentes
+
+<details className='faqs'>
+<summary>**¿La función REPORT admite el campo personalizado de la información de usuario en BioStar 2?**</summary>
+
+Lamentablemente, no admite el campo personalizado del usuario en el reporte.
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Cuál es el período máximo de configuración compatible con la función de reportes?**</summary>
+
+Puedes configurar un período de un año desde la fecha y hora de inicio hasta la fecha y hora de finalización.
+
+</details>
+
+<details className='faqs'>
+<summary>**¿Cuándo se admitirá el tipo de reporte regular en la programación automática de reportes?**</summary>
+
+No hay un plan programado para esto. Ponte en contacto con el equipo de Ventas de Suprema o con el distribuidor local de Suprema para más información.
+
+</details>

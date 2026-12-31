@@ -1,0 +1,49 @@
+# Emisión de tarjetas de Suprema Mobile Access mediante importación de CSV de usuarios en BioStar 2
+
+A veces, puede encontrarse con situaciones en las que debe registrar varias tarjetas para un usuario a la vez. Para estos casos, puede usar la función de importación de CSV en **BioStar 2** → menú <Cmd sid='common.user' product='2' />. De la misma forma en que registra tarjetas RF normales, puede registrar tarjetas de Mobile Access mediante la función de importación de CSV de BioStar 2.
+
+Los siguientes pasos son ejemplos de cómo emitir varias tarjetas de Suprema Mobile Access a la vez mediante la importación de CSV.
+
+1. Vaya a **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → Mobile Access y conéctese con el Site que creó en Airfob Portal.
+
+   * Los pasos detallados se describen en el artículo enlazado.
+
+   * [Cómo usar Suprema Mobile Access](suprema-mobile-access)
+
+   <Image src='/img/how-to/2.8.4_1_1_.png' width='1000' alone />
+
+2. Cree un archivo CSV que contenga información del usuario.
+
+   * Si utiliza una tarjeta CSN normal (tarjeta RF) y una tarjeta de Mobile Access al mismo tiempo, asegúrese de separar los dos tipos de tarjeta en dos columnas.
+
+   * Agregaremos "Test User 6" con tarjetas de Mobile Access como en la siguiente imagen.
+
+   <Image src='/img/how-to/2.8.4_1_2_.png' width='800' alone />
+
+3. Importe el archivo CSV de usuarios en BioStar 2 → Users siguiendo los pasos a continuación.
+
+   * Debe asignar la columna de la tarjeta de Mobile Access a la columna **csn_mobile**.
+
+   * Aunque importe un archivo CSV que contiene información de un usuario que ya existe, las tarjetas de Mobile Access emitidas previamente no se volverán a emitir.
+
+   <Image src='/img/how-to/2.8.4_1_3_.png' width='1000' alone />
+
+   :::caution
+
+   * Tenga en cuenta la asignación de columnas en **BioStar 2** → <Cmd sid='common.user' product='2' /> → <Cmd sid='menu.csvUpload' product='2' />.
+
+   * Si asigna la columna **csn_mobile** a una columna de tarjeta RF incorrecta, el número total de créditos disminuirá automáticamente y NO PODRÁ revertir las tarjetas de Mobile Access emitidas por error.
+
+   :::
+
+4. Revise su Airfob Portal y verá que el número total de créditos ha disminuido.
+
+   El crédito en Airfob Portal se descuenta en la misma cantidad que el número de tarjetas de Mobile Access recién emitidas.
+
+   * Antes de importar el archivo CSV
+
+     <Image src='/img/how-to/2.8.4_1_4_.png' width='1000' alone />
+
+   * Después de importar el archivo CSV
+
+     <Image src='/img/how-to/pmqpoq2cevw-rrxclb-w_aafxu--j15jwa.png' width='1000' alone />

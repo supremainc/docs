@@ -1,0 +1,529 @@
+---
+id: manage-zone
+title: Gérer les zones
+description: Ce guide explique comment créer des zones dans BioStar Air et définir des règles Anti-Passback (APB) afin de gérer le flux d’accès des utilisateurs.
+---
+
+Avec la fonctionnalité **Zone** de BioStar Air, organisez les portes en zones logiques et appliquez des règles **Anti-Passback (APB)** au besoin pour imposer aux utilisateurs d’entrer et de sortir dans le bon ordre. Appliquez, si nécessaire, des règles Anti-Passback par zone. Les zones sans APB peuvent tout de même utiliser d'autres fonctionnalités de zone, comme la Présence, pour voir qui se trouve à l'intérieur. Les **zones** peuvent aller de zones périmétriques couvrant un site entier à des zones spécifiques à l’intérieur d’un bâtiment.
+
+## Avant de commencer {/* #beforeStart */}
+
+Vérifiez les points suivants avant de créer une zone.
+
+* Ajoutez les portes au système avant de les affecter à une zone. Pour plus d’informations sur l’enregistrement des portes, consultez <DocLink docId='platform/biostar_air/managing-registered-doors' />.
+
+* Un appareil ne peut être utilisé que dans une seule zone à la fois.
+
+* La modification des appareils d’entrée et de sortie de la zone ne modifie pas les paramètres des portes.
+
+* Si les appareils d’entrée et de sortie de la zone ne sont pas correctement définis, le comportement APB et le comptage de présence peuvent différer des déplacements réels.
+
+* Les appareils hors ligne peuvent appliquer les modifications plus tard que les appareils en ligne. Les modifications s’appliquent d’abord aux appareils en ligne. Les appareils hors ligne appliquent les modifications après s’être reconnectés.
+
+* Seuls les appareils dotés du firmware **v2.13** ou d’une version ultérieure peuvent être affectés à une zone. Assurez-vous que l'appareil affecté à la zone utilise la dernière version du micrologiciel.
+
+* Les portes utilisées dans une zone APB sont protégées afin d’éviter les conflits de paramètres. Pour modifier les paramètres de la porte qui affectent le comportement APB, retirez d’abord la porte de la zone.
+
+## Explorer la liste des zones {/* #zoneListOverview */}
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+Cliquez sur <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zones_menu' product='air' /> dans la barre latérale gauche.
+
+<Image src='/img/air/bsair-zone-mng-list.png' />
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--50'>
+
+<Image src='/img/air/bsair-app-zone-mng-list.png' className='none' />
+
+</Column>
+<Column className='padding--l40'>
+
+1. Ouvrez l’application BioStar Air sur votre appareil mobile et connectez-vous.
+
+2. Appuyez sur <Cmd sid='site_setting_tab_management' product='air' /> en bas de l’écran.
+
+3. Appuyez sur la carte <Cmd sid='zones_menu' product='air' />.
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>
+
+La liste des zones affiche en un coup d’œil toutes les zones configurées pour le site.
+
+* <Cmd sid='zone_name' product='air' />: Nom de la zone. <Cmd sid='apb.zoneList.perimetterZone' product='air' /> affiche le badge <Cmd sid='zones_tag_pinned' product='air' /> à côté du nom.
+
+* <Cmd sid='zones_col_people_inside' product='air' />: Nombre d’utilisateurs enregistrés comme présents dans la zone. Pour plus d’informations, consultez <DocLink inner='#checkingPeopleInside' />.
+
+* <Cmd sid='zones_col_apb_mode' product='air' />: Le mode APB appliqué à la zone (<Cmd sid='zones_badge_hard' product='air' /> / <Cmd sid='zones_badge_soft' product='air' /> / <Cmd sid='zones_badge_none' product='air' />).
+
+* <Cmd sid='zones_col_apb_exemptions' product='air' />: Le groupe d’exemption APB attribué à la zone.
+
+* <Cmd sid='zones_col_zone_status' product='air' />: Indique si la zone est activée.
+
+* <Cmd sid='zones_col_device_status' product='air' />: Indique si les périphériques attribués à la zone sont en ligne.
+
+:::note
+
+**Zones périmétriques et zones internes**
+
+Lors de la première configuration du site, le système fournit <Cmd sid='apb.zoneList.perimetterZone' product='air' /> par défaut. <Cmd sid='apb.zoneList.perimetterZone' product='air' /> s’apparente au portail principal du site. Les options Renommer et Supprimer ne sont pas disponibles, et la liste affiche le badge <Cmd sid='zones_tag_pinned' product='air' />. 
+
+* Les périphériques d’entrée et de sortie dans <Cmd sid='apb.zoneList.perimetterZone' product='air' /> aident à calculer la présence dans <Cmd sid='dashboard_menu' product='air' /> > <Cmd sid='user_tagged_today' product='air' /> et <Cmd sid='safety_menu' product='air' /> > <Cmd sid='presence_submenu' product='air' />.
+
+* Créez des zones distinctes pour les zones nécessitant un contrôle interne (p. ex., salles serveurs, étages spécifiques) en plus des zones périmétriques, afin de permettre un contrôle fin des déplacements au sein du site.
+
+:::
+
+## Vérification des personnes présentes à l’intérieur {/* #checkingPeopleInside */}
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+Vérifiez combien de personnes se trouvent actuellement dans chaque zone dans la colonne <Cmd sid='zones_col_people_inside' product='air' /> de la liste des zones.
+
+<Image src='/img/air/bsair-zone-mng-inside-people.png' />
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+Vérifiez combien de personnes se trouvent actuellement dans chaque zone dans l’élément <Cmd en='People'>People</Cmd> de la liste des zones.
+
+<Image src='/img/air/bsair-app-zone-mng-inside-people.png' width='250px' />
+
+</TabItem>
+</Tabs>
+
+* Le système calcule ce nombre à partir des journaux d’authentification des périphériques d’entrée et de sortie définis pour la zone. Authentifiez-vous sur un périphérique d’entrée pour augmenter le décompte, et authentifiez-vous sur un périphérique de sortie pour le diminuer.
+
+* Les utilisateurs d’un groupe d’exemption APB ne sont pas soumis aux règles APB, mais restent inclus dans le décompte des personnes à l’intérieur.
+
+* La désactivation d’une zone réinitialise le décompte des personnes à l’intérieur de la zone à 0.
+
+* Pour conserver la dernière valeur, cliquez sur <Cmd sid='presence_refresh' product='air' /> en haut de la liste ou définissez un intervalle d’actualisation automatique.
+
+## Fonction de gestion des zones {/* #manageZone */}
+
+Utilisez les fonctions de gestion en haut et en bas de la liste des zones pour effectuer les tâches suivantes.
+
+<Image src='/img/air/bsair-zone-mng-list-tools.png' />
+
+* <Cmd sid='zones_enable_btn' product='air' /> / <Cmd sid='zones_disable_btn' product='air' />: Activer ou désactiver les zones sélectionnées.
+
+* <Cmd sid='zones_delete_btn' product='air' />: Supprimer les zones sélectionnées. <Cmd sid='apb.zoneList.perimetterZone' product='air' /> ne peut pas être supprimée.
+
+* <Cmd sid='zones_pause_btn' product='air' />: Mettre en pause l’APB pour toutes les zones du site, y compris la zone périmétrique.
+
+* <Cmd sid='presence_refresh' product='air' />: Actualiser immédiatement la liste pour afficher le dernier état. Dans <Cmd sid='auto_refresh_btn' product='air' /> en bas de la liste, sélectionnez un intervalle d’actualisation automatique (<Cmd sid='auto_refresh_option1' product='air' /> / <Cmd sid='auto_refresh_option2' product='air' /> / <Cmd sid='auto_refresh_option3' product='air' />). La liste s’actualise automatiquement à l’intervalle défini.
+
+* <Cmd sid='zones_search_placeholder' product='air' />: Recherchez la liste par nom de zone.
+
+### Filtrer la liste des zones
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+Dans l’en-tête de la liste, cliquez sur le bouton <IcAirFilter title='Filter' /> dans la colonne <Cmd sid='zones_col_apb_mode' product='air' />, <Cmd sid='zones_col_apb_exemptions' product='air' />, <Cmd sid='zones_col_zone_status' product='air' /> ou <Cmd sid='zones_col_device_status' product='air' /> pour filtrer la liste selon cette condition.
+
+<Image src='/img/air/bsair-zone-mng-list-filtering.png' />
+
+:::info
+
+Cliquez sur <Cmd sid='new_button_reset' product='air' /> pour effacer le filtre.
+
+:::
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/air/bsair-app-zone-mng-list-filtering.png' />
+
+</Column>
+<Column className='padding--l40'>
+
+1. Appuyez sur <Cmd sid='logs_filters_action_btn' product='air' /> en haut à droite de la liste des zones. 
+
+2. Sélectionnez les critères dans <Cmd sid='zones_col_apb_mode' product='air' />, <Cmd sid='zones_col_apb_exemptions' product='air' />, <Cmd sid='zones_col_zone_status' product='air' /> ou <Cmd sid='zones_col_device_status' product='air' />.
+
+3. Appuyez sur <Cmd sid='save_btn' product='air' /> pour filtrer la liste selon les critères sélectionnés.
+
+:::info
+
+Appuyez sur <Cmd sid='new_button_reset' product='air' /> pour effacer le filtre.
+
+:::
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>
+
+## Ajouter des zones {/* #addingZone */}
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+Cliquez sur <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zones_menu' product='air' /> dans la barre latérale gauche. Cliquez sur <Cmd sid='zones_add_btn' product='air' /> en haut à droite de l’écran.
+
+<Image src='/img/air/bsair-zone-mng-add-zone.png' />
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--50'>
+
+<Image src='/img/air/bsair-app-zone-mng-add-zone.png' className='none' />
+
+</Column>
+<Column className='padding--l40'>
+
+1. Dans l’application BioStar Air, appuyez sur <Cmd sid='site_setting_tab_management' product='air' /> en bas de l’écran.
+
+2. Appuyez sur la carte <Cmd sid='zones_menu' product='air' />.
+
+3. Appuyez sur <IcAdd title='Add Zone' /> en haut à droite de l’écran.
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>
+
+<Steps>
+<Step>
+
+### Saisir les informations de base {/* #basicInfo */}
+
+Saisissez les informations de base de la zone dans la section <Cmd sid='apb.zoneForm.nav.details' product='air' />.
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+<Image src='/img/air/bsair-zone-mng-add-zone-details.png' />
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Image src='/img/air/bsair-app-zone-mng-add-zone-details.png' width='250px' />
+
+</TabItem>
+</Tabs>
+
+* <Cmd sid='apb.zones.col.zoneStatus' product='air' />: Sélectionnez si vous souhaitez activer la zone immédiatement. Activez ou désactivez la zone ultérieurement, sans modifier les paramètres.
+
+* <Cmd sid='apb.zones.col.zoneName' product='air' />: Saisissez jusqu’à 32 caractères. Pour les sites comportant plusieurs bâtiments, utilisez un nom qui indique clairement l’emplacement.
+
+* <Cmd sid='apb.zoneForm.offsite.label' product='air' />: Les utilisateurs sans activité pendant la durée définie et qui n’ont pas utilisé de périphérique de sortie passent automatiquement au statut <Cmd sid='presence_off_site' product='air' />. Si aucun périphérique de sortie n’est attribué à la zone de périmètre, définissez cette option.
+
+:::info
+
+L’option <Cmd sid='apb.zoneForm.offsite.label' product='air' /> n’apparaît que lors de la configuration d’une zone de périmètre.
+
+:::
+
+</Step>
+<Step>
+
+### Affecter des portes et des périphériques {/* #assignDoorDevice */}
+
+Sélectionnez les portes et les périphériques à affecter à la zone.
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+<Image src='/img/air/bsair-zone-mng-add-zone-assign-door-device.png' />
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Image src='/img/air/bsair-app-zone-mng-add-zone-assign-door-device.png' width='250px' />
+
+</TabItem>
+</Tabs>
+
+* <Cmd sid='door_label' product='air' />: Sélectionnez les portes à inclure dans la zone. Plusieurs portes peuvent être sélectionnées. Sélectionnez une porte, puis ses appareils s’affichent dans <Cmd sid='apb.zoneForm.board.label' product='air' />.
+
+* <Cmd sid='apb.zoneForm.board.label' product='air' /> : Attribuez à chaque appareil le rôle de <Cmd sid='apb.zoneForm.board.entryLabel' product='air' /> ou <Cmd sid='apb.zoneForm.board.exitLabel' product='air' />. Les appareils s’affichent avec <Cmd sid='device_id_column' product='air' /> pour les distinguer. Cliquez sur le bouton Move (⇄) pour définir l’appareil comme appareil d’entrée ou de sortie.
+
+:::info
+
+* Seuls les appareils dotés du firmware v2.13 ou version ultérieure s’affichent dans <Cmd sid='apb.zoneForm.board.label' product='air' />. Assurez-vous que l'appareil affecté à la zone utilise la dernière version du micrologiciel.
+
+* Pour plus d’informations sur la gestion des appareils, consultez <DocLink docId='platform/biostar_air/manage-device-group' />.
+
+* Pour plus d’informations sur la gestion des portes enregistrées, consultez <DocLink docId='platform/biostar_air/managing-registered-doors' />.
+
+:::
+
+</Step>
+<Step>
+
+### Définir le mode APB {/* #setAPBmode */}
+
+Dans la section <Cmd sid='apb.zoneForm.nav.apb' product='air' />, définissez les règles d’anti-passback. Les règles Anti-Passback sont facultatives. Si un contrôle strict n'est pas nécessaire, sélectionnez le mode <Cmd sid='apb.zoneForm.mode.none' product='air' /> afin d'utiliser les zones uniquement pour les vérifications de Présence.
+
+<Tabs>
+<TabItem value='hard' label='Hard'>
+
+<Cmd sid='apb.zoneForm.mode.hard' product='air' />
+
+<Image src='/img/air/bsair-zone-mng-add-zone-apb-hard.png' className='none' />
+
+</TabItem>
+<TabItem value='soft' label='Soft'>
+
+<Cmd sid='apb.zoneForm.mode.soft' product='air' />
+
+<Image src='/img/air/bsair-zone-mng-add-zone-apb-soft.png' className='none' />
+
+</TabItem>
+</Tabs>
+
+* <Cmd sid='apb.zoneForm.mode.label' product='air' /> : Sélectionnez le mode APB.
+
+  * <Cmd sid='apb.zoneForm.mode.hard' product='air' /> : Bloque l’accès lorsqu’un utilisateur enfreint une règle APB et consigne un événement de violation.
+
+  * <Cmd sid='apb.zoneForm.mode.soft' product='air' /> : Autorise l’accès, mais enregistre une violation APB dans le journal des événements.
+
+  * <Cmd sid='apb.zoneForm.mode.none' product='air' /> : N’applique pas l’APB à la zone. Les zones sans mode APB continuent de comptabiliser la présence.
+
+* <Cmd sid='apb.zoneForm.auth.label' product='air' /> : Choisissez d’autoriser ou de refuser l’accès si le serveur BioStar Air est inaccessible en raison d’une panne réseau. Le mode **Soft** ne bloque pas l’accès : l’accès est donc toujours autorisé, et le système peut ne pas vérifier ni enregistrer les violations tant que la connexion réseau n’est pas rétablie.
+
+* <Cmd sid='apb.zoneForm.sensor.label' product='air' /> : Lorsqu’elle est activée, le capteur de porte doit confirmer l’ouverture de la porte avant de marquer les utilisateurs comme <Cmd sid='presence_on_site' product='air' /> ou <Cmd sid='presence_off_site' product='air' />.
+
+* <Cmd sid='apb.zoneForm.timer.sectionLabel' product='air' />
+
+  * <Cmd sid='apb.zoneForm.timer.autoReset.label' product='air' /> : Efface automatiquement une violation APB après la durée définie.
+
+  * <Cmd sid='apb.zoneForm.timer.enfDelay.label' product='air' /> : Le délai d’attente avant qu’un utilisateur puisse entrer à nouveau dans la même zone.
+
+</Step>
+<Step>
+
+### Définir les exceptions {/* #exceptionSet */}
+
+Dans la section <Cmd sid='apb.zoneForm.nav.exceptions' product='air' />, sélectionnez les groupes d’utilisateurs exemptés des règles APB.
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+<Image src='/img/air/bsair-zone-mng-add-zone-exception.png' />
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Image src='/img/air/bsair-app-zone-mng-add-zone-exception.png' width='250px' />
+
+</TabItem>
+</Tabs>
+
+* Spécifiez jusqu’à 16 groupes d’utilisateurs comme exceptions par zone.
+
+* Les utilisateurs d’un groupe d’exception sont exemptés des règles APB, mais restent comptabilisés dans le décompte de présence.
+
+* Si <Cmd sid='apb.zoneForm.mode.label' product='air' /> est défini sur <Cmd sid='apb.zoneForm.mode.none' product='air' />, la section <Cmd sid='apb.zoneForm.nav.exceptions' product='air' /> est désactivée.
+
+:::info
+
+Pour plus d’informations sur la gestion des groupes d’utilisateurs, consultez <DocLink docId='platform/biostar_air/managing-user-groups' />.
+
+:::
+
+</Step>
+<Step>
+
+### Enregistrer la zone {/* #saveZone */}
+
+Cliquez sur <Cmd sid='save_btn' product='air' /> pour enregistrer les paramètres de la zone.
+
+:::note
+
+**Remarques pour l'ajout d'une zone**
+
+* Les portes déjà attribuées à une autre zone APB, les portes sans appareil ou les portes dédiées à Airfob Patch n'apparaissent pas dans la liste de sélection des portes.
+
+* Activez <Cmd sid='apb.zoneForm.timer.autoReset.label' product='air' /> (si la zone n'est pas un périmètre) ou <Cmd sid='apb.zoneForm.offsite.label' product='air' /> (si la zone est un périmètre) afin d'enregistrer une zone sans dispositif de sortie.
+
+* Les zones doivent avoir des noms uniques.
+
+* Le fait de modifier <Cmd sid='apb.zoneForm.mode.label' product='air' /> en <Cmd sid='apb.zoneForm.mode.none' product='air' /> réinitialise tous les paramètres détaillés enregistrés (<Cmd sid='apb.zoneForm.mode.label' product='air' />, <Cmd sid='apb.zoneForm.timer.sectionLabel' product='air' />, <Cmd sid='apb.zoneForm.exceptions.label' product='air' />) pour la zone. Utilisez la fonctionnalité [Désactiver la zone](#enableDisableZone) ou [Désactiver temporairement l'APB](#zonePause) pour suspendre l'application de l'APB sans modifier les paramètres.
+
+:::
+
+</Step>
+</Steps>
+
+## Activer ou désactiver des zones {/* #enableDisableZone */}
+
+Cette fonctionnalité permet aux administrateurs d'activer ou de désactiver des zones. Les paramètres restent inchangés. La désactivation d'une zone réinitialise le compteur de présence de la zone à 0. Cependant, les violations APB existantes demeurent. Effacez-les dans le menu <DocLink docId='platform/biostar_air/manage-violation' />.
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+1. Cliquez sur la case à cocher de la zone à activer ou à désactiver dans la liste. Sélectionnez une ou plusieurs zones.
+
+2. Cliquez sur <Cmd sid='zones_enable_btn' product='air' /> ou <Cmd sid='zones_disable_btn' product='air' /> en haut de la liste.
+
+3. Lorsque le message de confirmation s'affiche, cliquez sur <Cmd sid='zones_enable_btn' product='air' /> ou <Cmd sid='zones_disable_btn' product='air' />.
+
+Vérifiez l'état de chaque zone dans la colonne <Cmd sid='zones_col_zone_status' product='air' /> de la liste.
+
+<Image src='/img/air/bsair-zone-mng-list-status.png' />
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--40'>
+
+<Image src='/img/air/bsair-app-zone-mng-list-status.png' className='none' />
+
+</Column>
+<Column className='padding--l40'>
+
+1. Appuyez longuement sur la zone à activer ou à désactiver dans la liste.
+
+2. Sélectionnez la zone à activer ou à désactiver. Sélectionnez une ou plusieurs zones.
+
+3. Appuyez sur <Cmd sid='zones_enable_btn' product='air' /> ou <Cmd sid='zones_disable_btn' product='air' /> en bas de l'écran.
+
+4. Lorsque le message de confirmation s'affiche, cliquez sur <Cmd sid='zones_enable_btn' product='air' /> ou <Cmd sid='zones_disable_btn' product='air' />.
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>
+
+## Modifier la zone
+
+Modifiez les détails, les paramètres APB et les paramètres d'exception d'une zone existante.
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+1. Cliquez sur la zone à modifier dans la liste.
+
+2. La fenêtre <Cmd sid='apb.zoneForm.title.edit' product='air' /> s'affiche.
+
+   <Image src='/img/air/bsair-zone-mng-edit-zone.png' />
+
+3. Modifiez les champs requis dans la section <Cmd sid='apb.zoneForm.nav.details' product='air' />/<Cmd sid='apb.zoneForm.nav.apb' product='air' />/<Cmd sid='apb.zoneForm.nav.exceptions' product='air' />.
+
+4. Cliquez sur <Cmd sid='save_btn' product='air' /> pour enregistrer les modifications.
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/air/bsair-app-zone-mng-edit-zone.png' />
+
+</Column>
+<Column className='padding--l40'>
+
+1. Appuyez sur la zone à modifier dans la liste.
+
+2. L’écran <Cmd sid='apb.zoneForm.title.edit' product='air' /> s’affiche.
+
+3. Modifiez les champs requis dans la section <Cmd sid='apb.zoneForm.nav.details' product='air' />/<Cmd sid='apb.zoneForm.nav.apb' product='air' />/<Cmd sid='apb.zoneForm.nav.exceptions' product='air' />.
+
+4. Pour enregistrer les modifications, appuyez sur <Cmd sid='save_btn' product='air' />.
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>
+
+:::info
+
+Pour plus d’informations sur les paramètres détaillés de la section <Cmd sid='apb.zoneForm.nav.details' product='air' />/<Cmd sid='apb.zoneForm.nav.apb' product='air' />/<Cmd sid='apb.zoneForm.nav.exceptions' product='air' />, voir <DocLink inner='#addingZone' />.
+
+:::
+
+## <Cmd sid='zones_pause_btn' product='air' className='normal' /> {/* #zonePause */}
+
+Sélectionnez <Cmd sid='zones_pause_btn' product='air' />(<IcAirPause />) en haut de la liste pour mettre en pause l’APB à l’échelle du site (pour des événements spéciaux ou en cas de trafic de pointe). L’APB est mis en pause pour toutes les zones, y compris les zones périmétriques. Après la reprise, chaque zone revient à son état précédent. Pendant la pause, la liste des zones est verrouillée ; n’effectuez donc aucune autre modification.
+
+Cliquez sur <Cmd sid='zones_pause_resume_btn' product='air' />(<IcAirResume />) pour reprendre le mode APB défini pour les zones.
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+<Image src='/img/air/bsair-zone-mng-pause-zone.png' />
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Image src='/img/air/bsair-app-zone-mng-pause-zone.png' width='250px' />
+
+</TabItem>
+</Tabs>
+
+:::note
+
+Vous ne pouvez pas activer une zone anti-passback tant qu’un Roll Call est en cours. Réessayez après la fin du Roll Call. Pour plus d’informations sur le Roll Call, voir <DocLink docId='platform/biostar_air/managing-roll-call-fire-muster' />.
+
+:::
+
+## Supprimer une zone {/* #deletingAZone */}
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+1. Cochez la case correspondant à la zone à supprimer dans la liste. Sélectionnez une ou plusieurs zones.
+
+2. Cliquez sur <Cmd sid='zone_delete_btn' product='air' /> en haut de la liste.
+
+   <Image src='/img/air/bsair-zone-mng-remove-zone.png' />
+
+3. Cliquez sur le bouton <Cmd sid='zone_delete_btn' product='air' /> lorsque la fenêtre du message de confirmation s’affiche.
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/air/bsair-app-zone-mng-remove-zone.png' />
+
+</Column>
+<Column className='padding--l40'>
+
+1. Appuyez longuement sur la zone à supprimer dans la liste.
+
+2. Sélectionnez la zone à supprimer. Sélectionnez une ou plusieurs zones.
+
+3. Appuyez sur <Cmd sid='zone_delete_btn' product='air' /> en bas de l’écran.
+
+4. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='zone_delete_btn' product='air' />.
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>
+
+:::info
+
+* <Cmd sid='apb.zoneList.perimetterZone' product='air' /> ne peut pas être supprimée.
+
+* Seule la zone sélectionnée est supprimée. Les portes et les appareils affectés à la zone sont conservés. La suppression est irréversible.
+
+* Le système ne peut pas supprimer une zone lorsque des appareils affectés sont hors ligne, en cours de synchronisation ou de mise à niveau du micrologiciel. Attendez que les appareils se reconnectent, ou retirez-les de la zone, puis réessayez.
+
+:::

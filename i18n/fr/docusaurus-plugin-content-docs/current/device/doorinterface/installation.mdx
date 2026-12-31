@@ -1,0 +1,143 @@
+---
+id: installation
+title: Installation
+description: Fournit l’ensemble du processus ainsi que des exemples de connexion nécessaires à l’installation du produit.
+keywords:
+  - Installation
+  - Door Interface
+  - Equipement
+---
+
+import InstallationBracketNotes from '../../common/_installation-bracket-notes.mdx';
+
+Fournit les procédures d’installation complètes et des exemples de raccordement requis pour l’appareil.
+
+## Fixation du produit
+
+Fixez solidement le produit à l’emplacement de montage à l’aide d’une vis de fixation.
+
+<Image src='/img/device/device-fix-di24.png' className='none' width='50%' alone />
+
+<PageBreak />
+
+{/* ## 전원 연결 */}
+import PowerConnection from "../../common/_device-power-connection.mdx";
+
+<PowerConnection />
+
+### Spécifications d’alimentation du lecteur et de la serrure selon l’alimentation utilisée
+
+| Alimentation | Lecteur (courant maximal, nombre d’appareils) | Serrure (courant maximal, nombre d’appareils) |
+| --- | --- | --- |
+| DC 12V | 600mA (300mA x 2) | 1.2A (600mA x 2) |
+| DC 24V | 300mA (150mA x 2) | 600mA (300mA x 2) |
+
+<PageBreak />
+
+### Longueur d’extension maximale selon les caractéristiques du câble
+
+La distance de connexion possible peut varier selon les spécifications du câble et l’environnement d’installation lors du raccordement de l’alimentation. Un câblage incorrect peut provoquer un dysfonctionnement de l’appareil. Ce produit prend en charge les alimentations CC 12 V et CC 24 V ; vérifiez donc la longueur d’extension maximale selon les caractéristiques de chaque câble et raccordez correctement l’alimentation.
+
+<Table>
+<Thead>
+<Row>
+
+<Th rowspan={2}>Caractéristiques du câble</Th>
+
+<Th colspan={2}>CC 12V</Th>
+
+<Th colspan={2}>CC 24V</Th>
+
+</Row>
+<Row>
+
+<Th>Lecteur (300mA)</Th>
+
+<Th>Serrure (600mA)</Th>
+
+<Th>Lecteur (150mA)</Th>
+
+<Th>Serrure (300mA)</Th>
+
+</Row>
+</Thead>
+<Tbody>
+
+<Row className='center'>
+<Td>14 AWG</Td>
+<Td>380 m</Td>
+<Td>190 m</Td>
+<Td>1540 m</Td>
+<Td>770 m</Td>
+</Row>
+
+<Row className='center'>
+<Td>16 AWG</Td>
+<Td>240 m</Td>
+<Td>120 m</Td>
+<Td>960 m</Td>
+<Td>480 m</Td>
+</Row>
+
+<Row className='center'>
+<Td>18 AWG</Td>
+<Td>150 m</Td>
+<Td>75 m</Td>
+<Td>600 m</Td>
+<Td>300 m</Td>
+</Row>
+
+</Tbody>
+</Table>
+
+<PageBreak />
+
+## Connexion RS-485
+
+Ce produit prend en charge 3 ports RS-485 et, en chaînant plusieurs Door Interfaces au périphérique maître, vous pouvez configurer jusqu’à 34 portes.
+
+<Image src='/img/device/installation-rs485-connection-di24.svg' width='80%' className='none' />
+
+:::info
+
+* Le nombre maximal de périphériques esclaves pouvant être connectés au port RS-485 du produit est de 4.
+
+* Jusqu’à 2 appareils peuvent être connectés par port pour RS-485 0 et RS-485 1.
+
+* Si plus de 3 appareils sont connectés à un même port RS-485, l’appareil souhaité peut ne pas apparaître dans la liste des appareils pouvant être connectés lors de la recherche d’appareils esclaves.
+
+* Utilisez des câbles RS-485 AWG26 ou d’une section supérieure, et tout le câblage doit être conforme aux normes ANSI/NFPA 70.
+
+* Utilisez une paire torsadée AWG24 d’une longueur maximale de 1,2 km pour le câble RS-485.
+
+* Il est recommandé d’utiliser des câbles RS-485 avec une impédance caractéristique de 120 Ω.
+
+* Connectez des résistances de terminaison (120 Ω) aux deux extrémités de la connexion RS-485 en chaîne. Si la connexion est effectuée au milieu de la ligne, le niveau du signal diminue et les performances de communication se dégradent. Veillez à la raccorder aux deux extrémités du chaînage. Réglez l’interrupteur de la résistance de terminaison de ce produit sur ON.
+
+:::
+
+<PageBreak />
+
+{/* ## 릴레이 연결 */}
+import RelayConnectioin from "../../common/_device-indoor-module-relay-connection.mdx";
+
+<RelayConnectioin />
+
+<PageBreak />
+
+{/* ## Wiegand 연결 */}
+import WiegandConnection from "../../common/_device-wiegand-connection.mdx";
+
+<WiegandConnection />
+
+{/* ## 출입문 센서 및 퇴실 버튼 연결 */}
+import RtsConnection from "../../common/_device-door-sensor-connection.mdx";
+
+<RtsConnection />
+
+<PageBreak />
+
+{/* ## AUX 입력 연결 */}
+import AuxConnection from "../../common/_device-aux-connection.mdx";
+
+<AuxConnection />

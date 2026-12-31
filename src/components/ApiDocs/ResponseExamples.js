@@ -24,7 +24,7 @@ export default function ResponseExamples({ responses }) {
               <span style={{
                 background: r.code >= 200 && r.code < 300 ? '#49cc90' : r.code >= 400 ? '#f93e3e' : '#fca130',
                 color: '#fff', borderRadius: 10, padding: '1px 7px', fontSize: 11, fontWeight: 700,
-              }}>{r.code}</span>
+              }}>{r.code ?? `Example ${i + 1}`}</span>
             </button>
           ))}
         </div>

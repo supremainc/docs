@@ -1,0 +1,77 @@
+# Prise en charge de Microsoft ODBC Driver 17 for SQL Server (à partir de BioStar 2 v2.9.9)
+
+## Vue d'ensemble
+
+À partir de BioStar 2 v2.9.9, BioStar 2 prend en charge le **Microsoft ODBC Driver 17 pour établir une connexion SQL** afin de communiquer avec MS SQL utilisant l’authentification Windows.
+
+Pour savoir comment configurer l’authentification Windows pour MS SQL, veuillez consulter l’article suivant.
+
+* [Supports Windows Authentication for MS SQL Database Server Connections](https://support.supremainc.com/en/support/solutions/articles/24000053794--biostar-2-supports-windows-authentication-for-ms-sql-database-server-connections)
+
+:::info
+
+Ainsi, si vous avez installé MS SQL avec l’authentification Windows, mais que vous n’avez pas installé en même temps le **Microsoft ODBC Driver 17 for SQL Server**, lorsque vous essayez d’installer BioStar 2 avec MS SQL, vous verrez apparaître la **fenêtre contextuelle d’avertissement spécifique** dans la fenêtre d’installation de BioStar 2.
+
+BioStar 2 v2.9.9 ou version ultérieure ne prend en charge que la version **17** du Microsoft ODBC Driver, par exemple 17.10.6 ou 17.10.4.1.
+
+:::
+
+Pour consulter les scénarios détaillés, reportez-vous au contenu suivant.
+
+### Comment vérifier
+
+Vous pouvez vérifier si le **Microsoft ODBC Driver 17 for SQL Server** est installé en allant dans **Paramètres** → **Applications et fonctionnalités** dans Windows sur le PC où vous installerez le serveur BioStar 2.
+
+<Image src='/img/how-to/odbc1.png' width='800' alone />
+
+### Comment installer
+
+Si le **Microsoft ODBC Driver 17 for SQL Server** n’est pas encore installé, vous pouvez le télécharger et l’installer en accédant au [lien suivant](https://learn.microsoft.com/en-us/sql/connect/odbc/windows/release-notes-odbc-sql-server-windows?view=sql-server-ver16#previous-releases).
+
+## Scénarios d’installation
+
+### Installation normale
+
+Si le **Microsoft ODBC Driver 17 for SQL Server** a été installé au préalable, aucune fenêtre contextuelle d’avertissement distincte n’apparaît, même si vous sélectionnez l’option **MSSQL Windows auth** dans la fenêtre d’installation de BioStar 2. Vous pouvez donc installer BioStar 2 sans problème.
+
+<Image src='/img/how-to/odbc2.png' width='500' alone />
+
+Vous pouvez vérifier si le **Microsoft ODBC Driver 17 for SQL Server** est installé en allant dans **Paramètres** → **Applications et fonctionnalités** dans Windows sur le PC où vous installerez le serveur BioStar 2.
+
+<Image src='/img/how-to/odbc3.png' width='800' alone />
+
+### Avertissement d’installation
+
+Deux situations peuvent déclencher un avertissement pendant l’installation :
+
+1. Pilote non installé :
+
+   Si le Microsoft ODBC Driver 17 for SQL Server n’a pas été installé au préalable, vous verrez apparaître la fenêtre contextuelle d’avertissement suivante lorsque vous cochez la case **MSSQL Windows auth** dans la fenêtre d’installation de BioStar 2.
+
+   * Une fenêtre contextuelle d’avertissement apparaît dans la fenêtre d’installation de BioStar 2
+
+     <Image src='/img/how-to/odbc4.png' width='500' alone />
+
+   * **Microsoft ODBC Driver 17 for SQL Server** non installé
+
+     <Image src='/img/how-to/odbc5.png' width='900' alone />
+
+2. Version incorrecte installée :
+
+   Si le Microsoft ODBC Driver for SQL Server a été installé au préalable mais qu’il ne s’agit pas de la version 17, vous verrez apparaître la fenêtre contextuelle d’avertissement suivante lorsque vous cochez la case **MSSQL Windows auth** dans la fenêtre d’installation de BioStar 2.
+
+   * Une fenêtre contextuelle d’avertissement apparaît dans la fenêtre d’installation de BioStar 2
+
+     <Image src='/img/how-to/odbc6.png' width='500' alone />
+
+   * **Microsoft ODBC Driver for SQL Server** est installé, mais ce n’est pas la version 17
+
+     <Image src='/img/how-to/odbc7.png' width='1000' alone />
+
+## Synthèse
+
+**Avant d’installer BioStar 2 :**
+
+* Vérifiez que le **Microsoft ODBC Driver 17 for SQL Server** est installé sur votre serveur.
+
+* Sinon, téléchargez et installez la version correcte sur le site de Microsoft.

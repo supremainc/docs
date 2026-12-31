@@ -1,0 +1,153 @@
+# サーバーおよびデバイスのハッシュキーを手動で管理する
+
+## 概念
+
+BioStar 2.6で導入された新しいセキュリティ機能です。この機能を使用すると、データベースとデバイスを暗号化するためのハッシュキーを直接選択できます。
+
+:::warning
+
+暗号化機能の影響を十分に理解するまでは、この機能を使用しないでください。
+
+既存サイトにこの機能を適用するとデータが失われ、すべてのPINとパスワードを再設定する必要があります。
+
+マイグレーション中はサーバーとデバイスを使用できず、またこの機能を使用するとSecure Tamperが常に有効になります。
+
+:::
+
+この機能を使用するには、<Cmd sid='setting.sever.secure.comm.menu' product='2' /> を有効にする必要があります。
+
+この機能を使用する前に、次の注意事項を確認してください：
+
+<Cmd sid='common.device' product='2' />
+
+* この機能を有効にすると、デバイス上のすべてのユーザーが削除された後、再度デバイスに送信されます。
+
+* 暗号化されたサーバーに新しいデバイスを追加すると、すべてのデータが削除された後、サーバーと再同期されます。
+
+* この機能を使用すると、Secure Tamperがデフォルトで有効になります。 Secure Tamperは無効にできません。つまり、デバイスをブラケットから取り外すと、デバイスのすべてのデータが削除されます。
+
+<Cmd sid='common.user' product='2' />
+
+* 暗号化後はPINまたはパスワードを使用できないため、PINまたはパスワードを持つユーザーはパスワードを再設定する必要があります。
+
+* PINまたはパスワードを持つユーザーがいる場合、この機能は適用できません。進める前に、該当ユーザーをすべて削除する必要があります。
+
+* 暗号化前に発行したスマートカードは、カード + 指紋認証は動作しますが、カード + PIN認証は動作しません。新しいPINでスマートカードを再発行する必要があります。
+
+:::info
+
+暗号化後にPINとIDパスワードを使用できない理由は、該当項目が復号化できない方式で暗号化されるためです。
+
+:::
+
+**データベース**
+
+* 機能を適用すると、データベースを暗号化するためのマイグレーション手順を実行します。この状態ではBioStarクライアントを使用できません。
+
+* マイグレーションでは、データベースの個人情報（パスワード、PIN、顔および指紋テンプレート）が暗号化されます。
+
+**ハッシュキー**
+
+* 手動で設定したセキュリティキーは、データベースではなく別の秘密の場所に保存されます。
+
+* P2およびN2デバイスでは、セキュリティキーはフラッシュメモリとは分離されたハードウェアであるセキュアエレメント（Secure Element）に保存されます。
+
+* 設定した手動セキュリティキーは、必ず別途記録しておいてください。
+
+## 設定方法
+
+1. **ユーザーID 1**の管理者アカウントでBioStar 2にログインしてください。他の管理者ユーザーは <Cmd sid='setting.server.secure.comm.title' product='2' /> にアクセスできません。
+
+2. <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.systemSecurity' product='2' /> → <Cmd sid='setting.server.secure.comm.title' product='2' />に移動してください。
+
+3. <Cmd sid='setting.sever.secure.comm.menu' product='2' /> をオンにしてください。
+
+   <Image src='/img/how-to/2x_sc_encryption_key_management_001.png' width='1000' alone />
+
+4. 警告ポップアップが表示されたら、<Cmd sid='button.continue' product='2' />をクリックしてください。
+
+5. **デバイスハッシュキー手動管理**をオンにしてください。
+
+   :::warning
+
+   上記の注意事項による影響を十分に理解するまでは、この機能を使用しないでください。
+
+   :::
+
+6. 警告ポップアップが表示されたら、<Cmd sid='button.continue' product='2' />をクリックしてください。
+
+   :::info
+
+   基本管理者（ID 1）以外にパスワードまたはPINを持つユーザーが残っている場合は、続行する前にパスワードとPINをすべて削除する必要があります。
+
+   そうしないと、この機能をオンにできません。
+
+   :::
+
+7. **ハッシュキー**項目で<Cmd sid='setting.server.secure.comm.key_change' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/2x_sc_encryption_key_management_002.png' width='1000' alone />
+
+8. 新しい暗号化値を入力してください。
+
+   :::info
+
+   ハッシュキーは32文字である必要があります。
+
+   :::
+
+9. 基本管理者のパスワードを入力してください。このパスワードが、基本ID 1管理者のパスワードになります。
+
+10. <Cmd sid='button.ok' product='2' />をクリックしてください。
+
+    <Image src='/img/how-to/2x_sc_encryption_key_management_003.png' width='500' alone />
+
+11. <Cmd sid='button.apply' product='2' />をクリックしてください。
+
+12. マイグレーションページが表示されたら、<Cmd sid='button.start' product='2' />をクリックしてください。
+
+13. データマイグレーションが完了するまでお待ちください。
+
+    <Image src='/img/how-to/2x_sc_encryption_key_management_004.png' width='400' alone />
+
+14. 新しい管理者パスワードでBioStar 2にログインしてください。 IDは**admin**です。
+
+    <Image src='/img/how-to/2x_sc_encryption_key_management_005.png' width='400' alone />
+
+## 機能をオフにする
+
+機能を再度オフにする場合も、同じPINおよびパスワードの制限が適用されます。
+
+続行するには、すべてのユーザーのPINとパスワードを削除する必要があります。
+
+1. 管理者アカウントでBioStar 2にログインしてください。
+
+2. <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.systemSecurity' product='2' /> → <Cmd sid='setting.server.secure.comm.title' product='2' />に移動してください。
+
+3. **デバイスハッシュキーの手動管理**をオフにしてください。
+
+   :::info
+
+   基本管理者（ID 1）以外にパスワードまたはPINを持つユーザーが残っている場合は、続行する前にパスワードとPINをすべて削除する必要があります。
+
+   そうしないと、この機能をオフにできません。
+
+   :::
+
+4. デフォルト管理者パスワードを変更するよう求めるポップアップが表示されます。
+
+   <Image src='/img/how-to/2x_sc_encryption_key_management_006.png' width='500' alone />
+
+5. パスワードを入力し、<Cmd sid='button.ok' product='2' />をクリックしてください。
+
+6. <Cmd sid='button.apply' product='2' />をクリックしてください。
+
+7. マイグレーションページが表示されたら、<Cmd sid='button.start' product='2' />をクリックしてください。
+
+8. データマイグレーションが完了するまでお待ちください。
+
+   <Image src='/img/how-to/2x_sc_encryption_key_management_004.png' width='400' alone />
+
+9. 新しい管理者パスワードでBioStar 2にログインしてください。 IDは**admin**です。
+
+   <Image src='/img/how-to/2x_sc_encryption_key_management_005.png' width='400' alone />

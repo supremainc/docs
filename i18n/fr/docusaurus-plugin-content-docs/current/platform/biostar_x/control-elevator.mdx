@@ -1,0 +1,88 @@
+---
+id: control-elevator
+title: Contrôler les ascenseurs
+description: Contrôler les ascenseurs et afficher les détails.
+keywords:
+  - Surveillance
+  - Ascenseur
+---
+
+Découvrez comment contrôler les ascenseurs. Utilisez les fonctions disponibles pour contrôler les ascenseurs ou afficher les détails.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.arena' />, ou sélectionnez <Cmd sid='shell.header.arena' /> dans la liste des raccourcis située dans le coin supérieur gauche de l’écran.
+
+2. Dans l’onglet <Cmd sid='arena.tree.door.title' /> de la barre latérale gauche, accédez à <Cmd sid='arena.tree.door.allElevatorGroups' />. 
+
+3. Sélectionnez un ascenseur dans le groupe, puis effectuez un clic droit. Sélectionnez une fonctionnalité dans le menu contextuel.
+
+:::info
+
+* Pour plus d’informations sur la configuration des ascenseurs et des groupes, consultez <DocLink docId='platform/biostar_x/settings-manage-elevators' />.
+
+* Pour contrôler plusieurs ascenseurs et étages à la fois, consultez <DocLink docId='platform/biostar_x/monitoring-batch-control' />.
+
+:::
+
+## Contrôler les ascenseurs
+
+Effacez les alarmes déclenchées par l’ascenseur ou affichez les détails.
+
+<Image src='/img/biostarx-monitoring-door-elevator-popup.png' />
+
+### Effacer l’alarme {/* #clear-alarm */}
+
+Effacez les alarmes déclenchées par l’ascenseur sélectionné. Cliquez sur <Cmd sid='arena.tree.contextMenu.clearAlarm' /> dans le menu contextuel. Un message de confirmation s’affiche dans l’angle supérieur droit de l’écran.
+
+### Afficher les détails {/* #detail-view */}
+
+Affichez des informations détaillées sur l’ascenseur et l’historique des événements. Cliquez sur <Cmd sid='arena.tree.contextMenu.viewDetail' /> dans le menu contextuel. Les détails de l’ascenseur et l’historique des événements s’affichent dans le volet droit.
+
+<Image src='/img/biostarx-monitoring-door-elevator-details.png' />
+
+* **Contrôle de l’ascenseur** : modifie l’état de l’ascenseur pour le verrouiller ou le déverrouiller.
+
+  <Image src='/img/biostarx-monitoring-door-elevator-details-control.png' />
+
+* <Cmd sid='arena.preview.elevator.showFloorsList' /> : affiche la liste des étages définis pour l’ascenseur.
+
+  <Image src='/img/biostarx-monitoring-door-elevator-details-floor-list.png' className='none' />
+
+* <Cmd sid='arena.preview.elevator.normalizeAllFloors' /> : disponible lorsqu’un administrateur a déverrouillé ou verrouillé manuellement tous les étages.
+
+* **Détails de l’ascenseur** : affiche le nom, l’emplacement, l’état de l’ascenseur, etc.
+
+* <Cmd sid='arena.recentEvent' /> : affiche la liste des événements récents pour l’ascenseur sélectionné.
+
+:::info
+
+Pour plus d’informations sur chaque entrée de la section Détails de l’ascenseur, consultez <DocLink docId='platform/biostar_x/settings-elevators-add' />.
+
+:::
+
+## Contrôle d’accès aux étages {/* #floor-access-control */}
+
+Contrôlez les étages auxquels l’ascenseur peut accéder. Cliquez sur le relais de l’étage défini sur l’ascenseur, puis effectuez un clic droit. Sélectionnez une fonctionnalité dans le menu contextuel.
+
+<Image src='/img/biostarx-monitoring-door-elevator-floor-popup.png' />
+
+### Déverrouiller un étage {/* #floor-open */}
+
+Tout le monde peut accéder à un étage déverrouillé. Cliquez sur <Cmd sid='arena.tree.contextMenu.unlock' /> dans le menu contextuel, puis sélectionnez une option.
+
+* <Cmd sid='arena.tree.contextMenu.unlockOnce' /> : Déverrouille l’étage une seule fois.
+
+* <Cmd sid='arena.tree.contextMenu.unlockPermanent' /> : Déverrouille l’étage quelle que soit l’heure.
+
+:::tip
+
+Déverrouillez temporairement l’étage sélectionné lorsque des visiteurs externes viennent, afin qu’ils puissent entrer facilement. Après avoir déverrouillé un étage, veillez à le régler sur <Cmd sid='arena.tree.contextMenu.normalize' />.
+
+:::
+
+### Normaliser un étage {/* #floor-unlock */}
+
+Lorsque vous réglez l’étage sélectionné sur <Cmd sid='arena.tree.contextMenu.normalize' />, seuls les utilisateurs autorisés peuvent y accéder. Cliquez sur <Cmd sid='arena.tree.contextMenu.normalize' /> dans le menu contextuel.
+
+### Verrouiller un étage {/* #floor-lock */}
+
+Lorsque vous réglez l’étage sélectionné sur <Cmd sid='arena.tree.contextMenu.lock' />, personne ne peut y accéder. Cliquez sur <Cmd sid='arena.tree.contextMenu.lock' /> dans le menu contextuel.

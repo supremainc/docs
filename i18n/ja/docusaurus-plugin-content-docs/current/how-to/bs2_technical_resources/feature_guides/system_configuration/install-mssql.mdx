@@ -1,0 +1,149 @@
+# MSSQL を使用して BioStar 2 をインストールする
+
+BioStar 2は、入退室管理と勤怠管理のための包括的な機能を提供する、Webベースのオープン統合セキュリティプラットフォームです。 BioStar 2 で使用できるデータベースは MariaDB と MSSQL の二種類です。データベースごとに、BioStar 2のインストール方法が異なります。本書では、MSSQL を使用して BioStar 2 をインストールする方法を手順ごとに説明します。
+
+:::info
+
+現在、MS-SQL データベースと併せて BioStar 2 を直接インストールする機能はサポートしていません。そのため、MS-SQL データベースで BioStar 2 を使用するには、BioStar 2 をインストールする前に MS-SQL の設定を構成し、BioStar 2 用の環境を準備する必要があります。
+
+:::
+
+## MS-SQL のインストール
+
+1. Microsoft SQL Server Express をダウンロードするか、Microsoft SQL Server Standard Edition をインストールしてください。
+
+2. Setup ファイルを右クリックし、管理者として実行してください。
+
+3. インストールの種類で **Custom** を選択してください。
+
+   <Image src='/img/how-to/mssql_install_1.png' width='1000' alone />
+
+4. リストの最初の項目をクリックしてください。
+
+5. Feature Selection では、MS-SQL の Instance Features を必要に応じて選択できます。
+
+6. Instance Configuration で SQL Server の ID 名を指定してください。名前は **SUPREMA** に設定することを強く推奨します。
+
+7. Database Engine Configuration で **Mixed Mode** を選択し、sa アカウントのパスワードを設定してください。
+
+8. インストールが完了したら、SQL Server Configuration Manager を開いてください。
+
+   <Image src='/img/how-to/mssql_install_2.png' width='1000' alone />
+
+9. **Protocols for SUPREMA** を右クリックし、**TCP/IP Properties** をクリックしてください。
+
+10. Enabled を **Yes** に設定し、TCP Port を設定してください（例：ここでは 1433 に設定）。 **Apply** をクリックしてください。
+
+11. 変更を適用するには、サービスを再起動する必要があります。 SQL Server Services に移動し、リストの二番目の項目を右クリックしてください。 **Restart** をクリックしてください。
+
+12. SQL Server Installation Center に戻ってください。リストの三番目の項目をクリックしてください。 SQL Server Management Studio をダウンロードできるリンクに移動します。
+
+13. SQL Server Management Studio をダウンロードしてください。管理者権限で実行してください。インストールを完了するには、コンピューターを再起動する必要があります。
+
+14. 再起動後、Microsoft SQL Server Management Studio を開いてください。
+
+15. 新しいデータベースを 3 つ作成してください。 Databases を右クリックし、New Database を選択してください。データベース名を **BioStar 2_AC**、**BioStar 2_TA**、**BioStar 2_VE** に設定してください。
+
+    <Image src='/img/how-to/mssql_install_3.png' width='1000' alone />
+
+16. Database Files セクションで、Initial Size (MB) を 3000 に、Autogrowth/Maxsize を (By 10 MB, Unlimited) に設定することを推奨します。
+
+    <Image src='/img/how-to/mssql_install_4.png' width='1000' alone />
+
+    <Image src='/img/how-to/mssql_install_5.png' width='1000' alone />
+
+17. Security を展開し、Logins を右クリックしてください。 New Login を選択してください。
+
+18. Login name を指定してください。 biostar2 とすることを推奨します。次に、**SQL Server authentication** を選択し、パスワードを設定してください。
+
+    <Image src='/img/how-to/mssql_install_6.png' width='900' alone />
+
+19. **Server Roles** で **sysadmin** を選択し、新しいユーザー（biostar2）に権限を付与してください。 User Mapping で新しく作成したデータベースを選択し、biostar2 に割り当ててください。また、各データベースの db_owner として biostar2 を指定してください。このアカウントは、3 つの MS-SQL データベースへログインする際に使用します。
+
+    <Image src='/img/how-to/mssql_install_7.png' width='1000' alone />
+
+## BioStar 2のインストール
+
+BioStar 2 をインストールする前に、[BioStar 2 Package](https://www.supremainc.com/en/support/biostar-2-package.asp) ページの BioStar 2 インストールガイドを参照し、コンピューターのシステム要件を確認してください。
+
+**最小システム要件**
+
+| \> | 項目 | Small | Medium | Enterprise |
+| --- | --- | --- | --- | --- |
+| 環境 | 総デバイス数 | 1～50 | 51～100 | 101～1,000 |
+| システム要件（サーバー） | OS | \> | \> | Windows 10、Windows 11、Windows Server 2016、Windows Server 2019、Windows Server 2022<br/>- Mac Boot CampのWindows仮想環境はサポートしていません。 |
+| ^ | データベース | \> | \> | MariaDB 11.4.4、MS SQL Server 2012 SP3、MS SQL Server 2014 SP2、MS SQL Server 2016 SP1、MS SQL Server 2017、MS SQL Server 2019、MS SQL Server 2022。<br/>- MS SQLのセキュア通信ではTLS 1.2をサポートします。<br/>- エンタープライズ環境では、MS SQL データベースの導入を推奨します。<br/>- MariaDB 11.4.4 は Windows Server 2012 をサポートしていないため、BioStar 2 を 2.9.10 以上のバージョンへアップグレードできません。 |
+| ^ | CPU | 2 GHz Dual Core | 4 GHz Quad Core | 4 GHz 16 Core |
+| ^ | RAM | 8 GB | 16 GB | 32 GB |
+| ^ | SSD | 512 GB | 1 TB | 1 TB |
+| システム要件（クライアント） | CPU | 1 GHz | 1 GHz | 1 GHz |
+| ^ | RAM | 4 GB | 4 GB | 4 GB |
+| ^ | ウェブブラウザー | \> | \> | Google Chrome 100 以降 |
+
+1. BioStar 2 Packageページで、最新のBioStar 2 Setupファイルをダウンロードしてください。コンピューターのシステム仕様に応じて、(x64) または (x86) のインストールファイルを選択できます。
+
+2. BioStar 2のインストールファイルをダウンロードしたら、右クリックして **Extract All...** をクリックしてください。
+
+3. BioStar 2 Setupを右クリックし、管理者として実行してください。
+
+4. インストール言語を選択してください。
+
+5. 使用許諾契約を注意深く読んだ後、**I accept the agreement** を選択し、**Next** をクリックして続行してください。
+
+   <Image src='/img/how-to/mssql_install_9.png' width='500' alone />
+
+6. BioStar 2に初めてログインする際に使用するアカウントはadminです。インストール画面に表示されるパスワード条件に合わせて、adminのパスワードを設定してください。 adminのパスワードは回復が難しいため、設定したパスワードを忘れないよう注意してください。 **Next** をクリックして続行してください。
+
+   <Image src='/img/how-to/mssql_install_10.png' width='500' alone />
+
+7. データベースのインストールタイプとして **Custom installation** を選択してください。
+
+   <Image src='/img/how-to/mssql_install_11.png' width='500' alone />
+
+8. DB TypeをMS-SQLに設定してください。サーバーIPを入力してください（コマンドプロンプトで **ipconfig** を入力するとサーバーIPを確認できます）。サーバーポートを入力してください（ここでは、先にMS-SQLで設定した1433を入力します）。
+
+9. SQL Server Management Studioで作成したデータベースに合わせて、DB名を入力してください。
+
+   <Image src='/img/how-to/mssql_install_12.png' width='500' alone />
+
+10. インストール先を選択してください。
+
+11. 暗号化キー保存ディレクトリ（Encrypt Key Storage Directory）として使用するフォルダーを選択してください。暗号化キーはBioStar 2の運用に非常に重要なため、場所を設定した後はファイルの場所やファイル自体を変更しないでください。 **Next** をクリックして続行してください。
+
+    <Image src='/img/how-to/mssql_install_13.png' width='500' alone />
+
+12. 個人情報保護責任に関する内容をお読みください。
+
+    <Image src='/img/how-to/mssql_install_14.png' width='500' alone />
+
+13. ここでポート設定を変更できます。既定のポートがすでに使用中の場合は、ポート設定を変更してください。
+
+    <Image src='/img/how-to/mssql_install_15.png' width='500' alone />
+
+14. BioStar 2 にインストールするコンポーネントを選択してください。 USB 指紋スキャナー（BioMini Plus 2）や USB カードリーダー（DE620）をインストールする必要がある場合は、USB Device Agent を選択してください。 USB Device Agentをインストールすると、インストールを完了するためにコンピューターを再起動する必要があります。
+
+    <Image src='/img/how-to/mssql_install_16.png' width='500' alone />
+
+15. インストールが完了したら、BioStar 2 Settingsを開き、システム状態を確認してください。 Service Status と HTTPS Port を確認してください。
+
+    <Image src='/img/how-to/mssql_install_17.png' width='500' alone />
+
+## BioStar 2 の証明書をインストールする
+
+インストール直後にBioStar 2を開くと、次のような個人情報保護エラーメッセージが表示されます。現在、BioStar 2 に証明書がインストールされていません。そのため、Webプロトコルに **Not secure** と表示されます。 BioStar 2に証明書をインストールする方法は、[HTTPまたはHTTPSプロトコルを設定する](http-https-protocol) を参照してください。証明書をインストールすると、**Connection is secure** と表示されます。
+
+<Image src='/img/how-to/mariadb_installation_10.png' width='300' alone />
+
+<Image src='/img/how-to/mariadb_installation_11.png' width='300' alone />
+
+:::info
+
+BioStar 2をスムーズにご利用いただくには、Google ChromeブラウザでBioStar 2にアクセスしてください。
+
+:::
+
+## 動画デモ
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/how_to_install_biostar_2_with_mssql.mp4" type="video/mp4" />
+</video>

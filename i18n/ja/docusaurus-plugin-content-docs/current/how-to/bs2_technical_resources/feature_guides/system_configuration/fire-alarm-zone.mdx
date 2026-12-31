@@ -1,0 +1,49 @@
+# 火災警報ゾーンはどのように設定しますか？
+
+開始する前に、ライセンスが有効化されていることを確認してください。 Standard エディションが有効化されている場合、次のように左側のメニューに **ゾーン** タブが表示されます。また、**グローバルゾーン** と **ローカルゾーン** の違いを理解するには、基本チュートリアルを確認してください。
+
+1. **ゾーン** に移動し、**ゾーン追加** ボタンをクリックしてください。
+
+   <Image src='/img/how-to/71.png' width='800' alone />
+
+2. ゾーン名を入力し、<Cmd sid='zone.globalZone.local' product='2' /> と <Cmd sid='zone.globalZone.global' product='2' /> のいずれかを選択してください。 
+
+   :::info
+
+   * **ローカルゾーン**: RS-485 で接続されたマスターデバイスとスレーブデバイスで構成され、マスターデバイスが **ゾーンマスター** になります。
+
+   * **グローバルゾーン**: TCP/IP と RS-485 で接続されたデバイスで構成され、BioStar 2 サーバーが **ゾーンマスター** になります。
+
+   :::
+
+   <Image src='/img/how-to/73.png' width='900' alone />
+
+3. 火災警報ゾーンに含めるドアを選択し、火災警報信号を受信するデバイス入力を選択してください。
+
+   <Image src='/img/how-to/72.png' width='1000' alone />
+
+4. 必要に応じて、出力信号を送出するアクションを追加してください。
+
+   <Image src='/img/how-to/74.png' width='500' alone />
+
+5. **グローバルゾーン** を使用するよう設定すると、サーバーの安定稼働の重要性を知らせる警告メッセージが表示されます。
+
+   <Image src='/img/how-to/75.png' width='300' alone />
+
+6. 設定が完了したら、<Cmd sid='common.gnb.monitoring' product='2' /> の **ゾーン状態** に移動してテスト入力を行い、警告とドアリレーの反応を確認してください。
+
+   <Image src='/img/how-to/76.png' width='350' alone />
+
+   <Image src='/img/how-to/77.png' width='1000' alone />
+
+7. ゾーンを選択し、<Cmd sid='button.clearAlarm' product='2' /> ボタンをクリックしてください。これでドアが元の状態に戻ります。
+
+   <Image src='/img/how-to/79.png' width='1000' alone />
+
+   <Image src='/img/how-to/80.png' width='1000' alone />
+
+## 動画デモ
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/fire.mp4" type="video/mp4" />
+</video>

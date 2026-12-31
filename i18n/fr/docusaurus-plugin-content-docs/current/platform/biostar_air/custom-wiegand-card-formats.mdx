@@ -1,0 +1,77 @@
+---
+id: custom-wiegand-card-formats
+title: Format de carte Wiegand personnalisé
+description: Créez et configurez un format de carte Wiegand personnalisé dans BioStar Air v2.10 — y compris les codes d’établissement, les segments d’ID, les bits de parité et l’affectation des bits — afin de migrer en douceur depuis un système de contrôle d’accès existant.
+keywords:
+  - Wiegand
+  - Format de carte
+  - BioStar Air
+---
+
+Créez et configurez un format de carte Wiegand personnalisé dans BioStar Air v2.10 — y compris les codes d’établissement, les segments d’ID, les bits de parité et l’affectation des bits — afin de migrer en douceur depuis un système de contrôle d’accès existant.
+
+## Liste des formats de carte Wiegand {/* #cardFormatMenu */}
+
+Cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="card_format_submenu" product="air" /> dans la barre latérale gauche. Créez, gérez et consultez des formats de carte spéciaux, notamment les formats Wiegand, SIA et HID. Utile pour les sites qui migrent depuis une solution de contrôle d’accès existante avec des cartes déjà émises.
+
+<Image src='/img/air/bsair-settings-card-format.png' />
+
+* Affichez tous les formats de carte Wiegand enregistrés, y compris les formats par défaut inclus dans BioStar Air.
+
+* Vérifiez le nom, la description, le nombre total de bits, l’aperçu des bits et l’affectation détaillée des bits du format.
+
+* Configurez un nouveau format de carte personnalisé, y compris son nom, sa description, le nombre total de bits et l’affectation détaillée des bits. Le système fournit un aperçu des bits pour une vérification visuelle.
+
+## Ajouter un format de carte
+
+Ajoutez un nouveau format de carte Wiegand personnalisé en plus des formats intégrés.
+
+1. Cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="card_format_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur <Cmd sid="wiegand_card_format_title_popup_add" product="air" /> en haut à droite de l’écran.
+
+3. Lorsque la fenêtre <Cmd sid="wiegand_card_format_title_popup_add" product="air" /> s’affiche, saisissez le nom, la description facultative et le nombre total de bits dans la section <Cmd sid="wiegand_card_format_label_detail" product="air" />.
+
+   <Image src='/img/air/bsair-settings-card-format-add-wiegand.png' />
+
+4. Saisissez le nombre total de bits pour activer <Cmd sid="wiegand_card_format_label_bit_preview" product="air" />, puis configurez l’affectation des bits dans la section <Cmd sid="wiegand_card_format_label_bit_assignment" product="air" />.
+
+   <Image src='/img/air/bsair-settings-card-format-add-wiegand-assign-bit.png' caption />
+
+   * <Cmd sid="wiegand_card_format_label_bit_preview_facility_code" product="air" /> : Cliquez sur le commutateur pour activer le code d’établissement. Saisissez <Cmd sid="wiegand_card_format_label_start_bit" product="air" /> et <Cmd sid="wiegand_card_format_label_end_bit" product="air" />.
+
+   * <Cmd sid="wiegand_card_format_label_bit_preview_id" product="air" /> : Spécifiez les bits de début et de fin afin d’ajouter un ou plusieurs segments d’ID.
+
+   * <Cmd sid='wiegand_card_format_label_bit_preview_parity_bit' product='air' /> : Spécifiez les bits de début et de fin afin d’ajouter des bits de parité pair/impair.
+
+5. Cliquez sur <Cmd sid="save_btn" product="air" /> pour ajouter le nouveau format de carte.
+
+## Modifier le format de carte {/* #editCardFormat */}
+
+Suivez ces étapes pour modifier un format de carte Wiegand existant.
+
+1. Cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="card_format_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur le format de carte à modifier.
+
+3. Lorsque la fenêtre <Cmd sid="wiegand_card_format_title_popup_edit" product="air" /> s’affiche, modifiez les champs requis.
+
+   <Image src='/img/air/bsair-settings-card-format-edit-wiegand.png' />
+
+4. Cliquez sur <Cmd sid="save_btn" product="air" /> pour enregistrer le format de carte modifié.
+
+## Supprimer le format de carte {/* #deleteCardFormat */}
+
+1. Cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="card_format_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cochez la case du format de carte à supprimer. Sélectionnez un ou plusieurs formats de carte.
+
+3. Cliquez sur <IcAirRemove title='Delete' /> en haut de la liste.
+
+4. Lorsque la fenêtre de message s’affiche, cliquez sur <Cmd sid="btn_yes" product="air" />.
+
+:::info
+
+Les cinq formats de carte Wiegand intégrés ne peuvent pas être supprimés.
+
+:::

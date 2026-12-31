@@ -1,0 +1,169 @@
+---
+id: integration-quickstart
+title: Démarrage rapide
+description: Ce guide explique comment configurer l’environnement de démonstration BioStar Air, enregistrer des appareils compatibles et générer des clés API.
+keywords:
+  - Intégration API
+  - Démarrage rapide
+  - BioStar Air
+  - Démo
+---
+
+Ce guide explique comment configurer le site de démonstration BioStar Air, connecter et enregistrer des appareils compatibles, et tester l’intégration des API dans le cloud. Si vous avez déjà travaillé avec BioStar 2, de nombreux concepts vous sembleront familiers. BioStar Air est entièrement dans le cloud.
+
+## Prérequis {/* #pre-requisites */}
+
+Avant de commencer, vérifiez les éléments suivants.
+
+* Préparez un **appareil compatible BioStar Air** avec un micrologiciel réinitialisé aux paramètres d’usine.
+
+  * XP2-AIR, XS2-AIR, BEW3-AIR, BS3-AIR, BLN2-AIR
+
+  * Les appareils peuvent être achetés auprès de distributeurs Suprema agréés.
+
+* L’appareil doit être connecté à Internet via Ethernet.
+
+* Autorisez les connexions sortantes sur le réseau.
+
+  * Port 443 (HTTPS)
+
+  * Port 5671 (MQTT sur TLS)
+
+## Configurer l’environnement de démonstration et la clé API {/* #demo-setup */}
+
+<Steps>
+<Step>
+
+### S’inscrire et se connecter
+
+1. Accédez à [BioStar Air Developer](https://developers.biostarair.com/login).
+
+2. Cliquez sur **Sign Up**, remplissez le formulaire, puis attendez l’approbation.
+
+3. Après approbation, connectez-vous à l’aide de l’adresse e-mail utilisateur et du mot de passe de votre compte Developer Portal.
+
+:::info
+
+L’adresse e-mail et le mot de passe utilisés pour le Developer Portal ne peuvent pas être utilisés sur le Demo Portal.
+
+:::
+
+</Step>
+<Step>
+
+### Créer une application de démonstration
+
+1. Accédez à **API** → **Management**.
+
+2. Cliquez sur **+ Register**.
+
+3. Sélectionnez **Demo** comme type d’application.
+
+4. Saisissez un nom d’application, puis cliquez sur **Register**.
+
+5. Après avoir enregistré l’application de démo, vous pouvez télécharger le fichier *site_info.csv*.
+
+:::info
+
+* Le fichier *site_info.csv* contient l’adresse e-mail d’alias et le mot de passe.
+
+* Lors de la connexion au portail de démo, veillez à utiliser cette adresse e-mail d’alias et ce mot de passe.
+
+* **N’utilisez pas l’adresse e-mail et le mot de passe du Developer Portal sur le portail de démo**.
+
+:::
+
+</Step>
+<Step>
+
+### Générer une clé API
+
+1. Accédez à **API** → **Management**.
+
+2. Cliquez sur l’application que vous avez enregistrée.
+
+3. Faites défiler jusqu’à **API Management**.
+
+4. Cliquez sur **Add**.
+
+5. Saisissez un nom et confirmez.
+
+6. Copiez la clé API générée et conservez-la en lieu sûr.
+
+Utilisez cette clé API pour authentifier les appels API vers l’environnement de démonstration.
+
+:::info
+
+La clé API émise dans le Developer Portal est différente de la clé API que l’administrateur du site émet dans l’onglet <Cmd sid='api_credentials_tab' product='air' /> de BioStar Air. Pour en savoir plus sur la clé API utilisée pour s’intégrer à un site de production, consultez <DocLink docId='platform/biostar_air/api-authentication#api-key-authentication' />.
+
+:::
+
+</Step>
+<Step>
+
+### Connectez-vous au portail de démo
+
+1. Cliquez sur **Demo Portal** dans le menu du Developer Portal ou accédez directement à [https://demo.airfobspace.com/login](https://demo.airfobspace.com/login).
+
+2. Connectez-vous avec l’adresse e-mail de l’alias et le mot de passe du fichier *site_info.csv*.
+
+:::info
+
+**N’utilisez pas l’adresse e-mail et le mot de passe du Developer Portal sur le portail de démo**.
+
+:::
+
+</Step>
+</Steps>
+
+## Enregistrer des appareils {/* #registerDevices */}
+
+Utilisez l’application BioStar Air Demo App (Android uniquement) sur votre appareil mobile.
+
+1. Accédez au lien [BioStar Air Developers](https://developers.biostarair.com/portal/biostarair-app) et téléchargez l’application de démonstration.
+
+2. Lancez l’application de démonstration et connectez-vous avec l’adresse e-mail de l’alias et le mot de passe du fichier *site_info.csv*.
+
+3. Approchez votre appareil Android du lecteur (dans la portée BLE).
+
+   * Dans **All Menu** → **Devices**, appuyez sur le bouton <IcAdd /> en haut à droite.
+
+   * Recherchez l’appareil et appuyez sur **Register**.
+
+4. L’appareil émet un bip, redémarre et apparaît dans la liste des appareils enregistrés.
+
+:::info
+
+Les appareils ne peuvent être enregistrés que via l’application mobile. Vous ne pouvez pas enregistrer d’appareils depuis le portail web. L’enregistrement via API nécessite un certificat de chiffrement qui n’est pas fourni aux partenaires.
+
+:::
+
+## Gestion des appareils
+
+Gérez les appareils depuis l’application de démo ou le portail web de démo.
+
+* **BioStar Air Demo App**
+
+* **Demo Web Portal**: [https://demo.airfobspace.com/login](https://demo.airfobspace.com/login)
+
+## Démo vs production {/* #demo-vs-production */}
+
+* Un site **Demo** pour les tests est créé via le [Developer Portal](https://developers.biostarair.com/login).
+
+* Un site **Production** est créé via le [Partner Portal](https://partner.biostarair.com/) et nécessite un ID de site, l’adresse e-mail de l’utilisateur et un mot de passe. Seuls les revendeurs autorisés ou les filiales Suprema peuvent créer un site de production.
+
+:::info
+
+* Les ID utilisateur et les ID de compte sont différents. Ne les confondez pas.
+
+* Si vous gérez plusieurs sites, stockez les mots de passe de manière sécurisée.
+
+* Utilisez toujours le dernier jeton Bearer.
+
+* Un jeton Bearer copié depuis le navigateur peut être réutilisé dans Postman.
+
+:::
+
+## Besoin d’aide ? {/* #need-help */}
+
+Ouvrez un ticket dans le portail d’assistance technique Suprema. [https://support.supremainc.com](https://support.supremainc.com)

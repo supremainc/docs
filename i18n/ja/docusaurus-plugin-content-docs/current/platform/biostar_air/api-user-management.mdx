@@ -1,15 +1,16 @@
 ---
 id: api-user-management
 title: ユーザー管理APIの使い方
-description: BioStar Air APIを使ってユーザーを作成・更新・停止する方法、推奨される連携範囲、ならびにPythonのサンプルコードを紹介します。
-keywords:
-  - ユーザー管理
-  - API
-  - BioStar Air
-  - Pythonのサンプル
+description: BioStar Air APIを通じてユーザーを作成・更新・停止する方法、推奨される連携範囲、およびAPIキー認証を使用するPythonのサンプルコードを紹介します。
 ---
 
-認証トークンを取得したら、APIを使ってユーザーのライフサイクルを管理できます。 ユーザーの取得、作成、更新、停止などのエンドポイントを使用して、BioStar Airサイトのユーザーを自動化して管理できます。
+アクセストークンを取得した後は、APIを通じてユーザーライフサイクルを管理できます。ユーザーの取得、作成、更新、停止などのエンドポイントを使用して、BioStar Airサイトのユーザーを自動化して管理できます。
+
+:::info
+
+アクセストークンを取得する方法は<DocLink docId='platform/biostar_air/api-authentication' />を参照してください。人の介入なしで実行される連携には、APIキー認証を推奨します。
+
+:::
 
 ## 推奨されるAPI統合範囲 {/* #recommended-integration-scope */}
 
@@ -31,7 +32,7 @@ API統合は可能な限り以下の範囲に限定する。
 
 ## ユーザー管理API呼び出し {/* #user-management-api-calls */}
 
-ログイン後、次のエンドポイントを使用してユーザーを管理する。
+アクセストークンを取得した後、次のエンドポイントを使用してユーザーを管理してください。
 
 * `getUsers`
 
@@ -41,77 +42,86 @@ API統合は可能な限り以下の範囲に限定する。
 
 * `suspendUsers`
 
-常にAuthorizationヘッダにBearerトークンを含める。
+常に`Authorization`ヘッダーにBearerトークンを含めてください。
 
 :::note
 
-ユーザーを有効化するには、少なくとも1つのクレデンシャルタイプを割り当てる必要がある。
+* ユーザーを有効化するには、少なくとも1つのクレデンシャルタイプを割り当てる必要がある。
 
-> 例: RFカード、mobile、LinkPass
+  > 例: RFカード、mobile、LinkPass
+
+* APIキーで取得したトークンは、APIキーに設定された権限範囲（ロール）で動作します。ユーザーを作成、更新、または一時停止するには、オペレーター以上のロールが付与されたAPIキーを使用してください。
 
 :::
 
 ## アプリケーション例 {/* #sample-application */}
 
-以下は、APIを介してCSVファイルをアップロードし、ユーザーを一括で停止できるPythonアプリのサンプルコードです。
+以下は、APIキーでアクセストークンを取得した後、CSVファイル内のユーザーを一括で停止するPythonアプリのサンプルコードです。
+
+**事前準備**
+
+1. サイト管理者にAPIキーを発行してもらってください。詳しくは、<DocLink docId='platform/biostar_air/site-api-credentials' />を参照してください。
+
+2. APIアクセスキーとシークレットキーを環境変数として設定してください。デフォルトのAPIホスト（`https://sp-api.airfob.com/v1`）ではないホストを使用する場合は、`BSA_API_HOST`も設定してください。
+
+   ```bash
+   export BSA_CLIENT_ID="bsa_ac_…"
+   export BSA_CLIENT_SECRET="…"
+   # export BSA_API_HOST="https://sp-e-api.airfob.com/v1"
+   ```
+
+3. 停止するユーザーのメールアドレスが`email`列に入っているCSVファイルを用意してください。
+
+:::caution
+
+トークンの発行とAPI呼び出しには、同じリージョンのホストを使用してください。あるリージョン（グローバルまたはEU）で発行されたトークンは、別のリージョンのAPIでは拒否されます。
+
+:::
 
 ```python title='Python'
-import requests
 import csv
-import getpass
+import os
+import time
 from pathlib import Path
 
-def select_server():
-    servers = {
-        "1": ("Demo", "https://demo-afs-api.airfob.com/v1"),
-        "2": ("Global", "https://a-afs-api.airfob.com/v1"),
-        "3": ("EU", "https://e-afs-api.airfob.com/v1")
-    }
+import requests
 
-    print("Please select a server:")
-    for key, (name, _) in servers.items():
-        print(f"{key}: {name}")
+API_HOST = os.environ.get("BSA_API_HOST", "https://sp-api.airfob.com/v1")
+CLIENT_ID = os.environ["BSA_CLIENT_ID"]          # API Access Key
+CLIENT_SECRET = os.environ["BSA_CLIENT_SECRET"]  # Secret Key
 
-    choice = input("Enter server number: ").strip()
-    return servers.get(choice, (None, None))[1]
+_token = None
+_expires_at = 0
 
-def login(base_url, username, password):
-    url = f"{base_url}/login"
-    payload = {"username": username, "password": password}
-    response = requests.post(url, json=payload)
+
+def get_access_token():
+    """Return the cached token, or request a new one 60 seconds before it expires."""
+    global _token, _expires_at
+    if _token and time.time() < _expires_at - 60:
+        return _token
+
+    response = requests.post(
+        f"{API_HOST}/oauth/token",
+        json={"client_id": CLIENT_ID, "client_secret": CLIENT_SECRET},
+        timeout=10,
+    )
     response.raise_for_status()
     data = response.json()
-    token = data.get("access_token")
-    if not token:
-        raise ValueError("Login succeeded but no access_token returned.")
-    print("✅ Login successful.")
-    return token
 
-def login_to_account(base_url, token, account_id):
-    url = f"{base_url}/login/{account_id}"
-    headers = {"Authorization": f"Bearer {token}"}
-    response = requests.post(url, headers=headers)
-    response.raise_for_status()
-    new_token = response.json().get("access_token")
-    if new_token:
-        print(f"✅ Switched to account ID: {account_id}")
-        return new_token
-    return token
+    _token = data["access_token"]
+    _expires_at = time.time() + data["expires_in"]
+    print(f"✅ Access token issued (role: {data.get('role')}).")
+    return _token
 
-def get_accounts(base_url, token):
-    url = f"{base_url}/accounts/self"
-    headers = {"Authorization": f"Bearer {token}"}
-    response = requests.get(url, headers=headers)
-    response.raise_for_status()
-    accounts = response.json().get("accounts", [])
-    return [{"id": acc["id"], "name": acc["site"]["name"]} for acc in accounts]
 
-def suspend_users_from_csv(base_url, csv_path, token):
+def auth_headers():
+    return {"Authorization": f"Bearer {get_access_token()}"}
+
+
+def suspend_users_from_csv(csv_path):
     if not Path(csv_path).exists():
         print(f"❌ File not found: {csv_path}")
         return
-
-    headers = {"Authorization": f"Bearer {token}"}
 
     with open(csv_path, newline='', encoding='utf-8-sig') as f:
         reader = csv.DictReader(f)
@@ -129,9 +139,12 @@ def suspend_users_from_csv(base_url, csv_path, token):
                 continue
 
             # Search user
-            search_url = f"{base_url}/users/search"
-            payload = {"filters": [{"field": "email", "equals": email}]}
-            search_resp = requests.post(search_url, headers=headers, json=payload)
+            search_resp = requests.post(
+                f"{API_HOST}/users/search",
+                headers=auth_headers(),
+                json={"filters": [{"field": "email", "equals": email}]},
+                timeout=10,
+            )
             if search_resp.status_code != 200:
                 print(f"❌ Failed to search user {email}: {search_resp.text}")
                 continue
@@ -144,42 +157,33 @@ def suspend_users_from_csv(base_url, csv_path, token):
             user_id = users[0]["id"]
 
             # Suspend user
-            suspend_url = f"{base_url}/users/suspend"
-            suspend_payload = {
-                "ids": [user_id],
-                "certify_by": "none",
-                "use_site_template": True
-            }
-            suspend_resp = requests.post(suspend_url, headers=headers, json=suspend_payload)
+            suspend_resp = requests.post(
+                f"{API_HOST}/users/suspend",
+                headers=auth_headers(),
+                json={
+                    "ids": [user_id],
+                    "certify_by": "none",
+                    "use_site_template": True,
+                },
+                timeout=10,
+            )
             if suspend_resp.status_code == 200:
                 print(f"✅ Suspended user: {email}")
             else:
                 print(f"❌ Failed to suspend user {email}: {suspend_resp.text}")
 
+
 def main():
-    base_url = select_server()
-    if not base_url:
-        print("❌ Invalid selection. Exiting.")
-        return
-
-    print("\n🔑 BioStar Air Login")
-    username = input("Email: ")
-    password = getpass.getpass("Password: ")
-
-    token = login(base_url, username, password)
-    accounts = get_accounts(base_url, token)
-
-    print("\n🌐 Available Sites:")
-    for i, acc in enumerate(accounts):
-        print(f"{i}: {acc['name']} (ID: {acc['id']})")
-
-    selected = int(input("\nSelect site number to log into: "))
-    account_id = accounts[selected]["id"]
-    token = login_to_account(base_url, token, account_id)
-
     csv_path = input("Enter path to CSV file with user emails: ").strip()
-    suspend_users_from_csv(base_url, csv_path, token)
+    suspend_users_from_csv(csv_path)
+
 
 if __name__ == "__main__":
     main()
 ```
+
+:::tip
+
+管理者アカウントのログイン（`login`）で実装した既存の連携をAPIキー認証に切り替える方法は、<DocLink docId='platform/biostar_air/api-authentication#migrate-from-login' />を参照してください。
+
+:::

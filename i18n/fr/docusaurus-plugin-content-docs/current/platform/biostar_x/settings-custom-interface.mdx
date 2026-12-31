@@ -1,0 +1,134 @@
+---
+id: settings-custom-interface
+title: Utiliser les Quick Actions
+description: Ajoutez les actions rapides que vous avez configurées à l’écran principal.
+keywords:
+  - Action rapide
+  - Interface personnalisée
+---
+
+**Quick Action** est une fonctionnalité qui automatise les procédures de contrôle complexes en cas d’urgence. Exécutez instantanément les actions de plusieurs appareils prédéfinis à l’aide d’un seul bouton afin de réagir rapidement.
+
+Après avoir ajouté un bouton d’action rapide dans le menu <Cmd sid='setting.menu.customInterface.root' />, cliquez dessus sur l’écran principal de **BioStar X** pour contrôler plusieurs portes en même temps.
+
+:::info
+
+Pour ajouter <Cmd sid='setting.menu.customInterface.root' /> à utiliser comme action rapide, voir <DocLink docId='platform/biostar_x/settings-triger-and-action' />.
+
+:::
+
+## Ajouter un bouton d’action rapide
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid="setting.menu.customInterface.root" />.
+
+   <Image src='/img/biostarx-settings-custom-interface.png' />
+
+3. Dans la section <Cmd sid="common.quickActionLayout" product='2' />, cliquez sur <Cmd sid="button.plusAdd" product='2' />.
+
+4. Lorsque la fenêtre <Cmd sid='settings.customInterface.quickAction.add' product='2' /> s’affiche, saisissez et configurez chaque champ.
+
+   <Image src='/img/settings-custom-interface-add-quick-action.png' className='none' />
+
+   * <Cmd sid="settings.customInterface.quickAction.operatorLevel" product='2' /> : sélectionnez le <Cmd sid="settings.customInterface.quickAction.operatorLevel" product='2' /> pouvant exécuter l’action rapide à ajouter. La sélection multiple est prise en charge.
+
+   * <Cmd sid="settings.customInterface.quickAction.triggerAction" product='2' /> : sélectionnez l’<Cmd sid="settings.customInterface.quickAction.triggerAction" product='2' /> à exécuter. La sélection multiple est prise en charge.
+
+   * <Cmd sid="settings.customInterface.quickAction.confirmBeforeRun" product='2' />: L’activation de cette option affiche une fenêtre contextuelle de confirmation lorsque vous appuyez sur le bouton <Cmd sid="common.quickAction" product='2' /> pour vous demander si vous souhaitez l’exécuter.
+
+5. Pour enregistrer les paramètres, cliquez sur <Cmd sid="button.apply" product='2' />.
+
+6. Cliquez sur <Cmd sid="button.apply" product='2' /> dans le coin inférieur droit de l’écran. 
+
+Le bouton <Cmd sid="common.quickAction" product='2' /> ajouté apparaît dans la zone d’en-tête en haut à droite de l’écran **BioStar X**. Cliquez sur le bouton <Cmd sid="common.quickAction" product='2' /> que vous avez créé pour vérifier qu’il fonctionne comme défini dans <Cmd sid='setting.menu.customInterface.root' />.
+
+<Image src='/img/settings-custom-interface-main-quick-action.png' className='none' />
+
+:::info
+
+* La zone d’en-tête en haut de l’écran peut contenir jusqu’à quatre boutons <Cmd sid="common.quickAction" product='2' />. Ils restent épinglés afin d’être disponibles sur chaque page.
+
+* Les boutons <Cmd sid="common.quickAction" product='2' /> disponibles peuvent varier selon le <Cmd sid="user.bioStarOperator" product='2' /> défini pour l’utilisateur.
+
+:::
+
+## Modifier un bouton d’action rapide
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid="setting.menu.customInterface.root" />.
+
+3. Cliquez sur <IcEditUL /> à droite du bouton d’action rapide que vous souhaitez modifier.
+
+   <Image src='/img/settings-custom-interface-quick-action-layout.png' />
+
+4. Lorsque la fenêtre contextuelle de modification s’affiche, modifiez l’élément souhaité, puis cliquez sur <Cmd sid="button.apply" product='2' />.
+
+5. Pour enregistrer les modifications, cliquez sur <Cmd sid="button.apply" product='2' /> dans le coin inférieur droit de l’écran.
+
+## Modifier l’ordre des actions rapides
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid="setting.menu.customInterface.root" />.
+
+3. Dans la liste des actions rapides, cliquez sur la colonne la plus à gauche de l’entrée à déplacer et maintenez le clic, puis faites-la glisser vers la nouvelle position.
+
+   <Image src='/img/settings-custom-interface-quick-action-change-order.png' />
+
+4. Pour enregistrer le nouvel ordre, cliquez sur <Cmd sid="button.apply" product='2' /> dans le coin inférieur droit de l’écran.
+
+La liste des actions rapides dans le coin supérieur droit de l’écran affiche l’ordre mis à jour.
+
+<Image src='/img/settings-custom-interface-quick-action-change-order-result.png' />
+
+## Épingler des boutons à l’en-tête
+
+Placez dans la zone d’en-tête les actions rapides que vous devez exécuter au plus vite.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid="setting.menu.customInterface.root" />.
+
+3. Pour placer une action rapide dans la zone d’en-tête, cliquez sur <Cmd sid='settings.customInterface.quickAction.pinOnHeader' product='2' />(<IcPin />).
+
+   <Image src='/img/settings-custom-interface-quick-action-pin-header.png' />
+
+   :::note
+
+   Cliquez sur la colonne la plus à gauche et maintenez le clic, puis faites-la glisser vers une nouvelle position pour modifier l’ordre, ou désactivez <Cmd sid='settings.customInterface.quickAction.pinOnHeader' product='2' />.
+
+   :::
+
+4. Après avoir sélectionné toutes les entrées à épingler dans la zone d’en-tête, cliquez sur <Cmd sid="button.apply" product='2' /> dans le coin inférieur droit de l’écran.
+
+Les actions rapides épinglées apparaissent à gauche du bouton <Cmd sid='shell.header.action' /> dans le coin supérieur droit de l’écran.
+
+<Image src='/img/settings-custom-interface-quick-action-pin-header-result.png' />
+
+:::info
+
+* Vous pouvez épingler jusqu’à quatre actions rapides dans la zone d’en-tête. Lorsque quatre actions rapides sont déjà épinglées, vous ne pouvez pas en épingler d’autres. Désépinglez une autre entrée, puis réessayez.
+
+* Lorsque la fenêtre du navigateur se rétrécit, les boutons d’en-tête disparaissent et les actions rapides épinglées apparaissent avec l’icône d’épingle (<IcPin fill='#d8403a' />) dans la liste déroulante du bouton <Cmd sid='shell.header.action' />.
+
+* Si toutes les actions rapides ajoutées sont épinglées dans la zone d’en-tête, le bouton <Cmd sid='shell.header.action' /> n’apparaît pas. Si vous désépinglez certaines entrées, le bouton réapparaît.
+
+:::
+
+## Supprimer un bouton d’action rapide
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid="setting.menu.customInterface.root" />.
+
+3. Cliquez sur <IcTrash2 /> à droite du bouton d’action rapide pour le supprimer.
+
+   <Image src='/img/settings-custom-interface-quick-action-layout.png' />
+
+4. Lorsque la fenêtre contextuelle de confirmation de suppression apparaît, cliquez sur <Cmd sid="button.yes" product='2' />.
+
+   <Image src='/img/settings-custom-interface-confirm.png' className='none' />
+
+5. Pour prendre en compte les éléments supprimés, cliquez sur <Cmd sid="button.apply" product='2' /> dans le coin inférieur droit de l’écran.

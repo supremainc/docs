@@ -1,0 +1,77 @@
+---
+id: security-principle
+title: Principes fondamentaux du contrôle d’accès sécurisé
+description: Un aperçu des concepts de sécurité fondamentaux qui guident le processus de renforcement.
+---
+
+Le renforcement de la sécurité d’un système de contrôle d’accès ne se limite pas à des paramètres techniques. Il s’agit d’appliquer des principes éprouvés de manière cohérente aux personnes, aux processus et à la technologie. BioStar X prend en charge ces principes dès la conception, mais les administrateurs doivent les configurer et les appliquer correctement.
+
+## Principe du moindre privilège (PoLP)
+
+Les utilisateurs et les services ne doivent se voir accorder **que les autorisations nécessaires** à l’exécution de leurs tâches. Ni plus, ni moins.
+
+* Les comptes administrateur doivent être réservés à la configuration et aux modifications du système, et non aux opérations quotidiennes.
+
+* Les opérateurs doivent gérer les portes, les utilisateurs et les événements, mais pas les politiques de sécurité.
+
+* Les auditeurs doivent disposer d’une visibilité complète en lecture seule, sans possibilité de modifier les données.
+
+:::info
+
+La limitation des privilèges réduit l’impact d’une compromission de compte. Un compte opérateur détourné par un attaquant ne peut pas modifier les clés de chiffrement ni désactiver les journaux.
+
+:::
+
+## Séparation des tâches
+
+Les responsabilités critiques doivent être **réparties entre plusieurs rôles**. Aucune personne ne doit disposer d’un contrôle total sur le système sans supervision.
+
+Par exemple :
+
+* Un administrateur gère la configuration du système, tandis qu’un autre opérateur traite les demandes d’accès quotidiennes.
+
+* Les auditeurs vérifient les modifications et surveillent les journaux de manière indépendante.
+
+:::info
+
+Permet de prévenir les abus internes et d’assurer des **freins et contrepoids**. Même si un compte est compromis, l’attaquant ne peut pas contrôler l’ensemble du système.
+
+:::
+
+## Défense en profondeur
+
+Aucune mesure de sécurité n’est parfaite. À la place, des couches de contrôles de sécurité doivent être mises en place afin que, si l’une échoue, les autres continuent de protéger le système.
+
+* **Couche réseau** : pare-feu, segmentation VLAN
+
+* **Couche système** : base de référence sécurisée du système d’exploitation, correctifs, antivirus
+
+* **Couche applicative** : mots de passe robustes, MFA, chiffrement
+
+* **Couche de supervision** : journaux, SIEM, alertes
+
+:::info
+
+Les attaquants recherchent souvent le maillon faible. La défense en profondeur garantit qu’il n’existe pas de point de défaillance unique.
+
+:::
+
+## Concepts de l’architecture Zero Trust
+
+Supposez qu’aucun appareil, utilisateur ou réseau ne peut être considéré comme fiable par défaut. Ce principe est connu sous le nom de « **ne jamais faire confiance, toujours vérifier** ».
+
+* Chaque connexion doit nécessiter une authentification (MFA lorsque cela est possible).
+
+* La communication appareil-serveur doit toujours être chiffrée.
+
+* Le trafic interne doit être segmenté et surveillé comme s’il était externe.
+
+:::info
+
+Les menaces modernes proviennent souvent de l’intérieur du réseau (ordinateurs portables compromis, hameçonnage, insiders malveillants). Le Zero Trust réduit la dépendance aux « périmètres de confiance » et impose une vérification continue.
+
+:::
+
+---
+
+Ces quatre principes constituent le **fondement du guide de durcissement**. Chaque recommandation de configuration dans les chapitres suivants — des paramètres de port à l’intégration à l’annuaire — est une application pratique du **principe du moindre privilège (PoLP)**, de la **séparation des tâches**, de la **défense en profondeur** et du **Zero Trust**.

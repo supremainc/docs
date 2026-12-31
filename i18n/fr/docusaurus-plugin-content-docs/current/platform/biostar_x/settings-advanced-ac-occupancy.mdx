@@ -1,0 +1,196 @@
+---
+id: settings-advanced-ac-occupancy
+title: Limite d'occupation
+description: Découvrez comment configurer des paramètres de limite d’occupation. Limitez le nombre maximal de personnes pouvant entrer dans un lieu et surveillez le statut d’occupation.
+keywords:
+  - Contrôle d’accès avancé
+  - Limite d'occupation
+---
+
+La limite d’occupation est une fonctionnalité clé de contrôle d’accès permettant de garantir la sécurité et l’efficacité des espaces. Grâce à cette fonctionnalité, définissez le nombre maximal de personnes pouvant entrer simultanément dans chaque emplacement afin d’éviter la surpopulation et de gérer les espaces de manière structurée.
+
+Les principales applications du paramètre de limite d’occupation sont les suivantes.
+
+* **Gestion de la sécurité** : prévention des incidents de sécurité en limitant le nombre maximal d’occupants conformément aux réglementations de sécurité incendie ou aux limites de capacité du bâtiment
+
+* **Efficacité de l’espace** : optimisation de l’environnement de travail en maintenant une occupation appropriée des salles de réunion, laboratoires et espaces de travail
+
+* **Réponse aux maladies infectieuses** : gestion du personnel dans des situations nécessitant la distanciation sociale ou des restrictions de densité de la foule
+
+* **Surveillance en temps réel** : vérifiez en temps réel l’occupation actuelle ainsi que l’état des entrées/sorties pour chaque emplacement
+
+* **Alertes automatiques** : notifications immédiates aux administrateurs lorsque la limite d’occupation définie est atteinte, permettant une réaction rapide
+
+Grâce à ces fonctionnalités, vous pouvez établir des politiques d’occupation personnalisées pour chaque espace et garantir une exploitation des installations sûre et efficace.
+
+:::info
+
+* Vous pouvez ajouter jusqu’à 100 paramètres de limite d’occupation.
+
+* Les appareils et versions de firmware pris en charge pour les paramètres de limite d’occupation sont les suivants.
+
+  * Firmware FaceStation F2 v1.1.0 ou version ultérieure
+
+  * Firmware FaceStation 2 v1.5.0 ou version ultérieure
+
+:::
+
+## Enregistrer une limite d’occupation {/* #addOccupancyZone */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.advancedAc.root' />.
+
+3. Cliquez sur <Cmd sid='button.func.addZone' product='2' />.
+
+4. Sélectionnez <Cmd sid='zone.occupancy.title' product='2' /> puis cliquez sur <Cmd sid='button.apply' product='2' />.
+
+5. Dans la section <Cmd sid='common.information' product='2' />, saisissez le nom du paramètre de limite d’occupation à ajouter.
+
+   <Image src='/img/biostarx-settings-adv-ac-add-occupancy.png' />
+
+6. Dans la section <Cmd sid='common.configuration' product='2' />, définissez les détails du paramètre de limite d’occupation. Pour plus d’informations, voir <DocLink inner='#setting' />.
+
+7. Dans la section <Cmd sid='zone.occupancy.countByPass' product='2' />, sélectionnez les groupes d’accès pouvant contourner le paramètre de limite d’occupation. Pour plus d’informations, consultez <DocLink inner='#countByPass' />.
+
+8. Une fois tous les paramètres configurés, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+:::info
+
+Dans <Cmd sid='common.name' product='2' />, saisissez jusqu’à 48 caractères et utilisez un nom différent de celui des autres paramètres.
+
+:::
+
+## Options de configuration {/* #setting */}
+
+Les détails du paramètre de limite d’occupation sont les suivants.
+
+* <Cmd sid='zone.globalZone' product='2' /> : Affiche la portée. Les paramètres de limite d’occupation ne prennent en charge que le mode <Cmd sid='zone.globalZone.global' product='2' /> et peuvent être appliqués à tous les appareils enregistrés dans **BioStar X**.
+
+* <Cmd sid='common.activate' product='2' /> : activez pour activer le paramètre, ou désactivez pour le désactiver temporairement.
+
+* <Cmd sid='zone.entryDevices' product='2' /> : Sélectionnez les appareils à utiliser pour l’entrée. Sélectionnez dans la liste des appareils enregistrés.
+
+* <Cmd sid='zone.exitDevices' product='2' /> : Sélectionnez les appareils à utiliser pour la sortie. Sélectionnez dans la liste des appareils enregistrés.
+
+* <Cmd sid='zone.occupancy.limit' product='2' /> : saisissez le nombre maximal de personnes autorisées à entrer. Lorsque le nombre de personnes à l’intérieur atteint la limite définie, l’entrée est restreinte. Saisissez un nombre compris entre 0 et 10 000, et définissez-le sur 0 pour autoriser l’accès sans limite d’occupation.
+
+* <Cmd sid='zone.occupancy.autoCountReset' product='2' /> : définissez l’heure à laquelle initialiser automatiquement le décompte d’occupation enregistré. Chaque jour à l’heure définie, le système initialise le décompte d’occupation et le décompte de contournement.
+
+* <Cmd sid='zone.occupancy.list.almostFull' product='2' /> : envoie à l’avance une alerte à l’administrateur ou enregistre un événement dans le journal des événements avant que le décompte d’occupation n’atteigne la limite configurée. Lorsque les pré-alertes d’occupation sont activées, le champ de saisie <Cmd sid='zone.occupancy.1stLevel' product='2' /> est activé. Pour définir <Cmd sid='zone.occupancy.2stLevel' product='2' />, cliquez sur <IcAdd className='border radius' />.
+
+* <Cmd sid='zone.occupancy.networkFailureAction' product='2' /> : définit s’il faut autoriser les utilisateurs à entrer et à sortir lorsqu’une erreur réseau se produit sur l’appareil configuré. Lorsque l’option est définie pour autoriser l’entrée et la sortie, la restriction d’entrée s’arrête si l’appareil perd la connexion réseau, et les utilisateurs peuvent entrer même lorsque le décompte d’occupation dépasse la limite.
+
+:::info
+
+* Le même appareil ne peut pas être défini à la fois pour <Cmd sid='zone.entryDevices' product='2' /> et <Cmd sid='zone.exitDevices' product='2' />.
+
+* Sélectionnez jusqu’à 128 appareils pour <Cmd sid='zone.entryDevices' product='2' /> et <Cmd sid='zone.exitDevices' product='2' />.
+
+* Un appareil configuré avec <Cmd sid='door.dualAuthentication' product='2' /> sur une porte ne peut pas être attribué à <Cmd sid='zone.entryDevices' product='2' /> ou <Cmd sid='zone.exitDevices' product='2' />.
+
+* Définissez l’heure de l’option <Cmd sid='zone.occupancy.autoCountReset' product='2' /> en tenant compte du fuseau horaire standard du lieu concerné. Par exemple, si vous définissez l’heure de réinitialisation automatique de l’occupation à 00:00 sur un serveur **BioStar X** dans une région UTC+1:00, l’occupation est automatiquement réinitialisée à 01:00 sur un client **BioStar X** dans une région UTC+2:00.
+
+* Configurez jusqu’à deux valeurs <Cmd sid='zone.occupancy.list.almostFull' product='2' />, puis saisissez uniquement des nombres inférieurs à la valeur limite configurée. <Cmd sid='zone.occupancy.1stLevel' product='2' /> et <Cmd sid='zone.occupancy.2stLevel' product='2' /> ne peuvent pas être définis sur la même valeur.
+
+* Pour plus d’informations sur l’enregistrement des appareils, consultez les documents suivants.
+
+  * <DocLink docId='platform/biostar_x/settings-adding-devices' />
+
+  * <DocLink docId='platform/biostar_x/settings-adding-wiegand' />
+
+  * <DocLink docId='platform/biostar_x/settings-adding-slave-device' />
+
+:::
+
+## Configurer des utilisateurs de dérogation {/* #countByPass */}
+
+Sélectionnez les groupes d’accès pouvant contourner le paramétrage de limite d’occupation. Les utilisateurs appartenant à un groupe de dérogation peuvent entrer et sortir indépendamment du nombre d’occupants, et ne sont pas inclus dans le comptage d’occupation. Vérifiez les utilisateurs de dérogation actuellement présents dans la colonne **Bypass Count** de la liste des paramètres de limite d’occupation.
+
+:::info
+
+* Lorsqu’une caméra thermique est connectée à l’appareil et que <Cmd sid='device.thermal.mode' product='2' /> est défini sur <Cmd sid='device.thermal.authTemperatureOnlyMode' product='2' />, le paramètre de dérogation ne fonctionne pas, même si vous définissez des utilisateurs de dérogation.
+
+* Configurez jusqu’à 16 groupes <Cmd sid='zone.occupancy.bypassGroup' product='2' />.
+
+:::
+
+## Vérifier l’état de la liste {/* #occupancyZoneList */}
+
+Affichez la liste des paramètres de limite d’occupation. Vérifiez l’état de chaque paramètre et le nombre d’occupants, puis modifiez les paramètres si nécessaire.
+
+* <Cmd sid='zone.occupancy.list.name' product='2' />: Affiche le nom.
+
+* <Cmd sid='zone.occupancy.list.status' product='2' />: Affiche l’état.
+
+  * <Cmd sid='zone.occupancy.list.normal' product='2' />: Indique que le nombre d’utilisateurs présents est inférieur au nombre défini dans <Cmd sid='common.limit' product='2' />, <Cmd sid='zone.occupancy.almostFull' product='2' /> (<Cmd sid='zone.occupancy.1stLevel' product='2' />, <Cmd sid='zone.occupancy.2stLevel' product='2' />). Les utilisateurs peuvent entrer dans ce lieu.
+
+  * <Cmd sid='zone.occupancy.almostFull' product='2' /> : indique que le nombre d’utilisateurs présents a atteint la valeur définie dans <Cmd sid='zone.occupancy.1stLevel' product='2' /> ou <Cmd sid='zone.occupancy.2stLevel' product='2' />.
+
+  * <Cmd sid='zone.occupancy.list.full' product='2' /> : indique que le nombre d’utilisateurs présents a atteint la limite définie. Toute entrée supplémentaire est restreinte.
+
+* <Cmd sid='zone.occupancy.list.countLimit' product='2' />: Affiche le nombre d’occupants actuel par rapport à la capacité. Dans des situations particulières, telles que des erreurs réseau, le nombre d’occupants peut ne pas correspondre au nombre réel d’utilisateurs présents. Dans ce cas, l’administrateur peut cliquer sur <IcAdd className='border radius' /> ou <IcMinus className='border radius' />, ou cliquer sur le nombre d’occupants pour le modifier directement.
+
+* <Cmd sid='zone.occupancy.countByPass' product='2' />: Affiche le nombre d’utilisateurs de dérogation actuellement à l’intérieur.
+
+* <Cmd sid='zone.occupancy.list.deviceStatus' product='2' />: Affiche l’état des appareils configurés.
+
+  * <Cmd sid='zone.occupancy.list.normal' product='2' />: Le réseau de tous les appareils configurés fonctionne normalement.
+
+  * <Cmd sid='zone.occupancy.networkFailure' product='2' />: Indique qu’une erreur réseau s’est produite sur un ou plusieurs appareils.
+
+* <Cmd sid='zone.occupancy.list.fullscreen' product='2' />: Affiche l’état actuel des paramètres de limite d’occupation en mode plein écran.
+
+:::info
+
+Lorsque <Cmd sid='zone.occupancy.limit' product='2' /> est défini, le nombre d’occupants maximal que vous pouvez saisir est de 50 000. Si <Cmd sid='zone.occupancy.limit' product='2' /> n’est pas défini, le nombre maximal que vous pouvez saisir est de 999 999. Vous ne pouvez pas saisir de valeurs supérieures au maximum, et toute occupation au-delà n’est pas enregistrée dans la base de données.
+
+:::
+
+## Réinitialiser le compteur d’occupation {/* #resetOccupancy */}
+
+Vous pouvez réinitialiser le compteur d’occupation et le compteur de contournement. Si vous réinitialisez le compteur d’occupation, toutes les informations d’entrée et de sortie des utilisateurs sont supprimées, et le compteur peut être inexact selon l’état de la connexion réseau.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.advancedAc.root' />.
+
+3. Cliquez sur <Cmd sid='zone.occupancy.title' product='2' /> dans la liste.
+
+4. Cochez la case du paramètre à réinitialiser dans la liste des paramètres de limite d’occupation.
+
+5. Cliquez sur <Cmd sid='zone.occupancy.list.reset' product='2' /> dans l’angle supérieur droit de l’écran.
+
+6. Lorsqu’un message de confirmation s’affiche, cliquez sur <Cmd sid='button.apply' product='2' />.
+
+## Activer ou désactiver {/* #activateDeactivateOccupancyZone */}
+
+Vous pouvez activer un paramètre de limite d’occupation désactivé ou désactiver un paramètre activé. Lorsque vous désactivez le paramètre, <Cmd sid='zone.occupancy.fullscreen.currentOccupancy' product='2' /> et <Cmd sid='zone.occupancy.list.countBypass' product='2' /> sont réinitialisés.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.advancedAc.root' />.
+
+3. Cliquez sur <Cmd sid='zone.occupancy.title' product='2' /> dans la liste.
+
+4. Cochez la case de l’entrée à activer ou à désactiver dans la liste des paramètres de limite d’occupation.
+
+5. Cliquez sur <Cmd sid='zone.occupancy.list.activate' product='2' /> ou <Cmd sid='zone.occupancy.list.deactivate' product='2' /> dans l’angle supérieur droit de l’écran.
+
+## Supprimer {/* #deleteOccupancyZone */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.advancedAc.root' />.
+
+3. Cliquez sur <Cmd sid='zone.occupancy.title' product='2' /> dans la liste.
+
+4. Cochez la case de l’entrée à supprimer dans la liste des paramètres de limite d’occupation.
+
+5. Cliquez sur <Cmd sid='zone.occupancy.list.deleteZone' product='2' /> dans l’angle supérieur droit de l’écran.
+
+6. Lorsqu’un message de confirmation s’affiche, cliquez sur <Cmd sid='button.apply' product='2' />.
+
+import ExploreListPages from '../../common/_explore-list-pages.mdx';
+
+<ExploreListPages />

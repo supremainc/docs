@@ -1,0 +1,35 @@
+# Admite la eliminación de registros de marcaciones de Tiempo y Asistencia después de un período determinado
+
+* **Versión afectada**: BioStar 2.8.17, BioStar 2.9.0 o versiones posteriores
+
+A diferencia de BioStar 2 AC, en el caso del servidor BioStar 2 TA, no existía una función para eliminar automáticamente los registros de asistencia antiguos. En el caso de los usuarios que han estado usando BioStar 2 durante mucho tiempo o que utilizan la función de Tiempo y Asistencia, y en sitios con muchos registros de Tiempo y Asistencia, los registros antiguos de Tiempo y Asistencia ocupaban capacidad del sistema.
+
+A partir de BioStar 2.8.17, Suprema ha mejorado la función para eliminar los registros de BioStar 2 TA cuando se excede el período especificado por el usuario, al igual que con las funciones existentes de BioStar 2 AC.
+
+## Alerta
+
+1. Cuando la función está activada, se eliminan TODOS los registros de Tiempo y Asistencia que hayan superado la fecha límite de almacenamiento, como se muestra a continuación:
+
+   * Registros de marcaciones sincronizados desde la BD de AC (registros autenticados por el dispositivo).
+
+   * Registros de marcaciones modificados manualmente por administradores, etc.
+
+   * Registros de licencias configurados manualmente por administradores, etc.
+
+2. Se recomienda ENCARECIDAMENTE hacer una copia de seguridad de la BD de BioStar 2 antes de usar esta función.
+
+   * Una vez aplicada, no se pueden restaurar los registros de asistencia y licencias que ya se hayan eliminado.
+
+   * Ej.) Si antes lo configuró en 30 días y luego lo cambió a 60 días, el registro de 30 días correspondiente a la diferencia entre ambas configuraciones no se almacena en la BD y no se puede restaurar.
+
+## Cómo usar la función
+
+1. Vaya a **BioStar 2** → <Cmd sid='setting.server.license.ta' product='2' /> → <Cmd sid='setting.setting' product='2' /> → <Cmd sid='tna.settings.punchlogs.optionTitle' product='2' />.
+
+   <Image src='/img/how-to/image1_2.8.17.png' width='400' alone />
+
+2. Active la función mediante el interruptor Active/Inactive en la parte inferior de la pantalla e ingrese la fecha de expiración para guardar los registros de tiempo y asistencia. 
+
+3. Haga clic en el ícono <Cmd sid='tna.settings.apply' product='2' /> a la derecha.
+
+   <Image src='/img/how-to/image2_2.8.17.png' width='1000' alone />

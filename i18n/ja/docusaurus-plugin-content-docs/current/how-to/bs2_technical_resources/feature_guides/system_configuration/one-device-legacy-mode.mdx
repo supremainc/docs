@@ -1,0 +1,59 @@
+# ワンデバイス（レガシー）モードの設定方法
+
+BioStar 2.5.0以下では、サードパーティデバイスをWiegandデバイスとして追加する際に、Wiegand入力信号を処理できます。つまり、サードパーティデバイスをSupremaリーダーと組み合わせた一つのデバイスとして扱うことはできません。
+
+例えば、認証モードが <Cmd sid='common.card' product='2' /> + <Cmd sid='device.info.fingerprint' product='2' /> の状態で、Supremaリーダーがサポートしていない特殊カードを使用する必要がある場合、サードパーティリーダーをWiegandとしてSupremaリーダーに接続できます。このとき、多くのお客様はカード認証イベントを、一つのデバイスで発生したものとして処理したいと考えています。
+
+BioStar 2.6.0から、新機能の**ワンデバイスモード**を導入しました。この機能では、デバイス設定でWiegand入力を設定し、サードパーティリーダーをマスターデバイスにWiegandリーダーとして追加していない状態でWiegand信号が発生すると、マスターデバイス（Supremaリーダー）がWiegand信号を受信します。
+
+<Image src='/img/how-to/biostar2_one_device_mode_1.png' className='none' width='1000' alone />
+
+## 設定方法は？
+
+ワンデバイスモードは追加作業なしで設定できます。 WiegandケーブルでサードパーティデバイスとSupremaリーダーを接続するだけでよいです。
+
+1. WiegandケーブルでサードパーティデバイスとSupremaリーダーを接続してください。このとき、SupremaリーダーのWiegand入力ポートに接続する必要があります。
+
+2. 接続モードを <Cmd sid='device.rs485.master' product='2' /> または **デバイスのデフォルト**に設定してください。
+
+   :::info
+
+   ワンデバイス（レガシー）モードは、Wiegand入力設定が構成されていれば、あらゆる種類のデバイスをサポートします。 <Cmd sid='device.rs485.slave' product='2' /> デバイスはワンデバイスモードをサポートしていません。マスターまたはデフォルト（単独）のみをサポートします。
+
+   :::
+
+3. <Cmd sid='device.info.formatType' product='2' />を <Cmd sid='common.wiegand' product='2' />に変更し、適切なWiegand形式を選択してください。そして <Cmd sid='device.cardFormat.wiegand' product='2' />を選択してください。
+
+   <Image src='/img/how-to/biostar2_one_device_mode_2.png' width='800' alone />
+
+4. 詳細設定で **Wiegand 入力/出力** を <Cmd sid='device.info.wiegandIn' product='2' />に設定した後、適切な <Cmd sid='device.card.wiegand.format' product='2' />を選択してください。
+
+   <Image src='/img/how-to/biostar2_one_device_mode_3.png' width='800' alone />
+
+5. この設定で <Cmd sid='common.card' product='2' /> + <Cmd sid='device.info.fingerprint' product='2' /> 認証をテストします。
+
+   1. Supremaリーダーの認証モードを <Cmd sid='common.card' product='2' /> + <Cmd sid='device.info.fingerprint' product='2' />に設定します。
+
+      <Image src='/img/how-to/biostar2_one_device_mode_4.png' width='700' alone />
+
+   2. サードパーティデバイスでカード認証に成功すると、Wiegand入力信号がSupremaリーダーに送信されます。その後、Supremaリーダーが指紋のスキャンを求めます。 Supremaリーダーで指紋スキャンに成功すると、<Cmd sid='common.card' product='2' /> + <Cmd sid='device.info.fingerprint' product='2' /> 認証が一つのデバイスで発生したかのように、以下のイベントが発生します。
+
+      <Image src='/img/how-to/biostar2_one_device_mode_5.png' width='1000' alone />
+
+### 対応デバイスおよびファームウェアバージョン:
+
+<Image src='/img/how-to/biostar2_one_device_mode_6.png' className='none' width='500' alone />
+
+:::note
+
+**本機能をサポートする新しいデバイス**:
+
+* FaceLite 2 V1.0.0 以上
+
+* XPass 2 V1.0.0 以上
+
+* FaceStation F2 V1.0.0 以上
+
+* X-Station 2 V1.0.0 以上
+
+:::

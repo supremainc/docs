@@ -1,0 +1,99 @@
+# USB 메모리로 BioStar 2와 슈프리마 리더 간에 사용자와 로그를 가져오고 내보내는 방법
+
+일반적으로 네트워크 연결이 어렵거나 리더를 단독으로 운영하는 현장에서는 근태 관리를 위해 USB 메모리로 사용자와 로그 정보를 가져오거나 내보낼 수 있습니다. 예를 들어 본사의 BioStar 2 서버에서 새 사용자를 등록할 수 있습니다. 그런 다음 사용자 데이터를 USB 메모리로 내보내고, USB 메모리에 저장된 사용자 정보를 본사와 떨어진 실제 현장에 있는 리더로 가져올 수 있습니다. 같은 방식으로 단독으로 운영하는 장치에서 로그를 내보낸 다음 BioStar 2 서버로 가져와 직원의 근태 보고서에 반영할 수도 있습니다.
+
+BioStar v2.6.2부터 다음 기능이 도입되었습니다.
+
+* BioStar 2에서 USB 메모리로 사용자 내보내기
+
+* USB 메모리에서 BioStar 2로 사용자 가져오기
+
+* USB 메모리에서 BioStar 2로 로그 가져오기
+
+:::info
+
+USB를 사용해 장치에서 BioStar 2 서버로 사용자나 로그를 가져오려면 <Cmd sid='setting.eventLogImport.UpdateLog.dropdown.All' product='2' /> 옵션을 사용하지 말고 장치에서 사용자 정보와 로그 정보를 각각 내보내야 합니다. 
+
+:::
+
+## BioStar 2에서 USB 메모리로 사용자 내보내기
+
+1. BioStar 2에서 사용자 탭으로 이동하세요.
+
+1. 내보낼 사용자를 선택하세요.
+
+1. 오른쪽에 있는 <IcMoreW/> 버튼을 클릭하세요.
+
+1. <Cmd sid='menu.dataExport' product='2' />를 클릭하면 사용자 파일을 USB 메모리나 PC의 지정된 경로에 저장할 수 있습니다.
+
+   <Image src='/img/how-to/usb_2.png' width='1000' alone />
+
+1. 그러면 사용자 파일을 확인할 수 있습니다.
+
+   <Image src='/img/how-to/usb_3.png' width='600' alone />
+
+1. 이때 BioStar 2 서버에서 다음 정보가 전송됩니다.
+
+   * 프로필 사진
+
+   * 사용자 ID
+
+   * 사용자 이름
+
+   * 사용자 그룹
+
+   * 기간
+
+   * 출입 그룹
+
+   * PIN
+
+   * 개인 인증 모드(장치 인증 모드 포함)
+
+   * 크리덴셜(얼굴, 지문, 카드)
+
+   * 1:1 보안 수준
+
+1. BioStar 2 서버에서 내보낸 사용자 데이터는 USB 메모리를 통해 슈프리마 리더로 가져올 수 있습니다.
+
+:::caution
+
+사용자를 장치로 가져오면 장치에 있는 모든 사용자가 삭제되고 서버에서 내보낸 사용자로 덮어씁니다. 
+
+:::
+
+## USB 메모리에서 BioStar 2로 사용자 가져오기
+
+1. BioStar 2에서 사용자 탭으로 이동하세요.
+
+1. 가져올 사용자를 선택하세요.
+
+1. 오른쪽에 있는 <IcMoreW/> 버튼을 클릭하세요.
+
+1. <Cmd sid='menu.dataImport' product='2' />를 클릭하면 USB 메모리나 PC의 지정된 경로에 저장된 파일을 불러올 수 있습니다.
+
+   <Image src='/img/how-to/usb_4.png' width='1000' alone />
+
+1. USB 메모리에 저장된 사용자 정보 파일을 선택할 수 있습니다.
+
+## USB 메모리에서 BioStar 2로 로그 가져오기
+
+1. BioStar 2에서 모니터링 탭으로 이동하세요.
+
+1. 이벤트 로그 섹션으로 이동하세요.
+
+1. 오른쪽에 있는 <IcMoreW/> 버튼을 클릭하세요.
+
+1. <Cmd sid='menu.dataImport' product='2' />를 클릭하면 USB 메모리나 PC의 지정된 경로에 저장된 파일을 불러올 수 있습니다.
+
+   <Image src='/img/how-to/usb_5.png' width='1000' alone />
+
+1. USB 메모리에 TGZ 파일 형식으로 저장된 로그 파일을 선택하세요.
+
+1. 그러면 성공 메시지와 함께 BioStar 2 서버에서 장치에서 내보낸 이벤트 로그를 확인할 수 있습니다.
+
+   <Image src='/img/how-to/usb_6.png' width='1000' alone />
+
+### 지원 장치 및 펌웨어 버전
+
+<Image src='/img/how-to/usb_7.png' className='none' width='500' alone />

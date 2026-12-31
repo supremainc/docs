@@ -1,0 +1,143 @@
+---
+id: remove-server
+title: Désinstaller le serveur BioStar X et restaurer les certificats de sécurité
+description: Découvrez comment désinstaller le serveur BioStar X, sauvegarder les certificats de communication sécurisée et les restaurer après la réinstallation.
+---
+
+Découvrez comment désinstaller le serveur **BioStar X** d’un ordinateur. Si l’option <Cmd sid='setting.sever.secure.comm.menu' product='2' /> n’est pas utilisée, vous pouvez désinstaller sans sauvegarder ni restaurer les certificats.
+
+Si l’option <Cmd sid='setting.sever.secure.comm.menu' product='2' /> est utilisée, veillez à sauvegarder le jeu de certificats de sécurité du serveur (AC racine/certificat de serveur/clé) avant de désinstaller **BioStar X**. Cette sauvegarde est le seul moyen de reconnecter les périphériques existants après la réinstallation du même serveur. Contrairement à la [fonctionnalité de restauration du système](settings-system-system-restore), si vous devez réutiliser uniquement les certificats de communication sécurisée et conserver la base de données et les paramètres, consultez <DocLink inner='#restoreCertificate' />.
+
+## Désinstaller le serveur BioStar X {/* #uninstallServer */}
+
+:::caution
+
+La désinstallation de **BioStar X** supprime tous les fichiers d’installation, y compris les certificats, et peut également supprimer le contenu (informations utilisateur). Pour préserver la base de données, les paramètres et les clés, sauvegardez le système avant de désinstaller. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-system-system-backup' />.
+
+:::
+
+1. Sous Windows, accédez à **Settings** → **Apps** → **Installed apps**.
+
+2. Recherchez **BioStar X** dans la liste, cliquez sur <IcMoreB title='More' />, puis sélectionnez **Uninstall**.
+
+   <Image src='/img/biostarx-uninstall-apps-list.png' />
+
+3. Si <Cmd sid='setting.sever.secure.comm.menu' product='2' /> est utilisé, la boîte de dialogue de sauvegarde des certificats s’affiche. Cliquez sur **Location...** et définissez le chemin de sauvegarde. Si cette option n’est pas utilisée, passez à l’étape 7 sans effectuer la procédure de sauvegarde des certificats.
+
+   <Image src='/img/biostarx-uninstall-cert-backup.png' />
+
+   :::caution
+
+   N’utilisez pas le chemin d’installation de **BioStar X** comme emplacement de sauvegarde. En effet, la sauvegarde est supprimée en même temps que le dossier d’installation de **BioStar X** lorsque vous désinstallez **BioStar X**. Veillez à sélectionner un chemin différent du chemin d’installation de **BioStar X**.
+
+   :::
+
+4. Après avoir défini le chemin et une fois que **Back up and uninstall** devient actif, cliquez dessus.
+
+   <Image src='/img/biostarx-uninstall-cert-backup-path.png' />
+
+5. Si un fichier de sauvegarde de certificats existe déjà à l’emplacement sélectionné, une boîte de dialogue demande si vous souhaitez l’écraser. Pour écraser la sauvegarde existante, cliquez sur **Yes**. Pour définir un autre chemin, cliquez sur **No**.
+
+   <Image src='/img/biostarx-uninstall-cert-backup-overwrite.png' />
+
+6. Une fois la sauvegarde des certificats terminée, une boîte de dialogue d’information s’affiche. Cliquez sur **OK**.
+
+   <Image src='/img/biostarx-uninstall-cert-backup-success.png' />
+
+7. Lorsque vous êtes invité à confirmer la désinstallation de **BioStar X** et de tous les composants associés, cliquez sur **Yes**.
+
+   <Image src='/img/biostarx-uninstall-confirm.png' />
+
+8. Attendez pendant que la désinstallation est en cours.
+
+   <Image src='/img/biostarx-uninstall-progress.png' />
+
+9. Une boîte de dialogue demande si vous souhaitez supprimer tout le contenu (informations utilisateur). Pour supprimer toutes les données, y compris les informations utilisateur stockées dans la base de données, cliquez sur **Yes** ; pour les conserver, cliquez sur **No**.
+
+   <Image src='/img/biostarx-uninstall-delete-content.png' />
+
+   :::caution
+
+   Si vous cliquez sur **Yes**, le système supprime toutes les données, y compris les informations utilisateur stockées dans la base de données, et vous ne pouvez pas les récupérer. Pour conserver les données, cliquez sur **No** ou sauvegardez le système avant de désinstaller **BioStar X**. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-system-system-backup' />.
+
+   :::
+
+10. Si **USB Device Agent** est installé, une fenêtre s’affiche pour vous demander si vous souhaitez également le supprimer. Cliquez sur **Yes**.
+
+    <Image src='/img/biostarx-uninstall-usb-agent-confirm.png' />
+
+    :::note
+
+    Selon les composants utilisés, des fenêtres de désinstallation supplémentaires pour les pilotes associés peuvent s’afficher. Suivez les instructions à l’écran pour terminer la désinstallation.
+
+    :::
+
+11. Lorsque la suppression du composant est terminée, une fenêtre s’affiche. Cliquez sur **OK**.
+
+    <Image src='/img/biostarx-uninstall-usb-agent-success.png' />
+
+12. Lorsque la suppression de **BioStar X** est terminée, une fenêtre s’affiche. Cliquez sur **OK**.
+
+    <Image src='/img/biostarx-uninstall-success.png' />
+
+## Restaurer les certificats de sécurité sauvegardés {/* #restoreCertificate */}
+
+Après avoir réinstallé le serveur qui utilisait l’option <Cmd sid='setting.sever.secure.comm.menu' product='2' />, vous devez restaurer le certificat de communication sécurisée afin de reconnecter les périphériques existants. L’[outil de restauration du système](settings-system-system-restore) restaure l’ensemble du système, y compris la base de données et les paramètres, mais cette méthode ne réutilise que le certificat de communication sécurisée sans restaurer le système. Restaurez les fichiers de certificat sauvegardés directement dans le chemin d’installation, sans outil dédié.
+
+:::info
+
+Dans un environnement avec un serveur principal et un Multi Communications Server, chaque serveur utilise son propre certificat de communication sécurisée. Après avoir restauré le certificat, installez et ajoutez le Multi Communications Server ; le système copie automatiquement son certificat, aucune restauration séparée n’est donc nécessaire.
+
+:::
+
+1. Installez à nouveau **BioStar X**. Pour les instructions d’installation, consultez <DocLink docId='platform/biostar_x/express-install' /> ou <DocLink docId='platform/biostar_x/custom-install' />.
+
+2. Après avoir installé **BioStar X**, dans Windows, cliquez sur <Start/> → **BioStar X** → **BioStar X Service Manager**.
+
+3. Lorsque la fenêtre **BioStar X Service Manager** s’affiche dans le navigateur web, cliquez sur <Cmd>SERVICES</Cmd>.
+
+4. Pour arrêter tous les services, cliquez sur <Cmd>Stop All</Cmd> dans l’angle supérieur droit de l’écran.
+
+   <Image src='/img/common/biostarx-tutoria-service-manager-services-stop.png' alone />
+
+5. Copiez tous les fichiers de certificats sauvegardés (CA racine, certificat du serveur et clé) dans le dossier *cert* sous le chemin d’installation de **BioStar X**.
+
+   > Exemple : *C:\\Program Files\\BioStar X\\cert*
+
+   :::note
+
+   Les noms de fichiers correspondent aux fichiers de certificat créés lors de la nouvelle installation. Ainsi, lorsqu’une invite demande d’écraser des fichiers, cliquez sur **Yes**.
+
+   :::
+
+6. Pour redémarrer tous les services, cliquez sur <Cmd>Start All</Cmd> dans le menu <Cmd>SERVICES</Cmd>.
+
+7. Si vous utilisez le Multi Communications Server, installez-le dans un environnement distinct. Pour les instructions d’installation, consultez <DocLink docId='platform/biostar_x/install-communication-server' />.
+
+8. Dans **BioStar X Service Manager** sur le serveur principal, ajoutez le Multi Communications Server. Pour des instructions sur l’ajout, voir <DocLink docId='platform/biostar_x/install-communication-server#check-after-install' />.
+
+Lorsque vous ajoutez le Multi Communications Server, les fichiers de certificat de sécurité du dossier *cert* sur le serveur principal sont automatiquement copiés vers le Multi Communications Server.
+
+:::caution
+
+Si vous avez installé et ajouté le Multi Communications Server avant de restaurer les certificats (avant les étapes 4 à 6), il dispose déjà des certificats antérieurs à la restauration. Dans ce cas, suivez la procédure ci-dessous pour remplacer séparément le certificat sur le Multi Communications Server.
+
+1. Sur le serveur sur lequel le Multi Communications Server est installé, exécutez **BioStar X Service Manager** et arrêtez tous les services.
+
+2. Copiez les fichiers de certificats sauvegardés dans le dossier *cert* sous le chemin d’installation du Multi Communications Server.
+
+   > Exemple : *C:\\Program Files\\BioStar X Communications Server\\cert*
+
+3. Sur le serveur principal et sur le Multi Communications Server, redémarrez tous les services dans **BioStar X Service Manager**.
+
+:::
+
+:::info
+
+* Pour plus d’informations sur l’utilisation de **BioStar X Service Manager**, consultez <DocLink docId='platform/biostar_x/manage-server' />.
+
+* Pour plus d’informations sur l’option <Cmd sid='setting.sever.secure.comm.menu' product='2' />, consultez <DocLink docId='platform/biostar_x/settings-system-security#communicationByDevice' />.
+
+* Une licence Multi Communications Server est requise pour installer et connecter le Multi Communications Server. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+
+:::

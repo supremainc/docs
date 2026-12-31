@@ -1,0 +1,161 @@
+---
+id: configure-counting-people
+title: Configurer un événement de comptage de personnes
+description: Détecte le nombre de personnes restant dans les zones désignées.
+---
+
+Configurez un événement de comptage de personnes pour détecter le nombre de personnes restant dans les zones désignées. Ajoutez une zone de visage facultative pour authentifier automatiquement les utilisateurs enregistrés.
+
+## Quand l’utiliser ?
+
+* Lorsque vous souhaitez surveiller en temps réel le nombre de visiteurs d’un magasin de détail ou d’une zone spécifique du magasin.
+
+* Lorsque vous souhaitez suivre le nombre de personnes dans une zone spécifique pour gérer l’affluence.
+
+* Lorsque vous souhaitez suivre l’état d’entrée et de sortie du personnel enregistré et des clients VIP.
+
+* Lorsque vous souhaitez gérer les statistiques d’accès d’une zone spécifique à des fins de sécurité.
+
+## Créer un événement de comptage de personnes.
+
+Après avoir créé un événement de comptage de personnes, le menu <Cmd sid='live' product='cam' /> détecte le nombre de personnes restant dans les zones désignées. De plus, définir une zone de visage donne la priorité au suivi des visages dans cette zone ; les utilisateurs enregistrés sont automatiquement identifiés.
+
+<Steps>
+<Step>
+
+### Démarrer la création de l’événement
+
+1. Cliquez sur le menu <Cmd sid='ai_and_rule_short' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='ai_analysis' product='cam' /> dans la barre latérale gauche.
+
+   <ProdImg src='/img/cam-server/ai-analysis-events.png' />
+
+3. Cliquez sur <Cmd sid='add_button' product='cam' /> en haut à droite de l’écran.
+
+4. Cliquez sur <Cmd sid='ai_analysis_people_counting' product='cam' /> dans la fenêtre <Cmd sid='select_ai_analysis_type' product='cam' />.
+
+   <ProdImg src='/img/cam-server/ai-analysis-events-counting-people.png' />
+
+5. Lorsque la fenêtre contextuelle <Cmd sid='face_analytics_consent_title' product='cam' /> s’affiche, consultez les informations, cochez la case de consentement, puis cliquez sur <Cmd sid='face_analytics_consent_agree' product='cam' />.
+
+   <ProdImg src='/img/cam-server/ai-analysis-notice-face-auth.png' width='50%' />
+
+   :::note
+
+   * Pour utiliser la fonctionnalité d’authentification faciale, respectez la réglementation locale. Impossible de continuer sans consentement.
+
+   * La fenêtre contextuelle <Cmd sid='face_analytics_consent_title' product='cam' /> ne s’affiche qu’une seule fois. Les créations d’événements IA ultérieures supposent le consentement.
+
+   :::
+
+6. Renseignez les paramètres requis dans le panneau <Cmd sid='ai_analysis_people_counting' product='cam' /> à droite.
+
+   <ProdImg src='/img/cam-server/ai-analysis-events-add-counting-people-settings.png' />
+
+</Step>
+<Step>
+
+### Définir le nom de l’événement
+
+Saisissez le nom de l’événement IA dans le champ de saisie <Cmd sid='name' product='cam' />. Le nom peut comporter jusqu’à 64 caractères.
+
+</Step>
+<Step>
+
+### Définir la zone de comptage {/* #countingArea */}
+
+Définissez les zones de comptage dans la vue en direct. La caméra compte les personnes dans les zones de comptage configurées en temps réel et déclenche des événements. Définissez au moins une ligne virtuelle. Cliquez sur <Cmd sid='add_button' product='cam' /> pour en ajouter jusqu’à 10. Dans Live View, faites glisser les coins ou les points du cadre de la zone de comptage pour en modifier la forme. Faites glisser le centre pour déplacer la ligne.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-add-counting-people-settings-counting-area.png' />
+
+* <Cmd sid='name' product='cam' /> : Modifiez le nom de la zone de comptage. Attribuez un nom clair et descriptif. Le nom de la zone de comptage s’affiche au survol dans Live View.
+
+* <Cmd sid='color' product='cam' /> : Sélectionnez la couleur de la zone de comptage. La zone de comptage s’affiche dans la couleur sélectionnée dans Live View.
+
+* <Cmd sid='condition' product='cam' /> : Définissez la condition de déclenchement de l’événement.
+
+  * <Cmd sid='every_change' product='cam' /> : Déclenchez un événement chaque fois qu’une personne entre dans la zone de comptage ou en sort
+
+  * <Cmd sid='count_limit' product='cam' /> : Déclenchez un événement lorsque le nombre de personnes dans la zone de comptage dépasse la valeur spécifiée (par défaut : 10 personnes, maximum : 100 personnes)
+
+* <Cmd sid='duration' product='cam' /> : Définissez la durée minimale pendant laquelle le comptage dans la zone de comptage doit satisfaire la condition de l’événement. Par exemple, si la durée est définie sur 5 secondes, une personne doit rester dans la zone de comptage pendant au moins 5 secondes pour déclencher l’événement. La durée peut être définie jusqu’à 60 secondes maximum.
+
+:::info
+
+* Cliquez sur <IcCamReset title='reset' /> pour réinitialiser la forme et la taille de la zone de comptage configurée.
+
+* Cliquez sur <IcCamTrash title='delete' /> pour supprimer la zone de comptage ajoutée.
+
+:::
+
+</Step>
+<Step>
+
+### Paramètres de la zone du visage (facultatifs)
+
+Définissez la zone de détection des visages. Une fois définie, le système privilégie le suivi des visages dans cette zone. Les zones du visage et les zones de comptage peuvent se chevaucher. Cliquez sur <Cmd sid='add_button' product='cam' /> pour ajouter jusqu’à 10 zones du visage. Un cadre bleu apparaît dans Live View ; faites glisser les coins ou les points pour ajuster la forme. Faites glisser le centre pour déplacer la ligne.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-add-counting-people-settings-face-area.png' />
+
+* <Cmd sid='name' product='cam' /> : Modifiez le nom de la zone du visage. Attribuez un nom clair et descriptif. Le nom de la zone faciale s’affiche au survol dans la Vue en direct.
+
+:::info
+
+* Les utilisateurs enrôlés sont automatiquement identifiés dans le menu <Cmd sid='live' product='cam' /> et leurs noms sont affichés. Les utilisateurs non enrôlés apparaissent comme <Cmd sid='unknown_face' product='cam' />.
+
+* Cliquez sur <IcCamReset title='reset' /> pour réinitialiser la forme et la taille de la zone faciale configurée.
+
+* Cliquez sur <IcCamTrash title='delete' /> pour supprimer une zone faciale ajoutée.
+
+* Dans les paramètres de la caméra, si vous utilisez l’option <Cmd sid='adaptive_ae_mode' product='cam' />, configurez-la de sorte que la zone du visage inclue l’emplacement où une personne se tiendrait ou passerait réellement et que son visage soit clairement visible.
+
+:::
+
+</Step>
+<Step>
+
+import DetectPeople from './_ai-event-detect-people.mdx';
+
+<DetectPeople />
+
+</Step>
+<Step>
+
+### Paramètres de réinitialisation du comptage
+
+Définissez la condition de réinitialisation du nombre de personnes dans les zones de comptage.
+
+* <Cmd sid='all_areas_count_reset' product='cam' /> : Réglez sur <Cmd sid='on' product='cam' /> pour réinitialiser les comptages de toutes les zones de comptage à l’heure planifiée. Les comptages de toutes les zones de comptage sont réinitialisés à l’heure définie dans <Cmd sid='reset_time' product='cam' />.
+
+</Step>
+<Step>
+
+### Enregistrer les paramètres
+
+Après avoir terminé tous les réglages, cliquez sur <Cmd sid='create' product='cam' /> en haut à droite. L’interface revient à l’écran précédent et le nouvel événement IA est ajouté à la liste.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-add-counting-people-settings-complete.png' />
+
+</Step>
+</Steps>
+
+## Vérifier dans la Vue en direct
+
+Cliquez sur le menu <Cmd sid='live' product='cam' /> en haut à gauche de l’écran. Vérifiez que l’icône <Image src='/img/cam-server/ico-content-ai-show.svg' alt='AI On' alone ico /> en haut à droite du flux de la caméra est activée. Les zones de comptage et les zones faciales configurées apparaissent en surimpression sur la vidéo. Affiche le nombre de personnes dans la zone de comptage au format <Cmd sid='count' product='cam' /> <Cmd>: N</Cmd>. Si des zones faciales sont définies, la caméra y détecte des visages ; les utilisateurs enrôlés sont automatiquement identifiés et leurs noms sont affichés.
+
+<ProdImg src='/img/cam-server/ai-analysis-events-counting-people-result.png' />
+
+:::info
+
+* Pour réinitialiser le comptage manuellement, cliquez sur <IcMoreB title='More' /> → <Cmd sid='count_reset' product='cam' />.
+
+  <ProdImg src='/img/cam-server/ai-analysis-events-counting-people-result-reset.png' />
+
+* Les utilisateurs non enrôlés apparaissent comme <Cmd sid='unknown_face' product='cam' />. Les utilisateurs enrôlés s’affichent avec leur nom.
+
+* Un éclairage insuffisant ou un contre-jour peut empêcher la caméra de détecter les visages. Améliorez l’éclairage de la zone ou ajustez la position et l’angle de la caméra afin que les visages soient clairement visibles.
+
+* Les visages doivent être face à la caméra pour être détectés. Les visages de profil ou de dos peuvent ne pas être détectés.
+
+:::

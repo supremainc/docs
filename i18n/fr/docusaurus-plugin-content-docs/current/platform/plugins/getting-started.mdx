@@ -1,0 +1,93 @@
+---
+id: getting-started
+title: Premiers pas
+description: Ce document présente les prérequis et les concepts de base pour démarrer le développement de plugins BioStar X.
+keywords:
+  - Développement de plugins
+  - Premiers pas
+  - Prérequis
+  - Architecture
+---
+
+Ce document présente les prérequis et les concepts de base pour développer des plugins s’intégrant à **BioStar X**.
+
+## Avant de commencer
+
+### Connaissances préalables nécessaires
+
+* **Expérience du développement d’API REST HTTP** : compréhension de base du développement de services web et de la communication via API
+
+* **Compréhension du chiffrement à clé publique RSA** : connaissances de base des méthodes de chiffrement asymétrique
+
+* **Compréhension du chiffrement symétrique AES** : connaissances de base des méthodes de chiffrement symétrique
+
+* **Expérience du développement de serveurs web** : Python FastAPI, Node.js Express, Java Spring Boot, etc.
+
+### Exigences relatives à l’environnement de développement
+
+* **Serveur BioStar X** : environnement de test **BioStar X**
+
+* **Serveur web de développement** : serveur web pour héberger le plugin
+
+* **Client HTTP** : outils de test d’API tels que curl, Postman, etc.
+
+## Architecture du plugin
+
+Le plugin pour **BioStar X** fonctionne selon la structure suivante.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as User
+    participant P as Plugin
+    participant SM as ServiceManager
+    participant BS as BioStar X Server
+    participant BC as BioStar X Client
+    
+    Note over U,BC: Register Plugin
+    U->>+SM: Register plugin
+    SM->>+P: Ping to register address / e.g. {address}/bsx
+    P->>-SM: Pong with header value in body
+    SM-->SM: Certificate generation
+    SM->>-U: Response / Reg success
+
+    Note over U,BC: Download Certification
+    U->>+SM: Download certification
+    SM-->SM: Certification
+    SM->>-U: Response certification file
+
+    Note over U,BC: Open Plugin Service
+    U->>+BC: Plugin Click
+    BC->>-P: Post request(with user id, plugin id) with new tab
+    U-->>+P: Watched new tab
+    P->>+BS: Post method called <br/>→ /api/session/bridge,<br/>Body: {pluginid, userid, key (a random 32-byte key encrypted with the certification and transmitted)}
+    Note right of BS: /api/session/brdige
+    BS->>-P: Response (bs-session-ID)
+    Note right of BS: Encrypt the current user's bs-session-id using the key and transmit it.
+    Note right of P: bs-session-id must be decrypted before use
+    P->>-U: Response / Open Page
+```
+
+:::note
+
+La clé ou le certificat ne peuvent pas être téléchargés à nouveau, sauf s’ils sont réémis après un premier téléchargement.
+
+:::
+
+## Vue d’ensemble du fonctionnement du plugin
+
+Le système de plugins **BioStar X** fonctionne en trois étapes principales.
+
+1. **Enregistrement du plugin** : enregistrement du serveur de plugin dans le Service Manager et vérification de l’accessibilité
+
+2. **Gestion des certificats** : gestion des clés pour une communication sécurisée à l’aide de Session Bridge
+
+3. **Exécution du plugin** : authentification via un Session Bridge automatique lorsque l’utilisateur accède au plugin
+
+Pour les méthodes d’implémentation spécifiques à chaque étape, consultez le [guide de développement](./development-guide).
+
+:::info
+
+Les certificats peuvent être téléchargés depuis la page de détails du plugin correspondant après l’enregistrement du plugin. Si vous perdez le certificat, vous pouvez le télécharger à nouveau. À ce moment-là, le certificat existant sera invalidé.
+
+:::

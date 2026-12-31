@@ -1,0 +1,132 @@
+---
+id: installation
+title: Installation
+description: Fournit les procédures d’installation complètes et des exemples de raccordement requis pour l’appareil.
+keywords:
+  - Support
+  - Alimentation
+  - Réseau
+  - Entrée
+  - Relai
+  - Autonome
+  - I/O sécurisé
+  - Wiegand
+---
+
+Fournit les procédures d’installation complètes et des exemples de raccordement requis pour l’appareil.
+
+## Fixation du support et du produit
+
+1. Déterminez la position correcte d’installation du support à l’aide du gabarit de perçage fourni. Fixez fermement le support à l’aide des vis de fixation à l’emplacement où le produit sera monté.
+
+   <Image src='/img/device/installation-device1-bep2.png' className='none' alone />
+
+   :::info
+
+   * Si vous installez le produit sur un mur en béton, percez un trou, insérez une cheville en PVC et fixez-la avec une vis de fixation.
+
+   * Pour éviter les interférences RF, une distance minimale de séparation doit être respectée.
+
+   <Columns>
+   <Column className='text--center'>
+
+   <Image src='/img/device/installation-wall1-bep2.png' className='none' width='50%' />
+
+   <div className='overflow-x'>
+
+   | Épaisseur du mur | Distance |
+   | :-: | :-: |
+   | 100 mm | 250 mm |
+   | 120 mm | 250 mm |
+   | 150 mm | 180 mm |
+
+   </div>
+
+   </Column>
+
+   <Column className='text--center'>
+
+   <Image src='/img/device/installation-wall2-bep2.png' className='none' width='50%' />
+
+   </Column>
+   </Columns>
+
+   :::
+
+2. Montez le produit sur le support fixé.
+
+   <Image src='/img/device/installation-device2-bep2.png' className='none' alone />
+
+3. Tournez les vis de fixation pour assembler le produit au support.
+
+   <Image src='/img/device/installation-device3-bep2.png' className='none' alone />
+
+   :::info
+
+   Lors de l’assemblage du produit avec le support, vous pouvez utiliser la vis de fixation du support incluse (en forme d’étoile) à la place de la vis de fixation du produit, pour une sécurité renforcée.
+
+   :::
+
+{/* ## 전원 연결 */}
+import PowerConnection from "../../common/_device-power-connection.mdx";
+
+<PowerConnection />
+
+<div className='page-break' />
+
+{/* ## 네트워크 연결 */}
+import NetworkConnection from "../../common/_device-network-connection.mdx";
+
+<NetworkConnection />
+
+{/* ## Input 연결 */}
+import InputConnection from "../../common/_device-input-connetion.mdx";
+
+<InputConnection />
+
+<PageBreak />
+
+{/* ## 릴레이 연결 */}
+import RelayConnectioin from "../../common/_device-relay-connection.mdx";
+
+<RelayConnectioin />
+
+<div className='page-break' />
+
+{/* ## 독립형 연결 */}
+import StandaloneConnection from "../../common/_device-standalone-connection.mdx";
+
+<StandaloneConnection />
+
+{/* 공통 노트 */}
+import CommonNotes from "../../common/_device-connection-standalone-secure-notes.mdx";
+
+<CommonNotes />
+
+<div className='page-break' />
+
+{/* ## Secure I/O 2 연결 */}
+import SecureIOConnection from "../../common/_device-secure-io2-connection.mdx";
+
+<SecureIOConnection />
+
+{/* 공통 노트 */}
+
+<CommonNotes />
+
+{/* ## Wiegand 연결 */}
+import WiegandConnection from "../../common/_device-wiegand-connection.mdx";
+
+<WiegandConnection />
+
+<div className='page-break' />
+
+{/* ## 네트워크 설정 초기화 */}
+import Resetnetwork from "../../common/_device-reset-network-settings.mdx";
+
+<Resetnetwork />
+
+{/* ## 공장 초기화 */}
+import Factoryreset from "../../common/_device-factory-reset.mdx";
+
+<Factoryreset name='green' />

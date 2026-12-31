@@ -1,0 +1,73 @@
+---
+id: site-sso-scim-basic-settings
+title: Activation du SSO et de SCIM
+description: Apprenez à modifier la politique de connexion et à activer/désactiver la prise en charge du SSO et de SCIM pour BioStar Air Sites.
+---
+
+Cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="site_submenu" product="air" /> dans la barre latérale gauche. Dans l’onglet <Cmd>SSO & SCIM</Cmd>, sélectionnez la politique de connexion et le fournisseur d’identité, ou désélectionnez-les.
+
+<Image src='/img/air/bsair-settings-site-setting-sso-scim.png' />
+
+:::caution
+
+Avant de modifier les paramètres du fournisseur d’identité, conservez au moins un compte d’administrateur principal pouvant se connecter localement. Sinon, des problèmes d’intégration du fournisseur d’identité peuvent empêcher les administrateurs d’accéder au site.
+
+:::
+
+:::info
+
+* Seul l’administrateur principal du site peut gérer les paramètres SSO et SCIM.
+
+* Les utilisateurs Credential ne se connectent pas à BioStar Air ; les paramètres SSO et SCIM ne les affectent donc pas.
+
+* Le [Partner Portal](https://partner.biostarair.com/) n’est pas inclus dans le périmètre des paramètres SSO et SCIM.
+
+:::
+
+## Politique de connexion
+
+Dans <Cmd sid='sso_scim.security.login_policy.title' product='air' />, définissez la manière dont les administrateurs de BioStar Air se connectent.
+
+* **SSO** : Les administrateurs s’authentifient via un fournisseur d’identité.
+
+* **Local** : Les administrateurs s’authentifient avec l’adresse e-mail et le mot de passe définis dans BioStar Air.
+
+Sélectionnez l’une des trois options suivantes.
+
+* <Cmd sid='sso_scim.security.login_policy.sso_local' product='air' /> : La connexion SSO et la connexion locale sont toutes deux disponibles.
+
+* <Cmd sid='sso_scim.security.login_policy.local_only' product='air' /> : Seule la connexion locale est disponible.
+
+* <Cmd sid='sso_scim.security.login_policy.sso_only' product='air' /> : Seule la connexion SSO est disponible.
+
+## Paramètres d’intégration du fournisseur d’identité
+
+Dans <Cmd sid='sso_scim.additional_features.sso.identity_provider' product='air' />, sélectionnez un fournisseur d’identité externe pour les comptes d’administrateur de BioStar Air. Un site ne peut avoir qu’un seul fournisseur d’identité actif à la fois.
+
+* <Cmd sid='sso_scim.additional_features.sso.not_use' product='air' />
+
+* <Cmd sid='sso_scim.additional_features.sso.microsoft_entra_id' product='air' />: <DocLink docId='platform/biostar_air/site-sso-scim-entra-id-setup' />
+
+* <Cmd sid='sso_scim.additional_features.sso.okta' product='air' />: <DocLink docId='platform/biostar_air/site-sso-scim-okta-setup' />
+
+:::info
+
+Pour modifier le fournisseur d’identité connecté, sélectionnez <Cmd sid='sso_scim.additional_features.sso.not_use' product='air' /> afin de déconnecter, puis sélectionnez un nouveau fournisseur d’identité. Sans déconnexion, le site ne peut pas basculer directement vers un autre fournisseur d’identité.
+
+:::
+
+## Désactiver les paramètres SSO & SCIM
+
+Désactivez l’intégration du fournisseur d’identité.
+
+1. Sélectionnez <Cmd sid='sso_scim.additional_features.sso.not_use' product='air' /> dans la section <Cmd sid='sso_scim.additional_features.sso.identity_provider' product='air' />.
+
+2. Consultez le message dans la fenêtre contextuelle d’avertissement.
+
+   <Image src='/img/air/bsair-settings-site-idp-not-use.png' />
+
+3. Examinez l’impact de la modification du paramètre, puis cochez la case.
+
+   <Image src='/img/air/bsair-settings-site-idp-not-use-checked.png' />
+
+4. Cliquez sur <Cmd sid='sso_scim.additional_features.sso.caution_dialog.confirm' product='air' />.

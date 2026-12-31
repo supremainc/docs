@@ -1,0 +1,103 @@
+# Configurer l’heure d’été
+
+Vous devez configurer l’heure d’été en trois parties : BioStar 2 Server, BioStar 2 Client et l’appareil. Pour utiliser l’heure d’été, vous devez configurer la même heure d’été à la fois pour BioStar 2 Client et l’appareil.
+
+* **Version applicable** : BioStar 2.6.0 ou supérieur
+
+* **Appareil pris en charge**:
+
+  <Image src='/img/how-to/biostar2_dst_7.png' className='none' width='500' alone />
+
+:::note
+
+**Nouveaux appareils prenant en charge cette fonctionnalité** :
+
+* FaceLite 2 V1.0.0 ou supérieur
+
+* XPass 2 V1.0.0 ou supérieur
+
+* FaceStation F2 V1.0.0 ou ultérieure
+
+* X-Station 2 V1.0.0 ou ultérieure
+
+:::
+
+## BioStar 2 Server
+
+1. Accédez à <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.dst' product='2' />.
+
+   <Image src='/img/how-to/biostar2_dst_1.png' width='1000' alone />
+
+2. Créez une nouvelle heure d’été en cliquant sur le bouton <Cmd sid='button.addplus' product='2' />.
+
+   <Image src='/img/how-to/biostar2_dst_2.png' width='1000' alone />
+
+   <Image src='/img/how-to/biostar2_dst_3.png' width='700' alone />
+
+   * Nombre maximal d’heures d’été que vous pouvez créer : jusqu’à 200
+
+   * Longueur maximale du nom de la DST : 48 caractères
+
+## BioStar 2 Client
+
+1. Accédez à <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.preference' product='2' />.
+
+   <Image src='/img/how-to/biostar2_dst_4.png' width='1000' alone />
+
+2. Sélectionnez l’heure d’été que vous souhaitez configurer. Vous pouvez choisir au maximum deux périodes pour l’heure d’été. **Veuillez noter que vous ne pouvez pas configurer deux heures d’été dont les périodes se chevauchent**.
+
+   <Image src='/img/how-to/biostar2_dst_5.png' width='900' alone />
+
+   :::info
+
+   * Tous les utilisateurs qui se connectent à BioStar 2 peuvent configurer <Cmd sid='common.dst' product='2' /> dans <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.preference' product='2' />. En d’autres termes, un utilisateur ne disposant pas du privilège de surveillance peut également le configurer.
+
+   * Si vous configurez <Cmd sid='common.dst' product='2' /> dans BioStar 2 Client (<Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.preference' product='2' />), vous ne pouvez pas le modifier ni le supprimer. Si vous accédez à <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.dst' product='2' />, l’icône de la DST sélectionnée est désactivée.
+
+   :::
+
+3. Pendant <Cmd sid='common.dst' product='2' />, l’heure des journaux d’événements (Monitoring & Real-time log) sera décalée de +1 heure, en tenant compte de l’heure d’été et du fuseau horaire.
+
+## Equipement
+
+Si vous souhaitez configurer l’heure d’été DST dans BioStar 2.
+
+1. Accédez aux paramètres <Cmd sid='common.device' product='2' /> dans BioStar 2.
+
+2. Sélectionnez <Cmd sid='common.dst' product='2' />. Vous pouvez sélectionner au maximum deux DST. Veuillez noter que vous ne pouvez pas configurer deux <Cmd sid='common.dst' product='2' /> dont les périodes se chevauchent.
+
+   <Image src='/img/how-to/biostar2_dst_6.png' width='1000' alone />
+
+:::info
+
+* Si l’heure d’été est configurée dans le menu de l’appareil, elle peut être modifiée ou supprimée, contrairement à BioStar 2 Client. Si vous allez dans <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.dst' product='2' />, l’icône de l’heure d’été sélectionnée s’active.
+
+* L’appareil maître (ou l’appareil par défaut) peut sélectionner au maximum deux <Cmd sid='common.dst' product='2' />.
+
+* Un appareil esclave ne peut pas sélectionner l’heure d’été par lui-même, mais son heure s’affichera en fonction du paramètre <Cmd sid='common.dst' product='2' /> configuré sur l’appareil maître.
+
+* Le journal des événements est géré sur la base de l’UTC-0. Toutefois, les informations relatives à l’UTC, au fuseau horaire et à l’application ou non du DST (<Cmd sid='common.dst' product='2' />) sont gérées conjointement.
+
+:::
+
+Si vous souhaitez configurer le DST directement sur l’appareil.
+
+1. Accédez au menu Device sur l’appareil.
+
+2. Accédez à <Cmd sid='common.gnb.device' product='2' /> → <Cmd sid='common.dst' product='2' />.
+
+3. Si vous créez un nouveau <Cmd sid='common.dst' product='2' />, le DST sera automatiquement nommé DST 1 (Daylight Saving Time 1), puis DST 2 (Daylight Saving Time 2), et ainsi de suite. Le nom du DST varie selon le modèle de l’appareil.
+
+4. Si vous supprimez DST 1 (Daylight Saving Time 1), DST 2 (Daylight Saving Time 2) sera renommé en DST 1 (Daylight Saving Time 1).
+
+:::info
+
+* Si vous réinitialisez l’appareil sans paramétrage réseau, <Cmd sid='common.dst' product='2' /> sera conservé sans être initialisé. 
+
+* Les heures de début et d’expiration du visiteur dépendent du fuseau horaire Windows du PC serveur.
+
+* La mise à jour du visiteur suit le fuseau horaire BioStar 2, avec application de l’heure d’été DST.
+
+* L’heure d’authentification du visiteur suit l’heure de l’appareil, qui suit le fuseau horaire BioStar 2 même lorsque l’heure d’été, DST, est appliquée. 
+
+:::

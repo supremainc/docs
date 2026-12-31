@@ -1,0 +1,31 @@
+# 타사 QR 사용 방법
+
+**영향받는 제품 및 버전**
+
+* <Cmd sid='common.device' product='2' />: X-Station 2 v1.0.1_20210329 이상
+
+* **BioStar 2**: BioStar v2.8.11 이상
+
+타사 QR 데이터가 출력 가능한 ASCII 문자로 구성되어 있으면 X-Station 2 QR 장치는 타사 QR의 데이터를 사용자 크리덴셜로 저장할 수 있습니다. BioStar 2에서는 QR/바코드 데이터로 최대 32자까지 사용할 수 있습니다.
+
+이때 BioStar 2 시스템 관리자가 QR/바코드 데이터를 직접 추가해야 합니다.
+
+또한 CSV 파일을 가져와 여러 사용자의 QR/바코드 데이터를 한 번에 등록할 수도 있습니다.
+
+## 타사 QR/바코드 추가 방법
+
+1. **수동 업데이트**
+
+   기존 QR 시스템이 출력 가능한 ASCII로 QR 코드를 생성하는지 확인하세요. <Cmd sid='common.user' product='2' /> → <Cmd sid='common.credential' product='2' />로 이동해 QR/바코드 유형 목록에서 <Cmd sid='user.credential.barcode' product='2' />를 선택하고 새로 추가하세요. <Cmd sid='button.apply' product='2' />을 클릭하세요.
+
+   <Image src='/img/how-to/3rdpartyqr_1.png' width='500' alone />
+
+1. **사용자 CSV 불러오기**
+
+   사용자 메뉴의 CSV 가져오기 기능으로 기존 QR/바코드 데이터를 업데이트할 수 있습니다.
+
+   <Image src='/img/how-to/3rdpartyqr_2.png' width='1000' alone />
+
+   <Image src='/img/how-to/3rdpartyqr_3.png' width='500' alone />
+
+   <Image src='/img/how-to/3rdpartyqr_4.png' width='1000' alone />

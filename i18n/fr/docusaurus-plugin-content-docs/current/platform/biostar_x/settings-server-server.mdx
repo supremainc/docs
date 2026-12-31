@@ -1,0 +1,387 @@
+---
+id: settings-server-server
+title: Configurer les paramètres avancés du serveur
+description: Découvrez comment configurer les informations de base du serveur BioStar X, la gestion des utilisateurs et des appareils, l’appariement des serveurs, les niveaux de journalisation du système et le stockage des images faciales.
+keywords:
+  - Paramètres du serveur
+  - Gestion d'utilisateurs
+  - Gestion d'équipements
+  - Appariement du serveur
+  - Journal système
+---
+
+Vous pouvez modifier les paramètres de base du serveur **BioStar X**, la gestion des utilisateurs et des appareils, l’appariement des serveurs, les niveaux de journalisation du système et le stockage des images faciales.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.system.root' /> → <Cmd sid="setting.menu.server.server" /> dans la barre latérale gauche.
+
+3. Définissez les options nécessaires dans chaque section.
+
+   * <Cmd sid='common.general' product='2' />: Définit l’adresse IP, le numéro de port, le délai d’expiration de session, la méthode de téléversement des journaux d’événements et la durée de conservation des journaux.
+
+   * <Cmd sid='setting.server.userDeviceManagement' product='2' />: Modifie les paramètres de gestion des utilisateurs et des appareils.
+
+   * <Cmd sid='setting.server.logLevelManagement' product='2' />: Modifie les paramètres du niveau de journalisation du système.
+
+   * <Cmd sid='settings.expertSettings.title' product='2' />: Définit s’il faut stocker à la fois l’image du visage et le modèle biométrique, ou stocker uniquement le modèle biométrique sans l’image du visage.
+
+4. Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' /> dans l’angle inférieur droit de l’écran.
+
+## Paramètres des informations de base {/* #basic-setting */}
+
+Dans la section <Cmd sid='common.general' product='2' />, vérifiez ou définissez les informations de base de **BioStar X**.
+
+<Image src='/img/biostarx-settings-server-general.png' className='none' />
+
+* <Cmd sid="setting.server.biostarIPAdress" product='2' />: Affiche l’adresse IP du serveur.
+
+* <Cmd sid="setting.server.logUploadType" product='2' /> : Sélectionnez une méthode de téléversement du journal des événements. Si la communication en temps réel avec le serveur est difficile, réglez ce paramètre sur <Cmd sid="common.manual" product='2' />.
+
+* <Cmd sid="setting.server.logRetainDays" product='2' /> : La période de conservation des journaux peut être définie de 1 à 120 jours.
+
+* <Cmd sid="common.sessionTimeout" product='2' />: Définit le délai d’expiration de session. Si vous restez inactif pendant la durée définie après vous être connecté à **BioStar X**, vous êtes automatiquement déconnecté.
+
+:::info
+
+Si vous définissez l’option <Cmd sid="setting.server.logUploadType" product='2' /> sur <Cmd sid='common.auto' product='2' />, l’appareil téléverse automatiquement les journaux d’événements stockés lorsqu’il se reconnecte au serveur.
+
+:::
+
+## Gestion des utilisateurs et des appareils {/* #user-and-device-management */}
+
+Dans la section <Cmd sid='setting.server.userDeviceManagement' product='2' />, définissez les méthodes de synchronisation et d’authentification entre les utilisateurs et les appareils.
+
+<Image src='/img/biostarx-settings-server-management.png' className='none' />
+
+### <Cmd sid="setting.server.automaticUserSync" product='2' className='normal' /> {/* #user-sync */}
+
+Sélectionnez la manière de synchroniser les informations utilisateur entre le serveur et les appareils dans l’option <Cmd sid="setting.server.automaticUserSync" product='2' />. La synchronisation inclut les niveaux d’accès et les groupes d’accès des utilisateurs, de sorte que les modifications apportées sur le serveur **BioStar X** s’appliquent automatiquement aux appareils concernés.
+
+* <Cmd sid="setting.server.syncOption.allDevices" product='2' />: Les informations utilisateur sont automatiquement synchronisées entre le serveur et les appareils.
+
+* <Cmd sid="setting.server.syncOption.deviceSync" product='2' />: Les informations utilisateur sur le serveur sont synchronisées avec tous les appareils enregistrés sur le serveur. Cependant, les informations utilisateur modifiées sur un appareil ne sont pas synchronisées vers le serveur, et seules les informations utilisateur ajoutées sur un appareil sont synchronisées vers le serveur.
+
+* <Cmd sid="setting.server.syncOption.smartSync" product='2' />: Seuls les appareils d’un groupe d’accès ayant des modifications sont automatiquement synchronisés avec le serveur.
+
+:::info
+
+* Si vous sélectionnez l’option <Cmd sid="setting.server.syncOption.smartSync" product='2' />, les utilisateurs stockés sur un appareil qui ne font pas partie d’un groupe d’accès ne peuvent pas être gérés sur le serveur. Pour utiliser cette option, cliquez sur <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />, sélectionnez chaque appareil, puis cliquez sur <Cmd sid="device.sync_all" product='2' /> pour exécuter la synchronisation. Pour plus d’informations sur la fonctionnalité <Cmd sid="device.sync_all" product='2' />, consultez <DocLink docId='platform/biostar_x/settings-device-using-functions' />.
+
+* Même si vous sélectionnez l’option <Cmd sid="setting.server.syncOption.smartSync" product='2' />, les groupes d’accès désignés à des fins spécifiques sont synchronisés quel que soit le groupe d’accès de l’appareil, comme suit.
+
+  * Groupe d’accès à double authentification défini pour les appareils et les ascenseurs
+
+  * Groupe de contournement dans les paramètres anti-passback
+
+  * Groupe de contournement dans les paramètres de verrouillage planifié
+
+  * Groupe d'accès d'authentification de déverrouillage dans les paramètres de déverrouillage planifié
+
+  * Groupe d'alarme d'intrusion dans les paramètres d'alarme d'intrusion 
+
+* Même si vous sélectionnez l'option <Cmd sid="setting.server.syncOption.smartSync" product='2' />, les utilisateurs désignés comme administrateurs de l'appareil sont synchronisés, quel que soit le groupe d'accès.
+
+:::
+
+### <Cmd sid="setting.server.fingerprintTemplateFormat" product='2' className='normal' /> {/* #fingerprint-template-format */}
+
+Dans l'option <Cmd sid="setting.server.fingerprintTemplateFormat" product='2' />, sélectionnez le format de modèle d'empreinte digitale. Sélectionnez l'une des options suivantes.
+
+* <Cmd>SUPREMA</Cmd> : Format de modèle d’empreinte digitale Suprema. Utilisé lors de l’enrôlement des empreintes digitales sur les appareils Suprema.
+
+* <Cmd>ISO</Cmd> : Format international ISO de modèle d’empreinte digitale.
+
+* <Cmd>ANSI378</Cmd> : Format de modèle d’empreinte digitale défini par l’American National Standards Institute (ANSI).
+
+:::info
+
+Si les modèles d'empreintes digitales des utilisateurs restent sur l'appareil, vous ne pouvez pas passer à un autre format.
+
+:::
+
+### <Cmd sid="setting.userDevice.useridType" product='2' className='normal' /> {/* #userid-type */}
+
+Dans l'option <Cmd sid="setting.userDevice.useridType" product='2' />, sélectionnez <Cmd sid="setting.userDevice.useridType.numeric" product='2' /> ou <Cmd sid="setting.userDevice.useridType.alphanumeric" product='2' /> comme type d'identifiant utilisateur. Consultez la liste des appareils enregistrés sur le serveur **BioStar X** et sélectionnez les paramètres compatibles.
+
+<details>
+
+<summary>Afficher les appareils et les versions du firmware qui prennent en charge la modification de <Cmd sid="setting.userDevice.useridType" product='2' /></summary>
+
+* BioStation 3 Max firmware v1.0.0 ou version ultérieure
+
+* XPass Q2 firmware v1.0.0 ou version ultérieure
+
+* Micrologiciel BioStation 3 v1.0.0 ou ultérieur
+
+* Micrologiciel X-Station 2 v1.0.0 ou ultérieur
+
+* Firmware XPass 2 v1.0.0 ou version ultérieure
+
+* Micrologiciel FaceLite v1.0.0 ou ultérieur
+
+* Firmware BioLite N2 v1.0.0 ou version ultérieure
+
+* Firmware XPass D2 v1.0.0 ou version ultérieure
+
+* Micrologiciel BioEntry R2 v1.0.0 ou ultérieur
+
+* Firmware BioEntry P2 v1.0.0 ou version ultérieure
+
+* Micrologiciel FaceStation 2 v1.0.0 ou ultérieur
+
+* Micrologiciel BioEntry W2 v1.1.0 ou ultérieur
+
+* Micrologiciel BioStation L2 v1.2.0 ou ultérieur
+
+* Micrologiciel BioStation A2 v1.3.0 ou ultérieur
+
+* Micrologiciel BioStation 2 v1.4.0 ou ultérieur
+
+* CoreStation micrologiciel v1.0.0 ou ultérieur
+
+</details>
+
+:::info
+
+Si vous passez de <Cmd sid="setting.userDevice.useridType.alphanumeric" product='2' /> à <Cmd sid="setting.userDevice.useridType.numeric" product='2' />, vous devez supprimer toutes les informations utilisateur enregistrées dans **BioStar X**.
+
+:::
+
+### <Cmd sid="setting.server.enrollment_device.title" product='2' className='normal' /> {/* #enrollment-device */}
+
+L'option <Cmd sid="setting.server.enrollment_device.title" product='2' /> vous permet d'ajouter les appareils que vous utilisez fréquemment pour enrôler des empreintes digitales, des visages ou des cartes. 
+
+1. Pour ajouter un appareil, cliquez sur <Cmd sid="button.plusAdd" product='2' />.
+
+2. Lorsque la fenêtre <Cmd sid='setting.server.enrollment_device.configure.title' product='2' /> s'affiche, cochez la case correspondant à l'appareil à ajouter dans la liste.
+
+   <Image src='/img/biostarx-settings-server-management-enroll-device.png' className='none' />
+
+3. Pour ajouter l'appareil sélectionné, cliquez sur <Cmd sid='button.add' product='2' />.
+
+4. Pour enregistrer les paramètres d’appareil ajoutés, cliquez sur <Cmd sid='button.apply' product='2' /> dans le coin inférieur droit de l’écran.
+
+:::info
+
+* S'il y a trop d'appareils enregistrés pour les trouver dans la liste, saisissez un mot-clé dans le champ de recherche pour rechercher un appareil. Saisissez un ID d'appareil, un nom d'appareil, un groupe d'appareils ou une adresse IP.
+
+* Pour plus d’informations sur l’enrôlement des empreintes digitales ou du visage, ainsi que des identifiants de carte, consultez les éléments suivants :
+
+  * <DocLink docId='platform/biostar_x/enroll-credential-fingerprint' />
+
+  * <DocLink docId='platform/biostar_x/enroll-credential-face' />
+
+  * <DocLink docId='platform/biostar_x/enroll-credential-card' />
+
+  * <DocLink docId='platform/biostar_x/enroll-credential-mobile' />
+
+:::
+
+### <Cmd sid="setting.server.custom_field.title" product='2' className='normal' /> {/* #custom-field */}
+
+L'option <Cmd sid="setting.server.custom_field.title" product='2' /> vous permet d'ajouter des champs pour saisir des informations utilisateur supplémentaires. Les champs ajoutés s'affichent sur l'écran d'informations utilisateur.
+
+1. Pour ajouter un champ utilisateur personnalisé, cliquez sur <Cmd sid="button.plusAdd" product='2' />.
+
+2. Saisissez un nom pour le champ utilisateur personnalisé et sélectionnez un type.
+
+   <Image src='/img/biostarx-settings-server-management-custome-field.png' />
+
+   * <Cmd sid="setting.server.custom_field.type.numericbox" product='2' />: Saisissez une valeur comprise entre 0 et 4294967295. Les lettres ne sont pas autorisées.
+
+   * <Cmd sid="setting.server.custom_field.type.textbox" product='2' />: Permet de saisir jusqu'à 32 caractères, y compris des chiffres et des lettres.
+
+   * <Cmd sid="setting.server.custom_field.type.combobox" product='2' />: Ajoutez jusqu'à 20 entrées de 32 caractères maximum, séparées par des points-virgules (;). (par exemple, Option1;Option2;Option3)
+
+     <Image src='/img/biostarx-settings-server-management-custome-field-select.png' />
+
+   * <Cmd sid='setting.server.custom_field.type.fileupload' product='2' />: Ajoute un champ pour le téléversement de fichiers.
+
+     :::note
+
+     * La taille maximale du fichier est de 1 Mo.
+
+     * Le nom de fichier peut comporter de 1 à 120 caractères.
+
+     * Exigences relatives au nom de fichier : utilisez des caractères alphanumériques, des traits de soulignement (`_`) et des tirets (`-`), et utilisez un point (`.`) pour séparer l’extension.
+
+     * Il n’y a aucune restriction sur les extensions de fichier, et les fichiers téléversés sont chiffrés et stockés dans la base de données.
+
+     :::
+
+3. Pour enregistrer le champ utilisateur personnalisé ajouté, cliquez sur <Cmd sid='button.apply' product='2' /> dans le coin inférieur droit de l’écran.
+
+:::info
+
+* Pour modifier l’ordre des champs utilisateur personnalisés, modifiez le numéro dans la colonne <Cmd sid='setting.server.custom_field.order' product='2' />. La position du champ change.
+
+* Après avoir modifié les champs utilisateur personnalisés, cliquez sur <Cmd sid='button.apply' product='2' /> dans le coin inférieur droit de l’écran.
+
+* Pour supprimer un champ utilisateur personnalisé, cliquez sur <IcTrash2 />. Les champs supprimés ne peuvent pas être récupérés.
+
+* Pour plus d’informations sur l’enregistrement et la modification des informations utilisateur, consultez <DocLink docId='platform/biostar_x/how-to-guide-user' />.
+
+* Les informations utilisateur avec des champs utilisateur personnalisés peuvent être imprimées sur une carte. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-card-printer#adding-custom-user-fields' />.
+
+:::
+
+### Paramètres des cartes AoC {/* #aoc-card-setting */}
+
+Pour supprimer les informations personnelles et les données d’identifiants du serveur **BioStar X** lors de l’émission de [Access on Card (AoC)](../../reference/glossary#access_on_card) qui stocke les identifiants de l’utilisateur sur une carte, activez <Cmd sid="setting.server.deleteCredentialAfterAOC" product='2' />.
+
+:::info
+
+<details>
+<summary>Voir les appareils qui prennent en charge les **cartes mobiles NFC**</summary>
+
+* Système d’exploitation de l’appareil mobile : Android 7.0 ou version ultérieure
+
+* BioStar X Mobile
+
+* BioStation 3 Max
+
+* XPass Q2
+
+* XPass 2
+
+* FaceLite
+
+* BioLite N2
+
+* XPass D2
+
+* BioEntry R2
+
+* BioEntry P2
+
+* FaceStation 2
+
+* BioEntry W2
+
+* BioStation L2: BSL2-OM
+
+* BioStation A2: BSA2-OMPW, BSA2-OIPW
+
+* BioStation 2: BS2-OMPW, BS2-OIPW
+
+</details>
+
+<details>
+<summary>Afficher les appareils compatibles avec les **cartes mobiles BLE**</summary>
+
+* Système d’exploitation de l’appareil mobile : Android 7.0 ou version ultérieure / iOS 13.0 ou version ultérieure
+
+* BioStar X Mobile
+
+* BioStation 3 Max
+
+* XPass Q2
+
+* XPass 2
+
+* FaceLite: FL-DB
+
+* BioLite N2
+
+* XPass D2
+
+* FaceStation 2: FS2-AWB
+
+</details>
+
+* <Cmd sid="user.mobileCredentialCard" product='2' /> et <Cmd sid="common.mobileCredential" product='2' /> ne peuvent pas être utilisés en même temps.
+
+:::
+
+### Autres paramètres {/* #other-settings */}
+
+* <Cmd sid="setting.server.eventLogRetainDays" product='2' /> : Définissez la période de conservation des journaux d’événements de contrôle d’accès.
+
+  :::info
+
+  Le paramètre de conservation des journaux d’événements de contrôle d’accès s’applique uniquement aux journaux du serveur. Ce paramètre ne s’applique pas aux journaux d’événements des appareils. Si vous devez supprimer les journaux d’événements de l’appareil, supprimez-les individuellement dans le menu <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+  :::
+
+* <Cmd sid="setting.server.hideCredentialFaces" product='2' />: Pour protéger les informations personnelles des utilisateurs, masquez l’image d’aperçu lorsque vous enrôlez des identifiants faciaux. Lorsque cette option est activée, l’écran d’aperçu n’apparaît pas lorsque vous enrôlez des identifiants faciaux pour un utilisateur.
+
+## Configurer la correspondance serveur {/* #servermatching */}
+
+Dans la section <Cmd sid='common.serverMatching' product='2' />, vous pouvez configurer la fonctionnalité de [correspondance serveur](../../reference/glossary#server_matching), qui authentifie les informations de l’utilisateur dans **BioStar X** plutôt que sur l’appareil.
+
+<Image src='/img/biostarx-settings-server-server-matching.png' className='none' />
+
+* <Cmd sid="setting.server.serverMatching.use" product='2' />: Activez ou désactivez la correspondance serveur.
+
+* <Cmd sid="setting.server.serverMatching.matchingConcurrencyCount" product='2' />: Définissez le nombre maximal de tâches de correspondance serveur pouvant s’exécuter en même temps.
+
+  :::note
+
+  Cette option peut varier selon les performances du processeur du PC serveur sur lequel **BioStar X** est installé.
+
+  :::
+
+* <Cmd sid='common.fingerPrint' product='2' />
+
+  * <Cmd sid="setting.server.serverMatching.fastMode" product='2' />: Ajustez la vitesse de mise en correspondance des empreintes digitales.
+
+  * <Cmd sid="setting.server.serverMatching.securityLevel" product='2' />: Définissez le niveau de sécurité de la correspondance serveur pour les empreintes digitales. Un niveau de sécurité plus élevé augmente le taux de faux rejets (FRR).
+
+* <Cmd sid='common.face' product='2' />
+
+  * <Cmd sid="setting.server.serverMatching.securityLevel" product='2' />: Définissez le niveau de sécurité de la correspondance serveur pour le visage IR. Un niveau de sécurité plus élevé augmente le taux de faux rejets (FRR).
+
+:::info
+
+La fonctionnalité <Cmd sid='common.serverMatching' product='2' /> est disponible en option complémentaire avec une licence **Essential** ou supérieure. Pour plus d'informations sur la politique de licence, consultez <DocLink docId='platform/biostar_x/licensing' />.
+
+:::
+
+## Définir le niveau des journaux système {/* #systemloglevel */}
+
+Dans la section <Cmd sid='setting.server.logLevelManagement' product='2' />, vous pouvez définir le niveau des journaux système stockés dans la base de données.
+
+<Image src='/img/biostarx-settings-server-system-log-level.png' className='none' />
+
+Les journaux système sont gérés par des catégories prédéfinies, et les niveaux de journalisation sont répartis entre <Cmd sid="setting.server.logLevel.trace" product='2' />, <Cmd sid="setting.server.logLevel.debug" product='2' />, <Cmd sid="setting.server.logLevel.info" product='2' />, <Cmd sid="setting.server.logLevel.warning" product='2' /> et <Cmd sid="setting.server.logLevel.error" product='2' />. Un niveau supérieur inclut tous les journaux des niveaux inférieurs. Par exemple, si vous sélectionnez <Cmd sid="setting.server.logLevel.trace" product='2' />, le système enregistre également tous les journaux <Cmd sid="setting.server.logLevel.debug" product='2' />, <Cmd sid="setting.server.logLevel.info" product='2' />, <Cmd sid="setting.server.logLevel.warning" product='2' /> et <Cmd sid="setting.server.logLevel.error" product='2' />.
+
+## Stocker les images faciales {/* #storevisualfaceimage */}
+
+Lorsque vous enrôlez un visage en tant qu’identifiant, vous pouvez définir si vous souhaitez stocker à la fois l’image réelle et le gabarit, ou uniquement le gabarit.
+
+:::note
+
+**Avant de commencer**
+
+Avant d’activer l’option <Cmd sid="settings.expertSettings.enableOptionLabel" product='2' />, enregistrez d’abord toutes les modifications que vous avez apportées dans le menu <Cmd sid="setting.menu.server.server" />. Cliquez sur <Cmd sid="button.apply" product='2' /> dans le coin inférieur droit de l’écran.
+
+:::
+
+1. Dans la section <Cmd sid="settings.expertSettings.title" product='2' />, définissez l’option <Cmd sid="settings.expertSettings.enableOptionLabel" product='2' /> sur <Cmd sid="common.use" product='2' />.
+
+   <Image src='/img/biostarx-settings-server-expert.png' className='none' />
+
+2. Cliquez sur <Cmd sid='settings.expertSettings.enableButton' product='2' />.
+
+3. Lorsque l’écran <Cmd sid="settings.expertSettings.detail.title" product='2' /> s’affiche, définissez l’option <Cmd sid="settings.expertSettings.detail.storeVisualFaceImageOptionLabel" product='2' />.
+
+   <Image src='/img/biostarx-settings-server-expert2.png' />
+
+   * <Cmd sid="common.use" product='2' />: Par défaut. Stocke à la fois l’image réelle et le gabarit de l’identifiant facial.
+
+   * <Cmd sid="common.notUse" product='2' />: Stocke uniquement le gabarit et ne stocke pas l’image réelle de l’identifiant facial. Avant de configurer cette option, lisez attentivement la fenêtre contextuelle d’avertissement qui s’affiche lorsque vous la sélectionnez.
+
+4. Pour enregistrer les paramètres, cliquez sur <Cmd sid="button.apply" product='2' />.
+
+:::caution
+
+**Précautions lors de la désactivation de l’option <Cmd sid="settings.expertSettings.detail.storeVisualFaceImageOptionLabel" product='2' />**
+
+* Si vous désactivez cette fonctionnalité, toutes les images faciales stockées sont supprimées, et seuls les gabarits sont stockés pour les visages enrôlés par la suite.
+
+* Vous ne pouvez pas désactiver cette fonctionnalité si les images faciales enrôlées ne disposent pas des deux types de gabarits. Pour plus d’informations sur la fonctionnalité <Cmd sid='team.menu.faceMigration' />, consultez <DocLink docId='platform/biostar_x/migration-face' />.
+
+* Après avoir désactivé cette fonctionnalité, vous ne pouvez pas importer un fichier de données depuis <Cmd sid="menu.dataImport" product='2' /> s’il inclut des gabarits d’image faciale non valides. Pour résoudre le problème, activez temporairement cette fonctionnalité, puis importez le fichier de données.
+
+:::

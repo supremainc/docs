@@ -1,0 +1,105 @@
+# スマートカードの発行方法
+
+BioStar 2システムは、デバイスに保存された認証テンプレートとユーザーの指紋テンプレートを比較してユーザーを認証するように設計されています。しかし、指紋テンプレートなどの個人情報を保護する必要もあります。 BioStar 2では、管理者はスマートカードを使用してユーザーの指紋テンプレートをカードに保存して発行でき、ユーザーはこのカードを携帯して認証に使用します。デバイスにユーザー情報を保存する必要がないため、セキュリティがさらに強化されます。
+
+Access on CardやSecure Credential Cardなどのスマートカードを発行するには、まずスマートカードフォーマットを設定し、デバイスに適用する必要があります。
+
+:::info
+
+* Access on Cardはデバイスにユーザー情報を転送する必要がありませんが、Secure Credential Cardではデバイスに基本ユーザー情報が保存されている必要があります。
+
+   Secure Credential Cardは、カードに指紋テンプレートのみを保存する場合に使用します。 
+
+* Access on Cardの使用後にBioStar 2 DBからユーザーの指紋テンプレート情報を削除するには、**AoC発行時に個人情報およびクレデンシャルデータを削除**を有効化してください。
+
+  * パス: <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.server' product='2' /> → **AoC発行時に個人情報およびクレデンシャルデータを削除**
+
+* また、<Cmd sid='audit.setting.server.user_sync_method' product='2' />を無効化してください。そうしないと、BioStar 2サーバーが接続されているデバイスにユーザー情報を自動的に同期します。
+
+* 2種類のスマートカードのメリットと違いについては、[FAQ](http://support.supremainc.com/solution/articles/24000015986--biostar-2-difference-between-secure-credential-and-access-on-card-smart-card-)ドキュメントを参照してください。
+
+:::
+
+## スマートカードフォーマットを設定する
+
+1. <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='setting.cardFormat' product='2' /> → <Cmd sid='setting.cardFormat.addSmartCard' product='2' />に移動してください。
+
+   <Image src='/img/how-to/sc001.png' width='600' alone />
+
+2. スマートカードフォーマットの名前を入力してください。 AoCカードとSCカードでサポートするカードは、MIFARE、iCLASS、DESFire、iCLASS Seos（BioStar 2.6で追加）の4種類です。スマートカードとして使用するカードを選択してください。
+
+   <Image src='/img/how-to/2x_sc_seos_support_01.png' width='1000' alone />
+
+   :::info
+
+   * BioStar 2.6以降は16進数キーを使用できます。 [16進数カードキーの設定方法](hexadecimal-card-key)を参照してください。
+
+   * DESFireカードは、二種類の暗号化方式のいずれかをサポートします。
+
+     * DES/3DES（デフォルト）
+
+     * AES（オプション）
+
+   * SEOSカードをサポートするデバイスとファームウェアについては、[Do Suprema Devices Support Elite Key / SEOS Cards?](http://support.supremainc.com/solution/articles/24000016523--biostar-2-do-suprema-devices-support-elite-key-seos-cards-)ドキュメントを参照してください。 
+
+   :::
+
+3. カードに使用するカードキーは最大2個まで選択できます。補助キーを使用するには、まず有効化する必要があります。キーを使用するには、チェックボックスを選択してください。
+
+   :::info
+
+   キーがない空のカードにキーを書き込むには、基本キーを設定し、補助キーを有効にしたうえで、補助キーは空のままにしてください。
+
+   <Image src='/img/how-to/2x_sc_smart_card_blank.png' width='1000' alone />
+
+   :::
+
+4. カードに保存するテンプレート数と、情報の保存を開始するブロックを設定できます。カードにテンプレートを保存する領域が不足している場合は、テンプレートサイズも設定できます。
+
+   <Image src='/img/how-to/sc004.png' width='1000' alone />
+
+## 設定したスマートカードフォーマットをデバイスに適用する
+
+デバイスでスマートカードを読み取れるようにするには、デバイスにスマートカードフォーマットを設定する必要があります。
+
+1. <Cmd sid='common.device' product='2' /> → **デバイスを選択** → **認証タブ** → <Cmd sid='device.info.cardIdFormat' product='2' />に移動してください。
+
+2. スマートカードフォーマットのレイアウトメニューが表示されます。適用するレイアウトを選択してください。
+
+<Image src='/img/how-to/sc005.png' width='500' alone />
+
+## カードをフォーマットする
+
+スマートカードとして使用する前に、カードをフォーマットする必要があります。ブロックに保存されているカード情報は削除されます。
+
+1. <Cmd sid='common.user' product='2' /> → **ユーザーを選択** → <Cmd sid='button.addCard' product='2' />に移動してください。
+
+   <Image src='/img/how-to/sc006.png' width='500' alone />
+
+2. <Cmd sid='user.cardType' product='2' /> メニューで <Cmd sid='common.readCard' product='2' /> を選択してください。
+
+   <Image src='/img/how-to/sc007.png' width='700' alone />
+
+3. カードをフォーマットするデバイスを選択してください。
+
+4. <Cmd sid='button.formatCard' product='2' />をクリックして、デバイスにカードを置いてください。フォーマットが完了すると、デバイスから音が鳴ります。
+
+## スマートカードを発行する
+
+1. 同じ画面で <Cmd sid='user.cardType' product='2' /> を <Cmd sid='user.enrollSmartCard' product='2' /> に変更してください。
+
+   <Image src='/img/how-to/sc009.png' width='700' alone />
+
+2. スマートカードを登録するデバイスを選択してください。
+
+3. スマートカードの種類を選択してください。 Access on CardとSecure Credential Cardをサポートしています。
+
+   1. Access on CardはユーザーIDをセキュアIDとしてそのまま使用します。
+
+   2. Secure Credential CardのセキュアIDは変更できます。
+
+4. カードに書き込む指紋テンプレートを選択してください。例えば、最初のテンプレートをカードに書き込むには、**最初の**ボタンをクリックしてください。テンプレートが強調表示されます。テンプレートを使用するには、まず指紋を追加する必要があります。
+
+   <Image src='/img/how-to/sc010.png' width='700' alone />
+
+5. <Cmd sid='button.writeCard' product='2' /> をクリックします。

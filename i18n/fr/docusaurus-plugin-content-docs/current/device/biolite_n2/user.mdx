@@ -1,0 +1,108 @@
+---
+id: user
+title: Utilisateur
+description: Décrit comment enregistrer, modifier, supprimer et gérer les utilisateurs.
+keywords:
+  - Enrôlement
+  - Editer
+  - Supprimer
+  - Gérer
+---
+
+Décrit comment enregistrer, modifier, supprimer et gérer les utilisateurs.
+
+## Enregistrement des informations de l’utilisateur {/* #registering-user-information */}
+
+Vous pouvez enregistrer les informations de l’utilisateur, notamment les données d’authentification biométrique.
+
+1. Appuyez sur **ESC** et authentifiez-vous en tant qu’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_166' product='dev' /> → <Cmd sid='ui_173' product='dev' /> puis appuyez sur **6**.
+
+   <Image src='/img/device/bln2-user-add.png' />
+
+3. Sélectionnez l’élément souhaité et appuyez sur **4** ou **6** pour le définir. Appuyez sur **OK** pour enregistrer les informations utilisateur.
+
+   * <Cmd sid='ui_020' product='dev' />: Saisissez un nombre compris entre 1 et 4294967294 pour enregistrer un identifiant utilisateur. Si <Cmd sid='ui_168' product='dev' /> est défini sur <Cmd sid='ui_237' product='dev' />, vous pouvez utiliser une combinaison de caractères alphanumériques et de symboles `_` `-` comme ID, avec un maximum de 32 caractères.
+
+   * <Cmd sid='ui_253' product='dev' />: Vous pouvez saisir un nom d’utilisateur à l’aide des touches numériques et de fonction.
+
+   * <Cmd sid='ui_312' product='dev' />: Vous pouvez enregistrer une empreinte digitale pour l’authentification de l’utilisateur. Après avoir scanné l’empreinte du doigt à enregistrer, scannez de nouveau l’empreinte du même doigt. Sélectionnez l’empreinte à supprimer et appuyez sur **4** pour la supprimer, ou appuyez sur **6** pour scanner l’empreinte à nouveau. Pour ajouter d’autres empreintes, sélectionnez <Cmd sid='ui_001' product='dev' /> puis appuyez sur **6**.
+
+   * <Cmd sid='ui_322' product='dev' /> : Vous pouvez enrôler une carte pour l’authentification de l’utilisateur. Scannez la carte à attribuer à l’utilisateur sur l’unité de lecture de carte RF.
+
+   * <Cmd sid='ui_040' product='dev' /> : Vous pouvez saisir le code PIN que vous souhaitez utiliser. Après avoir saisi le code PIN souhaité, saisissez-le de nouveau pour confirmation. Pour éviter toute fuite d’informations, saisissez un code PIN de 4 à 16 chiffres.
+
+     :::info
+
+     Lors de l'utilisation de la fonction <Cmd sid='ui_128' product='dev' />, saisissez un nombre d'au moins 8 chiffres.
+
+     :::
+
+   * <Cmd sid='ui_172' product='dev' /> : Vous pouvez sélectionner les autorisations à attribuer à l’utilisateur.
+
+     :::info
+
+     Les menus disponibles varient selon le niveau utilisateur défini.
+
+     * <Cmd sid='ui_273' product='dev' />: Il s’agit d’un niveau d’utilisateur standard et il ne peut pas accéder au menu.
+
+     * <Cmd sid='ui_300' product='dev' /> : Vous pouvez utiliser tous les menus.
+
+     * <Cmd sid='ui_194' product='dev' /> : Vous pouvez utiliser les menus <Cmd sid='ui_256' product='dev' />, <Cmd sid='ui_366' product='dev' />, <Cmd sid='ui_280' product='dev' />, <Cmd sid='ui_344' product='dev' />, <Cmd sid='ui_255' product='dev' />.
+
+     * <Cmd sid='ui_171' product='dev' /> : Vous pouvez utiliser les menus <Cmd sid='ui_166' product='dev' />, <Cmd sid='ui_255' product='dev' />.
+
+     :::
+
+   * <Cmd sid='ui_213' product='dev' />: Vous pouvez définir la date à partir de laquelle le compte utilisateur peut être utilisé.
+
+   * <Cmd sid='ui_129' product='dev' />: Vous pouvez définir la date à laquelle l’utilisation du compte utilisateur prend fin.
+
+   * <Cmd sid='ui_002' product='dev' />: Vous pouvez définir le niveau de sécurité pour l’authentification 1:1.
+
+   * <Cmd sid='ui_363' product='dev' />: Vous pouvez sélectionner le numéro d’empreinte à utiliser comme empreinte de contrainte. Au moins 2 empreintes doivent être enregistrées pour utiliser cette fonction.
+
+   * <Cmd sid='ui_064' product='dev' />: Vous pouvez modifier la méthode d’authentification pour chaque utilisateur.
+
+4. Appuyez sur **OK** pour enregistrer les paramètres.
+
+## Modification des informations utilisateur
+
+L’utilisateur disposant des droits de gestion des utilisateurs ou l’administrateur peut modifier les informations utilisateur enregistrées. Vous pouvez ajouter l’empreinte digitale ou la carte de l’utilisateur, et modifier le code PIN et les autorisations.
+
+1. Appuyez sur **ESC** et authentifiez-vous en tant qu’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_166' product='dev' /> → <Cmd sid='ui_170' product='dev' /> puis appuyez sur **6**.
+
+3. Sélectionnez vos critères de recherche. Vous pouvez rechercher des utilisateurs à l’aide de <Cmd sid='ui_137' product='dev' />, <Cmd sid='ui_020' product='dev' />, <Cmd sid='ui_253' product='dev' />, <Cmd sid='ui_312' product='dev' />, <Cmd sid='ui_322' product='dev' />.
+
+   <Image src='/img/device/bln2-user-search.png' />
+
+4. Sélectionnez l’utilisateur que vous souhaitez modifier, puis appuyez sur **6**. Reportez-vous à [Enregistrement des informations de l’utilisateur](#registering-user-information) pour modifier les informations.
+
+   * Pour supprimer un utilisateur, sélectionnez **4** puis appuyez sur **OK**.
+
+:::info
+
+<Cmd sid='ui_320' product='dev' /> peut être enregistré dans BioStar X. Pour plus d’informations sur l’enregistrement d’un groupe d’accès, veuillez consulter le <Linkto to='platform/biostar_x/settings-access-control-manage-access-group#addAccessGroup'>Guide de l’administrateur BioStar X</Linkto>.
+
+:::
+
+## Supprimer tous les utilisateurs
+
+Vous pouvez supprimer tous les utilisateurs enregistrés en une seule fois.
+
+1. Appuyez sur **ESC** et authentifiez-vous en tant qu’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_166' product='dev' /> → <Cmd sid='ui_302' product='dev' /> puis appuyez sur **6**.
+
+3. Appuyez sur **OK** pour supprimer tous les utilisateurs enregistrés.
+
+## Afficher l’utilisation des utilisateurs
+
+Vous pouvez afficher en un coup d’œil le nombre d’utilisateurs enregistrés, d’empreintes et de cartes.
+
+1. Appuyez sur **ESC** et authentifiez-vous en tant qu’administrateur.
+
+2. Sélectionnez <Cmd sid='ui_166' product='dev' /> → <Cmd sid='ui_175' product='dev' />, puis appuyez sur **6**. Les informations sur l’utilisation des utilisateurs s’affichent.

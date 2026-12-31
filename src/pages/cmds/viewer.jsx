@@ -16,7 +16,7 @@ const CATEGORIES = [
   { label: 'CLUe', path: 'clue', product: 'clue' },
 ];
 
-const LOCALES = ['ko', 'en', 'es', 'ja'];
+const LOCALES = ['ko', 'en', 'es', 'ja', 'fr'];
 
 function stripHtml(html) {
   const tmp = document.createElement('div');

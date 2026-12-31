@@ -1,0 +1,327 @@
+# OSDP連携によるワイヤレスドアロックのサポート
+
+* **対象バージョン**: BioStar v2.9.4以上
+
+* **対象製品およびバージョン**: CoreStation v1.7.1以上
+
+Supremaは、Uhlmann & Zacher（U&Z）製の**ワイヤレスドアロック**をCoreStationと連携させました。 CoreStation v1.7.1およびBioStar 2 v2.9.4でワイヤレスドアロック機能を使用できます。
+
+この新機能により、CoreStationから離れた場所にあるワイヤレスドアロックでも、無線通信で認証できます。
+
+<Image src='/img/how-to/p1.jpg' width='1000' alone />
+
+:::info
+
+CoreStationの**ワイヤレスドアロック連携**を開始する前に知っておくべき事項:
+
+1. この機能は、<Cmd sid='setting.cardFormat.mifare' product='2' />または<Cmd sid='setting.cardFormat.desfire' product='2' />タイプの<Cmd sid='device.card.CSN' product='2' />のみをサポートします。
+
+2. この機能は、関連する<Cmd sid='setting.xlicense.activation' product='2' />に基づいて動作します。
+
+3. 現在サポートしているOSDPバージョンは**v2.2**です。
+
+:::
+
+## 背景
+
+BioStar 2 v.2.9.3以下のバージョンでは、**物理配線**でのみドアロックを構成できました。そのため、意匠上またはセキュリティ上の理由から、無線接続が可能なドアロックを導入する必要性が生じました。こうした市場のニーズに応えるため、Supremaは**U&Z**と連携した**ワイヤレスドアロック**をリリースしました。
+
+## 基本概念
+
+* 構成
+
+  <Image src='/img/how-to/p2.jpg' width='1000' alone />
+
+* データ処理の順序
+
+  1. ワイヤレスドアロックに登録されたカードをスキャンします。
+
+  2. **無線通信（BLE）**でカードデータをOSDPアンテナに送信します。
+
+  3. **OSDP**経由でカードデータをCoreStationに送信します。
+
+  4. CoreStationは受信したカードデータと保存されたカードデータを比較し、結果をOSDP経由でOSDPアンテナに送信します。
+
+  5. OSDPアンテナは**無線通信（BLE）**で結果をワイヤレスドアロックに送信します。
+
+  6. ワイヤレスドアロックは、CoreStationから受け取った結果に応じて<Cmd sid='device.triggeraction.action.function.greenled' product='2' />または<Cmd sid='device.triggeraction.action.function.redled' product='2' />で結果を表示します。
+
+   :::info
+
+   BioStar 2に<Cmd sid='device.info.osdpModule' product='2' />と**ワイヤレスドアロック**を追加すると、以下のように各製品のアイコンを確認できます。
+
+   :::
+
+* OSDPアンテナ
+
+  <Image src='/img/how-to/p3.png' className='none' width='98' alone />
+
+* ワイヤレスドアロック
+
+  1. ノブ型
+
+     <Image src='/img/how-to/p4.png' className='none' width='100' alone />
+
+  2. ハンドル型
+
+     <Image src='/img/how-to/p5.png' className='none' width='100' alone />
+
+## 主な機能
+
+**ワイヤレスドアロック**の主な機能は次のとおりです。
+
+1. CoreStation 1台あたり、**OSDPアンテナ2台**と**ワイヤレスドアロック12台**まで追加できます。
+
+   :::info
+
+   * OSDPを通じてCoreStationのRS-485ポート**一つ**につき、OSDPアンテナモジュールを**一つだけ**接続できます。
+
+   * OSDPアンテナモジュール**一台**につき、ワイヤレスドアロックを**6台**まで追加できます。
+
+   :::
+
+2. 新機能の**ワイヤレスドアロック**を使用するには、**専用ライセンス**が必要です。**そのため、この機能を使用するには、必ず事前に専用ライセンスを購入する必要があり**、購入後に受け取ったライセンスファイルをBioStar 2で有効化する必要があります。その後、BioStar 2でCoreStationにOSDPアンテナを追加できます。
+
+   :::info
+
+   BioStar 2でライセンスファイルを有効化する方法の詳細については、本書の実行手順の冒頭を参照してください。
+
+   :::
+
+3. この新機能を使用するには、U&Zが製造する**二つの製品**（**OSDPアンテナとワイヤレスドアロック**）を別途購入して使用する必要があります。各製品で使用できるモデルは、以下を参照してください。
+
+   * <Cmd sid='device.info.osdpModule' product='2' />: **一種類のみ**のモデルに対応しています。
+
+     * CX8936 BLE
+
+   * **ワイヤレスドアロック**: **二種類**のモデル（**ノブ型またはハンドル型**）に対応しています。
+
+     * **ノブ型**：CX212x
+
+       <Image src='/img/how-to/p6.jpg' width='500' alone />
+
+     * **ハンドル型**：CX217x
+
+       <Image src='/img/how-to/p7.jpg' width='500' alone />
+
+4. この新機能を使用する際は、BioStar 2で設定を行うことで以下の機能を使用できます。
+
+   1. ドアを設定する際、ワイヤレスドアロックを入室デバイスまたは退室デバイスとして使用します。
+
+      :::info
+
+      * ワイヤレスドアロックを入室デバイスとして選択した場合、ワイヤレスドアロックを退室デバイスとしても必ず選択する必要があります。
+
+      * ワイヤレスドアロックを入室デバイスまたは退室デバイスとして選択すると、リレー設定ポップアップは**表示されません**。
+
+      <Image src='/img/how-to/p7.jpg' width='500' alone />
+
+      :::
+
+   2. アクション条件と動作を設定して使用します（設定でのアクション条件と動作の設定方法を参照）。
+
+   3. ゾーンでアンチパスバック機能を設定して使用します（アンチパスバックの設定方法を参照）。
+
+   4. 入退室管理に使用できます。
+
+      :::info
+
+      * この機能は、MIFAREまたはDESFireタイプのCSNカードにのみ対応しています。
+
+      * 設定したアクセスグループのスケジュールを設定できます。
+
+      :::
+
+5. ワイヤレスドアロックを使用すると、ユーザーのカードデータは<Cmd sid='device.info.scbKey' product='2' />で暗号化された後、暗号化されたデータがOSDPアンテナに送信されます。キーは、BioStar 2にCoreStationを追加すると自動的に生成されます。
+
+   :::info
+
+   CoreStationにOSDPアンテナを正常に追加すると、CoreStationのSCBキー設定ポップアップは無効化されます。
+
+   :::
+
+   <Image src='/img/how-to/p8.jpg' width='700' alone />
+
+6. 無線ドアロックで<Cmd sid='device.card.CSN' product='2' />により認証すると、以下の結果が得られます。
+
+   * 認証に**成功すると**、無線ドアロックで<Cmd sid='device.triggeraction.action.function.greenled' product='2' />が点灯します。
+
+   * 認証に**失敗すると**、無線ドアロックで<Cmd sid='device.triggeraction.action.function.redled' product='2' />が点灯します。
+
+## 注意事項
+
+1. OSDPアンテナと無線ドアロックを含む製品セットを**Supremaを通じて購入した**場合は、OSDPアンテナに接続されたCoreStationポートのボーレートを**115200**に設定する必要があります。
+
+   :::info
+
+   ただし、上記の製品セットをSupremaではない別の経路で購入した場合は、OSDPアンテナに接続されたCoreStationポートのボーレートを9600に設定する必要があります。
+
+   :::
+
+2. OSDPアンテナモジュールごとに、OSDP IDを**0~119**の範囲で設定できます。
+
+   :::info
+
+   OSDPアンテナをCoreStationに正常に追加した後は、OSDPアンテナのOSDP IDを変更できません。
+
+   :::
+
+3. 無線ドアロックでは、読み取ったカードを**直接登録できません**。そのため、BioStar 2に追加された他のデバイスで使用するカードを事前に登録した後、登録したカードをCoreStationに同期する必要があります。
+
+4. BioStar 2の<Cmd sid='common.gnb.monitoring' product='2' />にある<Cmd sid='monitoring.doorLockStatus' product='2' />で、無線ドアロックの<Cmd sid='device.info.batteryStatus' product='2' />を確認できます。
+
+   <Image src='/img/how-to/p9.jpg' width='1000' alone />
+
+   :::info
+
+   BioStar 2の<Cmd sid='common.permission.module.setting' product='2' />にある<Cmd sid='setting.preference.sound.alert' product='2' />で、3種類のバッテリー状態（<Cmd sid='device.info.BatteryGoodStatus' product='2' />、<Cmd sid='device.info.BatteryHalfStatus' product='2' />、<Cmd sid='device.info.BatteryLowStatus' product='2' />）の中から希望するオプションを選択して警報を設定すると、無線ドアロックのバッテリー状態が変わるたびに、変更されたバッテリー状態を受け取ることができます。
+
+   <Image src='/img/how-to/p10.jpg' width='500' alone />
+
+   :::
+
+5. ライセンスの購入単位は、無線ドアロック1台です。
+
+## 実行手順
+
+:::info
+
+この手順を行う前に、<Cmd sid='common.license' product='2' />を**必ず**先に購入する必要があります。そのため、まず該当地域の営業担当者に問い合わせた後、使用する無線ドアロックの台数に応じてライセンスファイルを購入してください。
+
+:::
+
+### CoreStationの設定およびカード登録
+
+1. ライセンスを購入したら、BioStar 2にログインした後、<Cmd sid='common.permission.module.setting' product='2' />の<Cmd sid='common.license' product='2' />に移動してください。
+
+   <Image src='/img/how-to/p11.png' width='100' alone />
+
+   次に、<Cmd sid='setting.server.license.device' product='2' />に移動して<Cmd sid='button.browse' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/p12.png' width='700' alone />
+
+   その後、ライセンスファイルを選択して開いてください。すると、ライセンス情報を確認できます。問題がなければ、<Cmd sid='setting.server.license.button.activate' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/p13.png' width='1000' alone />
+
+2. <Cmd sid='common.gnb.device' product='2' />で**CoreStation**を追加してください。
+
+   <Image src='/img/how-to/p14.png' width='700' alone />
+
+   そして、ファームウェアを**v.1.7.1以上**にアップデートしてください。
+
+   <Image src='/img/how-to/p15.png' width='900' alone />
+
+3. まず、他のSupremaデバイスで使用するカードを登録した後、ユーザーデータをCoreStationに同期してください。同期方法には、以下のとおり自動方法と手動方法があります。
+
+   :::info
+
+   この機能は、<Cmd sid='setting.cardFormat.mifare' product='2' /> または <Cmd sid='setting.cardFormat.desfire' product='2' /> タイプのCSNカードのみに対応しています。
+
+   :::
+
+   * **自動方法**: BioStar 2の設定で［サーバー］に移動し、［ユーザー/デバイス管理］へ進んでください。次に、ユーザー自動同期で適切なオプションを選択してください。詳細については次のドキュメントを参照してください。サーバーとデバイスを同期する方法。
+
+     <Image src='/img/how-to/p16.png' width='600' alone />
+
+   * **手動方法**:
+
+      **オプション 1.**
+
+     <Cmd sid='common.users' product='2' />に移動し、カードが登録されているユーザーを選択してください。次に、<Cmd sid='user.header.transferToDevice' product='2' />をクリックし、**CoreStation**を選択してください。そして <Cmd sid='button.transfer' product='2' /> をクリックしてください。
+
+     <Image src='/img/how-to/p17.png' width='1000' alone />
+
+      **オプション 2.**
+
+      BioStar 2に追加したCoreStationを**右クリック**してください。次に <Cmd sid='button.syncDevice' product='2' /> または <Cmd sid='device.sync_all' product='2' /> をクリックしてください。
+
+     <Image src='/img/how-to/p18.png' width='400' alone />
+
+### RS-485でOSDPアンテナとCoreStationを接続
+
+1. ケーブルでOSDPアンテナとCoreStationのRS-485ポートをそれぞれ接続してください。
+
+   <Image src='/img/how-to/p19.png' className='none' width='500' alone />
+
+   :::info
+
+   OSDPアンテナの配線は、以下を参照してください。
+
+   * **RS485A1 and RS485B1**: RS485通信に使用します。
+
+   * **Vin および GND**: 電源供給に使用します。
+
+   <Image src='/img/how-to/p20.png' width='1000' alone />
+
+   :::
+
+2. その後、BioStar 2で［デバイス］に移動し、追加されたCoreStation 40を**右クリック**してください。次に <Cmd sid='device.menu.addOsdpDevice' product='2' /> を選択し、<Cmd sid='button.ok' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/p21.png' width='1000' alone />
+
+3. すると、現在使用可能なRS485ポートを確認できます。このとき、**OSDPアンテナに接続された**CoreStationの<Cmd sid='setting.mobileCredential.mobileCredentialPort' product='2' />を選択してください。
+
+   <Image src='/img/how-to/p22.png' width='600' alone />
+
+4. すると、選択したポートに**接続されたOSDPアンテナ**の情報を確認できます。情報が正しければ <Cmd sid='button.apply' product='2' /> をクリックしてください。
+
+   <Image src='/img/how-to/p23.png' width='1000' alone />
+
+   その後、CoreStationに追加された<Cmd sid='device.info.osdpModule' product='2' />を確認できます。
+
+   <Image src='/img/how-to/p24.png' width='300' alone />
+
+### 追加したOSDPアンテナにワイヤレスドアロックを追加
+
+:::info
+
+ワイヤレスドアロックが先に**サービスモード**の状態になっている場合にのみ、OSDPアンテナにワイヤレスドアロックを自動で追加できます。ワイヤレスドアロックをサービスモードにするには、ワイヤレスドアロックで**「SERVICEKEY」カード**をスキャンします。
+
+<Image src='/img/how-to/p25.png' width='300' alone />
+
+:::
+
+1. 使用するワイヤレスドアロックで**SERVICEKEYカード**をスキャンしてください。すると、**SERVICEKEYカード**が正常に認識されたとき、ワイヤレスドアロックのLEDが<Cmd sid='device.info.ledBuzzer.color.blue' product='2' />に変わります。
+
+   :::info
+
+   LEDは数秒後に自動で消灯するため、その前に次の手順を進める必要があります。
+
+   <Image src='/img/how-to/p26.png' width='300' alone />
+
+   :::
+
+2. ワイヤレスドアロックの**青色LED**が消灯する前に、追加したOSDPアンテナを右クリックし、<Cmd sid='device.menu.autoAddWirelessDoorLock' product='2' />を選択してください。
+
+   <Image src='/img/how-to/p27.png' width='500' alone />
+
+3. すると、OSDPアンテナが**サービスモードのワイヤレスドアロック**を検索し、Bluetooth通信範囲内に**サービスモードのワイヤレスドアロック**がある場合は、ワイヤレスドアロックを自動で追加します。自動で追加されると、BioStar 2に以下のようなポップアップが表示されます。
+
+   <Image src='/img/how-to/p28.png' width='700' alone />
+
+4. 次に、ワイヤレスドアロックの追加を完了するには、追加されたワイヤレスドアロックを右クリックし、<Cmd sid='device.menu.activeWirelessDoorLock' product='2' />を選択する必要があります。
+
+   <Image src='/img/how-to/p29.png' width='500' alone />
+
+5. 最後に、以下のようにワイヤレスドアロックが正常に追加されたことを確認できます。
+
+   <Image src='/img/how-to/p30.png' width='900' alone />
+
+6. この機能を確認するには、ワイヤレスドアロックに登録されたカードをスキャンしてください。
+
+   * 認証に**成功すると**、無線ドアロックで<Cmd sid='device.triggeraction.action.function.greenled' product='2' />が点灯します。
+
+   * 認証に**失敗すると**、無線ドアロックで<Cmd sid='device.triggeraction.action.function.redled' product='2' />が点灯します。
+
+   例：認証に成功
+
+   <Image src='/img/how-to/p31.png' width='500' alone />
+
+   BioStar 2の<Cmd sid='common.gnb.monitoring' product='2' />にある<Cmd sid='audit.menu.event_log' product='2' />でも認証結果を確認できます。
+
+   <Image src='/img/how-to/p32.png' width='1000' alone />
+
+## デモ
+
+<YouTube className='fit--content' videoId="47xiEgLcg_Q" />

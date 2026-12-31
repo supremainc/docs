@@ -1,0 +1,329 @@
+---
+id: settings-device-using-functions
+title: Utiliser les fonctionnalités de gestion des appareils
+description: Découvrez comment reconnecter ou synchroniser des appareils, modifier en lot, supprimer et exporter ou importer des paramètres.
+keywords:
+  - Equipement
+---
+
+Découvrez comment utiliser d’autres fonctionnalités des appareils dans **BioStar X**. Découvrez comment reconnecter ou synchroniser des appareils, modifier des informations en lot, supprimer des appareils et exporter ou importer des paramètres, ainsi que comment supprimer des certificats de communication sécurisée lorsque vous supprimez des appareils.
+
+## Gérer un seul appareil
+
+Suivez les étapes ci-dessous pour gérer un seul appareil.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+3. Dans la liste <Cmd sid='menu.device.allDeviceGroups' product='2' />, faites un clic droit sur l’appareil. Sinon, cliquez sur la case à cocher de l’appareil dans la liste des appareils.
+
+   <Image src='/img/biostarx-setting-device-functions.png' />
+
+4. Sélectionnez une fonctionnalité dans le menu contextuel ou en haut de la liste des appareils.
+
+Pour connaître les fonctionnalités disponibles, voir ci-dessous. Les fonctionnalités disponibles peuvent varier selon l’appareil.
+
+* <Cmd sid='button.reconnect' product='2' /> : Reconnecte l’appareil sélectionné. Cette fonctionnalité est disponible uniquement lorsque vous sélectionnez un seul appareil. En général, l’appareil se remet automatiquement en ligne après le rétablissement de la connexion réseau. Utilisez cette fonctionnalité lorsque l’appareil ne se reconnecte pas automatiquement après le rétablissement du réseau.
+
+   :::info
+
+   Cette fonctionnalité n’est pas prise en charge par les appareils connectés avec l’option <Cmd sid='device.info.deviceToServerConnection' product='2' />. Pour plus d’informations sur l’enregistrement des appareils, consultez <DocLink docId='platform/biostar_x/settings-adding-devices#setipaddress' />.
+
+   :::
+
+* <Cmd sid='button.syncDevice' product='2' />: Synchronise toutes les informations utilisateur sur l’appareil enregistré avec **BioStar X**. La synchronisation s’appuie sur la base de données **BioStar X**, et les informations utilisateur enregistrées uniquement sur l’appareil sont supprimées. Pour transférer des informations utilisateur vers **BioStar X**, utilisez la fonctionnalité <Cmd sid='button.manageUsersInDevice' product='2' />.
+
+* <Cmd sid='device.sync_all' product='2' />: Supprime tous les paramètres et toutes les informations utilisateur stockés sur l’appareil, puis les renvoie. Cette fonctionnalité est également disponible lorsque vous sélectionnez un appareil dans la liste des appareils et cliquez sur <IcMoreW />.
+
+* <Cmd sid='button.manageUsersInDevice' product='2' />: Transfère vers **BioStar X** les informations utilisateur enregistrées sur l’appareil ou les supprime de l’appareil. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-device-manage-device-users' />.
+
+* <Cmd sid='button.firmwareUpgrade' product='2' />: Met facilement à niveau le micrologiciel de l’appareil. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-device-upgrade-firmware' />.
+
+* <Cmd sid='device.menu.reboot' product='2' />: Redémarre l’appareil sélectionné. Utilisez cette fonctionnalité lorsque l’appareil ne fonctionne pas correctement.
+
+* <Cmd sid='button.deleteDevice' product='2' />: Supprime l’appareil sélectionné de la liste. Les appareils définis comme portes ou zones ne peuvent pas être supprimés. Pour plus d’informations, consultez <DocLink inner='#deleteDevice' />.
+
+:::info
+
+* Pour plus d’informations sur la fonctionnalité <Cmd sid='device.menu.addWiegandDevice' product='2' />, voir <DocLink docId='platform/biostar_x/settings-adding-wiegand' />.
+
+* Pour plus d’informations sur la fonctionnalité <Cmd sid='device.menu.searchSlaveDevice' product='2' />, voir <DocLink docId='platform/biostar_x/settings-adding-slave-device' />.
+
+:::
+
+## Gérer plusieurs appareils {/* #batchEdit */}
+
+Suivez les étapes ci-dessous pour gérer un ou plusieurs appareils.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+3. Cochez les cases à cocher des appareils dans la liste des appareils. Sélectionnez un ou plusieurs appareils.
+
+   <Image src='/img/biostarx-setting-device-list-batch-edit.png' />
+
+4. Sélectionnez une fonctionnalité en haut de la liste des appareils.
+
+Pour connaître les fonctionnalités disponibles, voir ci-dessous. Les fonctionnalités disponibles peuvent varier selon l’appareil.
+
+* <Cmd sid='button.syncDevice' product='2' />: Synchronise toutes les informations utilisateur sur l’appareil enregistré avec **BioStar X**. La synchronisation s’appuie sur la base de données **BioStar X**, et les informations utilisateur enregistrées uniquement sur l’appareil sont supprimées.
+
+* <Cmd sid='button.batchEdit' product='2' />: Modifie en lot les informations des appareils sélectionnés. Lorsque vous cliquez sur le bouton, la fenêtre <Cmd sid='device.batchEdit' product='2' /> s’affiche.
+
+  <Image src='/img/biostarx-setting-device-batch-edit.png' />
+
+   :::info
+
+  * Selon le type d’appareil sélectionné, les détails affichés dans la fenêtre <Cmd sid='device.batchEdit' product='2' /> peuvent varier.
+
+  * Si vous sélectionnez en même temps un appareil maître et des appareils esclaves, puis cliquez sur Batch Edit, vous ne pouvez modifier que certaines options dans <Cmd sid='device.info.authentication' product='2' /> et <Cmd sid='device.info.displaySound' product='2' />.
+
+  * <Cmd sid='device.info.authenticationMode' product='2' /> ne peut être modifié en lot que lorsque vous sélectionnez des appareils portant le même nom de modèle.
+
+   :::
+
+* <Cmd sid='button.firmwareUpgrade' product='2' />: Met facilement à niveau le micrologiciel de l’appareil. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-device-upgrade-firmware' />.
+
+* <Cmd sid='button.deleteDevice' product='2' />: Supprime l’appareil sélectionné de la liste. Les appareils définis comme portes ou zones ne peuvent pas être supprimés. Pour plus d’informations, consultez <DocLink inner='#deleteDevice' />.
+
+## Supprimer un appareil {/* #deleteDevice */}
+
+Utilisez <Cmd sid='button.deleteDevice' product='2' /> pour supprimer des appareils de la liste. Les options qui s’affichent lors de la suppression dépendent du fait que <Cmd sid='setting.sever.secure.comm.menu' product='2' /> soit activé ou non.
+
+### Lorsque la communication sécurisée est désactivée
+
+Lorsque <Cmd sid='setting.sever.secure.comm.menu' product='2' /> est défini sur <Cmd sid="common.notUse" product='2' />, supprimez l’appareil sélectionné sans options supplémentaires.
+
+<Image src='/img/biostarx-setting-device-delete-none-check.png' />
+
+### Lorsque la communication sécurisée est activée
+
+Si <Cmd sid='setting.sever.secure.comm.menu' product='2' /> est défini sur <Cmd sid="common.use" product='2' />, la boîte de dialogue <Cmd sid='device.deleteDeviceConfirmTitle' product='2' /> affiche l’option <Cmd sid='confirm.deleteDeviceCertOptionLabel' product='2' />.
+
+<Image src='/img/biostarx-setting-device-delete-check.png' />
+
+* Si <Cmd sid='confirm.deleteDeviceCertOptionLabel' product='2' /> est désélectionnée (par défaut), seul l’appareil est supprimé et le certificat est conservé.
+
+* Si <Cmd sid='confirm.deleteDeviceCertOptionLabel' product='2' /> est sélectionnée, le certificat de communication sécurisée stocké sur l’appareil est également supprimé. Utilisez cette option pour connecter l’appareil supprimé à un autre serveur **BioStar X**.
+
+:::caution
+
+Le certificat d’un appareil déconnecté de **BioStar X** ne peut pas être supprimé ; vous ne pouvez donc pas supprimer l’appareil tant que <Cmd sid='confirm.deleteDeviceCertOptionLabel' product='2' /> est sélectionné. Pour supprimer l’appareil, décochez l’option ou reconnectez l’appareil, puis réessayez.
+
+:::
+
+:::info
+
+* Si <Cmd sid='setting.sever.secure.comm.menu' product='2' /> est activé, la suppression de l’appareil sans sélectionner <Cmd sid='confirm.deleteDeviceCertOptionLabel' product='2' /> laisse le certificat sur l’appareil. Si vous définissez ensuite <Cmd sid='setting.sever.secure.comm.menu' product='2' /> sur <Cmd sid="common.notUse" product='2' /> et enregistrez à nouveau l’appareil dans **BioStar X**, l’appareil ne se connecte pas, car le certificat y reste enregistré. Si vous utilisez le certificat par défaut, réglez à nouveau l’option <Cmd sid='setting.sever.secure.comm.menu' product='2' /> sur <Cmd sid='common.use' product='2' />.
+
+* Si tous les appareils sélectionnés sont des appareils esclaves ou ne prennent pas en charge la communication sécurisée, supprimez les appareils sans l’option <Cmd sid='confirm.deleteDeviceCertOptionLabel' product='2' />.
+
+* L’option <Cmd sid='confirm.deleteDeviceCertOptionLabel' product='2' /> s’affiche uniquement lorsque <Cmd sid='setting.sever.secure.comm.menu' product='2' /> est activé. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-system-security#communicationByDevice' />.
+
+:::
+
+## Exporter/importer les paramètres de l’appareil {/* #exportImportDeviceConfig */}
+
+Exportez les paramètres d’un appareil vers un fichier, puis importez-les et appliquez-les à un autre appareil du même modèle. Au lieu de saisir les mêmes paramètres sur plusieurs appareils, créez un fichier de paramètres à partir d’un appareil configuré et appliquez-le aux autres appareils.
+
+:::info
+
+* On entend par « même modèle » le fait que le nom détaillé du modèle et le numéro de pièce correspondent (par exemple, XXX dans XPD2-XXX).
+
+* La fonctionnalité d’export/import des paramètres de l’appareil est disponible pour les administrateurs disposant de toutes les autorisations pour les paramètres de l’appareil. Pour plus d’informations sur les paramètres d’autorisation administrateur, consultez <DocLink docId='platform/biostar_x/settings-manage-account' />.
+
+:::
+
+### Exporter les paramètres de l’appareil {/* #exportDeviceConfig */}
+
+Pour télécharger les paramètres d’un seul appareil sous forme de fichier, procédez comme suit.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+3. Dans la liste des appareils, cochez la case de l’appareil à partir duquel vous souhaitez exporter les paramètres. Un seul appareil peut être sélectionné.
+
+4. Cliquez sur <IcMoreW title='More' /> → <Cmd sid='device.templateExport.label' product='2' /> en haut de la liste des appareils.
+
+   <Image src='/img/biostarx-setting-device-export-settings.png' />
+
+5. Lorsque la fenêtre de téléchargement apparaît, enregistrez le fichier de paramètres localement.
+
+:::caution
+
+Vous ne pouvez pas exporter les paramètres pour les appareils suivants.
+
+* Appareils déconnectés de **BioStar X** ou ayant dépassé le délai d’attente
+
+* Appareils virtuels
+
+* Appareils sans mode de communication RS-485 (par exemple, les appareils Wiegand, les modules I/O, Door Interface, Door modules, Secure modules et OSDP Antenna/Reader)
+
+:::
+
+:::info
+
+* Cette fonctionnalité n’est disponible que si vous sélectionnez exactement un appareil.
+
+* Le nom de fichier est défini automatiquement dans l’ordre suivant : nom du modèle, ID de l’appareil, mode de communication RS-485 (Master/Default/Slave) et date d’exportation. La date suit le format de date défini dans <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.preferences.root' />. 
+
+   Par exemple, un appareil dont le nom de modèle est BS3-DB, l’ID d’appareil 538001234, le mode de communication série <Cmd sid='device.rs485.master' product='2' />, et dont la date d’export est le 23 juin 2026, est enregistré sous `BS3-DB_538001234_Master_20260623.json`.
+
+:::
+
+:::note
+
+**Paramètres exclus de l’export** <Anchor id='exportExcludedsettings' />
+
+Les paramètres suivants ne sont pas inclus dans le fichier d’export, car ils doivent être uniques pour chaque appareil, sont stockés uniquement sur l’appareil ou contiennent des informations sensibles, telles que des informations d’authentification.
+
+* Paramètres propres à l’appareil : <Cmd sid='device.info.name' product='2' className='normal' />, <Cmd sid='device.info.group' product='2' className='normal' />, paramètres réseau filaires et sans fil, paramètres de connexion au serveur, identifiant OSDP, <Cmd sid='device.info.triggerNAction' product='2' className='normal' />
+
+* Paramètres stockés uniquement sur l’appareil et ne pouvant pas être transférés vers un autre appareil : ressources linguistiques, écran d’accueil et options audio dans <Cmd sid='device.info.displaySound' product='2' className='normal' />, clé SCB pour la communication série, et paramètres vidéo ajoutés à BioStation 3 Max
+
+* Informations d’authentification et informations sensibles : noms d’utilisateur et mots de passe pour Intercom et RTSP, paramètres <Cmd sid='device.masterAdmin.title' product='2' className='normal' />, options <Cmd sid='device.masterAdmin.twoStepAuth.title' product='2' className='normal' />
+
+:::
+
+### Importer les paramètres de l’appareil {/* #importDeviceConfig */}
+
+Pour appliquer le fichier de paramètres exporté à un ou plusieurs appareils du même modèle, procédez comme suit.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+3. Dans la liste des appareils, cochez la case de l’appareil auquel appliquer les paramètres. Vous pouvez sélectionner un ou plusieurs appareils.
+
+4. Cliquez sur <IcMoreW title='More' /> → <Cmd sid='device.templateImport.label' product='2' /> en haut de la liste des appareils.
+
+   <Image src='/img/biostarx-setting-device-import-settings.png' />
+
+5. Lorsque la fenêtre Ouvrir s’affiche dans le navigateur Web, sélectionnez le fichier de paramètres enregistré en local.
+
+6. Lorsque le message de résultat de l’importation des paramètres de l’appareil s’affiche, vérifiez le message, puis cliquez sur <Cmd sid='button.ok' product='2' />.
+
+:::caution
+
+Le système accepte comme valides les fichiers de paramètres créés sur d’autres sites ou serveurs, sans vérifier la source ni afficher d’avertissement. Assurez-vous que le fichier à importer provient d’une source fiable.
+
+:::
+
+:::info
+
+Cette fonction n’est disponible que si vous sélectionnez au moins un appareil.
+
+:::
+
+Lorsque vous lancez l’importation, le système effectue les vérifications suivantes dans l’ordre avant d’appliquer les paramètres. Si une vérification ne respecte pas les conditions, le système n’applique pas les paramètres et indique la raison.
+
+* Si tous les appareils sélectionnés ont le même nom de modèle (y compris la référence)
+
+* Si le mode de communication RS-485 correspond entre les appareils sélectionnés et le fichier
+
+* Si le nom de modèle enregistré dans le fichier (y compris la référence) correspond aux noms de modèle des appareils sélectionnés (y compris la référence)
+
+* Si l’un des appareils sélectionnés est un appareil virtuel
+
+Si les vérifications sont concluantes, le système applique tous les paramètres, à l’exception des [paramètres exclus de l’exportation](#exportExcludedsettings), à tous les appareils sélectionnés.
+
+:::info
+
+* Si vous importez, dans un appareil qui prend en charge une fonctionnalité, un fichier exporté depuis un appareil qui ne la prend pas en charge, la fonctionnalité est appliquée comme désactivée et toutes les options déjà activées sur l’appareil cible sont désactivées. Inversement, si vous importez, dans un appareil qui ne prend pas en charge une fonctionnalité, un fichier exporté depuis un appareil qui la prend en charge, la fonctionnalité n’est pas appliquée et seuls les paramètres restants sont appliqués. Dans les deux cas, le système ne marque pas l’importation comme ayant échoué et ne l’inclut pas dans la liste des échecs.
+
+* Les paramètres qui nécessitent une licence d’appareil ne s’appliquent pas aux appareils sur lesquels la licence n’est pas appliquée. Inversement, si vous importez un fichier exporté depuis un appareil sans licence dans un appareil sous licence, le paramètre est appliqué comme désactivé et toutes les options déjà activées sur l’appareil cible sont désactivées. Dans les deux cas, le système ne marque pas l’importation comme ayant échoué et ne l’inclut pas dans la liste des échecs.
+
+* Si le système applique correctement les paramètres à tous les appareils, un message de réussite s’affiche. Si le système ne parvient pas à appliquer les paramètres à certains appareils ou à tous les appareils, un message s’affiche avec le nombre d’appareils en échec et vous permet de télécharger la liste des échecs sous forme de fichier CSV. Ce fichier contient l’ID, le nom et la raison de l’échec pour chaque appareil en échec (l’appareil est déconnecté ou un groupe d’accès est défini de sorte que l’accès complet ne peut pas être activé).
+
+  > Par exemple, si une importation lancée à 15:45:30 le 6/23/2026 échoue, le nom du fichier est `Device_Template_Import_Error_20260623T154530.csv`.
+
+* Les appareils CoreStation sont également inclus.
+
+* Pour consulter l’historique d’exportation et d’importation des paramètres d’appareil, cliquez sur <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.acAuditLog' />.
+
+:::
+
+## Supprimer les journaux d’événements d’un appareil {/* #deleteLogsFromDevice */}
+
+Cette fonction supprime les journaux d’événements stockés sur l’appareil.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+3. Cochez les cases à cocher des appareils dans la liste des appareils. Sélectionnez un ou plusieurs appareils.
+
+4. Cliquez sur <IcMoreW title='More' /> → <Cmd sid='button.clearLog' product='2' /> en haut de la liste des appareils.
+
+   <Image src='/img/biostarx-setting-device-list-delete-log.png' />
+
+5. Lorsqu’un message d’avertissement s’affiche, vérifiez-le puis cliquez sur <Cmd sid='button.continue' product='2' />.
+
+Une fois la suppression du journal des événements de l’appareil terminée, une fenêtre contextuelle s’affiche. Affiche le nombre d’appareils cibles, d’appareils ayant réussi et d’appareils en échec.
+
+:::caution
+
+Les journaux d’événements supprimés d’un appareil ne peuvent pas être récupérés et ne peuvent pas être renvoyés du serveur vers l’appareil. Assurez-vous que les journaux d’événements de l’appareil sont stockés sur le serveur avant de procéder à la suppression. De plus, si les appareils sélectionnés incluent des appareils esclaves, des appareils virtuels ou des appareils Wiegand, ces appareils ne stockent pas de journaux et sont exclus de la suppression des journaux.
+
+:::
+
+:::info
+
+* Seuls les utilisateurs disposant de l’autorisation <Cmd sid='ROLE_CODE_ADMIN' product='2' className='bold' /> peuvent utiliser cette fonctionnalité.
+
+* Pour consulter l’historique de suppression des journaux d’événements de l’appareil, cliquez sur <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.acAuditLog' />.
+
+:::
+
+## Fonctionnalités supplémentaires
+
+Des fonctionnalités supplémentaires sont disponibles, comme l’impression de la liste des appareils ou la modification des paramètres des colonnes.
+
+### Imprimer la liste des appareils
+
+Enregistrez la liste des appareils sous forme de fichier PDF ou SVG, puis imprimez-la.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+3. Cliquez sur <IcMoreW title='More' /> en haut de la liste des appareils.
+
+4. Cliquez sur <Cmd sid='button.print' product='2' /> dans le menu contextuel.
+
+5. Lorsque la fenêtre <Cmd sid='printOption.dialog.header' product='2' /> s’affiche, sélectionnez un format sous <Cmd sid='printOption.fileFormat' product='2' /> et définissez les autres options.
+
+   <Image src='/img/biostarx-setting-device-list-print.png' />
+
+6. Cliquez sur <Cmd sid='team.menu.print' />.
+
+Vous pouvez imprimer le fichier PDF ou SVG qui s’ouvre dans le navigateur.
+
+### Paramètres des colonnes de la liste des appareils
+
+Vous pouvez modifier les colonnes qui s’affichent dans la liste des appareils. Sélectionnez les colonnes à afficher ou modifiez leur ordre.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+3. Cliquez sur <IcMoreW title='More' /> en haut de la liste des appareils.
+
+4. Cliquez sur <Cmd sid='menu.columnSetting' product='2' /> dans le menu contextuel.
+
+5. Lorsque la fenêtre <Cmd sid='columnSetting.dialog.header' product='2' /> s’affiche, sélectionnez ou désélectionnez les colonnes à afficher.
+
+   <Image src='/img/biostarx-setting-device-list-column-setting.png' />
+
+6. Pour modifier l’ordre des colonnes, faites-les glisser.
+
+7. Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' />.
+
+:::info
+
+Pour rétablir les paramètres des colonnes par défaut, cliquez sur <Cmd sid='columnSetting.button.defaultColumn' product='2' />.
+
+:::

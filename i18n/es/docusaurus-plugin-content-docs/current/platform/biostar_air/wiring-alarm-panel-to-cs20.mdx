@@ -1,0 +1,201 @@
+---
+id: wiring-alarm-panel-to-cs20
+title: Cablee el panel de alarma al CS-20
+description: Aprenda a cablear un panel de alarma a CoreStation 20 (CS-20) para usarlo en las zonas de intrusión de BioStar Air y a elegir un modo de control que sea compatible con el panel de alarma.
+---
+
+Para armar o desarmar un panel de alarma en BioStar Air, primero debe cablear el panel de alarma a CoreStation 20 (CS-20). El CS-20 envía comandos al panel de alarma mediante un relé de alarma y lee el estado del panel de alarma mediante una **entrada supervisada**. El CS-20 continúa funcionando como controlador de puerta mientras está conectado al panel de alarma.
+
+Aprenda a elegir un modo de control para el panel de alarma y a cablear el panel de alarma según el modo seleccionado. Para obtener más información sobre cómo configurar zonas de intrusión en BioStar Air después del cableado, consulte <DocLink docId='platform/biostar_air/manage-intrusion-zone' />.
+
+:::caution
+
+* Asegúrese de revisar el manual y las especificaciones del panel de alarma antes de cablear. Los nombres de terminales de entrada, los requisitos de pulso y la forma de configurar las salidas de estado varían según el panel de alarma.
+
+* Desconecte la alimentación del panel de alarma y del CS-20 antes de realizar el cableado.
+
+* Debido a que los métodos de cableado pueden variar según el entorno de instalación, solicite soporte técnico a un distribuidor de Suprema si es necesario.
+
+:::
+
+## Antes de comenzar {/* #beforeStart */}
+
+Verifique lo siguiente.
+
+* **Requisitos del panel de alarma**
+
+  * Debe tener una entrada que arme y desarme el panel mediante un pulso de relé de contacto seco.
+
+  * Debe tener una salida de relé (salida de estado) que indique si está armado. Configure la salida de estado en el panel de alarma. No puede configurar la salida de estado en BioStar Air.
+
+* **CoreStation 20 (CS-20)**: El CS-20 debe estar registrado en el sitio de BioStar Air. Para obtener información sobre cómo registrarlo, consulte <DocLink docId='platform/biostar_air/register-panels' />.
+
+* **Puertos a utilizar**: Verifique qué relés de alarma y puertos de entrada no están en uso en el CS-20. Los puertos que ya estén en uso para otro propósito no se pueden asignar a una zona de intrusión. Para ver la disposición de terminales del CS-20, consulte la [guía de instalación de CoreStation 20](/device/corestation_20/installation).
+
+## Seleccione un modo de control {/* #selectControlMode */}
+
+CoreStation 20 (CS-20) admite dos modos de control. Seleccione el modo que coincida con la configuración de entrada del panel de alarma. Ambos modos envían comandos mediante un pulso de relé de contacto seco y verifican el estado del panel de alarma mediante una **entrada supervisada** independiente.
+
+<div className='table-fixed'>
+
+| Modo de control | Cuándo usarlo | Puertos necesarios del CS-20 | Paneles de alarma compatibles |
+| --- | --- | --- | --- |
+| <Cmd sid='keyswitch_toggle_relay' product='air' className='normal' /> | Cuando el panel de alarma solo tiene una entrada de conmutador de llave y alterna entre armado y desarmado cada vez que recibe un pulso | 1 relé de alarma<br />1 **Entrada supervisada** | Bosch Solution 2000<br />Bosch Solution 3000<br />Bosch Solution 4000<br />DSC PowerSeries Neo<br />Texecom Premier Elite 24<br />Ness D8x Deluxe<br />Ness D16x Deluxe |
+| <Cmd sid='dual_relay_arm_disarm' product='air' className='normal' /> | Cuando el panel de alarma tiene entradas separadas para armar y desarmar | 2 relés de alarma<br />1 **Entrada supervisada** | Bosch Solution 2000<br />Bosch Solution 3000<br />Bosch Solution 4000 |
+
+</div>
+
+:::info
+
+Algunos paneles de alarma admiten ambos modos. Consulte en el manual del panel de alarma la configuración de entrada compatible.
+
+:::
+
+## Cableado del relé de alternancia del conmutador de llave {/* #keyswitchToggleRelay */}
+
+Un relé de alarma en el CS-20 se encarga tanto de armar como de desarmar. BioStar Air envía pulsos a través del mismo relé para los comandos de armado y desarmado, y luego verifica el cambio de estado mediante la **Entrada supervisada**.
+
+<Image src='/img/air/bsair-cs-20-alarm-panel-wired-keyswitch.png' alone />
+
+<Steps>
+<Step>
+
+### Conecte el relé de comando {/* #keyswitchConnectRelay */}
+
+Conecte un relé de alarma en el CS-20 a la entrada de armado/desarmado del panel de alarma. El relé opera durante la duración de pulso configurada (de 0.1 a 10 segundos) y envía una señal de armado/desarmado.
+
+</Step>
+<Step>
+
+### Conecte la salida de estado {/* #keyswitchConnectStatus */}
+
+Conecte la salida del relé de estado del panel de alarma a la **Entrada supervisada** del CS-20. El relé permanece abierto o cerrado para indicar si el panel de alarma está armado o desarmado.
+
+</Step>
+<Step>
+
+### Configure en BioStar Air {/* #keyswitchConfigure */}
+
+1. Haga clic en <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_intrusion_alarm_menu' product='air' /> en la barra lateral izquierda.
+
+2. Haz clic en <Cmd sid='add_intrusion_zone' product='air' /> en la esquina superior derecha de la pantalla.
+
+3. Cuando aparezca la ventana <Cmd sid='add_intrusion_zone' product='air' />, configure lo siguiente en la sección <Cmd sid='alarm_panel_control' product='air' />.
+
+<Image src='/img/air/bsair-zone-intrusion-alarm-panel-key-switch.png' />
+
+* <Cmd sid='control_mode' product='air' />: Seleccione <Cmd sid='keyswitch_toggle_relay' product='air' />.
+
+* <Cmd sid='toggle_relay' product='air' />: Seleccione el relé de alarma conectado en el paso <Num num='1' />.
+
+* <Cmd sid='pulse_duration' product='air' />: Ingrese la duración del pulso requerida por el panel de alarma, de 0.1 a 10 segundos.
+
+* <Cmd sid='alarm_status_input' product='air' />: Seleccione la **entrada supervisada** conectada en el paso <Num num='2' />.
+
+* <Cmd sid='input_state_mapping' product='air' />: Si el relé de estado se cierra cuando el panel de alarma está armado, seleccione <Cmd sid='closed_means_armed_no' product='air' />; o, si se abre, seleccione <Cmd sid='open_means_armed_nc' product='air' />.
+
+:::info
+
+Para obtener más información sobre cómo agregar una zona de intrusión, consulte <DocLink docId='platform/biostar_air/manage-intrusion-zone#alarmPanelControl' />.
+
+:::
+
+</Step>
+</Steps>
+
+:::caution
+
+En el modo de relé de conmutación con interruptor de llave, el panel de alarma alterna su estado cada vez que recibe un pulso. Si envía un comando cuando el estado del panel de alarma es desconocido, el panel de alarma podría hacer lo contrario de lo que usted pretende, por lo que BioStar Air bloquea el armado en este caso. Si no puede determinar el estado, opere el panel de alarma manualmente para que la **entrada supervisada** pueda verificar el estado actual.
+
+:::
+
+## Cableado de doble relé {/* #dualRelay */}
+
+Use dos relés de alarma en el CS-20 para enviar los comandos de armado y desarmado por separado. BioStar Air envía un pulso al relé que coincide con el comando y luego verifica el cambio de estado mediante la **entrada supervisada**.
+
+<Image src='/img/air/bsair-cs-20-alarm-panel-wired-dual-relay.png' alone />
+
+<Steps>
+<Step>
+
+### Conecte el relé de armado {/* #dualConnectArmRelay */}
+
+Conecte un relé de alarma del CS-20 a la entrada de armado del panel de alarma. El relé funciona durante la duración del pulso configurada (de 0.1 a 10 segundos) y envía una señal de armado.
+
+</Step>
+<Step>
+
+### Conecte el relé de desarmado {/* #dualConnectDisarmRelay */}
+
+Conecte otro relé de alarma del CS-20 a la entrada de desarmado del panel de alarma. El relé funciona durante la duración del pulso configurada (de 0.1 a 10 segundos) y envía una señal de desarmado.
+
+</Step>
+<Step>
+
+### Conecte la salida de estado {/* #dualConnectStatus */}
+
+Conecte la salida del relé de estado del panel de alarma a la **Entrada supervisada** del CS-20. El relé permanece abierto o cerrado para indicar si el panel de alarma está armado o desarmado.
+
+</Step>
+<Step>
+
+### Configure en BioStar Air {/* #dualConfigure */}
+
+1. Haga clic en <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_intrusion_alarm_menu' product='air' /> en la barra lateral izquierda.
+
+2. Haz clic en <Cmd sid='add_intrusion_zone' product='air' /> en la esquina superior derecha de la pantalla.
+
+3. Cuando aparezca la ventana <Cmd sid='add_intrusion_zone' product='air' />, configure lo siguiente en la sección <Cmd sid='alarm_panel_control' product='air' />.
+
+<Image src='/img/air/bsair-zone-intrusion-alarm-panel-dual-relay.png' />
+
+* <Cmd sid='control_mode' product='air' />: Seleccione <Cmd sid='dual_relay_arm_disarm' product='air' />. Esta opción está disponible solo cuando el CS-20 tiene dos relés de alarma sin usar.
+
+* <Cmd sid='arm_relay' product='air' />: Seleccione el relé de alarma que conectó en el paso <Num num='1' />.
+
+* <Cmd sid='disarm_relay' product='air' />: Seleccione el relé de alarma que conectó en el paso <Num num='2' />.
+
+* <Cmd sid='pulse_duration' product='air' />: Ingrese la duración del pulso que el panel de alarma requiere para cada relé, de 0.1 a 10 segundos.
+
+* <Cmd sid='alarm_status_input' product='air' />: Seleccione la **entrada supervisada** que conectó en el paso <Num num='3' />.
+
+* <Cmd sid='input_state_mapping' product='air' />: Si el relé de estado se cierra cuando el panel de alarma está armado, seleccione <Cmd sid='closed_means_armed_no' product='air' />; o, si se abre, seleccione <Cmd sid='open_means_armed_nc' product='air' />.
+
+:::info
+
+Para obtener más información sobre cómo agregar una zona de intrusión, consulte <DocLink docId='platform/biostar_air/manage-intrusion-zone#alarmPanelControl' />.
+
+:::
+
+</Step>
+</Steps>
+
+## Verifique el cableado {/* #verifyWiring */}
+
+Después de completar el cableado y la configuración, verifique el funcionamiento de la siguiente manera.
+
+1. Asegúrese de que el <Cmd sid='current_state' product='air' /> de la zona de intrusión en la lista de zonas de intrusión de BioStar Air coincida con el estado real del panel de alarma.
+
+   <Image src='/img/air/bsair-zone-intrusion-list-alarm-status.png' />
+
+2. Arme la zona de intrusión y asegúrese de que el panel de alarma cambie al estado armado. El estado de la zona de intrusión también debe cambiar a <Cmd sid='zone_status_armed' product='air' />.
+
+3. Desarme la zona de intrusión y asegúrese de que tanto el panel de alarma como el estado de la zona de intrusión cambien a <Cmd sid='zone_status_disarmed' product='air' />.
+
+:::info
+
+Para aprender a armar o desarmar en el portal de administración de BioStar Air, consulta <DocLink docId='platform/biostar_air/manage-intrusion-zone#armDisarmFromWeb' />.
+
+:::
+
+:::note
+
+**Cuando el estado no cambia o está invertido**
+
+* Si el estado de la zona de intrusión aparece opuesto al estado del panel de alarma, invierta la configuración <Cmd sid='input_state_mapping' product='air' />.
+
+* Si envía un comando y el panel de alarma no responde, asegúrese de que el cableado del relé y <Cmd sid='pulse_duration' product='air' /> cumplan con los requisitos del panel de alarma.
+
+* Si el panel de alarma responde, pero el estado de la zona de intrusión no cambia, revisa el cableado de la salida de estado y la configuración de salida de estado del panel de alarma. Si la confirmación de estado no se completa dentro de <Cmd sid='confirmation_timeout' product='air' />, el sistema considera que la solicitud falló.
+
+:::

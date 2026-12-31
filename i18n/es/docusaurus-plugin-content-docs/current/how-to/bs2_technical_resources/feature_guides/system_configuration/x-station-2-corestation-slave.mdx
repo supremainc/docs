@@ -1,0 +1,33 @@
+# Permite conectar X-Station 2 como dispositivo esclavo de CoreStation
+
+**Productos y versiones afectados**
+
+* **BioStar 2**: BioStar v2.8.16 o superior
+
+* **Dispositivo y firmware**: CoreStation v1.5.2 o superior
+
+A partir de BioStar 2.8.16, puede usar X-Station 2 como dispositivo esclavo de CoreStation. Tenga en cuenta que debe hacer coincidir las versiones de firmware de BioStar 2 y CoreStation para usar esta función.
+
+<Image src='/img/how-to/2.8.16-4-1.png' width='500' alone />
+
+## Modelos compatibles de X-Station 2
+
+Todos los modelos; solo tarjeta, tarjeta + QR, tarjeta + huella digital [(Consulte las especificaciones de X-Station 2)](https://www.supremainc.com/en/hardware/versatile-intelligent-terminal-xstation2.asp)
+
+<Image src='/img/how-to/2.8.16-4-2.png' width='250' alone />
+
+## Aviso sobre funciones
+
+1. NO puede actualizar el firmware de X-Station 2 mientras el dispositivo está en modo esclavo.
+
+   Para actualizar el firmware del X-Station 2 en modo esclavo, debe conectar el dispositivo directamente a BioStar 2 por Ethernet.
+
+   <Image src='/img/how-to/2.8.16-4-3.png' width='300' alone />
+
+2. Puede usar <Cmd sid='device.info.tamperOn' product='2' /> en el dispositivo esclavo X-Station 2.
+
+   <Image src='/img/how-to/2.8.16-4-4.png' width='800' alone />
+
+3. La configuración de registro de imágenes no está disponible mientras X-Station 2 está en modo esclavo.
+
+   * Suprema mejorará este aspecto en versiones futuras.

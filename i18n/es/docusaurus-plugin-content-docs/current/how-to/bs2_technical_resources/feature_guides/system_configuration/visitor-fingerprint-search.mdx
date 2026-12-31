@@ -1,0 +1,59 @@
+# Cómo buscar la huella digital de un visitante registrado
+
+A partir de BioStar 2.7.8, se admite la búsqueda de visitantes mediante huellas digitales en la página de solicitud de visita y en el menú <Cmd sid='common.gnb.visitor' product='2' />.
+
+* Si no hay un dispositivo de huella digital en la configuración de PC de visitantes, el botón de búsqueda por huella digital no se mostrará.
+
+* Si una huella digital está registrada en los datos de huellas digitales de varios visitantes, no podemos garantizar que los datos encontrados sean correctos.
+
+## Buscar visitantes mediante huellas digitales desde la página de bienvenida (= página de autorregistro de BioStar)
+
+Si el usuario ya visitó el sitio anteriormente, puede buscar al visitante mediante el botón de búsqueda por huella digital.
+
+:::caution
+
+Si el usuario no aceptó los términos y condiciones y la política de privacidad o si los datos del usuario ya vencieron, entonces no se podrá buscar al usuario por huella digital.
+
+:::
+
+1. Abra la página de bienvenida de visitantes y haga clic en el botón de búsqueda por huella digital.
+
+   <Image src='/img/how-to/v8_12.png' width='1000' alone />
+
+2. Si el usuario ya visitó anteriormente, aparecerá una ventana emergente de confirmación con el nombre y el número de teléfono indicados. Pero si no se encuentra al usuario, se mostrará la ventana emergente de alerta como en la siguiente imagen.
+
+   <Image src='/img/how-to/v8_13.png' className='none' width='600' alone />
+
+3. Si la información del visitante coincide con la del usuario y el usuario hace clic en <Cmd sid='button.yes' product='2' />, entonces puede continuar para aceptar los términos y actualizar la información del usuario, incluida la huella digital.
+
+   <Image src='/img/how-to/v8_14.png' width='1000' alone />
+
+## Buscar visitantes mediante huellas digitales desde el menú VISITOR
+
+En el centro de información (centro de visitantes), un usuario puede buscar datos de visitantes mediante la búsqueda por huella digital. Si el visitante tiene historial de visitas o es un visitante con check-in, se puede buscar desde este menú.
+
+:::caution
+
+* Al igual que en la página de bienvenida, si el usuario no aceptó los términos y condiciones y la política de privacidad o si los datos del usuario ya vencieron, entonces no se podrá buscar al usuario por huella digital.
+
+* No puede buscar a un usuario con datos vencidos que ya realizó <Cmd sid='button.checkout' product='2' />.
+
+:::
+
+1. Vaya a **BioStar 2** → menú <Cmd sid='common.permission.module.visitor' product='2' /> y haga clic en el botón <Cmd sid='visitor.button.searchVisitorByFingerprint' product='2' /> para buscar por huella digital.
+
+2. Si la huella digital se encuentra en los datos almacenados, se mostrará el nombre de usuario y el número de teléfono del visitante.
+
+   <Image src='/img/how-to/v8_15.png' width='900' alone />
+
+3. Si el usuario buscado es un visitante que acaba de registrarse pero no ha realizado <Cmd sid='visitor.status.checkIn' product='2' />, entonces puede revisar y editar la información del usuario y realizar <Cmd sid='visitor.status.checkIn' product='2' /> en la página de detalles del visitante. Si el usuario buscado es un visitante que ya realizó <Cmd sid='visitor.status.checkIn' product='2' />, entonces puede revisar y editar la información actual del usuario y realizar <Cmd sid='button.checkout' product='2' /> en la página de detalles del visitante.
+
+   <Image src='/img/how-to/v8_16.png' width='800' alone />
+
+4. La prioridad de búsqueda por huella digital será la siguiente.
+
+   * Prioridad 1: Buscar en los datos de check-in y en la lista de solicitudes de visita de hoy, y mostrar el resultado.
+
+   * Prioridad 2: Buscar en los datos de check-in y en las fechas futuras de la lista de solicitudes de visita de hoy, y mostrar el resultado.
+
+   * La solicitud de visita de días anteriores se considera un dato **QUE DEBE ELIMINARSE** y no se debe buscar.

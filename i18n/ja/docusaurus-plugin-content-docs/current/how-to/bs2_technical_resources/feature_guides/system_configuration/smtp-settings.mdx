@@ -1,0 +1,137 @@
+# SMTP設定および受信アドレスのテスト方法
+
+Visual Faceのモバイル登録リンクとQR入退室キーを、BioStar 2の画面から受信者へメールで直接送信するには、SMTPを設定する必要があります。 SMTPを設定した後、受信アドレス宛てにテストメールを送信し、メールが正しく送信されることを確認できます。このページでは、GmailおよびOutlook/Office 365の2段階認証を含むSMTP設定方法を説明します。
+
+**場所**
+
+1. 設定
+
+2. メール設定
+
+3. メールコンテンツ設定
+
+4. SMTP設定タブをクリック
+
+## GmailでSMTPを設定する
+
+2022年5月以降、Googleは、Gmailログインに必要なユーザー名とパスワードを直接入力する方式では、サードパーティアプリがSMTPを使用することをサポートしなくなりました。そのため、GmailでSMTPを設定するには、以下の手順に従って2段階認証を設定し、別途アプリパスワードを生成する必要があります。
+
+### Gmailで2段階認証を設定する
+
+:::info
+
+Googleで2段階認証を使用する手順については、[Link](https://evermap.com/Tutorial_AMM_UseAppPasswords.asp)ページを参照してください。
+
+:::
+
+1. Gmailアカウントにログインした後、[セキュリティ]タブに移動してください。
+
+   <Image src='/img/how-to/smtp_settings_1.png' width='1000' alone />
+
+2. セキュリティで **2-Step Verification** を選択し、有効にしてください。
+
+   <Image src='/img/how-to/smtp_settings_2.png' width='800' alone />
+
+3. 2段階認証を設定するには、アカウントに再度ログインしてください。
+
+   <Image src='/img/how-to/smtp_settings_3.png' width='1000' alone />
+
+4. 携帯電話で設定を完了してください。
+
+   <Image src='/img/how-to/smtp_settings_4.png' width='500' alone />
+
+5. **App passwords**を作成してください。
+
+   <Image src='/img/how-to/smtp_settings_5.png' width='600' alone />
+
+6. 新しいアプリ名（例：カスタム名「Suprema」）を追加し、[作成]をクリックしてください。
+
+   <Image src='/img/how-to/smtp_settings_6.png' width='600' alone />
+
+   <Image src='/img/how-to/smtp_settings_7.png' width='500' alone />
+
+   :::info
+
+   このパスワードは、SMTPサーバーにログインする際に使用します。 **DONE** をクリックするとパスワードは再表示されないため、別途記録しておいてください。
+
+   :::
+
+7. <Cmd sid='common.emailContent.smtp' product='2' /> タブをクリックしてください。
+
+   (<Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.emailSetting' product='2' /> → <Cmd sid='common.emailContent.information' product='2' /> → <Cmd sid='common.emailContent.smtp' product='2' /> タブ)
+
+8. 以下の情報を入力してください。
+
+   <Image src='/img/how-to/smtp_settings_8.png' width='400' alone />
+
+   * <Cmd sid='setting.triggerAction.smtpServer' product='2' />: 任意の値を入力してください。
+
+   * <Cmd sid='common.description' product='2' />: 任意の値を入力してください。
+
+   * <Cmd sid='device.info.serverIP' product='2' />：smtp.gmail.com
+
+   * <Cmd sid='setting.mobileCredential.mobileCredentialPort' product='2' />：587
+
+   * <Cmd sid='settings.activeDirectory.UserName' product='2' />：ユーザーのGmailアドレスです。
+
+   * <Cmd sid='common.password' product='2' />：手順6で作成したアプリパスワードです。
+
+   * <Cmd sid='setting.triggerAction.securityType' product='2' />：TLS
+
+   * <Cmd sid='setting.triggerAction.sender' product='2' />：ユーザーのGmailアドレスです。
+
+9. <Cmd sid='button.apply' product='2' />をクリックした後、確認メールの受信先アドレスを入力し、メール送信をクリックしてください。
+
+   <Image src='/img/how-to/smtp_settings_9.png' width='700' alone />
+
+10. 受信先アドレスにテストメールが届いているか確認してください。
+
+    <Image src='/img/how-to/smtp_settings_10.png' width='300' alone />
+
+    <Image src='/img/how-to/smtp_settings_11.png' width='700' alone />
+
+## Office365でSMTPを設定する
+
+Googleとは異なり、Office365のメールはブロックされません。そのため、メールのログインに使用するユーザー名とパスワードをそのまま使用して、BioStar 2でSMTPを設定できます。
+
+1. <Cmd sid='common.emailContent.smtp' product='2' /> タブを開いてください。
+
+   (<Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.emailSetting' product='2' /> → <Cmd sid='common.emailContent.information' product='2' /> → <Cmd sid='common.emailContent.smtp' product='2' /> タブ)
+
+2. 以下の情報を入力してください。
+
+   <Image src='/img/how-to/smtp_settings_12.png' width='400' alone />
+
+   * <Cmd sid='setting.triggerAction.smtpServer' product='2' />: 任意の値を入力してください。
+
+   * <Cmd sid='common.description' product='2' />: 任意の値を入力してください。
+
+   * <Cmd sid='device.info.serverIP' product='2' />：smtp.office365.com
+
+   * <Cmd sid='setting.mobileCredential.mobileCredentialPort' product='2' />：587
+
+   * <Cmd sid='settings.activeDirectory.UserName' product='2' />：ユーザーのOffice365ユーザー名です。
+
+   * <Cmd sid='common.password' product='2' />：ユーザーのOffice365パスワードです。
+
+   * <Cmd sid='setting.triggerAction.securityType' product='2' />：TLS
+
+   * <Cmd sid='setting.triggerAction.sender' product='2' />：ユーザーのOffice365メールアドレスです。
+
+3. <Cmd sid='button.apply' product='2' />をクリックした後、<Cmd sid='common.emailContent.smtpTestMail' product='2' />を入力し、<Cmd sid='setting.triggerAction.transferEmail' product='2' />を押してください。
+
+4. 受信先アドレスにテストメールが届いているか確認してください。
+
+   <Image src='/img/how-to/smtp_settings_10.png' width='300' alone />
+
+   <Image src='/img/how-to/smtp_settings_14.png' width='1000' alone />
+
+### Office365で2段階認証を設定する
+
+Office365でSMTPを設定する際、2段階認証は必須ではありませんが、設定することは可能です。手順はGmailの2段階認証と非常によく似ており、以下のリンクの手順に従って2段階認証を設定できます。
+
+* [How to use two-step verification with your Microsoft account](https://support.microsoft.com/en-us/accounts-billing/security/how-to-use-two-step-verification-with-your-microsoft-account#:-:text=To%20turn%20two-step%20verification,verification%20to%20turn%20it%20off)
+
+<Image src='/img/how-to/smtp_settings_15.png' width='400' alone />
+
+2段階認証を有効にした後、Office365の既存のSMTP設定で変更が必要な項目は<Cmd sid='common.password' product='2' />のみです。 Office365で2段階認証の設定時に作成したアプリパスワードを追加して、SMTPを設定してください。

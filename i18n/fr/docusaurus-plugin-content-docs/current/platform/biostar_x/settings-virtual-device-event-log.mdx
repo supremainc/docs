@@ -1,0 +1,215 @@
+---
+id: settings-virtual-device-event-log
+title: Intégrer les journaux d’événements des appareils virtuels
+description: Découvrez comment enregistrer un appareil virtuel et consigner des journaux d’événements provenant de systèmes externes dans BioStar X.
+keywords:
+  - Appareil virtuel
+  - Journaux d’événements
+  - API
+  - Intégration
+---
+
+Grâce à la fonctionnalité d’appareil virtuel, vous pouvez consigner des événements tels que le pointage d’entrée et de sortie provenant d’applications mobiles ou de services tiers directement dans **BioStar X** lorsque vous l’intégrez à Time & Attendance. Vous pouvez gérer systématiquement les journaux d’événements sans appareil physique, ce qui est utile pour l’intégration avec des systèmes externes.
+
+## Quand devez-vous l’utiliser ?
+
+Utilisez la fonctionnalité d’intégration des journaux d’événements d’appareil virtuel dans les situations suivantes.
+
+* Lorsque vous devez gérer de manière centralisée, dans **BioStar X**, des événements provenant d’un système externe de gestion des présences
+
+* Lorsque vous devez enregistrer des journaux de pointage provenant d’une application mobile ou d’un système externe directement dans **BioStar X** (consigner des événements de pointage d’entrée/sortie sans intégration de base de données)
+
+* Lorsque vous devez envoyer des événements directement via l’API **BioStar X** depuis une application ou un service tiers
+
+## Avant de commencer
+
+La licence **Event Log API** doit être activée. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+
+:::info
+
+Pour plus d’informations sur l’application des licences, voir <DocLink docId='platform/biostar_x/settings-license-biostar-x-license' />.
+
+:::
+
+## Enregistrer un appareil virtuel
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+3. Dans la liste des appareils, cliquez sur <IcMoreW /> dans le coin supérieur droit de l’écran, puis sélectionnez <Cmd sid='device.addVirtualDevice' product='2' />.
+
+   <Image src='/img/biostarx-settings-device-add-virtual-device.png' />
+
+4. Lorsque l’écran <Cmd sid='device.addVirtualDevice' product='2' /> apparaît, saisissez les informations de configuration.
+
+   <Image src='/img/biostarx-settings-device-add-virtual-device-settings.png' />
+
+   * <Cmd sid='device.info.name' product='2' />: Saisissez le nom de l’appareil virtuel.
+
+   * <Cmd sid='device.info.group' product='2' />: Sélectionnez le groupe auquel affecter l’appareil virtuel.
+
+   * <Cmd sid='device.info.deviceId' product='2' />: Saisissez l’ID unique de l’appareil virtuel. Définissez-la sur une valeur qui ne duplique pas un ID d’appareil existant.
+
+   * <Cmd sid='common.description' product='2' />: Saisissez une description de l’appareil virtuel.
+
+5. Cliquez sur <Cmd sid='button.apply' product='2' /> dans l’angle inférieur droit de l’écran pour enregistrer l’appareil virtuel.
+
+:::info
+
+* <Cmd sid='device.info.deviceId' product='2' /> peut être défini sur une valeur comprise entre 100000 et 999999. Définissez-la sur une valeur qui ne duplique pas un ID d’appareil Suprema existant.
+
+* Vous ne pouvez pas modifier la valeur <Cmd sid='device.info.deviceId' product='2' /> après sa création.
+
+:::
+
+### Gérer les groupes d’équipements
+
+Les appareils virtuels peuvent utiliser la fonctionnalité de groupe d’équipements, tout comme les appareils classiques.
+
+* Vous pouvez les placer dans le même groupe que les appareils existants.
+
+* Si vous disposez des autorisations de groupe, vous pouvez accorder des autorisations aux appareils virtuels de ce groupe.
+
+:::info
+
+Pour plus d’informations sur les groupes d’équipements, voir <DocLink docId='platform/biostar_x/settings-manage-device-group' />.
+
+:::
+
+### Limitations des appareils virtuels
+
+* Les appareils virtuels n’apparaissent que dans les menus suivants.
+
+  * <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />
+
+  * Afficher tous les journaux d’événements et prévisualiser les journaux d’événements dans le menu <Cmd sid='shell.header.arena' />
+
+  * Afficher les journaux d’événements dans le menu <Cmd sid='shell.header.data' />
+
+* Les périphériques virtuels ne peuvent pas utiliser les fonctionnalités de contrôle d’accès aux portes ni dans <Cmd sid='setting.menu.advancedAc.root' />.
+
+* Les périphériques virtuels ne peuvent pas être définis comme périphériques pour les paramètres <Cmd sid='shell.header.tna' />.
+
+* Les périphériques virtuels n’apparaissent pas dans la liste des périphériques de la barre latérale gauche du menu <Cmd sid='shell.header.arena' />.
+
+* Les fonctionnalités de contrôle des périphériques ne sont pas disponibles.
+
+* Non inclus dans le décompte des périphériques pour la licence **Multi Communications Server**.
+
+## Enregistrer des événements via l’API
+
+### Types d’événements pris en charge
+
+Seuls les types d’événements suivants peuvent être enregistrés.
+
+* **Accès accordé** (`4088`)
+
+* **Accès refusé** (`6400`)
+
+### Paramètres de l’API
+
+Vous devez fournir les paramètres suivants lors de l’enregistrement des événements.
+
+| Paramètre | Description | Obligatoire |
+| --- | --- | --- |
+| `dev_id` | Seuls les ID d’appareils virtuels enregistrés sont autorisés | Oui |
+| `evt` | Accès accordé ou accès refusé | Oui |
+| `jour` | Heure de survenue de l’événement | Oui |
+| `user_id` | ID de l'utilisateur | Oui |
+| `tna_key` | Seule la valeur spécifiée peut être saisie | Non |
+
+```json title='Request example'
+{
+    "packet_device_id" : 100003, // required
+    "is_virtual_device" : "true", // required
+    "events":[ //4088 access granted, 6400 access denied
+        {
+            "dev_id": 100003, // required
+            "evt": 6400, // required
+            "datetime": "2025-08-21T14:12:00Z", // required
+            "user_id": "2", // required
+            "tna_key": "1"
+        },
+        {
+            "dev_id": 100003,
+            "evt": 6400,
+            "datetime": "2025-08-21T14:13:01Z",
+            "user_id": "2",
+            "tna_key": "1"
+        }
+    ]
+}
+```
+
+```json title='Response example'
+{
+    "Response": {
+        "code": "0",
+        "link": "https://support.supremainc.com/en/support/home",
+        "message": "Success"
+    }
+}
+```
+
+:::info
+
+* Vous pouvez enregistrer plusieurs événements pour un seul périphérique virtuel à la fois, en un seul appel d’API.
+
+* Pour plus d’informations sur l’utilisation de l’API, consultez l’[API BioStar X](../../developer/bsxapi?api=virtual-device-event-import).
+
+:::
+
+## Afficher les journaux d’événements
+
+Les journaux d’événements enregistrés via le périphérique virtuel sont disponibles dans le menu.
+
+* <Cmd sid='shell.header.arena' />: Afficher et filtrer tous les événements, et en afficher un aperçu
+
+* <Cmd sid='shell.header.data' />: Afficher et filtrer tous les événements
+
+:::info
+
+* Pour plus d’informations sur l’affichage des événements dans le menu <Cmd sid='shell.header.arena' />, voir <DocLink docId='platform/biostar_x/monitoring-event' />.
+
+* Pour plus d’informations sur le menu <Cmd sid='shell.header.data' />, voir <DocLink docId='platform/biostar_x/data-generate-reports' />.
+
+:::
+
+## Journal d’audit
+
+Lorsque des journaux d’événements sont enregistrés, une entrée du journal d’audit est créée, comme indiqué dans l’exemple ci-dessous.
+
+```
+Access Granted, 2025/08/05 03:37:49, outside the access door on Floor 12, Administrator(1)
+```
+
+:::info
+
+* Même si vous enregistrez des événements par lot, une entrée distincte du journal d’audit est créée pour chaque événement.
+
+* Pour en savoir plus sur <Cmd sid='setting.menu.system.auditTrail' />, voir <DocLink docId='platform/biostar_x/settings-system-audit-trail' />.
+
+:::
+
+## Dépannage
+
+### Si le bouton <Cmd sid='device.addVirtualDevice' product='2' className='normal' /> n’est pas visible
+
+Assurez-vous que la licence **Event Log API** est activée.
+
+### Si un appel d’API échoue
+
+* Assurez-vous que la licence **Event Log API** est activée.
+
+* Assurez-vous que l’ID de périphérique correspond à un périphérique virtuel enregistré.
+
+* Assurez-vous que le format des paramètres d’API est correct.
+
+### Si les événements n’apparaissent pas
+
+* Assurez-vous que le périphérique que vous avez utilisé pour l’enregistrement dispose du bon ID de périphérique virtuel.
+
+* Assurez-vous que le périphérique virtuel est sélectionné dans le filtre d’événements.
+
+* Vérifiez le journal d’audit pour vous assurer qu’aucune erreur ne s’est produite lors de l’enregistrement des événements.

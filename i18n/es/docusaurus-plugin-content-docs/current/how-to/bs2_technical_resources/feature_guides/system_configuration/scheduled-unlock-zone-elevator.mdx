@@ -1,0 +1,67 @@
+# Se mejoró la función de zona de desbloqueo programado para admitir ascensores
+
+Me gustaría presentar una función que puede administrar el control del ascensor, no solo por nivel de piso y grupo de acceso, sino también permitiendo que el usuario acceda a un piso específico según un horario confirmado. Con esta función, puede administrar una zona de desbloqueo programado del ascensor igual que una zona de desbloqueo programado de una puerta.
+
+La zona de desbloqueo programado existente funciona con base en la puerta, pero mejoramos la función para que funcione en el ascensor. Sin embargo, no funciona en todo el ascensor, sino que opera en pisos específicos.
+
+:::info
+
+* Para usar esta función, debe asegurarse de que coincidan tanto la versión del servidor de BioStar 2 como la versión del firmware del dispositivo.
+
+* Versión de BioStar 2: V2.8.3 o posterior
+
+* Algunas versiones de firmware aún no se han publicado. Las **versiones marcadas con un asterisco(\*)** se publicarán en el 3T de 2020. (*29 de julio de 2020*)
+
+:::
+
+<Image src='/img/how-to/2.8.3_1_.png' width='700' alone />
+
+:::note
+
+**Los nuevos dispositivos admiten esta función:**
+
+* FaceStation F2 FW 1.0.0 o superior con BioStar V2.8.6 o superior.
+
+* X-Station 2 FW 1.0.0 o superior con BioStar V2.8.11 o superior.
+
+:::
+
+## Para configurar la zona de desbloqueo programado del ascensor
+
+* La configuración predeterminada de la zona de desbloqueo programado es <Cmd sid='common.door' product='2' />. Si desea configurar la zona de desbloqueo programado del ascensor, debe activar el botón <Cmd sid='zone.selectoption' product='2' />.
+
+* Después de cambiar el botón a <Cmd sid='common.elevator' product='2' />, aparecerán los menús de ascensor y piso.
+
+<Image src='/img/how-to/2.8.3_2_.png' width='700' alone />
+
+## Seleccione el ascensor y el piso
+
+* El cuadro combinado de pisos aparecerá cuando seleccione un ascensor.
+
+* Puede seleccionar **un ascensor y varios pisos**.
+
+* Puede seleccionar el ascensor que ya está configurado en otra zona de desbloqueo programado.
+
+  <Image src='/img/how-to/2.8.3_3_.png' width='1000' alone />
+
+* También puede configurar la función <Cmd>Started by User Authentication</Cmd>.
+
+  <Image src='/img/how-to/2.8.3_4_.png' width='1000' alone />
+
+## Verificación del estado de la zona de desbloqueo programado del ascensor
+
+* Cuando se inicia el horario, la zona de desbloqueo programado del ascensor cambiará a <Cmd sid='zone.scheduledUnlock' product='2' /> en la columna <Cmd sid='common.status' product='2' />.
+
+  <Image src='/img/how-to/2.8.3_5_.png' width='1000' alone />
+
+* Puede verificar el estado de cada piso en **BioStar 2** → <Cmd sid='common.monitoring' product='2' /> → el menú <Cmd sid='monitoring.elevator.tree.title' product='2' />.
+
+  <Image src='/img/how-to/2.8.3_6_.png' width='1000' alone />
+
+* Puede verificar la zona de desbloqueo programado del ascensor en **BioStar 2** → <Cmd sid='common.monitoring' product='2' /> → el menú **Zone Status**.
+
+  <Image src='/img/how-to/2.8.3_7_.png' width='1000' alone />
+
+* Puede encontrar el historial de la zona de desbloqueo programado en **BioStar 2** → <Cmd sid='common.monitoring' product='2' /> → <Cmd sid='audit.menu.event_log' product='2' /> de la siguiente manera.
+
+  <Image src='/img/how-to/2.8.3_8_.png' width='1000' alone />

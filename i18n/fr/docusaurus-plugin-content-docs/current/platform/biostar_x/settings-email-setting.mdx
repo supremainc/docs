@@ -1,0 +1,112 @@
+---
+id: settings-email-setting
+title: Configurer les paramètres e-mail
+description: Définissez l’objet de l’e-mail, le nom de l’entreprise, le logo de l’entreprise et les coordonnées afin d’envoyer des liens mobiles d’enrôlement facial ou de générer des QR/codes-barres.
+keywords:
+  - Paramètres e-mail
+  - Enrôlement du visage
+---
+
+Définissez l’objet de l’e-mail, le nom de l’entreprise, le logo de l’entreprise et les coordonnées afin d’envoyer des liens mobiles d’enrôlement facial ou de générer des QR/codes-barres.
+
+:::info
+
+* Pour envoyer aux utilisateurs un lien mobile d’enrôlement facial ou générer un QR/code-barres, une adresse e-mail doit être enregistrée dans les informations utilisateur. Pour plus d’informations sur les détails de l’utilisateur, consultez <DocLink docId='platform/biostar_x/add-user-basic-info' />.
+
+* Les appareils suivants prennent en charge l’**authentification faciale**.
+
+  * FaceStation F2, BioStation 3, BioEntry W3, BioStation 3 Max
+
+* Les appareils suivants prennent en charge l’**authentification QR/code-barres avec un lecteur**.
+
+  * X-Station 2 (XS2-QDPB, XS2-QAPB)
+
+* Les appareils suivants prennent en charge l’**authentification QR/code-barres avec une caméra**.
+
+  * BioStation 3 Max firmware v1.0.0 ou version ultérieure
+
+  * Micrologiciel BioStation 3 v1.1.0 ou ultérieur
+
+  * Micrologiciel X-Station 2 (XS2-ODPB, XS2-OAPB, XS2-DPB, XS2-APB) v1.2.0 ou ultérieur
+
+  * Micrologiciel X-Station 2 (XS2-QDPB, XS2-QAPB) v1.4.1 ou ultérieur
+
+* Pour utiliser l’**authentification QR/code-barres avec une caméra**, vous avez besoin d’une licence d’appareil distincte. Pour plus d’informations sur les licences des appareils, consultez <DocLink docId='platform/biostar_x/settings-license-device-license' />.
+
+:::
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.system.root' /> → <Cmd sid="setting.menu.emailSetting.root" /> dans la barre latérale gauche.
+
+3. Configurez chaque option.
+
+4. Pour enregistrer les paramètres, cliquez sur <Cmd sid="button.apply" product='2' />.
+
+## Configurer le contenu des e-mails {/* #email-contents-setting */}
+
+Saisissez les informations du serveur SMTP pour l’envoi d’e-mails.
+
+<Image src='/img/biostarx-settings-email-contents.png' className='none' />
+
+import EmailSmtpOptions from '../../common/_settings-email-settings.mdx';
+
+* <Cmd sid="common.emailContent.smtp" product='2' />: Configurez le Simple Mail Transfer Protocol (SMTP) pour l’envoi d’e-mails. Lorsque vous cliquez sur <Cmd sid='button.smtpSetting' product='2' />, la fenêtre de paramètres <Cmd sid="common.emailContent.smtp" product='2' /> s’affiche.
+
+  <Image src='/img/biostarx-settings-email-smtp-option.png' className='none' />
+
+  <EmailSmtpOptions />
+
+* <Cmd sid="common.emailContent.smtpTestMail" product='2' />: Pour vérifier que les paramètres SMTP fonctionnent, saisissez une adresse e-mail du destinataire, puis cliquez sur <Cmd sid="button.smtpSettingTest" product='2' />.
+
+## Configurer un lien mobile pour l’enrôlement facial
+
+Pour envoyer par e-mail à l’utilisateur un lien mobile d’enrôlement facial, activez <Cmd sid="common.use" product='2' />.
+
+<Image src='/img/biostarx-settings-email-visual-face.png' />
+
+* <Cmd sid="common.emailContent.title" product='2' />: Saisissez l’objet de l’e-mail pour envoyer le lien mobile d’enrôlement facial.
+
+* <Cmd sid="common.emailContent.companyName" product='2' />: Saisissez le nom de l’entreprise.
+
+* <Cmd sid="common.emailContent.companyLogo" product='2' />: Téléchargez l’image du logo de l’entreprise.
+
+  :::info
+
+  * Les formats de fichiers image pris en charge sont GIF, JPG, JPEG, JPE, JFIF et PNG.
+
+  * La taille maximale prise en charge pour les fichiers image est de 5 Mo.
+
+  :::
+
+* <Cmd sid="common.emailContent.adminContact" product='2' />: Saisissez les coordonnées du responsable.
+
+* <Cmd sid="printOption.footer" product='2' /> : Saisissez des informations pour les utilisateurs qui enrôlent leur visage, telles que des mentions légales. Ces informations apparaissent en bas de l’e-mail envoyé avec le lien mobile pour l’enrôlement du visage.
+
+  :::info
+
+  Le pied de page peut comporter jusqu’à 5 000 caractères.
+
+  :::
+
+## Configurer l’émission de QR codes/codes-barres
+
+Pour émettre un QR code ou un code-barres à l’utilisateur par e-mail, activez <Cmd sid="common.use" product='2' />.
+
+<Image src='/img/biostarx-settings-email-qr.png' className='none' />
+
+* <Cmd sid="common.emailContent.title" product='2' /> : Saisissez l’objet de l’e-mail permettant d’envoyer le QR code ou le code-barres.
+
+* <Cmd sid="common.emailContent.companyName" product='2' />: Saisissez le nom de l’entreprise.
+
+* <Cmd sid="common.emailContent.companyLogo" product='2' />: Téléchargez l’image du logo de l’entreprise.
+
+  :::info
+
+  * Les formats de fichiers image pris en charge sont GIF, JPG, JPEG, JPE, JFIF et PNG.
+
+  * La taille maximale prise en charge pour les fichiers image est de 5 Mo.
+
+  :::
+
+* <Cmd sid="common.emailContent.adminContact" product='2' />: Saisissez les coordonnées du responsable.

@@ -1,0 +1,101 @@
+# Guide de démarrage rapide de l’API BioStar 2
+
+## Introduction
+
+Il existe deux façons d’utiliser l’API BioStar. L’une s’appelle Web API (via BioStar Cloud Server) et l’autre s’appelle Local API. **Nous recommandons d’utiliser Local API.** Après avoir installé BioStar 2 API Server, vous pourrez consulter la documentation de BioStar API, qui fournit des informations plus détaillées sur son utilisation.
+
+Dans cet article, je vais examiner de plus près un exemple d’application que j’ai créée pour ceux qui connaissent C# ou les applications Windows autonomes. Comme l’API BioStar est une API RESTful, ceux qui ne sont pas familiers avec les API RESTful peuvent avoir des difficultés à implémenter leurs propres applications avec l’API BioStar. C’est pourquoi je souhaite les guider afin de les aider à démarrer leur développement grâce à l’exemple d’application présenté dans cet article.
+
+## Fonctionnalité
+
+Cet exemple d’application est une application console Visual C# et inclut quatre fonctions de base : connexion, création d’utilisateur, récupération des groupes d’accès et récupération des journaux.
+
+<Image src='/img/how-to/web_api_quick_start_-_001.png' width='700' alone />
+
+*Figure 1. Lorsque vous avez lancé l’exemple d’application*
+
+Tout d’abord, vous devez vous connecter avant d’utiliser toute autre fonction. Si vous tapez **1** et appuyez sur Entrée, l’exemple d’application se connecte à votre serveur BioStar local via BioStar API Server.
+
+<Image src='/img/how-to/web_api_quick_start_-_002.png' width='700' alone />
+
+*Figure 2. Après la connexion*
+
+Une fois la connexion établie, vous obtenez les informations sur l’utilisateur que vous avez utilisé pour vous connecter. Les données utilisateur sont au format JSON et incluent des informations très détaillées, notamment des modèles d’empreintes digitales, comme vous pouvez le voir à la figure 2. Maintenant que nous sommes connectés, nous pouvons utiliser les autres fonctions. Pour récupérer les groupes d’accès, tapez **2** et appuyez sur Entrée.
+
+<Image src='/img/how-to/web_api_quick_start_-_003.png' width='700' alone />
+
+*Figure 3. Récupération des groupes d’accès*
+
+Comme vous pouvez le voir sur la capture d’écran, il n’y a qu’un seul groupe d’accès dans BioStar 2 Server, et le nom de ce groupe d’accès est **First Access Group**. De plus, si vous regardez la propriété **user_summary**, vous pouvez constater qu’il comporte deux utilisateurs. Saisissez maintenant **3** et appuyez sur Entrée pour créer un nouvel utilisateur. Il vous sera demandé de saisir l’ID utilisateur. J’ai saisi **98** comme ID utilisateur et j’ai reçu du serveur un message de réussite.
+
+<Image src='/img/how-to/web_api_quick_start_-_004.png' width='700' alone />
+
+*Figure 4. Création d’un nouvel utilisateur*
+
+Enfin, récupérons les événements de journal du serveur. Tapez **4** et appuyez sur Entrée. Vous obtiendrez les données de journal du serveur, comme indiqué sur la capture d’écran ci-dessous :
+
+<Image src='/img/how-to/web_api_quick_start_-_005.png' width='800' alone />
+
+*Figure 5. Obtention de la liste des journaux*
+
+## Analyse du code source
+
+1. **connexion**
+
+   La partie la plus importante de cet exemple d’application est la connexion. Examinons la fonction ci-dessous :
+
+   <Image src='/img/how-to/web_api_quick_start_-_006_new.png' width='800' alone />
+
+   * Ligne 26 : Il s’agit de l’URL que nous utilisons pour nous connecter à votre serveur BioStar local. Dans le cas de l’API locale, `http://127.0.0.1:8795/v2/` est le préfixe. **login** après le préfixe indique l’action que nous voulons effectuer.
+
+   * Ligne 27 : Dans cet exemple de code, nous utilisons la classe HttpClient pour envoyer une requête et recevoir une réponse de BioStar Cloud.
+
+   * Ligne 30 : La classe JavaScriptSerializer est nécessaire pour convertir les données en données au format JSON, ou analyser des données au format JSON dans n’importe quel format souhaité.
+
+   * Lignes 32 à 35 : Ces lignes créent un dictionnaire composé d’une clé de type chaîne et d’une valeur de type chaîne. Trois paramètres sont essentiels : le nom de votre sous-domaine, l’ID et le mot de passe. Le champ **name** correspond au nom du sous-domaine ; définissez donc ce champ sur le nom de votre sous-domaine.
+
+   * Ligne 37 : Cette ligne convertit le dictionnaire en une chaîne au format JSON.
+
+   * Ligne 39 : Cette ligne définit la chaîne au format JSON comme contenu de la requête HTTP, UTF8 comme option d’encodage et JSON comme type de média.
+
+   * Ligne 40 : Nous utilisons la méthode HTTP POST pour effectuer une requête HTTP de connexion.
+
+   * Lignes 45 à 53 : Nous affichons le contenu de la réponse HTTP à des fins de débogage.
+
+   * Lignes 55 à 65 : Si les informations de connexion sont valides, nous recevons les informations de session depuis le serveur. À chaque appel d’API, nous devons inclure ces informations de session dans l’en-tête HTTP. Ainsi, les lignes 55 à 65 extraient les informations de session depuis l’en-tête de la réponse HTTP pour une utilisation ultérieure.
+
+2. **Récupération des groupes d’accès**
+
+   <Image src='/img/how-to/web_api_quick_start_-_007_new.png' width='800' alone />
+
+   * Lignes 205 à 209 : Nous devons d’abord vérifier si la connexion a bien été effectuée et si l’ID de session a été stocké.
+
+   * Ligne 211 : Nous utilisons la classe CookieContainer pour envoyer les informations d’ID de session au serveur BioStar.
+
+   * Ligne 219 : Lorsque nous plaçons l’ID de session dans le cookie, nous devons spécifier l’URI.
+
+   * Ligne 220 : La récupération des groupes d’accès doit être effectuée via la méthode HTTP GET.
+
+3. **Récupération des événements**
+
+   <Image src='/img/how-to/web_api_quick_start_-_008_new.png' width='800' alone />
+
+   <Image src='/img/how-to/web_api_quick_start_-_009.png' width='800' alone />
+
+   * Ligne 152 : Nous utilisons la boucle for pour récupérer de manière répétée les événements depuis le serveur, à intervalles réguliers.
+
+   * Lignes 154-156 : Lors de la récupération des événements depuis le serveur, nous devons spécifier l’heure de début et l’heure de fin. Cette fois-ci, au lieu d’utiliser la classe Dictionary, nous construisons manuellement une chaîne au format JSON à des fins de démonstration.
+
+   * Lignes 170-188 : Nous utilisons la classe Dictionary avec une clé de type string et une valeur de type dynamic afin d’analyser les données au format JSON dans une structure de données de type dictionnaire. Puisque les événements sont sous forme de tableau, nous devons utiliser le type dynamic pour la valeur dans le dictionnaire.
+
+4. **Création d’un utilisateur**
+
+   <Image src='/img/how-to/web_api_quick_start_-_010_new.png' width='800' alone />
+
+   * Lignes 99-100 : Nous recevons une saisie utilisateur pour l’ID d’un nouvel utilisateur.
+
+   * Lignes 104-105 : La seule propriété obligatoire à fournir lors de la création d’un nouvel utilisateur est l’ID utilisateur.
+
+## Conclusion
+
+Jusqu’ici, nous avons brièvement vu comment utiliser l’API BioStar. Une grande partie de cet article n’est pas spécifique à l’API BioStar. Il s’agit plutôt de l’utilisation de base de la classe HttpClient et de ce qu’il faut faire pour utiliser l’API locale. Par conséquent, même si vous n’êtes pas familier avec l’utilisation de l’API BioStar, je pense que cet article vous permettra de démarrer avec l’API BioStar. Pour des informations plus détaillées sur l’API BioStar, consultez la documentation sur l’API locale après avoir installé BioStar 2 API Server : `http://127.0.0.1:8795/v2/docs/`

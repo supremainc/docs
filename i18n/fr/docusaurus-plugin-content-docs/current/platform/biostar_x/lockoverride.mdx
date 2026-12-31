@@ -1,0 +1,63 @@
+---
+id: lockoverride
+title: Configurer les autorisations Lock Override
+description: Découvrez comment accorder des autorisations Lock Override aux identifiants de carte afin que certains utilisateurs puissent déverrouiller toutes les portes en cas d’urgence.
+---
+
+Définissez les autorisations Lock Override afin que certains utilisateurs puissent accéder à toutes les portes en cas d’urgence. Lorsqu’une porte est déverrouillée avec une carte disposant des autorisations Lock Override, elle reste déverrouillée afin que n’importe qui puisse entrer.
+
+## Avant de commencer
+
+Avant de définir les autorisations Lock Override, ajoutez un identifiant de carte. Pour plus d’informations sur l’ajout d’identifiants de carte, consultez <DocLink docId='platform/biostar_x/enroll-credential-card' />.
+
+:::info
+
+* Seuls les identifiants de carte sont pris en charge.
+
+* Tous les identifiants de carte sont pris en charge, à l’exception des cartes à puce (AoC) et des cartes d’accès mobiles ToM (ToM AoC).
+
+* Certains appareils peuvent ne pas prendre en charge la fonction Lock Override. Pour connaître les appareils et les versions de firmware pris en charge, consultez la liste suivante.
+
+  * BioStation 3 Max firmware v1.0.0 ou version ultérieure
+
+  * XPass Q2 firmware v1.0.0 ou version ultérieure
+
+  * BioStation 3 firmware v1.4.0 ou version ultérieure
+
+:::
+
+## Configurer les autorisations Lock Override
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.user' />.
+
+2. Dans la liste des utilisateurs, double-cliquez sur l’utilisateur pour lequel vous souhaitez définir des autorisations Lock Override.
+
+   Vous pouvez également sélectionner l’utilisateur, puis cliquer sur <Cmd sid='team.user.preview.button.seeMore' /> dans le profil situé à droite de l’écran.
+
+3. Lorsque l’écran des détails de l’utilisateur s’affiche, accédez à la section <Cmd sid='team.user.credential.title' />.
+
+4. Pour chaque identifiant de carte à utiliser avec Lock Override, cochez la case <Cmd sid='team.user.table.lockOverride' />.
+
+   <Image src='/img/biostarx-user-credential-set-emergency-opening.png' />
+
+5. Lorsqu’un message d’avertissement s’affiche, examinez-le, puis cliquez sur <Cmd sid='common.button.continue' />.
+
+   <Image src='/img/biostarx-user-credential-set-emergency-opening-warning.png' width='60%' />
+
+6. Cliquez sur <Cmd sid='common.save' /> dans l’angle supérieur droit de l’écran.
+
+Les autorisations Lock Override sont définies.
+
+:::caution
+
+L’utilisateur peut déverrouiller toutes les portes avec une carte d’accès disposant des autorisations Lock Override.
+
+:::
+
+:::info
+
+* Vous pouvez accorder des autorisations Lock Override à un ou plusieurs identifiants de carte.
+
+* Pour supprimer les autorisations Lock Override, décochez la case <Cmd sid='team.user.table.lockOverride' /> pour l’identifiant de carte.
+
+:::

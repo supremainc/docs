@@ -1,0 +1,64 @@
+---
+id: getting-started
+title: Premiers pas
+description: Recommandations relatives aux exigences minimales pour utiliser Device Manager.
+keywords:
+  - Introduction
+  - Configuration minimale requise
+---
+
+Suprema Device Manager est une application mobile qui utilise la communication BLE pour configurer les appareils XPass D2, XPass 2, XPass 2 V2, BioEntry W3 et XPass Q2 de Suprema.
+
+<Image src='/img/device/device-manager-system-diagram1.svg' className='none' width={650} alone />
+
+Les administrateurs peuvent se connecter au serveur depuis un PC ou configurer le réseau, le serveur, la communication RS-485, le format de carte, les paramètres du clavier, le PIN, la LED et le buzzer de l’appareil depuis un appareil mobile sans le déconnecter physiquement, et peuvent également utiliser des fonctions telles que le redémarrage de l’appareil, la mise à niveau du micrologiciel et l’initialisation des paramètres de l’appareil.
+
+Pour XPass D2, les valeurs définies une fois peuvent être enregistrées en tant que modèle afin d’être appliquées rapidement et facilement à plusieurs appareils.
+
+:::info
+
+L’utilisation de Suprema Device Manager permet de modifier sur site les paramètres du XPass D2 configuré avec des contrôleurs tiers.
+
+<Image src='/img/device/device-manager-system-diagram2.svg' className='none' width={900} alone />
+
+:::
+
+## Configuration minimale requise
+
+### Appareil mobile
+
+Vérifiez si l’appareil mobile prend en charge la communication BLE.
+
+* Android 5.0 Lollipop ou version ultérieure
+
+* iOS 15 ou version ultérieure
+
+### Appareil et micrologiciel
+
+Vérifier les appareils compatibles et les versions de micrologiciel.
+
+* **<Linkto to='device/xpass_d2'>XPass D2</Linkto>** version du micrologiciel 1.1.0 ou ultérieure
+
+* **<Linkto to='device/xpass_2'>XPass 2</Linkto>**
+
+  * XP2-MDPB, XP2-GDPB, XP2-GKDPB : version du micrologiciel 1.0.0 ou ultérieure
+
+  * XP2-MAPB : version du micrologiciel 1.4.1 ou ultérieure
+
+  * XP2-MAPB-H : version du micrologiciel 1.4.3 ou ultérieure
+
+* **XPass 2 V2** version du micrologiciel 1.0.0 ou ultérieure
+
+* **<Linkto to='device/bioentry_w3'>BioEntry W3</Linkto>** version du micrologiciel 1.0.1 ou ultérieure
+
+* **<Linkto to='device/xpass_q2'>XPass Q2</Linkto>** version du micrologiciel 1.0.0 ou ultérieure
+
+:::info
+
+* Les appareils et micrologiciels compatibles sont susceptibles d’être modifiés.
+
+* Si la version du micrologiciel de l’appareil est inférieure aux versions listées ci-dessus, mettez à niveau le micrologiciel de l’appareil dans BioStar X. Lorsque l’appareil est utilisé comme esclave, le micrologiciel du maître connecté doit également être la dernière version compatible avec BioStar 2 2.7.0 ou version ultérieure.
+
+* Pour plus d’informations sur la mise à niveau du micrologiciel de l’appareil, consultez [IP Device (Mettre à niveau le micrologiciel de l’appareil)](ip-device-settings#device-firmware-upgrade), [XPass D2 (Mettre à niveau le micrologiciel de l’appareil)](xpd2-settings#device-firmware-upgrade-xpd2) ou le <Linkto to='platform/biostar_x/settings-device-upgrade-firmware'>Guide de l’administrateur BioStar X</Linkto>.
+
+:::

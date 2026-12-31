@@ -1,0 +1,49 @@
+# Wiegand出力の設定
+
+BioStar 2では、Wiegandフォーマットを事前に定義し、簡単な設定で各デバイスに割り当てることができます。同じフォーマットを複数のデバイスに個別に繰り返し適用する必要はありません。
+
+1. BioStar 2の設定で <Cmd sid='setting.cardFormat' product='2' />に移動してください。
+
+   <Image src='/img/how-to/w1.png' width='900' alone />
+
+2. 既定のWiegandフォーマットのいずれかを選択するか、表の行をクリックして新しいWiegandフォーマットを追加してください。
+
+   <Image src='/img/how-to/w2.png' width='1000' alone />
+
+3. Wiegandフォーマットは、全ビット数、IDフィールド、パリティビットを指定して設定できます。例えば、偶数パリティチェックと奇数パリティチェックを半分ずつ適用する34ビットのカードフォーマットを設定するには、各部分の <Cmd sid='setting.cardFormat.startBit' product='2' /> と <Cmd sid='setting.cardFormat.endBit' product='2' />を設定する必要があります。
+
+   <Image src='/img/how-to/w8.png' width='1000' alone />
+
+4. <Cmd sid='common.device' product='2' />に移動した後、<Cmd sid='device.info.advanced' product='2' /> 設定タブを展開し、下にスクロールして **出力** を使用するように設定してから、事前定義されたフォーマットのいずれかを選択してください。
+
+   <Image src='/img/how-to/wiegand-w3.png' width='1000' alone />
+
+5. **パルス幅** と **パルス間隔** を確認し、サードパーティシステムの値と一致しない場合は調整してください。
+
+   <Image src='/img/how-to/w4.png' width='600' alone />
+
+6. システムの運用環境に応じて <Cmd sid='device.info.enableFailCode' product='2' /> または <Cmd sid='device.info.wiegandEnableBypassMode' product='2' />を設定してください。 
+
+   :::info
+
+   * <Cmd sid='device.info.enableFailCode' product='2' />: 認証に失敗した場合にエラーコードを出力するよう設定します。サードパーティシステムは、指定されたエラーコード番号を確認して認証失敗イベントを検知できます。
+
+   * <Cmd sid='device.info.wiegandEnableBypassMode' product='2' />: デバイスが認証なしでカードデータをサードパーティデバイスに出力します。このモードでは、デバイスはダミーデバイスとして動作し、カードデータはWiegand経由でのみ送信できます。
+
+   :::
+
+7. <Cmd sid='button.apply' product='2' />をクリックし、デバイス間の配線を確認した後、カードをかざすかセンサーに指紋を置いてください。
+
+   <Image src='/img/how-to/w5.jpg' width='600' alone />
+
+8. サードパーティシステムのモニタリングと入力値を確認してください。イベントや応答がない場合は、配線、パルス、Wiegandフォーマットを確認してください。エラーメッセージが表示された場合は、カードIDフォーマットや <Cmd sid='settings.usbAgent.byteOrder' product='2' /> などの読み取り方式を変更してみてください。
+
+   * **Lenel OnGuardで**
+
+     <Image src='/img/how-to/w6.png' width='900' alone />
+
+## 動画デモ
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/wiegand_out.mp4" type="video/mp4" />
+</video>

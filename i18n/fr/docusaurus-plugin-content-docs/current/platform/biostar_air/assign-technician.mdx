@@ -1,0 +1,225 @@
+---
+id: assign-technician
+title: Affecter des techniciens à un site
+description: Découvrez comment les partenaires affectent et gèrent les techniciens sur un site.
+keywords:
+  - Technicien
+  - Affectation
+  - Gestion
+---
+
+Les partenaires peuvent affecter des techniciens aux sites des clients et définir des autorisations. Gérez des niveaux d’accès granulaires pour chaque technicien afin de protéger les informations personnelles sensibles.
+
+**Fonctionnalités clés de l’affectation de techniciens à des sites**
+
+* **Paramètres d’accès granulaires** : Options flexibles, de l’accès aux appareils aux droits d’administrateur complets
+
+* **Protection des données utilisateur** : Respectez les réglementations relatives à la confidentialité en utilisant l’option qui exclut l’accès aux données utilisateur
+
+* **Gestion efficace** : Gérez les techniciens sur chaque site selon les niveaux d’autorisation définis par le partenaire
+
+:::info
+
+* Avant d’affecter des techniciens à un site, invitez leurs comptes dans le Partner Portal. Pour en savoir plus, consultez <DocLink docId='platform/biostar_air/technician-access' />.
+
+* Pour en savoir plus sur l’affectation des techniciens à un site dans le portail d’administration BioStar Air, consultez <DocLink docId='platform/biostar_air/managing-technician' />.
+
+:::
+
+## Affecter des techniciens à un site
+
+Après avoir invité un technicien dans le Partner Portal, affectez-le à chaque site individuellement afin qu’il puisse accéder à ces sites. Suivez les étapes ci-dessous pour affecter un technicien à un site.
+
+<Steps>
+<Step>
+
+### Accéder à la liste des sites
+
+1. Connectez-vous au [Partner Portal](https://partner.biostarair.com).
+
+2. Cliquez sur <Cmd sid="menu.label.siteList" product="pn" /> dans la barre latérale gauche.
+
+3. Dans la liste des sites, cliquez sur le site auquel vous souhaitez affecter un technicien.
+
+4. Lorsque le panneau <Cmd sid="siteListPage.drawer.edit.title" product="pn" /> s’affiche, sélectionnez l’onglet <Cmd sid="site.admin_technicans.title" product="pn" />, puis l’onglet <Cmd sid="site.technicans.title" product="pn" />.
+
+   <Image src='/img/air/bsair-partner-admin-sitelist-edit-technician.png' />
+
+5. Cliquez sur <Cmd sid="common.button.invite" product="pn" />.
+
+6. Lorsque la fenêtre <Cmd sid="inviteTechniciansModal.title" product="pn" /> s’affiche, sélectionnez le compte souhaité dans la liste <Cmd sid="inviteTechnicianModal.distributor_admins" product="pn" /> ou <Cmd sid="inviteTechnicianModal.distributor_technicians" product="pn" />.
+
+   <Image src='/img/air/bsair-partner-admin-sitelist-edit-technician-invite-list.png' width='60%' />
+
+Les comptes sélectionnés apparaissent dans la liste <Cmd sid="inviteTechnicianModal.selected" product="pn" /> en bas.
+
+<Image src='/img/air/bsair-partner-admin-sitelist-edit-technician-invite-list-selected.png' width='60%' />
+
+:::info
+
+* Saisissez le nom d’un administrateur ou d’un technicien dans le champ de recherche par nom.
+
+* Pour annuler le compte sélectionné, dans la liste <Cmd sid='inviteTechnicianModal.selected' product='pn' />, cliquez sur <IcClose title='Remove' /> à droite du compte.
+
+* Les comptes enregistrés en tant qu’administrateurs de site ou déjà affectés en tant que techniciens du site n’apparaissent pas dans la liste.
+
+:::
+
+</Step>
+<Step>
+
+### Définir les autorisations d’accès au site
+
+Après avoir sélectionné tous les techniciens que vous souhaitez inviter, appliquez les autorisations d’accès au site. Les autorisations disponibles sont les suivantes.
+
+* <Cmd sid='inviteTechnicianModal.dropdown_opt1' product='pn' /> : Peut être ajouté au site, mais ne peut pas se connecter.
+
+* <Cmd sid='inviteTechnicianModal.dropdown_opt2' product='pn' /> : Peut accéder uniquement aux menus <Cmd sid='dashboard_menu' product='air' /> et <Cmd sid='device_menu' product='air' />.
+
+* <Cmd sid='inviteTechnicianModal.dropdown_opt3' product='pn' /> : Peut accéder à tous les menus, sauf au menu <Cmd sid='user_menu' product='air' />, mais l’accès à certains paramètres est restreint.
+
+* <Cmd sid='inviteTechnicianModal.dropdown_opt4' product='pn' /> : Peut accéder à tous les menus, y compris le menu <Cmd sid='user_menu' product='air' />, mais l’accès à certains paramètres est restreint.
+
+:::info
+
+* <Cmd sid='inviteTechnicianModal.dropdown_opt3' product='pn' /> et <Cmd sid='inviteTechnicianModal.dropdown_opt4' product='pn' /> disposent d’un accès en lecture seule au chemin de menu suivant.
+
+  * <Cmd sid='settings_menu' product='air' /> → <Cmd sid='title_techincians_settings' product='air' />
+
+  * <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' />
+
+* Une fois qu'un technicien est affecté à un site et que les autorisations sont définies dans le Partner Portal, seul un compte administrateur peut modifier ces autorisations dans le portail d'administration BioStar Air.
+
+:::
+
+#### Définir des autorisations pour des techniciens individuels
+
+Attribuez des autorisations différentes à chaque technicien. À droite de chaque compte, sélectionnez le niveau d’autorisation souhaité.
+
+<Image src='/img/air/bsair-partner-admin-sitelist-edit-technician-invite-list-selected-each.png' />
+
+#### Appliquer les mêmes autorisations à tous les techniciens
+
+1. Choisissez le niveau d’autorisation souhaité dans l’option <Cmd sid='inviteTechnicianModal.apply_site_permissions_to_all' product='pn' />, puis cliquez sur l’interrupteur à droite pour appliquer les mêmes autorisations à tous les comptes sélectionnés.
+
+   <Image src='/img/air/bsair-partner-admin-sitelist-edit-technician-invite-list-selected-batch-01.png' />
+
+2. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='common.button.yes' product='pn' />.
+
+3. L’autorisation sélectionnée est appliquée à tous les comptes de la liste <Cmd sid='inviteTechnicianModal.selected' product='pn' />.
+
+   <Image src='/img/air/bsair-partner-admin-sitelist-edit-technician-invite-list-selected-batch-02.png' />
+
+</Step>
+<Step>
+
+### Invitation des techniciens terminée
+
+1. Après avoir terminé les invitations des techniciens et le paramétrage des autorisations, cliquez sur <Cmd sid='common.button.confirm' product='pn' /> dans la fenêtre <Cmd sid='inviteTechniciansModal.title' product='pn' />.
+
+2. La fenêtre <Cmd sid='inviteTechniciansModal.title' product='pn' /> se ferme et les techniciens invités s’affichent sous <Cmd sid='siteListPage.drawer.edit.profile.invitations.title' product='pn' /> dans le panneau <Cmd sid='siteListPage.drawer.edit.title' product='pn' />.
+
+   <Image src='/img/air/bsair-partner-admin-sitelist-edit-technician-invited-list.png' />
+
+3. Pour envoyer des e-mails d’invitation et permettre aux techniciens d’accéder au site, cliquez sur <Cmd sid='common.button.apply' product='pn' /> en bas du panneau <Cmd sid='siteListPage.drawer.edit.title' product='pn' />.
+
+</Step>
+</Steps>
+
+## Vérifier l’état de l’invitation
+
+Vérifiez le statut d’invitation des techniciens invités sur le site. Le statut d’invitation s’affiche sous <Cmd sid='adminLCM.pending_status' product='pn' /> jusqu’à ce que le technicien invité accepte l’invitation. Les techniciens invités disposent de 7 jours maximum pour accepter l’invitation. Passé 7 jours, l’invitation expire et le statut passe à <Cmd sid='adminLCM.user_status_expired' product='pn' />.
+
+1. Dans la liste des sites, cliquez sur le site sur lequel vous avez invité le technicien.
+
+2. Lorsque le panneau <Cmd sid="siteListPage.drawer.edit.title" product="pn" /> s’affiche, sélectionnez l’onglet <Cmd sid="site.admin_technicans.title" product="pn" />, puis l’onglet <Cmd sid="site.technicans.title" product="pn" />.
+
+3. <Cmd sid='site.technicans.title' product='pn' /> : Vérifiez le statut d’invitation.
+
+Lorsqu’un technicien termine son inscription sur le site, son statut passe de <Cmd sid='adminLCM.pending_status' product='pn' /> à <Cmd sid='adminLCM.user_status_accepted' product='pn' />.
+
+<Image src='/img/air/bsair-partner-admin-sitelist-edit-technician-status.png' />
+
+## Invitation révoquée
+
+Vous pouvez annuler l’invitation si l’adresse e-mail du technicien invité a été saisie incorrectement, ou si le problème a été résolu et que l’invitation n’est plus nécessaire.
+
+1. Dans la liste des sites, cliquez sur le site sur lequel vous avez invité le technicien.
+
+2. Lorsque le panneau <Cmd sid="siteListPage.drawer.edit.title" product="pn" /> s’affiche, sélectionnez l’onglet <Cmd sid="site.admin_technicans.title" product="pn" />, puis l’onglet <Cmd sid="site.technicans.title" product="pn" />.
+
+3. Dans <Cmd sid='site.technicans.title' product='pn' />, pour le technicien dont le statut est <Cmd sid='adminLCM.pending_status' product='pn' />, cliquez sur <IcAirMore title='More' /> tout à droite.
+
+   <Image src='/img/air/bsair-partner-admin-sitelist-edit-technician-reinvitation.png' />
+
+4. Dans le menu contextuel, cliquez sur <Cmd sid='adminLCM.revoke_invitation' product='pn' />.
+
+5. Si un message contextuel s’affiche, vérifiez le message puis cliquez sur <Cmd sid='common.button.yes' product='pn' />.
+
+6. Lorsque le message de réussite de l’annulation de l’invitation s’affiche, cliquez sur <Cmd sid='common.button.close' product='pn' />.
+
+Lorsqu’une invitation est annulée, le statut du technicien passe de <Cmd sid='adminLCM.pending_status' product='pn' /> à <Cmd sid='adminLCM.user_status_revoked' product='pn' />.
+
+## Renvoyer le lien d’invitation
+
+Renvoyez le lien d’invitation si un technicien invité n’a pas reçu l’e-mail d’invitation ou l’a perdu.
+
+1. Dans la liste des sites, cliquez sur le site sur lequel vous avez invité le technicien.
+
+2. Lorsque le panneau <Cmd sid="siteListPage.drawer.edit.title" product="pn" /> s’affiche, sélectionnez l’onglet <Cmd sid="site.admin_technicans.title" product="pn" />, puis l’onglet <Cmd sid="site.technicans.title" product="pn" />.
+
+3. Dans <Cmd sid='site.technicans.title' product='pn' />, pour le technicien dont le statut est <Cmd sid='adminLCM.pending_status' product='pn' />, <Cmd sid='adminLCM.user_status_expired' product='pn' /> ou <Cmd sid='adminLCM.user_status_revoked' product='pn' />, cliquez sur <IcAirMore title='More' /> tout à droite.
+
+   <Image src='/img/air/bsair-partner-admin-sitelist-edit-technician-reinvitation.png' />
+
+4. Dans le menu contextuel, cliquez sur <Cmd sid='adminLCM.resend_invitation_link' product='pn' />.
+
+5. Si un message contextuel s’affiche, vérifiez le message puis cliquez sur <Cmd sid='common.button.yes' product='pn' />.
+
+6. Lorsque le message de réussite du renvoi du lien d’invitation s’affiche, cliquez sur <Cmd sid='common.button.close' product='pn' />.
+
+## Verrouiller ou déverrouiller des comptes de technicien
+
+Verrouiller ou déverrouiller les comptes des techniciens affectés à un site.
+
+1. Cliquez sur <Cmd sid="menu.label.siteList" product="pn" /> dans la barre latérale gauche.
+
+2. Dans la liste des sites, cliquez sur le site pour lequel vous souhaitez gérer l’accès des techniciens.
+
+3. Lorsque le panneau <Cmd sid="siteListPage.drawer.edit.title" product="pn" /> s’affiche, sélectionnez l’onglet <Cmd sid="site.admin_technicans.title" product="pn" />, puis l’onglet <Cmd sid="site.technicans.title" product="pn" />.
+
+   <Image src='/img/air/bsair-partner-admin-sitelist-added-technician.png' />
+
+4. Dans <Cmd sid='site.technicans.title' product='pn' />, cliquez sur le bouton à bascule dans la colonne <Cmd sid='adminLCM.column_admin_account_status' product='pn' /> pour verrouiller ou déverrouiller un compte de technicien.
+
+5. Cliquez sur <Cmd sid='common.button.apply' product='pn' /> en bas pour appliquer les modifications.
+
+:::info
+
+L’accès au site des comptes de technicien nouvellement enregistrés est défini sur <Cmd sid='common.label.locked' product='pn' />. Pour déverrouiller le statut <Cmd sid='common.label.locked' product='pn' />, utilisez un compte disposant des droits d’administrateur pour ce site sur le portail BioStar Air.
+
+:::
+
+## Supprimer des comptes de technicien
+
+Vous pouvez supprimer le compte d’un technicien invité sur le site. Lorsqu’un compte de technicien est supprimé, il ne peut plus se connecter au site et son accès est révoqué.
+
+1. Dans la liste des sites, cliquez sur le site sur lequel vous avez invité le technicien.
+
+2. Lorsque le panneau <Cmd sid="siteListPage.drawer.edit.title" product="pn" /> s’affiche, sélectionnez l’onglet <Cmd sid="site.admin_technicans.title" product="pn" />, puis l’onglet <Cmd sid="site.technicans.title" product="pn" />.
+
+3. Sur <Cmd sid='site.technicans.title' product='pn' />, cliquez sur <IcAirMore title='More' /> tout à droite du technicien que vous souhaitez supprimer.
+
+   <Image src='/img/air/bsair-partner-admin-sitelist-edit-technician-reinvitation.png' />
+
+4. Dans le menu contextuel, cliquez sur <Cmd sid='common.button.delete' product='pn' />.
+
+5. Si un message contextuel s’affiche, consultez-le puis cliquez sur <Cmd sid='common.button.confirm' product='pn' />.
+
+6. Lorsque le message confirmant la suppression du compte du technicien s’affiche, cliquez sur <Cmd sid='common.button.close' product='pn' />.
+
+:::info
+
+La suppression d’un compte de technicien ne supprime pas entièrement le compte ; elle ne fait que révoquer l’accès à ce site. Réinvitez sur le site un technicien dont le compte a été supprimé afin de rétablir l’accès.
+
+:::

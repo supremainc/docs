@@ -1,0 +1,45 @@
+# Comment activer Graphic Map et le configurer
+
+Graphic Map, similaire à Visual Map qui était pris en charge par BioStar 1, est pris en charge à partir de **BioStar 2.7**. Il s’agit d’une fonctionnalité permettant de vérifier visuellement l’état de chaque porte.
+
+:::info
+
+* Graphic Map est pris en charge à partir de **BioStar 2.7.0** ou version ultérieure.
+
+* Une licence AC Advanced ou supérieure est requise.
+
+:::
+
+<Image src='/img/how-to/graphicmap_01.png' className='none' width='1000' alone />
+
+Si vous activez la licence Advanced ou une licence supérieure, un menu appelé Graphic Map View sera activé.
+
+Accédez à <Num num='1' /> <Cmd sid='common.monitoring' product='2' />, <Num num='2' /> <Cmd sid='monitoring.view.map' product='2' />, <Num num='3' /> <Cmd sid='graphicMap.addGraphicMap' product='2' /> ; une page de configuration s’affichera alors.
+
+<Num num='4' /> Ici, vous pouvez définir le nom, l’arrière-plan à créer dans Graphic Map, ainsi que les portes que vous souhaitez ajouter à cette carte.
+
+:::info
+
+**Fichier d’arrière-plan** : cinq formats de fichier (JPG, JPEG, PNG, BMP et GIF) sont pris en charge, jusqu’à une taille maximale de 5 mégaoctets. 
+
+:::
+
+## Alors, comment Graphic Map affiche-t-il l’état de chaque porte ?
+
+1. **Journal**
+
+   Les journaux de chaque porte sont affichés. La barre de titre a une longueur de nom variable et, si elle dépasse la largeur maximale (200), elle est tronquée avec des points de suspension (...).
+
+   <Image src='/img/how-to/graphicmap_02.png' className='none' width='200' alone />
+
+2. <Cmd sid='reportApp.widgetTypes.doorControl' product='2' />
+
+   Dans Graphic Map, vous pouvez contrôler la porte. Lorsque vous cliquez sur une porte ici, vous verrez que l’état du relais s’affiche comme étant ouvert. Pouvez-vous voir l’état du relais ? Lorsqu’il est ouvert, il s’affiche en vert menthe. Si le relais est en mode manuel, l’icône devient un cadenas jaune et la porte reste verrouillée ou déverrouillée tant que vous ne libérez pas la porte.
+
+   <Image src='/img/how-to/graphicmap_04.png' className='none' width='200' alone />
+
+3. <Cmd sid='common.alarm' product='2' />
+
+   Lorsque l’alarme se déclenche sur la porte, ce message d’état et le bouton permettant d’effacer l’alarme s’affichent dans Graphic Map. Cependant, cette alarme ne peut ni afficher ni effacer l’état de Trigger & Action ; seule l’alarme (porte maintenue ouverte / porte forcée ouverte / APB) définie dans l’option de porte est affichée et peut être effacée. C’est également un point à améliorer à l’avenir.
+
+   <Image src='/img/how-to/graphicmap_03.png' className='none' width='300' alone />

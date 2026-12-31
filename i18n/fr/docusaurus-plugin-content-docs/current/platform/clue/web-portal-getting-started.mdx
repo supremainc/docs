@@ -1,0 +1,85 @@
+---
+id: web-portal-getting-started
+title: Bien démarrer avec le portail web CLUe
+description: Découvrez les niveaux d’administrateur dans le portail web CLUe et comment ajouter des niveaux enfants, tels que des distributeurs, des groupes de sites et des sites.
+---
+
+Si vous découvrez le portail web CLUe, commencez par comprendre la structure des autorisations des administrateurs. Découvrez comment ajouter des distributeurs, des groupes de sites et des sites sous une branche.
+
+## Comprendre les niveaux d’administrateur
+
+CLUe est un système multi-locataires doté d’une hiérarchie à trois niveaux, conçu pour les environnements de canaux de distribution qui exploitent des services clients sur plusieurs sites.
+
+<ProdImg src='/img/clue/clue-admin-levels.png' alt='CLUe Admin Levels' />
+
+* **Administrateur de branche** : un administrateur de branche peut créer des niveaux **distributeur**/**groupe de sites**/**site** en dessous de celui-ci.
+
+* **Administrateur de distributeur** : un administrateur de distributeur peut créer des niveaux **groupe de sites**/**site** en dessous de celui-ci.
+
+* **Administrateur de groupe de sites** : un administrateur de groupe de sites peut créer des niveaux **site** en dessous de celui-ci.
+
+Invitez des clients par e-mail. Les clients invités peuvent s’inscrire via le lien dans l’e-mail, puis accéder au groupe de sites auquel ils ont été invités.
+
+Une branche peut avoir plusieurs distributeurs, et un distributeur peut également avoir plusieurs groupes de sites. Au niveau d’administrateur de distributeur, vous ne pouvez consulter que votre propre distributeur et les niveaux inférieurs.
+
+:::note
+
+**Quel niveau représente le client ou l’utilisateur final ?**
+
+Dans la hiérarchie ci-dessus, le **groupe de sites** est le niveau attribué au client ou au prestataire de services. Un groupe de Places représente une unité client qui exploite plusieurs Places ; saisissez donc l’adresse e-mail de l’administrateur de ce client lorsque vous créez un groupe de Places.
+
+:::
+
+## Ajouter des niveaux enfants
+
+1. Connectez-vous au [portail web CLUe](https://clue.moon.supremainc.com).
+
+2. Après vous être connecté, la liste des branches auxquelles vous avez été invité s’affiche. Sélectionnez une branche.
+
+3. Lorsque la liste des distributeurs, des groupes de Places et des Places sous la branche sélectionnée s’affiche, cliquez sur <IcAirMore title='more' /> dans l’angle supérieur droit de l’écran.
+
+4. Cliquez sur <Cmd sid='add_child' product='clue' /> dans le menu contextuel.
+
+   <ProdImg src='/img/clue/clue-basic-setup-add-child.png' alt='Add Child' />
+
+5. Lorsque la fenêtre contextuelle <Cmd sid='add' product='clue' /> <Cmd sid='distributor' product='clue' /> s’affiche, renseignez chaque champ.
+
+   <ProdImg src='/img/clue/clue-basic-setup-add-distributor.png' alt='Add Distributor' />
+
+   :::note
+
+   **Pourquoi saisir l’e-mail de l’administrateur ?**
+
+   Par défaut, le super administrateur ne peut accéder qu’aux menus sans rapport avec les données personnelles du client, comme les paramètres des appareils ou des portes. L’accès aux données personnelles du client nécessite son consentement ; invitez donc d’abord l’administrateur du client.
+
+   Si un accès aux données personnelles est nécessaire ultérieurement, le client peut également inviter le super administrateur. Le super administrateur invité peut accéder aux menus qui incluent des données personnelles, comme les utilisateurs, les administrateurs et la surveillance.
+
+   :::
+
+6. Après avoir renseigné tous les champs, cliquez sur <Cmd sid='add' product='clue' /> en bas.
+
+7. Après l’avoir ajouté, la page <Cmd sid='basic' product='clue' /> s’ouvre automatiquement ; vous pouvez y modifier le nom ou la photo.
+
+   <ProdImg src='/img/clue/clue-basic-setup-add-distributor-profile.png' alt='Distributor Profile' />
+
+:::info
+
+De même, pour ajouter un niveau enfant à partir de la liste des distributeurs, des groupes de Places ou des Places, cliquez sur <IcAirMore title='more' /> → <Cmd sid='add_child' product='clue' />.
+
+:::
+
+## Inviter des administrateurs
+
+Le menu <Cmd sid='admin' product='clue' /> apparaît, mais vous ne pouvez pas consulter les informations sur les administrateurs sans le consentement du client. Vous ne pouvez l’afficher qu’après que le client (un administrateur de distributeur ou un administrateur de groupe de Places) a invité un administrateur de niveau supérieur.
+
+<ProdImg src='/img/clue/clue-basic-setup-admin-information.png' alt='Admin information' />
+
+Dans le menu <Cmd sid='admin' product='clue' />, saisissez une adresse e-mail pour inviter facilement un administrateur au même niveau. Une fois l’inscription terminée, l’utilisateur invité obtient les autorisations d’administrateur au même niveau.
+
+<ProdImg src='/img/clue/clue-basic-setup-invite-admin.png' alt='Invite Admin' />
+
+:::info
+
+<Cmd sid='main_admin' product='clue' /> / <Cmd sid='sub_admin' product='clue' /> : Il n’y a aucune différence fonctionnelle. Cela garantit qu’au moins un administrateur principal reste. Cependant, un administrateur secondaire ne peut pas supprimer l’administrateur principal.
+
+:::

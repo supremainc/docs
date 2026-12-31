@@ -1,0 +1,41 @@
+# Cómo eliminar registros periódicamente (configuración del nivel de registro del sistema)
+
+:::info
+
+Esto solo aplica a los registros del sistema de AC.
+
+:::
+
+Los datos de registro aportan indicios importantes al equipo de soporte técnico cuando se presenta un problema. A medida que el contenido de estos datos de registro se vuelve más detallado, los problemas se pueden resolver con mayor facilidad y rapidez.
+
+Con BioStar 2.6.0, puede ajustar el nivel de este registro para que, cuando se presenten problemas graves, aparezcan en el registro mensajes de error más detallados en función de los cambios de nivel. Además, BioStar 2.6.0 puede borrar el registro periódicamente para ahorrar espacio en caso de que la unidad esté demasiado llena.
+
+<Image src='/img/how-to/how_to_automatically_delete_logs_periodically.jpg' width='1000' alone />
+
+* **Duración del registro del sistema**: El período de almacenamiento es de 0 a 120 días y el valor predeterminado es 60 días.
+
+* Las categorías de registro se pueden dividir en seis categorías: <Cmd sid='common.system' product='2' />, <Cmd sid='setting.server.logCategory.debug' product='2' />, <Cmd sid='device.info.network' product='2' />, <Cmd sid='setting.server.logCategory.web' product='2' />, <Cmd sid='setting.server.logCategory.sql' product='2' /> y <Cmd sid='setting.server.logCategory.websocket' product='2' />.
+
+* El nivel de registro se puede establecer de 0 a 5 y, si se establece en 5, no se guarda ningún registro del sistema.
+
+   :::note
+
+   **nivel de registro:**
+
+   0 = Trace (se conserva demasiado registro)
+
+   1 = Debug
+
+   2 = Info
+
+   3 = Warning
+
+   4 = Error
+
+   5 = No message (no se conserva el registro)
+
+   :::
+
+Antes de BioStar 2.6.0, en el archivo log.conf, las categorías de registro se dividen en seis categorías (SYS, DBG, NET, WEB, SQL, WSS).
+
+Si modifica el nivel de registro directamente en el archivo log.conf, se aplicará cuando apague y encienda el servidor, y podrá ver la configuración en la IU.

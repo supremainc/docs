@@ -1,0 +1,125 @@
+# Admite la configuración de Dynamic Site
+
+Suprema admite oficialmente Suprema Mobile Access Dynamic Site a partir de BioStar 2 versión 2.8.9.
+
+<Image src='/img/how-to/d01.png' width='1000' alone />
+
+## Política de Dynamic Site
+
+* **Dynamic Site** le permite volver a emitir, revocar o descontinuar tarjetas de acceso móvil, o especificar su fecha de vencimiento. Descuenta créditos según el periodo de uso o los dispositivos. Dynamic Site puede usarse en gimnasios, bibliotecas o instalaciones compartidas donde se brindan servicios de membresía.
+
+* El servidor de BioStar 2 debe estar conectado a Internet y ejecutarse **SOLO** al emitir o eliminar una tarjeta Dynamic.
+
+* Los dispositivos móviles para los que se hayan emitido tarjetas Dynamic deben estar **SIEMPRE** conectados a Internet. En casos inevitables, se permite un tiempo máximo de excepción de 5 minutos, pero después se marcará como desconectado de la red y no se podrá usar la tarjeta de acceso.
+
+* Solo se puede registrar un sitio en **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.mobileCredential' product='2' />. Dynamic Site y Regular Site no pueden conectarse juntos en un mismo servidor de BioStar 2.
+
+* Si crea un Dynamic Site en Airfob Portal, puede emitir una tarjeta de Suprema Mobile Access gratis durante **1 MES** sin comprar una licencia. Cuando expire el periodo de prueba gratuito y, si no ha comprado un crédito por separado para Dynamic Site, se le notificará de la siguiente manera:
+
+  * **BioStar 2**: Se mostrará un mensaje de alerta si el administrador intenta emitir o eliminar la tarjeta de acceso móvil. (El sitio se encuentra actualmente en estado de pago requerido. Recargue el crédito del sitio desde Airfob Portal e inténtelo de nuevo.)
+
+  * **Airfob Portal**: Se envía un correo electrónico de vencimiento del periodo de uso gratuito a la cuenta de administrador de Dynamic Site.
+
+  * **Airfob Pass**: La tarjeta emitida en Dynamic Site ahora pasa a estado suspendido.
+
+* El método de deducción de créditos de Dynamic Site es diferente al de Regular Site.
+
+  * **Limitación de emisión de tarjetas**: Ilimitada
+
+  * **Política de deducción de créditos**: Deducción de 1 crédito por dispositivo registrado
+
+  * **Método de facturación**: Mensual
+
+     :::info
+
+     Contacte a su representante de ventas para más detalles. [Enlace](https://www.supremainc.com/en/about/contact-us.asp)
+
+     :::
+
+* Para obtener una explicación detallada de las diferencias entre un sitio dinámico y un sitio regular, consulta [Documento relacionado](https://mocasystemen.crunch.help/admin/site-type)
+
+:::info
+
+* Si Dynamic Site está conectado, cuando se emite la tarjeta de acceso móvil, el mensaje sobre la deducción de créditos **NO** se confirma. (Lo mismo aplica tanto para emitir directamente desde la página del usuario como para emitir mediante CSV.)
+
+* Si el sitio dinámico está conectado, debe ingresar la fecha de vencimiento de la tarjeta de acceso móvil.
+
+* Al emitir por lotes una tarjeta de acceso móvil para un sitio dinámico mediante importación de CSV, la importación **FALLA** si no hay información sobre **la fecha de inicio y fin del período de validez de la tarjeta**.
+
+  <Image src='/img/how-to/d02.png' width='1000' alone />
+
+* Después de crear un sitio dinámico, incluso si se agrega un dispositivo, el crédito aparece como **0**. Incluso si el crédito es 0, **PUEDE** continuar con la emisión y autenticación de una tarjeta de acceso móvil para el sitio dinámico de forma gratuita durante **1 MES**.
+
+  <Image src='/img/how-to/d03.png' width='700' alone />
+
+:::
+
+## Cómo emitir una tarjeta dinámica
+
+1. Vaya a Airfob Portal y cree un sitio dinámico. (Airfob Portal: https://portal.airfob.com/en)
+
+   Para obtener más información sobre cómo crear un sitio en Airfob Portal, consulta [el siguiente documento](https://mocasystemen.crunch.help/admin/create-site).
+
+   <Image src='/img/how-to/d04.png' width='600' alone />
+
+2. Vaya a **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → Mobile Access y conéctese con su sitio dinámico creado en el **Paso 1**.
+
+   <Image src='/img/how-to/d05.png' width='1000' alone />
+
+3. Vaya a **BioStar 2** → <Cmd sid='common.permission.module.setting' product='2' /> → Mobile Access y agregue su dispositivo compatible con Suprema Mobile Access.
+
+   <Image src='/img/how-to/d06.png' width='1000' alone />
+
+   * Confirme que su dispositivo sea el modelo correcto y tenga la versión de firmware correcta.
+
+   * Artículo relacionado: [Lista de dispositivos compatibles con Mobile Access](https://support.supremainc.com/en/support/solutions/articles/24000058364)
+
+   * La lista de dispositivos en Airfob Portal se actualizará automáticamente.
+
+   <Image src='/img/how-to/d07.png' width='900' alone />
+
+4. Agregue un usuario desde el menú **BioStar 2** → <Cmd sid='common.user' product='2' />.
+
+   * **Esenciales**: Nombre y dirección de correo electrónico.
+
+   * **Opcional**: Imagen del perfil del usuario, departamento e información del cargo.
+
+   <Image src='/img/how-to/d08.png' width='1000' alone />
+
+5. Inscribir tarjeta de acceso móvil.
+
+   * Puede elegir entre ingresar manualmente el ID de la tarjeta o usar un ID de tarjeta aleatorio.
+
+   * Puede elegir si usará la foto de perfil, el departamento y el cargo. (Puede elegirlo **SOLO** cuando registra al usuario con cada elemento.)
+
+   * Debe configurar el período de validez de la tarjeta de acceso móvil en el sitio dinámico.
+
+   <Image src='/img/how-to/d09.png' width='600' alone />
+
+6. Después de completar la emisión de la tarjeta en BioStar 2, acceda a Airfob Portal para verificar si la emisión de la tarjeta fue exitosa.
+
+   * **Antes de la activación**: El enlace de descarga de la tarjeta de acceso móvil se envía al usuario y la descarga aún no se ha realizado.
+
+   * <Cmd sid='setting.server.license.device.list.activated' product='2' />: El usuario ha descargado la tarjeta de acceso móvil al teléfono móvil.
+
+   <Image src='/img/how-to/d10.png' width='1000' alone />
+
+7. Abra el buzón de correo en su teléfono y descargue la Mobile Access Card. Hay dos formas de descargarla:
+
+   1. Haga clic en el botón de descarga del correo electrónico.
+
+      * [Documento relacionado](https://mocasystemen.crunch.help/user/card-download)
+
+   2. Usa un código de activación.
+
+      * [Documento relacionado](https://mocasystemen.crunch.help/user/activation-code)
+
+      <Image src='/img/how-to/d11.png' width='900' alone />
+
+   * Debe configurar el período de validez de la tarjeta de acceso móvil en el sitio dinámico.
+
+     <Image src='/img/how-to/d12.png' width='1000' alone />
+
+8. Active la función NFC o BLE del teléfono y autentique la Mobile Access Card en el dispositivo registrado en **Paso 3**. Puede consultar el registro de autenticación de usuarios en **BioStar 2** → <Cmd sid='common.monitoring' product='2' />.
+
+   <Image src='/img/how-to/d13.png' width='1000' alone />

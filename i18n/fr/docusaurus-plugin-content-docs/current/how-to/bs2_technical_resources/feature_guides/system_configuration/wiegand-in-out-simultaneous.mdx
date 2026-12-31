@@ -1,0 +1,27 @@
+# Utilisation simultanée de l’entrée et de la sortie Wiegand
+
+La configuration simultanée de l’entrée et de la sortie Wiegand est requise lorsqu’un lecteur de cartes spécial, non fabriqué par Suprema, est utilisé dans un environnement où le lecteur Suprema est connecté à des contrôleurs de 3e partie. Dans ce cas, le signal d’entrée Wiegand est envoyé au lecteur Suprema lorsque cette carte spéciale est présentée sur le lecteur de cartes spécial. Une fois que le lecteur Suprema reçoit le signal d’entrée Wiegand provenant du lecteur spécial, il vous demande de confirmer votre identité au moyen d’une authentification supplémentaire.
+
+Par exemple, si vous utilisez le mode d’authentification <Cmd sid='common.card' product='2' /> + <Cmd sid='common.fingerPrint' product='2' />, vous devez d’abord présenter la carte spéciale sur le lecteur de cartes spécial qui n’est pas fabriqué par Suprema. Ensuite, le signal d’entrée Wiegand est envoyé au lecteur Suprema et vous devez scanner votre empreinte digitale sur le lecteur Suprema. Le signal de sortie Wiegand est alors envoyé au contrôleur de 3e partie.
+
+<Image src='/img/how-to/biostar2_wiegand_input_output_1.png' className='none' width='1000' alone />
+
+:::note
+
+**Appareils pris en charge**
+
+* Appareils dotés de deux ports Wiegand.
+
+* BioStation 2, BioStation A2, FaceStation 2, BioStation 3, BioStation 2a
+
+:::
+
+## Comment configurer ?
+
+1. Accédez aux paramètres de l’appareil.
+
+2. Développez les paramètres avancés de l’appareil.
+
+3. Sélectionnez l’option <Cmd sid='device.info.wiegandInOut' product='2' /> pour <Cmd sid='common.wiegand' product='2' />.
+
+   <Image src='/img/how-to/biostar2_wiegand_input_output_2.png' width='1000' alone />

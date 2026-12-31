@@ -1,0 +1,91 @@
+# How to Configure Hexadecimal Card Key
+
+Until BioStar 2.6, the card key value was entered as decimal numbers in the smart card layout.
+
+However, the actual key value stored in the card was converted to an ASCII value.
+
+This caused confusion when integrating existing solutions with BioStar 2 because the industry standard uses hexadecimal values for the card key.
+
+Hence to allow easy integration, the card key configuration is now entered in hexadecimal form in BioStar 2.6.
+
+## Configuring Card Key in Smart Card Layout
+
+1. Log in to BioStar 2 with an administrator account with <Cmd sid='setting.setting' product='2' /> configuration privileges.
+
+2. Click <Cmd sid='common.permission.module.setting' product='2' />.
+
+3. Click <Cmd sid='setting.cardFormat' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_smart_card_key_001.png' width='900' alone />
+
+4. Right-Click <Cmd sid='common.smartCard' product='2' />.
+
+5. Click <Cmd sid='button.func.addSmartCard' product='2' />.
+
+6. Enter a <Cmd sid='common.name' product='2' /> for the smart card layout.
+
+7. Check <Cmd sid='setting.cardFormat.primaryKey' product='2' />.
+
+8. Enter a hexadecimal key in the <Cmd sid='setting.cardFormat.newPrimaryKey' product='2' /> textbox.
+
+9. Repeat entering the key in the <Cmd sid='setting.cardFormat.retypeNewPrimaryKey' product='2' /> textbox.
+
+   :::note
+
+   **Possible key input ranges**
+
+   * MIFARE: 6 byte range of 0 to FFFFFFFFFFFF
+
+   * iCLASS: 8 byte range of 0 to FFFFFFFFFFFFFFFF
+
+   * DESFire: 16 Byte range of 0 to FFFF FFFF FFFF FFFF FFFF FFFF FFFF FFFF
+
+   :::
+
+   <Image src='/img/how-to/2x_sc_smart_card_key_002.png' width='1000' alone />
+
+   :::info
+
+   If an odd hexadecimal value is input, 0 will be added in the beginning of the value.
+
+   If the max length is not filled, the key will be filled with FF automatically.
+
+   In example:
+
+   * User enters **1230** → Result: 12 30 FF FF FF
+
+   * User enters **AF0** → Result: 0A F0 FF FF FF FF
+
+   :::
+
+10. Check the <Cmd sid='setting.cardFormat.secondaryKey' product='2' /> to Active.
+
+    <Image src='/img/how-to/2x_sc_smart_card_key_003.png' width='200' alone />
+
+11. If you had no key configured on the card previously, check the <Cmd sid='setting.cardFormat.secondaryKey' product='2' /> and leave it blank.
+
+    :::caution
+
+    If you previously configured the key value in lower versions of BioStar 2, you will have to convert the value to a hexadecimal number first. Use the Hex converter tool on the right to convert the value.
+
+    <Image src='/img/how-to/2x_sc_smart_card_key_004.png' width='500' alone />
+
+    :::
+
+12. Change the <Cmd sid='setting.cardFormat.startBlockIndex' product='2' /> to configure where the layout will be written if it is required.
+
+13. Change the <Cmd sid='setting.cardFormat.numberOfTemplate' product='2' /> if desired. Be wary of your card size.
+
+14. Change the <Cmd sid='setting.cardFormat.templateSize' product='2' /> if required.
+
+15. Click <Cmd sid='button.apply' product='2' />.
+
+16. Go to the <Cmd sid='common.gnb.device' product='2' /> menu.
+
+17. Select your device.
+
+18. Select your <Cmd sid='setting.cardFormat.layout' product='2' /> in <Cmd sid='common.authentication' product='2' /> → <Cmd sid='common.smartCardLayout' product='2' />.
+
+19. Click <Cmd sid='button.apply' product='2' />.
+
+    <Image src='/img/how-to/2x_sc_smart_card_key_005.png' width='900' alone />

@@ -1,0 +1,115 @@
+# Cómo registrar usuarios
+
+Aunque hay varias formas de agregar usuarios nuevos al sistema, los tres métodos siguientes son los que se usan con mayor frecuencia.
+
+1. Agregar usuarios nuevos directamente en el servidor de BioStar 2 y sincronizar los datos con los dispositivos.
+
+2. Agregar usuarios nuevos a través de la app móvil de BioStar 2 directamente al servidor y sincronizar los datos con los dispositivos.
+
+3. Agregar usuarios desde el dispositivo y traerlos al servidor, y transferirlos a los otros dispositivos desde el servidor.
+
+* Si la opción <Cmd sid='audit.setting.server.user_sync_method' product='2' /> está activada, transferirá los datos automáticamente. Consulte el siguiente enlace para obtener información detallada. [Cómo sincronizar los datos de usuarios registrados/editados desde el dispositivo](device-user-data-sync)
+
+En este artículo, se cubre y se explica en detalle el método \#1.
+
+## Agregar usuarios nuevos a través del cliente de BioStar 2
+
+1. Vaya a la pestaña <Cmd sid='common.gnb.user' product='2' /> y haga clic en el botón <Cmd sid='button.func.addUser' product='2' />.
+
+   <Image src='/img/how-to/11.png' width='1000' alone />
+
+2. Complete los campos obligatorios y opcionales en la sección de información. Los campos obligatorios son <Cmd sid='common.name' product='2' /> y <Cmd sid='user.authMode.id' product='2' />. Y, si desea permitir que el usuario use la app móvil, puede asignarle uno de los niveles de operador de BioStar y su ID de inicio de sesión y contraseña.
+
+   <Image src='/img/how-to/2.png' width='900' alone />
+
+3. Elija las credenciales que desea asignar.
+
+   <Image src='/img/how-to/11.jpg' width='600' alone />
+
+   Para el PIN, es necesario ingresar cuatro dígitos o más, y el modo de autenticación indica si se utiliza el modo de autenticación privada para este usuario. Y, cuando registre huellas dactilares, asegúrese de comenzar con una puntuación de calidad alta (se recomienda 80). Esto se debe a que una mala calidad de huella dactilar puede afectar el rendimiento de coincidencia.
+
+   * QR/Código de Barras:
+
+      [How To Issue BioStar 2 QR in BioStar 2 SW](https://support.supremainc.com/en/support/solutions/articles/24000068744--biostar-2-how-to-issue-biostar-2-qr-in-biostar-2-sw)
+
+      [How To Use Third party QR in BioStar 2](https://support.supremainc.com/en/support/solutions/articles/24000068745--biostar-2-how-to-use-third-party-qr-in-biostar-2)
+
+   1. Pasos para el registro de huellas dactilares:
+
+      1. Selección de dispositivo
+
+      2. Configure la puntuación de calidad en 80 o más
+
+      3. Haga clic en el botón <Cmd sid='button.addplus' product='2' /> y seleccione el número de huella dactilar; por ejemplo, la 1.ª y la 2.ª
+
+      4. Haga clic en el botón <Cmd sid='button.scan' product='2' /> y escanee su huella dactilar en el sensor
+
+      5. Siga las indicaciones y haga clic en el botón <Cmd sid='button.enroll' product='2' /> después de verificar el estado de la huella dactilar registrada
+
+      :::info
+
+      Se pueden registrar 10 huellas dactilares diferentes para un usuario. 
+
+      :::
+
+      <Image src='/img/how-to/5.png' width='600' alone />
+
+   2. Pasos de registro facial: Dispositivos disponibles: FaceStation 2, FaceLite
+
+      1. Selección de dispositivo
+
+      2. Haga clic en el botón <Cmd sid='button.addplus' product='2' /> y seleccione el número de rostro; por ejemplo, el 1.º y el 2.º
+
+      3. Haga clic en el botón <Cmd sid='button.scan' product='2' /> y escanee su rostro frente al dispositivo
+
+      4. Siga las instrucciones y haga clic en el botón <Cmd sid='button.enroll' product='2' /> después de verificar el estado del rostro enrolado
+
+      :::info
+
+      FaceStation 2 y FaceLite pueden tener hasta 5 rostros por usuario.
+
+      :::
+
+   3. Pasos de enrolamiento de Visual Face: Dispositivos disponibles: FaceStation F2
+
+      1. Selección de dispositivo
+
+      2. Haga clic en el botón <Cmd sid='button.addplus' product='2' /> y seleccione el número de rostro; por ejemplo, el 1.º y el 2.º
+
+      3. Haga clic en el botón <Cmd sid='button.scan' product='2' /> y escanee su rostro frente al dispositivo
+
+         * Haga clic en <Cmd sid='button.uploadImage' product='2' /> si tiene la foto del usuario
+
+      4. Siga las instrucciones y haga clic en el botón <Cmd sid='button.enroll' product='2' /> después de verificar el estado del rostro enrolado
+
+      :::info
+
+      FaceStation F2 puede tener hasta 2 rostros por usuario. Para obtener más detalles, consulte el siguiente artículo. [Cómo enrolar una credencial de Visual Face](visual-face-enrollment)
+
+      :::
+
+4. Enrole nuevas tarjetas haciendo clic en el botón <Cmd sid='button.addCard' product='2' />. Se pueden enrolar hasta 8 tarjetas para un usuario.
+
+   Se admiten tres métodos de registro diferentes:
+
+   * Registre una tarjeta acercándola al dispositivo para que sea leída
+
+   * Asigne una tarjeta de las tarjetas registradas previamente
+
+   * Ingrese el número de tarjeta manualmente y asígnelo al usuario
+
+   <Image src='/img/how-to/7.png' width='600' alone />
+
+5. Revise los datos generales y asegúrese de hacer clic en <Cmd sid='button.apply' product='2' /> para registrarlos en la base de datos del servidor.
+
+   <Image src='/img/how-to/9.png' width='1000' alone />
+
+6. Si el servidor está configurado para usar la sincronización automática de usuarios, el dispositivo recibirá de inmediato los datos del nuevo usuario y permitirá al usuario utilizar el dispositivo sin una transferencia adicional del usuario al dispositivo.
+
+   <Image src='/img/how-to/10.png' width='1000' alone />
+
+## Demostración en video
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/addnewuser.mp4" type="video/mp4" />
+</video>

@@ -1,0 +1,379 @@
+---
+id: openeye-vms-integration
+title: Integrar con el VMS de OpenEye
+description: Aprenda a integrar BioStar Air con OpenEye Web Services (OWS) para reproducir video grabado de eventos de acceso en OpenEye y abrir un portón con el reconocimiento de placas (LPR) de OpenEye.
+---
+
+Cuando integra BioStar Air con OpenEye Web Services (OWS), puede ver el momento en que ocurrió un evento de acceso en el video grabado de la cámara de OpenEye que graba la puerta. Puede abrir el video de ese momento desde el registro de eventos en BioStar Air, sin tener que buscar la hora en OpenEye.
+
+Cuando usa el reconocimiento de placas (LPR) de OpenEye, las cámaras de OpenEye envían la información de las placas reconocidas a BioStar Air, que luego puede abrir un portón para los vehículos registrados.
+
+:::info
+
+* BioStar Air no reproduce videos directamente. Cuando hace clic en el botón Reproducir, el visor web de OpenEye se abre en una nueva pestaña. Use OpenEye para funciones avanzadas, como la búsqueda de video.
+
+* Solo hay un servicio de video disponible por sitio. Si selecciona **OpenEye Video Management**, no podrá usar **BioStar Air Video Management**. Para obtener más información sobre **BioStar Air Video Management**, consulte <DocLink docId='platform/biostar_air/ip-camera-support-and-configuration' />.
+
+:::
+
+## Funciones clave
+
+* Conecte el control de acceso basado en la nube y la videovigilancia mediante una integración bidireccional entre BioStar Air y OpenEye.
+
+* Reproduzca video grabado de una puerta directamente en el visor web de OpenEye desde el registro de eventos en BioStar Air.
+
+* Permite el acceso de vehículos mediante números de placa registrados como credenciales en BioStar Air.
+
+## Antes de comenzar {/* #before-you-start */}
+
+Antes de iniciar la integración, prepare lo siguiente.
+
+* Una cuenta de OpenEye (OWS) con al menos un dispositivo de grabación y una cámara registrados
+
+* Credenciales de inicio de sesión (correo electrónico y contraseña) para una cuenta de OWS que tenga acceso a la empresa que se va a integrar
+
+* Permisos de administración de integraciones en OWS para habilitar la función de reconocimiento de placas (LPR)
+
+* Privilegios de administrador del sitio o administrador maestro para el sitio de BioStar Air
+
+* Al menos un dispositivo compatible registrado en el sitio de BioStar Air
+
+## Vincular una cuenta de OpenEye {/* #linking-openeye-account */}
+
+La cuenta de OWS permanece vinculada hasta que la desconecte en <Cmd sid='settings_menu' product='air' />.
+
+1. Haz clic en <Cmd sid="settings_menu" product="air" /> → <Cmd sid="site_submenu" product="air" /> en la barra lateral izquierda.
+
+2. Haz clic en la pestaña <Cmd sid="site_setting_qr_reader_tab" product="air" />.
+
+3. Active <Cmd sid='site_setting_video_management' product='air' />.
+
+4. Seleccione <Cmd sid='site_setting_video_service_openeye' product='air' /> en la lista desplegable. Hasta que vincule la cuenta, aparece <Cmd sid='setup_needed' product='air' />.
+
+   <Image src='/img/air/bsair-video-openeye-enable.png' />
+
+5. Haga clic en <Cmd sid='link_ows_account' product='air' />.
+
+6. Cuando aparezca la ventana <Cmd sid='link_ows_account' product='air' />, ingrese la siguiente información y haga clic en <Cmd sid='new_popup_import_users_btn_next' product='air' />.
+
+   <Image src='/img/air/bsair-video-openeye-link-ows-account.png' />
+
+   * <Cmd sid='link_ows_account_username' product='air' />: Ingrese la dirección de correo electrónico que utiliza para iniciar sesión en OpenEye.
+
+   * <Cmd sid='link_ows_account_password' product='air' />: Ingrese la contraseña que utiliza para iniciar sesión en OpenEye.
+
+7. Seleccione el <Cmd sid='link_ows_account_company' product='air' /> que desea vincular y haga clic en <Cmd sid='link_ows_account_connect' product='air' />.
+
+   <Image src='/img/air/bsair-video-openeye-link-account-select-company.png' />
+
+Si la conexión se realiza correctamente, <Cmd sid='link_ows_account_connection_status' product='air' /> muestra <Cmd sid='link_ows_account_status_connected' product='air' />, y <Cmd sid='link_ows_account_connected_account' product='air' /> muestra la cuenta de OWS y el nombre de la empresa.
+
+<Image src='/img/air/bsair-video-openeye-connected.png' />
+
+:::info
+
+* La contraseña se cifra y se almacena en el servidor, y no vuelve a aparecer en pantalla después de guardarla.
+
+* Para desconectar la cuenta de OpenEye, haga clic en <Cmd sid='disconnect_ows_account_action' product='air' />.
+
+:::
+
+## Asignar una cámara a una puerta {/* #assigning-camera-to-door */}
+
+Para vincular los eventos de acceso con el video, asigne a esa puerta la cámara de OpenEye que la graba.
+
+1. Haga clic en <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_submenu" product="air" /> en la barra lateral izquierda.
+
+2. Haz clic en <Cmd sid="add_doors.title" product="air" /> en la esquina superior derecha de la pantalla. Para asignar una cámara a una puerta existente, haga clic en la puerta de la lista.
+
+   :::note
+
+   Si agrega una puerta nueva, configure la información de la puerta, como <Cmd sid='add_doors.door_name' product='air' />, <Cmd sid='door_product_column2' product='air' />, <Cmd sid='door_product_column3' product='air' /> y <Cmd sid='add_doors.door_relay' product='air' />. Para obtener más información, consulte <DocLink docId='platform/biostar_air/managing-registered-doors' />.
+
+   :::
+
+3. En la sección <Cmd sid='door_auxiliary_device' product='air' />, seleccione en la opción <Cmd sid='door_product_column6' product='air' /> la cámara de OpenEye que graba la puerta.
+
+   <Image src='/img/air/bsair-video-assaign-camera-to-door.png' />
+
+   :::note
+
+   En la lista de cámaras, las cámaras de la cuenta de OWS vinculada aparecen agrupadas por dispositivo de grabación. Ingrese el nombre de la cámara en el cuadro de búsqueda para encontrar una cámara específica.
+
+   :::
+
+4. Haz clic en <Cmd sid="save_btn" product="air" /> para guardar los cambios.
+
+La columna <Cmd sid='door_product_column6' product='air' /> en la lista de puertas muestra la cámara asignada a cada puerta. Haga clic en <IcAirCam title='Play' /> para ir a la página web vinculada de OpenEye y reproducir video en vivo.
+
+<Image src='/img/air/bsair-video-door-list-with-camera.png' />
+
+## Reproducir video desde los registros de eventos {/* #playing-video-from-event-logs */}
+
+Cuando ocurre un evento en una puerta con una cámara asignada, los registros de eventos le permiten reproducir el video grabado de ese momento.
+
+1. Haz clic en <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='event_logs_submenu' product='air' /> en la barra lateral izquierda.
+
+2. Busque el evento que desea revisar y haga clic en <IcAirCam title='Play' />.
+
+   <Image src='/img/air/bsair-video-log-event-play-camera.png' />
+
+3. Se abre la página web vinculada de OpenEye y se reproduce el video grabado del momento en que ocurrió el evento.
+
+<Image src='/img/air/bsair-video-ows-web-viewer.png' alone caption />
+
+:::info
+
+* Si no ha iniciado sesión en OpenEye, primero aparece la pantalla de inicio de sesión de OpenEye.
+
+* Las cámaras y los permisos para ver video dependen de la configuración de su cuenta de OpenEye.
+
+:::
+
+:::tip
+
+La columna <Cmd sid='door_product_column6' product='air' /> está oculta de forma predeterminada. Para mostrar la columna <Cmd sid='door_product_column6' product='air' />, haga clic en <Cmd sid='logs_column_filters_action_btn' product='air' />(<IcAirColumn />). Cuando aparezca la ventana <Cmd sid='column_filter_modal_title' product='air' />, seleccione <Cmd sid='door_product_column6' product='air' /> y haga clic en <Cmd sid='save_btn' product='air' />.
+
+<Image src='/img/air/bsair-video-log-event-column-setting.png' width='50%' />
+
+:::
+
+### Eventos vinculados a video {/* #supported-events */}
+
+El botón Play aparece solo para los siguientes eventos que ocurren en puertas con cámaras asignadas.
+
+* <Cmd sid='event_log_access_granted' product='air' className='normal' />
+
+* <Cmd sid='apb.zoneForm.auth.denied' product='air' className='normal' />
+
+* <Cmd sid='event_log_access_failed' product='air' className='normal' />
+
+* <Cmd sid='alerts.door_forced_open' product='air' className='normal' />
+
+* <Cmd sid='alerts.door_held_open' product='air' className='normal' />
+
+* <Cmd sid='DOOR_SENSOR_ON' product='air' className='normal' />
+
+* <Cmd sid='DOOR_SENSOR_OFF' product='air' className='normal' />
+
+## Conectar OpenEye LPR {/* #connecting-openeye-lpr */}
+
+Si conecta el reconocimiento de placas (LPR) de OpenEye, puede abrir el portón usando los datos de la placa reconocida por las cámaras OpenEye. Debe cambiar entre OpenEye y BioStar Air para configurar los ajustes, así que mantenga ambas pantallas abiertas.
+
+:::caution
+
+La integración de OpenEye LPR es una función **beta**. La ruta del menú y el procedimiento de configuración pueden cambiar cuando la función se lance oficialmente.
+
+:::
+
+<Steps>
+<Step>
+
+### Agregar una integración de Alert Feed en OpenEye {/* #add-alert-feed-in-openeye */}
+
+1. En OpenEye (OWS), vaya a **Management** → **Integrations**.
+
+   <Image src='/img/air/ows-management-integrations-dropdown.png' alone className='none' />
+
+2. Haga clic en **Add New Integration**.
+
+   <Image src='/img/air/ows-add-new-integration-btn.png' alone className='none' />
+
+3. En la lista **Add New Integration**, seleccione **Alert Feed**.
+
+   <Image src='/img/air/ows-integration-list-alert-feed.png' alone className='none' />
+
+4. Haga clic en **Next**.
+
+5. En la pestaña **General Settings**, asegúrese de que esté seleccionada **Enable Alert Feed integration**.
+
+   <Image src='/img/air/ows-manage-integrations-general-settings.png' alone className='none' />
+
+6. Haga clic en la pestaña **Alert Feed**.
+
+7. En la sección **HTTPS Alert Push Integration**, ingrese un nombre en **Name** (por ejemplo, `BSA LPR`).
+
+   <Image src='/img/air/ows-manage-integrations-alert-feed-tab.png' alone className='none' />
+
+:::info
+
+Debe ingresar **Address**, así que mantenga esta pantalla abierta y continúe con el siguiente paso.
+
+:::
+
+</Step>
+<Step>
+
+### Generar un token en BioStar Air {/* #generate-token-in-biostar-air */}
+
+1. Haga clic en <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> en la barra lateral izquierda de la pantalla de BioStar Air.
+
+2. Haz clic en la pestaña <Cmd sid="site_setting_qr_reader_tab" product="air" />.
+
+3. Haga clic en <Cmd sid='lpr_settings' product='air' /> en <Cmd sid='site_setting_video_management' product='air' />.
+
+   <Image src='/img/air/bsair-settings-site-addtional-manage-video-lpr.png' />
+
+4. En la ventana <Cmd sid='lpr_settings' product='air' />, haga clic en <Cmd sid='lpr_generate_token' product='air' />.
+
+   <Image src='/img/air/bsair-settings-site-ows-set-lpr.png' />
+
+5. Copie <Cmd sid='lpr_full_address_url' product='air' />.
+
+   <Image src='/img/air/bsair-settings-site-ows-set-lpr-generate-full-url.png' />
+
+6. En <Cmd sid='lpr_gate_relay_settings' product='air' />, seleccione el relé para abrir el portón cuando se autorice el acceso por placa.
+
+   * <Cmd sid='lpr_biostar_device_relay' product='air' /> (predeterminado): Abre el portón usando el relé del dispositivo BioStar Air.
+
+   * <Cmd sid='lpr_openeye_camera_relay' product='air' />: Abre el portón usando el relé del dispositivo de grabación OpenEye.
+
+7. Haga clic en <Cmd sid='save_btn' product='air' />.
+
+:::caution
+
+* Después de generar el token, no vuelve a mostrarse. Asegúrese de copiar la URL antes de guardar.
+
+* <Cmd sid='lpr_full_address_url' product='air' /> incluye el token de acceso del sitio, así que manténgalo seguro.
+
+:::
+
+</Step>
+<Step>
+
+### Ingrese la dirección en OpenEye {/* #enter-address-in-openeye */}
+
+1. Vuelva a la pantalla de OpenEye y pegue la URL copiada en **Address**.
+
+   <Image src='/img/air/ows-manage-integrations-alert-feed-tab.png' alone className='none' />
+
+2. Haga clic en **Save**.
+
+</Step>
+<Step>
+
+### Configure el portón como una puerta {/* #set-up-gate-as-door */}
+
+En BioStar Air, registre el portón como una puerta y asigne una cámara LPR.
+
+1. Haga clic en <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_submenu" product="air" /> en la barra lateral izquierda.
+
+2. Haz clic en <Cmd sid="add_doors.title" product="air" /> en la esquina superior derecha de la pantalla.
+
+   :::note
+
+   Si agrega una puerta nueva, configure la información de la puerta, como <Cmd sid='add_doors.door_name' product='air' />, <Cmd sid='door_product_column2' product='air' />, <Cmd sid='door_product_column3' product='air' /> y <Cmd sid='add_doors.door_relay' product='air' />. Para obtener más información, consulte <DocLink docId='platform/biostar_air/managing-registered-doors' />.
+
+   :::
+
+3. En la sección <Cmd sid='door_auxiliary_device' product='air' />, seleccione la cámara LPR de OpenEye que monitorea el portón en la opción <Cmd sid='door_product_column6' product='air' />.
+
+   <Image src='/img/air/bsair-video-assaign-camera-to-door.png' />
+
+   :::note
+
+   En la lista de cámaras, las cámaras de la cuenta de OWS vinculada aparecen agrupadas por dispositivo de grabación. Ingrese el nombre de la cámara en el cuadro de búsqueda para encontrar una cámara específica.
+
+   :::
+
+4. Haz clic en <Cmd sid="save_btn" product="air" /> para guardar los cambios.
+
+</Step>
+<Step>
+
+### Registre una placa para un usuario {/* #register-license-plate */}
+
+1. Haga clic en <Cmd sid="user_menu" product="air" /> → <Cmd sid="user_submenu" product="air" /> en la barra lateral izquierda.
+
+2. Haz clic en <Cmd sid='add_user_btn' product='air' /> → <Cmd sid='add_a_user' product='air' /> en la esquina superior derecha de la pantalla. Para registrar una placa para un usuario existente, haga clic en el usuario de la lista y luego haga clic en <IcAirEdit title='Edit' /> en la esquina superior derecha de la pantalla.
+
+3. En la sección <Cmd sid='credential_detail' product='air' />, debajo de <Cmd sid='license_plate' product='air' />, haz clic en <Cmd sid='add_btn' product='air' />.
+
+   <Image src='/img/air/bsair-user-add-license-number.png' />
+
+4. Introduzca <Cmd sid='license_plate' product='air' /> y <Cmd sid='license_plate_name' product='air' />.
+
+   <Image src='/img/air/bsair-user-license-plate.png' />
+
+   :::note
+
+   La placa admite hasta 32 caracteres, y los espacios, los guiones y el uso de mayúsculas/minúsculas se ignoran durante la comparación de placas.
+
+   :::
+
+5. Haga clic en <Cmd sid='save_btn' product='air' />.
+
+6. Para guardar la información de usuario agregada, haga clic en <Cmd sid='save_btn' product='air' /> en la parte inferior de la pantalla.
+
+:::info
+
+* <Cmd sid='license_plate' product='air' /> aparece en la sección <Cmd sid='credential_detail' product='air' /> solo cuando <Cmd sid='site_setting_video_service_openeye' product='air' /> está activado.
+
+* El nivel de acceso asignado al usuario debe incluir la puerta del portón para abrir el portón con la placa agregada. Para obtener más información sobre los niveles de acceso, consulte <DocLink docId='platform/biostar_air/manage-access-level' />.
+
+:::
+
+</Step>
+</Steps>
+
+## Rote el token {/* #rotating-token */}
+
+Rote el token si pierde la URL o si necesita cambiar el token por motivos de seguridad.
+
+1. Haga clic en <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> en la barra lateral izquierda de la pantalla de BioStar Air.
+
+2. Haz clic en la pestaña <Cmd sid="site_setting_qr_reader_tab" product="air" />.
+
+3. Haga clic en <Cmd sid='lpr_settings' product='air' /> en <Cmd sid='site_setting_video_management' product='air' />.
+
+4. En la ventana <Cmd sid='lpr_settings' product='air' />, haga clic en <Cmd sid='lpr_rotate_token' product='air' />.
+
+   <Image src='/img/air/bsair-settings-site-ows-set-lpr-reissue-token.png' />
+
+5. Copie <Cmd sid='lpr_full_address_url' product='air' /> y luego haga clic en <Cmd sid='save_btn' product='air' />.
+
+6. En OpenEye, reemplace **Address** por la nueva URL y guarde.
+
+:::caution
+
+Cuando rota el token, la URL anterior deja de funcionar de inmediato. Hasta que cambie la dirección en OpenEye, no podrá abrir el portón mediante el reconocimiento de placas.
+
+:::
+
+## Eliminar el token {/* #deleting-token */}
+
+Cuando ya no use la integración de OpenEye LPR o cuando un token quede expuesto y deba dejar de usarlo de inmediato, elimine el token.
+
+1. Haga clic en <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> en la barra lateral izquierda de la pantalla de BioStar Air.
+
+2. Haz clic en la pestaña <Cmd sid="site_setting_qr_reader_tab" product="air" />.
+
+3. Haga clic en <Cmd sid='lpr_settings' product='air' /> en <Cmd sid='site_setting_video_management' product='air' />.
+
+4. En la ventana <Cmd sid='lpr_settings' product='air' />, haga clic en <Cmd sid='lpr_delete_token' product='air' />.
+
+   <Image src='/img/air/bsair-settings-site-ows-set-lpr-delete-token.png' />
+
+5. Cuando aparezca un mensaje de advertencia, revíselo y haga clic en <Cmd sid='site_settings_confirm_btn' product='air' />. 
+
+6. <Cmd sid='lpr_token' product='air' /> y <Cmd sid='lpr_full_address_url' product='air' /> se borran. Para guardar los cambios, haga clic en <Cmd sid='save_btn' product='air' /> o cree un nuevo token.
+
+:::caution
+
+* La eliminación del token solo surte efecto después de que haga clic en <Cmd sid='save_btn' product='air' />. El token existente permanece sin cambios hasta que guarde.
+
+* Si elimina el token, OpenEye no puede enviar los resultados de lectura de placas a BioStar Air, por lo que no podrá abrir el portón mediante el reconocimiento de placas. Para volver a usarlo, cree un nuevo token y cambie la **Address** en OpenEye a la nueva URL. Para obtener más información, consulte <DocLink inner='#generate-token-in-biostar-air' />.
+
+:::
+
+## Limitaciones {/* #limitations */}
+
+* Cada sitio solo puede conectarse a un servicio de administración de video.
+
+* El video grabado se vincula únicamente a eventos de puertas y se aplica solo a puertas con cámaras asignadas. Para obtener más información, consulte <DocLink inner='#supported-events' />.
+
+* La integración de OpenEye LPR es una función **beta**. La ruta del menú y el procedimiento de configuración pueden cambiar cuando la función se lance oficialmente.
+
+* Después de generar un token de LPR, no vuelve a aparecer. Si pierde la URL, consulte <DocLink inner='#rotating-token' />.
+
+* Para abrir el portón con una placa, el nivel de acceso del usuario debe incluir la puerta del portón. Para obtener más información sobre cómo agregar una puerta a un nivel de acceso, consulte <DocLink docId='platform/biostar_air/manage-access-level' />.

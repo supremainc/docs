@@ -1,0 +1,121 @@
+---
+id: settings-remote-access
+title: Configurer l’accès à distance
+description: Découvrez comment configurer l’accès à distance à l’aide du service ngrok.
+keywords:
+  - Accès à distance
+  - ngrok
+---
+
+L’accès à distance est une fonctionnalité qui vous permet de vous connecter en toute sécurité à un réseau interne depuis un réseau externe via le service ngrok. Cette fonctionnalité vous permet d’accéder à distance au serveur **BioStar X** sans configuration de pare-feu ni redirection de port.
+
+:::info
+
+* La fonctionnalité d’accès à distance est disponible en option complémentaire. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />. La licence d’accès à distance est un abonnement annuel.
+
+* Lorsque vous achetez une licence d’accès à distance, Suprema émet la licence, crée un compte bot et un point de terminaison sur le site ngrok de Suprema, et vous fournit le document de licence.
+
+:::
+
+:::caution
+
+* La fonctionnalité d’accès à distance est fournie via le service de tunneling ngrok, un service tiers. Avant d’utiliser cette fonctionnalité, veuillez consulter l’[accord sur la fonctionnalité d’accès à distance](../../legal/eula#remote-access-agreement).
+
+* BioStar X ne prend en charge la connexion que via l’appel de l’API ngrok, et la sécurité, la sûreté et la continuité de la connexion Internet dépendent entièrement du service ngrok. Par conséquent, Suprema n’assume aucune responsabilité en cas d’incident de sécurité, de perte de données ou de compromission du système pouvant survenir lors de l’utilisation de cette fonctionnalité.
+
+:::
+
+## Quand devez-vous l’utiliser ?
+
+Utilisez la fonctionnalité d’accès à distance dans les situations suivantes.
+
+* Lorsque vous devez accéder au serveur **BioStar X** sur votre réseau interne depuis un réseau externe
+
+* Lorsqu’un pare-feu ou un environnement NAT rend l’accès direct difficile
+
+* Lorsque vous devez configurer facilement l’accès à distance sans paramètres réseau complexes
+
+* Lorsque vous devez accorder temporairement un accès externe
+
+## Configurer l’accès à distance
+
+<Steps>
+<Step>
+
+### Activer la licence d’accès à distance
+
+1. Connectez-vous avec un compte administrateur de **BioStar X**.
+
+2. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+3. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.license.root' /> → <Cmd sid='setting.menu.license.biostarXLicense' />.
+
+4. Saisissez la clé de licence d’accès à distance et le nom d’administrateur fournis par Suprema, puis cliquez sur <Cmd sid='setting.server.license.button.activate' product='2' />.
+
+:::info
+
+Pour plus d’informations sur l’enregistrement de la licence, consultez <DocLink docId='platform/biostar_x/settings-license-biostar-x-license' />.
+
+:::
+
+</Step>
+<Step>
+
+### Activer l’accès à distance
+
+1. Connectez-vous avec un compte administrateur de **BioStar X**.
+
+2. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+3. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.remoteAccess.root' />.
+
+4. Dans la section <Cmd sid='setting.remoteAccess.section.title' />, définissez l’option <Cmd sid='setting.menu.remoteAccess.root' /> sur <Cmd sid='common.use' />.
+
+<Image src='/img/biostarx-settings-remote-access.png' />
+
+</Step>
+<Step>
+
+### Saisir les informations de configuration ngrok
+
+Saisissez les informations de configuration ngrok fournies par Suprema.
+
+* <Cmd sid='setting.remoteAccess.field.tunnelToken' />: Saisissez l’**Authtoken**.
+
+* <Cmd sid='setting.remoteAccess.field.hostURL' />: Saisissez l’URL du point de terminaison. L’URL est au format `https://subdomain.bsx.ngrok.app`.
+
+:::info
+
+Le sous-domaine (`subdomain`) doit respecter les règles ci-dessous. Les sous-domaines qui ne respectent pas ces règles ne peuvent pas être utilisés.
+
+* Seules les lettres anglaises (A-Z, a-z), les chiffres (0-9) et les traits d’union (`-`) sont autorisés.
+
+* Les caractères spéciaux et les espaces ne sont pas autorisés.
+
+:::
+
+1. Après avoir saisi toutes les informations, cliquez sur <Cmd sid='button.apply' product='2' />. 
+
+2. Lorsque la fenêtre <Cmd sid='setting.remoteAccess.dialog.label.agreement' /> s’affiche, examinez le contenu.
+
+   <Image src='/img/biostarx-settings-remote-access-agree.png' />
+
+3. Cochez la case pour accepter les conditions, puis cliquez sur <Cmd sid='setting.remoteAccess.button.agree' />.
+
+</Step>
+
+</Steps>
+
+## Accéder à l’URL du point de terminaison
+
+Une fois la configuration terminée, vérifiez que vous pouvez accéder au serveur **BioStar X** depuis un réseau externe en utilisant l’URL du point de terminaison saisie dans <Cmd sid='setting.remoteAccess.field.hostURL' />.
+
+:::info
+
+* Après vous être connecté à l’URL du point de terminaison, vous pouvez consulter les journaux d’accès dans <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.acAuditLog' />.
+
+  > Par exemple : [Remote Access] 192.168.1.100
+
+* Si vous ne pouvez pas accéder à l’URL du point de terminaison depuis un réseau externe, contactez le bureau commercial ou le distributeur qui a délivré la licence.
+
+:::

@@ -1,0 +1,87 @@
+---
+id: settings-device-upgrade-firmware
+title: Mise à niveau du micrologiciel
+description: Découvrez comment mettre à niveau le micrologiciel des appareils connectés à BioStar X.
+keywords:
+  - Equipement
+  - Micrologiciel
+  - Améliorer
+---
+
+Le micrologiciel des appareils connectés à **BioStar X** peut être mis à niveau facilement, sans connexions ni actions supplémentaires. Maintenir le micrologiciel de l’appareil à jour permet de corriger des vulnérabilités de sécurité et d’utiliser de nouvelles fonctionnalités.
+
+## Avant de commencer {/* #before-start */}
+
+Avant de mettre à niveau le micrologiciel de l’appareil, préparez le nouveau fichier du micrologiciel. Enregistrez le fichier du micrologiciel téléchargé à l’emplacement ci-dessous et extrayez-le. Créez le dossier *firmware* s’il n’existe pas.
+
+> *C:\Program Files\BioStar X\firmware*
+
+:::info
+
+Recherchez le nom du modèle de l’appareil dans le [Suprema Download Center](https://download.supremainc.com) et téléchargez le dernier fichier de micrologiciel.
+
+:::
+
+## Mise à niveau du micrologiciel {/* #upgrade-firmware */}
+
+:::caution
+
+* Avant de procéder à la mise à niveau, vérifiez l’alimentation électrique et l’état du réseau de l’appareil. En particulier, assurez-vous que l’alimentation n’est pas interrompue pendant la mise à niveau.
+
+* Selon le type d’appareil et le mode, l’opération peut prendre jusqu’à 1 heure, voire plus. De plus, l’appareil ne peut pas être utilisé pendant la mise à niveau.
+
+* N’éteignez pas l’appareil pendant la mise à niveau du micrologiciel. Une fois la mise à niveau terminée, l’appareil redémarre automatiquement.
+
+:::
+
+### Mettre à niveau le micrologiciel d’un seul appareil
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+3. Cliquez sur l’appareil à mettre à niveau dans la liste des appareils.
+
+4. Cliquez sur <Cmd sid='button.firmwareUpgrade' product='2' /> dans la section <Cmd sid='device.info.information' product='2' /> de l’écran des détails de l’appareil.
+
+   <Image src='/img/biostarx-setting-device-info-upgrade-firmware.png' />
+
+5. Lorsque la fenêtre <Cmd sid='device.firmwareUpgrade' product='2' /> s’affiche, cliquez sur la version du micrologiciel.
+
+   <Image src='/img/biostarx-setting-device-upgrade-firmware-popup.png' />
+
+6. Lorsque la fenêtre du message d’avertissement s’affiche, cliquez sur <Cmd sid='button.continue' product='2' />.
+
+La mise à niveau du micrologiciel démarre sur l’appareil.
+
+### Mettre à niveau le micrologiciel de plusieurs appareils
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' />.
+
+3. Cochez la case située tout à gauche de chaque appareil à mettre à niveau dans la liste des appareils. Vous pouvez sélectionner plusieurs périphériques.
+
+4. Cliquez sur <Cmd sid='button.firmwareUpgrade' product='2' /> dans l’angle supérieur droit de la liste des appareils.
+
+   <Image src='/img/biostarx-setting-device-upgrade-firmware.png' />
+
+5. Lorsque la fenêtre <Cmd sid='device.firmwareUpgrade' product='2' /> s’affiche, cliquez sur la version du micrologiciel.
+
+   <Image src='/img/biostarx-setting-device-upgrade-firmware-popup.png' />
+
+6. Lorsque la fenêtre du message d’avertissement s’affiche, cliquez sur <Cmd sid='button.continue' product='2' />.
+
+La mise à niveau du micrologiciel démarre sur les appareils sélectionnés.
+
+:::info
+
+* Le bouton <Cmd sid='button.firmwareUpgrade' product='2' /> est activé uniquement après avoir sélectionné un appareil dans la liste des appareils.
+
+* Les appareils ayant le même mode RS-485 peuvent être mis à niveau simultanément. Par exemple, vous pouvez mettre à niveau plusieurs appareils maîtres à la fois, et plusieurs appareils esclaves à la fois.
+
+* Les appareils maîtres ou les appareils esclaves sans maître peuvent être mis à niveau simultanément.
+
+* Plusieurs appareils esclaves connectés au même appareil maître ne peuvent pas être mis à niveau simultanément.
+
+:::

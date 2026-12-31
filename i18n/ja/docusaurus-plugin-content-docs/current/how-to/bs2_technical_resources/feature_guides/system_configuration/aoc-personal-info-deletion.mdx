@@ -1,0 +1,17 @@
+# Access on Card発行時に個人情報を削除する方法
+
+AoC（Access on Card）を使用すると、生体情報と入退室情報をカードに保存できます。
+
+しかし、AoCスマートカードの重要な問題点は、サーバーに個人情報が残る可能性があることです。
+
+この問題を解決するために、BioStar 2バージョン2.6.0から、AoCを発行する際にサーバー上の個人情報を自動的に削除するオプションが新たに追加され、この不便さが解消されました。
+
+<Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' /> → **AoC発行時に個人情報およびクレデンシャルデータの削除を有効にする**
+
+上記オプションを有効（オン）にすると、Access on Cardを発行する際にすべての個人情報が自動的に削除されます。
+
+<Image src='/img/how-to/how_to_delete_personal_information_when_issuing_access_on_card_01.png' width='1000' alone />
+
+これにより、旧バージョンのBioStar 2とは異なり、大規模プロジェクトでDB内の個人情報を手動で削除する必要はありません。
+
+削除される個人情報は次のとおりです: PIN、指紋、顔、メール、電話番号、生年月日、性別（生年月日と性別はDBにのみ存在するデータ）。

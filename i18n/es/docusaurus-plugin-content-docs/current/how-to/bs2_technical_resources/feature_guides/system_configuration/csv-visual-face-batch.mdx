@@ -1,0 +1,55 @@
+# Admite el registro por lotes de Visual Face mediante importación de CSV
+
+En el caso de un sitio con muchos usuarios, es posible que desee registrar las credenciales de Visual Face de una sola vez cargando fotos de usuarios basadas en las fotos de rostro de los usuarios que ya posee el administrador mediante FaceStation F2. Suprema reflejó estos requisitos de los clientes y admite el método de registrar por lotes las credenciales de Visual Face de los usuarios mediante la importación de CSV desde BioStar 2.8.8.
+
+:::caution
+
+* Puede cargar como máximo dos archivos de imagen de Visual Face mediante la importación de CSV.
+
+* Se recomienda usar la misma ruta para el archivo CSV y los archivos de imagen de Visual Face que se cargarán.
+
+* Se recomienda usar archivos de imagen de al menos 250 x 250, y el tamaño máximo de la imagen es de 10 MB.
+
+* Los formatos de archivo de imagen admitidos son JPG, JPEG y PNG.
+
+:::
+
+1. Mueva todas las fotos que se registrarán como imágenes de Visual Face del usuario a una carpeta.
+
+   :::info
+
+   En el registro por lotes mediante <Cmd sid='menu.csvUpload' product='2' />, no se pueden registrar imágenes haciendo referencia a varias carpetas.
+
+   :::
+
+   <Image src='/img/how-to/286-4.png' width='600' alone />
+
+2. Abra un editor de CSV o un editor de texto para crear un archivo CSV que se importará en BioStar 2.
+
+   :::info
+
+   Puede importar hasta 2 imágenes de Visual Face.
+
+   :::
+
+   <Image src='/img/how-to/286-5.png' width='1000' alone />
+
+3. Seleccione <Cmd sid='menu.csvUpload' product='2' /> en **BioStar 2** → <Cmd sid='common.users' product='2' />.
+
+   <Image src='/img/how-to/286-6.png' width='1000' alone />
+
+4. Verifique que los nombres de las columnas del archivo CSV que creó coincidan correctamente. La plantilla de Visual Face se encuentra en la parte inferior.
+
+   <Image src='/img/how-to/286-7.png' width='400' alone />
+
+5. Si continúa con <Cmd sid='menu.csvUpload' product='2' />, verá la ventana de configuración de directorio para cargar imágenes de Visual Face.
+
+6. Cuando finalice la configuración del directorio, el botón <Cmd sid='button.nextPage' product='2' /> se activará.
+
+7. Haga clic en el botón <Cmd sid='button.nextPage' product='2' /> para comprobar el resultado de <Cmd sid='menu.csvUpload' product='2' />.
+
+   <Image src='/img/how-to/286-8.png' className='none' width='1000' alone />
+
+8. Cuando finalice el registro de imágenes de Visual Face, podrá ver que la información de la credencial se ha cambiado debajo de la imagen, como se muestra a continuación.
+
+   <Image src='/img/how-to/286-9.png' width='1000' alone />

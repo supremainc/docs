@@ -1,0 +1,57 @@
+# セキュリティ設定の強化
+
+BioStar 2 バージョン2.7.11以降、Supremaはセキュリティ関連機能を改善しました。
+
+**改善された機能は以下のとおりです**
+
+1. 悪意のあるファイルのアップロードを制限するため、ファイル拡張子を確認するロジックを追加しました。
+
+2. 同一アカウントでの同時ログインを許可するかどうかを選択できるように改善しました。
+
+3. ユーザー情報にIPアドレス項目を追加し、ログイン時にアカウントのIP情報とアクセス元PCのIP情報が一致する場合にのみログインできるように制限しました。
+
+## 悪意のあるファイルのアップロードを制限するため、ファイル拡張子を確認するロジックを追加
+
+BioStar 2サーバーでデータを編集または修正するため、またはデバイス画面を設定するためにファイルをアップロードする前に、ファイルの拡張子と形式を確認する必要があります。
+
+BioStar 2で許可されているファイル拡張子の形式は、以下の表を確認してください。
+
+<Image src='/img/how-to/v11_7.png' width='700' alone />
+
+## 同一アカウントでの同時ログインを許可するかどうかを選択可能
+
+BioStar 2 バージョン2.7.11以降、BioStar 2のログインアカウント一つでの同時ログイン機能を有効／無効にできます。デフォルト設定は <Cmd sid='common.active' product='2' /> で、単一のアカウントで複数のBioStar 2セッションを開くことができます。
+
+ただし、この機能を <Cmd sid='common.inactive' product='2' /> に設定すると、一つのユーザーアカウントで一台または複数台のPCから複数のBioStar 2セッションを開くことはできなくなります。
+
+<Image src='/img/how-to/v11_8.png' width='900' alone />
+
+この機能を無効に設定すると、ユーザーが新しいBioStar 2セッションへのログインを試みた際に、既にログインしているBioStar 2セッションから自動的にログアウトされます。
+
+また、既存（以前）のBioStar 2ログインセッションで任意の場所をクリックすると、「ログインが必要です」という警告ポップアップメッセージが表示され、ユーザーは既存（以前）のセッションから自動的にログアウトされます。
+
+<Image src='/img/how-to/new_old_login_session_info.jpg' width='400' alone />
+
+## 接続制限：ユーザー情報にIPアドレス項目を追加し、ログイン時にアカウントのIP情報とアクセス元PCのIP情報が一致する場合にのみログインを許可
+
+BioStar 2 バージョン2.7.11以降、ユーザーPCのIP制限設定機能が改善されました。
+
+* <Cmd sid='common.user' product='2' /> → （選択したユーザーページ） → 情報セクションで <Cmd sid='predefinedReport.column.userIp' product='2' /> を設定できます。
+
+* 名前および期間とは異なり、ユーザーIPは必須項目ではありません。 <Cmd sid='predefinedReport.column.userIp' product='2' /> 情報がなくても新しいユーザーを登録できます。
+
+* ユーザーに <Cmd sid='predefinedReport.column.userIp' product='2' /> が設定されている場合、そのユーザーは登録された <Cmd sid='predefinedReport.column.userIp' product='2' /> からのみBioStar 2にログインできます。
+
+<Image src='/img/how-to/v11_10.png' width='1000' alone />
+
+:::caution
+
+* ユーザーIPの形式は **XXX.XXX.XXX.XXX** である必要があり、各数値は0\~255である必要があります。
+
+  <Image src='/img/how-to/v11_11.png' width='600' alone />
+
+* ユーザー一人につき、ユーザーIPアドレスは一つのみ登録／設定できます。
+
+  <Image src='/img/how-to/v11_12.png' width='700' alone />
+
+:::

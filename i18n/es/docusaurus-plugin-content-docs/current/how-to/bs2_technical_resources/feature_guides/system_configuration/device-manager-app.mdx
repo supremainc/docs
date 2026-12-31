@@ -1,0 +1,103 @@
+# Cómo usar la app Suprema Device Manager
+
+## ¿Qué es la app Suprema Device Manager?
+
+App de configuración de XPass D2 mediante comunicación BLE.
+
+<Image src='/img/how-to/dm1.jpg' className='none' width='1000' alone />
+
+:::caution
+
+La app Suprema Device Manager se puede usar con XPass D2 FW 1.1.0 o superior. La app Suprema Device Manager es compatible con todos los modelos de XPass D2 (MDB, GDB y GKDB).
+
+:::
+
+## ¿Qué configuraciones admite la app Suprema Device Manager?
+
+Admite todas las configuraciones requeridas de XPass D2, incluso la actualización de FW.
+
+<Image src='/img/how-to/dm2.jpg' width='1000' alone />
+
+## ¿Cómo se puede utilizar?
+
+1. Descargue la app Suprema Device Manager e inicie la aplicación.
+
+   <Image src='/img/how-to/dm7.jpg' width='100' alone />
+
+   :::caution
+
+   La app Suprema Device Manager requiere el **permiso de UBICACIÓN** como autorización esencial.
+
+   Si no concede el permiso, la aplicación no funcionará correctamente. 
+
+   :::
+
+2. Toque **Template Management** para crear una plantilla.
+
+   <Image src='/img/how-to/img_8020_1_.png' width='300' alone />
+
+3. Cambie las configuraciones necesarias con la contraseña de administrador del dispositivo y guarde la plantilla. La contraseña de administrador del dispositivo es para controlar los permisos de acceso. Una vez que se establece la contraseña de administrador, el acceso queda restringido. Las apps cuya contraseña no coincida no podrán acceder al dispositivo hasta que se realice un restablecimiento de fábrica del dispositivo.
+
+   <Image src='/img/how-to/img_8022.png' width='300' alone />
+
+4. Seleccione la plantilla y toque el botón <Cmd sid='button.start' product='2' /> y acerque el dispositivo móvil al dispositivo.
+
+   <div className='grid-container'>
+
+   <Image src='/img/how-to/img_8024.png' width='300' alone />
+
+   <Image src='/img/how-to/img_8025.png' width='300' alone />
+
+   </div>
+
+5. Cuando finaliza correctamente la configuración, la app muestra un mensaje de éxito.
+
+   <Image src='/img/how-to/img_8027.png' width='300' alone />
+
+## Funciones adicionales
+
+1. Toque **Device Discovery**.
+
+   <Image src='/img/how-to/img_8020_1_.png' width='300' alone />
+
+2. Seleccione el dispositivo al que desea conectarse o acérquese al dispositivo.
+
+   <Image src='/img/how-to/img_8033.png' width='300' alone />
+
+3. Ingrese la contraseña para acceder.
+
+   <Image src='/img/how-to/img_8028.png' width='300' alone />
+
+4. Toque el ícono de la esquina superior derecha y seleccione el elemento del menú.
+
+   <Image src='/img/how-to/img_8030.png' width='300' alone />
+
+5. Se admiten las funciones FW upgrade, Device Restart, Scan Card y Change PW.
+
+   :::info
+
+   Para la actualización de FW, los archivos de FW deben estar almacenados en la memoria del dispositivo móvil.
+
+   :::
+
+## ¿Cuándo puede la app Suprema Device Manager establecer una conexión?
+
+Si cualquiera puede descargar la app, conectarse y cambiar la configuración del lector que ya está en uso, puede generarse un problema de seguridad. Por lo tanto, existe el siguiente mecanismo para proteger la conexión existente.
+
+* Cuando el dispositivo está recién sacado de la caja. Hay una clave predeterminada. La app Suprema Device Manager puede acceder usando la clave privada introducida con la contraseña de administrador del dispositivo. Una vez que se establece la conexión, el valor de la clave predeterminada del dispositivo se cambia al valor de la clave privada introducida.
+
+  <Image src='/img/how-to/dm4.jpg' className='none' width='1000' alone />
+
+* En pocas palabras, cuando el dispositivo ya está en uso. La app Suprema Device Manager no puede establecer una conexión con la clave predeterminada. Esto se verifica comprobando si el dispositivo recibió una clave RS485 desde un dispositivo maestro o si el dispositivo tiene modificada la configuración de salida Wiegand.
+
+  <Image src='/img/how-to/dm5.jpg' className='none' width='1000' alone />
+
+* Para volver a la clave predeterminada, es necesario restablecer el dispositivo a valores de fábrica presionando cuatro veces consecutivas el botón de reinicio en la parte posterior. Luego, el dispositivo eliminará todas las conexiones previas y volverá a la clave predeterminada. Por motivos de seguridad, como el dispositivo se desconectará y se generará un evento de manipulación (tamper), los administradores deberán verificar la situación y tomar las medidas necesarias.
+
+  <Image src='/img/how-to/dm6.jpg' className='none' width='1000' alone />
+
+## Demostración en video
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/device_mp_24.mp4" type="video/mp4" />
+</video>

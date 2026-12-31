@@ -1,0 +1,115 @@
+# カスタム権限を設定する
+
+カスタム権限機能を使用すると、管理者に特定のメニューに対する指定された権限を付与できます。
+
+## BioStar バージョン 2.6以上
+
+BioStar 2.6.3以降、特定のユーザーグループ、デバイスグループ、ドアグループ、アクセスグループにカスタム権限を割り当てられるように、アイテム詳細権限が変更されました。また、モニタリングメニューでも管理者に <Cmd sid='common.read' product='2' /> 権限を割り当てられるようになりました。
+
+1. <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.account' product='2' />に移動してください。
+
+   <Image src='/img/how-to/biostar2_custom_level_1.png' width='900' alone />
+
+2. 新しいカスタム権限を作成してください。このとき、アイテム詳細権限とメニュー別権限を設定できます。
+
+   <Image src='/img/how-to/custom_level_-_2.6.3.png' width='1000' alone />
+
+   モニタリングのメニュー別権限でも <Cmd sid='common.read' product='2' /> 権限を割り当てられるようになりました。
+
+   <Cmd sid='settings.account.menu.detailSetting' product='2' /> には、ユーザーグループ、デバイスグループ、ドアグループ、アクセスグループ（エレベーターグループを含む）があります。
+
+   各項目は、グループごと、またはすべてのグループに対して設定できます。
+
+   <Cmd sid='settings.account.menu.setting' product='2' /> は、ダッシュボード、ユーザー、デバイス、ドア、エレベーター、ゾーン、アクセス制御、モニタリング、勤怠、設定、ビデオカテゴリで構成されます。
+
+   各メニューで <Cmd sid='button.edit' product='2' /> 権限と <Cmd sid='common.read' product='2' /> 権限を設定できます。
+
+   <Cmd sid='button.edit' product='2' /> を選択すると、<Cmd sid='common.read' product='2' /> も自動的に選択されます。
+
+   これらの権限設定に応じて、<Cmd sid='setting.account.menu.canCreate' product='2' /> 列の値（N/A、無効、有効）が変わります。
+
+:::info
+
+* アイテム詳細権限がカスタム権限の全体設定へ拡張され、メニュー別権限にも影響します。
+
+* 以前のバージョンでは、既定の管理者（ユーザーID: 1）のみがアカウント機能にアクセスできましたが、現在は管理者権限を持つすべてのユーザーにアカウントボタンが表示されます。
+
+* BioStar 2.6.2まではカスタム権限管理者が通知を受け取れませんでしたが、BioStar 2.6.3以上では通知を受け取れます。
+
+:::
+
+この変更事項の例については、[カスタム権限を設定する（2.6.3の例）](custom-level-example-v263) を参照してください。
+
+BioStar 2.6.2までは、以下のスクリーンショットのように、アイテム詳細権限がモニタリングセクションにのみ適用されていました。
+
+<Image src='/img/how-to/biostar2_custom_level_2.png' width='1000' alone />
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/how_to_configure_a_custom_level.mp4" type="video/mp4" />
+</video>
+
+## BioStar バージョン 2.4以上
+
+BioStar バージョン 2.4ではカスタム権限がさらに拡張され、特定のユーザー、デバイス、ドア、アクセスグループを制御するカスタム権限を作成できます。
+
+<Image src='/img/how-to/2xtraining_custom_admin_007_.png' width='900' alone />
+
+ただし、ユーザー指定の項目は該当メニューにのみ適用されます。
+
+つまり、<Cmd sid='common.user' product='2' /> メニュー項目に特定のユーザーを、<Cmd sid='common.device' product='2' /> メニュー項目に特定のデバイスを適用しても、設定は他のメニューには適用されないため、カスタム管理者は <Cmd sid='common.monitoring' product='2' /> メニューでデバイスとユーザーの *すべての* ログを確認できます。
+
+:::caution
+
+**既知の問題**
+
+BioStar 2.4では、既定の管理者（ID 1）アカウントでのみ新しいカスタム権限を追加できます。
+
+次のリンクを参照してください: [Freshdesk Known Issue Forum](http://support.supremainc.com/support/discussions/topics/24000001177) ページ
+
+:::
+
+## BioStar バージョン 2.3
+
+BioStar 2.3 では、カスタム管理者を作成する機能が導入されました。 <Cmd sid='common.permission.module.setting' product='2' /> → <Cmd sid='common.account' product='2' />でカスタム管理者を追加できます。
+
+以下は、ユーザーと勤怠メニューのみを編集できるカスタム管理者を作成するシナリオ例です。
+
+1. <Cmd sid='setting.setting' product='2' /> → <Cmd sid='common.account' product='2' />をクリックします。
+
+   <Image src='/img/how-to/2xtraining_custom_admin_002.png' width='500' alone />
+
+2. <Cmd sid='setting.account.addCustomOperator' product='2' />をクリックします。
+
+   <Image src='/img/how-to/2xtraining_custom_admin_003.png' width='600' alone />
+
+3. カスタム権限の名前を入力してください。
+
+4. 操作権限で、<Cmd sid='common.user' product='2' />と<Cmd sid='common.permission.module.time_attendance' product='2' />の<Cmd sid='button.edit' product='2' />をクリックしてください。
+
+5. <Cmd sid='button.addplus' product='2' />をクリックして、このカスタム権限を使用するユーザーを選択してください。
+
+   <Image src='/img/how-to/2xtraining_custom_admin_004.png' width='1000' alone />
+
+6. これで、<Cmd sid='common.gnb.user' product='2' /> タブで該当ユーザーを確認すると、ユーザーにカスタム **オペレーターレベル** が割り当てられていることがわかります。ユーザーの<Cmd sid='common.loginId' product='2' />と<Cmd sid='common.password' product='2' />を作成してください。<Cmd sid='button.apply' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/2xtraining_custom_admin_005.png' width='1000' alone />
+
+7. ログアウトしてから、新しいカスタム管理者ユーザーでログインしてください。
+
+8. この管理者は、<Cmd sid='common.gnb.user' product='2' />メニューと<Cmd sid='common.permission.module.time_attendance' product='2' />メニューに対してのみ、すべてのアクセス権限を持っていることを確認できます。
+
+   <Image src='/img/how-to/2xtraining_custom_admin_006.png' width='500' alone />
+
+## BioStar 2.3 以前のバージョン
+
+BioStar 2.3 がリリースされる前は、ユーザーのオペレーターレベルは4種類しかありませんでした。各レベルの機能は、以下のとおり役割に応じて制限されていました:
+
+* <Cmd sid='setting.account.administrator' product='2' />: すべての作業に対するフル権限。
+
+* <Cmd sid='setting.account.userOperator' product='2' />: ユーザー編集に対するフル権限のみ。
+
+* <Cmd sid='setting.account.monitoringOperator' product='2' />: モニタリングページに対するフル権限のみ。
+
+* **モバイルユーザー**: すべてのメニューを表示する権限のみ。
+
+<Image src='/img/how-to/2xtraining_custom_admin_001.png' width='700' alone />

@@ -7,12 +7,14 @@ import glossary_ko from '@site/i18n/ko/glossary.json';
 import glossary_en from '@site/i18n/en/glossary.json';
 import glossary_es from '@site/i18n/es/glossary.json';
 import glossary_ja from '@site/i18n/ja/glossary.json';
+import glossary_fr from '@site/i18n/fr/glossary.json';
 
 const glossaryMap = {
   ko: glossary_ko,
   en: glossary_en,
   es: glossary_es,
   ja: glossary_ja,
+  fr: glossary_fr,
 };
 
 export function Glossary({ termid }) {

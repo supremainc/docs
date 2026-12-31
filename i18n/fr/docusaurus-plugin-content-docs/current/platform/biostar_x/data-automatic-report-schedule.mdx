@@ -1,0 +1,90 @@
+---
+id: data-automatic-report-schedule
+title: Configurer une planification de génération automatique
+description: Définissez une planification pour générer automatiquement des rapports personnalisés créés avec la période DYNAMIC.
+keywords:
+  - Rapport automatique
+  - Planning
+---
+
+Vous pouvez définir une planification pour générer automatiquement le <Cmd sid='reportApp.customReport' product='2' /> que vous avez créé avec la période DYNAMIC.
+
+## Ajouter une planification de génération automatique
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.data' />, ou sélectionnez <Cmd sid='shell.header.data' /> dans la liste de raccourcis située en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='reportApp.mainMenu.schedule' product='2' />.
+
+3. Cliquez sur <Cmd sid='reportApp.addSchedule' product='2' /> en haut à droite de l’écran.
+
+   <Image src='/img/biostarx-data-auto-schedule-main.png' />
+
+4. Lorsque l’écran <Cmd sid='data.schedule.newSchedulePageTitle' /> s’affiche, renseignez chaque champ.
+
+### Paramètres d’information
+
+Définissez les informations de base de la planification de génération automatique.
+
+<Image src='/img/biostarx-data-information.png' className='none' />
+
+* <Cmd sid='reportApp.scheduleName' product='2' / >: Saisissez le nom de la planification.
+
+### Paramètres des rapports et des planifications
+
+Définissez une planification de génération automatique pour chaque rapport.
+
+<Image src='/img/biostarx-data-report-schedule.png' className='none' />
+
+* <Cmd sid='reportApp.report' product='2' / >: Sélectionnez le rapport personnalisé à générer automatiquement. Seuls les rapports personnalisés définis sur la période DYNAMIC s’affichent.
+
+* <Cmd sid='reportApp.frequency' product='2' / >: Définissez la fréquence de génération automatique des rapports.
+
+* <Cmd sid='reportApp.generateTime' product='2' / >: Définissez l’heure de génération automatique des rapports.
+
+:::info
+
+Pour plus d’informations sur la création de rapports personnalisés, consultez <DocLink docId='platform/biostar_x/data-generate-reports#custom-report' />.
+
+:::
+
+### Paramètres du format de rapport
+
+Définissez le format de chaque rapport.
+
+<Image src='/img/biostarx-data-report-format.png' className='none' />
+
+* <Cmd sid='reportApp.outputType' product='2' />: Définissez le mode de génération automatique des rapports.
+
+* <Cmd sid='reportApp.reportTitle' product='2' />: Pour afficher le nom du rapport en tant que titre sur chaque page, sélectionnez <Cmd sid='reportApp.showTitle' product='2' />.
+
+* <Cmd sid='reportApp.header' product='2' /> : Si <Cmd sid='reportApp.showHeader' product='2' /> est sélectionné, l’en-tête s’affiche lors de la génération du rapport. Pour afficher l’en-tête sur chaque page, sélectionnez <Cmd sid='reportApp.onEveryPage' product='2' />.
+
+    :::info
+
+    L’en-tête généré peut varier selon le rapport.
+
+    :::
+
+* <Cmd sid='reportApp.footer' product='2' /> : Définissez si les numéros de page doivent être affichés.
+
+* <Cmd sid='reportApp.fileFormat' product='2' />: Définissez le format de fichier pour l’exportation des rapports.
+
+3. Pour enregistrer les paramètres, cliquez sur <Cmd sid="reportApp.apply" product='2' />.
+
+:::info
+
+Lorsque vous avez terminé tous les réglages, définissez le chemin d’enregistrement du rapport. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/data-settings' />.
+
+:::
+
+## Supprimer une planification de génération automatique
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.data' />, ou sélectionnez <Cmd sid='shell.header.data' /> dans la liste de raccourcis située en haut à gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='reportApp.mainMenu.schedule' product='2' />.
+
+3. Cochez la case de la planification à supprimer dans la liste des planifications automatiques.
+
+   <Image src='/img/biostarx-data-auto-schedule-remove-item.png' />
+
+4. Cliquez sur <Cmd sid='common.button.delete' /> dans le coin supérieur droit de l’écran.

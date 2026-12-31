@@ -4,7 +4,15 @@
   "private": true,
   "resolutions": {
     "postcss": "8.5.23",
-    "caniuse-lite": "1.0.30001810"
+    "caniuse-lite": "1.0.30001810",
+    "@swc/html": "1.15.47",
+    "mermaid": "11.17.2",
+    "tinypool": "^2.1.2",
+    "websocket-driver": "^0.8.3",
+    "serialize-javascript": "^7.0.5",
+    "lodash": "^4.18.1",
+    "**/openapi-to-postmanv2/js-yaml": "^4.3.2",
+    "**/ip-address": "^10.3.1"
   },
   "scripts": {
     "docusaurus": "docusaurus",
@@ -23,9 +31,7 @@
     "translate": "tsx src/plugins/translate/index.ts",
     "translate:file": "tsx src/plugins/translate/index.ts --file",
     "mdx-to-html": "node genpdf/index.mjs",
-    "build:postman": "node generate-postman-collection.js",
     "build:postman:vionyx": "node generate-vionyx-postman-collection.js",
-    "addcodesample": "node utils/addCodeSamples.js",
     "prepare": "husky"
   },
   "dependencies": {
@@ -52,7 +58,7 @@
     "docusaurus-plugin-image-zoom": "^3.0.1",
     "mime-types": "^3.0.2",
     "prism-react-renderer": "^2.4.1",
-    "proxy-agent": "^6.5.0",
+    "proxy-agent": "^8.0.4",
     "react": "^19.0.0",
     "react-device-detect": "^2.2.3",
     "react-dom": "^19.0.0",
@@ -82,7 +88,6 @@
     "fs-extra": "^11.2.0",
     "glob": "10",
     "gray-matter": "^4.0.3",
-    "hanspell": "^0.9.7",
     "husky": "^9.1.7",
     "image-size": "^2.0.2",
     "jiti": "^2.2.1",
@@ -92,8 +97,7 @@
     "md5": "^2.3.0",
     "node-fetch": "^3.3.2",
     "openai": "^4.67.1",
-    "openapi-snippet": "^0.14.0",
-    "openapi-to-postmanv2": "^6.1.0",
+    "openapi-to-postmanv2": "^6.5.0",
     "prop-types": "^15.8.1",
     "properties-to-json": "^0.2.1",
     "rehype-mdx-elements": "^1.0.0",

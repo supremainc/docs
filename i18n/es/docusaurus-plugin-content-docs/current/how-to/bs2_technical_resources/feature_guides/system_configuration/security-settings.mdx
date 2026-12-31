@@ -1,0 +1,57 @@
+# Configuración de seguridad mejorada
+
+A partir de la versión 2.7.11 de BioStar 2, SUPREMA ha mejorado las funciones relacionadas con la seguridad.
+
+**Las funciones mejoradas son las siguientes**
+
+1. Se agregó lógica para verificar las extensiones de archivo y limitar la carga de archivos maliciosos.
+
+2. Se mejoró para permitir seleccionar si se autoriza el acceso simultáneo con la misma cuenta.
+
+3. Se limitó la conexión para que solo se permita cuando la información de IP de la cuenta y la información de IP de la PC que accede coincidan, al agregar un campo de dirección IP a la información del usuario.
+
+## Se agregó lógica para verificar las extensiones de archivo y limitar la carga de archivos maliciosos
+
+Los usuarios deben verificar las extensiones de archivo y sus tipos antes de cargar archivos para editar o modificar datos en el servidor de BioStar 2 y para la configuración de visualización del dispositivo.
+
+Consulte la siguiente tabla para ver los tipos de extensiones de archivo permitidos en BioStar 2.
+
+<Image src='/img/how-to/v11_7.png' width='700' alone />
+
+## Los usuarios pueden seleccionar si se permite el acceso simultáneo con la misma cuenta
+
+A partir de la versión 2.7.11 de BioStar 2, el usuario puede activar o desactivar la conexión simultánea con una cuenta de inicio de sesión de BioStar 2. La configuración predeterminada es <Cmd sid='common.active' product='2' />, y el usuario puede abrir varias sesiones de BioStar 2 con una sola cuenta.
+
+Sin embargo, si un usuario establece esta función en <Cmd sid='common.inactive' product='2' />, ya no podrá abrir varias sesiones de BioStar 2 en una o varias PC con una sola cuenta de usuario.
+
+<Image src='/img/how-to/v11_8.png' width='900' alone />
+
+Cuando esta función se configura como inactiva, se cerrará automáticamente la sesión del usuario en la sesión de BioStar 2 iniciada originalmente cuando intente iniciar sesión en una nueva sesión de BioStar 2.
+
+Además, al hacer clic en cualquier parte de la sesión de inicio de sesión original (anterior) de BioStar 2, aparecerá el mensaje emergente de advertencia 'Login Required' y se cerrará automáticamente la sesión del usuario en la sesión original (anterior).
+
+<Image src='/img/how-to/new_old_login_session_info.jpg' width='400' alone />
+
+## Acceso limitado: el acceso se concede solo cuando la información de IP de la cuenta y la información de IP de la PC que accede coinciden al iniciar sesión, al agregar un campo de dirección IP a la información del usuario
+
+A partir de la versión 2.7.11 de BioStar 2, se mejoró la configuración para limitar la IP de la PC del usuario.
+
+* <Cmd sid='common.user' product='2' /> → (Página del usuario seleccionado) → sección de información, se admite la configuración de <Cmd sid='predefinedReport.column.userIp' product='2' />.
+
+* A diferencia de Name y Period, User IP no es un campo obligatorio. El usuario puede registrar a un nuevo usuario sin la información de <Cmd sid='predefinedReport.column.userIp' product='2' />.
+
+* Cuando se configura <Cmd sid='predefinedReport.column.userIp' product='2' /> para el usuario, ese usuario solo puede acceder a BioStar 2 usando la <Cmd sid='predefinedReport.column.userIp' product='2' /> registrada específicamente.
+
+<Image src='/img/how-to/v11_10.png' width='1000' alone />
+
+:::caution
+
+* El formato de IP de usuario debe ser **XXX.XXX.XXX.XXX** y el número debe ser 0\~255.
+
+  <Image src='/img/how-to/v11_11.png' width='600' alone />
+
+* Solo se puede registrar/configurar una dirección IP de usuario por cada usuario.
+
+  <Image src='/img/how-to/v11_12.png' width='700' alone />
+
+:::

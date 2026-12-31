@@ -1,0 +1,41 @@
+# Extracción de imágenes mejorada para credenciales de Visual Face
+
+* **Versión afectada**: BioStar 2.9.0 o superior
+
+Este artículo le guía sobre la extracción de imágenes mejorada para las credenciales de Visual Face en BioStar 2 y la comparación de algoritmos.
+
+Suprema ha aplicado algoritmos mejorados a FaceStation F2 v2.x.x y BioStation 3 para que los clientes puedan experimentar un mejor rendimiento de Visual Face. Al mismo tiempo, en el servidor de BioStar 2, se ha mejorado el método de extracción de imágenes para las credenciales de Visual Face en v2.9.0 para mayor comodidad de los clientes.
+
+## Extracción de imágenes mejorada para credenciales de Visual Face en BioStar 2
+
+### BioStar 2 v2.9.0 o posterior: NUEVO
+
+1. La foto del usuario para la credencial de Visual Face se carga en BioStar 2.
+
+2. Según el algoritmo de BioStar 2, se extrae la parte del rostro que se utilizará como credencial de Visual Face y la foto original se recorta usando la Warped Image.
+
+3. Compruebe si los dispositivos pueden extraer la plantilla de Visual Face de la Warped Image recortada en BioStar 2.
+
+<Image src='/img/how-to/2.9.0_l1-1.png' className='none' width='1000' alone />
+
+### BioStar 2 v2.8.6 - v2.8.17: Anterior
+
+1. La foto del usuario para la credencial de Visual Face se carga en BioStar 2.
+
+2. Según el algoritmo de BioStar 2, se extrae la parte del rostro que se utilizará como credencial de Visual Face y la foto original se recorta usando la Warped Image.
+
+3. Transfiera la Warped Image al dispositivo FaceStation F2.
+
+4. Compruebe si se puede extraer la plantilla de Visual Face de la Warped Image recibida por el dispositivo FaceStation F2.
+
+   * Por este motivo, en el pasado, las fotos originales para Visual Face podían registrarse en BioStar 2, pero no podían transferirse al dispositivo.
+
+<Image src='/img/how-to/2.9.0_l1-2.png' className='none' width='1000' alone />
+
+## Tabla comparativa de algoritmos de Visual Face
+
+<Image src='/img/how-to/2.9.0_l1-3.png' width='600' alone />
+
+* Los "TEMPLATES" del algoritmo anterior (FaceStation F2 v1.x.x) y del nuevo algoritmo (BioStar 2.9.0 o superior, FaceStation F2 v2.x.x, BioStation 3) NO son compatibles entre sí.
+
+* Los "WARPED IMAGES" de BioStar 2.9.0 o superior, FaceStation F2 y BioStation 3 son compatibles.

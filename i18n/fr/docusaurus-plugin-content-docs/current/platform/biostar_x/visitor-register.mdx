@@ -1,0 +1,105 @@
+---
+id: visitor-register
+title: Demander une visite
+description: Découvrez comment les visiteurs demandent l’accès à l’aide du PC de demande de visite.
+keywords:
+  - Demande de visite
+---
+
+Découvrez comment les visiteurs externes qui ne sont pas des utilisateurs internes demandent l’accès à l’aide du PC de demande de visite.
+
+:::info
+
+* Configurez le PC de demande de visite séparément et configurez d’abord les paramètres des visiteurs. Pour plus d’informations sur les paramètres des visiteurs, consultez <DocLink docId='platform/biostar_x/settings-visitor' />.
+
+* Si le PC de demande de visite ne dispose pas d’une icône de raccourci vers la page de demande de visite, consultez <DocLink docId='platform/biostar_x/settings-visitor#settings-visitor-pc-link' /> et créez une icône de raccourci.
+
+:::
+
+## Nouvelle demande de visite
+
+Découvrez comment les visiteurs qui viennent pour la première fois demandent l’accès sur le PC de demande de visite.
+
+1. Ouvrez la page de demande de visite sur le PC de demande de visite. L’URL de la page de demande de visite est au format `https://{biostar_x_server_ip}/#/register-welcome`.
+
+   <Image src='/img/biostarx-visitor-register-welcome.png' />
+
+2. Cliquez sur <Cmd sid='visitor.welcome.first.time' product='2' /> au centre de l’écran.
+
+3. Après avoir accepté les conditions d’utilisation et la politique de confidentialité pour l’accès au site, cliquez sur <Cmd sid='button.nextPage' product='2' /> dans l’angle inférieur droit de l’écran.
+
+4. Saisissez les informations requises pour la demande de visite.
+
+   <Image src='/img/biostarx-visitor-register-info.png' />
+
+   * <Cmd sid='common.visitor' product='2' /> : Saisissez le nom et le numéro de téléphone du visiteur.
+
+   * <Cmd sid='visitor.host' product='2' /> : Saisissez le nom et le numéro de téléphone de l’hôte.
+
+   * <Cmd sid='visitor.accessInfo' product='2' /> : Définissez la zone d’accès et la période de visite.
+
+5. Après avoir saisi les informations, cliquez sur <Cmd sid='button.nextPage' product='2' /> dans l’angle inférieur droit de l’écran.
+
+6. Définissez l’identifiant d’accès.
+
+   <Image src='/img/biostarx-visitor-register-access-credential.png' />
+
+   * <Cmd sid='common.fingerPrint' product='2' /> : Pour utiliser l’authentification par empreinte digitale, cliquez sur <Cmd sid='button.addFingerprint' product='2' /> puis enregistrez votre empreinte digitale.
+
+   * <Cmd sid='common.card' product='2' /> : Pour utiliser l’authentification par carte, définissez l’option sur <Cmd sid='visitor.request' product='2' /> puis obtenez une carte auprès de l’administrateur.
+
+7. Après avoir terminé la configuration, cliquez sur <Cmd sid='button.nextPage' product='2' /> dans l’angle inférieur droit de l’écran.
+
+8. Après avoir confirmé toutes les informations fournies, cliquez sur <Cmd sid='button.register' product='2' /> dans l’angle inférieur droit de l’écran.
+
+   <Image src='/img/biostarx-visitor-register-complete.png' />
+
+:::info
+
+* Pour plus d’informations sur la création de conditions d’utilisation et d’une politique de confidentialité pour l’accès des visiteurs, consultez <DocLink docId='platform/biostar_x/settings-visitor#settings-visitor-terms' />.
+
+* Le nom peut comporter jusqu’à 48 caractères.
+
+* Pour plus d’informations sur l’ajout de champs personnalisés aux informations des visiteurs, consultez <DocLink docId='platform/biostar_x/settings-visitor#settings-visitor-custom-field' />.
+
+* Vous ne pouvez sélectionner que les groupes d’accès du site affectés au PC de demande de visite. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-visitor#settings-visitor-site' />.
+
+* Pour plus d’informations sur les groupes d’accès, consultez <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />.
+
+* Pour revenir à l’étape précédente et modifier les informations de visite, cliquez sur <Cmd sid='button.previousPage' product='2' />.
+
+* Pour numériser une empreinte digitale, un périphérique d’enrôlement d’empreintes digitales doit être connecté au PC de demande de visite.
+
+:::
+
+## Demander une visite avec des informations existantes
+
+Si une empreinte digitale est enrôlée sur le site, vous pouvez rechercher l’empreinte digitale et demander une visite à l’aide des informations de visite existantes.
+
+1. Ouvrez la page de demande de visite sur le PC de demande de visite. L’URL de la page de demande de visite est au format `https://{biostar_x_server_ip}/#/register-welcome`.
+
+   <Image src='/img/biostarx-visitor-register-welcome.png' />
+
+2. Cliquez sur <Cmd sid='visitor.welcome.search' product='2' /> sous l’icône d’empreinte digitale au centre de l’écran.
+
+3. Faites scanner votre empreinte digitale sur le lecteur d’empreintes digitales. Le système recherche un utilisateur enregistré à l’aide de l’empreinte digitale numérisée.
+
+4. Si l’empreinte digitale correspond à un visiteur qui a déjà enrôlé une empreinte digitale, un message de confirmation s’affiche.
+
+   <Image src='/img/biostarx-visitor-register-confirm-message.png' />
+
+5. Si le visiteur trouvé est le bon, cliquez sur <Cmd sid='button.yes' product='2' />.
+
+6. Après avoir accepté les conditions d’utilisation et la politique de confidentialité pour l’accès au site, cliquez sur <Cmd sid='button.nextPage' product='2' /> dans l’angle inférieur droit de l’écran.
+
+7. Vérifiez les informations de visite définies lors de votre visite précédente. Pour modifier les informations existantes, modifiez chaque élément puis cliquez sur <Cmd sid='button.nextPage' product='2' /> dans l’angle inférieur droit de l’écran.
+
+   <Image src='/img/biostarx-visitor-register-saved-info.png' />
+
+8. Vérifiez l’identifiant d’accès défini lors de votre visite précédente. Pour modifier l’identifiant d’accès existant, modifiez les champs à changer, puis cliquez sur <Cmd sid='button.nextPage' product='2' /> dans l’angle inférieur droit de l’écran.
+
+   <Image src='/img/biostarx-visitor-register-saved-access-credential.png' />
+
+9. Après avoir confirmé toutes les informations fournies, cliquez sur <Cmd sid='button.register' product='2' /> dans l’angle inférieur droit de l’écran.
+
+   <Image src='/img/biostarx-visitor-register-complete.png' />

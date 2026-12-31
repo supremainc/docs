@@ -1,0 +1,16 @@
+---
+id: ug-device-hub-ui-not-available
+title: UI Device Hub indisponible
+description: Décrit les points à vérifier lorsque l’UI Device Hub ne s’ouvre pas dans C-CURE.
+keywords:
+  - Dépannage
+  - UI Device Hub
+---
+
+Si le client de bureau Device Hub n’est pas en cours d’exécution ou si Admin ne peut pas atteindre l’hôte/le port de l’UI configuré, l’ouverture de Devices, Settings ou de l’onglet Device Hub de Personnel affiche un avertissement au lieu de l’UI.
+
+<Image src='/img/integration/ccure/connector/device-hub-ui-unavailable.png' width={800} alone />
+
+_Figure 16 - Échec de l’ouverture de l’UI Device Hub (impossible de se connecter au serveur distant)_
+
+Vérifiez que le client de bureau Device Hub est en cours d’exécution, puis vérifiez l’hôte/le port du client de bureau (ainsi que TLS/certificat, si utilisés) dans l’installateur du connecteur ou la configuration du plugin. Une fois l’UI à nouveau accessible, utilisez **Open Devices** / **Open Settings** ou **Refresh** pour recharger l’onglet.

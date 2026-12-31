@@ -1,0 +1,41 @@
+# Admite la migración de Visual Face
+
+* **Versión afectada**: BioStar 2.9.0 o superior
+
+Para mejorar la usabilidad para los clientes, se han actualizado los criterios del algoritmo para extraer plantillas de Visual Face a partir de fotos, a la vez que se mejora el rendimiento de Visual Face. En consecuencia, incluso con credenciales de Visual Face que no tuvieron problemas de registro y se usaron en BioStar 2 v2.8.6 - v2.8.17 y FaceStation F2 v1.x.x, es posible que no estén disponibles en la versión más reciente de BioStar 2, v2.9.0 o superior, FaceStation F2 v2.x.x y BioStation 3.
+
+En Suprema, la migración de Visual Face en BioStar 2.9.0 notifica qué foto de usuario debe reemplazarse para que los clientes que han estado usando Visual Face desde FaceStation F2 v1.x.x no experimenten inconvenientes incluso después de actualizar o agregar nuevos dispositivos.
+
+Para comprender las mejoras de extracción de Visual Face, consulte el siguiente artículo: [Mejoras en la extracción de imágenes para credenciales de Visual Face](visual-face-image-extraction)
+
+:::info
+
+* El usuario debe ejecutar esta función manualmente.
+
+* Actualizar BioStar 2 a la versión v2.9.0 o superior NO verifica automáticamente la compatibilidad de Visual Face.
+
+:::
+
+## Cómo usar la migración de Visual Face
+
+1. Vaya a **BioStar 2** → <Cmd sid='common.user' product='2' />.
+
+2. Haga clic en <IcMoreW /> en la parte superior derecha y luego seleccione **Visual Face Migration**.
+
+   <Image src='/img/how-to/2.9.0_l2-1.png' width='1000' alone />
+
+3. Haga clic en <Cmd sid='button.continue' product='2' /> después de leer el mensaje emergente de advertencia; el proceso de migración de Visual Face continuará.
+
+   :::info
+
+   Tenga en cuenta que el proceso de migración tardará un tiempo y, según la cantidad de credenciales de Visual Face que tenga, el tiempo empleado variará.
+
+   :::
+
+   <Image src='/img/how-to/2.9.0_l2-2.png' width='400' alone />
+
+4. Cuando finalice la migración de Visual Face, aparecerá una ventana emergente con los resultados. Puede verificar el número total de credenciales de Visual Face registradas en BioStar 2, la cantidad de migraciones exitosas y la cantidad de migraciones fallidas.
+
+   <Image src='/img/how-to/2.9.0_l2-3.png' width='500' alone />
+
+5. Si se produce un error durante la migración, se proporcionará la lista de usuarios cuya migración falló como un archivo CSV. Puede eliminar de una sola vez las credenciales de Visual Face cuya migración falló al hacer clic en <Cmd sid='button.delete' product='2' />.

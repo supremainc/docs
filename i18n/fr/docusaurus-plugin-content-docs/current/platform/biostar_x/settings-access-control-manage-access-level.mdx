@@ -1,0 +1,79 @@
+---
+id: settings-access-control-manage-access-level
+title: Gérer les niveaux d'accès
+description: Définissez les horaires pendant lesquels les utilisateurs peuvent accéder aux portes et enregistrez-les sous forme de niveaux d'accès.
+keywords:
+  - Niveau d'accès
+---
+
+Un niveau d'accès définit les horaires pendant lesquels un utilisateur peut accéder à une porte et autorise l'accès à la porte pendant ces horaires. Les niveaux d'accès sont un élément clé pour configurer des groupes d'accès.
+
+## Avant de commencer {/* #beforeStart */}
+
+* Configurez les portes avant d'enregistrer des niveaux d'accès. Pour plus d’informations sur l’enregistrement des portes, consultez <DocLink docId='platform/biostar_x/settings-door-add' />.
+
+* Les paramètres d’horaire vous permettent de prédéfinir les horaires à appliquer aux niveaux d'accès. Pour plus d’informations sur les paramètres d’horaire, voir <DocLink docId='platform/biostar_x/settings-schedule' />.
+
+## Enregistrer un niveau d'accès {/* #addAccessLevel */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.accessControl.root' /> dans la barre latérale gauche.
+
+3. Cliquez sur <Cmd sid='button.func.addAccessLevel' product='2' />.
+
+   <Image src='/img/biostarx-settings-access-level.png' />
+
+4. Dans l'écran <Cmd sid='accessGroup.addNewAccessLevel' product='2' />, saisissez <Cmd sid='common.name' product='2' /> et <Cmd sid='common.description' product='2' />.
+
+   <Image src='/img/biostarx-settings-add-access-level.png' />
+
+5. Dans le champ <Cmd sid='common.door' product='2' />, sélectionnez la porte à associer au niveau d'accès.
+
+6. Dans le champ <Cmd sid='common.schedule' product='2' />, sélectionnez l'horaire à associer au niveau d'accès.
+
+7. Pour enregistrer le niveau d'accès, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l'écran.
+
+:::info
+
+* Un groupe d'accès peut contenir jusqu'à 128 niveaux d'accès.
+
+* Dans les champs <Cmd sid='common.door' product='2' /> et <Cmd sid='common.schedule' product='2' />, cliquez sur <IcSearch /> pour rechercher des portes et des horaires.
+
+* Pour supprimer les entrées que vous avez ajoutées dans les champs <Cmd sid='common.door' product='2' /> et <Cmd sid='common.schedule' product='2' />, cliquez sur <IcTrash2 />.
+
+* Si la porte dont vous avez besoin n'est pas disponible, enregistrez une nouvelle porte. Pour plus d’informations sur l’enregistrement des portes, consultez <DocLink docId='platform/biostar_x/settings-door-add' />.
+
+* Si l’horaire dont vous avez besoin ne figure pas dans la liste, cliquez sur <Cmd sid='button.plusAddSchedule' product='2' /> pour l’ajouter. Pour plus d’informations sur les paramètres d’horaire, voir <DocLink docId='platform/biostar_x/settings-schedule' />.
+
+:::
+
+## Modifier un niveau d'accès {/* #editAccessLevel */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.accessControl.root' /> dans la barre latérale gauche.
+
+3. Cliquez sur <Cmd sid='access_control.tab.access_level' product='2' />.
+
+   <Image src='/img/biostarx-settings-access-level-tab.png' />
+
+4. Dans la liste des niveaux d'accès, cliquez sur le niveau d'accès à modifier.
+
+5. Modifiez les champs selon vos besoins.
+
+6. Une fois les modifications terminées, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l'écran.
+
+## Supprimer un niveau d'accès {/* #deleteAccessLevel */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.accessControl.root' /> dans la barre latérale gauche.
+
+3. Cliquez sur <Cmd sid='access_control.tab.access_level' product='2' />.
+
+4. Dans la liste des niveaux d'accès, cochez la case correspondant au niveau d'accès à supprimer.
+
+5. Cliquez sur <Cmd sid='button.deleteAccessLevel' product='2' /> dans l'angle supérieur droit de l'écran.
+
+<Image src='/img/biostarx-settings-delete-access-level.png' />

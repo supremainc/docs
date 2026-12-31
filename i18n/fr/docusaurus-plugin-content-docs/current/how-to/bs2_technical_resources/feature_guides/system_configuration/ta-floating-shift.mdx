@@ -1,0 +1,73 @@
+# Comment créer des paramètres de T&A pour des organisations avec un horaire flottant
+
+:::info
+
+* L’horaire flottant est pris en charge à partir de BioStar 2.7.0.
+
+* Une licence TA est requise.
+
+:::
+
+Un horaire flottant est un horaire dans lequel les affectations de l’employé changent de manière irrégulière chaque jour. BioStar attribue automatiquement chaque horaire et calcule le temps de travail avec un horaire flottant.
+
+<Image src='/img/how-to/floatingshift_01.png' width='600' alone />
+
+Dans cet exemple à l’écran, vous pouvez voir les horaires irréguliers de Kate et YJ qui changent chaque jour. Voyons comment appliquer ces horaires irréguliers dans BioStar Time Attendance.
+
+1. Veuillez créer un code de temps. Pour 3 horaires différents, vous pouvez utiliser un seul code de temps si le taux horaire est identique pour tous les horaires. Cependant, dans cet exemple, nous avons utilisé des codes de temps différents pour les distinguer visuellement.
+
+   <Image src='/img/how-to/floatingshift_07.png' width='1000' alone />
+
+2. Dans Time Attendance-Shift, cliquez sur Shift. Si vous sélectionnez le type flottant, vous pouvez ajouter jusqu’à 5 segments de temps.
+
+   :::info
+
+   Pour les options détaillées telles que l’arrondi, la déduction de repas, etc., veuillez vous reporter à l’article sur l’horaire fixe. [Comment créer des paramètres T&A pour des organisations avec un poste fixe](ta-fixed-shift) 
+
+   :::
+
+   <Image src='/img/how-to/floatingshift_02.png' width='1000' alone />
+
+   Dans cet exemple, nous ajouterons 3 segments de temps différents à cet horaire.
+
+   1. 00:00-08:00 (Plage horaire autorisée pour le pointage d’entrée 00:00-00:30)
+
+      <Image src='/img/how-to/floatingshift_03.png' width='1000' alone />
+
+   2. 08:00-17:00 (Plage horaire autorisée pour le pointage d’entrée 07:00-08:30)
+
+      <Image src='/img/how-to/floatingshift_04.png' width='1000' alone />
+
+   3. 17:00-23:59 (Plage horaire autorisée pour le pointage d’entrée 15:00-17:30)
+
+      <Image src='/img/how-to/floatingshift_05.png' width='1000' alone />
+
+   :::info
+
+   Les segments de temps peuvent se chevaucher tant que les plages horaires autorisées pour le pointage d’entrée ne se chevauchent pas.
+
+   :::
+
+   :::caution
+
+   * Les plages horaires autorisées pour le pointage d’entrée ne doivent pas se chevaucher.
+
+   * Pour le segment de temps qui inclut l’heure de début de journée, la plage horaire autorisée pour le pointage d’entrée ne peut pas commencer plus tôt que celle-ci.
+
+   :::
+
+3. Une fois la configuration de Shift terminée, revenez au menu principal Time Attendance et cliquez sur Schedule Template. Appliquez l’horaire flottant que vous avez créé à l’ensemble des jours.
+
+   <Image src='/img/how-to/floatingshift_06.png' width='1000' alone />
+
+4. Revenez au menu principal Time Attendance, accédez à l’onglet Schedules, puis cliquez sur <Cmd sid='button.addSchedule' product='2' />. Sélectionnez le modèle de planning, la période et l’utilisateur correspondant.
+
+   <Image src='/img/how-to/floatingshift_08.png' width='1000' alone />
+
+5. Accédez à **Time Attendance setting** et configurez les appareils T&A.
+
+   * BioStar 2 ne synchronisera que les journaux d'événements des appareils sélectionnés.
+
+   * Reportez-vous à [Comment configurer un appareil T&A](ta-device-settings) pour configurer les touches T&A de l'appareil.
+
+   <Image src='/img/how-to/how_to_create_t_a_settings_for_organizations_with_fixed_shift_7.png' width='1000' alone />

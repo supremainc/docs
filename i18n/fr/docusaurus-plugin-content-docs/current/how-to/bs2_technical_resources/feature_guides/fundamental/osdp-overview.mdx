@@ -1,0 +1,26 @@
+# Qu’est-ce que l’OSDP ?
+
+## OSDP (Open Supervised Device Protocol) ?
+
+Depuis des années, l’industrie du contrôle d’accès utilise l’interface Wiegand pour communiquer entre des lecteurs et des panneaux de contrôle de fabricants différents. Cependant, en raison de sa limite de taille maximale des données et de sa communication à sens unique, seuls des numéros de série de carte simples peuvent être utilisés, et il est nécessaire d’exécuter deux systèmes différents en même temps. Dans ce contexte, l’OSDP a été créé pour permettre à l’industrie des systèmes de contrôle d’accès d’utiliser le protocole standard RS485, capable de gérer des volumes de données plus importants grâce à une communication bidirectionnelle. En particulier, comme l’OSDP permet de transmettre des données biométriques, il est possible de connecter des appareils Suprema à des panneaux de contrôle 3rd party prenant en charge l’OSDP et la gestion des données biométriques, et de créer un système unique.
+
+| Categorie | Wiegand | OSDP |
+| --- | :-: | :-: |
+| Lecteur vers contrôleur | O | O |
+| Contrôleur vers lecteur | X | O |
+| Contrôle du bip sonore | X | O |
+| Contrôle des LED | X | O |
+| Taille maximale des données | Jusqu’à 32 octets | Jusqu’à 1024 octets |
+| Transfert de données biométriques | X | O |
+| Chiffrement des communications | X | O |
+| Câblage en chaîne | X | O |
+
+* La taille d’un modèle d’empreinte digitale est d’environ 384 octets
+
+## Comment l’OSDP gère-t-il l’empreinte digitale ?
+
+Via l’OSDP, il est possible de transmettre des modèles d’empreintes digitales d’un contrôleur 3rd party vers un appareil Suprema (uniquement les appareils compatibles BioStar 2). Normalement, un système 3rd party ne dispose pas de fonction de comparaison d’empreintes digitales dans le contrôleur, et il est possible de configurer l’utilisation d’une comparaison 1:1. Ainsi, si le contrôleur peut stocker et utiliser l’OSDP, il peut envoyer un modèle d’empreinte digitale pour un utilisateur spécifique, vérifié par la saisie d’une carte, et laisser un appareil Suprema effectuer une comparaison d’empreintes digitales 1:1 et transmettre le résultat de la comparaison au contrôleur.
+
+<Image src='/img/how-to/osdp4.png' width='600' className='none' alone />
+
+Comme la spécification OSDP a été mise à jour à plusieurs reprises et qu’elle peut être interprétée différemment selon chaque fabricant de systèmes, il est vivement recommandé de vérifier la compatibilité avec l’équipe TS de Suprema avant de déployer le système. (Suprema a adopté OSDP 2.1.5v.) De plus, il est nécessaire de configurer l’appareil en mode esclave afin d’envoyer les données de carte HID sans contrôle ni vérification, en bypass. Avec une carte MIFARE, il est nécessaire de configurer les paramètres Wiegand pour transmettre correctement les données de carte via le protocole OSDP sur RS485. En effet, les cartes HID contiennent leurs données de format de carte, tandis que les cartes MIFARE ne les stockent pas.

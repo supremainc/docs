@@ -1,0 +1,331 @@
+---
+id: installation
+title: Installation
+description: Guide d’installation pas à pas pour l’intégration Suprema avec Gallagher, couvrant les prérequis, Gallagher Command Centre, BioStar 2 et la configuration du middleware.
+keywords:
+  - Installation
+  - Prérequis
+  - BioStar 2
+---
+
+## Prérequis
+
+Les prérequis suivants sont nécessaires pour utiliser l’intégration Suprema avec Gallagher. Vérifiez les conditions de prise en charge avant d’installer l’intégration Suprema avec Gallagher.
+
+<Table className='table-fixed'>
+<Thead>
+<Row>
+
+<Th colspan='2'>Prérequis</Th>
+
+</Row>
+</Thead>
+<Tbody>
+<Row>
+
+<Td colspan='2'>Microsoft Windows 10(x64) ou version ultérieure</Td>
+
+</Row>
+
+<Row>
+
+<Td>Navigateurs web</Td>
+<Td>Nouveau Microsoft Edge</Td>
+
+</Row>
+
+<Row>
+
+<Td>Gallagher Command Centre</Td>
+<Td>Command Centre 8.80 ou version ultérieure</Td>
+
+</Row>
+<Row>
+
+<Td>Suprema BioStar 2</Td>
+<Td>
+
+- x64 bits
+
+- Version 2.9.5 ou ultérieure
+
+</Td>
+
+</Row>
+<Row>
+
+<Td>Logiciels</Td>
+<Td>
+
+- Node v16.17.0
+
+- Postgresql v14.5
+
+- pgAdmin 4 v6.16
+
+- Win64OpenSSL-3.0.5
+
+</Td>
+
+</Row>
+<Row>
+
+<Td>Exigences matérielles du système middleware</Td>
+<Td>
+
+- 16 Go de RAM
+
+- Windows 10 ou version ultérieure
+
+- 256 Go SSD/1 To HDD
+
+- Intel Iris Xe Graphics (recommandé)
+
+</Td>
+
+</Row>
+<Row>
+
+<Td>Appareils biométriques Suprema</Td>
+<Td>
+
+- BioStation 3
+
+- BioLite N2
+
+- FaceStation F2
+
+- BioEntry W2
+
+- XPass 2
+
+- X-Station 2
+
+- BioEntry W3
+
+</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+## Organigramme de configuration
+
+<Image src='/img/integration/gallagher/configuration-flowchart.svg' className='none' width={300} alone />
+
+## Connexion du câblage matériel
+
+### Pour une connexion Wiegand
+
+Appareil Suprema - **Reader 1** vers HBUS 4 In 2Out n Door Module Wiegand
+
+<div className='overflow-x table-fixed'>
+| Nom du fil (appareil Suprema) | Module de porte HBUS 4 In 2 Out<br/>Port Wiegand vers connecteur |
+| -- | -- |
+| Wiegand D0 Out (Green) | R1 Data 0 |
+| Wiegand D1 Out (White) | R1 Data 1 |
+| Wiegand Ground (Black) | GND |
+| TTL IN0 (Red/Purple) | R1 Out 2 |
+| TTL IN1 (Yellow/Brown) | R1 Out 1 |
+</div>
+
+<br/>
+
+Appareil Suprema - **Lecteur 2** vers le module de porte HBUS 4 In 2 Out Wiegand
+
+<div className='overflow-x table-fixed'>
+| Nom du fil (appareil Suprema) | Module de porte HBUS 4 In 2 Out<br/>Port Wiegand vers connecteur |
+| -- | -- |
+| Wiegand D0 Out (Green) | R2 Data 0 |
+| Wiegand D1 Out (White) | R2 Data 1 |
+| Wiegand Ground (Black) | GND |
+| TTL IN0 (Red/Purple) | R2 Out 2 |
+| TTL IN1 (Yellow/Brown) | R2 Out 1 |
+</div>
+
+<br/>
+
+Module de porte Wiegand HBUS 4 In 2 Out vers le contrôleur 6000 HBus
+
+<div className='overflow-x table-fixed'>
+| Contrôleur 6000 | Module de porte HBUS 4 In 2 Out<br/>Wiegand |
+| -- | -- |
+| H1 A | COM A |
+| H1 B | COM B |
+| Vout -ve | GND |
+| Vout +ve | Vin |
+</div>
+
+#### Schéma de connexion Wiegand
+
+<Magnify src='/img/integration/gallagher/wiegand-connection-diagram.png' width={700} zoomFactor={.3} mgWidth={500} mgHeight={500} alone />
+
+### Pour la connexion OSDP
+
+Appareil Suprema OSDP/RS485 **lecteur 1** vers contrôleur 6000
+
+<div className='overflow-x table-fixed'>
+| (Appareils Suprema/appareil OSDP)<br/>Nom du fil | Ports du contrôleur 6000 |
+| -- | -- |
+| Blue/Blue With White | RS485 1 A |
+| Yellow/Yellow With Black | RS485 1 B |
+| Black/White With Black | RS485 1 -ve |
+</div>
+
+<br/>
+
+Appareil Suprema OSDP/RS485 **lecteur 2** vers contrôleur 6000
+
+<div className='overflow-x table-fixed'>
+| (Appareils Suprema/appareil OSDP)<br/>Nom du fil | Ports du contrôleur 6000 |
+| -- | -- |
+| Blue/Blue With White | RS485 2 A |
+| Yellow/Yellow With Black | RS485 2 B |
+| Black/White With Black | RS485 2 -ve |
+</div>
+
+#### Schéma de connexion OSDP
+
+<Magnify src='/img/integration/gallagher/osdp-connection-diagram.png' width={800} zoomFactor={.3} mgWidth={500} mgHeight={500} alone />
+
+## Installer les logiciels prérequis
+
+### Installation du programme d’installation de Gallagher Command Centre
+
+:::info
+
+- Veuillez ne modifier aucun nom ni mot de passe pendant l’installation et la configuration.
+
+- Pour mettre à niveau l’intégration Suprema avec la version Gallagher, [cliquez](troubleshooting) ici.
+
+- Plus précisément, vous pouvez vous référer à la **3C4643 Gallagher Command Centre vEL8.80 Release Note** pour les nouvelles installations.
+
+- La **3E0068 Upgrade Procedure** pour la mise à niveau. Pour plus d’informations, consultez le dossier Release Notes de votre répertoire ISO Command Centre.
+
+- Vous devez extraire `Suprema integration With Gallagher.zip` dans `C:\Program Files\`.
+
+:::
+
+1. Dans le dossier Gallagher Command Centre vEL.8.80 (ou version ultérieure) → Setup.exe, **cochez la case** et appuyez sur le bouton **Next**.
+
+   <Image src='/img/integration/gallagher/installation-gallagher1.png' width={500} alone />
+
+2. **Cliquez** sur le bouton "…" et localisez le fichier de licence fourni dans l’installation.
+
+   <Image src='/img/integration/gallagher/installation-gallagher2.png' width={500} alone />
+
+   <Image src='/img/integration/gallagher/installation-gallagher3.png' width={800} alone />
+
+3. Lorsque vous sélectionnez le bon fichier de licence, l’icône se transformera en coche, puis **appuyez** sur le bouton **Next**.
+
+   <Image src='/img/integration/gallagher/installation-gallagher4.png' width={500} alone />
+
+4. **Décochez** uniquement la case « subnet only » et appuyez sur le bouton **Next**.
+
+   <Image src='/img/integration/gallagher/installation-gallagher5.png' width={500} alone />
+
+5. **Sélectionnez** l’option Install new SQL et appuyez sur le bouton **Next**.
+
+   <Image src='/img/integration/gallagher/installation-gallagher6.png' width={500} alone />
+
+6. **Sélectionnez** l’option "do not install a database template".
+
+7. Sans modifier aucun paramètre, cliquez sur **Next** jusqu’à l’écran Recovery code.
+
+   :::info
+
+   Cliquez sur le bouton d’exportation, enregistrez le Recovery code et cochez la case.
+
+   :::
+
+   <Image src='/img/integration/gallagher/installation-gallagher7.png' width={500} alone />
+
+8. Sélectionnez **Yes** et l’installation démarrera.
+
+   <Image src='/img/integration/gallagher/installation-gallagher8.png' width={500} alone />
+
+9. Une fois l’installation terminée, cliquez sur le bouton **Finish**.
+
+   <Image src='/img/integration/gallagher/installation-gallagher9.png' width={500} alone />
+
+### Installation de BioStar 2
+
+1. Ouvrez **BioStar 2.exe**, choisissez la langue et acceptez le contrat, puis cliquez sur **Next**.
+
+   :::info
+
+   Téléchargez la dernière version de BioStar 2 - [Cliquez ici](https://www.supremainc.com/download-center/pages/login.asp).
+
+   :::
+
+   <Image src='/img/integration/gallagher/installation-biostar1.png' alone />
+
+2. Saisissez ici votre **Password** BioStar 2, puis cliquez sur le bouton **Next**.
+
+   <Image src='/img/integration/gallagher/installation-biostar2.png' alone />
+
+3. Sélectionnez l’installation **Express** et saisissez à nouveau le mot de passe BioStar 2.
+
+4. Sélectionnez l’emplacement et poursuivez.
+
+   <Image src='/img/integration/gallagher/installation-biostar3.png' alone />
+
+5. Cliquez sur le bouton **Next** jusqu’à atteindre l’écran Select the Components. Cochez les deux options et cliquez sur le bouton **Next**.
+
+   <Image src='/img/integration/gallagher/installation-biostar4.png' alone />
+
+6. Cliquez sur le bouton **Install** pour démarrer l’installation.
+
+   <Image src='/img/integration/gallagher/installation-biostar5.png' alone />
+
+7. **Décochez** l’option Install USB Device Agent, puis cliquez sur le bouton **Finish** : BioStar 2 est installé sur votre PC.
+
+   :::info
+
+   Si vous souhaitez utiliser le périphérique USB, vous devez **cocher** l’option Install USB Device Agent.
+
+   :::
+
+   <Image src='/img/integration/gallagher/installation-biostar6.png' alone />
+
+### Prérequis d’installation du middleware
+
+:::info
+
+- Avant d’extraire/d’exécuter `Suprema Integration with Gallagher2.0.zip`, veuillez désactiver l’antivirus.
+
+- Si vous effectuez une mise à niveau depuis une version antérieure, veuillez consulter la solution dans le guide de dépannage.
+
+:::
+
+1. Vous devez **exécuter** le fichier Suprema Integration with Gallagher 2.0 en tant qu’administrateur, dans le dossier Suprema Integration with Gallagher 2.0. Cela installera OpenSSL, PostgreSQL, PgAdmin4 et Node. JS. Cela configurera également les certificats requis pour notre intégration.
+
+   <Image src='/img/integration/gallagher/installation-middleware-prerequisite1.png' alone />
+
+2. Cliquez sur **Yes** s’il vous demande d’autoriser une application provenant d’un éditeur inconnu.
+
+3. Cliquez sur **OK**.
+
+   <Image src='/img/integration/gallagher/installation-middleware-prerequisite2.png' alone />
+
+4. Maintenant que vous êtes prêt à installer le logiciel, cliquez sur **Install**.
+
+   <Image src='/img/integration/gallagher/installation-middleware-prerequisite3.png' alone />
+
+5. L’installation des prérequis va démarrer, et le logiciel s’installera automatiquement.
+
+   <Image src='/img/integration/gallagher/installation-middleware-prerequisite4.png' width={500} alone />
+
+6. Cliquez sur **OK** dans la fenêtre contextuelle ci-dessous.
+
+   <Image src='/img/integration/gallagher/installation-middleware-prerequisite5.png' alone />
+
+7. Une fois l’installation des prérequis terminée, cliquez sur **Finish**.
+
+   :::info
+
+   Après l’installation du middleware, vous devez redémarrer le système une fois.
+
+   :::
+
+   <Image src='/img/integration/gallagher/installation-middleware-prerequisite6.png' alone />

@@ -1,0 +1,274 @@
+# 리포트
+
+## 출입 통제(AC) 리포트 생성 방법
+
+BioStar 2 버전 2.9.3부터 출입 통제(AC) 리포트를 생성할 수 있습니다.
+
+출입 통제(AC) 리포트는 BioStar 2 소프트웨어에 등록된 사용자 정보와 이벤트 로그를 포함해 BioStar 2 소프트웨어에 표시되는 현장 정보를 제공하며, 참고용 리포트를 생성합니다.
+
+<Cmd sid='reportApp.report' product='2' /> 메뉴는 메뉴 표시줄의 왼쪽 아래에 있습니다. <Cmd sid='reportApp.report' product='2' /> 메뉴는 <Cmd sid='reportApp.savedReports' product='2' /> → <Cmd sid='reportApp.user' product='2' /> → <Cmd sid='reportApp.event' product='2' />로 구성됩니다.
+
+<Image src='/img/how-to/generate_access_control_ac_report_1.png' width='1000' alone />
+
+* 저장된 리포트
+
+   * 매주 또는 매월 만들어야 하는 리포트가 있고 템플릿을 매번 새로 만들고 싶지 않다면 저장된 리포트 기능을 사용하세요.
+
+   * 저장된 리포트는 생성된 리포트 자체를 저장하지 않습니다. 템플릿 형식만 보관합니다. 예를 들어 장치별 사용자에 대한 월간, 주간 리포트를 만들려면 템플릿을 설정한 뒤 저장된 리포트 기능으로 다시 사용할 수 있습니다. 월요일에 리포트 템플릿을 설정했고 월요일에는 장치에 사용자가 50명뿐이었더라도, 목요일에 같은 템플릿을 사용하면 최신 정보가 표시됩니다. 월요일 이후 일부 사용자가 삭제되거나 추가되었다면 저장된 템플릿을 기준으로 최신 결과가 표시됩니다.
+
+* 사용자: 사용자 정보
+
+   * 특정 사용자나 사용자 그룹을 선택해 한눈에 볼 수 있는 리포트를 생성합니다.
+
+   * 열 설정에는 목록 번호, 사용자 ID, 사용자 이름, 이메일, 사용자 그룹, 출입 그룹, 상태, 기간, 오퍼레이터 레벨, 부서, 직책, 전화번호가 포함됩니다.
+
+* 사용자: 장치별 사용자
+
+   * 현장에 여러 대의 장치가 있고 장치마다 할당된 사용자가 다를 때 유용한 기능입니다.
+
+   * 장치마다 할당된 사용자를 확인할 수 있습니다.
+
+* 사용자: 사용자 상세 정보
+
+   * 특정 사용자나 사용자 그룹을 선택해 정보를 한 번에 확인합니다.
+
+   * 사용자 프로필 이미지를 포함할지 선택할 수 있습니다.
+
+   * 사용자 상세 정보에는 사용자 그룹, 직책, 부서, 이메일, 전화번호, 상태, 기간, 오퍼레이터 레벨, 로그인 ID, 사용자 IP, 출입 그룹이 포함됩니다.
+
+   * 사용자 상세 정보 리포트는 PDF 또는 CSV 파일 형식으로 내보내고 출력할 수 있습니다.
+
+* 사용자: 사용자 사진 갤러리
+
+   * 사용자나 사용자 그룹을 선택해 선택한 사용자와 사용자 그룹의 사진 모음을 만듭니다.
+
+* 사용자: 크리덴셜 미등록 사용자
+
+   * 특정 크리덴셜을 추가해야 하는 사용자를 찾으려면 카드, 지문, PIN, 얼굴 중에서 선택해 해당 크리덴셜이 없는 사용자를 확인할 수 있습니다. 크리덴셜은 여러 개를 함께 선택할 수 있습니다.
+
+* 사용자: 사용자별 개인 인증 모드
+
+   * 일반적으로 모든 사용자에게 <Cmd sid='user.authMode.privateMode' product='2' />가 설정되어 있지는 않으며, 이 리포트 메뉴에서 <Cmd sid='user.authMode.privateMode' product='2' />가 활성화된 사용자를 확인할 수 있습니다.
+
+* 사용자: 사용자별 크리덴셜 수
+
+   * 사용자의 크리덴셜 정보 전체에 대한 리포트가 필요할 때 이 기능을 사용하세요.
+
+   * 리포트에는 사용자의 PIN 데이터 보유 여부, 등록된 카드 수, 지문 수, 얼굴 수가 표시됩니다.
+
+* 사용자: 전체 카드
+
+   * BioStar 2에 있는 모든 사용자의 카드 정보를 보려면 이 메뉴를 사용하세요. 카드 유형 CSN, Wiegand, Secure Credential, Access on Card, CSN Mobile, Wiegand Mobile, QR, BioStar 2 QR 중에서 검색할 수 있습니다.
+
+   * 할당된 카드만 표시하거나 BioStar 2 소프트웨어 사용자의 모든 카드를 표시하도록 검색을 설정할 수 있습니다.
+
+* 사용자: 미할당 카드
+
+   * BioStar 2 소프트웨어에 등록되었지만 특정 사용자에게 할당되지 않은 카드입니다.
+
+* 사용자: 사용 정지된 카드
+
+   * BioStar 2의 사용 정지된 카드 목록입니다.
+
+* 사용자: 만료된 사용자
+
+   * BioStar 2 소프트웨어에서 사용자마다 특정 기간을 설정할 수 있으며, 사용자에게 설정한 기간이 만료되면 해당 사용자가 리포트의 이 항목에 표시됩니다.
+
+* 사용자: X일 이내 만료 예정 사용자
+
+   * 사용자마다 설정된 기간을 일일이 확인하기는 꽤 어렵습니다. 이 작업을 쉽게 할 수 있도록 X일 이내 만료 예정 사용자 기능을 사용하면 기간 설정을 변경해야 하는 사용자를 빠르게 확인할 수 있습니다.
+
+   * X일 값을 설정할 수 있습니다. X 값은 0보다 작거나 365보다 클 수 없습니다.
+
+* 사용자: 최근 X개월 간 장기 미출입 사용자 
+
+   * 장기 미출입 사용자는 장치 메뉴에서 BioStar 2 소프트웨어에 연결된 장치로 인증하지 않은 사용자를 말합니다. X개월 동안 출입 통제 장치에서 인증 기록이 없는 사용자가 장기 미출입 사용자가 됩니다.
+
+   * 최근 인증 기록이 없는 사용자를 확인하려면 이 기능을 사용해 최신 상태를 파악하세요. 
+
+   * X 값은 1보다 작거나 60보다 클 수 없습니다.
+
+* 사용자: 비활성 사용자
+
+   * 이 BioStar 2 소프트웨어에 대한 접근 권한이 있었지만 지금은 더 이상 없는 사용자를 추적할 수 있습니다. 
+
+* 이벤트: 커스텀 리포트
+
+   * 커스텀 리포트를 사용하면 선택한 이벤트를 기준으로 리포트를 사용자 지정할 수 있습니다. 예를 들어 구역 상태를 중요하게 보고 이에 집중한 리포트가 필요하다면 구역 분류로 이동해 APB, 스케줄 잠금/개방, 침입 경보, 인터락, 소집, 재실 인원 제한을 선택하면 됩니다.
+
+   * 커스텀 리포트에서 선택할 수 있는 이벤트는 다음과 같습니다.
+
+1. 출입
+
+   * 허용
+
+   * 거부
+
+   * 협박
+
+   * 출입문
+
+   * 엘리베이터
+
+1. 장치
+
+   * 사용자 동기화 성공
+
+   * 사용자 동기화 실패
+
+   * 상태
+
+   * 통신
+
+1. 알람
+
+   * 알람
+
+   * 알람 해제
+
+   * 입력
+
+   * 릴레이
+
+   * 탬퍼
+
+   * 동작
+
+1. 구역
+
+   * APB
+
+   * 스케줄 잠금/개방
+
+   * 침입 경보
+
+   * 인터락, 소집
+
+   * 재실 인원 제한
+
+1. 비디오
+
+   * 비디오
+
+:::caution
+
+각 리포트 페이지에는 <Cmd sid='reportApp.saveReport' product='2' /> → <Cmd sid='reportApp.export' product='2' /> → <Cmd sid='reportApp.print' product='2' /> → <Cmd sid='reportApp.columnSetting' product='2' />이 있습니다.
+
+:::
+
+<Image src='/img/how-to/generate_access_control_ac_report_2.png' width='1000' alone />
+
+* <Cmd sid='menu.columnSetting' product='2' />: 목록 번호, 사용자 ID, 사용자 이름, 이메일, 사용자 그룹, 출입 그룹, 상태, 기간, 오퍼레이터 레벨, 부서, 직책, 전화번호를 포함합니다.
+
+* <Cmd sid='reportApp.saveReport' product='2' />: 선택한 사용자나 사용자 그룹 템플릿을 열 설정 데이터와 함께 저장합니다.
+
+* <Cmd sid='reportApp.export' product='2' />: 리포트를 PDF 또는 CSV 형식으로 내보낼 수 있습니다.
+
+<Image src='/img/how-to/generate_access_control_ac_report_3.png' width='600' alone />
+
+<Cmd sid='reportApp.dynamic' product='2' /> 기간을 설정해 만든 커스텀 리포트를 자동으로 생성하도록 스케줄을 구성할 수 있습니다. <Cmd sid='reportApp.schedulePageTitle' product='2' />을 사용하려면 **BioStar 2 관리자 로그인**이 필요합니다.
+
+리포트를 자동으로 생성하려면 <Cmd sid='reportApp.dynamic' product='2' /> 유형의 리포트를 만들어 저장해야 합니다.
+
+### 유동 리포트 만들기
+
+1. <Cmd sid='common.gnb.report' product='2' /> → <Cmd sid='common.event' product='2' /> → <Cmd sid='reportApp.customReport' product='2' />로 이동하세요.
+
+   <Image src='/img/how-to/generate_access_control_ac_report_4.png' width='250' alone />
+
+1. 이벤트를 확인하고 선택하세요.
+
+   <Image src='/img/how-to/generate_access_control_ac_report_5.png' width='900' alone />
+
+1. <Cmd sid='reportApp.dynamic' product='2' />을 선택하고 기간을 지정하세요.
+
+   <Image src='/img/how-to/generate_access_control_ac_report_6.png' width='450' alone />
+
+1. 필터와 열을 알맞게 설정하세요.
+
+   <Image src='/img/how-to/generate_access_control_ac_report_7.png' width='800' alone />
+
+1. 리포트 내용을 확인한 뒤 <Cmd sid='reportApp.saveReport' product='2' />을 클릭해 필터를 적용한 유동 리포트를 저장하세요. 그래야 **자동 생성 스케줄**에서 리포트 정보를 불러올 수 있으며, **다음 단계로 진행하려면 이 작업이 필요합니다**.
+
+   <Image src='/img/how-to/generate_access_control_ac_report_8.png' width='1000' alone />
+
+1. 저장된 리포트에서 다음과 같이 저장한 리포트를 확인할 수 있습니다.
+
+   <Image src='/img/how-to/generate_access_control_ac_report_9.png' width='250' alone />
+
+1. 자동 생성되는 리포트의 제목을 바꾸려면 저장된 리포트의 이름을 변경하세요.
+
+   <Image src='/img/how-to/generate_access_control_ac_report_10.png' width='300' alone />
+
+### 파일 저장 위치와 BioStar 2 로그인 정보 설정
+
+1. <Cmd sid='common.permission.module.setting' product='2' />을 클릭하세요.
+
+1. 자동 생성 리포트 저장 경로를 직접 입력하세요.
+
+1. 관리자 로그인 ID와 비밀번호 항목에 BioStar 2 관리자 로그인 정보를 입력하세요.
+
+   :::info
+
+   입력하지 않으면 사용자 PC의 **Documents\BioStar 2**에 생성됩니다.
+
+   :::
+
+   <Image src='/img/how-to/generate_access_control_ac_report_11.png' width='1000' alone />
+
+### 자동 생성 스케줄과 형식 설정
+
+1. <Cmd sid='common.gnb.report' product='2' />의 상단 메뉴 표시줄에서 <Cmd sid='reportApp.mainMenu.schedule' product='2' />을 클릭하세요.
+
+1. <Cmd sid='button.addSchedule' product='2' />를 클릭해 자동 생성 리포트 설정을 입력하세요.
+
+   <Image src='/img/how-to/generate_access_control_ac_report_12.png' width='1000' alone />
+
+1. 1~6단계에서 저장한 커스텀 리포트를 선택하고 <Cmd sid='reportApp.frequency' product='2' /> → **매일(생성 시간 지정)**으로 설정하세요.
+
+   :::info
+
+   매주 또는 매월은 지원하지 않습니다.
+
+   :::
+
+   <Image src='/img/how-to/generate_access_control_ac_report_13.png' width='1000' alone />
+
+1. 목록을 확인하세요.
+
+   <Image src='/img/how-to/generate_access_control_ac_report_14.png' width='1000' alone />
+
+:::info
+
+BioStar 2 리포트의 설정 메뉴는 아래와 같이 주로 자동 생성 리포트 기능을 설정하는 데 사용합니다.
+
+<Image src='/img/how-to/generate_access_control_ac_report_15.png' width='1000' alone />
+
+메뉴 경로 **BioStar 2** → <Cmd sid='reportApp.report' product='2' /> → <Cmd sid='setting.setting' product='2' />에서 사용자 지정 자동 생성 리포트를 만들려면 <Cmd sid='reportApp.exportReportPath' product='2' />와 **BioStar 2 관리자 로그인**을 설정해야 하며, 사용자 지정 자동 생성 리포트를 사용하지 않을 계획이라면 이 정보를 입력하고 설정할 필요가 없습니다.
+
+<Image src='/img/how-to/2xtraining_custom_user_field_005.png' width='1000' alone />
+
+:::
+
+## 자주 묻는 질문
+
+<details className='faqs'>
+<summary>**리포트 기능에서 BioStar 2 사용자 정보의 사용자 정의 필드를 지원하나요?**</summary>
+
+아쉽지만 리포트에서는 사용자 정의 필드를 지원하지 않습니다.
+
+</details>
+
+<details className='faqs'>
+<summary>**리포트 기능에서 설정할 수 있는 최대 기간은 얼마인가요?**</summary>
+
+시작 일시부터 종료 일시까지 1년 기간으로 설정할 수 있습니다.
+
+</details>
+
+<details className='faqs'>
+<summary>**자동 생성 스케줄에서 정기 리포트 유형은 언제 지원되나요?**</summary>
+
+이에 대한 계획은 아직 없습니다. 자세한 내용은 슈프리마 영업팀이나 현지 대리점에 문의하세요.
+
+</details>

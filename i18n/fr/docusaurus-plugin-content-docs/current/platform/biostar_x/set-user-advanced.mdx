@@ -1,0 +1,40 @@
+---
+id: set-user-advanced
+title: Configurer les paramètres utilisateur avancés
+description: Découvrez comment définir un message qui s’affiche sur l’appareil lors de l’entrée de l’utilisateur et comment exclure l’utilisateur de la synchronisation de l’annuaire.
+keywords:
+  - Utilisateur
+  - Paramètres avancés
+---
+
+Vous pouvez définir un message qui s’affiche sur l’appareil lors de l’entrée de l’utilisateur, ou exclure l’utilisateur de la synchronisation de l’annuaire lors de l’intégration avec <Cmd sid='settings.activeDirectory.title' product='2' className='normal' />. Définissez ce paramètre lorsque vous ajoutez ou modifiez un utilisateur.
+
+Accédez à la page <Cmd sid='shell.header.launcher' /> → <Cmd sid='shell.header.user' />, puis configurez ces paramètres à l’aide des deux méthodes ci-dessous.
+
+import EnterUserPage from '../../common/_enter-user-page.mdx';
+
+<EnterUserPage />
+
+Définissez les champs suivants dans la section <Cmd sid='common.advanced' product='2' />.
+
+<Image src='/img/biostarx-user-advanced.png' />
+
+* <Cmd sid='common.privateMessage' product='2' />: Saisissez un message qui s’affiche sur l’appareil lors de l’entrée de l’utilisateur. Le message peut comporter jusqu’à 128 caractères.
+
+* <Cmd sid='user.adsync.exclude' product='2' />: Sélectionnez cette option pour exclure l’utilisateur de la synchronisation lors de l’intégration avec <Cmd sid='settings.activeDirectory.title' product='2' className='normal' />.
+
+:::info
+
+* L’option <Cmd sid='user.adsync.exclude' product='2' /> est disponible sous forme de module complémentaire avec une licence **Essential** ou supérieure. Pour plus d’informations sur les politiques de licence, consultez <DocLink docId='platform/biostar_x/licensing#features-add-ons' />.
+
+* Pour plus d’informations sur les paramètres d’intégration d’annuaire, consultez <DocLink docId='platform/biostar_x/settings-diretory-integration' />.
+
+:::
+
+<NextStep>
+<NextItem to='edit-user'>
+
+Découvrez comment modifier les informations utilisateur.
+
+</NextItem>
+</NextStep>

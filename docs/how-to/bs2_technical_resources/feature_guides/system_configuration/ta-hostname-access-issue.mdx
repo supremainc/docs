@@ -1,0 +1,31 @@
+# 문제 해결: v2.9.9부터 호스트 이름으로 근태 서버에 접속할 수 없음
+
+## 개요
+
+BioStar 2 v2.9.9부터 근태 모듈의 여러 보안 취약점이 개선되었으며, 특히 HTTP를 통한 외부 서비스 연동과 관련된 부분이 개선되었습니다.
+
+이러한 개선으로 인해 BioStar 2 서버의 IP 주소 대신 **호스트 이름**으로 BioStar 2 근태 서버에 접속하면 **403 Forbidden 오류**가 발생할 수 있습니다.
+
+자세한 내용과 해결 방법은 다음 내용을 참고하세요.
+
+## 문제 상황
+
+**호스트 이름**으로 BioStar 2 서버에 접속한 뒤 **BioStar 2 근태** 기능을 열면 아래 그림과 같이 **403 Forbidden 오류**가 발생합니다.
+
+* 예: Forbidden 오류 발생
+
+<Image src='/img/how-to/forb1.png' width='400' alone />
+
+## 해결 방법
+
+hostname:port(TA)로 근태 서비스에 접속할 수 있도록 다음 단계에 따라 server_url 파일에 호스트 이름을 허용 목록으로 올바르게 등록하세요.
+
+1. `C:\Program Files\BioStar 2(x64)`에 있는 **server_url** 파일을 여세요.
+
+1. BioStar 2 IP 주소 아래에 **hostname:TA_port** 줄을 추가하고 파일을 저장하세요.
+
+   예를 들어 사용하는 호스트 이름이 **ABC**고 근태 포트가 **3002**로 설정되어 있다면 **server_url** 파일에 **ABC:3002**를 입력하고 파일을 저장하세요.
+
+   <Image src='/img/how-to/forb2.png' width='300' alone />
+
+1. BioStar 2 Time Attendance 서비스를 **Restart**하세요. 그러면 호스트 이름으로 BioStar 2에 접속해도 BioStar 2 근태 기능이 정상적으로 동작합니다.

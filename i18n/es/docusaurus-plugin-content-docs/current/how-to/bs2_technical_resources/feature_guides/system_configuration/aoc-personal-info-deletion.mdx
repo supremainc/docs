@@ -1,0 +1,17 @@
+# Cómo eliminar la información personal al emitir Access on Card
+
+AoC (Access on Card) permite a los usuarios almacenar información biométrica e información de acceso en la tarjeta.
+
+Sin embargo, un punto crítico de la tarjeta inteligente AoC es que puede quedar información personal en el servidor.
+
+Para resolver este problema, a partir de BioStar 2 versión 2.6.0, se agregó una nueva opción que elimina automáticamente la información personal del servidor al emitir AoC para evitar este inconveniente.
+
+<Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' /> → **Activar: Eliminar datos personales y de credenciales al emitir un AoC**
+
+Cuando activa (habilita) la opción anterior, toda la información personal se eliminará automáticamente al emitir Access on Card.
+
+<Image src='/img/how-to/how_to_delete_personal_information_when_issuing_access_on_card_01.png' width='1000' alone />
+
+Ahora, a diferencia de las versiones anteriores de BioStar 2, los usuarios ya no necesitan eliminar manualmente la información personal en la base de datos para proyectos importantes.
+
+Se elimina la siguiente información personal: PIN, huella digital, rostro, correo electrónico, teléfono, fecha de nacimiento, género (la fecha de nacimiento y el género son datos solo en la base de datos).

@@ -1,0 +1,49 @@
+# Cómo configurar la salida Wiegand
+
+Con BioStar 2, los formatos Wiegand pueden predefinirse y asignarse a cada dispositivo con configuraciones sencillas. Los usuarios pueden evitar aplicar repetidamente el mismo formato a varios dispositivos, uno por uno.
+
+1. Vaya a <Cmd sid='setting.cardFormat' product='2' /> en la configuración de BioStar 2.
+
+   <Image src='/img/how-to/w1.png' width='900' alone />
+
+2. Seleccione una de las opciones de formato Wiegand predeterminadas o agregue un nuevo formato Wiegand haciendo clic en las filas de la tabla.
+
+   <Image src='/img/how-to/w2.png' width='1000' alone />
+
+3. El formato Wiegand se puede configurar asignando el total de bits, el campo de ID y los bits de paridad. Por ejemplo, para configurar un formato de tarjeta de 34 bits con verificación de bits de paridad, usando la mitad de cada lógica de verificación de paridad par e impar, es necesario configurar <Cmd sid='setting.cardFormat.startBit' product='2' /> y <Cmd sid='setting.cardFormat.endBit' product='2' /> para cada parte.
+
+   <Image src='/img/how-to/w8.png' width='1000' alone />
+
+4. Vaya a <Cmd sid='common.device' product='2' /> y expanda la pestaña de configuración <Cmd sid='device.info.advanced' product='2' />; desplácese hacia abajo, configure para usar **Out** y elija uno de los formatos predefinidos.
+
+   <Image src='/img/how-to/wiegand-w3.png' width='1000' alone />
+
+5. Revise **Pulse Width** y **Pulse Interval** y ajústelos si no coinciden con los valores del sistema 3rd party.
+
+   <Image src='/img/how-to/w4.png' width='600' alone />
+
+6. Configure <Cmd sid='device.info.enableFailCode' product='2' /> o <Cmd sid='device.info.wiegandEnableBypassMode' product='2' /> según el uso del sistema. 
+
+   :::info
+
+   * <Cmd sid='device.info.enableFailCode' product='2' />: Configure para enviar un código de falla cuando falle la autenticación. Permite que el sistema 3rd party detecte eventos de fallo de autenticación al verificar el número del código de fallo designado.
+
+   * <Cmd sid='device.info.wiegandEnableBypassMode' product='2' />: Hace que el dispositivo envíe los datos de la tarjeta al dispositivo 3rd party sin realizar una autenticación. Con este modo, el dispositivo funciona como un dispositivo simulado y los datos de la tarjeta solo se pueden transmitir por Wiegand.
+
+   :::
+
+7. Haga clic en <Cmd sid='button.apply' product='2' />, verifique el cableado entre los dispositivos y pase una tarjeta o coloque un dedo en el sensor.
+
+   <Image src='/img/how-to/w5.jpg' width='600' alone />
+
+8. Revise el monitoreo del sistema 3rd party e ingrese el valor. Si no hay eventos ni respuestas, revise el cableado, los pulsos y el formato Wiegand. Si hay mensajes de error, intente cambiar el formato del ID de la tarjeta y el modo de lectura, como <Cmd sid='settings.usbAgent.byteOrder' product='2' />.
+
+   * **Desde Lenel OnGuard**
+
+     <Image src='/img/how-to/w6.png' width='900' alone />
+
+## Demostración en video
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/wiegand_out.mp4" type="video/mp4" />
+</video>

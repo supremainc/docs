@@ -1,0 +1,83 @@
+# セキュリティタンパーの設定方法
+
+<Cmd sid='device.displaySound.event.tamperOn' product='2' /> オプションがオンのとき: デバイスがブラケットから取り外されると（<Cmd sid='device.displaySound.event.tamperOn' product='2' /> イベントが発生）、デバイスに設定されているすべてのユーザー情報、ログ、暗号化キー、SSL証明書が直ちに削除されます。
+
+:::note
+
+**対応デバイス**:
+
+* BioStation 2 V1.6.0 以降
+
+* BioStation A2 V1.5.0 以降
+
+* BioStation L2 V1.4.0 以降
+
+* CoreStation V1.1.0 以降
+
+* BioEntry P2 V1.1.0 以降
+
+* BioLite N2 V1.0.0 以降
+
+* BioEntry W2 V1.2.0 以降
+
+* BioEntry R2 V1.0.0 以降
+
+* XPass D2 V1.0.0 以降
+
+* FaceStation 2 V1.1.0 以降
+
+* FaceStation F2 V1.0.0 以上
+
+* FaceLite V1.0.0 以降
+
+* X-Station 2 V1.0.0 以上
+
+* BioStation 3 V1.0.0 以降
+
+* BioStation 2a V1.0.0 以降
+
+:::
+
+:::info
+
+* <Cmd sid='device.displaySound.event.tamperOn' product='2' /> イベントが発生すると、BioStar 2に保存されているユーザーをデバイスと同期できなくなります。この場合、ユーザーをデバイスへ直接転送する必要があります。
+
+* スレーブデバイスはサポートされていません。
+
+:::
+
+## 設定方法
+
+設定方法には二つのケースがあります。
+
+### ケース1
+
+<Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />で <Cmd sid='setting.sever.secure.comm.menu' product='2' />を <Cmd sid='common.notUse' product='2' />に設定している場合は、以下の手順に従ってセキュリティタンパーを設定してください。
+
+<Image src='/img/how-to/biostar2_secure_tamper_1.png' width='600' alone />
+
+1. デバイスの <Cmd sid='setting.setting' product='2' /> → <Cmd sid='device.info.advanced' product='2' />に移動してください。
+
+2. <Cmd sid='device.info.tamperOn' product='2' />を**オン**に変更してください。
+
+   <Image src='/img/how-to/biostar2_secure_tamper_2.png' width='800' alone />
+
+3. タンパーオンイベントが発生すると、BioStar 2に以下のメッセージが表示されます。
+
+   <Image src='/img/how-to/biostar2_secure_tamper_3.png' width='400' alone />
+
+   その後、モニタリング画面で以下のイベントログを確認できます。特に、デバイスでユーザーとログを直接確認すると、すべて削除されていることが分かります。
+
+   <Image src='/img/how-to/biostar2_secure_tamper_4.png' width='1000' alone />
+
+### ケース 2
+
+<Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />で<Cmd sid='setting.sever.secure.comm.menu' product='2' />を<Cmd sid='common.use' product='2' />に設定すると、以下の追加オプションが表示されます。**サーバーおよびデバイス暗号化キーの手動管理**をチェックしてください。
+
+<Image src='/img/how-to/biostar2_secure_tamper_5.png' width='1000' alone />
+
+**サーバーおよびデバイス暗号化キーの手動管理**を**使用**に変更すると、以下の警告メッセージが表示されます。
+
+この設定を構成すると、<Cmd sid='device.info.tamperOn' product='2' />機能が自動的に適用されます。この設定を適用する前に注意してください。
+
+<Image src='/img/how-to/biostar2_secure_tamper_7.png' width='400' alone />

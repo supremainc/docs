@@ -1,0 +1,137 @@
+---
+id: managing-technician
+title: Gérer les comptes de techniciens
+description: Ce guide explique comment gérer les comptes de techniciens.
+keywords:
+  - Technicien
+---
+
+Un technicien est un professionnel à qui l’accès à un site client est accordé. Pour gérer les comptes de techniciens, invitez des techniciens dans le Partner Portal, assignez-les à des sites et définissez leurs niveaux d’autorisation. 
+
+Dans le portail BioStar Air, modifiez les autorisations d’accès d’un technicien invité ou verrouillez/déverrouillez son accès au site. Vous pouvez également supprimer entièrement un compte de technicien afin de lui retirer l’accès au site.
+
+:::info
+
+* Pour plus d’informations sur l’invitation de techniciens dans le Partner Portal et leur affectation à des sites, consultez <DocLink docId='platform/biostar_air/technician-overview' />.
+
+* Les activités des techniciens invités sont enregistrées par compte et peuvent être consultées dans <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='event_logs_submenu' product='air' /> / <Cmd sid='audit_logs_submenu' product='air' />.
+
+:::
+
+## Avant de commencer
+
+Avant de gérer les comptes de techniciens, assurez-vous que les comptes de techniciens sont autorisés à accéder au site dans les paramètres de sécurité du site. Si les comptes de techniciens ne sont pas autorisés à accéder au site dans les paramètres de sécurité du site, vous ne pourrez pas les gérer.
+
+1. Cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="site_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur l’onglet <Cmd sid='site_setting_tab_security' product='air' />.
+
+3. Activez l’option <Cmd sid='site_security_input7' product='air' />.
+
+<Image src='/img/air/bsair-settings-security-allow-technician.png' />
+
+L’activation de l’option <Cmd sid='site_security_input7' product='air' /> remplace le menu <Cmd sid='settings_menu' product='air' /> → <Cmd sid='admin_text' product='air' /> par le menu <Cmd sid='title_techincians_settings' product='air' />. Les onglets <Cmd sid='admin_text' product='air' /> et <Cmd sid='technicians_text' product='air' /> vous permettent de gérer séparément les comptes d’administrateurs et de techniciens.
+
+<Image src='/img/air/bsair-settings-admin-technician-changes.png' />
+
+## Modifier les autorisations des techniciens
+
+Suivez les instructions ci-dessous pour modifier les autorisations d’accès des techniciens invités sur le site.
+
+1. Dans la barre latérale gauche, cliquez sur <Cmd sid='settings_menu' product='air' /> → <Cmd sid='title_techincians_settings' product='air' />.
+
+2. Cliquez sur l’onglet <Cmd sid='technicians_text' product='air' />.
+
+3. Dans la liste des techniciens, cliquez sur la colonne <Cmd sid='technicians_permissions' product='air' /> du technicien dont vous souhaitez modifier les autorisations d’accès.
+
+   <Image src='/img/air/bsair-settings-admin-technician-permission.png' />
+
+4. Sélectionnez le niveau d’autorisation souhaité dans la liste déroulante d’accès.
+
+   <Image src='/img/air/bsair-settings-admin-technician-permission-select.png' />
+
+   * <Cmd sid='inviteTechnicianModal.dropdown_opt1' product='pn' /> : Ne peut pas se connecter au site.
+
+   * <Cmd sid='techincians_list_permissions_devices_only' product='air' /> : Donne accès uniquement aux menus <Cmd sid='dashboard_menu' product='air' /> et <Cmd sid='device_menu' product='air' />.
+
+   * <Cmd sid='techincians_list_permissions_full_excluding_users' product='air' /> : Donne accès à tous les menus sauf <Cmd sid='user_menu' product='air' />, mais l’accès à certaines fonctionnalités des paramètres est restreint.
+
+   * <Cmd sid='techincians_list_permissions_full_including_users' product='air' /> : Donne accès à tous les menus, y compris <Cmd sid='user_menu' product='air' />, mais l’accès à certaines fonctionnalités des paramètres est restreint.
+
+5. Cliquez sur <Cmd sid='btn_yes' product='air' /> lorsque la fenêtre du message de confirmation s’affiche.
+
+Les autorisations d’accès du technicien sont mises à jour et un message de réussite s’affiche en haut de l’écran.
+
+:::info
+
+<Cmd sid='techincians_list_permissions_full_excluding_users' product='air' /> et <Cmd sid='techincians_list_permissions_full_including_users' product='air' /> disposent des droits d’affichage, mais pas de modification, pour les chemins de menu suivants.
+
+* <Cmd sid='settings_menu' product='air' /> → <Cmd sid='title_techincians_settings' product='air' />
+
+* <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' />
+
+:::
+
+## Verrouiller ou déverrouiller des comptes de technicien
+
+Si l’assistance d’un technicien n’est plus nécessaire, ou si l’accès au site doit être restreint pour des raisons de sécurité, vous pouvez verrouiller le compte du technicien afin de l’empêcher d’accéder au site. Si vous avez de nouveau besoin de l’assistance du technicien, vous pouvez déverrouiller le compte pour lui permettre d’accéder au site.
+
+Si vous verrouillez le compte d’un technicien invité, il ne pourra pas se connecter au site.
+
+### Verrouiller ou déverrouiller un compte de technicien individuel
+
+1. Dans la barre latérale gauche, cliquez sur <Cmd sid='settings_menu' product='air' /> → <Cmd sid='title_techincians_settings' product='air' />.
+
+2. Cliquez sur l’onglet <Cmd sid='technicians_text' product='air' />.
+
+3. Dans la liste des techniciens, cliquez sur le bouton de bascule dans la colonne <Cmd sid='column_admin_account_status' product='air' /> du technicien dont vous souhaitez verrouiller ou déverrouiller le compte.
+
+   <Image src='/img/air/bsair-settings-admin-technician-lock-unlock.png' />
+
+4. Lorsqu’une fenêtre contextuelle s’affiche, vérifiez le message et cliquez sur <Cmd sid='btn_yes' product='air' />.
+
+### Verrouiller ou déverrouiller plusieurs comptes de techniciens
+
+1. Dans la barre latérale gauche, cliquez sur <Cmd sid='settings_menu' product='air' /> → <Cmd sid='title_techincians_settings' product='air' />.
+
+2. Cliquez sur l’onglet <Cmd sid='technicians_text' product='air' />.
+
+3. Dans la liste des techniciens, cochez les cases à côté des techniciens dont vous souhaitez verrouiller ou déverrouiller le compte. Vous pouvez sélectionner 1 ou plusieurs techniciens.
+
+4. Cliquez sur <IcAirPlock title='Lock Account' /> ou <IcAirPunlock title='Unlock Account' /> en haut de la liste des techniciens.
+
+   <Image src='/img/air/bsair-settings-admin-technician-lock-unlock-batch.png' />
+
+5. Lorsqu’une fenêtre contextuelle s’affiche, vérifiez le message et cliquez sur <Cmd sid='btn_yes' product='air' />.
+
+Les comptes des techniciens sélectionnés sont verrouillés ou déverrouillés, et un message de confirmation s’affiche en haut de l’écran.
+
+:::info
+
+Si les techniciens sélectionnés ont des statuts de verrouillage différents, une action groupée verrouille tous les comptes ou déverrouille tous les comptes.
+
+:::
+
+## Supprimer des comptes de technicien
+
+La suppression du compte d’un technicien invité révoque complètement son accès au site.
+
+1. Dans la barre latérale gauche, cliquez sur <Cmd sid='settings_menu' product='air' /> → <Cmd sid='title_techincians_settings' product='air' />.
+
+2. Cliquez sur l’onglet <Cmd sid='technicians_text' product='air' />.
+
+3. Dans la liste des techniciens, cochez la case à côté du technicien dont vous souhaitez supprimer le compte. Vous pouvez sélectionner 1 ou plusieurs techniciens.
+
+4. Cliquez sur <IcAirRemove title='Delete' /> en haut de la liste des techniciens.
+
+   <Image src='/img/air/bsair-settings-admin-technician-delete.png' />
+
+5. Lorsqu’une fenêtre contextuelle s’affiche, vérifiez le message et cliquez sur <Cmd sid='btn_yes' product='air' />.
+
+Une fois les comptes des techniciens sélectionnés supprimés, un message de confirmation s’affiche en haut de l’écran et ces techniciens n’apparaissent plus dans la liste des techniciens.
+
+:::info
+
+Un compte de technicien supprimé ne peut pas être restauré. Les techniciens retirés d’un site peuvent être réaffectés à ce site via le Partner Portal. Pour plus d’informations sur l’affectation d’un technicien à un site dans le Partner Portal, consultez <DocLink docId='platform/biostar_air/assign-technician' />.
+
+:::

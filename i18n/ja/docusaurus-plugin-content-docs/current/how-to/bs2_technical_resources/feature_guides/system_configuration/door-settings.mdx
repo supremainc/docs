@@ -1,0 +1,69 @@
+# ドアの追加と設定
+
+:::info
+
+ドア設定では、基本リレーとドアレベルのアラームを設定できます。「リレー」はドアを構成する最小要素です。リレーを設定すると、これをドアとして構成できます。火災警報や緊急ロックダウンなど、指定されたイベントが発生した際にドアを開閉しようとするユーザーにとって非常に有用です。 
+
+:::
+
+1. <Cmd sid='common.gnb.door' product='2' /> タブに移動し、<Cmd sid='button.func.addDoor' product='2' /> ボタンをクリックしてください。ドアが複数あり、かつフロアが複数ある場合は、まず <Cmd sid='menu.door.allDoorGroups' product='2' /> を右クリックしてドアグループを作成することを推奨します。
+
+   <Image src='/img/how-to/26.png' width='1000' alone />
+
+   次に、作成したドアグループのいずれかをクリックし、<Cmd sid='button.func.addDoor' product='2' /> ボタンをクリックしてください。ドアグループはすでに指定されており、情報エリアにグループ名が表示されます。次に、ドア名と説明（必要に応じて）を入力してください。
+
+   <Image src='/img/how-to/27.png' width='1000' alone />
+
+2. <Cmd sid='door.entryDevice' product='2' /> を設定し、ドアが入室と退室で異なるデバイスを使用する場合は <Cmd sid='door.exitDevice' product='2' /> を選択してください。また、ドアに合わせて <Cmd sid='common.doorRelay' product='2' />、<Cmd sid='door.exitButton' product='2' />、<Cmd sid='door.doorSensor' product='2' /> を設定してください。
+
+   :::info
+
+   * 入室デバイスとは、入室入力のために外側に設置されたデバイスを指します。
+
+   * 退室デバイスとは、退室入力のために内側に設置されたデバイスを指します。
+
+   * そのため、リレー配線が外部に露出することによるセキュリティリスクを避けるには、退室デバイスまたは Secure IO 2、DM-20 などのドアIOデバイスのドアリレーを使用するように設定する必要があります。
+
+   * <Cmd sid='door.doorSensor' product='2' /> を使用してドア状態を監視できます。 BioStar 2 のシステム管理者またはユーザーは、センサー検知によりドアが開いているか閉じているかといった物理的なドア状態を把握できます。また、想定外のドア状態が発生した場合にアラームを生成するためにも使用できます。
+
+   * BioStar 2 のドア設定でドアセンサーを設定し、ドアにドア状態センサーを接続することを強く推奨します。 <Cmd sid='eventType.20480' product='2' /> ログがないにもかかわらず <Cmd sid='eventType.20992' product='2' /> ログが検出された場合、BioStar 2 ソフトウェアまたは BioStar 2 製品が <Cmd sid='eventType.21504' product='2' /> ログを生成し、さらに <Cmd sid='eventType.22016' product='2' /> を生成してユーザーに通知することがあります。
+
+   * ドアにデバイスを追加すると、デバイスの認証モードが <Cmd sid='door.authDoorControl.noAccessBadge' product='2' /> に変更されます。
+
+   * ユーザーのアクセスを許可するには、[アクセスグループの作成](access-group-creation) を参照して設定してください。 
+
+   :::
+
+   <Image src='/img/how-to/28.png' width='1000' alone />
+
+3. ドアセンサーを適用すると、長時間開放アラームと強制開放アラームを使用するように設定できます。左側の <Cmd sid='button.addplus' product='2' /> ボタンをクリックし、「出力」を使用するように設定した後、出力を行うデバイスと、出力信号を送信するリレーを選択してください。ただし、警告のみを行う場合は、ドアリレーや他の重要な出力に使用しないデバイスを「デバイス」に、そのデバイスのリレーを「出力」に設定する必要があります。出力が混在し、意図しないリレー出力が発生する可能性があるためです。
+
+   <Image src='/img/how-to/29.png' width='1000' alone />
+
+   <Image src='/img/how-to/35.png' width='900' alone />
+
+   例：扉の長時間開放アラームの設定です。このように設定すると、扉の開放状態が長時間開放時間より長く維持された場合に、扉の長時間開放アラームログが生成されます。
+
+   <Image src='/img/how-to/heldopen_alarm_01.png' width='1000' alone />
+
+   例：扉の強制開放アラームの設定です。このように設定すると、通常はユーザー認証、設定された退出ボタンの押下、BioStar 2の［開く］ボタンのクリックで生成される扉開放ログがないにもかかわらず、扉開状態ログが検知された場合に、扉の強制開放アラームログが生成されます。
+
+   <Image src='/img/how-to/forcedopen_alarm_02.png' width='1000' alone />
+
+4. 長時間開放時間を1秒～15分の範囲で設定してください。扉がこの長時間開放時間の設定より長く開いたままの場合、警告イベントが発生して状況を通知します。
+
+5. 同じ方法で <Cmd sid='door.forcedOpen' product='2' /> アラームも警告するように設定できます。
+
+6. 設定を完了したら、必ず <Cmd sid='button.apply' product='2' />をクリックし、扉リストで設定結果を確認してください。
+
+   <Image src='/img/how-to/34.png' width='1000' alone />
+
+7. その後、扉をテストして警告イベントアラームが発生するか確認してください。
+
+   <Image src='/img/how-to/36.png' width='400' alone />
+
+## 動画デモ
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/add_devices2.mp4" type="video/mp4" />
+</video>

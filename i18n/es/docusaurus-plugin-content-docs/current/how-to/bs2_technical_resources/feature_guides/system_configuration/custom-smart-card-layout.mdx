@@ -1,0 +1,103 @@
+# Cómo configurar el diseño personalizado de tarjeta inteligente
+
+* **Versión afectada**: BioStar 2.9.4 o superior
+
+* **Productos y versiones afectadas**:
+
+  * Versión de firmware de XPass D2 v1.7.1 (lanzada en abril de 2023) o superior
+
+  * App Device Manager v1.1.8 (Android, lanzada en enero de 2023) o superior
+
+¿Está utilizando el software BioStar 2 y dispositivos Suprema mediante una integración con un 3rd party y necesita una forma de leer tarjetas inteligentes emitidas por el 3rd party? BioStar 2 versión 2.9.4 ahora admite la función de diseño personalizado de tarjeta inteligente, lo que permite leer tarjetas inteligentes emitidas por 3rd party.
+
+:::caution
+
+Tenga en cuenta que la función <Cmd sid='device.batch.customSmartCardLayout' product='2' /> solo admite la lectura de tarjetas inteligentes personalizadas; la emisión (impresión) de tarjetas inteligentes personalizadas no forma parte de sus funciones actualmente. Además, en el caso de un dispositivo maestro RS-485 sin la función de diseño personalizado de tarjeta inteligente, la función de lectura de tarjetas inteligentes personalizadas tampoco funcionará en el dispositivo esclavo conectado.
+
+:::
+
+En BioStar 2 versión 2.9.4, las tarjetas inteligentes se clasifican en dos tipos principales. <Cmd sid='common.supremaSmartCard' product='2' /> y <Cmd sid='common.customSmartCard' product='2' />.
+
+1. <Cmd sid='device.card.supremaSmartCard' product='2' />
+
+   Las tarjetas inteligentes de Suprema se emiten específicamente mediante un dispositivo Suprema o a través del software BioStar 2, e incluyen la información biométrica de cada usuario.
+
+2. <Cmd sid='device.card.customSmartCard' product='2' />
+
+   Las tarjetas inteligentes personalizadas, por otro lado, son tarjetas emitidas por productos o sistemas de terceros sin datos biométricos.
+
+   Es importante tener en cuenta que, si bien BioStar 2 admite la lectura de tarjetas inteligentes personalizadas, no admite la emisión de tarjetas inteligentes personalizadas, como se indicó anteriormente en el texto previo. 
+
+   :::info
+
+   La función de diseño personalizado de tarjeta inteligente admite dos formatos de tarjeta: MIFARE y DESFire.
+
+   :::
+
+Característica destacada del diseño personalizado de tarjeta inteligente.
+
+* Admite datos de tarjeta de tipo RAW.
+
+* Admite el orden de bytes de la tarjeta inteligente.
+
+* Permite omitir bytes durante la lectura de datos mediante la configuración de omisión de bytes.
+
+El orden de bytes de la tarjeta inteligente se admite desde BioStar 2 versión 2.8.16. Esta función garantiza que los datos de la tarjeta inteligente se lean y se procesen correctamente, independientemente del orden de bytes utilizado en la estructura de datos de la tarjeta. Esta función de compatibilidad elimina posibles problemas relacionados con discrepancias en el orden de bytes, lo que facilita el funcionamiento correcto.
+
+Permite omitir bytes durante la lectura de datos mediante la configuración de omisión de bytes. Esta función es especialmente útil cuando datos específicos de la tarjeta se almacenan dentro de un bloque de datos más grande. Al definir la cantidad de bytes que se deben omitir, se puede recuperar la información necesaria de la tarjeta, lo que mejora la eficiencia de obtención de datos.
+
+<Image src='/img/how-to/how_to_setup_custom_smart_card_layout_1.png' width='700' alone />
+
+[\[Video tutorial\] Cómo configurar el diseño personalizado de tarjeta inteligente](https://suprema5-my.sharepoint.com/personal/phit_ahn_suprema_co_kr/_layouts/15/stream.aspx?id=%2Fpersonal%2Fphit%5Fahn%5Fsuprema%5Fco%5Fkr%2FDocuments%2FArticles%2F%5BTutorial%20Video%5D%20How%20to%20Configure%20Custom%20Smart%20Card%20Layout%2Emp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0RpcmVjdCJ9fQ&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview)
+
+El diseño personalizado de tarjeta inteligente configurado en el video se puede aplicar a numerosos dispositivos conectados a BioStar 2 versión 2.9.4 con la función <Cmd sid='device.batchEdit' product='2' />.
+
+Inicie sesión en BioStar 2 versión 2.9.4 y posteriores → Dispositivos → seleccione varios dispositivos con la función de diseño <Cmd sid='common.customSmartCard' product='2' />, habilite <Cmd sid='common.customSmartCard' product='2' /> y seleccione el diseño específico que creó previamente.
+
+<Image src='/img/how-to/how_to_setup_custom_smart_card_layout_2.png' className='none' width='1000' alone />
+
+## \\[Custom Smart Card\\] configuración de funciones en "BioStar 2 Software → Dispositivos"
+
+1. Inicie sesión en BioStar 2.
+
+2. Vaya a Dispositivos.
+
+3. Seleccione el dispositivo compatible con la función <Cmd sid='common.customSmartCard' product='2' />.
+
+4. <Cmd sid='common.authentication' product='2' /> → <Cmd sid='user.cardType' product='2' />
+
+5. Habilite la tarjeta inteligente personalizada.
+
+:::info
+
+De forma predeterminada, la función de tarjeta inteligente personalizada está configurada como "deshabilitada".
+
+:::
+
+<Image src='/img/how-to/how_to_setup_custom_smart_card_layout_3.png' width='1000' alone />
+
+## Cómo inscribir tarjetas inteligentes personalizadas a los usuarios en BioStar 2 versión 2.9.4 y posteriores
+
+1. Inicie sesión en BioStar 2.
+
+2. Vaya a Usuario.
+
+3. Haga clic en uno de los usuarios para agregar una credencial de tarjeta personalizada o haga clic en <Cmd sid='button.func.addUser' product='2' /> para crear un nuevo usuario con una credencial de tarjeta personalizada.
+
+4. <Cmd sid='common.credential' product='2' /> → <Cmd sid='common.card' product='2' /> → <Cmd sid='user.cardType' product='2' /> → <Cmd sid='user.cardEnrol.cardTypeSmart' product='2' />
+
+5. Seleccione el dispositivo compatible con la función de tarjeta inteligente personalizada.
+
+   <Image src='/img/how-to/how_to_setup_custom_smart_card_layout_4.png' className='none' width='1000' alone />
+
+6. La opción de registro para la tarjeta inteligente personalizada funciona igual que la inscripción de una tarjeta CSN en el software BioStar 2.
+
+   :::info
+
+   <Cmd sid='common.credential' product='2' /> → <Cmd sid='common.card' product='2' /> → <Cmd sid='user.cardType' product='2' /> → <Cmd sid='user.cardEnrol.cardTypeRead' product='2' />
+
+   La función de lectura de tarjeta en BioStar 2 también se puede aplicar a las tarjetas inteligentes personalizadas.
+
+   * [How to Use Custom Smart Card Layout](https://support.supremainc.com/en/support/solutions/articles/24000087590)
+
+   :::

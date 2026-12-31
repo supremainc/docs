@@ -1,0 +1,263 @@
+---
+id: site-sso-scim-okta-setup
+title: Configurer l’intégration Okta
+description: Ce document explique comment connecter le SSO Okta et le provisionnement SCIM à BioStar Air.
+---
+
+import CopyToken from './_bsair-scim-token-copy.mdx';
+import CheckConnection from './_bsair-scim-connection-check.mdx';
+import GroupMapping from './_site-sso-scim-group-mapping.mdx'
+import SyncManagement from './_site-sso-scim-sync-management.mdx'
+
+Pour se connecter à BioStar Air avec Okta, l’administrateur d’identités doit créer une application OIDC dans Okta. Associez-la aux paramètres SSO dans BioStar Air.
+
+## Connecter le SSO Okta
+
+<Steps>
+<Step>
+
+### BioStar Air : Préparer l’URI de redirection {/* #bsairRedirect */}
+
+1. Dans la barre latérale gauche de BioStar Air, cliquez sur <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' />.
+
+2. Cliquez sur l’onglet <Cmd>SSO & SCIM</Cmd>.
+
+3. Sous <Cmd sid='sso_scim.additional_features.sso.identity_provider' product='air' />, sélectionnez <Cmd sid='sso_scim.additional_features.sso.okta' product='air' />.
+
+4. Copiez la valeur de l’URI affichée dans le champ <Cmd sid='sso_scim.additional_features.sso.redirect_uri' product='air' />.
+
+<Image src='/img/air/bsair-settings-site-idp-okta.png' />
+
+</Step>
+<Step>
+
+### Okta : Créer une application
+
+1. Connectez-vous à la **Okta Admin Console**.
+
+2. Accédez à **Applications and Resources** → **Applications**.
+
+   <Image src='/img/air/bsair-sso-okta-applications.png' alone />
+
+3. Cliquez sur **Create App Integration**.
+
+4. Sous **Sign-in method**, sélectionnez **OIDC - OpenID Connect**.
+
+5. Sous **Application type**, sélectionnez **Web Application** afin de pouvoir obtenir un secret client.
+
+   <Image src='/img/air/bsair-sso-okta-applications-create-app.png' alone />
+
+6. Cliquez sur **Suivant**.
+
+7. Dans **App Integration name**, saisissez « BioStar Air ».
+
+8. Collez l’URI copié à l’étape <DocLink inner='#bsairRedirect' /> dans le champ de saisie sous **Sign-in redirect URIs**.
+
+   <Image src='/img/air/bsair-sso-okta-applications-create-app-general-settings.png' alone />
+
+9. Accédez à **Assignments**, puis sélectionnez **Allow everyone in your organization to access**.
+
+   <Image src='/img/air/bsair-sso-okta-applications-create-app-assignments.png' alone />
+
+10. Cliquez sur **Save**.
+
+</Step>
+<Step>
+
+### Okta : Copier les informations client de l’application {/* #copyClientinfo */}
+
+1. Après avoir créé l’application, copiez **Client ID** et **Client Secret** dans l’onglet **General**.
+
+   <Image src='/img/air/bsair-sso-okta-applications-general.png' alone />
+
+2. Cliquez sur le profil en haut à droite, puis copiez **Okta Domain**.
+
+   <Image src='/img/air/bsair-sso-okta-applications-profile.png' alone />
+
+Saisissez le **Client ID**, le **Client Secret** et l’**Okta Domain** copiés à l’étape suivante.
+
+</Step>
+<Step>
+
+### BioStar Air : Configurer le SSO
+
+1. Revenez à la page des paramètres de BioStar Air, puis saisissez les valeurs copiées à l’étape <DocLink inner='#copyClientinfo' /> dans chaque champ.
+
+   <Image src='/img/air/bsair-settings-site-idp-okta-paste-field.png' />
+
+   * <Cmd sid='sso_scim.additional_features.sso.client_id' product='air' />: **Client ID**
+
+   * <Cmd sid='sso_scim.additional_features.sso.client_secret' product='air' />: **Client Secret**
+
+   * <Cmd sid='sso_scim.additional_features.sso.okta_domain' product='air' />: **Okta Domain**
+
+2. Dans le champ <Cmd sid='sso_scim.additional_features.sso.email_domain' product='air' />, saisissez le domaine de messagerie de votre organisation.
+
+3. Cliquez sur <Cmd sid='sso_scim.additional_features.sso.save' product='air' />.
+
+Une fois que le système a enregistré et vérifié avec succès, il génère automatiquement la valeur de <Cmd sid='sso_scim.additional_features.sso.discovery_url' product='air' />.
+
+<Image src='/img/air/bsair-settings-site-idp-okta-save-success.png' />
+
+</Step>
+</Steps>
+
+## Connecter le provisionnement SCIM d’Okta
+
+<Steps>
+<Step>
+
+<CopyToken />
+
+</Step>
+<Step>
+
+### Okta : créer une application de provisionnement SCIM
+
+1. Dans l’**Okta Admin Console**, accédez à **Applications and Resources** → **Applications**.
+
+   <Image src='/img/air/bsair-sso-okta-applications-create-provisioning-app.png' alone />
+
+2. Cliquez sur **Browse App Catalog**.
+
+3. Recherchez « SCIM 2.0 Test App ».
+
+   <Image src='/img/air/bsair-sso-okta-applications-browse-app-search.png' alone />
+
+4. Dans les résultats de recherche, sélectionnez <b>SCIM 2.0 Test App (Header Auth)</b>.
+
+5. Cliquez sur **Add Integration**.
+
+6. Dans le champ **Application label**, saisissez « BioStar Air SCIM ».
+
+   <Image src='/img/air/bsair-sso-okta-scim-app-general.png' alone />
+
+7. Cliquez sur **Suivant**.
+
+8. Dans **Sign-on options**, faites défiler vers le bas sans modifier les paramètres, puis cliquez sur **Done**.
+
+</Step>
+<Step>
+
+### Okta : paramètres d’intégration de l’API
+
+1. Après avoir créé l’application de provisionnement, cliquez sur l’onglet **Provisioning**.
+
+   <Image src='/img/air/bsair-sso-okta-scim-app-provisioning.png' alone />
+
+2. Cliquez sur **Configure API Integration**.
+
+3. Cliquez sur **Enable API integration**.
+
+4. Saisissez l’URL du point de terminaison SCIM et le jeton Bearer SCIM de <DocLink inner='#copyToken' /> dans les champs **Base URL** et **API Token**.
+
+   <Image src='/img/air/bsair-sso-okta-scim-app-provisioning-set-api.png' alone />
+
+5. Pour tester la synchronisation, cliquez sur **Test API Credentials**.
+
+6. Cliquez sur **Save**.
+
+7. Cliquez sur l’onglet **Provision** pour définir le comportement d’envoi des groupes.
+
+8. Cliquez sur **Edit**, puis activez les attributs suivants.
+
+   <Image src='/img/air/bsair-sso-okta-scim-app-provisioning-set-push.png' alone />
+
+   * **Create Users**
+
+   * **Update User Attributes**
+
+   * **Deactivate Users**
+
+9. Cliquez sur **Save** pour enregistrer les modifications.
+
+   <Image src='/img/air/bsair-sso-okta-scim-app-provisioning-save.png' alone />
+
+</Step>
+</Steps>
+
+## Envoyer les groupes de l’IdP vers BioStar Air
+
+Pour envoyer les groupes de l’IdP vers BioStar Air, commencez par préparer les groupes d’utilisateurs et les utilisateurs dans Okta. Après avoir préparé les groupes d’utilisateurs et les utilisateurs, envoyez-les vers BioStar Air via SCIM.
+
+<Steps>
+<Step>
+
+### Okta : attribuer des groupes d’utilisateurs
+
+1. Connectez-vous à la **Okta Admin Console**.
+
+2. Accédez à **Applications and Resources** → **Applications**.
+
+3. Sélectionnez l’application SCIM.
+
+   <Image src='/img/air/bsair-sso-okta-applications-list.png' alone />
+
+4. Cliquez sur l’onglet **Assignments**.
+
+5. Cliquez sur **Assign** → **Assign to Groups**.
+
+   <Image src='/img/air/bsair-sso-okta-scim-app-assign-groups.png' alone />
+
+6. Dans le groupe d’utilisateurs à attribuer à l’application SCIM, cliquez sur **Assign**.
+
+7. Après avoir attribué le groupe, cliquez sur **Done**.
+
+   <Image src='/img/air/bsair-sso-okta-scim-app-assigned-group-list.png' alone />
+
+</Step>
+<Step>
+
+### Okta : envoyer des groupes d’utilisateurs
+
+1. Cliquez sur l’onglet **Push Groups**.
+
+2. Cliquez sur **Push Groups** → **Find groups by name**.
+
+   <Image src='/img/air/bsair-sso-okta-scim-app-push-groups.png' alone />
+
+3. Dans le champ de saisie, saisissez le nom du groupe à envoyer. 
+
+4. Lorsqu’un groupe d’utilisateurs correspondant apparaît, sélectionnez-le.
+
+   <Image src='/img/air/bsair-sso-okta-scim-app-push-groups-by-name.png' alone />
+
+5. Après avoir sélectionné un groupe d’utilisateurs, cliquez sur **Save** ou **Save & Another** pour l’ajouter.
+
+6. Vérifiez les groupes d’utilisateurs envoyés dans l’onglet **Push Groups**.
+
+   <Image src='/img/air/bsair-sso-okta-scim-app-pushed-group-list.png' alone />
+
+</Step>
+<Step>
+
+<CheckConnection />
+
+</Step>
+</Steps>
+
+<GroupMapping />
+
+<SyncManagement />
+
+## Se connecter à Okta
+
+Après avoir terminé la connexion SSO Okta, les utilisateurs peuvent se connecter avec leur compte Okta sur l’écran de connexion de BioStar Air.
+
+1. Sur l’écran de connexion de BioStar Air, cliquez sur <Cmd sid='sso_scim.login.sign_in_with_okta' product='air' />.
+
+   <Image src='/img/air/bsair-login-with-okta.png' />
+
+2. Saisissez l’adresse e-mail ou le domaine de l’organisation dans le champ <Cmd sid='sso_scim.login.sso_scim_org_dialog.label' product='air' />. (Par exemple, `user@company.com` ou `company`)
+
+3. Cliquez sur <Cmd sid='sso_scim.login.sso_scim_org_dialog.continue' product='air' />.
+
+4. Lorsque la page de connexion Okta s’ouvre, saisissez l’adresse e-mail et le mot de passe du compte de l’organisation.
+
+5. Une fois l’authentification terminée, vous êtes automatiquement redirigé vers BioStar Air, ce qui finalise le processus de connexion.
+
+:::info
+
+Si le SSO Okta n’est pas configuré pour le domaine e-mail saisi, un message d’erreur s’affiche. Contactez l’administrateur du site.
+
+:::

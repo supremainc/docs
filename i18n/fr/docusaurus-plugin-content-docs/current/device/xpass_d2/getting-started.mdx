@@ -1,0 +1,161 @@
+---
+id: getting-started
+title: Premiers pas
+description: Présente les procédures initiales pour commencer à utiliser l’appareil.
+keywords:
+  - Composants
+  - Nom
+  - Fonctionnalité
+  - Câble
+  - Connecteur
+---
+
+Présente les procédures initiales pour commencer à utiliser l’appareil.
+
+## Composants
+
+<Table className='component'>
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-device-xpd2-mdb.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-wall-bracket-xpd2-mdb.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-device-xpd2-gdb.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-wall-bracket-xpd2-gdb.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>XPass D2 type meneau (XPD2-MDB)</Td>
+
+<Td>Support mural (XPD2-MDB)</Td>
+
+<Td>XPass D2 type boîtier d'encastrement (XPD2-GDB)</Td>
+
+<Td>Support mural (XPD2-GDB)</Td>
+
+</Row>
+</Tbody>
+
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-device-xpd2-gkdb.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-wall-bracket-xpd2-gkdb.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-fixing-screws2.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-bracket-fixing-screw.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>XPass D2 type clavier (XPD2-GKDB)</Td>
+
+<Td>Support mural (XPD2-GKDB)</Td>
+
+<Td>Vis de fixation x2</Td>
+
+<Td>Vis de fixation du support (empreinte étoile)</Td>
+
+</Row>
+</Tbody>
+
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/device/component-resistor.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-shrink-tube.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-quick-guide.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-oss-guide.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Résistance de 120 Ω</Td>
+
+<Td>Gaine thermorétractable</Td>
+
+<Td>Guide de démarrage rapide</Td>
+
+<Td>Guide des logiciels open source</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+{/* 구성품 노트 */}
+import Componentsnote from '../../common/_getting-started-components-note.mdx'
+
+<Componentsnote />
+
+## Nom et fonction de chaque élément
+
+<Image src='/img/device/name-function-each-part-xpd2.png' width='80%' className='none' />
+
+* **Voyant LED** : indique l'état de fonctionnement de l'appareil via la couleur de la LED.
+
+  * Vert : authentification réussie.
+
+  * Rouge : authentification échouée.
+
+  * Clignotement bleu/cyan : fonctionnement normal.
+
+  * Clignotement bleu/vert : pendant l'initialisation des paramètres réseau
+
+  * Clignotement vert : en attente de saisie.
+
+  * Clignotement vert/blanc : connexion à l'application Suprema AirFob Pass (BLE)
+
+  * Clignotement blanc : connexion à l'application Device Manager
+
+* **Unité d’authentification par carte RF et carte d’accès mobile**: Élément permettant de lire une carte RFID ou une carte d’accès mobile pour l’accès.
+
+* **Zone de reconnaissance des cartes d'accès mobiles** : partie qui reconnaît les cartes d'accès mobiles pour l'entrée.
+
+* **Bouton de réinitialisation** : supprime toutes les informations et tous les certificats enregistrés, puis initialise les paramètres. Pour plus d’informations sur l’initialisation d’usine, reportez-vous à [Réinitialisation d’usine](installation#factory-reset).
+
+* **Câble**
+
+   Alimentation / RS-485 / sortie Wiegand / entrée LED / entrée bip / anti-sabotage
+
+* **Clavier** : <Badge only>XPD2-GKDB</Badge> permet de s'authentifier en saisissant directement l'ID de la carte. Pour vous authentifier en mode de saisie directe, modifiez les paramètres de méthode d'authentification dans BioStar X.
+
+  * **0-9** : utilisés lors de la saisie de chiffres.
+
+  * <Image src='/img/common/ico-star.svg' ico alone /> : permet de distinguer le code FC et l'ID lors de la saisie de l'ID de carte Wiegand.
+
+  * <Image src='/img/common/ico-pound.svg' ico alone /> : permet de terminer la saisie.
+
+### Câble
+
+<Columns>
+<Column>
+
+<Image src='/img/device/cables-layout-xpd2.png' className='none' width={500} alone />
+
+</Column>
+<Column className='padding--l10'>
+
+| Broche | Nom | Couleur |
+| :-: | :-: | :-: |
+| 1 | PWR +VDC | Rouge |
+| 2 | GND | Noir (bande blanche) |
+| 3 | 485 TRXN | Jaune (bande noire) |
+| 4 | 485 TRXP | Bleu (bande blanche) |
+| 5 | WG D0 | Vert |
+| 6 | WG D1 | Blanc |
+| 7 | LED ROUGE | Orange |
+| 8 | LED VERTE | Marron |
+| 9 | BEEP | Violet |
+| 10 | TMPR | Gris |
+
+</Column>
+</Columns>

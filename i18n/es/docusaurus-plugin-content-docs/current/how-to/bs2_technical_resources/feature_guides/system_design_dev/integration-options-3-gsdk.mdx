@@ -1,0 +1,117 @@
+# Posible opción de integración 3: G-SDK
+
+Además del método de integración mediante la BioStar 2 SW API o el BioStar 2 Device SDK, recientemente se lanzó G-SDK como una nueva opción de integración para la gestión de dispositivos, la gestión de usuarios y la gestión de registros.
+
+## ¿Qué es G-SDK?
+
+G-SDK es una de las opciones de integración para comunicarse con dispositivos BioStar 2. Es una solución ligera, escalable y multiplataforma que agilizará su desarrollo.
+
+## ¿Cómo funciona G-SDK?
+
+<Image src='/img/how-to/gsdk_gsdkarchitecture.png' width='600' className='none' alone />
+
+*Figura 1. Arquitectura de G-SDK*
+
+G-SDK consta de un Device Gateway en un servidor gRPC y bibliotecas de cliente gRPC.
+
+Basado en gRPC, admite muchos lenguajes de programación como Java, C#, Python, Node.js, Go, etc. (gRPC (gRPC Remote Procedure Calls) es un sistema de llamadas a procedimiento remoto (RPC) de código abierto, desarrollado inicialmente en Google en 2015.)
+
+**Compatibilidad multilingüe**
+
+* IDL independiente del lenguaje
+
+* Bibliotecas cliente nativas
+
+El **Device Gateway** que se comunica con el dispositivo BioStar 2 puede ejecutarse en un servidor o en la nube. Los **módulos principales** usan protocolos de BioStar 2 y están escritos en el lenguaje Go.
+
+<Image src='/img/how-to/gsdk_structure.png' width='600' className='none' alone />
+
+*Figura 2. Estructura del Device Gateway*
+
+## ¿Qué diferencia hay con el BioStar 2 Device SDK?
+
+El BioStar 2 Device SDK existente proporciona una biblioteca en C++ con compatibilidad para C#. G-SDK se lanzó para ofrecer un desarrollo flexible a quienes deseen cumplir con los requisitos siguientes.
+
+Echemos un vistazo a una comparación sencilla entre el BioStar 2 Device SDK y G-SDK.
+
+<Image src='/img/how-to/gsdk_comparison.png' width='1000' className='none' alone />
+
+*Figura 3. BioStar 2 Device SDK vs G-SDK*
+
+Una de las mayores ventajas de G-SDK en comparación con el Device SDK es que admite varios lenguajes. En los últimos años, a los usuarios del Device SDK les ha resultado difícil usar un lenguaje de desarrollo distinto de C++ o C#, que es el que aparece en el código de ejemplo.
+
+Dado que BioStar 2 Device SDK puede comunicarse con una biblioteca de C++, tiene que usar el lenguaje C++ o realizar el marshalling de todas las API y estructuras de la biblioteca a otros lenguajes. Actualmente, BioStar 2 Device SDK solo proporciona un ejemplo de marshalling en C#.
+
+Esta es una limitación de BioStar 2 Device SDK debido a su estructura.
+
+<Image src='/img/how-to/gsdk_devicesdkstructure.png' width='1000' className='none' alone />
+
+*Figura 4. Estructura del BioStar 2 Device SDK*
+
+### ¿Cómo puede G-SDK admitir tantos lenguajes de programación?
+
+Esto se debe a que G-SDK se basa en gRPC. gRPC es un framework de RPC abierto que admite muchos lenguajes, desarrollado por Google.
+
+Básicamente, la puerta de enlace de dispositivos es la que se comunica con el dispositivo BioStar 2. Sus aplicaciones cliente pueden conectarse a ella usando bibliotecas de cliente gRPC.
+
+<Image src='/img/how-to/gsdk_gsdkstructure.png' width='1000' className='none' alone />
+
+*Figura 5. Estructura de G-SDK*
+
+## ¿Cuáles son las próximas funciones?
+
+1. **Puerta de enlace maestra**
+
+   G-SDK puede admitir hasta 1000 conexiones de dispositivos con un gateway de dispositivos.
+
+   Actualmente, el gateway maestro que admitirá hasta 100,000 conexiones de dispositivos está en desarrollo.
+
+   La puerta de enlace maestra le ayuda a gestionar múltiples puertas de enlace de dispositivos y puede implementarse en un servidor en la nube o también brindar acceso directo desde dispositivos móviles.
+
+   <Image src='/img/how-to/gsdk_mastergateway.png' width='800' className='none' alone />
+
+   *Figura 6. Puerta de enlace de dispositivos vs. Puerta de enlace maestra*
+
+2. **API avanzada de AC**
+
+   G-SDK no admite AC avanzada como Zone, Wiegand o RS485, sino que solo admite configuraciones y funciones simples.
+
+   En el futuro, G-SDK admitirá todas las API que se admiten en BioStar 2 Device SDK: Zone, Wiegand, RS485, etc.
+
+3. **Más ejemplos de soporte para lenguajes de programación**
+
+   G-SDK proporciona ejemplos en C#, Java, Python, Go y Node. Además, G-SDK planea ofrecer ejemplos para Android, iOS y Ruby.
+
+## Resumen del G-SDK
+
+* **Sistema operativo compatible**
+
+   Windows, x86/Arm Linux, Mac OS
+
+* **Requisitos recomendados**
+
+   CPU de 2.0 GHz, 4 GB (32 bits) u 8 GB (64 bits) de RAM
+
+* **Requisitos mínimos**
+
+   CPU de 1.0 GHz, 1 GB (32 bits) o 2 GB (64 bits) de RAM
+
+* **Número máximo de dispositivos**
+
+   Hasta 1,000
+
+* **Idioma compatible**
+
+   C++, Java, Python, Go, Ruby, C#, Node.js, Android Java, Objective-C, PHP, Web
+
+* **API compatible**
+
+   Las API básicas de AC (control de acceso, gestión de usuarios, registro de eventos, etc.), excepto funciones avanzadas como zona, Wiegand y RS485.
+
+* **Dispositivos Compatibles**
+
+   Todos los dispositivos BioStar 2
+
+* **Descarga y manual**
+
+   Contacte a su representante de ventas de Suprema o al soporte técnico.

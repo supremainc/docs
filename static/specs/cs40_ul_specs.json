@@ -16,7 +16,8 @@
             "ko": "1.4 GHz 옥타코어",
             "en": "1.4 GHz Octa-core",
             "es": "Octa-core de 1.4 GHz",
-            "ja": "1.4 GHz 8 コア"
+            "ja": "1.4 GHz 8 コア",
+            "fr": "Octocœur 1,4 GHz"
           }
         },
         "memory": {
@@ -69,6 +70,14 @@
                   "SUPERVISED INPUT: 8ea",
                   "RELAY: 4ea",
                   "AUX IN: 2ea"
+                ],
+                "fr": [
+                  "STATUS : 2",
+                  "HOST RS-485 TX : 1",
+                  "HOST RS-485 RX : 1",
+                  "SUPERVISED INPUT : 8",
+                  "RELAY : 4",
+                  "AUX IN : 2"
                 ]
               }
             }
@@ -81,7 +90,8 @@
             "ko": "0 °C ~ 50 °C",
             "en": "0 °C ~ 50 °C",
             "es": "De 0 °C a 50 °C",
-            "ja": "0 °C ~ 50 °C"
+            "ja": "0 °C ~ 50 °C",
+            "fr": "De 0 °C à 50 °C"
           }
         },
         "storage_temp": {
@@ -91,7 +101,8 @@
             "ko": "-40 °C ~ 70 °C",
             "en": "-40 °C ~ 70 °C",
             "es": "De -40 °C a 70 °C",
-            "ja": "-40 °C ~ 70 °C"
+            "ja": "-40 °C ~ 70 °C",
+            "fr": "De -40 °C à 70 °C"
           }
         },
         "operating_humidity": {
@@ -101,7 +112,8 @@
             "ko": "0 % ~ 80 %, 비응축",
             "en": "0 % ~ 80 %, non-condensing",
             "es": "Del 0 % al 80 %, sin condensación",
-            "ja": "0 % ~ 80 %（結露なきこと）"
+            "ja": "0 % ~ 80 %（結露なきこと）",
+            "fr": "De 0 % à 80 %, sans condensation"
           }
         },
         "storage_humidity": {
@@ -111,7 +123,8 @@
             "ko": "0 % ~ 95 %, 비응축",
             "en": "0 % ~ 95 %, non-condensing",
             "es": "Del 0 % al 95 %, sin condensación",
-            "ja": "0 % ~ 95 %（結露なきこと）"
+            "ja": "0 % ~ 95 %（結露なきこと）",
+            "fr": "De 0 % à 95 %, sans condensation"
           }
         },
         "operating_condition": {
@@ -121,7 +134,8 @@
             "ko": "0 °C ~ 49 °C",
             "en": "0 °C ~ 49 °C",
             "es": "De 0 °C a 49 °C",
-            "ja": "0 °C ~ 49 °C"
+            "ja": "0 °C ~ 49 °C",
+            "fr": "De 0 °C à 49 °C"
           }
         },
         "certifications": {
@@ -131,7 +145,8 @@
             "ko": "CE, UKCA, KC, FCC, RCM, RoHS, REACH, WEEE, ETL Listed to UL 294",
             "en": "CE, UKCA, KC, FCC, RCM, RoHS, REACH, WEEE, ETL Listed to UL 294",
             "es": "CE, UKCA, KC, FCC, RCM, RoHS, REACH, WEEE, ETL Listed to UL 294",
-            "ja": "CE、UKCA、KC、FCC、RCM、RoHS、REACH、WEEE、ETL Listed to UL 294"
+            "ja": "CE、UKCA、KC、FCC、RCM、RoHS、REACH、WEEE、ETL Listed to UL 294",
+            "fr": "CE, UKCA, KC, FCC, RCM, RoHS, REACH, WEEE, ETL Listed to UL 294"
           }
         }
       }
@@ -153,7 +168,8 @@
             "ko": "얼굴: 4,000",
             "en": "Face: 4,000",
             "es": "Rostro: 4,000",
-            "ja": "顔：4,000"
+            "ja": "顔：4,000",
+            "fr": "Visage : 4 000"
           },
           "annotation_value": "anno2"
         },
@@ -180,6 +196,11 @@
               "顔：30,000<sup id='dupl'><a href='#anno2'></a></sup>",
               "カード：500,000",
               "PIN：500,000"
+            ],
+            "fr": [
+              "Visage : 30 000<sup id='dupl'><a href='#anno2'></a></sup>",
+              "Carte : 500 000",
+              "Code PIN : 500 000"
             ]
           }
         },
@@ -201,7 +222,8 @@
             "ko": "지원 (10/100 Mbps, 자동 MDI/MDI-X)",
             "en": "Supported (10/100 Mbps, auto MDI/MDI-X)",
             "es": "Compatible (10/100 Mbps, MDI/MDI-X automática)",
-            "ja": "サポート対象（10/100 Mbps、自動 MDI/MDI-X）"
+            "ja": "サポート対象（10/100 Mbps、自動 MDI/MDI-X）",
+            "fr": "Pris en charge (10/100 Mbit/s, MDI/MDI-X automatique)"
           }
         },
         "network_protocol": {
@@ -211,7 +233,8 @@
             "ko": "TCP, UDP",
             "en": "TCP, UDP",
             "es": "TCP, UDP",
-            "ja": "TCP、UDP"
+            "ja": "TCP、UDP",
+            "fr": "TCP, UDP"
           }
         },
         "rs485": {
@@ -221,7 +244,8 @@
             "ko": "5채널",
             "en": "5 ch",
             "es": "5 canales",
-            "ja": "5 チャンネル"
+            "ja": "5 チャンネル",
+            "fr": "5 canaux"
           }
         },
         "rs485_protocol": {
@@ -231,7 +255,8 @@
             "ko": "OSDP V2 호환",
             "en": "OSDP V2 compliant",
             "es": "Compatible con OSDP V2",
-            "ja": "OSDP V2 準拠"
+            "ja": "OSDP V2 準拠",
+            "fr": "Conforme OSDP V2"
           }
         },
         "wiegand": {
@@ -241,7 +266,8 @@
             "ko": "4채널",
             "en": "4 ch",
             "es": "4 canales",
-            "ja": "4 チャンネル"
+            "ja": "4 チャンネル",
+            "fr": "4 canaux"
           }
         },
         "relay": {
@@ -251,7 +277,8 @@
             "ko": "4개",
             "en": "4 relays",
             "es": "4 relés",
-            "ja": "4 リレー"
+            "ja": "4 リレー",
+            "fr": "4 relais"
           }
         },
         "input": {
@@ -261,7 +288,8 @@
             "ko": "8채널",
             "en": "8 ch",
             "es": "8 canales",
-            "ja": "8 チャンネル"
+            "ja": "8 チャンネル",
+            "fr": "8 canaux"
           },
           "annotation_value": "anno3"
         },
@@ -272,7 +300,8 @@
             "ko": "8채널",
             "en": "8 ch",
             "es": "8 canales",
-            "ja": "8 チャンネル"
+            "ja": "8 チャンネル",
+            "fr": "8 canaux"
           }
         },
         "supervised": {
@@ -282,7 +311,8 @@
             "ko": "8채널<sup id='dupl'><a href='#anno3'></a></sup>",
             "en": "8 ch<sup id='dupl'><a href='#anno3'></a></sup>",
             "es": "8 canales<sup id='dupl'><a href='#anno3'></a></sup>",
-            "ja": "8 チャンネル<sup id='dupl'><a href='#anno3'></a></sup>"
+            "ja": "8 チャンネル<sup id='dupl'><a href='#anno3'></a></sup>",
+            "fr": "8 canaux<sup id='dupl'><a href='#anno3'></a></sup>"
           }
         },
         "auxInput": {
@@ -292,7 +322,8 @@
             "ko": "2채널 (AC POWER FAIL, 탬퍼 연결 지원)",
             "en": "2 ch (AC POWER FAIL, Tamper)",
             "es": "2 canales (FALLA DE ALIMENTACIÓN DE CA, Seguro contra alteraciones (Tamper))",
-            "ja": "2 チャンネル（AC 電源の停電、タンパー）"
+            "ja": "2 チャンネル（AC 電源の停電、タンパー）",
+            "fr": "2 canaux (AC POWER FAIL, autoprotection)"
           }
         }
       }
@@ -313,7 +344,8 @@
                 "ko": "전압: 12 Vdc / 전류: 최대 3 A",
                 "en": "Voltage: 12 Vdc / Current: Max. 3 A",
                 "es": "Voltaje: 12 Vdc / Corriente: Máx. 3 A",
-                "ja": "電圧：12 Vdc / 電流：最大 3 A"
+                "ja": "電圧：12 Vdc / 電流：最大 3 A",
+                "fr": "Tension : 12 Vdc / courant : 3 A max."
               }
             },
             "powerSupply": {
@@ -323,7 +355,8 @@
                "ko": "110 ~ 240 VAC, 50/60 Hz",
                "en": "110 ~ 240 VAC, 50/60 Hz",
                "es": "110 ~ 240 VAC, 50/60 Hz",
-               "ja": "110 ~ 240 VAC、50/60 Hz"
+               "ja": "110 ~ 240 VAC、50/60 Hz",
+               "fr": "De 110 à 240 VAC, 50/60 Hz"
               }
             }
           }
@@ -339,7 +372,8 @@
                 "ko": "전류: 최대 1.5 A",
                 "en": "Current: Max. 1.5 A",
                 "es": "Corriente: Máx. 1.5 A",
-                "ja": "電流：最大 1.5 A"
+                "ja": "電流：最大 1.5 A",
+                "fr": "Courant : 1,5 A max."
               }
             }
           }
@@ -351,7 +385,8 @@
             "ko": [ "최소: 3 V", "최대: 5 V" ],
             "en": [ "Min.: 3 V", "Max.: 5 V" ],
             "es": [ "Mín.: 3 V", "Máx.: 5 V" ],
-            "ja": [ "最小：3 V", "最大：5 V" ]
+            "ja": [ "最小：3 V", "最大：5 V" ],
+            "fr": [ "Min. : 3 V", "Max. : 5 V" ]
           }
         },
         "switch_input_vil": {
@@ -361,7 +396,8 @@
             "ko": "최대: 1 V",
             "en": "Max.: 1 V",
             "es": "Máx.: 1 V",
-            "ja": "最大：1 V"
+            "ja": "最大：1 V",
+            "fr": "Max. : 1 V"
           }
         },
         "relay": {
@@ -371,7 +407,8 @@
             "ko": "5 A @ 30 VDC Resistive load",
             "en": "5 A @ 30 VDC Resistive load",
             "es": "Carga resistiva de 5 A a 30 VCC",
-            "ja": "5 A @ 30 VDC 抵抗負荷"
+            "ja": "5 A @ 30 VDC 抵抗負荷",
+            "fr": "Charge résistive : 5 A à 30 VDC"
           }
         }
       }

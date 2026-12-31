@@ -1,0 +1,36 @@
+---
+id: introduction
+title: Introduction
+description: Fournit une vue d’ensemble de Suprema Device Hub, notamment ses principales fonctionnalités, la relation entre le Desktop Client et le Device Hub Biosync Service, ainsi que le public visé par ce guide.
+keywords:
+  - Introduction
+  - Device Hub
+  - Client de bureau
+  - Biosync Service
+---
+
+**Suprema Device Hub** (affiché dans l’application sous le nom **Device Hub**) est la console opérateur pour les appareils Suprema, les personnes, les identifiants et les paramètres du quotidien.
+
+Avec Device Hub, vous pouvez :
+
+- Rechercher des appareils sur le réseau et les mettre en ligne
+
+- Réinitialiser ou supprimer un appareil depuis sa page de détails lorsque vous devez le retirer du service
+
+- Mettre à jour les personnes et enrôler des identifiants PIN, carte, empreinte digitale, visage ou QR
+
+- Consulter les événements d’accès et le résultat des actions que vous lancez dans l’application
+
+- Modifier les paramètres d’authentification, de biométrie, de carte et de Wiegand
+
+- Gérer les licences de connecteur pour des systèmes ACM tels que CCure ou Genetec
+
+Device Hub fonctionne avec **Device Hub Biosync Service**. Le service communique avec les appareils et maintient les données synchronisées. Lorsque vous enregistrez une modification ou exécutez une commande telle que redémarrer ou activer une licence, Device Hub transmet ce travail au service. Consultez **Monitoring** pour voir le résultat.
+
+Utilisez **Servers** dans l’en-tête pour voir l’adresse et le port du Desktop Client de cette instance, l’adresse et le port du Device Gateway (les appareils composent ce numéro pour Appareil → Serveur) et les ports HTTP/HTTPS de CouchDB du Biosync Service.
+
+Le **Desktop Client** est l’application opérateur sur ce PC. Ce n’est pas un service Windows. Après votre connexion à Windows, il démarre automatiquement (icône dans la zone de notification, aucune fenêtre), afin que la page locale Device Hub reste disponible pour l’application et pour les plug-ins ACM tels que CCure (HTTPS sur le port Web). **Device Hub Biosync Service** est le service Windows sur l’hôte Device Hub.
+
+## À qui s’adresse ce guide
+
+Ce guide s’adresse aux administrateurs et aux opérateurs qui utilisent Device Hub au quotidien. Il couvre les écrans et les tâches courantes, notamment la connexion quand une session expire, la façon dont le Desktop Client s’installe aux côtés d’autres produits de la suite, le TLS au premier lancement à l’aide du certificat racine du **service**, l’invite Windows unique pour faire confiance à la CA du plug-in **Desktop Client**, et l’emplacement du `ui-certs\\ca.crt` du **Desktop Client** pour C-CURE. Il ne couvre pas la configuration du serveur Device Hub Biosync Service ni les API de développement.

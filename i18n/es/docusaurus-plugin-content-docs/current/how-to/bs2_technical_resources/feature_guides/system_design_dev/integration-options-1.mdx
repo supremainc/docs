@@ -1,0 +1,77 @@
+# Opciones posibles de integración
+
+Hay tres enfoques posibles para integrar lectores Suprema con un sistema de 3ros: usar un protocolo, BioStar Device SDK y la API de BioStar.
+
+* **BioStar Device SDK**: Desarrollar una aplicación propia usando las API proporcionadas por Suprema. No es posible comunicarse con un servidor (p. ej., BioStar Server). Los desarrolladores deben implementar la funcionalidad para administrar y controlar los dispositivos. BioStar Device SDK viene en forma de una DLL de Windows, por lo que la aplicación que se desarrolle debe estar basada en Windows.
+
+* **BioStar Local API**: Desarrollar una aplicación propia usando las API RESTful que proporciona BioStar 2. Si usa BioStar Local API, se comunica con su servidor local de BioStar 2.
+
+* **Vinculación de bases de datos**: Desarrollar una aplicación propia que acceda directamente a las bases de datos de los dos sistemas que desea integrar. En este enfoque, no tiene que usar API ni bibliotecas específicas de BioStar. En su lugar, la aplicación sincroniza ambos sistemas a nivel de base de datos.
+
+## BioStar Device SDK
+
+El siguiente diagrama del sistema muestra un uso básico de BioStar Device SDK.
+
+Supongamos que tiene su propia aplicación de T&A. Desea transferir automáticamente, en tiempo real, los usuarios que se crean en la aplicación de T&A a los lectores Suprema, mientras transfiere los datos de eventos de los lectores a su aplicación de T&A.
+
+<Image src='/img/how-to/001.png' width='800' className='none' alone />
+
+*Figura 1. Transferencia automática de usuarios*
+
+<Image src='/img/how-to/002.png' width='800' className='none' alone />
+
+*Figura 2. Transferencia automática de eventos*
+
+Como puede ver en la figura 1, la aplicación basada en el SDK obtiene periódicamente la lista de usuarios recién creados y, si hay usuarios nuevos, los inserta en su propia base de datos. Luego, necesitamos recibir las plantillas de huellas dactilares de los usuarios, porque solo obtenemos la información de usuario del software de T&A. Después, podemos transferir los usuarios a los dispositivos.
+
+La figura 2 explica cómo se transfieren los eventos de los lectores al software de T&A. Cuando los usuarios se identifican en los lectores, los eventos de autenticación se almacenan en los dispositivos. La aplicación basada en el SDK de BioStar recupera los eventos de los dispositivos en un intervalo determinado. Cuando hay eventos de autenticación recién almacenados, la aplicación inserta los eventos en la base de datos del software de T&A. Si su software de T&A ofrece una API a nivel de servidor, la aplicación basada en el SDK llamará a las API en lugar de acceder directamente a la base de datos.
+
+## BioStar 2 Local API
+
+Hasta ahora hemos analizado BioStar Device SDK. Con el sistema BioStar 1, solo teníamos BioStar Device SDK, lo que significa que no era posible ni solicitar datos de un servidor BioStar 1 ni controlar los dispositivos conectados al servidor enviando comandos al servidor. Siempre era necesario tratar directamente con los dispositivos. Tratar directamente con los dispositivos no es una tarea sencilla, porque debes implementar por tu cuenta la administración de usuarios y dispositivos. Si necesitas usar reglas avanzadas de control de acceso, como grupos de acceso, las cosas se vuelven más complicadas.
+
+Para aliviar estas dificultades, ahora ofrecemos BioStar 2 Local API, una API RESTful a nivel de servidor, con la que puedes comunicarte con BioStar 2 Server. Por lo tanto, puedes obtener datos del servidor, crear usuarios y propiedades de control de acceso como grupos de acceso y horarios. También puedes controlar dispositivos mediante BioStar 2 Local API. No vamos a explicar qué es una API RESTful, porque queda fuera del alcance de este artículo. Puedes encontrar información detallada sobre la API RESTful en [Wikipedia](https://en.wikipedia.org/wiki/Representational_state_transfer).
+
+Con la API a nivel de servidor, puedes enfocarte en tu propia lógica y dejar todas las tareas complicadas, como la administración de usuarios/dispositivos/control de acceso, a BioStar 2 Server. Esto acortará considerablemente el tiempo de desarrollo.
+
+No se necesita ninguna instalación adicional para BioStar 2 Local API. Una vez instalado BioStar 2 Server, está listo para que el usuario lo utilice sin instalaciones adicionales de Local API Server. Además, no requiere ninguna otra activación de licencia adicional y es gratuito para todos los usuarios.
+
+<Image src='/img/how-to/003.png' width='800' className='none' alone />
+
+*Figura 3. Transferencia automática de usuarios*
+
+<Image src='/img/how-to/004.png' width='800' className='none' alone />
+
+*Figura 4. Transferencia automática de eventos*
+
+Si observas la Figura 3, notarás que el middleware se comunica con BioStar 2 Server en lugar de tratar con los dispositivos. Esto significa que no tienes que implementar la funcionalidad de administración de usuarios y dispositivos, lo cual es una tarea bastante ardua. Por lo tanto, todas las funciones que necesitas implementar consisten en obtener los usuarios recién creados del software de T&A e insertarlos en BioStar 2 llamando a la API de registro de usuarios de BioStar.
+
+La Figura 4 explica cómo los eventos de autenticación pueden transferirse desde BioStar 2 al software de T&A. Cuando los usuarios se autentican, los eventos de autenticación se transfieren automáticamente a BioStar 2 de forma predeterminada. El middleware puede solicitar a BioStar 2 Server que envíe los eventos después de un tiempo determinado. Luego, el middleware inserta los eventos en la base de datos del software de T&A.
+
+## BioStar Device SDK vs BioStar 2 Local API
+
+Ahora que hemos analizado más de cerca de qué tratan BioStar Device SDK y BioStar 2 Local API, es momento de discutir las ventajas y desventajas de cada opción.
+
+|  | BioStar Device SDK | API de BioStar |
+| --- | :-: | :-: |
+| Instalación sencilla | 3 | 1 |
+| Facilidad de desarrollo | 1 | 5 |
+| Compatibilidad con múltiples sistemas operativos | 3 | 5 |
+| Compatibilidad con múltiples lenguajes de programación | 3 | 5 |
+| Interfaz de usuario sin interrupciones | 5 | 2 |
+
+* **Instalación sencilla**: Con BioStar Device SDK, puede implementar las funciones que necesita para su proyecto, lo que le permite crear una herramienta sencilla y ligera de administración de lectores Suprema y de usuarios. <a href='/img/how-to/biostar_2_api_server_2.5.0_ig_en_v1.0.pdf' target='_blank'>Guía de instalación del servidor API de BioStar 2</a>
+
+* **Facilidad de desarrollo**: Como mencioné anteriormente, desarrollar aplicaciones con la API de BioStar es mucho más fácil porque puede usar BioStar 2 como un sistema de control de acceso y lo único que necesita hacer es desarrollar un puente entre BioStar 2 y un sistema de 3ros.
+
+* **Compatibilidad con múltiples sistemas operativos**: Aunque el servidor de BioStar 2 solo es compatible con Windows, puede crear aplicaciones en cualquier sistema operativo, siempre y cuando el sistema operativo admita comunicaciones HTTP. Por ejemplo, puede crear una aplicación móvil de Android que se comunique con el servidor de BioStar instalado en una PC con Windows. Por otro lado, BioStar Device SDK se proporciona en forma de DLL de Windows y biblioteca de Linux, lo que significa que no puede crear una aplicación móvil con BioStar Device SDK.
+
+* **Compatibilidad con múltiples lenguajes de programación**: Dado que BioStar Device SDK se proporciona en forma de DLL de Windows y biblioteca de Linux, puede implementar su propia aplicación en C, C++, C#, Visual Basic, etc. La API de BioStar es una API de servicio web y obtiene lo que necesita mediante métodos HTTP con una URL. Esto significa que puede desarrollar su propia aplicación en cualquier lenguaje que admita métodos HTTP.
+
+* **Interfaz de usuario sin interrupciones**: Si desarrolla su propia aplicación con BioStar Device SDK, puede ofrecer a los usuarios una interfaz de usuario sin interrupciones. En particular, cuando puede modificar una aplicación de 3ros como una aplicación de T&A, puede integrar directamente en la aplicación de 3ros la funcionalidad para comunicarse con los dispositivos Suprema. Esto brindará a los usuarios una experiencia de usuario más integrada y coherente que tener que administrar dos sistemas diferentes.
+
+## Nuevas opciones posibles de integración
+
+Actualmente, tenemos otra opción de integración para su sistema mediante el SDK de SVP para Android. Consulte nuestra nueva opción de integración en el siguiente enlace.
+
+* [Opciones de integración posibles 2](integration-options-2)

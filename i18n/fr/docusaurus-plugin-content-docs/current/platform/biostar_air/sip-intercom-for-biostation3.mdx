@@ -1,0 +1,130 @@
+---
+id: sip-intercom-for-biostation3
+title: Configurer l’interphone SIP pour BioStation 3
+description: Découvrez comment configurer la fonction d’interphone SIP sur BioStation 3 pour des appels audio bidirectionnels, le contrôle à distance de la porte via des commandes DTMF et la réception d’appels via BioStar Air Web et l’application mobile BioStar Air.
+keywords:
+  - SIP
+  - Interphone
+  - BioStation 3
+---
+
+À partir de **BioStar Air v2.10**, **BioStation 3** (BS3) prend en charge la fonction d’interphone SIP. Cela permet des appels vocaux bidirectionnels entre le lecteur et les administrateurs, ainsi que le déverrouillage à distance de la porte.
+
+:::info
+
+Un serveur SIP est requis pour utiliser cette fonctionnalité ; vous devez l’acheter et le configurer séparément. Suprema ne fournit pas de services SIP.
+
+:::
+
+## SIP
+
+Le **Session Initiation Protocol** (SIP) est un protocole de communication largement utilisé pour initier, maintenir et mettre fin à des appels audio et vidéo en temps réel sur des réseaux IP. Dans ce contexte, SIP permet à BioStation 3 d’agir comme un point d’extrémité d’interphone capable d’émettre et de recevoir des appels via un service SIP compatible.
+
+## Recevoir des appels
+
+Répondez aux appels reçus depuis BioStation 3 de la manière suivante.
+
+* **BioStar Air Web** : recevez des appels directement dans un navigateur Web
+
+* **Application mobile BioStar Air** (iOS / Android) : recevez des appels en déplacement
+
+## Contrôle à distance de la porte
+
+Lorsque vous répondez à un appel SIP, utilisez des **commandes DTMF** pour déverrouiller la porte :
+
+* Téléphone SIP matériel
+
+* Application mobile BioStar Air
+
+* Interface Web BioStar Air
+
+## Étapes de configuration
+
+Configurez ce paramètre dans les paramètres de l’appareil et dans les paramètres du compte administrateur.
+
+<Steps>
+<Step>
+
+### Paramètres de l’appareil
+
+1. Connectez-vous au [portail BioStar Air](https://admin.biostarair.com).
+
+2. Cliquez sur <Cmd sid="device_menu" product="air" /> → <Cmd sid="device_submenu" product="air" /> dans la barre latérale gauche.
+
+3. Dans la liste des appareils, cliquez sur **BioStation 3**.
+
+4. Accédez à la section <Cmd sid="device_intercom_title" product="air" /> et activez l’option <Cmd sid="device_intercom_txt_use_intercom" product="air" />.
+
+5. Saisissez les informations du serveur SIP.
+
+   <Image src='/img/air/bsair-intercom-configuration-edit-device.png' className='none' caption />
+
+   * <Cmd sid='device_intercom_txt_sip_server_address' product='air' />
+
+   * <Cmd sid='device_intercom_txt_sip_server_port' product='air' />
+
+   * <Cmd sid='device_intercom_txt_sip_username' product='air' /> / <Cmd sid='login_password' product='air' />
+
+6. Cliquez sur <Cmd sid="save_btn" product="air" /> pour enregistrer les modifications.
+
+</Step>
+<Step>
+
+### Paramètres du compte
+
+Acheminez les appels depuis BioStation 3 vers un navigateur ou une application.
+
+1. Pour chaque administrateur qui doit recevoir des appels, connectez-vous au portail BioStar Air ou à l’application mobile.
+
+2. Accédez à **Paramètres du compte**.
+
+   <Tabs groupId='platform'>
+   <TabItem value='web' label='Web'>
+
+   Cliquez sur l’icône de profil utilisateur en haut à droite de l’écran et sélectionnez <Cmd sid='settings_menu' product='air' />.
+
+   <Image src='/img/air/bsair-device-bs3-sip-account-settings.png' />
+
+   </TabItem>
+
+   <TabItem value='mobile' label='Mobile'>
+
+   Sur l’écran d’accueil, appuyez sur <Cmd>All Menu</Cmd> en bas, puis appuyez sur la zone du profil utilisateur.
+
+   <Image src='/img/air/bsair-app-bs3-sip-account-settings.png' width='38%' className='none' />
+
+   </TabItem>
+   </Tabs>
+
+3. Lorsque la fenêtre <Cmd sid="settings_menu" product="air" /> apparaît, cliquez sur l’onglet <Cmd sid="device_intercom_title" product="air" /> et ajoutez les informations de connexion au serveur SIP.
+
+   <Tabs groupId='platform'>
+   <TabItem value='web' label='Web'>
+
+   <Image src='/img/air/bsair-device-bs3-sip-account-settings-intercom.png' width='60%' />
+
+   </TabItem>
+
+   <TabItem value='mobile' label='Mobile'>
+
+   <Image src='/img/air/bsair-device-bs3-sip-account-settings-intercom-mobile.png' />
+
+   </TabItem>
+   </Tabs>
+
+4. Cliquez sur <Cmd sid="save_btn" product="air" /> pour enregistrer les paramètres.
+
+</Step>
+</Steps>
+
+## Fournisseurs SIP vérifiés
+
+BioStation 3 a été testé et son bon fonctionnement avec les fournisseurs ci-dessous a été confirmé.
+
+* [RingCentral](https://www.ringcentral.com/)
+
+* [FreePBX](https://www.freepbx.org/)
+
+* [Linphone](https://www.linphone.org/)
+
+* [Linhome](https://www.linhome.org/)

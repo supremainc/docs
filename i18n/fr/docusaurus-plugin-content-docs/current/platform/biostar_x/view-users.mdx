@@ -1,0 +1,156 @@
+---
+id: view-users
+title: Explorer les utilisateurs
+description: Découvrez comment afficher, rechercher, trier et gérer la liste des utilisateurs.
+keywords:
+  - Utilisateur
+  - Chercher
+---
+
+Découvrez comment afficher et gérer les utilisateurs enregistrés sur la page de la liste des utilisateurs. Trouvez rapidement des utilisateurs grâce à la recherche générale et avancée, et utilisez des fonctionnalités telles que le tri de la liste, les paramètres des colonnes et l’impression.
+
+Pour accéder à la page <Cmd sid='shell.header.user' />, cliquez sur <Cmd sid='shell.header.user' /> dans le <Cmd sid='shell.header.launcher' /> ou sélectionnez <Cmd sid='shell.header.user' /> dans le menu situé dans l’angle supérieur gauche de l’écran.
+
+## Afficher la liste des utilisateurs {/* #view-user-list */}
+
+Sur la page de liste des utilisateurs, vous pouvez consulter les informations de base et l’état des utilisateurs, et afficher ou modifier les détails de chaque utilisateur.
+
+<Image src='/img/biostarx-users-list.png' />
+
+La liste des utilisateurs affiche tous les utilisateurs enregistrés et, par défaut, affiche l’ID, le nom, l’adresse e-mail, la période d’utilisation, le statut des identifiants d’accès enrôlés et le statut de chaque utilisateur. Les utilisateurs apparaissent dans la liste par ordre d’ID.
+
+* Pour afficher les détails d’un utilisateur, cliquez sur l’utilisateur dans la liste des utilisateurs. Les informations du profil de l’utilisateur s’affichent dans le volet de droite. Cliquez sur <Cmd sid='team.user.preview.button.seeMore' /> dans les informations du profil utilisateur pour accéder à la page où vous pouvez modifier les informations détaillées de l’utilisateur.
+
+  <Image src='/img/biostarx-users-list-view-profile.png' />
+
+* Pour modifier les informations d’un utilisateur, double-cliquez sur l’utilisateur dans la liste des utilisateurs. La page de modification des informations de l’utilisateur s’ouvre.
+
+:::info
+
+* Pour plus d’informations sur la modification des informations de l’utilisateur, consultez <DocLink docId='platform/biostar_x/edit-user' />.
+
+* Vous pouvez modifier la disposition des colonnes dans la liste des utilisateurs. Pour plus d’informations sur la modification de la mise en page des colonnes, consultez <DocLink docId='platform/biostar_x/view-users#user-list-column-settings' />.
+
+:::
+
+## Sélectionner les options d’affichage {/* #select-view-options */}
+
+Vous pouvez modifier les options d’affichage de la liste des utilisateurs à l’aide du bouton Outils situé dans le coin supérieur droit de l’écran.
+
+### Accédez à la page de la liste des utilisateurs {/* #user-list-page-moves */}
+
+La liste des utilisateurs affiche 10 utilisateurs par défaut. Vous pouvez cliquer sur le bouton en haut de l’écran pour accéder à une autre page.
+
+<Image src='/img/biostarx-users-list-pagenation.png' />
+
+* <IcFirst /> : Permet d’accéder à la première page de la liste des utilisateurs.
+
+* <IcFw /> : Permet d’accéder à la page précédente de la liste des utilisateurs.
+
+* <IcBw /> : Permet d’accéder à la page suivante de la liste des utilisateurs.
+
+* <IcLast /> : Permet d’accéder à la dernière page de la liste des utilisateurs.
+
+* Accédez à la page souhaitée, saisissez le numéro de page dans le champ de saisie numérique et appuyez sur <Kbd>Entrée</Kbd>.
+
+### Modifier le nombre d’utilisateurs affichés dans la liste {/* #change-number-of-users-list-indications */}
+
+Vous pouvez modifier le nombre d’utilisateurs affichés dans la liste des utilisateurs. Sélectionnez le nombre d’utilisateurs souhaité dans la liste déroulante située dans le coin supérieur droit de l’écran. Les options disponibles sont 50, 100 et 200 utilisateurs.
+
+<Image src='/img/biostarx-users-list-select-row.png' />
+
+### Trier la liste des utilisateurs {/* #user-list-alignment */}
+
+Vous pouvez modifier les critères de tri de la liste des utilisateurs. Pour trier par ordre croissant ou décroissant, cliquez sur un en-tête de colonne en haut de la liste. Par exemple, lorsque vous cliquez sur l’en-tête de colonne <Cmd sid='team.user.table.name' />, la liste trie les utilisateurs par nom par ordre croissant ou décroissant. L’en-tête de colonne sélectionné affiche une icône de tri croissant (<IcAscend />) ou décroissant (<IcDescend />).
+
+<Image src='/img/biostarx-users-list-order.png' />
+
+:::info
+
+Certaines colonnes ne peuvent pas être triées, selon le type de colonne.
+
+:::
+
+## Rechercher des utilisateurs {/* #user-search */}
+
+Découvrez comment rechercher un utilisateur spécifique. Sur la page de la liste des utilisateurs, utilisez la fonction de recherche pour trouver rapidement un utilisateur.
+
+:::info
+
+* Les mots-clés de recherche ne sont pas sensibles à la casse.
+
+* Les informations de base de l’utilisateur doivent être saisies pour effectuer une recherche. Pour plus d’informations sur la saisie des informations de base de l’utilisateur, consultez <DocLink docId='platform/biostar_x/add-user-basic-info' />.
+
+:::
+
+### Recherche générale {/* #general-search */}
+
+Vous pouvez effectuer une recherche par ID utilisateur, nom ou adresse e-mail. Saisissez un mot-clé dans le champ de saisie de recherche en haut de l’écran, puis appuyez sur <Kbd>Entrée</Kbd>. Les utilisateurs correspondant au mot-clé s’affichent dans la liste. Le nombre de résultats de la recherche s’affiche en haut de la liste.
+
+<Image src='/img/biostarx-users-search-result.png' />
+
+### Recherche avancée {/* #advanced-search */}
+
+Vous pouvez effectuer une recherche par ID utilisateur, nom, adresse e-mail ou numéro de téléphone. 
+
+1. Cliquez sur <IcAdvSearch /> à côté du champ de saisie de recherche en haut de l’écran. 
+
+2. Lorsque la fenêtre de recherche avancée s’ouvre, saisissez les critères de recherche et cliquez sur <Cmd sid='common.search' />.
+
+<Image src='/img/biostarx-users-advanced-search.png' />
+
+:::info
+
+* Les champs avec l’icône <IcTips /> prennent en charge uniquement la recherche par correspondance exacte, car les données personnelles sont chiffrées dans la base de données.
+
+* Pour réinitialiser les critères saisis dans la fenêtre de recherche avancée, cliquez sur <Cmd sid='common.clearAll' />.
+
+* La recherche avancée prend en charge la recherche de <Cmd sid='setting.server.custom_field.title' product='2' />. Pour plus d’informations sur <Cmd sid='setting.server.custom_field.title' product='2' />, consultez <DocLink docId='platform/biostar_x/settings-server-server#custom-field' />.
+
+:::
+
+## Configurer les colonnes de la liste des utilisateurs {/* #user-list-column-settings */}
+
+Vous pouvez modifier les paramètres des colonnes affichées dans la liste des utilisateurs. Sélectionnez les colonnes à afficher ou modifiez leur ordre.
+
+1. Cliquez sur <IcMoreW /> en haut à droite de l’écran de la liste des utilisateurs.
+
+2. Cliquez sur <Cmd sid='team.menu.columnLayout' />.
+
+3. Lorsque la fenêtre <Cmd sid='common.dialog.columnSetting.title' /> s’affiche, sélectionnez ou désélectionnez les colonnes à afficher.
+
+   <Image src='/img/biostarx-users-list-column-layout.png' />
+
+4. Pour modifier l’ordre des colonnes, faites-les glisser.
+
+5. Pour enregistrer les paramètres, cliquez sur <Cmd sid='common.apply' />.
+
+:::info
+
+* Les paramètres des colonnes sont enregistrés pour chaque compte utilisateur.
+
+* Pour réinitialiser les paramètres de disposition des colonnes, cliquez sur <Cmd sid='columnSetting.button.defaultColumn' product='2' />.
+
+:::
+
+## Imprimer la liste des utilisateurs {/* #print-user-list */}
+
+Vous pouvez enregistrer la liste des utilisateurs que vous consultez en tant que fichier PDF ou SVG.
+
+1. Cliquez sur <IcMoreW /> en haut à droite de l’écran de la liste des utilisateurs.
+
+2. Cliquez sur <Cmd sid='team.menu.print' />.
+
+3. Lorsque la fenêtre <Cmd sid='printOption.dialog.header' product='2' /> s’affiche, sélectionnez un format sous <Cmd sid='printOption.fileFormat' product='2' /> et définissez les autres options.
+
+   <Image src='/img/biostarx-users-print-list.png' />
+
+4. Saisissez <Cmd sid='printOption.printReason' product='2' /> (facultatif), puis cliquez sur <Cmd sid='team.menu.print' />.
+
+Vous pouvez imprimer le fichier PDF ou SVG qui s’ouvre dans le navigateur.
+
+:::info
+
+<Cmd sid='printOption.printReason' product='2' /> est facultatif. Les enregistrements <Cmd sid='printOption.printReason' product='2' /> sont disponibles dans <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.acAuditLog' />.
+
+:::

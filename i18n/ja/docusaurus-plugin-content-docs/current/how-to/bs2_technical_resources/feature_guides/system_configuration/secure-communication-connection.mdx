@@ -1,0 +1,89 @@
+# 「デバイスとのセキュア通信」機能使用時の接続構成
+
+本ドキュメントでは、**サーバーからデバイス**モードおよび**デバイスからサーバー**モードで <Cmd sid='setting.sever.secure.comm.menu' product='2' /> 機能を使用する際の接続構成を紹介します。
+
+<Cmd sid='setting.sever.secure.comm.menu' product='2' /> の概念と、<Cmd sid='setting.sever.secure.comm.menu' product='2' /> 使用時の接続構成を確認できます。
+
+:::info
+
+**サーバーからデバイス**モード、**デバイスからサーバー**モードなど、各接続モードの定義については次のドキュメントを参照してください。
+
+* [BioStar 2 サーバーおよびデバイスのポートの使用](server-device-port-usage)
+
+:::
+
+### サーバーからデバイスモード
+
+<Image src='/img/how-to/std_mode.png' className='none' width='600' alone />
+
+### デバイスからサーバーモード
+
+<Image src='/img/how-to/dts_mode.png' className='none' width='600' alone />
+
+## 概念
+
+<Cmd sid='setting.sever.secure.comm.menu' product='2' /> 機能とは？
+
+BioStar 2 サーバーとSupremaデバイス間で送受信されるデータを保護するために、BioStar 2 の <Cmd sid='setting.sever.secure.comm.menu' product='2' /> 機能を使用できます。本機能を有効化すると、BioStar 2 サーバーからSupremaデバイスへ証明書が送信されます。本機能を有効化する方法は、次の手順を参照してください。
+
+* **BioStar 2 サーバー**にデバイスを追加 → <Cmd sid='common.permission.module.setting' product='2' /> に移動 → <Cmd sid='setting.systemSecurity' product='2' /> → <Cmd sid='setting.server.secure.comm.title' product='2' /> → 機能を有効化（<Cmd sid='setting.sever.secure.comm.menu' product='2' />）した後、<Cmd sid='button.apply' product='2' /> をクリックしてください。
+
+  <Image src='/img/how-to/concept.png' width='700' alone />
+
+* 詳細については次のドキュメントを参照してください。
+
+   [デバイスとサーバー間のセキュア通信（TLS/SSL）の設定方法](secure-communication-tls)
+
+## 接続構成
+
+<Cmd sid='setting.sever.secure.comm.menu' product='2' /> 機能を有効化すると、SupremaデバイスはBioStar 2にどのように接続しますか？
+
+<Cmd sid='setting.sever.secure.comm.menu' product='2' /> 機能を有効化すると、BioStar 2 サーバーはSupremaデバイスとのセキュア通信を構成するために、デバイスへ証明書を送信します。また、**デバイスからサーバー**モードと**サーバーからデバイス**モードを使用する際に、それぞれどのプロセスが適用されるかを理解するには、次の二つの例を参照してください。
+
+### 「サーバーからデバイス」モードを使用する場合
+
+<Image src='/img/how-to/4.std_mode.png' className='none' width='700' alone />
+
+1. まず、次の順序でSupremaデバイスがBioStar 2に接続される必要があります。
+
+   1. BioStar 2 サーバーが任意のポートを使用して、Supremaデバイスの51211ポートへ接続要求を送信します。
+
+   2. デバイスは接続要求を受信すると、51211ポートを使用してBioStar 2 サーバーの任意のポートへ応答を送信します。
+
+   3. SupremaデバイスがBioStar 2 サーバーに接続されます。
+
+2. BioStar 2 で <Cmd sid='setting.sever.secure.comm.menu' product='2' /> 機能を有効化すると、BioStar 2 サーバーは既存の接続を介し、自身の任意のポートを使用してSupremaデバイスの51211ポートへセキュア通信用の証明書を送信します。
+
+3. 証明書の送信が完了すると、SupremaデバイスとBioStar 2 サーバー間の既存の接続は一時的に切断されます。
+
+4. BioStar 2 サーバーはステップ1と同じ順序で Suprema 装置に再接続します。
+
+:::info
+
+このときに使用される BioStar 2 のランダムに割り当てられたポートは、ステップ1で使用したポートと異なる場合があります。
+
+:::
+
+### "装置からサーバー" モードを使用する場合
+
+<Image src='/img/how-to/5._dts_mode.png' className='none' width='700' alone />
+
+1. まず、次の順序でSupremaデバイスがBioStar 2に接続される必要があります。
+
+   1. Suprema 装置はランダムに割り当てられたポートを使用して、BioStar 2 サーバーの 51212 ポートに接続要求を送信します。
+
+   2. BioStar 2 サーバーは接続要求を受信すると、51212 ポートを使用して Suprema 装置のランダムに割り当てられたポートへ応答を送信します。
+
+   3. SupremaデバイスがBioStar 2 サーバーに接続されます。
+
+2. BioStar 2 で <Cmd sid='setting.sever.secure.comm.menu' product='2' /> 機能を有効にすると、BioStar 2 サーバーは既存の接続を通じて 51212 ポートを使用し、Suprema 装置のランダムに割り当てられたポートへセキュア通信用の証明書を送信します。
+
+3. 証明書の送信が完了すると、SupremaデバイスとBioStar 2 サーバー間の既存の接続は一時的に切断されます。
+
+4. BioStar 2 サーバーはステップ1と同じ順序で Suprema 装置に再接続します。ただし、このとき再接続に使用する BioStar 2 のポートは 51212 ではなく 51213 です。
+
+:::info
+
+このときに使用する Suprema 装置のランダムに割り当てられたポートは、ステップ1で使用したポートと異なる場合があります。
+
+:::

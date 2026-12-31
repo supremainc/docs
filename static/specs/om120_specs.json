@@ -59,6 +59,14 @@
                   "RS-485 TX: 1ea",
                   "RS-485 RX: 1ea",
                   "AUX IN: 2ea"
+                ],
+                "fr": [
+                  "POWER : 1",
+                  "STATUS : 1",
+                  "RELAY : 12",
+                  "RS-485 TX : 1",
+                  "RS-485 RX : 1",
+                  "AUX IN : 2"
                 ]
               }
             }
@@ -71,7 +79,8 @@
             "ko": "-20 °C ~ 60 °C",
             "en": "-20 °C ~ 60 °C",
             "es": "De -20 °C a 60 °C",
-            "ja": "-20 °C ~ 60 °C"
+            "ja": "-20 °C ~ 60 °C",
+            "fr": "De -20 °C à 60 °C"
           }
         },
         "storage_temp": {
@@ -81,7 +90,8 @@
             "ko": "-40 °C ~ 70 °C",
             "en": "-40 °C ~ 70 °C",
             "es": "De -40 °C a 70 °C",
-            "ja": "-40 °C ~ 70 °C"
+            "ja": "-40 °C ~ 70 °C",
+            "fr": "De -40 °C à 70 °C"
           }
         },
         "operating_humidity": {
@@ -91,7 +101,8 @@
             "ko": "0 % ~ 95 %, 비응축",
             "en": "0 % ~ 95 %, non-condensing",
             "es": "Del 0 % al 95 %, sin condensación",
-            "ja": "0 % ~ 95 %（結露なきこと）"
+            "ja": "0 % ~ 95 %（結露なきこと）",
+            "fr": "De 0 % à 95 %, sans condensation"
           }
         },
         "storage_humidity": {
@@ -101,7 +112,8 @@
             "ko": "0 % ~ 95 %, 비응축",
             "en": "0 % ~ 95 %, non-condensing",
             "es": "Del 0 % al 95 %, sin condensación",
-            "ja": "0 % ~ 95 %（結露なきこと）"
+            "ja": "0 % ~ 95 %（結露なきこと）",
+            "fr": "De 0 % à 95 %, sans condensation"
           }
         },
         "certifications": {
@@ -111,7 +123,8 @@
             "ko": "CE, UKCA, KC, FCC, RoHS, REACH, WEEE",
             "en": "CE, UKCA, KC, FCC, RoHS, REACH, WEEE",
             "es": "CE, UKCA, KC, FCC, RoHS, REACH, WEEE",
-            "ja": "CE、UKCA、KC、FCC、RoHS、REACH、WEEE"
+            "ja": "CE、UKCA、KC、FCC、RoHS、REACH、WEEE",
+            "fr": "CE, UKCA, KC, FCC, RoHS, REACH, WEEE"
           }
         }
       }
@@ -127,7 +140,8 @@
             "ko": "1채널",
             "en": "1 ch",
             "es": "1 canal",
-            "ja": "1 チャンネル"
+            "ja": "1 チャンネル",
+            "fr": "1 canal"
           }
         },
         "rs485_protocol": {
@@ -137,7 +151,8 @@
             "ko": "OSDP V2 호환",
             "en": "OSDP V2 compliant",
             "es": "Compatible con OSDP V2",
-            "ja": "OSDP V2 準拠"
+            "ja": "OSDP V2 準拠",
+            "fr": "Conforme OSDP V2"
           }
         },
         "auxInput": {
@@ -147,7 +162,8 @@
             "ko": "스위치 접점 입력 2채널",
             "en": "2 ch Dry Contact Input",
             "es": "2 canales de entrada de contacto seco",
-            "ja": "2 チャンネルドライ接点入力"
+            "ja": "2 チャンネルドライ接点入力",
+            "fr": "2 entrées à contact sec"
           }
         },
         "relay": {
@@ -157,7 +173,8 @@
             "ko": "12개",
             "en": "12 relays",
             "es": "12 relés",
-            "ja": "12 リレー"
+            "ja": "12 リレー",
+            "fr": "12 relais"
           }
         }
       }
@@ -177,7 +194,8 @@
                 "ko": "전류: 최대 0.6 A",
                 "en": "Current: Max. 0.6 A",
                 "es": "Corriente: Máx. 0.6 A",
-                "ja": "電流：最大 0.6 A"
+                "ja": "電流：最大 0.6 A",
+                "fr": "Courant : 0,6 A max."
               }
             }
           }
@@ -189,7 +207,8 @@
             "ko": "최대: 5 V (접점 출력)",
             "en": "Max.: 5 V (Dry Contact)",
             "es": "Máx.: 5 V (contacto seco)",
-            "ja": "最大 5 V（ドライ接点）"
+            "ja": "最大 5 V（ドライ接点）",
+            "fr": "Max. : 5 V (contact sec)"
           }
         },
         "relay": {
@@ -199,7 +218,8 @@
             "ko": "5 A @ 30 VDC Resistive load",
             "en": "5 A @ 30 VDC Resistive load",
             "es": "Carga resistiva de 5 A a 30 VCC",
-            "ja": "5 A @ 30 VDC 抵抗負荷"
+            "ja": "5 A @ 30 VDC 抵抗負荷",
+            "fr": "Charge résistive : 5 A à 30 VDC"
           }
         }
       }

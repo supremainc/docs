@@ -1,0 +1,150 @@
+---
+id: manage-device
+title: Entretenir la caméra
+description: Explique comment gérer efficacement la caméra en la redémarrant ou en initialisant ses paramètres.
+---
+
+Gérez efficacement la caméra en la redémarrant ou en initialisant ses paramètres. Présente trois méthodes : redémarrage, réinitialisation de la configuration et réinitialisation d’usine.
+
+Utilisez la fonctionnalité de maintenance de la caméra dans les situations suivantes.
+
+* Lorsqu’une personne extérieure ne disposant pas des droits d’administration essaie de retirer le capot de la caméra et que vous souhaitez appliquer des mesures de sécurité afin d’empêcher la caméra de fonctionner normalement.
+
+* Après avoir modifié les paramètres réseau, pour appliquer les nouveaux paramètres.
+
+* Lorsque la caméra répond lentement ou que ses performances se dégradent.
+
+* Lorsque le système ne fonctionne pas normalement.
+
+* Lorsque vous devez restaurer tous les paramètres de la caméra à leurs valeurs par défaut.
+
+* Avant de remettre la caméra à un autre utilisateur, pour supprimer toutes les informations.
+
+* Lorsqu’un problème du système nécessite de restaurer les valeurs par défaut d’usine.
+
+:::warning
+
+* Ne coupez pas l’alimentation de la caméra pendant le redémarrage ou l’initialisation.
+
+* **Réinitialisation d’usine** supprime définitivement toutes les données utilisateur, les enregistrements d’événements et les journaux. Cette action est irréversible ; procédez avec une extrême prudence.
+
+* Sauvegardez les données nécessaires avant l’initialisation.
+
+:::
+
+## <Cmd sid='tamper' product='cam' className='normal' />
+
+Activez la fonctionnalité <Cmd sid='tamper' product='cam' /> de la caméra afin de supprimer les certificats et les clés de la caméra lorsqu’une personne extérieure ne disposant pas des droits d’administration tente de retirer le capot de la caméra, empêchant ainsi la caméra de fonctionner normalement.
+
+1. Cliquez sur le menu <Cmd sid='system' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='device_info' product='cam' /> dans la barre latérale gauche.
+
+3. Cliquez sur le bouton à bascule dans la section <Cmd sid='tamper' product='cam' /> pour activer la fonctionnalité.
+
+   <ProdImg src='/img/cam-server/cam-webserver-system-tamper.png' />
+
+4. Lorsque le message d’avertissement s’affiche, cliquez sur <Cmd sid='ok' product='cam' />.
+
+Cette fonctionnalité enregistre automatiquement les modifications sans cliquer sur <Cmd sid='save' product='cam' />.
+
+:::caution
+
+Lorsque la fonctionnalité <Cmd sid='tamper' product='cam' /> est activée et que l’administrateur doit retirer le capot de la caméra pour la maintenance, désactivez temporairement la fonctionnalité <Cmd sid='tamper' product='cam' /> avant de poursuivre. Réactivez-la une fois la tâche terminée afin de maintenir les mesures de sécurité.
+
+:::
+
+## Redémarrer la caméra
+
+Redémarrez la caméra pour appliquer les modifications de paramètres ou restaurer les performances du système. Le redémarrage réinitialise le système tout en conservant les paramètres actuels.
+
+1. Cliquez sur le menu <Cmd sid='system' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='device_info' product='cam' /> dans la barre latérale gauche.
+
+3. Dans la section <Cmd sid='firmware_reset' product='cam' />, sous <Cmd sid='reboot' product='cam' />, cliquez sur <Cmd sid='apply' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-system-reboot-init.png' />
+
+4. Lorsque la fenêtre contextuelle de confirmation de redémarrage s’affiche, cliquez sur <Cmd sid='ok' product='cam' />.
+
+:::info
+
+* Pendant le redémarrage, la caméra est temporairement indisponible. Le redémarrage prend au moins 1 à 2 minutes.
+
+* N’éteignez pas la caméra pendant le redémarrage. Le système risque d’être endommagé.
+
+* Si l’adresse IP de la caméra change après le redémarrage, connectez-vous à l’aide de la nouvelle adresse IP.
+
+* Lorsque le redémarrage commence, la connexion à l’interface web se coupe automatiquement. C’est un comportement normal.
+
+:::
+
+## Réinitialisation
+
+Initialisez les paramètres de la caméra ou rétablissez-la entièrement aux valeurs par défaut d’usine. Deux méthodes d’initialisation sont disponibles ; elles suppriment des données différentes, choisissez donc avec précaution.
+
+### Comparaison des méthodes d’initialisation
+
+| Méthode | Description | Données supprimées | Données conservées |
+| --- | --- | --- | --- |
+| <Cmd sid='config_reset' product='cam' /> | Initialiser uniquement les paramètres | Paramètres de la caméra, paramètres réseau (facultatif), profils vidéo, règles, comptes | Informations utilisateur, données faciales, événements/journaux |
+| <Cmd sid='factory_reset' product='cam' /> | Supprimer toutes les données et restaurer les valeurs par défaut d’usine | Tous les paramètres, informations utilisateur, événements, journaux, comptes | - |
+
+### <Cmd sid='config_reset' product='cam' className='normal' />
+
+Initialisez uniquement les paramètres ; les informations utilisateur et les données de journal sont conservées.
+
+1. Cliquez sur le menu <Cmd sid='system' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='device_info' product='cam' /> dans la barre latérale gauche.
+
+3. Dans la section <Cmd sid='firmware_reset' product='cam' />, sous <Cmd sid='config_reset' product='cam' />, cliquez sur <Cmd sid='reset' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-system-reboot-init.png' />
+
+   Pour exclure les paramètres réseau de l’initialisation, cochez la case de l’option <Cmd sid='config_reset_excluding_network' product='cam' />.
+
+4. Lorsque la fenêtre contextuelle de confirmation de réinitialisation des paramètres s’affiche, cliquez sur <Cmd sid='ok' product='cam' />.
+
+La réinitialisation des paramètres s’effectue et la caméra redémarre automatiquement.
+
+### <Cmd sid='factory_reset' product='cam' className='normal' />
+
+Initialisez complètement la caméra pour la rétablir aux valeurs par défaut d’usine. Cette action est irréversible.
+
+:::warning
+
+La réinitialisation d’usine supprime définitivement toutes les données. Cette action est irréversible ; procédez avec une extrême prudence.
+
+:::
+
+1. Cliquez sur le menu <Cmd sid='system' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='device_info' product='cam' /> dans la barre latérale gauche.
+
+3. Dans la section <Cmd sid='firmware_reset' product='cam' />, sous <Cmd sid='factory_reset' product='cam' />, cliquez sur <Cmd sid='reset' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-system-reboot-init.png' />
+
+   Pour exclure les paramètres réseau de l’initialisation, cochez la case de l’option <Cmd sid='config_reset_excluding_network' product='cam' />.
+
+4. Lorsque la fenêtre contextuelle de confirmation de la réinitialisation d’usine s’affiche, cliquez sur <Cmd sid='ok' product='cam' />.
+
+5. Lorsque la fenêtre contextuelle de confirmation finale s’affiche, saisissez le mot de passe administrateur.
+
+6. Cliquez sur <Cmd sid='ok' product='cam' />.
+
+:::info
+
+* Une fois la réinitialisation d’usine terminée, les éléments suivants sont rétablis à leurs valeurs par défaut.
+
+  * ID administrateur : **admin**
+
+  * Paramètres réseau : DHCP
+
+  * Toutes les données utilisateur, les événements et les journaux : supprimés
+
+* Après la réinitialisation d’usine, définissez un nouveau mot de passe par défaut lorsque vous accédez à l’interface web.
+
+:::

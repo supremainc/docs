@@ -1,0 +1,197 @@
+---
+id: troubleshooting
+title: Dépannage
+description: Fournit des solutions aux problèmes courants du plugin, tels que les échecs de connexion, les événements non reçus, les erreurs de certificat SSL et les performances lentes, ainsi qu’une foire aux questions.
+keywords:
+  - Dépannage
+  - FAQ
+  - Erreur de connexion
+---
+
+<details className='faqs'>
+<summary>**Erreur : échec de connexion**</summary>
+
+**Symptômes :**
+
+- Le plugin ne parvient pas à se connecter au serveur BioStar X.
+
+- Des erreurs d’authentification ou de connexion apparaissent dans les journaux.
+
+**Solutions :**
+
+1. **Vérifier la connectivité réseau**
+
+   ping (BioStar X server IP) -t
+
+2. **Vérifier les identifiants**
+
+   - Confirmez que le nom d’utilisateur et le mot de passe configurés sont corrects.
+
+   - Connectez-vous directement à l’interface web BioStar X avec les mêmes identifiants.
+
+3. **Vérifier le pare-feu et le routage**
+
+   - Assurez-vous que les ports requis (par exemple HTTP ou HTTPS et `C:\Program Files\BioStar X(x64)\setting.conf`) sont autorisés entre les serveurs Milestone XProtect et BioStar X.
+
+   - Vérifiez les conflits de ports.
+
+4. **Confirmer l’état du serveur BioStar X**
+
+   - Vérifiez que le service BioStar X est en cours d’exécution.
+
+   - Redémarrez le service BioStar X si nécessaire, conformément à votre processus de gestion des changements.
+
+</details>
+
+<details className='faqs'>
+<summary>**Problème : aucun événement reçu**</summary>
+
+**Symptômes :**
+
+- Le plugin se connecte correctement, mais aucun événement n’est affiché dans Milestone XProtect.
+
+- Les listes d’événements restent vides même lorsque des activités d’accès se produisent.
+
+**Solutions :**
+
+1. **Vérifier la configuration d’interrogation des événements**
+
+   - Réglez **Event polling interval (ms)** sur un intervalle plus court, par exemple 1000–5000 ms, pour des mises à jour d’événements quasi en temps réel.
+
+   - Augmentez **Event polling max count** à 200 ou 500 afin de gérer des volumes d’événements plus élevés.
+
+2. **Vérifier la génération d’événements dans BioStar X**
+
+   - Déclenchez des événements de test (par exemple, présentez un identifiant sur un lecteur) pour confirmer que des événements sont générés.
+
+   - Consultez les journaux d’événements BioStar X pour confirmer que les événements sont enregistrés côté BioStar X.
+
+</details>
+
+<details className='faqs'>
+<summary>**Erreurs de certificat SSL**</summary>
+
+**Symptômes :**
+
+- Échecs de connexion SSL/TLS entre Milestone XProtect et BioStar X.
+
+- Erreurs de validation de certificat ou de confiance dans les journaux.
+
+**Solutions :**
+
+1. **Certificats auto-signés**
+
+   - Pour les tests initiaux, vous pouvez définir temporairement « Use SSL » sur false afin de confirmer la connectivité en HTTP, si cela est autorisé par votre politique de sécurité.
+
+   - Importez le certificat du serveur BioStar X ou le certificat de l’autorité de certification CA émettrice dans le magasin de certificats Windows sur le serveur Milestone XProtect afin d’établir la confiance.
+
+2. **Certificats publics ou d’entreprise**
+
+   - Vérifiez que le certificat est valide et qu’il n’a pas expiré.
+
+   - Assurez-vous que la chaîne de certificats complète (y compris les CA intermédiaires) est correctement installée sur le serveur BioStar X.
+
+</details>
+
+<details className='faqs'>
+<summary>**Performances lentes**</summary>
+
+**Symptômes :**
+
+- Traitement des événements retardé dans Milestone XProtect.
+
+- Utilisation élevée du CPU ou du réseau sur les serveurs Milestone XProtect ou BioStar X.
+
+**Solutions :**
+
+1. **Ajuster les paramètres d’interrogation pour l’équilibrage de charge**
+
+   - Augmentez l’**Event polling interval (ms)** pour réduire la fréquence d’interrogation et la charge serveur.
+
+   - Diminuez **Event polling max count** si le traitement de lots importants d’événements provoque des retards.
+
+2. **Vérifier la latence réseau et la bande passante**
+
+   - Assurez-vous que la latence entre les serveurs Milestone XProtect et BioStar X se situe dans des limites acceptables pour votre déploiement.
+
+   - Si nécessaire, travaillez avec votre équipe réseau pour optimiser le routage, la bande passante ou la qualité de service (QoS) pour le trafic de contrôle d’accès.
+
+</details>
+
+<details className='faqs'>
+<summary>**Une fenêtre contextuelle d’erreur « No access control plugins are available... » s’affiche**</summary>
+
+**Symptôme :**
+
+<Image src='/img/integration/milestone/troubleshooting-no-plugins.png' alone />
+
+Create Access Control System Integration
+
+- No access control plugins are available. Vérifiez que les plugins sont installés sur le serveur Event Server et que le service Event Server est en cours d’exécution.
+
+**Solution :**
+
+<Image src='/img/integration/milestone/troubleshooting-restart-event-server.png' alone />
+
+1. Cliquez avec le bouton droit sur l’icône **Milestone Event Server** dans la barre des tâches.
+
+2. Sélectionnez **Restart Event Server service**, puis redémarrez **Milestone Event Server**, **Management Client** et **Smart Client** pour vérifier que l’erreur est résolue.
+
+</details>
+
+## Foire aux questions
+
+<details className='faqs'>
+<summary>**Combien de périphériques le plugin peut-il gérer ?**</summary>
+
+Le plugin peut généralement prendre en charge plus de 1 000 périphériques par instance de plugin, selon le matériel du serveur, les performances de la base de données et la capacité du réseau. Pour les déploiements très importants, envisagez des tests de performance et une mise à l’échelle à l’aide de plusieurs instances si nécessaire.
+
+</details>
+
+<details className='faqs'>
+<summary>**Puis-je utiliser plusieurs serveurs BioStar X ?**</summary>
+
+Chaque instance du plugin MIPAccessControl se connecte à un seul serveur BioStar X. Pour intégrer plusieurs serveurs BioStar X, configurez une instance distincte de système de contrôle d’accès MIPAccessControl dans Milestone XProtect pour chaque serveur.
+
+</details>
+
+<details className='faqs'>
+<summary>**Quelle est la différence entre les options liées à l’interrogation ?**</summary>
+
+Le plugin utilise une interrogation HTTP de l’API BioStar X à des intervalles définis par les paramètres **Event polling interval (ms)** et **Event polling max count**. Des intervalles plus courts et des valeurs max plus élevées assurent une transmission des événements plus rapide, mais augmentent la charge sur les deux systèmes. Des intervalles plus longs et des valeurs plus faibles réduisent la charge, mais peuvent retarder la visibilité des événements.
+
+</details>
+
+<details className='faqs'>
+<summary>**Comment mettre à jour le plugin ?**</summary>
+
+1. Téléchargez la dernière version du programme d’installation du plugin depuis votre source de distribution.
+
+2. Dans Milestone Management Client, arrêtez ou désactivez l’instance de système de contrôle d’accès MIPAccessControl concernée si vos procédures opérationnelles l’exigent.
+
+3. Exécutez le nouveau programme d’installation (MilestonePluginSetup.msi) avec des privilèges d’administrateur.
+
+4. Redémarrez Milestone Management Client et, si nécessaire, redémarrez les services Milestone XProtect Access Control.
+
+</details>
+
+<details className='faqs'>
+<summary>**Puis-je personnaliser les types d’événements ?**</summary>
+
+Les catégorisations et les mappages d’événements utilisés par le plugin sont définis dans le fichier de configuration EventTypeCategories.json. Vous pouvez modifier ce fichier pour personnaliser la manière dont les événements BioStar X sont regroupés et affichés dans Milestone XProtect, conformément à votre processus de gestion des changements et après tests.
+
+</details>
+
+<details className='faqs'>
+<summary>**Le plugin est-il compatible avec les déploiements cloud de BioStar X ?**</summary>
+
+Le plugin est conçu principalement pour des installations BioStar X sur site. L’utilisation avec BioStar X hébergé dans le cloud dépend d’une connectivité réseau sécurisée, du routage et de l’accessibilité de l’API entre le serveur Milestone XProtect et l’environnement BioStar X.
+
+</details>
+
+<details className='faqs'>
+<summary>**Comment sauvegarder ma configuration ?**</summary>
+
+La configuration du plugin, y compris les paramètres de connexion et de mappage, est stockée dans la base de données de configuration Milestone XProtect. Assurez-vous que vos procédures de sauvegarde régulières Milestone XProtect sont en place ; ces sauvegardes incluront les paramètres du plugin MIPAccessControl.
+
+</details>

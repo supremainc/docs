@@ -1,0 +1,115 @@
+# ユーザー登録方法
+
+システムに新しいユーザーを追加する方法はいくつかありますが、次の三つの方法が最もよく使用されます。
+
+1. BioStar 2サーバーに新しいユーザーを直接追加し、データをデバイスと同期します。
+
+2. BioStar 2モバイルアプリでサーバーに新しいユーザーを直接追加し、データをデバイスと同期します。
+
+3. デバイスでユーザーを追加してサーバーに取り込んだ後、サーバーから別のデバイスへ送信します。
+
+* <Cmd sid='audit.setting.server.user_sync_method' product='2' /> オプションをオンにすると、データが自動的に送信されます。詳細については、以下のリンクを確認してください。[デバイスで登録/編集したユーザーデータを同期する方法](device-user-data-sync)
+
+このドキュメントでは、\#1の方法を詳しく説明します。
+
+## BioStar 2クライアントで新しいユーザーを追加
+
+1. <Cmd sid='common.gnb.user' product='2' /> タブに移動し、<Cmd sid='button.func.addUser' product='2' /> ボタンをクリックしてください。
+
+   <Image src='/img/how-to/11.png' width='1000' alone />
+
+2. 情報セクションで、必須項目と任意項目を入力してください。必須項目は、<Cmd sid='common.name' product='2' /> と <Cmd sid='user.authMode.id' product='2' /> です。ユーザーがモバイルアプリを使用できるようにするには、BioStarのオペレーター権限レベルのいずれかと、ログインID、パスワードをユーザーに設定してください。
+
+   <Image src='/img/how-to/2.png' width='900' alone />
+
+3. 割り当てるクレデンシャルを選択してください。
+
+   <Image src='/img/how-to/11.jpg' width='600' alone />
+
+   PINは4桁以上の数字を入力する必要があり、認証モードはこのユーザーに個人認証モードを使用するかどうかを示します。指紋を登録する際は、高い品質スコア（推奨80）から開始してください。指紋の品質が低いと、照合性能に影響する可能性があるためです。
+
+   * QR/バーコード:
+
+      [How To Issue BioStar 2 QR in BioStar 2 SW](https://support.supremainc.com/en/support/solutions/articles/24000068744--biostar-2-how-to-issue-biostar-2-qr-in-biostar-2-sw)
+
+      [How To Use Third party QR in BioStar 2](https://support.supremainc.com/en/support/solutions/articles/24000068745--biostar-2-how-to-use-third-party-qr-in-biostar-2)
+
+   1. 指紋登録手順:
+
+      1. デバイス選択
+
+      2. 品質スコアを80以上に設定
+
+      3. <Cmd sid='button.addplus' product='2' /> ボタンをクリックし、指紋番号を選択（例：一つ目、二つ目）
+
+      4. <Cmd sid='button.scan' product='2' /> ボタンをクリックし、センサーで指紋をスキャンしてください
+
+      5. 案内に従って登録された指紋の状態を確認した後、<Cmd sid='button.enroll' product='2' /> ボタンをクリックしてください
+
+      :::info
+
+      ユーザー1名あたり、異なる指紋を10個まで登録できます。 
+
+      :::
+
+      <Image src='/img/how-to/5.png' width='600' alone />
+
+   2. 顔登録手順: 対応デバイス: FaceStation 2, FaceLite
+
+      1. デバイス選択
+
+      2. <Cmd sid='button.addplus' product='2' /> ボタンをクリックし、顔番号を選択（例：一番目、二番目）
+
+      3. <Cmd sid='button.scan' product='2' /> ボタンをクリックし、デバイスの前で顔をスキャン
+
+      4. 案内に従って登録された顔の状態を確認した後、<Cmd sid='button.enroll' product='2' /> ボタンをクリック
+
+      :::info
+
+      FaceStation 2とFaceLiteでは、ユーザーあたり最大5件の顔を登録できます。
+
+      :::
+
+   3. ビジュアルフェイス登録手順: 対応デバイス: FaceStation F2
+
+      1. デバイス選択
+
+      2. <Cmd sid='button.addplus' product='2' /> ボタンをクリックし、顔番号を選択（例：一番目、二番目）
+
+      3. <Cmd sid='button.scan' product='2' /> ボタンをクリックし、デバイスの前で顔をスキャン
+
+         * ユーザーの写真がある場合は <Cmd sid='button.uploadImage' product='2' />をクリック
+
+      4. 案内に従って登録された顔の状態を確認した後、<Cmd sid='button.enroll' product='2' /> ボタンをクリック
+
+      :::info
+
+      FaceStation F2では、ユーザーあたり最大2件の顔を登録できます。詳細については以下のドキュメントを参照してください。[ビジュアルフェイスのクレデンシャル登録方法](visual-face-enrollment)
+
+      :::
+
+4. <Cmd sid='button.addCard' product='2' /> ボタンをクリックして新しいカードを登録してください。ユーザーあたり最大8枚のカードを登録できます。
+
+   次の三つの登録方法をサポートしています:
+
+   * デバイスでカードを読み取って登録
+
+   * 以前に登録されたカードから指定
+
+   * カード番号を直接入力してユーザーに割り当て
+
+   <Image src='/img/how-to/7.png' width='600' alone />
+
+5. 全データを確認し、<Cmd sid='button.apply' product='2' />をクリックしてサーバーDBに登録してください。
+
+   <Image src='/img/how-to/9.png' width='1000' alone />
+
+6. サーバーでユーザーの自動同期が有効になっている場合、デバイスは新しいユーザーデータを直ちに受け取るため、ユーザーをデバイスに別途送信しなくてもユーザーはデバイスを利用できます。
+
+   <Image src='/img/how-to/10.png' width='1000' alone />
+
+## 動画デモ
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/addnewuser.mp4" type="video/mp4" />
+</video>

@@ -1,0 +1,85 @@
+# Cómo usar el diseño de tarjeta inteligente personalizado en la app Suprema Device Manager
+
+* Suprema Device Manager: v1.1.8 o superior (SO Android)
+
+* XPass D2: v1.7.1 o superior
+
+## ¿Qué es Suprema Device Manager?
+
+* Esta app es una aplicación que permite verificar o cambiar la configuración de XPass 2 y XPass D2, y actualizar el firmware. Esta aplicación se puede instalar y usar en los dispositivos móviles de los usuarios.
+
+* [Cómo usar la app Suprema Device Manager](device-manager-app)
+
+## ¿Qué es la tarjeta inteligente personalizada y por qué necesita esta función?
+
+* Entre los casos en los que un sistema de terceros se integra con dispositivos BioStar 2/Suprema, hay escenarios en los que el dispositivo Suprema necesita leer una tarjeta inteligente emitida por un sistema de terceros distinto de BioStar 2. Agregamos la función de diseño de tarjeta inteligente personalizado en BioStar 2 y Suprema Device Manager para dar soporte a algunos de estos casos.
+
+* Este artículo explica el uso de la app Suprema Device Manager en el caso de XPass D2.
+
+:::info
+
+* Para una introducción a la función de diseño de tarjeta inteligente personalizado de BioStar 2, consulte el siguiente artículo.
+
+* Artículo relacionado: [Cómo configurar el diseño de tarjeta inteligente personalizado](https://support.supremainc.com/en/support/solutions/articles/24000087955)
+
+:::
+
+## Casos en los que es necesario configurar el diseño de tarjeta inteligente personalizado mediante Suprema Device Manager
+
+1. Cuando XPass D2 se utiliza como lector simulado para un dispositivo de terceros.
+
+2. Cuando es difícil cambiar la configuración de XPass D2 mediante BioStar 2.
+
+## Preparativos
+
+* App Suprema Device Manager (compatible con SO Android)
+
+* XPass D2 con firmware v1.7.1
+
+:::info
+
+* Si el firmware de su dispositivo no es v1.7.1, también puede actualizarlo mediante la app Suprema Device Manager (sin embargo, debe guardar el firmware en su dispositivo móvil).
+
+* Consulte el documento enlazado para saber cómo actualizar el firmware de XPass D2 mediante la app Suprema Device Manager. [Cómo usar la app Suprema Device Manager](device-manager-app)
+
+:::
+
+## Alerta
+
+* La función de tarjetas inteligentes personalizadas solo admite dos tipos: MIFARE y DESFire.
+
+* Para tipos de tarjeta distintos de los indicados arriba, el cliente debe contactar al equipo de Suprema para recibir asesoría.
+
+   :::info
+
+  * [Contactar a Ventas de Suprema](https://www.supremainc.com/en/about/contact-us.asp)
+
+  * [Contactar al equipo técnico de Suprema](https://www.supremainc.com/en/support/main.asp)
+
+   :::
+
+* Admite solo el tipo de datos binario.
+
+* El cliente debe comunicarse con el equipo de Suprema para recibir asesoría, excepto para el tipo de datos indicado arriba. Consulte la información de contacto anterior.
+
+* Se puede configurar el orden de bytes: MSB o LSB.
+
+   :::caution
+
+  * Esta NO es la tarjeta con datos biométricos.
+
+  * El nombre original de la función Smart Card Layout se ha cambiado a <Cmd sid='device.batch.supremaSmartCardLayout' product='2' />.
+
+   :::
+
+### Los pasos 1 a 4 son los mismos tanto para los casos de MIFARE como de DESFire
+
+<Image src='/img/how-to/devicemanagercustomsmart1.png' className='none' width='1000' alone />
+
+1. MIFARE
+
+   <Image src='/img/how-to/devicemanagercustomsmart2.png' className='none' width='1000' alone />
+
+2. DESFire y DESFire Avanzado
+
+   <Image src='/img/how-to/devicemanagercustomsmart3.png' className='none' width='1000' alone />

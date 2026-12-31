@@ -1,0 +1,69 @@
+# 출입문 추가 및 설정하기
+
+:::info
+
+출입문 설정에서 기본 릴레이와 출입문 수준의 알람을 설정할 수 있습니다. '릴레이'는 출입문을 구성하는 최소 요소입니다. 릴레이를 설정하면 이를 출입문으로 구성할 수 있습니다. 화재 경보나 비상 봉쇄와 같은 지정된 이벤트가 발생했을 때 출입문을 열거나 닫으려는 사용자에게 매우 유용합니다. 
+
+:::
+
+1. <Cmd sid='common.gnb.door' product='2' /> 탭으로 이동해 <Cmd sid='button.func.addDoor' product='2' /> 버튼을 클릭하세요. 출입문이 여러 개이고 층이 여러 개라면 먼저 <Cmd sid='menu.door.allDoorGroups' product='2' />을 마우스 오른쪽 버튼으로 클릭해 출입문 그룹을 만드는 것이 좋습니다.
+
+   <Image src='/img/how-to/26.png' width='1000' alone />
+
+   그런 다음 생성한 출입문 그룹 중 하나를 클릭하고 <Cmd sid='button.func.addDoor' product='2' /> 버튼을 클릭하세요. 출입문 그룹이 이미 지정되어 있으며 정보 영역에 그룹 이름이 표시됩니다. 그런 다음 출입문 이름과 설명(필요시)을 입력하세요.
+
+   <Image src='/img/how-to/27.png' width='1000' alone />
+
+1. <Cmd sid='door.entryDevice' product='2' />를 설정하고, 출입문이 입실과 퇴실에 서로 다른 장치를 사용하면 <Cmd sid='door.exitDevice' product='2' />를 선택하세요. 그리고 출입문에 맞게 <Cmd sid='common.doorRelay' product='2' />, <Cmd sid='door.exitButton' product='2' />, <Cmd sid='door.doorSensor' product='2' />를 설정하세요. 
+
+   :::info
+
+   * 입실 장치는 입실 입력을 위해 바깥쪽에 설치된 장치를 말합니다.
+
+   * 퇴실 장치는 퇴실 입력을 위해 안쪽에 설치된 장치를 말합니다.
+
+   * 따라서 릴레이 배선이 외부에 노출되는 보안 위험을 피하려면 퇴실 장치나 Secure IO 2, DM-20 같은 출입문 IO 장치의 출입문 릴레이를 사용하도록 설정해야 합니다.
+
+   * <Cmd sid='door.doorSensor' product='2' />를 사용해 출입문 상태를 모니터링할 수 있습니다. BioStar 2 시스템 관리자나 사용자는 센서 감지를 통해 출입문이 열렸는지 닫혔는지 물리적인 출입문 상태를 알 수 있습니다. 또한 예상치 못한 출입문 상태가 발생하면 알람을 생성하는 데 사용할 수 있습니다.
+
+   * BioStar 2 출입문 설정에서 출입문 센서를 설정하고 출입문에 출입문 상태 센서를 연결할 것을 적극 권장합니다. <Cmd sid='eventType.20480' product='2' /> 로그 없이 <Cmd sid='eventType.20992' product='2' /> 로그가 감지되면 BioStar 2 소프트웨어나 BioStar 2 제품이 <Cmd sid='eventType.21504' product='2' /> 로그를 생성하고, 추가로 <Cmd sid='eventType.22016' product='2' />을 생성해 사용자에게 알릴 수 있습니다.
+
+   * 출입문에 장치를 추가하면 장치의 인증 모드가 <Cmd sid='door.authDoorControl.noAccessBadge' product='2' />으로 변경됩니다.
+
+   * 사용자의 출입을 허용하려면 [출입 그룹 만들기](access-group-creation)를 참고해 설정하세요. 
+
+   :::
+
+   <Image src='/img/how-to/28.png' width='1000' alone />
+
+1. 출입문 센서를 적용하면 장시간 열림 알람과 강제 열림 알람을 사용하도록 설정할 수 있습니다. 왼쪽의 <Cmd sid='button.addplus' product='2' /> 버튼을 클릭하고 '출력'을 사용하도록 설정한 후 '출력'을 낼 장치와 출력 신호를 내보낼 릴레이를 선택하세요. 단, 경고만 하려면 출입문 릴레이나 다른 중요한 출력에 사용하지 않는 장치를 '장치'로, 그 장치의 릴레이를 '출력'으로 설정해야 합니다. 출력이 섞여 의도하지 않은 릴레이 출력이 발생할 수 있기 때문입니다.
+
+   <Image src='/img/how-to/29.png' width='1000' alone />
+
+   <Image src='/img/how-to/35.png' width='900' alone />
+
+   예: 출입문의 장시간 열림 알람 설정입니다. 이렇게 설정하면 출입문 열림 상태가 장시간 열림 시간보다 오래 유지될 때 출입문 장시간 열림 알람 로그가 생성됩니다.
+
+   <Image src='/img/how-to/heldopen_alarm_01.png' width='1000' alone />
+
+   예: 출입문의 강제 열림 알람 설정입니다. 이렇게 설정하면 일반적으로 사용자 인증, 설정된 퇴실 버튼 누르기, BioStar 2의 열기 버튼 클릭으로 생성되는 출입문 개방 로그 없이 출입문 열림 로그가 감지될 때 출입문 강제 열림 알람 로그가 생성됩니다.
+
+   <Image src='/img/how-to/forcedopen_alarm_02.png' width='1000' alone />
+
+1. 장시간 열림 시간을 1초~15분 범위에서 설정하세요. 출입문이 이 장시간 열림 시간 설정보다 오래 열려 있으면 경고 이벤트가 발생해 상황을 알립니다.
+
+1. 같은 방법으로 <Cmd sid='door.forcedOpen' product='2' /> 알람도 경고하도록 설정할 수 있습니다.
+
+1. 설정을 마치면 반드시 <Cmd sid='button.apply' product='2' />을 클릭하고 출입문 목록에서 설정 결과를 확인하세요.
+
+   <Image src='/img/how-to/34.png' width='1000' alone />
+
+1. 그런 다음 출입문을 테스트해 경고 이벤트 알람이 발생하는지 확인하세요.
+
+   <Image src='/img/how-to/36.png' width='400' alone />
+
+## 동영상 데모
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/add_devices2.mp4" type="video/mp4" />
+</video>

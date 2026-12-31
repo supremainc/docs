@@ -1,0 +1,276 @@
+---
+id: manage-doors
+title: Gérer les portes
+description: Ce guide explique comment ajouter une porte contrôlée par la caméra. Il explique également comment associer des événements de contrôle d’accès, des relais, des boutons de sortie, des capteurs d’état de porte et des plannings de déverrouillage/verrouillage.
+---
+
+Ajoutez des portes que la caméra déverrouille et verrouille. Lors de l’ajout d’une porte, définissez l’événement de contrôle d’accès, la sortie relais et la durée d’ouverture de la porte. Ajoutez une porte avant de la sélectionner dans les niveaux d’accès et les règles de porte.
+
+Enregistrez la porte dans les cas suivants.
+
+* Ouvrir automatiquement la porte pour les utilisateurs authentifiés via l’authentification faciale
+
+* Permettre aux utilisateurs d’ouvrir la porte depuis l’intérieur en appuyant sur le bouton de sortie
+
+* Vérifier si la porte est ouverte ou fermée à l’aide d’un capteur
+
+* Faire fonctionner la porte selon une plage horaire, par exemple déverrouillée pendant les heures de bureau et verrouillée la nuit
+
+## Avant de commencer
+
+Vérifiez les éléments suivants avant d’ajouter une porte.
+
+* Chaque caméra vous permet d’enregistrer jusqu’à 10 portes. Avant la configuration, vérifiez le nombre de portes que la caméra contrôlera.
+
+* Créez d’abord l’événement de contrôle d’accès pour les décisions d’accès. Pour en savoir plus, voir <DocLink docId='device/vionyx_webserver/configure-access-control' />.
+
+* Assurez-vous que la serrure de porte est connectée à un port relais sur la caméra ou sur le périphérique E/S secondaire. Pour utiliser un périphérique E/S secondaire, ajoutez-le d’abord via RS-485. Pour en savoir plus, voir <DocLink docId='device/vionyx_webserver/configure-rs485' />.
+
+* Pour utiliser un bouton de sortie ou un capteur d’état de porte, assurez-vous que le périphérique est connecté à un port d’entrée.
+
+* Créez des plannings à l’avance pour utiliser les plannings de déverrouillage et de verrouillage. Pour plus d’informations, consultez <DocLink docId='device/vionyx_webserver/manage-schedule' />.
+
+## Ajouter des portes
+
+<Steps>
+<Step>
+
+### Commencer l’ajout de portes
+
+1. Cliquez sur le menu <Cmd sid='access' product='cam' /> dans l’angle supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='door' product='cam' /> dans la barre latérale gauche.
+
+   <ProdImg src='/img/cam-server/cam-acs-door.png' />
+
+3. Cliquez sur <Cmd sid='add_button' product='cam' /> en haut à droite de l’écran.
+
+4. Lorsque la fenêtre contextuelle <Cmd sid='add_door' product='cam' /> s’affiche, saisissez les informations de la porte. Renseignez tous les champs obligatoires pour activer le bouton <Cmd sid='save' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-acs-door-add.png' />
+
+</Step>
+<Step>
+
+### Saisir les informations de base
+
+Dans la section <Cmd sid='info' product='cam' />, saisissez les informations permettant d’identifier la porte.
+
+* <Cmd sid='id' product='cam' /> : l’identifiant unique de la porte. Le système le saisit automatiquement. Modifiez-le si nécessaire. N’utilisez pas un ID déjà attribué à une autre porte. Saisissez jusqu’à 64 caractères. Utilisez des lettres, des chiffres, des tirets(`-`) et des traits de soulignement(`_`).
+
+* <Cmd sid='name' product='cam' />: Saisissez le nom de la porte. Obligatoire. N’utilisez pas le même nom qu’une autre porte. Attribuez un nom basé sur l’emplacement, comme **Entrée principale** ou **Bureau du 2e étage**, pour distinguer les portes dans les niveaux d’accès et les règles.
+
+* <Cmd sid='description' product='cam' />: Saisissez une description de la porte.
+
+:::info
+
+* L’ID et le nom de la porte doivent être uniques dans le système. N’utilisez pas de valeurs déjà utilisées.
+
+* Une fois enregistré, l’ID de la porte reste inchangé.
+
+:::
+
+</Step>
+<Step>
+
+### Lier des événements de contrôle d’accès
+
+Dans la section <Cmd sid='ai_door_event' product='cam' />, sélectionnez une zone de contrôle d’accès dans la liste <Cmd sid='door_access_area' product='cam' /> à utiliser pour la décision d’accès de cette porte. La liste affiche les zones de contrôle d’accès définies lors de la création d’événements de contrôle d’accès.
+
+:::info
+
+* Liez chaque zone de contrôle d’accès à une seule porte. Ne sélectionnez pas une zone déjà liée à une autre porte.
+
+* La page AI Events empêche de supprimer ou de modifier la zone de contrôle d’accès liée à une porte. Pour changer la zone, dissociez-la d’abord de la porte.
+
+* Voir <DocLink docId='device/vionyx_webserver/configure-access-control' /> pour plus d’informations sur la création d’événements de contrôle d’accès.
+
+:::
+
+</Step>
+<Step>
+
+### Configurer les relais
+
+Dans la section <Cmd sid='select_relay' product='cam' />, configurez le relais qui commande la serrure de la porte.
+
+* <Cmd sid='port' product='cam' />: Sélectionnez le port de relais connecté à la serrure de la porte. Obligatoire. Sélectionnez un port de relais sur la caméra ou sur un périphérique d’E/S en aval. Ne sélectionnez pas de ports utilisés par une autre porte ou une règle IA.
+
+* <Cmd sid='switch_type' product='cam' />: Sélectionnez le type de contact de la serrure.
+
+  * <Cmd sid='normal_open' product='cam' />: Normalement ouvert, et se ferme lorsque le relais s’active.
+
+  * <Cmd sid='normal_close' product='cam' />: Normalement fermé, et s’ouvre lorsque le relais s’active.
+
+:::caution
+
+* <Cmd sid='switch_type' product='cam' /> s’applique au port de relais, pas à la porte. L’enregistrement d’une porte applique le paramètre à toutes les portes et règles qui utilisent ce port.
+
+* Vérifiez les spécifications de la serrure et sélectionnez le bon <Cmd sid='switch_type' product='cam' />. Une sélection incorrecte peut laisser la porte déverrouillée lors du fonctionnement normal.
+
+:::
+
+</Step>
+<Step>
+
+### Réglage de la durée de déverrouillage
+
+Dans la section <Cmd sid='unlock_time' product='cam' />, définissez combien de temps la porte doit rester déverrouillée après l’octroi de l’accès.
+
+* <Cmd sid='unlock_time' product='cam' /> : Déplacez le curseur ou saisissez une valeur dans le champ de saisie. Définissez une valeur comprise entre 1 et 120 secondes. Par défaut : 3 secondes.
+
+* <Cmd sid='keep_unlock_until_event_off' product='cam' /> : Sélectionnez cette option pour garder la porte déverrouillée jusqu’à la fin de l’événement de contrôle d’accès, quelle que soit la durée de déverrouillage. Cette option n’est disponible que lorsqu’une zone de contrôle d’accès est sélectionnée.
+
+:::info
+
+Le paramètre <Cmd sid='condition' product='cam' /> de l’événement de contrôle d’accès détermine quand l’événement se termine. Par exemple, pour verrouiller la porte immédiatement lorsqu’une personne s’introduit en suivant quelqu’un (tailgating), sélectionnez <Cmd sid='door_access_hold_keep_until_clear_or_violation' product='cam' /> dans l’événement de contrôle d’accès. Pour plus d’informations, voir <DocLink docId='device/vionyx_webserver/configure-access-control#eventTrigger' />.
+
+:::
+
+</Step>
+<Step>
+
+### Paramètres du bouton de sortie (facultatif)
+
+Si un bouton de sortie est installé à l’intérieur de la porte, définissez le port d’entrée connecté au bouton dans la section <Cmd sid='exit_button' product='cam' />. Le bouton de sortie ouvre la porte sans authentification faciale.
+
+* <Cmd sid='port' product='cam' /> : Sélectionnez le port d’entrée auquel le bouton de sortie est connecté.
+
+* <Cmd sid='switch_type' product='cam' /> : Sélectionnez le type de contact pour le bouton de sortie. La valeur par défaut est <Cmd sid='normal_open' product='cam' />.
+
+  * <Cmd sid='normal_open' product='cam' />: Normalement ouvert, et se ferme lorsque le relais s’active.
+
+  * <Cmd sid='normal_close' product='cam' />: Normalement fermé, et s’ouvre lorsque le relais s’active.
+
+</Step>
+<Step>
+
+### Paramètres de l’état de la porte (facultatif)
+
+Si un capteur de position de porte est installé, définissez le port d’entrée connecté au capteur dans la section <Cmd sid='door_status' product='cam' />. Après la configuration, l’écran <Cmd sid='door_control' product='cam' /> indique si la porte est ouverte ou fermée.
+
+* <Cmd sid='port' product='cam' /> : Sélectionnez le port d’entrée auquel le capteur de position de porte est connecté.
+
+* <Cmd sid='switch_type' product='cam' /> : Sélectionnez le type de contact du capteur. La valeur par défaut est <Cmd sid='normal_close' product='cam' />.
+
+  * <Cmd sid='normal_open' product='cam' />: Normalement ouvert, et se ferme lorsque le relais s’active.
+
+  * <Cmd sid='normal_close' product='cam' />: Normalement fermé, et s’ouvre lorsque le relais s’active.
+
+:::info
+
+* Connectez le bouton de sortie et le capteur de position de porte à des ports d’entrée différents.
+
+* Ne sélectionnez pas un port d’entrée utilisé par une autre porte.
+
+:::
+
+</Step>
+<Step>
+
+### Paramètres d’horaires (facultatif)
+
+Dans la section <Cmd sid='schedule' product='cam' />, configurez la porte pour qu’elle reste déverrouillée ou verrouillée selon des plages horaires.
+
+* <Cmd sid='unlock_schedule' product='cam' /> : Gardez la porte déverrouillée pendant la plage horaire sélectionnée. Utilisez cette option pour garder la porte du hall déverrouillée pendant les heures de pointe.
+
+* <Cmd sid='lock_schedule' product='cam' /> : Gardez la porte verrouillée pendant la plage horaire sélectionnée. Pendant ce créneau horaire, les utilisateurs enrôlés ne peuvent pas accéder à la porte. Cependant, les personnes à l’intérieur peuvent sortir en appuyant sur le bouton Exit.
+
+:::info
+
+Utilisez des plages horaires différentes pour les horaires d’ouverture et de verrouillage. Le système ne peut pas les enregistrer si les plages horaires se chevauchent.
+
+:::
+
+</Step>
+<Step>
+
+### Enregistrer la porte
+
+Une fois tous les paramètres définis, cliquez sur <Cmd sid='save' product='cam' />. Les portes enregistrées sont ajoutées à la liste des portes et sont disponibles dans les niveaux d’accès et les règles de porte.
+
+<ProdImg src='/img/cam-server/cam-acs-door-added-list.png' />
+
+</Step>
+</Steps>
+
+## Vérifier la liste des portes
+
+Dans la liste des portes, vérifiez les portes enregistrées ainsi que les événements et les ports associés à chaque porte.
+
+<ProdImg src='/img/cam-server/cam-acs-door-lists.png' />
+
+* Pour trouver une porte spécifique, saisissez le nom de la porte dans le champ de recherche (<Num num='1' />).
+
+* Sélectionnez une valeur dans la liste Rows per page (<Num num='2' />) dans l’angle supérieur droit. Cela modifie le nombre de portes par page.
+
+* Pour modifier le critère de tri, sélectionnez-en un dans <Cmd sid='sort_by_id' product='cam' />(<Num num='3' />).
+
+Les éléments suivants sont affichés dans la liste des portes.
+
+| Objet | Description |
+| --- | --- |
+| <Cmd sid='id' product='cam' /> | L’identifiant unique de la porte. |
+| <Cmd sid='name' product='cam' /> | Le nom de la porte. |
+| <Cmd sid='description' product='cam' /> | La description saisie lors de l’ajout ou de la modification de la porte. |
+| <Cmd sid='ai_event' product='cam' /> | La zone de contrôle d’accès associée à la porte. |
+| <Cmd sid='relay' product='cam' /> | Port relais qui commande la serrure de la porte. |
+| <Cmd sid='exit_button' product='cam' /> | Port d’entrée connecté au bouton de sortie. |
+| <Cmd sid='door_status' product='cam' /> | Port d’entrée connecté au capteur d’ouverture/fermeture de la porte. |
+| <Cmd sid='actions' product='cam' /> | Modifiez (<IcCamEdit />) ou supprimez (<IcCamTrash />) la porte. |
+
+## Modifier les portes
+
+1. Dans la liste des portes, cliquez sur le bouton <IcCamEdit title='Edit' /> tout à droite de la porte pour la modifier.
+
+2. Lorsque la fenêtre contextuelle <Cmd sid='edit_door' product='cam' /> s’affiche, modifiez les champs.
+
+   <ProdImg src='/img/cam-server/cam-acs-door-edit.png' />
+
+3. Cliquez sur <Cmd sid='save' product='cam' /> pour enregistrer les modifications.
+
+L’enregistrement des modifications les applique immédiatement aux niveaux d’accès et aux règles de porte qui utilisent la porte.
+
+:::caution
+
+Si la porte est verrouillée ou déverrouillée manuellement, la modification du <Cmd sid='switch_type' product='cam' /> du relais peut inverser la sortie et ouvrir une porte verrouillée. Contrôlez-la manuellement dans le menu <Cmd sid='door_control' product='cam' /> avant de modifier ce paramètre.
+
+:::
+
+:::info
+
+Modifiez le <Cmd sid='switch_type' product='cam' /> du relais et cliquez sur le bouton <Cmd sid='save' product='cam' />. Un message de confirmation s’affiche.
+
+<ProdImg src='/img/cam-server/cam-acs-door-edit-switch-type.png' />
+
+* Cliquez sur <Cmd sid='ok' product='cam' /> pour fermer le message de confirmation et appliquer immédiatement le nouveau type de contact au port relais. Cela s’applique également à toutes les portes et à toutes les règles qui utilisent le port.
+
+* Cliquez sur <Cmd sid='cancel' product='cam' /> pour conserver le type de contact et n’enregistrer que les autres modifications.
+
+* Le changement effectué pendant que la porte est maintenue ouverte ne prend effet qu’à la fin de la durée d’ouverture.
+
+:::
+
+## Supprimer la porte
+
+1. Dans la liste des portes, cliquez sur <IcCamTrash title='delete' /> tout à droite de la porte pour la supprimer.
+
+2. Si un message de confirmation s’affiche, vérifiez-le et cliquez sur <Cmd sid='ok' product='cam' />.
+
+La suppression de la porte la dissocie des événements de contrôle d’accès connectés et des niveaux d’accès. La porte supprimée disparaît également de la liste <Cmd sid='door_control' product='cam' /> et ne peut pas être restaurée.
+
+:::info
+
+* La suppression d’une porte utilisée dans un niveau d’accès ou une règle de porte supprime également le niveau d’accès et la règle de porte associés.
+
+* Pour ajouter, modifier ou supprimer des portes, vous devez disposer de l’autorisation <Cmd sid='read_write' product='cam' />. Si vous ne disposez pas de l’autorisation, contactez votre administrateur. Pour en savoir plus sur les rôles d’opérateur, consultez <DocLink docId='device/vionyx_webserver/manage-operators' />.
+
+:::
+
+<NextStep>
+<NextItem to='manage-access-levels' >
+
+Après avoir ajouté des portes, créez un niveau d’accès pour définir quand certains utilisateurs peuvent entrer.
+
+</NextItem>
+</NextStep>

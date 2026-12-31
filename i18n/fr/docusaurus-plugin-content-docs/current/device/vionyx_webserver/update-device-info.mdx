@@ -1,0 +1,113 @@
+---
+id: update-device-info
+title: Mettre à jour les informations de la caméra
+description: Découvrez comment gérer efficacement les caméras en saisissant le nom de la caméra, le mémo, l’emplacement et les coordonnées GPS.
+---
+
+Vérifiez les informations de base de la caméra et saisissez le nom de l’appareil, la description et l’emplacement afin de gérer plusieurs caméras au sein de votre organisation.
+
+Mettez à jour les informations de la caméra dans les situations suivantes :
+
+* Renommez une caméra installée en lui donnant un nom distinctif au sein de votre organisation.
+
+* Ajoutez des informations supplémentaires sur l’emplacement de la caméra ou son site d’installation.
+
+* Enregistrez l’emplacement précis de la caméra en saisissant des coordonnées GPS.
+
+* Ajoutez des notes ou des descriptions spécifiques pour chaque caméra lors de la gestion de plusieurs caméras.
+
+:::info
+
+* Les champs tels que le nom du modèle, le numéro de série et la version matérielle sont en lecture seule et ne peuvent pas être modifiés.
+
+* Le nom de la caméra, le mémo et l’emplacement prennent en charge Unicode et acceptent le coréen, l’anglais, les chiffres et les caractères spéciaux.
+
+:::
+
+## Vérifier les informations de base de la caméra
+
+Vérifiez les informations de base, telles que le modèle de la caméra, le numéro de série et la version matérielle.
+
+1. Cliquez sur le menu <Cmd sid='system' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='device_info' product='cam' /> dans la barre latérale gauche.
+
+   <ProdImg src='/img/cam-server/cam-webserver-system-device-info.png' />
+
+Vous pouvez consulter les informations de base ci-dessous dans la section <Cmd sid='information' product='cam' />. Ces champs sont en lecture seule et ne peuvent pas être modifiés.
+
+* <Cmd sid='model' product='cam' />: Modèle de la caméra
+
+* <Cmd sid='device_sn' product='cam' />: Numéro de série de la caméra
+
+* <Cmd sid='hw_version' product='cam' />: Version matérielle
+
+* <Cmd sid='kernel' product='cam' />: Version du noyau
+
+* <Cmd sid='open_source_license' product='cam' />: Cliquez sur <Cmd sid='view' product='cam' /> pour afficher les informations sur la licence open source.
+
+## Définir les informations de la caméra
+
+Saisissez le nom de la caméra, le mémo et l’emplacement afin de gérer efficacement les caméras.
+
+1. Cliquez sur le menu <Cmd sid='system' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='device_info' product='cam' /> dans la barre latérale gauche.
+
+### Entrez le nom
+
+Saisissez un nom personnalisé pour que la caméra soit facile à identifier. Saisissez le nom de la caméra dans le champ de saisie <Cmd sid='name' product='cam' />.
+
+* Jusqu’à 64 caractères.
+
+* Autorise le coréen, l’anglais, les chiffres et les caractères spéciaux (`.`, `-`, `(`, `)`).
+
+> Exemple : "Entrée 1", "Salle de conférence A"
+
+:::info
+
+Le nom de la caméra saisi apparaît dans le menu du système et dans toute l’interface web, ce qui facilite l’identification de la caméra.
+
+:::
+
+### Ajouter un mémo
+
+Saisissez des informations supplémentaires ou un mémo pour la caméra. Saisissez un mémo ou une description dans le champ de saisie <Cmd sid='memo' product='cam' />. Jusqu’à 64 caractères.
+
+> Exemple : service d’installation, nom de l’administrateur, date d’installation
+
+### Saisir les informations de localisation
+
+Saisissez sous forme de texte l’emplacement d’installation de la caméra. Saisissez l’emplacement d’installation de la caméra dans le champ de saisie <Cmd sid='location' product='cam' />. Jusqu’à 64 caractères.
+
+> Exemple : « Entrée du hall du 1er étage », « Zone d’attente de la salle de conférence du 2e étage »
+
+### Enregistrer les paramètres
+
+Après avoir saisi toutes les informations, cliquez sur <Cmd sid='save' product='cam' /> dans le coin supérieur droit de l’écran.
+
+## Définir des coordonnées GPS
+
+Saisissez la position géographique exacte de la caméra sous forme de coordonnées GPS.
+
+1. Cliquez sur le menu <Cmd sid='system' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='device_info' product='cam' /> dans la barre latérale gauche.
+
+3. Pour activer le réglage GPS, cliquez sur le bouton bascule <Cmd sid='gps' product='cam' /> dans la section <Cmd sid='information' product='cam' />.
+
+   <ProdImg src='/img/cam-server/cam-webserver-system-device-info-gps.png' />
+
+4. Saisissez les informations de longitude et de latitude.
+
+   > Exemple : Séoul (37.5665, 126.9780)
+
+5. Cliquez sur <Cmd sid='save' product='cam' /> dans le coin supérieur droit de l’écran pour enregistrer le réglage.
+
+:::info
+
+* Saisissez les coordonnées GPS au format degrés décimaux (DD).
+
+* Pour désactiver le réglage GPS, cliquez à nouveau sur le bouton bascule <Cmd sid='gps' product='cam' />.
+
+:::

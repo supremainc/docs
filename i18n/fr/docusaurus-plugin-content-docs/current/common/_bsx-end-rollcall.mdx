@@ -1,0 +1,41 @@
+## Terminer l’appel {/* #endRollCall */}
+
+Vous pouvez terminer un appel en cours dans l’application mobile **BioStar X** et sur le web.
+
+### Terminer dans l’application mobile
+
+1. Pour terminer un appel, appuyez sur <IcRCstop title='End' width={20} height={20} /> dans l’écran de liste des appels, ou appuyez sur <Cmd>END</Cmd> dans l’écran d’état de l’appel.
+
+   <Image src='/img/common/biostarx-settings-adv-ac-mobile-app-rollcall-end.png' className='none' width='600px' alone />
+
+2. S’il reste des utilisateurs non comptabilisés, une fenêtre contextuelle d’avertissement s’affiche. Pour terminer l’appel, saisissez un motif de fin, puis appuyez sur <Cmd>Yes</Cmd>.
+
+   <Image src='/img/common/biostarx-settings-adv-ac-mobile-app-rollcall-end-unaccounted.png' width='272px' alone />
+
+### Terminer sur le web
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.advancedAc.root' />.
+
+3. Cliquez sur <Cmd sid='zone.rollCall' product='2' /> dans la liste.
+
+4. Dans la liste des appels, cochez la case correspondant à l’appel à terminer.
+
+   <Image src='/img/biostarx-settings-adv-ac-rollcall-stop.png' />
+
+5. Cliquez sur <Cmd sid='zone.pause.end' product='2' /> dans l’angle supérieur droit de l’écran.
+
+6. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='button.yes' product='2' />.
+
+Un appel sans utilisateurs non comptabilisés se termine immédiatement. Pour un appel comportant des utilisateurs non comptabilisés, une boîte de dialogue s’affiche avec la liste <Cmd sid='zone.rollCall.unaccountedUsers' product='2' /> et le champ <Cmd sid='zone.rollCall.endReason' product='2' />. Pour terminer l’appel, saisissez un motif, puis cliquez sur <Cmd sid='zone.rollCall.endButton' product='2' />.
+
+<Image src='/img/biostarx-settings-adv-ac-rollcall-stop-unaccounted-users.png' />
+
+:::info
+
+* <Cmd sid='zone.rollCall.endReason' product='2' /> : Saisissez jusqu’à 500 caractères.
+
+* Vous ne pouvez pas terminer plusieurs appels à la fois si l’un d’eux comporte des utilisateurs non comptabilisés. Terminez les appels un par un.
+
+:::

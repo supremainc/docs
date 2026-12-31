@@ -1,0 +1,89 @@
+# "장치와 보안 통신" 기능 사용 시 연결 구성
+
+이 문서에서는 **서버에서 장치** 모드와 **장치에서 서버** 모드에서 <Cmd sid='setting.sever.secure.comm.menu' product='2' /> 기능을 사용할 때의 연결 구성을 소개합니다.
+
+<Cmd sid='setting.sever.secure.comm.menu' product='2' />의 개념과 <Cmd sid='setting.sever.secure.comm.menu' product='2' /> 사용 시의 연결 구성을 확인할 수 있습니다.
+
+:::info
+
+**서버에서 장치** 모드, **장치에서 서버** 모드 등 각 연결 모드의 정의는 다음 문서를 참고하세요.
+
+* [BioStar 2 서버 및 장치 포트 사용](server-device-port-usage)
+
+:::
+
+### 서버에서 장치 모드
+
+<Image src='/img/how-to/std_mode.png' className='none' width='600' alone />
+
+### 장치에서 서버 모드
+
+<Image src='/img/how-to/dts_mode.png' className='none' width='600' alone />
+
+## 개념
+
+<Cmd sid='setting.sever.secure.comm.menu' product='2' /> 기능이란?
+
+BioStar 2 서버와 슈프리마 장치 간에 전송되는 데이터를 보호하기 위해 BioStar 2의 <Cmd sid='setting.sever.secure.comm.menu' product='2' /> 기능을 사용할 수 있습니다. 이 기능을 활성화하면 BioStar 2 서버에서 슈프리마 장치로 인증서가 전송됩니다. 이 기능을 활성화하는 방법은 다음 절차를 참고하세요.
+
+* **BioStar 2 서버**에 장치 추가 → <Cmd sid='common.permission.module.setting' product='2' />으로 이동 → <Cmd sid='setting.systemSecurity' product='2' /> → <Cmd sid='setting.server.secure.comm.title' product='2' /> → 기능 활성화(<Cmd sid='setting.sever.secure.comm.menu' product='2' />) 후 <Cmd sid='button.apply' product='2' />을 클릭하세요.
+
+   <Image src='/img/how-to/concept.png' width='700' alone />
+
+* 자세한 내용은 다음 문서를 참고하세요.
+
+   [장치와 서버 간 보안 통신(TLS/SSL) 설정 방법](secure-communication-tls)
+
+## 연결 구성
+
+<Cmd sid='setting.sever.secure.comm.menu' product='2' /> 기능을 활성화하면 슈프리마 장치는 BioStar 2에 어떻게 연결됩니까?
+
+<Cmd sid='setting.sever.secure.comm.menu' product='2' /> 기능을 활성화하면 BioStar 2 서버는 슈프리마 장치와의 보안 통신을 구성하기 위해 장치로 인증서를 전송합니다. 그리고 **장치에서 서버** 모드와 **서버에서 장치** 모드를 사용할 때 각각 어떤 과정이 적용되는지 이해하려면 다음 두 가지 사례를 참고하세요.
+
+### "서버에서 장치" 모드를 사용할 때
+
+<Image src='/img/how-to/4.std_mode.png' className='none' width='700' alone />
+
+1. 먼저 다음 순서에 따라 슈프리마 장치가 BioStar 2에 연결되어야 합니다.
+
+   1. BioStar 2 서버가 임의의 포트를 사용해 슈프리마 장치의 51211 포트로 연결 요청을 보냅니다.
+
+   1. 장치는 연결 요청을 받으면 51211 포트를 사용해 BioStar 2 서버의 임의 포트로 응답을 보냅니다.
+
+   1. 슈프리마 장치가 BioStar 2 서버에 연결됩니다.
+
+1. BioStar 2에서 <Cmd sid='setting.sever.secure.comm.menu' product='2' /> 기능을 활성화하면 BioStar 2 서버는 기존 연결을 통해 자신의 임의 포트를 사용해 슈프리마 장치의 51211 포트로 보안 통신용 인증서를 보냅니다.
+
+1. 인증서 전송이 완료되면 슈프리마 장치와 BioStar 2 서버 간의 기존 연결이 일시적으로 끊깁니다.
+
+1. BioStar 2 서버는 1단계와 같은 순서로 슈프리마 장치와 다시 연결됩니다.
+
+:::info
+
+이때 사용하는 BioStar 2의 임의 포트는 1단계에서 사용한 포트와 다를 수 있습니다.
+
+:::
+
+### "장치에서 서버" 모드를 사용할 때
+
+<Image src='/img/how-to/5._dts_mode.png' className='none' width='700' alone />
+
+1. 먼저 다음 순서에 따라 슈프리마 장치가 BioStar 2에 연결되어야 합니다.
+
+   1. 슈프리마 장치가 임의의 포트를 사용해 BioStar 2 서버의 51212 포트로 연결 요청을 보냅니다.
+
+   1. BioStar 2 서버는 연결 요청을 받으면 51212 포트를 사용해 슈프리마 장치의 임의 포트로 응답을 보냅니다.
+
+   1. 슈프리마 장치가 BioStar 2 서버에 연결됩니다.
+
+1. BioStar 2에서 <Cmd sid='setting.sever.secure.comm.menu' product='2' /> 기능을 활성화하면 BioStar 2 서버는 기존 연결을 통해 51212 포트를 사용해 슈프리마 장치의 임의 포트로 보안 통신용 인증서를 보냅니다.
+
+1. 인증서 전송이 완료되면 슈프리마 장치와 BioStar 2 서버 간의 기존 연결이 일시적으로 끊깁니다.
+
+1. BioStar 2 서버는 1단계와 같은 순서로 슈프리마 장치와 다시 연결됩니다. 단, 이때 다시 연결할 때 사용하는 BioStar 2 포트는 51212가 아니라 51213입니다.
+
+:::info
+
+이때 사용하는 슈프리마 장치의 임의 포트는 1단계에서 사용한 포트와 다를 수 있습니다.
+
+:::

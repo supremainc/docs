@@ -1,0 +1,219 @@
+---
+id: getting-started
+title: Premiers pas
+description: Vue d’ensemble des composants de la caméra ViOnyx, y compris le nom et la fonction de chaque élément.
+keywords:
+  - Composants
+  - Nom
+  - port
+  - Câble
+  - PoE+
+  - RS-485
+  - Alarme
+  - Relai
+  - USB
+  - Micro SD
+  - Microphone
+  - DEL
+---
+
+Vue d’ensemble des composants de la caméra ViOnyx, y compris le nom et la fonction de chaque élément.
+
+## Composants
+
+:::caution
+
+Le module déshydratant est fourni dans un emballage scellé. L’exposition à l’air peut réduire les performances de déshumidification. Ouvrez l’emballage juste avant de le fixer.
+
+:::
+
+<Table className='component'>
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/camera/component-cover-vionyx.svg' className='none' width={200} alone /></Td>
+
+<Td><Image src='/img/camera/component-camera-body-vionyx.svg' className='none' width={200} alone /></Td>
+
+<Td><Image src='/img/camera/component-wall-bracket-vionyx.svg' className='none' width={200} alone /></Td>
+
+<Td><Image src='/img/camera/component-drilling-template.svg' className='none' width={200} alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Couvercle</Td>
+
+<Td>Boîtier de la caméra</Td>
+
+<Td>Plaque de montage</Td>
+
+<Td>Gabarit de perçage</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+<Table className='component'>
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/camera/component-desiccant-module-vionyx.svg' className='none' width={100} alone /></Td>
+
+<Td><Image src='/img/camera/component-connection-cables-vionyx.png' className='none' width={200} alone /></Td>
+
+<Td><Image src='/img/camera/component-waterproof-grommet-ethernet-cable-vionyx.svg' className='none' width={200} alone /></Td>
+
+<Td><Image src='/img/camera/component-waterproof-rubber-hole-plug-vionyx.svg' className='none' width={150} alone /></Td>
+
+<Td><Image src='/img/camera/component-fixing-screws4-vionyx.png' className='none' width={150} alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Module dessiccant</Td>
+
+<Td>Câbles de connexion</Td>
+
+<Td>Passe-câble étanche pour câble Ethernet</Td>
+
+<Td>Bouchon d’obturation en caoutchouc étanche</Td>
+
+<Td>Vis de fixation x4</Td>
+
+</Row>
+</Tbody>
+
+<Tbody>
+<Row className='center white'>
+
+<Td><Image src='/img/camera/component-diode1-vionyx.png' className='none' width={200} alone /></Td>
+
+<Td><Image src='/img/camera/component-120-resistor1-vionyx.png' className='none' width={200} alone /></Td>
+
+<Td><Image src='/img/camera/component-t10-torx-driver-vionyx.svg' className='none' width={40} alone /></Td>
+
+<Td><Image src='/img/device/component-quick-guide.svg' className='none' alone /></Td>
+
+<Td><Image src='/img/device/component-oss-guide.svg' className='none' alone /></Td>
+
+</Row>
+<Row className='center'>
+
+<Td>Diode</Td>
+
+<Td>Résistance de 120 Ω</Td>
+
+<Td>Tournevis Torx T10 (en forme d’étoile)</Td>
+
+<Td>Guide de démarrage rapide</Td>
+
+<Td>Guide des logiciels open source</Td>
+
+</Row>
+</Tbody>
+</Table>
+
+{/* 구성품 노트 */}
+import Componentsnote from '../../common/_getting-started-components-note.mdx'
+
+<Componentsnote />
+
+## Nom et fonction de chaque élément
+
+### Configuration des ports internes
+
+<Image src='/img/camera/name-function-each-part-vionyx.svg' className='none' width={700} />
+
+<div className='overflow-x col2-2-8'>
+| Nom | Fonction |
+| -- | -- |
+| **Entrée d’alarme, relais (5 broches)** | Connectez le câble pour l’entrée d’alarme et la sortie relais. |
+| **Entrée/sortie audio (4 broches)** | Connectez le câble pour l’entrée/sortie audio. |
+| **Ethernet (PoE+)** | Connectez le câble Ethernet. L’alimentation peut être fournie via PoE+. |
+| **Alimentation, RS-485 (5 broches)** | Connectez le câble pour l’alimentation et la communication RS-485. |
+| **Bouton de réinitialisation** | Rétablit tous les paramètres aux valeurs d’usine par défaut. Pour plus d’informations sur l’initialisation en usine, reportez-vous à [Réinitialisation d’usine](maintenance#factory-reset). |
+| **Emplacement pour carte microSD** | Insérez une carte microSD. |
+| **USB (Type-A)** | Connectez des accessoires USB. |
+| **Interrupteur MIC** | Utilisez l’interrupteur du microphone pour activer ou désactiver physiquement l’enregistrement audio. |
+</div>
+
+### Câbles et connecteurs
+
+#### Alimentation et RS-485
+
+<Image src='/img/camera/cable-vionyx-power-rs485.svg' className='none' width={600} alone />
+
+<div className='overflow-x table-fixed'>
+| Câble | Broche | Nom | Couleur |
+| :--: | :--: | :--: | :--: |
+| POWER | 1 | PWR +VDC | Rouge |
+| ^ | 2 | PWR GND | Noir |
+| RS-485 | 3 | 485 TRXP | Bleu |
+| ^ | 4 | 485 TRXN | Jaune |
+| ^ | 5 | 485 GND | Gris |
+</div>
+
+<PageBreak />
+
+#### Entrée d’alarme et relais
+
+<Image src='/img/camera/cable-vionyx-alarmin-relay.svg' className='none' width={600} alone />
+
+<div className='overflow-x table-fixed'>
+| Câble | Broche | Nom | Couleur |
+| :--: | :--: | :--: | :--: |
+| ALARM_IN | 1 | ALARM IN | Violet |
+| ^ | 2 | ALARM GND | Noir |
+| RELAY | 3 | RLY NC | Orange |
+| ^ | 4 | RLY COM | Bleu |
+| ^ | 5 | RLY NO | Blanc |
+</div>
+
+#### Entrée/sortie audio
+
+<Image src='/img/camera/cable-vionyx-line-inout.svg' className='none' width={600} alone />
+
+<div className='overflow-x table-fixed'>
+| Câble | Broche | Nom | Couleur |
+| :--: | :--: | :--: | :--: |
+| LINE_IN | 1 | LINE IN | Blanc |
+| ^ | 2 | LINE IN GND | Noir |
+| LINE_OUT | 3 | LINE OUT | Blanc |
+| ^ | 4 | LINE OUT GND | Noir |
+</div>
+
+<PageBreak />
+
+### Voyant d’état LED
+
+La LED située à l’avant du couvercle de la caméra indique l’état de fonctionnement et d’authentification de l’appareil à l’aide de couleurs et de motifs de clignotement.
+
+<Image src='/img/camera/led-status-indicator-vionyx.svg' className='none' width={350} alone />
+
+| Couleur de la LED | Statut |
+| :-: | --- |
+| Vert | Authentification réussie |
+| Rouge | Echec de l'Authentification |
+| Bleu | Fonctionnement normal |
+| Clignotement bleu/vert | Lors de la configuration de <Cmd sid='ui_012' product='dev' />, impossible de récupérer l’adresse IP. |
+
+<PageBreak />
+
+### Paramètres de l’interrupteur du microphone (bientôt disponible)
+
+Utilisez l’interrupteur du microphone pour désactiver physiquement le microphone de la caméra et empêcher l’enregistrement audio.
+
+<Image src='/img/camera/microphone-switch-vionyx.svg' className='none' width={450} alone />
+
+* L’enregistrement audio est désactivé par défaut.
+
+* Faites glisser l’interrupteur du microphone vers la droite pour activer l’enregistrement audio.
+
+{/* \* Activer ou désactiver l’enregistrement audio sur le serveur web ViOnyx.
+
+:::caution
+
+Si l’interrupteur du microphone est physiquement désactivé, aucun son ne sera enregistré, même si l’enregistrement audio est activé sur le serveur web ViOnyx.
+
+::: \*/}

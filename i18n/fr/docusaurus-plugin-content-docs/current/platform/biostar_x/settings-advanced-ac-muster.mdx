@@ -1,0 +1,76 @@
+---
+id: settings-advanced-ac-muster
+title: Muster
+description: Découvrez comment configurer les paramètres Muster. Définissez l’emplacement où les utilisateurs se rassemblent en cas d’urgence et surveillez l’occupation de cet emplacement.
+keywords:
+  - Contrôle d’accès avancé
+  - Muster
+---
+
+Muster est un paramètre essentiel pour une gestion efficace du personnel et la sécurité en cas d’urgence. Avec cette fonctionnalité, vous pouvez définir un emplacement comme point de rassemblement afin de déterminer à l’avance où les utilisateurs se rassemblent en cas d’urgence.
+
+Le paramètre Muster sert aux fins suivantes.
+
+* **Réponse en cas d’urgence** : Définir un emplacement où les utilisateurs peuvent se rassembler en toute sécurité lors d’urgences telles que des incendies ou des tremblements de terre
+
+* **Surveillance de l’occupation** : Vérifier en temps réel l’effectif actuel et la liste des entrées d’un emplacement
+
+* **Détection de séjour prolongé** : Détecter les utilisateurs qui restent dans un emplacement au-delà de la durée définie et envoyer une notification à l’administrateur
+
+* **Sécurité renforcée** : Surveiller en continu l’accès aux emplacements sensibles afin d’améliorer le niveau de sécurité
+
+Ces fonctionnalités vous aident à mettre en place un cadre de gestion de la sécurité plus systématique et plus efficace.
+
+## Enregistrer une zone de rassemblement {/* #addMusterZone */}
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Dans la barre latérale gauche, cliquez sur <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.advancedAc.root' />.
+
+3. Cliquez sur <Cmd sid='button.func.addZone' product='2' />.
+
+4. Sélectionnez <Cmd sid='zone.muster' product='2' /> et cliquez sur <Cmd sid='button.apply' product='2' />.
+
+5. Dans la section <Cmd sid='common.information' product='2' />, saisissez le nom du paramètre Muster à ajouter.
+
+   <Image src='/img/biostarx-settings-adv-ac-add-muster.png' />
+
+6. Dans la section <Cmd sid='common.setting' product='2' />, configurez les détails des paramètres Muster. Pour plus d’informations, voir <DocLink inner='#setting' />.
+
+7. Dans la section <Cmd sid='common.alarm' product='2' />, définissez les actions à exécuter lorsque des événements spécifiques se produisent dans les paramètres Muster.
+
+8. Une fois tous les paramètres configurés, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+:::info
+
+La section <Cmd sid='common.alarm' product='2' /> est disponible uniquement après avoir défini à la fois <Cmd sid='zone.entryDevices' product='2' /> et <Cmd sid='zone.exitDevices' product='2' />.
+
+:::
+
+### Options de configuration {/* #setting */}
+
+Les détails des paramètres Muster sont les suivants.
+
+* <Cmd sid='zone.globalZone' product='2' /> : Affiche la portée. Les paramètres de rassemblement ne prennent en charge que le mode <Cmd sid='zone.globalZone.global' product='2' />, et vous pouvez les configurer sur tous les appareils enregistrés dans **BioStar X**.
+
+* <Cmd sid='zone.pause.activatedAndDeactivated' product='2' /> : Activez le paramètre ou désactivez-le temporairement.
+
+* <Cmd sid='zone.entryDevices' product='2' /> : Sélectionnez les appareils à utiliser pour l’entrée. Sélectionnez dans la liste des appareils enregistrés.
+
+* <Cmd sid='zone.exitDevices' product='2' /> : Sélectionnez les appareils à utiliser pour la sortie. Sélectionnez dans la liste des appareils enregistrés.
+
+* <Cmd sid='zone.muster.accessGroup' product='2' />: Sélectionnez le groupe d’accès pour les utilisateurs qui restent dans la zone de rassemblement. Vous pouvez définir jusqu’à 16 groupes d’accès.
+
+* <Cmd sid='zone.muster.timeLimit' product='2' />: Définissez la durée maximale pendant laquelle un utilisateur peut rester dans la zone de rassemblement. Le maximum est de 4320 minutes, et une alarme se déclenche si un utilisateur reste dans la zone de rassemblement plus longtemps que la durée spécifiée.
+
+:::info
+
+Pour plus d’informations sur l’enregistrement des appareils, consultez les documents suivants.
+
+* <DocLink docId='platform/biostar_x/settings-adding-devices' />
+
+* <DocLink docId='platform/biostar_x/settings-adding-wiegand' />
+
+* <DocLink docId='platform/biostar_x/settings-adding-slave-device' />
+
+:::

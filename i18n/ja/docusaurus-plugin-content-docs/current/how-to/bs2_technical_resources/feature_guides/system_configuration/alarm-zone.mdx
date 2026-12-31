@@ -1,0 +1,141 @@
+# アラームゾーンの設定方法
+
+アラームゾーンはBioStar 2.5から導入されました。警備期間中に発生するすべての侵入の試みを検知するために使用します。
+
+侵入が発生した場合、デバイスから音を鳴らしたり、リレー信号を送信したりするように設定できます。
+
+通常は、一日の業務が終わってオフィスを閉めた後に警備を設定し、翌日に業務を開始する際にデバイスの警備を解除するという形で使用します。
+
+<Image src='/img/how-to/2x_sysconfig_alarm_zone_001.png' className='none' width='500' alone />
+
+このゾーンをサポートするデバイスは、本ドキュメント下部で確認してください。
+
+現在は、RS-485で接続されたローカルゾーンのみをサポートしています。ゾーン情報をサーバーでマッチングするグローバルゾーンは、現在使用できません。
+
+アラームゾーンでは、設定した入力を基に侵入を検知できます。ドアセンサーも侵入検知に使用されます。
+
+アラーム状態に対して、さまざまな出力とサウンドを設定できます。［条件とアクション］メニューで特定のイベントが発生した場合に管理者へメールを送信するよう、ゾーン設定を構成できます。
+
+警備状態ではユーザーは入室できず、認証を試みると「侵入アラーム 入室拒否」として記録されます。イベントログタイプの詳細については、アラームゾーンに関するナレッジベース設定ガイドを参照してください。
+
+## 設定
+
+1. BioStar 2にデバイスを追加してください。
+
+2. デバイスをドアに追加してください。
+
+   :::info
+
+   ドアの設定は、[ドアの追加および設定方法](door-settings)を参照してください。
+
+   :::
+
+3. **ゾーン**メニューをクリックしてください。
+
+4. **ゾーン追加**をクリックしてください。
+
+   <Image src='/img/how-to/2x_sysconfig_alarm_zone_002.png' width='300' alone />
+
+   :::info
+
+   ゾーンメニューを使用するには、BioStar 2 AC Standardライセンスが必要です。 
+
+   :::
+
+5. 侵入アラームを選択し、<Cmd sid='button.apply' product='2' />をクリックしてください。
+
+   <Image src='/img/how-to/2x_sysconfig_alarm_zone_003.png' width='1000' alone />
+
+6. アラームゾーンの<Cmd sid='zone.occupancy.list.name' product='2' />を選択してください。
+
+   :::info
+
+   現在、BioStar 2.5ではローカルモード（RS-485接続）のみ使用できます。 
+
+   :::
+
+7. 侵入を検知する<Cmd sid='common.door' product='2' />を選択してください。
+
+8. ゾーンを**有効**に設定してください。
+
+9. 必要に応じて <Cmd sid='zone.intrusion.delayTime' product='2' /> を設定してください。
+
+   :::info
+
+   * **開始遅延時間**: デバイスは警備を開始する前に、設定した時間（秒）だけ待機し、ビープ音を鳴らします。
+
+   * **解除遅延時間**: 侵入が検知されると、設定した時間（秒）の間、<Cmd sid='eventType.38912' product='2' /> イベントに対するアラーム動作を行いません。 
+
+   :::
+
+10. <Cmd sid='button.addplus' product='2' /> をクリックして、デバイスの警備設定/解除方法を選択してください。
+
+    :::note
+
+    **デバイスの警備設定/解除方法は3種類あります。**
+
+    1. **入退室カード**: 警備用のCSN/Wiegandカードを登録し、ユーザー認証後にデバイスを警備設定/解除します。入退室カードは最大128枚まで作成できます。
+
+    2. <Cmd sid='common.device' product='2' />: キーパッドのあるデバイスで使用できるオプションです。
+
+       * A2: LCD画面のメニューボタンの横に表示される赤色の警備ボタンを押してください。警備を解除するには、同じボタンを押してください。
+
+       * BioStation 2、BioStation L2: 警備を設定するにはF1を1秒間押し、解除するにはF2を1秒間押してください。
+
+    3. <Cmd sid='zone.intrusion.inputType.input' product='2' />: 外部入力信号でデバイスを警備設定/解除する際に使用するオプションです。
+
+    :::
+
+11. ゾーンを警備設定/解除できる <Cmd sid='zone.forcedUnlock.firstManInGroups' product='2' /> を選択してください。入退室グループは最大128件まで設定できます。
+
+    <Image src='/img/how-to/2x_sysconfig_alarm_zone_004.png' width='1000' alone />
+
+12. <Cmd sid='button.addplus' product='2' /> をクリックして、侵入を検知する入力を設定してください。ドアセンサーも侵入検知に使用されます。
+
+    <Image src='/img/how-to/2x_sysconfig_alarm_zone_005.png' width='1000' alone />
+
+13. * 追加をクリックし、オプションを選択して、特定のイベントでアラームが動作するように設定してください。デバイスで音を鳴らしたり、出力リレー信号を送信したりするように設定できます。
+
+    下の図に表示されたイベントが、警報ゾーンで使用できるイベントです。
+
+    <Image src='/img/how-to/2x_sysconfig_alarm_zone_006.png' width='1000' alone />
+
+    :::info
+
+    アラームイベントが発生した後に <Cmd sid='zone.intrusion.outputType.alertSound' product='2' /> をオフにするには、<Cmd sid='common.monitoring' product='2' /> → <Cmd sid='common.deviceStatus' product='2' /> メニューで <Cmd sid='reportApp.doorControl.actions.clearAlarm' product='2' /> を実行する必要があります。
+
+    :::
+
+## 動画デモ
+
+以下は、A2でデバイスの警備設定/解除設定を使用して警備を設定する例の動画です。警備状態で認証を試みます。その後、ゾーンの警備を解除します。
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/2x_sysconfig_a2_alarm_final.mp4" type="video/mp4" />
+</video>
+
+:::caution
+
+<Cmd sid='common.monitoring' product='2' /> ページの **ゾーン状態** タブでアラームを解除できますが、BioStar 2メニューで警備状態を解除することはできません。
+
+:::
+
+## 対応デバイス
+
+:::caution
+
+その他のEntryデバイスは、このゾーンをサポートしていません。
+
+:::
+
+* 以下のデバイスはBioStar 2.5から警報ゾーンをサポートしています： 
+
+  <Image src='/img/how-to/alarmzone1.png' width='700' alone />
+
+* 以下のデバイスはBioStar 2.6.0から警報ゾーンをサポートしています: 
+
+  <Image src='/img/how-to/alarmzone2.png' width='700' alone />
+
+* 以下のデバイスはBioStar 2.9から警報ゾーンをサポートしています: 
+
+  <Image src='/img/how-to/intrusion_alarm_zone_supported_devices.png' width='700' alone />

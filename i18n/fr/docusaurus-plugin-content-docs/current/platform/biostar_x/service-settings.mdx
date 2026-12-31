@@ -1,0 +1,149 @@
+---
+id: service-settings
+title: Service Settings
+description: Dans Service Settings de BioStar X Service Manager, vous pouvez configurer et gérer les services principaux du système.
+keywords:
+  - Service Settings
+  - Service Manager
+  - BioStar
+---
+
+Dans le menu <Cmd>Service Settings</Cmd> de <Cmd>BioStar X Service Manager</Cmd>, vous pouvez configurer et gérer les services principaux du système. Chaque service est configuré indépendamment, et vous pouvez vérifier les ports réseau ainsi que les informations de version.
+
+<Cmd>Service Settings</Cmd> se compose des principaux services suivants.
+
+* <Cmd>BioStar X Core Web Service</Cmd>: Service d’interface Web
+
+* <Cmd>BioStar X Core Service</Cmd> : Fonctionnalités principales du système et service de communication API
+
+* <Cmd>Unified Gateway Service</Cmd> : Service de passerelle unifiée basé sur un proxy inverse
+
+* <Cmd>BioStar X Coordinator Service</Cmd> : Gère les paramètres du système distribué et synchronise les services
+
+* <Cmd>BioStar X Server (Main)</Cmd>: Service serveur principal
+
+* <Cmd>BioStar X Cache Service</Cmd> : Mise en cache des données et amélioration des performances du système
+
+## Quand modifier les paramètres {/* #when-to-change */}
+
+Vous devrez peut-être modifier les paramètres des services dans les situations suivantes.
+
+* **Résolution des conflits de ports** : Lorsqu’une autre application utilise le même port et qu’un conflit se produit
+
+* **Conformité aux politiques de sécurité** : Lorsque seules certaines plages de ports sont autorisées par la politique de sécurité réseau de votre organisation
+
+* **Paramètres du pare-feu** : Lorsque vous devez passer à des ports autorisés par le pare-feu de votre entreprise
+
+* **Changements d’environnement serveur** : Lorsque l’adresse IP du serveur change ou que les paramètres réseau changent
+
+* **Optimisation des performances** : Lorsque vous devez séparer les ports pour la répartition du trafic ou l’équilibrage de la charge
+
+## Modifier les paramètres {/* #how-to-change */}
+
+1. Cliquez sur <Cmd>SERVICE SETTINGS</Cmd> dans <Cmd>BioStar X Service Manager</Cmd>.
+
+2. Accédez à la section du service que vous modifiez.
+
+3. Modifiez le numéro de port ou l’adresse nécessaire.
+
+4. Pour appliquer les modifications, cliquez sur <Cmd>Apply</Cmd> dans le coin supérieur droit de l’écran.
+
+:::note
+
+* Après avoir modifié les paramètres d’un service, redémarrez le service associé pour appliquer les changements.
+
+* Certains services peuvent ne pas prendre en charge la modification du port.
+
+:::
+
+:::caution
+
+Lors de la modification des numéros de port, assurez-vous qu’il n’y a aucun conflit avec d’autres services ou applications.
+
+:::
+
+## Composants du service {/* #service-composition */}
+
+### BioStar X Core Web Service {/* #biostar-x-core-web-service */}
+
+Ce service gère l’interface utilisateur web.
+
+<Image src='/img/common/biostarx-sm-cws.png' alone />
+
+* <Cmd>HTTPS Port</Cmd>: Port d’accès à l’interface Web (par défaut : 5002)
+
+* <Cmd>WebServerThrift Port</Cmd> : Port de communication du serveur web pour le protocole Thrift (par défaut : 9310)
+
+### BioStar X Core Service {/* #biostar-x-core-service */}
+
+Il s’agit du service principal qui gère les fonctionnalités de base du système et la communication avec les API externes.
+
+<Image src='/img/common/biostarx-sm-core-s.png' alone />
+
+* <Cmd>WebSocket Port</Cmd>: Port WebSocket pour une communication bidirectionnelle en temps réel (par défaut : 9002)
+
+* <Cmd>API Port</Cmd>: Port de communication de l’API REST (par défaut : 9010)
+
+* <Cmd>WebServerFastCgi Port</Cmd> : Port de communication du serveur web pour le protocole FastCGI (par défaut : 9000)
+
+* <Cmd>Rpc Port</Cmd>: Port de communication d’appel de procédure distante (RPC) (par défaut : 51218)
+
+### Unified Gateway Service {/* #unified-gateway-service */}
+
+Il traite efficacement les requêtes vers le serveur **BioStar X** via un proxy inverse, atténue les vulnérabilités de sécurité dans les iframes et minimise les erreurs de certificat SSL.
+
+<Image src='/img/common/biostarx-sm-ugs.png' alone />
+
+* <Cmd>HTTPS Port</Cmd> : Port de communication HTTPS de la passerelle unifiée (par défaut : 443)
+
+### BioStar X Coordinator Service {/* #biostar-x-coordinator-service */}
+
+Ce service gère les paramètres du système distribué, surveille l’état des services et synchronise les services.
+
+<Image src='/img/common/biostarx-sm-coordinator-s.png' alone />
+
+* <Cmd>Client Port</Cmd>: Port de communication pour les connexions client (par défaut : 21810)
+
+:::info
+
+* Après avoir modifié la valeur <Cmd>Client Port</Cmd>, recherchez **BioStar X Coordinator Service** dans **Windows Services**(*services.msc*) et redémarrez le service manuellement.
+
+* Après avoir redémarré **BioStar X Coordinator Service**, accédez à **BioStar X Service Manager** → **SERVICES** et redémarrez tous les services. 
+
+  Cliquez sur <Cmd>Stop All</Cmd> dans le coin supérieur droit de l’écran. Une fois que tous les services sont arrêtés et que le bouton <Cmd>Start All</Cmd> est activé, cliquez sur le bouton.
+
+:::
+
+### BioStar X Server (Main) {/* #biostar-x-server-(main) */}
+
+Il s’agit du service principal, qui agit en tant que serveur principal du système.
+
+<Image src='/img/common/biostarx-sm-server.png' alone />
+
+* <Cmd>Server Address</Cmd>: Adresse IP du serveur principal
+
+* <Cmd>Server Port</Cmd>: Port de communication général du serveur (par défaut : 51212)
+
+* <Cmd>SSL Server Port</Cmd>: Port de communication chiffré SSL (par défaut : 51213)
+
+* <Cmd>gRPC Server Port</Cmd>: Port de communication hautes performances pour le protocole gRPC (par défaut : 51219)
+
+### BioStar X Cache Service {/* #biostar-x-cache-service */}
+
+Ce service améliore la vitesse et les performances de traitement des données du système en stockant en mémoire les données fréquemment utilisées.
+
+<Image src='/img/common/biostarx-sm-cache-s.png' alone />
+
+* <Cmd>Client Port</Cmd>: Port de connexion client du service de cache (par défaut : 10800)
+
+* <Cmd>Communication Port</Cmd>: Port de communication interne entre les nœuds de cache (par défaut : 47500)
+
+* <Cmd>Discovery Port</Cmd>: Port pour la découverte automatique des nœuds de cache distribués (par défaut : 47100)
+
+<NextStep>
+<NextItem to='change-port'>
+
+Découvrez, étape par étape, comment modifier le port par défaut (443) de **BioStar X**.
+
+</NextItem>
+</NextStep>

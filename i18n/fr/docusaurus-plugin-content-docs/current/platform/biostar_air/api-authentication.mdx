@@ -1,0 +1,435 @@
+---
+id: api-authentication
+title: Authentification à l’API
+description: Découvrez comment s’authentifier auprès de l’API BioStar Air Cloud. Cette section couvre l’émission de jetons d’accès avec une clé d’API de site, la durée de vie et le renouvellement des jetons, la gestion des erreurs, ainsi que l’émission de jetons Bearer via une connexion administrateur.
+---
+
+L’API BioStar Air Cloud utilise une authentification basée sur des jetons Bearer (JWT). Avant d’appeler l’API, obtenez un jeton et incluez-le dans l’en-tête `Authorization` de chaque requête.
+
+Vous pouvez obtenir des jetons de deux manières.
+
+<div className='cols3--20-20-60'>
+
+| Méthode d’authentification | Informations requises | Utilisation recommandée |
+| --- | --- | --- |
+| <DocLink inner='#api-key-authentication' /> (Recommandé) | Clé d’accès à l’API, clé secrète | Intégrations qui s’exécutent sans intervention humaine, telles que des VMS, des systèmes RH ou des scripts d’automatisation |
+| <DocLink inner='#api-login-flow' /> | Adresse e-mail de l’administrateur, mot de passe | Tests de l’API, vérifications rapides pendant le développement |
+
+</div>
+
+## URLs de base de l’API {/* #api-base-urls */}
+
+<div className='cols3--20-20-60'>
+
+| Environnement | URL de base | Description |
+| --- | --- | --- |
+| Demo (TEST) | [https://sp-demo-api.airfob.com/v1](https://sp-demo-api.airfob.com/v1) | Lorsque le type d’application est enregistré comme « Demo », vous pouvez télécharger, sous forme de fichier CSV, les informations sur le site de l’environnement de démonstration et sur le compte maître du site. |
+| Production (LIVE) | [https://sp-api.airfob.com/v1](https://sp-api.airfob.com/v1) | (**Auto-Routing**) Sélectionne automatiquement le serveur global ou UE en fonction de la région du client. |
+| ^ | [https://sp-a-api.airfob.com/v1](https://sp-a-api.airfob.com/v1) | (**Global only**) Se connecte à l’environnement du serveur global. |
+| ^ | [https://sp-e-api.airfob.com/v1](https://sp-e-api.airfob.com/v1) | (**EU only**) Se connecte à l’environnement du serveur UE. |
+
+</div>
+
+:::note
+
+L’environnement **Auto-Routing** peut entraîner un routage inattendu en fonction de la détection de la région. Si vous êtes dirigé vers une région inattendue, utilisez l’URL **Global only** ou **EU only**.
+
+:::
+
+## S’authentifier avec une clé d’API {/* #api-key-authentication */}
+
+Utilisez une clé d’API émise par l’administrateur du site pour obtenir un jeton d’accès. Comme cette méthode n’utilise pas de connexion administrateur, elle n’affecte pas les sessions du portail web ni de l’application mobile, et vous pouvez gérer les autorisations et la validité par intégration.
+
+### Avant de commencer {/* #before-you-begin */}
+
+Obtenez les informations suivantes auprès de l’administrateur du site. Dans BioStar Air, l’administrateur peut émettre une clé API dans l’onglet <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> → <Cmd sid='api_credentials_tab' product='air' />. Pour plus d’informations, voir <DocLink docId='platform/biostar_air/site-api-credentials' />.
+
+<div className='cols3--20-20-60'>
+
+| Champ de l’écran BioStar Air | Champ de la requête API | Description |
+| --- | --- | --- |
+| <Cmd sid='api_credentials_api_host' product='air' /> | - | Adresse du serveur à appeler pour l’API. Exemple : `https://sp-api.airfob.com/v1` |
+| <Cmd sid='api_credentials_access_key' product='air' /> | `client_id` | Valeur qui identifie la clé API. Commence par `bsa_ac_`. |
+| <Cmd sid='api_credentials_secret_key' product='air' /> | `client_secret` | Une valeur secrète qui n’apparaît qu’une seule fois lorsque vous créez une clé API ou effectuez la rotation de sa clé secrète. |
+
+</div>
+
+:::caution
+
+* Traitez la clé secrète comme un mot de passe. Ne l’intégrez pas en dur dans votre code source et ne la validez pas dans un système de contrôle de version. Stockez-la plutôt dans des variables d’environnement ou un outil de gestion des secrets.
+
+* Ceci est différent de la clé API émise dans le [Developer Portal](https://developers.biostarair.com/login) (**API** → **Management**).
+
+:::
+
+### Flux d’authentification {/* #api-key-flow */}
+
+```mermaid
+sequenceDiagram
+    participant C as Integration (machine)
+    participant T as BioStar Air<br/>Token endpoint
+    participant A as Any API
+    C->>T: 1. POST /oauth/token<br/>{ client_id, client_secret, expires_in? }
+    T-->>C: 200 OK<br/>{ access_token, token_type: "Bearer", expires_in, role }
+    C->>A: 2. Send the Bearer token<br/>Authorization: Bearer <access_token>
+    A-->>C: Response
+    Note over C: 3. Cache the token, re-exchange before it expires.
+```
+
+1. Demandez un jeton d’accès à l’aide d’une clé d’accès API et d’une clé secrète.
+
+2. Incluez le jeton d’accès dans l’en-tête `Authorization` lorsque vous appelez l’API.
+
+3. Stockez le jeton et réutilisez-le. Répétez l’étape 1 avant l’expiration du jeton afin d’obtenir un nouveau jeton.
+
+:::info
+
+* Aucun jeton d’actualisation n’est fourni. Lorsque le jeton expire, demandez-en un nouveau à l’aide de la clé d’accès API et de la clé secrète.
+
+* Le jeton d’accès permet d’appeler l’API avec le périmètre d’autorisations (rôle) défini pour la clé API. Si vous appelez un point de terminaison qui exige des autorisations supérieures à ce rôle, une erreur `403` est renvoyée.
+
+:::
+
+### Demander un jeton d’accès {/* #request-access-token */}
+
+* **Méthode** : `POST`
+
+* **Point de terminaison** : `{api_host}/oauth/token`
+
+* **Content-Type** : `application/json`
+
+* **Authorization** : Non requis
+
+#### Corps de la requête
+
+<div className='col4--10--70'>
+
+| Champ | Type | Obligatoire | Description |
+| --- | :-: | :-: | --- |
+| `client_id` | string | ✔️ | Clé d’accès API (`bsa_ac_…`). Jusqu’à 64 caractères. |
+| `client_secret` | string | ✔️ | Clé secrète. Jusqu’à 256 caractères. |
+| `expires_in` | integer | ❌ | Durée de vie du jeton demandée (secondes). Saisissez un entier compris entre 60 et la durée de vie maximale de la clé API. Si la valeur est hors plage, une erreur `400` est renvoyée. Si ce paramètre est omis, la durée de vie maximale de la clé API (par défaut : 3600 secondes) s’applique. Pour plus d’informations, consultez <DocLink inner='#token-lifetime' />. |
+
+</div>
+
+```json title='Request example'
+{
+  "client_id": "bsa_ac_…",
+  "client_secret": "…",
+  "expires_in": 600
+}
+```
+
+#### Réponses
+
+<div className='cols3--20-20-60'>
+
+| Champ | Type | Description |
+| --- | :-: | --- |
+| `access_token` | string | Jeton d’accès à utiliser lors de l’appel de l’API. |
+| `token_type` | string | Type de jeton. Toujours `Bearer`. |
+| `expires_in` | integer | Durée de vie réelle du jeton accordée (secondes). Elle peut être plus courte que la valeur demandée ; renouvelez donc le jeton en fonction de cette valeur. |
+| `rôle` | string | Rôle de site défini pour la clé API. L’un des rôles suivants : `site_master`, `site_admin`, `site_operator` ou `site_observer`. |
+
+</div>
+
+```json title='Response example 200 OK'
+{
+  "access_token": "eyJ…",
+  "token_type": "Bearer",
+  "expires_in": 600,
+  "role": "site_admin"
+}
+```
+
+#### Points de terminaison des jetons par région
+
+Utilisez un point de terminaison du jeton sur le même hôte que celui utilisé par le système d’intégration pour appeler l’API. Si l’URL de base se termine par `/v1`, ajoutez `/oauth/token`.
+
+<div className='table-fixed'>
+
+| Routage | Point de terminaison du jeton |
+| --- | --- |
+| Routage automatique (Global ou UE) | `POST https://sp-api.airfob.com/v1/oauth/token` |
+| Global uniquement | `POST https://sp-a-api.airfob.com/v1/oauth/token` |
+| UE uniquement | `POST https://sp-e-api.airfob.com/v1/oauth/token` |
+
+</div>
+
+:::caution
+
+Utilisez un hôte dans la même région pour l’émission des jetons et les appels d’API. Un jeton émis dans une région (Global ou EU) est refusé par les API de l’autre région.
+
+:::
+
+### Appeler l’API {/* #call-api-with-token */}
+
+Pour appeler l’API, incluez le jeton d’accès que vous avez obtenu dans l’en-tête `Authorization`.
+
+```http
+Authorization: Bearer <access_token>
+```
+
+L’exemple suivant récupère la liste des utilisateurs après l’obtention d’un jeton d’une durée de vie de 10 minutes.
+
+```bash title='1. Exchange the client credentials'
+curl -s -X POST 'https://sp-api.airfob.com/v1/oauth/token' \
+  -H 'Content-Type: application/json' \
+  -d '{"client_id":"bsa_ac_…","client_secret":"…","expires_in":600}'
+```
+
+```bash title='2. Call the API with the returned access_token'
+curl -s 'https://sp-api.airfob.com/v1/users' \
+  -H 'Authorization: Bearer <access_token>'
+```
+
+:::caution
+
+N’émettez pas un nouveau jeton à chaque appel de l’API. Le point de terminaison du jeton est soumis à une limite de débit des requêtes et à une charge de traitement élevée. Stockez le jeton et réutilisez-le jusqu’à son expiration.
+
+:::
+
+### Durée de vie du jeton et renouvellement {/* #token-lifetime */}
+
+La durée de vie du jeton est déterminée par les règles suivantes.
+
+<div className='col2-2-8'>
+
+| Règle | Comportement |
+| --- | --- |
+| Durée de vie demandée | Utilise la valeur `expires_in` dans le corps de la requête. Si ce paramètre est omis, la durée de vie maximale de la clé API (par défaut : 3600 secondes) est utilisée. |
+| Durée de vie maximale | Si vous demandez une durée supérieure à la durée de vie maximale de la clé API, une erreur `400` est renvoyée. |
+| Durée de vie restante de la clé API | Si la clé API expire avant la durée de vie demandée, la durée de vie du jeton est automatiquement réduite à la date d’expiration de la clé API. Comme aucune erreur n’est renvoyée dans ce cas, vérifiez la valeur `expires_in` dans la réponse. |
+
+</div>
+
+Voici un exemple lorsque la durée de vie maximale est de 3600 secondes.
+
+<div className='col2-2-8'>
+
+| `expires_in` demandé | Résultat |
+| --- | --- |
+| `600` | Un jeton valide pendant au maximum 600 secondes est émis. |
+| `86400` (24 heures) | Une erreur `400` est renvoyée, car cela dépasse la durée de vie maximale. |
+| `600` (la clé API expire après 300 secondes) | Un jeton valide pendant 300 secondes est émis. |
+
+</div>
+
+### Recommandations de renouvellement des jetons {/* #token-renewal */}
+
+* Réutilisez les jetons et obtenez un nouveau jeton environ 60 secondes avant son expiration.
+
+* Pour les tâches de courte durée, demandez un jeton de 300 secondes et ne l’utilisez plus lorsque la tâche se termine.
+
+* Même si vous obtenez un nouveau jeton, les jetons émis précédemment restent valides jusqu’à leurs dates d’expiration respectives.
+
+Voici un exemple Python qui stocke un jeton et le renouvelle 60 secondes avant son expiration.
+
+```python title='Python'
+import os
+import time
+import requests
+
+API_HOST = "https://sp-api.airfob.com/v1"
+CLIENT_ID = os.environ["BSA_CLIENT_ID"]          # API Access Key
+CLIENT_SECRET = os.environ["BSA_CLIENT_SECRET"]  # Secret Key
+
+_token = None
+_expires_at = 0
+
+
+def get_access_token():
+    """Returns the stored token, or fetches a new one if it is within 60 seconds of expiration."""
+    global _token, _expires_at
+    if _token and time.time() < _expires_at - 60:
+        return _token
+
+    response = requests.post(
+        f"{API_HOST}/oauth/token",
+        json={"client_id": CLIENT_ID, "client_secret": CLIENT_SECRET},
+        timeout=10,
+    )
+    response.raise_for_status()
+    data = response.json()
+
+    _token = data["access_token"]
+    _expires_at = time.time() + data["expires_in"]  # Based on expires_in of response
+    return _token
+
+
+def get_users():
+    response = requests.get(
+        f"{API_HOST}/users",
+        headers={"Authorization": f"Bearer {get_access_token()}"},
+        timeout=10,
+    )
+    response.raise_for_status()
+    return response.json()
+```
+
+### Comment les modifications de la clé API affectent les jetons {/* #credential-changes */}
+
+Si l’administrateur du site modifie les paramètres de la clé API, les jetons émis précédemment sont affectés comme suit.
+
+| Action de l’administrateur | Jetons émis précédemment |
+| --- | --- |
+| Désactiver ou révoquer la clé API | Ils deviennent immédiatement invalides. Toutes les requêtes renvoient une erreur `401`. |
+| Modifier la période de validité ou la liste d’adresses IP autorisées | Le système vérifie les conditions mises à jour à chaque requête. Les requêtes qui ne respectent pas les conditions renvoient une erreur `401`. |
+| Effectuer la rotation de la clé secrète | Ils restent valides jusqu’à l’expiration de chaque jeton. Pour bloquer l’accès immédiatement, désactivez ou révoquez la clé API. |
+
+:::tip
+
+Si un appel API renvoie une erreur `401`, essayez de réémettre le jeton une seule fois. Si l’émission du jeton renvoie une erreur `401`, ne réessayez pas de façon répétée et demandez à l’administrateur du site de vérifier l’état de la clé API, son expiration et la liste d’adresses IP autorisées.
+
+:::
+
+### Gestion des erreurs {/* #api-key-errors */}
+
+<div className='cols3--20-20-60'>
+
+| Statut HTTP | Cause | Solution |
+| :-: | --- | --- |
+| `401` | Les identifiants sont invalides ou la clé API n’est pas disponible. | Vérifiez la clé d’accès API et la clé secrète. Si elles sont correctes, demandez à l’administrateur du site de vérifier l’état de la clé API, son expiration et la liste d’autorisation d’adresses IP. N’essayez pas en boucle. |
+| `400` | La durée de vie demandée dépasse la durée de vie maximale autorisée. | Demandez une valeur `expires_in` inférieure ou égale à la durée de vie maximale autorisée. Si vous avez besoin d’une durée de vie plus longue, contactez l’administrateur du site. |
+| `400` | La valeur `expires_in` n’est pas valide. | Saisissez un entier supérieur ou égal à 60. |
+| `429` | Trop de requêtes ont été envoyées depuis la même adresse IP. | Attendez la durée (en secondes) indiquée dans l’en-tête `Retry-After`, puis réessayez. Stockez le jeton et réutilisez-le. |
+| `503` | Le point de terminaison de jeton reçoit trop de requêtes. | Attendez la durée (en secondes) indiquée dans l’en-tête `Retry-After`, puis réessayez en augmentant progressivement les intervalles entre les tentatives. |
+| `503` | Le point de terminaison de jeton est désactivé. | Si le message `The API client token endpoint is not enabled.` est renvoyé, l’authentification par clé API n’est pas disponible dans l’environnement actuel. |
+
+</div>
+
+:::info
+
+Pour des raisons de sécurité, les réponses d’erreur `401` n’indiquent pas la cause précise. Le même message est renvoyé lorsque les identifiants sont invalides et lorsque la clé API est désactivée. L’administrateur du site peut vérifier la cause de l’échec de l’authentification dans <Cmd sid='audit_logs_submenu' product='air' />.
+
+:::
+
+### Migrer depuis l’authentification par compte administrateur {/* #migrate-from-login */}
+
+Si votre intégration est implémentée à l’aide de la connexion par compte administrateur (`login`), vous pouvez passer à l’authentification par clé API en modifiant uniquement la requête d’émission de jeton. L’URL de l’API v1 existante et l’en-tête `Authorization: Bearer` restent identiques.
+
+1. Demandez au site master ou à un administrateur du site d’émettre une clé API.
+
+   Partagez également le périmètre d’autorisations requis pour l’intégration. Stockez la clé d’accès API et la clé secrète émises dans un outil de gestion des secrets.
+
+2. Remplacez la requête de connexion par une requête d’émission de jeton.
+
+   Comme pour le flux existant, envoyez le corps de la requête au format JSON (`Content-Type: application/json`) et n’incluez pas l’en-tête `Authorization`.
+
+   | Categorie | Flux existant | Flux par clé API |
+   | --- | --- | --- |
+   | Point de terminaison | `POST /v1/login` | `POST /v1/oauth/token` |
+   | Corps de la requête | `username`, `password` | `client_id`, `client_secret` |
+
+   ```json title='Legacy request'
+   {
+     "username": "<USERNAME>",
+     "password": "<PASSWORD>"
+   }
+   ```
+
+   ```json title='New request'
+   {
+     "client_id": "<CLIENT_ID>",
+     "client_secret": "<CLIENT_SECRET>"
+   }
+   ```
+
+3. Si vous avez lu et utilisé l’ID de site ou l’ID de compte à partir de la réponse de connexion existante, fournissez ces valeurs séparément, par exemple dans un fichier de paramètres.
+
+   Un jeton émis avec une clé API est déjà associé au site ; vous n’avez donc pas besoin des requêtes `getSelfAccounts` ou `loginAccount`.
+
+4. Remplacez la requête de rafraîchissement de jeton existante par une requête de réémission de jeton (`POST /v1/oauth/token`).
+
+   Réémettez-le juste avant son expiration, en vous basant sur la valeur `expires_in` dans la réponse. Pour plus d’informations, voir <DocLink inner='#token-lifetime' />.
+
+5. Avant de basculer, essayez d’appeler les principales API utilisées par l’intégration sur le site cible. 
+
+   Le jeton fonctionne avec le rôle défini pour la clé API ; assurez-vous donc de pouvoir effectuer toutes les tâches requises avec ce rôle.
+
+## Authentification avec un compte administrateur {/* #api-login-flow */}
+
+Cette méthode émet un jeton Bearer lorsque vous vous connectez avec l’adresse e-mail et le mot de passe d’un administrateur. Effectuez des appels API avec [Postman](https://www.postman.com/) ou par programmation.
+
+:::tip
+
+Cette méthode nécessite les identifiants d’un compte administrateur. Pour les intégrations qui s’exécutent sans intervention humaine, utilisez <DocLink inner='#api-key-authentication' />.
+
+:::
+
+### Se connecter {/* #login */}
+
+* **Point de terminaison**: `login`
+
+* **Charge utile**:
+
+  ```json
+  {
+    "username": "your_email",
+    "password": "your_password"
+  }
+  ```
+
+Renvoie un jeton Bearer (JWT).
+
+### Obtenir les informations du compte {/* #get-self-accounts */}
+
+* **Point de terminaison**: `getSelfAccounts`
+
+* **Authorization**: Bearer Token
+
+Renvoie la liste des sites et des comptes accessibles.
+
+### Se connecter à un compte {/* #login-to-account */}
+
+* **Point de terminaison**: `loginAccount`
+
+* **Authorization**: Bearer Token
+
+Renvoie un jeton pour un site donné.
+
+## Comment obtenir un jeton Bearer depuis un navigateur web {/* #getYourBearerToken */}
+
+Vous pouvez obtenir le jeton Bearer directement depuis votre navigateur, à l’aide des outils de développement, sans Postman.
+
+### Chrome/Edge (Windows ou Mac) {/* #chrome-edge */}
+
+1. Dans le navigateur Web, appuyez sur <Kbd>F12</Kbd> ou <Kbd>Ctrl/Cmd + Maj + I</Kbd>.
+
+2. Accédez à l’onglet **Réseau**.
+
+3. Actualisez la page.
+
+4. Recherchez les appels API.
+
+   > p. ex., `groups`, `login`
+
+5. Cliquez sur la requête dans la liste.
+
+6. Accédez à l’onglet **En-têtes**.
+
+7. Dans les en-têtes de requête, recherchez `Authorization: Bearer ...`.
+
+8. Cliquez avec le bouton droit sur le jeton et copiez-le.
+
+<Image src='/img/air/bsair-chrome-develope.png' alone />
+
+### Safari (Mac) {/* #safari */}
+
+1. Activez le menu **Develop**. Dans Safari, accédez à Preferences → Advanced et cochez **Show Develop menu**.
+
+2. Accédez à **Développement** → **Afficher l’inspecteur Web**.
+
+3. Accédez à l’onglet **Réseau**.
+
+4. Actualisez la page.
+
+5. Filtrez et inspectez les appels API.
+
+6. Copiez le jeton `Authorization: Bearer` depuis les en-têtes de requête.
+
+:::info
+
+Un jeton Bearer copié depuis le navigateur peut être réutilisé dans Postman. Utilisez toujours le dernier jeton Bearer.
+
+:::

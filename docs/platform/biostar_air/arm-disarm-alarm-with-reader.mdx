@@ -1,0 +1,93 @@
+---
+id: arm-disarm-alarm-with-reader
+title: 장치로 경비 설정 및 해제하기
+description: 출입할 때 사용하는 장치와 RFID 카드로 경비 구역의 경비를 설정하거나 해제하는 방법을 안내합니다.
+---
+
+평소 출입할 때 사용하는 장치와 RFID 카드로 건물이나 사무실의 경비를 설정하거나 해제할 수 있습니다. 퇴근할 때는 경비를 설정하고, 출근할 때는 경비를 해제한 뒤 출입하세요. 별도의 알람 키패드를 사용할 필요가 없습니다.
+
+## 시작하기 전에 {/* #beforeStart */}
+
+다음 사항을 확인하세요.
+
+* **권한**: 관리자가 경비를 설정하거나 해제할 수 있는 권한을 부여해야 합니다. 권한 여부는 관리자에게 문의하세요.
+
+* **RFID 카드**: 경비를 설정하거나 해제할 때는 마지막에 항상 본인의 RFID 카드로 인증해야 합니다.
+
+* **장치**: 관리자가 경비 설정 및 해제용으로 지정한 장치에서만 사용할 수 있습니다. 장치마다 경비 설정만, 경비 해제만, 또는 둘 다 할 수 있도록 지정되어 있을 수 있습니다.
+
+* **사용 방법**: 장치 모델과 관리자의 설정에 따라 사용할 수 있는 방법이 다릅니다.
+
+  | 방법 | 필요한 것 | 지원 장치 |
+  | --- | --- | --- |
+  | [카드](#armDisarmWithCard) | 경비 설정/해제 카드와 본인 RFID 카드 | XPass 2, XPass D2, X-Station 2, BioEntry W3, BioStation 3 |
+  | [PIN](#armDisarmWithPin) | 경비 설정/해제 PIN과 본인 RFID 카드 | XPass 2(XP2-GKDPB), XPass D2(XPD2-GKDB) |
+  | [화면 버튼](#armDisarmOnScreen) | 본인 RFID 카드 | X-Station 2, BioStation 3 |
+
+:::info
+
+경비 설정/해제 카드와 PIN은 관리자가 발급하거나 알려 줍니다. 경비 설정/해제 카드는 출입용 카드와 다른 별도의 카드입니다.
+
+:::
+
+## 카드로 경비 설정 및 해제 {/* #armDisarmWithCard */}
+
+경비 설정/해제 카드를 장치에 탭한 다음, 본인의 RFID 카드로 인증합니다.
+
+<Image src='/img/air/bsair-arm-disarm-with-card.png' alone />
+
+1. 경비 설정/해제 카드를 장치에 탭하세요.
+
+1. 본인의 RFID 카드를 장치에 탭하여 인증하세요.
+
+1. 장치의 표시를 보고 경비가 설정되었는지 또는 해제되었는지 확인하세요. 자세한 내용은 <DocLink inner='#checkStatus' />을 참고하세요.
+
+## PIN으로 경비 설정 및 해제 {/* #armDisarmWithPin */}
+
+키패드가 있는 장치(XP2-GKDPB, XPD2-GKDB)에서는 경비 설정/해제 카드 대신 PIN을 입력할 수 있습니다.
+
+<Image src='/img/air/bsair-arm-disarm-with-keypad.png' alone />
+
+1. 장치의 키패드로 경비 설정/해제 PIN을 입력하고 **#** 키를 누르세요.
+
+1. 본인의 RFID 카드를 장치에 탭하여 인증하세요.
+
+1. 장치의 표시를 보고 경비가 설정되었는지 또는 해제되었는지 확인하세요. 자세한 내용은 <DocLink inner='#checkStatus' />을 참고하세요.
+
+## 화면 버튼으로 경비 설정 및 해제 {/* #armDisarmOnScreen */}
+
+화면이 있는 장치(X-Station 2, BioStation 3)에서는 화면의 버튼으로 경비를 설정하거나 해제할 수 있습니다.
+
+<Image src='/img/air/bsair-arm-disarm-with-screen-keypad.png' alone />
+
+1. 장치 화면에서 **경비(Arm)** 또는 **해제(Disarm)** 버튼을 누르세요.
+
+1. 본인의 RFID 카드를 장치에 탭하여 인증하세요.
+
+1. 장치 화면에서 경비가 설정되었는지 또는 해제되었는지 확인하세요. 자세한 내용은 <DocLink inner='#checkStatus' />을 참고하세요.
+
+## 경비 상태 확인 {/* #checkStatus */}
+
+import CheckStatus from './_bsair-zone-intrusion-armed-status.mdx';
+
+<CheckStatus />
+
+:::info
+
+관리자가 경비 설정 지연 시간이나 경비 해제 지연 시간을 지정했다면, 인증한 뒤 실제로 경비가 설정되거나 해제되기까지 시간이 걸릴 수 있습니다. 경비를 설정했다면 지연 시간(최대 60초) 안에 건물에서 나가세요.
+
+:::
+
+## 경비 중에 출입하려면 {/* #enterWhileArmed */}
+
+경비 중에는 보호 출입문에서 출입용 카드로 인증해도 문이 열리지 않습니다. 경비 중인 구역에 실수로 들어가 알람이 울리는 것을 막기 위해서입니다.
+
+* 경비 해제 권한이 있다면 다음 방법으로 먼저 경비를 해제한 뒤 출입하세요.
+
+  * <DocLink inner='#armDisarmWithCard' />
+
+  * <DocLink inner='#armDisarmWithPin' />
+
+  * <DocLink inner='#armDisarmOnScreen' />
+
+* 경비 해제 권한이 없다면 관리자나 경비 해제 권한이 있는 사용자에게 문의하세요.

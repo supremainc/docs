@@ -1,0 +1,117 @@
+# 외부 Wiegand 장치와 CoreStation 연동하기
+
+:::info
+
+CoreStation 설정에 대한 기본 정보는 [CoreStation 설정하기](corestation-settings) 문서를 참고하세요.
+
+:::
+
+이 문서에서는 외부 Wiegand 장치를 CoreStation에 연결하는 방법을 알아봅니다. 그리고 연결한 장치를 인증, 출입문 출입 관리 등의 작업에 사용하는 방법을 알아봅니다.
+
+:::note
+
+**이 예시에서 사용한 자재**:
+
+* HID Proximity Reader 5355
+
+* CoreStation
+
+* HID Prox Card 125kHz
+
+:::
+
+1. [CoreStation (CS-40) 매뉴얼](/device/corestation_40)에서 제품의 배선도를 확인할 수 있습니다.
+
+   <Image src='/img/how-to/wiegand_in.png' width='900' alone />
+
+1. 이 예시에서는 이쪽의 **Wiegand 2** 입력과 전원 공급을 사용합니다.
+
+1. 사용하는 Wiegand 리더 제품의 매뉴얼에서도 배선도를 확인할 수 있습니다. Wiegand 리더를 CoreStation에 올바르게 배선하세요.
+
+1. 배선을 올바르게 완료하면 아래와 같이 구성됩니다.
+
+   :::info
+
+   TTL 출력 포트 4와 5는 LED와 부저에 사용됩니다.
+
+   :::
+
+   <Image src='/img/how-to/final_picture.png' width='800' alone />
+
+1. 이제 BioStar 2에서 장치 메뉴로 이동해 장치 검색을 클릭하고 CoreStation 장치를 추가하세요.
+
+   <Image src='/img/how-to/corestation_device.png' width='900' alone />
+
+1. 추가한 CoreStation 40을 마우스 오른쪽 버튼으로 클릭하고 <Cmd sid='device.menu.addWiegandDevice' product='2' />를 클릭한 다음, 새로 나타난 <Cmd sid='device.menu.addWiegandDevice' product='2' /> 팝업 창에서 **Wiegand 리더 2**를 추가하세요.
+
+   <Image src='/img/how-to/add_wiegand_device.png' width='1000' alone />
+
+1. 추가한 Wiegand 리더 2를 클릭하고 원하는 대로 설정하세요. LED/부저를 제어하려면 특정 출력으로 설정할 수 있습니다.
+
+   :::info
+
+   이 예시에서는 출력 4와 출력 5가 Wiegand 2 입력과 가까우므로 이 출력 포트를 할당합니다.
+
+   :::
+
+   <Image src='/img/how-to/led_buzzer.png' width='1000' alone />
+
+1. 이제 사용자 탭으로 이동해 사용자를 선택하세요(이 예시에서는 기본 관리자를 선택). 크리덴셜 영역에서 <Cmd sid='button.addCard' product='2' /> 버튼을 클릭해 이 사용자에게 카드를 할당하세요.
+
+   <Image src='/img/how-to/credential.png' width='900' alone />
+
+1. <Cmd sid='user.header.card' product='2' /> 팝업 창에서 사용할 카드 종류에 맞게 Wiegand 설정을 지정하세요. 장치가 카드를 스캔해 카드 ID 정보를 자동으로 가져옵니다. 이 예시에서는 카드 형식으로 26-bit SIA Standard를 사용합니다.
+
+   1. 등록 방법을 <Cmd sid='common.registerByCardReader' product='2' />으로 설정하세요.
+
+   1. 장치를 **Wiegand 리더 2**로 설정하세요.
+
+   1. <Cmd sid='common.readCard' product='2' />를 클릭하고 장치에 카드를 스캔하세요.
+
+   1. <Cmd sid='button.enroll' product='2' />을 클릭하세요.
+
+      <Image src='/img/how-to/wiegand_card.png' width='500' alone />
+
+      :::info
+
+      변경 사항을 적용하려면 모든 메인 메뉴에서 <Cmd sid='button.apply' product='2' /> 버튼을 클릭하는 것을 잊지 마세요.
+
+      <Image src='/img/how-to/apply.png' width='1000' alone />
+
+      :::
+
+1. 모니터링 메뉴로 이동해 실시간 로그를 클릭하세요. Wiegand 리더에 카드를 스캔하면 Wiegand 리더가 인증을 위해 카드 정보를 CoreStation으로 보내고, 사용자에게 등록한 카드 ID로 인증에 성공하는 것을 확인할 수 있습니다. 카드를 스캔할 때 부저 소리가 나고 LED가 녹색으로 바뀌는 것도 확인할 수 있습니다.
+
+   <Image src='/img/how-to/real_time_wiegand.png' width='1000' alone />
+
+1. 이제 조금 더 나아가 보겠습니다. 출입문 메뉴로 이동해 <Cmd sid='button.func.addDoor' product='2' /> 버튼을 클릭하세요. 적절한 이름을 설정하세요(이 예시에서는 <Cmd sid='setting.server.fingerprintTemplateOption.suprema' product='2' />로 지정).
+
+   1. 입실 장치를 Wiegand 리더로 설정하세요.
+
+   1. 출입문 릴레이를 릴레이 2로 설정하세요.
+
+   1. <Cmd sid='zone.intrusion.exit' product='2' /> 버튼과 출입문 센서를 Supervised Input 4, 5로 설정하세요.
+
+   1. 릴레이가 ON/OFF될 때 잠금 해제와 잠금 사이의 시간을 결정하는 열림 시간을 설정하세요.
+
+      <Image src='/img/how-to/door_config.png' width='1000' alone />
+
+1. 장치 메뉴로 돌아가 CoreStation을 클릭하세요. 아래로 스크롤해 고급 탭을 펼치고 퇴실 버튼과 출입문 센서에 설정한 Supervised Input 4, 5를 켜세요. 저항은 기본값인 2.2K Ohms 그대로 두어도 됩니다. 적용을 클릭하면 Supervised Input 4, 5의 녹색 LED가 켜지는 것을 확인할 수 있습니다.
+
+   :::info
+
+   <Cmd sid='device.info.supervisedInput' product='2' />에 2.2k Ohms의 **회로 저항**이 필요한 이유는 [DM-20 배선 예시](../../application_note/dm-20-wiring-examples) 문서를 참고하세요.
+
+   :::
+
+   <Image src='/img/how-to/supervised_inputs.png' width='1000' alone />
+
+1. 이제 모니터링 메뉴 → 실시간 로그로 돌아가세요. Wiegand 리더에 카드를 스캔하세요. 이제 인증에 성공할 뿐만 아니라 출입문 릴레이가 ON/OFF되면서 출입문이 잠금 해제되고 잠기는 것을 확인할 수 있습니다. 릴레이 2의 빨간색 LED가 켜지고 꺼지는 것과 릴레이에서 나는 딸깍 소리로도 알 수 있습니다. 잠금 해제와 잠금 사이의 시간은 11단계에서 설정한 열림 시간에 따라 달라집니다.
+
+   <Image src='/img/how-to/door_lock.png' width='1000' alone />
+
+## 릴레이 동작 영상
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/lxio6068.mp4" type="video/mp4" />
+</video>

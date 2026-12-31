@@ -1,0 +1,69 @@
+---
+id: reports-time-attendance-reports
+title: Rapport de temps et de présence
+description: Ce guide explique comment configurer le rapport de temps et de présence de base dans BioStar Air. Il prend en charge le suivi des heures de travail sur site, les options d’exportation au format CSV et l’intégration via l’API.
+keywords:
+  - rapports
+  - temps et présence
+  - BioStar Air
+---
+
+Le rapport de temps et de présence (T&A) dans BioStar Air est un rapport simple des **heures de travail sur site**. Il affiche les heures de début et de fin des employés à partir des journaux d’événements.
+
+Cette fonctionnalité est conçue pour des rapports de base, sans options de configuration complexes. Les systèmes de temps et présence peuvent présenter des exigences variées selon les réglementations locales. Si le rapport de temps et de présence intégré ne répond pas aux besoins de votre organisation, utilisez une solution T&A tierce. Exportez les journaux d’événements au format **CSV** ou intégrez directement un logiciel T&A tiers à l’aide de l’API BioStar Air.
+
+:::info
+
+* Le rapport de temps et de présence intégré est volontairement simple et peut ne pas satisfaire à toutes les exigences de conformité.
+
+* Si des règles T&A complexes existent (par exemple, des lois du travail locales ou des modèles de rotation), utilisez une solution T&A tierce.
+
+* Exportez les journaux d’événements au format CSV pour un traitement manuel ou utilisez l’API pour une intégration automatique avec d’autres systèmes.
+
+:::
+
+Suivez les étapes ci-dessous pour générer un rapport de temps et de présence (T&A).
+
+1. Cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="site_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Dans l’onglet <Cmd sid="site_setting_tab_setting" product="air" />, cliquez sur <Cmd sid="tna_report" product="air" /> → <Cmd sid="tna_setting" product="air" />.
+
+   <Image src='/img/air/bsair-usage-settings-site.png' />
+
+   :::note
+
+   Cliquez sur le commutateur à droite pour activer <Cmd sid="tna_report" product="air" />.
+
+   :::
+
+3. Lorsque la fenêtre <Cmd sid="report_popup_title" product="air" /> s’affiche, saisissez un nom pour le rapport.
+
+   <Image src='/img/air/bsair-usage-settings-site-tna-report-config.png' />
+
+4. Sélectionnez les utilisateurs ou les groupes d’utilisateurs à inclure dans le rapport.
+
+5. Cliquez sur <Cmd sid="report_form_text_add" product="air" />.
+
+6. Un rapport téléchargeable est généré dans <Cmd sid="report_form_text_title" product="air" />.
+
+   <Image src='/img/air/bsair-usage-settings-site-tna-report-config-list.png' />
+
+7. Cliquez sur <IcAirDown width="20" height="20" title="Download" /> pour télécharger le rapport.
+
+8. Lorsque la fenêtre <Cmd sid="report_download_popup_title" product="air" /> s’affiche, sélectionnez une plage de dates et d’heures.
+
+   <Image src='/img/air/bsair-usage-settings-site-tna-report-config-down.png' />
+
+9. Cliquez sur <Cmd sid="report_download_popup_button_title" product="air" />.
+
+Une fois le rapport généré, un lien de téléchargement est envoyé à l’adresse e-mail de l’administrateur. Téléchargez le rapport depuis l’e-mail au format PDF ou CSV.
+
+:::info
+
+* Activez <Cmd sid="user_template_item" product="air" /> et sélectionnez les éléments de modèle souhaités afin d’inclure des modèles utilisateur dans le rapport.
+
+* Le rapport peut être téléchargé pendant 24 heures après la réception de l’e-mail de téléchargement. Passé ce délai, le rapport n’est plus disponible.
+
+* Configurez une planification automatisée dans <Cmd sid="alerts.alert_sub_menu_title" product="air" />. Pour plus d’informations, reportez-vous à <DocLink docId='platform/biostar_air/settings-alert-report#reportGeneration' />.
+
+:::

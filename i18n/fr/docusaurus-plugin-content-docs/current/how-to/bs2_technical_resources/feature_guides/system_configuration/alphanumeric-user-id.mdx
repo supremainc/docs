@@ -1,0 +1,69 @@
+# Comment utiliser des identifiants alphanumériques
+
+## Concept et précautions
+
+À partir de BioStar version 2.4, vous pouvez utiliser des identifiants utilisateur alphanumériques.
+
+Cela signifie que vous pouvez avoir un identifiant utilisateur contenant des lettres et les caractères spéciaux suivants : tiret (`-`) et tiret bas (`_`).
+
+La longueur de l’identifiant utilisateur peut aller jusqu’à 32 caractères.
+
+<Image src='/img/how-to/2x_sc_alphanumeric_id_000.png' width='500' alone />
+
+Plusieurs précautions sont à prendre.
+
+1. Vous ne pouvez pas utiliser BioLite Net, BioEntry Plus, BioEntry W.
+
+2. Tous les utilisateurs enregistrés dans XPass et XPass S2 seront supprimés et tous les paramètres, à l’exception des paramètres réseau, seront rétablis sur leurs valeurs par défaut.
+
+3. Lorsque vous repassez du format alphanumérique au format numérique, vous devez supprimer tous les utilisateurs sur le serveur avant de continuer, car ces formats ne sont pas compatibles.
+
+## Paramètres du serveur
+
+Vous devez mettre à jour le micrologiciel des appareils avant de continuer. Vous trouverez ci-dessous la liste des appareils et versions de micrologiciel compatibles, également indiquée dans le manuel de l’administrateur.
+
+* X-Station 2 FW 1.0.0 ou version ultérieure
+
+* FaceStation F2 FW 1.0.0 ou version ultérieure
+
+* CoreStation FW 1.0.0 ou version ultérieure
+
+* FaceStation 2 FW 1.0.0 ou version ultérieure
+
+* FaceLite FW 1.0.0 ou version ultérieure
+
+* BioEntry W2 FW 1.1.0 ou version ultérieure
+
+* BioStation L2 FW 1.2.0 ou version ultérieure
+
+* BioStation A2 FW 1.3.0 ou version ultérieure
+
+* BioStation 2 FW 1.4.0 ou version ultérieure
+
+* BioLite N2 FW 1.0.0 ou version ultérieure
+
+* BioEntry P2 FW 1.0.0 ou version ultérieure
+
+* BioEntry R2 FW 1.0.0 ou version ultérieure
+
+* XPass 2 FW 1.0.0 ou version ultérieure
+
+* XPass D2 FW 1.0.0 ou version ultérieure
+
+* XPass FW 2.4.0 ou version ultérieure
+
+* XPass S2 FW 2.4.0 ou version ultérieure
+
+1. Connectez-vous à BioStar 2.
+
+2. Accédez au menu <Cmd sid='setting.setting' product='2' /> → <Cmd sid='setting.server' product='2' />.
+
+3. Dans l’onglet **User/Device Management**, remplacez <Cmd sid='setting.userDevice.useridType' product='2' /> par <Cmd sid='setting.userDevice.useridType.alphanumeric' product='2' />.
+
+   <Image src='/img/how-to/2x_sc_alphanumeric_id_001.png' width='1000' alone />
+
+4. Lisez attentivement le message d’avertissement de la fenêtre contextuelle, puis cliquez sur <Cmd sid='button.continue' product='2' />.
+
+5. Cliquez sur <Cmd sid='button.apply' product='2' />.
+
+Vous pouvez maintenant créer des utilisateurs alphanumériques dans l’onglet <Cmd sid='common.gnb.user' product='2' />.

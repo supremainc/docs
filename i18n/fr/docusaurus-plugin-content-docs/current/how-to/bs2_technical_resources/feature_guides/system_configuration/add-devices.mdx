@@ -1,0 +1,71 @@
+# Comment ajouter des appareils
+
+BioStar 2 prend en charge deux modes de connexion, comme illustré dans l’image ci-dessous. Consultez le contenu du cours de base pour plus d’informations.
+
+<Image src='/img/how-to/direction.png' className='none' width='1000' alone />
+
+## Ajouter des appareils au serveur BioStar 2
+
+1. Accédez à <Cmd sid='common.device' product='2' /> et cliquez sur <Cmd sid='device.searchDevice' product='2' />.
+
+   <Image src='/img/how-to/12.png' width='1000' alone />
+
+2. Sélectionnez les appareils que vous souhaitez ajouter à votre serveur.
+
+   BioStar 2 propose deux modes de communication : <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' /> et <Cmd sid='common.server' product='2' /> → <Cmd sid='common.device' product='2' />.
+
+   Il n’y a aucune différence fonctionnelle entre les deux. Cependant, le sens <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' /> peut empêcher la connexion de l’appareil d’être modifiée ou d’être déconnectée du serveur désigné.
+
+   <Image src='/img/how-to/14.png' width='1000' alone />
+
+   Si vous souhaitez modifier l’adresse IP des appareils ou leurs modes de communication en <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' />, cliquez sur <Cmd sid='button.setIp' product='2' /> au lieu du bouton <Cmd sid='common.add' product='2' />.
+
+   <Image src='/img/how-to/15.png' width='1000' alone />
+
+3. Définissez l’adresse IP du serveur et cliquez sur <Cmd sid='button.apply' product='2' />. L’appareil essaiera alors automatiquement d’établir une connexion.
+
+   <Image src='/img/how-to/16.png' width='600' alone />
+
+4. Avec le sens <Cmd sid='common.device' product='2' /> → <Cmd sid='common.server' product='2' />, l’appareil s’affiche dans la liste <Cmd sid='menu.device.waitingDevice' product='2' />. Actualisez le navigateur pour vérifier la connexion. Une fois l’appareil trouvé, vous pouvez le confirmer et l’ajouter au serveur en cliquant avec le bouton droit sur l’arborescence des appareils, puis sur le bouton <Cmd sid='device.menu.addWaitingDevice' product='2' />.
+
+   <Image src='/img/how-to/17.png' width='700' alone />
+
+   <Image src='/img/how-to/18.png' width='1000' alone />
+
+## Ajouter des appareils esclaves connectés via l’interface RS-485
+
+1. Vérifiez la connexion physique des appareils et configurez l’appareil comme appareil maître dans les paramètres de l’appareil.
+
+   <Image src='/img/how-to/19.png' width='600' alone />
+
+   :::info
+
+   * <Cmd sid='device.rs485.master' product='2' /> : Prend des décisions logiques et contrôle la zone locale.
+
+   * <Cmd sid='device.rs485.slave' product='2' /> : Devient un lecteur factice pour envoyer les données d’identification saisies à l’appareil maître.
+
+   * **décisions logiques** : L’appareil maître compare les informations biométriques de l’utilisateur et les informations utilisateur reçues de l’appareil esclave, déverrouille la porte selon le résultat, puis transmet le résultat à l’appareil esclave. Il contrôle également la zone locale.
+
+   :::
+
+2. Configurez l’appareil en **mode esclave** afin qu’il puisse être détecté par l’appareil maître. Connectez l’appareil à l’appareil maître à l’aide d’un câble RS-485, vérifiez le câblage physique, puis, dans BioStar 2, accédez à l’onglet <Cmd sid='common.gnb.device' product='2' />, cliquez avec le bouton droit sur l’arborescence des appareils, puis cliquez sur <Cmd sid='device.menu.searchSlaveDevice' product='2' />.
+
+   <Image src='/img/how-to/20.png' width='1000' alone />
+
+   <Image src='/img/how-to/22.png' width='1000' alone />
+
+3. Vérifiez le résultat de la recherche et cliquez sur le bouton <Cmd sid='common.add' product='2' />.
+
+   Jusqu’à 31 appareils esclaves peuvent être connectés en guirlande, et jusqu’à 8 terminaux d’empreintes digitales peuvent être connectés au total.
+
+   Cependant, s’il est nécessaire d’effectuer de nombreuses comparaisons d’empreintes digitales avec plusieurs appareils en même temps, il est recommandé d’utiliser un nombre limité de dispositifs d’empreintes digitales esclaves afin d’obtenir des performances de comparaison optimales.
+
+   <Image src='/img/how-to/23.png' width='500' alone />
+
+   <Image src='/img/how-to/25.png' width='1000' alone />
+
+## Démonstration vidéo
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/devices.mp4" type="video/mp4" />
+</video>

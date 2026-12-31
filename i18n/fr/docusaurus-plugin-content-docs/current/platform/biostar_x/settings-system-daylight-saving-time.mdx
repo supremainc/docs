@@ -1,0 +1,87 @@
+---
+id: settings-system-daylight-saving-time
+title: Configurer l’heure d’été
+description: Définissez l’heure d’été (DST) afin d’ajuster automatiquement l’heure du système à l’heure officielle locale.
+keywords:
+  - Daylight Saving Time - DST
+---
+
+Définissez l’[heure d’été (DST)](../../reference/glossary#dst) afin d’ajuster automatiquement l’heure du système à l’heure officielle locale. Cela garantit des journaux d’accès précis et évite les problèmes de synchronisation de l’heure avec d’autres systèmes.
+
+:::info
+
+Configurez l’heure d’été dans les cas suivants.
+
+* Si vous exploitez le système dans un pays ou une région qui observe l’heure d’été
+
+* Si vous devez intégrer le système à un système de gestion des présences et enregistrer des heures d’accès précises
+
+* Si vous gérez un système de sécurité intégré qui fonctionne sur plusieurs fuseaux horaires
+
+:::
+
+## Ajouter l’heure d’été
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.system.root' /> → <Cmd sid='common.dst' product='2' /> dans la barre latérale gauche.
+
+3. Cliquez sur <Cmd sid="button.plusAdd" product='2' />.
+
+   <Image src='/img/biostarx-settings-system-daylight-saving-time-init.png' />
+
+4. Renseignez chaque champ, puis cliquez sur <Cmd sid="button.add" product='2' />.
+
+   <Image src='/img/biostarx-settings-system-daylight-saving-time.png' className='none' />
+
+5. Pour enregistrer les paramètres ajoutés, cliquez sur <Cmd sid="button.apply" product='2' /> dans le coin inférieur droit de l’écran.
+
+:::info
+
+* Les paramètres d’heure d’été en cours d’utilisation ne peuvent pas être modifiés ni supprimés. Vérifiez les paramètres d’heure d’été en cours d’utilisation dans le menu <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.preferences.root' />. 
+
+* Pour plus d’informations sur l’application des paramètres d’heure d’été nouvellement ajoutés au système, consultez <DocLink docId='platform/biostar_x/settings-preferences#language-timezone' />.
+
+:::
+
+## Modifier l’heure d’été
+
+:::info
+
+Les paramètres en cours d’utilisation ne peuvent pas être modifiés. Pour modifier, cliquez d’abord sur <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.preferences.root' />, puis désélectionnez l’option dans la section <Cmd sid='preference.languageTimezone' product='2' />.
+
+:::
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.system.root' /> → <Cmd sid='common.dst' product='2' /> dans la barre latérale gauche.
+
+3. Cliquez sur <IcEdit /> pour l’élément que vous souhaitez modifier dans la liste de l’heure d’été.
+
+4. Lorsque la fenêtre <Cmd sid='setting.dst.alert.edit.title' product='2' /> apparaît, modifiez les champs à mettre à jour.
+
+   <Image src='/img/biostarx-settings-system-daylight-saving-time-edit.png' />
+
+5. Lorsque vous avez terminé les modifications, cliquez sur <Cmd sid='button.edit' product='2' />.
+
+6. Pour enregistrer les paramètres modifiés, cliquez sur <Cmd sid="button.apply" product='2' /> dans le coin inférieur droit de l’écran.
+
+:::info
+
+Pour plus d’informations sur l’application des paramètres d’heure d’été au système, consultez <DocLink docId='platform/biostar_x/settings-preferences#language-timezone' />.
+
+:::
+
+## Supprimer l’heure d’été
+
+Supprimez les paramètres d’heure d’été inutilisés.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.setting' />.
+
+2. Cliquez sur <Cmd sid='setting.menu.system.root' /> → <Cmd sid='common.dst' product='2' /> dans la barre latérale gauche.
+
+3. Cliquez sur <IcTrash2 /> pour l’élément que vous souhaitez supprimer de la liste de l’heure d’été.
+
+4. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='button.yes' product='2' />.
+
+5. Pour enregistrer les modifications, cliquez sur <Cmd sid="button.apply" product='2' /> dans le coin inférieur droit de l’écran.

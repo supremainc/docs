@@ -1,0 +1,37 @@
+# BioStation 2の出力ポートを使用できるように改善されたトリガー条件とアクション
+
+BioStation 2は、専用のTTL出力ポートを備えた唯一のSuprema製デバイスです。 Supremaは、お客様の多様な設置環境に対応するため、BioStation 2のTTL出力ポートでトリガー条件とアクションを設定できるよう機能を改善しました。
+
+この機能を使用する前に、以下のとおり**BioStar 2ソフトウェアとBioStation 2ファームウェアのバージョンを両方とも合わせる必要があります**。
+
+:::note
+
+* **BioStar 2ソフトウェア**: v2.8.3以上
+
+* **BioStation 2ファームウェア**: v1.9.0以上
+
+:::
+
+1. デバイスのトリガー条件とアクションで設定してください。
+
+   **BioStar 2** → <Cmd sid='common.device' product='2' /> → BioStation 2 → <Cmd sid='device.info.advanced' product='2' /> → <Cmd sid='device.info.triggerNAction' product='2' />
+
+   <Image src='/img/how-to/2.8.3_2_1_.png' width='1000' alone />
+
+2. BioStar 2のグローバル トリガー条件とアクションで設定してください。
+
+   **BioStar 2** → <Cmd sid='settings.expertSettings.detail.optionTitle' product='2' /> → <Cmd sid='settings.customInterface.quickAction.triggerAction' product='2' />
+
+   <Image src='/img/how-to/2.8.3_2_2_.png' width='1000' alone />
+
+3. BioStar 2のドアアラームで設定してください。
+
+   **BioStar 2** → <Cmd sid='common.door' product='2' /> → <Cmd sid='common.alarm' product='2' />
+
+   <Image src='/img/how-to/2.8.3_2_3_.png' width='1000' alone />
+
+4. BioStar 2のゾーンアラームで設定してください。
+
+   **BioStar 2** → **ゾーン** → <Cmd sid='common.alarm' product='2' />
+
+   <Image src='/img/how-to/2.8.3_2_4_.png' width='1000' alone />

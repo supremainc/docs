@@ -1,0 +1,83 @@
+---
+id: users-access-control
+title: Contrôle des utilisateurs et des accès
+description: Explique comment contrôler les comptes utilisateur et les autorisations d’accès sur Windows Server afin d’empêcher tout accès non autorisé au serveur BioStar X.
+---
+
+Après le durcissement du système d’exploitation, l’étape suivante consiste à contrôler **qui** peut accéder au système et **ce** qu’il peut faire. Des autorisations de compte mal configurées, des mots de passe faibles et des comptes intégrés négligés constituent les voies les plus courantes permettant à des attaquants d’élever leurs privilèges sur un serveur BioStar X. Suivez les recommandations de ce document pour renforcer le contrôle des utilisateurs et des accès.
+
+## Appliquer le principe du moindre privilège
+
+* Créez des groupes d’utilisateurs distincts dans Active Directory ou dans Utilisateurs et groupes locaux.
+
+* Attribuez les autorisations du système de fichiers et de l’application en fonction de ces groupes.
+
+* Configurez les rôles BioStar X dans l’application de manière à refléter le modèle de moindre privilège au niveau du système d’exploitation.
+
+## Restreindre les privilèges d’administration locaux
+
+* Utilisez `lusrmgr.msc` pour supprimer les comptes non nécessaires du groupe Administrateurs.
+
+* Appliquez le principe du moindre privilège — utilisez des comptes d’utilisateur standard pour les opérations courantes, et des comptes d’administration uniquement lorsque cela est nécessaire.
+
+* Si le serveur est joint à un domaine, appliquez la stratégie de groupe « Groupes restreints » afin d’imposer des autorisations cohérentes.
+
+## Imposer une authentification forte
+
+* Configurez la stratégie de groupe afin d’exiger des mots de passe complexes (minimum 12–15 caractères, mélange de majuscules/minuscules, chiffres et symboles).
+
+* Définissez l’expiration des mots de passe (p. ex., tous les 90 jours) et limitez leur réutilisation.
+
+* Configurez la **Stratégie de verrouillage de compte** pour verrouiller les comptes après plusieurs tentatives échouées.
+
+* Pour l’accès à distance ou les comptes à privilèges, imposez l’authentification multifacteur (MFA).
+
+### Étape par étape
+
+1. Ouvrez l’**Éditeur de stratégie de groupe locale** (`gpedit.msc`).
+
+2. Accédez à **Configuration ordinateur** → **Paramètres Windows** → **Paramètres de sécurité** → **Stratégies de compte** → **Stratégie de mot de passe**.
+
+3. Configurez la longueur, la complexité et l’historique des mots de passe.
+
+4. Définissez la durée et le seuil de verrouillage sous **Stratégie de verrouillage de compte**.
+
+## Gérer les comptes intégrés
+
+Ouvrez **Utilisateurs et groupes locaux** (`lusrmgr.msc`).
+
+* Cliquez avec le bouton droit sur le compte Administrateur, puis renommez-le (utilisez un nom non évident).
+
+* Désactivez le compte Invité, sauf si cela est explicitement requis.
+
+* Auditez régulièrement les comptes avec `net user` dans PowerShell.
+
+## Gestion des sessions
+
+* Configurez le verrouillage automatique après 15 minutes d’inactivité.
+
+* Empêchez les connexions simultanées avec le même compte, si possible.
+
+* Limitez les sessions distantes inactives.
+
+:::info
+
+**Éditeur de stratégie de groupe locale** (`gpedit.msc`) → **Configuration ordinateur** → **Paramètres Windows** → **Paramètres de sécurité** → **Stratégies locales** → **Options de sécurité** → **Ouverture de session interactive : limite d’inactivité de la machine** (p. ex., 900 secondes = 15 minutes)
+
+:::
+
+## Audit et surveillance
+
+* Activez l’audit des tentatives de connexion, de l’utilisation des privilèges et de la gestion des comptes.
+
+* Transférez les journaux vers un **SIEM** ou un collecteur de journaux central.
+
+* Consultez régulièrement les journaux de sécurité pour détecter des anomalies.
+
+:::info
+
+**Éditeur de stratégie de groupe locale** (`gpedit.msc`) → **Configuration ordinateur** → **Paramètres Windows** → **Paramètres de sécurité** → **Configuration de la stratégie d’audit avancée**
+
+Activez les catégories : **Ouverture/fermeture de session**, **Gestion des comptes**, **Utilisation des privilèges**.
+
+:::

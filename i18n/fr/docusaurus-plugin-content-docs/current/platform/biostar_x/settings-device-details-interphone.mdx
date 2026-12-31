@@ -1,0 +1,94 @@
+---
+id: settings-device-details-interphone
+title: Configurer l’interphone
+description: Découvrez comment définir les options détaillées d’utilisation de l’interphone.
+keywords:
+  - Equipement
+  - Interphone IP
+---
+
+Dans la section <Cmd sid='device.info.interphone' product='2' />, définissez les options détaillées d’utilisation de l’interphone.
+
+:::info
+
+* Cette fonctionnalité est prise en charge sur les modèles BioStation 3 Max, BioStation 3, FaceStation 2 et BioStation A2.
+
+* Si vous avez effectué des modifications, cliquez sur <Cmd sid='button.apply' product='2' />. Les modifications non enregistrées ne sont pas appliquées à l’appareil.
+
+:::
+
+## Paramètres de l’interphone {/* #ip-interphone-settings */}
+
+Définissez chaque option pour enregistrer l’appareil auprès du serveur **protocole d’initiation de session** (SIP).
+
+<Image src='/img/biostarx-setting-device-edit-ipinterphone.png' />
+
+* <Cmd sid='device.info.interphone' product='2' />: Pour utiliser l’appareil comme interphone, définissez cette option sur <Cmd sid='device.info.enabled' product='2' />.
+
+* <Cmd sid='device.intercom.ipAddr' product='2' />: Saisissez l’adresse du serveur SIP.
+
+* <Cmd sid='device.intercom.port' product='2' />: Saisissez le port du serveur SIP. La valeur par défaut est 5060.
+
+* <Cmd sid='device.intercom.account.new' product='2' />: Saisissez le nom d’utilisateur du compte SIP.
+
+* <Cmd sid='device.intercom.password.new' product='2' />: Saisissez le mot de passe du compte SIP.
+
+* <Cmd sid='device.intercom.authorization.id' product='2' />: Saisissez l’ID d’autorisation du compte SIP.
+
+* <Cmd sid='device.intercom.registration.duration' product='2' />: Saisissez la durée d’enregistrement en secondes. L’appareil tente de s’enregistrer auprès du serveur SIP à chaque expiration de la durée d’enregistrement.
+
+* <Cmd sid='device.intercom.doorOpenButton' product='2' />: Spécifiez un bouton permettant de déverrouiller la porte pendant un appel.
+
+* <Cmd sid='device.intercom.transport' product='2' />: Sélectionnez la méthode de transport SIP lors de la configuration des paramètres du serveur SIP pour l’interphone.
+
+* <Cmd sid='device.intercom.outbound.proxy.server' product='2' />: Définissez cette option sur <Cmd sid='device.info.enabled' product='2' /> pour utiliser les services SIP via un serveur proxy distinct (sortant).
+
+  * <Cmd sid='device.intercom.outbound.proxy.server.ipAddress' product='2' />: Saisissez l’adresse du serveur proxy sortant.
+
+  * <Cmd sid='device.intercom.outbound.proxy.server.port' product='2' />: Saisissez le port du serveur proxy sortant.
+
+* <Cmd sid='device.intercom.resolution' product='2' />: Sélectionnez la résolution de la sortie vidéo lorsque vous utilisez l’interphone. La valeur par défaut est <Cmd>360 x 640</Cmd>.
+
+* <Cmd sid='device.intercom.extension.display' product='2' />: Pour masquer les numéros d’extension sur l’appareil, définissez cette option sur <Cmd sid='device.info.disable' product='2' />. Si les numéros d’extension sont masqués, vous ne pouvez pas distinguer les destinataires sur l’écran d’appel.
+
+* <Cmd sid='device.intercom.extension' product='2' />: Enregistrez jusqu’à 128 numéros d’extension. Pour ajouter ou modifier des numéros d’extension, cliquez sur <Cmd sid='device.intercom.extension.editBtn' product='2' />. Pour plus d’informations, voir <DocLink inner='#edit-extension' />.
+
+:::info
+
+* Les options <Cmd sid='device.intercom.account.new' product='2' /> et <Cmd sid='device.intercom.authorization.id' product='2' /> n’acceptent que des chiffres, des lettres anglaises (sensibles à la casse) et des caractères spéciaux.
+
+* L’option <Cmd sid='device.intercom.registration.duration' product='2' /> peut être réglée de 60 secondes à 600 secondes.
+
+* Les options <Cmd sid='device.intercom.transport' product='2' /> et <Cmd sid='device.intercom.resolution' product='2' /> sont prises en charge sur le firmware v1.3.0 ou ultérieur de BioStation 3.
+
+* Le **Session Initiation Protocol** (SIP) est un protocole de communication basé sur les protocoles Internet pour les communications multimédias telles que la VoIP et la visioconférence. Un serveur SIP gère ces communications et établit les connexions.
+
+:::
+
+## Modifier les numéros d’extension {/* #edit-extension */}
+
+Découvrez les fonctionnalités disponibles dans la fenêtre <Cmd sid='device.intercom.extension.popup.title' product='2' />.
+
+<Image src='/img/biostarx-setting-device-edit-ipinterphone-extension.png' />
+
+* <Cmd sid='device.intercom.extension.popup.sendToTop' product='2' />: Déplacez le numéro d’extension sélectionné en haut de la liste.
+
+* <Cmd sid='device.intercom.extension.popup.csvImport' product='2' />: Importez un fichier CSV contenant des numéros d’extension.
+
+* <Cmd sid='device.intercom.extension.popup.csvExport' product='2' />: Exportez les numéros d’extension enregistrés vers un fichier CSV.
+
+* <Cmd sid='device.intercom.extension.popup.add' product='2' />: Ajoutez un numéro d’extension.
+
+* <Cmd sid='device.intercom.extension.popup.delete' product='2' />: Supprimez un numéro d’extension.
+
+* <Cmd sid='device.intercom.list.reorder' product='2' />: Modifiez l’ordre des numéros d’extension en les faisant glisser à la souris.
+
+:::info
+
+* Les modèles FaceStation 2 et BioStation A2 peuvent enregistrer jusqu’à 16 numéros d’extension.
+
+* Vous ne pouvez pas importer un fichier CSV contenant plus de numéros d’extension que le maximum pris en charge.
+
+* Les numéros d’extension ne peuvent inclure que des chiffres, des lettres anglaises (sensibles à la casse) et des caractères spéciaux.
+
+:::

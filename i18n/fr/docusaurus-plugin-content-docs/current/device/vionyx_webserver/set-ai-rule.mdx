@@ -1,0 +1,246 @@
+---
+id: set-ai-rule
+title: Paramètres des règles d’IA
+description: Définissez des règles qui exécutent des actions lorsqu’un événement d’IA se produit. Ce guide explique comment créer des règles, sélectionner des conditions, définir des actions audio, webhook et relais, puis enregistrer et exécuter les règles.
+---
+
+Utilisez les règles IA pour lire automatiquement de l’audio, envoyer des webhooks ou déclencher des actions de relais en fonction du type d’événement et des conditions. Ce document présente la procédure complète pour créer et utiliser des règles.
+
+Définissez des règles d’IA dans les situations suivantes.
+
+* Envoyer un webhook à un serveur externe lorsqu’un événement d’IA spécifique se produit.
+
+* Diffuser un clip audio sur l’appareil lorsqu’un événement d’IA spécifique se produit.
+
+* Déclencher un relais connecté à une porte d’accès lorsqu’un événement IA spécifique se produit
+
+* Automatiser différentes actions de suivi selon le type d’événement.
+
+## Avant de commencer
+
+Avant de commencer la configuration des règles, vérifiez les éléments suivants.
+
+* Des événements d’IA doivent déjà exister. Consultez les documents suivants pour créer des événements d’IA.
+
+  * <DocLink docId='device/vionyx_webserver/configure-people-tracking' />
+
+  * <DocLink docId='device/vionyx_webserver/configure-intrusion' />
+
+  * <DocLink docId='device/vionyx_webserver/configure-line-crossing' />
+
+  * <DocLink docId='device/vionyx_webserver/configure-counting-people' />
+
+* Préparez les clips audio à diffuser avant d’utiliser l’action audio.
+
+* Préparez à l’avance l’URL de réception du webhook.
+
+* Lorsque vous utilisez des relais, vérifiez que le port de relais sur l’appareil ou le sous-appareil est connecté.
+
+* Définissez au moins une action : audio, webhook ou relais.
+
+:::info
+
+Dans les événements IA, <Cmd sid='ai_analysis_door_access' product='cam' /> ne peut pas être utilisé comme condition pour les règles IA.
+
+:::
+
+## Créer une règle IA
+
+<Steps>
+<Step>
+
+### Commencer à créer une règle
+
+1. Cliquez sur le menu <Cmd sid='ai_and_rule_short' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='rule_settings' product='cam' /> dans la barre latérale gauche.
+
+   <ProdImg src='/img/cam-server/ai-rule-settings-list.png' />
+
+3. Cliquez sur <Cmd sid='add_button' product='cam' /> en haut à droite de l’écran.
+
+4. Lorsque l’écran <Cmd sid='new_rule' product='cam' /> s’affiche, saisissez le nom de la règle et définissez les conditions et les actions.
+
+   <ProdImg src='/img/cam-server/ai-rule-settings-add-rule.png' />
+
+</Step>
+<Step>
+
+### Saisir le nom de la règle
+
+Saisissez le nom de la règle dans le champ de saisie <Cmd sid='name' product='cam' />. Le nom de la règle est obligatoire. Jusqu’à 64 caractères.
+
+</Step>
+<Step>
+
+### Définir des conditions
+
+Les conditions déterminent si une règle s’exécute lorsqu’un événement IA se produit. Dans la section <Cmd sid='condition' product='cam' />, définissez les conditions comme indiqué ci-dessous. Les options <Cmd sid='type' product='cam' /> et <Cmd sid='event' product='cam' /> s’affichent en fonction des paramètres définis lors de la création de l’événement IA.
+
+* <Cmd sid='channel' product='cam' /> : le canal est fixé sur CH 1. Seule l’option Fisheye view est prise en charge.
+
+* <Cmd sid='type' product='cam' /> : sélectionnez le type d’événement IA. Sélectionnez l’une des options suivantes.
+
+  * <Cmd sid='ai_analysis_people_tracking' product='cam' />
+
+  * <Cmd sid='ai_analysis_intrusion' product='cam' />
+
+  * <Cmd sid='ai_analysis_line_crossing' product='cam' />
+
+  * <Cmd sid='ai_analysis_people_counting' product='cam' />
+
+* <Cmd sid='event' product='cam' />: Sélectionnez l’événement d’IA qui déclenchera la règle. La liste des événements affiche les événements d’IA correspondant au type sélectionné. Les événements apparaissent au format `(ID:N) event_name`.
+
+* <Cmd sid='entry_area' product='cam' /> / <Cmd sid='intrusion_area' product='cam' /> / <Cmd sid='line' product='cam' /> / <Cmd sid='counting_area' product='cam' />: Ajoutez des conditions pour une zone en fonction du type d’événement sélectionné.
+
+* <Cmd sid='event_type' product='cam' />: Sélectionnez le type d’événement qui détermine si la règle s’exécute. La règle s’exécute en fonction du type d’événement sélectionné.
+
+   :::note
+
+   Vous devez sélectionner au moins un type d’événement.
+
+   :::
+
+</Step>
+<Step>
+
+### Sélection de l’utilisateur
+
+Dans la section <Cmd sid='actor_type_user' product='cam' />, sélectionnez l’utilisateur qui détermine si la règle s’exécute. Le système exécute la règle lorsqu’il détecte l’utilisateur sélectionné dans un événement IA.
+
+* Cliquez sur <Cmd sid='select_users_to_trigger_actions' product='cam' /> pour sélectionner des utilisateurs spécifiques. Lorsque la liste des utilisateurs s’affiche, sélectionnez les utilisateurs souhaités et cliquez sur le bouton <Cmd sid='save' product='cam' />.
+
+* Cliquez sur <Cmd sid='select_all' product='cam' /> pour sélectionner tous les utilisateurs enregistrés.
+
+</Step>
+<Step>
+
+### Paramètres de l’action audio
+
+L’action audio diffuse un clip audio depuis la caméra lorsqu’un événement d’IA se produit. Dans la section <Cmd sid='action' product='cam' />, cliquez sur le commutateur <Cmd sid='audio' product='cam' /> pour activer l’action, puis cliquez sur <IcCamEdit title='Edit' />. La fenêtre contextuelle des paramètres audio s’affiche.
+
+<ProdImg src='/img/cam-server/ai-rule-settings-add-rule-action-audio.png' />
+
+* <Cmd sid='audio_clip' product='cam' />: Sélectionnez le clip audio à lire. Sélectionnez un clip audio dans la liste des clips téléchargés dans le système.
+
+* <Cmd sid='repeat' product='cam' />: Définissez le nombre de fois que la lecture audio doit être répétée. Lit le clip audio de manière répétée le nombre de fois défini. Il est possible de le définir jusqu’à 10 fois au maximum.
+
+* <Cmd sid='schedule' product='cam' /> : Sélectionnez la planification selon laquelle la règle s’exécute et lit de l’audio.
+
+Cliquez sur <Cmd sid='apply' product='cam' /> pour enregistrer les paramètres de l’action audio.
+
+:::info
+
+* Préparez les clips audio avant de configurer les actions audio. Téléversez les clips audio dans <Cmd sid='system' product='cam' /> → <Cmd sid='audio' product='cam' />. Pour plus d’informations, consultez <DocLink docId='device/vionyx_webserver/upload-audio-clips' />.
+
+* Créez, modifiez ou supprimez des planifications dans <Cmd sid='ai_and_rule_short' product='cam' /> → <Cmd sid='schedule' product='cam' />. Pour en savoir plus sur la gestion des horaires, consultez <DocLink docId='device/vionyx_webserver/manage-schedule' />.
+
+:::
+
+</Step>
+<Step>
+
+### Paramètres de l’action webhook
+
+L’action webhook envoie un webhook à un serveur externe lorsqu’un événement IA se produit.  Dans la section <Cmd sid='action' product='cam' />, cliquez sur le commutateur <Cmd sid='webhook' product='cam' /> pour activer l’action, puis cliquez sur <IcCamEdit title='Edit' />. La fenêtre contextuelle des paramètres webhook s’affiche.
+
+<ProdImg src='/img/cam-server/ai-rule-settings-add-rule-action-webhook.png' />
+
+* <Cmd sid='method' product='cam' /> : la méthode de transmission du webhook. Seule la méthode `POST` est prise en charge.
+
+* <Cmd sid='url' product='cam' /> : Saisissez l’URL qui recevra le webhook. L’adresse doit être valide et commencer par `http://` ou `https://`.
+
+* <Cmd sid='header' product='cam' /> : définissez les en-têtes HTTP à inclure dans le webhook. Cliquez sur <Cmd sid='add_button' product='cam' /> pour ajouter des en-têtes. Saisissez chaque en-tête sous forme de paire clé-valeur.
+
+* <Cmd sid='body' product='cam' /> : définissez le corps HTTP à inclure dans le webhook. Cliquez sur <Cmd sid='add_button' product='cam' /> pour ajouter des éléments du corps. Saisissez chaque élément du corps sous forme de paire clé-valeur.
+
+* <Cmd sid='schedule' product='cam' /> : Sélectionnez la planification selon laquelle la règle s’exécute et envoie des webhooks.
+
+Cliquez sur le bouton <Cmd sid='apply' product='cam' /> pour enregistrer le paramètre de l’action webhook.
+
+:::info
+
+* Les journaux d’envoi du webhook et les codes de réponse peuvent être consultés dans les journaux système pour le dépannage.
+
+* Créez, modifiez ou supprimez des planifications dans <Cmd sid='ai_and_rule_short' product='cam' /> → <Cmd sid='schedule' product='cam' />. Pour en savoir plus sur la gestion des horaires, consultez <DocLink docId='device/vionyx_webserver/manage-schedule' />.
+
+:::
+
+</Step>
+<Step>
+
+### Paramètres de l’action de relais {/* #setRelayAction */}
+
+La fonctionnalité d’action du relais déclenche le relais sur l’appareil ou le sous-appareil lorsqu’un événement IA se produit. Par exemple, déclenchez le relais de porte pour restreindre l’accès lorsqu’un événement implique un utilisateur sur liste noire.
+
+Dans la section <Cmd sid='action' product='cam' />, cliquez sur le bouton bascule <Cmd sid='relay' product='cam' /> pour activer l’action. Cliquez ensuite sur le bouton <IcCamEdit title='Edit' />. La fenêtre contextuelle des paramètres du relais s’affiche.
+
+<ProdImg src='/img/cam-server/ai-rule-settings-add-rule-action-relay.png' />
+
+* <Cmd sid='port' product='cam' /> : Sélectionnez le port de relais à activer. Sélectionnez le port de relais sur l’appareil ou sur un sous-appareil connecté à l’appareil. Les ports déjà utilisés par d’autres règles ou portes affichent « In use » dans la liste, et le système empêche la sélection.
+
+* <Cmd sid='open_time' product='cam' /> : définissez la durée pendant laquelle le relais reste ouvert. Déplacez le curseur ou saisissez une valeur dans le champ de saisie. Réglez-le sur 1–120 secondes.
+
+  * <Cmd sid='keep_until_event_off' product='cam' /> : définissez <Cmd sid='type' product='cam' /> sur <Cmd sid='ai_analysis_people_counting' product='cam' />, puis indiquez la zone définie dans <Cmd sid='count_limit' product='cam' /> comme condition pour utiliser l’option <Cmd sid='keep_until_event_off' product='cam' />. La sélection de cette option maintient le relais ouvert jusqu’à la levée de l’événement de limite de comptage, quelle que soit la durée d’ouverture.
+
+    <ProdImg src='/img/cam-server/ai-rule-settings-add-rule-action-relay-keep-option.png' />
+
+* <Cmd sid='contact_type' product='cam' /> : Sélectionnez le type de contact du relais. Sélectionnez un port de relais pour définir les options. La valeur par défaut est <Cmd sid='normal_close' product='cam' />.
+
+  * <Cmd sid='normal_open' product='cam' />: Normalement ouvert, et se ferme lorsque le relais s’active.
+
+  * <Cmd sid='normal_close' product='cam' />: Normalement fermé, et s’ouvre lorsque le relais s’active.
+
+* <Cmd sid='schedule' product='cam' /> : sélectionnez l’horaire selon lequel la règle s’exécute et déclenche le relais.
+
+Cliquez sur <Cmd sid='apply' product='cam' /> pour enregistrer les paramètres de fonctionnement du relais.
+
+:::caution
+
+<Cmd sid='contact_type' product='cam' /> est un paramètre appliqué au port de relais, pas une règle. Toute modification de <Cmd sid='contact_type' product='cam' /> s’applique immédiatement à toutes les règles et portes qui utilisent le port. Lorsque le port est fixé sur Lock ou Unlock, la modification de <Cmd sid='contact_type' product='cam' /> inverse la sortie et peut ouvrir une porte verrouillée.
+
+:::
+
+:::info
+
+* La version du firmware 1.1.0 ou ultérieure prend en charge cette fonctionnalité.
+
+* Créez, modifiez ou supprimez des planifications dans <Cmd sid='ai_and_rule_short' product='cam' /> → <Cmd sid='schedule' product='cam' />. Pour en savoir plus sur la gestion des horaires, consultez <DocLink docId='device/vionyx_webserver/manage-schedule' />.
+
+:::
+
+</Step>
+<Step>
+
+### Enregistrer la règle
+
+Une fois la configuration de la règle terminée, cliquez sur <Cmd sid='save' product='cam' /> en haut à droite pour enregistrer la règle. Les règles enregistrées apparaissent dans la liste des règles. La liste des règles affiche le nom, le type, l’événement et le calendrier de la règle. 
+
+<ProdImg src='/img/cam-server/ai-rule-settings-added-list.png' />
+
+</Step>
+</Steps>
+
+## Activer/Désactiver les règles IA
+
+Dans la liste des règles, cliquez sur le commutateur le plus à gauche d’une règle pour l’activer ou la désactiver. Les règles activées exécutent les actions configurées lorsqu’un événement IA se produit. Les règles désactivées n’exécutent aucune action lorsqu’un événement IA se produit.
+
+<ProdImg src='/img/cam-server/ai-rule-settings-added-list-enable-disable.png' />
+
+:::info
+
+La liste des règles permet de voir l’état d’activation en un coup d’œil. Les règles dont le commutateur est bleu sont activées ; celles dont le commutateur est gris sont désactivées.
+
+:::
+
+## Modifier une règle IA
+
+Cliquez sur une règle dans la liste des règles pour afficher ou modifier ses détails. Sur l’écran des détails de la règle, après avoir modifié les conditions et les actions, cliquez sur <Cmd sid='update' product='cam' /> pour enregistrer les modifications.
+
+<ProdImg src='/img/cam-server/ai-rule-settings-edit.png' />
+
+## Supprimer une règle IA
+
+Dans la liste des règles, cliquez sur <IcCamTrash title='delete' /> à droite d’une règle pour la supprimer. Les règles supprimées ne peuvent pas être récupérées.
+
+<ProdImg src='/img/cam-server/ai-rule-settings-added-list-delete.png' />

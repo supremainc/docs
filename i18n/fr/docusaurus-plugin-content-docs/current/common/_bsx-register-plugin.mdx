@@ -1,0 +1,55 @@
+## Enregistrer un plugin {/* #register-plugin */}
+
+1. Sous Windows, cliquez sur <Start/> → **BioStar X** → **BioStar X Service Manager**.
+
+2. Cliquez sur <Cmd>PLUGINS</Cmd> dans la barre latérale gauche.
+
+3. Cliquez sur <Cmd>Add Plugin</Cmd> en haut à droite.
+
+   <Image src='/img/common/biostarx-sm-plugins-add.png' width='60%' alone />
+
+4. Sur l’écran <Cmd>Add New Plugin</Cmd>, saisissez les informations du plugin.
+
+   <Image src='/img/common/biostarx-sm-plugins-add-new.png' width='60%' alone />
+
+5. Saisissez les informations du plugin, puis cliquez sur <Cmd>Apply</Cmd> pour terminer l’enregistrement.
+
+:::info
+
+Si <Cmd>Session Bridge</Cmd> est activé, vous pouvez télécharger le certificat en bas de l’écran. Le certificat est requis pour une communication sécurisée entre **BioStar X** et le plugin. Si vous perdez le certificat, vous pouvez le télécharger à nouveau. Le certificat existant est alors invalidé.
+
+<Image src='/img/common/biostarx-sm-plugins-download-certification.png' alone />
+
+:::
+
+### Saisir les informations du plugin
+
+* <Cmd>Plugin Name</Cmd>: Saisissez le nom du plugin. Saisissez jusqu’à 48 caractères. Vous ne pouvez pas utiliser le même nom qu’un plugin enregistré existant.
+
+* <Cmd>Description</Cmd>: Saisissez une description du plugin. Saisissez jusqu’à 500 caractères.
+
+* <Cmd>Plugin Address</Cmd>: Saisissez l’adresse du plugin. Elle doit être une URL valide commençant par `http://` ou `https://`, et vous ne pouvez pas utiliser la même adresse qu’un plugin enregistré existant.
+
+* <Cmd>Plugin Icon</Cmd>: Téléversez l’icône du plugin.
+
+  * Les formats pris en charge sont JPEG, PNG, SVG et GIF. 
+
+  * La taille maximale du fichier est de 1 MB, et vous ne pouvez pas téléverser de fichiers vides (0 KB). 
+
+  * Les images téléversées sont automatiquement redimensionnées à 104×104 pixels. 
+
+* <Cmd>Session Bridge</Cmd>: Activez pour utiliser Session Bridge. Cette fonctionnalité hérite automatiquement des autorisations utilisateur de BioStar X ; aucun identifiant distinct n’est donc requis lorsque vous accédez au plugin.
+
+:::info
+
+* Si vous ne téléversez pas d’icône, une icône est automatiquement générée à partir de la première lettre du nom du plugin. Pour supprimer l’icône téléversée, cliquez sur <IcTrash2 /> ; l’icône générée automatiquement la remplace.
+
+* Une fois <Cmd>Session Bridge</Cmd> activé, il ne peut pas être désactivé et l’adresse du plug-in ne peut pas être modifiée pour des raisons de sécurité.
+
+:::
+
+### Vérifiez l’écran du lanceur
+
+Les plug-ins que vous avez ajoutés s’affichent sur l’écran <Cmd sid='shell.header.launcher' /> de **BioStar X**.
+
+<Image src='/img/biostarx-added-plugins-launcher.png' />

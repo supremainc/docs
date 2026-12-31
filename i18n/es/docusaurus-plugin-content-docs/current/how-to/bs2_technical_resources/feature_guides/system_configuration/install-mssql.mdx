@@ -1,0 +1,149 @@
+# Cómo instalar BioStar 2 con MSSQL
+
+BioStar 2 es una plataforma de seguridad basada en web, abierta e integrada, que ofrece funcionalidades integrales para el control de acceso y el control de asistencia y horarios. Hay dos tipos de bases de datos que se pueden usar en BioStar 2 (MariaDB y MSSQL). Cada base de datos tiene métodos diferentes para instalar BioStar 2. Aquí explicaremos paso a paso cómo instalar BioStar 2 con MSSQL.
+
+:::info
+
+Actualmente no se admite la instalación directa de BioStar 2 con la base de datos MS-SQL. Por lo tanto, los usuarios que quieran usar BioStar 2 a través de la base de datos MS-SQL deben configurar los ajustes de MS-SQL para preparar el entorno de BioStar 2 antes del proceso de instalación de BioStar 2.
+
+:::
+
+## Instalación de MS-SQL
+
+1. Descargue Microsoft SQL Server Express o instale Microsoft SQL Server Standard Edition.
+
+2. Haga clic con el botón derecho en el archivo de instalación y ejecútelo como administrador.
+
+3. Elija el tipo de instalación como **Custom**.
+
+   <Image src='/img/how-to/mssql_install_1.png' width='1000' alone />
+
+4. Haga clic en el primer elemento de la lista.
+
+5. En Feature Selection, puede seleccionar las Instance Features en MS-SQL según sus preferencias.
+
+6. En Instance Configuration, especifique el nombre del ID para SQL Server. Se recomienda encarecidamente asignarle el nombre **SUPREMA**.
+
+7. En Database Engine Configuration, seleccione **Mixed Mode** y, luego, establezca la contraseña de la cuenta sa.
+
+8. Después de completar la instalación, abra SQL Server Configuration Manager.
+
+   <Image src='/img/how-to/mssql_install_2.png' width='1000' alone />
+
+9. Haga clic con el botón derecho en **Protocols for SUPREMA** y haga clic en **TCP/IP Properties**.
+
+10. Seleccione **Yes** para Enabled y configure el puerto TCP (p. ej., aquí se configura como 1433). Haga clic en **Apply**.
+
+11. Debe reiniciar el servicio para aplicar los cambios. Vaya a SQL Server Services y haga clic con el botón derecho en el segundo elemento de la lista. Haga clic en **Restart**.
+
+12. Vuelva a SQL Server Installation Center. Haga clic en el tercer elemento de la lista. Esto lo redirigirá al enlace para descargar SQL Server Management Studio.
+
+13. Descargue SQL Server Management Studio. Ejecute como administrador. Deberá reiniciar para completar la instalación.
+
+14. Después de reiniciar, abra Microsoft SQL Server Management Studio.
+
+15. Cree 3 bases de datos nuevas. Haga clic con el botón derecho en Databases y seleccione New Database. Asigne a las bases de datos los nombres **BioStar 2_AC**, **BioStar 2_TA** y **BioStar 2_VE**.
+
+    <Image src='/img/how-to/mssql_install_3.png' width='1000' alone />
+
+16. En la sección Database Files, recomendamos configurar Initial Size (MB) en 3000 y configurar Autogrowth/Maxsize en (By 10 MB, Unlimited).
+
+    <Image src='/img/how-to/mssql_install_4.png' width='1000' alone />
+
+    <Image src='/img/how-to/mssql_install_5.png' width='1000' alone />
+
+17. Expanda Security y haga clic con el botón derecho en Logins. Seleccione New Login.
+
+18. Elija el campo Login name. Se recomienda elegir biostar2. Luego seleccione **SQL Server authentication** y configure la contraseña.
+
+    <Image src='/img/how-to/mssql_install_6.png' width='900' alone />
+
+19. En **Server Roles**, seleccione **sysadmin** para otorgar privilegios al nuevo usuario (biostar2). En User Mapping, seleccione las bases de datos recién creadas para asignarlas a biostar2. También asigne biostar2 como db_owner para cada base de datos. Esta cuenta se usará para iniciar sesión en las tres bases de datos MS-SQL.
+
+    <Image src='/img/how-to/mssql_install_7.png' width='1000' alone />
+
+## Instalación de BioStar 2
+
+Antes de instalar BioStar 2, consulte la Guía de instalación de BioStar 2 en [BioStar 2 Package](https://www.supremainc.com/en/support/biostar-2-package.asp) para verificar los requisitos del sistema de su computadora.
+
+**Requisitos Mínimos del Sistema**
+
+| > | Opción | Pequeña | Medio | Corporativa |
+| --- | --- | --- | --- | --- |
+| Entorno | Total Dispositivos | 1 a 50 | 51 a 100 | 101 a 1,000 |
+| Requisitos del sistema (servidor) | OS | > | > | Windows 10, Windows 11, Windows Server 2016, Windows Server 2019, Windows Server 2022<br/>- No se admiten entornos virtuales de Windows en Mac Boot Camp. |
+| ^ | Base de datos | > | > | MariaDB 11.4.4, MS SQL Server 2012 SP3, MS SQL Server 2014 SP2, MS SQL Server 2016 SP1, MS SQL Server 2017, MS SQL Server 2019, MS SQL Server 2022<br/>- Se admite TLS 1.2 para la comunicación segura de MS SQL.<br/>- Para entornos empresariales, se recomienda instalar una base de datos de MS SQL.<br/>- MariaDB 11.4.4 no es compatible con el sistema operativo Windows Server 2012, por lo que BioStar 2 no se puede actualizar a la versión 2.9.10 o posterior. |
+| ^ | CPU | Dual Core de 2 GHz | Quad Core de 4 GHz | 16 núcleos de 4 GHz |
+| ^ | RAM | 8 GB | 16 GB | 32 GB |
+| ^ | SSD | 512 GB | 1 TB | 1 TB |
+| Requisitos del sistema (cliente) | CPU | 1 GHz | 1 GHz | 1 GHz |
+| ^ | RAM | 4 GB | 4 GB | 4 GB |
+| ^ | Navegador web | > | > | Google Chrome versión 100 o posterior |
+
+1. Descargue el archivo de instalación más reciente de BioStar 2 en BioStar 2 Package. Puede elegir la instalación (x64) o (x86) según los requisitos del sistema de su equipo.
+
+2. Después de descargar el archivo de instalación de BioStar 2, haga clic con el botón derecho y seleccione **Extraer todo...**.
+
+3. Haga clic con el botón derecho en BioStar 2 Setup y ejecútelo como administrador.
+
+4. Seleccione el idioma de instalación.
+
+5. Después de leer detenidamente el acuerdo de licencia, seleccione **I accept the agreement** y haga clic en **Next** para continuar.
+
+   <Image src='/img/how-to/mssql_install_9.png' width='500' alone />
+
+6. La primera cuenta que se usará para iniciar sesión en BioStar 2 será la de admin. Personalice la contraseña de admin según los requisitos de contraseña que se muestran en el instalador. Tenga en cuenta que es difícil recuperar la contraseña de admin, así que asegúrese de no olvidarla una vez que la haya establecido. Haga clic en **Next** para continuar.
+
+   <Image src='/img/how-to/mssql_install_10.png' width='500' alone />
+
+7. Seleccione **Custom installation** como el tipo de instalación de la base de datos.
+
+   <Image src='/img/how-to/mssql_install_11.png' width='500' alone />
+
+8. Seleccione el tipo de BD como MS-SQL. Ingrese la IP del servidor (puede ver la IP del servidor escribiendo **ipconfig** en el Símbolo del sistema). Ingrese el puerto del servidor (aquí es 1433, configurado previamente en MS-SQL).
+
+9. Ingrese el nombre de la BD según la base de datos creada en Server Management Studio.
+
+   <Image src='/img/how-to/mssql_install_12.png' width='500' alone />
+
+10. Seleccione la ubicación de destino para la instalación.
+
+11. Seleccione la carpeta para el directorio de almacenamiento de la clave de cifrado. La clave de cifrado es fundamental para operar BioStar 2; no modifique ni la ubicación del archivo ni el archivo en sí una vez que haya establecido la ubicación. Haga clic en **Next** para continuar.
+
+    <Image src='/img/how-to/mssql_install_13.png' width='500' alone />
+
+12. Lea la sección Responsibility for protecting personal information.
+
+    <Image src='/img/how-to/mssql_install_14.png' width='500' alone />
+
+13. Aquí puede personalizar la configuración del puerto. Cambie la configuración del puerto predeterminado si ese puerto ya está en uso.
+
+    <Image src='/img/how-to/mssql_install_15.png' width='500' alone />
+
+14. Seleccione los componentes que se instalarán en BioStar 2. Elija el USB Device Agent si se requiere la instalación del Lector de huellas digitales USB (BioMini Plus 2) o del Lector de tarjetas USB (DE620). Si instala el USB Device Agent, deberá reiniciar la computadora para completar el proceso de instalación.
+
+    <Image src='/img/how-to/mssql_install_16.png' width='500' alone />
+
+15. Una vez completado el proceso de instalación, abra BioStar 2 Settings para confirmar el estado del sistema. Verifique Service Status y HTTPS Port.
+
+    <Image src='/img/how-to/mssql_install_17.png' width='500' alone />
+
+## Cómo instalar un certificado para BioStar 2
+
+Si intenta abrir BioStar 2 justo después de la instalación, verá el siguiente mensaje de error de privacidad. Actualmente, no hay ningún certificado instalado en BioStar 2. Por ello, el protocolo web muestra **No es seguro**. Consulte [Cómo configurar el protocolo HTTP o HTTPS](http-https-protocol) para ver los pasos para instalar el certificado de BioStar 2. Luego, se mostrará como **La conexión es segura**.
+
+<Image src='/img/how-to/mariadb_installation_10.png' width='300' alone />
+
+<Image src='/img/how-to/mariadb_installation_11.png' width='300' alone />
+
+:::info
+
+Para obtener la mejor experiencia en BioStar 2, use Google Chrome como navegador para acceder a BioStar 2.
+
+:::
+
+## Demostración en video
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/how_to_install_biostar_2_with_mssql.mp4" type="video/mp4" />
+</video>

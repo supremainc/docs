@@ -1,0 +1,67 @@
+# エレベーターに対応するようにスケジュール開放区域機能を改善
+
+階レベルやアクセスグループだけでなく、設定されたスケジュールに従ってユーザーが特定の階にアクセスできるようにエレベーターを制御する機能を紹介します。この機能を使用すると、ドアのスケジュール開放区域と同様に、エレベーターのスケジュール開放区域を管理できます。
+
+従来のスケジュール開放区域はドアを基準に動作していましたが、エレベーターでも動作するように機能を改善しました。ただし、エレベーター全体ではなく特定の階で動作します。
+
+:::info
+
+* この機能を使用するには、BioStar 2サーバーのバージョンとデバイスのファームウェアバージョンの両方を合わせる必要があります。
+
+* BioStar 2 バージョン: V2.8.3 以上
+
+* 一部のファームウェアバージョンは、まだリリースされていません。**アスタリスク(\*)付きのバージョン**は2020年第3四半期にリリース予定です。 (*2020年7月29日現在*)
+
+:::
+
+<Image src='/img/how-to/2.8.3_1_.png' width='700' alone />
+
+:::note
+
+**この機能をサポートする新規デバイス:**
+
+* FaceStation F2 FW 1.0.0 以上、BioStar V2.8.6 以上。
+
+* X-Station 2 FW 1.0.0 以上、BioStar V2.8.11 以上。
+
+:::
+
+## エレベーターのスケジュール開放区域の設定
+
+* スケジュール開放区域のデフォルト設定は <Cmd sid='common.door' product='2' />です。エレベーターのスケジュール開放区域を設定するには、<Cmd sid='zone.selectoption' product='2' /> ボタンを切り替える必要があります。
+
+* ボタンを <Cmd sid='common.elevator' product='2' /> に変更すると、エレベーターと階のメニューが表示されます。
+
+<Image src='/img/how-to/2.8.3_2_.png' width='700' alone />
+
+## エレベーターと階の選択
+
+* エレベーターを選択すると、階の選択ボックスが表示されます。
+
+* **エレベーター1台と複数の階**を選択できます。
+
+* 他のスケジュール開放区域に既に設定されているエレベーターも選択できます。
+
+  <Image src='/img/how-to/2.8.3_3_.png' width='1000' alone />
+
+* <Cmd>Started by User Authentication</Cmd> 機能も設定できます。
+
+  <Image src='/img/how-to/2.8.3_4_.png' width='1000' alone />
+
+## エレベーターのスケジュール開放区域の状態の確認
+
+* スケジュールが開始されると、エレベーターのスケジュール開放区域は <Cmd sid='common.status' product='2' /> 列で <Cmd sid='zone.scheduledUnlock' product='2' /> に変更されます。
+
+  <Image src='/img/how-to/2.8.3_5_.png' width='1000' alone />
+
+* **BioStar 2** → <Cmd sid='common.monitoring' product='2' /> → <Cmd sid='monitoring.elevator.tree.title' product='2' /> メニューで、各階の状態を確認できます。
+
+  <Image src='/img/how-to/2.8.3_6_.png' width='1000' alone />
+
+* **BioStar 2** → <Cmd sid='common.monitoring' product='2' /> → **ゾーン状態** メニューで、エレベーターのスケジュール解錠ゾーンを確認できます。
+
+  <Image src='/img/how-to/2.8.3_7_.png' width='1000' alone />
+
+* 次のように **BioStar 2** → <Cmd sid='common.monitoring' product='2' /> → <Cmd sid='audit.menu.event_log' product='2' />で、スケジュール解錠ゾーンの記録を確認できます。
+
+  <Image src='/img/how-to/2.8.3_8_.png' width='1000' alone />

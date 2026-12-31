@@ -301,7 +301,7 @@ SmartCard 데이터의 무결성을 보장하기 위해 헤더와 카드 데이�
 
 ### CRC 계산 방법 {/* #crc-calculation */}
 
-[BioStar 2 SDK](https://kb.supremainc.com/bs2sdk/doku.php)에서는 **BS2_ComputeCRC16CCITT** 함수를 제공합니다. 아래는 사용 예시입니다.
+[BioStar 2 SDK](/developer/biostar_sdk/start)에서는 `BS2_ComputeCRC16CCITT` 함수를 제공합니다. 아래는 사용 예시입니다.
 
 ```csharp title='Calculate checksum'
 // Calculate card data checksum (cardCRC)
@@ -366,7 +366,7 @@ if (readCard.header.hdrCRC != calculatedHdrCRC) {
 
 * **초깃값**: CRC-16 CCITT는 0x1021 다항식, **초깃값 0xFFFF**를 사용합니다.
 
-* **SDK 함수**: `BS2_ComputeCRC16CCITT` 함수는 [BioStar 2 SDK](https://kb.supremainc.com/bs2sdk/doku.php)에서 제공됩니다.
+* **SDK 함수**: `BS2_ComputeCRC16CCITT` 함수는 [BioStar 2 SDK](/developer/biostar_sdk/start)에서 제공됩니다.
 
 * **데이터 순서**: 입력 데이터는 바이트 단위 Little Endian으로 처리됩니다.
 

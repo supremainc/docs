@@ -267,7 +267,7 @@ In the <Cmd sid='user.credential.face' product='2' /> or <Cmd sid='user.credenti
 
 * <Cmd sid='device.info.antiTailgating.label' product='2' />: If the camera detects two or more faces at the same time within the device camera's capture range, it considers this tailgating and stops authentication.
 
-* <Cmd sid='device.info.multiFaceAuth.label' product='2' />: Authenticates multiple users' faces in sequence within the camera view.
+* <Cmd sid='device.info.multiFaceAuth.label' product='2' />: Authenticates multiple users' faces in sequence within the camera view. <Anchor id='multiFaceAuth' />
 
   :::note
 
@@ -275,7 +275,11 @@ In the <Cmd sid='user.credential.face' product='2' /> or <Cmd sid='user.credenti
 
   * When this option is set to <Cmd sid='common.use' product='2' />, the device uses facial authentication only, regardless of the <Cmd sid='device.info.authenticationMode' product='2' /> setting.
 
-  * Devices that use this option cannot use the <Cmd sid='device.info.tna' product='2' /> or <Cmd sid='device.info.serverPrivateMsg' product='2' /> features.
+  * When this option is set to <Cmd sid='common.use' product='2' />, the device cannot record T&A events. The T&A key does not appear on the device home screen. You can change <Cmd sid='device.info.tnaMode' product='2' /> in BioStar X or on the device screen, but authentication events do not include T&A events, regardless of the mode you select.
+
+    Authentication and access events are recorded normally, so you can manage clock-in and clock-out times by turning on the <Cmd sid='shift.firstInLastOut' product='2' /> option in the Shift settings. For more information, see <DocLink docId='platform/biostar_x/tna-rule-shift-day#fixed' />.
+
+  * Devices that use this option cannot use the <Cmd sid='device.info.serverPrivateMsg' product='2' /> feature.
 
   :::
 
@@ -287,7 +291,7 @@ In the <Cmd sid='user.credential.face' product='2' /> or <Cmd sid='user.credenti
 
 * The <Cmd sid='device.authmode.settings.lightBrightness' product='2' /> option is supported on FaceStation F2 firmware v1.1.0 or later.
 
-* The <Cmd sid='device.info.faceDetectSetting' product='2' /> and <Cmd sid='device.info.faceOperationMode' product='2' /> options are supported on BioStation 3 Max, BioStation 3, and FaceStation F2 models.
+* The <Cmd sid='device.info.faceDetectSetting' product='2' /> and <Cmd sid='device.info.faceOperationMode' product='2' /> options are supported on BioStation 3 Max, BioStation 3, BioEntry W3 and FaceStation F2 models.
 
 * The <Cmd sid='device.info.antiTailgating.label' product='2' /> and <Cmd sid='device.info.multiFaceAuth.label' product='2' /> options cannot both be set to <Cmd sid='common.use' product='2' />. When you set one option to <Cmd sid='common.use' product='2' />, the other automatically switches to <Cmd sid='common.notUse' product='2' />.
 

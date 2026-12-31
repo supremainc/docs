@@ -1,0 +1,145 @@
+---
+id: settings-alert-report
+title: Configurer les alertes et les rapports
+description: Cet article fournit des instructions étape par étape pour configurer les alertes d’événements et les rapports automatiques dans BioStar Air.
+---
+
+Configurez des alertes et des rapports pour détecter et suivre automatiquement les événements système et les situations de sécurité. Cet article explique comment configurer les paramètres des alertes et des rapports dans BioStar Air.
+
+Les paramètres d’alerte et de rapport offrent les avantages suivants.
+
+* Détectez immédiatement les menaces de sécurité ou les problèmes système et envoyez des alertes en temps réel aux administrateurs.
+
+* Générez automatiquement des rapports sur l’état du système et l’activité des utilisateurs afin d’améliorer l’efficacité de la gestion.
+
+## Ajouter des alertes {/* #addAlert */}
+
+Configurez des alertes pour certains journaux d’événements et pour l’état du système sur le site.
+
+1. Dans la barre latérale gauche, cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="alerts.alert_sub_menu_title" product="air" />.
+
+2. Cliquez sur <Cmd sid="alerts.add_alert_btn" product="air" /> en haut à droite de l’écran.
+
+3. Lorsque le panneau <Cmd sid="alerts.add_alert_btn" product="air" /> s’affiche, sélectionnez l’onglet <Cmd sid="alerts.event_log_type" product="air" /> ou <Cmd sid="alerts.system_type" product="air" />.
+
+   <Image src='/img/air/bsair-settings-alert-add-event-log.png' />
+
+4. Configurez les paramètres, puis cliquez sur <Cmd sid="save_btn" product="air" />.
+
+### Définir les conditions {/* #conditionSettings */}
+
+#### Journal des événements {/* #eventLog */}
+
+Dans l’onglet <Cmd sid="alerts.event_log_type" product="air" />, définissez les conditions d’alerte par type d’événement.
+
+<Image src='/img/air/bsair-settings-alert-event-log-setting.png' />
+
+* <Cmd sid="alerts.events_block_title" product="air" /> : sélectionnez les types d’événements qui déclenchent des alertes. Vous pouvez également sélectionner une <Cmd sid="alerts.preset_events_block_title" product="air" /> prédéfinie.
+
+* <Cmd sid="door_label" product="air" /> : sélectionnez des portes. Le système envoie une alerte lorsqu’un événement se produit sur une porte sélectionnée. Vous pouvez sélectionner plusieurs portes.
+
+* <Cmd sid="alerts.frequency_and_duration_label" product="air" /> : envoie une alerte lorsque des événements se produisent selon une fréquence spécifiée pendant la période définie. Par exemple, configurez ce paramètre pour envoyer une alerte si un événement se produit trois fois ou plus en l’espace de cinq minutes.
+
+:::tip
+
+* Dans BioStar Air version 2.12 ou ultérieure, vous pouvez configurer des alertes en temps réel pour les événements de déconnexion du réseau des appareils.
+
+* Dans BioStar Air version 2.14 ou ultérieure, vous pouvez configurer des alertes en temps réel pour les événements de zone d’intrusion, tels que l’armement, le désarmement, les alarmes, ainsi que les échecs d’armement ou de désarmement.
+
+:::
+
+#### Système {/* #system */}
+
+<Image src='/img/air/bsair-settings-alert-system-setting.png' />
+
+Dans l’onglet <Cmd sid="alerts.system_type" product="air" />, définissez les conditions d’alerte en fonction de l’état du système. Les options disponibles sont les suivantes.
+
+* <Cmd sid='low_credit_reminders' product='air' />
+
+* <Cmd sid='low_credit_site_suspension' product='air' />
+
+* <Cmd sid='low_credit_sms_less_than_10' product='air' />
+
+* <Cmd sid='low_apb_battery' product='air' />
+
+* <Cmd sid='new_fw_availabel' product='air' />
+
+* <Cmd sid='event_log_network_disconnected' product='air' />
+
+### Définir les destinataires des alertes {/* #alertTargetSettings */}
+
+Utilisez <Cmd sid="alerts.alert_target" product="air" /> pour désigner les destinataires des alertes. Sélectionnez des utilisateurs selon leur rôle d’administrateur ou sélectionnez des utilisateurs individuellement.
+
+### Définir la méthode d’envoi {/* #alertSendMethodSettings */}
+
+Choisissez le mode d’envoi dans <Cmd sid="alerts.alert_send_by" product="air" />. Les alertes sont envoyées par e-mail, SMS ou notification push de l’application.
+
+:::info
+
+Vous ne pouvez envoyer des SMS qu’après avoir rechargé vos crédits SMS. Vérifiez vos crédits SMS restants dans <Cmd sid='settings_menu' product='air' /> → <Cmd sid='credit_center_submenu' product='air' />.
+
+:::
+
+## Générer des rapports {/* #reportGeneration */}
+
+Générez automatiquement des rapports à des intervalles définis et envoyez-les aux administrateurs. Ces rapports portent sur l’activité du journal des événements et l’état des utilisateurs.
+
+1. Dans la barre latérale gauche, cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="alerts.alert_sub_menu_title" product="air" />.
+
+2. Cliquez sur <Cmd sid="alerts.add_alert_btn" product="air" /> en haut à droite de l’écran.
+
+3. Lorsque le panneau <Cmd sid="alerts.add_alert_btn" product="air" /> s’affiche, sélectionnez l’onglet <Cmd sid="alerts.report_type" product="air" />.
+
+   <Image src='/img/air/bsair-settings-alert-add-report.png' />
+
+4. Configurez les paramètres, puis cliquez sur <Cmd sid="save_btn" product="air" />.
+
+### Définir les conditions {/* #reportConditionSettings */}
+
+Configurez le type de rapport et l’intervalle de génération.
+
+* <Cmd sid="name_column" product="air" /> : Sélectionnez le type de rapport à générer.
+
+  * <Cmd sid='alerts.report_user_tna' product='air' /> : Génère un rapport sur le statut Temps et présence des utilisateurs pour la période sélectionnée.
+
+  * <Cmd sid='alerts.report_audit_trail' product='air' /> : Génère un rapport sur l’état du journal d’audit pour la période sélectionnée.
+
+  * <Cmd sid="alerts.report_event_log" product="air" /> : Génère un rapport sur l’activité du journal des événements pour la période sélectionnée.
+
+  * <Cmd sid="alerts.report_user" product="air" /> : Génère un rapport sur l’état des utilisateurs pour la période sélectionnée.
+
+* <Cmd sid='label_title_schedule' product='air' /> : Sélectionnez l’intervalle de génération des rapports. Choisissez entre <Cmd sid="weekly_option" product="air" /> et <Cmd sid="monthly_option" product="air" />.
+
+### Définir les destinataires des rapports {/* #reportAlertTargetSettings */}
+
+Utilisez <Cmd sid="alerts.alert_target" product="air" /> pour désigner les destinataires des alertes. Sélectionnez des utilisateurs selon leur rôle d’administrateur ou sélectionnez des utilisateurs individuellement.
+
+### Définir la méthode d’envoi {/* #reportAlertSendMethodSettings */}
+
+Choisissez le mode d’envoi dans <Cmd sid="alerts.alert_send_by" product="air" />.
+
+:::info
+
+Les rapports sont envoyés **uniquement par e-mail**. Ils ne sont pas envoyés par SMS ni par notification push de l’application.
+
+:::
+
+## Modifier les alertes et les rapports {/* #editAlertReport */}
+
+1. Dans la barre latérale gauche, cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="alerts.alert_sub_menu_title" product="air" />.
+
+2. Dans la liste, cliquez sur l’alerte ou le rapport à modifier.
+
+3. Lorsque le panneau <Cmd sid="alerts.edit_alert_header" product="air" /> ou <Cmd sid="alerts.edit_report_header" product="air" /> s’affiche, modifiez les paramètres si nécessaire.
+
+4. Cliquez sur <Cmd sid="save_btn" product="air" /> en bas pour enregistrer les modifications.
+
+## Supprimer les alertes et les rapports {/* #deleteAlertReport */}
+
+1. Dans la barre latérale gauche, cliquez sur <Cmd sid="settings_menu" product="air" /> → <Cmd sid="alerts.alert_sub_menu_title" product="air" />.
+
+2. Cochez la case de l’alerte ou du rapport à supprimer dans la liste. Vous pouvez en sélectionner plusieurs.
+
+3. Cliquez sur <IcAirRemove title='Delete' /> en haut à gauche de la liste.
+
+4. Cliquez sur <Cmd sid="btn_delete" product="air" /> lorsque la fenêtre de message s’affiche.

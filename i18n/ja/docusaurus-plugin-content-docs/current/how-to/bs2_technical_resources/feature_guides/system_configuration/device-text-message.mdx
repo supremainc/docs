@@ -1,0 +1,95 @@
+# デバイスのテキストメッセージを変更する（英語）
+
+**リソースファイル更新前 / リソースファイル更新後**
+
+<Image src='/img/how-to/changing_text_english_20.png' width='900' alone />
+
+デバイスのリソースファイルを構成すると、言語をカスタマイズしたり、デバイスに表示されるメッセージを変更したりできます。以下の手順に従い、デバイス（FaceStation F2）に表示されるテキストを変更してください。
+
+## 設定方法は？
+
+1. [Changing the Device Language (Translation)](https://support.supremainc.com/en/support/solutions/articles/24000015061--biostar-2-changing-the-device-language-translation-) のドキュメントから、デバイスに合ったリソースファイルの圧縮フォルダーをダウンロードし、解凍してください。
+
+   <Image src='/img/how-to/changing_text_english_1.png' width='400' alone />
+
+   <Image src='/img/how-to/changing_text_english_2.png' width='600' alone />
+
+2. Resource Toolをダウンロードしてください。 Resource Toolは最新のリソースファイル内にあります。
+
+3. ResourceTool_IncludeFSF2.exeを管理者権限で実行してください。
+
+   <Image src='/img/how-to/changing_text_english_3.png' width='700' alone />
+
+4. **Open**をクリックし、リソースファイル内からデバイスに合ったリソースを選択してください。リソースファイルを探すには、**All file**を選択してください。デバイスとリソースファイルのファームウェアが一致していることを確認してください。
+
+   <Image src='/img/how-to/changing_text_english_4.png' width='500' alone />
+
+   <Image src='/img/how-to/changing_text_english_5.png' width='900' alone />
+
+5. **TagWrite**に情報（Firmware Version、Device Type、Card Type）を入力してください。
+
+   :::info
+
+   BioStar 2でリソースを読み込むには、**DeviceType**が一致している必要があります。
+
+   :::
+
+   <Image src='/img/how-to/changing_text_english_6.png' width='500' alone />
+
+6. デバイスに表示されるテキストをカスタマイズするには、**Resource Table**でテキストを直接編集してください。
+
+   <Image src='/img/how-to/changing_text_english_7.png' width='500' alone />
+
+7. **Save**を押すと、編集した情報を保存できます。ファイルは必ずリソースファイル形式（.rc）で保存してください。
+
+   <Image src='/img/how-to/changing_text_english_8.png' width='500' alone />
+
+   <Image src='/img/how-to/changing_text_english_9.png' width='900' alone />
+
+## 英語設定で表示文言を変更する
+
+デバイス言語が英語に設定された状態で、<Cmd sid='device.triggeraction.action.function.accessGranted' product='2' /> 画面に**WELCOME**が表示されるように変更してみましょう。以下は、リソースを変更してデフォルトとは異なる値を表示する例です。
+
+1. **Resource Table**で**English**項目を探してください。
+
+   <Image src='/img/how-to/changing_text_english_10.png' width='500' alone />
+
+2. **Access Granted**を探し、ダブルクリックして編集してください。 **WELCOME**に変更してください。
+
+   <Image src='/img/how-to/changing_text_english_11.png' width='500' alone />
+
+   <Image src='/img/how-to/changing_text_english_12.png' width='500' alone />
+
+3. **Build**を押してください。 Resource Toolがある場所に `.bin` ファイルが生成されます。ここでは、ファイル名を `FSF2_RES_WELCOME`に変更します。
+
+   <Image src='/img/how-to/changing_text_english_13.png' width='500' alone />
+
+   <Image src='/img/how-to/changing_text_english_14.png' width='900' alone />
+
+4. `.bin` ファイルを**Program Files** → **BioStar 2(x64)** → **resource**フォルダーにコピーしてください。管理者権限で続行してください。
+
+   <Image src='/img/how-to/changing_text_english_15.png' width='600' alone />
+
+   <Image src='/img/how-to/changing_text_english_16.png' width='600' alone />
+
+5. BioStar 2にログインしてください。
+
+6. デバイスメニューに移動し、カスタマイズするデバイスを選択してください。
+
+   <Image src='/img/how-to/changing_text_english_17.png' width='1000' alone />
+
+7. <Cmd sid='device.info.advanced' product='2' /> → <Cmd sid='device.info.displaySound' product='2' />に移動してください。<Cmd sid='device.updateResource' product='2' />を押してください。
+
+   <Image src='/img/how-to/changing_text_english_18.png' width='1000' alone />
+
+   成功すると、次のメッセージが表示されます。
+
+   <Image src='/img/how-to/changing_text_english_19.png' width='200' alone />
+
+8. リソースファイルが適用されると、デバイスが再起動します。認証を試して、デバイスに変更内容が反映されていることを確認してください。
+
+## 動画デモ
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/changing_the_device_language_or_device_text_message_english_.mp4" type="video/mp4" />
+</video>

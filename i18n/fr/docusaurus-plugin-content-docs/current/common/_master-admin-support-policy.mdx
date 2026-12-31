@@ -1,0 +1,54 @@
+<Include pages='master-admin'>
+
+## Politique de prise en charge de l’administrateur principal <Badge only>Produits CE vs produits mondiaux (non CE)</Badge> {/* #master-admin-support-policy */}
+
+</Include>
+
+<Xclude pages='master-admin'>
+
+### Politique de prise en charge de l’administrateur principal <Badge only>Produits CE vs produits mondiaux (non CE)</Badge> {/* #master-admin-support-policy */}
+
+</Xclude>
+
+La fonctionnalité <Cmd sid="ui_128" product='dev' /> est activée uniquement sur les <Cmd>produits CE avec une étiquette portant le marquage CE</Cmd>.
+
+:::note
+
+Utilisez l’autocollant sur l’étiquette arrière pour identifier les **produits CE** et les **produits Global (non-CE)**. Le fonctionnement de la fonctionnalité diffère comme suit.
+
+* **Produits CE** : marquage CE présent
+
+* **Produits Global (non-CE)** : marquage CE absent
+
+:::
+
+<Table>
+<Tbody>
+<Row>
+<Th>Catégorie</Th>
+<Th>Produits orientés CE</Th>
+<Th>Produits mondiaux (non CE)</Th>
+</Row>
+<Row>
+<Td><Cmd sid="ui_128" product='dev' /></Td>
+<Td>Activé (désactivation impossible)</Td>
+<Td>Non pris en charge</Td>
+</Row>
+<Row>
+<Td><Cmd sid="ui_073" product='dev' /></Td>
+<Td>Obligatoire</Td>
+<Td>Non pris en charge</Td>
+</Row>
+<Row>
+<Td>**Longueur minimale du code PIN**</Td>
+<Td>Au moins 8 chiffres</Td>
+<Td>Au moins 4 chiffres</Td>
+</Row>
+</Tbody>
+</Table>
+
+:::note
+
+Lorsqu’il est connecté à BioStar X (ou BioStar 2), le paramètre Master Admin change selon la prise en charge de l’appareil, et l’activation du menu Admin 2-step Authentication se synchronise automatiquement.
+
+:::

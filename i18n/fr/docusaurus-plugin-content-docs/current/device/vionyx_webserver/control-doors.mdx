@@ -1,0 +1,96 @@
+---
+id: control-doors
+title: Contrôle des portes
+description: Ce guide explique comment vérifier en temps réel l’état de verrouillage d’une porte ainsi que son statut d’ouverture/fermeture. Il explique également comment ouvrir la porte à distance ou la verrouiller/déverrouiller manuellement.
+---
+
+Dans le menu <Cmd sid='door_control' product='cam' />, vérifiez en temps réel l’état de verrouillage des portes enregistrées et ouvrez ou verrouillez les portes à distance.
+
+Contrôlez directement la porte dans les situations suivantes.
+
+* Ouvrir la porte une fois pour des visiteurs ou des livreurs sans identifiants faciaux enregistrés
+
+* Maintenir la porte ouverte pour des événements ou un déménagement
+
+* Verrouiller immédiatement la porte en cas d’urgence, indépendamment du programme horaire
+
+:::info
+
+* Un compte opérateur est requis pour contrôler les portes. Sans autorisation d’opérateur, le système désactive la vérification de l’état des portes et le contrôle des portes. Pour en savoir plus sur les rôles d’opérateur, consultez <DocLink docId='device/vionyx_webserver/manage-operators' />.
+
+* Pour en savoir plus sur l’ajout et la gestion des portes, consultez <DocLink docId='device/vionyx_webserver/manage-doors' />.
+
+:::
+
+## Vérifier l’état des portes
+
+1. Cliquez sur le menu <Cmd sid='access' product='cam' /> dans l’angle supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='door_control' product='cam' /> dans la barre latérale gauche.
+
+<ProdImg src='/img/cam-server/cam-acs-door-control.png' />
+
+La liste affiche les portes enregistrées dans le menu <Cmd sid='door' product='cam' />. Lorsqu’une porte est ajoutée ou supprimée, la liste se met à jour immédiatement.
+
+* Pour trouver une porte spécifique, saisissez le nom de la porte dans le champ de recherche (<Num num='1' />).
+
+* Sélectionnez une valeur dans la liste Rows per page (<Num num='2' />) dans l’angle supérieur droit. Cela modifie le nombre de portes par page.
+
+* Pour modifier le critère de tri, sélectionnez-en un dans <Cmd sid='sort_by_id' product='cam' />(<Num num='3' />).
+
+Les éléments suivants sont affichés dans la liste des portes.
+
+| Objet | Description |
+| --- | --- |
+| <Cmd sid='id' product='cam' /> | L’identifiant unique de la porte. |
+| <Cmd sid='name' product='cam' /> | Le nom de la porte. |
+| <Cmd sid='description' product='cam' /> | La description saisie lors de l’ajout ou de la modification de la porte. |
+| <Cmd sid='relay_status' product='cam' /> | L’état actuel de la serrure de la porte. |
+| <Cmd sid='door_sensor' product='cam' /> | L’état actuel du capteur de porte. Cette colonne n’apparaît que lorsque vous configurez le port d’entrée <Cmd sid='door_status' product='cam' /> pour la porte. |
+| <Cmd sid='control' product='cam' /> | Cette fonction ouvre la porte et la verrouille ou la déverrouille manuellement. |
+
+{/* TODO(Developer check): Confirm whether the door sensor ON/OFF means open/closed, and the value shown when the status input port is not set ('-' etc). Confirmez l’intervalle d’actualisation de l’état et la façon dont l’état s’affiche en cas d’échec de communication */}
+
+### État du relais
+
+La colonne <Cmd sid='relay_status' product='cam' /> indique si la porte d’entrée est verrouillée et ce qui détermine cet état.
+
+| Statut | Description |
+| --- | --- |
+| <Cmd sid='relay_status_locked' product='cam' /> | La porte d’entrée reste verrouillée par défaut. |
+| <Cmd sid='relay_status_unlocked' product='cam' /> | La porte d’entrée reste déverrouillée par défaut. |
+| <Cmd sid='relay_status_schedule_lock' product='cam' /> | La porte d’entrée se verrouille selon le planning de verrouillage. |
+| <Cmd sid='relay_status_schedule_unlock' product='cam' /> | La porte d’entrée se déverrouille selon le planning de déverrouillage. |
+| <Cmd sid='relay_status_fixed_lock' product='cam' /> | Verrouillée à l’aide de <Cmd sid='manual_lock' product='cam' />. |
+| <Cmd sid='relay_status_fixed_unlock' product='cam' /> | Déverrouillée à l’aide de <Cmd sid='manual_unlock' product='cam' />. |
+
+## Contrôler les portes {/* #controlDoor */}
+
+Cliquez sur le bouton dans la colonne <Cmd sid='control' product='cam' /> pour contrôler la porte d’entrée.
+
+| Bouton | Déclencheur et action |
+| --- | --- |
+| <Cmd sid='door_open' product='cam' /> | Ouvrir la porte d’entrée une fois. La porte d’entrée se reverrouille une fois la durée d’ouverture configurée écoulée. |
+| <Cmd sid='manual_unlock' product='cam' /> | Déverrouiller la porte d’entrée et la maintenir ouverte jusqu’à ce que vous utilisiez la fonction <Cmd sid='release' product='cam' />. |
+| <Cmd sid='manual_lock' product='cam' /> | Verrouiller la porte d’entrée et la maintenir verrouillée jusqu’à ce que vous utilisiez la fonction <Cmd sid='release' product='cam' />. Pendant cette période, les utilisateurs enregistrés ne peuvent pas entrer, et le bouton Exit ne peut pas ouvrir la porte. |
+| <Cmd sid='release' product='cam' /> | Mettre fin à <Cmd sid='manual_lock' product='cam' /> ou <Cmd sid='manual_unlock' product='cam' /> et ramener la porte d’entrée à son état précédent. |
+
+:::caution
+
+* À l’état <Cmd sid='manual_unlock' product='cam' />, tout le monde peut accéder, quelle que soit l’authentification faciale. Après avoir effectué les tâches requises, cliquez sur le bouton <Cmd sid='release' product='cam' />.
+
+* En mode <Cmd sid='manual_lock' product='cam' />, les personnes à l’intérieur ne peuvent pas sortir à l’aide du bouton Exit. Avant d’exécuter <Cmd sid='manual_lock' product='cam' />, confirmez qu’il ne reste personne à l’intérieur.
+
+:::
+
+:::info
+
+* Le verrouillage manuel ou le déverrouillage manuel désactive le bouton <Cmd sid='door_open' product='cam' /> et n’affiche que le bouton <Cmd sid='release' product='cam' />.
+
+  <ProdImg src='/img/cam-server/cam-acs-door-control-disable-button.png' />
+
+* Le contrôle manuel a priorité sur le planning de déverrouillage et le planning de verrouillage. Par exemple, l’exécution de <Cmd sid='manual_lock' product='cam' /> pendant un planning de déverrouillage maintient la porte d’entrée verrouillée.
+
+* Cliquez sur <Cmd sid='release' product='cam' /> pour revenir au planning correspondant à l’heure actuelle ou à l’état par défaut.
+
+:::

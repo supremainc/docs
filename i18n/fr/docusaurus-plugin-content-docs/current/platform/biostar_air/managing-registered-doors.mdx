@@ -1,0 +1,259 @@
+---
+id: managing-registered-doors
+title: Gérer les portes enregistrées
+description: Affectez des appareils d’accès à des portes enregistrées, définissez les relais et les niveaux d’accès, et gérez les horaires d’accès pour une ou plusieurs portes. Contrôlez l’accès de manière systématique pour la sécurité, l’évacuation incendie et la gestion du temps et des présences (T&A).
+---
+
+Affectez des appareils d’accès à des portes enregistrées, configurez les relais et les niveaux d’accès, et définissez des horaires d’accès. Contrôlez l’accès de manière systématique pour la sécurité, l’évacuation incendie et la gestion du temps et des présences (T&A).
+
+:::tip
+
+Regardez la vidéo suivante pour un tutoriel sur l’enregistrement et la gestion des portes.
+
+<YouTube className='fit--content' videoId="g7fUC-9f0qM" />
+
+:::
+
+## Explorer la liste des portes
+
+La liste des portes affiche toutes les portes enregistrées dans BioStar Air. Consultez les informations clés pour chaque porte, comme son nom, les appareils affectés, le groupe et les niveaux d’accès. Cliquez sur une porte dans la liste pour afficher les détails et modifier les paramètres.
+
+Dans la barre latérale gauche, cliquez sur <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_submenu" product="air" /> pour afficher les portes enregistrées.
+
+<Image src='/img/air/bsair-door-mng-registered-door-list.png' />
+
+### Informations sur la porte
+
+La liste des portes fournit les informations suivantes.
+
+* <Cmd sid="door_status_column1" product="air" /> : Le nom de la porte. Il est généralement attribué automatiquement lors de l’enregistrement de l’appareil, mais les administrateurs peuvent modifier le nom de la porte.
+
+* <Cmd sid="door_product_column2" product="air" /> : Appareil qui authentifie les utilisateurs à l’entrée de la porte.
+
+* <Cmd sid="door_product_column3" product="air" /> : Appareil qui authentifie les utilisateurs à la sortie de la porte.
+
+* <Cmd sid="door_product_column4" product="air" /> : Nom du groupe attribué à la porte.
+
+* <Cmd sid='dcal.web.doors.alColumnHeader' product='air' /> : niveaux d’accès attribués à la porte. Pour plus d’informations sur l’attribution de niveaux d’accès, voir <DocLink inner='#batchDoorAccessLevels' />.
+
+* <Cmd sid='door_product_column5' product='air' /> : Description de la porte.
+
+* <Cmd sid='door_product_column6' product='air' /> : informations sur les caméras associées à la porte. La colonne <Cmd sid='door_product_column6' product='air' /> n’apparaît qu’après avoir activé la fonctionnalité <Cmd sid='site_setting_video_management' product='air' /> dans <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> → <Cmd sid='site_setting_qr_reader_tab' product='air' />.
+
+:::info
+
+Pour plus d’informations sur l’intégration des portes avec des caméras, consultez les documents suivants.
+
+* Utilisez un appareil BioStar Air comme passerelle pour intégrer des caméras IP compatibles ONVIF. Pour plus d’informations, voir <DocLink docId='platform/biostar_air/ip-camera-support-and-configuration' />.
+
+* L’intégration avec OpenEye Web Services (OWS) vous permet de lire, dans OpenEye, les vidéos enregistrées des événements d’accès. Pour plus d’informations, voir <DocLink docId='platform/biostar_air/openeye-vms-integration' />.
+
+:::
+
+### Fonctionnalités supplémentaires
+
+Sélectionnez une ou plusieurs portes dans la liste afin de les gérer avec les fonctionnalités suivantes.
+
+* <IcAirRef width='24px' height='24px' title='Refresh' /> : Actualiser la liste des portes.
+
+* <IcAirRemove width='24px' height='24px' title='Delete' /> : Supprimer les portes sélectionnées de la liste.
+
+* <IcAirLock width='24px' height='24px' title='Set Access' /> : Définissez des niveaux d’accès pour les portes sélectionnées. Pour plus d’informations, consultez <DocLink inner='#batchDoorAccessLevels' />.
+
+* <IcAirSchedule width='24px' height='24px' title='Schedule Settings' /> : définissez un planning pour les états déverrouillé et verrouillé de la porte. Pour plus d’informations sur la gestion des plannings de portes, voir <DocLink docId='platform/biostar_air/managing-door-schedules' />.
+
+* <IcAirGroup width='24px' height='24px' title='Manage Groups' /> : Regrouper les portes sélectionnées. Pour plus d’informations sur la gestion des groupes de portes, voir <DocLink docId='platform/biostar_air/managing-door-groups' />.
+
+* <IcAirReport width='24px' height='24px' title='Report' /> : Générer des rapports sur les portes. Pour plus d’informations sur la génération de rapports sur les portes, voir <DocLink inner='#generatingDoorReports' />.
+
+### Filtrer {/* #deviceFiltering */}
+
+Filtrez la liste des portes par groupe de portes. Dans la colonne <Cmd sid='door_product_column4' product='air' />, cliquez sur le bouton <IcAirFilter title='Filter' /> et sélectionnez le groupe souhaité. Cliquez sur <Cmd sid='popup_ok_btn' product='air' /> pour afficher uniquement les portes du groupe sélectionné.
+
+<Image src='/img/air/bsair-door-mng-list-filter.png' />
+
+:::info
+
+Pour effacer les filtres appliqués, cliquez sur <IcAirFilter title='Filter' /> et sélectionnez <Cmd sid='column_filter_modal_reset_btn' product='air' />.
+
+:::
+
+## Ajouter des portes {/* #addingDoor */}
+
+### Ajouter avec un appareil
+
+Lors de la dernière étape de l’enregistrement d’un appareil dans l’application mobile, sélectionnez l’option <Cmd en='Create a door with this device'>Créer une porte avec cet appareil</Cmd> pour créer une porte. Pour plus d’informations sur l’enregistrement d’un appareil avec l’application mobile, voir <DocLink docId='platform/biostar_air/manage-device-with-app' />.
+
+<Image src='/img/air/bsair-door-mng-register-device-as-door.png' width='50%' />
+
+### Ajouter depuis le portail web
+
+Suivez les étapes ci-dessous pour ajouter une nouvelle porte dans le portail BioStar Air.
+
+1. Cliquez sur <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur <Cmd sid="add_doors.title" product="air" /> en haut à droite de l’écran.
+
+3. Lorsque le panneau <Cmd sid="add_doors.title" product="air" /> s’affiche, saisissez un nom dans le champ <Cmd sid="add_doors.door_name" product="air" />.
+
+   <Image src='/img/air/bsair-door-mng-registered-door-add.png' />
+
+4. Sélectionnez <Cmd sid="door_product_column2" product="air" /> et <Cmd sid="door_product_column3" product="air" />.
+
+5. Cliquez sur <Cmd sid="save_btn" product="air" /> pour enregistrer les paramètres et ajouter la porte.
+
+:::note
+
+**Règles d’attribution des appareils aux portes**
+
+* Chaque appareil ne peut être attribué qu’à **une seule porte**.
+
+* Si un appareil est déjà enregistré mais n’apparaît pas dans la liste des appareils disponibles, vérifiez s’il est affecté à une autre porte. Si c’est le cas, retirez-le de cette porte et réessayez.
+
+* **Un appareil ne peut pas être affecté à la fois à une porte et à un ascenseur**.
+
+:::
+
+:::note
+
+**Portes utilisant des appareils principaux/secondaires**
+
+* Un dispositif principal (BioStation 3, BioEntry W3, X-Station 2, XPass 2 ou CoreStation 20) contrôle la porte. Pour plus d’informations sur la configuration des dispositifs principal et secondaire, consultez <DocLink docId='platform/biostar_air/add-secondary-device-to-reader#supported-combinations' />.
+
+* Un dispositif configuré comme dispositif principal ne peut être affecté qu’à une seule porte, quel que soit le nombre de dispositifs secondaires ou de modules affectés.
+
+* Un dispositif principal peut avoir jusqu’à 31 dispositifs secondaires affectés, et vous pouvez ajouter une nouvelle porte dont le relais est contrôlé par un Secure I/O 2 (SIO2) secondaire.
+
+* Vous ne pouvez pas créer de portes utilisant une CoreStation 20 (CS-20) avec une Secure I/O 2 (SIO2).
+
+:::
+
+### Limites de configuration des portes
+
+Il existe des limites lorsque vous configurez des dispositifs d’entrée et de sortie pour les portes. Pour plus d’informations, consultez <DocLink docId='platform/biostar_air/add-secondary-device-to-reader#supported-combinations' />.
+
+:::info
+
+* 1 ou 2 dispositifs OSDP/Wiegand (relais contrôlé par le CS-20)
+
+* Un seul SIO2 est autorisé par porte (relais pour E/S)
+
+:::
+
+## Modifier des portes {/* #editingDoors */}
+
+Suivez ces étapes pour modifier les détails et les paramètres de la porte.
+
+1. Cliquez sur <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur la porte que vous souhaitez modifier dans la liste.
+
+3. Lorsque le panneau <Cmd sid="edit_door.title" product="air" /> s’affiche, modifiez <Cmd sid="add_doors.door_name" product="air" /> et <Cmd sid="door_product_column5" product="air" />.
+
+   <Image src='/img/air/bsair-door-mng-registered-door-edit.png' />
+
+4. Sélectionnez les appareils qui authentifient les utilisateurs à la porte dans la section <Cmd sid="door_entry_and_exit" product="air" />.
+
+   * <Cmd sid="door_product_column2" product="air" /> : Sélectionnez l’appareil qui authentifie les utilisateurs à l’entrée de la porte.
+
+   * <Cmd sid="door_product_column3" product="air" /> : Sélectionnez l’appareil qui authentifie les utilisateurs à la sortie de la porte.
+
+5. Configurez l’appareil relais dans la section <Cmd sid='door_auxiliary_device' product='air' />.
+
+   * <Cmd sid='door_product_column6' product='air' /> : Connectez des caméras CCTV pour les journaux d’événements.
+
+   * <Cmd sid="add_doors.door_relay" product="air" /> : Sélectionnez l’appareil relais qui contrôle la serrure de la porte.
+
+   * <Cmd sid='add_doors.relay_ignoring_door_sensor' product='air' /> : Configurez le relais pour ignorer le capteur de porte.
+
+   :::note
+
+   Pour utiliser des caméras, activez la fonctionnalité <Cmd sid='site_setting_video_management' product='air' /> dans <Cmd sid='settings_menu' product='air' /> → <Cmd sid='site_submenu' product='air' /> → <Cmd sid='site_setting_qr_reader_tab' product='air' />.
+
+   :::
+
+6. Configurez des paramètres supplémentaires.
+
+   * Si un bouton de sortie est installé, sélectionnez le port à utiliser pour <Cmd sid="device_editable_fields_exit_btn" product="air" />.
+
+   * Sélectionnez le port à utiliser pour <Cmd sid="device_editable_fields_door_sensor" product="air" />.
+
+   * Définissez la durée pendant laquelle la porte reste ouverte dans <Cmd sid="add_doors.open_time" product="air" />. (Par défaut : 3 secondes)
+
+7. Dans la section <Cmd sid='dcal.web.doors.alColumnHeader' product='air' />, cliquez sur les cases à cocher correspondant aux niveaux d’accès à affecter à la porte ou à retirer de la porte.
+
+   <Image src='/img/air/bsair-door-mng-registered-door-edit-ac-level.png' />
+
+8. Cliquez sur <Cmd sid="save_btn" product="air" /> pour appliquer les modifications.
+
+:::info
+
+* Pour des raisons de sécurité, le relais doit toujours être connecté au dispositif du côté sécurisé de la porte. Nous recommandons d’utiliser le relais du dispositif de sortie ou un module SIO2.
+
+* Lorsqu’ils sont configurés pour une connexion cloud directe, les appareils d’entrée et de sortie nécessitent chacun un câble réseau distinct.
+
+* Lors de l’utilisation d’une configuration primaire-secondaire, l’appareil primaire (généralement l’appareil de sortie) a besoin d’une connexion réseau et l’appareil secondaire se connecte au primaire via RS-485.
+
+* Pour plus d’informations sur la configuration du Secure I/O 2, consultez <DocLink docId='platform/biostar_air/configuring-the-sio2-secure-module' />.
+
+:::
+
+## Affecter des niveaux d’accès en lot {/* #batchDoorAccessLevels */}
+
+Attribuez ou retirez un niveau d’accès pour plusieurs portes à la fois, au lieu de modifier les portes une par une.
+
+1. Cliquez sur <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cochez les cases des portes pour lesquelles vous souhaitez définir les niveaux d’accès.
+
+3. Cliquez sur <IcAirLock width='24px' height='24px' title='Set Access' /> en haut de la liste des portes.
+
+4. Lorsque le menu contextuel <Cmd sid='set_access_header1' product='air' /> s’affiche, cochez les cases des niveaux d’accès à appliquer aux portes sélectionnées.
+
+   <Image src='/img/air/bsair-registered-multi-door-set-ac-level.png' />
+
+   Si nécessaire, recherchez le niveau d’accès dans le champ de recherche.
+
+   * <Cmd sid='dcal.web.setAccess.legendNone' product='air' /> : le système supprime le niveau d’accès des portes sélectionnées.
+
+   * <Cmd sid='manage_device_group_checkbox_state_two' product='air' /> : Seules certaines des portes sélectionnées ont le niveau d’accès attribué.
+
+   * <Cmd sid='dcal.web.setAccess.legendAll' product='air' /> : le niveau d’accès est attribué à toutes les portes sélectionnées.
+
+5. Pour terminer, cliquez sur <Cmd sid='set_access_done_btn' product='air' />.
+
+:::info
+
+* Si une ou plusieurs portes sont hors ligne, le système applique les modifications lorsque l’appareil se reconnecte.
+
+* Le système gère automatiquement le niveau d’accès <Cmd sid='full_access' product='air' />, vous ne pouvez donc pas le modifier.
+
+* Des erreurs sur certaines portes peuvent empêcher le système d’appliquer les niveaux d’accès. Une boîte de dialogue affiche les portes pour lesquelles la modification du niveau d’accès a échoué. Pour réessayer, cliquez sur <Cmd sid='dcal.web.setAccess.partialRetry' product='air' />.
+
+:::
+
+## Générer des rapports sur les portes {/* #generatingDoorReports */}
+
+Générez des rapports de portes et envoyez-les à l’adresse e-mail de l’administrateur. Un rapport de porte fournit des informations sur les utilisateurs qui sont passés par la porte.
+
+1. Cliquez sur <Cmd sid="door_menu" product="air" /> → <Cmd sid="door_submenu" product="air" /> dans la barre latérale gauche.
+
+2. Cliquez sur <IcAirReport title='Report' /> en haut de la liste des portes.
+
+3. Lorsque la fenêtre <Cmd sid="report_popup_title" product="air" /> s’affiche, saisissez un nom de rapport.
+
+   <Image src='/img/air/bsair-door-mng-registered-door-report.png' />
+
+4. Sélectionnez les données à inclure dans le rapport.
+
+5. Cliquez sur <Cmd sid="report_form_text_add" product="air" /> pour enregistrer le rapport.
+
+6. Le rapport apparaît dans <Cmd sid="report_form_text_title" product="air" />, et un lien de téléchargement est envoyé à l’adresse e-mail de l’administrateur.
+
+<Image src='/img/air/bsair-door-mng-registered-door-report-list.png' />
+
+:::info
+
+Dans <Cmd sid="report_form_text_title" product="air" />, recherchez, modifiez, téléchargez ou supprimez les rapports générés.
+
+:::

@@ -1,0 +1,180 @@
+---
+id: monitoring-event-logs
+title: Utiliser les journaux d’événements
+description: Ce guide explique comment surveiller et analyser les journaux d’événements dans BioStar Air, appliquer des filtres, exporter des données et suivre l’activité administrative.
+keywords:
+  - Surveillance
+  - Journaux d’événements
+  - BioStar Air
+---
+
+L’un des principaux avantages d’une plateforme de contrôle d’accès dans le cloud est de pouvoir surveiller l’activité du site à tout moment, où que vous soyez. Ce document explique comment surveiller et analyser les journaux d’événements dans BioStar Air.
+
+:::tip
+
+Regardez la vidéo suivante pour un tutoriel sur les journaux d’événements.
+
+<YouTube className='fit--content' videoId="nwIEYyK-uAg" />
+
+:::
+
+## Afficher les journaux d’événements
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+Accédez à <Cmd sid='event_logs_submenu' product='air' /> pour afficher les journaux d’événements. Dans la barre latérale gauche, cliquez sur <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='event_logs_submenu' product='air' />. 
+
+<Image src='/img/air/bsair-monitoring-eventlog-list.png' />
+
+L’écran <Cmd sid="event_logs_submenu" product="air" /> affiche un tableau contenant des détails tels que l’heure et le nom de l’événement, le nom de la porte, l’alias de l’appareil, le type d’utilisateur et le nom d’utilisateur.
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+Suivez ces étapes pour consulter les journaux d’événements dans l’application mobile.
+
+<Image src='/img/air/bsair-mobile-monitoring-eventlog.png' className='none' />
+
+1. Ouvrez l’application BioStar Air sur votre appareil mobile et connectez-vous.
+
+2. Appuyez sur <Cmd sid='monitoring_menu' product='air' /> en bas de l’écran d’accueil.
+
+3. Appuyez sur la carte <Cmd sid='event_logs_submenu' product='air' />.
+
+4. Faites défiler la liste des journaux d’événements pour en afficher le contenu.
+
+:::info
+
+* <Cmd sid='logs_filters_action_btn' product='air' /> : Filtrer les journaux d’événements.
+
+* <IcSearch width='20' height='20' title='Search' />: Recherchez par mot-clé. Saisissez l’un des éléments suivants : ID de carte RF, ID utilisateur, e-mail ou nom.
+
+* <IcAirReportApp width="20" height="20" title="Report" />: Générez des rapports. Pour plus d’informations sur la création de rapports, voir <DocLink inner='#generatingReports' />.
+
+* <IcAirDown width="20" height="20" title="Download" /> : Télécharger les rapports au format CSV ou PDF.
+
+* <IcAirMask width="20" height="20" title="Apply Masking" /> : Appliquer le masquage des données personnelles.
+
+:::
+
+</TabItem>
+</Tabs>
+
+## <Cmd sid='column_filter_modal_title' product='air' className='normal' />
+
+Personnalisez les colonnes du tableau pour afficher ou masquer des informations. Réorganisez les colonnes pour placer celles que vous utilisez le plus au début. Cliquez sur le bouton <IcAirColumn title='Customize' /> en haut de la liste des journaux d’événements. La fenêtre <Cmd sid="column_filter_modal_title" product="air" /> s’affiche.
+
+<Image src='/img/air/bsair-monitoring-eventlog-list-custom-table.png' />
+
+* Cochez ou décochez les cases des colonnes à afficher ou masquer.
+
+* Pour réorganiser les colonnes, cliquez sur une colonne et faites-la glisser vers la position souhaitée.
+
+* Cliquez sur <Cmd sid="column_filter_modal_save_btn" product="air" /> pour enregistrer les paramètres de <Cmd sid="column_filter_modal_title" product="air" />.
+
+* Cliquez sur <Cmd sid="column_filter_modal_apply_btn" product="air" /> pour appliquer <Cmd sid="column_filter_modal_title" product="air" /> à la liste des journaux sans enregistrer.
+
+* Cliquez sur <Cmd sid='column_filter_modal_reset_btn' product='air' /> pour annuler les modifications dans <Cmd sid='column_filter_modal_title' product='air' /> et rétablir l’état initial.
+
+:::info
+
+* Lorsque vous cliquez sur <Cmd sid="column_filter_modal_save_btn" product="air" />, les paramètres sont conservés lorsque vous accédez à un autre menu. Lorsque vous cliquez sur <Cmd sid='column_filter_modal_apply_btn' product='air' />, les modifications s’appliquent uniquement à la liste actuelle et sont réinitialisées après avoir quitté la page.
+
+* <Cmd sid="audit_logs_submenu" product="air" /> ne prend pas en charge <Cmd sid="column_filter_modal_title" product="air" />.
+
+:::
+
+### Afficher la colonne du numéro de carte RF
+
+Ajoutez la colonne <Cmd sid='card_type_rf' product='air' /> au journal d’événements afin d’afficher le numéro de carte RF lorsqu’un utilisateur s’authentifie à l’aide d’une carte RF.
+
+1. Cliquez sur le bouton <IcAirColumn title='Customize' /> en haut de la liste du journal d’événements. 
+
+2. Lorsque la fenêtre <Cmd sid='column_filter_modal_title' product='air' /> apparaît, cochez la case <Cmd sid='card_type_rf' product='air' /> et faites-la glisser vers la position souhaitée.
+
+3. Cliquez sur le bouton <Cmd sid='column_filter_modal_save_btn' product='air' /> ou <Cmd sid='column_filter_modal_apply_btn' product='air' />.
+
+4. La colonne <Cmd sid='card_type_rf' product='air' /> apparaît dans la liste du journal d’événements.
+
+<Image src='/img/air/bsair-monitoring-eventlog-list-rf-card.png' />
+
+:::info
+
+Le numéro de carte RF n’apparaît dans le journal d’événements que lorsqu’un utilisateur s’est vu attribuer une seule carte RF. Si un utilisateur possède plusieurs cartes RF, aucun numéro de carte ne s’affiche.
+
+:::
+
+## Filtrer les journaux {/* #filtering-event-logs */}
+
+Filtrez les journaux pour trouver rapidement les informations dont vous avez besoin. Cliquez sur <IcAirLogfilter width='20' height='20' title='Filters' /> en haut de la liste des journaux. Lorsque la fenêtre <Cmd sid="logs_filters_action_btn" product="air" /> apparaît, sélectionnez les valeurs dont vous avez besoin pour chaque filtre.
+
+<Image src='/img/air/bsair-monitoring-eventlog-list-filter.png' />
+
+:::info
+
+* Cliquez sur <Cmd sid="column_filter_modal_save_btn" product="air" /> ou <Cmd sid="filters_action2" product="air" /> pour enregistrer les paramètres afin qu’ils soient conservés après avoir accédé à un autre menu. Cliquez sur <Cmd sid='column_filter_modal_apply_btn' product='air' /> ou <Cmd sid='filters_action3' product='air' /> pour appliquer les modifications uniquement à la liste actuelle ; elles seront réinitialisées lorsque vous quitterez le menu.
+
+* Cliquez sur <Cmd sid='column_filter_modal_reset_btn' product='air' /> ou <Cmd sid='filters_action1' product='air' /> pour annuler les modifications et revenir à l’état initial.
+
+* Si vous utilisez une zone d’intrusion, des événements tels que l’armement/désarmement, la réussite/l’échec de l’authentification, la détection d’intrusion/l’acquittement d’alarme et le contact de forçage sont enregistrés dans le journal d’événements. Lorsque vous vous authentifiez à une porte protégée alors que la zone d’intrusion est armée, l’accès est refusé et enregistré sous la forme <Cmd sid='event_alarm_option_access_denied' product='air' />. Cette fonctionnalité nécessite BioStar Air 2.14 ou version ultérieure. Pour plus d’informations sur les zones d’intrusion, voir <DocLink docId='platform/biostar_air/manage-intrusion-zone' />.
+
+:::
+
+## Configurer les rapports {/* #generatingReports */}
+
+Générez des rapports pour les événements survenus au cours d’une période donnée en filtrant les données des journaux.
+
+1. Cliquez sur le bouton <IcAirReport width="20" height="20" title="Report" /> en haut de la liste des journaux.
+
+2. Lorsque la fenêtre <Cmd sid="report_popup_title" product="air" /> s’affiche, saisissez un nom de rapport.
+
+   <Image src='/img/air/bsair-monitoring-eventlog-report-setting.png' />
+
+3. Sélectionnez les données à inclure dans le rapport.
+
+4. Cliquez sur <Cmd sid="report_form_text_add" product="air" /> pour enregistrer le rapport configuré.
+
+5. Le rapport apparaît dans <Cmd sid="report_form_text_title" product="air" /> avec le nom que vous avez saisi.
+
+   <Image src='/img/air/bsair-monitoring-eventlog-report-added.png' />
+
+6. Pour télécharger le rapport généré, cliquez sur le bouton <IcAirDown width="20" height="20" title="Download" /> à côté du nom du rapport.
+
+7. Lorsque la fenêtre <Cmd sid="report_download_popup_title" product="air" /> apparaît, sélectionnez la période des événements à inclure et cliquez sur <Cmd sid="report_download_popup_button_title" product="air" />.
+
+   <Image src='/img/air/bsair-monitoring-eventlog-report-download.png' />
+
+Un lien de téléchargement est envoyé à l’adresse e-mail de l’administrateur.
+
+:::info
+
+<Cmd sid="report_form_text_title" product="air" /> vous permet de rechercher, modifier, télécharger ou supprimer les rapports créés.
+
+:::
+
+## Masquer les données personnelles {/* #dataMasking */}
+
+Masquez les données personnelles dans les journaux afin de protéger les informations sensibles. Lorsque le masquage des données personnelles est activé, des informations telles que les noms d’utilisateur, les adresses e-mail et les numéros de téléphone sont partiellement masquées.
+
+Pour activer le masquage des données personnelles, cliquez sur le bouton <IcAirMask width="20" height="20" title="Apply Masking" /> en haut de la liste des journaux. Dans le menu contextuel, activez <Cmd sid="apply_masking_title" product="air" /> et cliquez sur <Cmd sid="save_btn" product="air" />.
+
+<Image src='/img/air/bsair-monitoring-eventlog-apply-masking.png' />
+
+## Autres fonctionnalités
+
+Utilisez la barre d’outils en haut de la liste des journaux pour gérer les journaux plus efficacement.
+
+* Pour filtrer les journaux par date, sélectionnez une plage de dates et d’heure, puis cliquez sur <Cmd sid="column_filter_modal_apply_btn" product="air" />. Cliquez sur <Cmd sid="column_filter_modal_reset_btn" product="air" /> pour réinitialiser la date.
+
+  <Image src='/img/air/bsair-monitoring-eventlog-set-datetime.png' />
+
+* Dans le champ de saisie <Cmd sid="search_placeholder" product="air" />, saisissez des mots-clés pour rechercher dans les journaux. Saisissez l’un des éléments suivants : ID de carte RF, ID utilisateur, e-mail ou nom.
+
+* Cliquez sur <IcAirDown width="20" height="20" title="Export" /> pour enregistrer les journaux au format CSV ou PDF.
+
+* Cliquez sur <IcAirRef width="20" height="20" title="Refresh" /> en haut de la liste pour actualiser les journaux.
+
+* Pour actualiser à un intervalle défini, sélectionnez 5 secondes ou 1 minute dans <Cmd sid="auto_refresh_btn" product="air" /> en bas à gauche de la liste.
+
+  <Image src='/img/air/bsair-monitoring-eventlog-auto-refresh.png' />

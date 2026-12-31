@@ -1,0 +1,207 @@
+---
+id: monitoring-event
+title: Surveiller les événements
+description: Découvrez comment afficher et gérer les événements en temps réel grâce à la surveillance des événements. Utilisez des fonctionnalités telles que les événements d’alarme, les événements d’avertissement, le filtrage et la gestion des statuts pour traiter les événements efficacement.
+---
+
+Dans la section <Cmd sid='arena.eventTable.title' /> en bas de la page de surveillance, consultez et gérez les événements en temps réel, au fur et à mesure qu’ils se produisent. Gérez efficacement les événements grâce à des fonctionnalités telles que le statut des événements, la gestion des événements d’alarme, le filtrage et le code couleur. Surveillez en particulier les événements liés aux portes, aux appareils et aux utilisateurs en temps réel, et prenez rapidement les mesures nécessaires.
+
+<Image src='/img/biostarx-monitoring-event-list.png' />
+
+## Afficher la liste des événements {/* #event-list */}
+
+Dans la section <Cmd sid='arena.eventTable.title' />, consultez les événements en temps réel, au fur et à mesure qu’ils se produisent. Chaque événement comprend les informations suivantes :
+
+<Image src='/img/biostarx-monitoring-event-list-details.png' />
+
+* <Cmd sid='arena.eventTable.date' /> : La date et l’heure auxquelles l’événement s’est produit.
+
+* <Cmd sid='arena.eventTable.door' /> : La porte où l’événement s’est produit.
+
+* <Cmd sid='arena.eventTable.device' /> : L’appareil où l’événement s’est produit.
+
+* <Cmd sid='arena.eventTable.user' /> : L’utilisateur qui a déclenché l’événement.
+
+* <Cmd sid='arena.eventTable.event' /> : Informations détaillées sur l’événement.
+
+* <Cmd sid='arena.eventTable.status' /> : Le statut de l’événement. Les événements actifs s’affichent comme <Cmd sid='arena.preview.event.active' />. Les événements d’alarme affichent un bouton <Cmd sid='common.acknowledge' />. Pour résoudre l’événement, cliquez sur <Cmd sid='common.acknowledge' />.
+
+  <Image src='/img/biostarx-monitoring-event-list-alarm-active.png' />
+
+* <Cmd sid='arena.eventTable.view' /> : Si l’événement inclut une vidéo provenant d’une caméra connectée à la porte, une icône vidéo (<IcVidLog />) s’affiche. Pour afficher la vidéo, cliquez sur l’icône.
+
+:::info
+
+* Lorsque vous cliquez sur un événement, ses détails s’affichent sur le côté droit de l’écran. Les détails incluent l’heure de l’événement, la zone, la porte, l’appareil, le groupe d’utilisateurs, l’utilisateur, le port et les informations sur l’événement. 
+
+* Si l’événement inclut des vidéos ou des images provenant d’une caméra connectée à la porte, vous pouvez également consulter les journaux vidéo et d’images.
+
+:::
+
+## Couleurs des événements {/* #event-color */}
+
+Les événements de la liste des événements sont codés par couleur selon le type.
+
+<Image src='/img/biostarx-monitoring-event-list-types.png' />
+
+* **Aucune couleur** : un événement normal.
+
+* <span style={{fontWeight: 'bold', color: '#ffa200'}}>Orange</span> : un événement de mise en garde. Cet événement nécessite une attention particulière, par exemple lorsqu’un utilisateur tente d’entrer dans une zone sans autorisation d’accès ou lorsqu’une porte est laissée ouverte.
+
+* <span style={{fontWeight: 'bold', color: '#ff0000'}}>Rouge</span> : un événement d’[alarme](../../reference/glossary#alarm). Cet événement d’avertissement s’est produit dans le système et nécessite une action.
+
+* <span style={{fontWeight: 'bold', color: '#6dae00'}}>Vert</span> : un événement d’alarme résolu.
+
+{/* Differences between Alarm Events and Warning Events */}
+
+## Afficher les événements d’alarme {/* #alarm-event */}
+
+Affichez uniquement les événements d’alarme dans la liste de la section <Cmd sid='arena.eventTable.title' />. Cliquez sur <IcAlarm /> <Cmd sid='arena.eventTable.toolbar.alarmEvents' /> dans le coin supérieur droit de la section <Cmd sid='arena.eventTable.title' />. Seuls les événements d’alarme s’affichent dans la liste des événements. Les événements d’alarme s’affichent en rouge.
+
+<Image src='/img/biostarx-monitoring-event-list-view-only-alarm.png' />
+
+:::info
+
+Pour afficher tous les événements, y compris les événements d’alarme, cliquez sur <IcAlarm /> <Cmd sid='arena.eventTable.toolbar.allEvents' /> dans le coin supérieur droit de la section <Cmd sid='arena.eventTable.title' />.
+
+:::
+
+## Événements en temps réel {/* #real-time-event */}
+
+Affichez les événements au fur et à mesure qu’ils se produisent en temps réel dans la liste des événements de la section <Cmd sid='arena.eventTable.title' />. Pour mettre en pause les événements en temps réel, cliquez sur <IcPause /> <Cmd sid='arena.eventTable.toolbar.pause' /> dans le coin supérieur droit de la section <Cmd sid='arena.eventTable.title' />. Pour reprendre les événements en temps réel, cliquez sur <IcPlay/> <Cmd sid='arena.eventTable.toolbar.play' />.
+
+<Image src='/img/biostarx-monitoring-event-list-pause.png' />
+
+## Filtrer les événements {/* #filter-event */}
+
+### Appliquer des filtres {/* #apply-filter */}
+
+Filtrez la liste des événements selon les conditions dont vous avez besoin. Cela vous aide à trouver rapidement les événements qui correspondent à ces conditions.
+
+1. Dans la liste de la section <Cmd sid='arena.eventTable.title' />, cliquez sur <IcFilter /> dans l’en-tête de colonne.
+
+   <Image src='/img/biostarx-monitoring-event-list-filter-01.png' />
+
+2. Lorsque la fenêtre de filtre apparaît, cliquez sur les options dont vous avez besoin dans la liste de gauche.
+
+   <Image src='/img/biostarx-monitoring-event-list-filter-02.png' />
+
+   * Lorsque vous sélectionnez une option parente, toutes ses options enfants sont sélectionnées.
+
+   * Pour désélectionner une option, cliquez sur <IcClose title='Remove' />. Pour désélectionner toutes les options, cliquez sur <Cmd sid='common.removeAll' />.
+
+3. Une fois tous les paramètres définis, cliquez sur <Cmd sid='common.apply' />.
+
+La liste des événements affiche uniquement les événements correspondant aux conditions que vous avez définies.
+
+:::info
+
+* Pour trouver rapidement des options, utilisez le champ de recherche dans la fenêtre de filtre.
+
+* Vous pouvez définir plusieurs conditions pour chaque en-tête de colonne. Lorsque vous définissez plusieurs conditions, elles sont combinées avec `AND`.
+
+* Les options disponibles pour le filtrage peuvent varier selon l’en-tête de colonne.
+
+* Lorsque vous définissez des conditions de filtre, l’icône <IcFilter2 title='Filter' /> dans l’en-tête de colonne change de couleur.
+
+:::
+
+### Supprimer les filtres {/* #removefilter */}
+
+Supprimez les conditions de filtre que vous avez appliquées.
+
+1. Dans la liste de la section <Cmd sid='arena.eventTable.title' />, cliquez sur <IcFilter2 title='Filter' /> dans l’en-tête de colonne auquel un filtre est appliqué.
+
+2. Lorsque la fenêtre de filtre apparaît, dans la liste de droite, cliquez sur <IcClose title='Remove' /> à côté de l’option à supprimer. Pour supprimer tous les filtres, cliquez sur <Cmd sid='common.removeAll' />.
+
+   <Image src='/img/biostarx-monitoring-event-list-filter-02.png' />
+
+3. Après avoir sélectionné toutes les conditions à supprimer, cliquez sur <Cmd sid='common.apply' />.
+
+:::info
+
+* Pour trouver rapidement des options, utilisez le champ de recherche dans la fenêtre de filtre.
+
+* Lorsque les conditions de filtre sont supprimées, l’icône dans l’en-tête de colonne reprend sa couleur d’origine.
+
+:::
+
+## Effacer la liste des événements {/* #cleareventlist */}
+
+Effacez les événements de la liste de la section <Cmd sid='arena.eventTable.title' />. Cliquez sur <IcMoreB/> dans le coin supérieur droit de la section <Cmd sid='arena.eventTable.title' />, puis sélectionnez <Cmd sid='arena.eventTable.clearEvents' /> dans le menu contextuel. Lorsque de nombreux événements inutiles s’accumulent dans la liste des événements, utilisez <Cmd sid='arena.eventTable.clearEvents' /> pour nettoyer la liste.
+
+<Image src='/img/biostarx-monitoring-event-list-remove.png' />
+
+## Acquitter les alarmes et enregistrer les actions {/* #acknowledge-alarm-and-record-action */}
+
+Lorsqu’un événement d’alarme, tel qu’une porte forcée, se produit, une fenêtre de message d’alarme apparaît. La fenêtre de message d’alarme affiche les détails de l’événement d’alarme. Vous pouvez acquitter l’événement d’alarme et enregistrer les actions effectuées.
+
+<Image src='/img/biostarx-monitoring-event-alert-message.png' />
+
+:::info
+
+Le bouton <Cmd sid='common.ignoreAll' /> apparaît uniquement lorsque deux événements d’alarme ou plus se produisent.
+
+:::
+
+### Enregistrer des actions pour un événement d’alarme {/* #recordactionforalarmevent */}
+
+Dans le champ de message, saisissez les actions effectuées pour l’événement d’alarme. Vous pouvez saisir jusqu’à 500 caractères. Après avoir saisi les actions, cliquez sur <Cmd sid='common.acknowledge' />. L’acquittement et les actions pour l’événement d’alarme sont enregistrés. La fenêtre du message d’alarme se ferme.
+
+<Image src='/img/biostarx-monitoring-event-alert-acknowledge-input-detail.png' />
+
+### Différer l’acquittement d’un événement d’alarme {/* #deferalarmeventacknowledgment */}
+
+Pour différer l’acquittement de l’événement d’alarme, cliquez sur <Cmd sid='common.ignore' />. Vous pouvez toujours enregistrer les actions effectuées. La fenêtre du message d’alarme se ferme. Les événements d’alarme différés apparaissent comme <Cmd sid='arena.preview.event.active' /> dans la liste des événements, et le bouton <Cmd sid='common.acknowledge' /> est disponible.
+
+<Image src='/img/biostarx-monitoring-event-list-alarm-active.png' />
+
+### Acquitter des événements d’alarme dans la liste des événements
+
+Pour acquitter un événement d’alarme et enregistrer les actions effectuées, cliquez sur <Cmd sid='common.acknowledge' /> dans la colonne <Cmd sid='arena.eventTable.status' /> de la liste des événements. Une fois la saisie terminée, cliquez sur <Cmd sid='common.acknowledge' />.
+
+<Image src='/img/biostarx-monitoring-event-alert-acknowledge.png' />
+
+## Afficher les événements d’alarme non acquittés
+
+Affichez en une seule fois tous les événements d’alarme non acquittés et enregistrez des actions pour ces événements. C’est utile lorsque le même événement d’alarme se produit plusieurs fois.
+
+1. Cliquez sur <IcViewAlert /> dans le coin supérieur droit de la section <Cmd sid='arena.eventTable.title' />.
+
+   <Image src='/img/biostarx-monitoring-event-list-view-alerts-01.png' />
+
+2. Lorsque la fenêtre <Cmd sid='arena.activeAlarm.activeAlarmEvents' /> s’affiche, dans la liste de gauche, sélectionnez les événements d’alarme pour lesquels enregistrer des actions. Pour sélectionner tous les événements, cochez la case située tout à gauche de l’en-tête de colonne.
+
+   <Image src='/img/biostarx-monitoring-event-list-view-alerts-02.png' />
+
+3. Dans le champ <Cmd sid='arena.activeAlarm.memo' />, saisissez les actions effectuées pour l’événement d’alarme.
+
+4. Cliquez sur <Cmd sid='common.acknowledge' />.
+
+Les actions pour les événements sélectionnés sont enregistrées. La fenêtre contextuelle de l’événement d’alarme se ferme.
+
+:::info
+
+Le bouton <Cmd sid='common.acknowledge' /> est activé uniquement lorsque vous sélectionnez au moins un événement dans la liste des événements d’alarme.
+
+:::
+
+## Configurer les colonnes de la liste des événements
+
+Ajoutez, réorganisez ou masquez les colonnes qui apparaissent dans la liste des événements.
+
+1. Dans le coin supérieur droit de la section <Cmd sid='arena.eventTable.title' />, cliquez sur <IcMoreB /> → <Cmd sid='arena.eventTable.columnLayout' />.
+
+   <Image src='/img/biostarx-monitoring-event-list-column-layout.png' />
+
+2. Lorsque la fenêtre <Cmd sid='arena.eventTable.columnLayout' /> s’affiche, cochez ou décochez la case de chaque colonne pour l’afficher ou la masquer. Pour modifier l’ordre des colonnes, faites glisser-déposer les colonnes.
+
+   <Image src='/img/biostarx-monitoring-event-list-column-layout-popup.png' />
+
+3. Après avoir modifié tous les paramètres des colonnes, cliquez sur <Cmd sid='common.apply' />.
+
+:::info
+
+Pour rétablir les paramètres des colonnes par défaut, cliquez sur <Cmd sid='columnSetting.button.defaultColumn' product='2' />.
+
+:::

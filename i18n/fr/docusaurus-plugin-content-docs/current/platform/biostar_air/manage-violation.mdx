@@ -1,0 +1,207 @@
+---
+id: manage-violation
+title: Vérifier les violations APB
+description: Ce guide explique comment consulter et effacer les violations anti-passback (APB) dans BioStar Air.
+---
+
+Dans le menu <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_violations_menu' product='air' />, examinez les utilisateurs qui enfreignent les règles anti-passback (APB) de la zone et effacez les violations si nécessaire. Si vous n’avez pas encore configuré les zones et le mode APB, consultez d’abord <DocLink docId='platform/biostar_air/manage-zone' />.
+
+## Lorsque des violations se produisent {/* #whenViolationsOccur */}
+
+Le système enregistre une violation APB lorsqu’un utilisateur tente d’entrer ou de sortir dans un ordre incorrect, selon le mode APB de la zone.
+
+* Dans les zones configurées en **mode Hard**, une violation APB bloque l’accès et le système enregistre la violation.
+
+* Dans les zones configurées en **mode Soft**, le système autorise l’accès, mais enregistre une violation APB.
+
+* Les règles APB ne s’appliquent pas aux utilisateurs du [groupe d’exception APB](./manage-zone.mdx#exceptionSet) ; ils n’apparaissent donc pas dans la liste des violations.
+
+## Consulter la liste des violations {/* #violationsOverview */}
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+Dans la barre latérale gauche, cliquez sur <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_violations_menu' product='air' />.
+
+<Image src='/img/air/bsair-zone-violations-list.png' />
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--40'>
+
+<Image src='/img/air/bsair-app-zone-violations-list.png' className='none' />
+
+</Column>
+<Column className='padding--l40'>
+
+1. Ouvrez l’application BioStar Air sur votre appareil mobile et connectez-vous.
+
+2. Appuyez sur <Cmd sid='site_setting_tab_management' product='air' /> en bas de l’écran.
+
+3. Appuyez sur la carte <Cmd sid='zone_violations_menu' product='air' />.
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>
+
+La liste affiche les utilisateurs ayant des violations APB actives. S’il n’existe aucune violation APB active, un écran d’état vide s’affiche à la place de la liste.
+
+* <Cmd sid='violations_col_user' product='air' /> : Utilisateur avec une violation APB enregistrée.
+
+* <Cmd sid='violations_col_apb_violation' product='air' /> : Mode (Hard/Soft) dans lequel la violation APB s’est produite.
+
+* <Cmd sid='violations_col_zone' product='air' /> : Zone dans laquelle la violation APB s’est produite.
+
+* <Cmd sid='violations_col_door' product='air' /> : Porte où la violation APB s’est produite.
+
+* <Cmd sid='violations_col_action' product='air' /> : Effacer une violation APB individuelle.
+
+:::info
+
+Consultez les violations APB effacées et l’historique des violations APB antérieures dans <Cmd sid='monitoring_menu' product='air' /> → <Cmd sid='event_logs_submenu' product='air' />.
+
+:::
+
+## Gérer la liste des violations {/* #manageViolations */}
+
+Utilisez les options de gestion en haut et en bas de la liste pour effectuer les tâches suivantes.
+
+<Image src='/img/air/bsair-zone-violations-mng-tools.png' />
+
+* <Cmd sid='violations_clear_one_btn' product='air' /> : Effacer les violations APB de l’utilisateur sélectionné dans la liste. Pour plus d’informations, consultez <DocLink inner='#clearingViolations' />.
+
+* <Cmd sid='presence_refresh' product='air' />: Actualiser immédiatement la liste pour afficher le dernier état. Dans <Cmd sid='auto_refresh_btn' product='air' /> en bas de la liste, sélectionnez un intervalle d’actualisation automatique (<Cmd sid='auto_refresh_option1' product='air' /> / <Cmd sid='auto_refresh_option2' product='air' /> / <Cmd sid='auto_refresh_option3' product='air' />). La liste s’actualise automatiquement à l’intervalle défini.
+
+* <Cmd sid='violations_search_placeholder' product='air' /> : Rechercher par nom d’utilisateur.
+
+### Filtrer la liste des violations
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+Dans l’en-tête de la liste, cliquez sur le bouton <IcAirFilter title='Filter' /> dans la colonne <Cmd sid='violations_col_apb_violation' product='air' />, <Cmd sid='violations_col_zone' product='air' /> ou <Cmd sid='violations_col_door' product='air' /> pour filtrer la liste selon cette condition.
+
+<Image src='/img/air/bsair-zone-violations-filtering.png' />
+
+:::info
+
+Cliquez sur <Cmd sid='new_button_reset' product='air' /> pour effacer le filtre.
+
+:::
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/air/bsair-app-zone-violations-filtering.png' />
+
+</Column>
+<Column className='padding--l40'>
+
+1. Appuyez sur <Cmd sid='logs_filters_action_btn' product='air' /> en haut à droite de la liste des violations. 
+
+2. Sélectionnez une condition de filtre dans <Cmd sid='violations_col_apb_violation' product='air' />, <Cmd sid='violations_col_zone' product='air' /> ou <Cmd sid='violations_col_door' product='air' />.
+
+3. Appuyez sur <Cmd sid='save_btn' product='air' /> pour filtrer la liste selon les critères sélectionnés.
+
+:::info
+
+Appuyez sur <Cmd sid='new_button_reset' product='air' /> pour effacer le filtre.
+
+:::
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>
+
+## Effacer les violations {/* #clearingViolations */}
+
+L’effacement d’une violation APB réinitialise le statut actif de violation APB de l’utilisateur et rétablit l’accès normal à la zone.
+
+:::info
+
+* <Cmd sid='violations_clear_one_btn' product='air' /> réinitialise uniquement le statut actif de violation APB de l’utilisateur. L’événement qui a déclenché la violation APB reste dans le journal des événements.
+
+* Les violations APB existantes restent présentes après la désactivation de la zone. Effacez-les dans la liste des violations.
+
+* Les utilisateurs appartenant à un groupe d’exception APB n’apparaissent pas dans cette liste, mais restent inclus dans le comptage de présence dans la zone.
+
+:::
+
+### Effacer une violation pour un utilisateur individuel
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+1. Dans la liste, cliquez sur <Cmd sid='violations_clear_one_btn' product='air' /> dans la colonne <Cmd sid='violations_col_action' product='air' /> pour l’utilisateur dont vous souhaitez effacer la violation APB. 
+
+   <Image src='/img/air/bsair-zone-violations-clear-apb.png' />
+
+2. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='violations_clear_one_btn' product='air' />.
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/air/bsair-app-zone-violations-clear-apb.png' />
+
+</Column>
+<Column className='padding--l40'>
+
+1. Dans la liste, appuyez sur <IcAirClear width='20px' height='20px' title='Clear Violation' /> sur la ligne de l’utilisateur pour effacer la violation APB.
+
+2. Lorsque le message de confirmation s’affiche, appuyez sur <Cmd sid='violations_clear_one_btn' product='air' />.
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>
+
+### Effacer les violations pour plusieurs utilisateurs
+
+<Tabs groupId='platform'>
+<TabItem value='web' label='Web'>
+
+1. Cochez les cases à côté des utilisateurs ayant des violations APB à effacer. Sélectionnez un ou plusieurs utilisateurs.
+
+2. Cliquez sur <Cmd sid='violations_clear_selected_btn' product='air' /> en haut de la liste.
+
+   <Image src='/img/air/bsair-zone-violations-clear-apb-multi-users.png' />
+
+3. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='violations_clear_selected_btn' product='air' />.
+
+</TabItem>
+<TabItem value='mobile' label='Mobile'>
+
+<Columns>
+<Column className='width--23'>
+
+<Image src='/img/air/bsair-app-zone-violations-clear-apb-multi-users.png' />
+
+</Column>
+<Column className='padding--l40'>
+
+1. Appuyez longuement sur un utilisateur dans la liste.
+
+2. Sélectionnez les utilisateurs dont vous souhaitez effacer les violations. Sélectionnez un ou plusieurs utilisateurs.
+
+3. Appuyez sur <Cmd sid='violations_clear_selected_btn' product='air' /> en bas de l’écran.
+
+4. Lorsque le message de confirmation s’affiche, appuyez sur <Cmd sid='violations_clear_selected_btn' product='air' />.
+
+</Column>
+</Columns>
+
+</TabItem>
+</Tabs>

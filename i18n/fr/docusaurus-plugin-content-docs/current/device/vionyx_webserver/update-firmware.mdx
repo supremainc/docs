@@ -1,0 +1,71 @@
+---
+id: update-firmware
+title: Mise à niveau du micrologiciel
+description: Ce guide explique comment sélectionner le dernier fichier de firmware afin de mettre à jour le firmware de la caméra et d’appliquer de nouvelles fonctionnalités ainsi que des correctifs de sécurité.
+---
+
+Cette fonctionnalité met à jour le firmware de la caméra vers la dernière version. Les mises à jour du firmware apportent de nouvelles fonctionnalités, des améliorations de performance et des correctifs de sécurité.
+
+Mettez à jour le firmware dans les situations suivantes.
+
+* Pour utiliser de nouvelles fonctionnalités
+
+* Pour appliquer des correctifs de sécurité afin de protéger la caméra
+
+* Pour améliorer les performances de la caméra
+
+* Lorsque le support technique recommande une version de firmware spécifique
+
+:::info
+
+* La caméra redémarre pendant une mise à jour du firmware et n’est pas disponible pendant ce temps.
+
+* Assurez-vous que l’appareil dispose d’une alimentation suffisante avant de démarrer la mise à jour du firmware.
+
+* Utilisez uniquement des fichiers de firmware officiels (.bin) fournis par le support technique Suprema.
+
+:::
+
+## Vérifier la version actuelle du firmware
+
+Vérifiez la version du firmware installée sur la caméra.
+
+1. Cliquez sur le menu <Cmd sid='system' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='device_info' product='cam' /> dans la barre latérale gauche.
+
+<ProdImg src='/img/cam-server/cam-webserver-system-firmware.png' />
+
+Dans la section <Cmd sid='firmware_reset' product='cam' />, vérifiez la version du firmware actuellement installée dans <Cmd sid='version' product='cam' />.
+
+## Mettre à jour le firmware
+
+Sélectionnez le nouveau fichier de firmware pour mettre à jour l’appareil.
+
+1. Cliquez sur le menu <Cmd sid='system' product='cam' /> dans le coin supérieur gauche de l’écran.
+
+2. Cliquez sur <Cmd sid='device_info' product='cam' /> dans la barre latérale gauche.
+
+3. Dans la section <Cmd sid='firmware_reset' product='cam' />, cliquez sur <Cmd sid='update' product='cam' />.
+
+4. Lorsque la fenêtre contextuelle <Cmd sid='firmware_update' product='cam' /> apparaît, sélectionnez le fichier de firmware (.bin) fourni par Suprema.
+
+   <ProdImg src='/img/cam-server/cam-webserver-system-firmware-update.png' />
+
+   * L’extension du fichier doit être .bin.
+
+   * Faites glisser le fichier dans la zone de téléversement ou cliquez sur <Cmd sid='choose_file' product='cam' /> pour sélectionner le fichier.
+
+5. Après avoir sélectionné un fichier, <Cmd sid='firmware_upload' product='cam' /> devient actif.
+
+6. Cliquez sur <Cmd sid='firmware_upload' product='cam' /> pour démarrer la mise à jour du firmware.
+
+7. Une fois le téléversement terminé, une fenêtre contextuelle de confirmation du redémarrage apparaît. Cliquez sur <Cmd sid='ok' product='cam' /> pour redémarrer la caméra et terminer la mise à jour du firmware.
+
+:::note
+
+* Reconnectez-vous à l’interface Web après le redémarrage de la caméra. Pour vérifier la nouvelle version du micrologiciel, accédez à <Cmd sid='device_info' product='cam' />.
+
+* Vous ne pouvez pas annuler la mise à jour du micrologiciel une fois qu’elle a commencé. Attendez que la mise à jour soit terminée.
+
+:::

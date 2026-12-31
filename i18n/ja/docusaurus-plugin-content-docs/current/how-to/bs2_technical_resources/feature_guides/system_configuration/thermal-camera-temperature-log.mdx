@@ -1,0 +1,25 @@
+# サーマルカメラ機能の安定化およびイベントログ・リアルタイムログの温度列の変更
+
+Supremaはユーザーの利便性を高めるため、BioStar 2.8.8で一部のサーマルカメラ機能を改善しました。
+
+1. 基準温度より高く測定された場合に、作業条件および動作としてメール通知を送信すると、**測定されたユーザー体温値がメール本文に含まれます**。
+
+   <Image src='/img/how-to/286-1.png' width='600' alone />
+
+2. **BioStar 2 モニタリング** メニューに <Cmd sid='monitoring.thermal' product='2' /> 項目が追加され、温度測定値が確認されたログのみを別途まとめて閲覧できます。
+
+   このレポートは <Cmd sid='reportApp.print' product='2' />と <Cmd sid='button.downloadToCsv' product='2' />をサポートします。
+
+   <Image src='/img/how-to/286-2.png' width='1000' alone />
+
+3. **BioStar 2 モニタリング イベントログ**と <Cmd sid='monitoring.realTimeEvent' product='2' />で、デフォルトの列設定として提供していた <Cmd sid='common.temperature' product='2' /> 項目を削除しました。
+
+   Supremaのサーマルカメラ機能を使用するユーザーは、**"列設定"で"温度"項目を選択して手動で追加できます**。
+
+   <Image src='/img/how-to/286-3.png' width='300' alone />
+
+## 動画デモ
+
+<video controls width="100%">
+   <source src="https://supremadocs.blob.core.windows.net/mov/temperature_column_for_event_logs_and_real-time_logs.mp4" type="video/mp4" />
+</video>

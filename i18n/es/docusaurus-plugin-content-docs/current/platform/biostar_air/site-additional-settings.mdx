@@ -1,27 +1,28 @@
 ---
 id: site-additional-settings
 title: Configuración de funciones adicionales
-description: Esta guía explica cómo habilitar y configurar las funciones adicionales de BioStar Air, como lectores de códigos QR, integración con cámaras IP y webhooks.
-keywords:
-  - Configuración adicional del sitio
-  - Configuración adicional
+description: Aprenda a habilitar y configurar funciones adicionales en BioStar Air, como la integración con cámaras IP, la integración con la gestión de video de OpenEye y los webhooks.
 ---
 
-Puede habilitar o deshabilitar funciones adicionales necesarias para el funcionamiento del sitio, como el soporte para lectores de códigos QR, la integración con cámaras IP compatibles con ONVIF y el reenvío de eventos a sistemas externos (webhooks).
+Puede habilitar o deshabilitar funciones adicionales necesarias para el funcionamiento del sitio, como la integración con cámaras ONVIF y la integración con la gestión de video de OpenEye, y el reenvío de eventos a sistemas externos (webhooks).
 
 Haga clic en <Cmd sid="settings_menu" product="air" /> → <Cmd sid="site_submenu" product="air" /> en la barra lateral izquierda. Utilice la pestaña <Cmd sid='site_setting_qr_reader_tab' product='air' /> para habilitar o deshabilitar funciones adicionales.
 
 <Image src='/img/air/bsair-settings-site-additional-feature.png' />
 
-* <Cmd sid='site_setting_qr_label' product='air' />: Admite lectores de códigos QR. Desactive esta opción si no utiliza un lector de códigos QR.
+* <Cmd sid='site_setting_video_management' product='air' />: Integra la videovigilancia con BioStar Air. Después de habilitar esta función, seleccione un servicio de video para usar en el sitio desde la lista desplegable.
 
-* <Cmd sid='site_setting_video_management' product='air' />: Admite cámaras IP compatibles con ONVIF. Habilite esta función para integrar BioStar Air con la videovigilancia. Después de habilitarla, haga clic en <Cmd sid='setting_label' product='air' /> para establecer el tiempo de reproducción del registro de eventos.
+  <Image src='/img/air/bsair-settings-site-additional-video.png' />
 
-   :::note
+  * <Cmd sid='site_setting_video_service_biostar' product='air' /> (Beta): Integra cámaras IP conectadas a la misma red que los dispositivos compatibles con BioStar Air. Para configurar la duración de reproducción de los videos de los registros de eventos, haga clic en <Cmd sid='setting_label' product='air' />. Para obtener más información, consulte <DocLink docId='platform/biostar_air/ip-camera-support-and-configuration' />.
 
-   Para obtener más información sobre la gestión de video, consulte <DocLink docId='platform/biostar_air/ip-camera-support-and-configuration' />.
+  * <Cmd sid='site_setting_video_service_openeye' product='air' />: Se integra con OpenEye Web Services (OWS) para que pueda reproducir el video grabado de los eventos de acceso en OpenEye. Haga clic en <Cmd sid='link_ows_account' product='air' /> para vincular una cuenta de OpenEye. Para obtener más información, consulte <DocLink docId='platform/biostar_air/openeye-vms-integration' />.
 
-   :::
+  :::note
+
+  Solo hay un servicio de video disponible por sitio.
+
+  :::
 
 * <Cmd sid='site_setting_webhook_title' product='air' />: Habilite los webhooks para enviar eventos de BioStar Air a sistemas externos. Después de habilitar la función, configure los campos a continuación.
 
@@ -33,10 +34,16 @@ Haga clic en <Cmd sid="settings_menu" product="air" /> → <Cmd sid="site_submen
 
   * <Cmd sid='site_setting_webhook_form_send_text' product='air' />: Verifique que el webhook funcione correctamente. Envíe un mensaje de prueba para confirmar que el servidor externo recibe y responde a la solicitud.
 
-   :::info
+  :::note
 
   * Después de introducir toda la información requerida, haga clic en <Cmd sid='save_btn' product='air' />.
 
   * Haga clic en <Cmd sid='new_button_reset' product='air' /> para inicializar la información introducida.
 
-   :::
+  :::
+
+:::info
+
+En la versión 2.14 o posterior de BioStar Air, la opción <Cmd sid='site_setting_qr_label' product='air' /> se puede configurar en cada dispositivo. Para obtener más información, consulte <DocLink docId='platform/biostar_air/device-info-settings' />.
+
+:::

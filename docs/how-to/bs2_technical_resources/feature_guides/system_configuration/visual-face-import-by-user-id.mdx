@@ -1,0 +1,77 @@
+# 비주얼 페이스 불러오기 지원: 이미지 파일 이름이 사용자 ID와 일치하면 비주얼 페이스 등록
+
+* **영향받는 버전**: BioStar 2.9.0 이상
+
+이전 BioStar 2 버전에서는 CSV 불러오기 기능으로 사용자의 비주얼 페이스 템플릿을 추가하려면 CSV 파일의 열에 이미지 파일 이름을 입력해야 했습니다.
+
+그러나 BioStar 2 버전 2.9.0부터는 **비주얼 페이스 불러오기** 메뉴가 제공되어 이미지 파일 이름을 사용자 ID와 일치시키기만 하면 비주얼 페이스 템플릿을 등록할 수 있도록 과정이 간소화되었습니다.
+
+:::info
+
+* **비주얼 페이스 불러오기**로는 사용자당 비주얼 페이스 이미지 파일을 하나만 업로드할 수 있습니다.
+
+* 사용자 ID는 반드시 비주얼 페이스 이미지 파일 이름과 일치해야 합니다.
+
+   * 사용자 ID 설정이 숫자인지 영숫자인지 반드시 확인하세요. [영숫자 ID 사용 방법](alphanumeric-user-id)
+
+* 최소 250 x 250 크기의 이미지 파일을 사용하는 것을 권장하며, 이미지의 최대 크기는 10 MB입니다.
+
+* 지원하는 이미지 파일 형식은 JPG, JPEG, PNG입니다.
+
+* 클라우드 도메인으로 접속하면 **비주얼 페이스 불러오기**가 동작하지 않습니다.
+
+:::
+
+이제 BioStar 2 버전 2.9.0에서는 이미지 파일 이름이 사용자 ID와 일치하면 사용자의 비주얼 페이스를 등록할 수 있습니다.
+
+1. 별도의 폴더를 만들고 비주얼 페이스 템플릿으로 사용할 이미지 파일을 모두 넣으세요.
+
+   :::info
+
+   이미지 파일을 사용해 새 사용자를 만들려면 이미지 파일 이름으로 사용자 ID가 생성된다는 점에 유의하세요.
+
+   <Image src='/img/how-to/supports_visual_face_1.png' width='700' alone />
+
+   :::
+
+2. **BioStar 2** → <Cmd sid='common.user' product='2' /> → <IcMoreW/> → **비주얼 페이스 불러오기**
+
+   <Image src='/img/how-to/supports_visual_face_2.png' width='200' alone />
+
+3. **비주얼 페이스 불러오기** → <Cmd sid='user.list.csvImport.visualFaceImageFolder' product='2' /> → 찾아보기: 1단계에서 비주얼 템플릿용으로 따로 만든 폴더를 클릭하세요
+
+   <Image src='/img/how-to/supports_visual_face_3.png' width='400' alone />
+
+## 새로운 비주얼 페이스 불러오기
+
+사용자에게 이미 비주얼 페이스가 있을 때의 동작입니다.
+
+* 파일 이름이 사용자 ID와 일치하는 이미지 파일을 불러옵니다.
+
+* 파일 이름이 사용자 ID와 일치하는 이미지 파일을 불러오고, 파일 이름을 사용자 ID로 사용해 새 사용자를 추가합니다.
+
+   * 비주얼 페이스 템플릿 파일 이름과 일치하는 사용자 ID가 없으면 BioStar 2가 비주얼 페이스 템플릿 파일 이름으로 새 사용자 ID를 자동으로 만듭니다.
+
+* <Cmd sid='user.list.visualFaceImport.preserve' product='2' />: BioStar 2에 이미 추가된 사용자이면 해당 사용자 ID에 비주얼 페이스 템플릿 파일이 추가됩니다. 그러나 사용자 ID에 이미 비주얼 페이스 템플릿이 하나 있으면 다음 사용자로 넘어갑니다.
+
+* <Cmd sid='user.list.csvImport.duplicateUser.overwrite' product='2' />: 추가된 모든 사용자의 기존 비주얼 페이스 템플릿을 삭제한 후 새 비주얼 페이스 템플릿을 추가합니다.
+
+* <Cmd sid='userCredential.enroll.useProfile' product='2' />: 파일 이름을 사용자 ID로 사용해 새 사용자 만들기와 프로필 이미지로 사용을 모두 선택했을 때 적용됩니다.
+
+   * 새 사용자 계정은 프로필 사진과 비주얼 페이스 템플릿에 같은 이미지를 사용합니다.
+
+   * 기존 사용자에 대해 <Cmd sid='user.imageRegistration.useProfile' product='2' />를 선택하면 새로 추가된 비주얼 페이스 템플릿이 사용자의 프로필 사진으로도 사용됩니다.
+
+:::info
+
+파일에서 비주얼 페이스 템플릿을 감지하지 못하면 BioStar 2 시스템은 올바른 업데이트가 아닌 것으로 판단하여 새 사용자를 만들지 않으며 비주얼 페이스 템플릿을 추가하거나 삭제하지도 않습니다.
+
+아래와 같이 경고 메시지가 나타나며, 파일을 다운로드하면 각 오류의 원인을 확인할 수 있습니다.
+
+<Image src='/img/how-to/supports_visual_face_4.png' width='300' alone />
+
+비주얼 페이스 템플릿이 실패한 원인을 확인하려면 <Cmd sid='button.download' product='2' />를 클릭하세요.
+
+<Image src='/img/how-to/supports_visual_face_5.png' width='600' alone />
+
+:::

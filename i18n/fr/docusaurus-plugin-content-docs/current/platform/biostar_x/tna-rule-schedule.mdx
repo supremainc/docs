@@ -1,0 +1,201 @@
+---
+id: tna-rule-schedule
+title: Configurer les plannings
+description: Découvrez comment créer des plannings en attribuant aux utilisateurs les modèles de planning, règles, périodes et jours fériés que vous avez configurés.
+---
+
+Créez des plannings en attribuant aux utilisateurs les éléments configurés suivants : <Cmd sid='tab.shift' product='2' className='normal' />, <Cmd sid='rule.rule' product='2' className='normal' />, la période et les jours fériés.
+
+Vous pouvez également ajouter des plannings temporaires ou des congés personnels à un planning créé.
+
+:::info
+
+Avant de créer un planning, assurez-vous d’avoir correctement créé <Cmd sid='tab.payCode' product='2' className='normal' />, <Cmd sid='tab.shift' product='2' className='normal' />, <Cmd sid='tab.scheduleTemplate' product='2' className='normal' /> et les jours fériés à utiliser. 
+
+* Pour plus d’informations sur les paramètres des règles de présence, consultez les documents suivants.
+
+  * <DocLink docId='platform/biostar_x/tna-rule-shift-paycode' />
+
+  * <DocLink docId='platform/biostar_x/tna-rule-shift-day' />
+
+  * <DocLink docId='platform/biostar_x/tna-rule-shift-schedule' />
+
+  * <DocLink docId='platform/biostar_x/tna-rule-shift-overtime' />
+
+* Pour plus d’informations sur les paramètres des jours fériés, consultez <DocLink docId='platform/biostar_x/settings-schedule#addHolidaySchedule' />.
+
+:::
+
+## Horaire de travail
+
+### Ajouter un planning
+
+Pour ajouter un planning aux utilisateurs enregistrés, procédez comme suit.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.tna' />.
+
+2. Cliquez sur l’onglet <Cmd sid='ta.schedule' product='2' /> dans la barre latérale gauche.
+
+3. Cliquez sur <Cmd sid='schedule.addSchedule' product='2' />.
+
+   <Image src='/img/biostarx-tna-schedule-template.png' />
+
+4. Lorsque l’écran <Cmd sid='schedule.addSchedule' product='2' /> s’affiche, définissez chaque option.
+
+:::info
+
+* Pour enregistrer les paramètres, cliquez sur <Cmd sid='button.apply' product='2' /> en bas de l’écran.
+
+* Pour enregistrer les paramètres, puis ajouter un autre <Cmd sid='ta.schedule' product='2' />, cliquez sur <Cmd sid='ta.apply_add_another' product='2' />.
+
+:::
+
+### Options du planning
+
+Définissez les options suivantes pour le planning.
+
+<Image src='/img/biostarx-tna-schedule-template-adding.png' />
+
+* <Cmd sid='form.name' product='2' />: Saisissez le nom du planning.
+
+* <Cmd sid='form.description' product='2' />: Saisissez une description du planning.
+
+* <Cmd sid='rule.rule' product='2' />: Sélectionnez une <Cmd sid='rule.rule' product='2' className='normal' /> configurée. Lorsque vous définissez une <Cmd sid='rule.rule' product='2' className='normal' />, les règles d’heures supplémentaires définies dans <Cmd sid='tab.shift' product='2' className='normal' /> ne s’appliquent pas. Si vous n’utilisez pas cette option, sélectionnez <Cmd sid='common.none' product='2' />.
+
+  :::info
+
+  Si la <Cmd sid='rule.rule' product='2' className='normal' /> dont vous avez besoin n’existe pas, vous pouvez en ajouter une. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/tna-rule-shift-overtime' />.
+
+  :::
+
+* <Cmd sid='scheduleTemplate.scheduleTemplate' product='2' />: Sélectionnez un <Cmd sid='scheduleTemplate.scheduleTemplate' product='2' className='normal' /> configuré. Une fois défini, le <Cmd sid='scheduleTemplate.scheduleTemplate' product='2' className='normal' /> ne peut pas être modifié.
+
+  :::info
+
+  Si le <Cmd sid='scheduleTemplate.scheduleTemplate' product='2' className='normal' /> dont vous avez besoin n’existe pas, vous pouvez en ajouter un. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/tna-rule-shift-schedule' />.
+
+  :::
+
+* <Cmd sid='schedule.period' product='2' /> : Définissez la période de collecte des événements de présence.
+
+  :::info
+
+  Une fois la date de début définie, elle ne peut pas être modifiée. Vous pouvez modifier la date de fin ultérieurement. Si vous la modifiez pour une date antérieure, les événements d’absence de la période supprimée sont supprimés.
+
+  :::
+
+* <Cmd sid='schedule.holiday' product='2' />: Sélectionnez un planning des jours fériés configuré. Si vous n’utilisez pas cette option, sélectionnez <Cmd sid='common.none' product='2' />.
+
+  :::info
+
+  Si le planning des jours fériés dont vous avez besoin n’existe pas, vous pouvez en ajouter un. Pour plus d’informations, consultez <DocLink docId='platform/biostar_x/settings-schedule#addHolidaySchedule' />.
+
+  :::
+
+* <Cmd sid='schedule.users' product='2' />: Ajoutez les utilisateurs auxquels appliquer les règles.
+
+:::info
+
+Le nombre total d’utilisateurs dans l’ensemble des plannings ne peut pas dépasser le nombre maximal d’utilisateurs pris en charge par votre licence T&A enregistrée. Pour connaître le nombre maximal d’utilisateurs pour chaque licence, consultez <DocLink docId='platform/biostar_x/licensing' />.
+
+:::
+
+### Modifier un planning
+
+Modifier un planning enregistré.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.tna' />.
+
+2. Cliquez sur l’onglet <Cmd sid='ta.schedule' product='2' /> dans la barre latérale gauche.
+
+3. Dans la liste <Cmd sid='ta.schedule' product='2' />, cliquez sur le planning à modifier. Vous pouvez également cliquer sur <IcEdit /> à côté du planning dans la barre latérale gauche.
+
+4. Modifiez les options, puis cliquez sur <Cmd sid='button.apply' product='2' />.
+
+### Supprimer un planning
+
+Supprimer un planning enregistré.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.tna' />.
+
+2. Cliquez sur l’onglet <Cmd sid='ta.schedule' product='2' /> dans la barre latérale gauche.
+
+3. Dans la liste <Cmd sid='ta.schedule' product='2' />, cochez la case du planning à supprimer.
+
+   <Image src='/img/biostarx-tna-schedule-remove-item.png' />
+
+4. Cliquez sur <Cmd sid='schedule.deleteSchedule' product='2' /> dans le coin supérieur droit de l’écran. Vous pouvez également cliquer sur <IcTrash2 /> à côté du planning dans la barre latérale gauche.
+
+5. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='button.yes' product='2' />.
+
+## Ajouter un planning temporaire
+
+Si un planning est déjà enregistré, vous pouvez appliquer temporairement des règles différentes à un utilisateur.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.tna' />.
+
+2. Cliquez sur l’onglet <Cmd sid='ta.schedule' product='2' /> dans la barre latérale gauche.
+
+3. Dans la liste sur le côté gauche de l’écran, cliquez sur <IcBw2 title='Expand' /> pour le planning.
+
+4. Les utilisateurs affectés au planning s’affichent. Lorsque vous sélectionnez l’utilisateur auquel appliquer le planning temporaire, un calendrier s’affiche.
+
+   <Image src='/img/biostarx-tna-schedule-template-add-temp-user.png' />
+
+5. Dans le calendrier, cliquez sur la date à laquelle ajouter le planning temporaire.
+
+   <Image src='/img/biostarx-tna-schedule-template-add-temp-schedule.png' />
+
+6. Cliquez sur <Cmd sid='schedule.addTemporarySchedule' product='2' /> dans le menu contextuel.
+
+7. Lorsque la fenêtre des paramètres de <Cmd sid='schedule.addTemporarySchedule' product='2' /> s’affiche, définissez chaque option.
+
+   <Image src='/img/biostarx-tna-schedule-template-add-temp-schedule-setting.png' />
+
+   Pour appliquer le même planning à d’autres utilisateurs, cliquez sur <IcSearch /> et sélectionnez les utilisateurs.
+
+8. Pour appliquer les règles que vous avez définies, cliquez sur <Cmd sid='button.apply' product='2' />.
+
+:::info
+
+Pour supprimer un planning temporaire appliqué à un utilisateur, cliquez sur le planning temporaire dans le calendrier. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='button.yes' product='2' />.
+
+:::
+
+## Ajouter et supprimer des congés
+
+Ajoutez un planning de congés pour un utilisateur.
+
+1. Sur la page <Cmd sid='shell.header.launcher' />, cliquez sur <Cmd sid='shell.header.tna' />.
+
+2. Cliquez sur l’onglet <Cmd sid='ta.schedule' product='2' /> dans la barre latérale gauche.
+
+3. Dans la liste sur le côté gauche de l’écran, cliquez sur <IcBw2 title='Expand' /> pour le planning.
+
+4. Les utilisateurs affectés au planning s’affichent. Lorsque vous sélectionnez l’utilisateur auquel appliquer le planning de congés, un calendrier s’affiche.
+
+   <Image src='/img/biostarx-tna-schedule-template-add-temp-user.png' />
+
+5. Dans le calendrier, cliquez sur la date à laquelle ajouter le planning de congés.
+
+   <Image src='/img/biostarx-tna-schedule-template-add-temp-schedule.png' />
+
+6. Cliquez sur <Cmd sid='schedule.addLeave' product='2' /> dans le menu contextuel.
+
+7. Lorsque la fenêtre des paramètres de <Cmd sid='leave.editLeave' product='2' /> s’affiche, définissez chaque option.
+
+   <Image src='/img/biostarx-tna-schedule-template-add-leave-setting.png' />
+
+   Pour appliquer le même planning de congés à d’autres utilisateurs, cliquez sur <IcSearch /> et sélectionnez les utilisateurs.
+
+8. Pour appliquer le planning de congés que vous avez défini, cliquez sur <Cmd sid='button.apply' product='2' />.
+
+:::info
+
+* Si le code de temps dont vous avez besoin pour les congés n’existe pas, vous pouvez en ajouter un. Pour plus d’informations sur l’ajout de codes de temps, consultez <DocLink docId='platform/biostar_x/tna-rule-shift-paycode' />.
+
+* Pour supprimer un planning de congés appliqué à un utilisateur, cliquez sur <IcTrash2 /> du planning de congés dans le calendrier. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='button.yes' product='2' />.
+
+  <Image src='/img/biostarx-tna-schedule-remove-leave-item.png' alone />
+
+:::

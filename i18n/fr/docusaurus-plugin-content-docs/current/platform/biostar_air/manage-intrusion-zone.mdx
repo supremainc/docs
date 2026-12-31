@@ -1,0 +1,451 @@
+---
+id: manage-intrusion-zone
+title: Gérer les zones d’intrusion
+description: Découvrez comment configurer des zones d’intrusion dans BioStar Air à l’aide d’une centrale d’alarme connectée au CS-20, et comment définir les autorisations et les méthodes d’armement/désarmement.
+---
+
+Avec une **zone d’intrusion**, vous pouvez armer ou désarmer une centrale d’alarme externe dans BioStar Air et vérifier si chaque demande a abouti à partir des signaux d’état envoyés par la centrale. Les utilisateurs peuvent armer ou désarmer avec les dispositifs et les cartes RFID qu’ils utilisent déjà pour le contrôle d’accès, sans devoir apprendre à utiliser un clavier d’alarme distinct ni installer un dispositif d’alarme séparé à côté du dispositif d’accès.
+
+Dans une zone d’intrusion, vous définissez les éléments suivants au même endroit.
+
+* **Portes protégées** pour bloquer l’accès lorsque la zone est armée
+
+* **Utilisateurs** (niveaux d’accès) autorisés à armer ou désarmer
+
+* **Dispositifs** et **méthodes d’entrée** à utiliser pour l’armement et le désarmement
+
+* **Relais et entrées du CS-20** connectés à la centrale d’alarme
+
+## Avant de commencer {/* #beforeStart */}
+
+Avant d’ajouter une zone d’intrusion, vérifiez les éléments suivants.
+
+* **Centrale d’alarme** : La centrale doit disposer d’une entrée permettant d’armer et de désarmer via une impulsion de relais à contact sec. Elle doit également disposer d’une sortie relais indiquant si la zone est armée.
+
+* **CoreStation 20 (CS-20)** : Connectez la centrale d’alarme au relais d’alarme du CS-20 et à l’**entrée supervisée**. Le CS-20 continue de fonctionner comme contrôleur de porte lorsqu’il est connecté à la centrale d’alarme.
+
+* **Câblage** : Terminez d’abord le câblage entre la centrale d’alarme et le CS-20. Pour le mode de contrôle et le câblage adaptés à votre centrale d’alarme, consultez <DocLink docId='platform/biostar_air/wiring-alarm-panel-to-cs20' />.
+
+* **Portes protégées** : Enregistrez d’abord les portes à attribuer à la zone d’intrusion. Les portes suivantes n’apparaissent pas dans la liste Portes protégées.
+
+  * Portes déjà attribuées à une autre zone d’intrusion
+
+  * Portes sans dispositif d’entrée ni dispositif de sortie
+
+  * Portes avec un ou plusieurs dispositifs hors ligne
+
+  * Portes dont le modèle d’appareil n’est pas pris en charge ou dont le micrologiciel est antérieur à la version v2.14
+
+* **Autorisations d’armement/désarmement** : Créez à l’avance des niveaux d’accès pour les utilisateurs qui arment ou désarment.
+
+:::info
+
+* Pour plus d’informations sur l’enregistrement de CoreStation 20 dans BioStar Air, consultez <DocLink docId='platform/biostar_air/register-panels' />.
+
+* Pour plus d’informations sur la connexion du relais d’alarme du CoreStation 20 et de l’**entrée supervisée**, consultez le [Guide d’installation de CoreStation 20](/device/corestation_20/installation).
+
+* Pour plus d’informations sur la gestion des niveaux d’accès, consultez <DocLink docId='platform/biostar_air/manage-access-level' />.
+
+:::
+
+### Appareils pris en charge {/* #supportedReaders */}
+
+Cette fonctionnalité est disponible sur les appareils suivants compatibles avec BioStar Air. Cependant, les méthodes disponibles varient selon le modèle de l’appareil.
+
+<div className='table-fixed'>
+
+| Equipement | Cartes | PIN | Boutons à l’écran |
+| --- | :-: | :-: | :-: |
+| XPass 2 | ✔️ | Pris en charge uniquement sur le modèle XP2-GKDPB | ❌ |
+| XPass D2 | ✔️ | Pris en charge uniquement sur le modèle XPD2-GKDB | ❌ |
+| X-Station 2 | ✔️ | ❌ | ✔️ |
+| BioEntry W3 | ✔️ | ❌ | ❌ |
+| BioStation 3 | ✔️ | ❌ | ✔️ |
+
+</div>
+
+## Afficher la liste des zones d’intrusion {/* #intrusionZoneList */}
+
+Cliquez sur <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_intrusion_alarm_menu' product='air' /> dans la barre latérale gauche.
+
+<Image src='/img/air/bsair-zone-intrusion-list.png' />
+
+La liste affiche les zones d’intrusion configurées pour le site et l’état actuel de chaque zone.
+
+* <Cmd sid='zone_name' product='air' />: Le nom de la zone d’intrusion.
+
+* <Cmd sid='current_state' product='air' />: L’état actuel de la zone d’intrusion signalé par la centrale d’alarme, ainsi que le moment où cet état a commencé. Pour connaître la signification de chaque état, reportez-vous à <DocLink inner='#zoneStatus' />.
+
+* <Cmd sid='protected_doors' product='air' />: Les portes auxquelles l’accès est bloqué lorsque la zone d’intrusion est armée.
+
+* <Cmd sid='associated_cs20' product='air' />: Le CS-20 connecté à la centrale d’alarme.
+
+* <Cmd sid='zone_status_event' product='air' />: L’événement le plus récent dans la zone d’intrusion.
+
+Les fonctionnalités suivantes sont disponibles en haut de la liste.
+
+* <IcAirArm width='24px' height='24px' /> <Cmd sid='arm' product='air' /> / <IcAirDis width='24px' height='24px' /> <Cmd sid='disarm' product='air' />: Arme ou désarme la zone d’intrusion sélectionnée. Pour plus d’informations, reportez-vous à <DocLink inner='#armDisarmFromWeb' />.
+
+* <IcAirZClear width='24px' height='24px' /> <Cmd sid='zone_status_clear_alarm' product='air' />: Efface l’alarme d’une zone d’intrusion en état d’alarme.
+
+* <IcAirSwch width='24px' height='24px' /> <Cmd sid='zone_status_force_switch' product='air' />: Force le changement d’état d’une zone d’intrusion dont l’armement ou le désarmement a échoué.
+
+* <IcAirRevB width='24px' height='24px' /> <Cmd sid='zone_delete_btn' product='air' />: Supprime la zone d’intrusion sélectionnée.
+
+* <IcAirRef width='24px' height='24px' /> <Cmd sid='presence_refresh' product='air' />: Actualise la liste.
+
+## Ajouter une zone d’intrusion {/* #addingIntrusionZone */}
+
+1. Cliquez sur <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_intrusion_alarm_menu' product='air' /> dans la barre latérale gauche.
+
+2. Cliquez sur <Cmd sid='add_intrusion_zone' product='air' /> dans l’angle supérieur droit de l’écran.
+
+3. Lorsque la fenêtre <Cmd sid='add_intrusion_zone' product='air' /> s’affiche, renseignez les champs dans l’ordre suivant.
+
+<Steps>
+<Step>
+
+### <Cmd sid='intrusion_zone_basic_setup' product='air' className='normal' /> {/* #basicSetup */}
+
+Dans la section <Cmd sid='intrusion_zone_basic_setup' product='air' />, saisissez les informations de base de la zone d’intrusion.
+
+<Image src='/img/air/bsair-zone-intrusion-basic.png' />
+
+* <Cmd sid='intrusion_zone_current_state' product='air' /> : L’état actuel reçu du panneau d’alarme. Ce champ est en lecture seule.
+
+* <Cmd sid='zone_name' product='air' /> : Saisissez le nom de la zone d’intrusion. Utilisez un nom permettant d’identifier facilement l’emplacement. Saisissez jusqu’à 32 caractères.
+
+* <Cmd sid='description_column' product='air' /> : Saisissez une description de la zone d’intrusion, jusqu’à 255 caractères. Ce champ est facultatif.
+
+* <Cmd sid='protected_doors' product='air' /> : Sélectionnez les portes ou groupes de portes pour lesquels l’accès doit être bloqué lorsque la zone est armée. Les utilisateurs ne peuvent pas accéder aux portes sélectionnées lorsque la zone est armée.
+
+* <Cmd sid='user_group_with_arm_permission' product='air' /> : Sélectionnez le niveau d’accès dont les utilisateurs peuvent armer ou désarmer la zone. Les utilisateurs de ce niveau d’accès peuvent armer ou désarmer à l’aide de leurs cartes RFID.
+
+* <Cmd sid='intrusion_arm_delay_time' product='air' /> : Saisissez le délai (en secondes) à attendre après une demande d’armement avant que l’armement ne prenne effet.
+
+* <Cmd sid='intrusion_disarm_delay_time' product='air' /> : Saisissez le délai (en secondes) à attendre après une demande de désarmement avant que le désarmement ne prenne effet.
+
+:::info
+
+Vous pouvez définir <Cmd sid='intrusion_arm_delay_time' product='air' /> et <Cmd sid='intrusion_disarm_delay_time' product='air' /> sur une valeur maximale de 60 secondes.
+
+:::
+
+</Step>
+<Step>
+
+### <Cmd sid='alarm_panel_control' product='air' className='normal' /> {/* #alarmPanelControl */}
+
+Dans la section <Cmd sid='alarm_panel_control' product='air' />, spécifiez la CoreStation 20 (CS-20), les relais et les entrées connectés au panneau d’alarme. Ces paramètres doivent correspondre au câblage réel.
+
+<Image src='/img/air/bsair-zone-intrusion-config-alarm-panel.png' />
+
+* <Cmd sid='cs20_controller' product='air' /> : Sélectionnez la CS-20 connectée au panneau d’alarme.
+
+* <Cmd sid='control_mode' product='air' /> : Sélectionnez le mode de commande correspondant à la méthode d’entrée du panneau d’alarme.
+
+  * <Cmd sid='keyswitch_toggle_relay' product='air' /> : Sélectionnez cette option lorsque le panneau d’alarme ne dispose que d’une seule entrée de contact à clé. À chaque impulsion envoyée par le relais, l’état alterne entre armé et désarmé.
+
+  * <Cmd sid='dual_relay_arm_disarm' product='air' /> : Sélectionnez cette option lorsque le panneau d’alarme dispose d’entrées distinctes pour l’armement et le désarmement. Vous ne pouvez sélectionner cette option que si le CS-20 dispose de deux relais d’alarme inutilisés.
+
+* <Cmd sid='relay_configuration' product='air' /> : Assignez les relais en fonction du mode de commande sélectionné.
+
+  * <Cmd sid='toggle_relay' product='air' /> : En mode <Cmd sid='keyswitch_toggle_relay' product='air' />, sélectionnez le relais qui enverra une impulsion au panneau d’alarme.
+
+    <Image src='/img/air/bsair-zone-intrusion-config-alarm-panel-key-switch.png' />
+
+  * <Cmd sid='arm_relay' product='air' /> / <Cmd sid='disarm_relay' product='air' /> : En mode <Cmd sid='dual_relay_arm_disarm' product='air' />, sélectionnez les relais qui enverront respectivement les signaux d’armement et de désarmement.
+
+    <Image src='/img/air/bsair-zone-intrusion-config-alarm-panel-dual-relay.png' />
+
+  * <Cmd sid='pulse_duration' product='air' /> : Saisissez la durée pendant laquelle le relais maintient l’impulsion, de 0,1 à 10 secondes. Consultez le manuel du panneau d’alarme pour connaître la valeur requise. En mode <Cmd sid='dual_relay_arm_disarm' product='air' />, configurez chaque relais séparément.
+
+  * <Cmd sid='confirmation_timeout' product='air' /> : Durée maximale (en secondes) d’attente du signal d’état du panneau d’alarme après l’envoi d’une commande. Si l’état ne change pas dans ce délai, BioStar Air considère la demande comme ayant échoué.
+
+* <Cmd sid='alarm_status_input' product='air' /> : Sélectionnez l’**entrée supervisée** du CS-20 connectée à la sortie du relais d’état du panneau d’alarme.
+
+* <Cmd sid='input_state_mapping' product='air' /> : Sélectionnez si le relais d’état se ferme ou s’ouvre lorsque le panneau d’alarme est armé.
+
+  * <Cmd sid='closed_means_armed_no' product='air' /> : Si le relais d’état se ferme, BioStar Air considère le panneau d’alarme comme armé.
+
+  * <Cmd sid='open_means_armed_nc' product='air' /> : Si le relais d’état s’ouvre, BioStar Air considère le panneau d’alarme comme armé.
+
+:::info
+
+Après l’envoi d’une commande via un relais, BioStar Air vérifie l’état réel du panneau d’alarme au moyen de l’**entrée supervisée**. Comme l’impulsion du relais n’est qu’une commande, l’état de la zone d’intrusion ne change que lorsque l’**entrée supervisée** confirme le changement d’état.
+
+:::
+
+</Step>
+<Step>
+
+### <Cmd sid='intrusion_zone_arm_method' product='air' className='normal' /> {/* #armDisarmMethod */}
+
+Dans la section <Cmd sid='intrusion_zone_arm_method' product='air' />, spécifiez les cartes et les appareils à utiliser pour armer et désarmer.
+
+<Image src='/img/air/bsair-zone-intrusion-alrm-disarm.png' />
+
+#### <Cmd sid='card' product='air' className='normal' />
+
+Enrôlez une carte dédiée à utiliser lorsque vous commencez à armer et désarmer. Vous devez enrôler cette carte, sauf si vous utilisez uniquement les boutons à l’écran de BioStation 3 ou X-Station 2.
+
+1. Cliquez sur <Cmd sid='add_btn' product='air' /> à droite de <Cmd sid='card' product='air' />.
+
+2. Sélectionnez le type de carte (<Cmd sid='rf_card_type_csn' product='air' /> ou <Cmd sid='rf_card_type_wiegand' product='air' />).
+
+   <Image src='/img/air/bsair-zone-intrusion-alrm-disarm-add-card.png' className='none' width='70%' />
+
+3. Dans <Cmd sid='newest_rf_card_text_device' product='air' />, sélectionnez l’appareil avec lequel lire la carte.
+
+4. Présentez la carte à l’appareil sélectionné et, dans <Cmd sid='wiegand_card_id' product='air' />, cliquez sur <Cmd sid='user_newest_button_read' product='air' />.
+
+5. Vérifiez les informations de la carte lue.
+
+6. Dans <Cmd sid='rf_card_name' product='air' />, saisissez le nom de la carte.
+
+7. Pour enregistrer les informations de la carte que vous avez saisies, cliquez sur <Cmd sid='save_btn' product='air' />.
+
+:::note
+
+**Pour armer ou désarmer avec un code PIN**
+
+Sur les appareils XP2-GKDPB ou XPD2-GKDB, vous pouvez utiliser un code PIN à la place d’une carte.
+
+1. Enregistrez le code PIN pour l’utiliser comme numéro de carte <Cmd sid='rf_card_type_csn' product='air' />.
+
+2. Dans les paramètres de l’appareil, activez l’option <Cmd sid='keypad_use_rf_card_number' product='air' />.
+
+L’utilisateur saisit le code PIN sur l’appareil, appuie sur la touche **#**, puis s’authentifie avec sa carte RFID.
+
+Pour plus d’informations sur les paramètres de l’appareil, voir <DocLink docId='platform/biostar_air/device-info-settings#xpass2' /> (XPass 2).
+
+:::
+
+#### <Cmd sid='arm_disarm_devices' product='air' className='normal' />
+
+Spécifiez les appareils à utiliser pour l’armement et le désarmement.
+
+1. Cliquez sur <Cmd sid='add_btn' product='air' /> à droite de <Cmd sid='arm_disarm_devices' product='air' />.
+
+2. Lorsque la fenêtre <Cmd sid='add_device' product='air' /> s’affiche, définissez les champs suivants.
+
+   <Image src='/img/air/bsair-zone-intrusion-alrm-disarm-add-device.png' width='50%' />
+
+   * <Cmd sid='device_column' product='air' />: Sélectionnez l’appareil à utiliser pour l’armement et le désarmement. Seuls les appareils installés sur les portes protégées sont disponibles.
+
+   * <Cmd sid='arm_type' product='air' />: Sélectionnez les actions disponibles sur l’appareil sélectionné.
+
+     * <Cmd sid='arm' product='air' /> : L’appareil peut uniquement armer la zone.
+
+     * <Cmd sid='disarm' product='air' /> : L’appareil peut uniquement désarmer la zone.
+
+     * <Cmd sid='arm_and_disarm' product='air' /> : L’appareil peut à la fois armer et désarmer la zone.
+
+   * <Cmd sid='input_type' product='air' />: Sélectionnez la méthode permettant de lancer l’armement et le désarmement.
+
+     * <Cmd sid='card' product='air' /> : Armer ou désarmer en lisant une carte.
+
+     * <Cmd sid='key' product='air' /> : Armer ou désarmer en appuyant sur une touche de l’appareil.
+
+     * <Cmd sid='card_or_key' product='air' />: Armer ou désarmer à l’aide d’une carte ou d’une clé.
+
+3. Cliquez sur <Cmd sid='save_btn' product='air' />.
+
+:::info
+
+Utilisez l’option <Cmd sid='key' product='air' /> lorsque vous appuyez sur le bouton à l’écran (BioStation 3, X-Station 2) ou saisissez un numéro de carte sur un clavier (XP2-GKDPB, XPD2-GKDB).
+
+:::
+
+</Step>
+<Step>
+
+### Enregistrer une zone d’intrusion {/* #saveIntrusionZone */}
+
+Après avoir terminé tous les réglages, cliquez sur <Cmd sid='save_btn' product='air' />.
+
+:::caution
+
+* Lorsque vous enregistrez la zone d’intrusion, BioStar Air envoie les réglages aux appareils des portes protégées. Vous ne pouvez pas modifier la zone d’intrusion pendant la synchronisation de l’appareil.
+
+* Vous ne pouvez pas enregistrer une zone d’intrusion portant un nom en double, ni si la porte sélectionnée est attribuée à une autre zone d’intrusion.
+
+:::
+
+</Step>
+</Steps>
+
+## Armer et désarmer {/* #armDisarm */}
+
+### Armer et désarmer depuis un appareil {/* #armDisarmFromReader */}
+
+Les utilisateurs peuvent armer ou désarmer à l’aide des méthodes suivantes sur les appareils spécifiés dans <Cmd sid='arm_disarm_devices' product='air' />. Pour toutes les méthodes, les utilisateurs doivent s’authentifier avec leur carte RFID à la fin.
+
+| Méthode | Mode d’utilisation | Appareils pris en charge |
+| --- | --- | --- |
+| Cartes | Présentez la carte d’armement/désarmement sur l’appareil, puis authentifiez-vous avec votre carte RFID. | XPass 2, XPass D2, X-Station 2, BioEntry W3, BioStation 3 |
+| PIN | Saisissez le code PIN, appuyez sur la touche **#**, puis authentifiez-vous avec votre carte RFID. | XP2-GKDPB, XPD2-GKDB |
+| Boutons à l’écran | À l’écran, appuyez sur **Arm** ou **Disarm**, puis authentifiez-vous avec votre carte RFID. | X-Station 2, BioStation 3 |
+
+:::info
+
+Pour savoir comment les utilisateurs arment ou désarment depuis un appareil, consultez <DocLink docId='platform/biostar_air/arm-disarm-alarm-with-reader' />.
+
+:::
+
+### Armer et désarmer dans le BioStar Air Admin Portal {/* #armDisarmFromWeb */}
+
+Dans le [BioStar Air Admin Portal](https://admin.biostarair.com), les administrateurs peuvent armer ou désarmer directement une zone d’intrusion.
+
+1. Cliquez sur <Cmd sid='zone_management_menu' product='air' /> → <Cmd sid='zone_intrusion_alarm_menu' product='air' /> dans la barre latérale gauche.
+
+2. Dans la liste, cochez la case de la zone d’intrusion à armer ou à désarmer. Vous pouvez sélectionner une ou plusieurs zones d’intrusion.
+
+3. Cliquez sur <Cmd sid='arm' product='air' /> ou <Cmd sid='disarm' product='air' /> en haut de la liste.
+
+   <Image src='/img/air/bsair-zone-intrusion-list-alrm-disarm.png' />
+
+4. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='btn_yes' product='air' />.
+
+5. Dans la liste, vérifiez que l’état dans la colonne <Cmd sid='current_state' product='air' /> passe à <Cmd sid='zone_status_armed' product='air' /> ou <Cmd sid='zone_status_disarmed' product='air' />.
+
+### Armer et désarmer depuis l’application {/* #armDisarmFromApp */}
+
+Un administrateur peut sélectionner une zone d’intrusion dans l’application BioStar Air pour l’armer ou la désarmer. L’application ne nécessite pas l’authentification par carte RFID et seuls les Site Masters et les Site Administrators peuvent l’utiliser.
+
+<Columns>
+<Column className='width--40'>
+
+<Image src='/img/air/bsair-app-zone-intrusion-arm-disarm.png' className='none' />
+
+</Column>
+<Column className='padding--l40'>
+
+1. Connectez-vous à l’application BioStar Air.
+
+2. Appuyez sur <Cmd sid='site_setting_tab_management' product='air' /> en bas de l’écran.
+
+3. Appuyez sur la carte <Cmd sid='zone_intrusion_alarm_menu' product='air' />.
+
+4. Dans la liste des zones d’intrusion, appuyez de façon prolongée sur la zone à armer ou à désarmer.
+
+5. Appuyez sur <Cmd sid='arm' product='air' /> ou <Cmd sid='disarm' product='air' />.
+
+</Column>
+</Columns>
+
+## États des zones d’intrusion {/* #zoneStatus */}
+
+L’état de la zone d’intrusion change en fonction du signal d’état de la centrale d’alarme et de la réponse de l’appareil.
+
+<Image src='/img/air/bsair-zone-intrusion-list-alarm-status.png' />
+
+| État | Signification | Condition de déclenchement | État suivant |
+| --- | --- | --- | --- |
+| <Cmd sid='zone_status_disarmed' product='air' /> | État normal, désarmé | Le désarmement réussit / La zone d’intrusion est créée pour la première fois | L’armement réussit → <Cmd sid='zone_status_armed' product='air' /> |
+| <Cmd sid='zone_status_armed' product='air' /> | État normal, armé | L’armement réussit | Alarme déclenchée → <Cmd sid='zone_status_alarm' product='air' /> |
+| <Cmd sid='zone_status_alarm' product='air' /> | Alarme déclenchée en mode armé | Une alarme se déclenche alors que le système est armé (par exemple, une porte s’ouvre) | Effacez l’alarme dans l’Admin Portal → <Cmd sid='zone_status_armed' product='air' /><br />Le désarmement réussit → <Cmd sid='zone_status_disarmed' product='air' /> |
+| <Cmd sid='zone_status_arm_error' product='air' /> | État d’échec d’armement | Le panneau d’alarme ou l’appareil ne répond pas<br />Une synchronisation du micrologiciel ou des utilisateurs est en cours | **Recovery** → <Cmd sid='zone_status_armed' product='air' /><br />Le désarmement réussit → <Cmd sid='zone_status_disarmed' product='air' /> |
+| <Cmd sid='zone_status_disarm_error' product='air' /> | État d’échec de désarmement | Le panneau d’alarme ou l’appareil ne répond pas<br />Une synchronisation du micrologiciel ou des utilisateurs est en cours | **Recovery** → <Cmd sid='zone_status_disarmed' product='air' /><br />L’armement réussit → <Cmd sid='zone_status_armed' product='air' /> |
+| <Cmd sid='zone_status_alarm_activating_error' product='air' /> | Échec de l’activation de l’alarme sur certains appareils | Certains appareils sont hors ligne ; la commande d’alarme ne peut donc pas être transmise | **Recovery** → <Cmd sid='zone_status_alarm' product='air' /> |
+| <Cmd sid='zone_status_alarm_clearing_error' product='air' /> | Échec de l’effacement de l’alarme sur certains appareils | Certains appareils sont hors ligne ; la commande d’effacement de l’alarme ne peut donc pas être transmise | **Recovery** → État cible précédent (<Cmd sid='zone_status_armed' product='air' /> ou <Cmd sid='zone_status_disarmed' product='air' />) |
+
+:::info
+
+* En état d’erreur, lorsqu’un appareil revient en ligne ou que la tâche se termine, la zone d’intrusion passe au dernier état cible demandé (<Cmd sid='zone_status_armed' product='air' /> ou <Cmd sid='zone_status_disarmed' product='air' />).
+
+* **Recovered** signifie que l’appareil est de nouveau en ligne ou que la tâche est terminée.
+
+:::
+
+### Indicateur d’appareil armé {/* #deviceIndicator */}
+
+import CheckStatus from './_bsair-zone-intrusion-armed-status.mdx';
+
+<CheckStatus />
+
+## Effacer l’alarme et forcer le basculement {/* #clearAlarmForceSwitch */}
+
+### Effacer l’alarme {/* #clearAlarm */}
+
+Pour effacer une alarme lorsque la zone d’intrusion est à l’état <Cmd sid='zone_status_alarm' product='air' />, suivez ces étapes. Lorsque vous effacez l’alarme, la zone d’intrusion passe à l’état <Cmd sid='zone_status_armed' product='air' />.
+
+1. Dans la liste, cochez la case de la zone d’intrusion à effacer.
+
+2. Cliquez sur <IcAirZClear /> <Cmd sid='zone_status_clear_alarm' product='air' /> en haut de la liste.
+
+### Basculement forcé {/* #forceSwitch */}
+
+Si l’armement ou le désarmement échoue, la zone d’intrusion reste dans un état d’erreur. Dans un état d’erreur, vous ne pouvez pas envoyer la demande suivante ni modifier la zone d’intrusion ; réessayez ou utilisez <Cmd sid='zone_status_force_switch' product='air' /> pour effacer cet état.
+
+1. Dans la liste, cochez la case de la zone d’intrusion à basculer.
+
+2. Cliquez sur <IcAirSwch /> <Cmd sid='zone_status_force_switch' product='air' /> en haut de la liste.
+
+3. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='btn_yes' product='air' />.
+
+:::caution
+
+Un basculement forcé peut laisser la zone d’intrusion, la centrale d’alarme et les périphériques de porte protégée dans des états différents. Avant d’effectuer un basculement forcé, vérifiez l’état actuel de la centrale d’alarme et des périphériques.
+
+:::
+
+## Modifier une zone d’intrusion {/* #editIntrusionZone */}
+
+1. Cliquez sur la zone d’intrusion à modifier dans la liste.
+
+2. Lorsque la fenêtre <Cmd sid='edit_intrusion_zone' product='air' /> s’affiche, modifiez les champs requis. Pour la description de chaque champ, voir <DocLink inner='#addingIntrusionZone' />.
+
+   <Image src='/img/air/bsair-zone-intrusion-edit.png' />
+
+3. Cliquez sur <Cmd sid='save_btn' product='air' />.
+
+:::info
+
+Vous ne pouvez pas modifier une zone d’intrusion dans les états suivants.
+
+* <Cmd sid='zone_status_armed' product='air' /> : Désarmez d’abord la zone d’intrusion.
+
+* Traitement d’une demande d’armement ou de désarmement : Attendez que la demande se termine.
+
+* Échec de l’armement ou du désarmement : Réessayez ou effacez l’état avec <DocLink inner='#forceSwitch' />.
+
+* <Cmd sid='zone_status_alarm' product='air' /> ou échec de l’activation ou de l’effacement de l’alarme : Effacez d’abord l’alarme.
+
+:::
+
+## Supprimer une zone d’intrusion {/* #deleteIntrusionZone */}
+
+1. Dans la liste, cochez la case de la zone d’intrusion à supprimer. Vous pouvez sélectionner une ou plusieurs zones d’intrusion.
+
+2. Cliquez sur <IcAirRevB /> <Cmd sid='zone_delete_btn' product='air' /> en haut de la liste.
+
+3. Lorsque le message de confirmation s’affiche, cliquez sur <Cmd sid='zone_delete_btn' product='air' />.
+
+:::info
+
+* La suppression est irréversible. Les portes et les appareils affectés à une zone d’intrusion ne sont pas supprimés du site.
+
+* Vous ne pouvez pas supprimer une zone d’intrusion à l’état <Cmd sid='zone_status_armed' product='air' /> ou <Cmd sid='zone_status_alarm' product='air' />. Réessayez lorsque la zone d’intrusion est à l’état <Cmd sid='zone_status_disarmed' product='air' />.
+
+* Les zones d’intrusion qui incluent un appareil injoignable sont ignorées et ne sont pas supprimées.
+
+:::
+
+## Limitations {/* #limitations */}
+
+* Vous pouvez connecter la centrale d’alarme uniquement via CoreStation 20 (CS-20). BioStar Air envoie des commandes via le relais d’alarme CS-20 et lit l’état de la centrale d’alarme via **Supervised Input**.
+
+* La centrale d’alarme doit pouvoir être armée et désarmée via une impulsion de relais à contact sec, et doit disposer d’une sortie relais qui signale son état.
+
+* Pour modifier une zone d’intrusion armée, désarmez-la d’abord.
+
+* Si l’armement ou le désarmement échoue, réessayez ou effacez l’état avec <Cmd sid='zone_status_force_switch' product='air' /> avant d’envoyer la requête suivante.
+
+* Vous ne pouvez pas armer si l’état de la centrale d’alarme est inconnu ou si le micrologiciel de l’appareil n’est pas pris en charge.
+
+* Lors de l’armement, si certains appareils sur la porte protégée sont hors ligne, ces appareils ne sont pas protégés tant qu’ils ne se reconnectent pas au réseau. Les appareils en ligne sont protégés immédiatement.
+
+* La saisie du numéro de carte d’armement/désarmement sur un clavier est disponible uniquement sur les modèles de clavier (XP2-GKDPB, XPD2-GKDB).
+
+* Lorsqu’elle est armée, l’accès est refusé aux portes protégées et est enregistré sous <Cmd sid='event_alarm_option_access_denied' product='air' /> dans le journal des événements.

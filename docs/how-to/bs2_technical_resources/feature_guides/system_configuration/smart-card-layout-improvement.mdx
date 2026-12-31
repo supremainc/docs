@@ -1,0 +1,37 @@
+# 스마트 카드 레이아웃 설정 개선
+
+* **영향받는 버전**: BioStar 2.9.4 이상
+
+BioStar 2 버전 2.9.4에서 <Cmd sid='common.customSmartCard' product='2' /> 레이아웃 기능이 새로 추가되면서 <Cmd sid='common.smartCard' product='2' /> 레이아웃 전반에도 몇 가지 변경 및 개선 사항이 적용되었습니다.
+
+BioStar 2 버전 2.9.3 이하의 스마트 카드 레이아웃 설정에서는 스마트 카드 레이아웃의 필수 필드를 따로 표시하지 않았습니다.
+
+BioStar 2 버전 2.9.4에서는 스마트 카드 설정 레이아웃에 필수 필드 값이 표시됩니다.
+
+**\[이전\] BioStar 2 버전 2.9.3 이하**
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_1.png' width='1000' alone />
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_2.png' width='1000' alone />
+
+**\[현재\] BioStar 2 버전 2.9.4**
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_3.png' width='1000' alone />
+
+위 이미지처럼 MIFARE 및 iCLASS 카드 유형의 스마트 카드 레이아웃에서는 필수 필드 앞에 빨간색 표시가 나타나며, 필수 필드는 스마트 카드 이름, 시작 블록 인덱스, 템플릿 수, 템플릿 크기입니다.
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_4.png' width='1000' alone />
+
+DESFire Advanced 카드를 활성화하면 파일 읽기 접속 키, 파일 읽기 접속 키 인덱스, 앱 ID, 파일 ID, 암호화 유형, 템플릿 수, 템플릿 크기가 필수 필드입니다.
+
+:::info
+
+파일 읽기 접속 키 인덱스 값과 파일 쓰기 접속 키 인덱스가 같으면 파일 쓰기 접속 키 데이터 필드가 회색으로 비활성화되고 <Cmd sid='validate.sameAsFileReadIndex' product='2' /> 메시지가 표시됩니다.
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_5.png' width='1000' alone />
+
+:::
+
+<Image src='/img/how-to/improved_smart_card_layout_settings_6.png' width='1000' alone />
+
+iCLASS Seos 스마트 카드 레이아웃에서는 ADF 주소 값, 템플릿 수, 템플릿 크기가 필수 값입니다.

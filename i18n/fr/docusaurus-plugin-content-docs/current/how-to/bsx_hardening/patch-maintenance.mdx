@@ -1,0 +1,69 @@
+---
+id: patch-maintenance
+title: Correctifs et maintenance
+description: Explique comment maintenir la posture de sécurité du serveur BioStar X grâce à l’application régulière de correctifs, aux analyses de vulnérabilités et à la gestion des actifs.
+---
+
+Après le durcissement d’un serveur, vous devez maintenir cette posture. De nouvelles vulnérabilités sont découvertes en continu, et les systèmes non corrigés sont de plus en plus exposés au risque au fil du temps. Ce document explique comment maintenir la configuration de référence de sécurité du serveur BioStar X grâce à l’application régulière de correctifs, aux analyses de vulnérabilités et à la gestion des actifs.
+
+## Sauvegarder et restaurer la configuration de sécurité
+
+```powershell title='PowerShell'
+# Export Group Policy settings
+secedit /export /cfg C:\backup\secpol.cfg
+
+# Backup Windows Firewall rules
+netsh advfirewall export "C:\backup\firewall.wfw"
+```
+
+## Établir une politique de gestion des correctifs
+
+* Définissez une politique formelle d’application des correctifs couvrant le système d’exploitation, les moteurs de base de données, le logiciel BioStar X et les dépendances tierces.
+
+* Précisez des délais (p. ex., correctifs du système d’exploitation sous 2 semaines, correctifs applicatifs sous 1 mois).
+
+* Incluez des procédures de retour arrière et de récupération si un correctif provoque une instabilité.
+
+:::caution
+
+Avant d’appliquer des correctifs aux dépendances tierces fournies avec BioStar X, confirmez auprès de <Support /> que la mise à jour est prise en charge. Testez d’abord dans un environnement de préproduction ou sur une VM.
+
+:::
+
+## Maintenir les mises à jour du logiciel BioStar X
+
+* Maintenez BioStar X à la dernière version prise en charge disponible.
+
+* Abonnez-vous aux notes de version et aux avis sur [https://www.supremainc.com/en/support/main.asp](https://www.supremainc.com/en/support/main.asp).
+
+* Testez les nouvelles versions dans un environnement de préproduction avant leur déploiement en production.
+
+## Maintenir les moteurs de base de données à jour
+
+* Appliquez les mises à jour de MariaDB 11.4 ou de Microsoft SQL Server conformément aux avis de sécurité de Suprema.
+
+* Évitez d’exécuter des versions non prises en charge.
+
+## Gérer les dépendances et les composants d’exécution
+
+* Appliquez les correctifs aux composants de support, tels que les Visual C++ Redistributables et les runtimes Java.
+
+* Maintenez le logiciel de proxy inverse/WAF (le cas échéant).
+
+* Mettez à jour chaque trimestre ou chaque fois que des avis sont publiés.
+
+## Effectuer des analyses régulières des vulnérabilités
+
+* Exécutez des analyses de vulnérabilités sur les hôtes BioStar X chaque trimestre (ou tous les mois dans les environnements hautement sécurisés).
+
+* Outils : Nessus, OpenVAS, Qualys ou Microsoft Defender for Endpoint.
+
+* Planifiez les analyses après les cycles de correctifs et suivez la remédiation dans les systèmes de gestion de tickets.
+
+## Maintenir l’inventaire des actifs et des correctifs
+
+* Tenez un inventaire de tous les serveurs BioStar X : versions du système d’exploitation, versions de la base de données et niveaux de correctifs.
+
+* Utilisez des outils automatisés (p. ex. SCCM, Intune, Ansible) lorsque cela est possible.
+
+* Examinez l’inventaire chaque trimestre.

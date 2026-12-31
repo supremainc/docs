@@ -1,0 +1,57 @@
+# Cómo configurar el teclado D2
+
+XPass D2 Keypad es un nuevo dispositivo introducido con BioStar 2.6.2.
+
+Es un lector simulado para leer tarjetas o PIN, lo que significa que no realiza la comparación de datos por sí mismo.
+
+El dispositivo se puede utilizar como dispositivo esclavo o como lector Wiegand para enviar salida Wiegand.
+
+El dispositivo envía señales Wiegand con el formato predeterminado de 26bit, y la configuración Wiegand se realizará con una herramienta independiente.
+
+* Enlace a la información sobre la herramienta: [Cómo usar la aplicación Suprema Device Manager](device-manager-app)
+
+## Agregar como dispositivo esclavo
+
+Necesitará un dispositivo maestro para agregar el dispositivo esclavo D2 Keypad.
+
+Consulte el artículo a continuación para saber cómo buscar un dispositivo esclavo.
+
+[Modo RS485 (Maestro, Predeterminado, Esclavo)](rs485-mode)
+
+<Image src='/img/how-to/d2keypad_slave.jpg' width='200' alone />
+
+Si habilita la opción <Cmd>Input card ID from keypad</Cmd>, el usuario puede autenticarse ingresando el número de tarjeta en el D2 Keypad.
+
+<Image src='/img/how-to/d2keypad_option1.jpg' width='900' alone />
+
+:::note
+
+**Rangos posibles de entrada del teclado**
+
+El rango de números que puede recibir el teclado es de 8 bytes (0 a 18,446,744,073,709,551,615).
+
+:::
+
+## Uso del dispositivo como lector Wiegand
+
+Si ya ha usado el dispositivo como dispositivo esclavo, debe restablecerlo para usarlo como lector Wiegand (enviando salida Wiegand).
+
+1. Elimine el dispositivo del cliente de BioStar 2 como dispositivo esclavo.
+
+   <Image src='/img/how-to/d2keypad_delete.png' width='300' alone />
+
+2. Desmonte el soporte metálico del dispositivo.
+
+3. Presione el botón de reinicio.
+
+   <Image src='/img/how-to/d2keypad_reset.jpg' className='none' width='450' alone />
+
+4. Use el dispositivo como lector Wiegand agregándolo como **Wiegand Device** en un dispositivo maestro.
+
+   <Image src='/img/how-to/2x_sc_xpass_d2_04.png' width='300' alone />
+
+:::info
+
+No puede usar el dispositivo como dispositivo esclavo y emitir salida Wiegand al mismo tiempo.
+
+:::

@@ -158,23 +158,23 @@ Si entre los administradores del dispositivo se incluye un usuario que ya fue el
 
 ## Gestión de asistencia {/* #attendance-management */}
 
-En el grupo <Cmd sid='device.info.tna' product='2' />, cambie los nombres de los eventos de asistencia del dispositivo o configure el modo de asistencia.
+En el grupo <Cmd sid='device.info.tna' product='2' />, cambie los nombres de los eventos de T&A del dispositivo o configure el modo de T&A.
 
 <Image src='/img/biostarx-setting-device-edit-advanced-tna.png' />
 
-* <Cmd sid='device.info.tnaMode' product='2' />: Configure cómo se registran los eventos de asistencia.
+* <Cmd sid='device.info.tnaMode' product='2' />: Configure cómo se registran los eventos de T&A.
 
-  * <Cmd sid='device.tna.mode.unused' product='2' />: No se registran eventos de asistencia.
+  * <Cmd sid='device.tna.mode.unused' product='2' />: Los eventos de T&A no se registran.
 
-  * <Cmd sid='device.tna.mode.byUser' product='2' />: El usuario puede seleccionar un evento de asistencia al autenticarse.
+  * <Cmd sid='device.tna.mode.byUser' product='2' />: El usuario puede seleccionar un evento de T&A al autenticarse.
 
-  * <Cmd sid='device.tna.mode.bySchedule' product='2' />: Los eventos de asistencia cambian automáticamente según el horario que configure. Seleccione un horario para aplicar a los eventos de asistencia.
+  * <Cmd sid='device.tna.mode.bySchedule' product='2' />: Los eventos de T&A cambian automáticamente según el horario que configure. Seleccione un horario para aplicarlo a los eventos de T&A.
 
-  * <Cmd sid='device.tna.mode.lastChoice' product='2' />: Los usuarios pueden seguir usando el último evento de asistencia que utilizaron.
+  * <Cmd sid='device.tna.mode.lastChoice' product='2' />: Los usuarios pueden seguir usando el último evento de T&A que utilizaron.
 
-  * <Cmd sid='device.tna.mode.fixed' product='2' />: Solo se puede usar el evento de asistencia seleccionado. Seleccione el evento de asistencia fijo que se usará.
+  * <Cmd sid='device.tna.mode.fixed' product='2' />: Solo se puede usar el evento de T&A seleccionado. Seleccione el evento de T&A fijo que se usará.
 
-* <Cmd sid='device.info.tnaRequired' product='2' />: Configure esta opción para exigir que el usuario registre un evento de asistencia al autenticarse.
+* <Cmd sid='device.info.tnaRequired' product='2' />: Configure esta opción para exigir que el usuario registre un evento de T&A al autenticarse.
 
    :::note
 
@@ -182,11 +182,11 @@ En el grupo <Cmd sid='device.info.tna' product='2' />, cambie los nombres de los
 
    :::
 
-* <Cmd sid='device.info.tnaEvent' product='2' />: Edite los nombres de los eventos de asistencia o agregue horarios que se usen cuando la opción <Cmd sid='device.info.tnaMode' product='2' /> esté configurada en <Cmd sid='device.tna.mode.bySchedule' product='2' />.
+* <Cmd sid='device.info.tnaEvent' product='2' />: Edite los nombres de los eventos de T&A o agregue horarios que se usarán cuando la opción <Cmd sid='device.info.tnaMode' product='2' /> esté configurada en <Cmd sid='device.tna.mode.bySchedule' product='2' />.
 
   * <Cmd sid='device.tna.eventKey' product='2' />: Muestra una lista de claves que puede usar para registrar asistencia.
 
-  * <Cmd sid='device.tna.label' product='2' />: Cambie el nombre del evento de asistencia según <Cmd sid='device.tna.eventKey' product='2' />.
+  * <Cmd sid='device.tna.label' product='2' />: Cambie el nombre del evento de T&A según <Cmd sid='device.tna.eventKey' product='2' />.
 
   * <Cmd sid='device.tna.schedule' product='2' />: Configure el horario para cambios automáticos cuando la opción <Cmd sid='device.info.tnaMode' product='2' /> esté configurada en <Cmd sid='device.tna.mode.bySchedule' product='2' />.
 
@@ -194,11 +194,11 @@ En el grupo <Cmd sid='device.info.tna' product='2' />, cambie los nombres de los
 
 :::info
 
-* Los dispositivos sin pantalla LCD pueden usar el modo <Cmd sid='device.tna.mode.fixed' product='2' /> o <Cmd sid='device.tna.mode.bySchedule' product='2' /> y registrar un evento de asistencia fijo o uno basado en un horario. Los dispositivos compatibles son XPass Q2, XPass 2, XPass D2, BioEntry P2 y BioEntry W2.
+* Los dispositivos sin pantalla LCD pueden usar el modo <Cmd sid='device.tna.mode.fixed' product='2' /> o <Cmd sid='device.tna.mode.bySchedule' product='2' /> y registrar un evento de T&A fijo o uno basado en un horario. Los dispositivos compatibles son XPass Q2, XPass 2, XPass D2, BioEntry P2 y BioEntry W2.
 
 * Para obtener más información sobre cómo configurar un nuevo horario, consulte <DocLink docId='platform/biostar_x/settings-schedule' />.
 
-* Si <Cmd sid='device.info.multiFaceAuth.label' product='2' /> está configurado en <Cmd sid='common.use' product='2' /> en el dispositivo, este dispositivo no se puede usar para la gestión de tiempo y asistencia. Para obtener más información sobre <Cmd sid='device.info.multiFaceAuth.label' product='2' />, consulte <DocLink docId='platform/biostar_x/settings-device-details-auth#faceDetectionSettings' />.
+* Si configura la opción <Cmd sid='device.info.multiFaceAuth.label' product='2' /> en <Cmd sid='common.use' product='2' /> en el dispositivo, el dispositivo no registra eventos de T&A, independientemente de la configuración del modo de T&A. Para obtener más información sobre <Cmd sid='device.info.multiFaceAuth.label' product='2' />, consulte <DocLink docId='platform/biostar_x/settings-device-details-auth#multiFaceAuth' />.
 
 :::
 

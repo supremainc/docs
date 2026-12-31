@@ -1,0 +1,77 @@
+---
+id: settings-system-system-restore
+title: Restaurer le système
+description: Découvrez comment restaurer la base de données, les paramètres, les licences et bien plus encore de BioStar X à un état antérieur à l’aide d’un fichier de sauvegarde du système.
+keywords:
+  - Restauration du système
+  - Sauvegarde
+  - Restauration
+---
+
+Si un problème survient dans **BioStar X** ou si vous devez revenir à un état antérieur, vous pouvez le restaurer à l’aide d’un fichier de sauvegarde du système. La fonction de restauration rétablit la base de données, les paramètres et les informations de licence dans l’état où ils se trouvaient au moment de la sauvegarde.
+
+## Avant de commencer
+
+Avant de démarrer la restauration du système, vérifiez les éléments suivants.
+
+* La restauration ne peut pas se poursuivre si la version de **BioStar X** au moment de la sauvegarde diffère de la version actuelle. Pour vérifier la version de **BioStar X**, cliquez sur <IcInfo /> dans l’angle supérieur droit de l’écran.
+
+  <Image src='/img/biostarx-settings-system-restore-check-ver.png' />
+
+* Pour vérifier la version de **BioStar X** au moment de la sauvegarde, extrayez le fichier de sauvegarde et vérifiez la valeur `biostarVersion` dans le fichier *sysbackup.conf*.
+
+* Si la base de données SQL Server et **BioStar X** sont installés sur des serveurs différents, vous ne pouvez pas utiliser la sauvegarde et la restauration du système de **BioStar X**.
+
+* Si l’adresse IP du serveur cible de restauration est différente de celle du serveur de sauvegarde :
+
+  * **BioStar X v1.0.2 ou ultérieure** : lors d’une restauration, BioStar X détecte l’adresse IP de la cible de restauration et réémet automatiquement le certificat en fonction de la nouvelle adresse IP. Une fois le certificat réémis, les services qui utilisent le certificat se reconnectent automatiquement ; aucune action supplémentaire n’est requise.
+
+  * **BioStar X v1.0.1 ou antérieure** : la restauration peut échouer. Vérifiez l’adresse IP du serveur avant de poursuivre la restauration.
+
+* Même si la clé de chiffrement et le chemin du journal d’images ont changé, la restauration utilise les paramètres de chemin actuels de l’instance **BioStar X** cible. Si aucun chemin personnalisé n’est défini, la restauration utilise le chemin par défaut de l’instance **BioStar X** cible.
+
+* Lorsque vous lancez une restauration, les données actuelles sont automatiquement sauvegardées. Ainsi, même si la restauration échoue, le système peut revenir à l’état antérieur à la restauration.
+
+:::info
+
+Pour plus d’informations sur la création d’une sauvegarde du système, consultez <DocLink docId='platform/biostar_x/settings-system-system-backup' />.
+
+:::
+
+## Restauration du système
+
+1. Sous Windows, lancez <Start/> → **BioStar X** → **BioStar X Restore**.
+
+   > Chemin du programme : *C:\Program Files\BioStar X\biostar-restore.exe*
+
+2. Cliquez sur **Select File**, puis sélectionnez le fichier de sauvegarde à restaurer.
+
+   <Image src='/img/common/setting-system-restore.png' className='none' alone />
+
+3. Pour démarrer la restauration, cliquez sur **Restore**.
+
+4. Le fichier de sauvegarde est validé.
+
+5. Lorsque le message **You can proceed to restore** s’affiche, saisissez le mot de passe de la base de données et cliquez sur **Restore**.
+
+   <Image src='/img/common/setting-system-restore-validate.png' className='none' alone />
+
+6. Vérifiez le message de confirmation, puis cliquez sur **Restore** pour poursuivre la restauration.
+
+   <Image src='/img/common/setting-system-restore-confirm.png'  className='none' alone />
+
+7. Un message s’affiche et indique l’avancement de la restauration. Attendez que la restauration soit terminée.
+
+   <Image src='/img/common/setting-system-restore-continues.png' className='none' alone />
+
+Si le message **Restore has already been completed** s’affiche, la restauration est terminée. Connectez-vous à **BioStar X** et vérifiez les données restaurées.
+
+<Image src='/img/common/setting-system-restore-complete.png' className='none' alone />
+
+:::info
+
+* Si le PC s’éteint de manière inattendue pendant la restauration, exécutez à nouveau **BioStar X Restore** pour réessayer la restauration.
+
+* Si l’adresse IP du serveur de restauration diffère de celle du serveur de sauvegarde et qu’un Multi Communications Server est connecté, vous devez réémettre le certificat. Pour plus d’informations sur la réémission du certificat pour le Multi Communications Server, consultez <DocLink docId='platform/biostar_x/change-ip#communicationServer' />.
+
+:::

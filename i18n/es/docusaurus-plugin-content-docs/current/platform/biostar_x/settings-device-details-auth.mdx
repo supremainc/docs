@@ -267,7 +267,7 @@ En el grupo <Cmd sid='user.credential.face' product='2' /> o <Cmd sid='user.cred
 
 * <Cmd sid='device.info.antiTailgating.label' product='2' />: Si la cámara detecta dos o más rostros al mismo tiempo dentro del rango de captura de la cámara del dispositivo, lo considera tailgating y detiene la autenticación.
 
-* <Cmd sid='device.info.multiFaceAuth.label' product='2' />: Autentica los rostros de varios usuarios en secuencia dentro de la vista de la cámara.
+* <Cmd sid='device.info.multiFaceAuth.label' product='2' />: Autentica los rostros de varios usuarios en secuencia dentro de la vista de la cámara. <Anchor id='multiFaceAuth' />
 
   :::note
 
@@ -275,7 +275,11 @@ En el grupo <Cmd sid='user.credential.face' product='2' /> o <Cmd sid='user.cred
 
   * Cuando esta opción está configurada en <Cmd sid='common.use' product='2' />, el dispositivo usa solo autenticación facial, independientemente de la configuración de <Cmd sid='device.info.authenticationMode' product='2' />.
 
-  * Los dispositivos que usan esta opción no pueden usar las funciones <Cmd sid='device.info.tna' product='2' /> ni <Cmd sid='device.info.serverPrivateMsg' product='2' />.
+  * Cuando esta opción se configura en <Cmd sid='common.use' product='2' />, el dispositivo no puede registrar eventos de T&A. El botón de T&A no aparece en la pantalla de inicio del dispositivo. Puede cambiar <Cmd sid='device.info.tnaMode' product='2' /> en BioStar X o en la pantalla del dispositivo, pero los eventos de autenticación no incluyen eventos de T&A, independientemente del modo que seleccione.
+
+    Los eventos de autenticación y de acceso se registran normalmente, por lo que puede gestionar las horas de entrada y salida activando la opción <Cmd sid='shift.firstInLastOut' product='2' /> en la configuración de turno. Para obtener más información, consulte <DocLink docId='platform/biostar_x/tna-rule-shift-day#fixed' />.
+
+  * Los dispositivos que usan esta opción no pueden usar la función <Cmd sid='device.info.serverPrivateMsg' product='2' />.
 
   :::
 
@@ -287,7 +291,7 @@ En el grupo <Cmd sid='user.credential.face' product='2' /> o <Cmd sid='user.cred
 
 * La opción <Cmd sid='device.authmode.settings.lightBrightness' product='2' /> es compatible con firmware FaceStation F2 versión 1.1.0 o superior.
 
-* Las opciones <Cmd sid='device.info.faceDetectSetting' product='2' /> y <Cmd sid='device.info.faceOperationMode' product='2' /> son compatibles con los modelos BioStation 3 Max, BioStation 3 y FaceStation F2.
+* Las opciones <Cmd sid='device.info.faceDetectSetting' product='2' /> y <Cmd sid='device.info.faceOperationMode' product='2' /> son compatibles con los modelos BioStation 3 Max, BioStation 3, BioEntry W3 y FaceStation F2.
 
 * Las opciones <Cmd sid='device.info.antiTailgating.label' product='2' /> y <Cmd sid='device.info.multiFaceAuth.label' product='2' /> no pueden configurarse ambas en <Cmd sid='common.use' product='2' />. Cuando configura una opción en <Cmd sid='common.use' product='2' />, la otra cambia automáticamente a <Cmd sid='common.notUse' product='2' />.
 
