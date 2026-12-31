@@ -42,12 +42,14 @@ const cmdClueJa = JSON.parse(readFileSync(`${__dirname}/../static/data/remark-cm
 const glossaryKo = JSON.parse(readFileSync(`${__dirname}/../i18n/ko/glossary.json`, 'utf-8'));
 const glossaryEn = JSON.parse(readFileSync(`${__dirname}/../i18n/en/glossary.json`, 'utf-8'));
 const glossaryEs = JSON.parse(readFileSync(`${__dirname}/../i18n/es/glossary.json`, 'utf-8'));
+const glossaryFr = JSON.parse(readFileSync(`${__dirname}/../i18n/fr/glossary.json`, 'utf-8'));
 const glossaryJa = JSON.parse(readFileSync(`${__dirname}/../i18n/ja/glossary.json`, 'utf-8'));
 
 // i18n code.json for spec labels and translations
 const codeKo = JSON.parse(readFileSync(`${__dirname}/../i18n/ko/code.json`, 'utf-8'));
 const codeEn = JSON.parse(readFileSync(`${__dirname}/../i18n/en/code.json`, 'utf-8'));
 const codeEs = JSON.parse(readFileSync(`${__dirname}/../i18n/es/code.json`, 'utf-8'));
+const codeFr = JSON.parse(readFileSync(`${__dirname}/../i18n/fr/code.json`, 'utf-8'));
 const codeJa = JSON.parse(readFileSync(`${__dirname}/../i18n/ja/code.json`, 'utf-8'));
 
 // Treeview SVG icons from static/img/menus
@@ -100,6 +102,7 @@ function buildSpecSectionAst(data, language = 'ko') {
       ko: codeKo,
       en: codeEn,
       es: codeEs,
+      fr: codeFr,
       ja: codeJa
     };
     
@@ -728,6 +731,7 @@ export function rehypeProcessCmdComponent(docPath = '', language = 'ko') {
     ko: glossaryKo,
     en: glossaryEn,
     es: glossaryEs,
+    fr: glossaryFr,
     ja: glossaryJa,
   };
 
@@ -735,6 +739,7 @@ export function rehypeProcessCmdComponent(docPath = '', language = 'ko') {
     ko: codeKo,
     en: codeEn,
     es: codeEs,
+    fr: codeFr,
     ja: codeJa,
   };
 
@@ -1775,7 +1780,8 @@ export function rehypeProcessMdxElements(translations = {}, basePath = '', langu
           const supportText = {
             en: 'Suprema Global Technical Support Team',
             ja: 'Suprema グローバル技術サポートチーム',
-            es: 'Equipo de Soporte Técnico global de Suprema'
+            es: 'Equipo de Soporte Técnico global de Suprema',
+            fr: 'Équipe d’assistance technique mondiale de Suprema'
           };
           replacement = {
             type: 'element',
@@ -2183,6 +2189,7 @@ export function rehypeProcessNextStepComponent(language = 'ko') {
         ko: codeKo,
         en: codeEn,
         es: codeEs,
+        fr: codeFr,
         ja: codeJa
       };
       

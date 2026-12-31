@@ -86,17 +86,23 @@ function getSupremaLogoSVG() {
 
 // 언어 감지 함수
 function detectLanguage(lang, number) {
-    switch (lang) {
+    // 언어 코드 외에 언어 이름(예: "한국어", "Español")도 허용
+    const langNames = { '한국어': 'ko', 'English': 'en', '日本語': 'ja', 'Español': 'es', 'Français': 'fr' };
+
+    switch (langNames[lang] || lang) {
         case "ko":
-            return { isKorean: true, isJapanese: false, isSpanish: false, langCover: '한국어' };
+            return { isKorean: true, isJapanese: false, isSpanish: false, isFrench: false, langCover: '한국어' };
         case "en":
-            return { isKorean: false, isJapanese: false, isSpanish: false, langCover: 'English' };
+            return { isKorean: false, isJapanese: false, isSpanish: false, isFrench: false, langCover: 'English' };
         case "ja":
-            return { isKorean: false, isJapanese: true, isSpanish: false, langCover: '日本語' };
+            return { isKorean: false, isJapanese: true, isSpanish: false, isFrench: false, langCover: '日本語' };
         case "es":
-            return { isKorean: false, isJapanese: false, isSpanish: true, langCover: 'Español' };
+            return { isKorean: false, isJapanese: false, isSpanish: true, isFrench: false, langCover: 'Español' };
+        case "fr":
+            return { isKorean: false, isJapanese: false, isSpanish: false, isFrench: true, langCover: 'Français' };
     }
-    return { isKorean, isJapanese, isSpanish, langCover };
+    console.warn(`⚠️ 지원하지 않는 언어입니다: ${lang}. 한국어로 생성합니다.`);
+    return { isKorean: true, isJapanese: false, isSpanish: false, isFrench: false, langCover: '한국어' };
 }
 
 // 언어별 버전 및 번호 레이블 매핑
@@ -106,20 +112,22 @@ function getLocalizedVersionAndNumber() {
             ko: '버전',
             en: 'Version',
             ja: 'バージョン',
-            es: 'Versión'
+            es: 'Versión',
+            fr: 'Version'
         },
         number: {
             ko: 'KO',
             en: 'EN',
             ja: 'JA',
-            es: 'ES'
+            es: 'ES',
+            fr: 'FR'
         }
     };
 }
 
 // 언어에 따른 버전 및 번호 처리
-function getProcessedVersionAndNumber(version, number, isKorean, isJapanese, isSpanish) {
-    const langCode = isKorean ? 'ko' : isJapanese ? 'ja' : isSpanish ? 'es' : 'en';
+function getProcessedVersionAndNumber(version, number, isKorean, isJapanese, isSpanish, isFrench) {
+    const langCode = isKorean ? 'ko' : isJapanese ? 'ja' : isSpanish ? 'es' : isFrench ? 'fr' : 'en';
     const { version: versionLabel, number: numberLabel } = getLocalizedVersionAndNumber();
     
     const processedVersion = `${versionLabel[langCode]} ${version}`;
@@ -128,31 +136,35 @@ function getProcessedVersionAndNumber(version, number, isKorean, isJapanese, isS
 }
 
 // subtitle 값에 따른 언어별 제목 매핑
-function getLocalizedSubtitle(subtitleCode, isKorean = true, isJapanese = false, isSpanish = false) {
+function getLocalizedSubtitle(subtitleCode, isKorean = true, isJapanese = false, isSpanish = false, isFrench = false) {
     const subtitleMap = {
         'IG': {
             ko: '설치 가이드',
             en: 'INSTALLATION GUIDE',
             ja: '設置ガイド',
-            es: 'Guía de instalación de'
+            es: 'Guía de instalación de',
+            fr: 'Guide d’installation'
         },
         'UG': {
             ko: '사용자 가이드',
             en: 'USER GUIDE',
             ja: 'ユーザーガイド',
-            es: 'Guía de usuario de'
+            es: 'Guía de usuario de',
+            fr: 'Guide de l’utilisateur'
         },
         'AG': {
             ko: '관리자 가이드',
             en: 'Administrator Guide',
             ja: '管理者ガイド',
-            es: 'Guía del administrador de'
+            es: 'Guía del administrador de',
+            fr: 'Guide de l’administrateur'
         },
         'RN': {
             ko: 'Release Notes',
             en: 'Release Notes',
             ja: 'Release Notes',
-            es: 'Release Notes'
+            es: 'Release Notes',
+            fr: 'Release Notes'
         }
     };
 
@@ -162,7 +174,7 @@ function getLocalizedSubtitle(subtitleCode, isKorean = true, isJapanese = false,
         return subtitleCode;
     }
 
-    const langCode = isKorean ? 'ko' : isJapanese ? 'ja' : isSpanish ? 'es' : 'en';
+    const langCode = isKorean ? 'ko' : isJapanese ? 'ja' : isSpanish ? 'es' : isFrench ? 'fr' : 'en';
     return mapping[langCode];
 }
 
@@ -178,13 +190,13 @@ function generateCoverHTML(params) {
     } = params;
 
     // 언어 감지
-    const { isKorean, isJapanese, isSpanish, langCover } = detectLanguage(lang, number);
+    const { isKorean, isJapanese, isSpanish, isFrench, langCover } = detectLanguage(lang, number);
     
     // subtitle이 코드(IG, UG, AG)인지 확인하고 적절한 제목으로 변환
-    const processedSubtitle = getLocalizedSubtitle(subtitle, isKorean, isJapanese, isSpanish);
+    const processedSubtitle = getLocalizedSubtitle(subtitle, isKorean, isJapanese, isSpanish, isFrench);
     
     // 버전과 번호 처리
-    const { processedVersion, processedNumber } = getProcessedVersionAndNumber(version, number, isKorean, isJapanese, isSpanish);
+    const { processedVersion, processedNumber } = getProcessedVersionAndNumber(version, number, isKorean, isJapanese, isSpanish, isFrench);
 
     const logoSVG = getSupremaLogoSVG();
     const logoDataUri = `data:image/svg+xml;base64,${Buffer.from(logoSVG).toString('base64')}`;
@@ -193,7 +205,7 @@ function generateCoverHTML(params) {
     const coverpageClass = title === 'BioStar X' || title === 'BioStar X Mobile' ? 'coverpage bsx' : title === 'BioStar Air' || sidebar === 'biostar_air' ? 'coverpage bsair' : 'coverpage';
 
     return `<!DOCTYPE html>
-<html lang="${isKorean ? 'ko' : isJapanese ? 'ja' : 'en'}">
+<html lang="${isKorean ? 'ko' : isJapanese ? 'ja' : isSpanish ? 'es' : isFrench ? 'fr' : 'en'}">
 <head>
     <meta charset="utf-8">
     <title>커버 - ${title}</title>
@@ -408,9 +420,9 @@ function main() {
     const lang = args.lang || '한국어';
     const number = args.number || 'KO 101.00.853';
     const version = args.version || '1.08';
-    const { isKorean, isJapanese, isSpanish, langCover } = detectLanguage(lang, number);
-    const processedSubtitle = getLocalizedSubtitle(args.subtitle || 'IG', isKorean, isJapanese, isSpanish);
-    const { processedVersion } = getProcessedVersionAndNumber(version, number, isKorean, isJapanese, isSpanish);
+    const { isKorean, isJapanese, isSpanish, isFrench, langCover } = detectLanguage(lang, number);
+    const processedSubtitle = getLocalizedSubtitle(args.subtitle || 'IG', isKorean, isJapanese, isSpanish, isFrench);
+    const { processedVersion } = getProcessedVersionAndNumber(version, number, isKorean, isJapanese, isSpanish, isFrench);
     
     console.log('\n📋 사용된 파라미터:');
     console.log(`  제품명: ${args.title || 'BioStation 3'}`);

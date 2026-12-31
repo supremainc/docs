@@ -61,6 +61,7 @@ function loadAdmonitionTexts(language = 'ko') {
     ko: 'i18n/ko/code.json',
     en: 'i18n/en/code.json',
     es: 'i18n/es/code.json',
+    fr: 'i18n/fr/code.json',
     ja: 'i18n/ja/code.json'
   };
 

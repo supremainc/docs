@@ -36,6 +36,9 @@ if %LANGUAGE%==ko (
 ) else if %LANGUAGE%==es (
     set LANG=ES
     set BACK=back-cover-es.pdf
+) else if %LANGUAGE%==fr (
+    set LANG=FR
+    set BACK=back-cover-fr.pdf
 ) else (
   set LANG=KO
   set BACK=back-cover.pdf

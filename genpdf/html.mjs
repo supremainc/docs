@@ -178,6 +178,9 @@ export function generateTableOfContents(contentHtml, language, maxDepth = 3, rn 
     case 'es':
       tocTitle = 'CONTENIDO';
       break;
+    case 'fr':
+      tocTitle = 'SOMMAIRE';
+      break;
     case 'ja':
       tocTitle = '目次';
       break;
@@ -269,6 +272,9 @@ export async function buildHtmlDocument(mdxFiles, title, options = {}) {
       break;
     case 'es':
       copyright = 'Copyright © Suprema Inc. Todos los derechos reservados. | SUPREMA Co., Ltd. Número de registro de empresa 431-87-00369';
+      break;
+    case 'fr':
+      copyright = 'Copyright © Suprema Inc. Tous droits réservés. | SUPREMA Co., Ltd. Numéro d’immatriculation de l’entreprise 431-87-00369';
       break;
     case 'ja':
       copyright = 'Copyright © Suprema Inc. All rights reserved. | 株式会社Suprema 事業者登録番号 431-87-00369';

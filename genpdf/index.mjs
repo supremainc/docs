@@ -34,7 +34,7 @@ program
   .option('-o, --output <file>', 'Output HTML file', 'output.html')
   .option('-t, --template <type>', 'Template type: simple, professional, documentation', 'professional', 'embedded')
   .option('-p, --product <products>', 'Product filter (comma-separated)', '')
-  .option('-l, --language <lang>', 'Language for i18n (ko, en, es, ja)', 'ko')
+  .option('-l, --language <lang>', 'Language for i18n (ko, en, es, fr, ja)', 'ko')
   .option('--toc', 'Generate table of contents', true)
   .option('--no-toc', 'Do not generate table of contents')
   .option('--max-depth <number>', 'Maximum heading depth for TOC', '3')
