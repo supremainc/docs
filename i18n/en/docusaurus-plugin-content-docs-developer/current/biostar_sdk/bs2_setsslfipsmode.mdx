@@ -50,7 +50,9 @@ Note the following in FIPS mode.
 
 - The server private key file returned by the `GetServerPrivateKeyFilePath` callback function of [BS2_SetSSLHandler](bs2_setsslhandler) must be in PKCS#8 form (`-----BEGIN PRIVATE KEY-----` or `-----BEGIN ENCRYPTED PRIVATE KEY-----`). A key in the older encrypted form (`-----BEGIN RSA PRIVATE KEY-----` followed by `Proc-Type: 4,ENCRYPTED`) is refused and the device connection fails with `BS_SDK_ERROR_SSL_INVALID_KEY`. For how to convert the key, refer to [BS2_SetSSLHandler](bs2_setsslhandler). The normal mode accepts both forms.
 
-- The certificate of the module (CMVP #5586) lists 64-bit environments only. The x86 libraries of the package provide the same function, but 32-bit use is outside the tested environments of the certificate.
+- The certificate of the module (CMVP #5586) lists 64-bit environments only. The x86 libraries of the package provide the same function, but 32-bit use and operating systems that are not listed are outside the tested environments of the certificate. The current status of the certificate is shown on the [NIST page](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5586).
+
+- FIPS mode applies only to the TLS sessions between the SDK and the devices. It does not apply to communication that does not use TLS. The SDK itself is not a validated module.
 
 :::
 

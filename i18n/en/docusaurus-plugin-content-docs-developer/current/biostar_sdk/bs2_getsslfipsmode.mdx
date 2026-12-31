@@ -54,7 +54,7 @@ int getSSLFipsMode(void* context)
         return sdkResult;
     }
 
-    // BS2_SSL_FIPS_MODE_DISABLED unless the mode was enabled with BS2_SetSSLFipsMode.
+    // BS2_SSL_FIPS_MODE_ENABLED unless the mode was disabled with BS2_SetSSLFipsMode.
     printf("FIPS mode : %s\n", (BS2_SSL_FIPS_MODE_ENABLED == mode) ? "enabled" : "disabled");
 
     return sdkResult;
@@ -73,7 +73,7 @@ void getSSLFipsMode(IntPtr sdkContext)
         return;
     }
 
-    // DISABLED unless the mode was enabled with BS2_SetSSLFipsMode.
+    // ENABLED unless the mode was disabled with BS2_SetSSLFipsMode.
     Console.WriteLine("FIPS mode : {0}", (BS2SslFipsModeEnum)mode);
 }
 ```

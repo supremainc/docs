@@ -212,9 +212,9 @@ The SDK never changes the mode by itself. When the module is not available, the 
 
 - The server private key file must be in PKCS#8 form. For details, refer to [BS2_SetSSLHandler](bs2_setsslhandler).
 
-- The certificate of the module (CMVP #5586) lists 64-bit environments only. The x86 libraries of the package provide the same function, but 32-bit use is outside the tested environments of the certificate.
+- The certificate of the module (CMVP #5586) lists 64-bit environments only. The x86 libraries of the package provide the same function, but 32-bit use and operating systems that are not listed are outside the tested environments of the certificate. The current status of the certificate is shown on the [NIST page](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5586).
 
-- FIPS mode applies only to the TLS sessions between the SDK and the devices. It does not apply to communication that does not use TLS.
+- FIPS mode applies only to the TLS sessions between the SDK and the devices. It does not apply to communication that does not use TLS. The SDK itself is not a validated module.
 
 ## Device Compatibility {/* #device-compatibility */}
 

@@ -142,15 +142,15 @@ Release<Separator/>TBD
 
    **Applications that use the SSL communication must check this.** An SDK context starts in FIPS mode, and FIPS mode needs the FIPS module installed on the computer. If the module is not installed, every SSL connection fails with `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` (-10300). Install the module by running `fips_install.bat` (Windows) or `fips_install.sh` (Linux) in the folder of the SDK library, or call `BS2_SetSSLFipsMode(context, BS2_SSL_FIPS_MODE_DISABLED)` before the first device is connected to use the normal mode. The normal mode behaves as in v2.9.x. FIPS mode applies only when the SSL handler has been set with [BS2_SetSSLHandler](../bs2_setsslhandler): an application that does not set the SSL handler does not use the SSL communication, works as in v2.9.x and needs neither step.
 
-   In FIPS mode the TLS sessions of an SDK context use only the OpenSSL FIPS provider 3.5.9 in the package (the module of CMVP certificate #5586) for cryptographic operations. The mode is set for each SDK context with [BS2_SetSSLFipsMode](../bs2_setsslfipsmode).
+   In FIPS mode the TLS sessions of an SDK context use only the OpenSSL FIPS provider 3.5.9 in the package (the module of CMVP certificate #5586) for cryptographic operations. FIPS mode applies only to these TLS sessions between the SDK and the devices, and the SDK itself is not a validated module. The mode is set for each SDK context with [BS2_SetSSLFipsMode](../bs2_setsslfipsmode).
 
-   The module has to be installed once on every computer that uses the mode. Run `fips_install.bat` (Windows) or `fips_install.sh` (Linux) in the folder of the SDK library. On a computer where it was not installed, [BS2_SetSSLFipsMode](../bs2_setsslfipsmode) returns `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` (-10300) and the context stays in the normal mode.
+   The module has to be installed once on every computer that uses the mode. Run `fips_install.bat` (Windows) or `fips_install.sh` (Linux) in the folder of the SDK library. On a computer where it was not installed, [BS2_SetSSLFipsMode](../bs2_setsslfipsmode) returns `BS_SDK_ERROR_SSL_FIPS_NOT_AVAILABLE` (-10300) and the mode is unchanged.
 
-   Enable the mode before the first device is connected. A device that is already connected keeps its session until it connects again.
+   Set the mode before the first device is connected. A device that is already connected keeps its session until it connects again.
 
    In FIPS mode a device whose firmware uses OpenSSL 1.0.2 or earlier cannot connect; it connects in the normal mode as before. For the result by device model and firmware version, refer to [SSL API](../ssl_api#device-compatibility). The server private key must be in PKCS#8 form.
 
-   The certificate of the module lists 64-bit environments only. The 32-bit files provide the same function, but 32-bit use is outside the tested environments of the certificate.
+   The certificate of the module lists 64-bit environments only. The 32-bit files provide the same function, but 32-bit use and operating systems that are not listed are outside the tested environments of the certificate.
 
    - Added function [BS2_GetSSLFipsMode](../bs2_getsslfipsmode)
 
