@@ -1,0 +1,92 @@
+---
+id: 160
+title: Firmware Version 1.6.0
+---
+
+# Firmware Version 1.6.0 (Build No. 1.6.0_261223)
+
+Release<Separator/>2026-12-28
+
+:::caution
+
+- If you are using a device with firmware version v1.4.0, you must upgrade to v1.4.1 before use.<br/>As important security and stability improvements are included, using the latest version after the upgrade is mandatory.
+
+- After upgrading the firmware to v1.6.0, it is not able to downgrade to an earlier version of the firmware.
+
+- For more information, check the serial number of the device and contact the [Suprema](https://supremainc.com).
+
+:::
+
+## New Features and Improvements
+
+---
+
+1. Supported new devices
+    - XPass 2a
+
+1. Applied the FIPS 140-3 validated OpenSSL FIPS Provider.
+
+1. Improved face anti-spoofing performance
+    - Enhanced to meet iBeta Level 2 (ISO/IEC 30107-3)
+
+1. Improved face data loading speed during device startup
+
+1. Improved the device to return an error when an unsupported value is set for the authentication message display settings via the SDK
+
+1. Changed USB memory export to be unavailable on devices with the default **Hash Key** to enhance security
+
+1. Added support for the **Proximity Check** feature, which blocks relay attacks by checking whether the card is physically close to the device
+    - On a device with **Proximity Check** enabled, DESFire EV1 cards and cards using DES/3DES cannot be used for authentication.
+
+1. Added support for the **Key Diversification** feature, which issues and authenticates DESFire cards with a unique key for each card
+
+1. Added support for opening the door or recording T&A only, depending on the **Access Group** type (Default/T&A)
+
+    :::caution
+
+    Earlier versions do not support Access Group types, so when you downgrade the firmware to an earlier version, T&A-type Access Groups also operate as the Default type and open the door.
+
+    :::
+
+1. Expanded the maximum number of **Schedules** that can be stored on a device from 128 to 2048
+    :::caution
+
+    Earlier versions support up to 128 schedules, so all schedules stored on the device are deleted when you downgrade the firmware to an earlier version. After downgrading, synchronize the schedules again from BioStar X to restore them.
+
+    :::
+
+1. Added support for the **Duress PIN** feature
+    - In a threatening situation, entering the PIN with 1 added to the last digit unlocks the door as usual and sends a duress event to BioStar X.
+
+1. Added support for the **Pre-Alarm** feature, which notifies users on the device before a Door Held Open alarm occurs
+
+1. Expanded the maximum number of **Access Groups** that can be assigned per user from 16 to 2048
+    - Because the total number of Access Group assignments on a device is limited, not all users can be assigned 2048 Access Groups.
+
+1. Improved door control status to accurately display control results and change details in monitoring.
+
+1. Added the **Door Control through Authentication** feature, which unlocks or normalizes a door through user authentication
+
+1. Improved the device to ignore undefined LED control commands received from a controller.
+
+1. Improved security vulnerabilities
+
+## Bug Fixes
+
+---
+
+<BugLists>
+
+1. Device responding differently from the OSDP standard when receiving a default key connection request with an SCBK set in OSDP secure communication. <Badge>1.0.0</Badge>
+
+1. Key setting failing and connection lost when a KEYSET command is received at the broadcast address during OSDP secure communication. <Badge>1.0.0</Badge>
+
+1. Device responding with an address that differs from the OSDP standard when receiving a command at the broadcast address during OSDP communication. <Badge>1.0.0</Badge>
+
+1. Connection to the controller lost because the response to a KEYSET command differed from the OSDP standard during OSDP secure communication. <Badge>1.3.1</Badge>
+
+1. Camera QR not working after applying license to a slave device. <Badge>1.4.1</Badge>
+
+1. Motion not detected for about 20 seconds when the screen saver starts after authentication on a slave device. <Badge>1.5.0</Badge>
+
+</BugLists>
