@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunksuprema_docs=self.webpackChunksuprema_docs||[]).push([["65511"],{17506(e){e.exports=JSON.parse('{"metadata":{"permalink":"/docs/fr/changelog","page":1,"postsPerPage":10,"totalPages":2,"totalCount":11,"nextPage":"/docs/fr/changelog/page/2","blogDescription":"Suprema product change logs","blogTitle":"Changelog"}}')}}]);
