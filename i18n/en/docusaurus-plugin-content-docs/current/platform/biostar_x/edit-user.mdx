@@ -2,9 +2,6 @@
 id: edit-user
 title: Edit User Information
 description: Learn how to edit information for one or more users and change access permissions.
-keywords:
-  - User
-  - User group
 ---
 
 Learn how to edit registered user information. Edit a user's basic information, access permissions, and credentials, or batch edit information for multiple users.
@@ -67,7 +64,13 @@ Edit information or access permissions for multiple users at once. This feature 
 
 :::info
 
-* Personal information such as a user's ID, name, email, phone number, and credentials cannot be batch edited.
+* Personal information such as a user's ID, name, email, phone number, and credentials cannot be batch edited. However, you can batch edit whether <Cmd sid='user.duressPin.label' /> is turned on. For more information about the duress PIN, see <DocLink docId='platform/biostar_x/enroll-credential-pin#duress-pin' />.
+
+* Each user can have up to 16 access groups, or up to 2,048 if you turn on <Cmd sid="setting.server.limitExpansion" product='2' />. When you reach the maximum, you can’t select more, and an error message appears. For more information about the option, see <DocLink docId='platform/biostar_x/settings-server-server#limit-expansion' />.
+
+* In a batch edit, the access groups you select replace the target users’ existing access groups instead of being added to them.
+
+* If any user exceeds the maximum number when combined with access groups assigned through user groups, an error message appears when you save, and the changes are not saved. The same applies when you change a user group.
 
 * To cancel the edited information, click <Cmd sid='common.cancel' /> in the upper-right corner of the screen.
 

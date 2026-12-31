@@ -2,8 +2,6 @@
 id: visitor-register
 title: Request a Visit
 description: Learn how visitors request access using the visit request PC.
-keywords:
-  - Visit request
 ---
 
 Learn how external visitors who are not internal users request access using the visit request PC.
@@ -36,7 +34,7 @@ Learn how first-time visitors request access on the visit request PC.
 
    * <Cmd sid='visitor.host' product='2' />: Enter the host's name and phone number.
 
-   * <Cmd sid='visitor.accessInfo' product='2' />: Set the access area and visit period.
+   * <Cmd sid='visitor.accessInfo' product='2' />: Set the access group and visit period.
 
 5. After entering the information, click <Cmd sid='button.nextPage' product='2' /> in the lower-right corner of the screen.
 
@@ -64,7 +62,9 @@ Learn how first-time visitors request access on the visit request PC.
 
 * You can select only the access groups of the site assigned to the visitor PC. For more information, see <DocLink docId='platform/biostar_x/settings-visitor#settings-visitor-site' />.
 
-* For more information about access groups, see <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />.
+* Access groups of the <Cmd sid='accessGroup.authenticateOnly' /> type cannot be assigned to visitors, so they do not appear in the selection list. For more information about access group types, see <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group#access-group-type' />.
+
+* You can select up to 16 access groups. On servers with the <Cmd sid="setting.server.limitExpansion" product='2' /> option turned on, you can select up to 2,048 access groups.
 
 * To return to the previous step and modify the visit information, click <Cmd sid='button.previousPage' product='2' />.
 

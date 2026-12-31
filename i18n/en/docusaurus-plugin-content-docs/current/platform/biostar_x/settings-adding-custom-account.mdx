@@ -2,10 +2,6 @@
 id: settings-adding-custom-account
 title: Add a Custom Permission
 description: Learn how to add a permission level.
-keywords:
-  - Account
-  - Operator permissions
-  - Custom permission
 ---
 
 Learn how to add a permission level. Custom permissions are a user-customizable feature that lets you set additional permissions beyond the default operator permissions.
@@ -38,11 +34,13 @@ Learn how to add a permission level. Custom permissions are a user-customizable 
 
 * For more information about <Cmd sid='settings.account.addUser' product='2' />, see <DocLink inner='#addUser' />.
 
+* Custom permissions also apply to the BioStar X mobile app 1.0.7 or later. For more information about the features available for each permission in the mobile app, see <DocLink docId='platform/biostar_x_mobile/operator-permissions' />.
+
 :::
 
 ### <Cmd sid='settings.account.menu.detailSetting' product='2' className='normal' /> {/* #detailSetting */}
 
-Set detailed permissions for entries. Select the groups to grant edit and view permissions for each menu. Set detailed entry permissions for <Cmd sid='common.permission.module.userGroup' product='2' />, <Cmd sid='common.permission.module.deviceGroup' product='2' />, <Cmd sid='common.permission.module.doorGroup' product='2' />, and <Cmd sid='common.permission.module.accessGroup' product='2' /> based on the groups already created in each menu.
+Set detailed permissions for entries. Select the groups to grant edit and view permissions for each menu. Set detailed entry permissions for <Cmd sid='common.permission.module.userGroup' product='2' />, <Cmd sid='common.permission.module.deviceGroup' product='2' />, <Cmd sid='common.permission.module.doorGroup' product='2' />, and <Cmd sid='common.permission.module.accessGroup' product='2' /> based on the groups already created in each menu. Additional options may be available depending on the active license.
 
 <Image src='/img/biostarx-settings-account-add-custom-permission-details-item.png' />
 
@@ -59,6 +57,20 @@ Set detailed permissions for entries. Select the groups to grant edit and view p
   * <DocLink docId='platform/biostar_x/settings-manage-elevators-group' />
 
   * <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />
+
+  * <DocLink docId='platform/biostar_x/settings-videos-camera#addCameraPermission' />
+
+* Depending on the license, you can set the following additional options.
+
+  * <Cmd sid='common.permission.module.elevatorGroup' product='2' />: Select the elevator group to grant permissions to.
+
+  * <Cmd sid='setting.account.item.advAC' product='2' />: Select the advanced access control to grant permissions to. Advanced access control options, such as antipassback, fire alarm, and interlock, can be selected individually.
+
+    When you select <Cmd sid='zone.rollCall' product='2' />, also grant <Cmd sid='common.permission.module.deviceGroup' product='2' /> permission for the devices set for that entry and <Cmd sid='common.permission.module.userGroup' product='2' /> permission for the users to be checked. For more information, see <DocLink docId='platform/biostar_x/settings-advanced-ac-roll-call#rollCallOperatorScope' />.
+
+  * <Cmd sid='setting.account.item.map' product='2' />: Select the area to grant permissions to.
+
+  * <Cmd sid='common.permission.module.cameraGroup' product='2' />: Select the camera group to grant permissions to. The selected group also applies to the camera list that appears in the <Cmd sid='setting.area.label.addCamera' /> window for areas and floors.
 
 * The <Cmd sid='setting.account.item.map' product='2' /> permission is available with an **Essential** license or higher. For more information about the licensing policy, see <DocLink docId='platform/biostar_x/licensing' />.
 
@@ -83,6 +95,14 @@ Select <Cmd sid='settings.account.menu.readOnly' product='2' /> or <Cmd sid='set
 * In the <Cmd sid='shell.header.data' /> menu, <Cmd sid='settings.account.menu.fullAccess' product='2' className='bold' /> allows you to save reports, add automatic report schedules, and access settings.
 
 * In the <Cmd sid='shell.header.dashboard' /> menu, you can create new dashboards and widgets with only the <Cmd sid='settings.account.menu.readOnly' product='2' className='bold' /> permission.
+
+* With only the <Cmd sid='setting.menu.map.area' /> or <Cmd sid='setting.menu.map.floor' /> menu permission, you can place cameras in areas and floors. <Cmd sid='shell.header.arena' />, <Cmd sid='shell.header.data' />, <Cmd sid='setting.menu.video.video' />, and <Cmd sid='setting.menu.video.vmsIntegration' /> menu permissions are not required.
+
+  * <Cmd sid='settings.account.menu.fullAccess' product='2' className='bold' />: Allows you to add cameras by selecting them in the <Cmd sid='setting.area.label.addCamera' /> window. The list shows only the cameras allowed in the permission level <Cmd sid='common.permission.module.cameraGroup' product='2' />.
+
+  * <Cmd sid='settings.account.menu.readOnly' product='2' className='bold' />: Lets you view only cameras already placed and does not let you add cameras.
+
+  With this permission, you cannot play video or change camera settings. To use video features, also grant permission for that menu.
 
 * Menus not listed in <Cmd sid='settings.account.menu.item' product='2' /> are accessible regardless of permissions.
 

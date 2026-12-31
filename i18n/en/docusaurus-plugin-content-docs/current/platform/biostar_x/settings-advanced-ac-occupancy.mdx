@@ -2,9 +2,6 @@
 id: settings-advanced-ac-occupancy
 title: Occupancy Limit
 description: Learn how to set up occupancy limit settings. Limit the maximum number of people who can enter a location and monitor occupancy status.
-keywords:
-  - Advanced access control
-  - Occupancy Limit
 ---
 
 Occupancy limit is a key access control feature for ensuring the safety and efficiency of spaces. With this feature, set the maximum number of people who can enter each location at the same time to prevent overcrowding and manage spaces systematically.
@@ -105,11 +102,13 @@ The details for the occupancy limit setting are as follows.
 
 ## Set up bypass users {/* #countByPass */}
 
-Select the access groups that can bypass the occupancy limit setting. Users who belong to a bypass group can enter and exit regardless of the occupancy count, and they are not included in the occupancy count. Check the bypass users currently present in the **Bypass Count** column of the occupancy limit settings list.
+Select the access groups that can bypass the occupancy limit setting. Users in a bypass group can enter and exit regardless of current occupancy, and they are not counted in the occupancy count. Check the bypass users currently present in the **Bypass Count** column of the occupancy limit settings list.
 
 :::info
 
 * When a thermal camera is connected to the device and <Cmd sid='device.thermal.mode' product='2' /> is set to <Cmd sid='device.thermal.authTemperatureOnlyMode' product='2' />, the bypass setting does not work even if you set bypass users.
+
+* Access groups of the <Cmd sid='accessGroup.authenticateOnly' /> type do not appear in the selection list. For more information about access group types, see <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />.
 
 * Set up to 16 <Cmd sid='zone.occupancy.bypassGroup' product='2' /> groups.
 

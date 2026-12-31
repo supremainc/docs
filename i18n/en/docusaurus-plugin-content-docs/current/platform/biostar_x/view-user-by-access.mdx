@@ -1,17 +1,16 @@
 ---
 id: view-user-by-access
-title: Manage Access Groups
-description: Learn how to view users by access group and explore the access permission structure.
-keywords:
-  - User
-  - Access permissions
+title: Use Access Explorer
+description: Learn how to view users by access group in Access Explorer in the Users menu, and check each group's access and floor level tree.
 ---
 
-Learn how to view and manage users by access group. Use <Cmd sid='team.tree.accessExplorer' /> to view registered users by access group and explore the access permission hierarchy in the tree structure.
+On the <Cmd sid='shell.header.user' /> screen, use <Cmd sid='team.tree.accessExplorer' /> to view users by access group. Use it to check which users belong to a specific access group, or to view the access levels and floor levels linked to the access group in a tree.
 
 :::info
 
-To check the doors or floors in an access group in <Cmd sid='team.tree.accessExplorer' />, you must set up the access control feature first. For more information, see <DocLink docId='platform/biostar_x/settings-access-control' />.
+* To check the doors or floors in an access group in <Cmd sid='team.tree.accessExplorer' />, you must set up the access control feature first. For more information, see <DocLink docId='platform/biostar_x/settings-access-control' />.
+
+* To register or edit an access group, see <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />.
 
 :::
 
@@ -29,7 +28,11 @@ Users in the selected access group appear in the user list.
 
 :::info
 
-To expand or collapse access levels or floor levels under an access group, click <IcAdd /> or <IcMinus />.
+* To expand or collapse access levels or floor levels under an access group, click <IcAdd /> or <IcMinus />.
+
+* If the access group type is <Cmd sid='accessGroup.authenticateOnly' />, the <Cmd sid='accessGroup.authenticateOnlyShort' /> badge appears. With only this access group's permissions, the door does not unlock even after successful authentication. For more information, see <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group#access-group-type' />.
+
+  <Image src='/img/biostarx-user-access-explorer-badge.png' />
 
 :::
 

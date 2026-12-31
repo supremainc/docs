@@ -12,7 +12,7 @@ In the device list, check each device’s status and remotely release locked dev
 
 * The mobile app does not allow adding or editing devices.
 
-* You can also access it through the side menu. Tap <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>Device</Cmd>.
+* Alternatively, access it from the side menu. Tap <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>Monitoring</Cmd> → <Cmd>Device</Cmd>.
 
 :::
 
@@ -58,7 +58,9 @@ If consecutive authentication failures lock a device, use the mobile app to rele
 
 :::info
 
-For more information on the authentication failure lockout setting in **BioStar X**, see <DocLink docId='platform/biostar_x/settings-device-details-auth#howToAuth' />.
+* To release an authentication failure lockout, you need the <Cmd sid='settings.account.menu.fullAccess' product='2' /> permission in the <Cmd sid='shell.header.arena' /> menu. For more information, see <DocLink docId='platform/biostar_x_mobile/operator-permissions' />.
+
+* For more information about the authentication failure lockout setting in **BioStar X**, see <DocLink docId='platform/biostar_x/settings-device-details-auth#howToAuth' /> in the **BioStar X** Administrator Guide.
 
 :::
 
@@ -137,9 +139,9 @@ Filter the device list by device group.
 
 1. Tap <IcAppFilter title='Filter' width='20px' height='20px' /> at the top of the device list.
 
-2. Tap <Cmd>All Devices</Cmd>.
+2. Tap <Cmd>Select</Cmd>.
 
-3. Select the desired group from the device group list.
+3. In the <Cmd>Device Group</Cmd> pop-up, select a group.
 
    <Image src='/img/mobile/bsx-mobile-device-filter-device-group.png' width='252px' alone />
 
@@ -151,7 +153,9 @@ The list shows devices in the selected device group.
 
 :::info
 
-To reset the filter conditions, tap <IcAppLogFiltered title='Filtered' width='20px' height='20px' /> → <IcAppReset title='Reset' width='20px' height='20px' /> in the upper right corner of the screen.
+* Only groups you have permission to view appear in the device group list.
+
+* To reset the filter conditions, tap <IcAppLogFiltered title='Filtered' width='20px' height='20px' /> → <IcAppReset title='Reset' width='20px' height='20px' /> in the upper right corner of the screen. It initializes immediately, even if you don't tap <Cmd>Apply</Cmd>.
 
 :::
 

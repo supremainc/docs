@@ -26,7 +26,9 @@ The <Cmd sid='setting.menu.auditTrail.acAuditLog' /> feature records all create,
 
 * To change audit log policies such as the retention period, see <DocLink docId='platform/biostar_x/settings-system-audit-trail-settings' />.
 
-* After upgrading to version 1.0.3, new audit logs are stored encrypted regardless of the <Cmd sid='setting.sever.secure.comm.encrypt.db' product='2' /> option under <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.system.security' />.
+* After upgrading to **v1.0.3**, newly created audit logs are stored encrypted regardless of the <Cmd sid='setting.sever.secure.comm.encrypt.db' product='2' /> option under <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.system.security' />.
+
+* In **v1.0.4** or later, the audit log includes records of faces enrolled after they are flagged as duplicates, with duplicates ignored. This record appears as <Cmd sid='audit.user.visualface_duplicate_ignored' /> in <Cmd sid='audit.column.subAction' />. For more information about the record format, see <DocLink docId='platform/biostar_x/face-duplicate-check#audit-format' />.
 
 * If some audit logs are not recorded after upgrading from BioStar 2 to **BioStar X**, see <DocLink docId='platform/biostar_x/migration-x#checkCert' />.
 

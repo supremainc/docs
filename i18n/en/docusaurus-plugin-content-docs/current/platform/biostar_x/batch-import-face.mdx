@@ -2,12 +2,6 @@
 id: batch-import-face
 title: Batch Enroll Faces
 description: Learn how to batch enroll users’ faces.
-keywords:
-  - Face
-  - Enrollment
-  - Batch
-  - Credentials
-  - Authentication
 ---
 
 Learn how to batch enroll users’ faces. You can batch enroll multiple users’ faces by using the CSV import feature or importing face photos with filenames that match user IDs. Alternatively, you can email face enrollment links to multiple users so they can enroll their faces directly on mobile devices.
@@ -58,13 +52,19 @@ You can batch enroll users’ faces using the CSV import feature.
 
 13. Select the path where the face images are saved, and click <Cmd sid='button.upload' product='2' />.
 
-14. To complete the CSV import, click <Cmd sid='common.button.next' />.
+14. To enroll faces that are already enrolled to other users, set <Cmd sid='team.import.faceDuplicateCheck.enrollDuplicates' /> to <Cmd sid='common.use' />. For more information, see <DocLink inner='#duplicate-check' />.
+
+15. To complete the CSV import, click <Cmd sid='common.button.next' />.
 
 If an error occurs while importing the CSV file information, you can recheck and upload only the CSV data that caused the error.
 
 :::info
 
-Use the same path for the CSV file and the face image files to import.
+* Use the same path for the CSV file and the face image files to import.
+
+* When <Cmd sid='team.import.faceDuplicateCheck.enrollDuplicates' /> is set to <Cmd sid='common.notUse' /> and any face in a row duplicates another user's face, only the user information is registered, and none of the faces in that row are enrolled. If the faces are determined to be different people, BioStar X does not enroll the faces regardless of the option setting. In the results screen, click <Cmd sid='common.downloadFailureReport' /> to download the error file (CSV), check the reason, and re-enroll the faces. Users whose only credential is their face cannot gain access until you re-enroll their face.
+
+  <Image src='/img/biostarx-new-user-credential-face-import-csv-fails.png' />
 
 :::
 
@@ -96,13 +96,19 @@ You can import face photos with filenames that match user IDs and enroll faces f
 
 7. To use the imported face images as profile images, turn on <Cmd sid='team.user.credential.visualFace.useAsProfileImage' />.
 
-8. Click <Cmd sid='common.start' />.
+8. To enroll faces that are already enrolled to other users, set <Cmd sid='team.import.faceDuplicateCheck.enrollDuplicates' /> to <Cmd sid='common.use' />.
+
+9. Click <Cmd sid='common.start' />.
 
 If an error occurs while importing face image files, a list of photos with errors appears. Check the list and try again.
 
 :::info
 
-You can import up to one face image per user ID.
+* You can import up to one face image per user ID.
+
+* When you turn on <Cmd sid='team.user.credential.visualFace.useAsProfileImage' />, imported face images are also saved as originals for card printing. If BioStar X cannot create the original, it enrolls only the face and continues processing the next file. For users who are already registered, the existing profile image is kept, and newly created users are registered without a profile image. In the results screen, click <Cmd sid='common.downloadFailureReport' /> to download the error file (CSV) and check the reason.
+
+* When <Cmd sid='team.import.faceDuplicateCheck.enrollDuplicates' /> is set to <Cmd sid='common.notUse' />, faces duplicated with another user are not enrolled, and the remaining faces continue to be enrolled. Even when the option is set to <Cmd sid='common.use' />, faces determined to be different people are not enrolled. For more information, see <DocLink inner='#duplicate-check' />.
 
 :::
 
@@ -138,7 +144,7 @@ The face enrollment link is sent to the email address of the selected users. Whe
 
 * The language shown on the page accessed through the face enrollment mobile link follows the mobile browser language settings.
 
-* When the user opens the face enrollment mobile link, the face enrollment service starts as shown below. Follow the instructions on the screen.
+* When the user opens the face enrollment mobile link they received, the face enrollment service runs as shown below. Follow the instructions on the screen.
 
   <Image src='/img/biostarx-new-user-credential-face-mobile-app.png' className='none' />
 
@@ -149,5 +155,30 @@ The face enrollment link is sent to the email address of the selected users. Whe
 * The sent face enrollment mobile link expires after 24 hours.
 
 * When the user uploads a face photo and mobile face enrollment succeeds, an enrollment success message appears on the screen. If enrollment fails, a failure message and the reason appear, and the user can try face enrollment again using a different photo.
+
+* You cannot enroll a face if the uploaded face is already enrolled to another user or is determined to be a different person from the user's already enrolled face. Then, BioStar X hides other users' information and shows only a message to try again or contact the administrator. You cannot ignore duplicates when enrolling through the mobile link.
+
+:::
+
+## Face duplicate check {/* #duplicate-check */}
+
+When you enroll faces through CSV import and face import, **BioStar X** also runs a face duplicate check for each user. BioStar X does not enroll faces only for users identified as duplicates and continues enrolling the rest, so the entire import does not stop because one user fails.
+
+* When <Cmd sid='team.import.faceDuplicateCheck.enrollDuplicates' /> is set to <Cmd sid='common.notUse' />, duplicate faces are not enrolled. In the same file, duplicate faces are enrolled only for the user processed first. In the results screen, check the number of successes and failures, and download the error file (CSV) to check the failed users and reasons.
+
+* When <Cmd sid='team.import.faceDuplicateCheck.enrollDuplicates' /> is set to <Cmd sid='common.use' />, duplicate faces are also enrolled. In the same file, all faces duplicated with each other are enrolled, counted as successes, and not listed in the error file. Review and clean up enrollments made by ignoring duplicates in <Cmd sid='setting.menu.auditTrail.acAuditLog' />.
+
+* If faces for a single user are determined to be different people (<Cmd sid='user.faceDuplicate.notSamePerson.badge' />), BioStar X does not enroll the faces regardless of the option setting.
+
+* The reason for failure in the error file is written in English, regardless of the screen language. The reason for failure shows the number and IDs of users with the same face, and users without view permission appear as `No Permission to View`.
+
+  | Example of failure reasons | Meaning |
+  | --- | --- |
+  | `User enrolled, but 1st Face was not enrolled. This face is already enrolled for 3 other users: 2, 8, and 21` | The user is registered, but the first face is already enrolled for 3 other users, so the face was not enrolled. |
+  | `User enrolled, but faces were not enrolled. 1st Face and 2nd Face belong to different people.` | The user is registered, but the user’s faces were identified as different people from each other, so the face was not enrolled. |
+
+:::info
+
+For more information about face duplicate check, see <DocLink docId='platform/biostar_x/face-duplicate-check' />.
 
 :::

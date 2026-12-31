@@ -2,9 +2,6 @@
 id: control-door
 title: Control Doors
 description: Control doors and view detailed information.
-keywords:
-  - Monitoring
-  - Door
 ---
 
 Learn how to control doors. You can lock a door for a set time, view the camera linked to the door, and clear alarms that occur.
@@ -148,6 +145,8 @@ You can view detailed information about the door and its event history. Click <C
 * <Cmd sid='monitoring.multiControl.normalizeOverrides' />: Available when an administrator has manually unlocked or locked the door.
 
 * **Door details**: Shows the door name, location, status, and connected slave device information.
+
+  * <Cmd sid='arena.preview.door.preAlarm' />: Shows the pre-alarm time set for the door. If you do not use pre-alarm, it shows as <Cmd>-</Cmd>. This field does not appear for doors configured with devices that do not support pre-alarm. For more information, see <DocLink docId='platform/biostar_x/settings-door-pre-alarm' />.
 
 * <Cmd sid='arena.recentEvent' />: Shows the list of recent events that occurred at the selected door.
 

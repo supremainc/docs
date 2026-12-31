@@ -2,9 +2,6 @@
 id: settings-system-security
 title: Enhance System Security
 description: Enhance system security by setting BioStar X password policies, personal data encryption, and secure communication between devices.
-keywords:
-  - System Security
-  - Encryption
 ---
 
 Configure the security settings in **BioStar X** to match your organization's security policies. You can optionally set password policies, personal data encryption, secure communication between devices, and concurrent login control.
@@ -53,13 +50,25 @@ You can set the complexity of user passwords. To set the security level, adjust 
 
 * <Cmd sid="setting.server.passwordLevelStrong" product='2' />: The password must be 10 to 32 characters long and combine letters (uppercase and lowercase, with at least one uppercase letter), numbers, and special characters.
 
-### Set password change cycle
+### Set the password change cycle {/* #password-update-cycle */}
 
-To limit the password validity period, click the toggle in the <Cmd sid="setting.systemSecurity.passwordUpdateCycle" product='2' /> option, and set it to <Cmd sid="common.active" product='2' />. Users must change their password at the interval you set. If the password change cycle is exceeded, a password change request message appears when you log in.
+To limit the password validity period, click the toggle in the <Cmd sid="setting.systemSecurity.passwordUpdateCycle" product='2' /> option, turn it on to set it to <Cmd sid="common.active" product='2' />, and enter the period. When the set period has passed since the last password change, the user must change the password at the next login to use **BioStar X**. For more information, see <DocLink docId='platform/biostar_x/change-login-password#changeExpiredPassword' />.
 
 :::info
 
-The period can be from 1 to 180 days.
+* The period can be from 1 to 180 days.
+
+* The period is calculated in days. For example, if you set it to 1 day, the password change window appears when you log in starting the day after you change your password.
+
+* For accounts that have never changed the password, the period is calculated from the account creation date.
+
+* This also applies to the initial administrator account with ID **1**.
+
+* This does not apply to users who log in with an **Active Directory** or **Entra ID** account.
+
+* The change takes effect the next time the user logs in.
+
+* Password change history is recorded in the audit log.
 
 :::
 
@@ -170,19 +179,25 @@ Protect communication between the **BioStar X** server and access control device
 
   <Image src='/img/biostarx-settings-system-security-advanced-with-device.png' />
 
-* <Cmd sid="setting.server.secure.comm.data_encryption" product='2' />: Lets you manage the hash key applied to devices yourself. When you set this option to <Cmd sid="common.use" product='2' />, the <Cmd sid="setting.server.secure.comm.encryption_key_device" product='2' /> value appears and becomes editable. Click <Cmd sid="setting.server.secure.comm.key_change" product='2' /> and set a new hash key value.
+* <Cmd sid="setting.server.secure.comm.data_encryption" product='2' />: Lets you manage the hash key applied to devices yourself.
+
+  * When you change this option to <Cmd sid="common.use" product='2' />, a warning pop-up appears with cautions. Review the precautions below, and click <Cmd sid='button.ok' product='2' />. Then the <Cmd sid="setting.server.secure.comm.encryption_key_device" product='2' /> value becomes available to view and edit. Click <Cmd sid="setting.server.secure.comm.key_change" product='2' /> and set a new hash key value.
+
+    <Image src='/img/biostarx-settings-system-security-advanced-device-hash-key.png' />
+
+  * When you change this option to <Cmd sid="common.notUse" product='2' />, **BioStar X** automatically manages the device hash key. A new **BioStar X v1.0.4** or later installation uses a unique, randomly generated device hash key, so it does not duplicate keys in other **BioStar X** systems. Systems upgraded from earlier versions continue to use the existing device hash key. To learn how to turn off this option in a newly installed environment, see <DocLink inner='#turnOffManualHashKey' />.
 
 :::caution
 
-Before you turn on the <Cmd sid="setting.server.secure.comm.data_encryption" product='2' /> option, make sure you review the following.
+Before you turn on or turn off the <Cmd sid="setting.server.secure.comm.data_encryption" product='2' /> option, make sure you read the following.
 
-* When enabled, the device is set to delete user data, logs, and encryption key values together when a tamper event occurs to enhance security, so use caution.
+* When enabled, the device is set to delete user data, logs, and encryption key values together when a tamper (Tamper) event occurs to enhance security, so use caution.
 
-* If a user other than the <Cmd sid='ROLE_CODE_ADMIN' product='2' className='normal' /> account has a login password or PIN set, the hash key cannot be applied. Delete the login password or PIN, and then try again. This is because the system encrypts passwords and PINs in a non-decryptable way to meet security requirements.
+* If any user except the <Cmd sid='ROLE_CODE_ADMIN' product='2' className='normal' /> account has a login password or PIN, you cannot turn the <Cmd sid="setting.server.secure.comm.data_encryption" product='2' /> option on or off. While this option is on, you also cannot turn off the <Cmd sid="setting.sever.secure.comm.menu" product='2' /> option. Delete the login password or PIN, and then try again. This is because the system encrypts passwords and PINs in a non-decryptable way to meet security requirements.
 
-* Changing the device hash key deletes the master administrator PIN information stored on the device. Deleting credentials can block access to the device's administrator menu, so proceed with caution.
+* Changing the device hash key deletes the master administrator PIN information stored on the device. Deleting credentials can block access to the device's administrator menu, so proceed with caution. If there are fewer than 2 master administrator credentials, the master administrator is deleted and the device restarts. After connecting the device to the server, set up the master administrator again.
 
-* <Cmd sid="setting.sever.secure.comm.encrypt.db" product='2' /> and <Cmd sid="setting.server.secure.comm.data_encryption" product='2' /> cannot be used at the same time. Turn off one of the two options, and then set the other option.
+* If the device hash key changes, users, cards, biometric data, and access settings on all connected devices are initialized, and PINs enrolled on devices cannot be used. Event logs are kept, and user information is resent based on the user sync settings.
 
 :::
 
@@ -192,9 +207,13 @@ Before you turn on the <Cmd sid="setting.server.secure.comm.data_encryption" pro
 
 * You can change the <Cmd sid="setting.sever.secure.comm.menu" product='2' /> option and the <Cmd sid='setting.sever.secure.comm.extcert.menu' product='2' /> option only when all registered devices and the Multi Communications Server are connected to the server. If any device is disconnected or the Multi Communications Server is not connected, the system rejects the change and an error message appears. Reconnect the device or the Multi Communications Server and try again, and if you no longer use the device, delete it from the device list and try again.
 
+* <Cmd sid="setting.sever.secure.comm.encrypt.db" product='2' /> and <Cmd sid='setting.sever.secure.comm.menu' product='2' /> cannot be set at the same time. Set each option in order.
+
 * If a device that previously connected normally fails to connect due to a certificate mismatch, **BioStar X** records this in the system log. If the device suddenly fails to connect, check the system log, then factory reset the device or register the previously exported certificate set again in <Cmd sid='setting.sever.secure.comm.extcert.menu' product='2' /> to recover it. However, if you removed and reinstalled the server, see <DocLink docId='platform/biostar_x/remove-server#restoreCertificate' />.
 
 * For more information about backing up certificates when removing the server, see <DocLink docId='platform/biostar_x/remove-server' />.
+
+* If you connect an existing database without creating tables during a custom installation, the system uses the existing device hash key, like an upgraded system.
 
 <details>
 <summary>View devices and firmware versions that support the <Cmd sid="setting.sever.secure.comm.menu" product='2' /> feature</summary>
@@ -208,6 +227,8 @@ Before you turn on the <Cmd sid="setting.server.secure.comm.data_encryption" pro
 * BioStation 2a firmware v1.0.0 or later
 
 * X-Station 2 firmware v1.0.0 or later
+
+* XPass 2a firmware v1.0.0 or later
 
 * XPass 2 firmware v1.0.0 or later
 
@@ -230,6 +251,28 @@ Before you turn on the <Cmd sid="setting.server.secure.comm.data_encryption" pro
 * CoreStation firmware v1.1.0 or later
 
 </details>
+
+:::
+
+### Turn off <Cmd sid="setting.server.secure.comm.data_encryption" product='2' className='normal' /> in a new installation {/* #turnOffManualHashKey */}
+
+In a new installation of **BioStar X v1.0.4** or later, if you change the settings as follows, the system creates a new device hash key. This does not apply if you connected an existing database during a custom installation.
+
+* When you change the <Cmd sid="setting.server.secure.comm.data_encryption" product='2' /> option to <Cmd sid="common.notUse" product='2' />
+
+* When the <Cmd sid="setting.server.secure.comm.data_encryption" product='2' /> option is turned on and you change the <Cmd sid="setting.sever.secure.comm.menu" product='2' /> option to <Cmd sid="common.notUse" product='2' />
+
+When you change the setting, a confirmation message appears to notify you that the device hash key changes. To continue, click <Cmd sid='button.ok' product='2' /> and enter the administrator password.
+
+:::caution
+
+After a new device hash key is created, you can no longer import the data file exported before you turned off the option. In addition, all data stored on the device, except the event logs, is initialized.
+
+:::
+
+:::info
+
+If the <Cmd sid="setting.server.secure.comm.data_encryption" product='2' /> option is off, changing the <Cmd sid="setting.sever.secure.comm.menu" product='2' /> option to <Cmd sid="common.notUse" product='2' /> by itself does not change the device hash key, and no message appears.
 
 :::
 

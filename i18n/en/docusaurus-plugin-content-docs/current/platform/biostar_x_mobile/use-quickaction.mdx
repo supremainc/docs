@@ -12,6 +12,10 @@ description: This guide explains how to use the Quick Action feature to easily c
 
 * In the mobile app, you can run the Quick Action feature or view detailed information about Quick Action entries. To create or edit a Quick Action item, log in to the BioStar X web interface and configure it.
 
+* Only Quick Actions assigned to the administrator level of the logged-in account appear. If no Quick Actions are assigned, the <Cmd>QUICK ACTION</Cmd> menu does not appear.
+
+* Some administrator levels require the relevant license to use Quick Action. For more information, see <DocLink docId='platform/biostar_x_mobile/operator-permissions#defaultLevels' />.
+
 :::
 
 ## Run a Quick Action
@@ -27,6 +31,12 @@ description: This guide explains how to use the Quick Action feature to easily c
 You must create Quick Actions in the BioStar X web interface before using them in the mobile app.
 
 1. Tap <Cmd>QUICK ACTION</Cmd> on the app home screen.
+
+   :::note
+
+   Alternatively, access it from the side menu. Tap <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>Quick Action</Cmd>.
+
+   :::
 
 2. In the Quick Action list, tap the <Cmd>Activate</Cmd> button for the Quick Action entry you want to run.
 
@@ -67,7 +77,9 @@ To view detailed information configured for a Quick Action entry, tap the entry 
 
 :::info
 
-For more information on trigger conditions and actions, see <DocLink docId='platform/biostar_x/settings-triger-and-action' />.
+* To view details, you need the <Cmd sid='settings.account.menu.readOnly' product='2' /> permission in the <Cmd sid='setting.menu.triggerAndAction.root' /> menu. On **BioStar X v1.0.2** or earlier servers, you need the <Cmd sid='settings.account.menu.readOnly' product='2' /> permission in the <Cmd sid='shell.header.setting' /> menu.
+
+* For more information about trigger conditions and actions, see <DocLink docId='platform/biostar_x/settings-triger-and-action' /> in the **BioStar X** Administrator Guide.
 
 :::
 

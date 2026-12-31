@@ -2,9 +2,6 @@
 id: visitor-register-manage
 title: Manage Visit Requests
 description: Approve, modify, add, or delete visit requests.
-keywords:
-  - Visit request
-  - Management
 ---
 
 Approve or modify visit requests. Administrators can also add or delete visitors directly.
@@ -135,7 +132,11 @@ Learn how to add visitors directly as an administrator.
 
    :::note
 
-   You can select only the access groups of the site assigned to the visitor PC. For more information, see <DocLink docId='platform/biostar_x/settings-visitor#settings-visitor-site' />.
+   * You can select only the access groups of the site assigned to the visitor PC. For more information, see <DocLink docId='platform/biostar_x/settings-visitor#settings-visitor-site' />.
+
+   * Access groups of the <Cmd sid='accessGroup.authenticateOnly' /> type cannot be assigned to visitors, so they do not appear in the selection list. For more information about access group types, see <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group#access-group-type' />.
+
+   * For a single visitor, you can select up to 16 access groups. If you turn on the <Cmd sid="setting.server.limitExpansion" product='2' /> option, you can select up to 2,048 access groups. When you reach the maximum, unselected access groups are disabled.
 
    :::
 

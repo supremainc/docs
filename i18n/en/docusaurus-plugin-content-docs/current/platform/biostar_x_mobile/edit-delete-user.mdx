@@ -2,11 +2,6 @@
 id: edit-delete-user
 title: Edit and Delete Users
 description: This guide explains how to edit or delete registered users' information, permissions, and credentials.
-keywords:
-  - User
-  - Edit
-  - Delete
-  - Credentials
 ---
 
 Edit user information when a user's affiliation changes or permissions need to be adjusted. Learn how to delete users when they leave the company or their contracts end to enhance security.
@@ -27,7 +22,7 @@ You can edit user information, permissions, and credentials from the User Detail
 
    :::note
 
-   You can also access it through the side menu. Tap <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>User</Cmd>.
+   Alternatively, access it from the side menu. Tap <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>User</Cmd> → <Cmd>User</Cmd>.
 
    :::
 
@@ -41,7 +36,13 @@ You can edit user information, permissions, and credentials from the User Detail
 
 :::info
 
+* To edit a user, you need <Cmd sid='settings.account.menu.fullAccess' product='2' /> in the <Cmd sid='shell.header.user' /> menu. For more information, see <DocLink docId='platform/biostar_x_mobile/operator-permissions' />.
+
 * For more information on user information, permissions, and credentials, refer to <DocLink docId='platform/biostar_x_mobile/add-user' />.
+
+* You can check whether a saved face is a duplicate of another user's face. For more information, see <DocLink docId='platform/biostar_x_mobile/add-user#manual-face-check' />.
+
+* To change the duress PIN setting, you must re-enter the PIN. When you re-enter the PIN, <Cmd>Duress PIN</Cmd> turns off automatically, so turn it on again to keep using the duress PIN. For more information, see <DocLink docId='platform/biostar_x_mobile/add-user#duress-pin' />.
 
 * To temporarily deactivate a user, tap the toggle switch in <Cmd>Status</Cmd> and set it to <Cmd>Inactive</Cmd>. Inactive users are blocked from access.
 
@@ -70,13 +71,13 @@ If you need to delete a user, follow these instructions.
 
    :::note
 
-   You can also access it through the side menu. Tap <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>User</Cmd>.
+   Alternatively, access it from the side menu. Tap <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>User</Cmd> → <Cmd>User</Cmd>.
 
    :::
 
 2. Tap <IcAppDelete title='Delete' width='20px' height='20px' /> at the top right of the user list.
 
-3. Select the user to delete. You can select more than one user.
+3. Select the user to delete. You can select one or more users.
 
 4. Tap <Cmd>OK</Cmd> at the top right of the screen.
 
@@ -86,7 +87,11 @@ The selected user is deleted. Deleted users cannot be recovered.
 
 :::info
 
-The administrator account with ID `1` cannot be deleted.
+* To delete a user, you need <Cmd sid='settings.account.menu.fullAccess' product='2' /> in the <Cmd sid='shell.header.user' /> menu.
+
+* The administrator account with ID `1` and your currently logged-in account cannot be deleted.
+
+* If an administrator with limited user group permissions selects all users and deletes them, only users the administrator has permission to view are deleted.
 
 :::
 

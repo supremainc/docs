@@ -2,9 +2,6 @@
 id: transfer-user-info-to-device
 title: Transfer User Information to Devices
 description: Learn how to transfer user information to registered devices.
-keywords:
-  - User
-  - Device
 ---
 
 This feature transfers user information registered on the **BioStar X** server to devices for access control. When you transfer user information to a device, the device uses it to determine access permissions and can run authentication offline.
@@ -36,5 +33,7 @@ User information is transferred to the selected devices.
 * If you change information for a user already registered on the device, you must resend the user information to apply the changes to the device. For more information about using the <Cmd sid='setting.server.automaticUserSync' product='2' /> option to synchronize user information with devices, see <DocLink docId='platform/biostar_x/settings-server-server#user-sync' />.
 
 * Each device has a limit to the number of users that can be registered. Check the number of users that can be registered on the device.
+
+* If you transfer a user with more than 16 access groups to a device that does not support <Cmd sid="setting.server.limitExpansion" product='2' />, or if the total number of access groups for users stored on the device exceeds the device limit, the user is not stored on the device. In this case, the device appears as Failed in the transfer results, and the reason appears in the detailed failure report. For more information about resolving sync failures, see <DocLink docId='platform/biostar_x/settings-device-using-functions#sync-failure' />.
 
 :::

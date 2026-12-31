@@ -2,9 +2,6 @@
 id: settings-device-details-advanced
 title: Configure Advanced Settings
 description: The Advanced Settings section includes settings for the master administrator, device administrator, screen/sound, triggers and actions, and more.
-keywords:
-  - Device
-  - advanced
 ---
 
 Learn about the settings available in the <Cmd sid='device.info.advanced' product='2' /> section. Learn how to set up the master administrator, administrator permissions, T&A events, screen/sound, triggers and actions, image logs, Wiegand, and security tamper, and what each option means. Apply settings that fit your environment to manage the device efficiently.
@@ -158,43 +155,47 @@ If the device administrators include a user already deleted from **BioStar X**, 
 
 ## Attendance management {/* #attendance-management */}
 
-In the <Cmd sid='device.info.tna' product='2' /> group, change the names of the device's attendance events or set the attendance mode.
+In the <Cmd sid='device.info.tna' product='2' /> group, change the names of the device's T&A events or set the T&A mode.
 
 <Image src='/img/biostarx-setting-device-edit-advanced-tna.png' />
 
-* <Cmd sid='device.info.tnaMode' product='2' />: Set how attendance events are recorded.
+* <Cmd sid='device.info.tnaMode' product='2' />: Set how T&A events are recorded.
 
-  * <Cmd sid='device.tna.mode.unused' product='2' />: Attendance events are not recorded.
+  * <Cmd sid='device.tna.mode.unused' product='2' />: T&A events are not recorded.
 
-  * <Cmd sid='device.tna.mode.byUser' product='2' />: The user can select an attendance event when authenticating.
+  * <Cmd sid='device.tna.mode.byUser' product='2' />: The user can select a T&A event when authenticating.
 
-  * <Cmd sid='device.tna.mode.bySchedule' product='2' />: Attendance events automatically change based on the schedule you set. Select a schedule to apply to attendance events.
+  * <Cmd sid='device.tna.mode.bySchedule' product='2' />: T&A events automatically change based on the schedule you set. Select a schedule to apply to T&A events.
 
-  * <Cmd sid='device.tna.mode.lastChoice' product='2' />: Users can continue using the last attendance event they used.
+  * <Cmd sid='device.tna.mode.lastChoice' product='2' />: Users can continue using the last T&A event they used.
 
-  * <Cmd sid='device.tna.mode.fixed' product='2' />: Only the selected attendance event can be used. Select the fixed attendance event to use.
+  * <Cmd sid='device.tna.mode.fixed' product='2' />: Only the selected T&A event can be used. Select the fixed T&A event to use.
 
-* <Cmd sid='device.info.tnaRequired' product='2' />: Set this to require the user to record an attendance event when authenticating.
+* <Cmd sid='device.info.tnaRequired' product='2' />: Set this to require the user to record a T&A event when authenticating.
 
-   :::note
+  :::note
 
-   This option is available when the <Cmd sid='device.info.tnaMode' product='2' /> option is set to <Cmd sid='device.tna.mode.byUser' product='2' />. 
+  This option is available when the <Cmd sid='device.info.tnaMode' product='2' /> option is set to <Cmd sid='device.tna.mode.byUser' product='2' />. 
 
-   :::
+  :::
 
-* <Cmd sid='device.info.tnaEvent' product='2' />: Edit attendance event names or add schedules used when the <Cmd sid='device.info.tnaMode' product='2' /> option is set to <Cmd sid='device.tna.mode.bySchedule' product='2' />.
+* <Cmd sid='device.info.tnaEvent' product='2' />: Edit T&A event names or add schedules used when the <Cmd sid='device.info.tnaMode' product='2' /> option is set to <Cmd sid='device.tna.mode.bySchedule' product='2' />.
 
   * <Cmd sid='device.tna.eventKey' product='2' />: Shows a list of keys you can use to log attendance.
 
-  * <Cmd sid='device.tna.label' product='2' />: Change the attendance event name based on <Cmd sid='device.tna.eventKey' product='2' />.
+  * <Cmd sid='device.tna.label' product='2' />: Change the T&A event name based on <Cmd sid='device.tna.eventKey' product='2' />.
 
   * <Cmd sid='device.tna.schedule' product='2' />: Set the schedule for automatic changes when the <Cmd sid='device.info.tnaMode' product='2' /> option is set to <Cmd sid='device.tna.mode.bySchedule' product='2' />.
 
     <Image src='/img/biostarx-setting-device-edit-advanced-tna-auto.png' />
 
+import TnaModeLimitation from './_bsx-tna-mode-limitation.mdx';
+
 :::info
 
-* Devices without an LCD screen can use <Cmd sid='device.tna.mode.fixed' product='2' /> or <Cmd sid='device.tna.mode.bySchedule' product='2' /> mode and record a fixed attendance event or a schedule-based one. Supported devices are XPass Q2, XPass 2, XPass D2, BioEntry P2, and BioEntry W2.
+<TnaModeLimitation />
+
+* If <Cmd sid='device.tna.mode.byUser' product='2' /> or <Cmd sid='device.tna.mode.lastChoice' product='2' /> was set for the device above in **BioStar X v1.0.3** or earlier, it appears as <Cmd sid='device.tna.mode.unused' product='2' /> on the device details screen after you upgrade to **BioStar X v1.0.4** or later. Since the values shown on the screen are applied to the device only after you save them, check the T&A mode and click <Cmd sid='button.apply' product='2' />.
 
 * For more information about setting up a new schedule, see <DocLink docId='platform/biostar_x/settings-schedule' />.
 
@@ -208,7 +209,7 @@ Change the device screen and sound settings. Available options may vary dependin
 
 <details>
 
-<summary>XPass 2, XPass D2, BioEntry P2, BioEntry W2</summary>
+<summary>XPass 2a, XPass 2, XPass D2, BioEntry P2, BioEntry W2</summary>
 
 * <Cmd sid='device.info.sound' product='2' />: Turn sound on or off.
 
@@ -250,7 +251,7 @@ The <Cmd sid='device.info.keypadBackLight' product='2' /> option is available on
 
   * <Cmd sid='device.display.background.slideShow' product='2' />: Shows up to 10 images registered by the user as a slideshow on the home screen. To register an image, click <Cmd sid='common.add' product='2' />.
 
-   :::note
+  :::note
 
   * To apply the changes to the device immediately, click <Cmd sid='button.update' product='2' />.
 
@@ -258,15 +259,15 @@ The <Cmd sid='device.info.keypadBackLight' product='2' /> option is available on
 
   * The BioStation 2 model supports the <Cmd sid='device.display.background.notice' product='2' /> and <Cmd sid='device.display.background.slideShow' product='2' /> options.
 
-   :::
+  :::
 
 * <Cmd sid='device.info.sound' product='2' />: Set the sound effects played when the device starts, authentication succeeds, or authentication fails. Select a *\*.wav* file that is 500 KB or smaller. Click <Cmd sid='button.browse' product='2' />.
 
-   :::note
+  :::note
 
-   To apply the changes to the device immediately, click <Cmd sid='button.update' product='2' />.
+  To apply the changes to the device immediately, click <Cmd sid='button.update' product='2' />.
 
-   :::
+  :::
 
 </details>
 
@@ -290,11 +291,11 @@ The <Cmd sid='device.info.keypadBackLight' product='2' /> option is available on
 
 * <Cmd sid='device.info.serverPrivateMsg' product='2' />: Set whether to use a private message that appears on the screen when the user authenticates.
 
-   :::note
+  :::note
 
-   If <Cmd sid='device.info.multiFaceAuth.label' product='2' /> is set to <Cmd sid='common.use' product='2' /> on the device, this option is not available. For more information about <Cmd sid='device.info.multiFaceAuth.label' product='2' />, see <DocLink docId='platform/biostar_x/settings-device-details-auth#faceDetectionSettings' />.
+  If <Cmd sid='device.info.multiFaceAuth.label' product='2' /> is set to <Cmd sid='common.use' product='2' /> on the device, this option is not available. For more information about <Cmd sid='device.info.multiFaceAuth.label' product='2' />, see <DocLink docId='platform/biostar_x/settings-device-details-auth#faceDetectionSettings' />.
 
-   :::
+  :::
 
 * <Cmd sid='device.info.useVoice' product='2' />: Use voice guidance instead of notification tones.
 
@@ -306,7 +307,7 @@ The <Cmd sid='device.info.keypadBackLight' product='2' /> option is available on
 
   * <Cmd sid='device.display.background.notice' product='2' />: Shows text entered by the administrator on the home screen.
 
-   :::note
+  :::note
 
   * To apply the changes to the device immediately, click <Cmd sid='button.update' product='2' />.
 
@@ -314,15 +315,15 @@ The <Cmd sid='device.info.keypadBackLight' product='2' /> option is available on
 
   * If you set the home screen to <Cmd sid='device.display.background.logo' product='2' /> and <Cmd sid='device.display.background.slideShow' product='2' />, you can show up to 10 images as a slideshow on the home screen. To register an image, click <Cmd sid='common.add' product='2' />.
 
-   :::
+  :::
 
 * <Cmd sid='device.info.sound' product='2' />: Set the sound effects played when the device starts, authentication succeeds, or authentication fails. Select a *\*.wav* file that is 500 KB or smaller. Click <Cmd sid='button.browse' product='2' />.
 
-   :::note
+  :::note
 
-   To apply the changes to the device immediately, click <Cmd sid='button.update' product='2' />.
+  To apply the changes to the device immediately, click <Cmd sid='button.update' product='2' />.
 
-   :::
+  :::
 
 * <Cmd sid='device.info.defaultIdleScreen' product='2' />: Select the idle screen that appears when the device is not in use.
 
@@ -330,13 +331,13 @@ The <Cmd sid='device.info.keypadBackLight' product='2' /> option is available on
 
   * <Cmd sid='device.info.homeScreen' product='2' />: Shows the option selected under <Cmd sid='device.info.homeScreen' product='2' />.
 
-   :::note
+  :::note
 
   * This option is supported on the BioStation 3 Max, BioStation 3, X-Station 2, FaceStation F2, and FaceStation 2 models.
 
   * For more information about the <Cmd sid='device.info.playVideo' product='2' /> option, see <DocLink inner='#playVideo' />.
 
-   :::
+  :::
 
 </details>
 

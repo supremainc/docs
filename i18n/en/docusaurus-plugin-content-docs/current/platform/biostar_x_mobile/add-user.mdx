@@ -2,11 +2,6 @@
 id: add-user
 title: Register Users
 description: Learn how to register users through the BioStar X mobile app.
-keywords:
-  - BioStar X
-  - Mobile
-  - Register Users
-  - Add
 ---
 
 When you need to add a new user or a temporary visitor to the system, you can register basic information and permissions and enroll authentication methods at the same time.
@@ -23,13 +18,19 @@ When you need to add a new user or a temporary visitor to the system, you can re
 
    :::note
 
-   You can also access it through the side menu. Tap <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>User</Cmd>.
+   Alternatively, access it from the side menu. Tap <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>User</Cmd> → <Cmd>User</Cmd>.
 
    :::
 
 2. Tap <IcAdd title='Add user' /> in the upper-right corner of the screen.
 
 3. Enter the user's basic information and set up credentials.
+
+:::info
+
+To register a user, you need <Cmd sid='settings.account.menu.fullAccess' product='2' /> in the <Cmd sid='shell.header.user' /> menu. For more information, see <DocLink docId='platform/biostar_x_mobile/operator-permissions' />.
+
+:::
 
 </Column>
 </Columns>
@@ -75,14 +76,20 @@ To delete the enrolled profile image, tap <Cmd>Remove Picture</Cmd>.
 
 * <Cmd>Account Level</Cmd>: Select the user's account level.
 
+  <div className='table-fixed'>
+
   | Account level | > | Permissions by menu |
   | --- | --- | --- |
   | <Cmd>None</Cmd> | \- | None |
   | <Cmd>Administrator</Cmd> | All menus | All permissions |
   | <Cmd>User Operator</Cmd> | <Cmd sid='shell.header.user' /> | Read, Write |
-  | <Cmd>Monitoring Operator</Cmd> | <Cmd sid='shell.header.arena' />, <Cmd sid='shell.header.data' />, <Cmd sid='shell.header.dashboard' /> | Read, Write |
+  | <Cmd>Monitoring Operator</Cmd> | <Cmd sid='shell.header.arena' />, <Cmd sid='shell.header.data' /> | Read, Write |
+  | ^ | <Cmd sid='shell.header.dashboard' /> | Read |
   | <Cmd>T&A Operator</Cmd> | <Cmd sid='common.gnb.time_attendance' product='2' /> | Read, Write |
+  | ^ | <Cmd sid='shell.header.user' /> | Read |
   | <Cmd>Visitor Operator</Cmd> | <Cmd sid='common.gnb.visitor' product='2' /> | Read, Write |
+
+  </div>
 
    :::note
 
@@ -92,7 +99,7 @@ To delete the enrolled profile image, tap <Cmd>Remove Picture</Cmd>.
 
    :::
 
-* <Cmd>User Group</Cmd>: Select the group the user belongs to.
+* <Cmd>User Group</Cmd>: Select the group the user belongs to. For administrators with limited user group permissions, only allowed groups appear, and the first group is selected by default when registering a new user.
 
 * <Cmd>Email</Cmd>: Enter the user's email address.
 
@@ -123,7 +130,7 @@ import UserNameIDrule from '../../common/_bsx-user-id-name-rule.mdx';
 
 ## Enroll credentials
 
-When you register a user, you can also enroll a credential so the user can access the access control system. You can enroll the user's fingerprints, face, card information, and password as credentials. Credentials can be added or modified when registering or updating a user.
+When you register a user, you can also enroll a credential so the user can access the access control system. You can enroll the user's fingerprints, facial data, card information, and PINs as credentials. Credentials can be added or changed when you register a new user or edit a user.
 
 <Columns className='mt--50'>
 <Column className='width--23'>
@@ -147,12 +154,61 @@ Enroll a PIN credential so the user can gain access by entering a PIN on the dev
 
 * The PIN must be from 4 to 16 digits long and contain only numbers.
 
-* You can enroll a maximum of one PIN credential per user.
+* You can enroll up to one PIN credential per user.
 
 :::
 
 </Column>
 </Columns>
+
+#### Set a duress PIN {/* #duress-pin */}
+
+If you are forced to unlock a door, enter the duress PIN instead of the regular PIN; the door unlocks as usual, and **BioStar X** logs a duress authentication event.
+
+You do not enter the duress PIN separately. Use the value obtained by adding 1 to the last digit of the normal PIN, and if the last digit is 9, change it to 0. The preceding digits do not change.
+
+| Normal PIN | Duress PIN |
+| :-: | :-: |
+| 1234 | 1235 |
+| 1239 | 1230 |
+
+1. Tap <Cmd>Credential</Cmd> → <Cmd>PIN</Cmd>.
+
+2. Enter the same PIN in <Cmd>PIN</Cmd> and <Cmd>Confirm PIN</Cmd>. Even users who already enrolled a PIN must re-enter the PIN to change the duress PIN setting.
+
+3. Turn on <Cmd>Duress PIN</Cmd>. You cannot turn it on without entering a PIN.
+
+   <Image src='/img/mobile/bsx-mobile-app-add-user-credential-duresspin.png' width='30%' alone />
+
+   :::note
+
+   A warning appears if a device that does not support duress PIN is connected to **BioStar X**. You can still turn on the option even if a warning appears, but the duress PIN does not work on that device.
+
+   :::
+
+4. Tap <Cmd>OK</Cmd>.
+
+5. To save user information, tap <IcSave title='Save' /> in the upper-right corner of the screen.
+
+6. Explain the duress PIN entry rules to the user.
+
+:::caution
+
+* Re-entering the PIN in the mobile app automatically turns off <Cmd>Duress PIN</Cmd>. To keep using the duress PIN, turn it on again.
+
+* If a user with the duress PIN turned on enters the last digit of the normal PIN incorrectly and it matches the duress PIN, a duress authentication event may occur. Make sure the user enters the PIN correctly.
+
+:::
+
+:::info
+
+* The duress PIN is available when the **mobile app 1.0.7** or later connects to a server running **BioStar X v1.0.4** or later.
+
+* It works in authentication modes that combine the PIN with another authentication method, such as card + PIN or face + PIN. It does not work for authentication using PIN only.
+
+* The warning list does not include slave devices connected over RS-485, so check for yourself whether they support duress PIN. For supported devices and firmware versions, see <DocLink docId='platform/biostar_x/enroll-credential-pin#duress-pin-devices' target='_blank' /> in the **BioStar X** Administrator Guide.
+
+:::
 
 <Columns className='mt--50'>
 <Column className='width--23'>
@@ -164,15 +220,15 @@ Enroll a PIN credential so the user can gain access by entering a PIN on the dev
 
 ### Enroll fingerprints {/* #enrollFingerprint */}
 
-You can enroll the user's fingerprint as a means of authentication for access control. Enroll the user's fingerprint information through a device that supports fingerprint authentication.
+Enroll the user's fingerprint as an access credential. Enroll the user's fingerprint data on a device that supports fingerprint authentication.
 
 :::note
 
 **Before enrolling fingerprints...**
 
-* Ensure that the user's fingerprint is clean and dry.
+* Make sure the user's fingerprint is clean and dry.
 
-* Do not enroll injured fingers or fingers with faint fingerprints.
+* Don't enroll injured fingers or fingers with faint fingerprints.
 
 :::
 
@@ -182,7 +238,7 @@ You can enroll the user's fingerprint as a means of authentication for access co
 
 3. In the <Cmd>Add Device</Cmd> pop-up, select a device for fingerprint enrollment and tap <Cmd>Yes</Cmd>.
 
-4. Use <Cmd>Scan Quality</Cmd> to adjust fingerprint quality. The default is **80**. If the quality does not meet the required level, you cannot enroll the fingerprint.
+4. Use <Cmd>Scan Quality</Cmd> to adjust fingerprint quality. The default is **80**. You cannot enroll fingerprint data unless the quality meets the set level.
 
 5. Tap <IcAdd title='Add' /> in the upper-right corner of the screen.
 
@@ -219,13 +275,13 @@ You can enroll the user's fingerprint as a means of authentication for access co
 
 ### Enroll IR face
 
-You can enroll the user's face as a means of authentication for access control. IR face enrollment is an authentication method that captures the user's face using an infrared camera.
+Enroll a user's face as an authentication credential for access. IR Face enrollment is an authentication method that captures the user's face with an infrared camera.
 
 1. Tap <Cmd>Credential</Cmd> → <Cmd>IR Face</Cmd>.
 
 2. Tap <Cmd>Device</Cmd>, select a device that supports IR face enrollment, and then tap <Cmd>Yes</Cmd>.
 
-3. Adjust <Cmd>Face Pose Variation</Cmd> to set sensitivity for face position, angle, and distance. The default is **4**. Set it high to obtain a precise IR face template.
+3. Adjust <Cmd>Face Pose Variation</Cmd> to set sensitivity for face position, angle, and distance. The default is **4**. Set it to High to get an accurate IR Face template.
 
 4. Tap <IcAdd title='Add' /> in the upper-right corner of the screen.
 
@@ -239,7 +295,7 @@ You can enroll the user's face as a means of authentication for access control. 
 
 :::info
 
-* Devices that can enroll IR face are as follows:
+* For devices that support enrolling IR Face, see below.
 
   * FaceStation 2
 
@@ -247,7 +303,7 @@ You can enroll the user's face as a means of authentication for access control. 
 
 * A user can have up to 5 IR faces.
 
-* If the face authentication rate is low, delete face information and enroll a new face.
+* If the facial authentication rate is low, delete the face information and enroll a new face.
 
 * To edit an enrolled IR face, tap the IR face credential and repeat the previous steps.
 
@@ -264,9 +320,9 @@ You can enroll the user's face as a means of authentication for access control. 
 </Column>
 <Column className='padding--l40'>
 
-### Enroll face
+### Face enrollment
 
-You can enroll the user's face as a means of authentication for access control. Facial enrollment is an authentication method that captures the user's face with a camera. In the BioStar X mobile app, you can also import a face image saved on your mobile device or take a photo with the camera to enroll a face. You can also scan a face on a device that supports facial authentication and enroll it.
+Enroll a user's face as an authentication credential for access. Face enrollment uses a camera to capture the user's face as an authentication credential. In the BioStar X mobile app, you can also import a face image saved on your mobile device or take a photo with the camera to enroll a face. You can also scan a face on a device that supports facial authentication and enroll it.
 
 1. Tap <Cmd>Credential</Cmd> → <Cmd>Face</Cmd>.
 
@@ -292,19 +348,95 @@ You can enroll the user's face as a means of authentication for access control. 
 
    * <Cmd>Device Scan</Cmd>:  Scans a face with the device selected in <Cmd>Device</Cmd>.
 
-6. When the face is recognized, the face image appears in the pop-up.
+6. When a face is recognized, the app automatically runs a face duplicate check, and the pop-up shows the face image and results.
 
    <Image src='/img/mobile/bsx-mobile-app-add-user-credential-face-success.png' width='30%' alone />
 
-7. To complete face enrollment, tap <Cmd>OK</Cmd>.
+7. When <Cmd>Scan Successful</Cmd> appears, tap <Cmd>OK</Cmd>. If a different result appears, see <DocLink inner='#face-duplicate-check' />.
 
 :::info
+
+* You can enroll up to two faces.
 
 * To use the enrolled face image as the profile image, turn on the <Cmd>Use as Profile Image</Cmd> option.
 
 * The app requires permission to take a face photo with your mobile device's camera or import a saved photo. Tap Allow in the permission request pop-up to enroll the face photo.
 
 * To edit an enrolled face, tap the face credential and repeat the previous steps.
+
+:::
+
+</Column>
+</Columns>
+
+#### Check face duplicate results {/* #face-duplicate-check */}
+
+When you enroll a face, the system first checks whether it belongs to the same person as the user's other face (same-person check), and then checks whether it is already enrolled for another user (duplicate check). Proceed as follows, depending on the result.
+
+<div className='table-fixed overflow-x'>
+
+| Result | Meaning | What to do |
+| :-: | --- | --- |
+| <Image src='/img/mobile/bsx-mobile-app-add-user-credential-face-success.png' alone /> | <Cmd>Scan Successful</Cmd>: A face that can be enrolled. | Tap <Cmd>OK</Cmd>. |
+| <Image src='/img/mobile/bsx-mobile-app-add-user-credential-face-duplicate.png' alone /> | <Cmd>Duplicate Face Detected (N)</Cmd>: A face already enrolled for N other users. | To cancel enrollment, tap <Cmd>Cancel</Cmd>. To ignore the duplicate and enroll it, tap <Cmd>Enroll Anyway</Cmd>. |
+| <Image src='/img/mobile/bsx-mobile-app-add-user-credential-face-different.png' alone /> | <Cmd>1st Face and 2nd Face belong to different people.</Cmd>: This face is identified as a different person from the user's other face, so it cannot be enrolled. | After you tap <Cmd>OK</Cmd>, enroll the face again or delete the other face that was enrolled incorrectly. |
+| - | <Cmd>Face Duplicate Check Failed</Cmd>: The check could not be completed, so the face is not enrolled. | Tap <Cmd>OK</Cmd>, and then re-enroll the face after a moment. |
+
+</div>
+
+:::info
+
+* Face duplicate check is available when you connect the **mobile app 1.0.7** or later to a **BioStar X v1.0.4** or later server.
+
+* Duplicate users appear in an **ID (name)** list. Users that you do not have permission to view appear as <Cmd>No Permission to View</Cmd>.
+
+* In the app, you cannot go to the details screen for a duplicate user. Resolve duplicate faces in **BioStar X** web.
+
+* If you tap <Cmd>Enroll Anyway</Cmd>, the face is added to the list without additional confirmation. When you save the user, the server checks again, and records the result in the audit log if it finds a duplicate. For more information, see <DocLink docId='platform/biostar_x/face-duplicate-check#audit' target='_blank' /> in the **BioStar X** documentation.
+
+:::
+
+<Columns className='mt--50'>
+<Column className='width--23'>
+
+<Image src='/img/mobile/bsx-mobile-app-add-user-credential-face-check-duplicate.png' alone />
+
+</Column>
+<Column className='padding--l40'>
+
+#### Manually check added faces {/* #manual-face-check */}
+
+Check saved or unsaved faces one by one. When you save the user, the app does not recheck duplicates, so manually check before saving if time has passed since you added the face.
+
+1. Tap <Cmd>Credential</Cmd> → <Cmd>Face</Cmd>.
+
+2. Tap the entry with the enrolled face.
+
+3. In the pop-up, tap <Cmd>Face Duplicate Check</Cmd> and review the results.
+
+:::info
+
+* If there are no duplicate faces, the <Cmd>No duplicate faces found.</Cmd> message appears.
+
+* Saved faces show only the results and do not change. If an unsaved face is a duplicate, you can select <Cmd>Cancel</Cmd> or <Cmd>Enroll Anyway</Cmd>.
+
+* If you tap <Cmd>Cancel</Cmd> for an unsaved duplicate face, or tap <Cmd>OK</Cmd> when the face is determined to belong to a different person, the entry returns to its state before you added the face.
+
+* To check multiple users' faces at once, use the **BioStar X** web. For more information, see <DocLink docId='platform/biostar_x/face-duplicate-check#manual-check' target='_blank' /> in the **BioStar X** Administrator Guide.
+
+:::
+
+:::note
+
+**Faces excluded from checks**
+
+The following faces are excluded from checks. When you run a manual check, the <Cmd>There are no faces to check.</Cmd> message appears.
+
+* Imported faces enrolled on devices that support IR face, such as FaceStation 2 and FaceLite: Re-enroll the face to check it.
+
+* Faces enrolled with <Cmd>Take photo</Cmd> or <Cmd>From Gallery</Cmd> in mobile app 1.0.6 or earlier: To check these faces, re-enroll them or run face migration in **BioStar X** web. For more information, see <DocLink docId='platform/biostar_x/migration-face' target='_blank' /> in the **BioStar X** Administrator Guide.
+
+IR face credentials do not support face duplicate checks.
 
 :::
 
@@ -381,11 +513,13 @@ To stop using an enrolled card, tap the card's toggle switch to set it to <Cmd>B
 
 :::info
 
-* To issue a smart card, the correct card type must be set. For more information on card formats, see <DocLink docId='platform/biostar_x/settings-credential-smart-format' target='_blank' />.
+* To issue a smart card, you must set the correct card format. For more information on card formats, see <DocLink docId='platform/biostar_x/settings-credential-smart-format' target='_blank' />.
 
-* The user information stored on the smart card uses information stored in **BioStar X**. Failure to store updated user information may result in incorrect information being stored on the smart card. Additionally, if the updated user information is not synchronized with the device, the device may fail to perform authentication.
+* The user information stored on the smart card uses the information stored in **BioStar X**. If you do not save the updated user information, incorrect user information may be stored on the smart card. Also, if you do not synchronize the updated user information with the device, the device may fail to authenticate.
 
 * To add PIN authentication information, enroll a PIN first. For more information on enrolling a PIN, see <DocLink inner='#enrollPin' />.
+
+* For users who use a duress PIN, <Cmd>Duress</Cmd> appears in the <Cmd>PIN</Cmd> field on the card enrollment screen. If you change the duress PIN setting after issuing <Cmd>Access On Card</Cmd>, reissue the card. You do not need to reissue <Cmd>Secure Credential Card</Cmd>. For more information about the duress PIN, see <DocLink inner='#duress-pin' />.
 
 * To add fingerprint credential information, enroll a fingerprint first. For more information on fingerprint enrollment, see <DocLink inner='#enrollFingerprint' />.
 
@@ -419,7 +553,7 @@ User information (card ID, PIN, access group, period, fingerprint template, face
 
    <Image src='/img/mobile/bsx-mobile-app-add-user-credential-smartcard-aoc-add-pam.png' width='30%' alone />
 
-7. To enroll the card, tap <Cmd>Writes Smart Card</Cmd>.
+7. To enroll a card, tap <Cmd>Write Smart Card</Cmd>.
 
 8. Hold the card up to the selected device to store the user information on the card.
 
@@ -453,7 +587,7 @@ User information (card ID, PIN, fingerprint template, and face template) can be 
 
    <Image src='/img/mobile/bsx-mobile-app-add-user-credential-smartcard-scc-add-finger.png' width='30%' alone />
 
-7. To enroll the card, tap <Cmd>Writes Smart Card</Cmd>.
+7. To enroll a card, tap <Cmd>Write Smart Card</Cmd>.
 
    <Image src='/img/mobile/bsx-mobile-app-add-user-credential-smartcard-scc-type.png' width='30%' alone />
 
@@ -463,7 +597,7 @@ User information (card ID, PIN, fingerprint template, and face template) can be 
 
 #### Read card / format
 
-You can format smart cards and rewrite information.
+This feature formats smart cards and rewrites information.
 
 1. Tap <Cmd>Credential</Cmd> → <Cmd>Card</Cmd>.
 

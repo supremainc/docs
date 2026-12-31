@@ -2,9 +2,6 @@
 id: settings-visitor
 title: Configure Visitor Settings
 description: Configure visitor sites and visitor PCs for visitor management, and set entry terms and guidance text for visitors. You can also add the information you require from visitors by using custom visitor fields.
-keywords:
-  - Visitor Management
-  - Custom field
 ---
 
 Configure visitor sites and visitor PCs for visitor management, and set entry terms and guidance text for visitors. You can also add the information you require from visitors by using custom visitor fields.
@@ -36,17 +33,21 @@ Set the access group and whether to use cards on the visit request PC or visitor
 
 * <Cmd sid="setting.server.custom_field.configure.th.name" product='2' />: Enter the site name.
 
-  :::info
+  :::note
 
-  * The site name can be up to 48 characters.
+  The site name can be up to 48 characters.
 
   :::
 
-* <Cmd sid="visitor.accessGroup" product='2' />: Select the access group to assign to the visitor.
+* <Cmd sid="visitor.accessGroup" product='2' />: Select the access group to assign to the visitor. Access groups of the <Cmd sid='accessGroup.authenticateOnly' /> type do not appear in the selection list.
 
-  :::info
+  :::note
 
-  If you set up access groups for visitors in advance, management is easier. For more information about access group settings, see <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />.
+  * If you set up access groups for visitors in advance, management is easier.
+
+  * You cannot change the type of the access group assigned to a visitor site, or to visitors who have not checked out, to <Cmd sid='accessGroup.authenticateOnly' />.
+
+  * For more information about access group settings and access group types, see <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group' />.
 
   :::
 

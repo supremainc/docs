@@ -224,7 +224,7 @@ Follow the steps below to link the required tables in the secondary database to 
 
   :::info
 
-  Due to the nature of FederatedX, set `Table_type` to 'BASE TABLE'. `VIEW type` also works, but is not recommended.
+  Due to the nature of FederatedX, you should set `Table_type` to 'BASE TABLE'. `VIEW type` also works, but is not recommended.
 
   :::
 
@@ -294,7 +294,7 @@ GRANT ALTER ANY LOGIN TO [biostar_x_user];
 
 #### Grant permissions for the secondary database
 
-1. sysadmin privileges are required to connect User Mapping for the tables and users in the secondary database. Then add the `db_owner` role.
+1. sysadmin privileges are required to connect User Mapping for the tables and users in the secondary database. Then assign the `db_owner` role.
 
    <Image src='/img/common/biostarx-subdb-user-mapping.png' alone />
 

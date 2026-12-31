@@ -1,16 +1,10 @@
 ---
 id: settings-server-server
 title: Configure Advanced Server Settings
-description: Learn how to configure the basic information of the BioStar X server, user and device management, server matching, system log levels, and face image storage.
-keywords:
-  - Server settings
-  - User Management
-  - Device Management
-  - Server matching
-  - System log
+description: Learn how to configure basic information, user and device management, credentials, server matching, system log levels, and face image storage on the BioStar X server.
 ---
 
-You can change settings for the **BioStar X** server basics, user and device management, server matching, system log levels, and face image storage.
+You can change settings for basic information, user and device management, credentials, server matching, system log levels, and face image storage on the **BioStar X** server.
 
 1. On the <Cmd sid='shell.header.launcher' /> page, click <Cmd sid='shell.header.setting' />.
 
@@ -21,6 +15,8 @@ You can change settings for the **BioStar X** server basics, user and device man
    * <Cmd sid='common.general' product='2' />: Sets the IP address, port number, session timeout, event log upload method, and log retention period.
 
    * <Cmd sid='setting.server.userDeviceManagement' product='2' />: Changes user and device management settings.
+
+   * <Cmd sid='setting.menu.credential.root' />: Set the security level for face duplicate check.
 
    * <Cmd sid='setting.server.logLevelManagement' product='2' />: Changes system log level settings.
 
@@ -116,6 +112,8 @@ In the <Cmd sid="setting.userDevice.useridType" product='2' /> option, select <C
 
 * X-Station 2 firmware v1.0.0 or later
 
+* XPass 2a firmware v1.0.0 or later
+
 * XPass 2 firmware v1.0.0 or later
 
 * FaceLite firmware v1.0.0 or later
@@ -147,6 +145,108 @@ In the <Cmd sid="setting.userDevice.useridType" product='2' /> option, select <C
 If you change from <Cmd sid="setting.userDevice.useridType.alphanumeric" product='2' /> to <Cmd sid="setting.userDevice.useridType.numeric" product='2' />, you must delete all user information registered in **BioStar X**.
 
 :::
+
+### <Cmd sid="setting.server.limitExpansion" product='2' className='normal' /> {/* #limit-expansion */}
+
+Turn on the <Cmd sid="setting.server.limitExpansion" product='2' /> option when you need to assign more than 16 access groups to a user with a wide access range, or add more than 128 schedules. Turning on this option increases the maximum number of access groups per user and the maximum number of schedules as follows.
+
+<div className='table-fixed'>
+
+| Option | <Cmd sid='common.inactive' product='2' />(Default) | <Cmd sid='common.active' product='2' /> |
+| :-: | :-: | :-: |
+| Access groups per user | 16 | 2,048 |
+| Schedule | 128 | 2,048 |
+
+</div>
+
+* The access group count per user excludes duplicates and includes access groups assigned directly and through user groups.
+
+* The schedule count does not include the default schedule, **Always**.
+
+* There is no limit to the total number of access groups that can be registered on the server.
+
+<details>
+<summary>View devices and firmware versions that support <Cmd sid="setting.server.limitExpansion" product='2' /></summary>
+
+* BioStation 3 firmware v1.6.0 or later
+
+* BioStation 3 Max firmware v1.2.0 or later
+
+* XPass 2a firmware v1.0.0 or later
+
+* XPass 2 firmware v1.6.0 or later
+
+</details>
+
+#### Enable the option {/* #limit-expansion-enable */}
+
+You can turn on this option only when all TCP/IP-connected devices registered in **BioStar X** with RS-485 mode set to <Cmd sid='device.rs485.default' product='2' /> or <Cmd sid='device.rs485.master' product='2' /> support it. This includes disconnected devices and devices connected to a multi-communication server.
+
+1. Click <Cmd sid="setting.server.limitExpansion" product='2' /> to change it to <Cmd sid='common.active' product='2' />.
+
+2. To save the settings, click <Cmd sid='button.apply' product='2' /> in the lower-right corner of the screen.
+
+:::info
+
+* If an unsupported device is added before you save after turning on the option, the <Cmd sid='setting.server.limitExpansionCannotEnableTitle' product='2' /> pop-up appears and the option is not saved.
+
+* Turning the option on or off is recorded in the audit trail as a server setting change. For more information about the audit trail, see <DocLink docId='platform/biostar_x/settings-system-audit-trail-ac' />.
+
+:::
+
+#### Check unsupported devices and upgrade firmware {/* #limit-expansion-unsupported-devices */}
+
+If at least one device that does not support the <Cmd sid="setting.server.limitExpansion" product='2' /> option is registered in **BioStar X**, the switch is disabled and the <Cmd sid='setting.server.limitExpansionViewUnsupportedDevices' product='2' /> link appears. Click the link to check unsupported devices and upgrade the firmware.
+
+1. Click <Cmd sid='setting.server.limitExpansionViewUnsupportedDevices' product='2' />.
+
+   <Image src='/img/biostarx-settings-server-expand-not-support-view.png' />
+
+2. When the pop-up list of devices that do not support the option appears, select the checkbox for the device to upgrade the firmware. To select devices on all pages at once, select the <Cmd sid='checkbox.selectAll' product='2' /> checkbox above the list.
+
+   <Image src='/img/biostarx-settings-server-expand-not-support-popup.png' />
+
+3. Click the <Cmd sid='button.firmwareUpgrade' product='2' /> button.
+
+4. In the firmware upgrade window, run the upgrade. For more information, see <DocLink docId='platform/biostar_x/settings-device-upgrade-firmware' />.
+
+5. After the upgrade is complete, when you close the firmware upgrade window, the unsupported device list is refreshed.
+
+When all unsupported devices are gone, close the pop-up and turn on the option again.
+
+:::info
+
+* The unsupported device list shows only devices in device groups that you have permission for. If all unsupported devices are in device groups that you do not have permission for, the <Cmd sid='device.constraint.unsupportedRemain.title' product='2' /> pop-up appears. Contact an administrator who has permission for that device group.
+
+* If you do not have Devices menu permissions, the <Cmd sid='device.constraint.noDeviceMenuPermission.title' product='2' /> pop-up appears. If your Devices menu permission is read-only, only the list is available, and firmware cannot be upgraded.
+
+* If you register an unsupported device after you turn on the option, a warning banner appears above the device list. If you click <Cmd sid='setting.server.limitExpansionViewUnsupportedDevices' product='2' /> in the banner, the unsupported device list appears.
+
+:::
+
+#### Turn off the option {/* #limit-expansion-disable */}
+
+You cannot turn off the option if any data exceeds the maximum allowed when the option is off. Then the <Cmd sid='setting.server.limitExpansionCannotDisableTitle' product='2' /> pop-up appears. The system checks in the order below, and it checks the next one only after you resolve the previous one.
+
+1. **Access groups per user**: If any user has more than 16 access groups, the number of such users is shown. In the pop-up, you can download the user list as a CSV file. Reduce the access groups for the users in the list to 16 or fewer.
+
+2. **Schedules**: If there are more than 128 schedules, the current number of schedules is shown. Reduce schedules to 128 or fewer.
+
+:::info
+
+Only users in user groups that you have permission for are included in the CSV file. The file header shows the total number of users with more than 16 access groups. If this exceeds the user count in the list, some users are outside your permissions. For users outside your permissions, ask an administrator with permissions for the user group to clean up the users.
+
+:::
+
+#### Behavior on unsupported devices {/* #limit-expansion-unsupported-behavior */}
+
+When <Cmd sid="setting.server.limitExpansion" product='2' /> is turned on, if you add an unsupported device or exceed a device's storage limit, that device does not store all the data, and its device status in the device list appears as Sync Error. It does not affect other devices.
+
+* Users with more than 16 access groups are not stored on unsupported devices, and the device keeps the existing information.
+
+* If the schedules sent to the device exceed the device limit, only up to the limit are stored, and the remaining schedules and later edits and deletions are not applied.
+
+For more information about the reason for sync failure and how to clear it, see <DocLink docId='platform/biostar_x/settings-device-using-functions#sync-failure' />.
 
 ### <Cmd sid="setting.server.enrollment_device.title" product='2' className='normal' /> {/* #enrollment-device */}
 
@@ -243,6 +343,8 @@ To delete personal information and credential data from the **BioStar X** server
 
 * XPass Q2
 
+* XPass 2a
+
 * XPass 2
 
 * FaceLite
@@ -278,6 +380,8 @@ To delete personal information and credential data from the **BioStar X** server
 
 * XPass Q2
 
+* XPass 2a
+
 * XPass 2
 
 * FaceLite: FL-DB
@@ -304,7 +408,31 @@ To delete personal information and credential data from the **BioStar X** server
 
   :::
 
-* <Cmd sid="setting.server.hideCredentialFaces" product='2' />: To protect users' personal information, hide the preview image when you enroll face credentials. When this option is enabled, the preview screen does not appear when you enroll face credentials for a user.
+* <Cmd sid="setting.server.hideCredentialFaces" product='2' />: To protect users' personal information, hide the preview image when you enroll face credentials. When this option is enabled, the preview screen does not appear when you enroll face credentials for a user. In the duplicate user list in the face duplicate check results, a person icon appears instead of a face image.
+
+## Credential settings {/* #credential */}
+
+In the <Cmd sid='setting.menu.credential.root' /> section, set the face duplicate check criteria.
+
+<Image src='/img/biostarx-settings-server-credentials.png' />
+
+### <Cmd sid='setting.server.faceCheckSecurityLevel' className='normal' /> {/* #face-check-security-level */}
+
+Sets the criteria for determining whether two faces are the same in the face duplicate check. This setting applies to both the same-person check that compares multiple faces enrolled for one user and the duplicate check against other users.
+
+Move the slider to select one of <Cmd sid='team.user.credential.securityLevel.normal' />, <Cmd sid='team.user.credential.securityLevel.high' />, or <Cmd sid='team.user.credential.securityLevel.highest' />. The default is <Cmd sid='team.user.credential.securityLevel.normal' />. As you increase the security level, the system treats only more similar faces as the same face. It reduces the chance of incorrectly determining another person's face as the same face, but increases the chance of determining the same person's face as someone else.
+
+The criteria depend on the security level and the number of users with faces enrolled for the face duplicate check. User count is grouped into 500 or fewer, from 501 to 5,000, and 5,001 or more, and higher counts use stricter criteria. <Cmd sid='team.user.credential.securityLevel.highest' /> applies the same criteria regardless of user count.
+
+:::info
+
+* If you change the security level, it applies starting with the next check you run. Verify faces that are already enrolled again with a manual check. For more information, see <DocLink docId='platform/biostar_x/face-duplicate-check#manual-check' />.
+
+* The criteria based on user count applies automatically, and you do not need to set it separately. When you enroll faces in bulk, such as by importing a CSV file, the system uses the user count at the time you start the import.
+
+* Changes to security levels are recorded in <Cmd sid='setting.menu.auditTrail.acAuditLog' />.
+
+:::
 
 ## Set up server matching {/* #servermatching */}
 

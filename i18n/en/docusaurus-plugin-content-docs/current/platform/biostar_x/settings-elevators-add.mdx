@@ -2,9 +2,6 @@
 id: settings-elevators-add
 title: Register an Elevator
 description: Learn how to register an elevator for floor control.
-keywords:
-  - Elevator
-  - floor control
 ---
 
 Learn how to register and set up an elevator. An elevator is used for floor control and is part of the access control system along with doors. Registering an elevator lets you control access permissions for specific floors.
@@ -115,11 +112,13 @@ The <Cmd sid='common.option' product='2' /> section lets you set additional opti
 
   * <Cmd sid='door.dualAuthentication.approvalType.last' product='2' />: A regular user authenticates first, and then a user in the selected authentication group authenticates.
 
-  * <Cmd sid='door.approvalGroup' product='2' />: Set the group that the administrator belongs to. This option is available when <Cmd sid='door.dualAuthentication.approvalType' product='2' /> is set to <Cmd sid='door.dualAuthentication.approvalType.last' product='2' />.
+  * <Cmd sid='door.approvalGroup' product='2' />: Set the group that the administrator belongs to. This option is available when <Cmd sid='door.dualAuthentication.approvalType' product='2' /> is set to <Cmd sid='door.dualAuthentication.approvalType.last' product='2' />. Access groups of the <Cmd sid='accessGroup.authenticateOnly' /> type do not appear in the selection list.
 
   * <Cmd sid='door.authenticationTimeout' product='2' />: Set the waiting time between the first and second authentications. If the second authentication is not completed within the set time, the floor button does not activate.
 
   :::info
+
+  * When you turn <Cmd sid='door.dualAuthentication' product='2' /> off and on again, the setting is not saved if the previously selected <Cmd sid='door.approvalGroup' product='2' /> type changes to <Cmd sid='accessGroup.authenticateOnly' /> in the meantime. Change <Cmd sid='door.approvalGroup' product='2' /> to an access group of the <Cmd sid='accessGroup.authenticateAndOpen' /> type, and then save again. For more information about access group types, see <DocLink docId='platform/biostar_x/settings-access-control-manage-access-group#access-group-type' />.
 
   * To change dual authentication for the device configured in occupancy limit settings, modify the setting in the following menu. <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.accessManagement.root' /> → <Cmd sid='setting.menu.advancedAc.root' /> → <Cmd sid='zone.occupancy.title' product='2' />
 

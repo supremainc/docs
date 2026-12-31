@@ -24,7 +24,15 @@ Learn how to manage access control and time and attendance efficiently by settin
 
 :::info
 
-For more information about each option on the <Cmd sid='schedule.addNewSchedule' product='2' /> screen, see <DocLink inner='#addScheduleOptions' />.
+* For more information about each option on the <Cmd sid='schedule.addNewSchedule' product='2' /> screen, see <DocLink inner='#addScheduleOptions' />.
+
+* A maximum of 128 schedules can be added. When you turn on the <Cmd sid="setting.server.limitExpansion" product='2' /> option, you can add up to 2,048 schedules. For more information, see <DocLink docId='platform/biostar_x/settings-server-server#limit-expansion' />.
+
+* The default schedule, **Always**, does not count toward the maximum.
+
+* When you reach the maximum, you cannot add schedules. The same applies when you add schedules from schedule selection boxes on other screens, such as access levels, doors, and device settings.
+
+* If the number of schedules exceeds what a device can store, schedule sync stops for that device. For more information, see <DocLink docId='platform/biostar_x/settings-device-using-functions#sync-failure' />.
 
 :::
 
@@ -48,13 +56,15 @@ Set the following options on the <Cmd sid='schedule.addNewSchedule' product='2' 
 
   * Each day of the week or date can have up to five time slots.
 
+  * In the <Cmd sid='schedule.daily' product='2' /> schedule, you can set <Cmd sid='schedule.cycle' product='2' /> to up to 90 days.
+
   * To copy the time slot set directly above, click <IcTslot />.
 
   * To edit a time slot, click <IcEditUL />. To delete a time slot, click <IcEraser />.
 
 * <Cmd sid='schedule.holidaySchedule' product='2' />: Select whether to apply holiday schedules. When you select this option, you can set the details.
 
-  * Select a preset holiday from the <Cmd sid='common.none' product='2' /> list.  To add more holidays, click <Cmd sid='button.plusAdd' product='2' /> and set the holidays.
+  * Select a preset holiday from the <Cmd sid='common.none' product='2' /> list. To add more holidays, click <Cmd sid='button.plusAdd' product='2' /> and set the holidays. Up to 4 holiday schedules can be added to a schedule.
 
   * **Holiday time slots**: To set the time slots for holidays, click a time slot.
 
@@ -88,6 +98,8 @@ Set the following options on the <Cmd sid='schedule.addNewSchedule' product='2' 
 
 :::info
 
-To delete a holiday schedule, click <IcTrash2 />.
+* To delete a holiday schedule, click <IcTrash2 />.
+
+* Up to 128 holidays can be added to a holiday schedule. This number does not increase even if you turn on the <Cmd sid="setting.server.limitExpansion" product='2' /> option.
 
 :::
