@@ -130,3 +130,169 @@ BioStar 없이 슈프리마 장치를 **C•CURE 9000**에 직접 연결하는 *
   * [Installation Guide](/integration/ccure/device_hub/connector/ig-introduction): C•CURE Connector for Device Hub의 설치 및 설정 방법 안내
 
   * [User Manual](/integration/ccure/device_hub/connector/ug-overview): C•CURE 9000에서 장치를 관리하고 크리덴셜을 등록하는 방법 안내
+
+## Developer
+
+[ViOnyx AI Camera API 업데이트](/developer/vionyx)
+
+<details>
+<summary>Added Endpoint</summary>
+
+* `GET /health/live`
+* `GET /health/ready`
+* `GET /ai-events/common-areas`
+* `GET /channels/{channel_id}/rtsp-overlay`
+* `PUT /channels/{channel_id}/rtsp-overlay`
+* `GET /settings/camera/heater`
+* `PUT /settings/camera/heater`
+* `GET /onvif/mode`
+* `PUT /onvif/mode`
+* `GET /ai-events/{ai_event_id}/counts`
+* `POST /ai-events/{ai_event_id}/counts/{unit_id}/reset`
+* `GET /ai-events/{ai_event_id}/valid`
+* `GET /schedules`
+* `POST /schedules`
+* `GET /schedules/{schedule_id}`
+* `PUT /schedules/{schedule_id}`
+* `DELETE /schedules/{schedule_id}`
+* `GET /schedules/id-suggestions/next`
+* `POST /users/bulk-enroll`
+* `POST /users/bulk-enroll-jobs`
+* `GET /users/bulk-enroll-jobs/{job_id}`
+* `GET /users/id-suggestions/next`
+* `GET /users/voice-capacity`
+* `PUT /users/{user_id}/voice`
+* `DELETE /users/{user_id}/voice`
+* `POST /users/{user_id}/voice/play`
+* `POST /users/{user_id}/voice/stop`
+* `GET /access-control/door-status`
+* `GET /access-control/doors`
+* `POST /access-control/doors`
+* `GET /access-control/doors/{door_id}`
+* `PUT /access-control/doors/{door_id}`
+* `DELETE /access-control/doors/{door_id}`
+* `GET /access-control/doors/{door_id}/valid`
+* `GET /access-control/access-levels`
+* `POST /access-control/access-levels`
+* `GET /access-control/access-levels/{access_level_id}`
+* `PUT /access-control/access-levels/{access_level_id}`
+* `DELETE /access-control/access-levels/{access_level_id}`
+* `GET /access-control/access-levels/{access_level_id}/users`
+* `POST /access-control/access-levels/{access_level_id}/users`
+* `PUT /access-control/access-levels/{access_level_id}/users`
+* `DELETE /access-control/access-levels/{access_level_id}/users/{user_id}`
+* `GET /users/{user_id}/access-levels`
+* `POST /users/{user_id}/access-levels`
+* `PUT /users/{user_id}/access-levels`
+* `DELETE /users/{user_id}/access-levels/{access_level_id}`
+* `GET /access-control/door-trigger-bindings`
+* `POST /access-control/door-trigger-bindings`
+* `GET /access-control/door-trigger-bindings/{binding_id}`
+* `PUT /access-control/door-trigger-bindings/{binding_id}`
+* `DELETE /access-control/door-trigger-bindings/{binding_id}`
+* `GET /access-control/door-rules`
+* `POST /access-control/door-rules`
+* `GET /access-control/door-rules/{rule_id}`
+* `PUT /access-control/door-rules/{rule_id}`
+* `PATCH /access-control/door-rules/{rule_id}`
+* `DELETE /access-control/door-rules/{rule_id}`
+* `GET /access-control/apply/status`
+* `POST /access-control/apply`
+* `GET /access-control/access-levels/id-suggestions/next`
+* `GET /access-control/doors/id-suggestions/next`
+* `PATCH /ai-events/{ai_event_id}/counting-areas/{counting_area_id}/count-label-position`
+* `GET /system/rs485/slaves`
+* `GET /system/rs485/slaves/search`
+* `GET /system/rs485/slaves/{serial_number}`
+* `DELETE /system/rs485/slaves/{serial_number}`
+* `GET /system/rs485/slaves/{serial_number}/firmware`
+* `POST /system/rs485/slaves/{serial_number}/firmware`
+* `PUT /relay-ports/{relay_port_id}/idle-state`
+* `GET /input-ports`
+* `GET /input-ports/{input_port_id}`
+* `PUT /input-ports/{input_port_id}/idle-state`
+* `GET /settings/unauth-image-save`
+* `PUT /settings/unauth-image-save`
+* `GET /track-meta`
+* `PUT /track-meta`
+* `GET /track-meta/download`
+* `GET /track-meta/site-snapshot`
+* `PUT /track-meta/site-snapshot`
+* `POST /track-meta/site-snapshot/dry-run`
+
+</details>
+
+<details>
+<summary>Updated Endpoint</summary>
+
+* `GET /capabilities`
+* `GET /ai-events/area-of-interest`
+* `PUT /channels/{channel_id}`
+* `PATCH /channels/{channel_id}`
+* `GET /channels/{channel_id}/{profile}/capture`
+* `GET /settings/camera`
+* `PATCH /settings/camera`
+* `POST /settings/camera/reset`
+* `PUT /settings/privacy-overlay`
+* `PATCH /settings/privacy-overlay`
+* `GET /system/network`
+* `PATCH /system/network`
+* `PATCH /system/datetime`
+* `POST /ai-events`
+* `GET /ai-events`
+* `GET /ai-events/{ai_event_id}`
+* `PUT /ai-events/{ai_event_id}`
+* `DELETE /ai-events/{ai_event_id}`
+* `POST /rules`
+* `GET /rules`
+* `PUT /rules/{rule_id}`
+* `PATCH /rules/{rule_id}`
+* `GET /users`
+* `POST /users`
+* `POST /users/search-by-face`
+* `GET /users/next-user-id`
+* `PUT /users/{user_id}`
+* `PATCH /users/{user_id}`
+* `DELETE /users/{user_id}`
+* `DELETE /users/`
+* `GET /system/device/licenses`
+* `POST /system/device/firmware/upload/init`
+* `PUT /system/device/firmware/upload/{upload_id}/chunk/{index}`
+* `POST /system/device/firmware/upload/{upload_id}/complete`
+* `POST /system/device/config-reset`
+* `POST /system/device/factory-reset`
+* `POST /system/audio/clips`
+* `DELETE /system/audio/clips/{audio_clip_id}`
+* `POST /system/account/members`
+* `PATCH /system/account/members/{account_id}`
+* `DELETE /system/account/members/{account_id}`
+* `PATCH /system/account/members/{account_id}/password`
+* `GET /system/logs`
+* `GET /system/logs/count`
+* `GET /system/logs/types`
+* `GET /system/logs/{log_id}`
+* `GET /system/logs/export`
+* `GET /system/logs/download`
+* `GET /relay-ports`
+* `GET /relay/state`
+* `POST /relay/open`
+* `POST /relay/lock`
+* `POST /relay/unlock`
+* `POST /relay/release`
+* `GET /settings/face`
+* `GET /integration/tunnel`
+* `PATCH /integration/tunnel`
+* `POST /channels/{channel_id}/eptz`
+* `PATCH /settings/user-auto-enroll`
+* `GET /settings/rtsp-transport`
+* `PATCH /settings/rtsp-transport`
+
+</details>
+
+<details>
+<summary>Deleted Endpoint</summary>
+
+* `GET /integration/3rd/clue`
+* `PATCH /integration/3rd/clue`
+
+</details>
