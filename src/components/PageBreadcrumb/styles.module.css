@@ -1,0 +1,7 @@
+/* 문서 화면(src/theme/DocBreadcrumbs)과 같은 글자 크기와 아래 구분선 */
+.breadcrumb {
+  --ifm-breadcrumb-size-multiplier: 0.8;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--ifm-color-border);
+}

@@ -9,6 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { translate } from '@docusaurus/Translate';
 import HomeShell from '@site/src/components/HomeShell';
+import PageBreadcrumb from '@site/src/components/PageBreadcrumb';
 import useStaticImage from '@site/src/utils/useStaticImage';
 import { useProductCatalog, useDeviceCategories, useDocExists, useOtherCategories } from '@site/src/components/ProductCatalog';
 import styles from './styles.module.css';
@@ -147,11 +148,7 @@ function ProductDirectory() {
 
   return (
     <div className={styles.page}>
-      <nav className={styles.breadcrumb} aria-label={t('directory.breadcrumb.aria', '현재 위치')}>
-        <Link to='/'>{t('homeNav.group.home', '홈')}</Link>
-        <span aria-hidden='true'>/</span>
-        <span aria-current='page'>{t('homeNav.directory', '제품 디렉터리')}</span>
-      </nav>
+      <PageBreadcrumb label={t('homeNav.directory', '제품 디렉터리')} />
       <Heading as='h1' className={styles.title}>{t('homeNav.directory', '제품 디렉터리')}</Heading>
       <p className={styles.lead}>
         {t('directory.lead', '슈프리마 플랫폼과 장치 문서를 한곳에서 찾아보세요. 분류와 인증 방식으로 필터링하여 볼 수 있습니다.')}

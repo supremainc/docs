@@ -248,8 +248,8 @@ function PlatformSection() {
  * 배너 그림은 실제 자료로 만든 사진입니다(src/pages/banner-*.webp).
  * - directory: 제품 사진 / howto: '마스터 관리자' 가이드의 장치 화면 / hub: PDF 매뉴얼 표지
  */
-function BannerImage({ src, bleed }) {
-  return <img className={clsx(styles.bannerImage, bleed && styles.bannerImageBleed)} src={src} alt='' width='140' height='133' decoding='async' />;
+function BannerImage({ src }) {
+  return <img className={styles.bannerImage} src={src} alt='' width='140' height='133' decoding='async' />;
 }
 
 function EntryBanners() {
@@ -275,7 +275,7 @@ function EntryBanners() {
           <p className={styles.bannerDesc}>{t('home.banner.howto.desc', '사용자 중심의 제품 활용 가이드나 기술 문서를 확인해보세요.')}</p>
           <Link className={styles.bannerBtn} to='/how-to/'>{t('home.banner.howto.button', 'How-to Articles 보기')}</Link>
         </div>
-        <BannerImage src={howtoImage} bleed />
+        <BannerImage src={howtoImage} />
       </div>
 
       <div className={clsx(styles.banner, styles.bannerHub)}>

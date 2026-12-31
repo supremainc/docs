@@ -10,6 +10,7 @@ import {
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import { HomeMobileMenu } from '@site/src/components/HomeShell';
+import PageBreadcrumb from '@site/src/components/PageBreadcrumb';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import { translate } from '@docusaurus/Translate';
@@ -322,11 +323,7 @@ function DocHub({ data }) {
   return (
     <div className="dochub-page">
       {/* 홈으로 돌아가는 경로 표시 */}
-      <nav className="dochub-breadcrumb" aria-label={translate({ id: 'directory.breadcrumb.aria', message: '현재 위치' })}>
-        <Link to="/">{translate({ id: 'homeNav.group.home', message: '홈' })}</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Document Hub</span>
-      </nav>
+      <PageBreadcrumb label="Document Hub" />
       {/* 헤더 */}
       <div className="dochub-header">
         <div className="dochub-header-left">

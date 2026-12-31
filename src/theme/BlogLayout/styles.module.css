@@ -1,0 +1,23 @@
+/* 홈 화면 틀(src/components/HomeShell)과 같은 구조 */
+.shell {
+  display: flex;
+  align-items: stretch;
+  min-height: calc(100vh - var(--ifm-navbar-height));
+}
+
+.content {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px 48px 72px;
+}
+
+@media (max-width: 996px) {
+  .shell {
+    display: block;
+  }
+  .content {
+    padding: 24px 16px 64px;
+  }
+}

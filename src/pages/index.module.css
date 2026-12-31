@@ -400,12 +400,6 @@
   margin: -6px -8px -6px 0;
 }
 
-/* 화면이 카드 아래로 이어지는 것처럼 바닥에 붙임 */
-.bannerImageBleed {
-  align-self: flex-end;
-  margin-bottom: -18px;
-}
-
 /* ---------- 섹션 공통 ---------- */
 .section {
   display: flex;
@@ -725,9 +719,6 @@
     width: auto;
     height: 58px;
     margin: 0;
-  }
-  .banner .bannerImageBleed {
-    bottom: 0;
   }
 }
 

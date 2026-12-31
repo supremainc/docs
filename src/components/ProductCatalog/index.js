@@ -206,13 +206,17 @@ export function useProductCatalog() {
     /* 인테그레이션·개발자 센터·앱·도구: 제품 디렉터리의 '인증 방식' 필터와 상관없이 항상 보입니다. */
     const integration = [
       { key: 'genetec', title: 'Genetec', url: '/integration/genetec/',
+        logo: { light: '/img/logo/integration-genetec.png', dark: '/img/logo/integration-genetec-dark.png', height: 26 },
         desc: translate({ id: 'catalog.integration.genetec.desc', message: 'Genetec Security Center와 슈프리마 장치를 연동하는 가이드' }) },
       { key: 'gallagher', title: 'Gallagher', url: '/integration/gallagher/',
+        logo: { light: '/img/logo/integration-gallagher.png', dark: '/img/logo/integration-gallagher.png', height: 38 },
         desc: translate({ id: 'catalog.integration.gallagher.desc', message: 'Gallagher Command Centre와 슈프리마 장치를 연동하는 가이드' }) },
       // 첫 페이지에서 C•CURE Middleware와 Suprema Device Hub (C•CURE Connector) 중 맞는 가이드를 고릅니다.
       { key: 'ccure', title: 'Software House', url: '/integration/ccure/software-house-index',
+        logo: { light: '/img/logo/integration-software-house.png', dark: '/img/logo/integration-software-house-dark.png', height: 20 },
         desc: translate({ id: 'catalog.integration.ccure.desc2', message: 'C•CURE 9000과 슈프리마 장치를 연동하는 두 가지 방법(C•CURE Middleware, Suprema Device Hub) 안내' }) },
       { key: 'milestone', title: 'Milestone', url: '/integration/milestone/',
+        logo: { light: '/img/logo/integration-milestone.png', dark: '/img/logo/integration-milestone.png', height: 30 },
         desc: translate({ id: 'catalog.integration.milestone.desc', message: 'Milestone XProtect와 BioStar X를 연동하는 가이드' }) },
     ];
 

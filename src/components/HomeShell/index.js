@@ -255,7 +255,7 @@ export function HomeSidebar({ mobile = false }) {
   return (
     <nav ref={navRef} className={clsx(styles.sidebar, mobile && styles.sidebarMobile, !animate && styles.noAnimate)} aria-label={translate({ id: 'homeNav.ariaLabel', message: '문서 메뉴' })}>
       <div className={styles.homeGroup}>
-        <div className={styles.groupTitle}>{translate({ id: 'homeNav.group.home', message: '홈' })}</div>
+        <Link to='/' className={styles.groupTitle}>{translate({ id: 'homeNav.group.home', message: '홈' })}</Link>
         {nav.home.map((item) =>
           item.children && item.children.length ? (
             <div key={item.to}>
