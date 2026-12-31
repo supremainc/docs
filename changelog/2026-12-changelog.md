@@ -2,7 +2,7 @@
 title: 2026년 12월
 description: 2026년 12월 Suprema Docs 주요 업데이트 내역을 제공합니다.
 slug: 2026-12-changelog
-date: 2027-01-04T09:00
+date: 2026-12-31T09:00
 ---
 
 12월 **Suprema Docs**에서는 **BioStar Air** 2.14 버전에 맞춰 OpenEye 연동, 경비 구역, API 크리덴셜 가이드를 추가하고, C•CURE 9000 연동을 위한 **Suprema Device Hub** 가이드와 **BioStar 2 기술 자료**를 새로 공개했습니다. 또한 **CLUe** 장치 셀프 등록 방법을 추가하고, **BioStation 3**와 **BioEntry W3**의 릴리스 노트를 공개했습니다.
