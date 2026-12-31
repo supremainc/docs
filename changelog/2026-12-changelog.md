@@ -5,11 +5,29 @@ slug: 2026-12-changelog
 date: 2026-12-31T09:00
 ---
 
-12월 **Suprema Docs**에서는 **BioStar Air** 2.14 버전에 맞춰 OpenEye 연동, 경비 구역, API 크리덴셜 가이드를 추가하고, C•CURE 9000 연동을 위한 **Suprema Device Hub** 가이드와 **BioStar 2 기술 자료**를 새로 공개했습니다. 또한 **CLUe** 장치 셀프 등록 방법을 추가하고, **BioStation 3**와 **BioEntry W3**의 릴리스 노트를 공개했습니다.
+12월 **Suprema Docs**에서는 원하는 문서를 더 쉽고 빠르게 찾을 수 있도록 **홈 화면을 개편**하고, 슈프리마 제품의 문서를 한곳에 모은 **제품 디렉터리**를 새로 공개했습니다. 이와 함께 **BioStar Air** 2.14 버전에 맞춰 OpenEye 연동, 경비 구역, API 크리덴셜 가이드를 추가하고, C•CURE 9000 연동을 위한 **Suprema Device Hub** 가이드를 새로 공개했으며 기존의 Knowledge Base를 폐쇄하고 **BioStar 2 기술 자료**와 **공통 기술 자료**를 Suprema Docs에서 새롭게 공개했습니다. 또한 **CLUe** 장치 셀프 등록 방법을 추가하고, **BioStation 3**와 **BioEntry W3**의 펌웨어 릴리스 노트를 공개했습니다.
 
 ![Suprema Docs 26.12 Changelogs](/img/changelogs/changelogs-202612.png)
 
 {/*truncate*/}
+
+## 홈 화면 개편
+
+원하는 문서를 더 쉽고 빠르게 찾을 수 있도록 **Suprema Docs**의 홈 화면을 개편했습니다.
+
+![Suprema Docs 홈 화면](/img/changelogs/changelog-2612-home.png)
+
+* **왼쪽 메뉴**: 플랫폼, 장치, 인테그레이션, 개발자 센터, 앱·도구의 문서를 홈 화면에서 바로 찾아 이동할 수 있습니다. 문서 페이지의 왼쪽 메뉴에는 홈이나 제품 디렉터리로 돌아가는 링크를 추가했습니다.
+
+* **제품 디렉터리**: 슈프리마 제품의 문서를 한곳에 모은 [제품 디렉터리](/products)를 새로 공개했습니다. 제품 이름으로 검색하거나 분류와 인증 방식으로 필터링하여 필요한 제품을 찾을 수 있습니다.
+
+  ![제품 디렉터리](/img/changelogs/changelog-2612-product-directory.png)
+
+* **AI 어시스턴트와 함께 보기**: ChatGPT, Claude, Perplexity, Gemini를 열어 슈프리마 문서를 바탕으로 질문할 수 있습니다.
+
+* **새 소식 및 자주 찾는 문서**: 최근 업데이트된 문서와 자주 찾는 문서를 홈 화면에서 바로 확인할 수 있습니다.
+
+* **How-to Articles**: 제품 활용 가이드의 이름을 [How-to Articles](/how-to/)로 변경했습니다.
 
 ## 플랫폼
 
@@ -89,7 +107,7 @@ date: 2026-12-31T09:00
 
 * [BioStation 3](/device/biostation_3/release-notes/160): 1.6.0 버전 릴리스 노트 추가
 
-## 제품 활용 가이드
+## How-to Articles
 
 ### BioStar 2 기술 자료
 
