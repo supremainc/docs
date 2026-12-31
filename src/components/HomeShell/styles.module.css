@@ -1,0 +1,342 @@
+/*
+ * 홈·제품 디렉터리 틀과 왼쪽 메뉴.
+ * 색상 값(--sd-*)과 왼쪽 메뉴 공통 값(--sd-nav-*)은 문서 화면과 함께 쓰므로 src/css/custom.scss 맨 아래에 있습니다.
+ */
+.root {
+  background: var(--sd-bg);
+  color: var(--sd-text);
+}
+
+/* ---------- 틀 ---------- */
+.shell {
+  display: flex;
+  align-items: stretch;
+  min-height: calc(100vh - var(--ifm-navbar-height));
+  container-type: inline-size;
+}
+
+.aside {
+  flex: 0 0 var(--doc-sidebar-width);
+  width: var(--doc-sidebar-width);
+  background: var(--sd-nav-bg);
+  border-right: 1px solid var(--sd-border);
+}
+
+.main {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 28px 48px 72px;
+  container-type: inline-size; /* 안쪽 화면들이 이 너비를 기준으로 배치를 바꿈 */
+}
+
+/* AI 질문 창이 열려 자리가 부족하면 왼쪽 메뉴를 숨김 */
+@container (max-width: 760px) {
+  .aside {
+    display: none;
+  }
+}
+
+@media (max-width: 996px) {
+  .aside {
+    display: none;
+  }
+  .main {
+    padding: 32px 16px 64px;
+  }
+}
+
+/* ---------- 왼쪽 메뉴 ---------- */
+.sidebar {
+  position: sticky;
+  top: var(--ifm-navbar-height);
+  max-height: calc(100vh - var(--ifm-navbar-height));
+  overflow-y: auto;
+  scrollbar-gutter: stable; /* 스크롤바가 생겨도 메뉴 폭이 변하지 않게 */
+  scrollbar-width: thin;
+  padding: var(--sd-nav-pad-y) 0 40px var(--sd-nav-pad-x);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: var(--sd-nav-font-size);
+}
+
+/* 모바일 메뉴 안에서는 메뉴 창 자체가 스크롤되므로 높이 제한을 풀고, 누르기 쉽게 간격을 넓힘 */
+.sidebarMobile {
+  position: static;
+  max-height: none;
+  overflow: visible;
+  padding: 8px 0 24px;
+}
+
+.sidebarMobile .navItem,
+.sidebarMobile .subToggle {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* 메뉴가 화면보다 길어져도 상자가 눌리지 않고 스크롤되게 */
+.sidebar > * {
+  flex-shrink: 0;
+}
+
+.homeGroup {
+  padding-bottom: 16px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--sd-border);
+}
+
+.groupTitle {
+  display: block;
+  margin-bottom: 2px;
+  padding: 5px 10px 6px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--sd-accent-text);
+  text-decoration: none;
+}
+
+.groupTitle:hover {
+  background: var(--sd-bg-muted);
+  color: var(--sd-accent-text);
+  text-decoration: none;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--sd-text-2);
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.navItem:hover {
+  background: var(--sd-bg-muted);
+  color: var(--sd-text);
+  text-decoration: none;
+}
+
+.navItemNested {
+  padding-left: 16px;
+  font-size: 14.5px;
+}
+
+/* 로고로 표시하는 메뉴(플랫폼, 인테그레이션): 글자 메뉴보다 위아래 여백을 넉넉하게 */
+.navItem:has(.navLogo) {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* 플랫폼 로고(밝은/어두운 화면용 자동 전환) */
+.navLogo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+}
+
+.navLogo img {
+  display: block;
+  width: auto;
+}
+
+/* 로고 + 글자(예: BioStar X 로고 + Mobile): 로고 속 BioStar 글자와 밑선을 맞춤 */
+.navLogoSuffixed {
+  align-items: flex-end;
+}
+
+.navLogoSuffix {
+  margin: 0 0 2.5px 4px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sd-text);
+}
+
+.navItemActive,
+.navItemActive:hover {
+  background: var(--sd-accent-soft);
+  color: var(--sd-accent-text);
+  font-weight: 700;
+}
+
+.navIcon {
+  flex: none;
+}
+
+/* 분류 상자: 펼치면 상자가 아래로 늘어나 하위 메뉴를 감쌈 */
+.group {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--sd-border-strong);
+  border-radius: 10px;
+  background: var(--sd-surface-raised);
+  transition: border-color 0.15s;
+}
+
+.group:hover {
+  border-color: var(--sd-accent);
+}
+
+.groupBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 8px;
+  padding: 6px 0 8px;
+  border-top: 1px solid var(--sd-border);
+}
+
+/* 홈 메뉴 중 하위 문서가 있는 항목(예: 제품 활용 가이드): 링크 + 오른쪽 펼치기 버튼 */
+.homeItemRow {
+  position: relative;
+}
+
+.homeItemRow > a {
+  padding-right: 40px;
+}
+
+.homeItemToggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--sd-text-3);
+  cursor: pointer;
+}
+
+.homeItemToggle:hover {
+  background: var(--sd-bg-muted);
+  color: var(--sd-text);
+}
+
+.homeSub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 0 4px 26px;
+}
+
+/* 펼치기/접기 애니메이션 */
+.collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.collapseOpen {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.25s ease, visibility 0s;
+}
+
+.collapseInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.chevron {
+  transition: transform 0.25s ease;
+}
+
+.chevronOpen {
+  transform: rotate(90deg);
+}
+
+/* 저장해 둔 펼침 상태를 복원할 때는 애니메이션 없이 */
+.noAnimate .collapse,
+.noAnimate .chevron {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collapse,
+  .collapseOpen,
+  .chevron {
+    transition: none;
+  }
+}
+
+.sectionToggle,
+.subToggle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sectionToggle {
+  justify-content: space-between;
+  padding: 10px 10px 10px 12px;
+  border-radius: 10px;
+  color: var(--sd-accent-text);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.subToggle {
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--sd-text-2);
+  font-weight: 600;
+}
+
+.subToggle:hover {
+  background: var(--sd-bg-muted);
+}
+
+.subChevron {
+  flex: none;
+  color: var(--sd-text-3);
+}
+
+.toggleLabel {
+  flex: 1 1 auto;
+}
+
+.toggleMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sd-text-3);
+}
+
+.count {
+  flex: none;
+  margin-left: 10px; /* 긴 분류 이름(스페인어 등)과 숫자가 붙지 않게 함 */
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.subBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0 6px 17px;
+  border-left: 1px solid var(--sd-border);
+}
+
+.sectionToggle:focus-visible,
+.subToggle:focus-visible,
+.navItem:focus-visible,
+.groupTitle:focus-visible {
+  outline: 2px solid var(--sd-info);
+  outline-offset: 2px;
+}

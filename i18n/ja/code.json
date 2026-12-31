@@ -1279,5 +1279,356 @@
   },
   "component.DocbreadcrumOption.download": {
     "message": "ダウンロード"
+  },
+  "home.hero.title": {
+    "message": "どのドキュメントをお探しですか？"
+  },
+  "home.hero.lead1": {
+    "message": "プラットフォーム、デバイス、インテグレーション、API・SDKのドキュメントを一か所で探せます。"
+  },
+  "home.hero.searchPlaceholder": {
+    "message": "製品名またはキーワードで検索"
+  },
+  "home.platform.tab.onprem": {
+    "message": "オンプレミス · BioStar X"
+  },
+  "home.platform.tab.cloud": {
+    "message": "クラウド · BioStar Air"
+  },
+  "home.platform.x.link.install": {
+    "message": "インストールガイド"
+  },
+  "home.platform.x.link.requirements": {
+    "message": "システム要件"
+  },
+  "home.platform.x.link.license": {
+    "message": "ライセンス計算ツール"
+  },
+  "home.platform.x.link.addDevice": {
+    "message": "デバイスの追加"
+  },
+  "home.platform.x.link.users": {
+    "message": "ユーザー管理"
+  },
+  "home.platform.x.headline": {
+    "message": "ひとつのプラットフォーム、高度な信頼性"
+  },
+  "home.platform.x.desc": {
+    "message": "BioStar Xは、最高水準の生体認証アクセスと統合モニタリングを備え、スケール・可用性・コンプライアンスに対応する堅牢でレジリエントな基盤上に構築された、Suprema の統合セキュリティプラットフォームです。"
+  },
+  "home.platform.x.feature1": {
+    "message": "ひとつの画面で統合監視と対応"
+  },
+  "home.platform.x.feature2": {
+    "message": "拡張するほど強くなるインフラ"
+  },
+  "home.platform.x.primary": {
+    "message": "BioStar X ドキュメントを見る"
+  },
+  "home.platform.air.link.start": {
+    "message": "はじめに"
+  },
+  "home.platform.air.link.hardware": {
+    "message": "ハードウェアの設置"
+  },
+  "home.platform.air.link.addDevice": {
+    "message": "デバイスの登録"
+  },
+  "home.platform.air.link.access": {
+    "message": "アクセス権限の設定"
+  },
+  "home.platform.air.headline": {
+    "message": "オンプレミスなし。クラウドで完結するアクセス制御"
+  },
+  "home.platform.air.desc": {
+    "message": "世界最先端の生体認証リーダーをクラウドにネイティブ接続する唯一のアクセス制御ソリューションです。ユーザー登録からアクセス権限の設定、イベントのモニタリングまで、クラウドで行えます。"
+  },
+  "home.platform.air.feature1": {
+    "message": "サーバー不要のクラウド運用"
+  },
+  "home.platform.air.feature2": {
+    "message": "どこからでもデバイスと権限をリモート管理"
+  },
+  "home.platform.air.feature3": {
+    "message": "モバイルアプリで管理と入退室"
+  },
+  "home.platform.air.primary": {
+    "message": "BioStar Air ドキュメントを見る"
+  },
+  "home.platform.ariaLabel": {
+    "message": "プラットフォーム紹介"
+  },
+  "home.platform.quickLabel": {
+    "message": "ドキュメントへのショートカット"
+  },
+  "home.banner.directory.eyebrow": {
+    "message": "製品ディレクトリ"
+  },
+  "home.banner.directory.title": {
+    "message": "すべてのデバイスドキュメントを一か所に"
+  },
+  "home.banner.directory.desc": {
+    "message": "AIカメラからコントローラーまで、すべてのデバイスドキュメントを分類と認証方式で探せます。"
+  },
+  "home.banner.directory.button": {
+    "message": "製品ディレクトリを見る"
+  },
+  "home.banner.howto.eyebrow": {
+    "message": "活用ガイド"
+  },
+  "home.banner.howto.title": {
+    "message": "わかりやすいステップ形式の案内"
+  },
+  "home.banner.howto.desc": {
+    "message": "ユーザー目線の活用ガイドや技術ドキュメントをご確認ください。"
+  },
+  "home.banner.howto.button": {
+    "message": "活用ガイドを見る"
+  },
+  "home.banner.hub.title": {
+    "message": "製品ドキュメントライブラリ"
+  },
+  "home.banner.hub.desc": {
+    "message": "お探しの製品ドキュメントをすぐにダウンロードできます。"
+  },
+  "home.banner.hub.type.manual": {
+    "message": "マニュアル"
+  },
+  "home.banner.hub.type.releaseNote": {
+    "message": "リリースノート"
+  },
+  "home.banner.hub.type.drilling": {
+    "message": "ドリルテンプレート"
+  },
+  "home.banner.hub.type.ae": {
+    "message": "A&E"
+  },
+  "home.banner.hub.button": {
+    "message": "Document Hub へ"
+  },
+  "home.news.title": {
+    "message": "新着情報"
+  },
+  "home.news.more": {
+    "message": "更新履歴をすべて見る →"
+  },
+  "home.popular.title": {
+    "message": "よく見られているドキュメント"
+  },
+  "home.popular.type.install": {
+    "message": "インストールガイド"
+  },
+  "home.popular.type.guide": {
+    "message": "ユーザーガイド"
+  },
+  "home.popular.type.spec": {
+    "message": "製品仕様"
+  },
+  "home.popular.type.release": {
+    "message": "リリースノート"
+  },
+  "home.popular.type.api": {
+    "message": "APIドキュメント"
+  },
+  "home.popular.type.howto": {
+    "message": "活用ガイド"
+  },
+  "home.popular.type.reference": {
+    "message": "リファレンス"
+  },
+  "home.ai.title": {
+    "message": "AIアシスタントと一緒に使う"
+  },
+  "home.ai.copied": {
+    "message": "コピーしました"
+  },
+  "homeNav.ariaLabel": {
+    "message": "ドキュメントメニュー"
+  },
+  "homeNav.group.home": {
+    "message": "ホーム"
+  },
+  "homeNav.directory": {
+    "message": "製品ディレクトリ"
+  },
+  "homeNav.compares": {
+    "message": "製品機能と仕様比較"
+  },
+  "homeNav.howto": {
+    "message": "活用ガイド"
+  },
+  "homeNav.changelog": {
+    "message": "更新履歴"
+  },
+  "homeNav.glossary": {
+    "message": "用語集"
+  },
+  "homeNav.group.platform": {
+    "message": "プラットフォーム"
+  },
+  "homeNav.group.device": {
+    "message": "デバイス"
+  },
+  "homeNav.group.integration": {
+    "message": "インテグレーション"
+  },
+  "homeNav.group.developer": {
+    "message": "開発者センター"
+  },
+  "homeNav.group.apps": {
+    "message": "アプリ・ツール"
+  },
+  "catalog.category.platform": {
+    "message": "プラットフォーム"
+  },
+  "catalog.category.aiCamera": {
+    "message": "AIカメラ"
+  },
+  "catalog.category.biometric": {
+    "message": "生体認証デバイス"
+  },
+  "catalog.category.rfMobile": {
+    "message": "RF/モバイルデバイス"
+  },
+  "catalog.category.controller": {
+    "message": "インテリジェントコントローラー"
+  },
+  "catalog.category.peripheral": {
+    "message": "周辺機器"
+  },
+  "catalog.platform.biostarx.desc": {
+    "message": "映像管理(VMS)と生体認証入退室管理を統合したセキュリティプラットフォーム"
+  },
+  "catalog.platform.biostarxmobile.desc": {
+    "message": "BioStar Xをモバイルで管理するアプリ"
+  },
+  "catalog.platform.biostarair.desc": {
+    "message": "生体認証デバイスをクラウドに接続する入退室管理ソリューション"
+  },
+  "catalog.platform.clue.desc": {
+    "message": "クラウド型のマネージド認証サービス"
+  },
+  "catalog.device.vionyxwebserver.desc": {
+    "message": "ViOnyxカメラに内蔵されたWebベースの管理サーバー"
+  },
+  "externalLinks.BioentryR2.desc": {
+    "message": "コンパクト指紋認証リーダー"
+  },
+  "externalLinks.XPassD2.desc": {
+    "message": "屋外対応コンパクト RFID リーダー"
+  },
+  "directory.breadcrumb.aria": {
+    "message": "現在の位置"
+  },
+  "directory.lead": {
+    "message": "Supremaのプラットフォームとデバイスのドキュメントを一か所で探せます。分類と認証方式で絞り込めます。"
+  },
+  "directory.search.placeholder": {
+    "message": "製品名で検索"
+  },
+  "directory.total": {
+    "message": "{count}件の製品"
+  },
+  "directory.sort.aria": {
+    "message": "並べ替え"
+  },
+  "directory.sort.default": {
+    "message": "標準順"
+  },
+  "directory.sort.name": {
+    "message": "名前順"
+  },
+  "directory.filters.aria": {
+    "message": "フィルター"
+  },
+  "directory.filters.category": {
+    "message": "分類"
+  },
+  "directory.filters.auth": {
+    "message": "認証方式"
+  },
+  "directory.filters.reset": {
+    "message": "フィルターをリセット"
+  },
+  "directory.auth.face": {
+    "message": "顔"
+  },
+  "directory.auth.fingerprint": {
+    "message": "指紋"
+  },
+  "directory.auth.qr": {
+    "message": "QR/バーコード"
+  },
+  "directory.card.link": {
+    "message": "ドキュメントを見る →"
+  },
+  "directory.empty": {
+    "message": "条件に合う製品がありません。フィルターを変更してください。"
+  },
+  "catalog.integration.genetec.desc": {
+    "message": "Genetec Security CenterとSupremaデバイスを連携するためのガイド"
+  },
+  "catalog.integration.gallagher.desc": {
+    "message": "Gallagher Command CentreとSupremaデバイスを連携するためのガイド"
+  },
+  "catalog.integration.ccure.desc2": {
+    "message": "C•CURE 9000とSupremaデバイスを連携する2つの方法（C•CURE Middleware、Suprema Device Hub）のご案内"
+  },
+  "catalog.integration.milestone.desc": {
+    "message": "Milestone XProtectとBioStar Xを連携するためのガイド"
+  },
+  "catalog.developer.bsxapi.desc": {
+    "message": "BioStar Xを外部システムと連携するためのAPI"
+  },
+  "catalog.developer.clueapi.desc": {
+    "message": "CLUeを外部システムと連携するためのAPI"
+  },
+  "catalog.developer.vionyxapi.desc": {
+    "message": "ViOnyxカメラを外部システムと連携するためのAPI"
+  },
+  "catalog.developer.devicesdk.desc": {
+    "message": "Supremaデバイスを直接制御するアプリケーションを開発するためのキット"
+  },
+  "catalog.developer.gsdk.desc": {
+    "message": "gRPCベースでSupremaデバイスを制御するゲートウェイSDK"
+  },
+  "catalog.developer.bs2api.desc": {
+    "message": "BioStar 2を外部システムと連携するためのAPI"
+  },
+  "catalog.developer.airdev.desc": {
+    "message": "BioStar Airを外部システムと連携するためのAPI"
+  },
+  "catalog.apps.devicemanager.desc": {
+    "message": "BLEでXPass D2、XPass 2、BioEntry W3、XPass Q2を設定するモバイルアプリ"
+  },
+  "catalog.apps.cssetupmanager.desc": {
+    "message": "現場でCoreStationのネットワークと配線の状態を確認するWebサーバー"
+  },
+  "directory.card.linkExternal": {
+    "message": "サイトを開く ↗"
+  },
+  "catalog.platform.biostar2.desc": {
+    "message": "BioStar 2の機能別ガイドと技術資料"
+  },
+  "homeNav.howto.hardening": {
+    "message": "BioStar Xのセキュリティ強化"
+  },
+  "homeNav.howto.bs2": {
+    "message": "BioStar 2技術資料"
+  },
+  "homeNav.howto.common": {
+    "message": "共通技術資料"
+  },
+  "homeNav.expand": {
+    "message": "{label}のサブメニューを展開"
+  },
+  "home.ai.prompt": {
+    "message": "次のドキュメントを参考に、Suprema製品に関する質問に答えてください: {url}"
+  },
+  "home.ai.desc2": {
+    "message": "Supremaのドキュメントに基づいて回答するAIアシスタントをすぐに開けます。"
+  },
+  "home.ai.copyAddress": {
+    "message": "他のAIツール用のアドレス（llms.txt）をコピー"
   }
 }

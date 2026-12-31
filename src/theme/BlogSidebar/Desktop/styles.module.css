@@ -1,0 +1,79 @@
+/* 업데이트 내역 왼쪽 메뉴: 홈·문서 화면 왼쪽 메뉴와 같은 폭, 배경, 여백, 글자 (--sd-* 값은 src/css/custom.scss) */
+.aside {
+  flex: 0 0 var(--doc-sidebar-width);
+  width: var(--doc-sidebar-width);
+  background: var(--sd-nav-bg);
+  border-right: 1px solid var(--sd-border);
+}
+
+.sidebar {
+  position: sticky;
+  top: var(--ifm-navbar-height);
+  max-height: calc(100vh - var(--ifm-navbar-height));
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  padding: var(--sd-nav-pad-y) 0 40px var(--sd-nav-pad-x);
+  font-size: var(--sd-nav-font-size);
+}
+
+.homeLink,
+.sidebarItemLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--sd-text-2);
+}
+
+.homeLink:hover,
+.sidebarItemLink:hover {
+  background: var(--sd-bg-muted);
+  color: var(--sd-text);
+  text-decoration: none;
+}
+
+.divider {
+  margin: 12px 0;
+  background-color: var(--sd-border);
+}
+
+.sidebarItemTitle {
+  padding: 7px 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--sd-accent-text);
+}
+
+.yearGroupHeading {
+  margin: 14px 0 4px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sd-text-3);
+}
+
+.sidebarItemList {
+  margin: 0;
+  font-size: inherit;
+}
+
+.sidebarItem {
+  margin-top: 2px;
+}
+
+.sidebarItemLinkActive,
+.sidebarItemLinkActive:hover {
+  background: var(--sd-accent-soft);
+  color: var(--sd-accent-text);
+  font-weight: 700;
+}
+
+@media (max-width: 996px) {
+  .aside {
+    display: none;
+  }
+}

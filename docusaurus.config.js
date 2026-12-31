@@ -228,6 +228,8 @@ const config = {
     ]
   ],
   plugins: [
+    // 홈 화면의 '새 소식'과 '자주 찾는 문서' 데이터를 만듭니다.
+    './src/plugins/home-data',
     [
       "docusaurus-plugin-copy-page-button",
       {
@@ -404,233 +406,16 @@ const config = {
         },
         items: [
           {
-            type: 'dropdown',
-            label: 'Platforms',
+            to: '/',
+            label: 'Home',
             position: 'right',
-            items: [
-              {
-                type: 'doc',
-                label: 'BioStar X',
-                docId: 'platform/biostar_x/index'
-              },
-              {
-                type: 'doc',
-                label: 'BioStar X Mobile',
-                docId: 'platform/biostar_x_mobile/index'
-              },
-              {
-                type: 'doc',
-                label: 'BioStar Air',
-                docId: 'platform/biostar_air/index'
-              },
-              {
-                type: 'doc',
-                label: 'CLUe',
-                docId: 'platform/clue/index'
-              }
-            ]
+            // 홈 화면에서만 선택 상태로 표시 (preview의 /docs/ 경로, 언어 경로 포함)
+            activeBaseRegex: '^/(docs/)?([a-z]{2}/?)?$',
           },
           {
-            type: 'dropdown',
-            label: 'AI Cameras',
+            to: '/products',
+            label: 'Product Directory',
             position: 'right',
-            items: [
-              {
-                type: 'doc',
-                label: 'ViOnyx',
-                docId: 'device/vionyx/index'
-              },
-              {
-                type: 'doc',
-                label: 'ViOnyx Web Server',
-                docId: 'device/vionyx_webserver/index'
-              },
-            ]
-          },
-          {
-            type: 'dropdown',
-            label: 'Devices',
-            className: 'navbar-devices',
-            position: 'right',
-            items: [
-               {
-                  type: 'doc',
-                  label: 'BioStation 3 Max',
-                  docId: 'device/biostation_3_max/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'BioEntry W3',
-                  docId: 'device/bioentry_w3/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'BioStation 2a',
-                  docId: 'device/biostation_2a/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'BioStation 3',
-                  docId: 'device/biostation_3/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'BioStation 3 (CLUe)',
-                  docId: 'device/biostation_3_clue/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'FaceStation F2',
-                  docId: 'device/facestation_f2/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'FaceStation 2',
-                  docId: 'device/facestation_2/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'BioLite N2',
-                  docId: 'device/biolite_n2/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'BioLite N2 (CLUe)',
-                  docId: 'device/biolite_n2_clue/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'BioEntry W2',
-                  docId: 'device/bioentry_w2/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'BioEntry P2',
-                  docId: 'device/bioentry_p2/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'BioEntry R2',
-                  docId: 'device/bioentry_r2/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'X-Station 2',
-                  docId: 'device/xstation_2/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'X-Station 2 (CLUe)',
-                  docId: 'device/xstation_2_clue/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'XPass Q2',
-                  docId: 'device/xpass_q2/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'XPass 2',
-                  docId: 'device/xpass_2/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'XPass D2',
-                  docId: 'device/xpass_d2/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'XPass S2',
-                  docId: 'device/xpass_s2/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'CoreStation 20',
-                  docId: 'device/corestation_20/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'CoreStation',
-                  docId: 'device/corestation_40/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'Enclosure',
-                  docId: 'device/enclosure/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'Door Interface',
-                  docId: 'device/doorinterface/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'Input Module',
-                  docId: 'device/inputmodule/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'Output Module',
-                  docId: 'device/outputmodule/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'Door Module',
-                  docId: 'device/doormodule/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'Secure I/O 2',
-                  docId: 'device/securemodule/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'Extended Module',
-                  docId: 'device/extendedmodule/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'Extended Module-SC',
-                  docId: 'device/extendedmodule_sc/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'Device Manager',
-                  docId: 'device/device_manager/index'
-               },
-               {
-                  type: 'doc',
-                  label: 'CoreStation Setup Manager',
-                  docId: 'device/corestation_setup_manager/index'
-               }
-            ]
-          },
-          {
-            type: 'dropdown',
-            label: 'Integration',
-            position: 'right',
-            items: [
-              {
-                type: 'doc',
-                label: 'Genetec',
-                docId: 'integration/genetec/index'
-              },
-              {
-                type: 'doc',
-                label: 'Gallagher',
-                docId: 'integration/gallagher/index'
-              },
-              {
-                type: 'doc',
-                label: 'Software House',
-                docId: 'integration/ccure/software-house-index'
-              },
-              {
-                type: 'doc',
-                label: 'Milestone',
-                docId: 'integration/milestone/index'
-              }
-            ]
           },
           {
             type: 'dropdown',
@@ -674,18 +459,6 @@ const config = {
               //   target: '_blank',
               // },
             ]
-          },
-          {
-            type: 'doc',
-            label: 'Reference',
-            position: 'right',
-            docId: 'reference/index'
-          },
-          {
-            to: 'changelog',
-            label: 'Changelog',
-            // className: 'changeNew',
-            position: 'right',
           },
           {
             type: 'doc',
