@@ -1,0 +1,118 @@
+---
+id: settings-door-pre-alarm
+title: Set Up Pre-Alarm Settings
+description: Learn how to set up the pre-alarm feature that outputs a warning on a door's entry and exit devices before a door held open alarm occurs.
+---
+
+The pre-alarm feature outputs a warning on a door's entry and exit devices before a door held open alarm occurs when the door is left open. If you close the door while the warning sounds, the door held open alarm does not occur, reducing unnecessary alarms and administrator callouts.
+
+For example, if you set <Cmd sid='door.heldOpenTime' product='2' /> to 30 seconds and <Cmd sid='setting.door.preAlarm.timeLabel' /> to 10 seconds, the device works as follows.
+
+1. After 20 seconds of the door being open, the entry and exit devices output a warning.
+
+2. If you close the door before 30 seconds, the warning stops and the alarm does not occur.
+
+3. If the door is still open after 30 seconds, the warning stops and a door held open alarm occurs.
+
+## Before you start {/* #before-start */}
+
+* Pre-alarm is available in **BioStar X v1.0.4** or later.
+
+* Pre-alarm applies only to door held open alarms. It does not apply to other alarms, such as forced open and anti-passback.
+
+* The <Cmd sid='setting.door.preAlarm.title' /> option appears only for doors that meet all of the following conditions.
+
+  * <Cmd sid='common.doorRelay' product='2' /> and <Cmd sid='door.doorSensor' product='2' /> must be set.
+
+  * The master device that controls the door must support pre-alarm.
+
+  * At least one of <Cmd sid='door.entryDevice' product='2' /> and <Cmd sid='door.exitDevice' product='2' /> must support pre-alarm.
+
+* For more information about door device setup, see <DocLink docId='platform/biostar_x/settings-door-add' />.
+
+:::info
+
+* Pre-alarm is supported on the following devices with the listed firmware versions or later.
+
+  * BioStation 3 Max firmware v1.2.0 or later
+
+  * BioStation 3 firmware v1.6.0 or later
+
+  * XPass 2a firmware v1.0.0 or later
+
+  * XPass 2 firmware v1.6.1 or later
+
+* Pre-alarm is not available on devices not listed above, such as Wiegand readers, OSDP devices, CoreStation, and Secure I/O 2.
+
+* After you upgrade the device firmware to a supported version and reopen the door information edit screen, the <Cmd sid='setting.door.preAlarm.title' /> option appears. For more information about upgrading device firmware, see <DocLink docId='platform/biostar_x/settings-device-upgrade-firmware' />.
+
+:::
+
+## Pre-alarm settings {/* #setting */}
+
+1. On the <Cmd sid='shell.header.launcher' /> page, click <Cmd sid='shell.header.setting' />.
+
+2. Click <Cmd sid='setting.menu.accessPoint.root' /> → <Cmd sid='setting.menu.door.root' /> in the left sidebar.
+
+3. In the door list, click the door to set up. When you register a door, select a pre-alarm-supported device as <Cmd sid='door.entryDevice' product='2' /> or <Cmd sid='door.exitDevice' product='2' />, and the <Cmd sid='setting.door.preAlarm.title' /> option appears in the <Cmd sid='door.alarm' product='2' /> section.
+
+4. In the <Cmd sid='door.alarm' product='2' /> section, check <Cmd sid='door.heldOpenTime' product='2' />. If needed, enter the maximum time the door can remain open. Enter from 1 to 900 seconds in 1-second increments. Default: 10 seconds.
+
+5. Set the <Cmd sid='setting.door.preAlarm.title' /> option to <Cmd sid='common.on' product='2' />.
+
+6. In <Cmd sid='setting.door.preAlarm.timeLabel' />, enter how many seconds before the door held open alarm the warning starts. It must be at least 1 second and shorter than <Cmd sid='door.heldOpenTime' product='2' /> (up to 899 seconds), and the default is 1 second.
+
+   <Image src='/img/biostarx-setting-door-pre-alarm-options.png' />
+
+7. After you complete all settings, click <Cmd sid='button.apply' product='2' /> at the bottom of the screen.
+
+The pre-alarm you set is sent to the door’s entry and exit devices. For disconnected devices, the system sends it when they reconnect.
+
+:::info
+
+* If you enter a value outside the input range or leave it blank, an error message appears under the input field and the setting is not saved.
+
+* If you change <Cmd sid='door.heldOpenTime' product='2' /> to be equal to or shorter than <Cmd sid='setting.door.preAlarm.timeLabel' />, an error message appears under the <Cmd sid='setting.door.preAlarm.timeLabel' /> input field and the setting is not saved. To shorten <Cmd sid='door.heldOpenTime' product='2' />, also shorten <Cmd sid='setting.door.preAlarm.timeLabel' />.
+
+  <Image src='/img/biostarx-setting-door-pre-alarm-error.png' />
+
+* When the <Cmd sid='setting.door.preAlarm.title' /> option is set to <Cmd sid='common.off' product='2' />, the entered <Cmd sid='setting.door.preAlarm.timeLabel' /> value is cleared.
+
+* <Cmd sid='setting.door.preAlarm.title' /> is available without adding a <Cmd sid='door.heldOpen' product='2' /> alarm action.
+
+:::
+
+## Notes {/* #note */}
+
+* You do not select a separate device to output the warning. The system outputs a warning only on devices that support pre-alarm among the door’s entry or exit devices.
+
+  | <Cmd sid='door.entryDevice' product='2' /> | <Cmd sid='door.exitDevice' product='2' /> | <Cmd sid='setting.door.preAlarm.title' /> option | Warning output device |
+  | :-: | :-: | :-: | :-: |
+  | Supported | Supported | Show | Entry device, exit device |
+  | Supported | Not supported or None | Show | Entry device |
+  | Not supported or None | Supported | Show | Exit device |
+  | Not supported or None | Not supported or None | Hide | None |
+
+* If you clear <Cmd sid='common.doorRelay' product='2' /> or <Cmd sid='door.doorSensor' product='2' />, or change the entry or exit device to an unsupported device on a door using pre-alarm, the <Cmd sid='setting.door.preAlarm.disableConfirmTitle' /> window appears.
+
+  <Image src='/img/biostarx-setting-door-pre-alarm-change-device.png' />
+
+  * <Cmd sid='setting.door.preAlarm.changeDevice' />: Turns off pre-alarm and applies the changes.
+
+  * <Cmd sid='common.button.no' />: Keeps the settings from before the change.
+
+* On doors that use pre-alarm together with <Cmd sid='door.authDoorControl.title' product='2' />, the device change restrictions of <Cmd sid='door.authDoorControl.title' product='2' /> apply first. If you select a device that cannot use <Cmd sid='door.authDoorControl.title' product='2' /> as an entry device or exit device, the device does not change, and the <Cmd sid='setting.door.preAlarm.disableConfirmTitle' /> window does not appear. For more information, see <DocLink docId='platform/biostar_x/settings-door-auth-control' />.
+
+* If you upgrade from an earlier version of **BioStar X**, pre-alarm for existing doors remains turned off.
+
+## Related information {/* #related */}
+
+* Pre-alarm warnings do not generate event logs, alarms, or notifications. If you do not close the door during the warning and <Cmd sid='door.heldOpenTime' product='2' /> elapses, a door held open alarm and events occur as before.
+
+* The <Cmd sid='setting.door.preAlarm.timeLabel' /> set for the door appears as the <Cmd sid='arena.preview.door.preAlarm' /> entry in the door preview panel on the <Cmd sid='shell.header.arena' /> screen. If you do not use pre-alarm, it shows as <Cmd>-</Cmd>. For more information about door monitoring, see <DocLink docId='platform/biostar_x/monitoring-door' />.
+
+  <Image src='/img/biostarx-setting-door-pre-alarm-monitoring.png' />
+
+* Setting change history is recorded in the audit trail as a change to the <Cmd sid='setting.door.preAlarm.timeLabel' /> value. For example, enabling the pre-alarm is recorded as 0 seconds → the set time, and disabling it as the set time → 0 seconds. For more information, see <DocLink docId='platform/biostar_x/settings-system-audit-trail-ac' />.
+
+* Pre-alarm settings are included in system backup and restore.

@@ -1,0 +1,41 @@
+* <Cmd sid='device.card.proximityCheck' />: Measures the card response time to block relay attacks that forward signals from cards that are far away. The default is <Cmd sid='common.off' product='2' />.
+
+  <Include type={props.type} ref='suprema'>
+
+  This option is available only when you select <Cmd sid='device.card.desfire_ev1' product='2' /> and the <Cmd sid='setting.cardFormat.encryptionType' product='2' /> of the selected <Cmd sid='device.card.supremaSmartCard' product='2' /> is <Cmd sid='setting.cardFormat.securityLevelAes128' />.
+
+  </Include>
+
+  <Include type={props.type} ref='custom'>
+
+  This option is available only when you select <Cmd sid='device.card.desfire_ev1' product='2' /> and the <Cmd sid='setting.cardFormat.encryptionType' product='2' /> of the selected <Cmd sid='device.card.customSmartCard' product='2' /> is <Cmd sid='setting.cardFormat.securityLevelAes128' />.
+
+  </Include>
+
+  <Image src='/img/biostarx-setting-device-detail-card-proximity-check.png' />
+
+  * <Cmd sid='device.card.proximityCheckResponseTime' />: Set the maximum time to wait for a card response. You can enter a value from 1 to 100 in 100 µs increments, and the default is 20 (2 ms). If you set a lower value, even valid cards may fail authentication or you may need to hold the card closer.
+
+  :::note
+
+  * <Cmd sid='device.card.proximityCheck' /> is available only on DESFire EV2 and EV3 cards. If you turn on <Cmd sid='device.card.proximityCheck' />, the device denies authentication for DESFire EV1 cards and cards that do not support <Cmd sid='device.card.proximityCheck' />. For cards with layouts whose encryption type is <Cmd>DES/3DES</Cmd> and for CSN cards, <Cmd sid='device.card.proximityCheck' /> does not apply.
+
+  * <Cmd sid='device.card.proximityCheck' /> blocks relay attacks using a smartphone or general-purpose equipment. It cannot block attacks from dedicated equipment that relays signals in microseconds (µs).
+
+  * <Cmd sid='common.supremaSmartCard' product='2' /> and <Cmd sid='common.customSmartCard' product='2' /> share the settings for <Cmd sid='device.card.proximityCheck' /> and <Cmd sid='device.card.proximityCheckResponseTime' />. If you use both types, a confirmation message appears when you change one value, and if you confirm, both values change. Even if you use <Cmd sid='device.card.proximityCheck' /> for only one type, the other option may appear as <Cmd sid='common.on' product='2' />.
+
+  * If you change or clear a layout and no layouts support <Cmd sid='device.card.proximityCheck' />, <Cmd sid='device.card.proximityCheck' /> turns off without a confirmation message. Even if you restore the layout, it stays off, so you must turn it on again.
+
+  * If <Cmd sid='device.card.proximityCheck' /> fails, the <Cmd sid='eventType.6152' /> event is recorded. This event is available for alarms, trigger conditions, image logs, and video rules.
+
+  * If the device does not support <Cmd sid='device.card.proximityCheck' className='normal' />, the <Cmd sid='device.card.proximityCheck' /> option does not appear. For devices that support <Cmd sid='device.card.proximityCheck' />, see below.
+
+    * BioStation 3 Max firmware v1.2.0 or later
+
+    * BioStation 3 firmware v1.6.0 or later
+
+    * XPass 2a firmware v1.0.0 or later
+
+    * XPass 2 firmware v1.6.1 or later
+
+  :::

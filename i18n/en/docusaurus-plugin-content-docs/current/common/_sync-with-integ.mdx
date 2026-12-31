@@ -10,15 +10,37 @@ This feature allows you to synchronize user information changed in <strong>{prop
 
     * Users deleted from <strong>{props.name}</strong>
 
-    <Image src='/img/biostarx-setting-directory-sync-add-update-mode.png' />
+    <Include type={props.type} ref='entraId' ><Image src='/img/biostarx-setting-directory-sync-add-update-mode.png' /></Include>
+
+    <Include type={props.type} ref='active_directory' ><Image src='/img/biostarx-setting-directory-sync-add-update-mode-ad.png' /></Include>
 
   * <Cmd sid='settings.activeDirectory.syncMode.addEditDelete' product='2' />: Synchronize **BioStar X** user information to match the integrated directory service exactly. Synchronizes users, including those registered only in **BioStar X** and those deleted from <strong>{props.name}</strong>, to keep the data identical on both sides.
 
-    <Image src='/img/biostarx-setting-directory-sync-add-update-delete-mode.png' />
+    <Include type={props.type} ref='entraId' ><Image src='/img/biostarx-setting-directory-sync-add-update-delete-mode.png' /></Include>
+
+    <Include type={props.type} ref='active_directory' ><Image src='/img/biostarx-setting-directory-sync-add-update-delete-mode-ad.png' /></Include>
+
+<Include type={props.type} ref='entraId' >
+
+* <Cmd sid='settings.activeDirectory.syncTarget.label' product='2' />: Select whether to check for **Entra ID** user group changes during sync. Applies to both manual sync and auto sync.
+
+  * <Cmd sid='settings.activeDirectory.syncTarget.userAndUserGroup' product='2' /> (Default): After checking whether user groups were added or deleted, syncs users. If user groups have changed, update and save [<Cmd sid='settings.activeDirectory.userGroup' product='2' />](#usergroupfilterEntraid) to sync.
+
+  * <Cmd sid='settings.activeDirectory.syncTarget.userOnly' product='2' />: Syncs users without checking whether user groups were added or deleted. Users are assigned based on the saved [<Cmd sid='settings.activeDirectory.userGroup' product='2' />](#usergroupfilterEntraid). Use this in environments where unselected user groups change frequently.
+
+  :::note
+
+  When you change the option, the <Cmd sid='settings.activeDirectory.syncTarget.confirm.title' product='2' /> window appears. After you click <Cmd sid='settings.activeDirectory.syncTarget.confirm.apply' product='2' />, click <Cmd sid='button.apply' product='2' /> or <Cmd sid='settings.activeDirectory.SyncNow' product='2' /> at the bottom of the screen to save the changes.
+
+  :::
+
+</Include>
 
 * <Cmd sid='settings.activeDirectory.autoSync.label' product='2' />: Set the automatic synchronization interval. Synchronization runs automatically at the interval set in <Cmd sid='settings.activeDirectory.syncInterval.label' product='2' />. Enter the interval in minutes. The minimum value is **30** minutes, and the maximum value is **10,080** minutes (7 days).
 
-  <Image src='/img/biostarx-setting-directory-sync-auto-sync-interval.png' />
+  <Include type={props.type} ref='entraId' ><Image src='/img/biostarx-setting-directory-sync-auto-sync-interval.png' /></Include>
+
+  <Include type={props.type} ref='active_directory' ><Image src='/img/biostarx-setting-directory-sync-auto-sync-interval-ad.png' /></Include>
 
 * <Cmd sid='settings.activeDirectory.lastSynchronized' product='2' />: You can check the date and time of the most recent synchronization.
 
@@ -46,11 +68,25 @@ This feature allows you to synchronize user information changed in <strong>{prop
 
 * If you upgrade to **BioStar X v1.0.2** with directory integration enabled, the synchronization mode defaults to <Cmd sid='settings.activeDirectory.syncMode.addEditDelete' product='2' />.
 
+<Include type={props.type} ref='entraId' >
+
+* If you select only some user groups and sync in <Cmd sid='settings.activeDirectory.syncMode.addEditDelete' product='2' /> mode, **BioStar X** deletes existing users who are not in the selected groups or their subgroups, even if they remain in **Entra ID**. Users with <Cmd sid='user.adsync.exclude' product='2' /> turned on are not deleted.
+
+* If the first sync did not complete due to user errors, do not sync again in <Cmd sid='settings.activeDirectory.syncMode.addEditDelete' product='2' /> mode. Users that are already synced can be deleted. Switch to <Cmd sid='settings.activeDirectory.syncMode.addEdit' product='2' /> mode, fix the errors, and then sync again.
+
+</Include>
+
 :::
 
 :::info
 
 * Each time you click <Cmd sid='settings.activeDirectory.SyncNow' product='2' />, user information is synchronized with the directory service using the selected synchronization mode.
+
+<Include type={props.type} ref='entraId' >
+
+* If sync fails, see <DocLink inner='#syncFailure' />.
+
+</Include>
 
 * When you select <Cmd sid='settings.activeDirectory.syncMode.addEditDelete' product='2' /> mode, a warning message will appear. To continue, click <Cmd sid='button.continue' product='2' />. To cancel, click <Cmd sid='button.cancel' product='2' />.
 
@@ -59,5 +95,17 @@ This feature allows you to synchronize user information changed in <strong>{prop
 * To exclude specific users from synchronization when integrating, see <DocLink inner='#excludeintegration' />.
 
 * If a synchronized user identifier or user name contains characters that **BioStar X** does not allow, register it with only those characters removed. However, a period (`.`) in a user ID and a period (`.`) or apostrophe (`'`) in a username remain unchanged. For more information about disallowed characters, see [User ID and name entry rules](add-user-basic-info#ruleUseridName).
+
+<Include type={props.type} ref='entraId' >
+
+* <Cmd sid='settings.activeDirectory.syncTarget.label' product='2' /> is available in **BioStar X v1.0.4** or later. After you upgrade, the existing connection information and selected user groups remain.
+
+* If you select only some user groups, the system gets only users in the selected groups and their subgroups.
+
+* When you select <Cmd sid='settings.activeDirectory.syncTarget.userOnly' product='2' /> and sync only some user groups, users in new subgroups are assigned to the nearest parent group saved in the filter.
+
+* <Cmd sid='setting.menu.auditTrail.acAuditLog' /> shows the values of <Cmd sid='settings.activeDirectory.syncTarget.label' product='2' /> before and after the change. For more information, see <DocLink docId='platform/biostar_x/settings-system-audit-trail-ac' />.
+
+</Include>
 
 :::

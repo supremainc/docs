@@ -30,13 +30,13 @@ Download the app using the links or QR codes below.
 
 ## App permissions
 
-The BioStar X mobile app requests the following permissions when certain features are used. It does not request permissions during initial installation.
+The BioStar X mobile app requests the following permissions when specific features are used. It does not request permissions during initial installation.
 
-| Permission | Required | Purpose |
+| Permissions | Required | Purpose |
 | --- | --- | --- |
 | Storage | Optional | Required to manage and upload user images, such as gallery or device storage images. |
 | Camera | Optional | Used to capture images for facial credential enrollment and video recording. |
-| Biometric | Optional | Required for secure login using fingerprint or facial authentication on a mobile device. |
+| Biometrics | Optional | Required for secure login using fingerprint or facial authentication on a mobile device. |
 
 :::info
 
@@ -86,6 +86,8 @@ If login fails, check the following:
 
 * Check whether the mobile device and BioStar X are connected to the network.
 
+* When the <Cmd>Permission Denied</Cmd> message appears, check whether the account has menu permissions for the mobile app or assigned quick actions. For more information, see <DocLink docId='platform/biostar_x_mobile/operator-permissions#loginRequirements' />.
+
 :::info
 
 Access from an external network requires a public IP address. Otherwise, purchase an additional **Remote Access** license. For more information, see <DocLink docId='platform/biostar_x_mobile/before-you-start' />.
@@ -94,7 +96,7 @@ Access from an external network requires a public IP address. Otherwise, purchas
 
 ## Using the app
 
-After login succeeds, the BioStar X mobile app home screen appears. On the home screen, view registered users, doors, real-time logs, event logs, and alerts. You can also access the side menu and settings menu.
+After login succeeds, the BioStar X mobile app home screen appears. On the home screen, you can view registered users, doors, real-time logs, historical logs, and alerts. You can also access the side menu and settings menu.
 
 <Columns>
 
@@ -117,17 +119,19 @@ After login succeeds, the BioStar X mobile app home screen appears. On the home 
 
 * <Cmd>REAL-TIME LOG</Cmd>: View real-time access event logs. For more information on real-time log monitoring, see <DocLink docId='platform/biostar_x_mobile/view-realtime-log' />.
 
-* <Cmd>EVENT LOG</Cmd>: View all event logs stored on the BioStar X server. For more information on log lookup, see <DocLink docId='platform/biostar_x_mobile/view-past-events' />.
+* <Cmd>ALL EVENTS</Cmd>: Shows all event logs stored on the BioStar X server. For more information on log lookup, see <DocLink docId='platform/biostar_x_mobile/view-past-events' />.
 
 * <Cmd>ROLL CALL</Cmd>: In the event of an emergency, the user can determine whether they have arrived at the roll call location by authenticating through entry or exit devices at a pre-designated location. The Roll Call feature is available through an add-on option with an **Essential** license or higher. For more information on the Roll Call feature, see <DocLink docId='platform/biostar_x_mobile/start-rollcall' />.
 
-* <Cmd>ALERT</Cmd>: View alerts for doors, devices, and advanced access control. For more information on alerts, see <DocLink docId='platform/biostar_x/settings-alert' />.
+* <Cmd>ALERT</Cmd> / <Cmd>ALERT HISTORY</Cmd>: Shows alerts for doors and devices and advanced access control alarms. For more information on alerts, see <DocLink docId='platform/biostar_x_mobile/check-resolve-alerts' />.
 
 * <Cmd>QUICK ACTION</Cmd>: Automates complex control procedures in emergencies. Execute the actions of multiple predefined devices instantly with a single button to respond quickly. You must create Quick Actions in the BioStar X web interface before using them in the mobile app. For more information about the **Quick Action** feature, see <DocLink docId='platform/biostar_x_mobile/use-quickaction' />.
 
 :::info
 
-All features are also accessible through the side menu (<IcHamberg title='Hamburger icon' width={20} height={20} />).
+* All features are also accessible through the side menu (<IcHamberg title='Hamburger icon' width={20} height={20} />). The side menu consists of <Cmd>Quick Action</Cmd>, <Cmd>User</Cmd>, <Cmd>Monitoring</Cmd>, and <Cmd>Data</Cmd>.
+
+* On the home screen and in the side menu, only menus allowed by the account permissions appear. For more information, see <DocLink docId='platform/biostar_x_mobile/operator-permissions' />.
 
 :::
 

@@ -1,0 +1,213 @@
+---
+id: face-duplicate-check
+title: Check for Face Duplicates
+description: Learn how to check for face duplicates to prevent enrolling the same face for multiple users or enrolling a different person’s face for a user.
+---
+
+If the same face is enrolled to multiple users, one person can gain access using another user’s access rights. If a different person’s face is enrolled to a user along with their own, proxy access becomes possible. **BioStar X** automatically checks for these duplicates when you enroll a face and blocks enrollment, and it also lets you manually check faces that are already enrolled.
+
+:::info
+
+* Face duplicate checks are available in **BioStar X v1.0.4 or later**.
+
+* It checks only face credentials. It does not check IR Face or fingerprints.
+
+:::
+
+## Check types {/* #check-types */}
+
+Face duplicate checks consist of two checks, and it always runs the same-person check first.
+
+| Check | What it checks | Result |
+| --- | --- | --- |
+| Same-person check | Checks whether the faces enrolled to a single user belong to the same person. | If they are determined to be different people, **Different person** appears. |
+| Duplicate check | Checks whether the face to check is already enrolled to another user. | If a user with the same face exists, it shows **Duplicate face** and lists those users. |
+
+The checks are categorized as follows based on when they run.
+
+* **Automatic check**: When you enroll a new face, **BioStar X** automatically checks it before saving. You cannot turn off this check.
+
+* **Manual check**: You manually check faces that are already enrolled. For more information, see [Check enrolled faces](#manual-check).
+
+## Behavior by enrollment path {/* #behavior-by-path */}
+
+The behavior when duplicates are found differs depending on the path used to enroll a face.
+
+| Enrollment path | When it is not the same person or is a duplicate | Enroll ignoring duplicates |
+| --- | --- | --- |
+| Face enrollment window in User Details (device scan, upload a photo) | The system does not enroll the face and shows the results and the duplicate user list. | Possible |
+| Profile image enrollment (used as a face credential), ID card scan | The profile image is applied, and the face is processed in the face enrollment window. | Possible |
+| CSV import | User information is registered, and none of the faces in that row are enrolled. | Select at start of import |
+| Import faces | Only that user's face is not enrolled, and enrollment continues for the rest. | Select at start of import |
+| Import data file | User information is registered, and none of that user's faces are enrolled. | Select at start of import |
+| Add and edit users in BioStar X Mobile | The system does not enroll the face and shows the results and the duplicate user list. | Possible |
+| Mobile link for face enrollment | A face cannot be enrolled. The system does not show other users' information to the linked user. | Not available |
+| Automatic sync for users registered on a device, upload from device user management | Users are registered without a duplicate check on the server. | Not applicable |
+
+:::caution
+
+* A face classified as <Cmd sid='user.faceDuplicate.notSamePerson.badge' /> cannot be enrolled by ignoring duplicates through any enrollment path.
+
+* Faces enrolled by ignoring duplicates are recorded in <Cmd sid='setting.menu.auditTrail.acAuditLog' />. For more information, see <DocLink inner='#audit' />.
+
+* For detailed behavior by path, see the following documents.
+
+  * <DocLink docId='platform/biostar_x/enroll-credential-face' />
+
+  * <DocLink docId='platform/biostar_x/add-user-by-scanning-passport' />
+
+  * <DocLink docId='platform/biostar_x/batch-import-face' />
+
+  * <DocLink docId='platform/biostar_x/export-import-user-info' />
+
+  * BioStar X Mobile: <DocLink docId='platform/biostar_x_mobile/add-user' />
+
+:::
+
+## Check enrolled faces {/* #manual-check */}
+
+Faces already enrolled are not checked automatically. In the following cases, run a face duplicate check manually from the user list.
+
+* When there are faces enrolled in **BioStar X v1.0.3** or earlier
+
+* When users enrolled on a device are synchronized automatically or uploaded from device user management
+
+* When you enroll a face while ignoring duplicates in the face enrollment window or during import
+
+* When you change <Cmd sid='setting.server.faceCheckSecurityLevel' />
+
+### Run the check {/* #run-manual-check */}
+
+1. On the <Cmd sid='shell.header.launcher' /> page, click <Cmd sid='shell.header.user' />.
+
+2. Select the checkbox for the users to check in the user list. To check all users that match the current search criteria, click <Cmd sid='common.selectAll' /> at the top of the list.
+
+3. Click <IcMoreW /> in the upper-right corner of the screen and select <Cmd sid='team.user.list.visualFaceDuplicateCheck.button.check' />.
+
+   <Image src='/img/biostarx-user-list-check-duplcated-face.png' />
+
+4. When the check starts, the estimated time appears. Wait until the check finishes.
+
+When the check finishes, the results appear. If no duplicate faces are found, a no-duplicates message appears; if duplicates are found, a user list appears based on the check type.
+
+<Image src='/img/biostarx-user-list-check-duplcated-face-result.png' className='none' />
+
+:::info
+
+* Only administrators with full permissions for the Users menu see the <Cmd sid='team.user.list.visualFaceDuplicateCheck.button.check' /> menu. For more information about administrator permissions, see <DocLink docId='platform/biostar_x/settings-manage-account' />.
+
+* If you cancel the check or close the window during the check, a confirmation message appears. Click <Cmd sid='team.user.list.visualFaceDuplicateCheck.button.continueCheck' /> to continue the check, or click <Cmd sid='team.user.list.visualFaceDuplicateCheck.button.stopAndExit' /> to stop the check. Results of a stopped check are not saved, and when you run it again, the check starts over.
+
+* If the check does not complete, a failure message appears. Click <Cmd sid='team.user.list.visualFaceDuplicateCheck.button.tryAgain' /> to check the same users again from the beginning.
+
+* Multiple administrators can run checks at the same time. If the same administrator starts a new check while a check is in progress, the previous check stops.
+
+* If the selected user has no face to check, the check does not start. For more information about faces that are not included in the check, see [Limitations](#limitations).
+
+* The more users there are, the longer the check takes.
+
+:::
+
+### Check the results {/* #check-result */}
+
+The <Cmd sid='team.user.list.visualFaceDuplicateCheck.result.title' /> window is split into the <Cmd sid='team.user.list.visualFaceDuplicateCheck.result.samePerson.title' /> results and the <Cmd sid='team.user.list.visualFaceDuplicateCheck.result.duplicates.title' /> results.
+
+<Image src='/img/biostarx-user-face-duplicate-check-result.png' caption />
+
+* <Cmd sid='team.user.list.visualFaceDuplicateCheck.result.samePerson.title' />: Shows users whose enrolled faces are judged to belong to different people. The number in parentheses is the number of users. Shows each user's face image and ID (name) in one row.
+
+* <Cmd sid='team.user.list.visualFaceDuplicateCheck.result.duplicates.title' />: Shows groups of users who have the same face enrolled. The number in parentheses is the number of groups.
+
+  * The group title uses the **ID (name) and N others** format. The top row shows the checked user, and the rows below show other users with the same face enrolled.
+
+  * Each row shows the face image used as duplicate evidence and the ID (name). Click the ID (name) to open the user's details page in a new tab.
+
+* Users without permission to view appear as <Cmd sid='team.user.list.visualFaceDuplicateCheck.target.noPermission' /> without an ID, name, or face image.
+
+:::info
+
+* In the same-person check, users judged as <Cmd sid='user.faceDuplicate.notSamePerson.badge' /> are not checked for duplicates. First, clean up the user's enrolled faces.
+
+* The check shows only results and does not change or delete face credentials.
+
+:::
+
+### Resolve duplicate faces {/* #resolve-duplicates */}
+
+1. In the results window, click the user's ID (name) to go to the user details page.
+
+2. Delete the incorrectly enrolled face credential or enroll it again, and save the user information. For more information about enrolling face credentials, see <DocLink docId='platform/biostar_x/enroll-credential-face' />.
+
+3. Return to the <Cmd sid='team.user.list.visualFaceDuplicateCheck.result.title' /> window and click <Cmd sid='team.user.list.visualFaceDuplicateCheck.button.checkAgain' />. The list refreshes with results that reflect the changes.
+
+4. To finish the check, click <Cmd sid='common.button.ok' />.
+
+## Set the check criteria {/* #security-level */}
+
+In <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.server.server' />, you can set the decision criteria for same-person checks and duplicate checks in the <Cmd sid='setting.server.faceCheckSecurityLevel' /> option. For more information, see <DocLink docId='platform/biostar_x/settings-server-server#face-check-security-level' />.
+
+## View the duplicate-ignored enrollment history {/* #audit */}
+
+If you enroll a face while ignoring duplicates, the system records an entry in <Cmd sid='setting.menu.auditTrail.acAuditLog' /> for each user whose face is stored. Records have the same format regardless of enrollment path: face enrollment window, profile image enrollment, ID card scan, CSV import, face import, data file import, BioStar X Mobile, or API.
+
+1. On the <Cmd sid='shell.header.launcher' /> page, click <Cmd sid='shell.header.setting' />.
+
+2. Click <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.acAuditLog' />.
+
+3. In the <Cmd sid='audit.filter.subAction' /> filter, select <Cmd sid='audit.user.visualface_duplicate_ignored' />. Only duplicate-ignored enrollment records appear.
+
+   <Image src='/img/biostarx-settings-audit-trail-duplicated-check.png' />
+
+4. After you review the records, if needed, see <DocLink inner='#manual-check' /> and resolve duplicates.
+
+For more information about using the audit log screen, see <DocLink docId='platform/biostar_x/settings-system-audit-trail-ac' />.
+
+### Record details {/* #audit-format */}
+
+Duplicate-ignored enrollment records appear as follows.
+
+| Column | Value |
+| --- | --- |
+| <Cmd sid='audit.column.action' /> | <Cmd sid='action.operation' /> |
+| <Cmd sid='audit.column.target' /> | **ID (name)** of the user whose face is stored |
+| <Cmd sid='audit.column.subAction' /> | <Cmd sid='audit.user.visualface_duplicate_ignored' /> |
+| <Cmd sid='audit.column.modifiedFields' /> | Not shown |
+| <Cmd sid='audit.column.details' /> | Duplicate details |
+
+In the <Cmd sid='audit.column.details' /> column, duplicate details appear in the following format regardless of the screen language.
+
+<Image src='/img/biostarx-settings-audit-trail-duplicated-check-example.png' alone />
+
+> `Face<number> → <Duplicate User ID>(<Duplicate User Name>) Face<number>, ...`
+
+* Shows one group for each saved face, and separates groups with `/`.
+
+* Shows duplicate users separated by commas (`,`), in ascending ID order. For users without a name, only the ID appears.
+
+* Regardless of view permissions, the system records both the ID and name of duplicate users.
+
+* If the system cannot check the duplicate details right after saving, it shows `?`. The face is saved properly.
+
+| Scenario | <Cmd sid='audit.column.details' /> |
+| --- | --- |
+| The first face is a duplicate of user IDs 2 and 8 | `Face1 → 2(Sophia Reed) Face1, 8(Isla Fisher) Face2` |
+| Both the first and second faces are duplicates (user ID 5 has no name) | `Face1 → 2(Sophia Reed) Face1 / Face2 → 5 Face1` |
+| Duplicate details could not be checked right after saving | `?` |
+
+:::info
+
+Records of failed face enrollments due to duplicates and records of running face duplicate checks are not recorded in the audit log.
+
+:::
+
+## Limitations {/* #limitations */}
+
+* **Faces not checked**: Faces imported from IR face devices such as FaceStation 2 and FaceLite are excluded from duplicate checks and do not appear separately on the screen. To check this face, rescan it on the device or upload a photo in the face enrollment window and enroll it again. IR faces are not subject to duplicate checks.
+
+* **Users enrolled on a device**: The server does not run a duplicate check when you automatically sync users enrolled on a device. The same applies when you upload users from the device user management. The device's Face <Cmd sid='device.info.duplicateCheck' product='2' /> option compares only users enrolled on that device. After importing them to the server, check them with [Check enrolled faces](#manual-check).
+
+* **When face images cannot be shown**: If <Cmd sid="settings.expertSettings.detail.storeVisualFaceImageOptionLabel" product='2' /> is off or <Cmd sid="setting.server.hideCredentialFaces" product='2' /> is on, a person icon appears in the duplicate user list instead. Click the ID (name) and check the face on the user details page. For more information about this option, see <DocLink docId='platform/biostar_x/settings-server-server' />.
+
+* **Integration with external systems**: The server does not run a duplicate check when you save a user through the API. When you enroll a face in an external system, call the face duplicate check API before you save the user. When you save while ignoring duplicates, include the ignore-duplicates flag in the user save request, and it is recorded in the audit log.
+
+* **BioStar X Mobile**: The app automatically checks for duplicates when you enroll a face in the mobile app 1.0.7 or later. In the Add User and Edit User screens, you can manually check saved faces and faces that are not yet saved one by one. The feature to check multiple users at once from the user list is available only in the **BioStar X** web interface.

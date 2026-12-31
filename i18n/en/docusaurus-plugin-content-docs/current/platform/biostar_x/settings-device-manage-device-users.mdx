@@ -36,6 +36,14 @@ To delete user information from the device, select the users to delete, and then
 
 * When you click <Cmd sid='button.upload' product='2' />, you can update a user on the **BioStar X** server with the same ID using the device information.
 
+* Sending user information to the **BioStar X** server overwrites the user’s access groups with the access groups saved on the device. Note that sending from a device that does not support <Cmd sid="setting.server.limitExpansion" product='2' /> can reduce the access groups to 16 or fewer.
+
+* You can assign up to 16 access groups per user, and turning on <Cmd sid="setting.server.limitExpansion" product='2' /> increases the maximum to 2,048. Users assigned more than the maximum number of access groups are not sent to the server, and only the remaining users are sent. In the result pop-up, click <Cmd sid='device.manageUsers.downloadFailureDetails' product='2' /> to view the failed users and reasons in a CSV file. For more information about the option, see <DocLink docId='platform/biostar_x/settings-server-server#limit-expansion' />.
+
+* The face of a user that you send using <Cmd sid='button.upload' product='2' /> is enrolled on the server without a face duplicate check. To check whether the face matches another user’s, run a face duplicate check in the user list. For more information, see <DocLink docId='platform/biostar_x/face-duplicate-check#manual-check' />.
+
+* When you send a user with a PIN enrolled using <Cmd sid='button.upload' product='2' />, the server’s <Cmd sid='user.duressPin.label' /> setting also changes to match the state saved on the device. Note that if you overwrite the server PIN by sending from a device that does not support duress PIN, the existing duress PIN setting is cleared. For the list of supported devices, see <DocLink docId='platform/biostar_x/enroll-credential-pin#duress-pin-devices' />.
+
 * Deleted user information is removed only from the device and remains on the **BioStar X** server.
 
 * For more information about device settings, see <DocLink docId='platform/biostar_x/settings-device-details' />.

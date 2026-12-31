@@ -1,7 +1,7 @@
 ---
 id: settings-diretory-integration
 title: Set Up Directory Integration
-description: Learn how to synchronize and manage users by integrating Microsoft Entra ID with BioStar X.
+description: Learn how to synchronize and manage users by integrating Microsoft Entra ID or Active Directory with BioStar X.
 toc_max_heading_level: 2
 ---
 
@@ -77,6 +77,8 @@ In the <Cmd sid='settings.activeDirectory.ADServerConfiguration' product='2' /> 
 
   <Image src='/img/biostarx-setting-directory-primary-domain.png' />
 
+* To synchronize only selected user groups, add the `GroupMember.Read.All` API permission to the application registered in **Entra ID** so it can read group members, and get admin consent. Without the permission, synchronization fails.
+
 :::
 
 </Step>
@@ -84,6 +86,12 @@ In the <Cmd sid='settings.activeDirectory.ADServerConfiguration' product='2' /> 
 <Step>
 
 <UserGroupFilter hashid='usergroupfilterEntraid' name='Entra ID' />
+
+:::info
+
+If you set <Cmd sid='settings.activeDirectory.syncTarget.label' product='2' /> to <Cmd sid='settings.activeDirectory.syncTarget.userOnly' product='2' />, no update message appears even when user groups change. To apply new user groups, click <Cmd sid='settings.activeDirectory.Refresh' product='2' /> and save the settings. For more information about <Cmd sid='settings.activeDirectory.syncTarget.label' product='2' />, see <DocLink inner='#syncdatafromEntraid' />.
+
+:::
 
 </Step>
 
@@ -146,6 +154,34 @@ After completing all settings for <Cmd sid='setting.menu.directoryIntegration.ro
 
 </Steps>
 
+### Resolve Entra ID sync failures {/* #syncFailure */}
+
+If manual synchronization fails, the cause of the failure appears in the <Cmd sid='alert.error' product='2' /> window. After you address the issue based on the message, synchronize again.
+
+<div className='table-fixed'>
+
+| Message | How to fix |
+| --- | --- |
+| <Cmd sid='ACB_ERROR_CODE.70022' product='2' /> | In **Entra ID**, make sure the `GroupMember.Read.All` API permission is added to the application and admin consent is granted. |
+| <Cmd sid='settings.activeDirectory.updateUserGroupWarning' product='2' /> | In the <Cmd sid='settings.activeDirectory.userGroup' product='2' /> section, click <Cmd sid='settings.activeDirectory.Refresh' product='2' />, select the groups to synchronize, and save the settings. |
+| <Cmd sid='ACB_ERROR_CODE.70021' product='2' /> | ^ |
+| <Cmd sid='ACB_ERROR_CODE.70025' product='2' /> | ^ |
+| <Cmd sid='ACB_ERROR_CODE.70023' product='2' /> | Synchronize again in a moment. |
+| <Cmd sid='ACB_ERROR_CODE.70024' product='2' /> | ^ |
+| <Cmd sid='ACB_ERROR_CODE.70026' product='2' /> | ^ |
+
+</div>
+
+:::info
+
+* The error message does not show the user group name. If a message says the user group can't be found or you lack read permission, search the server log for `ENTRA_SYNC_SELECTED_GROUP_FAILED` to find the group.
+
+* If automatic synchronization fails, no message appears on the screen. Check the cause of the failure in the server log. If synchronization fails because the user group changed, the event log records a <Cmd sid='eventType.51007' product='2' /> event.
+
+* The default path for the server log file is `C:\Program Files\BioStar X\logs\acs.log`. Logs from previous dates are stored as compressed files in the `C:\Program Files\BioStar X\logs\archive\acs.YYYY-MM-DD.1.log.gz` format.
+
+:::
+
 </TabItem>
 
 <TabItem label='Active Directory' value='activedirectory'>
@@ -196,7 +232,7 @@ In the <Cmd sid='settings.activeDirectory.ADServerConfiguration' product='2' /> 
 
   4. Check the **distinguishedName** value.
 
-* <Cmd sid='settings.activeDirectory.secureTransfer' product='2' />: Turn on encryption when communicating with the Windows Active Directory server. To install Active Directory Certificate Services and set <Cmd sid='settings.activeDirectory.keystorePassword' product='2' />, see <DocLink docId='platform/biostar_x/ad-encrypt' />.
+* <Cmd sid='settings.activeDirectory.secureTransfer' product='2' />: Turn on encryption when communicating with the Windows Active Directory server. If you do not use this option, the directory account password and user information are sent unencrypted, so make sure to use this option. To install Active Directory Certificate Services and set <Cmd sid='settings.activeDirectory.keystorePassword' product='2' />, see <DocLink docId='platform/biostar_x/ad-encrypt' />.
 
   * <Cmd sid='settings.activeDirectory.keystorePassword' product='2' />: Enter the password for the encryption key store on the Windows Active Directory server. This field is available when <Cmd sid='settings.activeDirectory.secureTransfer' product='2' /> is set to <Cmd sid='device.info.enabled' product='2' />.
 
@@ -205,6 +241,16 @@ In the <Cmd sid='settings.activeDirectory.ADServerConfiguration' product='2' /> 
 <Step>
 
 <UserGroupFilter hashid='usergroupfilterAD' name='Active Directory' />
+
+:::info
+
+* If the system cannot get user group information, an error message appears. Check the entries in the <Cmd sid='settings.activeDirectory.ADServerConfiguration' product='2' /> section, and then reconnect.
+
+* Even if the Organizational Unit (OU) name contains `,`, `=`, `+`, `#`, `;`, `<`, `>`, `"`, it appears and syncs with the same name and hierarchy as **Active Directory**.
+
+* If you saved a user group filter with these special characters in **BioStar X v1.0.3** or earlier, upgrade, click <Cmd sid='settings.activeDirectory.Refresh' product='2' />, then save the filter again. Upgrading alone does not update the saved filter.
+
+:::
 
 </Step>
 
@@ -290,7 +336,7 @@ If a user ID or user name in **Entra ID** or **Active Directory** includes unsup
 
 ## Exclude from directory integration {/* #excludeintegration */}
 
-When integrating with **Entra ID** or **Active Directory** via the <Cmd sid='setting.menu.directoryIntegration.root' /> feature, users who do not exist in the directory service may be deleted from **BioStar X**. If any users should not be deleted, exclude them from the integration using the following method.
+When integrating with **Entra ID** or **Active Directory** via the <Cmd sid='setting.menu.directoryIntegration.root' /> feature, users who do not exist in the directory service may be deleted from **BioStar X**. If you select only some user groups in **Entra ID**, users who do not belong to the selected groups or their subgroups may also be deleted. If any users should not be deleted, exclude them from the integration using the following method.
 
 1. Log in to **BioStar X** with an administrator account.
 
@@ -310,7 +356,7 @@ The selected users will be excluded from integration when using the <Cmd sid='se
 
 The system automatically excludes these users from directory integration.
 
-* When a user name starts with `&@~`
+* When the user name starts with `&@~`
 
 * When the user ID or user name is blank
 

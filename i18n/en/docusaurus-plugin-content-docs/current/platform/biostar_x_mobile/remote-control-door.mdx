@@ -2,9 +2,6 @@
 id: remote-control-door
 title: Remote Control of Doors
 description: Check door status in real time in the mobile app and control doors as needed. Support for a range of control options, from normal operation to emergency response.
-keywords:
-  - Door
-  - Remote Control
 ---
 
 In the door list, check each door's status in real time and control it as needed. During normal operation, manage doors with basic control features. Use additional control options for stronger security or emergencies.
@@ -13,7 +10,9 @@ Tap <Cmd>DOOR</Cmd> on the app home screen. The list of doors registered in BioS
 
 :::info
 
-You can also access it through the side menu. Tap <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>Door</Cmd>.
+* Alternatively, access it from the side menu. Tap <IcHamberg title='Hamburger icon' width={20} height={20} /> → <Cmd>Monitoring</Cmd> → <Cmd>Door</Cmd>.
+
+* To control doors, you need <Cmd sid='settings.account.menu.fullAccess' product='2' /> permission in the <Cmd sid='shell.header.arena' /> menu. With only <Cmd sid='settings.account.menu.readOnly' product='2' /> permission, the app shows only the door status, and control buttons do not appear. For more information, see <DocLink docId='platform/biostar_x_mobile/operator-permissions' />.
 
 :::
 
@@ -54,7 +53,7 @@ In the door list, the status icon lets you see abnormal conditions for the devic
 </Column>
 <Column className='padding--l40'>
 
-The remote door control feature lets you open or lock door to allow or block access.
+The remote door control feature lets you unlock or lock a door to allow or block access.
 
 * <Cmd>Open</Cmd>: Temporarily opens the door to allow access. The door closes automatically after the set time.
 

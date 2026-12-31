@@ -6,7 +6,7 @@ description: Explains how to harden the BioStar X application layer through stro
 
 After hardening the server security on BioStar X server, the next step is securing the BioStar X application itself. Default admin accounts, weak passwords, and unencrypted device communication become paths to directly compromise the system while bypassing infrastructure-level security. This document explains how to establish a security baseline at the application layer through BioStar X authentication, role management, device encryption, and backup strategies.
 
-## Change default admin login ID and password {/* #changeDefaultAdmin */}
+## Change the default administrator username and password {/* #changeDefaultAdmin */}
 
 Change the default **Administrator** login ID (`admin`) and assign a strong, unique password immediately after installation.
 
@@ -26,7 +26,7 @@ Default credentials are one of the most common entry points for attackers. Since
 
    * <Cmd sid='common.password' product='2' />: Change to a secure password. By default, BioStar X enforces **Medium strength** passwords. Passwords must be 8–32 characters and include both letters (uppercase/lowercase) and numbers.
 
-5. Click <Cmd sid='common.save' /> at the top right of the screen.
+5. Click <Cmd sid='common.save' /> in the upper-right corner of the screen.
 
 6. Log out, then log back in with the **new credentials** to confirm the change.
 
@@ -126,7 +126,7 @@ Configure BioStar X to enforce strong password policies for all user accounts.
 
 * <Cmd sid="setting.server.passwordLevel" product='2' />
 
-  * <Cmd sid="setting.server.passwordLevelDefault" product='2' />: You can enter up to 32 characters.
+  * <Cmd sid="setting.server.passwordLevelDefault" product='2' />: The password can be up to 32 characters.
 
   * <Cmd sid="setting.server.passwordLevelMedium" product='2' />: When setting a password, a combination of 8 to 32 alphabetic characters (uppercase or lowercase) and numbers is required.
 
@@ -176,7 +176,7 @@ Disable <Cmd sid="setting.systemSecurity.useSimultaneousConnection" product='2' 
 
 :::
 
-## Multi-factor authentication {/* #setMfa */}
+## Multifactor authentication (MFA) {/* #setMfa */}
 
 Enable multi-factor authentication for all high-privilege accounts (Admin, Operator) in BioStar X by requiring an additional biometric fingerprint factor.
 
@@ -226,7 +226,7 @@ Test by logging in: enter valid credentials, then scan your fingerprint to gain 
 
 :::
 
-## Secure communication with device {/* #secureComm */}
+## Secure communication with devices {/* #secureComm */}
 
 Enable <Cmd sid='setting.sever.secure.comm.menu' product='2' /> to encrypt traffic between BioStar X and connected devices using digital certificates (TLS/SSL-style).
 
@@ -254,7 +254,7 @@ If disabled and re-enabled, a new certificate is generated, which may require ma
 
 3. Set <Cmd sid='setting.sever.secure.comm.menu' product='2' /> to <Cmd sid='common.use' />.
 
-4. If using external CA certificates, set <Cmd sid='setting.sever.secure.comm.extcert.menu' product='2' /> to <Cmd sid='common.use' />.
+4. If you use an external CA certificate, set <Cmd sid='setting.sever.secure.comm.extcert.menu' product='2' /> to <Cmd sid='common.use' />.
 
    * Upload the Root CA, Public certificate, and Private key.
 
@@ -308,7 +308,7 @@ While <DocLink inner='#secureComm' /> protects data in transit, <Cmd sid="settin
 
 2. Go to <Cmd sid="shell.header.setting" /> → <Cmd sid="setting.menu.system.root" /> → <Cmd sid="setting.systemSecurity" product='2' /> → <Cmd sid="setting.server.secure.comm.title" product='2' />.
 
-3. Set <Cmd sid="setting.server.secure.comm.data_encryption" product='2' /> to <Cmd sid="common.use" />.
+3. Set <Cmd sid="setting.server.secure.comm.data_encryption" product='2' /> to <Cmd sid="common.use" product='2' />.
 
 4. Read and acknowledge the warning pop-up.
 
@@ -386,7 +386,7 @@ For production, **daily backups at off-peak hours**.
 
    * <Cmd sid='backup.numberFileToKeep' product='2' />: 30
 
-3. Click <Cmd sid="button.apply" product='2' /> to save the settings.
+3. To save the settings, click <Cmd sid="button.apply" product='2' />.
 
 4. Verify backups are created by checking the target directory.
 
@@ -440,9 +440,9 @@ Directory Integration requires the **Advance license** to be active.
 
    * <Cmd sid='settings.activeDirectory.ClientID' product='2' />: Enter the **Client ID** of the application registered in **Entra ID**.
 
-   * <Cmd sid='settings.activeDirectory.ClientSecret' product='2' />: Enter the **Client secret** added in **Certificates & secrets** of the application registered in **Entra ID**.
+   * <Cmd sid='settings.activeDirectory.ClientSecret' product='2' />: Enter the client secret added under **Client secrets** in **Certificates & secrets** for the application registered in **Entra ID**.
 
-   * <Cmd sid='settings.activeDirectory.PrimaryDomain' product='2' />: Enter the primary domain name that you input when creating your organization in **Entra ID**.
+   * <Cmd sid='settings.activeDirectory.PrimaryDomain' product='2' />: Enter the primary domain name that you entered when you created your organization in **Entra ID**.
 
 5. Click <Cmd sid='settings.activeDirectory.Connect' product='2' /> to retrieves user group information to BioStar X.
 
@@ -452,19 +452,19 @@ Directory Integration requires the **Advance license** to be active.
 
 8. Select the desired sync mode under <Cmd sid='settings.activeDirectory.syncMode.label' product='2' />.
 
-9. Click <Cmd sid='button.apply' product='2' /> to save the settings.
+9. To save the settings, click <Cmd sid='button.apply' product='2' />.
 
 Confirm sync by checking user list.
 
 :::info
 
-* For more information about registering an application in **Entra ID**, refer to [the following link](https://learn.microsoft.com/entra/identity-platform/quickstart-register-app).
+* For more information about registering an application in **Entra ID**, see [the following link](https://learn.microsoft.com/entra/identity-platform/quickstart-register-app).
 
-* For more information about configuring **Certificates & secrets** in **Entra ID**, refer to [the following link](https://learn.microsoft.com/entra/identity-platform/how-to-add-credentials?tabs=client-secret).
+* For more information about configuring **Certificates & secrets** in **Entra ID**, see [the following link](https://learn.microsoft.com/entra/identity-platform/how-to-add-credentials?tabs=client-secret).
 
-* **Tenant ID** can be found in the **Overview** of the registered application in **Entra ID**.
+* Find the **Tenant ID** in **Overview** for the application registered in **Entra ID**.
 
-* You can check the information for <Cmd sid='settings.activeDirectory.PrimaryDomain' product='2' /> in the **Overview** of **Entra ID**.
+* Find the <Cmd sid='settings.activeDirectory.PrimaryDomain' product='2' /> information in **Overview** in **Entra ID**.
 
   <Image src='/img/biostarx-setting-directory-primary-domain.png' />
 
@@ -502,7 +502,7 @@ Confirm sync by checking user list.
 
 9. Select the desired sync mode under <Cmd sid='settings.activeDirectory.syncMode.label' product='2' />.
 
-10. Click <Cmd sid='button.apply' product='2' /> to save the settings. 
+10. To save the settings, click <Cmd sid='button.apply' product='2' />. 
 
 Confirm sync by checking user list.
 

@@ -2,17 +2,13 @@
 id: view-past-events
 title: View Past Event Logs
 description: View and filter past logs to check access history for a desired period and location.
-keywords:
-  - Past logs
-  - View
-  - Filtering
 ---
 
 View past logs to check access history that occurred during a specific period and at a specific location. Filter logs to easily find events that match your desired conditions.
 
 <Image src='/img/mobile/bsx-mobile-app-past-log.png' width='500px' className='none' alone />
 
-Use the <Cmd>EVENT LOG</Cmd> feature in the following situations.
+You can use the <Cmd>ALL EVENTS</Cmd> feature in the following situations.
 
 * Check a specific user's past access history
 
@@ -40,7 +36,7 @@ Use the <Cmd>EVENT LOG</Cmd> feature in the following situations.
 </Column>
 <Column className='padding--l40'>
 
-From the app home screen, tap <Cmd>EVENT LOG</Cmd>.
+Tap <Cmd>ALL EVENTS</Cmd> on the app home screen.
 
 * Each log shows the event type, time, door/device, and user information.
 
@@ -52,7 +48,11 @@ From the app home screen, tap <Cmd>EVENT LOG</Cmd>.
 
 * The date and time shown in the logs follow the BioStar X server locale settings. For more information on date and time display format settings in BioStar X, refer to <DocLink docId='platform/biostar_x/settings-preferences' />.
 
-* You can also open the Event Log screen by tapping the side menu (<IcHamberg title='Hamburger icon' width={20} height={20} />) → <Cmd>Monitoring</Cmd> → <Cmd>Event Log</Cmd>.
+* You can also open the <Cmd>All Events</Cmd> screen by tapping the side menu (<IcHamberg title='Hamburger icon' width={20} height={20} />) → <Cmd>Data</Cmd> → <Cmd>All Events</Cmd>.
+
+* Starting with mobile app 1.0.7, the <Cmd>Event Log</Cmd> menu name changes to <Cmd>All Events</Cmd>.
+
+* To view past logs, you need the <Cmd sid='settings.account.menu.readOnly' product='2' /> permission in the <Cmd sid='shell.header.data' /> menu. For more information, see <DocLink docId='platform/biostar_x_mobile/operator-permissions' />.
 
 :::
 
@@ -132,7 +132,7 @@ Tap the buttons at the bottom of the details popup to perform the following acti
 
 :::info
 
-If the event log is related to a door, additional information regarding door control is displayed in the log details.
+If the event is related to a door, additional door control information appears in the log details. The door control buttons appear only when you have the <Cmd sid='settings.account.menu.fullAccess' product='2' /> permission in the <Cmd sid='shell.header.arena' /> menu. For more information, see <DocLink docId='platform/biostar_x_mobile/operator-permissions' />.
 
 :::
 

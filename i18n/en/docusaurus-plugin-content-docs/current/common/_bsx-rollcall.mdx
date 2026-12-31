@@ -16,6 +16,46 @@ Install the BioStar X mobile app from the following links.
 
 </Include>
 
+### Permission-based access in the mobile app {/* #rollCallPermission */}
+
+In the mobile app, access to the Roll Call feature depends on the permissions of the logged-in account.
+
+* In the <Cmd sid='shell.header.arena' /> menu, <Cmd sid='settings.account.menu.fullAccess' product='2' /> is required to start, reset, or end a roll call, change a roll call target's status, or save memos.
+
+* With <Cmd sid='settings.account.menu.readOnly' product='2' /> permission, you can view only Roll Call status and memos. For confirmed roll call targets, a check mark without a circle appears, and nothing appears for unconfirmed targets.
+
+<Include pages='start-rollcall'>
+
+* The list shows only the zones selected in <Cmd sid='setting.account.item.advAC' product='2' /> of the custom permission. For more information about custom permissions, see <DocLink docId='platform/biostar_x/settings-adding-custom-account' /> in the BioStar X Administrator Guide.
+
+</Include>
+
+<Include pages='settings-advanced-ac-roll-call'>
+
+* The list shows only the zones selected in <Cmd sid='setting.account.item.advAC' product='2' /> of the custom permission. For more information about custom permissions, see <DocLink docId='platform/biostar_x/settings-adding-custom-account' />.
+
+</Include>
+
+* If you do not have permission for the device group assigned to the zone or the target user group, the <Cmd>Permission Denied</Cmd> message appears and you cannot open the zone.
+
+:::info
+
+On servers running **BioStar X v1.0.4** or later, permission scope is checked as follows.
+
+* To open a zone that uses the <Cmd sid='zone.rollCall.onSiteOnly' product='2' /> option, you also need permission for the on-site entry and exit devices.
+
+* In a zone you cannot open, you cannot start or end a roll call or change a roll call target's status, even if you have <Cmd sid='settings.account.menu.fullAccess' product='2' /> in the <Cmd sid='shell.header.arena' /> menu.
+
+* If the device where the roll call target last authenticated is outside your permission scope, <Cmd>No Permission to View</Cmd> appears instead of the device name and time.
+
+* If the administrator who changed the roll call target's status is outside your permission scope, <Cmd>Admin (No Permission to View)</Cmd> appears instead of the administrator name. The time of the status change still appears.
+
+* Device group and user group permissions are checked separately. For example, for an account restricted only by device group permissions, only the device name is hidden and the administrator name appears.
+
+* For RS-485 slave devices that are not in a device group, the group permissions of the connected master device apply.
+
+:::
+
 ### Start roll call {/* #useRollCallMobileApp */}
 
 To start roll call in the mobile app, follow these steps.
@@ -58,7 +98,7 @@ Roll call starts, and tapping the ongoing roll call entry shows the roll call st
 
 <Include pages='settings-advanced-ac-roll-call'>
 
-* To view related reports after you complete the roll call, click <Cmd sid='shell.header.data' /> → <Cmd sid='data.mainMenu.generate' /> → <Cmd sid='data.sidebar.rollCall' />. For more information, see <DocLink inner='#viewRollCallReport' />.
+* After you complete Roll Call, click <Cmd sid='shell.header.data' /> → <Cmd sid='data.mainMenu.generate' /> → <Cmd sid='data.sidebar.events' /> → <Cmd sid='data.sidebar.rollCall' /> to view related reports. For more information, see <DocLink inner='#viewRollCallReport' />.
 
 </Include>
 

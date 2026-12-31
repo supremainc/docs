@@ -2,12 +2,10 @@
 id: settings-device-details-auth
 title: Set Up Authentication
 description: Learn how to set various options related to user authentication on the device.
-keywords:
-  - Device
-  - Authentication
 ---
 
 import EV2EV3SecurityMessage from '../../common/_bsx-ev2-ev3-security-message-force.mdx';
+import ProximityCheck from './_bsx-proximity-check.mdx';
 
 Learn how to set various options related to user authentication on the device. The <Cmd sid='device.info.authentication' product='2' /> section walks you through the authentication methods and key authentication options that the device supports. Note that changes you make are applied to the actual device. Review each option's features and precautions, and then configure an authentication policy for your environment.
 
@@ -62,6 +60,8 @@ Set the device's authentication mode, permissions, server matching, and authenti
   * X-Station 2 firmware v1.0.0 or later
 
   * FaceStation F2 firmware v1.0.0 or later
+
+  * XPass 2a firmware v1.0.0 or later
 
   * XPass 2 firmware v1.0.0 or later
 
@@ -223,6 +223,8 @@ In the <Cmd sid='user.credential.face' product='2' /> or <Cmd sid='user.credenti
 
 * <Cmd sid='device.info.motionSensor' product='2' />: Set the sensitivity for detecting movement around the device.
 
+* <Cmd sid='device.info.duplicateCheck' product='2' />: Checks for duplicate enrollments when enrolling faces. This option compares only users registered on the device with each other. To get users registered on the device to the server and check whether they are duplicates of users on other devices or the server, see <DocLink docId='platform/biostar_x/face-duplicate-check#manual-check' />.
+
 * <Cmd sid='device.authmode.settings.ambientBrightness' product='2' />: Detects the brightness around the device and adjusts the IR LED intensity.
 
 * <Cmd sid='device.info.faceLFD' product='2' />: Set the level for fake face detection. Increasing the level for detecting fake face enrollments may increase the rejection rates for real faces.
@@ -235,9 +237,7 @@ In the <Cmd sid='user.credential.face' product='2' /> or <Cmd sid='user.credenti
 
   * <Cmd sid='device.info.disabled' product='2' />: Sets the face enrollment procedure to three steps. To enroll high-quality face templates, set this option to <Cmd sid='device.info.disabled' product='2' />.
 
-* <Cmd sid='device.info.duplicateCheck' product='2' />: Checks for duplicate enrollments when enrolling faces.
-
-* <Cmd sid='device.info.faceDetectSetting' product='2' />: Set the environment for detecting the user's face during facial authentication.
+* <Cmd sid='device.info.faceDetectSetting' product='2' />: Set the environment for detecting the user's face during facial authentication. If <Cmd sid='device.info.faceFakeDetection' product='2' /> is <Cmd sid='device.face.fushionMatchingLevel4' product='2' />, this option operates with a fixed value. For more information, see <DocLink inner='#most-secure-level-2-fixed' />.
 
   * <Cmd sid='device.info.faceMaxRotation' product='2' />: Set the maximum allowed face rotation angle.
 
@@ -251,7 +251,11 @@ In the <Cmd sid='user.credential.face' product='2' /> or <Cmd sid='user.credenti
 
   * <Cmd sid='device.info.face.operation_mode.disable' product='2' />: Authenticates users quickly while they walk within the device's authentication range.
 
-* <Cmd sid='device.info.faceFakeDetection' product='2' />: Turn on to prevent user authentication using fake faces such as photos. This option is enabled when the <Cmd sid='device.info.faceOperationMode' product='2' /> option is set to <Cmd sid='device.info.face.operation_mode.enable' product='2' />.
+* <Cmd sid='device.info.faceFakeDetection' product='2' />: Turn on to prevent user authentication using fake faces such as photos. This option appears when the <Cmd sid='device.info.faceOperationMode' product='2' /> option is set to <Cmd sid='device.info.face.operation_mode.enable' product='2' />. Higher levels detect fake faces more strictly, but the rejection rate for real faces can also increase.
+
+  * <Cmd sid='device.face.fushionMatchingLevel0' product='2' /> / <Cmd sid='device.face.fushionMatchingLevel1' product='2' /> / <Cmd sid='device.face.fushionMatchingLevel2' product='2' /> / <Cmd sid='device.face.fushionMatchingLevel3' product='2' />
+
+  * <Cmd sid='device.face.fushionMatchingLevel4' product='2' />: This is the highest level, which protects against spoofing attacks using 3D masks. Appears only on [supported devices](#level4supportedDevice). For more information, see <DocLink inner='#most-secure-level-2' />.
 
 * <Cmd sid='device.info.storeVisualFaceImage' product='2' />: Stores both the actual facial image and a template containing only the extracted feature data. To avoid storing the actual image, turn off this setting.
 
@@ -301,7 +305,76 @@ In the <Cmd sid='user.credential.face' product='2' /> or <Cmd sid='user.credenti
 
   * BioStation 3 firmware v1.5.0 or later
 
+* For devices and firmware versions that support <Cmd sid='device.face.fushionMatchingLevel4' product='2' />, see the following. On other devices, only up to <Cmd sid='device.face.fushionMatchingLevel3' product='2' /> appears. <Anchor id='level4supportedDevice' />
+
+  * BioStation 3 firmware v1.6.0 or later
+
+  * BioStation 3 Max firmware v1.2.0 or later
+
+  * BioEntry W3 firmware v1.0.6 or later
+
 :::
+
+### Use the highest fake face detection level {/* #most-secure-level-2 */}
+
+<Cmd sid='device.face.fushionMatchingLevel4' product='2' /> is the highest level of <Cmd sid='device.info.faceFakeDetection' product='2' />, which protects against spoofing attacks using not only photos and videos but also 3D masks. Use it at entrances that require a high security level. This level uses strict face recognition conditions, so check the following limitations first.
+
+:::caution
+
+In the following environments, facial authentication or enrollment may fail.
+
+* When the distance between the device and the face is more than 100 cm
+
+* When the user is wearing a mask
+
+* When authenticating in a dark or backlit area
+
+:::
+
+1. Set the <Cmd sid='device.info.faceOperationMode' product='2' /> option to <Cmd sid='device.info.face.operation_mode.enable' product='2' />.
+
+2. Select <Cmd sid='device.face.fushionMatchingLevel4' product='2' /> in the <Cmd sid='device.info.faceFakeDetection' product='2' /> option.
+
+   <Image src='/img/biostarx-setting-device-detail-face-level4.png' />
+
+3. When the <Cmd sid='device.info.ultraSecureConfirmTitle' product='2' /> window appears, review the fixed values and limitations, and click <Cmd sid='device.info.ultraSecureSet' product='2' />. If you cancel or close the window, the previous step remains in effect.
+
+   <Image src='/img/biostarx-setting-device-detail-face-level4-confirm.png' />
+
+4. To save the settings, click <Cmd sid='button.apply' product='2' /> at the bottom of the screen.
+
+#### Fixed settings {/* #most-secure-level-2-fixed */}
+
+While using <Cmd sid='device.face.fushionMatchingLevel4' product='2' />, you cannot change the following options, and the screen shows the values the device actually uses.
+
+<div className='table-fixed'>
+
+| > | Option | Fixed value |
+| --- | --- | --- |
+| <Cmd sid='user.credential.face' product='2' /> | <Cmd sid='device.info.faceMaxRotation' product='2' /> | 25° |
+| ^ | <Cmd sid='device.info.faceDetectDist' product='2' /> | from 30 to 100 cm |
+| ^  | <Cmd sid='device.info.faceWideSearch' product='2' /> | <Cmd sid='common.off' product='2' /> |
+| <Cmd sid='device.mask.title' product='2' /> | <Cmd sid='device.mask.useMask' product='2' /> | <Cmd sid='common.notUse' product='2' /> |
+
+</div>
+
+:::info
+
+* Values saved before the setting is fixed are not deleted. When you change to a different level, it returns to the saved value, and you can edit it again.
+
+* If you save <Cmd sid='device.info.faceOperationMode' product='2' /> as <Cmd sid='device.info.face.operation_mode.disable' product='2' /> and then change it back to <Cmd sid='device.info.face.operation_mode.enable' product='2' />, <Cmd sid='device.info.faceFakeDetection' product='2' /> appears as <Cmd sid='device.face.fushionMatchingLevel1' product='2' />. To use the highest level, select it again.
+
+:::
+
+#### When using multi-face authentication {/* #level4Limitation */}
+
+<Cmd sid='device.face.fushionMatchingLevel4' product='2' /> and <Cmd sid='device.info.multiFaceAuth.label' product='2' /> cannot be used at the same time.
+
+* With <Cmd sid='device.face.fushionMatchingLevel4' product='2' /> enabled, setting <Cmd sid='device.info.multiFaceAuth.label' product='2' /> to <Cmd sid='common.use' product='2' /> shows a notice that it runs in facial authentication mode regardless of the authentication mode, then the <Cmd sid='device.info.multiFaceAuth.ultraSecureConfirmTitle' product='2' /> window appears. When you click <Cmd sid='device.info.multiFaceAuth.ultraSecureConfirmUse' product='2' />, <Cmd sid='device.info.faceFakeDetection' product='2' /> changes to <Cmd sid='device.face.fushionMatchingLevel1' product='2' />. If you cancel or close the pop-up, neither setting changes.
+
+* While using <Cmd sid='device.info.multiFaceAuth.label' product='2' />, you cannot select <Cmd sid='device.face.fushionMatchingLevel4' product='2' />.
+
+This limitation applies only to devices that support <Cmd sid='device.info.multiFaceAuth.label' product='2' />.
 
 ## QR/barcode settings
 
@@ -395,7 +468,19 @@ Select the types of Suprema smart cards and set the card layout and byte order.
 
 <EV2EV3SecurityMessage type='suprema' />
 
+<ProximityCheck type='suprema' />
+
 * <Cmd sid='device.batch.supremaSmartCardLayout' product='2' />: Select the Suprema smart card layout. To set a new smart card layout, see <DocLink docId='platform/biostar_x/settings-credential-smart-format' />.
+
+  :::info
+
+  If the device does not support <Cmd sid='setting.cardFormat.keyDiversification' />, you cannot select the following layouts. For supported devices and firmware versions, see <DocLink docId='platform/biostar_x/settings-credential-key-diversification#supported-devices' />.
+
+  * Layouts that use <Cmd sid='setting.cardFormat.keyDiversification' />
+
+  * A layout where the PICC key and app key differ
+
+  :::
 
 * <Cmd sid='device.info.supremaSmartCardByteOrder' product='2' />
 
@@ -410,6 +495,8 @@ Select the type of custom smart card issued by a third party, and set the card l
 <Image src='/img/biostarx-setting-device-detail-card-custom.png' />
 
 <EV2EV3SecurityMessage type='custom' />
+
+<ProximityCheck type='custom' />
 
 * <Cmd sid='device.batch.customSmartCardLayout' product='2' />: Select the custom smart card layout. To set a new smart card layout, see <DocLink docId='platform/biostar_x/settings-credential-smart-format' />.
 

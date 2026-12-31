@@ -2,9 +2,6 @@
 id: settings-card-printer
 title: Print Cards
 description: Integrate BioStar X with cardPresso to print cards with the design of your choice.
-keywords:
-  - cardPresso
-  - card printer
 ---
 
 Integrate **BioStar X** with cardPresso to print cards with the design of your choice. cardPresso is professional software for designing and printing cards. cardPresso lets you create various card templates and lay out user information on cards.
@@ -21,7 +18,7 @@ To use the card printer feature of **BioStar X**, install cardPresso and connect
 
 :::
 
-### Install and set up cardPresso {/* #installing-configuring-cardPresso */}
+### Install and configure cardPresso {/* #installing-configuring-cardPresso */}
 
 To install cardPresso and set up the web printing server, follow the steps below. 
 
@@ -83,6 +80,35 @@ Depending on the installed version, the menu path or screen may differ.
 
     :::
 
+### Printed photo on the card {/* #printed-photo */}
+
+Card printing and test printing use the original photo that you uploaded when you registered the profile photo. The photo sent to the device is reduced in size, but the original photo is printed on the card at its original resolution and aspect ratio.
+
+:::info
+
+* Profile photos registered in **BioStar X v1.0.3** or earlier have no saved original, so cards print with the reduced-size photo. To print a sharper photo, register the profile photo again.
+
+* When the profile photo is saved again while getting user information from the device, the original photo may be deleted. If the printed photo is blurry, register the profile photo again.
+
+* For more information about the requirements for registering a profile photo, see <DocLink docId='platform/biostar_x/add-user-basic-info' />.
+
+:::
+
+### Card printing permissions {/* #print-permission */}
+
+The permissions required for card printing and test printing are different.
+
+| Print task | Required permissions |
+| --- | --- |
+| Card printing in the user details screen | <Cmd sid='shell.header.user' /> menu: <Cmd sid='settings.account.menu.readOnly' product='2' /> or <Cmd sid='settings.account.menu.fullAccess' product='2' /> |
+| Test printing the card template | <Cmd sid='setting.menu.credential.root' /> → <Cmd sid='setting.menu.cardPrinter.root' /> menu <Cmd sid='settings.account.menu.fullAccess' product='2' /> |
+
+* In the user details screen, only cards for users in the user group specified in <Cmd sid='settings.account.menu.detailSetting' product='2' /> can be printed.
+
+* Operators without permission for the <Cmd sid='shell.header.user' /> menu cannot print their own cards.
+
+For more information about setting permissions, see <DocLink docId='platform/biostar_x/settings-adding-custom-account' />.
+
 ## Connect cardPresso to BioStar X
 
 To connect cardPresso to **BioStar X**, set it up as shown below.
@@ -117,9 +143,9 @@ To connect cardPresso to **BioStar X**, set it up as shown below.
 
 4. After you complete the setup, click <Cmd sid="button.apply" product='2' />.
 
-## Test print the card template
+## Test printing the card template
 
-You can test print a card template with Administrator information.
+Test printing a card template uses the logged-in account's user information. To test print, you must have <Cmd sid='settings.account.menu.fullAccess' product='2' /> for the <Cmd sid='setting.menu.credential.root' /> → <Cmd sid='setting.menu.cardPrinter.root' /> menu. For more information, see <DocLink inner='#print-permission' />.
 
 1. On the <Cmd sid='shell.header.launcher' /> page, click <Cmd sid='shell.header.setting' />.
 
@@ -129,7 +155,7 @@ You can test print a card template with Administrator information.
 
    <Image src='/img/biostarx-settings-card-printer1.png' className='none' />
 
-4. A card template with Administrator information is printed.
+4. The card template is printed using the logged-in account's user information.
 
 ## Print card templates per user {/* #printing-card-template-per-user */}
 
@@ -137,9 +163,9 @@ You can print cards using card templates with per-user information.
 
 1. On the <Cmd sid='shell.header.launcher' /> page, click <Cmd sid='shell.header.user' />.
 
-2. Click <Cmd sid='team.user.dialog.newUser' /> in the upper-right corner of the screen. The <Cmd sid='team.user.dialog.newUser' /> window appears.
+2. In the user list, select the user to print a card for. To print a card while registering a new user, click <Cmd sid='team.user.dialog.newUser' /> in the upper-right corner of the screen.
 
-3. Fill out the form and click <Cmd sid="button.printCard" product='2' />.
+3. Check the user information and click <Cmd sid="button.printCard" product='2' />. For a new user, fill out the form before you click.
 
    * User information can include English letters, numbers, and special characters.
 
@@ -153,7 +179,7 @@ You can print cards using card templates with per-user information.
 
    <Image src='/img/biostarx-settings-card-printer-user2.png' className='none' />
 
-A new user is created, and a card is printed using a card template that includes user information.
+The card is printed using a card template with user information. To register a new user or save updated user information, click <Cmd sid='user.save' product='2' /> in the upper-right corner of the screen.
 
 ## Add custom user fields {/* #adding-custom-user-fields */}
 
@@ -191,7 +217,7 @@ You can print a card using a card template with added custom user fields.
 
     <Image src='/img/biostarx-settings-card-printer-user2.png' className='none' />
 
-User information is saved, and a card is printed using a card template with added custom user fields.
+The card is printed using a card template with added custom user fields. To save the custom user field information you entered, click <Cmd sid='user.save' product='2' /> in the upper-right corner of the screen.
 
 ## Card template attribute IDs {/* #card-template-attribute-ids */}
 

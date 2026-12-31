@@ -1,12 +1,10 @@
 ---
 id: settings-device-using-functions
 title: Use Device Management Features
-description: Learn how to reconnect or synchronize devices, batch edit, delete, and export or import settings.
-keywords:
-  - Device
+description: Learn how to reconnect or synchronize devices, batch edit or delete devices, export or import settings, and resolve device sync failures.
 ---
 
-Learn how to use other device features in **BioStar X**. Learn how to reconnect or synchronize devices, batch edit information, delete devices, and export or import settings, and how to delete secure communication certificates when you delete devices.
+Learn how to use other device features in **BioStar X**. Learn how to reconnect or synchronize devices, batch edit device information, delete devices with an option to delete secure communication certificates, export or import settings, and resolve device sync failures.
 
 ## Manage a single device
 
@@ -26,11 +24,11 @@ For the available features, see below. Available features may vary depending on 
 
 * <Cmd sid='button.reconnect' product='2' />: Reconnects the selected device. This feature is available only when you select one device. In general, the device automatically comes back online after the network connection is restored. Use this feature when the device does not reconnect automatically after the network is restored.
 
-   :::info
+  :::info
 
-   This feature is not supported by devices connected with the <Cmd sid='device.info.deviceToServerConnection' product='2' /> option. For more information about registering devices, see <DocLink docId='platform/biostar_x/settings-adding-devices#setipaddress' />.
+  This feature is not supported by devices connected with the <Cmd sid='device.info.deviceToServerConnection' product='2' /> option. For more information about registering devices, see <DocLink docId='platform/biostar_x/settings-adding-devices#setipaddress' />.
 
-   :::
+  :::
 
 * <Cmd sid='button.syncDevice' product='2' />: Synchronizes all user information on the registered device with **BioStar X**. Synchronization is based on the **BioStar X** database, and user information registered only on the device is deleted. To upload user information to **BioStar X**, use the <Cmd sid='button.manageUsersInDevice' product='2' /> feature.
 
@@ -74,7 +72,7 @@ For the available features, see below. Available features may vary depending on 
 
   <Image src='/img/biostarx-setting-device-batch-edit.png' />
 
-   :::info
+  :::info
 
   * Depending on the selected device type, the details that appear in the <Cmd sid='device.batchEdit' product='2' /> window may vary.
 
@@ -82,7 +80,15 @@ For the available features, see below. Available features may vary depending on 
 
   * <Cmd sid='device.info.authenticationMode' product='2' /> can be batch edited only when you select devices with the same model name.
 
-   :::
+  * <Cmd sid='device.info.tna' product='2' /> cannot be batch edited. Set it in the details page of each device.
+
+  * If you batch set <Cmd sid='device.info.multiFaceAuth.label' product='2' /> to <Cmd sid='common.use' product='2' />, it does not apply to devices whose <Cmd sid='device.info.faceFakeDetection' product='2' /> is <Cmd sid='device.face.fushionMatchingLevel4' product='2' />. The device appears in the <Cmd sid='device.batchedit.popup.notapplicabledevice' product='2' /> list in the results pop-up, and the setting applies normally to the other devices. For more information, see <DocLink docId='platform/biostar_x/settings-device-details-auth#level4Limitation' />.
+
+  * When you apply in bulk a smart card layout that uses <Cmd sid='setting.cardFormat.keyDiversification' className='normal' /> or uses different PICC and app keys, unsupported devices are marked as failed. The layout is applied normally to the other devices. For supported devices, see <DocLink docId='platform/biostar_x/settings-credential-key-diversification#supported-devices' />.
+
+  * If you batch set <Cmd sid='device.card.proximityCheck' />, devices that do not support proximity check are marked as successful in the results, but the setting is not applied. Even if a device supports proximity check, devices that do not use a layout whose encryption type is <Cmd sid='setting.cardFormat.securityLevelAes128' /> are marked as failed.
+
+  :::
 
 * <Cmd sid='button.firmwareUpgrade' product='2' />: Easily upgrades the device firmware. For more information, see <DocLink docId='platform/biostar_x/settings-device-upgrade-firmware' />.
 
@@ -170,7 +176,7 @@ You cannot export settings for the following devices.
 
 * The file name is set automatically in this order: model name, device ID, RS-485 communication mode (Master/Default/Slave), and export date. The date follows the date format set in <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.system.root' /> → <Cmd sid='setting.menu.preferences.root' />. 
 
-   For example, a device with the model name BS3-DB, device ID 538001234, serial communication mode <Cmd sid='device.rs485.master' product='2' />, and export date June 23, 2026 is saved as `BS3-DB_538001234_Master_20260623.json`.
+  For example, a device with the model name BS3-DB, device ID 538001234, serial communication mode <Cmd sid='device.rs485.master' product='2' />, and export date June 23, 2026 is saved as `BS3-DB_538001234_Master_20260623.json`.
 
 :::
 
@@ -233,6 +239,12 @@ If the checks pass, the system applies all settings except [Settings excluded fr
 :::info
 
 * If you import a file exported from a device that does not support a feature into a device that supports it, the feature is applied as turned off, and any options already turned on in the target device are turned off. Conversely, if you import a file exported from a device that supports a feature into a device that does not support it, the feature is not applied and only the remaining settings are applied. In both cases, the system does not mark the import as failed or include it in the failure list.
+
+* If the card layout in the imported file uses <Cmd sid='setting.cardFormat.keyDiversification' className='normal' /> or uses different PICC and app keys, the layout is not applied to unsupported devices. Only the other settings are applied. <Cmd sid='device.card.proximityCheck' /> is also not applied to devices that do not support it or to devices that do not use a layout whose encryption type is <Cmd sid='setting.cardFormat.securityLevelAes128' />.
+
+* Even if the imported file’s <Cmd sid='device.info.faceFakeDetection' product='2' /> value is <Cmd sid='device.face.fushionMatchingLevel4' product='2' />, the value is not applied if the target device firmware does not support <Cmd sid='device.face.fushionMatchingLevel4' product='2' />. Then the target device keeps its existing <Cmd sid='device.info.faceFakeDetection' product='2' />, applies only the other settings, and no separate message appears. For devices and firmware versions that support <Cmd sid='device.face.fushionMatchingLevel4' product='2' />, see [Devices that support the highest spoof face detection level](settings-device-details-auth#level4supportedDevice).
+
+* If the imported file’s <Cmd sid='device.info.tnaMode' product='2' /> is not available on the target device, the target device’s <Cmd sid='device.info.tnaMode' product='2' /> is set to <Cmd sid='device.tna.mode.unused' product='2' /> and the other settings are applied as is. After the import is complete, check the T&A mode. For more information about available modes, see <DocLink docId='platform/biostar_x/settings-device-details-advanced#attendance-management' />.
 
 * Settings that require a device license do not apply to devices that do not have the license applied. Conversely, if you import a file exported from an unlicensed device into a licensed device, the setting is applied as turned off, and any options already turned on in the target device are turned off. In both cases, the system does not mark the import as failed or include it in the failure list.
 
@@ -325,5 +337,58 @@ You can change which columns appear in the device list. Select the columns to sh
 :::info
 
 To restore the default column settings, click <Cmd sid='columnSetting.button.defaultColumn' product='2' />.
+
+:::
+
+## Resolve device sync failures {/* #sync-failure */}
+
+If you exceed the device storage limit or send unsupported data, the device does not store all data and synchronization fails. Then sync failures and their reasons appear in the <Cmd sid='common.deviceStatus' product='2' /> column of the device list. Check the reason, clean up the data causing the issue, and then synchronize the device again.
+
+### Check sync failure reasons {/* #sync-failure-reasons */}
+
+1. On the <Cmd sid='shell.header.launcher' /> page, click <Cmd sid='shell.header.setting' />.
+
+2. Click <Cmd sid='setting.menu.device.root' /> → <Cmd sid='setting.menu.device.device' /> in the left sidebar.
+
+3. Check the reason in the <Cmd sid='common.deviceStatus' product='2' /> column of the device list.
+
+<Image src='/img/biostarx-setting-device-list-status.png' />
+
+The sync failure reasons shown in the device status column are as follows. Even if there are multiple sync failure reasons, only one is shown, and when the reason is unknown, only <Cmd sid='device.status.syncError' product='2' /> appears.
+
+| Device Status | Cause | Sync interrupted |
+| --- | --- | :-: |
+| <Cmd sid='device.syncStatus.userFull' product='2' /> | The number of users exceeds the device's maximum number of users. | Users |
+| <Cmd sid='device.syncStatus.fingerprintFull' product='2' /> | The number of fingerprints exceeds the device's maximum number of fingerprints. | Users |
+| <Cmd sid='device.syncStatus.cardFull' product='2' /> | The number of cards exceeds the device's maximum number of cards. | Users |
+| <Cmd sid='device.syncStatus.faceFull' product='2' /> | The number of faces exceeds the device's maximum number of faces. | Users |
+| <Cmd sid='device.syncStatus.lockOverrideFull' product='2' /> | The number of Lock Override entries exceeds the device's maximum number of Lock Override entries. | Users |
+| <Cmd sid='device.syncStatus.notSupportedVersion' product='2' /> | The device firmware does not support the data format. | Users |
+| <Cmd sid='device.syncStatus.accessGroupFull' product='2' /> | The number of access groups for the user exceeds the device's per-user maximum number of access groups. It also appears when you send a user with more than 16 access groups to a device that does not support <Cmd sid="setting.server.limitExpansion" product='2' />. | Users |
+| <Cmd sid='device.syncStatus.accessGroupTotalFull' product='2' /> | The total number of access groups for users stored on the device exceeds the device limit. | Users |
+| <Cmd sid='device.syncStatus.deviceAccessGroupFull' product='2' /> | The number of access groups sent to the device exceeds the device's maximum number of access groups. | Access Group |
+| <Cmd sid='device.syncStatus.scheduleFull' product='2' /> | The number of schedules sent to the device exceeds the device's maximum number of schedules. Only up to the limit is stored on the device, and the remaining schedules and later edits or deletions are not applied. | Schedule |
+
+:::info
+
+* On a device that fails to sync, only the sync shown in the table stops, and other syncs continue. For example, a device that fails to sync schedules still syncs user information.
+
+* For more information about the <Cmd sid="setting.server.limitExpansion" product='2' /> option, see <DocLink docId='platform/biostar_x/settings-server-server#limit-expansion' />.
+
+:::
+
+### Resolve sync failures {/* #sync-failure-resolve */}
+
+A sync failure with a displayed reason is not resolved by only reducing the data that caused it. Resolve it in the following order.
+
+1. Reduce the data for the reason to within the device limit. For example, if the maximum number of schedules is exceeded, delete schedules, and if the per-user maximum number of access groups is exceeded, reduce that user’s access groups.
+
+2. Select the device in the device list, and click <Cmd sid='button.syncDevice' product='2' />.
+
+:::info
+
+* If a device that failed due to access group or schedule limits supports <Cmd sid="setting.server.limitExpansion" product='2' /> after a firmware upgrade, the system automatically syncs it again. For supported devices and firmware versions, see <DocLink docId='platform/biostar_x/settings-server-server#limit-expansion' />.
+
+* On the <Cmd sid='arena.title' /> page, devices that fail to sync appear only as <Cmd sid='arena.tree.syncError' />, and the page does not show the reason. Check the reason in the device list.
 
 :::

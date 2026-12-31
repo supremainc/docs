@@ -14,21 +14,39 @@ Before you register users by scanning an ID, set the user name and profile image
 
 3. Select the data to import when scanning an ID.
 
-   * <Cmd sid='setting.passportScan.name' />: Imports the name printed on the identification card.
+   * <Cmd sid='setting.passportScan.name' /> - <Cmd sid='setting.passportScan.nameOrder' />: Gets the last name and first name printed on the ID and enters them in the user name. Select the order of the last name and first name to enter in the user name. The last name and first name are entered, separated by a space.
 
-   * <Cmd sid='setting.passportScan.profileImage' />: Imports the profile image printed on the identification card.
+     * <Cmd sid='setting.passportScan.nameOrderFirstLast' />: Enters the first name and then the last name (for example, GILDONG HONG). This is the default setting.
 
-   * <Cmd sid='setting.passportScan.face' />: Enrolls the face image printed on the identification card as a face credential.
+     * <Cmd sid='setting.passportScan.nameOrderLastFirst' />: Enters the last name and then the first name (for example, HONG GILDONG).
 
-     * <Cmd sid='setting.passportScan.faceAlwaysConfirm' />: Always asks for confirmation when enrolling the face image printed on the identification card as a face credential.
+   * <Cmd sid='setting.passportScan.profileImage' />: Imports the profile image printed on the ID.
 
-     * <Cmd sid='setting.passportScan.faceDoNotAsk' />: Enrolls the face image printed on the identification card as a face credential without asking for confirmation.
+   * <Cmd sid='setting.passportScan.face' />: Enrolls the face image printed on the ID as a face credential.
+
+     * <Cmd sid='setting.passportScan.faceAlwaysConfirm' />: Set whether to always ask for confirmation when enrolling the face image printed on the ID as a face credential.
+
+     * <Cmd sid='setting.passportScan.faceQuality' />: Select the quality criteria to apply when enrolling an ID photo as a face credential.
+
+       * <Cmd sid='setting.passportScan.faceQualityHigh' />: Applies the same quality criteria as when enrolling a face credential in other ways. This is the default setting.
+
+       * <Cmd sid='setting.passportScan.faceQualityLow' />: Lowers the quality criteria so that low-clarity ID photos can also be enrolled. However, the authentication success rate may decrease.
 
 4. To save the settings, click <Cmd sid='button.apply' product='2' />.
 
 :::info
 
+* If <Cmd sid='setting.passportScan.name' /> is not selected, you cannot select <Cmd sid='setting.passportScan.nameOrder' />.
+
+* Changing <Cmd sid='setting.passportScan.nameOrder' /> does not change the names of users already registered. The changed order applies starting with the next ID scan.
+
 * If <Cmd sid='setting.passportScan.profileImage' /> is not selected, you cannot select <Cmd sid='setting.passportScan.face' />.
+
+* If <Cmd sid='setting.passportScan.face' /> is not selected, you cannot select <Cmd sid='setting.passportScan.faceQuality' />.
+
+* The <Cmd sid='setting.passportScan.faceQuality' /> setting applies only to ID scans. Even if <Cmd sid='setting.passportScan.faceQualityLow' /> is set, you cannot enroll a face if the photo quality is too low.
+
+* Even if you set the <Cmd sid='setting.passportScan.faceAlwaysConfirm' /> option to <Cmd sid='setting.passportScan.faceDoNotAsk' />, the <Cmd sid='userCredential.enroll.visualFaceEnroll' product='2' /> window appears if the ID photo fails the face duplicate check. For more information, see <DocLink docId='platform/biostar_x/add-user-by-scanning-passport#duplicate-check' />.
 
 * For more information about registering or updating users by scanning ID, see <DocLink docId='platform/biostar_x/add-user-by-scanning-passport' />.
 

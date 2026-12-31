@@ -2,16 +2,13 @@
 id: settings-adding-devices
 title: Register Device
 description: Learn how to register a device in BioStar X.
-keywords:
-  - Device
-  - Add a device
 ---
 
 Learn how to register a device in **BioStar X**. When you register a device, you can monitor and manage its status in **BioStar X**. Make sure the device is connected properly before you search for it. When you add multiple devices at once, it helps to know each device's location, ID, and IP address in advance.
 
 :::info
 
-* When you register a new device, BioStar X changes the device key to the server's data encryption key. All user data on the device is deleted during key conversion.
+* When you register a device for the first time, the device hash key changes to the server's device hash key. Then the users, cards, biometric data, and access settings saved on the device are initialized, and event logs are retained. A newly installed **BioStar X** uses a unique device hash key, so all devices that connect for the first time are initialized once. For more information, see <DocLink docId='platform/biostar_x/settings-system-security#communicationByDevice' />.
 
 * To delete all settings and user information stored on the device and send them again, click <Cmd sid='device.sync_all' product='2' />. To find the <Cmd sid='device.sync_all' product='2' /> option, select a device in the device list and click <IcMoreW />.
 

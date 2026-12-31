@@ -30,10 +30,13 @@ Learn how to install **BioStar X** step by step using the <Cmd code='biostar2.in
 
 * If database table creation fails after you set MS SQL Server as the database, run the scripts in *C:\Program Files\BioStar X\dbscript\mssql* to create the tables.
 
-* When you select <Cmd code='biostar2.install.customInstall' className='bold'/> as the installation option, you cannot set **AC DB name**, **TA DB name**, and **VE DB name** to the same value.
+* When you select <Cmd code='biostar2.install.customInstall' className='bold'/> as the installation option, you cannot set **AC DB name** and **VE DB name** to the same value.
 
-* To use Windows authentication, [Microsoft ODBC Driver 17 for SQL Server](https://learn.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server?view=sql-server-ver16#version-17) is required.
-  Install the driver first.
+* To use Windows Authentication, prepare the following.
+
+  * Install [Microsoft ODBC Driver 17 for SQL Server](https://learn.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server?view=sql-server-ver16#version-17) first.
+
+  * Grant database login and access permissions to the Windows account that runs the installer and the account that runs the **BioStar X** service. For more information, see [Windows Authentication database settings](before-start#windows-authentication-database-settings).
 
 import InstallStep from '../../common/_biostar-install-steps.mdx';
 

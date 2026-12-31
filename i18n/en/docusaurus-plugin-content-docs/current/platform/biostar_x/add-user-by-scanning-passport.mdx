@@ -14,7 +14,11 @@ Instead of entering user information, scan an ID to automatically get the name a
 
 :::info
 
-The <Cmd sid='button.passportScan' product='2' /> feature currently supports only passport scans.
+* The <Cmd sid='button.passportScan' product='2' /> feature currently supports only passport scans.
+
+* An ID scan reads the machine-readable zone (MRZ) at the bottom of the passport. So the user name is entered in uppercase English letters, and names written in local languages, such as Korean, are not imported.
+
+* The last name and first name are separated by a space and entered in the user name, and the order follows the <Cmd sid='setting.passportScan.nameOrder' /> setting. If the ID has only the last name or first name, only the available value is entered.
 
 :::
 
@@ -34,17 +38,19 @@ The <Cmd sid='button.passportScan' product='2' /> feature currently supports onl
 
    <Image src='/img/biostarx-user-add-import-passport-data.png' />
 
-5. After the ID scan success message appears, select whether to enroll the ID photo as a facial credential.
+5. When the ID scan success message appears, select whether to enroll the ID photo as a face credential.
 
    <Image src='/img/biostarx-user-add-face-credential-confirm.png' />
 
    :::note
 
-   This message appears when <Cmd sid='setting.passportScan.face' /> is set to <Cmd sid='setting.passportScan.faceAlwaysConfirm' /> under <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.passportScan' />. If you set the <Cmd sid='setting.passportScan.faceDoNotAsk' /> option, the message does not appear and a face credential is enrolled immediately.
+   * This message appears when, under <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.passportScan' />, <Cmd sid='setting.passportScan.faceAlwaysConfirm' /> for the <Cmd sid='setting.passportScan.face' /> option is set to <Cmd sid='setting.passportScan.faceAsk' />. If you set the <Cmd sid='setting.passportScan.faceDoNotAsk' /> option, the message does not appear and a face credential is enrolled immediately. However, if the ID photo does not pass the face duplicate check, the face enrollment window appears regardless of the setting. For more information, see <DocLink inner='#duplicate-check' />.
+
+   * If the ID photo quality is low, the face credential is not enrolled. For more information, see <DocLink inner='#face-quality' />.
 
    :::
 
-6. Review the information from the ID scan and edit it if needed.
+6. Review the information imported by the ID scan and edit it if needed.
 
 7. To save the user, click <Cmd sid='user.save' product='2' /> in the upper-right corner of the screen.
 
@@ -62,23 +68,43 @@ The <Cmd sid='button.passportScan' product='2' /> feature currently supports onl
 
    <Image src='/img/biostarx-user-add-import-passport-data.png' />
 
-5. After the ID scan success message appears, select whether to enroll the ID photo as a facial credential.
+5. When the ID scan success message appears, select whether to enroll the ID photo as a face credential.
 
    <Image src='/img/biostarx-user-add-face-credential-confirm.png' />
 
    :::note
 
-   This message appears when <Cmd sid='setting.passportScan.face' /> is set to <Cmd sid='setting.passportScan.faceAlwaysConfirm' /> under <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.passportScan' />. If you set the <Cmd sid='setting.passportScan.faceDoNotAsk' /> option, the message does not appear and a face credential is enrolled immediately.
+   * This message appears when, under <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.passportScan' />, <Cmd sid='setting.passportScan.faceAlwaysConfirm' /> for the <Cmd sid='setting.passportScan.face' /> option is set to <Cmd sid='setting.passportScan.faceAsk' />. If you set the <Cmd sid='setting.passportScan.faceDoNotAsk' /> option, the message does not appear and a face credential is enrolled immediately. However, if the ID photo does not pass the face duplicate check, the face enrollment window appears regardless of the setting. For more information, see <DocLink inner='#duplicate-check' />.
+
+   * If the ID photo quality is low, the face credential is not enrolled. For more information, see <DocLink inner='#face-quality' />.
 
    :::
 
-6. Review the information from the ID scan and edit it if needed.
+6. Review the information imported by the ID scan and edit it if needed.
 
 7. To save the updates from the scan, click <Cmd sid='user.save' product='2' /> in the upper-right corner of the screen.
 
 :::info
 
-If the user has two or more facial credentials enrolled, editing the user by scanning an ID overwrites the first enrolled facial credential.
+* The existing user name changes to the name imported from the ID. The name order depends on <Cmd sid='setting.passportScan.nameOrder' /> under <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.passportScan' />, so check the setting before you scan.
+
+* If the user has 2 or more face credentials enrolled, editing the user by scanning an ID overwrites the first enrolled face credential. If you do not enroll the face because the ID photo does not pass the face duplicate check, the first face credential remains unchanged.
+
+:::
+
+## Face duplicate check {/* #duplicate-check */}
+
+When you enroll an identification photo as a face credential, **BioStar X** runs a face duplicate check. If the user has another face enrolled, the system checks whether the identification photo is the same person (same-person check). It also checks whether the same face is enrolled for another user (duplicate check).
+
+* If the check passes, the system shows a confirmation message or enrolls the photo as a face credential, depending on the setting.
+
+* If the system determines that it is not the same person or a duplicate face, the <Cmd sid='userCredential.enroll.visualFaceEnroll' product='2' /> window appears. In the <Cmd sid='userCredential.enroll.visualFaceEnroll' product='2' /> window, resolve the issue or enroll it while ignoring the duplicate. For instructions, see <DocLink docId='platform/biostar_x/enroll-credential-face#duplicate-check' />.
+
+:::info
+
+* Even if the face is judged as not the same person or a duplicate face, the profile image is updated to the ID photo. In the <Cmd sid='userCredential.enroll.visualFaceEnroll' product='2' /> window, selecting <Cmd sid='userCredential.enroll.useProfile' product='2' /> does not change the profile image.
+
+* For more information about face duplicate check, see <DocLink docId='platform/biostar_x/face-duplicate-check' />.
 
 :::
 
@@ -103,6 +129,14 @@ If the message above appears, click <Cmd sid='button.recognizePassport' product=
 When you click <Cmd sid='button.recognizePassport' product='2' />, automatic recognition restarts at the <Cmd sid='user.passportScan.scanning.title' product='2' /> message.
 
 :::
+
+### Face enrollment failure {/* #face-quality */}
+
+If the photo quality of the identification document is below the threshold, the <Cmd sid='user.passportScanFaceQualityTitle' /> window appears, and the face credential is not enrolled. The remaining information, such as the name and profile image, stays as entered. Enroll a face in one of the following ways.
+
+* **Enroll using another method (recommended)**: Scan the face on a device or upload another photo. For more information, see <DocLink docId='platform/biostar_x/enroll-credential-face' />.
+
+* **Rescan with a lower quality threshold**: In <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.account.root' /> → <Cmd sid='setting.menu.account.passportScan' />, set <Cmd sid='setting.passportScan.faceQuality' /> to <Cmd sid='setting.passportScan.faceQualityLow' />, and then scan the identification document again. However, the authentication success rate may decrease.
 
 ### Scanner connection error
 

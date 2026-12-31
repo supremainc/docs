@@ -2,13 +2,11 @@
 id: settings-access-control-manage-access-group
 title: Manage Access Groups
 description: Set up access groups using access levels and user group information.
-keywords:
-  - Access Group
-  - Access Level
-  - User group
 ---
 
 Learn how to set up access groups using access levels and user group information. Access groups are an important element for setting door access permissions. Setting up an access group lets you manage users' door access permissions.
+
+Each access group lets you decide whether the door unlocks when authentication succeeds. To manage both users who access doors and users who record only T&A on the same device, see <DocLink inner='#access-group-type' />.
 
 ## Before you start {/* #beforeStart */}
 
@@ -19,6 +17,31 @@ Before you register an access group, check the following.
 * Set up floor levels. For more information about registering floor levels, see <DocLink docId='platform/biostar_x/settings-access-control-manage-floor-level' />.
 
 * Set up user groups. For more information about registering user groups, see <DocLink docId='platform/biostar_x/user-group-manage' />.
+
+## Access group types {/* #access-group-type */}
+
+An access group type determines whether the door unlocks when a user in the access group authenticates successfully. Use this when some users need to record T&A on the same device but have no access permissions. You do not need a dedicated T&A-only device.
+
+For example, the research building door is secured for researchers only, but support staff in the building must record T&A at its device. If you add the support staff user group to the <Cmd sid='accessGroup.authenticateOnly' /> access group, the door does not unlock when support staff authenticate, and only T&A records are saved. Researchers authenticate and unlock the door on the same device as before. To apply the same settings to new support staff hires, only add them to the support staff user group.
+
+<div className='col2-2-8'>
+
+| Type | When authentication succeeds |
+| --- | --- |
+| <Cmd sid='accessGroup.authenticateAndOpen' /> | Unlocks the door or enables elevator floor buttons. This works the same as **BioStar X v1.0.3** or earlier, and when you upgrade to **v1.0.4**, all existing access groups are set to this type. |
+| <Cmd sid='accessGroup.authenticateOnly' /> | Does not unlock the door or enable elevator floor buttons. Authentication success events are recorded and can be used as T&A records. |
+
+</div>
+
+:::info
+
+* Authentication by a user in an access group of the <Cmd sid='accessGroup.authenticateOnly' /> type is not handled as access denied or authentication failure. The event list records only authentication success events, and the <Cmd sid='eventType.20480' product='2' /> event is not recorded. To check whether the door actually unlocked, check whether the <Cmd sid='eventType.20480' product='2' /> event appears after the authentication success event.
+
+* The access level schedule applies equally to both types. If a user authenticates outside the schedule, authentication also fails for users in an access group of the <Cmd sid='accessGroup.authenticateOnly' /> type.
+
+* For more information about behavior when multiple access groups apply, usage limits, supported devices, and firmware versions, see <DocLink inner='#access-group-type-details' />.
+
+:::
 
 ## Register an access group {/* #addAccessGroup */}
 
@@ -34,15 +57,27 @@ Before you register an access group, check the following.
 
    <Image src='/img/biostarx-settings-add-access-group.png' />
 
-5. In the <Cmd sid='common.accessLevel' product='2' /> field, click <Cmd sid='button.addplus' product='2' /> and select the access levels to apply to the access group.
+5. In the <Cmd sid='accessGroup.authenticationAction' /> field, select the access group type. The default is <Cmd sid='accessGroup.authenticateAndOpen' />.
 
-6. In the <Cmd sid='ag.floorLevel.title' product='2' /> field, click <Cmd sid='button.addplus' product='2' /> and select the floor levels to apply to the access group.
+   * <Cmd sid='accessGroup.authenticateAndOpen' />: Unlocks the door or enables elevator floor buttons when authentication succeeds.
 
-7. In the <Cmd sid='accessGroup.userGroup' product='2' /> field, click <Cmd sid='button.addplus' product='2' /> and select the user groups to apply to the access group.
+   * <Cmd sid='accessGroup.authenticateOnly' />: Records only T&A and does not unlock the door when authentication succeeds.
 
-8. In the <Cmd sid='common.user' product='2' /> field, click <Cmd sid='button.addplus' product='2' /> and select users for the access group.
+   :::caution
 
-9. To register the access group, click <Cmd sid='button.apply' product='2' /> at the bottom of the screen.
+   On devices that do not support the <Cmd sid='accessGroup.authenticateOnly' /> type, the door is unlocked even if an access group user of this type authenticates. For supported devices and firmware versions, see <DocLink inner='#supported-devices' />.
+
+   :::
+
+6. In the <Cmd sid='common.accessLevel' product='2' /> field, click <Cmd sid='button.addplus' product='2' /> and select the access levels to apply to the access group.
+
+7. In the <Cmd sid='ag.floorLevel.title' product='2' /> field, click <Cmd sid='button.addplus' product='2' /> and select the floor levels to apply to the access group.
+
+8. In the <Cmd sid='accessGroup.userGroup' product='2' /> field, click <Cmd sid='button.addplus' product='2' /> and select the user groups to apply to the access group.
+
+9. In the <Cmd sid='common.user' product='2' /> field, click <Cmd sid='button.addplus' product='2' /> and select users for the access group.
+
+10. To register the access group, click <Cmd sid='button.apply' product='2' /> at the bottom of the screen.
 
 :::info
 
@@ -53,6 +88,10 @@ Before you register an access group, check the following.
 * To delete an added entry, click <IcTrash2 />.
 
 * To search for an entry, click <IcSearch />.
+
+* You can assign up to 16 access groups per user, and turning on <Cmd sid="setting.server.limitExpansion" product='2' /> increases the maximum to 2,048. If adding users or user groups exceeds the per-user access group limit, an error message appears on save, and the access group is not saved. For more information about the option, see <DocLink docId='platform/biostar_x/settings-server-server#limit-expansion' />.
+
+* There is no limit to the total number of access groups that can be registered on the server.
 
 :::
 
@@ -72,6 +111,14 @@ Before you register an access group, check the following.
 
 6. After you finish editing, click <Cmd sid='button.apply' product='2' /> at the bottom of the screen.
 
+:::note
+
+* If you change <Cmd sid='accessGroup.authenticationAction' />, the updated access group information is resynchronized to the associated devices.
+
+* You cannot change <Cmd sid='accessGroup.authenticationAction' /> to <Cmd sid='accessGroup.authenticateOnly' /> for an access group that is in use by other features. When you save, the <Cmd sid='accessGroup.cannotChangeToAuthenticateOnlyTitle' /> pop-up appears, and the changes are not saved. Remove the access group from that feature, then try again. For features where changes are restricted, see <DocLink inner='#restrictions' />.
+
+:::
+
 ## Delete an access group {/* #deleteAccessGroup */}
 
 1. On the <Cmd sid='shell.header.launcher' /> page, click <Cmd sid='shell.header.setting' />.
@@ -85,3 +132,137 @@ Before you register an access group, check the following.
 5. Click <Cmd sid='button.deleteAccessGroup' product='2' /> in the upper-right corner of the screen.
 
 <Image src='/img/biostarx-settings-delete-access-group.png' />
+
+## Access group type details {/* #access-group-type-details */}
+
+Learn about the action rules, usage restrictions, and supported devices for access group types.
+
+### When multiple access groups apply {/* #multiple-access-groups */}
+
+One user can have permissions from multiple access groups for the same door. Then **BioStar X** checks all access groups applied to the door and determines how to operate based on the following criteria. If any access group has <Cmd sid='accessGroup.authenticateAndOpen' /> permission, the door is unlocked.
+
+<div className='table-fixed'>
+
+| Access groups applied to the user for the door | Authentication result |
+| --- | --- |
+| When no access group applies | Access is denied. |
+| When only access groups set to <Cmd sid='accessGroup.authenticateOnly' /> apply | Authentication succeeds, but the door does not unlock. |
+| When only access groups set to <Cmd sid='accessGroup.authenticateAndOpen' /> apply | Authentication succeeds and the door is unlocked. |
+| When both types of access groups apply | Authentication succeeds and the door is unlocked. |
+
+</div>
+
+### Set different actions per door {/* #per-door-action */}
+
+An access group type is an attribute you assign to an access group, not a door. The same type applies to all doors and floors in access and floor levels linked to the access group, and you cannot set door-specific types.
+
+If the same user's access must work differently by door, configure separate access groups for each door. Because a different access group type then applies to the user at each door, the user can enter through some doors and only record T&A at others.
+
+For example, assume a school operates as follows.
+
+* Faculty and facility managers can access both the main entrance and classrooms.
+
+* Students can access the main entrance, but they cannot unlock classroom doors themselves. Facility managers unlock classroom doors, and students authenticate at the classroom door device to log T&A records only.
+
+To operate this way, configure access groups as follows.
+
+1. Create an <Cmd sid='accessGroup.authenticateAndOpen' /> access group linked to the main entrance and classroom access levels, and add the faculty and facility manager user groups.
+
+2. Create an <Cmd sid='accessGroup.authenticateAndOpen' /> access group linked to the main entrance access level, and add the student user group.
+
+3. Create an <Cmd sid='accessGroup.authenticateOnly' /> access group linked to the classroom access level, and add the same student user group.
+
+Just add freshmen to the student user group, and they get main entrance access and classroom T&A records.
+
+:::info
+
+If students also belong to another <Cmd sid='accessGroup.authenticateAndOpen' /> access group linked to the classroom access level, the classroom door unlocks. Make sure the student user group is not included in an access group that has classroom access permissions, such as the one created in step 1.
+
+:::
+
+### Restrictions on Attendance Only access groups {/* #restrictions */}
+
+Access groups set to <Cmd sid='accessGroup.authenticateOnly' /> do not unlock doors, so you cannot use them in features that require access permissions. In the access group selection lists for the following features, access groups set to <Cmd sid='accessGroup.authenticateOnly' /> do not appear.
+
+* <Cmd sid='setting.menu.door.root' />
+
+  * <Cmd sid='door.dualAuthentication' product='2' /> → <Cmd sid='door.approvalGroup' product='2' />
+
+  * <Cmd sid='timedAPB.field' product='2' /> → <Cmd sid='zone.apb.bypassGroup' product='2' />
+
+* <Cmd sid='setting.menu.elevator.root' />
+
+  * <Cmd sid='door.dualAuthentication' product='2' /> → <Cmd sid='door.approvalGroup' product='2' />
+
+* <Cmd sid='setting.menu.advancedAc.root' />
+
+  * <Cmd sid='zone.antiPassback' product='2' />, <Cmd sid='zone.occupancy.title' product='2' />, <Cmd sid='zone.scheduledLock' product='2' /> → <Cmd sid='zone.apb.bypassGroup' product='2' />
+
+  * <Cmd sid='zone.scheduledUnlock' product='2' /> → <Cmd sid='zone.forcedUnlock.firstManInTitle' product='2' /> → <Cmd sid='zone.forcedUnlock.firstManInGroups' product='2' />
+
+  * <Cmd sid='zone.intrusion' product='2' /> → <Cmd sid='zone.intrusion.accessGroup' product='2' />
+
+* <Cmd sid='setting.menu.visitor.root' />
+
+  * <Cmd sid='visitor.site' product='2' /> <Cmd sid='common.setting' product='2' /> → <Cmd sid='visitor.accessGroup' product='2' />
+
+  * Visitor access group when requesting a visit
+
+For the same reason, you cannot change an access group used in the features above from <Cmd sid='accessGroup.authenticateAndOpen' /> to <Cmd sid='accessGroup.authenticateOnly' />. You also cannot change the type of an access group assigned to visitors who have not checked out. To change the access group type, first remove the access group from that feature.
+
+:::info
+
+* **BioStar X** checks the type of the selected access group again when it saves the settings for the features above. If another operator changes the type of the selected access group to <Cmd sid='accessGroup.authenticateOnly' /> while you keep the settings page open, the settings are not saved.
+
+* In the access group field of the <Cmd sid='zone.muster' product='2' /> settings, you can also select an <Cmd sid='accessGroup.authenticateOnly' /> access group. Successful authentication events for <Cmd sid='accessGroup.authenticateOnly' /> users are reflected in muster and roll call.
+
+* The user list in <Cmd sid='door.authDoorControl.title' product='2' /> shows only users who have <Cmd sid='accessGroup.authenticateAndOpen' /> permission for the door. For more information, see <DocLink docId='platform/biostar_x/settings-door-auth-control' />.
+
+:::
+
+### Check access group types {/* #view-access-group-type */}
+
+* The <Cmd sid='accessGroup.authenticationAction' /> column in the access group list shows each access group type. To sort by type, click a column heading.
+
+  <Image src='/img/biostarx-settings-access-group-list-types.png' />
+
+* The access group details page also shows the type.
+
+* In <Cmd sid='shell.header.user' /> <Cmd sid='team.tree.accessExplorer' />, the <Cmd sid='accessGroup.authenticateOnlyShort' /> badge appears on <Cmd sid='accessGroup.authenticateOnly' /> access groups. For more information, see <DocLink docId='platform/biostar_x/view-user-by-access' />.
+
+  <Image src='/img/biostarx-user-access-explorer-badge.png' />
+
+* The access group list in user details shows all access groups regardless of type, and it does not show badges.
+
+* Changing an access group type records the before and after values, operator, and time in <Cmd sid='shell.header.setting' /> → <Cmd sid='setting.menu.auditTrail.root' /> → <Cmd sid='setting.menu.auditTrail.acAuditLog' />.
+
+  <Image src='/img/biostarx-settings-ac-log-access-group-change.png' />
+
+### Supported devices and firmware versions {/* #supported-devices */}
+
+The <Cmd sid='accessGroup.authenticateOnly' /> type is supported on the following devices and firmware versions.
+
+<div className='table-fixed'>
+
+| Device | Firmware version |
+| :-: | :-: |
+| BioStation 3 | 1.6.0 or later |
+| BioStation 3 Max | 1.2.0 or later |
+| XPass 2 | 1.6.1 or later |
+| XPass 2a | 1.0.0 or later |
+
+</div>
+
+:::caution
+
+* Devices not listed in the table and devices running firmware earlier than the supported version unlock the door even when a <Cmd sid='accessGroup.authenticateOnly' /> user authenticates. Make sure you check the device model and firmware version of the doors and elevators linked to the access group before you use this feature.
+
+* Even if unsupported devices are included in an access group, the access group is saved and synchronized to devices. A notice about this always appears on the access group registration or edit page.
+
+:::
+
+:::info
+
+If you upgrade a device from firmware that does not support the <Cmd sid='accessGroup.authenticateOnly' /> type to a supported version, **BioStar X** automatically resends the access group information to the device. This resend runs only when an <Cmd sid='accessGroup.authenticateOnly' /> access group is linked to the device, and it does not resend user information. If many access groups are linked to a device, synchronization may take time to finish after the upgrade. For more information about firmware upgrades, see <DocLink docId='platform/biostar_x/settings-device-upgrade-firmware' />.
+
+:::

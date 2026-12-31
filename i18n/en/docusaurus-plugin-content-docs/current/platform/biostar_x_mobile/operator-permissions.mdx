@@ -1,0 +1,108 @@
+---
+id: operator-permissions
+title: Access Scope by Administrator Level
+description: Learn which menus and features are available in the BioStar X mobile app based on administrator level and menu permissions.
+---
+
+Menus and buttons in the BioStar X mobile app appear differently depending on the administrator level of the logged-in account. See this document when a menu or button does not appear, or when you need to grant an administrator permission to use the mobile app.
+
+In mobile app 1.0.7 or later, you can log in with an account that has a default administrator level or custom permissions. You set custom permissions in BioStar X Web, and the same permissions apply to the mobile app. For more information about adding custom permissions, see <DocLink docId='platform/biostar_x/settings-adding-custom-account' /> in the **BioStar X** Administrator Guide.
+
+## Login requirements {/* #loginRequirements */}
+
+You can log in to the mobile app with an account that meets at least one of the following conditions.
+
+* An account with permission for one or more of the <Cmd sid='shell.header.user' />, <Cmd sid='shell.header.arena' />, and <Cmd sid='shell.header.data' /> menus
+
+* An account with quick actions assigned to its administrator level
+
+If the account meets neither condition, the <Cmd>Permission Denied</Cmd> message appears and you cannot log in. For example, you cannot log in if you have permission only for menus that the mobile app does not provide, such as <Cmd sid='shell.header.dashboard' /> or <Cmd sid='shell.header.setting' />.
+
+## Required permissions by feature {/* #requiredPermissions */}
+
+Each feature requires the following permissions. <Cmd sid='settings.account.menu.fullAccess' product='2' /> includes the <Cmd sid='settings.account.menu.readOnly' product='2' /> permission.
+
+| Menu | Feature | Required permissions |
+| --- | --- | --- |
+| Side menu | Change your profile photo | <Cmd sid='shell.header.user' />: <Cmd sid='settings.account.menu.fullAccess' product='2' /> |
+| <Cmd>USER</Cmd> | View the user list and detailed information | <Cmd sid='shell.header.user' />: <Cmd sid='settings.account.menu.readOnly' product='2' /> |
+| ^ | Add, edit, or delete users | <Cmd sid='shell.header.user' />: <Cmd sid='settings.account.menu.fullAccess' product='2' /> |
+| <Cmd>DOOR</Cmd> | View the door list and status | <Cmd sid='shell.header.arena' />: <Cmd sid='settings.account.menu.readOnly' product='2' /> |
+| ^ | Control doors, clear alarms and anti-passback, and view door log events | <Cmd sid='shell.header.arena' />: <Cmd sid='settings.account.menu.fullAccess' product='2' /> |
+| <Cmd>DEVICE</Cmd> | View the device list and status | <Cmd sid='shell.header.arena' />: <Cmd sid='settings.account.menu.readOnly' product='2' /> |
+| ^ | Release authentication failure lockout | <Cmd sid='shell.header.arena' />: <Cmd sid='settings.account.menu.fullAccess' product='2' /> |
+| <Cmd>REAL-TIME LOG</Cmd> | View real-time logs | <Cmd sid='shell.header.arena' />: <Cmd sid='settings.account.menu.readOnly' product='2' /> |
+| <Cmd>ALL EVENTS</Cmd> | View past logs and user log events | <Cmd sid='shell.header.data' />: <Cmd sid='settings.account.menu.readOnly' product='2' /> |
+| <Cmd>Roll Call</Cmd> | View the roll call list, status, and details | <Cmd sid='shell.header.arena' />: <Cmd sid='settings.account.menu.readOnly' product='2' /> |
+| ^ | Start, reset, and end a roll call, change the status of roll call targets, and save memos | <Cmd sid='shell.header.arena' />: <Cmd sid='settings.account.menu.fullAccess' product='2' /> |
+| <Cmd>ALERT</Cmd> | View unacknowledged alerts | <Cmd sid='shell.header.arena' />: <Cmd sid='settings.account.menu.readOnly' product='2' /> |
+| ^ | Resolve alerts | <Cmd sid='shell.header.arena' />: <Cmd sid='settings.account.menu.fullAccess' product='2' /> |
+| <Cmd>ALERT HISTORY</Cmd> | View alert history | <Cmd sid='shell.header.data' />: <Cmd sid='settings.account.menu.readOnly' product='2' /> |
+| <Cmd>QUICK ACTION</Cmd> | View and run the Quick Action list | Quick Actions assigned to the administrator level |
+| ^ | View Quick Action details | Quick Actions assigned to the administrator level, <Cmd sid='setting.menu.triggerAndAction.root' />: <Cmd sid='settings.account.menu.readOnly' product='2' /> |
+
+:::info
+
+* If you have only the <Cmd sid='settings.account.menu.readOnly' product='2' /> permission, the Add, Edit, Delete, and Control buttons do not appear.
+
+* To control doors in the log details of <Cmd>ALL EVENTS</Cmd>, you also need <Cmd sid='settings.account.menu.fullAccess' product='2' /> in the <Cmd sid='shell.header.arena' /> menu.
+
+* App settings (<IcSet title='Setting icon' width={20} height={20} />) are available regardless of permissions. <Cmd>Change Password</Cmd> also appears regardless of permissions, but it does not appear for directory-integrated (AD) accounts.
+
+* To view Quick Action details on servers running **BioStar X v1.0.2** or earlier, you need the <Cmd sid='settings.account.menu.readOnly' product='2' /> permission in the <Cmd sid='shell.header.setting' /> menu.
+
+:::
+
+## Scope of default administrator levels {/* #defaultLevels */}
+
+When you log in with a default administrator level, the following menus are available.
+
+<div className='table-fixed'>
+
+| Account level | <Cmd>USER</Cmd> | <Cmd>MONITORING</Cmd> | <Cmd>DATA</Cmd> | <Cmd>QUICK ACTION</Cmd> |
+| --- | :-: | :-: | :-: | --- |
+| <Cmd sid='setting.account.administrator' product='2' /> | View, add, edit, delete | View, control | View | Available when assigned |
+| <Cmd sid='setting.account.userOperator' product='2' /> | View, add, edit, delete | \- | \- | Available when assigned |
+| <Cmd sid='setting.account.monitoringOperator' product='2' /> | \- | View, control | View | Available when assigned |
+| <Cmd sid='setting.account.taOperator' product='2' /> | View | \- | \- | Available when a Time & Attendance (T&A) license is active and assigned |
+| <Cmd sid='setting.account.visitorOperator' product='2' /> | \- | \- | \- | Available when a Visitor license is active and assigned |
+
+</div>
+
+In the table, <Cmd>MONITORING</Cmd> and <Cmd>DATA</Cmd> include the following entries in the side menu.
+
+* <Cmd>MONITORING</Cmd>: <Cmd>Real-time Log</Cmd>, <Cmd>Door</Cmd>, <Cmd>Device</Cmd>, <Cmd>Roll Call</Cmd>, <Cmd>Alert</Cmd>
+
+* <Cmd>DATA</Cmd>: <Cmd>All Events</Cmd>, <Cmd>Alert History</Cmd>
+
+:::info
+
+* <Cmd sid='setting.account.visitorOperator' product='2' /> can log in only when the license is active and Quick Actions are assigned.
+
+* Administrator levels with `video` in the name can use Quick Actions only when a Video license is active.
+
+* **BioStar X v1.0.1** or earlier servers do not check the above licenses when using Quick Actions.
+
+:::
+
+## View scope by group and zone {/* #itemScope */}
+
+If you restrict user groups, device groups, door groups, and more in <Cmd sid='settings.account.menu.detailSetting' product='2' /> for custom permissions, only entries within the allowed scope appear in the mobile app. Only allowed groups appear in the filter and in the group list on the user registration screen.
+
+In Roll Call, only the zones selected in <Cmd sid='setting.account.item.advAC' product='2' /> under <Cmd sid='settings.account.menu.detailSetting' product='2' /> appear in the list. Even if you select a zone, the <Cmd>Roll Call</Cmd> menu does not appear without the <Cmd sid='shell.header.arena' /> menu permission.
+
+:::info
+
+* For more information about custom permission settings, see <DocLink docId='platform/biostar_x/settings-adding-custom-account' />.
+
+* For more information about the view scope for Roll Call, see <DocLink docId='platform/biostar_x_mobile/start-rollcall#rollCallPermission' />.
+
+:::
+
+## When permissions change while you are logged in {/* #permissionChange */}
+
+* **When menu permissions are added**: If you restart the app or log in again, new menus and buttons appear.
+
+* **When menu permissions are removed**: Buttons may remain until you log in again. When you tap a button, a message appears saying you do not have permission, and the feature does not run.
+
+* **When the view scope for groups and other objects changes**: The updated scope applies starting with the next time you view it. If a newly added group does not appear in the group list, restart the app or log in again.

@@ -30,6 +30,8 @@ Before starting the system restore, check the following.
 
 * Even if the encryption key and image log path have changed, the restore uses the current path settings of the target **BioStar X**. If no custom path is set, the restore uses the default path of the target **BioStar X**.
 
+* After you restore the system, it uses the encryption key and device hash key settings saved in the backup file. After you restore the system, when you reconnect a device whose device hash key changed, the system initializes the device data except the event log.
+
 * When you run a restore, the current data is automatically backed up, so even if the restore fails, the system can revert to the state before the restore.
 
 :::info

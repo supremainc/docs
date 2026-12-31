@@ -2,9 +2,6 @@
 id: dashboard-adding-widget
 title: Add Widgets
 description: The dashboard is a customizable monitoring screen where users can freely arrange the information they need.
-keywords:
-  - Dashboard
-  - Widget
 ---
 
 The **BioStar X** dashboard is a customizable monitoring screen where users can freely arrange the information they need. You can add various widgets to arrange key access control system information to suit your work environment.
@@ -85,7 +82,9 @@ Select chart data to show the number of events in a chart.
 
 :::info
 
-The chart values shown when selecting <Cmd sid='reportApp.chartColorSchemes' product='2' /> are random values for preview, not actual values.
+* The chart values shown when you select <Cmd sid='reportApp.chartColorSchemes' product='2' /> are random values for preview, not actual values.
+
+* Events where authentication succeeds with a duress fingerprint or duress PIN are also included in the counts for <Cmd sid='reportApp.dailyAccessGranted' product='2' /> and <Cmd sid='reportApp.weeklyAccessGranted' product='2' />.
 
 :::
 
@@ -98,6 +97,12 @@ Select counter data to show the number of events that occurred.
 * <Cmd sid='reportApp.widgetTypes.counterData' product='2' />: Select counter data from the daily or weekly event list.
 
   * <Cmd sid='reportApp.dailyAccessGranted' product='2' />, <Cmd sid='reportApp.dailyAccessDenied' product='2' />, <Cmd sid='reportApp.dailyCommunicationIssue' product='2' />, <Cmd sid='reportApp.dailyAPBViolation' product='2' />, <Cmd sid='reportApp.weeklyAccessGranted' product='2' />, <Cmd sid='reportApp.weeklyAccessDenied' product='2' />, <Cmd sid='reportApp.weeklyCommunicationIssue' product='2' />, <Cmd sid='reportApp.weeklyAPBViolation' product='2' />
+
+:::info
+
+Events where authentication succeeds with a duress fingerprint or duress PIN are also included in the counts for <Cmd sid='reportApp.dailyAccessGranted' product='2' /> and <Cmd sid='reportApp.weeklyAccessGranted' product='2' />.
+
+:::
 
 ### Text {/* #text */}
 
