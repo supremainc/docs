@@ -1,0 +1,132 @@
+---
+title: 2026년 12월
+description: 2026년 12월 Suprema Docs 주요 업데이트 내역을 제공합니다.
+slug: 2026-12-changelog
+date: 2027-01-04T09:00
+---
+
+12월 **Suprema Docs**에서는 **BioStar Air** 2.14 버전에 맞춰 OpenEye 연동, 경비 구역, API 크리덴셜 가이드를 추가하고, C•CURE 9000 연동을 위한 **Suprema Device Hub** 가이드와 **BioStar 2 기술 자료**를 새로 공개했습니다. 또한 **CLUe** 장치 셀프 등록 방법을 추가하고, **BioStation 3**와 **BioEntry W3**의 릴리스 노트를 공개했습니다.
+
+![Suprema Docs 26.12 Changelogs](/img/changelogs/changelogs-202612.png)
+
+{/*truncate*/}
+
+## 플랫폼
+
+### BioStar X
+
+* [인증 설정하기](/platform/biostar_x/settings-device-details-auth)
+
+  * [얼굴 인증 설정](/platform/biostar_x/settings-device-details-auth#faceDetectionSettings): **얼굴 검출 설정** 및 **작동 모드** 옵션의 지원 장치에 BioEntry W3 추가
+
+  * [다중 얼굴 인증](/platform/biostar_x/settings-device-details-auth#multiFaceAuth): 옵션 사용 시 근태 이벤트 등록 제한과 출퇴근 시간 관리 방법 안내 추가
+
+  * [인증 방법 설정](/platform/biostar_x/settings-device-details-auth#howToAuth): 장치가 잠긴 상태에서 **인증 실패 잠금** 설정을 변경할 때의 동작 안내 업데이트
+
+### BioStar Air
+
+* [BioStar Air 릴리스 노트](/platform/biostar_air/release-notes/bsair-release-notes#2140): 2.14.0 버전 릴리스 노트 추가
+
+#### 새 문서
+
+* [OpenEye VMS 연동하기](/platform/biostar_air/openeye-vms-integration): 출입 이벤트의 녹화 영상을 OpenEye에서 재생하고 차량 번호판 인식(LPR)으로 게이트를 여는 방법 안내
+
+* 경비 구역
+
+  * [경비 구역 관리하기](/platform/biostar_air/manage-intrusion-zone): 알람 패널과 연동하는 경비 구역을 구성하고 경비 설정 및 해제 권한과 방식을 지정하는 방법 안내
+
+  * [알람 패널과 CS-20 배선하기](/platform/biostar_air/wiring-alarm-panel-to-cs20): 알람 패널에 맞는 제어 방식을 선택하고 CoreStation 20에 배선하는 방법 안내
+
+  * [장치로 경비 설정 및 해제하기](/platform/biostar_air/arm-disarm-alarm-with-reader): 장치와 RFID 카드로 경비를 설정하거나 해제하는 방법 안내
+
+* [API 크리덴셜 관리하기](/platform/biostar_air/site-api-credentials): 외부 시스템 연동에 사용할 API 키를 발급하고 권한 범위, 유효 기간, IP 허용 목록을 설정하는 방법 안내
+
+* [인텔리전트 장치에 슬레이브 장치 추가하기](/platform/biostar_air/add-secondary-device-to-reader): 마스터 장치와 슬레이브 장치의 지원 조합 및 RS-485 연결 구성 방법 안내
+
+* [키패드 PIN 인증이 작동하지 않아요](/platform/biostar_air/troubleshooting-keypad-pin-authentication): 카드 없이 PIN만으로 출입하도록 설정하는 방법과 PIN 인증 실패 시 확인할 항목 안내
+
+#### 문서 업데이트
+
+* [API 인증하기](/platform/biostar_air/api-authentication#api-key-authentication): API 키로 액세스 토큰을 발급받는 방법과 관리자 계정 인증에서 전환하는 방법 추가
+
+* [사용자 관리 API 사용하기](/platform/biostar_air/api-user-management#sample-application): Python 샘플 코드를 API 키 인증 방식으로 변경
+
+* [지원 장치](/platform/biostar_air/access-control-hardware-compatibility): XPass 2(MAPB), X-Station 2(APB), CoreStation 20(CS-20P) 모델 및 알람 패널 추가
+
+* [장치 및 패널 설정 옵션 안내](/platform/biostar_air/device-info-settings): RS-485, 무선 LAN, QR/바코드 설정 안내 추가 및 업데이트
+
+* [등록된 엣지 장치 관리하기](/platform/biostar_air/managing-registered-devices#device-connection-status): 장치 연결 상태 아이콘과 설명 업데이트
+
+* [추가 기능 설정하기](/platform/biostar_air/site-additional-settings): 비디오 서비스 선택 옵션 추가 및 QR 코드 리더기 설정 위치 변경 안내
+
+* [알림 및 리포트 설정하기](/platform/biostar_air/settings-alert-report#eventLog): 경비 구역 이벤트의 실시간 알림 안내 추가
+
+### CLUe
+
+* [장치 추가하기](/platform/clue/add-device): 설치 담당자가 현장에서 장치를 공간에 직접 등록하는 **장치 셀프 등록** 방법 추가
+
+* [장치 등록하기](/platform/clue/branch-device-registration): 브랜치 관리자가 CLUe 포털에서 장치를 등록하고 공간에 할당하는 방법을 별도 문서로 분리
+
+## 장치
+
+### 장치 업데이트
+
+* 다음 장치의 설치 가이드에 틸팅 브래킷 설치 전 벽걸이용 브래킷 버전을 확인하는 안내 추가
+
+  * [BioEntry W3](/device/bioentry_w3/installation)
+
+  * [BioStation 3](/device/biostation_3/installation)
+
+* [ViOnyx 웹 서버](/device/vionyx_webserver/)
+
+  * [라이브 영상 보기](/device/vionyx_webserver/live-basic): 화면 확대 배율 정보 수정
+
+  * [오디오 클립 업로드하기](/device/vionyx_webserver/upload-audio-clips): 지원하는 오디오 샘플레이트 정보 수정
+
+### 릴리스 노트
+
+* [BioEntry W3](/device/bioentry_w3/release-notes/106): 1.0.6 버전 릴리스 노트 추가
+
+* [BioStation 3](/device/biostation_3/release-notes/160): 1.6.0 버전 릴리스 노트 추가
+
+## 제품 활용 가이드
+
+### BioStar 2 기술 자료
+
+[BioStar 2 기술 자료](/how-to/bs2_technical_resources/)를 새로 공개했습니다. BioStar 2를 설치하고 설정하고 운영하는 데 필요한 문서를 주제별로 확인할 수 있습니다.
+
+* [기능별 사용 가이드](/how-to/bs2_technical_resources/feature_guides/): BioStar 2의 기본 개념, 시스템 구성, API를 사용한 통합 개발 방법 안내
+
+* [기술 가이드](/how-to/bs2_technical_resources/technical_guides/): 페일오버 시스템의 개념과 장치 설치 및 비주얼 페이스 등록 방법 안내
+
+* [기술 백서](/how-to/bs2_technical_resources/white_paper/): 모바일 카드, FaceStation 2, 근태 관리 시스템, BioStar 2 API 소개
+
+* [응용 노트](/how-to/bs2_technical_resources/application_note/): 엘리베이터 설정 방법과 DM-20 배선 예시 안내
+
+* [보안 관련 안내](/how-to/bs2_technical_resources/security/): BioStar 2 서버와 웹 통신을 보호하는 방법 안내
+
+### 공통 기술 자료
+
+[공통 기술 자료](/how-to/common_technical_resources/)를 새로 공개했습니다. 슈프리마 제품에 공통으로 적용되는 정보를 확인할 수 있습니다.
+
+* [얼굴 인증 가이드라인](/how-to/common_technical_resources/face-auth-guide)
+
+* [슈프리마 제품의 청소 및 소독 방법](/how-to/common_technical_resources/product-cleaning-disinfection)
+
+* [RS-485 배선 가이드](/how-to/common_technical_resources/rs485-wiring-guide)
+
+* [릴레이의 올바른 사용법](/how-to/common_technical_resources/relay-usage-guide)
+
+## 인테그레이션
+
+### 신규 인테그레이션
+
+BioStar 없이 슈프리마 장치를 **C•CURE 9000**에 직접 연결하는 **Suprema Device Hub (C•CURE Connector)** 문서를 새로 공개했습니다.
+
+* [Suprema Device Hub (C•CURE Connector)](/integration/ccure/device_hub/)
+
+  * [Admin Guide](/integration/ccure/device_hub/admin_guide/introduction): Device Hub Desktop Client로 장치, 사용자, 크리덴셜, 라이선스를 관리하는 방법 안내
+
+  * [Installation Guide](/integration/ccure/device_hub/connector/ig-introduction): C•CURE Connector for Device Hub의 설치 및 설정 방법 안내
+
+  * [User Manual](/integration/ccure/device_hub/connector/ug-overview): C•CURE 9000에서 장치를 관리하고 크리덴셜을 등록하는 방법 안내
