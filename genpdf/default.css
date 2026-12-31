@@ -34,7 +34,7 @@ html[lang='ja-JP'] *, html[lang='ja'] * {
   word-wrap: break-word;
 }
 
-html[lang='en'] *, html[lang='en-US'] *, html[lang='es-419'] *, html[lang='es'] * {
+html[lang='en'] *, html[lang='en-US'] *, html[lang='es-419'] *, html[lang='es'] *, html[lang='fr'] * {
   font-family: 'Noto Sans', sans-serif;
   word-break: keep-all;
 }
@@ -101,6 +101,7 @@ header p {
 .toc ul {
   list-style: none;
   margin-top: 20px;
+  break-before: avoid-page;
 }
 
 .toc li {

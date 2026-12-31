@@ -124,13 +124,15 @@ export function remarkTransformImagePaths(basePath = '', language = 'ko') {
  * Since all docs are merged into one HTML, relative links need to point to heading IDs
  * 
  * docPath format: "platform/plugins/index"
- * language: "ko", "en", "ja", "es"
+ * language: "ko", "en", "ja", "es", "fr"
  * Link transformation rules:
  * - [text](./doc-id) or [text](doc-id) → href='#doc-id' (same group)
  * - [text](../biostar_x/licensing) → href='https://docs.supremainc.com/platform/biostar_x/licensing' (ko)
  *                                  → href='https://docs.supremainc.com/en/platform/biostar_x/licensing' (en)
  * - [text](../../platform/biostar_x/licensing) → similar to above
  * - SDK docs (SDK=true): [text](../device_api) → href='https://docs.supremainc.com/developer/biostar_sdk/device_api'
+ * - [text](/platform/biostar_x/licensing) → same as above (path from the site root)
+ * - [text](mailto:user@example.com) → unchanged
  * - [text](doc-id#anchor) → href='#anchor' (same group with anchor)
  * - [text](../other-group/doc-id#anchor) → href='https://...' (external with anchor)
  */
@@ -147,8 +149,14 @@ export function remarkTransformDocLinks(docPath = '', language = 'ko') {
         : `https://docs.supremainc.com/${language}`;
       const baseUrl = isSdkMode() ? `${siteUrl}/developer` : siteUrl;
       
-      // Skip if already an absolute URL or starts with # (internal anchor)
-      if (url.startsWith('http') || url.startsWith('https') || url.startsWith('#')) {
+      // Skip if already an absolute URL, a mailto link, or starts with # (internal anchor)
+      if (url.startsWith('http') || url.startsWith('https') || url.startsWith('mailto:') || url.startsWith('#')) {
+        return;
+      }
+      
+      // Site-root absolute path: /platform/... (exclude protocol-relative //host)
+      if (url.startsWith('/') && !url.startsWith('//')) {
+        node.url = `${baseUrl}${url}`;
         return;
       }
       
@@ -471,7 +479,8 @@ export function remarkProcessFaqs(productOption = '', language = 'ko') {
       ko: 'i18n/ko/faqs.json',
       en: 'i18n/en/faqs.json',
       ja: 'i18n/ja/faqs.json',
-      es: 'i18n/es/faqs.json'
+      es: 'i18n/es/faqs.json',
+      fr: 'i18n/fr/faqs.json'
     };
 
     const faqsFilePath = langMap[language] || langMap['ko'];
