@@ -203,7 +203,7 @@ export function useProductCatalog() {
         tags: ['Extension'] },
     ];
 
-    /* 인테그레이션·개발자 센터·앱·도구: 제품 디렉터리의 '인증 방식' 필터와 상관없이 항상 보입니다. */
+    /* 인테그레이션·개발자 센터·앱·도구: 인증 방식 태그가 없어, 제품 디렉터리에서 '인증 방식'을 고르면 나오지 않습니다. */
     const integration = [
       { key: 'genetec', title: 'Genetec', url: '/integration/genetec/',
         logo: { light: '/img/logo/integration-genetec.png', dark: '/img/logo/integration-genetec-dark.png', height: 26 },

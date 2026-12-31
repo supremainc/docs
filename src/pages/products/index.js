@@ -108,7 +108,7 @@ function ProductDirectory() {
     () => [
       { key: 'platform', label: t('catalog.category.platform', '플랫폼'), items: catalog.platform },
       ...deviceCategories,
-      ...otherCategories.map((c) => ({ ...c, ignoreAuth: true })),
+      ...otherCategories,
     ],
     [catalog, deviceCategories, otherCategories],
   );
@@ -130,7 +130,7 @@ function ProductDirectory() {
         let items = c.items.filter(
           (p) =>
             (!q || p.title.toLowerCase().includes(q)) &&
-            (c.ignoreAuth || authTags.every((tag) => (p.tags || []).includes(tag))),
+            authTags.every((tag) => (p.tags || []).includes(tag)),
         );
         if (sort === 'name') items = [...items].sort((a, b) => a.title.localeCompare(b.title));
         return { ...c, items };
