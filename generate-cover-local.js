@@ -153,6 +153,12 @@ function getLocalizedSubtitle(subtitleCode, isKorean = true, isJapanese = false,
             en: 'Release Notes',
             ja: 'Release Notes',
             es: 'Release Notes'
+        },
+        'DG': {
+            ko: '개발자 가이드',
+            en: 'Development Guide',
+            ja: 'Development Guide',
+            es: 'Development Guide'
         }
     };
 

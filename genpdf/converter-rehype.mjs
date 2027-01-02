@@ -52,6 +52,10 @@ import {
   rehypeProcessTreeviewComponent,
   rehypeProcessFaqsComponent
 } from './plugins-rehype.mjs';
+import { remarkProcessMermaid } from './mermaid.mjs';
+
+// Stands in for <br/> while markdown is processed
+const BR_PLACEHOLDER = '!!!BREAKPLACEHOLDER!!!';
 
 /**
  * 언어와 타입에 따라 code.json에서 번역문 로드
@@ -149,6 +153,7 @@ function createProcessor(translations = {}, productOption = '', basePath = '', h
     .use(remarkProcessIncludeXclude, productOption, '', headingId)
     .use(remarkProcessFaqs, productOption, language)  // Process Faqs component
     .use(remarkNormalizeTableStructure)
+    .use(remarkProcessMermaid, docPath, language, BR_PLACEHOLDER)  // Render mermaid code blocks to SVG
     // Convert to HTML
     .use(codeTitle)
     .use(remarkRehype, { 
@@ -223,7 +228,6 @@ export async function markdownToHtml(
   docDepth = 0
 ) {
   // Protect <br/> tags by converting to a safe marker that survives processing
-  const BR_PLACEHOLDER = '!!!BREAKPLACEHOLDER!!!';
   const hasBr = mdContent.includes('<br');
   let processedContent = mdContent;
   let brCount = 0;

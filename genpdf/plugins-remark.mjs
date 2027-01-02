@@ -5,6 +5,7 @@
 
 import { visit } from 'unist-util-visit';
 import fs from 'fs';
+import { isSdkMode } from './config.mjs';
 
 /**
  * Create a remark plugin that handles text directives
@@ -129,6 +130,7 @@ export function remarkTransformImagePaths(basePath = '', language = 'ko') {
  * - [text](../biostar_x/licensing) → href='https://docs.supremainc.com/platform/biostar_x/licensing' (ko)
  *                                  → href='https://docs.supremainc.com/en/platform/biostar_x/licensing' (en)
  * - [text](../../platform/biostar_x/licensing) → similar to above
+ * - SDK docs (SDK=true): [text](../device_api) → href='https://docs.supremainc.com/developer/biostar_sdk/device_api'
  * - [text](doc-id#anchor) → href='#anchor' (same group with anchor)
  * - [text](../other-group/doc-id#anchor) → href='https://...' (external with anchor)
  */
@@ -139,9 +141,11 @@ export function remarkTransformDocLinks(docPath = '', language = 'ko') {
       
       const url = node.url;
       // Build base URL based on language
-      const baseUrl = language === 'ko' 
+      // SDK docs are published under /developer
+      const siteUrl = language === 'ko' 
         ? 'https://docs.supremainc.com'
         : `https://docs.supremainc.com/${language}`;
+      const baseUrl = isSdkMode() ? `${siteUrl}/developer` : siteUrl;
       
       // Skip if already an absolute URL or starts with # (internal anchor)
       if (url.startsWith('http') || url.startsWith('https') || url.startsWith('#')) {

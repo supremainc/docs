@@ -1700,6 +1700,16 @@ export function rehypeProcessMdxElements(translations = {}, basePath = '', langu
         return;
       }
 
+      if ((node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement') && node.name === 'Dep') {
+        parent.children[index] = {
+          type: 'element',
+          tagName: 'span',
+          properties: { className: ['deprecate'] },
+          children: node.children
+        }
+        return;
+      }
+
       // Process Linkto components
       if ((node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement') && node.name === 'Linkto') {
         const attributes = node.attributes || [];

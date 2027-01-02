@@ -1,0 +1,200 @@
+# BS2_SetCustomFelicaCardConfig
+
+<Badge only>+ v2.10.0</Badge> Stores the custom FeliCa card settings.
+
+:::caution
+
+The device does not put key values in the response of [BS2_GetCustomFelicaCardConfig](bs2_getcustomfelicacardconfig), so the key fields (`serviceKey`, `groupKey`, `diversificationCode`, `liteMasterKey`) of a structure read from the device are all 0. Writing that structure back as it is replaces the keys stored on the device with 0.
+
+Even when you change only a field that is not a key, enter the key values to use in every key field again each time you call this function.
+
+:::
+
+:::caution
+
+To read custom FeliCa cards, apart from these settings, `CARD_OPERATION_MASK_CUSTOM_FELICA` must be set together with `CARD_OPERATION_USE` in useCardOperationMask of [BS2SystemConfig](configuration_api#bs2systemconfig).
+
+Combine it with the masks of the other card types you still need. With only `CARD_OPERATION_MASK_CUSTOM_FELICA` set, the device does not read the other card types.
+
+:::
+
+:::info
+
+Before calling, check `customSmartCardFelicaSupported` of [BS2DeviceCapabilities](device_api#bs2devicecapabilities) with [BS2_GetDeviceCapabilities](bs2_getdevicecapabilities).
+
+On a device that does not support custom FeliCa cards, the error code answered by the device is returned as is, and its value depends on the firmware.
+
+:::
+
+## Declaration
+
+```cpp
+#include "BS_API.h"
+
+int BS2_SetCustomFelicaCardConfig(void* context, BS2_DEVICE_ID deviceId, const BS2CustomFelicaCardConfig* config);
+```
+
+:::info
+
+[See BS2CustomFelicaCardConfig Structure](configuration_api#bs2customfelicacardconfig) 
+
+:::
+
+## Parameter
+
+- \[In\] `context` : Context
+
+- \[In\] `deviceId` : Device Identifier
+
+- \[In\] `config` : Pointer to the custom FeliCa card settings
+
+:::info
+
+Fill `blockList` and `areaCodeList` from index 0 in order and leave the unused entries at 0. The device reads each list from the front and treats the first empty entry as the end of the list, so the entries after an empty entry in the middle are not used.
+
+The SDK does not validate `systemCode`, `serviceCode`, `blockNum`, `skipByte`, `dataSize` or the area codes. They are sent to the device as given.
+
+:::
+
+## Return Value
+
+If successfully done, `BS_SDK_SUCCESS` will be returned. If there is an error, the corresponding error code will be returned.
+
+If `context` or `config` is `NULL`, `BS_SDK_ERROR_NULL_POINTER` will be returned.
+
+## Sample Code
+
+```cpp title='C++'
+BS2DeviceCapabilities capabilities = { 0, };
+BS2CustomFelicaCardConfig config;
+
+int sdkResult = BS2_GetDeviceCapabilities(context, deviceId, &capabilities);
+if (BS_SDK_SUCCESS != sdkResult)
+    return sdkResult;
+
+if (!capabilities.customSmartCardFelicaSupported)
+{
+    printf("Device does not support custom FeliCa card.\n");
+    return BS_SDK_ERROR_NOT_SUPPORTED;
+}
+
+// Start from the current configuration. The key fields come back as zero.
+memset(&config, 0x0, sizeof(config));
+sdkResult = BS2_GetCustomFelicaCardConfig(context, deviceId, &config);
+if (BS_SDK_SUCCESS != sdkResult)
+    return sdkResult;
+
+config.systemCode = 0x88B4;
+
+// blockList: fill from index 0 in order, leave the rest zeroed.
+memset(config.blockList, 0x0, sizeof(config.blockList));
+config.blockList[0].serviceCode   = 0x000B;
+config.blockList[0].blockNum      = 1;
+config.blockList[0].data.skipByte = 0;
+config.blockList[0].data.dataSize = 8;
+
+// areaCodeList: same rule. 0 means unused.
+memset(config.areaCodeList, 0x0, sizeof(config.areaCodeList));
+config.areaCodeList[0] = 0x0000;
+
+// The device does not return keys. Enter every key again before each Set;
+// otherwise the keys stored on the device are replaced with zero.
+// collectFelicaKeysFromAdministrator() stands for the key input of your application.
+collectFelicaKeysFromAdministrator(config.serviceKey, config.groupKey,
+                                   config.diversificationCode, config.liteMasterKey);
+
+sdkResult = BS2_SetCustomFelicaCardConfig(context, deviceId, &config);
+if (BS_SDK_SUCCESS != sdkResult)
+    return sdkResult;
+
+// Enable reading of custom FeliCa cards. Combine the masks of the other card types you still need.
+BS2SystemConfig sysConfig = { 0, };
+sdkResult = BS2_GetSystemConfig(context, deviceId, &sysConfig);
+if (BS_SDK_SUCCESS != sdkResult)
+    return sdkResult;
+
+sysConfig.useCardOperationMask |= (uint32_t)CARD_OPERATION_MASK_CUSTOM_FELICA;
+sysConfig.useCardOperationMask |= (uint32_t)CARD_OPERATION_USE;
+
+sdkResult = BS2_SetSystemConfig(context, deviceId, &sysConfig);
+
+return sdkResult;
+```
+
+```csharp title='C#'
+BS2DeviceCapabilities capabilities;
+BS2ErrorCode result = (BS2ErrorCode)API.BS2_GetDeviceCapabilities(sdkContext, deviceID, out capabilities);
+if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+{
+    Console.WriteLine("Got error({0}).", result);
+    return;
+}
+
+if ((capabilities.functionSupported3 & (byte)BS2CapabilityFunctionSupport3.FUNCTION3_SUPPORT_CUSTOMSMARTCARDFELICA) == 0)
+{
+    Console.WriteLine("Device does not support custom FeliCa card.");
+    return;
+}
+
+// Start from the current configuration. The key fields come back as zero.
+BS2CustomFelicaCardConfig config;
+result = (BS2ErrorCode)API.BS2_GetCustomFelicaCardConfig(sdkContext, deviceID, out config);
+if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+{
+    Console.WriteLine("Got error({0}).", result);
+    return;
+}
+
+config.systemCode = 0x88B4;
+
+// blockList: fill from index 0 in order, leave the rest zeroed.
+for (int idx = 0; idx < config.blockList.Length; idx++)
+    config.blockList[idx] = new BS2CustomFelicaBlockListItem();
+config.blockList[0].serviceCode   = 0x000B;
+config.blockList[0].blockNum      = 1;
+config.blockList[0].data.skipByte = 0;
+config.blockList[0].data.dataSize = 8;
+
+// areaCodeList: same rule. 0 means unused.
+Array.Clear(config.areaCodeList, 0, config.areaCodeList.Length);
+config.areaCodeList[0] = 0x0000;
+
+// The device does not return keys. Enter every key again before each Set;
+// otherwise the keys stored on the device are replaced with zero.
+// collectFelicaKeysFromAdministrator() stands for the key input of your application.
+collectFelicaKeysFromAdministrator(config.serviceKey, config.groupKey,
+                                   config.diversificationCode, config.liteMasterKey);
+
+result = (BS2ErrorCode)API.BS2_SetCustomFelicaCardConfig(sdkContext, deviceID, ref config);
+if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+{
+    Console.WriteLine("Got error({0}).", result);
+    return;
+}
+
+// Enable reading of custom FeliCa cards. Combine the masks of the other card types you still need.
+BS2SystemConfig sysConfig;
+result = (BS2ErrorCode)API.BS2_GetSystemConfig(sdkContext, deviceID, out sysConfig);
+if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+{
+    Console.WriteLine("Got error({0}).", result);
+    return;
+}
+
+sysConfig.useCardOperationMask |= (UInt32)BS2SystemConfigCardOperationMask.CARD_OPERATION_MASK_CUSTOM_FELICA;
+sysConfig.useCardOperationMask |= (UInt32)BS2SystemConfigCardOperationMask.CARD_OPERATION_USE;
+
+result = (BS2ErrorCode)API.BS2_SetSystemConfig(sdkContext, deviceID, ref sysConfig);
+if (result != BS2ErrorCode.BS_SDK_SUCCESS)
+    Console.WriteLine("Got error({0}).", result);
+```
+
+## See Also
+
+[BS2_GetCustomFelicaCardConfig](bs2_getcustomfelicacardconfig)
+
+[BS2_GetDeviceCapabilities](bs2_getdevicecapabilities)
+
+[BS2_SetSystemConfig](bs2_setsystemconfig)
+
+[BS2_SetCustomCardConfig](bs2_setcustomcardconfig)

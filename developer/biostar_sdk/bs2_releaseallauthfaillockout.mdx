@@ -6,7 +6,7 @@ lockout을 해제하면 해당 lockout 종류의 인증 실패 횟수와 lockout
 
 :::info
 
-[BS2DeviceCapabilities](device_api#bs2devicecapabilities)의 `authFailLockoutSupported`가 설정된 장치만 이 기능을 지원합니다. 호출하기 전에 [BS2_GetDeviceCapabilities](bs2_getdevicecapabilities) 함수로 지원 여부를 확인하십시오.
+[BS2DeviceCapabilities](device_api#bs2devicecapabilities)의 `authFailLockoutSupported`가 설정된 장치만 이 기능을 지원합니다. 호출하기 전에 [BS2_GetDeviceCapabilities](bs2_getdevicecapabilities) 함수로 지원 여부를 확인하세요.
 
 :::
 
@@ -14,7 +14,7 @@ lockout을 해제하면 해당 lockout 종류의 인증 실패 횟수와 lockout
 
 SDK는 전체 장치를 대상으로 하는 해제 요청을 마스터 장치로 그대로 전달하며, 마스터 장치 자신의 lockout이 함께 해제되는지는 장치 펌웨어의 동작에 따릅니다.
 
-마스터 장치의 lockout을 해제하려면, [BS2_ReleaseAuthFailLockout](bs2_releaseauthfaillockout) 함수의 `deviceIDs`에 마스터 장치의 ID를 지정하여 호출하십시오.
+마스터 장치의 lockout을 해제하려면, [BS2_ReleaseAuthFailLockout](bs2_releaseauthfaillockout) 함수의 `deviceIDs`에 마스터 장치의 ID를 지정하여 호출하세요.
 
 :::
 

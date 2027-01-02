@@ -596,6 +596,18 @@ details.deviceInfo summary, details.faq summary {
   height: auto;
 }
 
+.doc-content .mermaid-diagram {
+  margin: 15px 0;
+  break-inside: avoid-page;
+}
+
+/* important: overrides the 65% limit for images in print */
+.doc-content .mermaid-diagram img {
+  height: auto;
+  max-width: 100% !important;
+  margin: 0 auto;
+}
+
 .doc-content figure {
   margin: 8px 0;
 }

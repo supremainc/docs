@@ -1,6 +1,6 @@
 # Version 2.6.0
 
-## Date: 2018-10-31
+## Release: 2018-10-31
 
 :::info
 
@@ -176,11 +176,11 @@ After V2.5.0, it was reflected in V2.6.0 through bug fixes and additional supple
 
    - Refer to API [BS2_GetCardConfigEx](../bs2_getcardconfigex)
 
-   - Refer to API [BS2_GetRs485ConfigEx](../bs2_getrs485configex)
+   - Refer to API [BS2_GetRS485ConfigEx](../bs2_getrs485configex)
 
 ---
 
-## Date: 2018-04-15
+## Release: 2018-04-15
 
 :::caution
 
@@ -246,7 +246,7 @@ After V2.5.0, it was reflected in V2.6.0 through bug fixes and additional supple
 
    - Add API [BS2_ResetConfigExceptNetInfo](../bs2_resetconfigexceptnetinfo)
 
-1. Supports feature feasibility check API `BS2_GetDeviceInfoEx`. This API `BS2_GetDeviceInfo` uses structure `BS2SimpleDeviceInfoEx` which has recent fields moved from the BS2SimpleDeviceInfo.
+1. Supports feature feasibility check API `BS2_GetDeviceInfoEx`. This API `BS2_GetDeviceInfo` uses structure `BS2SimpleDeviceInfoEx` which has recent fields moved from the `BS2SimpleDeviceInfo`.
 
    - Add API [BS2_GetDeviceInfoEx](../bs2_getdeviceinfoex)
 
@@ -272,8 +272,8 @@ After V2.5.0, it was reflected in V2.6.0 through bug fixes and additional supple
 
    Both FaceStation 2 and FaceLite do not have a fingerprint sensor and therefore do not support fingerprint authentication directly from those devices. However, fingerprint devices can be connected to as a slave device to either device, then it means fingerprint matching is supported.
 
-   Thus, `BS2SimpleDeviceInfo`.fingersupported changed from 0 to 1.
+   Thus, `BS2SimpleDeviceInfo.fingersupported` changed from 0 to 1.
 
-   Whether or not the device currently supports fingerprint matching can be checked via fingerSupported in `BS2SimpleDeviceInfo`.
+   Whether or not the device currently supports fingerprint matching can be checked via `fingerSupported` in `BS2SimpleDeviceInfo`.
 
    * Refer to structure [BS2SimpleDeviceInfo](../device_api#bs2simpledeviceinfo)
